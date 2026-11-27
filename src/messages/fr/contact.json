@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "title": "Contact",
+    "description": "Joindre le projet Harch Security : une conversation, pas un cycle de vente. Le formulaire range votre message dans la base de la plateforme — phase de développement, énoncée honnêtement."
+  },
+  "hero": {
+    "label": "Contact",
+    "title": "Écrire au projet d'ingénierie",
+    "lede": "Le point de conversion honnête d'une entreprise en développement est une conversation, pas un cycle de vente. Pas de démonstration de ce qui n'existe pas, pas de tarification de ce qui n'est pas vendu — une ligne directe vers les personnes qui construisent l'instrument.",
+    "secondary": { "label": "L'entreprise", "href": "/company" }
+  },
+  "channels": {
+    "label": "Canaux",
+    "title": "Deux canaux honnêtes",
+    "items": [
+      {
+        "title": "Le formulaire",
+        "body": "Les messages sont rangés dans la base de la plateforme elle-même — la boîte de réception de développement dont vous pouvez inspecter l'honnêteté. Lus par l'opérateur, répondus en anglais ou en français."
+      },
+      {
+        "title": "GitHub — HarchCorp",
+        "body": "Le registre public de l'organisation mère. Pour tout ce qui appartient au domaine ouvert — questions sur le registre publié, corrections, discussions — c'est le canal.",
+        "href": "https://github.com/HarchCorp"
+      }
+    ]
+  },
+  "form": {
+    "label": "La boîte de réception",
+    "title": "Écrire au projet",
+    "note": "Boîte de réception en phase de développement : votre message est rangé dans la base de la plateforme et lu par l'opérateur. Aucune infolettre, aucun pistage, aucun processeur tiers — le formulaire poste vers la plateforme elle-même.",
+    "name": "Nom",
+    "namePlaceholder": "Comment devons-nous vous appeler ?",
+    "email": "Courriel",
+    "emailPlaceholder": "vous@exemple.org",
+    "message": "Message",
+    "messagePlaceholder": "Que construisez-vous, et que signifie la sécurité pour cela ?",
+    "audience": "Quelle porte vous convient ?",
+    "audienceOptions": [
+      "Je dirige une organisation",
+      "J'en défends une (RSSI / sécurité)",
+      "J'exploite l'infrastructure",
+      "Je construis le logiciel",
+      "Je réponds à un régulateur",
+      "J'intègre des technologies",
+      "Un autre besoin"
+    ],
+    "submit": "Envoyer le message",
+    "sending": "Enregistrement…",
+    "success": "Message rangé — l'opérateur le lira. Merci.",
+    "error": "Impossible d'enregistrer le message — réessayez, ou passez par GitHub.",
+    "validation": "Le nom, un courriel valide et un message sont requis.",
+    "privacy": "Votre message arrive dans la base de développement décrite ci-dessus — rien de plus. Les demandes de suppression sont honorées par le même formulaire."
+  }
+}

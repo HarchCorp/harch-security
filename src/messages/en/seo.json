@@ -1,0 +1,39 @@
+{
+  "site": {
+    "name": "Harch Security",
+    "tagline": "Evidence over claims.",
+    "origin": "https://harchsecurity.com",
+    "ogTitle": "Harch Security — AI-native cybersecurity engineering",
+    "ogDescription": "Development-stage AI-native cybersecurity company built by HarchCorp: mission orchestration, controlled AI workforce, hash-verified evidence, human validation. English + Français."
+  },
+  "sitemap": [
+    { "path": "", "priority": 1.0, "changefreq": "weekly" },
+    { "path": "/company", "priority": 0.9, "changefreq": "monthly" },
+    { "path": "/contact", "priority": 0.9, "changefreq": "monthly" },
+    { "path": "/capabilities", "priority": 0.9, "changefreq": "monthly" },
+    { "path": "/capabilities/security-assessments", "priority": 0.8, "changefreq": "monthly" },
+    { "path": "/capabilities/vulnerability-management", "priority": 0.8, "changefreq": "monthly" },
+    { "path": "/capabilities/methodology", "priority": 0.8, "changefreq": "monthly" },
+    { "path": "/industries", "priority": 0.8, "changefreq": "monthly" },
+    { "path": "/audiences", "priority": 0.8, "changefreq": "monthly" },
+    { "path": "/platform", "priority": 0.9, "changefreq": "monthly" },
+    { "path": "/platform/architecture", "priority": 0.8, "changefreq": "monthly" },
+    { "path": "/platform/ai-workforce", "priority": 0.8, "changefreq": "monthly" },
+    { "path": "/platform/mission-management", "priority": 0.8, "changefreq": "monthly" },
+    { "path": "/platform/model-gateway", "priority": 0.8, "changefreq": "monthly" },
+    { "path": "/platform/evidence", "priority": 0.8, "changefreq": "monthly" },
+    { "path": "/platform/validation", "priority": 0.8, "changefreq": "monthly" },
+    { "path": "/platform/reporting", "priority": 0.8, "changefreq": "monthly" },
+    { "path": "/platform/operational-infrastructure", "priority": 0.8, "changefreq": "monthly" },
+    { "path": "/trust", "priority": 0.7, "changefreq": "monthly" },
+    { "path": "/trust/authorization", "priority": 0.7, "changefreq": "monthly" },
+    { "path": "/trust/human-oversight", "priority": 0.7, "changefreq": "monthly" },
+    { "path": "/trust/governance", "priority": 0.7, "changefreq": "monthly" },
+    { "path": "/trust/data-protection", "priority": 0.7, "changefreq": "monthly" },
+    { "path": "/knowledge", "priority": 0.7, "changefreq": "weekly" },
+    { "path": "/knowledge/concepts", "priority": 0.6, "changefreq": "monthly" },
+    { "path": "/legal/privacy", "priority": 0.3, "changefreq": "yearly" },
+    { "path": "/legal/terms", "priority": 0.3, "changefreq": "yearly" },
+    { "path": "/legal/cookies", "priority": 0.3, "changefreq": "yearly" }
+  ]
+}

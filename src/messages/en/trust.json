@@ -1,0 +1,106 @@
+{
+  "index": {
+    "meta": {
+      "title": "Trust & methodology",
+      "description": "The trust architecture of Harch Security: client authorization, human oversight, governance and data protection — each rule stated with where it is enforced."
+    },
+    "hero": {
+      "label": "Trust",
+      "title": "Trust, architected instead of claimed",
+      "lede": "Trust pages usually assert. These pages map: each rule — authorization, oversight, governance, data protection — is stated with where it is enforced in the platform and what it is not yet. The gap between the two is never hidden.",
+      "primary": { "label": "Client authorization", "href": "/trust/authorization" },
+      "secondary": { "label": "Data protection", "href": "/trust/data-protection" }
+    },
+    "pillars": {
+      "label": "The four pillars",
+      "title": "What is enforced, where",
+      "items": [
+        { "title": "Authorization", "body": "Written scope precedes action; classification enforced at entry.", "href": "/trust/authorization" },
+        { "title": "Human oversight", "body": "Machines propose; authorized humans decide; the trail records both.", "href": "/trust/human-oversight" },
+        { "title": "Governance", "body": "Decision rights, model governance and the no-failover rule.", "href": "/trust/governance" },
+        { "title": "Data protection", "body": "Synthetic-only by default: what may enter, what never does.", "href": "/trust/data-protection" }
+      ]
+    }
+  },
+  "authorization": {
+    "meta": {
+      "title": "Client authorization",
+      "description": "Every engagement starts with a written authorization record and an explicit scope. Data classification is enforced at entry; boundaries are honored by construction."
+    },
+    "hero": {
+      "label": "Authorization",
+      "title": "Nothing runs without a written scope",
+      "lede": "The first record of every engagement is authorization: scope, boundaries and data classification — enforced at entry, referenced by every action that follows. Out-of-scope is out of scope by construction, not by promise."
+    },
+    "ladder": {
+      "label": "The ladder",
+      "title": "Authorization, in four rungs",
+      "rows": [
+        { "num": "01", "title": "The authorization record", "body": "A recorded artifact: what is authorized, by whom, for which engagement. It exists before the first task and outlives the mission." },
+        { "num": "02", "title": "The scope it defines", "body": "Targets and boundaries written per engagement. The mission's tasks reference the scope; the platform does not act outside written boundaries." },
+        { "num": "03", "title": "Classification at entry", "body": "Data classification is enforced at the gateway: SYNTHETIC only by default. Today nothing real enters — that is the default, not an aspiration." },
+        { "num": "04", "title": "Change with consent", "body": "Scope changes are recorded decisions, not discoveries. The audit trail carries the authorization history of the engagement." }
+      ]
+    }
+  },
+  "humanOversight": {
+    "meta": {
+      "title": "Human oversight",
+      "description": "Machine output is a draft until an authorized human decides. Separation of duties is enforced in code: the executor of a task can never validate its findings."
+    },
+    "hero": {
+      "label": "Oversight",
+      "title": "Machines propose. Humans decide. Both are recorded.",
+      "lede": "The platform's answer to automation anxiety is structural: the validator role is independent of the work by construction, findings never reach a report unvalidated, and every decision — human or machine — lands in the append-only trail."
+    },
+    "rules": {
+      "label": "The rules",
+      "title": "Three rules that make oversight real",
+      "rows": [
+        { "num": "01", "title": "The gate is mandatory", "body": "There is no code path from a proposed finding to a report that skips human validation. The gate is not optional and cannot be configured away." },
+        { "num": "02", "title": "Independence is structural", "body": "The platform compares the task executor to the validating user and rejects self-validation. The rule is a condition in the code path, covered by tests." },
+        { "num": "03", "title": "Rejection is preserved", "body": "Rejected findings stay in the record with their rejections. The trail shows the whole decision history — the audit you would want from anyone auditing you." }
+      ]
+    }
+  },
+  "governance": {
+    "meta": {
+      "title": "Governance",
+      "description": "Decision rights in the platform: role-based access, model governance at the gateway, and the no-failover rule — operations pause safely rather than improvise."
+    },
+    "hero": {
+      "label": "Governance",
+      "title": "Decision rights, written into the code",
+      "lede": "Governance here is not a committee diagram: it is who may do what (RBAC), what models may be used under which policy (the gateway), and what happens when a provider is unavailable (pause — never silent failover)."
+    },
+    "rules": {
+      "label": "The rules",
+      "title": "Three guarantees",
+      "rows": [
+        { "num": "01", "title": "Role-based decision rights", "body": "Five roles — OWNER, ADMIN, ANALYST, VALIDATOR, VIEWER — with permissions enforced in code. Sensitive actions are authenticated and tenant-scoped." },
+        { "num": "02", "title": "Governed model access", "body": "The Model Gateway is the only road to any provider: registry, policy precedence, budgets, rate limits, usage accounting for every call — refusals included." },
+        { "num": "03", "title": "The no-failover rule", "body": "If a provider is unavailable, operations pause and the pause is recorded against the requested provider. Nothing is rerouted without an explicit decision." }
+      ]
+    }
+  },
+  "dataProtection": {
+    "meta": {
+      "title": "Data protection",
+      "description": "Synthetic data only, by default and by design: what may enter the platform, what never does, and how tenant isolation and the audit trail protect what does."
+    },
+    "hero": {
+      "label": "Data protection",
+      "title": "Today, nothing real enters — and that is the design",
+      "lede": "The development-stage platform runs on synthetic fixtures only. The data-classification allow-list at the gateway permits SYNTHETIC by default; production model use awaits contractual clearance; no customer data has ever been processed. These are stated as facts because they are."
+    },
+    "rules": {
+      "label": "The rules",
+      "title": "What protects what does enter",
+      "rows": [
+        { "num": "01", "title": "Classification at the boundary", "body": "The gateway evaluates data classification against an allow-list before any model call. SYNTHETIC-only is the enforced default, not a posture statement." },
+        { "num": "02", "title": "Tenant isolation", "body": "Every query is tenant-scoped from the session context. Isolation is verified by integration tests — the boring proof that matters most." },
+        { "num": "03", "title": "The audit trail", "body": "Actor, action, entity, metadata — append-only for every sensitive change. The trail answers what happened without relying on anyone's memory." }
+      ]
+    }
+  }
+}

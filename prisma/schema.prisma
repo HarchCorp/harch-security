@@ -365,3 +365,18 @@ model AuditLog {
 
   @@index([orgId, createdAt])
 }
+
+// ---------------------------------------------------------------------------
+// Public site — development-stage inbox (Wave 1)
+// The contact form stores messages in the platform's own database: no
+// third-party processor, no newsletter. Stated on the contact page.
+// ---------------------------------------------------------------------------
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  audience  String?
+  message   String
+  createdAt DateTime @default(now())
+}

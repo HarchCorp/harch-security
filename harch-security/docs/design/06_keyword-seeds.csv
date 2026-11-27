@@ -1,0 +1,510 @@
+keyword,language,intent,suggested_cluster,target_page_family,volume,notes
+what is AI-native cybersecurity,en,informational,AI & LLM Security,F,[ESTIMATE-TBD],definitional head for AI-native positioning; article F-05 owns the definition
+AI-native cybersecurity,en,investigational,AI & LLM Security,A,[ESTIMATE-TBD],home A-01 primary cluster; mirrors sitemap keyword column
+AI-native security company,en,investigational,AI & LLM Security,A,[ESTIMATE-TBD],manifesto A-02 head; direction claims only — never operations
+AI-native security operations,en,informational,AI & LLM Security,F,[ESTIMATE-TBD],concept explainer; define AI-native vs AI-assisted honestly
+what is agentic security,en,informational,AI & LLM Security,F,[ESTIMATE-TBD],emerging term; concept page candidate wave 3
+agentic AI security risks,en,informational,AI & LLM Security,F,[ESTIMATE-TBD],risk education; no fearmongering; cite OWASP LLM guidance
+AI agents in cybersecurity,en,informational,AI & LLM Security,F,[ESTIMATE-TBD],high-growth informational; balanced explainer
+what is an AI workforce,en,informational,AI & LLM Security,C,[ESTIMATE-TBD],maps to platform ai-workforce page C-03
+AI agent workforce,en,informational,AI & LLM Security,C,[ESTIMATE-TBD],C-03 primary cluster per sitemap; grounded in implemented permission model
+AI agent permissions,en,informational,AI & LLM Security,C,[ESTIMATE-TBD],permissions enforced by infrastructure — implemented fact
+multi-agent security operations,en,informational,AI & LLM Security,F,[ESTIMATE-TBD],concept; define from implemented mission model
+human-in-the-loop security,en,informational,AI & LLM Security,E,[ESTIMATE-TBD],maps to trust human-oversight E-05; operating constraint not marketing
+human oversight of AI agents,en,informational,AI & LLM Security,E,[ESTIMATE-TBD],E-05 head; humans validate every determination
+AI model governance,en,informational,AI & LLM Security,C,[ESTIMATE-TBD],C-11 model-governance head; registry policies budgets no silent failover
+model gateway,en,informational,AI & LLM Security,C,[ESTIMATE-TBD],C-05 model-gateway head; implemented with mock provider today
+secure AI gateway,en,informational,AI & LLM Security,C,[ESTIMATE-TBD],gateway concept page; honest mock-provider state
+AI failover policy,en,informational,AI & LLM Security,C,[ESTIMATE-TBD],operations pause safely — implemented behavior
+LLM security,en,informational,AI & LLM Security,F,[ESTIMATE-TBD],concept page F-23 head
+LLM security risks,en,informational,AI & LLM Security,F,[ESTIMATE-TBD],covers OWASP LLM top 10 themes
+OWASP top 10 for LLM applications,en,informational,AI & LLM Security,F,[ESTIMATE-TBD],cite OWASP; factual only
+prompt injection,en,informational,AI & LLM Security,F,[ESTIMATE-TBD],foundational LLM concept
+what is mission orchestration,en,informational,AI & LLM Security,F,[ESTIMATE-TBD],F-29 concept head; Harch mission paradigm
+AI security posture,en,commercial,AI & LLM Security,B,[ESTIMATE-TBD],B-06 head per sitemap; capability labeled In development
+AI security posture management,en,commercial,AI & LLM Security,B,[ESTIMATE-TBD],emerging category; honest In development label
+AI SOC,en,investigational,Security Operations & SOC,F,[ESTIMATE-TBD],no SOC direction page in sitemap v1 — article treatment; flag for v2
+what is an AI SOC,en,informational,Security Operations & SOC,F,[ESTIMATE-TBD],definitional; educational treatment only
+AI SOC automation,en,commercial,Security Automation,F,[ESTIMATE-TBD],no service page; article + honesty label
+autonomous security operations,en,informational,Security Automation,F,[ESTIMATE-TBD],define honestly what is and is not autonomous
+what is an AI security platform,en,informational,AI & LLM Security,F,[ESTIMATE-TBD],category explainer
+AI security platform,en,commercial,AI & LLM Security,C,[ESTIMATE-TBD],C-01 head; platform is internal production infrastructure — honesty label mandatory
+generative AI in cybersecurity,en,informational,AI & LLM Security,F,[ESTIMATE-TBD],broad explainer
+is AI replacing cybersecurity analysts,en,informational,AI & LLM Security,F,[ESTIMATE-TBD],balanced explainer; no hype claims
+benefits of AI in cybersecurity,en,informational,AI & LLM Security,F,[ESTIMATE-TBD],educational listicle
+risks of AI in cybersecurity,en,informational,AI & LLM Security,F,[ESTIMATE-TBD],balanced counterpart
+ISO 42001 AI management system,en,informational,Compliance & Frameworks,F,[ESTIMATE-TBD],standard explainer; no certification claims
+NIST AI risk management framework,en,informational,Compliance & Frameworks,F,[ESTIMATE-TBD],standard explainer
+evidence-based security reporting,en,commercial,Reporting & Evidence,F,[ESTIMATE-TBD],article F-04 head; the case for traceable findings
+verifiable security evidence,en,informational,Reporting & Evidence,C,[ESTIMATE-TBD],C-06 evidence-engine head; hash-verified records
+what is evidence-based security,en,informational,Reporting & Evidence,F,[ESTIMATE-TBD],definitional head
+AI penetration testing,en,commercial,Penetration Testing,B,[ESTIMATE-TBD],differentiation term; no pentest direction page in v1 — flag for v2
+AI-assisted penetration testing,en,informational,Penetration Testing,F,[ESTIMATE-TBD],method explainer; honest about what AI does and does not do
+what is mission management in security,en,informational,AI & LLM Security,C,[ESTIMATE-TBD],maps to task-lifecycle page C-04
+AI agent orchestration,en,informational,AI & LLM Security,C,[ESTIMATE-TBD],platform concept; implemented mission orchestration
+what is a security mission,en,informational,AI & LLM Security,F,[ESTIMATE-TBD],glossary-grade concept
+security assessment services,en,commercial,Security Assessment & Audit,B,[ESTIMATE-TBD],B-02 head per sitemap; labeled In development
+what is a security assessment,en,informational,Security Assessment & Audit,F,[ESTIMATE-TBD],concept page F-14 head
+types of security assessments,en,informational,Security Assessment & Audit,F,[ESTIMATE-TBD],scoping education
+security assessment checklist,en,transactional,Security Assessment & Audit,F,[ESTIMATE-TBD],guide F-85 companion; must be genuinely usable
+IT security audit,en,commercial,Security Assessment & Audit,B,[ESTIMATE-TBD],commercial head
+what is a security audit,en,informational,Security Assessment & Audit,F,[ESTIMATE-TBD],concept page F-27 head
+security audit checklist,en,transactional,Security Assessment & Audit,F,[ESTIMATE-TBD],resource intent; real checklist required
+how to prepare for a security assessment,en,informational,Security Assessment & Audit,F,[ESTIMATE-TBD],guide F-85 head
+annual security assessment,en,commercial,Security Assessment & Audit,B,[ESTIMATE-TBD],cadence variant
+third-party security assessment,en,investigational,Security Assessment & Audit,B,[ESTIMATE-TBD],vendor evaluation angle
+cybersecurity risk assessment,en,commercial,Threat Modeling & Risk,B,[ESTIMATE-TBD],no dedicated direction page in v1 — B-02 nearest; v2 candidate
+how to do a cybersecurity risk assessment,en,informational,Threat Modeling & Risk,F,[ESTIMATE-TBD],guide intent
+risk assessment methodology,en,informational,Threat Modeling & Risk,F,[ESTIMATE-TBD],methodology explainer
+threat modeling,en,informational,Threat Modeling & Risk,F,[ESTIMATE-TBD],concept page F-13 head
+threat modeling methodology,en,informational,Threat Modeling & Risk,F,[ESTIMATE-TBD],STRIDE and alternatives; factual
+what is an attack surface,en,informational,Threat Modeling & Risk,F,[ESTIMATE-TBD],concept page F-15 head
+attack surface management,en,informational,Threat Modeling & Risk,F,[ESTIMATE-TBD],category explainer
+attack surface management services,en,commercial,Threat Modeling & Risk,B,[ESTIMATE-TBD],no direction page in v1; v2 candidate
+external attack surface assessment,en,commercial,Threat Modeling & Risk,B,[ESTIMATE-TBD],service variant; v2 candidate
+cyber risk quantification,en,informational,Threat Modeling & Risk,F,[ESTIMATE-TBD],advanced explainer
+vulnerability assessment services,en,commercial,Vulnerability Management,B,[ESTIMATE-TBD],B-03 nearest direction page
+what is vulnerability assessment,en,informational,Vulnerability Management,F,[ESTIMATE-TBD],definitional head
+vulnerability assessment vs penetration testing,en,investigational,Vulnerability Management,F,[ESTIMATE-TBD],classic comparison; concept page
+vulnerability management process,en,commercial,Vulnerability Management,B,[ESTIMATE-TBD],B-03 head per sitemap
+vulnerability management lifecycle,en,informational,Vulnerability Management,F,[ESTIMATE-TBD],concept page F-12 head
+continuous vulnerability management,en,commercial,Vulnerability Management,B,[ESTIMATE-TBD],continuous angle fits AI-native story
+vulnerability prioritization,en,informational,Vulnerability Management,F,[ESTIMATE-TBD],methodology content
+how to remediate vulnerabilities,en,informational,Vulnerability Management,F,[ESTIMATE-TBD],guide
+vulnerability scanning services,en,commercial,Vulnerability Management,B,[ESTIMATE-TBD],service variant
+what is a CVE,en,informational,Vulnerability Management,F,[ESTIMATE-TBD],glossary-grade
+CVSS score explained,en,informational,Vulnerability Management,F,[ESTIMATE-TBD],glossary F-42 head
+penetration testing services,en,commercial,Penetration Testing,B,[ESTIMATE-TBD],no pentest direction page in v1 — B-02 + F-10 cover; v2 candidate
+what is penetration testing,en,informational,Penetration Testing,F,[ESTIMATE-TBD],concept page F-10 head
+types of penetration testing,en,informational,Penetration Testing,F,[ESTIMATE-TBD],black grey white box explainer
+penetration testing methodology,en,informational,Penetration Testing,E,[ESTIMATE-TBD],maps to trust methodology E-02
+penetration test report example,en,transactional,Penetration Testing,F,[ESTIMATE-TBD],guide F-84; synthetic sample only
+how much does a penetration test cost,en,transactional,Penetration Testing,F,[ESTIMATE-TBD],no published pricing — B-13 reserved; answer with honest cost drivers
+web application penetration testing,en,commercial,Penetration Testing,B,[ESTIMATE-TBD],B-04 application security nearest
+internal vs external penetration testing,en,investigational,Penetration Testing,F,[ESTIMATE-TBD],comparison explainer
+penetration testing for startups,en,commercial,Penetration Testing,D,[ESTIMATE-TBD],SaaS-technology industry page D-05 angle
+red team vs penetration test,en,investigational,Red/Purple/Blue Team,F,[ESTIMATE-TBD],concept page F-11 head
+purple teaming,en,informational,Red/Purple/Blue Team,F,[ESTIMATE-TBD],concept
+what is a red team exercise,en,informational,Red/Purple/Blue Team,F,[ESTIMATE-TBD],concept
+security testing services,en,commercial,Security Testing & Validation,B,[ESTIMATE-TBD],generic commercial variant
+security monitoring services,en,commercial,Security Operations & SOC,B,[ESTIMATE-TBD],no monitoring direction page in v1 — B-03 nearest; v2 candidate
+continuous security monitoring,en,commercial,Security Operations & SOC,B,[ESTIMATE-TBD],continuous angle
+24/7 security monitoring,en,commercial,Security Operations & SOC,B,[ESTIMATE-TBD],availability variant; no operational claims today
+what is security monitoring,en,informational,Security Operations & SOC,F,[ESTIMATE-TBD],definitional
+security operations center,en,informational,Security Operations & SOC,F,[ESTIMATE-TBD],head SOC concept
+SOC services,en,commercial,Security Operations & SOC,B,[ESTIMATE-TBD],commercial head
+managed SOC,en,commercial,Managed Security Services,B,[ESTIMATE-TBD],managed angle
+SOC vs MDR,en,investigational,Security Operations & SOC,F,[ESTIMATE-TBD],comparison
+MSSP vs MDR,en,investigational,Managed Security Services,F,[ESTIMATE-TBD],comparison
+what is MDR,en,informational,Managed Security Services,F,[ESTIMATE-TBD],definitional
+MDR services,en,commercial,Managed Security Services,B,[ESTIMATE-TBD],money variant; v2 candidate
+what is an MSSP,en,informational,Managed Security Services,F,[ESTIMATE-TBD],definitional
+managed security services,en,commercial,Managed Security Services,B,[ESTIMATE-TBD],category money term
+security event monitoring,en,commercial,Security Operations & SOC,B,[ESTIMATE-TBD],variant
+security alerting best practices,en,informational,Security Operations & SOC,F,[ESTIMATE-TBD],guide
+what is a SIEM,en,informational,Security Operations & SOC,F,[ESTIMATE-TBD],glossary-grade
+what is XDR,en,informational,Security Operations & SOC,F,[ESTIMATE-TBD],glossary-grade
+log monitoring for security,en,informational,Security Operations & SOC,F,[ESTIMATE-TBD],educational
+threat detection services,en,commercial,Security Operations & SOC,B,[ESTIMATE-TBD],service variant
+what is threat hunting,en,informational,Security Operations & SOC,F,[ESTIMATE-TBD],concept
+threat intelligence services,en,commercial,Threat Intelligence,B,[ESTIMATE-TBD],adjacent category; v2 candidate
+what is threat intelligence,en,informational,Threat Intelligence,F,[ESTIMATE-TBD],definitional
+security incident detection,en,informational,Security Operations & SOC,F,[ESTIMATE-TBD],educational
+security operations services,en,commercial,Security Operations & SOC,B,[ESTIMATE-TBD],variant
+incident response services,en,commercial,Incident Response,B,[ESTIMATE-TBD],B-09 incident-readiness nearest; honest In development label
+what is incident response,en,informational,Incident Response,F,[ESTIMATE-TBD],concept page F-25 head
+incident response plan,en,informational,Incident Response,F,[ESTIMATE-TBD],high-intent informational
+incident response plan template,en,transactional,Incident Response,F,[ESTIMATE-TBD],must be a real usable template
+incident response process steps,en,informational,Incident Response,F,[ESTIMATE-TBD],process explainer
+NIST incident response lifecycle,en,informational,Incident Response,F,[ESTIMATE-TBD],framework explainer
+ransomware incident response,en,commercial,Incident Response,B,[ESTIMATE-TBD],threat-specific variant
+how to respond to a ransomware attack,en,informational,Incident Response,F,[ESTIMATE-TBD],urgent-intent guide
+ransomware protection services,en,commercial,Incident Response,B,[ESTIMATE-TBD],service variant
+what is DFIR,en,informational,Incident Response,F,[ESTIMATE-TBD],glossary-grade
+digital forensics and incident response,en,commercial,Incident Response,B,[ESTIMATE-TBD],category term; v2 candidate
+security incident management,en,commercial,Incident Response,B,[ESTIMATE-TBD],variant
+post-incident review,en,informational,Incident Response,F,[ESTIMATE-TBD],learning content
+how to contain a security incident,en,informational,Incident Response,F,[ESTIMATE-TBD],guide
+breach response checklist,en,transactional,Incident Response,F,[ESTIMATE-TBD],resource
+what is a security incident,en,informational,Incident Response,F,[ESTIMATE-TBD],definitional
+data breach response plan,en,informational,Incident Response,F,[ESTIMATE-TBD],variant
+incident readiness assessment,en,commercial,Incident Response,B,[ESTIMATE-TBD],B-09 head per sitemap
+infrastructure hardening,en,informational,Cloud & Infrastructure Security,F,[ESTIMATE-TBD],hardening head term; concept F-20
+infrastructure hardening services,en,commercial,Cloud & Infrastructure Security,B,[ESTIMATE-TBD],B-05 nearest direction
+server hardening checklist,en,transactional,Cloud & Infrastructure Security,F,[ESTIMATE-TBD],resource; real checklist required
+how to harden a server,en,informational,Cloud & Infrastructure Security,F,[ESTIMATE-TBD],guide
+cloud security services,en,commercial,Cloud & Infrastructure Security,B,[ESTIMATE-TBD],B-05 head
+what is cloud security,en,informational,Cloud & Infrastructure Security,F,[ESTIMATE-TBD],concept page F-19 head
+cloud security posture management,en,commercial,Cloud & Infrastructure Security,B,[ESTIMATE-TBD],CSPM category; v2 candidate
+what is CSPM,en,informational,Cloud & Infrastructure Security,F,[ESTIMATE-TBD],glossary-grade
+cloud misconfiguration,en,informational,Cloud & Infrastructure Security,F,[ESTIMATE-TBD],risk explainer
+AWS security best practices,en,informational,Cloud & Infrastructure Security,F,[ESTIMATE-TBD],provider-specific guide
+Azure security best practices,en,informational,Cloud & Infrastructure Security,F,[ESTIMATE-TBD],provider-specific guide
+secure configuration management,en,informational,Cloud & Infrastructure Security,F,[ESTIMATE-TBD],concept
+CIS benchmarks,en,informational,Compliance & Frameworks,F,[ESTIMATE-TBD],hardening standard explainer
+CIS benchmark hardening services,en,commercial,Cloud & Infrastructure Security,B,[ESTIMATE-TBD],money variant; v2 candidate
+container security,en,informational,Container & Supply Chain Security,F,[ESTIMATE-TBD],head term
+container security best practices,en,informational,Container & Supply Chain Security,F,[ESTIMATE-TBD],guide
+Kubernetes security best practices,en,informational,Container & Supply Chain Security,F,[ESTIMATE-TBD],guide
+Docker security,en,informational,Container & Supply Chain Security,F,[ESTIMATE-TBD],variant
+what is SBOM,en,informational,Container & Supply Chain Security,F,[ESTIMATE-TBD],glossary-grade
+software supply chain security,en,informational,Container & Supply Chain Security,F,[ESTIMATE-TBD],head concept
+SLSA framework,en,informational,Container & Supply Chain Security,F,[ESTIMATE-TBD],standard explainer
+network security services,en,commercial,Network Security,B,[ESTIMATE-TBD],money term
+what is network security,en,informational,Network Security,F,[ESTIMATE-TBD],definitional
+network hardening,en,informational,Network Security,F,[ESTIMATE-TBD],hardening variant
+network segmentation best practices,en,informational,Network Security,F,[ESTIMATE-TBD],guide
+firewall policy review,en,informational,Network Security,F,[ESTIMATE-TBD],niche service-adjacent
+VPN security risks,en,informational,Network Security,F,[ESTIMATE-TBD],explainer
+what is SASE,en,informational,Network Security,F,[ESTIMATE-TBD],glossary-grade
+zero trust,en,informational,Identity & Zero Trust,F,[ESTIMATE-TBD],concept page F-16 head
+what is zero trust,en,informational,Identity & Zero Trust,F,[ESTIMATE-TBD],definitional
+zero trust architecture,en,informational,Identity & Zero Trust,F,[ESTIMATE-TBD],architecture explainer
+zero trust implementation,en,commercial,Identity & Zero Trust,B,[ESTIMATE-TBD],money variant; v2 candidate
+privileged access management,en,commercial,Identity & Zero Trust,B,[ESTIMATE-TBD],category money term; v2 candidate
+what is PAM,en,informational,Identity & Zero Trust,F,[ESTIMATE-TBD],glossary-grade
+active directory hardening,en,informational,Identity & Zero Trust,F,[ESTIMATE-TBD],specific hardening guide
+endpoint hardening,en,informational,Cloud & Infrastructure Security,F,[ESTIMATE-TBD],hardening variant
+endpoint security best practices,en,informational,Cloud & Infrastructure Security,F,[ESTIMATE-TBD],guide
+email security best practices,en,informational,Cloud & Infrastructure Security,F,[ESTIMATE-TBD],guide
+Linux server hardening,en,informational,Cloud & Infrastructure Security,F,[ESTIMATE-TBD],guide
+windows server hardening,en,informational,Cloud & Infrastructure Security,F,[ESTIMATE-TBD],guide
+database hardening,en,informational,Cloud & Infrastructure Security,F,[ESTIMATE-TBD],guide
+web server hardening,en,informational,Cloud & Infrastructure Security,F,[ESTIMATE-TBD],guide
+cloud configuration audit,en,commercial,Cloud & Infrastructure Security,B,[ESTIMATE-TBD],service variant
+identity and access management,en,informational,Identity & Zero Trust,F,[ESTIMATE-TBD],head concept
+IAM services,en,commercial,Identity & Zero Trust,B,[ESTIMATE-TBD],money variant; v2 candidate
+what is IAM,en,informational,Identity & Zero Trust,F,[ESTIMATE-TBD],glossary-grade
+what is least privilege,en,informational,Identity & Zero Trust,F,[ESTIMATE-TBD],glossary-grade
+multi-factor authentication policy,en,informational,Identity & Zero Trust,F,[ESTIMATE-TBD],guide
+security hardening services,en,commercial,Cloud & Infrastructure Security,B,[ESTIMATE-TBD],umbrella hardening term
+application security services,en,commercial,Application Security,B,[ESTIMATE-TBD],B-04 head per sitemap
+what is application security,en,informational,Application Security,F,[ESTIMATE-TBD],concept page F-18 head
+application security testing,en,commercial,Application Security,B,[ESTIMATE-TBD],variant
+secure code review,en,commercial,Secure Development,B,[ESTIMATE-TBD],B-04 nearest; guide F-88 companion
+how to do a secure code review,en,informational,Secure Development,F,[ESTIMATE-TBD],guide F-88 head
+DevSecOps,en,informational,Secure Development,F,[ESTIMATE-TBD],concept page F-17 head
+what is DevSecOps,en,informational,Secure Development,F,[ESTIMATE-TBD],definitional
+DevSecOps best practices,en,informational,Secure Development,F,[ESTIMATE-TBD],guide
+secure SDLC,en,informational,Secure Development,F,[ESTIMATE-TBD],glossary-grade
+shift left security,en,informational,Secure Development,F,[ESTIMATE-TBD],concept
+API security,en,informational,API Security,F,[ESTIMATE-TBD],glossary F-74 head
+API security best practices,en,informational,API Security,F,[ESTIMATE-TBD],guide
+what is API security,en,informational,API Security,F,[ESTIMATE-TBD],definitional
+API penetration testing,en,commercial,API Security,B,[ESTIMATE-TBD],service variant; v2 candidate
+OWASP top 10,en,informational,Application Security,F,[ESTIMATE-TBD],foundational explainer
+SAST vs DAST,en,investigational,Security Testing & Validation,F,[ESTIMATE-TBD],comparison
+what is DAST,en,informational,Security Testing & Validation,F,[ESTIMATE-TBD],glossary-grade
+API gateway security,en,informational,API Security,F,[ESTIMATE-TBD],explainer
+GraphQL security,en,informational,API Security,F,[ESTIMATE-TBD],explainer
+cybersecurity for financial services,en,commercial,Cybersecurity Fundamentals,D,[ESTIMATE-TBD],industry page D-02 head; requirements only
+cybersecurity for banks,en,commercial,Cybersecurity Fundamentals,D,[ESTIMATE-TBD],sector variant
+cybersecurity for insurance,en,commercial,Cybersecurity Fundamentals,D,[ESTIMATE-TBD],industry page D-03
+cybersecurity for healthcare,en,commercial,Cybersecurity Fundamentals,D,[ESTIMATE-TBD],industry page D-06
+cybersecurity for hospitals,en,commercial,Cybersecurity Fundamentals,D,[ESTIMATE-TBD],sector variant
+cybersecurity for SaaS companies,en,commercial,Cybersecurity Fundamentals,D,[ESTIMATE-TBD],industry page D-05
+cybersecurity for telecom,en,commercial,Cybersecurity Fundamentals,D,[ESTIMATE-TBD],industry page D-07
+cybersecurity for manufacturing,en,commercial,Cybersecurity Fundamentals,D,[ESTIMATE-TBD],industry page D-04 nearest
+what is OT security,en,informational,OT/ICS Security,F,[ESTIMATE-TBD],concept page F-21 head
+OT security services,en,commercial,OT/ICS Security,B,[ESTIMATE-TBD],no dedicated direction page; v2 candidate
+SCADA security,en,informational,OT/ICS Security,F,[ESTIMATE-TBD],explainer
+ICS security assessment,en,commercial,OT/ICS Security,D,[ESTIMATE-TBD],industry page D-04 angle
+industrial cybersecurity,en,informational,OT/ICS Security,F,[ESTIMATE-TBD],head concept
+cybersecurity for public sector,en,commercial,Cybersecurity Fundamentals,D,[ESTIMATE-TBD],industry page D-08; bilingual parity is the differentiator
+cybersecurity for government,en,commercial,Cybersecurity Fundamentals,D,[ESTIMATE-TBD],sector variant
+cybersecurity for energy utilities,en,commercial,Cybersecurity Fundamentals,D,[ESTIMATE-TBD],industry page D-09
+cybersecurity for logistics,en,commercial,Cybersecurity Fundamentals,D,[ESTIMATE-TBD],industry page D-10
+cybersecurity for retail,en,commercial,Cybersecurity Fundamentals,D,[ESTIMATE-TBD],industry page D-11
+cybersecurity for small business,en,commercial,Cybersecurity Fundamentals,D,[ESTIMATE-TBD],D-19 other-organizations nearest
+NIS2 compliance,en,informational,Compliance & Frameworks,F,[ESTIMATE-TBD],glossary F-57 head; context only
+what is DORA,en,informational,Compliance & Frameworks,F,[ESTIMATE-TBD],glossary F-58 head; context only
+DORA ICT risk assessment,en,informational,Compliance & Frameworks,F,[ESTIMATE-TBD],financial context
+GDPR compliance,en,informational,Compliance & Frameworks,F,[ESTIMATE-TBD],glossary F-59; context only
+what is GDPR,en,informational,Data Protection & Privacy,F,[ESTIMATE-TBD],definitional
+ISO 27001,en,informational,Compliance & Frameworks,F,[ESTIMATE-TBD],glossary F-55 head; Harch holds no certification
+ISO 27001 implementation,en,commercial,Compliance & Frameworks,B,[ESTIMATE-TBD],B-10 compliance-readiness nearest
+ISO 27001 risk assessment,en,commercial,Compliance & Frameworks,B,[ESTIMATE-TBD],variant
+ISO 27001 vs SOC 2,en,investigational,Compliance & Frameworks,F,[ESTIMATE-TBD],comparison
+what is SOC 2,en,informational,Compliance & Frameworks,F,[ESTIMATE-TBD],glossary F-56; Harch holds no report
+HIPAA security rule,en,informational,Compliance & Frameworks,F,[ESTIMATE-TBD],glossary F-60; educational only
+PCI DSS compliance,en,commercial,Compliance & Frameworks,B,[ESTIMATE-TBD],B-10 nearest; retail page D-11 links context
+cyber insurance requirements,en,informational,Compliance & Frameworks,F,[ESTIMATE-TBD],explainer
+security governance best practices,en,informational,Compliance & Frameworks,E,[ESTIMATE-TBD],maps to trust governance E-06
+AI governance policy,en,informational,AI & LLM Security,E,[ESTIMATE-TBD],maps to trust ai-governance E-10
+security methodology,en,informational,Threat Modeling & Risk,E,[ESTIMATE-TBD],E-02 head; authorization to reporting
+cybersecurity Morocco,en,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],regional hub H-02 head; real operating base
+cybersecurity company Morocco,en,commercial,Cybersecurity Fundamentals,A,[ESTIMATE-TBD],about page A-03 head per sitemap
+cybersecurity services Morocco,en,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],hub H-02 + capabilities B-01
+cybersecurity companies in Morocco,en,investigational,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],list intent; honest market context on H-02
+cybersecurity Casablanca,en,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],no city pages — covered by H-02; honest HQ statement
+cybersecurity Rabat,en,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],no city pages — H-02 covers
+cybersecurity Tangier,en,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],no city pages — H-02 covers
+cybersecurity Agadir,en,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],no city pages — H-02 covers
+security assessment Morocco,en,commercial,Security Assessment & Audit,H,[ESTIMATE-TBD],H-02 + B-02
+penetration testing Morocco,en,commercial,Penetration Testing,H,[ESTIMATE-TBD],H-02 + F-10 concept
+penetration testing Casablanca,en,commercial,Penetration Testing,H,[ESTIMATE-TBD],no city pages; H-02 covers
+penetration testing Rabat,en,commercial,Penetration Testing,H,[ESTIMATE-TBD],no city pages; H-02 covers
+vulnerability assessment Morocco,en,commercial,Vulnerability Management,H,[ESTIMATE-TBD],H-02 + B-03
+vulnerability assessment Casablanca,en,commercial,Vulnerability Management,H,[ESTIMATE-TBD],no city pages; H-02 covers
+incident response Morocco,en,commercial,Incident Response,H,[ESTIMATE-TBD],H-02 + B-09
+SOC services Morocco,en,commercial,Security Operations & SOC,H,[ESTIMATE-TBD],H-02; no SOC direction page
+managed security services Morocco,en,commercial,Managed Security Services,H,[ESTIMATE-TBD],H-02
+cloud security Morocco,en,commercial,Cloud & Infrastructure Security,H,[ESTIMATE-TBD],H-02 + B-05
+AI security Morocco,en,commercial,AI & LLM Security,H,[ESTIMATE-TBD],H-02 + B-06
+AI security Casablanca,en,commercial,AI & LLM Security,H,[ESTIMATE-TBD],no city pages; H-02 covers
+ISO 27001 Morocco,en,commercial,Compliance & Frameworks,H,[ESTIMATE-TBD],H-02 + B-10; no certification claims
+cybersecurity Africa,en,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],H-01 hub context; ambition scope stated honestly
+cybersecurity North Africa,en,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],H-02 regional context
+cybersecurity Maghreb,en,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],H-02 context; no local presence claims
+cybersecurity West Africa,en,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],no page — H-01 hub mention only
+cybersecurity francophone Africa,en,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],H-01; language-aligned demand
+African cybersecurity market,en,informational,Cybersecurity Fundamentals,F,[ESTIMATE-TBD],article treatment; cite public sources only
+cybersecurity challenges in Africa,en,informational,Cybersecurity Fundamentals,F,[ESTIMATE-TBD],article treatment
+Morocco cybersecurity strategy,en,informational,Compliance & Frameworks,F,[ESTIMATE-TBD],cite national strategy facts only
+Morocco data protection law 09-08,en,informational,Compliance & Frameworks,F,[ESTIMATE-TBD],real Moroccan law — factual explainer
+nearshore cybersecurity services,en,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],H-02 Morocco framing
+cybersecurity for African banks,en,commercial,Cybersecurity Fundamentals,D,[ESTIMATE-TBD],D-02 financial-services angle
+cybersecurity Tunisia,en,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],no page — Maghreb context inside H-02 only
+cybersecurity Senegal,en,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],no page — H-01 mention only
+cybersecurity Ivory Coast,en,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],no page — H-01 mention only
+cybersecurity France,en,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],H-03 francophone Europe; long-term objective label
+cybersecurity Paris,en,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],no Paris page; H-03 covers; no local presence claims
+cybersecurity Belgium,en,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],H-03 covers francophone Europe
+cybersecurity Switzerland,en,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],H-03 covers
+cybersecurity Luxembourg,en,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],H-03 covers
+cybersecurity Middle East,en,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],H-04 reserved page; long-term objective only
+cybersecurity Dubai,en,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],no Dubai page — H-04 region-level only
+cybersecurity North America,en,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],H-05 reserved; long-term objective only
+what is cybersecurity,en,informational,Cybersecurity Fundamentals,F,[ESTIMATE-TBD],foundational explainer
+what is information security,en,informational,Cybersecurity Fundamentals,F,[ESTIMATE-TBD],foundational explainer
+cybersecurity best practices,en,informational,Cybersecurity Fundamentals,F,[ESTIMATE-TBD],evergreen guide
+cybersecurity basics,en,informational,Cybersecurity Fundamentals,F,[ESTIMATE-TBD],beginner explainer
+what is a security posture,en,informational,Security Posture & Maturity,F,[ESTIMATE-TBD],concept page F-33 head
+what is security maturity,en,informational,Security Posture & Maturity,F,[ESTIMATE-TBD],explainer
+security maturity model,en,informational,Security Posture & Maturity,F,[ESTIMATE-TBD],explainer
+cybersecurity KPIs,en,informational,Security Posture & Maturity,F,[ESTIMATE-TBD],metrics explainer
+security metrics for executives,en,informational,Security Posture & Maturity,F,[ESTIMATE-TBD],executive-angle explainer
+how to choose a cybersecurity provider,en,investigational,Cybersecurity Fundamentals,F,[ESTIMATE-TBD],guide F-89 head; honest questions incl. about Harch
+questions to ask a cybersecurity vendor,en,investigational,Cybersecurity Fundamentals,F,[ESTIMATE-TBD],guide F-89 companion
+cybersecurity trends,en,informational,Cybersecurity Fundamentals,F,[ESTIMATE-TBD],evergreen treatment; no date-churn titles
+AI cybersecurity trends,en,informational,AI & LLM Security,F,[ESTIMATE-TBD],article treatment
+security awareness training,en,commercial,Security Awareness,B,[ESTIMATE-TBD],B-08 head; direction labeled In development
+phishing awareness,en,informational,Security Awareness,F,[ESTIMATE-TBD],glossary F-66 companion
+password policy best practices,en,informational,Security Awareness,F,[ESTIMATE-TBD],guide
+what is data protection by design,en,informational,Data Protection & Privacy,F,[ESTIMATE-TBD],explainer
+GDPR breach notification,en,informational,Data Protection & Privacy,F,[ESTIMATE-TBD],explainer
+what is personal data,en,informational,Data Protection & Privacy,F,[ESTIMATE-TBD],definitional
+what is encryption,en,informational,Cybersecurity Fundamentals,F,[ESTIMATE-TBD],glossary F-69 head
+what is hashing,en,informational,Cybersecurity Fundamentals,F,[ESTIMATE-TBD],glossary F-70 head
+what is phishing,en,informational,Security Awareness,F,[ESTIMATE-TBD],glossary F-66 head
+what is ransomware,en,informational,Incident Response,F,[ESTIMATE-TBD],glossary F-67 head
+what is a zero day,en,informational,Vulnerability Management,F,[ESTIMATE-TBD],glossary F-65 head
+what is SQL injection,en,informational,Application Security,F,[ESTIMATE-TBD],glossary F-78 head
+cybersecurity for CISOs,en,commercial,Cybersecurity Fundamentals,D,[ESTIMATE-TBD],audience journey D-14
+cybersecurity for IT directors,en,commercial,Cybersecurity Fundamentals,D,[ESTIMATE-TBD],audience journey D-15
+cybersecurity for developers,en,commercial,Cybersecurity Fundamentals,D,[ESTIMATE-TBD],audience journey D-16
+cybersecurity for executives,en,commercial,Cybersecurity Fundamentals,D,[ESTIMATE-TBD],audience journey D-13
+cybersecurity for engineering teams,en,commercial,Cybersecurity Fundamentals,D,[ESTIMATE-TBD],D-16 angle
+security for business leaders,en,commercial,Cybersecurity Fundamentals,D,[ESTIMATE-TBD],audience journey D-13 head
+GRC risk compliance,en,informational,Cybersecurity Fundamentals,D,[ESTIMATE-TBD],audience journey D-18 head
+CISO resources,en,informational,Security Posture & Maturity,D,[ESTIMATE-TBD],D-14 journey links
+IT security team,en,informational,Security Operations & SOC,D,[ESTIMATE-TBD],D-15 angle
+developer security,en,informational,Secure Development,D,[ESTIMATE-TBD],D-16 angle
+harch security,en,navigational,Brand,A,[ESTIMATE-TBD],home A-01 owns brand SERP
+harchcorp,en,navigational,Brand,A,[ESTIMATE-TBD],about harchcorp page A-06
+harch security platform,en,navigational,Brand,C,[ESTIMATE-TBD],platform hub C-01 head per sitemap
+harch security login,en,navigational,Brand,I,[ESTIMATE-TBD],no public login page in v1 — console routes noindex; brand SERP satisfied by /en/about
+harch security contact,en,navigational,Brand,I,[ESTIMATE-TBD],contact page I-01
+harch security Morocco,en,navigational,Brand,H,[ESTIMATE-TBD],regional hub H-02
+what is harch security,en,navigational,Brand,A,[ESTIMATE-TBD],about A-03
+AI-native cybersecurity company,en,investigational,AI & LLM Security,A,[ESTIMATE-TBD],home or manifesto; development-stage label
+AI security product,en,commercial,AI & LLM Security,C,[ESTIMATE-TBD],no product pages; C-13 roadmap only — long-term objective label
+cybersecurity platform pricing,en,transactional,Cybersecurity Fundamentals,B,[ESTIMATE-TBD],B-13 pricing placeholder reserved — no pricing content until founder decides
+cybersecurity case studies,en,commercial,Cybersecurity Fundamentals,B,[ESTIMATE-TBD],B-14 reserved — no engagements exist; page must not be created
+contact cybersecurity company,en,navigational,Cybersecurity Fundamentals,I,[ESTIMATE-TBD],contact page I-01 head
+security onboarding,en,informational,Cybersecurity Fundamentals,I,[ESTIMATE-TBD],onboarding page I-03 head
+security support,en,navigational,Cybersecurity Fundamentals,I,[ESTIMATE-TBD],support page I-02 head
+vulnerability disclosure policy,en,informational,Incident Response,I,[ESTIMATE-TBD],disclosure page I-04 head per sitemap
+evidence verification tool,en,informational,Reporting & Evidence,G,[ESTIMATE-TBD],exploration G-05; illustrative synthetic fixtures banner required
+model gateway simulator,en,navigational,AI & LLM Security,G,[ESTIMATE-TBD],exploration G-07; illustrative banner required
+security architecture explorer,en,navigational,Cloud & Infrastructure Security,G,[ESTIMATE-TBD],exploration G-02
+RBAC matrix tool,en,informational,Identity & Zero Trust,G,[ESTIMATE-TBD],exploration G-08; mirrors implemented RBAC
+harch security privacy policy,en,navigational,Brand,J,[ESTIMATE-TBD],legal privacy J-02
+harch security terms of use,en,navigational,Brand,J,[ESTIMATE-TBD],legal terms J-03
+cybersécurité IA,fr,informational,AI & LLM Security,F,[ESTIMATE-TBD],FR mirror of AI cybersecurity head
+sécurité de l'IA,fr,informational,AI & LLM Security,F,[ESTIMATE-TBD],concept page F-22 FR head
+sécurité IA Maroc,fr,commercial,AI & LLM Security,H,[ESTIMATE-TBD],H-02 + B-06 FR twins
+risques liés à l'IA,fr,informational,AI & LLM Security,F,[ESTIMATE-TBD],risk explainer
+agents IA cybersécurité,fr,informational,AI & LLM Security,F,[ESTIMATE-TBD],emerging term
+qu'est-ce que la sécurité de l'IA,fr,informational,AI & LLM Security,F,[ESTIMATE-TBD],definitional
+IA générative en cybersécurité,fr,informational,AI & LLM Security,F,[ESTIMATE-TBD],explainer
+SOC IA,fr,investigational,Security Operations & SOC,F,[ESTIMATE-TBD],educational treatment only
+SOC augmenté par l'IA,fr,commercial,Security Automation,F,[ESTIMATE-TBD],article treatment
+automatisation du SOC par IA,fr,commercial,Security Automation,F,[ESTIMATE-TBD],article treatment
+gouvernance des modèles d'IA,fr,informational,AI & LLM Security,C,[ESTIMATE-TBD],C-11 FR twin
+supervision humaine des agents IA,fr,informational,AI & LLM Security,E,[ESTIMATE-TBD],E-05 FR twin
+OWASP top 10 LLM,fr,informational,AI & LLM Security,F,[ESTIMATE-TBD],cite OWASP; factual only
+injection de prompt,fr,informational,AI & LLM Security,F,[ESTIMATE-TBD],concept
+rapport de sécurité fondé sur des preuves,fr,commercial,Reporting & Evidence,F,[ESTIMATE-TBD],article F-04 FR twin
+preuves de sécurité vérifiables,fr,informational,Reporting & Evidence,C,[ESTIMATE-TBD],C-06 FR twin
+cybersécurité native IA,fr,informational,AI & LLM Security,F,[ESTIMATE-TBD],article F-05 FR twin
+entreprise de cybersécurité native IA,fr,investigational,AI & LLM Security,A,[ESTIMATE-TBD],home/manifesto FR
+posture de sécurité IA,fr,informational,AI & LLM Security,B,[ESTIMATE-TBD],B-06 FR twin
+test d'intrusion,fr,informational,Penetration Testing,F,[ESTIMATE-TBD],concept page F-10 FR head
+test d'intrusion Maroc,fr,commercial,Penetration Testing,H,[ESTIMATE-TBD],H-02 FR twin
+test d'intrusion Casablanca,fr,commercial,Penetration Testing,H,[ESTIMATE-TBD],no city pages — H-02 covers
+test d'intrusion Rabat,fr,commercial,Penetration Testing,H,[ESTIMATE-TBD],no city pages — H-02 covers
+prestataire test d'intrusion Maroc,fr,commercial,Penetration Testing,H,[ESTIMATE-TBD],H-02 + B-02 FR
+services de test d'intrusion,fr,commercial,Penetration Testing,B,[ESTIMATE-TBD],no dedicated direction page; B-02 nearest
+types de tests d'intrusion,fr,informational,Penetration Testing,F,[ESTIMATE-TBD],explainer
+méthodologie test d'intrusion,fr,informational,Penetration Testing,E,[ESTIMATE-TBD],E-02 FR twin
+c'est quoi un test d'intrusion,fr,informational,Penetration Testing,F,[ESTIMATE-TBD],definitional
+différence audit et test d'intrusion,fr,investigational,Security Assessment & Audit,F,[ESTIMATE-TBD],comparison
+audit de sécurité,fr,commercial,Security Assessment & Audit,B,[ESTIMATE-TBD],B-02 FR nearest
+audit de sécurité Maroc,fr,commercial,Security Assessment & Audit,H,[ESTIMATE-TBD],H-02 + B-02 FR
+audit de sécurité Casablanca,fr,commercial,Security Assessment & Audit,H,[ESTIMATE-TBD],no city pages; H-02 covers
+audit de sécurité informatique,fr,commercial,Security Assessment & Audit,B,[ESTIMATE-TBD],commercial head
+audit SI,fr,commercial,Security Assessment & Audit,B,[ESTIMATE-TBD],abbreviation variant
+évaluation des risques,fr,informational,Threat Modeling & Risk,F,[ESTIMATE-TBD],concept page F-26 FR head
+évaluation des risques cybersécurité,fr,commercial,Threat Modeling & Risk,B,[ESTIMATE-TBD],B-02 nearest
+évaluation des risques Maroc,fr,commercial,Threat Modeling & Risk,H,[ESTIMATE-TBD],H-02 + B-02 FR
+comment réaliser une évaluation des risques,fr,informational,Threat Modeling & Risk,F,[ESTIMATE-TBD],guide
+modélisation des menaces,fr,informational,Threat Modeling & Risk,F,[ESTIMATE-TBD],concept page F-13 FR head
+gestion des vulnérabilités,fr,informational,Vulnerability Management,F,[ESTIMATE-TBD],concept page F-12 FR head
+gestion des vulnérabilités Maroc,fr,commercial,Vulnerability Management,H,[ESTIMATE-TBD],H-02 + B-03 FR
+gestion des vulnérabilités Casablanca,fr,commercial,Vulnerability Management,H,[ESTIMATE-TBD],no city pages; H-02 covers
+évaluation des vulnérabilités,fr,informational,Vulnerability Management,F,[ESTIMATE-TBD],definitional
+évaluation des vulnérabilités Casablanca,fr,commercial,Vulnerability Management,H,[ESTIMATE-TBD],no city pages; H-02 covers
+scan de vulnérabilités,fr,informational,Vulnerability Management,F,[ESTIMATE-TBD],explainer
+supervision de sécurité,fr,commercial,Security Operations & SOC,B,[ESTIMATE-TBD],no direction page; B-03 nearest
+supervision sécurité 24/7,fr,commercial,Security Operations & SOC,B,[ESTIMATE-TBD],availability variant
+surveillance de sécurité continue,fr,commercial,Security Operations & SOC,B,[ESTIMATE-TBD],continuous angle
+SOC Maroc,fr,commercial,Security Operations & SOC,H,[ESTIMATE-TBD],H-02 FR; no SOC direction page
+services SOC,fr,commercial,Security Operations & SOC,B,[ESTIMATE-TBD],v2 candidate
+comment fonctionne un SOC,fr,informational,Security Operations & SOC,F,[ESTIMATE-TBD],educational
+MSSP Maroc,fr,commercial,Managed Security Services,H,[ESTIMATE-TBD],H-02 FR
+services de sécurité gérés,fr,commercial,Managed Security Services,B,[ESTIMATE-TBD],v2 candidate
+services de sécurité gérés Maroc,fr,commercial,Managed Security Services,H,[ESTIMATE-TBD],H-02 FR
+MSSP vs MDR,fr,investigational,Managed Security Services,F,[ESTIMATE-TBD],comparison
+qu'est-ce qu'un MDR,fr,informational,Managed Security Services,F,[ESTIMATE-TBD],definitional
+détection de menaces,fr,informational,Security Operations & SOC,F,[ESTIMATE-TBD],educational
+services de détection et réponse,fr,commercial,Managed Security Services,B,[ESTIMATE-TBD],variant
+réponse aux incidents,fr,informational,Incident Response,F,[ESTIMATE-TBD],concept page F-25 FR head
+réponse aux incidents Maroc,fr,commercial,Incident Response,H,[ESTIMATE-TBD],H-02 + B-09 FR
+réponse aux incidents Casablanca,fr,commercial,Incident Response,H,[ESTIMATE-TBD],no city pages; H-02 covers
+plan de réponse aux incidents,fr,informational,Incident Response,F,[ESTIMATE-TBD],guide
+gestion de crise cyber,fr,commercial,Incident Response,B,[ESTIMATE-TBD],B-09 nearest
+rançongiciel,fr,informational,Incident Response,F,[ESTIMATE-TBD],glossary F-67 FR head
+protection contre les rançongiciels,fr,commercial,Incident Response,B,[ESTIMATE-TBD],variant
+comment réagir à une attaque par rançongiciel,fr,informational,Incident Response,F,[ESTIMATE-TBD],urgent-intent guide
+forensic informatique,fr,informational,Incident Response,F,[ESTIMATE-TBD],explainer
+durcissement des serveurs,fr,informational,Cloud & Infrastructure Security,F,[ESTIMATE-TBD],guide
+durcissement des systèmes,fr,informational,Cloud & Infrastructure Security,F,[ESTIMATE-TBD],guide
+sécurité cloud,fr,informational,Cloud & Infrastructure Security,F,[ESTIMATE-TBD],concept page F-19 FR head
+sécurité cloud Maroc,fr,commercial,Cloud & Infrastructure Security,H,[ESTIMATE-TBD],H-02 + B-05 FR
+CSPM cloud,fr,informational,Cloud & Infrastructure Security,F,[ESTIMATE-TBD],glossary-grade
+mauvaises configurations cloud,fr,informational,Cloud & Infrastructure Security,F,[ESTIMATE-TBD],risk explainer
+sécurité des conteneurs,fr,informational,Container & Supply Chain Security,F,[ESTIMATE-TBD],explainer
+sécurité Kubernetes,fr,informational,Container & Supply Chain Security,F,[ESTIMATE-TBD],guide
+sécurité de la chaîne d'approvisionnement,fr,informational,Container & Supply Chain Security,F,[ESTIMATE-TBD],explainer
+sécurité réseau,fr,informational,Network Security,F,[ESTIMATE-TBD],definitional
+sécurité réseau Maroc,fr,commercial,Network Security,H,[ESTIMATE-TBD],H-02 + B-05 FR
+segmentation réseau,fr,informational,Network Security,F,[ESTIMATE-TBD],glossary F-77 FR head
+zéro confiance,fr,informational,Identity & Zero Trust,F,[ESTIMATE-TBD],concept page F-16 FR head
+qu'est-ce que le zero trust,fr,informational,Identity & Zero Trust,F,[ESTIMATE-TBD],definitional
+gestion des accès privilégiés,fr,commercial,Identity & Zero Trust,B,[ESTIMATE-TBD],v2 candidate
+sécurité des identités,fr,commercial,Identity & Zero Trust,B,[ESTIMATE-TBD],v2 candidate
+durcissement Active Directory,fr,informational,Identity & Zero Trust,F,[ESTIMATE-TBD],guide
+sécurité des applications,fr,commercial,Application Security,B,[ESTIMATE-TBD],B-04 FR head
+sécurité des applications Maroc,fr,commercial,Application Security,H,[ESTIMATE-TBD],H-02 + B-04 FR
+revue de code sécurité,fr,informational,Secure Development,F,[ESTIMATE-TBD],guide F-88 FR head
+audit de code,fr,commercial,Secure Development,B,[ESTIMATE-TBD],B-04 nearest
+DevSecOps,fr,informational,Secure Development,F,[ESTIMATE-TBD],concept page F-17 FR head
+DevSecOps Maroc,fr,commercial,Secure Development,H,[ESTIMATE-TBD],H-02 FR
+sécurité des API,fr,informational,API Security,F,[ESTIMATE-TBD],glossary F-74 FR head
+sécurité des API Maroc,fr,commercial,API Security,H,[ESTIMATE-TBD],H-02 + B-04 FR
+meilleures pratiques sécurité API,fr,informational,API Security,F,[ESTIMATE-TBD],guide
+cycle de développement sécurisé,fr,informational,Secure Development,F,[ESTIMATE-TBD],glossary F-82 FR head
+cybersécurité bancaire,fr,commercial,Cybersecurity Fundamentals,D,[ESTIMATE-TBD],industry page D-02 FR
+cybersécurité assurance,fr,commercial,Cybersecurity Fundamentals,D,[ESTIMATE-TBD],industry page D-03 FR
+cybersécurité santé,fr,commercial,Cybersecurity Fundamentals,D,[ESTIMATE-TBD],industry page D-06 FR
+cybersécurité hôpitaux,fr,commercial,Cybersecurity Fundamentals,D,[ESTIMATE-TBD],sector variant
+cybersécurité SaaS,fr,commercial,Cybersecurity Fundamentals,D,[ESTIMATE-TBD],industry page D-05 FR
+cybersécurité télécoms,fr,commercial,Cybersecurity Fundamentals,D,[ESTIMATE-TBD],industry page D-07 FR
+sécurité industrielle OT,fr,informational,OT/ICS Security,F,[ESTIMATE-TBD],explainer
+sécurité OT,fr,informational,OT/ICS Security,F,[ESTIMATE-TBD],concept page F-21 FR head
+sécurité SCADA,fr,informational,OT/ICS Security,F,[ESTIMATE-TBD],explainer
+cybersécurité industrielle Maroc,fr,commercial,OT/ICS Security,D,[ESTIMATE-TBD],industry page D-04 FR
+cybersécurité secteur public,fr,commercial,Cybersecurity Fundamentals,D,[ESTIMATE-TBD],industry page D-08 FR; bilingual parity differentiator
+cybersécurité administrations,fr,commercial,Cybersecurity Fundamentals,D,[ESTIMATE-TBD],sector variant
+cybersécurité énergie,fr,commercial,Cybersecurity Fundamentals,D,[ESTIMATE-TBD],industry page D-09 FR
+conformité RGPD,fr,informational,Compliance & Frameworks,F,[ESTIMATE-TBD],glossary F-59 FR; context only
+conformité NIS2,fr,informational,Compliance & Frameworks,F,[ESTIMATE-TBD],glossary F-57 FR; context only
+règlement DORA,fr,informational,Compliance & Frameworks,F,[ESTIMATE-TBD],glossary F-58 FR; context only
+ISO 27001,fr,informational,Compliance & Frameworks,F,[ESTIMATE-TBD],glossary F-55 FR; Harch holds no certification
+ISO 27001 Maroc,fr,commercial,Compliance & Frameworks,H,[ESTIMATE-TBD],H-02 + B-10 FR
+prestataire ISO 27001 Maroc,fr,commercial,Compliance & Frameworks,H,[ESTIMATE-TBD],H-02 + B-10 FR
+audit ISO 27001,fr,commercial,Compliance & Frameworks,B,[ESTIMATE-TBD],B-10 FR nearest
+ISO 27001 vs SOC 2,fr,investigational,Compliance & Frameworks,F,[ESTIMATE-TBD],comparison
+PASSI,fr,informational,Compliance & Frameworks,F,[ESTIMATE-TBD],glossary F-54; qualification is an open decision — never claim
+loi 09-08 protection des données Maroc,fr,informational,Compliance & Frameworks,F,[ESTIMATE-TBD],real Moroccan law — factual explainer
+CNDP Maroc,fr,informational,Compliance & Frameworks,F,[ESTIMATE-TBD],Moroccan data authority — factual context
+protection des données personnelles Maroc,fr,informational,Data Protection & Privacy,F,[ESTIMATE-TBD],explainer
+gouvernance de la sécurité,fr,informational,Compliance & Frameworks,E,[ESTIMATE-TBD],E-06 FR twin
+cybersécurité Maroc,fr,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],regional hub H-02 FR head
+cybersécurité au Maroc,fr,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],variant
+société de cybersécurité Maroc,fr,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],H-02 FR
+prestataire cybersécurité Maroc,fr,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],H-02 FR
+prestataire cybersécurité Casablanca,fr,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],no city pages; H-02 covers
+cabinet de cybersécurité Casablanca,fr,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],no city pages; H-02 covers
+consultant cybersécurité Maroc,fr,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],H-02 FR
+consultant cybersécurité Casablanca,fr,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],no city pages; H-02 covers
+entreprise de cybersécurité Maroc,fr,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],H-02 + A-03 FR
+cybersécurité Casablanca,fr,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],no city pages — H-02 covers with honest HQ
+cybersécurité Rabat,fr,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],no city pages; H-02 covers
+cybersécurité Tanger,fr,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],no city pages; H-02 covers
+cybersécurité Marrakech,fr,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],no city pages; H-02 covers
+cybersécurité Afrique,fr,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],H-01 FR context
+cybersécurité Afrique de l'Ouest,fr,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],no page — H-01 mention only
+cybersécurité Afrique francophone,fr,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],H-01; language-aligned demand
+cybersécurité Maghreb,fr,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],H-02 context
+cybersécurité Tunisie,fr,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],no page — Maghreb context inside H-02 only
+cybersécurité Algérie,fr,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],no page — Maghreb context only
+cybersécurité France,fr,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],H-03 FR; long-term objective label
+cybersécurité Belgique,fr,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],H-03 covers
+cybersécurité Suisse,fr,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],H-03 covers
+cybersécurité Luxembourg,fr,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],H-03 covers
+cybersécurité Québec,fr,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],no page — H-05 North America reserved
+cybersécurité Moyen-Orient,fr,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],H-04 FR reserved; long-term objective
+sécurité informatique Maroc,fr,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],H-02 FR
+sécurité informatique Casablanca,fr,commercial,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],no city pages; H-02 covers
+qu'est-ce que la cybersécurité,fr,informational,Cybersecurity Fundamentals,F,[ESTIMATE-TBD],foundational explainer FR
+meilleures pratiques cybersécurité,fr,informational,Cybersecurity Fundamentals,F,[ESTIMATE-TBD],evergreen guide
+guide cybersécurité PME,fr,informational,Cybersecurity Fundamentals,F,[ESTIMATE-TBD],guide; D-19 angle
+cybersécurité PME Maroc,fr,commercial,Cybersecurity Fundamentals,D,[ESTIMATE-TBD],D-19 FR angle
+comment choisir un prestataire cybersécurité,fr,investigational,Cybersecurity Fundamentals,F,[ESTIMATE-TBD],guide F-89 FR head
+critères choix fournisseur cybersécurité,fr,investigational,Cybersecurity Fundamentals,F,[ESTIMATE-TBD],guide companion
+liste des sociétés de cybersécurité au Maroc,fr,investigational,Cybersecurity Fundamentals,H,[ESTIMATE-TBD],list intent; honest market context on H-02
+prix test d'intrusion,fr,transactional,Penetration Testing,F,[ESTIMATE-TBD],no published pricing; honest cost-driver answer
+combien coûte un test d'intrusion,fr,transactional,Penetration Testing,F,[ESTIMATE-TBD],same honest treatment
+tarifs cybersécurité Maroc,fr,transactional,Cybersecurity Fundamentals,F,[ESTIMATE-TBD],B-13 pricing reserved; no pricing content
+qu'est-ce qu'une surface d'attaque,fr,informational,Threat Modeling & Risk,F,[ESTIMATE-TBD],concept page F-15 FR head
+qu'est-ce qu'une CVE,fr,informational,Vulnerability Management,F,[ESTIMATE-TBD],glossary-grade
+score CVSS,fr,informational,Vulnerability Management,F,[ESTIMATE-TBD],glossary F-42 FR head
+qu'est-ce qu'un XDR,fr,informational,Security Operations & SOC,F,[ESTIMATE-TBD],glossary-grade
+qu'est-ce qu'un SIEM,fr,informational,Security Operations & SOC,F,[ESTIMATE-TBD],glossary-grade
+posture de sécurité,fr,informational,Security Posture & Maturity,F,[ESTIMATE-TBD],concept page F-33 FR head
+maturité en cybersécurité,fr,informational,Security Posture & Maturity,F,[ESTIMATE-TBD],explainer
+KPI cybersécurité,fr,informational,Security Posture & Maturity,F,[ESTIMATE-TBD],metrics explainer
+sensibilisation à la cybersécurité,fr,informational,Security Awareness,B,[ESTIMATE-TBD],B-08 FR head; In development label
+formation cybersécurité Maroc,fr,transactional,Security Awareness,F,[ESTIMATE-TBD],no training offering — informational treatment only
+menaces cybernétiques actuelles,fr,informational,Threat Intelligence,F,[ESTIMATE-TBD],evergreen treatment
+intelligence des menaces,fr,informational,Threat Intelligence,F,[ESTIMATE-TBD],definitional
+harch security,fr,navigational,Brand,A,[ESTIMATE-TBD],home A-01 FR owns brand SERP
+harch security maroc,fr,navigational,Brand,H,[ESTIMATE-TBD],regional hub H-02 FR
+harch sécurité,fr,navigational,Brand,A,[ESTIMATE-TBD],home FR
+harchcorp,fr,navigational,Brand,A,[ESTIMATE-TBD],about harchcorp A-06 FR
+harch security contact,fr,navigational,Brand,I,[ESTIMATE-TBD],contact I-01 FR
+harch security plateforme,fr,navigational,Brand,C,[ESTIMATE-TBD],platform hub C-01 FR
+politique de divulgation responsable,fr,informational,Incident Response,I,[ESTIMATE-TBD],disclosure page I-04 FR head
+politique de confidentialité harch,fr,navigational,Brand,J,[ESTIMATE-TBD],legal privacy J-02 FR

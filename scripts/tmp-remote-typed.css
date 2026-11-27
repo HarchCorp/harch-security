@@ -1,0 +1,275 @@
+/* ============================================================================
+   HARCH SECURITY — GEOMETRY TOKENS  ·  04_tokens.css
+   Part of Phase 0 "global design coherence" (workstream 4: geometry system).
+   Values are IDENTICAL to 04_design-geometry-system.md and 04_design-tokens.json.
+
+   GEOMETRY ONLY. Out of scope (later workstreams): color, font families,
+   logo/brand marks, imagery, motion easing/choreography, content/IA.
+
+   Units: base 4px, rhythm 8px. Prefix: --h-*.
+   NOTE: breakpoint custom properties are REFERENCE ONLY — CSS custom
+   properties are invalid inside media conditions; queries hardcode px.
+   ========================================================================== */
+
+:root {
+
+  /* ------------------------------------------------------------------
+     1 · BREAKPOINTS (reference only — see note above)
+     mobile <768 · tablet 768–1199 · desktop 1200–1439 · wide ≥1440 (frozen)
+     ------------------------------------------------------------------ */
+  --h-bp-mobile-max: 767.98px;
+  --h-bp-tablet-min: 768px;
+  --h-bp-tablet-max: 1199.98px;
+  --h-bp-desktop-min: 1200px;
+  --h-bp-desktop-max: 1439.98px;
+  --h-bp-wide-min: 1440px; /* geometry freeze point */
+
+  /* ------------------------------------------------------------------
+     2 · GRID — 4 / 8 / 16 columns
+     column width: mobile (vw-88)/4 · tablet (vw-248)/8 · desktop (vw-672)/16
+     wide (≥1440): FROZEN — col 48, gutter 32, region 1248, outer ≥96 auto.
+     ------------------------------------------------------------------ */
+  --h-grid-mobile-columns: 4;
+  --h-grid-mobile-gutter: 16px;
+  --h-grid-mobile-outer: 20px;
+
+  --h-grid-tablet-columns: 8;
+  --h-grid-tablet-gutter: 24px;
+  --h-grid-tablet-outer: 40px;
+
+  --h-grid-desktop-columns: 16;
+  --h-grid-desktop-gutter: 32px;
+  --h-grid-desktop-outer: 96px;
+
+  --h-grid-region: 1248px;   /* 16×48 + 15×32 — caps at ≥1440 */
+  --h-layout-max: 1440px;    /* region + 2×96 outer */
+
+  /* ------------------------------------------------------------------
+     3 · SPACING LADDER — base 4px, rhythm 8px
+     4/12 are INTRA-COMPONENT ONLY; between components: ≥16, multiples of 8.
+     ------------------------------------------------------------------ */
+  --h-space-4: 4px;     /* intra: icon↔label, dense rows */
+  --h-space-8: 8px;     /* intra: label↔control, chip internals */
+  --h-space-12: 12px;   /* intra-lg: help text, dense form rows */
+  --h-space-16: 16px;   /* intra-lg: input padding, list rows */
+  --h-space-24: 24px;   /* component: sibling components */
+  --h-space-32: 32px;   /* component: default component gap, card pad sm */
+  --h-space-40: 40px;   /* block: card pad lg, block-to-block */
+  --h-space-48: 48px;   /* block: feature-card pad, header↔content */
+  --h-space-64: 64px;   /* section: standard section pad (desktop) */
+  --h-space-80: 80px;   /* section: emphasis pad (tablet) */
+  --h-space-96: 96px;   /* section: emphasis pad (desktop), hero pad */
+  --h-space-128: 128px; /* macro: inter-section rhythm (desktop) */
+  --h-space-160: 160px; /* macro: footer top pad (desktop) */
+  --h-space-192: 192px; /* macro: emphasis inter-section rhythm */
+
+  /* semantic aliases (resolve to ladder values only) */
+  --h-gap-intra: var(--h-space-8);
+  --h-gap-intra-lg: var(--h-space-16);
+  --h-gap-component: var(--h-space-32);
+  --h-gap-block: var(--h-space-48);
+  --h-pad-card-sm: var(--h-space-32);
+  --h-pad-card-lg: var(--h-space-48);
+  --h-macro: var(--h-space-192);
+
+  /* section padding (responsive; desktop value is the bare token) */
+  --h-section-y-sm: var(--h-space-32);          /* mobile std */
+  --h-section-y-md: var(--h-space-48);          /* tablet std  */
+  --h-section-y: var(--h-space-64);             /* desktop std */
+  --h-section-y-emphasis-sm: var(--h-space-64); /* mobile emphasis */
+  --h-section-y-emphasis-md: var(--h-space-80); /* tablet emphasis */
+  --h-section-y-emphasis: var(--h-space-96);    /* desktop emphasis */
+
+  /* ------------------------------------------------------------------
+     4 · LAYOUT WIDTH TIERS — the 70% scale feel (never transform:scale)
+     prose 640 · feature 1008 (span 13 = 70% of 1440) · data 1248 region
+     ------------------------------------------------------------------ */
+  --h-measure-prose: 70ch;   /* working band 65–75ch; ch is authoritative */
+  --h-width-prose: 640px;    /* px guard (est., family-pending) */
+  --h-width-feature: 1008px;/* span 13, cols 2–14, 70% @1440 */
+  --h-width-data: 1248px;   /* full grid region, cols 1–16 */
+
+  /* ------------------------------------------------------------------
+     5 · RADII — multiples of 4; never scale with viewport; max 24
+     ------------------------------------------------------------------ */
+  --h-radius-xs: 4px;    /* inputs, tags, badges */
+  --h-radius-sm: 8px;    /* buttons, chips */
+  --h-radius-md: 12px;   /* cards, media */
+  --h-radius-lg: 16px;   /* panels, modals, dashboard frames */
+  --h-radius-xl: 24px;   /* feature panels, large media */
+  --h-radius-full: 9999px; /* pills, avatars */
+
+  /* ------------------------------------------------------------------
+     6 · Z-INDEX SCALE — token values only, no situational numbers
+     ------------------------------------------------------------------ */
+  --h-z-content: 0;        /* default flow */
+  --h-z-raised: 10;        /* raised content */
+  --h-z-sticky-local: 20;  /* sticky section header */
+  --h-z-sticky-header: 30; /* sticky site header */
+  --h-z-dropdown: 40;       /* dropdown, popover */
+  --h-z-drawer: 50;        /* drawer */
+  --h-z-backdrop: 60;      /* modal backdrop */
+  --h-z-modal: 70;         /* modal */
+  --h-z-toast: 80;        /* toast */
+  --h-z-tooltip: 90;      /* tooltip */
+  --h-z-skip: 100;        /* skip link */
+  --h-z-qa: 9990;         /* QA grid overlay (dev only) */
+
+  /* ------------------------------------------------------------------
+     7 · MOTION DURATIONS — RESERVED for the later motion workstream.
+     Geometry consumes NONE of these. Easing TBD there.
+     ------------------------------------------------------------------ */
+  --h-motion-instant: 150ms;
+  --h-motion-fast: 250ms;
+  --h-motion-base: 400ms;
+  --h-motion-slow: 600ms;
+
+  /* ------------------------------------------------------------------
+     8 · ROWS & TARGETS
+     ------------------------------------------------------------------ */
+  --h-row-table: 48px;
+  --h-row-spec: 64px;
+  --h-row-min-mobile: 56px;
+  --h-touch-target: 44px; /* Apple HIG 44pt; WCAG 2.5.8 floor is 24×24 */
+
+  /* ------------------------------------------------------------------
+     9 · HERO GEOMETRY
+     ------------------------------------------------------------------ */
+  --h-hero-min: clamp(560px, 78vh, 896px);
+
+  /* ------------------------------------------------------------------
+     10 · MODULAR TYPE SCALE (family-agnostic sizes + line-heights)
+     Fluid steps interpolate 375→1440 linearly (clamp min/preferred/max).
+     font-family, color: later workstreams. Hard floor: 12px.
+     ------------------------------------------------------------------ */
+  --h-type-display-xl: clamp(3.5rem, 2.62rem + 3.76vw, 6rem);
+  --h-type-display:     clamp(3rem,  2.47rem + 2.25vw, 4.5rem);
+  --h-type-h1:          clamp(2.5rem, 2.15rem + 1.5vw, 3.5rem);
+  --h-type-h2:          clamp(2rem,   1.82rem + 0.75vw, 2.5rem);
+  --h-type-h3:          clamp(1.5rem, 1.32rem + 0.75vw, 2rem);
+  --h-type-h4:          clamp(1.25rem, 1.16rem + 0.38vw, 1.5rem);
+  --h-type-lead:        1.25rem;  /* 20px fixed */
+  --h-type-body:        1rem;     /* 16px fixed */
+  --h-type-small:       0.875rem; /* 14px fixed */
+  --h-type-meta:        0.75rem;  /* 12px fixed */
+
+  --h-lh-display-xl: 1.04;
+  --h-lh-display: 1.08;
+  --h-lh-h1: 1.12;
+  --h-lh-h2: 1.2;
+  --h-lh-h3: 1.25;
+  --h-lh-h4: 1.3;
+  --h-lh-lead: 1.5;
+  --h-lh-body: 1.6;
+  --h-lh-small: 1.5;
+  --h-lh-meta: 1.4;
+
+  /* tracking: horizontal geometry; optical re-tuning deferred to typography WS */
+  --h-track-display: -0.015em;
+  --h-track-heading: -0.01em;
+  --h-track-body: 0em;
+  --h-track-meta: 0.08em; /* eyebrows/caps */
+}
+
+/* ============================================================================
+   BINDING UTILITIES
+   ========================================================================== */
+
+/* --- page shell + grid (implementation contract of §1.3) ----------------- */
+.h-page {
+  max-width: var(--h-layout-max);
+  margin-inline: auto;
+  padding-inline: var(--h-grid-mobile-outer);
+}
+@media (min-width: 768px)  { .h-page { padding-inline: var(--h-grid-tablet-outer);  } }
+@media (min-width: 1200px) { .h-page { padding-inline: var(--h-grid-desktop-outer); } }
+
+/* in a 1248px container: repeat(16,1fr) + 32px gap → exactly 48px columns */
+.h-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--h-grid-mobile-columns), minmax(0, 1fr));
+  column-gap: var(--h-grid-mobile-gutter);
+}
+@media (min-width: 768px) {
+  .h-grid {
+    grid-template-columns: repeat(var(--h-grid-tablet-columns), minmax(0, 1fr));
+    column-gap: var(--h-grid-tablet-gutter);
+  }
+}
+@media (min-width: 1200px) {
+  .h-grid {
+    grid-template-columns: repeat(var(--h-grid-desktop-columns), minmax(0, 1fr));
+    column-gap: var(--h-grid-desktop-gutter);
+  }
+}
+
+/* --- width-tier containers ------------------------------------------------
+   On-grid placement (cols 2–14) is preferred for the feature tier inside
+   .h-grid; these utilities are the off-grid equivalent for simple pages. */
+.h-container-prose   { max-width: var(--h-width-prose); }
+.h-container-feature { max-width: var(--h-width-feature); margin-inline: auto; }
+.h-container-data    { max-width: var(--h-width-data);    margin-inline: auto; }
+
+/* --- section rhythm -------------------------------------------------------
+   Two adjacent standard sections yield 64/96/128px separation (m/t/d). */
+.h-section { padding-block: var(--h-section-y-sm); }
+@media (min-width: 768px)  { .h-section { padding-block: var(--h-section-y-md); } }
+@media (min-width: 1200px) { .h-section { padding-block: var(--h-section-y); } }
+
+.h-section--emphasis { padding-block: var(--h-section-y-emphasis-sm); }
+@media (min-width: 768px)  { .h-section--emphasis { padding-block: var(--h-section-y-emphasis-md); } }
+@media (min-width: 1200px) { .h-section--emphasis { padding-block: var(--h-section-y-emphasis); } }
+
+/* --- hero shell ------------------------------------------------------------ */
+.h-hero { min-height: var(--h-hero-min); }
+
+/* --- type classes (sizes/line-heights only; family + color: later) ---------- */
+.h-type-display-xl { font-size: var(--h-type-display-xl); line-height: var(--h-lh-display-xl); letter-spacing: var(--h-track-display); }
+.h-type-display    { font-size: var(--h-type-display);     line-height: var(--h-lh-display);   letter-spacing: var(--h-track-display); }
+.h-type-h1         { font-size: var(--h-type-h1);          line-height: var(--h-lh-h1);       letter-spacing: var(--h-track-heading); }
+.h-type-h2         { font-size: var(--h-type-h2);          line-height: var(--h-lh-h2);       letter-spacing: var(--h-track-heading); }
+.h-type-h3         { font-size: var(--h-type-h3);          line-height: var(--h-lh-h3);       letter-spacing: var(--h-track-heading); }
+.h-type-h4         { font-size: var(--h-type-h4);          line-height: var(--h-lh-h4);       letter-spacing: var(--h-track-body); }
+.h-type-lead       { font-size: var(--h-type-lead);        line-height: var(--h-lh-lead);     letter-spacing: var(--h-track-body); }
+.h-type-body       { font-size: var(--h-type-body);        line-height: var(--h-lh-body);     letter-spacing: var(--h-track-body); }
+.h-type-small      { font-size: var(--h-type-small);       line-height: var(--h-lh-small);    letter-spacing: var(--h-track-body); }
+.h-type-meta        { font-size: var(--h-type-meta);       line-height: var(--h-lh-meta);     letter-spacing: var(--h-track-meta); }
+
+/* ============================================================================
+   QA GRID OVERLAY — dev/QA harness only; NEVER ship in production bundles.
+   Toggle: keyboard "G" adds/removes .h-qa-grid on <html> (QA harness JS),
+   or set data-h-qa="grid". Tolerance: structural edges within 1px of lines.
+   ========================================================================== */
+.h-qa-grid {
+  /* overlay variables per breakpoint (tablet/mobile col widths are
+     canonical-width estimates: 97px @1024, 72px @375) */
+  --qa-col: 48px;
+  --qa-gutter: 32px;
+  --qa-outer: 96px;
+
+  position: fixed;
+  inset: 0;
+  z-index: var(--h-z-qa);
+  pointer-events: none;
+}
+.h-qa-grid::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  transform: translateX(-50%); /* overlay ruler centering only — NOT content scaling */
+  width: min(100% - 2 * var(--qa-outer), 1248px);
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(0, 122, 255, 0.12) 0 var(--qa-col),
+    transparent var(--qa-col) calc(var(--qa-col) + var(--qa-gutter))
+  );
+}
+@media (max-width: 1199.98px) {
+  .h-qa-grid { --qa-col: 97px; --qa-gutter: 24px; --qa-outer: 40px; }
+}
+@media (max-width: 767.98px) {
+  .h-qa-grid { --qa-col: 72px; --qa-gutter: 16px; --qa-outer: 20px; }
+}
+
+/* ============================ end of tokens ============================== */

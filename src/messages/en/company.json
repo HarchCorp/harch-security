@@ -1,0 +1,142 @@
+{
+  "meta": {
+    "title": "The company",
+    "description": "Harch Security is a development-stage cybersecurity company built by HarchCorp in Morocco, with international ambition. Vision, mission, principles and the honest engineering record."
+  },
+  "hero": {
+    "label": "Company",
+    "title": "A cybersecurity company, built in the open",
+    "lede": "Harch Security is a development-stage cybersecurity organization built by HarchCorp — rooted in Morocco, international in ambition, unrestricted by market, sector or client size. What follows is the company, stated as plainly as the platform allows.",
+    "stats": [
+      { "key": "PARENT", "value": "HarchCorp" },
+      { "key": "BASE", "value": "Morocco" },
+      { "key": "STAGE", "value": "Development" },
+      { "key": "TESTS", "value": "22 automated", "accent": true }
+    ],
+    "primary": { "label": "The engineering record", "href": "#record" },
+    "secondary": { "label": "Talk to us", "href": "/contact" }
+  },
+  "vision": {
+    "label": "Vision & mission",
+    "title": "What the company exists to produce",
+    "rows": [
+      {
+        "num": "01",
+        "title": "Mission — verifiable security outcomes",
+        "body": "Security buyers are sold tools, dashboards and promises. Harch Security exists to produce outcomes that can be checked: authorized missions, hash-verified evidence, human validation, final reports that carry their own audit trail."
+      },
+      {
+        "num": "02",
+        "title": "Vision — the operating instrument for governed AI security work",
+        "body": "A world where machine work in security is governed like critical infrastructure: every action authorized, every output evidenced, every decision recorded. Harch intends to build the instrument that makes that the default."
+      },
+      {
+        "num": "03",
+        "title": "Positioning — one identity, many entry points",
+        "body": "Not Morocco-only, not enterprise-only, not bank-only. The company scopes itself by honesty, not by market: the same record answers a CISO, a plant operator and a founder."
+      }
+    ]
+  },
+  "principles": {
+    "label": "Principles",
+    "title": "The non-negotiables",
+    "anchor": "principles",
+    "rows": [
+      {
+        "num": "01",
+        "title": "Evidence before assertion",
+        "body": "A claim without a record is marketing. Findings carry hashes, decisions carry identities, and numbers stand where adjectives would have stood."
+      },
+      {
+        "num": "02",
+        "title": "Controlled model access",
+        "body": "Every model call passes the Harch Model Gateway — policy, budget, accounting. Agents hold no credentials; there is no silent failover."
+      },
+      {
+        "num": "03",
+        "title": "Human validation of machine work",
+        "body": "Machine output is a draft until an authorized human — independent of the work — decides. This is enforced in code, covered by tests."
+      },
+      {
+        "num": "04",
+        "title": "Honesty as an architectural property",
+        "body": "Status labels — Implemented / In development / Long-term objective — are metadata, not decorations. Nothing on this site claims what does not exist."
+      }
+    ]
+  },
+  "status": {
+    "label": "Engineering status",
+    "title": "What exists — and what does not",
+    "built": {
+      "title": "Built and tested",
+      "items": [
+        "Proprietary platform foundation: mission workflow, evidence records, validation and reporting with persistent storage",
+        "Model Gateway with a mock inference provider, policy enforcement, budgets and usage accounting",
+        "Tenant isolation, role-based access control and audit trails — verified by automated tests",
+        "A disabled GLM connector interface: production model use requires contractual clearance first"
+      ]
+    },
+    "notYet": {
+      "title": "Not yet real",
+      "items": [
+        "No commercial cybersecurity service is operating",
+        "No production AI provider is activated; no customer data has ever entered the platform",
+        "No certifications, no PASSI qualification, no customer references, no operational history",
+        "Commercial launch terms, pricing and legal structure remain open decisions"
+      ]
+    }
+  },
+  "record": {
+    "label": "The record",
+    "title": "The engineering record, published",
+    "anchor": "record",
+    "lede": "The documents below are the actual decisions — published, versioned, and the source this site quotes.",
+    "docsTitle": "Engineering documents (10)",
+    "docs": [
+      "00 — Founder context",
+      "01 — Audit baseline",
+      "02 — Architecture",
+      "03 — Security design",
+      "04 — Model Gateway",
+      "05 — Cost model",
+      "06 — ZAI dependency register",
+      "07 — Test report",
+      "08 — Design system",
+      "10 — Delivery report"
+    ],
+    "adrTitle": "Architecture decision records (6)",
+    "adrs": [
+      "ADR-001 — Modular monolith",
+      "ADR-002 — Stack choice",
+      "ADR-003 — Auth & RBAC",
+      "ADR-004 — SQLite dev / PostgreSQL production",
+      "ADR-005 — Model Gateway",
+      "ADR-006 — sky-500 security accent"
+    ],
+    "testsLine": "22 automated tests (unit + integration) — the runnable proof behind every enforcement claim on this site."
+  },
+  "timeline": {
+    "label": "The stages",
+    "title": "Three stages, one direction",
+    "items": [
+      {
+        "num": "01",
+        "title": "Engineering the instrument",
+        "status": "implemented",
+        "body": "The platform foundation: orchestration, evidence, validation, gateway — built and tested on synthetic data. This is the current stage."
+      },
+      {
+        "num": "02",
+        "title": "Controlled activation",
+        "status": "in-development",
+        "body": "Enabling production model use after contractual clearance; customer-facing platform access; the first authorized engagements under written scope."
+      },
+      {
+        "num": "03",
+        "title": "Products and programs",
+        "status": "long-term",
+        "body": "Proprietary commercial security products, continuous posture programs, international presence — stated as long-term objectives because they are."
+      }
+    ]
+  }
+}

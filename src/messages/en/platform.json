@@ -1,0 +1,396 @@
+{
+  "meta": {
+    "title": "AI-native cybersecurity company",
+    "description": "Harch Security is a development-stage AI-native cybersecurity company built by HarchCorp: mission orchestration, a controlled AI workforce, hash-verified evidence and human validation. English + Français."
+  },
+  "stage": {
+    "aria": "Operating pipeline stages",
+    "stages": [
+      {
+        "label": "Intake & Plan",
+        "title": "Client, engagement, authorization and mission plan",
+        "lines": [
+          { "key": "CLIENT", "value": "recorded — synthetic fixtures in development" },
+          { "key": "ENGAGEMENT", "value": "scope + authorization registered first" },
+          { "key": "PLAN", "value": "drafted by the coordinator role, ≥3 reviewable steps" },
+          { "key": "BUDGETS", "value": "token + cost budgets set per mission" }
+        ],
+        "note": "Every engagement starts with an explicit authorization record. Nothing runs without a recorded scope — enforced in code, not policy prose."
+      },
+      {
+        "label": "Execution & Analysis",
+        "title": "Missions run through the Model Gateway",
+        "lines": [
+          { "key": "TASKS", "value": "assigned to logical agent roles" },
+          { "key": "GATEWAY", "value": "policy, budgets and rate limits on every call" },
+          { "key": "FINDINGS", "value": "proposed as drafts — never final" },
+          { "key": "EVIDENCE", "value": "records created with content hashes" }
+        ],
+        "note": "Agents hold no credentials. Every model call passes through Harch-owned policy enforcement — including the refusals, which are recorded too."
+      },
+      {
+        "label": "Validation & Delivery",
+        "title": "Independent validation before anything ships",
+        "lines": [
+          { "key": "VALIDATION", "value": "a human decision on every finding" },
+          { "key": "SEPARATION", "value": "proposer can never be validator — enforced in code" },
+          { "key": "REPORT", "value": "finalized only with zero unvalidated findings" },
+          { "key": "AUDIT", "value": "complete trace of every state change" }
+        ],
+        "note": "Machine output is a draft until an authorized human validates it. Separation of duties is structural, and the mission completes only with a final report."
+      }
+    ]
+  },
+  "index": {
+    "meta": {
+      "title": "The Harch Platform",
+      "description": "The implemented platform foundation: mission orchestration state machine, Model Gateway, hash-verified evidence, human validation gates and report finalization — tested end to end on synthetic data."
+    },
+    "hero": {
+      "label": "Platform",
+      "title": "The Harch Platform is the product of the company",
+      "lede": "Not a dashboard around a model API — an operating instrument with its own state machine, evidence system, gateway and audit trail. Every claim on this site maps to a component that exists and is tested.",
+      "statusNote": "All subsystems below carry the Implemented label today; commercial operation does not exist yet.",
+      "stats": [
+        { "key": "SUBSYSTEMS", "value": "9" },
+        { "key": "TESTS", "value": "22 automated" },
+        { "key": "DOCS + ADRS", "value": "10 + 6" },
+        { "key": "PRODUCTION AI", "value": "Disabled", "accent": true }
+      ],
+      "primary": { "label": "Explore the architecture", "href": "/platform/architecture" },
+      "secondary": { "label": "Read the methodology", "href": "/capabilities/methodology" }
+    },
+    "modules": {
+      "label": "The subsystems",
+      "title": "Nine implemented subsystems",
+      "lede": "Each page below documents what the subsystem does, what it enforces, and where its limits are.",
+      "items": [
+        { "title": "Platform architecture", "line": "The modular monolith: one deployable, strict module boundaries.", "href": "/platform/architecture" },
+        { "title": "Mission management", "line": "The state machine that governs every engagement.", "href": "/platform/mission-management" },
+        { "title": "The Model Gateway", "line": "Policy, budgets and accounting on every model call.", "href": "/platform/model-gateway" },
+        { "title": "The AI workforce", "line": "Four logical roles, permissions enforced in code.", "href": "/platform/ai-workforce" },
+        { "title": "The evidence system", "line": "Hash-verified records attached to every finding.", "href": "/platform/evidence" },
+        { "title": "Human validation", "line": "The gate that makes machine output a draft.", "href": "/platform/validation" },
+        { "title": "Report finalization", "line": "Reports ship only from validated findings.", "href": "/platform/reporting" },
+        { "title": "Operational infrastructure", "line": "RBAC, tenant isolation, sessions, audit trail.", "href": "/platform/operational-infrastructure" }
+      ]
+    }
+  },
+  "chips": {
+    "implemented": "Implemented"
+  },
+  "architecture": {
+    "meta": {
+      "title": "Platform architecture",
+      "description": "The Harch Platform is a modular monolith on Next.js 16 and TypeScript: operator console, domain services, Model Gateway, and persistence with strict module boundaries — every layer implemented."
+    },
+    "hero": {
+      "label": "Architecture",
+      "title": "A modular monolith, deliberately",
+      "lede": "One deployable unit with strict module boundaries. The decision is recorded in ADR-001 and stands on the evidence: boundaries make the transition rules enforceable in one place."
+    },
+    "aria": "Architecture layers",
+    "note": "Every layer maps to implemented code in the repository. The layer stack is a reading aid, not an aspiration.",
+    "layers": [
+      {
+        "id": "operator-console",
+        "name": "Operator console",
+        "summary": "The authenticated application operators work in — engagements, missions, findings, validation, reports. Deliberately dense and restrained: a production tool, not a marketing surface.",
+        "facts": [
+          "Role-based access: OWNER, ADMIN, ANALYST, VALIDATOR, VIEWER",
+          "Every sensitive action is authenticated and tenant-scoped",
+          "Console routes are excluded from search indexing by design"
+        ]
+      },
+      {
+        "id": "domain-services",
+        "name": "Domain services",
+        "summary": "The workflow engine: engagement and mission lifecycle, task assignment, findings, validation rules, report finalization. The state machine lives here — illegal transitions are rejected at the service layer.",
+        "facts": [
+          "Mission states: PLANNING → EXECUTING → VALIDATION → REPORTING → COMPLETED, with a PAUSED branch",
+          "Separation of duties: task executor cannot validate the same task's findings",
+          "Finalization blocked while any finding remains unvalidated"
+        ]
+      },
+      {
+        "id": "model-gateway",
+        "name": "Model Gateway",
+        "summary": "The only path to any model provider. Provider registry, policy evaluation, data-classification allow-list, per-mission budgets, org rate limits, usage accounting for every call.",
+        "facts": [
+          "Providers enabled per registry — mock provider active today",
+          "Data classification: SYNTHETIC-only allow-list by default",
+          "A ModelInvocation row is written for every call, including refusals"
+        ]
+      },
+      {
+        "id": "persistence",
+        "name": "Persistence",
+        "summary": "Prisma 6 over SQLite in development, PostgreSQL-ready for production (ADR-004). Every state change lands in an append-only audit trail.",
+        "facts": [
+          "Domain model: Client, Engagement, AuthorizationRecord, Mission, MissionTask, Finding, Evidence, Report, CostRecord, AuditLog",
+          "Evidence rows carry content hashes at creation",
+          "Scrypt-based session hashing with HttpOnly cookies"
+        ]
+      },
+      {
+        "id": "public-site",
+        "name": "Public site",
+        "summary": "The bilingual experience you are reading. It shares the design language with the console but never the session space — public content is static and crawlable; the console is not.",
+        "facts": [
+          "English at the root, French at /fr — full parity, hreflang-linked",
+          "Honesty labels on every capability statement",
+          "This page itself is part of the implemented record"
+        ]
+      }
+    ],
+    "crossLinks": {
+      "title": "Related record",
+      "items": [
+        { "label": "ADR-001 — Modular monolith", "href": "/platform/architecture#adr" },
+        { "label": "The Model Gateway", "href": "/platform/model-gateway" },
+        { "label": "Operational infrastructure", "href": "/platform/operational-infrastructure" }
+      ]
+    }
+  },
+  "workforce": {
+    "meta": {
+      "title": "The AI workforce",
+      "description": "Four logical agent roles — coordinator, analyst, validator, reporter — with permission keys enforced by infrastructure, never by prompts. Separation of duties is code, not policy."
+    },
+    "hero": {
+      "label": "AI workforce",
+      "title": "An effectif of four roles, governed like staff",
+      "lede": "The AI workforce is organizational, not magical: each role has a name, a scope and permission keys enforced by infrastructure. Agents never hold credentials, never touch providers directly, and the validator is independent of the work by construction."
+    },
+    "roles": [
+      {
+        "id": "coordinator",
+        "name": "Mission Coordinator",
+        "scope": "Plans the mission",
+        "permissions": ["mission:plan", "task:assign"],
+        "description": "Drafts the mission plan — at least three reviewable steps — and assigns tasks to the analyst roles. The plan is a recorded artifact, not a hidden chain of thought."
+      },
+      {
+        "id": "analyst",
+        "name": "Security Analyst",
+        "scope": "Proposes findings",
+        "permissions": ["finding:propose"],
+        "description": "Produces draft findings with evidence attached. A finding is a proposal until a human says otherwise — the analyst role has no authority to validate."
+      },
+      {
+        "id": "validator",
+        "name": "Independent Validator",
+        "scope": "Checks findings",
+        "permissions": ["finding:check"],
+        "description": "The gate: examines proposed findings and decides. Structurally independent — the executor of a task can never validate that task's findings."
+      },
+      {
+        "id": "reporter",
+        "name": "Reporting Specialist",
+        "scope": "Drafts reports",
+        "permissions": ["report:draft"],
+        "description": "Assembles validated findings into report drafts. Finalization remains a human decision with a recorded audit entry."
+      }
+    ],
+    "sod": {
+      "tag": "Separation of duties",
+      "title": "Can the analyst validate its own finding?",
+      "body": "Try it: the platform compares the task's executor to the validating user and rejects the request. The rule is not in a policy PDF — it is a condition in the code path, covered by tests.",
+      "attempt": "Attempt self-validation",
+      "rejected": "REJECTED — executor ≠ validator is enforced in code (tested)"
+    },
+    "footer": "The four roles are logical constructs of the implemented platform. In development-stage operation they run against the mock inference provider; production model use awaits contractual clearance."
+  },
+  "gateway": {
+    "meta": {
+      "title": "The Model Gateway",
+      "description": "Every model call climbs the ladder: provider registry, policy evaluation, data classification, budgets, rate limits, structured output validation, usage accounting. No silent failover — ever."
+    },
+    "hero": {
+      "label": "Model Gateway",
+      "title": "The one road to any model",
+      "lede": "The gateway is the company's answer to uncontrolled model access: providers registered, policies evaluated, budgets enforced, every call accounted — including the refusals."
+    },
+    "aria": "Gateway enforcement ladder",
+    "demoTag": "Synthetic replay — integration-tested behavior",
+    "runRequest": "Send request: provider glm/*",
+    "reset": "Reset",
+    "pausedStatus": "PAUSED",
+    "pausedDecision": "Request for glm/* received. Only the mock provider is enabled. The mission pauses — the pause is recorded against glm, and the request is never rerouted.",
+    "allowedDecision": "Request allowed through the enabled provider, recorded in usage accounting.",
+    "recordedLine": "A ModelInvocation row exists for this call — refusal included",
+    "footer": "The demo replays the integration-tested no-failover guarantee: requesting glm/* with only the mock provider enabled yields status PAUSED, recorded against glm — never rerouted to another provider.",
+    "rungs": [
+      {
+        "id": "request",
+        "title": "Request received",
+        "body": "An agent requests model glm/chat as part of a mission task. The gateway is the only road — agents hold no provider credentials."
+      },
+      {
+        "id": "registry",
+        "title": "Provider registry",
+        "body": "The registry answers which providers are enabled. Today: the mock inference provider (deterministic, sha256-seeded). The GLM connector is implemented but disabled."
+      },
+      {
+        "id": "policy",
+        "title": "Policy evaluation",
+        "body": "Per-engagement policy precedence is evaluated — the data-classification allow-list permits SYNTHETIC only by default."
+      },
+      {
+        "id": "budgets",
+        "title": "Budgets",
+        "body": "Per-mission token and cost budgets are checked, then the org-level hourly rate limit."
+      },
+      {
+        "id": "accounting",
+        "title": "Usage accounting",
+        "body": "A ModelInvocation row is written for every call — completions and refusals alike, with structured output validated by schema."
+      },
+      {
+        "id": "audit",
+        "title": "Audit entries",
+        "body": "Completions and refusals produce audit entries: actor, action, entity, metadata. Append-only."
+      },
+      {
+        "id": "decision",
+        "title": "Decision — never silent",
+        "body": "Allowed, or PAUSED and recorded against the requested provider. There is no failover to a different provider without an explicit decision."
+      }
+    ]
+  },
+  "missionManagement": {
+    "meta": {
+      "title": "Mission management",
+      "description": "Missions move through a tested state machine — PLANNING, EXECUTING, VALIDATION, REPORTING, COMPLETED, with a PAUSED branch. Illegal transitions are rejected in the service layer."
+    },
+    "hero": {
+      "label": "Mission management",
+      "title": "A state machine, not a chat",
+      "lede": "A mission is a governed unit of security work: planned, executed, validated, reported, completed. The lifecycle is a fixed set of legal transitions — attempts outside the set are rejected and tested."
+    },
+    "rules": {
+      "label": "The rules",
+      "title": "What the machine enforces",
+      "items": [
+        { "title": "Plan before execution", "body": "A mission registers its objective and a plan of at least three reviewable steps before any task executes." },
+        { "title": "Pause is a recorded state", "body": "Pausing is explicit and audited — including when a provider is unavailable. The platform does not improvise." },
+        { "title": "Completion requires a final report", "body": "A mission reaches COMPLETED only with a FINAL report; a report finalizes only with zero unvalidated findings." }
+      ]
+    },
+    "lifecycleNote": "Try the interactive state machine on the methodology page — legal transitions advance; the illegal one is rejected exactly as the service layer does.",
+    "cta": { "label": "Try the lifecycle", "href": "/capabilities/methodology#lifecycle" }
+  },
+  "evidence": {
+    "meta": {
+      "title": "The evidence system",
+      "description": "Every finding carries evidence records with content hashes created at capture. Evidence is checkable later against its record — the substrate for validation and reporting."
+    },
+    "hero": {
+      "label": "Evidence",
+      "title": "A finding is only as good as its record",
+      "lede": "Evidence records are hashed at creation: content, capture context, mission. The hash is the promise that what was captured is what is reviewed — a discipline the report inherits."
+    },
+    "aria": "Evidence and validation timeline",
+    "validateAction": "Record validation decision",
+    "validatedBy": "Validated by an independent operator",
+    "sodCheck": "executor ≠ validator — enforced",
+    "finalizeAction": "Finalize report",
+    "finalizedLine": "Report FINAL — all findings validated",
+    "blockedLine": "REJECTED — finalization blocked: one finding is still unvalidated",
+    "footer": "The timeline follows one synthetic finding through the implemented pipeline. The same rules govern real data — which today does not exist, by design.",
+    "steps": [
+      {
+        "id": "proposed",
+        "key": "F-001 · PROPOSED",
+        "title": "A finding is proposed — as a draft",
+        "body": "The analyst role proposes: observation, severity classification, affected scope. The status is PROPOSED. It is a draft; it decides nothing."
+      },
+      {
+        "id": "evidence",
+        "key": "EVIDENCE · HASHED",
+        "title": "Evidence recorded with a content hash",
+        "body": "Evidence rows attach to the finding, each hashed at creation. What was captured is what will be reviewed — verifiable later against the record."
+      },
+      {
+        "id": "validation",
+        "key": "VALIDATION · HUMAN",
+        "title": "A human decides — independently",
+        "body": "The validator role examines the proposal and the evidence. The executor of the task cannot be the validator — the platform rejects it structurally."
+      },
+      {
+        "id": "validated",
+        "key": "F-001 · VALIDATED",
+        "title": "The finding enters the report",
+        "body": "A validated finding is eligible for the report draft. A rejected finding stays recorded — with its rejection — part of the honest trail."
+      },
+      {
+        "id": "report",
+        "key": "REPORT · FINAL",
+        "title": "Finalization completes when nothing is pending",
+        "body": "The report finalizes only with zero unvalidated findings. The audit trace is complete: every state change has an append-only entry."
+      }
+    ]
+  },
+  "validation": {
+    "meta": {
+      "title": "Human validation",
+      "description": "Findings remain drafts until an authorized human validator decides. Separation of duties is enforced in code: the task executor can never validate their own findings."
+    },
+    "hero": {
+      "label": "Validation",
+      "title": "The gate that keeps the machine honest",
+      "lede": "Machine output never becomes a professional determination by itself. A human — independent of the work — decides, and the decision is recorded with the deciding identity."
+    },
+    "gates": {
+      "label": "The gates",
+      "title": "Three rules, one authority",
+      "items": [
+        { "title": "Draft by default", "body": "Every finding enters as PROPOSED. The platform has no code path that turns machine output into a final result." },
+        { "title": "Independence by structure", "body": "The executor of a task cannot validate that task's findings. The check compares identities in the code path — tested, not promised." },
+        { "title": "Rejection is a record", "body": "Rejected findings stay in the trail with their rejection. The report and the audit show the whole decision history, not just the wins." }
+      ]
+    }
+  },
+  "reporting": {
+    "meta": {
+      "title": "Report finalization",
+      "description": "Reports are assembled from validated findings only. Finalization is a human action with an audit entry — and it is blocked while any finding is unvalidated."
+    },
+    "hero": {
+      "label": "Reporting",
+      "title": "The report is an output of discipline",
+      "lede": "A report finalizes from validated findings only — with evidence references, severity classifications and cost records carried through. The final document is the audit trail, condensed."
+    },
+    "anatomy": {
+      "label": "Anatomy",
+      "title": "What a finalized report carries",
+      "items": [
+        { "title": "Validated findings only", "body": "Each finding carries its severity classification, its evidence references and the validation decision." },
+        { "title": "Mission context", "body": "Scope, authorization record, mission plan and task trace — the report names its own boundaries." },
+        { "title": "Cost record", "body": "Per-mission cost records from gateway accounting: tokens, simulated provider cost, and the operations that produced them." },
+        { "title": "The audit reference", "body": "Every state change that led to the report has an append-only entry. The report is a condensation of the trail, not a replacement for it." }
+      ]
+    }
+  },
+  "operationalInfrastructure": {
+    "meta": {
+      "title": "Operational infrastructure",
+      "description": "RBAC with five roles, tenant isolation verified by tests, scrypt-based sessions with HttpOnly cookies, and an append-only audit trail on every state change."
+    },
+    "hero": {
+      "label": "Operational infrastructure",
+      "title": "The boring parts, done with intent",
+      "lede": "Isolation, sessions, roles and audit are the platform's load-bearing walls. They are also the parts easiest to fake in prose — so each is stated with its test."
+    },
+    "items": {
+      "label": "The walls",
+      "title": "Four walls",
+      "items": [
+        { "title": "Role-based access control", "body": "Five roles — OWNER, ADMIN, ANALYST, VALIDATOR, VIEWER — with permission keys enforced in code. The RBAC matrix is covered by automated tests." },
+        { "title": "Tenant isolation", "body": "Every query is tenant-scoped from the session context. Isolation between tenants is verified by integration tests, not asserted in documentation." },
+        { "title": "Session security", "body": "Scrypt-based password hashing; sessions stored server-side with HttpOnly cookies. The operator console never trusts the client for identity." },
+        { "title": "Append-only audit", "body": "Actor, action, entity, metadata — written for every sensitive state change. The trail cannot be edited, only appended." }
+      ]
+    }
+  }
+}

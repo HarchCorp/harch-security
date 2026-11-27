@@ -1,0 +1,142 @@
+{
+  "meta": {
+    "title": "L'entreprise",
+    "description": "Harch Security est une entreprise de cybersécurité en phase de développement, construite par HarchCorp au Maroc, d'ambition internationale. Vision, mission, principes et registre d'ingénierie honnête."
+  },
+  "hero": {
+    "label": "Entreprise",
+    "title": "Une entreprise de cybersécurité, construite à découvert",
+    "lede": "Harch Security est une organisation de cybersécurité en phase de développement, construite par HarchCorp — enracinée au Maroc, d'ambition internationale, non limitée par marché, secteur ou taille de client. Ce qui suit est l'entreprise, énoncée aussi simplement que la plateforme le permet.",
+    "stats": [
+      { "key": "MAISON-MÈRE", "value": "HarchCorp" },
+      { "key": "BASE", "value": "Maroc" },
+      { "key": "ÉTAPE", "value": "Développement" },
+      { "key": "TESTS", "value": "22 automatisés", "accent": true }
+    ],
+    "primary": { "label": "Le registre d'ingénierie", "href": "#record" },
+    "secondary": { "label": "Nous écrire", "href": "/contact" }
+  },
+  "vision": {
+    "label": "Vision et mission",
+    "title": "Ce à quoi l'entreprise existe pour produire",
+    "rows": [
+      {
+        "num": "01",
+        "title": "Mission — des résultats de sécurité vérifiables",
+        "body": "Les acheteurs de sécurité se voient vendre des outils, des tableaux de bord et des promesses. Harch Security existe pour produire des résultats contrôlables : missions autorisées, preuves empreintées, validation humaine, rapports finaux qui portent leur propre piste d'audit."
+      },
+      {
+        "num": "02",
+        "title": "Vision — l'instrument opérationnel du travail de sécurité IA gouverné",
+        "body": "Un monde où le travail machine en sécurité est gouverné comme une infrastructure critique : chaque action autorisée, chaque résultat prouvé, chaque décision consignée. Harch entend construire l'instrument qui en fait le défaut."
+      },
+      {
+        "num": "03",
+        "title": "Positionnement — une identité, de nombreux points d'entrée",
+        "body": "Ni Maroc-seulement, ni entreprise-seulement, ni banque-seulement. L'entreprise se borne par la transparence, pas par le marché : le même registre répond à un RSSI, à un exploitant d'usine et à un fondateur."
+      }
+    ]
+  },
+  "principles": {
+    "label": "Principes",
+    "title": "Les non-négociables",
+    "anchor": "principles",
+    "rows": [
+      {
+        "num": "01",
+        "title": "La preuve avant l'affirmation",
+        "body": "Une affirmation sans registre est du marketing. Les constats portent des empreintes, les décisions portent des identités, et des chiffres se tiennent là où des adjectifs se seraient tenus."
+      },
+      {
+        "num": "02",
+        "title": "L'accès aux modèles maîtrisé",
+        "body": "Chaque appel de modèle traverse la passerelle de Harch — politique, budget, suivi. Les agents ne détiennent aucune donnée d'identification ; il n'y a aucun basculement silencieux."
+      },
+      {
+        "num": "03",
+        "title": "La validation humaine du travail machine",
+        "body": "Le résultat d'une machine reste un projet tant qu'un humaine autorisée — indépendante du travail — ne décide. C'est appliqué dans le code, couvert par des tests."
+      },
+      {
+        "num": "04",
+        "title": "L'honnêteté comme propriété architecturale",
+        "body": "Les étiquettes — Implémenté / En développement / Objectif à long terme — sont des métadonnées, pas des décorations. Rien sur ce site ne revendique ce qui n'existe pas."
+      }
+    ]
+  },
+  "status": {
+    "label": "Statut d'ingénierie",
+    "title": "Ce qui existe — et ce qui n'existe pas",
+    "built": {
+      "title": "Construit et testé",
+      "items": [
+        "Socle de plateforme propriétaire : flux de mission, fiches de preuve, validation et rapport avec stockage persistant",
+        "Passerelle de modèles avec fournisseur d'inférence simulé, application des politiques, budgets et suivi d'usage",
+        "Cloisonnement des clients, contrôle d'accès par rôles et pistes d'audit — vérifiés par tests automatisés",
+        "Une interface de connecteur GLM désactivée : l'usage de modèles en production exige d'abord la clarification contractuelle"
+      ]
+    },
+    "notYet": {
+      "title": "Pas encore réel",
+      "items": [
+        "Aucun service commercial de cybersécurité n'est en exploitation",
+        "Aucun fournisseur IA de production n'est activé ; aucune donnée client n'est jamais entrée dans la plateforme",
+        "Aucune certification, aucune qualification PASSI, aucune référence client, aucun historique opérationnel",
+        "Les conditions de lancement commercial, la tarification et la structure juridique restent des décisions ouvertes"
+      ]
+    }
+  },
+  "record": {
+    "label": "Le registre",
+    "title": "Le registre d'ingénierie, publié",
+    "anchor": "record",
+    "lede": "Les documents ci-dessous sont les décisions réelles — publiées, versionnées, et la source que ce site cite.",
+    "docsTitle": "Documents d'ingénierie (10)",
+    "docs": [
+      "00 — Contexte du fondateur",
+      "01 — Référence d'audit",
+      "02 — Architecture",
+      "03 — Conception de sécurité",
+      "04 — Passerelle de modèles",
+      "05 — Modèle de coûts",
+      "06 — Registre des dépendances ZAI",
+      "07 — Rapport de tests",
+      "08 — Système de design",
+      "10 — Rapport de livraison"
+    ],
+    "adrTitle": "Registres de décision d'architecture (6)",
+    "adrs": [
+      "ADR-001 — Monolithe modulaire",
+      "ADR-002 — Choix de la pile",
+      "ADR-003 — Authentification et RBAC",
+      "ADR-004 — SQLite dev / PostgreSQL production",
+      "ADR-005 — Passerelle de modèles",
+      "ADR-006 — Accent sky-500 pour la sécurité"
+    ],
+    "testsLine": "22 tests automatisés (unitaires et intégration) — la preuve exécutable derrière chaque affirmation d'application sur ce site."
+  },
+  "timeline": {
+    "label": "Les étapes",
+    "title": "Trois étapes, une direction",
+    "items": [
+      {
+        "num": "01",
+        "title": "Construire l'instrument",
+        "status": "implemented",
+        "body": "Le socle de la plateforme : orchestration, preuves, validation, passerelle — construit et testé sur données synthétiques. C'est l'étape actuelle."
+      },
+      {
+        "num": "02",
+        "title": "Activation contrôlée",
+        "status": "in-development",
+        "body": "Activer l'usage de modèles en production après clarification contractuelle ; accès client à la plateforme ; premiers mandats autorisés sous périmètre écrit."
+      },
+      {
+        "num": "03",
+        "title": "Produits et programmes",
+        "status": "long-term",
+        "body": "Produits de sécurité commerciaux propriétaires, programmes continus de posture, présence internationale — énoncés comme objectifs à long terme parce qu'ils le sont."
+      }
+    ]
+  }
+}

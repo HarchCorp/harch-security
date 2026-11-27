@@ -25,7 +25,7 @@ export default function LoginPage() {
         setError(data.error ?? "Login failed")
         return
       }
-      router.push("/platform")
+      router.push("/console")
       router.refresh()
     } catch {
       setError("Network error — try again")

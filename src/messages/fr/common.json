@@ -1,0 +1,247 @@
+{
+  "brand": {
+    "name": "Harch Security",
+    "wordmark": "HARCH SECURITY",
+    "tagline": "Des preuves, pas des promesses."
+  },
+  "chips": {
+    "implemented": "Implémenté",
+    "in-development": "En développement",
+    "long-term": "Objectif à long terme"
+  },
+  "header": {
+    "preview": "Préversion en phase de développement",
+    "contact": "Contact",
+    "login": "Connexion opérateur",
+    "getInTouch": "Nous écrire",
+    "iam": "Je suis…",
+    "iamTitle": "Choisissez votre point d'entrée",
+    "iamNote": "Une seule identité, de nombreuses portes. Votre choix définit un point de départ — les faits restent identiques derrière chacune.",
+    "language": "Langue",
+    "menuToggle": "Ouvrir ou fermer le menu",
+    "families": {
+      "capabilities": "Capacités",
+      "industries": "Secteurs",
+      "platform": "Plateforme",
+      "audiences": "Publics",
+      "knowledge": "Savoirs"
+    },
+    "menus": {
+      "capabilities": {
+        "groups": [
+          {
+            "label": "Directions de service",
+            "items": [
+              { "label": "Évaluations de sécurité", "href": "/capabilities/security-assessments", "status": "in-development" },
+              { "label": "Gestion des vulnérabilités", "href": "/capabilities/vulnerability-management", "status": "in-development" }
+            ]
+          },
+          {
+            "label": "Disciplines en préparation",
+            "items": [
+              { "label": "Sécurité des applications", "href": "/capabilities#application-security", "status": "in-development" },
+              { "label": "Sécurité des infrastructures et du cloud", "href": "/capabilities#infrastructure-cloud", "status": "in-development" },
+              { "label": "Posture de sécurité de l'IA", "href": "/capabilities#ai-security-posture", "status": "in-development" }
+            ]
+          },
+          {
+            "label": "Modèle opératoire",
+            "items": [
+              { "label": "Méthodologie — le déroulement des missions", "href": "/capabilities/methodology", "status": "implemented" }
+            ]
+          }
+        ],
+        "promo": {
+          "title": "Qu'est-ce que l'orchestration de mission ?",
+          "line": "La machine à états qui pilote chaque mandat — et rejette les transitions illégales.",
+          "cta": "Lire la méthodologie",
+          "href": "/capabilities/methodology"
+        }
+      },
+      "industries": {
+        "groups": [
+          {
+            "label": "Secteurs principaux",
+            "items": [
+              { "label": "Services financiers", "href": "/industries#financial-services", "status": null },
+              { "label": "SaaS et technologies", "href": "/industries#saas-technology", "status": null },
+              { "label": "Industrie et OT", "href": "/industries#industrial-ot", "status": null },
+              { "label": "Santé", "href": "/industries#healthcare", "status": null },
+              { "label": "Télécommunications", "href": "/industries#telecommunications", "status": null }
+            ]
+          },
+          {
+            "label": "Nous servons aussi",
+            "items": [
+              { "label": "Assurance", "href": "/industries#insurance", "status": null },
+              { "label": "Institutions publiques", "href": "/industries#public-institutions", "status": null },
+              { "label": "Énergie et utilities", "href": "/industries#energy-utilities", "status": null },
+              { "label": "Logistique et transport", "href": "/industries#logistics-transport", "status": null },
+              { "label": "Commerce et e-commerce", "href": "/industries#retail-ecommerce", "status": null }
+            ]
+          }
+        ],
+        "promo": {
+          "title": "Des exigences sectorielles, énoncées honnêtement",
+          "line": "Ce qui change par secteur — et ce qui ne change jamais. Aucune référence inventée.",
+          "cta": "Tous les secteurs",
+          "href": "/industries"
+        }
+      },
+      "platform": {
+        "groups": [
+          {
+            "label": "Fondation",
+            "items": [
+              { "label": "Architecture de la plateforme", "href": "/platform/architecture", "status": "implemented" },
+              { "label": "Gestion des missions", "href": "/platform/mission-management", "status": "implemented" },
+              { "label": "Passerelle de modèles", "href": "/platform/model-gateway", "status": "implemented" },
+              { "label": "Effectif IA", "href": "/platform/ai-workforce", "status": "implemented" }
+            ]
+          },
+          {
+            "label": "Garanties",
+            "items": [
+              { "label": "Système de preuves", "href": "/platform/evidence", "status": "implemented" },
+              { "label": "Validation humaine", "href": "/platform/validation", "status": "implemented" },
+              { "label": "Finalisation du rapport", "href": "/platform/reporting", "status": "implemented" },
+              { "label": "Infrastructure opérationnelle", "href": "/platform/operational-infrastructure", "status": "implemented" }
+            ]
+          }
+        ],
+        "promo": {
+          "title": "Le pipeline, de bout en bout",
+          "line": "Accueil, planification, exécution, analyse, validation, livraison — un seul pipeline maîtrisé.",
+          "cta": "Explorer l'architecture",
+          "href": "/platform/architecture"
+        }
+      },
+      "audiences": {
+        "groups": [
+          {
+            "label": "Trouvez votre voie",
+            "items": [
+              { "label": "Dirigeants", "href": "/audiences#business-leaders", "status": null },
+              { "label": "Professionnels de la sécurité (RSSI)", "href": "/audiences#security-professionals", "status": null },
+              { "label": "Développeurs et ingénierie", "href": "/audiences#developers-engineering", "status": null },
+              { "label": "Directeurs informatiques", "href": "/audiences#it-directors", "status": null }
+            ]
+          },
+          {
+            "label": "Secteurs et partenaires",
+            "items": [
+              { "label": "Finance et assurance", "href": "/audiences#financial", "status": null },
+              { "label": "Industrie et OT", "href": "/audiences#industrial", "status": null },
+              { "label": "Institutions publiques", "href": "/audiences#public-sector", "status": null },
+              { "label": "Partenaires et intégrateurs", "href": "/audiences#partners", "status": null }
+            ]
+          }
+        ],
+        "promo": {
+          "title": "Une identité, de nombreux points d'entrée",
+          "line": "Le même registre honnête derrière chaque porte. Commencez où vous êtes.",
+          "cta": "Choisissez votre entrée",
+          "href": "/audiences"
+        }
+      },
+      "knowledge": {
+        "groups": [
+          {
+            "label": "Bibliothèque",
+            "items": [
+              { "label": "Index des savoirs", "href": "/knowledge", "status": null },
+              { "label": "Concepts de sécurité", "href": "/knowledge/concepts", "status": "in-development" },
+              { "label": "Glossaire A–Z", "href": "/knowledge#glossary", "status": "in-development" },
+              { "label": "Recherche", "href": "/knowledge#research", "status": "long-term" }
+            ]
+          },
+          {
+            "label": "Le registre",
+            "items": [
+              { "label": "Documents d'ingénierie et ADR", "href": "/company#record", "status": null }
+            ]
+          }
+        ],
+        "promo": {
+          "title": "Le vocabulaire de la plateforme",
+          "line": "Chaque terme employé sur ce site, défini comme nous l'employons.",
+          "cta": "Ouvrir la bibliothèque",
+          "href": "/knowledge"
+        }
+      }
+    },
+    "audiencePanel": {
+      "items": [
+        { "id": "business-leaders", "label": "Je dirige une organisation", "line": "Le langage du risque, le registre d'honnêteté, la validation." },
+        { "id": "security-professionals", "label": "J'en défends une", "line": "Le modèle de preuve, les règles de validation, la démonstration." },
+        { "id": "it-directors", "label": "J'exploite l'infrastructure", "line": "Architecture, cloisonnement des clients, gouvernance des modèles." },
+        { "id": "developers-engineering", "label": "Je construis le logiciel", "line": "Permissions des agents, registre d'ingénierie, pile telle que construite." },
+        { "id": "saas", "label": "J'opère un SaaS", "line": "Discipline multi-clients, rapports, statut honnête." },
+        { "id": "financial", "label": "Je réponds à un régulateur", "line": "Autorisation d'abord, piste de preuves, contexte réglementaire." },
+        { "id": "industrial", "label": "J'exploite un site industriel", "line": "Périmètre d'abord, primer OT, retenue par conception." },
+        { "id": "healthcare", "label": "Je protège des données de santé", "line": "Traitement des données, direction d'évaluation, confidentialité." },
+        { "id": "telecom", "label": "J'opère un réseau", "line": "Profondeur d'architecture, politique de la passerelle, honnêteté d'échelle." },
+        { "id": "public-sector", "label": "Je sers une institution publique", "line": "Parité bilingue, méthodologie, qui construit ceci." },
+        { "id": "partners", "label": "J'intègre des technologies", "line": "Où la plateforme s'arrête et où vos systèmes commencent." },
+        { "id": "other-organizations", "label": "Un autre besoin", "line": "Commencez par les capacités ; tracez votre propre voie." }
+      ]
+    }
+  },
+  "footer": {
+    "about": "Une entreprise de cybersécurité native IA, construite par HarchCorp. Phase d'ingénierie — le socle de la plateforme fonctionne sur données synthétiques uniquement, avec l'IA de production désactivée par défaut.",
+    "originLine": "Construit au Maroc · ambition internationale · EN / FR",
+    "honesty": "Harch Security — une entreprise de HarchCorp. Préversion en phase de développement : aucun service commercial n'est en fonctionnement. Étiquettes des pages : Implémenté / En développement / Objectif à long terme.",
+    "backToCorp": "Retour à Harch Corp",
+    "system": "PRÉVERSION SYNTHÉTIQUE DE DÉVELOPPEMENT",
+    "languageSwitch": "Changer de langue",
+    "groups": [
+      {
+        "label": "Site",
+        "links": [
+          { "label": "Accueil", "href": "/" },
+          { "label": "Capacités", "href": "/capabilities" },
+          { "label": "Plateforme", "href": "/platform" },
+          { "label": "L'entreprise", "href": "/company" },
+          { "label": "Contact", "href": "/contact" }
+        ]
+      },
+      {
+        "label": "Direction",
+        "links": [
+          { "label": "Secteurs", "href": "/industries" },
+          { "label": "Publics", "href": "/audiences" },
+          { "label": "Confiance et méthodologie", "href": "/trust" },
+          { "label": "Savoirs", "href": "/knowledge" }
+        ]
+      },
+      {
+        "label": "Légal",
+        "links": [
+          { "label": "Avis de confidentialité", "href": "/legal/privacy", "note": "squelette" },
+          { "label": "Conditions d'utilisation", "href": "/legal/terms", "note": "squelette" },
+          { "label": "Cookies", "href": "/legal/cookies", "note": "squelette" }
+        ]
+      },
+      {
+        "label": "Compte",
+        "links": [
+          { "label": "Connexion opérateur", "href": "/login" },
+          { "label": "HarchCorp sur GitHub", "href": "https://github.com/HarchCorp" }
+        ]
+      }
+    ]
+  },
+  "notFound": {
+    "label": "404",
+    "title": "Cette coordonnée est hors du périmètre autorisé.",
+    "body": "La page demandée n'existe pas — ou n'est pas encore publiée. Le plan du site ci-dessous est la carte honnête de ce qui existe.",
+    "cta": "Retour à la base",
+    "ctaHref": "/",
+    "secondary": "Ouvrir le plan du site",
+    "secondaryHref": "/knowledge"
+  },
+  "lang": {
+    "en": "English",
+    "fr": "Français"
+  }
+}

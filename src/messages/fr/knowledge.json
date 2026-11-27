@@ -1,0 +1,78 @@
+{
+  "index": {
+    "meta": {
+      "title": "Savoirs et recherche",
+      "description": "La bibliothèque de savoirs de Harch Security : concepts de sécurité expliqués, glossaire de la plateforme et registre d'ingénierie — des voies honnêtes, publiées à mesure que la substance existe."
+    },
+    "hero": {
+      "label": "Savoirs",
+      "title": "Éduquer sans taxe de peur",
+      "lede": "L'éducation en sécurité vend d'ordinaire de la peur. Cette bibliothèque prend le pari inverse : des concepts expliqués avec la même discipline que celle que la plateforme applique — des termes définis comme nous les employons, des décisions publiées telles qu'elles ont été prises. Les voies s'ouvrent à mesure que la substance existe ; rien n'est un prétexte.",
+      "primary": { "label": "Concepts de sécurité", "href": "/knowledge/concepts" },
+      "secondary": { "label": "Le registre d'ingénierie", "href": "/company#record" }
+    },
+    "lanes": {
+      "label": "Les voies",
+      "title": "Trois voies, une règle d'honnêteté",
+      "items": [
+        {
+          "title": "Concepts de sécurité",
+          "status": "in-development",
+          "line": "Un concept par page — test d'intrusion, équipe rouge, modélisation des menaces, orchestration de mission — chacun expliqué depuis les premiers principes avec liens croisés. Premiers articles en préparation.",
+          "href": "/knowledge/concepts"
+        },
+        {
+          "title": "Le glossaire",
+          "status": "in-development",
+          "line": "Le vocabulaire de la plateforme — chaque terme employé sur ce site, défini comme nous l'employons, lié aux pages de concepts qui l'expliquent. Ouverture avec le jeu de vocabulaire de la plateforme.",
+          "href": "/knowledge#glossary"
+        },
+        {
+          "title": "Recherche",
+          "status": "long-term",
+          "line": "De la recherche originale quand elle existera — pas avant. La voie est réservée, les publications ne sont pas suggérées.",
+          "href": "/knowledge#research"
+        }
+      ]
+    }
+  },
+  "concepts": {
+    "meta": {
+      "title": "Concepts de sécurité, expliqués",
+      "description": "Des articles explicatifs depuis les premiers principes : test d'intrusion, équipe rouge, gestion des vulnérabilités, modélisation des menaces, discipline de preuve, orchestration de mission et plus — en préparation, publiés un à un."
+    },
+    "hero": {
+      "label": "Concepts",
+      "title": "Un concept par page, expliqué proprement",
+      "lede": "Chaque article prend un concept — ce qu'il est, ce qu'il n'est pas, où le terme est galvaudé — et le définit comme la plateforme l'emploie. La bibliothèque croît une page à la fois ; rien ne se publie en prétexte. Les titres ci-dessous sont le jeu planifié."
+    },
+    "planned": {
+      "label": "Le jeu planifié",
+      "title": "21 articles, en préparation",
+      "note": "Chaque page de concept reliera aux concepts connexes et aux termes du glossaire ; le glossaire définit, le concept explique — jamais les deux.",
+      "items": [
+        "Test d'intrusion",
+        "Équipe rouge",
+        "Gestion des vulnérabilités",
+        "Modélisation des menaces",
+        "Posture de sécurité",
+        "Orchestration de mission",
+        "Discipline de la preuve",
+        "Surface d'attaque",
+        "Sécurité des applications",
+        "Sécurité OT",
+        "Confiance zéro",
+        "DevSecOps",
+        "Sécurité des agents",
+        "Gouvernance des modèles",
+        "Sécurité native IA",
+        "Supervision humaine",
+        "Séparation des tâches",
+        "Évaluation de sécurité",
+        "Équipe violette",
+        "Réponse aux incidents",
+        "Conformité contre sécurité"
+      ]
+    }
+  }
+}

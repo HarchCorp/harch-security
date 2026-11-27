@@ -43,6 +43,61 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
+/* ---------------------------------------------------------------------------
+ * Design System v3 — "Engineering Cinema" tokens
+ * (docs/research/05-design-system-v3.md §10). The shadcn variable bindings
+ * above stay untouched; this block adds the type scale, container ladder,
+ * dk/wide breakpoints and motion easings used by the public site.
+ * ------------------------------------------------------------------------- */
+@theme {
+  /* Type scale — 13 modular steps, 12px → 120px, line-heights in 4px units */
+  --text-label: 0.75rem; /* 12/16  */
+  --text-label--line-height: 1rem;
+  --text-caption: 0.875rem; /* 14/20  */
+  --text-caption--line-height: 1.25rem;
+  --text-body: 1rem; /* 16/24  */
+  --text-body--line-height: 1.5rem;
+  --text-body-lg: 1.125rem; /* 18/28  */
+  --text-body-lg--line-height: 1.75rem;
+  --text-lede: 1.3125rem; /* 21/32  */
+  --text-lede--line-height: 2rem;
+  --text-subtitle: 1.5rem; /* 24/32  */
+  --text-subtitle--line-height: 2rem;
+  --text-h3: 1.875rem; /* 30/40  */
+  --text-h3--line-height: 2.5rem;
+  --text-h2: 2.25rem; /* 36/44  */
+  --text-h2--line-height: 2.75rem;
+  --text-h1: 3rem; /* 48/52  */
+  --text-h1--line-height: 3.25rem;
+  --text-display: 3.75rem; /* 60/64  */
+  --text-display--line-height: 4rem;
+  --text-display-lg: 4.5rem; /* 72/76  */
+  --text-display-lg--line-height: 4.75rem;
+  --text-mega: 6rem; /* 96/100 */
+  --text-mega--line-height: 6.25rem;
+  --text-statement: 7.5rem; /* 120/120 */
+  --text-statement--line-height: 7.5rem;
+
+  /* Container ladder — the 70% zoom architecture */
+  --container-wide: 100rem; /* 1600px — heroes, stages, diagrams */
+  --container-standard: 80rem; /* 1280px — section bodies */
+  --container-editorial: 45rem; /* 720px — reading text */
+  --container-lede: 47.5rem; /* 760px — hero/section intros */
+
+  /* Custom breakpoints above xl */
+  --breakpoint-dk: 100rem; /* 1600px */
+  --breakpoint-wide: 120rem; /* 1920px */
+
+  /* Motion easings (durations stay Tailwind utilities) */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-stage: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+}
+
 :root {
   --radius: 0.625rem;
   --background: oklch(1 0 0);
@@ -118,5 +173,44 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * v3 scroll-reveal primitive — the only reveal pattern on the site.
+ * opacity 0→1 + translateY(16px)→0, 500ms ease-enter, once only.
+ * Fully disabled under prefers-reduced-motion.
+ * ------------------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 500ms var(--ease-enter),
+    transform 500ms var(--ease-enter);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
