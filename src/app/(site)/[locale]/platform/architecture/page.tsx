@@ -47,7 +47,7 @@ export default async function PlatformArchitecturePage() {
         <ArchitectureExplorer />
       </LightSection>
 
-      <DarkSection label={t("hero.label")} title={t("hero.lede").split(".")[0] + "."}>
+      <DarkSection label={t("closing.label")} title={t("closing.title")}>
         <div className="flex flex-wrap gap-4">
           {crossLinks.map((link) => (
             <Link

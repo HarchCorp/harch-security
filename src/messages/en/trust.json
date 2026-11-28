@@ -42,6 +42,11 @@
           "href": "/trust/data-protection"
         }
       ]
+    },
+    "closing": {
+      "label": "Trust",
+      "title": "Trust is engineered, not claimed",
+      "lede": "Authorization, evidence, validation and governance are enforced in code — everything else follows the same discipline."
     }
   },
   "authorization": {
@@ -79,6 +84,11 @@
           "body": "Scope changes are recorded decisions, not discoveries. The audit trail carries the authorization history of the engagement."
         }
       ]
+    },
+    "closing": {
+      "label": "Authorization",
+      "title": "No mission without written authorization",
+      "lede": "Scope is bounded and recorded before any execution — non-negotiable."
     }
   },
   "humanOversight": {
@@ -111,6 +121,11 @@
           "body": "Rejected findings stay in the record with their rejections. The trail shows the whole decision history — the audit you would want from anyone auditing you."
         }
       ]
+    },
+    "closing": {
+      "label": "Human oversight",
+      "title": "Accountability stays with humans",
+      "lede": "Every determination passes a human gate before it becomes a finding."
     }
   },
   "governance": {
@@ -143,6 +158,11 @@
           "body": "If a provider is unavailable, operations pause and the pause is recorded against the requested provider. Nothing is rerouted without an explicit decision."
         }
       ]
+    },
+    "closing": {
+      "label": "Governance",
+      "title": "Decision rights, pause-safe operations",
+      "lede": "The founder holds the authorization boundaries; operations pause safely when rules are unsettled."
     }
   },
   "dataProtection": {
@@ -175,6 +195,11 @@
           "body": "Actor, action, entity, metadata — append-only for every sensitive change. The trail answers what happened without relying on anyone's memory."
         }
       ]
+    },
+    "closing": {
+      "label": "Data protection",
+      "title": "Synthetic data only, by policy",
+      "lede": "During development the platform touches no real client data; tenant isolation is enforced for the day it does."
     }
   }
 }

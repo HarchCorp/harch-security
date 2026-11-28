@@ -42,6 +42,11 @@
           "href": "/trust/data-protection"
         }
       ]
+    },
+    "closing": {
+      "label": "Confiance",
+      "title": "La confiance s'ingénie, elle ne se décrète pas",
+      "lede": "Autorisation, preuves, validation et gouvernance sont imposées dans le code — tout le reste suit la même discipline."
     }
   },
   "authorization": {
@@ -79,6 +84,11 @@
           "body": "Les changements de périmètre sont des décisions consignées, pas des découvertes. La piste d'audit porte l'historique d'autorisation du mandat."
         }
       ]
+    },
+    "closing": {
+      "label": "Autorisation",
+      "title": "Pas de mission sans autorisation écrite",
+      "lede": "Le périmètre est borné et enregistré avant toute exécution — non négociable."
     }
   },
   "humanOversight": {
@@ -111,6 +121,11 @@
           "body": "Les constats rejetés restent dans le registre avec leurs rejets. La trace montre toute l'histoire des décisions — l'audit que vous exigeriez de quiconque vous audite."
         }
       ]
+    },
+    "closing": {
+      "label": "Supervision humaine",
+      "title": "La responsabilité reste humaine",
+      "lede": "Chaque détermination franchit une porte humaine avant de devenir un constat."
     }
   },
   "governance": {
@@ -143,6 +158,11 @@
           "body": "Si un fournisseur est indisponible, les opérations se mettent en pause et la pause est consignée contre le fournisseur demandé. Rien n'est réacheminé sans décision explicite."
         }
       ]
+    },
+    "closing": {
+      "label": "Gouvernance",
+      "title": "Droits de décision, opérations pausables",
+      "lede": "Le fondateur détient les frontières d'autorisation ; les opérations se mettent en pause en sécurité quand les règles ne sont pas fixées."
     }
   },
   "dataProtection": {
@@ -175,6 +195,11 @@
           "body": "Acteur, action, entité, métadonnées — en ajout seul pour chaque changement sensible. La trace répond de ce qui s'est passé sans dépendre de la mémoire de quiconque."
         }
       ]
+    },
+    "closing": {
+      "label": "Protection des données",
+      "title": "Données synthétiques uniquement, par politique",
+      "lede": "Pendant le développement, la plateforme ne touche aucune donnée client réelle ; l'isolation des clients est imposée pour le jour où elle le fera."
     }
   }
 }

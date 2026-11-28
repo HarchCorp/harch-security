@@ -39,6 +39,11 @@
       "label": "Les secteurs",
       "title": "Ce qui change — énoncé par secteur",
       "lede": "Chaque entrée énonce les vrais moteurs du secteur et les directions de capacités les plus pertinentes. Les pages détaillées arrivent à la prochaine vague ; rien ici n'est inventé."
+    },
+    "closing": {
+      "label": "Secteurs",
+      "title": "Les pages sectorielles arriveront avec les services",
+      "lede": "Le cadrage sectoriel existe aujourd'hui ; les pages par secteur suivront dans une vague ultérieure — aucun client inventé, aucune référence fabriquée."
     }
   },
   "sectorList": [

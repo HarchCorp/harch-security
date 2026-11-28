@@ -61,8 +61,8 @@ export default async function KnowledgePage() {
         </div>
       </LightSection>
 
-      <DarkSection label={t("hero.label")} title={t("hero.title")}>
-        <p className="max-w-[720px] text-body leading-relaxed text-neutral-400">{t("hero.lede")}</p>
+      <DarkSection label={t("closing.label")} title={t("closing.title")}>
+        <p className="max-w-[720px] text-body leading-relaxed text-neutral-300">{t("closing.lede")}</p>
       </DarkSection>
     </>
   );

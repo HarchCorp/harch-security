@@ -246,6 +246,11 @@
           "href": "/platform/security-architecture"
         }
       ]
+    },
+    "closing": {
+      "label": "Architecture",
+      "title": "A modular monolith with deliberate boundaries",
+      "lede": "Gateway, services and persistence are separated and tested — every subsystem isolated and documented."
     }
   },
   "workforce": {
@@ -304,7 +309,12 @@
       "attempt": "Attempt self-validation",
       "rejected": "REJECTED — executor ≠ validator is enforced in code (tested)"
     },
-    "footer": "The four roles are logical constructs of the implemented platform. In development-stage operation they run against the mock inference provider; production model use awaits contractual clearance."
+    "footer": "The four roles are logical constructs of the implemented platform. In development-stage operation they run against the mock inference provider; production model use awaits contractual clearance.",
+    "closing": {
+      "label": "AI workforce",
+      "title": "An operational workforce, not agent theater",
+      "lede": "Roles, permissions and separation of duties are enforced in code — the same discipline a human team would carry."
+    }
   },
   "gateway": {
     "meta": {
@@ -361,7 +371,12 @@
         "title": "Decision — never silent",
         "body": "Allowed, or PAUSED and recorded against the requested provider. There is no failover to a different provider without an explicit decision."
       }
-    ]
+    ],
+    "closing": {
+      "label": "Model gateway",
+      "title": "Governed model access, visible in code",
+      "lede": "Budgets, policies and usage accounting are enforced per call; the GLM connector stays disabled until contractual clearance."
+    }
   },
   "missionManagement": {
     "meta": {
@@ -395,6 +410,11 @@
     "cta": {
       "label": "Try the lifecycle",
       "href": "/trust/methodology#lifecycle"
+    },
+    "closing": {
+      "label": "Task lifecycle",
+      "title": "A state machine that refuses illegal moves",
+      "lede": "Transitions are audited and rejected when invalid — operational discipline encoded in the platform."
     }
   },
   "evidence": {
@@ -446,7 +466,12 @@
         "title": "Finalization completes when nothing is pending",
         "body": "The report finalizes only with zero unvalidated findings. The audit trace is complete: every state change has an append-only entry."
       }
-    ]
+    ],
+    "closing": {
+      "label": "Evidence engine",
+      "title": "Every finding carries hash-verified proof",
+      "lede": "Evidence records are hashed, traceable and validated by humans — the trust backbone of the platform."
+    }
   },
   "validation": {
     "meta": {
@@ -475,6 +500,11 @@
           "body": "Rejected findings stay in the trail with their rejection. The report and the audit show the whole decision history, not just the wins."
         }
       ]
+    },
+    "closing": {
+      "label": "Validation",
+      "title": "Humans validate every determination",
+      "lede": "Separation of duties is structural: the executor cannot validate their own findings."
     }
   },
   "reporting": {
@@ -508,6 +538,11 @@
           "body": "Every state change that led to the report has an append-only entry. The report is a condensation of the trail, not a replacement for it."
         }
       ]
+    },
+    "closing": {
+      "label": "Reporting",
+      "title": "Drafts become finalized, attributable reports",
+      "lede": "Finalization is refused while findings remain unvalidated — the report you read is the report that was verified."
     }
   },
   "operationalInfrastructure": {
@@ -541,6 +576,11 @@
           "body": "Actor, action, entity, metadata — written for every sensitive state change. The trail cannot be edited, only appended."
         }
       ]
+    },
+    "closing": {
+      "label": "Security architecture",
+      "title": "The platform's own defenses, stated plainly",
+      "lede": "RBAC, tenant isolation, scrypt sessions and an append-only audit trail — implemented, not aspirational."
     }
   }
 }

@@ -40,6 +40,11 @@
           "href": "/insights#research"
         }
       ]
+    },
+    "closing": {
+      "label": "Insights",
+      "title": "The library opens with indexes; substance follows",
+      "lede": "Concept explainers and glossary entries arrive in later waves — every published page will carry real content, never placeholders."
     }
   },
   "concepts": {
@@ -79,6 +84,11 @@
         "Incident response",
         "Compliance vs. security"
       ]
+    },
+    "closing": {
+      "label": "Concepts",
+      "title": "One concept per page, each substantive",
+      "lede": "The index is live; concept explainers land in a later wave — no thin pages will be published to fill the map."
     }
   }
 }

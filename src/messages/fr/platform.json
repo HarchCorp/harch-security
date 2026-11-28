@@ -246,6 +246,11 @@
           "href": "/platform/security-architecture"
         }
       ]
+    },
+    "closing": {
+      "label": "Architecture",
+      "title": "Un monolithe modulaire aux frontières délibérées",
+      "lede": "Passerelle, services et persistance sont séparés et testés — chaque sous-système isolé et documenté."
     }
   },
   "workforce": {
@@ -304,7 +309,12 @@
       "attempt": "Tenter l'auto-validation",
       "rejected": "REJETÉ — exécutant ≠ validateur, appliqué dans le code (testé)"
     },
-    "footer": "Les quatre rôles sont des constructions logiques de la plateforme implémentée. En phase de développement, ils s'exécutent contre le fournisseur d'inférence simulé ; l'usage de modèles en production attend la clarification contractuelle."
+    "footer": "Les quatre rôles sont des constructions logiques de la plateforme implémentée. En phase de développement, ils s'exécutent contre le fournisseur d'inférence simulé ; l'usage de modèles en production attend la clarification contractuelle.",
+    "closing": {
+      "label": "Effectif IA",
+      "title": "Un effectif opérationnel, pas du théâtre d'agents",
+      "lede": "Rôles, permissions et séparation des tâches sont imposés dans le code — la même discipline qu'une équipe humaine."
+    }
   },
   "gateway": {
     "meta": {
@@ -361,7 +371,12 @@
         "title": "Décision — jamais silencieuse",
         "body": "Autorisée, ou EN PAUSE et consignée contre le fournisseur demandé. Il n'existe aucun basculement vers un autre fournisseur sans décision explicite."
       }
-    ]
+    ],
+    "closing": {
+      "label": "Passerelle de modèles",
+      "title": "Un accès aux modèles gouverné, visible dans le code",
+      "lede": "Budgets, politiques et comptabilité d'usage sont imposés à chaque appel ; le connecteur GLM reste désactivé jusqu'à l'autorisation contractuelle."
+    }
   },
   "missionManagement": {
     "meta": {
@@ -395,6 +410,11 @@
     "cta": {
       "label": "Essayer le cycle",
       "href": "/trust/methodology#lifecycle"
+    },
+    "closing": {
+      "label": "Cycle de vie des tâches",
+      "title": "Une machine à états qui refuse les mouvements illégaux",
+      "lede": "Les transitions sont auditées et rejetées quand elles sont invalides — une discipline opérationnelle encodée dans la plateforme."
     }
   },
   "evidence": {
@@ -446,7 +466,12 @@
         "title": "La finalisation n'achève que sans pendance",
         "body": "Le rapport ne se finalise qu'avec zéro constat non validé. La trace d'audit est complète : chaque changement d'état possède son entrée en ajout seul."
       }
-    ]
+    ],
+    "closing": {
+      "label": "Moteur de preuves",
+      "title": "Chaque constat s'appuie sur des preuves vérifiées par empreinte",
+      "lede": "Les enregistrements de preuve sont hachés, traçables et validés par des humains — la colonne vertébrale de confiance de la plateforme."
+    }
   },
   "validation": {
     "meta": {
@@ -475,6 +500,11 @@
           "body": "Les constats rejetés restent dans la trace avec leur rejet. Le rapport et l'audit montrent toute l'histoire des décisions, pas seulement les succès."
         }
       ]
+    },
+    "closing": {
+      "label": "Validation",
+      "title": "Des humains valident chaque détermination",
+      "lede": "La séparation des tâches est structurelle : l'exécutant ne peut pas valider ses propres constats."
     }
   },
   "reporting": {
@@ -508,6 +538,11 @@
           "body": "Chaque changement d'état qui a mené au rapport possède son entrée en ajout seul. Le rapport est une condensation de la trace, pas son remplacement."
         }
       ]
+    },
+    "closing": {
+      "label": "Rapports",
+      "title": "Les brouillons deviennent des rapports finalisés et attribuables",
+      "lede": "La finalisation est refusée tant que des constats restent non validés — le rapport que vous lisez est le rapport qui a été vérifié."
     }
   },
   "operationalInfrastructure": {
@@ -541,6 +576,11 @@
           "body": "Acteur, action, entité, métadonnées — écrits pour chaque changement d'état sensible. La trace ne peut pas être modifiée, seulement complétée."
         }
       ]
+    },
+    "closing": {
+      "label": "Architecture de sécurité",
+      "title": "Les défenses propres de la plateforme, énoncées simplement",
+      "lede": "RBAC, isolation des clients, sessions scrypt et piste d'audit en ajout seul — implémenté, pas aspirationnel."
     }
   }
 }

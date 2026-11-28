@@ -120,8 +120,8 @@ export function SiteHeader() {
     <header ref={headerRef} className="sticky top-0 z-50">
       {/* Utility bar ------------------------------------------------- */}
       <div className="bg-neutral-950">
-        <div className="mx-auto flex h-9 max-w-wide items-center justify-between px-6 md:px-12 xl:px-24">
-          <p className="font-mono text-label uppercase tracking-widest text-neutral-400">
+        <div className="mx-auto flex h-9 max-w-wide items-center justify-between gap-4 px-6 md:px-12 xl:px-24">
+          <p className="hidden font-mono text-label uppercase tracking-widest text-neutral-400 sm:block">
             {t("preview")}
           </p>
           <div className="flex items-center gap-6">

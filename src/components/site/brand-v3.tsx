@@ -218,9 +218,9 @@ export function StatBand({
   return (
     <div
       id={id}
-      className={`grid grid-cols-2 gap-6 border-t pt-8 md:grid-cols-4 xl:gap-8 ${
-        dark ? "border-neutral-800" : "border-neutral-200"
-      }`}
+      className={`grid gap-6 border-t pt-8 sm:grid-cols-2 xl:gap-8 ${
+        items.length > 4 ? "md:grid-cols-5" : "md:grid-cols-4"
+      } ${dark ? "border-neutral-800" : "border-neutral-200"}`}
     >
       {items.map((item) => (
         <div key={item.key}>

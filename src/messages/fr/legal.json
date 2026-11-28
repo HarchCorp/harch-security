@@ -5,7 +5,9 @@
     "lastUpdatedLabel": "Dernière structuration",
     "lastUpdated": "2026-11-28",
     "questions": "Les questions sur cette page passent par la route de contact.",
-    "questionsHref": "/contact"
+    "questionsHref": "/contact",
+    "closingTitle": "Textes légaux en préparation — la structure d'abord",
+    "closingLede": "Ces avis énoncent aujourd'hui la structure et l'intention ; le langage contraignant arrivera après vérification juridique, avant tout lancement commercial."
   },
   "privacy": {
     "meta": {

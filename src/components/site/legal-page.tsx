@@ -26,9 +26,10 @@ export async function LegalPage({ page }: { page: "privacy" | "terms" | "cookies
 
       <PageHero label={legalLabel} title={t("title")} lede={tShared("pendingTitle")} />
 
-      {/* Pending-verification banner */}
-      <div className="bg-white">
-        <div className="mx-auto max-w-editorial px-6 pb-12 md:px-12">
+      {/* Pending-verification banner — aligned to the hero container gutter */}
+      <div className="bg-white pt-16">
+        <div className="mx-auto max-w-wide px-6 pb-12 md:px-12 xl:px-24">
+          <div className="max-w-editorial">
           <div className="rounded-2xl border border-dashed border-neutral-300 bg-neutral-50 p-8">
             <p className="text-caption leading-relaxed text-neutral-600">
               {tShared("pendingBody")}
@@ -37,29 +38,32 @@ export async function LegalPage({ page }: { page: "privacy" | "terms" | "cookies
               {tShared("lastUpdatedLabel")}: {tShared("lastUpdated")}
             </p>
           </div>
+          </div>
         </div>
       </div>
 
-      {/* Sections — editorial measure */}
+      {/* Sections — editorial measure inside the site container */}
       <div className="bg-white pb-8">
-        <div className="mx-auto max-w-editorial px-6 md:px-12">
-          {sections.map((section) => (
-            <section key={section.heading} className="border-t border-neutral-200 py-8">
-              <h2 className="text-body-lg xl:text-subtitle font-bold text-neutral-950">
-                {section.heading}
-              </h2>
-              <p className="mt-4 text-body leading-relaxed text-neutral-600">{section.body}</p>
-            </section>
-          ))}
-          <p className="border-t border-neutral-200 pt-8 text-caption text-neutral-500">
-            {tShared("questions")}
-          </p>
+        <div className="mx-auto max-w-wide px-6 md:px-12 xl:px-24">
+          <div className="max-w-editorial">
+            {sections.map((section) => (
+              <section key={section.heading} className="border-t border-neutral-200 py-8">
+                <h2 className="text-body-lg xl:text-subtitle font-bold text-neutral-950">
+                  {section.heading}
+                </h2>
+                <p className="mt-4 text-body leading-relaxed text-neutral-600">{section.body}</p>
+              </section>
+            ))}
+            <p className="border-t border-neutral-200 pt-8 text-caption text-neutral-500">
+              {tShared("questions")}
+            </p>
+          </div>
         </div>
       </div>
 
-      <DarkSection label={legalLabel} title={t("title")}>
-        <p className="max-w-[720px] text-body leading-relaxed text-neutral-400">
-          {tShared("pendingTitle")}
+      <DarkSection label={legalLabel} title={tShared("closingTitle")}>
+        <p className="max-w-[720px] text-body leading-relaxed text-neutral-300">
+          {tShared("closingLede")}
         </p>
       </DarkSection>
     </>

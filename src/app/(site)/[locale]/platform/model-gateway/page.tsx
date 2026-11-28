@@ -36,13 +36,9 @@ export default async function ModelGatewayPage() {
       <PageHero label={t("hero.label")} title={t("hero.title")} lede={t("hero.lede")} />
 
       {/* Enforcement ladder + no-failover replay */}
-      <DarkSection label={t("hero.label")} title={t("hero.title")}>
+      <DarkSection label={t("closing.label")} title={t("closing.title")}>
         <GatewayLadder />
       </DarkSection>
-
-      <LightSection bg="neutral-50" label={t("hero.label")} title={t("hero.title")}>
-        <p className="max-w-[720px] text-body leading-relaxed text-neutral-600">{t("hero.lede")}</p>
-      </LightSection>
     </>
   );
 }

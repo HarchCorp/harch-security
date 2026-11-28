@@ -5,7 +5,9 @@
     "lastUpdatedLabel": "Last structured",
     "lastUpdated": "2026-11-28",
     "questions": "Questions about this page go through the contact route.",
-    "questionsHref": "/contact"
+    "questionsHref": "/contact",
+    "closingTitle": "Legal texts in preparation — structure first",
+    "closingLede": "These notices state structure and intent today; binding language arrives after legal verification, before any commercial launch."
   },
   "privacy": {
     "meta": {

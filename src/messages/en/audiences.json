@@ -21,6 +21,11 @@
       "label": "The journeys",
       "title": "Pick a role, follow the path",
       "lede": "Each journey sequences real pages on this site — nothing links to a promise. Five steps per path, ending at the same honest conversion point: a conversation."
+    },
+    "closing": {
+      "label": "Audiences",
+      "title": "Every door leads to the same honest platform",
+      "lede": "Whatever your role, the destination is identical: an engineering-stage platform where every claim maps to something implemented or explicitly planned."
     }
   },
   "roles": [

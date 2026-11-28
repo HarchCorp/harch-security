@@ -54,7 +54,7 @@ export function PageHero({
         <h1 className="mt-8 max-w-[1200px] text-h2 font-bold tracking-tight text-white md:text-h1 xl:text-display dk:text-display-lg">
           {title}
         </h1>
-        <p className="mt-8 max-w-lede text-body-lg leading-relaxed text-neutral-400 md:text-lede">
+        <p className="mt-8 max-w-lede text-body-lg leading-relaxed text-neutral-300 md:text-lede">
           {lede}
         </p>
         {(status || substrate) && (
@@ -119,7 +119,7 @@ export function EditorialRows({
           </h3>
           <p
             className={`text-caption xl:text-body leading-relaxed ${
-              dark ? "text-neutral-400" : "text-neutral-600"
+              dark ? "text-neutral-300" : "text-neutral-600"
             }`}
           >
             {row.body}

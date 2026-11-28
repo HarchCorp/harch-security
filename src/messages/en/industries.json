@@ -39,6 +39,11 @@
       "label": "The sectors",
       "title": "What changes — stated per sector",
       "lede": "Each entry states the sector's real drivers and the capability directions most relevant. Detail pages arrive in the next wave; nothing here is invented."
+    },
+    "closing": {
+      "label": "Industries",
+      "title": "Sector pages arrive with the services",
+      "lede": "Industry framing exists today; per-sector pages follow in a later wave — no invented clients, no fabricated references."
     }
   },
   "sectorList": [

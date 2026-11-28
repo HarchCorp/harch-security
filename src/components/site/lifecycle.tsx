@@ -36,7 +36,7 @@ const LEGAL: Record<State, State[]> = {
 };
 
 export function MissionLifecycle() {
-  const t = useTranslations("capabilities");
+  const t = useTranslations("capabilities.methodology");
   const [state, setState] = useState<State>("PLANNING");
   const [message, setMessage] = useState<{ kind: "ok" | "rejected"; text: string } | null>(null);
 

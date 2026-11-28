@@ -252,6 +252,11 @@
         "Not a certification holder — no PASSI, no accreditation is claimed or implied.",
         "Not a promise of coverage — scope is written per engagement, and honored as written."
       ]
+    },
+    "closing": {
+      "label": "Security assessments",
+      "title": "Assessment as engineering, not theater",
+      "lede": "The workflow is implemented and tested on synthetic data; the commercial service will open once the founder confirms the first engagement model."
     }
   },
   "vulnerability": {
@@ -301,6 +306,11 @@
           "body": "Closure is recorded state, not an assumption. The loop ends in the audit trail."
         }
       ]
+    },
+    "closing": {
+      "label": "Vulnerability management",
+      "title": "From finding to verified remediation",
+      "lede": "Detection, validation and reporting run end to end — the status labels show exactly what exists today."
     }
   },
   "methodology": {

@@ -40,6 +40,11 @@
           "href": "/insights#research"
         }
       ]
+    },
+    "closing": {
+      "label": "Connaissances",
+      "title": "La bibliothèque s'ouvre sur des index ; la substance suivra",
+      "lede": "Les expliqués de concepts et les entrées de glossaire arrivent dans les vagues suivantes — chaque page publiée portera du contenu réel, jamais des placeholders."
     }
   },
   "concepts": {
@@ -79,6 +84,11 @@
         "Réponse aux incidents",
         "Conformité contre sécurité"
       ]
+    },
+    "closing": {
+      "label": "Concepts",
+      "title": "Un concept par page, chacun substantiel",
+      "lede": "L'index est en ligne ; les expliqués de concepts arriveront dans une vague ultérieure — aucune page creuse ne sera publiée pour remplir la carte."
     }
   }
 }

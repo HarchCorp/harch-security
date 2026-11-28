@@ -252,6 +252,11 @@
         "Pas titulaire de certification — aucun PASSI, aucune accréditation n'est revendiqué ni suggéré.",
         "Pas une promesse de couverture — le périmètre s'écrit par mandat, et s'honore tel qu'écrit."
       ]
+    },
+    "closing": {
+      "label": "Évaluations de sécurité",
+      "title": "L'évaluation comme ingénierie, pas comme théâtre",
+      "lede": "Le flux de travail est implémenté et testé sur données synthétiques ; le service commercial ouvrira lorsque le fondateur aura confirmé le premier modèle d'engagement."
     }
   },
   "vulnerability": {
@@ -301,6 +306,11 @@
           "body": "La clôture est un état consigné, pas une supposition. La boucle se termine dans la piste d'audit."
         }
       ]
+    },
+    "closing": {
+      "label": "Gestion des vulnérabilités",
+      "title": "Du constat à la remédiation vérifiée",
+      "lede": "Détection, validation et rapportage fonctionnent de bout en bout — les badges d'état montrent exactement ce qui existe aujourd'hui."
     }
   },
   "methodology": {

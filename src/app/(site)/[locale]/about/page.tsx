@@ -102,8 +102,8 @@ export default async function CompanyPage() {
         </div>
       </LightSection>
 
-      <DarkSection label={t("hero.label")} title={t("hero.secondary.label")}>
-        <p className="max-w-[720px] text-body leading-relaxed text-neutral-400">{t("hero.lede")}</p>
+      <DarkSection label={t("closing.label")} title={t("closing.title")}>
+        <p className="max-w-[720px] text-body leading-relaxed text-neutral-300">{t("closing.lede")}</p>
       </DarkSection>
     </>
   );

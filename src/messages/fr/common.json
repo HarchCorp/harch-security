@@ -444,17 +444,16 @@
           {
             "label": "Avis de confidentialité",
             "href": "/legal/privacy",
-            "note": "squelette"
+            "note": "en préparation"
           },
           {
             "label": "Conditions d'utilisation",
             "href": "/legal/terms",
-            "note": "squelette"
+            "note": "en préparation"
           },
           {
             "label": "Cookies",
-            "href": "/legal/cookies",
-            "note": "squelette"
+            "href": "/legal/cookies"
           }
         ]
       },

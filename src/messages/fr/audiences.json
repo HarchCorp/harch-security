@@ -21,6 +21,11 @@
       "label": "Les parcours",
       "title": "Choisissez un rôle, suivez la voie",
       "lede": "Chaque parcours enchaîne de vraies pages de ce site — rien ne pointe vers une promesse. Cinq étapes par voie, toutes menant au même point de conversion honnête : une conversation."
+    },
+    "closing": {
+      "label": "Profils",
+      "title": "Chaque porte mène à la même plateforme honnête",
+      "lede": "Quel que soit votre rôle, la destination est identique : une plateforme en phase d'ingénierie où chaque affirmation correspond à quelque chose d'implémenté ou d'explicitement planifié."
     }
   },
   "roles": [

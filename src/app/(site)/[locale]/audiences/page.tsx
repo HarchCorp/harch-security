@@ -60,10 +60,8 @@ export default async function AudiencesPage() {
         </div>
       </LightSection>
 
-      <DarkSection label={t("index.hero.label")} title={t("index.hero.title")}>
-        <p className="max-w-[720px] text-body leading-relaxed text-neutral-400">
-          {t("index.hero.lede")}
-        </p>
+      <DarkSection label={t("index.closing.label")} title={t("index.closing.title")}>
+        <p className="max-w-[720px] text-body leading-relaxed text-neutral-300">{t("index.closing.lede")}</p>
       </DarkSection>
     </>
   );

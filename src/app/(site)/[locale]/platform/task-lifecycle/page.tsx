@@ -53,7 +53,7 @@ export default async function MissionManagementPage() {
         </div>
       </LightSection>
 
-      <DarkSection label={t("hero.label")} title={t("hero.title")}>
+      <DarkSection label={t("closing.label")} title={t("closing.title")}>
         <p className="max-w-[720px] text-body leading-relaxed text-neutral-400">
           {t("lifecycleNote")}
         </p>
