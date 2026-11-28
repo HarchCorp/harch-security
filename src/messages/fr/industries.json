@@ -8,16 +8,31 @@
       "label": "Secteurs",
       "title": "Les secteurs changent l'accent, jamais la discipline",
       "lede": "Le modèle opératoire — autorisation d'abord, preuve dès création, validation humaine — est identique partout. Ce qui change par secteur, c'est le contexte réglementaire, les types d'actifs et la retenue exigée. Les pages sectorielles sont en préparation ; les exigences elles-mêmes sont énoncées aujourd'hui, sans travail client inventé.",
-      "primary": { "label": "Trouvez votre point d'entrée", "href": "/audiences" },
-      "secondary": { "label": "Explorer les capacités", "href": "/capabilities" }
+      "primary": {
+        "label": "Trouvez votre point d'entrée",
+        "href": "/audiences"
+      },
+      "secondary": {
+        "label": "Explorer les capacités",
+        "href": "/capabilities"
+      }
     },
     "constant": {
       "label": "La constante",
       "title": "Ce que chaque secteur reçoit à l'identique",
       "items": [
-        { "title": "L'autorisation avant l'action", "body": "Un périmètre écrit et un registre d'autorisation précèdent tout travail — dans une banque, une usine ou une jeune pousse, à l'identique." },
-        { "title": "La preuve dès création", "body": "Les constats portent des fiches de preuve empreintées. Ce qui a été capturé est ce qui est examiné — partout." },
-        { "title": "La validation humaine", "body": "Un humain indépendant décide de chaque constat avant le rapport. Aucun secteur ne reçoit de conclusions purement machines." }
+        {
+          "title": "L'autorisation avant l'action",
+          "body": "Un périmètre écrit et un registre d'autorisation précèdent tout travail — dans une banque, une usine ou une jeune pousse, à l'identique."
+        },
+        {
+          "title": "La preuve dès création",
+          "body": "Les constats portent des fiches de preuve empreintées. Ce qui a été capturé est ce qui est examiné — partout."
+        },
+        {
+          "title": "La validation humaine",
+          "body": "Un humain indépendant décide de chaque constat avant le rapport. Aucun secteur ne reçoit de conclusions purement machines."
+        }
       ]
     },
     "sectors": {
@@ -36,7 +51,10 @@
         "La discipline d'autorisation correspond directement aux attentes de supervision",
         "Les constats doivent être reproductibles et attribuables — l'empreinte sert les deux"
       ],
-      "caps": ["Évaluations de sécurité", "Gestion des vulnérabilités"]
+      "caps": [
+        "Évaluations de sécurité",
+        "Gestion des vulnérabilités"
+      ]
     },
     {
       "id": "saas-technology",
@@ -47,7 +65,10 @@
         "Sécurité des applications intégrée au cycle de développement",
         "Des rapports qui passent entre l'ingénierie et les dirigeants sans distorsion"
       ],
-      "caps": ["Sécurité des applications", "Évaluations de sécurité"]
+      "caps": [
+        "Sécurité des applications",
+        "Évaluations de sécurité"
+      ]
     },
     {
       "id": "industrial-ot",
@@ -58,7 +79,10 @@
         "Retenue par conception — mettre en pause et consigner plutôt qu'improviser",
         "La connaissance OT comme discipline de premier plan, pas comme après-coup"
       ],
-      "caps": ["Sécurité des infrastructures et du cloud", "Évaluations de sécurité"]
+      "caps": [
+        "Sécurité des infrastructures et du cloud",
+        "Évaluations de sécurité"
+      ]
     },
     {
       "id": "healthcare",
@@ -69,7 +93,10 @@
         "Une conception d'intervention respectueuse de la vie privée",
         "La discipline de preuve pour les constats touchant des systèmes régulés"
       ],
-      "caps": ["Évaluations de sécurité", "Sécurité des infrastructures et du cloud"]
+      "caps": [
+        "Évaluations de sécurité",
+        "Sécurité des infrastructures et du cloud"
+      ]
     },
     {
       "id": "telecommunications",
@@ -80,7 +107,10 @@
         "Une automatisation gouvernée qui peut s'expliquer (suivi d'usage, audit)",
         "Limites de débit et maîtrise des budgets à l'échelle de l'organisation"
       ],
-      "caps": ["Sécurité des infrastructures et du cloud", "Posture de sécurité de l'IA"]
+      "caps": [
+        "Sécurité des infrastructures et du cloud",
+        "Posture de sécurité de l'IA"
+      ]
     },
     {
       "id": "insurance",
@@ -91,7 +121,10 @@
         "Une visibilité de posture qui corresponde à l'honnêteté actuarielle",
         "La discipline des questions fournisseur (celle que nous publions nous-mêmes)"
       ],
-      "caps": ["Évaluations de sécurité", "Gestion des vulnérabilités"]
+      "caps": [
+        "Évaluations de sécurité",
+        "Gestion des vulnérabilités"
+      ]
     },
     {
       "id": "public-institutions",
@@ -102,7 +135,10 @@
         "Méthodologie transparente avant tout mandat",
         "Étiquetage honnête du statut de développement"
       ],
-      "caps": ["Évaluations de sécurité", "Sécurité des infrastructures et du cloud"]
+      "caps": [
+        "Évaluations de sécurité",
+        "Sécurité des infrastructures et du cloud"
+      ]
     },
     {
       "id": "energy-utilities",
@@ -113,7 +149,10 @@
         "Une revue de posture consciente du changement",
         "L'auditabilité de chaque action menée sur le parc"
       ],
-      "caps": ["Sécurité des infrastructures et du cloud", "Gestion des vulnérabilités"]
+      "caps": [
+        "Sécurité des infrastructures et du cloud",
+        "Gestion des vulnérabilités"
+      ]
     },
     {
       "id": "logistics-transport",
@@ -124,7 +163,10 @@
         "La posture de frontières et d'identité sur des systèmes répartis",
         "Un cadrage pragmatique sur des parcs hétérogènes"
       ],
-      "caps": ["Gestion des vulnérabilités", "Sécurité des infrastructures et du cloud"]
+      "caps": [
+        "Gestion des vulnérabilités",
+        "Sécurité des infrastructures et du cloud"
+      ]
     },
     {
       "id": "retail-ecommerce",
@@ -135,7 +177,10 @@
         "Des fenêtres autorisées rapides avec preuves consignées",
         "La direction de surveillance de posture (à long terme)"
       ],
-      "caps": ["Sécurité des applications", "Évaluations de sécurité"]
+      "caps": [
+        "Sécurité des applications",
+        "Évaluations de sécurité"
+      ]
     }
   ],
   "note": "Aucune référence inventée : Harch Security n'a achevé aucun mandat dans aucun secteur. Ce qui est réel, c'est la discipline opératoire — énoncée ci-dessus, implémentée dans la plateforme, et la même qui portera chaque futur mandat."

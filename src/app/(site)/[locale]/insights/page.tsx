@@ -1,12 +1,13 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import type { AppHref } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { PageHero, LightSection, DarkSection } from "@/components/site/page-kit";
 import { StatusChip, type ChipState } from "@/components/site/brand-v3";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  return pageMetadata(locale, "knowledge.index.meta", "/knowledge");
+  return pageMetadata(locale, "knowledge.index.meta", "/insights");
 }
 
 export default async function KnowledgePage() {
@@ -16,7 +17,7 @@ export default async function KnowledgePage() {
     title: string;
     status: string;
     line: string;
-    href: string;
+    href: AppHref;
   }>;
 
   return (
@@ -25,8 +26,8 @@ export default async function KnowledgePage() {
         label={t("hero.label")}
         title={t("hero.title")}
         lede={t("hero.lede")}
-        primary={{ label: t("hero.primary.label"), href: t("hero.primary.href") }}
-        secondary={{ label: t("hero.secondary.label"), href: t("hero.secondary.href") }}
+        primary={{ label: t("hero.primary.label"), href: t("hero.primary.href") as AppHref }}
+        secondary={{ label: t("hero.secondary.label"), href: t("hero.secondary.href") as AppHref }}
       />
 
       {/* Three lanes */}

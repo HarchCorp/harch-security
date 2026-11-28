@@ -24,7 +24,8 @@
       "industries": "Industries",
       "platform": "Platform",
       "audiences": "Audiences",
-      "knowledge": "Knowledge"
+      "insights": "Knowledge",
+      "trust": "Trust"
     },
     "menus": {
       "capabilities": {
@@ -32,22 +33,46 @@
           {
             "label": "Service directions",
             "items": [
-              { "label": "Security assessments", "href": "/capabilities/security-assessments", "status": "in-development" },
-              { "label": "Vulnerability management", "href": "/capabilities/vulnerability-management", "status": "in-development" }
+              {
+                "label": "Security assessments",
+                "href": "/capabilities/security-assessments",
+                "status": "in-development"
+              },
+              {
+                "label": "Vulnerability management",
+                "href": "/capabilities/vulnerability-management",
+                "status": "in-development"
+              }
             ]
           },
           {
             "label": "Disciplines in preparation",
             "items": [
-              { "label": "Application security", "href": "/capabilities#application-security", "status": "in-development" },
-              { "label": "Infrastructure & cloud security", "href": "/capabilities#infrastructure-cloud", "status": "in-development" },
-              { "label": "AI security posture", "href": "/capabilities#ai-security-posture", "status": "in-development" }
+              {
+                "label": "Application security",
+                "href": "/capabilities#application-security",
+                "status": "in-development"
+              },
+              {
+                "label": "Infrastructure & cloud security",
+                "href": "/capabilities#infrastructure-cloud",
+                "status": "in-development"
+              },
+              {
+                "label": "AI security posture",
+                "href": "/capabilities#ai-security-posture",
+                "status": "in-development"
+              }
             ]
           },
           {
             "label": "Operating model",
             "items": [
-              { "label": "Methodology — how missions run", "href": "/capabilities/methodology", "status": "implemented" }
+              {
+                "label": "Methodology — how missions run",
+                "href": "/trust/methodology",
+                "status": "implemented"
+              }
             ]
           }
         ],
@@ -55,7 +80,7 @@
           "title": "What is mission orchestration?",
           "line": "The state machine that runs every engagement — and rejects illegal transitions.",
           "cta": "Read the methodology",
-          "href": "/capabilities/methodology"
+          "href": "/trust/methodology"
         }
       },
       "industries": {
@@ -63,21 +88,61 @@
           {
             "label": "Core sectors",
             "items": [
-              { "label": "Financial services", "href": "/industries#financial-services", "status": null },
-              { "label": "SaaS & technology", "href": "/industries#saas-technology", "status": null },
-              { "label": "Industry & OT", "href": "/industries#industrial-ot", "status": null },
-              { "label": "Healthcare", "href": "/industries#healthcare", "status": null },
-              { "label": "Telecommunications", "href": "/industries#telecommunications", "status": null }
+              {
+                "label": "Financial services",
+                "href": "/industries#financial-services",
+                "status": null
+              },
+              {
+                "label": "SaaS & technology",
+                "href": "/industries#saas-technology",
+                "status": null
+              },
+              {
+                "label": "Industry & OT",
+                "href": "/industries#industrial-ot",
+                "status": null
+              },
+              {
+                "label": "Healthcare",
+                "href": "/industries#healthcare",
+                "status": null
+              },
+              {
+                "label": "Telecommunications",
+                "href": "/industries#telecommunications",
+                "status": null
+              }
             ]
           },
           {
             "label": "Also serving",
             "items": [
-              { "label": "Insurance", "href": "/industries#insurance", "status": null },
-              { "label": "Public institutions", "href": "/industries#public-institutions", "status": null },
-              { "label": "Energy & utilities", "href": "/industries#energy-utilities", "status": null },
-              { "label": "Logistics & transport", "href": "/industries#logistics-transport", "status": null },
-              { "label": "Retail & e-commerce", "href": "/industries#retail-ecommerce", "status": null }
+              {
+                "label": "Insurance",
+                "href": "/industries#insurance",
+                "status": null
+              },
+              {
+                "label": "Public institutions",
+                "href": "/industries#public-institutions",
+                "status": null
+              },
+              {
+                "label": "Energy & utilities",
+                "href": "/industries#energy-utilities",
+                "status": null
+              },
+              {
+                "label": "Logistics & transport",
+                "href": "/industries#logistics-transport",
+                "status": null
+              },
+              {
+                "label": "Retail & e-commerce",
+                "href": "/industries#retail-ecommerce",
+                "status": null
+              }
             ]
           }
         ],
@@ -93,19 +158,51 @@
           {
             "label": "Foundation",
             "items": [
-              { "label": "Platform architecture", "href": "/platform/architecture", "status": "implemented" },
-              { "label": "Mission management", "href": "/platform/mission-management", "status": "implemented" },
-              { "label": "Model Gateway", "href": "/platform/model-gateway", "status": "implemented" },
-              { "label": "AI workforce", "href": "/platform/ai-workforce", "status": "implemented" }
+              {
+                "label": "Platform architecture",
+                "href": "/platform/architecture",
+                "status": "implemented"
+              },
+              {
+                "label": "Mission management",
+                "href": "/platform/task-lifecycle",
+                "status": "implemented"
+              },
+              {
+                "label": "Model Gateway",
+                "href": "/platform/model-gateway",
+                "status": "implemented"
+              },
+              {
+                "label": "AI workforce",
+                "href": "/platform/ai-workforce",
+                "status": "implemented"
+              }
             ]
           },
           {
             "label": "Assurance",
             "items": [
-              { "label": "Evidence system", "href": "/platform/evidence", "status": "implemented" },
-              { "label": "Human validation", "href": "/platform/validation", "status": "implemented" },
-              { "label": "Report finalization", "href": "/platform/reporting", "status": "implemented" },
-              { "label": "Operational infrastructure", "href": "/platform/operational-infrastructure", "status": "implemented" }
+              {
+                "label": "Evidence system",
+                "href": "/platform/evidence-engine",
+                "status": "implemented"
+              },
+              {
+                "label": "Human validation",
+                "href": "/platform/validation",
+                "status": "implemented"
+              },
+              {
+                "label": "Report finalization",
+                "href": "/platform/reporting",
+                "status": "implemented"
+              },
+              {
+                "label": "Operational infrastructure",
+                "href": "/platform/security-architecture",
+                "status": "implemented"
+              }
             ]
           }
         ],
@@ -121,19 +218,51 @@
           {
             "label": "Find your path",
             "items": [
-              { "label": "Business leaders", "href": "/audiences#business-leaders", "status": null },
-              { "label": "Security professionals", "href": "/audiences#security-professionals", "status": null },
-              { "label": "Developers & engineering", "href": "/audiences#developers-engineering", "status": null },
-              { "label": "IT directors", "href": "/audiences#it-directors", "status": null }
+              {
+                "label": "Business leaders",
+                "href": "/audiences#business-leaders",
+                "status": null
+              },
+              {
+                "label": "Security professionals",
+                "href": "/audiences#security-professionals",
+                "status": null
+              },
+              {
+                "label": "Developers & engineering",
+                "href": "/audiences#developers-engineering",
+                "status": null
+              },
+              {
+                "label": "IT directors",
+                "href": "/audiences#it-directors",
+                "status": null
+              }
             ]
           },
           {
             "label": "Sector & partners",
             "items": [
-              { "label": "Financial & insurance", "href": "/audiences#financial", "status": null },
-              { "label": "Industrial & OT", "href": "/audiences#industrial", "status": null },
-              { "label": "Public institutions", "href": "/audiences#public-sector", "status": null },
-              { "label": "Partners & integrators", "href": "/audiences#partners", "status": null }
+              {
+                "label": "Financial & insurance",
+                "href": "/audiences#financial",
+                "status": null
+              },
+              {
+                "label": "Industrial & OT",
+                "href": "/audiences#industrial",
+                "status": null
+              },
+              {
+                "label": "Public institutions",
+                "href": "/audiences#public-sector",
+                "status": null
+              },
+              {
+                "label": "Partners & integrators",
+                "href": "/audiences#partners",
+                "status": null
+              }
             ]
           }
         ],
@@ -144,21 +273,41 @@
           "href": "/audiences"
         }
       },
-      "knowledge": {
+      "insights": {
         "groups": [
           {
             "label": "Library",
             "items": [
-              { "label": "Knowledge index", "href": "/knowledge", "status": null },
-              { "label": "Security concepts", "href": "/knowledge/concepts", "status": "in-development" },
-              { "label": "Glossary A–Z", "href": "/knowledge#glossary", "status": "in-development" },
-              { "label": "Research", "href": "/knowledge#research", "status": "long-term" }
+              {
+                "label": "Knowledge index",
+                "href": "/insights",
+                "status": null
+              },
+              {
+                "label": "Security concepts",
+                "href": "/insights/concepts",
+                "status": "in-development"
+              },
+              {
+                "label": "Glossary A–Z",
+                "href": "/insights#glossary",
+                "status": "in-development"
+              },
+              {
+                "label": "Research",
+                "href": "/insights#research",
+                "status": "long-term"
+              }
             ]
           },
           {
             "label": "The record",
             "items": [
-              { "label": "Engineering documents & ADRs", "href": "/company#record", "status": null }
+              {
+                "label": "Engineering documents & ADRs",
+                "href": "/about#record",
+                "status": null
+              }
             ]
           }
         ],
@@ -166,24 +315,72 @@
           "title": "The platform vocabulary",
           "line": "Every term this site uses, defined the way we use it.",
           "cta": "Open the library",
-          "href": "/knowledge"
+          "href": "/insights"
         }
       }
     },
     "audiencePanel": {
       "items": [
-        { "id": "business-leaders", "label": "I lead an organization", "line": "Risk language, the honesty ledger, the validation story." },
-        { "id": "security-professionals", "label": "I defend one", "line": "Evidence model, validation rules, the proof table." },
-        { "id": "it-directors", "label": "I run the infrastructure", "line": "Architecture, tenant isolation, model governance." },
-        { "id": "developers-engineering", "label": "I build the software", "line": "AppSec direction, agent permissions, the engineering record." },
-        { "id": "saas", "label": "I operate a SaaS", "line": "Multi-tenant discipline, reporting, honest status." },
-        { "id": "financial", "label": "I answer to a regulator", "line": "Authorization first, evidence trail, regulatory context." },
-        { "id": "industrial", "label": "I run a plant", "line": "Scope-first rules, OT primer, restraint by design." },
-        { "id": "healthcare", "label": "I protect health data", "line": "Data handling, assessment direction, privacy." },
-        { "id": "telecom", "label": "I operate a network", "line": "Architecture depth, gateway policy, scale honesty." },
-        { "id": "public-sector", "label": "I serve a public institution", "line": "Bilingual parity, methodology, who is building this." },
-        { "id": "partners", "label": "I integrate technology", "line": "Where the platform ends and your systems begin." },
-        { "id": "other-organizations", "label": "Another requirement", "line": "Start at capabilities; find your own path." }
+        {
+          "id": "business-leaders",
+          "label": "I lead an organization",
+          "line": "Risk language, the honesty ledger, the validation story."
+        },
+        {
+          "id": "security-professionals",
+          "label": "I defend one",
+          "line": "Evidence model, validation rules, the proof table."
+        },
+        {
+          "id": "it-directors",
+          "label": "I run the infrastructure",
+          "line": "Architecture, tenant isolation, model governance."
+        },
+        {
+          "id": "developers-engineering",
+          "label": "I build the software",
+          "line": "AppSec direction, agent permissions, the engineering record."
+        },
+        {
+          "id": "saas",
+          "label": "I operate a SaaS",
+          "line": "Multi-tenant discipline, reporting, honest status."
+        },
+        {
+          "id": "financial",
+          "label": "I answer to a regulator",
+          "line": "Authorization first, evidence trail, regulatory context."
+        },
+        {
+          "id": "industrial",
+          "label": "I run a plant",
+          "line": "Scope-first rules, OT primer, restraint by design."
+        },
+        {
+          "id": "healthcare",
+          "label": "I protect health data",
+          "line": "Data handling, assessment direction, privacy."
+        },
+        {
+          "id": "telecom",
+          "label": "I operate a network",
+          "line": "Architecture depth, gateway policy, scale honesty."
+        },
+        {
+          "id": "public-sector",
+          "label": "I serve a public institution",
+          "line": "Bilingual parity, methodology, who is building this."
+        },
+        {
+          "id": "partners",
+          "label": "I integrate technology",
+          "line": "Where the platform ends and your systems begin."
+        },
+        {
+          "id": "other-organizations",
+          "label": "Another requirement",
+          "line": "Start at capabilities; find your own path."
+        }
       ]
     }
   },
@@ -198,35 +395,80 @@
       {
         "label": "Site",
         "links": [
-          { "label": "Home", "href": "/" },
-          { "label": "Capabilities", "href": "/capabilities" },
-          { "label": "Platform", "href": "/platform" },
-          { "label": "Company", "href": "/company" },
-          { "label": "Contact", "href": "/contact" }
+          {
+            "label": "Home",
+            "href": "/"
+          },
+          {
+            "label": "Capabilities",
+            "href": "/capabilities"
+          },
+          {
+            "label": "Platform",
+            "href": "/platform"
+          },
+          {
+            "label": "Company",
+            "href": "/about"
+          },
+          {
+            "label": "Contact",
+            "href": "/contact"
+          }
         ]
       },
       {
         "label": "Direction",
         "links": [
-          { "label": "Industries", "href": "/industries" },
-          { "label": "Audiences", "href": "/audiences" },
-          { "label": "Trust & methodology", "href": "/trust" },
-          { "label": "Knowledge", "href": "/knowledge" }
+          {
+            "label": "Industries",
+            "href": "/industries"
+          },
+          {
+            "label": "Audiences",
+            "href": "/audiences"
+          },
+          {
+            "label": "Trust & methodology",
+            "href": "/trust"
+          },
+          {
+            "label": "Knowledge",
+            "href": "/insights"
+          }
         ]
       },
       {
         "label": "Legal",
         "links": [
-          { "label": "Privacy notice", "href": "/legal/privacy", "note": "skeleton" },
-          { "label": "Terms of use", "href": "/legal/terms", "note": "skeleton" },
-          { "label": "Cookies", "href": "/legal/cookies", "note": "skeleton" }
+          {
+            "label": "Privacy notice",
+            "href": "/legal/privacy",
+            "note": "skeleton"
+          },
+          {
+            "label": "Terms of use",
+            "href": "/legal/terms",
+            "note": "skeleton"
+          },
+          {
+            "label": "Cookies",
+            "href": "/legal/cookies",
+            "note": "skeleton"
+          }
         ]
       },
       {
         "label": "Account",
         "links": [
-          { "label": "Operator login", "href": "/login" },
-          { "label": "HarchCorp on GitHub", "href": "https://github.com/HarchCorp" }
+          {
+            "label": "Operator login",
+            "href": "/login"
+          },
+          {
+            "label": "HarchCorp on GitHub",
+            "href": "https://github.com/HarchCorp"
+          }
         ]
       }
     ]
@@ -238,7 +480,7 @@
     "cta": "Return to base",
     "ctaHref": "/",
     "secondary": "Open the sitemap",
-    "secondaryHref": "/knowledge"
+    "secondaryHref": "/insights"
   },
   "lang": {
     "en": "English",

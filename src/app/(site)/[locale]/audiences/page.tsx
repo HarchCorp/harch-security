@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { pageMetadata } from "@/lib/seo";
 import { PageHero, LightSection, DarkSection } from "@/components/site/page-kit";
+import type { AppHref } from "@/i18n/navigation";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -13,7 +14,7 @@ export default async function AudiencesPage() {
     id: string;
     label: string;
     oneLine: string;
-    steps: Array<{ title: string; body: string; href: string; link: string }>;
+    steps: Array<{ title: string; body: string; href: AppHref; link: string }>;
   }>;
 
   return (
@@ -22,8 +23,8 @@ export default async function AudiencesPage() {
         label={t("index.hero.label")}
         title={t("index.hero.title")}
         lede={t("index.hero.lede")}
-        primary={{ label: t("index.hero.primary.label"), href: t("index.hero.primary.href") }}
-        secondary={{ label: t("index.hero.secondary.label"), href: t("index.hero.secondary.href") }}
+        primary={{ label: t("index.hero.primary.label"), href: t("index.hero.primary.href") as AppHref }}
+        secondary={{ label: t("index.hero.secondary.label"), href: t("index.hero.secondary.href") as AppHref }}
       />
 
       {/* Journey tiles — 12 audience sections, each with its step path */}

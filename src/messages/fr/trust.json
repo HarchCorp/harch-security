@@ -8,17 +8,39 @@
       "label": "Confiance",
       "title": "La confiance, architecturée plutôt qu'affirmée",
       "lede": "Les pages de confiance affirment d'ordinaire. Celles-ci cartographient : chaque règle — autorisation, supervision, gouvernance, protection des données — est énoncée avec son lieu d'application dans la plateforme et ce qu'elle n'est pas encore. L'écart entre les deux n'est jamais caché.",
-      "primary": { "label": "Autorisation client", "href": "/trust/authorization" },
-      "secondary": { "label": "Protection des données", "href": "/trust/data-protection" }
+      "primary": {
+        "label": "Autorisation client",
+        "href": "/trust/authorization"
+      },
+      "secondary": {
+        "label": "Protection des données",
+        "href": "/trust/data-protection"
+      }
     },
     "pillars": {
       "label": "Les quatre piliers",
       "title": "Ce qui est appliqué, où",
       "items": [
-        { "title": "Autorisation", "body": "Le périmètre écrit précède l'action ; classification imposée à l'entrée.", "href": "/trust/authorization" },
-        { "title": "Supervision humaine", "body": "Les machines proposent ; des humains autorisés décident ; la trace conserve les deux.", "href": "/trust/human-oversight" },
-        { "title": "Gouvernance", "body": "Droits de décision, gouvernance des modèles et règle de non-basculement.", "href": "/trust/governance" },
-        { "title": "Protection des données", "body": "Synthétique uniquement par défaut : ce qui peut entrer, ce qui n'entre jamais.", "href": "/trust/data-protection" }
+        {
+          "title": "Autorisation",
+          "body": "Le périmètre écrit précède l'action ; classification imposée à l'entrée.",
+          "href": "/trust/authorization"
+        },
+        {
+          "title": "Supervision humaine",
+          "body": "Les machines proposent ; des humains autorisés décident ; la trace conserve les deux.",
+          "href": "/trust/human-oversight"
+        },
+        {
+          "title": "Gouvernance",
+          "body": "Droits de décision, gouvernance des modèles et règle de non-basculement.",
+          "href": "/trust/governance"
+        },
+        {
+          "title": "Protection des données",
+          "body": "Synthétique uniquement par défaut : ce qui peut entrer, ce qui n'entre jamais.",
+          "href": "/trust/data-protection"
+        }
       ]
     }
   },
@@ -36,10 +58,26 @@
       "label": "L'échelle",
       "title": "L'autorisation, en quatre échelons",
       "rows": [
-        { "num": "01", "title": "Le registre d'autorisation", "body": "Un artefact enregistré : ce qui est autorisé, par qui, pour quel mandat. Il existe avant la première tâche et survit à la mission." },
-        { "num": "02", "title": "Le périmètre qu'il définit", "body": "Cibles et frontières écrites par mandat. Les tâches de la mission référencent le périmètre ; la plateforme n'agit pas hors frontières écrites." },
-        { "num": "03", "title": "La classification à l'entrée", "body": "La classification des données est imposée à la passerelle : SYNTHETIC uniquement par défaut. Aujourd'hui, rien de réel n'entre — c'est le défaut, pas une aspiration." },
-        { "num": "04", "title": "Changer avec consentement", "body": "Les changements de périmètre sont des décisions consignées, pas des découvertes. La piste d'audit porte l'historique d'autorisation du mandat." }
+        {
+          "num": "01",
+          "title": "Le registre d'autorisation",
+          "body": "Un artefact enregistré : ce qui est autorisé, par qui, pour quel mandat. Il existe avant la première tâche et survit à la mission."
+        },
+        {
+          "num": "02",
+          "title": "Le périmètre qu'il définit",
+          "body": "Cibles et frontières écrites par mandat. Les tâches de la mission référencent le périmètre ; la plateforme n'agit pas hors frontières écrites."
+        },
+        {
+          "num": "03",
+          "title": "La classification à l'entrée",
+          "body": "La classification des données est imposée à la passerelle : SYNTHETIC uniquement par défaut. Aujourd'hui, rien de réel n'entre — c'est le défaut, pas une aspiration."
+        },
+        {
+          "num": "04",
+          "title": "Changer avec consentement",
+          "body": "Les changements de périmètre sont des décisions consignées, pas des découvertes. La piste d'audit porte l'historique d'autorisation du mandat."
+        }
       ]
     }
   },
@@ -57,9 +95,21 @@
       "label": "Les règles",
       "title": "Trois règles qui rendent la supervision réelle",
       "rows": [
-        { "num": "01", "title": "La porte est obligatoire", "body": "Il n'existe aucun chemin de code d'un constat proposé vers un rapport qui contourne la validation humaine. La porte n'est ni optionnelle, ni configurable." },
-        { "num": "02", "title": "L'indépendance est structurelle", "body": "La plateforme compare l'exécutant de la tâche à l'utilisateur validant et rejette l'auto-validation. La règle est une condition du chemin de code, couverte par des tests." },
-        { "num": "03", "title": "Le rejet est conservé", "body": "Les constats rejetés restent dans le registre avec leurs rejets. La trace montre toute l'histoire des décisions — l'audit que vous exigeriez de quiconque vous audite." }
+        {
+          "num": "01",
+          "title": "La porte est obligatoire",
+          "body": "Il n'existe aucun chemin de code d'un constat proposé vers un rapport qui contourne la validation humaine. La porte n'est ni optionnelle, ni configurable."
+        },
+        {
+          "num": "02",
+          "title": "L'indépendance est structurelle",
+          "body": "La plateforme compare l'exécutant de la tâche à l'utilisateur validant et rejette l'auto-validation. La règle est une condition du chemin de code, couverte par des tests."
+        },
+        {
+          "num": "03",
+          "title": "Le rejet est conservé",
+          "body": "Les constats rejetés restent dans le registre avec leurs rejets. La trace montre toute l'histoire des décisions — l'audit que vous exigeriez de quiconque vous audite."
+        }
       ]
     }
   },
@@ -77,9 +127,21 @@
       "label": "Les règles",
       "title": "Trois garanties",
       "rows": [
-        { "num": "01", "title": "Droits de décision par rôles", "body": "Cinq rôles — OWNER, ADMIN, ANALYST, VALIDATOR, VIEWER — avec permissions appliquées dans le code. Les actions sensibles sont authentifiées et cloisonnées par client." },
-        { "num": "02", "title": "Accès aux modèles gouverné", "body": "La passerelle de modèles est la seule route vers tout fournisseur : registre, précédence des politiques, budgets, limites, suivi d'usage à chaque appel — refus compris." },
-        { "num": "03", "title": "La règle de non-basculement", "body": "Si un fournisseur est indisponible, les opérations se mettent en pause et la pause est consignée contre le fournisseur demandé. Rien n'est réacheminé sans décision explicite." }
+        {
+          "num": "01",
+          "title": "Droits de décision par rôles",
+          "body": "Cinq rôles — OWNER, ADMIN, ANALYST, VALIDATOR, VIEWER — avec permissions appliquées dans le code. Les actions sensibles sont authentifiées et cloisonnées par client."
+        },
+        {
+          "num": "02",
+          "title": "Accès aux modèles gouverné",
+          "body": "La passerelle de modèles est la seule route vers tout fournisseur : registre, précédence des politiques, budgets, limites, suivi d'usage à chaque appel — refus compris."
+        },
+        {
+          "num": "03",
+          "title": "La règle de non-basculement",
+          "body": "Si un fournisseur est indisponible, les opérations se mettent en pause et la pause est consignée contre le fournisseur demandé. Rien n'est réacheminé sans décision explicite."
+        }
       ]
     }
   },
@@ -97,9 +159,21 @@
       "label": "Les règles",
       "title": "Ce qui protège ce qui entre",
       "rows": [
-        { "num": "01", "title": "La classification à la frontière", "body": "La passerelle évalue la classification des données contre une liste avant tout appel de modèle. SYNTHETIC uniquement est le défaut appliqué, pas un énoncé de posture." },
-        { "num": "02", "title": "Le cloisonnement des clients", "body": "Chaque requête est cloisonnée par client depuis le contexte de session. L'isolement est vérifié par des tests d'intégration — la preuve ennuyeuse qui compte le plus." },
-        { "num": "03", "title": "La piste d'audit", "body": "Acteur, action, entité, métadonnées — en ajout seul pour chaque changement sensible. La trace répond de ce qui s'est passé sans dépendre de la mémoire de quiconque." }
+        {
+          "num": "01",
+          "title": "La classification à la frontière",
+          "body": "La passerelle évalue la classification des données contre une liste avant tout appel de modèle. SYNTHETIC uniquement est le défaut appliqué, pas un énoncé de posture."
+        },
+        {
+          "num": "02",
+          "title": "Le cloisonnement des clients",
+          "body": "Chaque requête est cloisonnée par client depuis le contexte de session. L'isolement est vérifié par des tests d'intégration — la preuve ennuyeuse qui compte le plus."
+        },
+        {
+          "num": "03",
+          "title": "La piste d'audit",
+          "body": "Acteur, action, entité, métadonnées — en ajout seul pour chaque changement sensible. La trace répond de ce qui s'est passé sans dépendre de la mémoire de quiconque."
+        }
       ]
     }
   }

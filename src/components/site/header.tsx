@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
+import type { AppHref } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import {
   ArrowRight,
@@ -16,7 +17,7 @@ import type { ChipState } from "./brand-v3";
 
 interface MenuItem {
   label: string;
-  href: string;
+  href: AppHref;
   status?: ChipState | null;
 }
 interface MenuGroup {
@@ -25,7 +26,7 @@ interface MenuGroup {
 }
 interface MenuData {
   groups: MenuGroup[];
-  promo: { title: string; line: string; cta: string; href: string };
+  promo: { title: string; line: string; cta: string; href: AppHref };
 }
 interface AudienceEntry {
   id: string;
@@ -38,7 +39,7 @@ const FAMILIES = [
   { key: "industries", path: "/industries" },
   { key: "platform", path: "/platform" },
   { key: "audiences", path: "/audiences" },
-  { key: "knowledge", path: "/knowledge" },
+  { key: "insights", path: "/insights" },
 ] as const;
 
 type FamilyKey = (typeof FAMILIES)[number]["key"];
@@ -330,7 +331,7 @@ export function SiteHeader() {
                 {audiences.map((a) => (
                   <Link
                     key={a.id}
-                    href={`/audiences#${a.id}`}
+                    href={`/audiences#${a.id}` as AppHref}
                     onClick={closeAll}
                     className="group rounded-2xl border border-neutral-200 bg-white p-6 transition-colors hover:border-neutral-400"
                   >
@@ -357,7 +358,7 @@ export function SiteHeader() {
               {audiences.slice(0, 6).map((a) => (
                 <li key={a.id}>
                   <Link
-                    href={`/audiences#${a.id}`}
+                    href={`/audiences#${a.id}` as AppHref}
                     onClick={closeAll}
                     className="text-body font-medium text-neutral-700 hover:text-neutral-950"
                   >

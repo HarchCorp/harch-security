@@ -7,7 +7,10 @@
     "label": "Contact",
     "title": "Talk to the engineering project",
     "lede": "The honest conversion point of a development-stage company is a conversation, not a sales cycle. No demos of what does not exist, no pricing for what is not sold — a direct line to the people building the instrument.",
-    "secondary": { "label": "About the company", "href": "/company" }
+    "secondary": {
+      "label": "About the company",
+      "href": "/about"
+    }
   },
   "channels": {
     "label": "Channels",

@@ -191,13 +191,13 @@
       {
         "label": "Le vocabulaire",
         "line": "Chaque terme employé sur ce site — mission, preuve, validation — défini comme nous l'employons.",
-        "href": "/knowledge",
+        "href": "/insights",
         "cta": "Ouvrir la bibliothèque"
       },
       {
         "label": "Le registre d'ingénierie",
         "line": "10 documents d'ingénierie et 6 registres de décision d'architecture : les décisions réelles, publiées.",
-        "href": "/company#record",
+        "href": "/about#record",
         "cta": "Lire le registre"
       }
     ]
@@ -211,7 +211,7 @@
     },
     "secondary": {
       "label": "L'entreprise",
-      "href": "/company"
+      "href": "/about"
     },
     "footnote": "Harch Security est un projet en phase de développement de HarchCorp."
   }

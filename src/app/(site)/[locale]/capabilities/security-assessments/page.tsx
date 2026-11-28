@@ -5,6 +5,7 @@ import { PageHero, LightSection, DarkSection } from "@/components/site/page-kit"
 import { Breadcrumbs } from "@/components/site/brand-v3";
 import { BreadcrumbJsonLd } from "@/components/site/jsonld";
 import { StatusChip } from "@/components/site/brand-v3";
+import type { AppHref } from "@/i18n/navigation";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -45,8 +46,8 @@ export default async function SecurityAssessmentsPage() {
         statusPayload={t("hero.statusPayload")}
         substrate={t("hero.substrate")}
         substratePayload={t("hero.substratePayload")}
-        primary={{ label: t("hero.primary.label"), href: t("hero.primary.href") }}
-        secondary={{ label: t("hero.secondary.label"), href: t("hero.secondary.href") }}
+        primary={{ label: t("hero.primary.label"), href: t("hero.primary.href") as AppHref }}
+        secondary={{ label: t("hero.secondary.label"), href: t("hero.secondary.href") as AppHref }}
       />
 
       <LightSection label={t("principles.label")} title={t("principles.title")}>

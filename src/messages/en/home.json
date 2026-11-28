@@ -191,13 +191,13 @@
       {
         "label": "The vocabulary",
         "line": "Every term this site uses — mission, evidence, validation — defined the way we use it.",
-        "href": "/knowledge",
+        "href": "/insights",
         "cta": "Open the library"
       },
       {
         "label": "The engineering record",
         "line": "10 engineering documents and 6 architecture decision records: the actual decisions, published.",
-        "href": "/company#record",
+        "href": "/about#record",
         "cta": "Read the record"
       }
     ]
@@ -211,7 +211,7 @@
     },
     "secondary": {
       "label": "About the company",
-      "href": "/company"
+      "href": "/about"
     },
     "footnote": "Harch Security is a development-stage project of HarchCorp."
   }

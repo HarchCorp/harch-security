@@ -5,10 +5,11 @@ import { PageHero, LightSection, DarkSection, EditorialRows } from "@/components
 import { Breadcrumbs } from "@/components/site/brand-v3";
 import { BreadcrumbJsonLd } from "@/components/site/jsonld";
 import { MissionLifecycle } from "@/components/site/lifecycle";
+import type { AppHref } from "@/i18n/navigation";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  return pageMetadata(locale, "capabilities.methodology.meta", "/capabilities/methodology");
+  return pageMetadata(locale, "capabilities.methodology.meta", "/trust/methodology");
 }
 
 export default async function MethodologyPage() {
@@ -24,14 +25,14 @@ export default async function MethodologyPage() {
       <BreadcrumbJsonLd
         locale={locale}
         items={[
-          { name: tFamily("capabilities"), path: "/capabilities" },
-          { name: page_title, path: "/capabilities/methodology" },
+          { name: tFamily("trust"), path: "/trust" },
+          { name: page_title, path: "/trust/methodology" },
         ]}
       />
       <div className="mx-auto max-w-wide px-6 pt-4 md:px-12 xl:px-24">
         <Breadcrumbs
           homeLabel={locale === "fr" ? "Accueil" : "Home"}
-          items={[{ label: tFamily("capabilities"), href: "/capabilities" }, { label: page_title }]}
+          items={[{ label: tFamily("trust"), href: "/trust" }, { label: page_title }]}
         />
       </div>
 
@@ -39,8 +40,8 @@ export default async function MethodologyPage() {
         label={t("hero.label")}
         title={t("hero.title")}
         lede={t("hero.lede")}
-        primary={{ label: t("hero.primary.label"), href: t("hero.primary.href") }}
-        secondary={{ label: t("hero.secondary.label"), href: t("hero.secondary.href") }}
+        primary={{ label: t("hero.primary.label"), href: t("hero.primary.href") as AppHref }}
+        secondary={{ label: t("hero.secondary.label"), href: t("hero.secondary.href") as AppHref }}
       />
 
       {/* Six phases — chapter ledger */}

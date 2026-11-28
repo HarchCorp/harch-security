@@ -2,10 +2,11 @@ import { getTranslations } from "next-intl/server";
 import { pageMetadata } from "@/lib/seo";
 import { PageHero, LightSection, DarkSection, EditorialRows, HonestSplit } from "@/components/site/page-kit";
 import { StatusChip, type ChipState } from "@/components/site/brand-v3";
+import type { AppHref } from "@/i18n/navigation";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  return pageMetadata(locale, "company.meta", "/company");
+  return pageMetadata(locale, "company.meta", "/about");
 }
 
 export default async function CompanyPage() {
@@ -31,8 +32,8 @@ export default async function CompanyPage() {
         title={t("hero.title")}
         lede={t("hero.lede")}
         stats={stats}
-        primary={{ label: t("hero.primary.label"), href: t("hero.primary.href") }}
-        secondary={{ label: t("hero.secondary.label"), href: t("hero.secondary.href") }}
+        primary={{ label: t("hero.primary.label"), href: t("hero.primary.href") as AppHref }}
+        secondary={{ label: t("hero.secondary.label"), href: t("hero.secondary.href") as AppHref }}
       />
 
       <LightSection label={t("vision.label")} title={t("vision.title")}>

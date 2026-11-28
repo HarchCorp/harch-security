@@ -2,6 +2,7 @@
 // section shells. Server-safe building blocks for the 28 pages.
 
 import { Link } from "@/i18n/navigation";
+import type { AppHref } from "@/i18n/navigation";
 import {
   SectionLabel,
   SectionTitle,
@@ -38,8 +39,8 @@ export function PageHero({
   substrate?: string;
   substratePayload?: string;
   stats?: Array<{ key: string; value: string; accent?: boolean }>;
-  primary?: { label: string; href: string };
-  secondary?: { label: string; href: string };
+  primary?: { label: string; href: AppHref };
+  secondary?: { label: string; href: AppHref };
   id?: string;
 }) {
   return (
@@ -230,10 +231,10 @@ export function CardGrid({
   columns = 4,
   hrefs,
 }: {
-  items: Array<{ title: string; body: string; href?: string }>;
+  items: Array<{ title: string; body: string; href?: AppHref }>;
   dark?: boolean;
   columns?: 2 | 3 | 4;
-  hrefs?: Array<string | undefined>;
+  hrefs?: Array<AppHref | undefined>;
 }) {
   const colClass =
     columns === 4
@@ -257,7 +258,7 @@ function CardCell({
 }: {
   item: { title: string; body: string };
   dark: boolean;
-  href?: string;
+  href?: AppHref;
 }) {
   const className = `rounded-2xl border p-8 transition-colors ${
     dark

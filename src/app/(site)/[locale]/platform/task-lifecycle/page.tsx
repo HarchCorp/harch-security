@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import type { AppHref } from "@/i18n/navigation";
 import { pageMetadata, pageTitle } from "@/lib/seo";
 import { PageHero, LightSection, DarkSection } from "@/components/site/page-kit";
 import { Breadcrumbs } from "@/components/site/brand-v3";
@@ -8,7 +9,7 @@ import { BreadcrumbJsonLd } from "@/components/site/jsonld";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  return pageMetadata(locale, "platform.missionManagement.meta", "/platform/mission-management");
+  return pageMetadata(locale, "platform.missionManagement.meta", "/platform/task-lifecycle");
 }
 
 export default async function MissionManagementPage() {
@@ -24,7 +25,7 @@ export default async function MissionManagementPage() {
         locale={locale}
         items={[
           { name: tFamily("platform"), path: "/platform" },
-          { name: page_title, path: "/platform/mission-management" },
+          { name: page_title, path: "/platform/task-lifecycle" },
         ]}
       />
       <div className="mx-auto max-w-wide px-6 pt-4 md:px-12 xl:px-24">
@@ -58,7 +59,7 @@ export default async function MissionManagementPage() {
         </p>
         <div className="mt-8">
           <Link
-            href={t("cta.href")}
+            href={t("cta.href") as AppHref}
             className="inline-flex min-h-12 items-center justify-center gap-2 bg-emerald-500 px-8 text-caption font-semibold uppercase tracking-wider text-white transition-colors hover:bg-emerald-400"
           >
             {t("cta.label")}

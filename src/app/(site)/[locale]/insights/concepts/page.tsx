@@ -8,7 +8,7 @@ import { StatusChip } from "@/components/site/brand-v3";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  return pageMetadata(locale, "knowledge.concepts.meta", "/knowledge/concepts");
+  return pageMetadata(locale, "knowledge.concepts.meta", "/insights/concepts");
 }
 
 export default async function ConceptsPage() {
@@ -23,14 +23,14 @@ export default async function ConceptsPage() {
       <BreadcrumbJsonLd
         locale={locale}
         items={[
-          { name: locale === "fr" ? "Savoirs" : "Knowledge", path: "/knowledge" },
-          { name: page_title, path: "/knowledge/concepts" },
+          { name: locale === "fr" ? "Connaissances" : "Insights", path: "/insights" },
+          { name: page_title, path: "/insights/concepts" },
         ]}
       />
       <div className="mx-auto max-w-wide px-6 pt-4 md:px-12 xl:px-24">
         <Breadcrumbs
           homeLabel={locale === "fr" ? "Accueil" : "Home"}
-          items={[{ label: locale === "fr" ? "Savoirs" : "Knowledge", href: "/knowledge" }, { label: page_title }]}
+          items={[{ label: locale === "fr" ? "Connaissances" : "Insights", href: "/insights" }, { label: page_title }]}
         />
       </div>
 

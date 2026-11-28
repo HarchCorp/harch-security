@@ -9,19 +9,15 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
   reactStrictMode: false,
-  // Legacy-route reconciliation (docs/research/03 §4.4):
-  // - /technology and /methodology are superseded by the new IA (301).
+  // Legacy-route reconciliation:
+  // - /technology and /methodology legacy 301s are handled in the locale
+  //   middleware (src/middleware.ts LEGACY_MAP) against the canonical
+  //   /en/… tree, so they are deliberately NOT duplicated here.
   // - The authenticated application moved from /platform/* to /console/*;
   //   bookmarks are redirected (temporary, so future adjustments stay cheap).
-  //   /platform itself is now a PUBLIC page, so it must not appear here.
+  //   /platform itself is a PUBLIC page, so it must not appear here.
   async redirects() {
     return [
-      { source: "/technology", destination: "/platform", permanent: true },
-      {
-        source: "/methodology",
-        destination: "/capabilities/methodology",
-        permanent: true,
-      },
       {
         source: "/platform/missions",
         destination: "/console/missions",

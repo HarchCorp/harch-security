@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import type { AppHref } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { PageHero, LightSection, DarkSection } from "@/components/site/page-kit";
 import { MissionStage } from "@/components/site/mission-stage";
@@ -15,7 +16,7 @@ export default async function PlatformPage() {
   const tChips = await getTranslations("common.chips");
 
   const stats = t.raw("hero.stats") as Array<{ key: string; value: string; accent?: boolean }>;
-  const modules = t.raw("modules.items") as Array<{ title: string; line: string; href: string }>;
+  const modules = t.raw("modules.items") as Array<{ title: string; line: string; href: AppHref }>;
 
   return (
     <>
@@ -25,8 +26,8 @@ export default async function PlatformPage() {
         lede={t("hero.lede")}
         honestyLine={t("hero.statusNote")}
         stats={stats}
-        primary={{ label: t("hero.primary.label"), href: t("hero.primary.href") }}
-        secondary={{ label: t("hero.secondary.label"), href: t("hero.secondary.href") }}
+        primary={{ label: t("hero.primary.label"), href: t("hero.primary.href") as AppHref }}
+        secondary={{ label: t("hero.secondary.label"), href: t("hero.secondary.href") as AppHref }}
       />
 
       {/* The Tesla stage — the pipeline story */}

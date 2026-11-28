@@ -14,10 +14,22 @@
     },
     "title": "Avis de confidentialité",
     "sections": [
-      { "heading": "Ce que ce site collecte", "body": "[VÉRIFICATION EN ATTENTE] Marqueur de périmètre : le site public ne pose aujourd'hui aucun cookie d'analyse ; le formulaire de contact range ce que vous soumettez (nom, courriel, message, choix de public) dans la base de développement de la plateforme." },
-      { "heading": "Où vivent les données", "body": "[VÉRIFICATION EN ATTENTE] Marqueur de périmètre : la base de la plateforme en phase de développement ; aucun processeur tiers ne reçoit le contenu du formulaire." },
-      { "heading": "Vos choix", "body": "[VÉRIFICATION EN ATTENTE] Marqueur de périmètre : les demandes de suppression et d'accès sont honorées via la route de contact." },
-      { "heading": "Versions linguistiques", "body": "[VÉRIFICATION EN ATTENTE] Les versions anglaise et française porteront un périmètre juridique identique." }
+      {
+        "heading": "Ce que ce site collecte",
+        "body": "[VÉRIFICATION EN ATTENTE] Marqueur de périmètre : le site public ne pose aujourd'hui aucun cookie d'analyse ; le formulaire de contact range ce que vous soumettez (nom, courriel, message, choix de public) dans la base de développement de la plateforme."
+      },
+      {
+        "heading": "Où vivent les données",
+        "body": "[VÉRIFICATION EN ATTENTE] Marqueur de périmètre : la base de la plateforme en phase de développement ; aucun processeur tiers ne reçoit le contenu du formulaire."
+      },
+      {
+        "heading": "Vos choix",
+        "body": "[VÉRIFICATION EN ATTENTE] Marqueur de périmètre : les demandes de suppression et d'accès sont honorées via la route de contact."
+      },
+      {
+        "heading": "Versions linguistiques",
+        "body": "[VÉRIFICATION EN ATTENTE] Les versions anglaise et française porteront un périmètre juridique identique."
+      }
     ]
   },
   "terms": {
@@ -27,10 +39,22 @@
     },
     "title": "Conditions d'utilisation",
     "sections": [
-      { "heading": "Nature de ce site", "body": "[VÉRIFICATION EN ATTENTE] Marqueur de périmètre : une préversion en phase de développement ; aucun service commercial n'est offert ni suggéré." },
-      { "heading": "Accès opérateur", "body": "[VÉRIFICATION EN ATTENTE] Marqueur de périmètre : les zones de connexion opérateur sont restreintes ; usage autorisé uniquement." },
-      { "heading": "Responsabilité et exactitude", "body": "[VÉRIFICATION EN ATTENTE] Marqueur de périmètre : le contenu décrit la plateforme comme implémentée ou planifiée ; les étiquettes d'honnêteté sont le contrat du site avec lui-même." },
-      { "heading": "Cadre applicable", "body": "[VÉRIFICATION EN ATTENTE] Juridiction et droit applicable en attente de vérification." }
+      {
+        "heading": "Nature de ce site",
+        "body": "[VÉRIFICATION EN ATTENTE] Marqueur de périmètre : une préversion en phase de développement ; aucun service commercial n'est offert ni suggéré."
+      },
+      {
+        "heading": "Accès opérateur",
+        "body": "[VÉRIFICATION EN ATTENTE] Marqueur de périmètre : les zones de connexion opérateur sont restreintes ; usage autorisé uniquement."
+      },
+      {
+        "heading": "Responsabilité et exactitude",
+        "body": "[VÉRIFICATION EN ATTENTE] Marqueur de périmètre : le contenu décrit la plateforme comme implémentée ou planifiée ; les étiquettes d'honnêteté sont le contrat du site avec lui-même."
+      },
+      {
+        "heading": "Cadre applicable",
+        "body": "[VÉRIFICATION EN ATTENTE] Juridiction et droit applicable en attente de vérification."
+      }
     ]
   },
   "cookies": {
@@ -40,9 +64,18 @@
     },
     "title": "Cookies",
     "sections": [
-      { "heading": "Aujourd'hui", "body": "[VÉRIFICATION EN ATTENTE] Marqueur de périmètre : le site public ne pose aujourd'hui aucun cookie — pas d'analyse, pas de publicité, pas de bandeau de consentement qui prétendrait le contraire." },
-      { "heading": "Cookies de session", "body": "[VÉRIFICATION EN ATTENTE] Marqueur de périmètre : la console opérateur utilise un cookie de session HttpOnly après authentification ; cette zone n'est pas publique." },
-      { "heading": "Si cela change", "body": "[VÉRIFICATION EN ATTENTE] Marqueur de périmètre : tout futur cookie sera documenté ici avant d'être posé — en anglais et en français." }
+      {
+        "heading": "Aujourd'hui",
+        "body": "[VÉRIFICATION EN ATTENTE] Marqueur de périmètre : le site public ne pose aujourd'hui aucun cookie — pas d'analyse, pas de publicité, pas de bandeau de consentement qui prétendrait le contraire."
+      },
+      {
+        "heading": "Cookies de session",
+        "body": "[VÉRIFICATION EN ATTENTE] Marqueur de périmètre : la console opérateur utilise un cookie de session HttpOnly après authentification ; cette zone n'est pas publique."
+      },
+      {
+        "heading": "Si cela change",
+        "body": "[VÉRIFICATION EN ATTENTE] Marqueur de périmètre : tout futur cookie sera documenté ici avant d'être posé — en anglais et en français."
+      }
     ]
   }
 }

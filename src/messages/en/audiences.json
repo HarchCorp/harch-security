@@ -8,8 +8,14 @@
       "label": "Audiences",
       "title": "One company, twelve doors",
       "lede": "Harch Security is not restricted to one market, client size or sector. Choose the door that fits your situation — behind every door sits the same honest record: what is implemented, what is in development, what is a long-term objective.",
-      "primary": { "label": "Explore capabilities", "href": "/capabilities" },
-      "secondary": { "label": "Talk to the project", "href": "/contact" }
+      "primary": {
+        "label": "Explore capabilities",
+        "href": "/capabilities"
+      },
+      "secondary": {
+        "label": "Talk to the project",
+        "href": "/contact"
+      }
     },
     "journeys": {
       "label": "The journeys",
@@ -23,11 +29,36 @@
       "label": "I lead an organization",
       "oneLine": "Risk language, the honesty ledger, and who validates the machine's work.",
       "steps": [
-        { "title": "Start at the company", "body": "Who is building this, and what stage it is in — stated plainly.", "href": "/company", "link": "The company" },
-        { "title": "See the capability directions", "body": "Five directions, honestly labeled, on one pipeline.", "href": "/capabilities", "link": "Capabilities" },
-        { "title": "Check the validation story", "body": "Who decides what is true: the human gate that keeps the machine honest.", "href": "/platform/validation", "link": "Human validation" },
-        { "title": "Read the principles", "body": "The non-negotiables: evidence, oversight, controlled model access.", "href": "/company#principles", "link": "Principles" },
-        { "title": "Have the conversation", "body": "The honest conversion point — a conversation, not a sales cycle.", "href": "/contact", "link": "Contact" }
+        {
+          "title": "Start at the company",
+          "body": "Who is building this, and what stage it is in — stated plainly.",
+          "href": "/about",
+          "link": "The company"
+        },
+        {
+          "title": "See the capability directions",
+          "body": "Five directions, honestly labeled, on one pipeline.",
+          "href": "/capabilities",
+          "link": "Capabilities"
+        },
+        {
+          "title": "Check the validation story",
+          "body": "Who decides what is true: the human gate that keeps the machine honest.",
+          "href": "/platform/validation",
+          "link": "Human validation"
+        },
+        {
+          "title": "Read the principles",
+          "body": "The non-negotiables: evidence, oversight, controlled model access.",
+          "href": "/about#principles",
+          "link": "Principles"
+        },
+        {
+          "title": "Have the conversation",
+          "body": "The honest conversion point — a conversation, not a sales cycle.",
+          "href": "/contact",
+          "link": "Contact"
+        }
       ]
     },
     {
@@ -35,11 +66,36 @@
       "label": "I defend one — CISO / security director",
       "oneLine": "The evidence model, the validation rules, the proof behind every claim.",
       "steps": [
-        { "title": "Start at mission management", "body": "The state machine that governs engagements — transitions tested.", "href": "/platform/mission-management", "link": "Mission management" },
-        { "title": "Inspect the evidence model", "body": "Hashed at creation, checkable later: the substance of any claim.", "href": "/platform/evidence", "link": "The evidence system" },
-        { "title": "Verify the validation rules", "body": "Separation of duties enforced in code, not policy prose.", "href": "/platform/validation", "link": "Human validation" },
-        { "title": "Judge the methodology", "body": "Six phases, each with its enforcement — the operational contract.", "href": "/capabilities/methodology", "link": "Methodology" },
-        { "title": "Discuss the model", "body": "Technical discussion of the evidence and validation architecture.", "href": "/contact", "link": "Contact" }
+        {
+          "title": "Start at mission management",
+          "body": "The state machine that governs engagements — transitions tested.",
+          "href": "/platform/task-lifecycle",
+          "link": "Mission management"
+        },
+        {
+          "title": "Inspect the evidence model",
+          "body": "Hashed at creation, checkable later: the substance of any claim.",
+          "href": "/platform/evidence-engine",
+          "link": "The evidence system"
+        },
+        {
+          "title": "Verify the validation rules",
+          "body": "Separation of duties enforced in code, not policy prose.",
+          "href": "/platform/validation",
+          "link": "Human validation"
+        },
+        {
+          "title": "Judge the methodology",
+          "body": "Six phases, each with its enforcement — the operational contract.",
+          "href": "/trust/methodology",
+          "link": "Methodology"
+        },
+        {
+          "title": "Discuss the model",
+          "body": "Technical discussion of the evidence and validation architecture.",
+          "href": "/contact",
+          "link": "Contact"
+        }
       ]
     },
     {
@@ -47,11 +103,36 @@
       "label": "I build the software",
       "oneLine": "Agent permissions enforced in code, the ADR trail, the stack as built.",
       "steps": [
-        { "title": "Start at the architecture", "body": "A modular monolith with strict boundaries — the real stack.", "href": "/platform/architecture", "link": "Platform architecture" },
-        { "title": "Meet the AI workforce", "body": "Four roles with permission keys — infrastructure, not prompts.", "href": "/platform/ai-workforce", "link": "The AI workforce" },
-        { "title": "Study the Model Gateway", "body": "The one road to any model: policy, budgets, accounting.", "href": "/platform/model-gateway", "link": "The Model Gateway" },
-        { "title": "Read the engineering record", "body": "10 documents and 6 ADRs — the actual decisions, published.", "href": "/company#record", "link": "The record" },
-        { "title": "Talk to the builders", "body": "Engineering-to-engineering: the conversation the homepage promises.", "href": "/contact", "link": "Contact" }
+        {
+          "title": "Start at the architecture",
+          "body": "A modular monolith with strict boundaries — the real stack.",
+          "href": "/platform/architecture",
+          "link": "Platform architecture"
+        },
+        {
+          "title": "Meet the AI workforce",
+          "body": "Four roles with permission keys — infrastructure, not prompts.",
+          "href": "/platform/ai-workforce",
+          "link": "The AI workforce"
+        },
+        {
+          "title": "Study the Model Gateway",
+          "body": "The one road to any model: policy, budgets, accounting.",
+          "href": "/platform/model-gateway",
+          "link": "The Model Gateway"
+        },
+        {
+          "title": "Read the engineering record",
+          "body": "10 documents and 6 ADRs — the actual decisions, published.",
+          "href": "/about#record",
+          "link": "The record"
+        },
+        {
+          "title": "Talk to the builders",
+          "body": "Engineering-to-engineering: the conversation the homepage promises.",
+          "href": "/contact",
+          "link": "Contact"
+        }
       ]
     },
     {
@@ -59,11 +140,36 @@
       "label": "I run the infrastructure",
       "oneLine": "Architecture, tenant isolation, sessions and audit — the load-bearing walls.",
       "steps": [
-        { "title": "Start at the architecture", "body": "Layers mapped to implemented code.", "href": "/platform/architecture", "link": "Platform architecture" },
-        { "title": "Check the operational walls", "body": "RBAC, tenant isolation, sessions, audit — each with its test.", "href": "/platform/operational-infrastructure", "link": "Operational infrastructure" },
-        { "title": "Review model governance", "body": "Registry, policies, budgets, accounting — the control you need.", "href": "/platform/model-gateway", "link": "The Model Gateway" },
-        { "title": "Assess data protection posture", "body": "Synthetic-only by default: what may enter, what never does.", "href": "/trust/data-protection", "link": "Data protection" },
-        { "title": "Open the conversation", "body": "Infrastructure-oriented discussion, honestly scoped.", "href": "/contact", "link": "Contact" }
+        {
+          "title": "Start at the architecture",
+          "body": "Layers mapped to implemented code.",
+          "href": "/platform/architecture",
+          "link": "Platform architecture"
+        },
+        {
+          "title": "Check the operational walls",
+          "body": "RBAC, tenant isolation, sessions, audit — each with its test.",
+          "href": "/platform/security-architecture",
+          "link": "Operational infrastructure"
+        },
+        {
+          "title": "Review model governance",
+          "body": "Registry, policies, budgets, accounting — the control you need.",
+          "href": "/platform/model-gateway",
+          "link": "The Model Gateway"
+        },
+        {
+          "title": "Assess data protection posture",
+          "body": "Synthetic-only by default: what may enter, what never does.",
+          "href": "/trust/data-protection",
+          "link": "Data protection"
+        },
+        {
+          "title": "Open the conversation",
+          "body": "Infrastructure-oriented discussion, honestly scoped.",
+          "href": "/contact",
+          "link": "Contact"
+        }
       ]
     },
     {
@@ -71,11 +177,36 @@
       "label": "I operate a SaaS",
       "oneLine": "Multi-tenant discipline, reporting that does not distort, honest status.",
       "steps": [
-        { "title": "Start with your sector entry", "body": "What changes for SaaS — and what never does.", "href": "/industries#saas-technology", "link": "SaaS & technology" },
-        { "title": "Check tenant isolation practice", "body": "Isolation tested before any customer exists — the discipline you want from vendors.", "href": "/platform/operational-infrastructure", "link": "Operational infrastructure" },
-        { "title": "Review the assessment direction", "body": "Evidence-backed findings, human validation.", "href": "/capabilities/security-assessments", "link": "Security assessments" },
-        { "title": "See what reports carry", "body": "Validated findings, scope, costs, audit references.", "href": "/platform/reporting", "link": "Report finalization" },
-        { "title": "Discuss your needs", "body": "A conversation about future engagements — honest stage.", "href": "/contact", "link": "Contact" }
+        {
+          "title": "Start with your sector entry",
+          "body": "What changes for SaaS — and what never does.",
+          "href": "/industries#saas-technology",
+          "link": "SaaS & technology"
+        },
+        {
+          "title": "Check tenant isolation practice",
+          "body": "Isolation tested before any customer exists — the discipline you want from vendors.",
+          "href": "/platform/security-architecture",
+          "link": "Operational infrastructure"
+        },
+        {
+          "title": "Review the assessment direction",
+          "body": "Evidence-backed findings, human validation.",
+          "href": "/capabilities/security-assessments",
+          "link": "Security assessments"
+        },
+        {
+          "title": "See what reports carry",
+          "body": "Validated findings, scope, costs, audit references.",
+          "href": "/platform/reporting",
+          "link": "Report finalization"
+        },
+        {
+          "title": "Discuss your needs",
+          "body": "A conversation about future engagements — honest stage.",
+          "href": "/contact",
+          "link": "Contact"
+        }
       ]
     },
     {
@@ -83,11 +214,36 @@
       "label": "I answer to a regulator",
       "oneLine": "Authorization first, the evidence trail, regulatory context — no invented compliance claims.",
       "steps": [
-        { "title": "Start with your sector entry", "body": "Financial services drivers, stated without invented references.", "href": "/industries#financial-services", "link": "Financial services" },
-        { "title": "Understand authorization discipline", "body": "Written scope before action — maps to supervisory expectations.", "href": "/trust/authorization", "link": "Client authorization" },
-        { "title": "Inspect the evidence system", "body": "Hash-verified records: reproducible, attributable findings.", "href": "/platform/evidence", "link": "The evidence system" },
-        { "title": "Read the methodology", "body": "Six phases with enforcement — the operational contract.", "href": "/capabilities/methodology", "link": "Methodology" },
-        { "title": "Compliance-conscious contact", "body": "The honest first conversation.", "href": "/contact", "link": "Contact" }
+        {
+          "title": "Start with your sector entry",
+          "body": "Financial services drivers, stated without invented references.",
+          "href": "/industries#financial-services",
+          "link": "Financial services"
+        },
+        {
+          "title": "Understand authorization discipline",
+          "body": "Written scope before action — maps to supervisory expectations.",
+          "href": "/trust/authorization",
+          "link": "Client authorization"
+        },
+        {
+          "title": "Inspect the evidence system",
+          "body": "Hash-verified records: reproducible, attributable findings.",
+          "href": "/platform/evidence-engine",
+          "link": "The evidence system"
+        },
+        {
+          "title": "Read the methodology",
+          "body": "Six phases with enforcement — the operational contract.",
+          "href": "/trust/methodology",
+          "link": "Methodology"
+        },
+        {
+          "title": "Compliance-conscious contact",
+          "body": "The honest first conversation.",
+          "href": "/contact",
+          "link": "Contact"
+        }
       ]
     },
     {
@@ -95,10 +251,30 @@
       "label": "I run a plant",
       "oneLine": "Scope-first rules, OT restraint, the pause-and-record posture.",
       "steps": [
-        { "title": "Start with your sector entry", "body": "Industry & OT: availability outranks elegance.", "href": "/industries#industrial-ot", "link": "Industry & OT" },
-        { "title": "Read the authorization rules", "body": "Boundaries drawn before anything touches the network.", "href": "/trust/authorization", "link": "Client authorization" },
-        { "title": "Study vulnerability discipline", "body": "The lifecycle that manages weaknesses without improvisation.", "href": "/capabilities/vulnerability-management", "link": "Vulnerability management" },
-        { "title": "Scope-first conversation", "body": "Discuss boundaries before discussing work.", "href": "/contact", "link": "Contact" }
+        {
+          "title": "Start with your sector entry",
+          "body": "Industry & OT: availability outranks elegance.",
+          "href": "/industries#industrial-ot",
+          "link": "Industry & OT"
+        },
+        {
+          "title": "Read the authorization rules",
+          "body": "Boundaries drawn before anything touches the network.",
+          "href": "/trust/authorization",
+          "link": "Client authorization"
+        },
+        {
+          "title": "Study vulnerability discipline",
+          "body": "The lifecycle that manages weaknesses without improvisation.",
+          "href": "/capabilities/vulnerability-management",
+          "link": "Vulnerability management"
+        },
+        {
+          "title": "Scope-first conversation",
+          "body": "Discuss boundaries before discussing work.",
+          "href": "/contact",
+          "link": "Contact"
+        }
       ]
     },
     {
@@ -106,10 +282,30 @@
       "label": "I protect health data",
       "oneLine": "Data handling stated first, privacy-preserving design, honest defaults.",
       "steps": [
-        { "title": "Start with your sector entry", "body": "Healthcare: data protection is patient protection.", "href": "/industries#healthcare", "link": "Healthcare" },
-        { "title": "Read the data protection position", "body": "What may enter the platform, what never does — today: nothing.", "href": "/trust/data-protection", "link": "Data protection" },
-        { "title": "Review the assessment direction", "body": "Evidence discipline for findings touching regulated systems.", "href": "/capabilities/security-assessments", "link": "Security assessments" },
-        { "title": "Data-handling-first conversation", "body": "Start with the rules, not the tools.", "href": "/contact", "link": "Contact" }
+        {
+          "title": "Start with your sector entry",
+          "body": "Healthcare: data protection is patient protection.",
+          "href": "/industries#healthcare",
+          "link": "Healthcare"
+        },
+        {
+          "title": "Read the data protection position",
+          "body": "What may enter the platform, what never does — today: nothing.",
+          "href": "/trust/data-protection",
+          "link": "Data protection"
+        },
+        {
+          "title": "Review the assessment direction",
+          "body": "Evidence discipline for findings touching regulated systems.",
+          "href": "/capabilities/security-assessments",
+          "link": "Security assessments"
+        },
+        {
+          "title": "Data-handling-first conversation",
+          "body": "Start with the rules, not the tools.",
+          "href": "/contact",
+          "link": "Contact"
+        }
       ]
     },
     {
@@ -117,10 +313,30 @@
       "label": "I operate a network",
       "oneLine": "Architecture depth, model governance at scale, rate limits and budgets.",
       "steps": [
-        { "title": "Start with your sector entry", "body": "Telecommunications: scale changes the arithmetic, not the discipline.", "href": "/industries#telecommunications", "link": "Telecommunications" },
-        { "title": "Study the architecture", "body": "Layered review of the modular monolith.", "href": "/platform/architecture", "link": "Platform architecture" },
-        { "title": "Review model governance", "body": "Registry, policy, budgets, accounting — the controls estates need.", "href": "/platform/model-gateway", "link": "The Model Gateway" },
-        { "title": "Architecture-oriented discussion", "body": "A technical conversation about control.", "href": "/contact", "link": "Contact" }
+        {
+          "title": "Start with your sector entry",
+          "body": "Telecommunications: scale changes the arithmetic, not the discipline.",
+          "href": "/industries#telecommunications",
+          "link": "Telecommunications"
+        },
+        {
+          "title": "Study the architecture",
+          "body": "Layered review of the modular monolith.",
+          "href": "/platform/architecture",
+          "link": "Platform architecture"
+        },
+        {
+          "title": "Review model governance",
+          "body": "Registry, policy, budgets, accounting — the controls estates need.",
+          "href": "/platform/model-gateway",
+          "link": "The Model Gateway"
+        },
+        {
+          "title": "Architecture-oriented discussion",
+          "body": "A technical conversation about control.",
+          "href": "/contact",
+          "link": "Contact"
+        }
       ]
     },
     {
@@ -128,11 +344,36 @@
       "label": "I serve a public institution",
       "oneLine": "Bilingual parity by construction, methodology transparency, honest stage.",
       "steps": [
-        { "title": "Start with your sector entry", "body": "Public institutions: procurement-appropriate expectations.", "href": "/industries#public-institutions", "link": "Public institutions" },
-        { "title": "Witness the bilingual parity", "body": "Switch EN/FR mid-path: full equivalence, not machine translation.", "href": "/company", "link": "The company" },
-        { "title": "Read the methodology", "body": "The operational contract, published.", "href": "/capabilities/methodology", "link": "Methodology" },
-        { "title": "Read governance", "body": "Decision rights, oversight, and the no-failover rule.", "href": "/trust/governance", "link": "Governance" },
-        { "title": "Procurement-appropriate contact", "body": "The honest first step for public buyers.", "href": "/contact", "link": "Contact" }
+        {
+          "title": "Start with your sector entry",
+          "body": "Public institutions: procurement-appropriate expectations.",
+          "href": "/industries#public-institutions",
+          "link": "Public institutions"
+        },
+        {
+          "title": "Witness the bilingual parity",
+          "body": "Switch EN/FR mid-path: full equivalence, not machine translation.",
+          "href": "/about",
+          "link": "The company"
+        },
+        {
+          "title": "Read the methodology",
+          "body": "The operational contract, published.",
+          "href": "/trust/methodology",
+          "link": "Methodology"
+        },
+        {
+          "title": "Read governance",
+          "body": "Decision rights, oversight, and the no-failover rule.",
+          "href": "/trust/governance",
+          "link": "Governance"
+        },
+        {
+          "title": "Procurement-appropriate contact",
+          "body": "The honest first step for public buyers.",
+          "href": "/contact",
+          "link": "Contact"
+        }
       ]
     },
     {
@@ -140,10 +381,30 @@
       "label": "I integrate technology",
       "oneLine": "Where the platform ends and your systems begin — documented boundaries.",
       "steps": [
-        { "title": "Start at the architecture", "body": "The modular monolith and its boundaries.", "href": "/platform/architecture", "link": "Platform architecture" },
-        { "title": "Study the Model Gateway", "body": "The integration point with the hardest guarantees.", "href": "/platform/model-gateway", "link": "The Model Gateway" },
-        { "title": "Review integrations direction", "body": "Products and integrations: a long-term objective, labeled as such.", "href": "/platform", "link": "The platform index" },
-        { "title": "Partnership-intent conversation", "body": "No partnership claims — a discussion about boundaries and surfaces.", "href": "/contact", "link": "Contact" }
+        {
+          "title": "Start at the architecture",
+          "body": "The modular monolith and its boundaries.",
+          "href": "/platform/architecture",
+          "link": "Platform architecture"
+        },
+        {
+          "title": "Study the Model Gateway",
+          "body": "The integration point with the hardest guarantees.",
+          "href": "/platform/model-gateway",
+          "link": "The Model Gateway"
+        },
+        {
+          "title": "Review integrations direction",
+          "body": "Products and integrations: a long-term objective, labeled as such.",
+          "href": "/platform",
+          "link": "The platform index"
+        },
+        {
+          "title": "Partnership-intent conversation",
+          "body": "No partnership claims — a discussion about boundaries and surfaces.",
+          "href": "/contact",
+          "link": "Contact"
+        }
       ]
     },
     {
@@ -151,10 +412,30 @@
       "label": "Another requirement",
       "oneLine": "Start at capabilities; the honest record routes you from there.",
       "steps": [
-        { "title": "Start at the capabilities", "body": "Five directions, honestly labeled.", "href": "/capabilities", "link": "Capabilities" },
-        { "title": "Use the Capability Explorer", "body": "Guidance, not an assessment — routing only.", "href": "/capabilities#explorer", "link": "The explorer" },
-        { "title": "Read the company's stage", "body": "What exists, what does not — the ledger.", "href": "/company", "link": "The company" },
-        { "title": "Bring your requirement", "body": "Unusual needs deserve an honest conversation, not a template.", "href": "/contact", "link": "Contact" }
+        {
+          "title": "Start at the capabilities",
+          "body": "Five directions, honestly labeled.",
+          "href": "/capabilities",
+          "link": "Capabilities"
+        },
+        {
+          "title": "Use the Capability Explorer",
+          "body": "Guidance, not an assessment — routing only.",
+          "href": "/capabilities#explorer",
+          "link": "The explorer"
+        },
+        {
+          "title": "Read the company's stage",
+          "body": "What exists, what does not — the ledger.",
+          "href": "/about",
+          "link": "The company"
+        },
+        {
+          "title": "Bring your requirement",
+          "body": "Unusual needs deserve an honest conversation, not a template.",
+          "href": "/contact",
+          "link": "Contact"
+        }
       ]
     }
   ]

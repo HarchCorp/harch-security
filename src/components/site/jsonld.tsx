@@ -1,3 +1,5 @@
+import { localePath } from "@/lib/seo";
+
 // Structured data — only honest, verifiable schema. No fake offers, ratings,
 // addresses or products (docs/research/02-seo-strategy.md §7).
 
@@ -6,7 +8,7 @@ export function OrgJsonLd({ locale }: { locale: string }) {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "Harch Security",
-    url: locale === "fr" ? "https://harchsecurity.com/fr" : "https://harchsecurity.com",
+    url: `https://harchsecurity.com${localePath(locale as "en" | "fr", "/")}`,
     description:
       locale === "fr"
         ? "Entreprise de cybersécurité native IA, en phase de développement, construite par HarchCorp : orchestration de mission, effectif IA contrôlé, preuves vérifiées et validation humaine indépendante."
@@ -37,7 +39,6 @@ export function BreadcrumbJsonLd({
   locale: string;
 }) {
   const base = "https://harchsecurity.com";
-  const prefix = locale === "fr" ? "/fr" : "";
   const data = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -46,13 +47,13 @@ export function BreadcrumbJsonLd({
         "@type": "ListItem",
         position: 1,
         name: locale === "fr" ? "Accueil" : "Home",
-        item: locale === "fr" ? `${base}/fr` : base,
+        item: `${base}${localePath(locale as "en" | "fr", "/")}`,
       },
       ...items.map((item, i) => ({
         "@type": "ListItem",
         position: i + 2,
         name: item.name,
-        item: `${base}${prefix}${item.path}`,
+        item: `${base}${localePath(locale as "en" | "fr", item.path)}`,
       })),
     ],
   };

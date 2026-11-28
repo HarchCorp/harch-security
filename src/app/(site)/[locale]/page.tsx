@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import type { AppHref } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { MissionStage } from "@/components/site/mission-stage";
 import { AudienceRouter } from "@/components/site/audience-router";
@@ -8,7 +9,7 @@ import { StatusChip, type ChipState } from "@/components/site/brand-v3";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  return pageMetadata(locale, "home.meta", "");
+  return pageMetadata(locale, "home.meta", "/");
 }
 
 export default async function HomePage() {
@@ -23,20 +24,20 @@ export default async function HomePage() {
   const audienceCards = t.raw("audiences.cards") as Array<{
     label: string;
     line: string;
-    href: string;
+    href: AppHref;
     cta: string;
   }>;
   const capItems = t.raw("capabilities.items") as Array<{
     id: string;
     title: string;
     line: string;
-    href: string;
+    href: AppHref;
     status: string;
   }>;
   const industryRows = t.raw("industries.rows") as Array<{
     name: string;
     line: string;
-    href: string;
+    href: AppHref;
   }>;
   const honestyCols = t.raw("honesty.columns") as Record<
     string,
@@ -45,7 +46,7 @@ export default async function HomePage() {
   const knowledgeCards = t.raw("knowledge.cards") as Array<{
     label: string;
     line: string;
-    href: string;
+    href: AppHref;
     cta: string;
   }>;
 
@@ -58,8 +59,8 @@ export default async function HomePage() {
         lede={t("hero.lede")}
         honestyLine={t("hero.honestyLine")}
         stats={heroStats}
-        primary={t.raw("hero.primary") as { label: string; href: string }}
-        secondary={t.raw("hero.secondary") as { label: string; href: string }}
+        primary={t.raw("hero.primary") as { label: string; href: AppHref }}
+        secondary={t.raw("hero.secondary") as { label: string; href: AppHref }}
       />
 
       {/* Audience entry — white */}
@@ -212,13 +213,13 @@ export default async function HomePage() {
       <DarkSection label={t("finalCta.label")} title={t("finalCta.title")}>
         <div className="flex flex-col gap-4 sm:flex-row">
           <Link
-            href={t("finalCta.primary.href")}
+            href={t("finalCta.primary.href") as AppHref}
             className="inline-flex min-h-12 items-center justify-center gap-2 bg-emerald-500 px-8 text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-emerald-400"
           >
             {t("finalCta.primary.label")}
           </Link>
           <Link
-            href={t("finalCta.secondary.href")}
+            href={t("finalCta.secondary.href") as AppHref}
             className="inline-flex min-h-12 items-center justify-center gap-2 border border-white/30 px-8 text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-white/10"
           >
             {t("finalCta.secondary.label")}

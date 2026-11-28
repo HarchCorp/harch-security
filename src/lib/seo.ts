@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
 import { CATALOGS } from "@/i18n/catalogs";
+import { routing } from "@/i18n/routing";
 
 /**
- * Per-page metadata builder — G5 SEO gate:
- * title ≤60, description ≤155, self-referencing canonical per locale,
- * hreflang trio (en / fr / x-default→en). Identical slugs keep the
- * mapping 1:1 (docs/research/03-information-architecture.md §4).
+ * Per-page metadata builder — G5 SEO gate.
  *
- * Reads the message catalogs directly (deterministic for static metadata
- * generation, immune to request-scoped resolution timing).
+ * Canonical architecture (binding — docs/design/03_sitemap-v1.md §4.4,
+ * 05_localization-architecture.md §1.2/§1.3):
+ * - title ≤ 60, description ≤ 155;
+ * - self-referencing canonical per locale at /en/{slug} resp. /fr/{slug};
+ * - hreflang trio: en → /en/{slug}, fr → /fr/{translated-slug},
+ *   x-default → the EN page (not the negotiating root);
+ * - never a cross-locale canonical.
+ *
+ * `path` is the canonical EN pathname key (also the next-intl pathname key);
+ * the FR slug is resolved through the routing table.
  */
 function resolveMessage(locale: string, namespace: string): Record<string, string> | null {
   const tree: Record<string, unknown> = CATALOGS as unknown as Record<string, unknown>;
@@ -23,26 +29,41 @@ function resolveMessage(locale: string, namespace: string): Record<string, strin
   return typeof node === "object" && node !== null ? (node as Record<string, string>) : null;
 }
 
+/** Public URL path for a canonical EN pathname key in a given locale. */
+export function localePath(locale: "en" | "fr", key: string): string {
+  if (key === "/") return `/${locale}`;
+  const entry = (routing.pathnames as Record<string, string | Record<string, string>>)?.[key];
+  const frValue =
+    typeof entry === "string" ? entry : ((entry as Record<string, string> | undefined)?.fr ?? key);
+  return locale === "en" ? `/en${key}` : `/fr${frValue}`;
+}
+
+/** Both public URL paths for a canonical EN pathname key (hreflang cluster). */
+export function localePaths(key: string): { en: string; fr: string } {
+  return { en: localePath("en", key), fr: localePath("fr", key) };
+}
+
 export function pageMetadata(
   locale: string,
   namespace: string,
-  path: "" | `/${string}`,
+  path: string,
 ): Metadata {
   const meta = resolveMessage(locale, namespace);
   const title = meta?.title ?? namespace;
   const description = meta?.description ?? "";
-  const frPath = path === "" ? "/fr" : `/fr${path}`;
-  const enPath = path === "" ? "/" : path;
+
+  const cluster = localePaths(path);
+  const canonical = locale === "fr" ? cluster.fr : cluster.en;
 
   return {
     title,
     description,
     alternates: {
-      canonical: locale === "fr" ? frPath : enPath,
+      canonical,
       languages: {
-        en: enPath,
-        fr: frPath,
-        "x-default": enPath,
+        en: cluster.en,
+        fr: cluster.fr,
+        "x-default": cluster.en,
       },
     },
     openGraph: {

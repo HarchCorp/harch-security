@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Link } from "@/i18n/navigation";
+import type { AppHref } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
 
@@ -19,7 +20,7 @@ interface ExplorerOption {
 interface ExplorerCapability {
   id: string;
   label: string;
-  href: string;
+  href: AppHref;
   status: string;
   matches: string[];
   line: string;

@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import type { AppHref } from "@/i18n/navigation";
 
 export default async function NotFound() {
   const t = await getTranslations("common.notFound");
@@ -20,13 +21,13 @@ export default async function NotFound() {
         </p>
         <div className="mt-10 flex flex-col gap-4 sm:flex-row">
           <Link
-            href={t("ctaHref")}
+            href={t("ctaHref") as AppHref}
             className="inline-flex min-h-12 items-center justify-center gap-2 bg-emerald-500 px-8 text-caption font-semibold uppercase tracking-wider text-white transition-colors hover:bg-emerald-400"
           >
             {t("cta")}
           </Link>
           <Link
-            href={t("secondaryHref")}
+            href={t("secondaryHref") as AppHref}
             className="inline-flex min-h-12 items-center justify-center gap-2 border border-white/30 px-8 text-caption font-semibold uppercase tracking-wider text-white transition-colors hover:bg-white/10"
           >
             {t("secondary")}

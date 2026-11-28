@@ -7,7 +7,10 @@
     "label": "Contact",
     "title": "Écrire au projet d'ingénierie",
     "lede": "Le point de conversion honnête d'une entreprise en développement est une conversation, pas un cycle de vente. Pas de démonstration de ce qui n'existe pas, pas de tarification de ce qui n'est pas vendu — une ligne directe vers les personnes qui construisent l'instrument.",
-    "secondary": { "label": "L'entreprise", "href": "/company" }
+    "secondary": {
+      "label": "L'entreprise",
+      "href": "/about"
+    }
   },
   "channels": {
     "label": "Canaux",

@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { pageMetadata } from "@/lib/seo";
 import { PageHero, LightSection, DarkSection } from "@/components/site/page-kit";
 import { StatusChip, type ChipState } from "@/components/site/brand-v3";
+import type { AppHref } from "@/i18n/navigation";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -27,8 +28,8 @@ export default async function IndustriesPage() {
         label={t("index.hero.label")}
         title={t("index.hero.title")}
         lede={t("index.hero.lede")}
-        primary={{ label: t("index.hero.primary.label"), href: t("index.hero.primary.href") }}
-        secondary={{ label: t("index.hero.secondary.label"), href: t("index.hero.secondary.href") }}
+        primary={{ label: t("index.hero.primary.label"), href: t("index.hero.primary.href") as AppHref }}
+        secondary={{ label: t("index.hero.secondary.label"), href: t("index.hero.secondary.href") as AppHref }}
       />
 
       {/* The constant — what never changes */}

@@ -7,7 +7,7 @@ import { BreadcrumbJsonLd } from "@/components/site/jsonld";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  return pageMetadata(locale, "platform.operationalInfrastructure.meta", "/platform/operational-infrastructure");
+  return pageMetadata(locale, "platform.operationalInfrastructure.meta", "/platform/security-architecture");
 }
 
 export default async function OperationalInfrastructurePage() {
@@ -23,7 +23,7 @@ export default async function OperationalInfrastructurePage() {
         locale={locale}
         items={[
           { name: tFamily("platform"), path: "/platform" },
-          { name: page_title, path: "/platform/operational-infrastructure" },
+          { name: page_title, path: "/platform/security-architecture" },
         ]}
       />
       <div className="mx-auto max-w-wide px-6 pt-4 md:px-12 xl:px-24">

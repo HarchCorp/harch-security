@@ -8,7 +8,7 @@ import { EvidenceTimeline } from "@/components/site/evidence-timeline";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  return pageMetadata(locale, "platform.evidence.meta", "/platform/evidence");
+  return pageMetadata(locale, "platform.evidence.meta", "/platform/evidence-engine");
 }
 
 export default async function EvidencePage() {
@@ -23,7 +23,7 @@ export default async function EvidencePage() {
         locale={locale}
         items={[
           { name: tFamily("platform"), path: "/platform" },
-          { name: page_title, path: "/platform/evidence" },
+          { name: page_title, path: "/platform/evidence-engine" },
         ]}
       />
       <div className="mx-auto max-w-wide px-6 pt-4 md:px-12 xl:px-24">

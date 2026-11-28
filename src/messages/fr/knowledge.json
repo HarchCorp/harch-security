@@ -8,8 +8,14 @@
       "label": "Savoirs",
       "title": "Éduquer sans taxe de peur",
       "lede": "L'éducation en sécurité vend d'ordinaire de la peur. Cette bibliothèque prend le pari inverse : des concepts expliqués avec la même discipline que celle que la plateforme applique — des termes définis comme nous les employons, des décisions publiées telles qu'elles ont été prises. Les voies s'ouvrent à mesure que la substance existe ; rien n'est un prétexte.",
-      "primary": { "label": "Concepts de sécurité", "href": "/knowledge/concepts" },
-      "secondary": { "label": "Le registre d'ingénierie", "href": "/company#record" }
+      "primary": {
+        "label": "Concepts de sécurité",
+        "href": "/insights/concepts"
+      },
+      "secondary": {
+        "label": "Le registre d'ingénierie",
+        "href": "/about#record"
+      }
     },
     "lanes": {
       "label": "Les voies",
@@ -19,19 +25,19 @@
           "title": "Concepts de sécurité",
           "status": "in-development",
           "line": "Un concept par page — test d'intrusion, équipe rouge, modélisation des menaces, orchestration de mission — chacun expliqué depuis les premiers principes avec liens croisés. Premiers articles en préparation.",
-          "href": "/knowledge/concepts"
+          "href": "/insights/concepts"
         },
         {
           "title": "Le glossaire",
           "status": "in-development",
           "line": "Le vocabulaire de la plateforme — chaque terme employé sur ce site, défini comme nous l'employons, lié aux pages de concepts qui l'expliquent. Ouverture avec le jeu de vocabulaire de la plateforme.",
-          "href": "/knowledge#glossary"
+          "href": "/insights#glossary"
         },
         {
           "title": "Recherche",
           "status": "long-term",
           "line": "De la recherche originale quand elle existera — pas avant. La voie est réservée, les publications ne sont pas suggérées.",
-          "href": "/knowledge#research"
+          "href": "/insights#research"
         }
       ]
     }

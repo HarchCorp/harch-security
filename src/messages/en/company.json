@@ -8,13 +8,32 @@
     "title": "A cybersecurity company, built in the open",
     "lede": "Harch Security is a development-stage cybersecurity organization built by HarchCorp — rooted in Morocco, international in ambition, unrestricted by market, sector or client size. What follows is the company, stated as plainly as the platform allows.",
     "stats": [
-      { "key": "PARENT", "value": "HarchCorp" },
-      { "key": "BASE", "value": "Morocco" },
-      { "key": "STAGE", "value": "Development" },
-      { "key": "TESTS", "value": "22 automated", "accent": true }
+      {
+        "key": "PARENT",
+        "value": "HarchCorp"
+      },
+      {
+        "key": "BASE",
+        "value": "Morocco"
+      },
+      {
+        "key": "STAGE",
+        "value": "Development"
+      },
+      {
+        "key": "TESTS",
+        "value": "22 automated",
+        "accent": true
+      }
     ],
-    "primary": { "label": "The engineering record", "href": "#record" },
-    "secondary": { "label": "Talk to us", "href": "/contact" }
+    "primary": {
+      "label": "The engineering record",
+      "href": "#record"
+    },
+    "secondary": {
+      "label": "Talk to us",
+      "href": "/contact"
+    }
   },
   "vision": {
     "label": "Vision & mission",

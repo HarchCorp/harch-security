@@ -2,6 +2,7 @@
 // docs/research/05-design-system-v3.md. Server-safe: no client hooks here.
 
 import { Link } from "@/i18n/navigation";
+import type { AppHref } from "@/i18n/navigation";
 import { ArrowRight } from "lucide-react";
 
 /* ---------------------------------------------------------------- labels */
@@ -91,7 +92,7 @@ export function PrimaryCta({
   children,
   large = false,
 }: {
-  href: string;
+  href: AppHref;
   children: React.ReactNode;
   large?: boolean;
 }) {
@@ -114,7 +115,7 @@ export function SecondaryCta({
   dark = false,
   large = false,
 }: {
-  href: string;
+  href: AppHref;
   children: React.ReactNode;
   dark?: boolean;
   large?: boolean;
@@ -354,8 +355,8 @@ export function CtaBand({
 }: {
   label?: string;
   title: string;
-  primary: { href: string; label: string };
-  secondary: { href: string; label: string };
+  primary: { href: AppHref; label: string };
+  secondary: { href: AppHref; label: string };
   footnote?: string;
 }) {
   return (
@@ -387,7 +388,7 @@ export function Breadcrumbs({
   items,
   homeLabel,
 }: {
-  items: Array<{ label: string; href?: string }>;
+  items: Array<{ label: string; href?: AppHref }>;
   homeLabel: string;
 }) {
   return (

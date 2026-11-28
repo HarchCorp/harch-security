@@ -10,10 +10,22 @@
         "label": "Accueil & plan",
         "title": "Client, mandat, autorisation et plan de mission",
         "lines": [
-          { "key": "CLIENT", "value": "enregistré — données synthétiques en développement" },
-          { "key": "MANDAT", "value": "périmètre + autorisation enregistrés d'abord" },
-          { "key": "PLAN", "value": "rédigé par le rôle coordinateur, ≥3 étapes vérifiables" },
-          { "key": "BUDGETS", "value": "jetons + coûts fixés par mission" }
+          {
+            "key": "CLIENT",
+            "value": "enregistré — données synthétiques en développement"
+          },
+          {
+            "key": "MANDAT",
+            "value": "périmètre + autorisation enregistrés d'abord"
+          },
+          {
+            "key": "PLAN",
+            "value": "rédigé par le rôle coordinateur, ≥3 étapes vérifiables"
+          },
+          {
+            "key": "BUDGETS",
+            "value": "jetons + coûts fixés par mission"
+          }
         ],
         "note": "Chaque mandat commence par un registre d'autorisation explicite. Rien ne s'exécute sans un périmètre consigné — appliqué dans le code, pas dans un texte de politique."
       },
@@ -21,10 +33,22 @@
         "label": "Exécution & analyse",
         "title": "Les missions passent par la passerelle de modèles",
         "lines": [
-          { "key": "TÂCHES", "value": "assignées aux rôles d'agents logiques" },
-          { "key": "PASSERELLE", "value": "politique, budgets et limites à chaque appel" },
-          { "key": "CONSTATS", "value": "proposés comme projets — jamais définitifs" },
-          { "key": "PREUVES", "value": "fiches créées avec empreinte de contenu" }
+          {
+            "key": "TÂCHES",
+            "value": "assignées aux rôles d'agents logiques"
+          },
+          {
+            "key": "PASSERELLE",
+            "value": "politique, budgets et limites à chaque appel"
+          },
+          {
+            "key": "CONSTATS",
+            "value": "proposés comme projets — jamais définitifs"
+          },
+          {
+            "key": "PREUVES",
+            "value": "fiches créées avec empreinte de contenu"
+          }
         ],
         "note": "Les agents ne détiennent aucune donnée d'identification. Chaque appel de modèle traverse l'application des politiques de Harch — refus compris, eux aussi consignés."
       },
@@ -32,10 +56,22 @@
         "label": "Validation & livraison",
         "title": "Validation indépendante avant toute livraison",
         "lines": [
-          { "key": "VALIDATION", "value": "une décision humaine sur chaque constat" },
-          { "key": "SÉPARATION", "value": "l'auteur ne peut jamais valider — appliqué dans le code" },
-          { "key": "RAPPORT", "value": "finalisé uniquement sans constat non validé" },
-          { "key": "AUDIT", "value": "trace complète de chaque changement d'état" }
+          {
+            "key": "VALIDATION",
+            "value": "une décision humaine sur chaque constat"
+          },
+          {
+            "key": "SÉPARATION",
+            "value": "l'auteur ne peut jamais valider — appliqué dans le code"
+          },
+          {
+            "key": "RAPPORT",
+            "value": "finalisé uniquement sans constat non validé"
+          },
+          {
+            "key": "AUDIT",
+            "value": "trace complète de chaque changement d'état"
+          }
         ],
         "note": "Le résultat d'une machine reste un projet tant qu'un humaine autorisée ne l'a pas validé. La séparation des tâches est structurelle, et la mission ne se clôt qu'avec un rapport final."
       }
@@ -52,27 +88,78 @@
       "lede": "Pas un tableau de bord autour d'une API de modèle — un instrument opérationnel avec sa machine à états, son système de preuves, sa passerelle et sa piste d'audit. Chaque affirmation de ce site correspond à un composant qui existe et qui est testé.",
       "statusNote": "Tous les sous-systèmes ci-dessous portent aujourd'hui l'étiquette Implémenté ; l'exploitation commerciale n'existe pas encore.",
       "stats": [
-        { "key": "SOUS-SYSTÈMES", "value": "9" },
-        { "key": "TESTS", "value": "22 automatisés" },
-        { "key": "DOCS + ADR", "value": "10 + 6" },
-        { "key": "IA PRODUCTION", "value": "Désactivée", "accent": true }
+        {
+          "key": "SOUS-SYSTÈMES",
+          "value": "9"
+        },
+        {
+          "key": "TESTS",
+          "value": "22 automatisés"
+        },
+        {
+          "key": "DOCS + ADR",
+          "value": "10 + 6"
+        },
+        {
+          "key": "IA PRODUCTION",
+          "value": "Désactivée",
+          "accent": true
+        }
       ],
-      "primary": { "label": "Explorer l'architecture", "href": "/platform/architecture" },
-      "secondary": { "label": "Lire la méthodologie", "href": "/capabilities/methodology" }
+      "primary": {
+        "label": "Explorer l'architecture",
+        "href": "/platform/architecture"
+      },
+      "secondary": {
+        "label": "Lire la méthodologie",
+        "href": "/trust/methodology"
+      }
     },
     "modules": {
       "label": "Les sous-systèmes",
       "title": "Neuf sous-systèmes implémentés",
       "lede": "Chaque page documente ce que le sous-système fait, ce qu'il impose et où sont ses limites.",
       "items": [
-        { "title": "Architecture de la plateforme", "line": "Le monolithe modulaire : un déployable, des frontières strictes.", "href": "/platform/architecture" },
-        { "title": "Gestion des missions", "line": "La machine à états qui régit chaque mandat.", "href": "/platform/mission-management" },
-        { "title": "La passerelle de modèles", "line": "Politique, budgets et suivi à chaque appel de modèle.", "href": "/platform/model-gateway" },
-        { "title": "L'effectif IA", "line": "Quatre rôles logiques, permissions appliquées dans le code.", "href": "/platform/ai-workforce" },
-        { "title": "Le système de preuves", "line": "Fiches empreintées jointes à chaque constat.", "href": "/platform/evidence" },
-        { "title": "Validation humaine", "line": "La porte qui maintient la machine à l'état de projet.", "href": "/platform/validation" },
-        { "title": "Finalisation du rapport", "line": "Les rapports ne partent que de constats validés.", "href": "/platform/reporting" },
-        { "title": "Infrastructure opérationnelle", "line": "RBAC, cloisonnement, sessions, piste d'audit.", "href": "/platform/operational-infrastructure" }
+        {
+          "title": "Architecture de la plateforme",
+          "line": "Le monolithe modulaire : un déployable, des frontières strictes.",
+          "href": "/platform/architecture"
+        },
+        {
+          "title": "Gestion des missions",
+          "line": "La machine à états qui régit chaque mandat.",
+          "href": "/platform/task-lifecycle"
+        },
+        {
+          "title": "La passerelle de modèles",
+          "line": "Politique, budgets et suivi à chaque appel de modèle.",
+          "href": "/platform/model-gateway"
+        },
+        {
+          "title": "L'effectif IA",
+          "line": "Quatre rôles logiques, permissions appliquées dans le code.",
+          "href": "/platform/ai-workforce"
+        },
+        {
+          "title": "Le système de preuves",
+          "line": "Fiches empreintées jointes à chaque constat.",
+          "href": "/platform/evidence-engine"
+        },
+        {
+          "title": "Validation humaine",
+          "line": "La porte qui maintient la machine à l'état de projet.",
+          "href": "/platform/validation"
+        },
+        {
+          "title": "Finalisation du rapport",
+          "line": "Les rapports ne partent que de constats validés.",
+          "href": "/platform/reporting"
+        },
+        {
+          "title": "Infrastructure opérationnelle",
+          "line": "RBAC, cloisonnement, sessions, piste d'audit.",
+          "href": "/platform/security-architecture"
+        }
       ]
     }
   },
@@ -146,9 +233,18 @@
     "crossLinks": {
       "title": "Registre lié",
       "items": [
-        { "label": "ADR-001 — Monolithe modulaire", "href": "/platform/architecture#adr" },
-        { "label": "La passerelle de modèles", "href": "/platform/model-gateway" },
-        { "label": "Infrastructure opérationnelle", "href": "/platform/operational-infrastructure" }
+        {
+          "label": "ADR-001 — Monolithe modulaire",
+          "href": "/platform/architecture#adr"
+        },
+        {
+          "label": "La passerelle de modèles",
+          "href": "/platform/model-gateway"
+        },
+        {
+          "label": "Infrastructure opérationnelle",
+          "href": "/platform/security-architecture"
+        }
       ]
     }
   },
@@ -167,28 +263,37 @@
         "id": "coordinator",
         "name": "Coordinateur de mission",
         "scope": "Planifie la mission",
-        "permissions": ["mission:plan", "task:assign"],
+        "permissions": [
+          "mission:plan",
+          "task:assign"
+        ],
         "description": "Rédige le plan de mission — au moins trois étapes vérifiables — et assigne les tâches aux rôles analystes. Le plan est un artefact enregistré, pas une chaîne de pensée cachée."
       },
       {
         "id": "analyst",
         "name": "Analyste de sécurité",
         "scope": "Propose les constats",
-        "permissions": ["finding:propose"],
+        "permissions": [
+          "finding:propose"
+        ],
         "description": "Produit des constats à l'état de projet, preuves jointes. Un constat est une proposition tant qu'un humain n'en décide pas autrement — le rôle analyste n'a aucun pouvoir de validation."
       },
       {
         "id": "validator",
         "name": "Validateur indépendant",
         "scope": "Contrôle les constats",
-        "permissions": ["finding:check"],
+        "permissions": [
+          "finding:check"
+        ],
         "description": "La porte : examine les constats proposés et décide. Structurellement indépendant — l'exécutant d'une tâche ne peut jamais valider les constats de cette tâche."
       },
       {
         "id": "reporter",
         "name": "Spécialiste du rapport",
         "scope": "Rédige les rapports",
-        "permissions": ["report:draft"],
+        "permissions": [
+          "report:draft"
+        ],
         "description": "Assemble les constats validés en projets de rapport. La finalisation reste une décision humaine, avec entrée d'audit consignée."
       }
     ],
@@ -272,13 +377,25 @@
       "label": "Les règles",
       "title": "Ce que la machine impose",
       "items": [
-        { "title": "Planifier avant d'exécuter", "body": "Une mission enregistre son objectif et un plan d'au moins trois étapes vérifiables avant toute exécution de tâche." },
-        { "title": "La pause est un état consigné", "body": "Mettre en pause est explicite et audité — y compris quand un fournisseur est indisponible. La plateforme n'improvise pas." },
-        { "title": "L'achèvement exige un rapport final", "body": "Une mission atteint COMPLETED uniquement avec un rapport FINAL ; un rapport ne se finalise qu'avec zéro constat non validé." }
+        {
+          "title": "Planifier avant d'exécuter",
+          "body": "Une mission enregistre son objectif et un plan d'au moins trois étapes vérifiables avant toute exécution de tâche."
+        },
+        {
+          "title": "La pause est un état consigné",
+          "body": "Mettre en pause est explicite et audité — y compris quand un fournisseur est indisponible. La plateforme n'improvise pas."
+        },
+        {
+          "title": "L'achèvement exige un rapport final",
+          "body": "Une mission atteint COMPLETED uniquement avec un rapport FINAL ; un rapport ne se finalise qu'avec zéro constat non validé."
+        }
       ]
     },
     "lifecycleNote": "Essayez la machine à états interactive sur la page méthodologie — les transitions légales avancent ; l'illégale est rejetée exactement comme la couche de services le fait.",
-    "cta": { "label": "Essayer le cycle", "href": "/capabilities/methodology#lifecycle" }
+    "cta": {
+      "label": "Essayer le cycle",
+      "href": "/trust/methodology#lifecycle"
+    }
   },
   "evidence": {
     "meta": {
@@ -345,9 +462,18 @@
       "label": "Les portes",
       "title": "Trois règles, une autorité",
       "items": [
-        { "title": "Projet par défaut", "body": "Chaque constat entre à l'état PROPOSÉ. La plateforme n'a aucun chemin de code qui transforme le résultat d'une machine en résultat définitif." },
-        { "title": "Indépendance par structure", "body": "L'exécutant d'une tâche ne peut pas valider les constats de cette tâche. La vérification compare les identités dans le chemin de code — testée, pas promise." },
-        { "title": "Le rejet est un registre", "body": "Les constats rejetés restent dans la trace avec leur rejet. Le rapport et l'audit montrent toute l'histoire des décisions, pas seulement les succès." }
+        {
+          "title": "Projet par défaut",
+          "body": "Chaque constat entre à l'état PROPOSÉ. La plateforme n'a aucun chemin de code qui transforme le résultat d'une machine en résultat définitif."
+        },
+        {
+          "title": "Indépendance par structure",
+          "body": "L'exécutant d'une tâche ne peut pas valider les constats de cette tâche. La vérification compare les identités dans le chemin de code — testée, pas promise."
+        },
+        {
+          "title": "Le rejet est un registre",
+          "body": "Les constats rejetés restent dans la trace avec leur rejet. Le rapport et l'audit montrent toute l'histoire des décisions, pas seulement les succès."
+        }
       ]
     }
   },
@@ -365,10 +491,22 @@
       "label": "Anatomie",
       "title": "Ce que porte un rapport finalisé",
       "items": [
-        { "title": "Constats validés uniquement", "body": "Chaque constat porte sa classification de gravité, ses références de preuves et la décision de validation." },
-        { "title": "Contexte de mission", "body": "Périmètre, registre d'autorisation, plan de mission et trace des tâches — le rapport nomme ses propres frontières." },
-        { "title": "Relevé de coûts", "body": "Relevés par mission issus de la comptabilité de la passerelle : jetons, coût simulé du fournisseur, et les opérations qui les ont produits." },
-        { "title": "La référence d'audit", "body": "Chaque changement d'état qui a mené au rapport possède son entrée en ajout seul. Le rapport est une condensation de la trace, pas son remplacement." }
+        {
+          "title": "Constats validés uniquement",
+          "body": "Chaque constat porte sa classification de gravité, ses références de preuves et la décision de validation."
+        },
+        {
+          "title": "Contexte de mission",
+          "body": "Périmètre, registre d'autorisation, plan de mission et trace des tâches — le rapport nomme ses propres frontières."
+        },
+        {
+          "title": "Relevé de coûts",
+          "body": "Relevés par mission issus de la comptabilité de la passerelle : jetons, coût simulé du fournisseur, et les opérations qui les ont produits."
+        },
+        {
+          "title": "La référence d'audit",
+          "body": "Chaque changement d'état qui a mené au rapport possède son entrée en ajout seul. Le rapport est une condensation de la trace, pas son remplacement."
+        }
       ]
     }
   },
@@ -386,10 +524,22 @@
       "label": "Les murs",
       "title": "Quatre murs",
       "items": [
-        { "title": "Contrôle d'accès fondé sur les rôles", "body": "Cinq rôles — OWNER, ADMIN, ANALYST, VALIDATOR, VIEWER — avec clés de permission appliquées dans le code. La matrice RBAC est couverte par des tests automatisés." },
-        { "title": "Cloisonnement des clients", "body": "Chaque requête est cloisonnée par client depuis le contexte de session. L'isolement entre clients est vérifié par des tests d'intégration, pas affirmé dans une documentation." },
-        { "title": "Sécurité des sessions", "body": "Hachage de mot de passe par scrypt ; sessions stockées côté serveur avec cookies HttpOnly. La console opérateur ne fait jamais confiance au client pour l'identité." },
-        { "title": "Audit en ajout seul", "body": "Acteur, action, entité, métadonnées — écrits pour chaque changement d'état sensible. La trace ne peut pas être modifiée, seulement complétée." }
+        {
+          "title": "Contrôle d'accès fondé sur les rôles",
+          "body": "Cinq rôles — OWNER, ADMIN, ANALYST, VALIDATOR, VIEWER — avec clés de permission appliquées dans le code. La matrice RBAC est couverte par des tests automatisés."
+        },
+        {
+          "title": "Cloisonnement des clients",
+          "body": "Chaque requête est cloisonnée par client depuis le contexte de session. L'isolement entre clients est vérifié par des tests d'intégration, pas affirmé dans une documentation."
+        },
+        {
+          "title": "Sécurité des sessions",
+          "body": "Hachage de mot de passe par scrypt ; sessions stockées côté serveur avec cookies HttpOnly. La console opérateur ne fait jamais confiance au client pour l'identité."
+        },
+        {
+          "title": "Audit en ajout seul",
+          "body": "Acteur, action, entité, métadonnées — écrits pour chaque changement d'état sensible. La trace ne peut pas être modifiée, seulement complétée."
+        }
       ]
     }
   }

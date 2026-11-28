@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import type { AppHref } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { PageHero, LightSection, DarkSection } from "@/components/site/page-kit";
 
@@ -13,7 +14,7 @@ export default async function TrustPage() {
   const pillars = t.raw("pillars.items") as Array<{
     title: string;
     body: string;
-    href: string;
+    href: AppHref;
   }>;
 
   return (
@@ -22,8 +23,8 @@ export default async function TrustPage() {
         label={t("hero.label")}
         title={t("hero.title")}
         lede={t("hero.lede")}
-        primary={{ label: t("hero.primary.label"), href: t("hero.primary.href") }}
-        secondary={{ label: t("hero.secondary.label"), href: t("hero.secondary.href") }}
+        primary={{ label: t("hero.primary.label"), href: t("hero.primary.href") as AppHref }}
+        secondary={{ label: t("hero.secondary.label"), href: t("hero.secondary.href") as AppHref }}
       />
 
       {/* Four pillars — 2x2 */}

@@ -24,9 +24,9 @@ export const metadata: Metadata = {
   applicationName: "Harch Security",
   authors: [{ name: "Harch Security" }],
   alternates: {
-    canonical: "/",
+    canonical: "/en",
     languages: {
-      en: "/",
+      en: "/en",
       fr: "/fr",
     },
   },
@@ -54,7 +54,7 @@ export default async function SiteRootLayout({
   if (!hasLocale(routing.locales, locale)) {
     // Unknown locale never reaches the layout through the middleware; this
     // branch is a safety net that sends the visitor to the default door.
-    redirect("/");
+    redirect("/en");
   }
   setRequestLocale(locale);
 

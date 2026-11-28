@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Link } from "@/i18n/navigation";
+import type { AppHref } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
 
@@ -15,7 +16,7 @@ export function AudienceRouter() {
   const cards = t.raw("cards") as Array<{
     label: string;
     line: string;
-    href: string;
+    href: AppHref;
     cta: string;
   }>;
   const [active, setActive] = useState<number | null>(null);

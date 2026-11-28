@@ -8,8 +8,14 @@
       "label": "Knowledge",
       "title": "Education without the fear tax",
       "lede": "Security education usually sells fear. This library takes the opposite bet: concepts explained with the same discipline the platform enforces — terms defined the way we use them, decisions published as they were made. Lanes open as substance exists; nothing is a stub.",
-      "primary": { "label": "Security concepts", "href": "/knowledge/concepts" },
-      "secondary": { "label": "The engineering record", "href": "/company#record" }
+      "primary": {
+        "label": "Security concepts",
+        "href": "/insights/concepts"
+      },
+      "secondary": {
+        "label": "The engineering record",
+        "href": "/about#record"
+      }
     },
     "lanes": {
       "label": "The lanes",
@@ -19,19 +25,19 @@
           "title": "Security concepts",
           "status": "in-development",
           "line": "One concept per page — penetration testing, red teaming, threat modeling, mission orchestration — each explained from first principles with cross-links. First explainers in preparation.",
-          "href": "/knowledge/concepts"
+          "href": "/insights/concepts"
         },
         {
           "title": "The glossary",
           "status": "in-development",
           "line": "The platform's vocabulary — every term this site uses, defined the way we use it, cross-linked to the concept pages that explain it. Opening with the platform vocabulary set.",
-          "href": "/knowledge#glossary"
+          "href": "/insights#glossary"
         },
         {
           "title": "Research",
           "status": "long-term",
           "line": "Original research when it exists — not before. The lane is reserved, the publications are not implied.",
-          "href": "/knowledge#research"
+          "href": "/insights#research"
         }
       ]
     }

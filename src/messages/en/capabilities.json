@@ -9,13 +9,32 @@
       "title": "Service directions, stated with their status",
       "lede": "These are the directions the engineering program is aimed at. None is offered commercially today: each carries the In development label until the platform and the required qualifications make it real. The substrate under all of them — orchestration, evidence, validation — is implemented and tested.",
       "stats": [
-        { "key": "DIRECTIONS", "value": "5" },
-        { "key": "OPERATING TODAY", "value": "0 commercial" },
-        { "key": "SUBSTRATE", "value": "Implemented" },
-        { "key": "METHOD", "value": "One pipeline", "accent": true }
+        {
+          "key": "DIRECTIONS",
+          "value": "5"
+        },
+        {
+          "key": "OPERATING TODAY",
+          "value": "0 commercial"
+        },
+        {
+          "key": "SUBSTRATE",
+          "value": "Implemented"
+        },
+        {
+          "key": "METHOD",
+          "value": "One pipeline",
+          "accent": true
+        }
       ],
-      "primary": { "label": "Find your direction", "href": "#explorer" },
-      "secondary": { "label": "How missions run", "href": "/capabilities/methodology" }
+      "primary": {
+        "label": "Find your direction",
+        "href": "#explorer"
+      },
+      "secondary": {
+        "label": "How missions run",
+        "href": "/trust/methodology"
+      }
     },
     "explorerSection": {
       "label": "Capability Explorer",
@@ -31,7 +50,10 @@
       "label": "Methodology",
       "title": "How an engagement runs, phase by phase",
       "lede": "The operating pipeline is implemented and tested end to end. Read the six phases — then walk the state machine yourself.",
-      "cta": { "label": "Read the methodology", "href": "/capabilities/methodology" }
+      "cta": {
+        "label": "Read the methodology",
+        "href": "/trust/methodology"
+      }
     }
   },
   "explorer": {
@@ -47,18 +69,52 @@
       "long-term": "Long-term objective"
     },
     "surfaces": [
-      { "id": "surface-web", "label": "A web application or API", "hint": "Code, endpoints, dependencies" },
-      { "id": "surface-infra", "label": "Infrastructure or cloud estate", "hint": "Networks, identity, change" },
-      { "id": "surface-ai", "label": "AI systems and model use", "hint": "Providers, agents, data" },
-      { "id": "surface-org", "label": "The whole organization", "hint": "Posture, governance, proof" }
+      {
+        "id": "surface-web",
+        "label": "A web application or API",
+        "hint": "Code, endpoints, dependencies"
+      },
+      {
+        "id": "surface-infra",
+        "label": "Infrastructure or cloud estate",
+        "hint": "Networks, identity, change"
+      },
+      {
+        "id": "surface-ai",
+        "label": "AI systems and model use",
+        "hint": "Providers, agents, data"
+      },
+      {
+        "id": "surface-org",
+        "label": "The whole organization",
+        "hint": "Posture, governance, proof"
+      }
     ],
     "needs": [
-      { "id": "need-understand", "label": "Understand my exposure" },
-      { "id": "need-test", "label": "Test what exists today" },
-      { "id": "need-manage", "label": "Manage found weaknesses" },
-      { "id": "need-build-secure", "label": "Build the next version securely" },
-      { "id": "need-govern-ai", "label": "Govern AI and model use" },
-      { "id": "need-prove", "label": "Prove control to stakeholders" }
+      {
+        "id": "need-understand",
+        "label": "Understand my exposure"
+      },
+      {
+        "id": "need-test",
+        "label": "Test what exists today"
+      },
+      {
+        "id": "need-manage",
+        "label": "Manage found weaknesses"
+      },
+      {
+        "id": "need-build-secure",
+        "label": "Build the next version securely"
+      },
+      {
+        "id": "need-govern-ai",
+        "label": "Govern AI and model use"
+      },
+      {
+        "id": "need-prove",
+        "label": "Prove control to stakeholders"
+      }
     ],
     "capabilities": [
       {
@@ -67,7 +123,14 @@
         "href": "/capabilities/security-assessments",
         "status": "in-development",
         "line": "Authorized examinations producing evidence-backed findings with human validation.",
-        "matches": ["surface-web", "surface-infra", "surface-org", "need-understand", "need-test", "need-prove"]
+        "matches": [
+          "surface-web",
+          "surface-infra",
+          "surface-org",
+          "need-understand",
+          "need-test",
+          "need-prove"
+        ]
       },
       {
         "id": "vulnerability-management",
@@ -75,7 +138,12 @@
         "href": "/capabilities/vulnerability-management",
         "status": "in-development",
         "line": "Weaknesses followed through their full lifecycle to a recorded resolution.",
-        "matches": ["surface-web", "surface-infra", "need-manage", "need-understand"]
+        "matches": [
+          "surface-web",
+          "surface-infra",
+          "need-manage",
+          "need-understand"
+        ]
       },
       {
         "id": "application-security",
@@ -83,7 +151,12 @@
         "href": "/capabilities#application-security",
         "status": "in-development",
         "line": "Software built to be examined: code, APIs and dependencies with discipline.",
-        "matches": ["surface-web", "need-build-secure", "need-test", "need-understand"]
+        "matches": [
+          "surface-web",
+          "need-build-secure",
+          "need-test",
+          "need-understand"
+        ]
       },
       {
         "id": "infrastructure-cloud",
@@ -91,7 +164,12 @@
         "href": "/capabilities#infrastructure-cloud",
         "status": "in-development",
         "line": "Environment-level posture: boundaries, identity and change, mapped before touched.",
-        "matches": ["surface-infra", "need-understand", "need-manage", "need-prove"]
+        "matches": [
+          "surface-infra",
+          "need-understand",
+          "need-manage",
+          "need-prove"
+        ]
       },
       {
         "id": "ai-security-posture",
@@ -99,7 +177,12 @@
         "href": "/capabilities#ai-security-posture",
         "status": "in-development",
         "line": "The discipline we already apply to ourselves: governed model access and audit.",
-        "matches": ["surface-ai", "need-govern-ai", "need-understand", "need-prove"]
+        "matches": [
+          "surface-ai",
+          "need-govern-ai",
+          "need-understand",
+          "need-prove"
+        ]
       }
     ]
   },
@@ -134,16 +217,31 @@
       "statusPayload": "service direction",
       "substrate": "Implemented",
       "substratePayload": "the mission pipeline beneath it",
-      "primary": { "label": "How an engagement runs", "href": "/capabilities/methodology" },
-      "secondary": { "label": "The evidence system", "href": "/platform/evidence" }
+      "primary": {
+        "label": "How an engagement runs",
+        "href": "/trust/methodology"
+      },
+      "secondary": {
+        "label": "The evidence system",
+        "href": "/platform/evidence-engine"
+      }
     },
     "principles": {
       "label": "The difference",
       "title": "Anatomy of a finding — what makes it real",
       "items": [
-        { "title": "Authorization precedes action", "body": "Nothing is examined before a written scope and authorization record exists. Out-of-scope is out of scope — by construction." },
-        { "title": "Evidence precedes assertion", "body": "A finding carries evidence records hashed at creation. What was captured is what gets reviewed — checkable later against the record." },
-        { "title": "Validation precedes the report", "body": "A human independent of the work decides on every finding. Machine output ships as nothing but drafts." }
+        {
+          "title": "Authorization precedes action",
+          "body": "Nothing is examined before a written scope and authorization record exists. Out-of-scope is out of scope — by construction."
+        },
+        {
+          "title": "Evidence precedes assertion",
+          "body": "A finding carries evidence records hashed at creation. What was captured is what gets reviewed — checkable later against the record."
+        },
+        {
+          "title": "Validation precedes the report",
+          "body": "A human independent of the work decides on every finding. Machine output ships as nothing but drafts."
+        }
       ]
     },
     "scope": {
@@ -169,18 +267,39 @@
       "statusPayload": "service direction",
       "substrate": "Implemented",
       "substratePayload": "the finding lifecycle beneath it",
-      "primary": { "label": "The evidence system", "href": "/platform/evidence" },
-      "secondary": { "label": "Human validation", "href": "/platform/validation" }
+      "primary": {
+        "label": "The evidence system",
+        "href": "/platform/evidence-engine"
+      },
+      "secondary": {
+        "label": "Human validation",
+        "href": "/platform/validation"
+      }
     },
     "loop": {
       "label": "The loop",
       "title": "Five states, one discipline",
       "items": [
-        { "title": "Proposed", "body": "A weakness enters as a draft finding with evidence attached — never as a confirmed fact." },
-        { "title": "Evidenced", "body": "Evidence rows hashed at creation: what was captured is what gets reviewed." },
-        { "title": "Validated", "body": "An independent human decides. Rejections stay recorded — the trail keeps its whole history." },
-        { "title": "Resolved", "body": "Resolution is tracked against the same record — with the audit entries to prove it." },
-        { "title": "Closed", "body": "Closure is recorded state, not an assumption. The loop ends in the audit trail." }
+        {
+          "title": "Proposed",
+          "body": "A weakness enters as a draft finding with evidence attached — never as a confirmed fact."
+        },
+        {
+          "title": "Evidenced",
+          "body": "Evidence rows hashed at creation: what was captured is what gets reviewed."
+        },
+        {
+          "title": "Validated",
+          "body": "An independent human decides. Rejections stay recorded — the trail keeps its whole history."
+        },
+        {
+          "title": "Resolved",
+          "body": "Resolution is tracked against the same record — with the audit entries to prove it."
+        },
+        {
+          "title": "Closed",
+          "body": "Closure is recorded state, not an assumption. The loop ends in the audit trail."
+        }
       ]
     }
   },
@@ -193,19 +312,49 @@
       "label": "Methodology",
       "title": "One pipeline, six phases, zero improvisation",
       "lede": "The methodology is the platform: authorization first, plan recorded, execution through the gateway, findings as drafts, evidence hashed, humans deciding, reports finalized only from validated work. Every rule below maps to code and tests.",
-      "primary": { "label": "Explore the platform", "href": "/platform" },
-      "secondary": { "label": "Contact the project", "href": "/contact" }
+      "primary": {
+        "label": "Explore the platform",
+        "href": "/platform"
+      },
+      "secondary": {
+        "label": "Contact the project",
+        "href": "/contact"
+      }
     },
     "phases": {
       "label": "The phases",
       "title": "Six phases, each with its enforcement",
       "rows": [
-        { "num": "01", "title": "Authorization", "body": "A written authorization record defines scope before anything runs. Data classification is enforced at entry — SYNTHETIC only by default. Tenants are isolated from the first record." },
-        { "num": "02", "title": "Planning", "body": "The coordinator role drafts the mission plan — at least three reviewable steps — and token and cost budgets are set per mission before execution." },
-        { "num": "03", "title": "Execution", "body": "Tasks run against logical agent roles through the Model Gateway: provider registry, policy evaluation, budgets, rate limits. Agents hold no credentials; refusals are recorded too." },
-        { "num": "04", "title": "Analysis", "body": "Findings are proposed as drafts with evidence records hashed at creation and severity classified. Nothing is final — yet." },
-        { "num": "05", "title": "Validation", "body": "A human independent of the work decides on every finding. The executor can never validate their own work — enforced in code and tested." },
-        { "num": "06", "title": "Delivery", "body": "The report finalizes only with zero unvalidated findings, with cost records and a complete audit trace. The mission completes with a FINAL report." }
+        {
+          "num": "01",
+          "title": "Authorization",
+          "body": "A written authorization record defines scope before anything runs. Data classification is enforced at entry — SYNTHETIC only by default. Tenants are isolated from the first record."
+        },
+        {
+          "num": "02",
+          "title": "Planning",
+          "body": "The coordinator role drafts the mission plan — at least three reviewable steps — and token and cost budgets are set per mission before execution."
+        },
+        {
+          "num": "03",
+          "title": "Execution",
+          "body": "Tasks run against logical agent roles through the Model Gateway: provider registry, policy evaluation, budgets, rate limits. Agents hold no credentials; refusals are recorded too."
+        },
+        {
+          "num": "04",
+          "title": "Analysis",
+          "body": "Findings are proposed as drafts with evidence records hashed at creation and severity classified. Nothing is final — yet."
+        },
+        {
+          "num": "05",
+          "title": "Validation",
+          "body": "A human independent of the work decides on every finding. The executor can never validate their own work — enforced in code and tested."
+        },
+        {
+          "num": "06",
+          "title": "Delivery",
+          "body": "The report finalizes only with zero unvalidated findings, with cost records and a complete audit trace. The mission completes with a FINAL report."
+        }
       ]
     },
     "lifecycleSection": {

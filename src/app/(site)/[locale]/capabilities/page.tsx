@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import type { AppHref } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { PageHero, LightSection, DarkSection } from "@/components/site/page-kit";
 import { CapabilityExplorer } from "@/components/site/capability-explorer";
@@ -27,8 +28,8 @@ export default async function CapabilitiesPage() {
         title={t("index.hero.title")}
         lede={t("index.hero.lede")}
         stats={stats}
-        primary={{ label: t("index.hero.primary.label"), href: t("index.hero.primary.href") }}
-        secondary={{ label: t("index.hero.secondary.label"), href: t("index.hero.secondary.href") }}
+        primary={{ label: t("index.hero.primary.label"), href: t("index.hero.primary.href") as AppHref }}
+        secondary={{ label: t("index.hero.secondary.label"), href: t("index.hero.secondary.href") as AppHref }}
       />
 
       {/* Capability Explorer */}
@@ -82,7 +83,7 @@ export default async function CapabilitiesPage() {
       >
         <div className="flex flex-col gap-4 sm:flex-row">
           <Link
-            href={t("index.methodologySection.cta.href")}
+            href={t("index.methodologySection.cta.href") as AppHref}
             className="inline-flex min-h-12 items-center justify-center gap-2 bg-emerald-500 px-8 text-caption font-semibold uppercase tracking-wider text-white transition-colors hover:bg-emerald-400"
           >
             {t("index.methodologySection.cta.label")}

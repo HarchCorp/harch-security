@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { pageMetadata } from "@/lib/seo";
 import { PageHero, LightSection } from "@/components/site/page-kit";
 import { ContactForm } from "@/components/site/contact-form";
+import type { AppHref } from "@/i18n/navigation";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -22,7 +23,7 @@ export default async function ContactPage() {
         label={t("hero.label")}
         title={t("hero.title")}
         lede={t("hero.lede")}
-        secondary={{ label: t("hero.secondary.label"), href: t("hero.secondary.href") }}
+        secondary={{ label: t("hero.secondary.label"), href: t("hero.secondary.href") as AppHref }}
       />
 
       <LightSection label={t("channels.label")} title={t("channels.title")}>

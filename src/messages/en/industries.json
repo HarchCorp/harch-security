@@ -8,16 +8,31 @@
       "label": "Industries",
       "title": "Sectors change the emphasis, never the discipline",
       "lede": "The operating model — authorization first, evidence at creation, human validation — is identical everywhere. What changes per sector is the regulatory context, the asset types and the restraint required. Sector pages are in preparation; the requirements themselves are stated today, without invented client work.",
-      "primary": { "label": "Find your entry point", "href": "/audiences" },
-      "secondary": { "label": "Explore capabilities", "href": "/capabilities" }
+      "primary": {
+        "label": "Find your entry point",
+        "href": "/audiences"
+      },
+      "secondary": {
+        "label": "Explore capabilities",
+        "href": "/capabilities"
+      }
     },
     "constant": {
       "label": "The constant",
       "title": "What every sector gets identically",
       "items": [
-        { "title": "Authorization before action", "body": "A written scope and authorization record precedes any work — in a bank, a plant or a startup, identically." },
-        { "title": "Evidence at creation", "body": "Findings carry hash-verified evidence records. What was captured is what is reviewed — everywhere." },
-        { "title": "Human validation", "body": "An independent human decides on every finding before it reaches a report. No sector gets machine-only conclusions." }
+        {
+          "title": "Authorization before action",
+          "body": "A written scope and authorization record precedes any work — in a bank, a plant or a startup, identically."
+        },
+        {
+          "title": "Evidence at creation",
+          "body": "Findings carry hash-verified evidence records. What was captured is what is reviewed — everywhere."
+        },
+        {
+          "title": "Human validation",
+          "body": "An independent human decides on every finding before it reaches a report. No sector gets machine-only conclusions."
+        }
       ]
     },
     "sectors": {
@@ -36,7 +51,10 @@
         "Authorization discipline maps directly to supervisory expectations",
         "Findings must be reproducible and attributable — hashed evidence serves both"
       ],
-      "caps": ["Security assessments", "Vulnerability management"]
+      "caps": [
+        "Security assessments",
+        "Vulnerability management"
+      ]
     },
     {
       "id": "saas-technology",
@@ -47,7 +65,10 @@
         "Application security woven into the development cycle",
         "Reporting that stands between engineering and executives without distortion"
       ],
-      "caps": ["Application security", "Security assessments"]
+      "caps": [
+        "Application security",
+        "Security assessments"
+      ]
     },
     {
       "id": "industrial-ot",
@@ -58,7 +79,10 @@
         "Restraint by design — pause and record rather than improvise",
         "OT security knowledge as a first-class discipline, not an afterthought"
       ],
-      "caps": ["Infrastructure & cloud security", "Security assessments"]
+      "caps": [
+        "Infrastructure & cloud security",
+        "Security assessments"
+      ]
     },
     {
       "id": "healthcare",
@@ -69,7 +93,10 @@
         "Privacy-preserving engagement design",
         "Evidence discipline for findings touching regulated systems"
       ],
-      "caps": ["Security assessments", "Infrastructure & cloud security"]
+      "caps": [
+        "Security assessments",
+        "Infrastructure & cloud security"
+      ]
     },
     {
       "id": "telecommunications",
@@ -80,7 +107,10 @@
         "Governed automation that can explain itself (usage accounting, audit)",
         "Rate limiting and budget control at organizational scale"
       ],
-      "caps": ["Infrastructure & cloud security", "AI security posture"]
+      "caps": [
+        "Infrastructure & cloud security",
+        "AI security posture"
+      ]
     },
     {
       "id": "insurance",
@@ -91,7 +121,10 @@
         "Posture visibility that maps to actuarial honesty",
         "Vendor-question discipline (the same one we publish for buyers)"
       ],
-      "caps": ["Security assessments", "Vulnerability management"]
+      "caps": [
+        "Security assessments",
+        "Vulnerability management"
+      ]
     },
     {
       "id": "public-institutions",
@@ -102,7 +135,10 @@
         "Transparent methodology before any engagement",
         "Honest labeling of development-stage status"
       ],
-      "caps": ["Security assessments", "Infrastructure & cloud security"]
+      "caps": [
+        "Security assessments",
+        "Infrastructure & cloud security"
+      ]
     },
     {
       "id": "energy-utilities",
@@ -113,7 +149,10 @@
         "Change-aware posture review",
         "Auditability of every action taken on the estate"
       ],
-      "caps": ["Infrastructure & cloud security", "Vulnerability management"]
+      "caps": [
+        "Infrastructure & cloud security",
+        "Vulnerability management"
+      ]
     },
     {
       "id": "logistics-transport",
@@ -124,7 +163,10 @@
         "Boundary and identity posture across distributed systems",
         "Pragmatic scoping across heterogeneous estates"
       ],
-      "caps": ["Vulnerability management", "Infrastructure & cloud security"]
+      "caps": [
+        "Vulnerability management",
+        "Infrastructure & cloud security"
+      ]
     },
     {
       "id": "retail-ecommerce",
@@ -135,7 +177,10 @@
         "Fast, authorized windows with recorded evidence",
         "Posture monitoring direction (long-term)"
       ],
-      "caps": ["Application security", "Security assessments"]
+      "caps": [
+        "Application security",
+        "Security assessments"
+      ]
     }
   ],
   "note": "No invented references: Harch Security has no completed engagements in any sector. What is real is the operating discipline — stated above, implemented in the platform, and the same one every future engagement will run on."

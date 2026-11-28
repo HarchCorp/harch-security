@@ -14,10 +14,22 @@
     },
     "title": "Privacy notice",
     "sections": [
-      { "heading": "What this site collects", "body": "[PENDING LEGAL VERIFICATION] Scope marker: the public site sets no analytics cookies today; the contact form stores what you submit (name, email, message, audience selection) in the platform's development database." },
-      { "heading": "Where data lives", "body": "[PENDING LEGAL VERIFICATION] Scope marker: the development-stage platform database; no third-party processor receives form content." },
-      { "heading": "Your choices", "body": "[PENDING LEGAL VERIFICATION] Scope marker: deletion and access requests are honored through the contact route." },
-      { "heading": "Language versions", "body": "[PENDING LEGAL VERIFICATION] The English and French versions will carry identical legal scope." }
+      {
+        "heading": "What this site collects",
+        "body": "[PENDING LEGAL VERIFICATION] Scope marker: the public site sets no analytics cookies today; the contact form stores what you submit (name, email, message, audience selection) in the platform's development database."
+      },
+      {
+        "heading": "Where data lives",
+        "body": "[PENDING LEGAL VERIFICATION] Scope marker: the development-stage platform database; no third-party processor receives form content."
+      },
+      {
+        "heading": "Your choices",
+        "body": "[PENDING LEGAL VERIFICATION] Scope marker: deletion and access requests are honored through the contact route."
+      },
+      {
+        "heading": "Language versions",
+        "body": "[PENDING LEGAL VERIFICATION] The English and French versions will carry identical legal scope."
+      }
     ]
   },
   "terms": {
@@ -27,10 +39,22 @@
     },
     "title": "Terms of use",
     "sections": [
-      { "heading": "Nature of this site", "body": "[PENDING LEGAL VERIFICATION] Scope marker: a development-stage preview; no commercial services are offered or implied." },
-      { "heading": "Operator access", "body": "[PENDING LEGAL VERIFICATION] Scope marker: operator login areas are restricted; authorized use only." },
-      { "heading": "Liability and accuracy", "body": "[PENDING LEGAL VERIFICATION] Scope marker: content describes the platform as implemented or planned; honesty labels are the site's own contract with itself." },
-      { "heading": "Governing frame", "body": "[PENDING LEGAL VERIFICATION] Jurisdiction and governing law pending verification." }
+      {
+        "heading": "Nature of this site",
+        "body": "[PENDING LEGAL VERIFICATION] Scope marker: a development-stage preview; no commercial services are offered or implied."
+      },
+      {
+        "heading": "Operator access",
+        "body": "[PENDING LEGAL VERIFICATION] Scope marker: operator login areas are restricted; authorized use only."
+      },
+      {
+        "heading": "Liability and accuracy",
+        "body": "[PENDING LEGAL VERIFICATION] Scope marker: content describes the platform as implemented or planned; honesty labels are the site's own contract with itself."
+      },
+      {
+        "heading": "Governing frame",
+        "body": "[PENDING LEGAL VERIFICATION] Jurisdiction and governing law pending verification."
+      }
     ]
   },
   "cookies": {
@@ -40,9 +64,18 @@
     },
     "title": "Cookies",
     "sections": [
-      { "heading": "Today", "body": "[PENDING LEGAL VERIFICATION] Scope marker: the public site sets no cookies today — no analytics, no advertising, no consent banner pretending otherwise." },
-      { "heading": "Session cookies", "body": "[PENDING LEGAL VERIFICATION] Scope marker: the operator console uses an HttpOnly session cookie after authentication; that area is not public." },
-      { "heading": "If this changes", "body": "[PENDING LEGAL VERIFICATION] Scope marker: any future cookie will be documented here before it is set — in English and French." }
+      {
+        "heading": "Today",
+        "body": "[PENDING LEGAL VERIFICATION] Scope marker: the public site sets no cookies today — no analytics, no advertising, no consent banner pretending otherwise."
+      },
+      {
+        "heading": "Session cookies",
+        "body": "[PENDING LEGAL VERIFICATION] Scope marker: the operator console uses an HttpOnly session cookie after authentication; that area is not public."
+      },
+      {
+        "heading": "If this changes",
+        "body": "[PENDING LEGAL VERIFICATION] Scope marker: any future cookie will be documented here before it is set — in English and French."
+      }
     ]
   }
 }

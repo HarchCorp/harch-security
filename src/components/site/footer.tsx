@@ -1,11 +1,12 @@
 "use client";
 
 import { Link, usePathname } from "@/i18n/navigation";
+import type { AppHref } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 
 interface FooterLink {
   label: string;
-  href: string;
+  href: AppHref;
   note?: string;
 }
 interface FooterGroup {

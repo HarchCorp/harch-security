@@ -9,13 +9,32 @@
       "title": "Des directions de service, énoncées avec leur statut",
       "lede": "Voici les directions visées par le programme d'ingénierie. Aucune n'est offerte commercialement aujourd'hui : chacune porte l'étiquette En développement jusqu'à ce que la plateforme et les qualifications requises la rendent réelle. Le socle sous chacune — orchestration, preuves, validation — est implémenté et testé.",
       "stats": [
-        { "key": "DIRECTIONS", "value": "5" },
-        { "key": "EN EXPLOITATION", "value": "0 commerciale" },
-        { "key": "SOCLE", "value": "Implémenté" },
-        { "key": "MÉTHODE", "value": "Un pipeline", "accent": true }
+        {
+          "key": "DIRECTIONS",
+          "value": "5"
+        },
+        {
+          "key": "EN EXPLOITATION",
+          "value": "0 commerciale"
+        },
+        {
+          "key": "SOCLE",
+          "value": "Implémenté"
+        },
+        {
+          "key": "MÉTHODE",
+          "value": "Un pipeline",
+          "accent": true
+        }
       ],
-      "primary": { "label": "Trouvez votre direction", "href": "#explorer" },
-      "secondary": { "label": "Le déroulement des missions", "href": "/capabilities/methodology" }
+      "primary": {
+        "label": "Trouvez votre direction",
+        "href": "#explorer"
+      },
+      "secondary": {
+        "label": "Le déroulement des missions",
+        "href": "/trust/methodology"
+      }
     },
     "explorerSection": {
       "label": "Explorateur de capacités",
@@ -31,7 +50,10 @@
       "label": "Méthodologie",
       "title": "Comment se déroule un mandat, phase par phase",
       "lede": "Le pipeline opérationnel est implémenté et testé de bout en bout. Lisez les six phases — puis parcourez la machine à états vous-même.",
-      "cta": { "label": "Lire la méthodologie", "href": "/capabilities/methodology" }
+      "cta": {
+        "label": "Lire la méthodologie",
+        "href": "/trust/methodology"
+      }
     }
   },
   "explorer": {
@@ -47,18 +69,52 @@
       "long-term": "Objectif à long terme"
     },
     "surfaces": [
-      { "id": "surface-web", "label": "Une application web ou une API", "hint": "Code, points d'entrée, dépendances" },
-      { "id": "surface-infra", "label": "Un parc d'infrastructure ou de cloud", "hint": "Réseaux, identité, changement" },
-      { "id": "surface-ai", "label": "Des systèmes IA et usages de modèles", "hint": "Fournisseurs, agents, données" },
-      { "id": "surface-org", "label": "Toute l'organisation", "hint": "Posture, gouvernance, preuve" }
+      {
+        "id": "surface-web",
+        "label": "Une application web ou une API",
+        "hint": "Code, points d'entrée, dépendances"
+      },
+      {
+        "id": "surface-infra",
+        "label": "Un parc d'infrastructure ou de cloud",
+        "hint": "Réseaux, identité, changement"
+      },
+      {
+        "id": "surface-ai",
+        "label": "Des systèmes IA et usages de modèles",
+        "hint": "Fournisseurs, agents, données"
+      },
+      {
+        "id": "surface-org",
+        "label": "Toute l'organisation",
+        "hint": "Posture, gouvernance, preuve"
+      }
     ],
     "needs": [
-      { "id": "need-understand", "label": "Comprendre mon exposition" },
-      { "id": "need-test", "label": "Tester ce qui existe aujourd'hui" },
-      { "id": "need-manage", "label": "Gérer les faiblesses trouvées" },
-      { "id": "need-build-secure", "label": "Construire la version suivante en sécurité" },
-      { "id": "need-govern-ai", "label": "Gouverner l'IA et l'usage des modèles" },
-      { "id": "need-prove", "label": "Prouver la maîtrise aux parties prenantes" }
+      {
+        "id": "need-understand",
+        "label": "Comprendre mon exposition"
+      },
+      {
+        "id": "need-test",
+        "label": "Tester ce qui existe aujourd'hui"
+      },
+      {
+        "id": "need-manage",
+        "label": "Gérer les faiblesses trouvées"
+      },
+      {
+        "id": "need-build-secure",
+        "label": "Construire la version suivante en sécurité"
+      },
+      {
+        "id": "need-govern-ai",
+        "label": "Gouverner l'IA et l'usage des modèles"
+      },
+      {
+        "id": "need-prove",
+        "label": "Prouver la maîtrise aux parties prenantes"
+      }
     ],
     "capabilities": [
       {
@@ -67,7 +123,14 @@
         "href": "/capabilities/security-assessments",
         "status": "in-development",
         "line": "Des examens autorisés produisant des constats fondés sur preuves avec validation humaine.",
-        "matches": ["surface-web", "surface-infra", "surface-org", "need-understand", "need-test", "need-prove"]
+        "matches": [
+          "surface-web",
+          "surface-infra",
+          "surface-org",
+          "need-understand",
+          "need-test",
+          "need-prove"
+        ]
       },
       {
         "id": "vulnerability-management",
@@ -75,7 +138,12 @@
         "href": "/capabilities/vulnerability-management",
         "status": "in-development",
         "line": "Des faiblesses suivies sur tout leur cycle jusqu'à résolution consignée.",
-        "matches": ["surface-web", "surface-infra", "need-manage", "need-understand"]
+        "matches": [
+          "surface-web",
+          "surface-infra",
+          "need-manage",
+          "need-understand"
+        ]
       },
       {
         "id": "application-security",
@@ -83,7 +151,12 @@
         "href": "/capabilities#application-security",
         "status": "in-development",
         "line": "Un logiciel conçu pour être examiné : code, API et dépendances avec discipline.",
-        "matches": ["surface-web", "need-build-secure", "need-test", "need-understand"]
+        "matches": [
+          "surface-web",
+          "need-build-secure",
+          "need-test",
+          "need-understand"
+        ]
       },
       {
         "id": "infrastructure-cloud",
@@ -91,7 +164,12 @@
         "href": "/capabilities#infrastructure-cloud",
         "status": "in-development",
         "line": "La posture au niveau des environnements : frontières, identité et changement, cartographiés avant d'agir.",
-        "matches": ["surface-infra", "need-understand", "need-manage", "need-prove"]
+        "matches": [
+          "surface-infra",
+          "need-understand",
+          "need-manage",
+          "need-prove"
+        ]
       },
       {
         "id": "ai-security-posture",
@@ -99,7 +177,12 @@
         "href": "/capabilities#ai-security-posture",
         "status": "in-development",
         "line": "La discipline que nous nous appliquons déjà : accès aux modèles gouverné et audit.",
-        "matches": ["surface-ai", "need-govern-ai", "need-understand", "need-prove"]
+        "matches": [
+          "surface-ai",
+          "need-govern-ai",
+          "need-understand",
+          "need-prove"
+        ]
       }
     ]
   },
@@ -134,16 +217,31 @@
       "statusPayload": "direction de service",
       "substrate": "Implémenté",
       "substratePayload": "le pipeline de mission en dessous",
-      "primary": { "label": "Le déroulement d'un mandat", "href": "/capabilities/methodology" },
-      "secondary": { "label": "Le système de preuves", "href": "/platform/evidence" }
+      "primary": {
+        "label": "Le déroulement d'un mandat",
+        "href": "/trust/methodology"
+      },
+      "secondary": {
+        "label": "Le système de preuves",
+        "href": "/platform/evidence-engine"
+      }
     },
     "principles": {
       "label": "La différence",
       "title": "Anatomie d'un constat — ce qui le rend réel",
       "items": [
-        { "title": "L'autorisation précède l'action", "body": "Rien n'est examiné avant qu'un périmètre écrit et un registre d'autorisation existent. Hors périmètre signifie hors périmètre — par construction." },
-        { "title": "La preuve précède l'affirmation", "body": "Un constat porte des fiches de preuve empreintées dès création. Ce qui a été capturé est ce qui sera examiné — vérifiable plus tard contre la fiche." },
-        { "title": "La validation précède le rapport", "body": "Un humain indépendant du travail décide de chaque constat. Le résultat d'une machine ne part jamais autrement qu'à l'état de projet." }
+        {
+          "title": "L'autorisation précède l'action",
+          "body": "Rien n'est examiné avant qu'un périmètre écrit et un registre d'autorisation existent. Hors périmètre signifie hors périmètre — par construction."
+        },
+        {
+          "title": "La preuve précède l'affirmation",
+          "body": "Un constat porte des fiches de preuve empreintées dès création. Ce qui a été capturé est ce qui sera examiné — vérifiable plus tard contre la fiche."
+        },
+        {
+          "title": "La validation précède le rapport",
+          "body": "Un humain indépendant du travail décide de chaque constat. Le résultat d'une machine ne part jamais autrement qu'à l'état de projet."
+        }
       ]
     },
     "scope": {
@@ -169,18 +267,39 @@
       "statusPayload": "direction de service",
       "substrate": "Implémenté",
       "substratePayload": "le cycle de vie des constats en dessous",
-      "primary": { "label": "Le système de preuves", "href": "/platform/evidence" },
-      "secondary": { "label": "Validation humaine", "href": "/platform/validation" }
+      "primary": {
+        "label": "Le système de preuves",
+        "href": "/platform/evidence-engine"
+      },
+      "secondary": {
+        "label": "Validation humaine",
+        "href": "/platform/validation"
+      }
     },
     "loop": {
       "label": "La boucle",
       "title": "Cinq états, une discipline",
       "items": [
-        { "title": "Proposé", "body": "Une faiblesse entre comme projet de constat avec preuves jointes — jamais comme un fait confirmé." },
-        { "title": "Prouvé", "body": "Des fiches de preuve empreintées dès création : ce qui a été capturé est ce qui sera examiné." },
-        { "title": "Validé", "body": "Un humain indépendant décide. Les rejets restent consignés — la trace garde toute son histoire." },
-        { "title": "Résolu", "body": "La résolution se suit sur la même fiche — avec les entrées d'audit pour le prouver." },
-        { "title": "Clôturé", "body": "La clôture est un état consigné, pas une supposition. La boucle se termine dans la piste d'audit." }
+        {
+          "title": "Proposé",
+          "body": "Une faiblesse entre comme projet de constat avec preuves jointes — jamais comme un fait confirmé."
+        },
+        {
+          "title": "Prouvé",
+          "body": "Des fiches de preuve empreintées dès création : ce qui a été capturé est ce qui sera examiné."
+        },
+        {
+          "title": "Validé",
+          "body": "Un humain indépendant décide. Les rejets restent consignés — la trace garde toute son histoire."
+        },
+        {
+          "title": "Résolu",
+          "body": "La résolution se suit sur la même fiche — avec les entrées d'audit pour le prouver."
+        },
+        {
+          "title": "Clôturé",
+          "body": "La clôture est un état consigné, pas une supposition. La boucle se termine dans la piste d'audit."
+        }
       ]
     }
   },
@@ -193,19 +312,49 @@
       "label": "Méthodologie",
       "title": "Un pipeline, six phases, zéro improvisation",
       "lede": "La méthodologie est la plateforme : autorisation d'abord, plan consigné, exécution via la passerelle, constats à l'état de projet, preuves empreintées, humains qui décident, rapports finalisés uniquement à partir du travail validé. Chaque règle ci-dessous correspond à du code et des tests.",
-      "primary": { "label": "Explorer la plateforme", "href": "/platform" },
-      "secondary": { "label": "Contacter le projet", "href": "/contact" }
+      "primary": {
+        "label": "Explorer la plateforme",
+        "href": "/platform"
+      },
+      "secondary": {
+        "label": "Contacter le projet",
+        "href": "/contact"
+      }
     },
     "phases": {
       "label": "Les phases",
       "title": "Six phases, chacune avec son application",
       "rows": [
-        { "num": "01", "title": "Autorisation", "body": "Un registre d'autorisation écrit définit le périmètre avant toute exécution. La classification des données est imposée à l'entrée — SYNTHETIC uniquement par défaut. Les clients sont cloisonnés dès le premier enregistrement." },
-        { "num": "02", "title": "Planification", "body": "Le rôle coordinateur rédige le plan de mission — au moins trois étapes vérifiables — et les budgets de jetons et de coûts sont fixés par mission avant l'exécution." },
-        { "num": "03", "title": "Exécution", "body": "Les tâches s'exécutent sur des rôles d'agents logiques via la passerelle de modèles : registre de fournisseurs, évaluation des politiques, budgets, limites. Les agents ne détiennent aucune donnée d'identification ; les refus sont consignés aussi." },
-        { "num": "04", "title": "Analyse", "body": "Les constats sont proposés comme projets, avec fiches de preuve empreintées dès création et gravité classifiée. Rien n'est définitif — encore." },
-        { "num": "05", "title": "Validation", "body": "Un humain indépendant du travail décide de chaque constat. L'exécutant ne peut jamais valider son propre travail — appliqué dans le code et testé." },
-        { "num": "06", "title": "Livraison", "body": "Le rapport se finalise uniquement avec zéro constat non validé, avec relevés de coûts et trace d'audit complète. La mission s'achève avec un rapport FINAL." }
+        {
+          "num": "01",
+          "title": "Autorisation",
+          "body": "Un registre d'autorisation écrit définit le périmètre avant toute exécution. La classification des données est imposée à l'entrée — SYNTHETIC uniquement par défaut. Les clients sont cloisonnés dès le premier enregistrement."
+        },
+        {
+          "num": "02",
+          "title": "Planification",
+          "body": "Le rôle coordinateur rédige le plan de mission — au moins trois étapes vérifiables — et les budgets de jetons et de coûts sont fixés par mission avant l'exécution."
+        },
+        {
+          "num": "03",
+          "title": "Exécution",
+          "body": "Les tâches s'exécutent sur des rôles d'agents logiques via la passerelle de modèles : registre de fournisseurs, évaluation des politiques, budgets, limites. Les agents ne détiennent aucune donnée d'identification ; les refus sont consignés aussi."
+        },
+        {
+          "num": "04",
+          "title": "Analyse",
+          "body": "Les constats sont proposés comme projets, avec fiches de preuve empreintées dès création et gravité classifiée. Rien n'est définitif — encore."
+        },
+        {
+          "num": "05",
+          "title": "Validation",
+          "body": "Un humain indépendant du travail décide de chaque constat. L'exécutant ne peut jamais valider son propre travail — appliqué dans le code et testé."
+        },
+        {
+          "num": "06",
+          "title": "Livraison",
+          "body": "Le rapport se finalise uniquement avec zéro constat non validé, avec relevés de coûts et trace d'audit complète. La mission s'achève avec un rapport FINAL."
+        }
       ]
     },
     "lifecycleSection": {

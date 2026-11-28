@@ -8,13 +8,32 @@
     "title": "Une entreprise de cybersécurité, construite à découvert",
     "lede": "Harch Security est une organisation de cybersécurité en phase de développement, construite par HarchCorp — enracinée au Maroc, d'ambition internationale, non limitée par marché, secteur ou taille de client. Ce qui suit est l'entreprise, énoncée aussi simplement que la plateforme le permet.",
     "stats": [
-      { "key": "MAISON-MÈRE", "value": "HarchCorp" },
-      { "key": "BASE", "value": "Maroc" },
-      { "key": "ÉTAPE", "value": "Développement" },
-      { "key": "TESTS", "value": "22 automatisés", "accent": true }
+      {
+        "key": "MAISON-MÈRE",
+        "value": "HarchCorp"
+      },
+      {
+        "key": "BASE",
+        "value": "Maroc"
+      },
+      {
+        "key": "ÉTAPE",
+        "value": "Développement"
+      },
+      {
+        "key": "TESTS",
+        "value": "22 automatisés",
+        "accent": true
+      }
     ],
-    "primary": { "label": "Le registre d'ingénierie", "href": "#record" },
-    "secondary": { "label": "Nous écrire", "href": "/contact" }
+    "primary": {
+      "label": "Le registre d'ingénierie",
+      "href": "#record"
+    },
+    "secondary": {
+      "label": "Nous écrire",
+      "href": "/contact"
+    }
   },
   "vision": {
     "label": "Vision et mission",
