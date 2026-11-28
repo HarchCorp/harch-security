@@ -233,7 +233,7 @@
 .h-type-lead       { font-size: var(--h-type-lead);        line-height: var(--h-lh-lead);     letter-spacing: var(--h-track-body); }
 .h-type-body       { font-size: var(--h-type-body);        line-height: var(--h-lh-body);     letter-spacing: var(--h-track-body); }
 .h-type-small      { font-size: var(--h-type-small);       line-height: var(--h-lh-small);    letter-spacing: var(--h-track-body); }
-.h-type-meta        { font-size: var(--h-type-meta);        line-height: var(--h-lh-meta);     letter-spacing: var(--h-track-meta); }
+.h-type-meta        { font-size: var(--h-type-meta);       line-height: var(--h-lh-meta);     letter-spacing: var(--h-track-meta); }
 
 /* ============================================================================
    QA GRID OVERLAY — dev/QA harness only; NEVER ship in production bundles.
