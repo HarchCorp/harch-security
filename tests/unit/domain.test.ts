@@ -76,8 +76,8 @@ describe("separation of duties", () => {
 
 describe("password utilities", () => {
   it("hashes and verifies", () => {
-    const stored = hashPassword("HarchDev2026!")
-    expect(verifyPassword("HarchDev2026!", stored)).toBe(true)
+    const stored = hashPassword("unit-test-pw")
+    expect(verifyPassword("unit-test-pw", stored)).toBe(true)
     expect(verifyPassword("wrong-password", stored)).toBe(false)
   })
   it("produces stable content hashes", () => {

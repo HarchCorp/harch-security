@@ -38,7 +38,7 @@ async function makeCtx(role: string, orgId: string, email: string): Promise<SvcC
       email,
       name: `Test ${role}`,
       role,
-      passwordHash: hashPassword("HarchDev2026!"),
+      passwordHash: hashPassword(process.env.TEST_PW ?? "workflow-test-pw"),
     },
   })
   return { orgId, userId: user.id, role }

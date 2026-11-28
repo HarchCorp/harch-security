@@ -100,11 +100,7 @@ export default function LoginPage() {
           >
             {loading ? "Signing in…" : "Sign in"}
           </button>
-          <p className="mt-4 font-mono text-[10px] leading-relaxed text-neutral-600">
-            Demo accounts (password: HarchDev2026!): owner@harch.dev,
-            admin@harch.dev, analyst@harch.dev, validator@harch.dev,
-            viewer@harch.dev
-          </p>
+
         </form>
       </div>
     </div>

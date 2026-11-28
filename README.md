@@ -31,9 +31,9 @@ bun run seed           # seed synthetic fixtures (never real data)
 bun run dev            # http://localhost:3000
 ```
 
-Demo accounts (password `HarchDev2026!`): `owner@harch.dev`,
+Demo accounts (`owner@harch.dev`,
 `admin@harch.dev`, `analyst@harch.dev`, `validator@harch.dev`,
-`viewer@harch.dev`.
+`viewer@harch.dev`) — the generated password is printed by `bun run seed` (override with `HARCH_DEV_SEED_PASSWORD`; never ship a shared default).
 
 ## Tests
 

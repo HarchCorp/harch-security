@@ -7,7 +7,11 @@ import { hashPassword } from "../src/lib/password"
 
 const db = new PrismaClient()
 
-const DEV_PASSWORD = "HarchDev2026!" // synthetic development credential
+// Synthetic development credential: a reusable default is never hardcoded.
+// The password is either provided via HARCH_DEV_SEED_PASSWORD or generated
+// per run and printed once below.
+const DEV_PASSWORD =
+  process.env.HARCH_DEV_SEED_PASSWORD ?? `dev-${crypto.randomUUID()}`
 
 async function ensureOrg(prm: {
   name: string
@@ -209,7 +213,7 @@ async function main() {
   }
 
   console.log("Seed complete (synthetic data only).")
-  console.log("Demo logins (password: HarchDev2026!): owner@harch.dev, admin@harch.dev, analyst@harch.dev, validator@harch.dev, viewer@harch.dev")
+  console.log(`Demo logins (password: ${DEV_PASSWORD}): owner@harch.dev, admin@harch.dev, analyst@harch.dev, validator@harch.dev, viewer@harch.dev`)
 }
 
 main()
