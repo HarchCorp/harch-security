@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harch Security — Security engineering, built with intent</title>
+<meta name="description" content="Harch Security is an engineering practice building a new generation of protection infrastructure from Casablanca. Stage 1: internal production platform in operation. Published in full English–French parity.">
+<link rel="canonical" href="https://harchsecurity.tech/en/">
+<link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/">
+<link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/">
+<link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Harch Security">
+<meta property="og:title" content="Harch Security — Security engineering, built with intent">
+<meta property="og:description" content="A new generation of protection infrastructure, built from Casablanca. Stage 1: internal production platform in operation.">
+<meta property="og:url" content="https://harchsecurity.tech/en/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Harch Security",
+  "url": "https://harchsecurity.tech/en/",
+  "email": "amineharchelkorane5@gmail.com",
+  "founder": { "@type": "Person", "name": "Amine Harch el korane", "jobTitle": "Founder" },
+  "parentOrganization": { "@type": "Organization", "name": "Harch Corp" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Casablanca", "addressCountry": "MA" }
+}
+</script>
+<link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="shell head-in">
+    <a class="wordmark" href="/en/"><b>HARCH</b><span>&nbsp;SECURITY</span></a>
+    <nav aria-label="Primary">
+      <a href="#manifesto">Manifesto</a>
+      <a href="#platform">Platform</a>
+      <a href="#research">Research</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="head-meta">
+      <a class="lang" href="/fr/" lang="fr" hreflang="fr">FR</a>
+      <a class="cta" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-label="Introduction">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-veil" aria-hidden="true"></div>
+    <div class="shell hero-in">
+      <p class="kicker" data-reveal>Casablanca — Security engineering</p>
+      <h1 data-reveal>Security that never raises&nbsp;its&nbsp;voice.</h1>
+      <p class="lede" data-reveal>Harch Security is an engineering practice building a new generation of protection infrastructure — quiet by design, rigorous by default.</p>
+      <p class="stage" data-reveal><span class="dot" aria-hidden="true"></span>Stage 1 — internal production platform in operation</p>
+      <div class="hero-cta" data-reveal>
+        <a class="btn btn-solid" href="#manifesto">Read the manifesto</a>
+        <a class="btn btn-ghost" href="#platform">Inside the platform</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="manifesto" class="section" aria-labelledby="manifesto-h">
+    <div class="shell">
+      <header data-reveal>
+        <p class="sec-kicker">01 — Manifesto</p>
+        <h2 id="manifesto-h">Three principles, held without exception.</h2>
+      </header>
+      <ol class="principles">
+        <li data-reveal>
+          <span class="idx">01</span>
+          <h3>Proof before claims</h3>
+          <p>We do not advertise capabilities that do not exist. When this practice states something about its systems, it is because the system can show it.</p>
+        </li>
+        <li data-reveal>
+          <span class="idx">02</span>
+          <h3>Isolation by design</h3>
+          <p>Tenant separation, role-scoped access and a deterministic task engine are not features bolted on late — they are the floor the building stands on.</p>
+        </li>
+        <li data-reveal>
+          <span class="idx">03</span>
+          <h3>Bilingual by conviction</h3>
+          <p>Every word published here exists in English and French, in full parity, from day one. Language is not an afterthought of trust.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="platform" class="section" aria-labelledby="platform-h">
+    <div class="shell">
+      <header data-reveal>
+        <p class="sec-kicker">02 — Platform · internal, stage 1</p>
+        <h2 id="platform-h">Inside the machine.</h2>
+        <p class="sec-lede">The practice runs on internal production infrastructure. Not a demo, not a roadmap slide — the working stage&nbsp;1 of the platform, evolving under test.</p>
+      </header>
+      <div class="platform-grid">
+        <ul class="spec" data-reveal>
+          <li><b>Task engine</b><span>Deterministic state machine — every task walks a finite, auditable path.</span></li>
+          <li><b>Access control</b><span>Role-based, least-privilege by default.</span></li>
+          <li><b>Tenant isolation</b><span>Hard separation between tenants — no cross-leak by construction.</span></li>
+          <li><b>Model gateway</b><span>One controlled route for every model call.</span></li>
+          <li><b>Persistence</b><span>Typed schema, migrations under version control.</span></li>
+          <li><b>Test suite</b><span>22 passing tests guard every change.</span></li>
+        </ul>
+        <aside class="telemetry" data-reveal>
+          <p class="tele-head"><span class="dot" aria-hidden="true"></span>Platform telemetry <em>— illustrative, not live data</em></p>
+          <table id="tele">
+            <tbody>
+              <tr><td>task-engine</td><td>running</td><td class="st"></td></tr>
+              <tr><td>access-control</td><td>rbac · active</td><td class="st"></td></tr>
+              <tr><td>tenant-isolation</td><td>sealed</td><td class="st"></td></tr>
+              <tr><td>model-gateway</td><td>routed</td><td class="st"></td></tr>
+              <tr><td>test-suite</td><td>22 / 22 passing</td><td class="st"></td></tr>
+            </tbody>
+          </table>
+          <canvas id="pulse" width="280" height="40" aria-hidden="true"></canvas>
+        </aside>
+      </div>
+      <p class="platform-note" data-reveal>Customer-facing services arrive in stage 2 — they will be announced here, when they exist.</p>
+    </div>
+  </section>
+
+  <section id="research" class="section" aria-labelledby="research-h">
+    <div class="shell">
+      <header data-reveal>
+        <p class="sec-kicker">03 — Research</p>
+        <h2 id="research-h">The method comes from research.</h2>
+        <p class="sec-lede">Harch Security inherits its habits from the founder’s public research work: systems that must not fail, estimated honestly.</p>
+      </header>
+      <ul class="cards">
+        <li data-reveal>
+          <h3>Aegis</h3>
+          <p>Multi-agent aerial coordination — unscented Kalman estimation, sensor fusion, trajectory prediction.</p>
+          <a href="https://github.com/Vitalcheffe/Aegis" rel="noopener">View the repository</a>
+        </li>
+        <li data-reveal>
+          <h3>Flow</h3>
+          <p>Engineering simulation in the browser — FEA, thermal and CFD solvers with AI-assisted meshing.</p>
+          <a href="https://github.com/Vitalcheffe/flow" rel="noopener">View the repository</a>
+        </li>
+        <li data-reveal>
+          <h3>Over Engineer</h3>
+          <p>Twelve studies of everyday phenomena modeled with disproportionate rigor — the studio’s favorite discipline.</p>
+          <a href="https://github.com/Vitalcheffe/over-engineer" rel="noopener">View the repository</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" class="section" aria-labelledby="contact-h">
+    <div class="shell">
+      <header data-reveal>
+        <p class="sec-kicker">04 — Contact</p>
+        <h2 id="contact-h">One founder. One email. Direct.</h2>
+      </header>
+      <div class="contact-row" data-reveal>
+        <a class="mail" href="mailto:amineharchelkorane5@gmail.com">amineharchelkorane5@gmail.com</a>
+        <p class="loc">Casablanca, Morocco — UTC+1</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="shell foot-in">
+    <p class="foot-word">HARCH SECURITY</p>
+    <nav aria-label="Language">
+      <a href="/en/">EN</a>
+      <a href="/fr/" lang="fr">FR</a>
+    </nav>
+    <p class="foot-note">A project of Harch Corp — stage 1, internal. No commercial services are offered at this time.</p>
+    <p class="foot-legal">© <span id="yr">2026</span> Harch Corp. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>
