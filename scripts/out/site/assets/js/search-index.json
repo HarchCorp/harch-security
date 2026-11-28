@@ -1,0 +1,828 @@
+[
+ {
+  "u": "/en/",
+  "t": "Security that never raises its voice.",
+  "d": "Harch Security is a security engineering company. Security assessment, consulting and architecture delivered today; a unified cloud security platform in active development.",
+  "l": "en",
+  "k": ""
+ },
+ {
+  "u": "/en/platform",
+  "t": "One platform. Built one honest stage at a time.",
+  "d": "The Harch platform: one cloud-delivered security platform, category by category — network, cloud, endpoint, identity, application, data, operations, SASE, intelligence, SaaS.",
+  "l": "en",
+  "k": "Network Security Cloud Security Endpoint Security Identity Security Application & API Security Data Security Security Operations SASE & Zero Trust Threat Intelligence SaaS Security"
+ },
+ {
+  "u": "/en/products",
+  "t": "Products",
+  "d": "All Harch Security product families: network, cloud, endpoint, identity, application & API, data, security operations, SASE & Zero Trust, threat intelligence and SaaS security.",
+  "l": "en",
+  "k": ""
+ },
+ {
+  "u": "/en/products/network-security",
+  "t": "Network Security",
+  "d": "Network security at Harch: firewalling, segmentation, DNS security and secure connectivity for hybrid and multi-cloud infrastructure.",
+  "l": "en",
+  "k": "Next-generation firewall (NGFW) Network segmentation DNS security Secure web gateway SD-WAN and branch connectivity Intrusion prevention (IPS) Network traffic analysis"
+ },
+ {
+  "u": "/en/products/cloud-security",
+  "t": "Cloud Security",
+  "d": "Cloud security at Harch: posture management (CSPM), workload protection (CWPP) and entitlements across AWS, Azure and GCP.",
+  "l": "en",
+  "k": "Cloud security posture management (CSPM) Cloud workload protection (CWPP) Cloud infrastructure entitlement management (CIEM) Infrastructure as code scanning Container and Kubernetes security Cloud network security Cloud detection"
+ },
+ {
+  "u": "/en/products/endpoint-security",
+  "t": "Endpoint Security",
+  "d": "Endpoint security at Harch: protection, detection and response (EDR) across workstations, servers and mobile platforms.",
+  "l": "en",
+  "k": "Endpoint detection and response (EDR) Next-generation antivirus (NGAV) Endpoint hardening and posture Threat hunting on endpoint telemetry Extended detection and response (XDR) Mobile device security"
+ },
+ {
+  "u": "/en/products/identity-security",
+  "t": "Identity Security",
+  "d": "Identity security at Harch: Zero Trust access (ZTNA), privileged access management (PAM) and identity governance.",
+  "l": "en",
+  "k": "Zero Trust network access (ZTNA) Privileged access management (PAM) Identity and access management (IAM) Identity governance and administration (IGA) Non-human and machine identities Multi-factor authentication and phishing resistance"
+ },
+ {
+  "u": "/en/products/application-security",
+  "t": "Application & API Security",
+  "d": "Application and API security at Harch: web application firewall (WAF), API protection, bot management and DDoS mitigation.",
+  "l": "en",
+  "k": "Web application firewall (WAF) API security and schema enforcement Bot management DDoS protection Rate limiting Client-side security Secure coding review"
+ },
+ {
+  "u": "/en/products/data-security",
+  "t": "Data Security",
+  "d": "Data security at Harch: data loss prevention (DLP), classification and encryption everywhere your data lives.",
+  "l": "en",
+  "k": "Data loss prevention (DLP) Data discovery and classification Encryption and key management Database security Data access intelligence Email and endpoint DLP channels"
+ },
+ {
+  "u": "/en/products/security-operations",
+  "t": "Security Operations",
+  "d": "Security operations at Harch: SIEM, XDR, SOAR and managed detection and response for a faster, calmer SOC.",
+  "l": "en",
+  "k": "Security information and event management (SIEM) Extended detection and response (XDR) Security orchestration, automation and response (SOAR) Alert triage and case management Threat hunting SOC metrics and quality review"
+ },
+ {
+  "u": "/en/products/sase-zero-trust",
+  "t": "SASE & Zero Trust",
+  "d": "SASE and Zero Trust at Harch: one secure access service edge for users, branches and clouds — ZTNA, SWG, CASB and WAN.",
+  "l": "en",
+  "k": "Zero trust network access (ZTNA) Secure web gateway (SWG) Cloud access security broker (CASB) Firewall as a service (FWaaS) SD-WAN Data loss prevention on the edge Browser isolation"
+ },
+ {
+  "u": "/en/products/threat-intelligence",
+  "t": "Threat Intelligence",
+  "d": "Threat intelligence at Harch: adversary intelligence, indicators and threat hunting that drive prioritization and response.",
+  "l": "en",
+  "k": "Strategic, operational and tactical intelligence Indicators of compromise (IoCs) MITRE ATT&CK mapping Threat hunting Intelligence-led prioritization Dark web and leak monitoring"
+ },
+ {
+  "u": "/en/products/saas-security",
+  "t": "SaaS Security",
+  "d": "SaaS security at Harch: visibility and posture management (SSPM) for the applications your teams adopted without asking.",
+  "l": "en",
+  "k": "SaaS discovery and inventory SaaS security posture management (SSPM) OAuth app governance SaaS data sharing controls Identity integration with SaaS SaaS identity and configuration audits"
+ },
+ {
+  "u": "/en/products/endpoint-security/edr",
+  "t": "Endpoint Detection & Response (EDR)",
+  "d": "EDR at Harch Security: behavioral telemetry, investigation and remote containment across endpoints. Currently in active development.",
+  "l": "en",
+  "k": "Process and lineage telemetry One-click isolation Remote investigation and remediation Behavioral detections Threat hunting queries Coverage and sensor health reporting"
+ },
+ {
+  "u": "/en/products/security-operations/xdr",
+  "t": "Extended Detection & Response (XDR)",
+  "d": "XDR at Harch Security: cross-domain detection and response correlating endpoint, identity and email telemetry. In active development.",
+  "l": "en",
+  "k": "Cross-domain telemetry correlation One incident, full context Automated first response Detection engineering framework Data quality controls Native and third-party source integration"
+ },
+ {
+  "u": "/en/products/security-operations/siem",
+  "t": "Security Information & Event Management (SIEM)",
+  "d": "SIEM at Harch Security: log collection, correlation and investigation at the center of the SOC. In active development.",
+  "l": "en",
+  "k": "Log collection and normalization Detection rule engine Investigation and search Retention and compliance reporting Data onboarding review Detection coverage mapping"
+ },
+ {
+  "u": "/en/products/security-operations/soar",
+  "t": "Security Orchestration, Automation & Response (SOAR)",
+  "d": "SOAR at Harch Security: playbook automation for the repetitive 80% of SOC work. In active development.",
+  "l": "en",
+  "k": "Playbook design and review Enrichment automation Triage tiering rules Human-in-the-loop gates Integration inventory Effectiveness metrics"
+ },
+ {
+  "u": "/en/products/application-security/waf",
+  "t": "Web Application Firewall (WAF)",
+  "d": "WAF at Harch Security: filter malicious traffic to your web applications at the edge. In active development.",
+  "l": "en",
+  "k": "Managed rule sets (OWASP core) Virtual patching Rate limiting policies Bot and credential-stuffing controls Per-application override policy False-positive tuning"
+ },
+ {
+  "u": "/en/products/application-security/api-security",
+  "t": "API Security",
+  "d": "API security at Harch Security: discovery, schema validation and abuse detection for the interfaces behind your applications. In active development.",
+  "l": "en",
+  "k": "API discovery and inventory Schema validation Broken object-level authorization (BOLA) testing Rate limiting per client and endpoint OWASP API Top 10 review Shadow API detection"
+ },
+ {
+  "u": "/en/products/application-security/ddos-protection",
+  "t": "DDoS Protection",
+  "d": "DDoS protection at Harch Security: volumetric and application-layer attack absorption at the edge. In active development.",
+  "l": "en",
+  "k": "Volumetric attack absorption Protocol-level filtering Application-layer rate limiting Anycast network capacity Origin shielding Runbooks and attack communication"
+ },
+ {
+  "u": "/en/products/data-security/dlp",
+  "t": "Data Loss Prevention (DLP)",
+  "d": "DLP at Harch Security: classify data, then prevent its loss across email, endpoint, cloud and web channels. In active development.",
+  "l": "en",
+  "k": "Data discovery and classification Email DLP Endpoint and removable media DLP Cloud and SaaS sharing controls Policy simulation and tuning Encryption and masking options"
+ },
+ {
+  "u": "/en/products/identity-security/ztna",
+  "t": "Zero Trust Network Access (ZTNA)",
+  "d": "ZTNA at Harch Security: per-session, per-application access replacing standing VPN network access. In active development.",
+  "l": "en",
+  "k": "Per-application access brokering Continuous session evaluation Device posture checks Identity provider integration Application segmentation Migration from VPN architectures"
+ },
+ {
+  "u": "/en/solutions",
+  "t": "Solutions",
+  "d": "Harch Security solutions by need and by industry: Zero Trust migration, ransomware resilience, cloud migration, compliance, SOC modernization, AI security.",
+  "l": "en",
+  "k": ""
+ },
+ {
+  "u": "/en/solutions/zero-trust-migration",
+  "t": "Zero Trust Migration",
+  "d": "Plan and execute Zero Trust migration in stages: inventory, identity foundation, application access, verification.",
+  "l": "en",
+  "k": "Application and identity inventory Identity foundation hardening ZTNA rollout sequencing Legacy application strategies Device posture integration Verification and monitoring design"
+ },
+ {
+  "u": "/en/solutions/ransomware-resilience",
+  "t": "Ransomware Resilience",
+  "d": "Build ransomware resilience: privileged access, endpoint detection, tested backups and a rehearsed response.",
+  "l": "en",
+  "k": "Privileged access reduction Identity attack surface (MFA, password resets) Backup architecture and restore testing Detection coverage for ransomware tradecraft Response playbooks Rehearsal tabletop exercises"
+ },
+ {
+  "u": "/en/solutions/cloud-migration-security",
+  "t": "Cloud Migration Security",
+  "d": "Secure your cloud migration: landing zone design, entitlements, guardrails and detection from day one.",
+  "l": "en",
+  "k": "Landing zone and account structure design Cloud entitlement model and guardrails Infrastructure as code review pipelines Migration-wave security review Network and segmentation design Detection baseline for the new environment"
+ },
+ {
+  "u": "/en/solutions/compliance-readiness",
+  "t": "Compliance Readiness",
+  "d": "Compliance readiness without theater: map the controls you already have to the obligations you actually carry.",
+  "l": "en",
+  "k": "Regulatory scope determination Control mapping and gap analysis Evidence architecture Policy and standard authorship Audit readiness review Continuous control monitoring design"
+ },
+ {
+  "u": "/en/solutions/soc-modernization",
+  "t": "SOC Modernization",
+  "d": "Modernize the SOC: workflow before tooling, detection engineering, and automation that earns its keep.",
+  "l": "en",
+  "k": "Triage workflow redesign Detection engineering and coverage mapping Alert quality program Automation readiness review Metrics that reflect outcomes Runbook and playbook library"
+ },
+ {
+  "u": "/en/solutions/ai-security",
+  "t": "AI Security",
+  "d": "Secure your AI adoption: model access, prompt-injection exposure, data boundaries and agentic system control.",
+  "l": "en",
+  "k": "AI asset and data flow inventory Prompt injection exposure review Agentic tool-permission design Model and data boundaries Logging and evaluation of model behavior AI policy authorship"
+ },
+ {
+  "u": "/en/solutions/industries/financial-services",
+  "t": "Financial Services",
+  "d": "Security engineering for financial services: fraud-adjacent controls, regulator-grade evidence and payment system boundaries.",
+  "l": "en",
+  "k": "Payment and core system segmentation Privileged access and change evidence Third-party and open banking API exposure DORA/NIS2-aligned resilience evidence Fraud-adjacent detection design Regulatory audit preparation"
+ },
+ {
+  "u": "/en/solutions/industries/healthcare",
+  "t": "Healthcare",
+  "d": "Security engineering for healthcare: medical device risk, clinical continuity and patient data protection.",
+  "l": "en",
+  "k": "Medical device network segmentation Clinical system access control Patient data flows and DLP design Business associate and SaaS exposure review Detection without clinical disruption Incident response aligned to patient safety"
+ },
+ {
+  "u": "/en/solutions/industries/public-sector",
+  "t": "Public Sector",
+  "d": "Security engineering for public sector: citizen data protection, sovereignty constraints and transparent evidence.",
+  "l": "en",
+  "k": "Sovereignty and hosting boundary design Citizen data protection architecture Procurement-constrained control selection State-actor threat model calibration Transparent evidence and audit architecture Inter-agency collaboration security"
+ },
+ {
+  "u": "/en/solutions/industries/retail",
+  "t": "Retail",
+  "d": "Security engineering for retail: payment channel protection, seasonal scale and franchise perimeter control.",
+  "l": "en",
+  "k": "Payment channel and PCI scope design E-commerce edge protection Bot and credential-stuffing defense Store and franchise network segmentation Seasonal surge readiness Loyalty and customer data protection"
+ },
+ {
+  "u": "/en/solutions/industries/manufacturing",
+  "t": "Manufacturing",
+  "d": "Security engineering for manufacturing: OT segmentation, availability-first response and industrial protocol visibility.",
+  "l": "en",
+  "k": "IT/OT segmentation design Industrial protocol visibility (passive) Remote access engineering for vendors Availability-first response procedures Supplier and integration channel review Converged governance model"
+ },
+ {
+  "u": "/en/solutions/industries/technology",
+  "t": "Technology",
+  "d": "Security engineering for technology companies: secure the product, the pipeline and the data you now hold for customers.",
+  "l": "en",
+  "k": "Secure SDLC and code review discipline API and product surface review Pipeline and supply-chain integrity Tenant isolation architecture Customer data boundary design SOC 2 / buyer-audit readiness"
+ },
+ {
+  "u": "/en/services",
+  "t": "Services",
+  "d": "Harch Security services: managed detection and response, incident response, security assessment and security consulting — delivered today by security engineers.",
+  "l": "en",
+  "k": ""
+ },
+ {
+  "u": "/en/services/managed-detection-response",
+  "t": "Managed Detection & Response",
+  "d": "Harch MDR service: monitored detection, investigation and response for teams without a full SOC — delivered with our roadmap.",
+  "l": "en",
+  "k": "Agreed telemetry scope and onboarding Monitoring windows and escalation path Investigation and containment playbooks Reporting cadence Handover to internal teams Capacity roadmap"
+ },
+ {
+  "u": "/en/services/incident-response",
+  "t": "Incident Response",
+  "d": "Harch incident response service: readiness engagements and response support when it matters, with honest scope.",
+  "l": "en",
+  "k": "Response playbook development Tabletop rehearsal facilitation Containment decision support Evidence-aware investigation guidance Post-incident architecture review Coordination with insurers and counsel"
+ },
+ {
+  "u": "/en/services/security-assessment",
+  "t": "Security Assessment",
+  "d": "Harch security assessment: architecture review, exposure mapping and prioritized findings you can act on this quarter.",
+  "l": "en",
+  "k": "Identity and entitlement review Network and segmentation review Cloud account posture review Application and API surface review Findings mapped to MITRE ATT&CK Sequenced remediation roadmap"
+ },
+ {
+  "u": "/en/services/security-consulting",
+  "t": "Security Consulting & Architecture",
+  "d": "Harch security consulting: architecture design, roadmap authorship and engineering standards that outlive the engagement.",
+  "l": "en",
+  "k": "Target security architecture design Security standards and policy authorship Vendor-neutral tool selection support Security roadmap and sequencing Design review for major projects vCISO-style advisory"
+ },
+ {
+  "u": "/en/resources",
+  "t": "Resources",
+  "d": "Harch Security resources: blog, learning center, documentation and threat research — written by engineers.",
+  "l": "en",
+  "k": ""
+ },
+ {
+  "u": "/en/blog",
+  "t": "Blog",
+  "d": "The Harch Security blog: security engineering decisions, honest vendor critique and platform build notes.",
+  "l": "en",
+  "k": ""
+ },
+ {
+  "u": "/en/blog/zero-trust-practical-foundations",
+  "t": "Zero Trust: the practical foundations",
+  "d": "Before buying anything labeled Zero Trust, get these four foundations right: inventory, identity, application access, verification.",
+  "l": "en",
+  "k": ""
+ },
+ {
+  "u": "/en/blog/security-architecture-review-101",
+  "t": "The security architecture review, honestly",
+  "d": "What a good architecture review actually examines, what it cannot promise, and how to read one before buying anything.",
+  "l": "en",
+  "k": ""
+ },
+ {
+  "u": "/en/learning",
+  "t": "Learning Center",
+  "d": "The Harch Security learning center: plain-language explainers of the categories and terms the security market uses.",
+  "l": "en",
+  "k": ""
+ },
+ {
+  "u": "/en/learning/what-is-zero-trust",
+  "t": "What is Zero Trust?",
+  "d": "Zero Trust explained: no implicit trust from network location, per-session verification, and least privilege as architecture.",
+  "l": "en",
+  "k": ""
+ },
+ {
+  "u": "/en/learning/what-is-xdr",
+  "t": "What is XDR?",
+  "d": "XDR explained: extended detection and response correlates endpoint, identity and email telemetry into single incidents.",
+  "l": "en",
+  "k": ""
+ },
+ {
+  "u": "/en/learning/what-is-attack-surface-management",
+  "t": "What is Attack Surface Management?",
+  "d": "ASM explained: continuous discovery and management of every way an adversary can reach you — known and unknown.",
+  "l": "en",
+  "k": ""
+ },
+ {
+  "u": "/en/learning/what-is-sase",
+  "t": "What is SASE?",
+  "d": "SASE explained: secure access service edge converges networking and security delivery into one cloud edge.",
+  "l": "en",
+  "k": ""
+ },
+ {
+  "u": "/en/docs",
+  "t": "Documentation",
+  "d": "Harch Security documentation hub. Product documentation ships with each capability as it reaches general availability.",
+  "l": "en",
+  "k": ""
+ },
+ {
+  "u": "/en/partners",
+  "t": "Partners",
+  "d": "The Harch Security partner program: technology, channel and services partnerships. In early formation.",
+  "l": "en",
+  "k": "Technology and integration partnerships Services and delivery partnerships Channel and reseller paths MSSP collaboration Research and intelligence exchange"
+ },
+ {
+  "u": "/en/pricing",
+  "t": "Pricing",
+  "d": "Harch Security engagement models: assessment, foundation program and enterprise partnership. Custom-quoted, no fabricated tiers.",
+  "l": "en",
+  "k": ""
+ },
+ {
+  "u": "/en/company",
+  "t": "Company",
+  "d": "About Harch Security: a security engineering company building a cloud-delivered security platform, one honest stage at a time.",
+  "l": "en",
+  "k": ""
+ },
+ {
+  "u": "/en/company/about",
+  "t": "About Harch Security",
+  "d": "About Harch Security: why we exist, how we work, and the principle that no claim is published before it is true.",
+  "l": "en",
+  "k": ""
+ },
+ {
+  "u": "/en/company/careers",
+  "t": "Careers",
+  "d": "Careers at Harch Security: security engineering with honest claims, real build work and no security theater.",
+  "l": "en",
+  "k": ""
+ },
+ {
+  "u": "/en/company/newsroom",
+  "t": "Newsroom",
+  "d": "Harch Security newsroom: company announcements, platform availability notes and published research. Quiet by default.",
+  "l": "en",
+  "k": ""
+ },
+ {
+  "u": "/en/company/contact-sales",
+  "t": "Contact Sales",
+  "d": "Contact Harch Security: tell us your environment, priorities and timeline; we will answer with a scoped engagement or an honest no.",
+  "l": "en",
+  "k": ""
+ },
+ {
+  "u": "/en/support",
+  "t": "Support",
+  "d": "Harch Security support: how engagement support works, escalation paths and the platform support portal timeline.",
+  "l": "en",
+  "k": "Named engineering contact for engagements Defined escalation path Response expectations per engagement Platform support portal (with GA) Status page (with GA)"
+ },
+ {
+  "u": "/en/legal",
+  "t": "Legal",
+  "d": "Legal information for harchsecurity.tech: operator, hosting and contact.",
+  "l": "en",
+  "k": ""
+ },
+ {
+  "u": "/fr/",
+  "t": "La sécurité qui n’élève jamais la voix.",
+  "d": "Harch Security est une société d’ingénierie de la sécurité. Évaluations, conseil et architecture livrés dès aujourd’hui ; une plateforme unifiée de sécurité dans le cloud en développement.",
+  "l": "fr",
+  "k": ""
+ },
+ {
+  "u": "/fr/platform",
+  "t": "Une seule plateforme. Construite étape par étape, honnêtement.",
+  "d": "La plateforme Harch : une plateforme de sécurité livrée dans le cloud, catégorie par catégorie — réseau, cloud, terminaux, identités, applications, données, opérations, SASE, renseignement, SaaS.",
+  "l": "fr",
+  "k": "Sécurité des réseaux Sécurité du cloud Sécurité des terminaux Sécurité des identités Sécurité des applications et des API Sécurité des données Opérations de sécurité SASE et Zero Trust Renseignement sur les menaces Sécurité SaaS"
+ },
+ {
+  "u": "/fr/products",
+  "t": "Produits",
+  "d": "Toutes les familles de produits Harch Security : réseau, cloud, terminaux, identités, applications et API, données, opérations de sécurité, SASE et Zero Trust, renseignement et sécurité SaaS.",
+  "l": "fr",
+  "k": ""
+ },
+ {
+  "u": "/fr/products/network-security",
+  "t": "Sécurité des réseaux",
+  "d": "La sécurité des réseaux chez Harch : pare-feu, segmentation, sécurité DNS et connectivité sécurisée pour les infrastructures hybrides et multi-cloud.",
+  "l": "fr",
+  "k": "Pare-feu nouvelle génération (NGFW) Segmentation réseau Sécurité DNS Passerelle web sécurisée SD-WAN et interconnexion d’agences Prévention d’intrusion (IPS) Analyse du trafic réseau"
+ },
+ {
+  "u": "/fr/products/cloud-security",
+  "t": "Sécurité du cloud",
+  "d": "La sécurité du cloud chez Harch : gestion de la posture (CSPM), protection des charges de travail (CWPP) et droits d’accès sur AWS, Azure et GCP.",
+  "l": "fr",
+  "k": "Gestion de la posture de sécurité du cloud (CSPM) Protection des charges de travail (CWPP) Gestion des droits d’infrastructure cloud (CIEM) Analyse de l’infrastructure as code Sécurité des conteneurs et de Kubernetes Sécurité réseau cloud Détection dans le cloud"
+ },
+ {
+  "u": "/fr/products/endpoint-security",
+  "t": "Sécurité des terminaux",
+  "d": "La sécurité des terminaux chez Harch : protection, détection et réponse (EDR) sur postes de travail, serveurs et mobiles.",
+  "l": "fr",
+  "k": "Détection et réponse sur terminaux (EDR) Antivirus nouvelle génération (NGAV) Durcissement et posture des terminaux Chasse aux menaces sur la télémétrie terminaux Détection et réponse étendues (XDR) Sécurité des appareils mobiles"
+ },
+ {
+  "u": "/fr/products/identity-security",
+  "t": "Sécurité des identités",
+  "d": "La sécurité des identités chez Harch : accès Zero Trust (ZTNA), gestion des accès privilégiés (PAM) et gouvernance des identités.",
+  "l": "fr",
+  "k": "Accès réseau Zero Trust (ZTNA) Gestion des accès privilégiés (PAM) Gestion des identités et des accès (IAM) Gouvernance des identités (IGA) Identités non humaines et machines Authentification multifacteur et résistance au hameçonnage"
+ },
+ {
+  "u": "/fr/products/application-security",
+  "t": "Sécurité des applications et des API",
+  "d": "La sécurité des applications et des API chez Harch : pare-feu d’application web (WAF), protection des API, gestion des bots et atténuation des DDoS.",
+  "l": "fr",
+  "k": "Pare-feu d’application web (WAF) Sécurité des API et application des schémas Gestion des bots Protection contre les DDoS Limitation de débit Sécurité côté client Revue de code sécurisé"
+ },
+ {
+  "u": "/fr/products/data-security",
+  "t": "Sécurité des données",
+  "d": "La sécurité des données chez Harch : prévention des pertes de données (DLP), classification et chiffrement partout où vivent vos données.",
+  "l": "fr",
+  "k": "Prévention des pertes de données (DLP) Découverte et classification des données Chiffrement et gestion des clés Sécurité des bases de données Intelligence sur les accès aux données Canaux DLP courriel et terminaux"
+ },
+ {
+  "u": "/fr/products/security-operations",
+  "t": "Opérations de sécurité",
+  "d": "Les opérations de sécurité chez Harch : SIEM, XDR, SOAR et détection-réponse gérées pour un SOC plus rapide et plus serein.",
+  "l": "fr",
+  "k": "Gestion des événements et informations de sécurité (SIEM) Détection et réponse étendues (XDR) Orchestration, automatisation et réponse (SOAR) Triage des alertes et gestion des cas Chasse aux menaces Mesures du SOC et revue de qualité"
+ },
+ {
+  "u": "/fr/products/sase-zero-trust",
+  "t": "SASE et Zero Trust",
+  "d": "SASE et Zero Trust chez Harch : un seul secure access service edge pour utilisateurs, agences et clouds — ZTNA, SWG, CASB et WAN.",
+  "l": "fr",
+  "k": "Accès réseau Zero Trust (ZTNA) Passerelle web sécurisée (SWG) Broker de sécurité d’accès au cloud (CASB) Pare-feu en tant que service (FWaaS) SD-WAN Prévention des pertes de données en périphérie Isolation de navigateur"
+ },
+ {
+  "u": "/fr/products/threat-intelligence",
+  "t": "Renseignement sur les menaces",
+  "d": "Le renseignement sur les menaces chez Harch : renseignement sur les adversaires, indicateurs et chasse aux menaces pour prioriser et répondre.",
+  "l": "fr",
+  "k": "Renseignement stratégique, opérationnel et tactique Indicateurs de compromission (IoC) Cartographie MITRE ATT&CK Chasse aux menaces Priorisation guidée par le renseignement Veille du web sombre et des fuites"
+ },
+ {
+  "u": "/fr/products/saas-security",
+  "t": "Sécurité SaaS",
+  "d": "La sécurité SaaS chez Harch : visibilité et gestion de la posture (SSPM) pour les applications que vos équipes ont adoptées sans demander.",
+  "l": "fr",
+  "k": "Découverte et inventaire SaaS Gestion de la posture de sécurité SaaS (SSPM) Gouvernance des applications OAuth Contrôles de partage des données SaaS Intégration des identités au SaaS Audits d’identité et de configuration SaaS"
+ },
+ {
+  "u": "/fr/products/endpoint-security/edr",
+  "t": "Détection et réponse sur terminaux (EDR)",
+  "d": "L’EDR chez Harch Security : télémétrie comportementale, investigation et confinement à distance sur les terminaux. En développement actif.",
+  "l": "fr",
+  "k": "Télémétrie des processus et filiations Isolation en un clic Investigation et remédiation à distance Détections comportementales Requêtes de chasse aux menaces Couverture et santé des capteurs"
+ },
+ {
+  "u": "/fr/products/security-operations/xdr",
+  "t": "Détection et réponse étendues (XDR)",
+  "d": "Le XDR chez Harch Security : détection et réponse inter-domaines corrélant télémétrie des terminaux, identités et courriel. En développement actif.",
+  "l": "fr",
+  "k": "Corrélation de télémétrie inter-domaines Un incident, tout le contexte Première réponse automatisée Cadre d’ingénierie de détection Contrôles de qualité des données Intégration de sources natives et tierces"
+ },
+ {
+  "u": "/fr/products/security-operations/siem",
+  "t": "Gestion des événements et informations de sécurité (SIEM)",
+  "d": "Le SIEM chez Harch Security : collecte de journaux, corrélation et investigation au cœur du SOC. En développement actif.",
+  "l": "fr",
+  "k": "Collecte et normalisation des journaux Moteur de règles de détection Investigation et recherche Rétention et rapports de conformité Revue d’embarquement des données Cartographie de la couverture de détection"
+ },
+ {
+  "u": "/fr/products/security-operations/soar",
+  "t": "Orchestration, automatisation et réponse (SOAR)",
+  "d": "Le SOAR chez Harch Security : automatisation par playbooks des 80 % répétitifs du SOC. En développement actif.",
+  "l": "fr",
+  "k": "Conception et revue des playbooks Automatisation de l’enrichissement Règles de hiérarchisation du triage Portes humaines dans la boucle Inventaire des intégrations Mesures d’efficacité"
+ },
+ {
+  "u": "/fr/products/application-security/waf",
+  "t": "Pare-feu d’application web (WAF)",
+  "d": "Le WAF chez Harch Security : filtrage en périphérie du trafic malveillant vers vos applications web. En développement actif.",
+  "l": "fr",
+  "k": "Jeux de règles gérés (socle OWASP) Correctifs virtuels Politiques de limitation de débit Contrôles de bots et de bourrage d’identifiants Politique de dépassement par application Ajustement des faux positifs"
+ },
+ {
+  "u": "/fr/products/application-security/api-security",
+  "t": "Sécurité des API",
+  "d": "La sécurité des API chez Harch Security : découverte, validation de schémas et détection d’abus pour les interfaces derrière vos applications. En développement actif.",
+  "l": "fr",
+  "k": "Découverte et inventaire des API Validation de schémas Test d’autorisation par objet (BOLA) Limitation de débit par client et par point d’accès Revue OWASP API Top 10 Détection des API fantômes"
+ },
+ {
+  "u": "/fr/products/application-security/ddos-protection",
+  "t": "Protection contre les DDoS",
+  "d": "La protection contre les DDoS chez Harch Security : absorption des attaques volumétriques et applicatives en périphérie. En développement actif.",
+  "l": "fr",
+  "k": "Absorption des attaques volumétriques Filtrage au niveau protocole Limitation de débit applicative Capacité réseau anycast Protection de l’origine Runbooks et communication de crise"
+ },
+ {
+  "u": "/fr/products/data-security/dlp",
+  "t": "Prévention des pertes de données (DLP)",
+  "d": "La DLP chez Harch Security : classifier les données, puis prévenir leur perte sur courriel, terminaux, cloud et web. En développement actif.",
+  "l": "fr",
+  "k": "Découverte et classification des données DLP courriel DLP terminaux et médias amovibles Contrôles de partage cloud et SaaS Simulation et réglage des politiques Chiffrement et masquage"
+ },
+ {
+  "u": "/fr/products/identity-security/ztna",
+  "t": "Accès réseau Zero Trust (ZTNA)",
+  "d": "Le ZTNA chez Harch Security : accès par session et par application, remplaçant l’accès réseau VPN permanent. En développement actif.",
+  "l": "fr",
+  "k": "Courtage d’accès par application Évaluation continue des sessions Contrôles de posture des appareils Intégration du fournisseur d’identité Segmentation applicative Migration depuis les VPN"
+ },
+ {
+  "u": "/fr/solutions",
+  "t": "Solutions",
+  "d": "Les solutions Harch Security par besoin et par secteur : migration Zero Trust, résilience au ransomware, migration cloud, conformité, modernisation du SOC, sécurité de l’IA.",
+  "l": "fr",
+  "k": ""
+ },
+ {
+  "u": "/fr/solutions/zero-trust-migration",
+  "t": "Migration Zero Trust",
+  "d": "Planifier et exécuter la migration Zero Trust par étapes : inventaire, socle d’identités, accès applicatifs, vérification.",
+  "l": "fr",
+  "k": "Inventaire des applications et identités Renforcement du socle d’identité Séquençage du déploiement ZTNA Stratégies pour les applications patrimoniales Intégration de la posture des appareils Conception de la vérification et supervision"
+ },
+ {
+  "u": "/fr/solutions/ransomware-resilience",
+  "t": "Résilience au ransomware",
+  "d": "Construire la résilience au ransomware : accès privilégiés, détection sur terminaux, sauvegardes testées et réponse répétée.",
+  "l": "fr",
+  "k": "Réduction des accès privilégiés Surface d’attaque des identités (MFA, réinitialisations) Architecture de sauvegarde et tests de restauration Couverture de détection du savoir-faire ransomware Playbooks de réponse Exercices de simulation"
+ },
+ {
+  "u": "/fr/solutions/cloud-migration-security",
+  "t": "Sécurité de la migration cloud",
+  "d": "Sécuriser votre migration cloud : conception de la zone d’atterrissage, droits d’accès, garde-fous et détection dès le premier jour.",
+  "l": "fr",
+  "k": "Conception de zone d’atterrissage et structure des comptes Modèle de droits cloud et garde-fous Pipelines de revue d’infrastructure as code Revue sécurité par vague de migration Conception réseau et segmentation Socle de détection du nouvel environnement"
+ },
+ {
+  "u": "/fr/solutions/compliance-readiness",
+  "t": "Conformité réglementaire",
+  "d": "La conformité sans théâtre : cartographier les contrôles déjà en place sur les obligations réellement portées.",
+  "l": "fr",
+  "k": "Détermination du périmètre réglementaire Cartographie des contrôles et analyse des écarts Architecture de la preuve Rédaction de politiques et référentiels Revue de préparation à l’audit Conception du suivi continu des contrôles"
+ },
+ {
+  "u": "/fr/solutions/soc-modernization",
+  "t": "Modernisation du SOC",
+  "d": "Moderniser le SOC : le flux avant l’outillage, l’ingénierie de détection, et l’automatisation qui se justifie.",
+  "l": "fr",
+  "k": "Refonte du flux de triage Ingénierie de détection et cartographie de couverture Programme de qualité des alertes Revue de préparation à l’automatisation Mesures qui reflètent les résultats Bibliothèque de runbooks et playbooks"
+ },
+ {
+  "u": "/fr/solutions/ai-security",
+  "t": "Sécurité de l’IA",
+  "d": "Sécuriser votre adoption de l’IA : accès aux modèles, exposition à l’injection de prompt, frontières des données, contrôle des systèmes agentiques.",
+  "l": "fr",
+  "k": "Inventaire des actifs IA et flux de données Revue d’exposition à l’injection de prompt Conception des permissions d’outils agentiques Frontières des modèles et des données Journalisation et évaluation des modèles Rédaction de politiques IA"
+ },
+ {
+  "u": "/fr/solutions/industries/financial-services",
+  "t": "Services financiers",
+  "d": "Ingénierie de sécurité pour les services financiers : contrôles liés à la fraude, preuves de niveau réglementaire et frontières des systèmes de paiement.",
+  "l": "fr",
+  "k": "Segmentation des paiements et systèmes cœur Accès privilégiés et preuves de changement Exposition des tiers et API open banking Preuves de résilience alignées DORA/NIS2 Conception de détection voisine de la fraude Préparation aux audits réglementaires"
+ },
+ {
+  "u": "/fr/solutions/industries/healthcare",
+  "t": "Santé",
+  "d": "Ingénierie de sécurité pour la santé : risque des dispositifs médicaux, continuité clinique et protection des données patients.",
+  "l": "fr",
+  "k": "Segmentation réseau des dispositifs médicaux Contrôle d’accès aux systèmes cliniques Flux de données patients et conception DLP Revue de l’exposition sous-traitants et SaaS Détection sans rupture clinique Réponse aux incidents alignée sur la sécurité des patients"
+ },
+ {
+  "u": "/fr/solutions/industries/public-sector",
+  "t": "Secteur public",
+  "d": "Ingénierie de sécurité pour le secteur public : protection des données des citoyens, contraintes de souveraineté et preuve transparente.",
+  "l": "fr",
+  "k": "Conception des frontières de souveraineté et d’hébergement Architecture de protection des données citoyennes Sélection de contrôles compatible avec la commande publique Calibrage du modèle de menace d’acteur étatique Architecture de preuve et d’audit transparente Sécurité de la collaboration inter-agences"
+ },
+ {
+  "u": "/fr/solutions/industries/retail",
+  "t": "Commerce de détail",
+  "d": "Ingénierie de sécurité pour le commerce : protection des canaux de paiement, échelle saisonnière et maîtrise du périmètre de franchise.",
+  "l": "fr",
+  "k": "Conception des canaux de paiement et du périmètre PCI Protection de la périphérie e-commerce Défense contre les bots et le bourrage d’identifiants Segmentation du réseau des agences et franchises Préparation aux pics saisonniers Protection des données de fidélité et clients"
+ },
+ {
+  "u": "/fr/solutions/industries/manufacturing",
+  "t": "Industrie manufacturière",
+  "d": "Ingénierie de sécurité pour l’industrie : segmentation OT, réponse priorisant la disponibilité et visibilité des protocoles industriels.",
+  "l": "fr",
+  "k": "Conception de la segmentation IT/OT Visibilité passive des protocoles industriels Ingénierie de l’accès distant pour les fournisseurs Procédures de réponse priorisant la disponibilité Revue des canaux fournisseurs et d’intégration Modèle de gouvernance convergé"
+ },
+ {
+  "u": "/fr/solutions/industries/technology",
+  "t": "Technologie",
+  "d": "Ingénierie de sécurité pour les entreprises tech : sécuriser le produit, le pipeline et les données de clients désormais portées.",
+  "l": "fr",
+  "k": "SDL sécurisé et discipline de revue de code Revue de la surface produit et des API Intégrité du pipeline et de la chaîne d’approvisionnement Architecture d’isolation des locataires Conception des frontières des données clients Préparation SOC 2 / audits acheteurs"
+ },
+ {
+  "u": "/fr/services",
+  "t": "Services",
+  "d": "Les services Harch Security : détection et réponse gérées, réponse aux incidents, évaluation de sécurité et conseil — livrés dès aujourd’hui par des ingénieurs sécurité.",
+  "l": "fr",
+  "k": ""
+ },
+ {
+  "u": "/fr/services/managed-detection-response",
+  "t": "Détection et réponse gérées",
+  "d": "Le service MDR de Harch : surveillance, investigation et réponse pour les équipes sans SOC complet — livré avec notre feuille de route.",
+  "l": "fr",
+  "k": "Périmètre de télémétrie convenu et embarquement Fenêtres de surveillance et chemin d’escalade Playbooks d’investigation et de confinement Cadence des rapports Passage de main aux équipes internes Feuille de route de capacité"
+ },
+ {
+  "u": "/fr/services/incident-response",
+  "t": "Réponse aux incidents",
+  "d": "Le service de réponse aux incidents de Harch : missions de préparation et appui en réponse, au périmètre honnête.",
+  "l": "fr",
+  "k": "Développement des playbooks de réponse Animation de simulations Appui aux décisions de confinement Guidage d’investigation préservant les preuves Revue d’architecture post-incident Coordination assureurs et juristes"
+ },
+ {
+  "u": "/fr/services/security-assessment",
+  "t": "Évaluation de sécurité",
+  "d": "L’évaluation Harch : revue d’architecture, cartographie des expositions et constatations priorisées actionnables ce trimestre.",
+  "l": "fr",
+  "k": "Revue des identités et des droits Revue réseau et segmentation Revue de la posture des comptes cloud Revue de la surface applications et API Constatations cartographiées MITRE ATT&CK Feuille de route de remédiation séquencée"
+ },
+ {
+  "u": "/fr/services/security-consulting",
+  "t": "Conseil et architecture de sécurité",
+  "d": "Le conseil Harch : conception d’architecture, rédaction de feuilles de route et standards d’ingénierie qui survivent à la mission.",
+  "l": "fr",
+  "k": "Conception d’architecture de sécurité cible Rédaction de standards et politiques de sécurité Appui à la sélection d’outils, sans parti pris Feuille de route et séquençage sécurité Revue de conception des projets majeurs Conseil de type vCISO"
+ },
+ {
+  "u": "/fr/resources",
+  "t": "Ressources",
+  "d": "Ressources Harch Security : blog, centre d’apprentissage, documentation et recherche sur les menaces — écrits par des ingénieurs.",
+  "l": "fr",
+  "k": ""
+ },
+ {
+  "u": "/fr/blog",
+  "t": "Blog",
+  "d": "Le blog Harch Security : décisions d’ingénierie de sécurité, critique honnête du marché et notes de construction de plateforme.",
+  "l": "fr",
+  "k": ""
+ },
+ {
+  "u": "/fr/blog/zero-trust-practical-foundations",
+  "t": "Zero Trust : les fondations pratiques",
+  "d": "Avant d’acheter quoi que ce soit étiqueté Zero Trust, poser ces quatre fondations : inventaire, identité, accès applicatif, vérification.",
+  "l": "fr",
+  "k": ""
+ },
+ {
+  "u": "/fr/blog/security-architecture-review-101",
+  "t": "La revue d’architecture de sécurité, honnêtement",
+  "d": "Ce qu’examine réellement une bonne revue d’architecture, ce qu’elle ne peut pas promettre, et comment la lire avant tout achat.",
+  "l": "fr",
+  "k": ""
+ },
+ {
+  "u": "/fr/learning",
+  "t": "Centre d’apprentissage",
+  "d": "Le centre d’apprentissage Harch Security : explicatifs en langage clair des catégories et termes du marché de la sécurité.",
+  "l": "fr",
+  "k": ""
+ },
+ {
+  "u": "/fr/learning/what-is-zero-trust",
+  "t": "Qu’est-ce que le Zero Trust ?",
+  "d": "Le Zero Trust expliqué : aucune confiance implicite liée à la position réseau, vérification par session et moindre privilège comme architecture.",
+  "l": "fr",
+  "k": ""
+ },
+ {
+  "u": "/fr/learning/what-is-xdr",
+  "t": "Qu’est-ce que le XDR ?",
+  "d": "Le XDR expliqué : la détection et réponse étendues corrèlent la télémétrie des terminaux, identités et courriels en incidents uniques.",
+  "l": "fr",
+  "k": ""
+ },
+ {
+  "u": "/fr/learning/what-is-attack-surface-management",
+  "t": "Qu’est-ce que la gestion de la surface d’attaque ?",
+  "d": "L’ASM expliquée : découverte et gestion continues de toutes les voies par lesquelles un adversaire peut vous atteindre — connues ou non.",
+  "l": "fr",
+  "k": ""
+ },
+ {
+  "u": "/fr/learning/what-is-sase",
+  "t": "Qu’est-ce que le SASE ?",
+  "d": "Le SASE expliqué : le secure access service edge converge la livraison du réseau et de la sécurité en une périphérie cloud.",
+  "l": "fr",
+  "k": ""
+ },
+ {
+  "u": "/fr/docs",
+  "t": "Documentation",
+  "d": "Le centre de documentation Harch Security. La documentation produit paraît avec chaque capacité à sa mise à disposition générale.",
+  "l": "fr",
+  "k": ""
+ },
+ {
+  "u": "/fr/partners",
+  "t": "Partenaires",
+  "d": "Le programme partenaires de Harch Security : partenariats technologiques, canal et services. En constitution.",
+  "l": "fr",
+  "k": "Partenariats technologiques et d’intégration Partenariats de services et de livraison Canaux et revendeurs Collaboration MSSP Échange de recherche et de renseignement"
+ },
+ {
+  "u": "/fr/pricing",
+  "t": "Tarifs",
+  "d": "Les modèles d’engagement Harch Security : évaluation, programme fondation et partenariat d’entreprise. Sur devis, sans paliers inventés.",
+  "l": "fr",
+  "k": ""
+ },
+ {
+  "u": "/fr/company",
+  "t": "Société",
+  "d": "À propos de Harch Security : une société d’ingénierie de la sécurité qui bâtit une plateforme livrée par le cloud, étape par étape.",
+  "l": "fr",
+  "k": ""
+ },
+ {
+  "u": "/fr/company/about",
+  "t": "À propos de Harch Security",
+  "d": "À propos de Harch Security : pourquoi nous existons, comment nous travaillons, et le principe qu’aucune affirmation n’est publiée avant d’être vraie.",
+  "l": "fr",
+  "k": ""
+ },
+ {
+  "u": "/fr/company/careers",
+  "t": "Carrières",
+  "d": "Carrières chez Harch Security : l’ingénierie sécurité avec des affirmations honnêtes, du vrai travail de construction et pas de théâtre.",
+  "l": "fr",
+  "k": ""
+ },
+ {
+  "u": "/fr/company/newsroom",
+  "t": "Presse",
+  "d": "Le presse-papiers Harch Security : annonces de la société, notes de disponibilité de la plateforme et recherche publiée. Silencieux par défaut.",
+  "l": "fr",
+  "k": ""
+ },
+ {
+  "u": "/fr/company/contact-sales",
+  "t": "Contacter l’équipe commerciale",
+  "d": "Contacter Harch Security : décrivez votre environnement, vos priorités et votre calendrier ; nous répondons par une mission cadrée ou un non honnête.",
+  "l": "fr",
+  "k": ""
+ },
+ {
+  "u": "/fr/support",
+  "t": "Assistance",
+  "d": "L’assistance Harch Security : le fonctionnement du support en mission, les chemins d’escalade et le calendrier du portail plateforme.",
+  "l": "fr",
+  "k": "Contact d’ingénierie nommé pour les missions Chemin d’escalade défini Attentes de réponse par mission Portail d’assistance plateforme (avec la GA) Page d’état (avec la GA)"
+ },
+ {
+  "u": "/fr/legal",
+  "t": "Mentions légales",
+  "d": "Informations légales de harchsecurity.tech : éditeur, hébergement et contact.",
+  "l": "fr",
+  "k": ""
+ }
+]

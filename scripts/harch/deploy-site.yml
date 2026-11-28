@@ -1,0 +1,40 @@
+name: Build & publish site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/src/**'
+      - '.github/workflows/deploy-site.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build static site
+        run: python site/src/harch/build.py
+
+      - name: Publish generated site to repo root
+        run: |
+          git config user.name  "harch-build"
+          git config user.email "95189778+Vitalcheffe@users.noreply.github.com"
+          # remove the previous generated site (v1 files or prior build), keep docs/, README, source
+          git rm -r --quiet --ignore-unmatch en fr assets index.html 404.html vercel.json robots.txt sitemap.xml favicon.svg || true
+          # overlay the fresh build
+          cp -a site/out/site/. .
+          git add -A en fr assets index.html 404.html vercel.json robots.txt sitemap.xml favicon.svg
+          if git diff --cached --quiet; then
+            echo "No site changes to publish."
+          else
+            git commit -m "site: rebuild v2 static site (EN+FR parity) [skip ci]"
+            git push
+          fi
