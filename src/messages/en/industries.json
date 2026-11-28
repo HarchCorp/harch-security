@@ -188,5 +188,15 @@
       ]
     }
   ],
-  "note": "No invented references: Harch Security has no completed engagements in any sector. What is real is the operating discipline — stated above, implemented in the platform, and the same one every future engagement will run on."
+  "note": "No invented references: Harch Security has no completed engagements in any sector. What is real is the operating discipline — stated above, implemented in the platform, and the same one every future engagement will run on.",
+  "explorer": {
+    "label": "Sector explorer",
+    "title": "Choose a sector, see the requirements",
+    "lede": "Select any sector to preview what security pressure looks like inside it. Five sectors have their own framing pages; all ten are detailed in the ledger below.",
+    "select": "Sector selection",
+    "detailLabel": "Requirements focus",
+    "open": "Open the sector page",
+    "below": "Read the framing in the ledger",
+    "note": "Framing only — no clients or engagements are claimed in any sector."
+  }
 }

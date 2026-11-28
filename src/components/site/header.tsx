@@ -40,6 +40,7 @@ const FAMILIES = [
   { key: "platform", path: "/platform" },
   { key: "audiences", path: "/audiences" },
   { key: "insights", path: "/insights" },
+  { key: "resources", path: "/resources" },
 ] as const;
 
 type FamilyKey = (typeof FAMILIES)[number]["key"];

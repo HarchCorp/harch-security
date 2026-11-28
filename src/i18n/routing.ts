@@ -32,8 +32,15 @@ export const routing = defineRouting({
   pathnames: {
     "/": { en: "/", fr: "/" },
 
-    // A — Brand & home / about (A-03)
+    // A — Brand & home / about (A-03) + corporate wave 2
     "/about": { en: "/about", fr: "/a-propos" },
+    "/about/vision": { en: "/about/vision", fr: "/a-propos/vision" },
+    "/about/mission": { en: "/about/mission", fr: "/a-propos/mission" },
+    "/about/principles": { en: "/about/principles", fr: "/a-propos/principes" },
+    "/about/technology-philosophy": {
+      en: "/about/technology-philosophy",
+      fr: "/a-propos/philosophie-technologique",
+    },
 
     // B — Capabilities (B-01…B-03)
     "/capabilities": { en: "/capabilities", fr: "/capacites" },
@@ -44,6 +51,22 @@ export const routing = defineRouting({
     "/capabilities/vulnerability-management": {
       en: "/capabilities/vulnerability-management",
       fr: "/capacites/gestion-des-vulnerabilites",
+    },
+    "/capabilities/application-security": {
+      en: "/capabilities/application-security",
+      fr: "/capacites/securite-applicative",
+    },
+    "/capabilities/infrastructure-cloud-security": {
+      en: "/capabilities/infrastructure-cloud-security",
+      fr: "/capacites/securite-infrastructures-cloud",
+    },
+    "/capabilities/ai-security-posture": {
+      en: "/capabilities/ai-security-posture",
+      fr: "/capacites/posture-de-securite-ia",
+    },
+    "/capabilities/engagement-lifecycle": {
+      en: "/capabilities/engagement-lifecycle",
+      fr: "/capacites/cycle-de-vie-des-engagements",
     },
 
     // C — Platform (C-01…C-09)
@@ -81,9 +104,45 @@ export const routing = defineRouting({
       fr: "/plateforme/architecture-securite",
     },
 
-    // D — Industries & audiences (D-01, D-12)
+    // D — Industries & audiences (D-01, D-12) + wave-2 detail pages
     "/industries": { en: "/industries", fr: "/secteurs" },
+    "/industries/financial-services": {
+      en: "/industries/financial-services",
+      fr: "/secteurs/services-financiers",
+    },
+    "/industries/insurance": {
+      en: "/industries/insurance",
+      fr: "/secteurs/assurance",
+    },
+    "/industries/industrial-ot": {
+      en: "/industries/industrial-ot",
+      fr: "/secteurs/industrie-et-ot",
+    },
+    "/industries/saas-technology": {
+      en: "/industries/saas-technology",
+      fr: "/secteurs/saas-et-technologie",
+    },
+    "/industries/healthcare": {
+      en: "/industries/healthcare",
+      fr: "/secteurs/sante",
+    },
     "/audiences": { en: "/audiences", fr: "/profils" },
+    "/audiences/business-leaders": {
+      en: "/audiences/business-leaders",
+      fr: "/profils/dirigeants",
+    },
+    "/audiences/security-professionals": {
+      en: "/audiences/security-professionals",
+      fr: "/profils/professionnels-de-la-securite",
+    },
+    "/audiences/developers-engineering": {
+      en: "/audiences/developers-engineering",
+      fr: "/profils/developpeurs-et-ingenierie",
+    },
+    "/audiences/it-directors": {
+      en: "/audiences/it-directors",
+      fr: "/profils/dsi-et-infrastructures",
+    },
 
     // E — Trust (E-01, E-02, E-04, E-05 + early wave-2 E-06/E-07)
     "/trust": { en: "/trust", fr: "/confiance" },
@@ -107,12 +166,128 @@ export const routing = defineRouting({
       en: "/trust/data-protection",
       fr: "/confiance/protection-donnees",
     },
+    "/trust/privacy": { en: "/trust/privacy", fr: "/confiance/confidentialite" },
+    "/trust/evidence": { en: "/trust/evidence", fr: "/confiance/preuves" },
+    "/trust/quality": { en: "/trust/quality", fr: "/confiance/qualite" },
 
-    // F — Insights (F-01, F-09)
+    // F — Insights (F-01, F-09) + knowledge wave 2: concepts, glossary, guides
     "/insights": { en: "/insights", fr: "/connaissances" },
     "/insights/concepts": {
       en: "/insights/concepts",
       fr: "/connaissances/concepts",
+    },
+    "/insights/concepts/penetration-testing": {
+      en: "/insights/concepts/penetration-testing",
+      fr: "/connaissances/concepts/test-d-intrusion",
+    },
+    "/insights/concepts/red-team": {
+      en: "/insights/concepts/red-team",
+      fr: "/connaissances/concepts/red-team",
+    },
+    "/insights/concepts/vulnerability-management": {
+      en: "/insights/concepts/vulnerability-management",
+      fr: "/connaissances/concepts/gestion-des-vulnerabilites",
+    },
+    "/insights/concepts/threat-modeling": {
+      en: "/insights/concepts/threat-modeling",
+      fr: "/connaissances/concepts/modelisation-des-menaces",
+    },
+    "/insights/concepts/security-assessment": {
+      en: "/insights/concepts/security-assessment",
+      fr: "/connaissances/concepts/evaluation-de-securite",
+    },
+    "/insights/concepts/attack-surface": {
+      en: "/insights/concepts/attack-surface",
+      fr: "/connaissances/concepts/surface-d-attaque",
+    },
+    "/insights/concepts/zero-trust": {
+      en: "/insights/concepts/zero-trust",
+      fr: "/connaissances/concepts/zero-trust",
+    },
+    "/insights/glossary": { en: "/insights/glossary", fr: "/connaissances/glossaire" },
+    "/insights/glossary/mission": {
+      en: "/insights/glossary/mission",
+      fr: "/connaissances/glossaire/mission",
+    },
+    "/insights/glossary/finding": {
+      en: "/insights/glossary/finding",
+      fr: "/connaissances/glossaire/constat",
+    },
+    "/insights/glossary/hash-verification": {
+      en: "/insights/glossary/hash-verification",
+      fr: "/connaissances/glossaire/verification-par-hash",
+    },
+    "/insights/glossary/validation": {
+      en: "/insights/glossary/validation",
+      fr: "/connaissances/glossaire/validation",
+    },
+    "/insights/glossary/human-in-the-loop": {
+      en: "/insights/glossary/human-in-the-loop",
+      fr: "/connaissances/glossaire/humain-dans-la-boucle",
+    },
+    "/insights/glossary/severity": {
+      en: "/insights/glossary/severity",
+      fr: "/connaissances/glossaire/criticite",
+    },
+    "/insights/glossary/cvss": {
+      en: "/insights/glossary/cvss",
+      fr: "/connaissances/glossaire/cvss",
+    },
+    "/insights/glossary/false-positive": {
+      en: "/insights/glossary/false-positive",
+      fr: "/connaissances/glossaire/faux-positif",
+    },
+    "/insights/glossary/remediation": {
+      en: "/insights/glossary/remediation",
+      fr: "/connaissances/glossaire/remediation",
+    },
+    "/insights/glossary/authorization": {
+      en: "/insights/glossary/authorization",
+      fr: "/connaissances/glossaire/autorisation",
+    },
+    "/insights/glossary/scope": {
+      en: "/insights/glossary/scope",
+      fr: "/connaissances/glossaire/perimetre",
+    },
+    "/insights/glossary/engagement": {
+      en: "/insights/glossary/engagement",
+      fr: "/connaissances/glossaire/engagement",
+    },
+    "/insights/glossary/tenant-isolation": {
+      en: "/insights/glossary/tenant-isolation",
+      fr: "/connaissances/glossaire/isolation-des-tenants",
+    },
+    "/insights/glossary/role-based-access-control": {
+      en: "/insights/glossary/role-based-access-control",
+      fr: "/connaissances/glossaire/controle-d-acces-par-roles",
+    },
+    "/insights/glossary/audit-trail": {
+      en: "/insights/glossary/audit-trail",
+      fr: "/connaissances/glossaire/piste-d-audit",
+    },
+    "/insights/glossary/model-gateway": {
+      en: "/insights/glossary/model-gateway",
+      fr: "/connaissances/glossaire/passerelle-de-modeles",
+    },
+    "/insights/glossary/provider-registry": {
+      en: "/insights/glossary/provider-registry",
+      fr: "/connaissances/glossaire/registre-de-fournisseurs",
+    },
+    "/insights/glossary/budget-enforcement": {
+      en: "/insights/glossary/budget-enforcement",
+      fr: "/connaissances/glossaire/application-des-budgets",
+    },
+    "/insights/glossary/synthetic-data": {
+      en: "/insights/glossary/synthetic-data",
+      fr: "/connaissances/glossaire/donnees-synthetiques",
+    },
+    "/insights/guides": { en: "/insights/guides", fr: "/connaissances/guides" },
+
+    // K — Resources (developer-facing wave 2: index + documentation)
+    "/resources": { en: "/resources", fr: "/ressources" },
+    "/resources/documentation": {
+      en: "/resources/documentation",
+      fr: "/ressources/documentation",
     },
 
     // I — Contact (I-01; cognate exception — identical slug in FR)

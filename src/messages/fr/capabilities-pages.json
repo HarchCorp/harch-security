@@ -1,0 +1,302 @@
+{
+  "application-security": {
+    "meta": {
+      "title": "Sécurité applicative — direction de capacité",
+      "description": "Notre approche de la sécurité applicative en développement : revue du code dans des périmètres autorisés, constats appuyés par des preuves."
+    },
+    "hero": {
+      "label": "Capacité — Sécurité applicative",
+      "title": "La sécurité applicative, conduite avec des preuves",
+      "lede": "La sécurité applicative est la discipline qui consiste à trouver et corriger les faiblesses du code et des systèmes qui le construisent et l'exécutent. Chez Harch Security, cette capacité est une direction en développement, cadrée par une plateforme dont le cycle de vie des missions, le moteur de preuves et la couche de validation fonctionnent déjà comme du logiciel implémenté. Nous décrivons la méthode, pas un historique.",
+      "statusPayload": "DIRECTION EN DÉVELOPPEMENT — CADRÉE PAR LA PLATEFORME IMPLÉMENTÉE",
+      "primary": {
+        "label": "Voir le cycle de vie des engagements",
+        "href": "/capabilities/engagement-lifecycle"
+      },
+      "secondary": {
+        "label": "Contact",
+        "href": "/contact"
+      }
+    },
+    "principles": {
+      "label": "Principes",
+      "title": "Comment nous conduirons la sécurité applicative",
+      "items": [
+        {
+          "title": "Autorisation avant code",
+          "body": "Aucune ligne de code n'est revue sans un périmètre défini et autorisé. Tout engagement commence par un périmètre écrit : dépôts, environnements et données explicitement placés dans le champ par le client. Ce qui se trouve hors de cette frontière est hors périmètre, sans exception. L'autorisation est un état du cycle de vie des missions, pas une conversation, et la plateforme rejette les transitions qui l'ignorent."
+        },
+        {
+          "title": "Les constats sont des artefacts, pas des opinions",
+          "body": "Chaque constat doit être reproductible et accompagné de preuves : une localisation exacte, un chemin de reproduction et une sévérité que le client peut interroger. Le moteur de preuves implémenté vérifie par hachage chaque constat, si bien qu'un rapport ne peut pas dériver discrètement de ce qui a été observé. Une affirmation sans preuve est un commentaire, et les commentaires ne partent pas en livraison."
+        },
+        {
+          "title": "Des humains valident, l'outillage assiste",
+          "body": "La sortie d'un modèle est un brouillon, jamais un verdict. Les constats proposés pendant l'exécution passent par un validateur humain, avec séparation des responsabilités, avant d'entrer dans un rapport final. Cinq rôles RBAC — propriétaire, administrateur, analyste, validateur, observateur — distinguent la personne qui propose un constat de celle qui l'accepte."
+        }
+      ]
+    },
+    "scope": {
+      "label": "Périmètre",
+      "title": "Ce que couvre la sécurité applicative",
+      "items": [
+        "Revue au niveau du code des applications dans des périmètres autorisés, y compris l'authentification, l'autorisation, le traitement des entrées et les flux de données.",
+        "Hygiène des secrets et des dépendances : comment les identifiants, les paquets tiers et les entrées de construction entrent dans le code et comment ils sont contrôlés.",
+        "Les interfaces entre composants — API, services et intégrations — examinées pour repérer les hypothèses qui cèdent face à un usage malveillant.",
+        "Le chemin du constat brut au rapport validé prêt pour le client, avec preuves et validation humaine à chaque étape.",
+        "Les exclusions explicites sont respectées : tout ce qui n'est pas autorisé par écrit — systèmes, données ou code — n'est pas touché."
+      ]
+    },
+    "evidence": {
+      "label": "L'angle preuve",
+      "title": "Pourquoi la discipline de preuve change la revue de code",
+      "rows": [
+        {
+          "num": "01",
+          "title": "Les constats portent leur propre preuve",
+          "body": "Chaque constat est stocké avec ses preuves associées et un hachage, calculé au moment de l'enregistrement. Toute modification ultérieure du constat ou de ses preuves rompt la vérification : la falsification devient détectable au lieu d'être espérée impossible. Le lecteur du rapport — analyste, validateur ou client — peut vérifier que ce qu'il lit correspond à ce qui a été capturé. La confiance est placée dans des enregistrements vérifiables, pas dans un récit."
+        },
+        {
+          "num": "02",
+          "title": "Le cycle de vie est appliqué, pas mémorisé",
+          "body": "Entrée, planification, exécution, analyse, validation, livraison : la machine à états d'orchestration des missions rejette les transitions que le processus n'autorise pas. Une revue ne peut pas sauter de la planification à la livraison, et la validation ne peut pas être éludée sous la pression d'une échéance. La sécurité applicative hérite de cette rigidité. La séquence qui a produit un constat est la séquence réellement parcourue par la plateforme."
+        },
+        {
+          "num": "03",
+          "title": "Des limites énoncées à l'avance",
+          "body": "C'est une capacité en cours de développement, et nous le disons. Aujourd'hui, la sécurité applicative chez Harch Security signifie une méthode définie, des contrôles implémentés dans la plateforme et un fournisseur simulé pour tester les chemins d'exécution — pas des engagements terminés. Ce que nous pouvons montrer, c'est la façon dont le travail sera conduit ; ce que nous ne pouvons pas montrer, c'est un historique client, et nous ne prétendrons pas le contraire."
+        }
+      ]
+    },
+    "closing": {
+      "label": "Étape suivante",
+      "title": "Commencer par une conversation",
+      "lede": "Si cette méthode correspond à la façon dont vous voulez conduire la sécurité applicative, le contact est le point d'entrée. Le périmètre sera défini par écrit avant tout travail."
+    }
+  },
+  "infrastructure-cloud-security": {
+    "meta": {
+      "title": "Sécurité des infrastructures et du cloud — direction de capacité",
+      "description": "Revue de la configuration des infrastructures et du cloud : identité, segmentation, dans des périmètres autorisés. Direction en développement."
+    },
+    "hero": {
+      "label": "Capacité — Sécurité des infrastructures et du cloud",
+      "title": "La sécurité des infrastructures et du cloud, au niveau de la configuration",
+      "lede": "La sécurité des infrastructures et du cloud est la discipline qui consiste à examiner comment les systèmes sont configurés, qui peut les atteindre et ce qui les sépare. Cette capacité est une direction en développement chez Harch Security, bâtie sur le cycle de vie des missions, l'isolation des tenants et les rapports centrés sur les preuves. Nous décrivons la conduite du travail, pas un historique.",
+      "statusPayload": "DIRECTION EN DÉVELOPPEMENT — CADRÉE PAR LA PLATEFORME IMPLÉMENTÉE",
+      "primary": {
+        "label": "Voir le cycle de vie des engagements",
+        "href": "/capabilities/engagement-lifecycle"
+      },
+      "secondary": {
+        "label": "Contact",
+        "href": "/contact"
+      }
+    },
+    "principles": {
+      "label": "Principes",
+      "title": "Comment nous conduirons la revue d'infrastructure",
+      "items": [
+        {
+          "title": "La configuration est la surface d'attaque",
+          "body": "La plupart des incidents d'infrastructure remontent à la configuration : un rôle trop large, un chemin ouvert entre segments, une valeur par défaut laissée en place. La revue se concentre donc sur des preuves au niveau de la configuration — réglages, stratégies, chemins d'accès — recueillies dans le périmètre autorisé et jointes aux constats, plutôt que sur du balayage volumique producteur de bruit."
+        },
+        {
+          "title": "L'identité est le périmètre",
+          "body": "Dans les environnements cloud, l'identité décide de ce qui est atteignable et de ce qui ne l'est pas. La revue cartographie qui ou quoi peut agir — utilisateurs, comptes de service, rôles, clés — et demande si chaque attribution est nécessaire, surveillée et révocable. Le RBAC de notre propre plateforme, avec cinq rôles et l'isolation des tenants, est la norme que nous nous appliquons d'abord."
+        },
+        {
+          "title": "La segmentation se vérifie, elle ne se présuppose pas",
+          "body": "Réseaux et comptes sont censés être séparés ; la revue vérifie s'ils le sont réellement. Les franchissements entre segments — identifiants partagés, services exposés, routage à plat — deviennent des constats accompagnés de preuves. Quand une frontière est affirmée, nous cherchons la configuration qui l'applique, car une frontière que personne n'applique est une frontière que personne n'a."
+        }
+      ]
+    },
+    "scope": {
+      "label": "Périmètre",
+      "title": "Ce que couvre la revue d'infrastructure et de cloud",
+      "items": [
+        "Revue au niveau de la configuration des composants cloud et sur site dans le périmètre autorisé : réglages, stratégies, chemins réseau et effet combiné.",
+        "Identité et accès : comptes, rôles, clés et permissions examinés sous l'angle de la nécessité, du moindre privilège et de la révocabilité.",
+        "Segmentation et exposition : vérification que les frontières affirmées entre environnements sont bien appliquées dans la configuration.",
+        "Durcissement opérationnel : journalisation, sauvegardes, chemins de mise à jour et modes de défaillance examinés comme des décisions de configuration ayant des conséquences.",
+        "Les livrables suivent le même cycle de vie que tous les engagements : constats enregistrés avec preuves, validés par un humain, livrés sous forme de rapport final."
+      ]
+    },
+    "evidence": {
+      "label": "L'angle preuve",
+      "title": "Pourquoi l'angle preuve compte ici",
+      "rows": [
+        {
+          "num": "01",
+          "title": "Les observations sont épinglées à la configuration",
+          "body": "Un constat nomme l'objet exact qu'il concerne — une stratégie, une règle, une liaison de rôle — et transporte la preuve capturée avec son hachage. L'affirmation et sa preuve cheminent ensemble à travers l'analyse et la validation. Si la configuration change ensuite, l'enregistrement montre toujours ce qui a été observé au moment de la revue. Le rapport est ancré dans des artefacts, pas dans des souvenirs."
+        },
+        {
+          "num": "02",
+          "title": "L'isolation des tenants comme pratique vivante",
+          "body": "La plateforme qui conduira ces engagements isole les tenants par conception, et la même discipline s'applique aux éléments des clients : les preuves d'un engagement ne sont pas celles d'un autre. L'accès dans la plateforme suit le RBAC à cinq rôles, si bien que les données d'infrastructure ne sont visibles que pour les personnes autorisées. L'isolation est ce que nous exerçons quotidiennement, pas une promesse pour plus tard."
+        },
+        {
+          "num": "03",
+          "title": "Des limites honnêtes, énoncées simplement",
+          "body": "La sécurité des infrastructures et du cloud est une direction en développement. Les contrôles qui la cadrent — application du cycle de vie, preuves vérifiées par hachage, validation avec séparation des responsabilités — sont implémentés et couverts par des tests automatisés. Les engagements clients livrés ne font pas encore partie de notre historique, et nous ne décrirons pas cette capacité comme si c'était le cas."
+        }
+      ]
+    },
+    "closing": {
+      "label": "Étape suivante",
+      "title": "Définir le périmètre d'abord",
+      "lede": "Quand le périmètre est écrit et autorisé, la revue peut commencer. Le contact est le point d'entrée, et la définition du périmètre est la première conversation."
+    }
+  },
+  "ai-security-posture": {
+    "meta": {
+      "title": "Posture de sécurité de l'IA — direction de capacité",
+      "description": "Comment une organisation utilise l'IA : inventaire des usages, risques, contrôles et gouvernance. Une direction de capacité en développement."
+    },
+    "hero": {
+      "label": "Capacité — Posture de sécurité de l'IA",
+      "title": "Posture de sécurité de l'IA : sécuriser la façon dont l'organisation utilise l'IA",
+      "lede": "La posture de sécurité de l'IA est la discipline qui consiste à examiner comment une organisation utilise réellement l'IA — quels systèmes, quelles données, quelles décisions — et si cet usage est gouverné. Chez Harch Security, c'est une direction en développement, informée par une plateforme que nous construisons et testons sur nous-mêmes. Nous décrivons la méthode ; nous ne revendiquons aucun historique client.",
+      "statusPayload": "DIRECTION EN DÉVELOPPEMENT — CADRÉE PAR LA PLATEFORME IMPLÉMENTÉE",
+      "primary": {
+        "label": "Voir la passerelle de modèles",
+        "href": "/platform/model-gateway"
+      },
+      "secondary": {
+        "label": "Contact",
+        "href": "/contact"
+      }
+    },
+    "principles": {
+      "label": "Principes",
+      "title": "Comment nous conduirons la revue de posture IA",
+      "items": [
+        {
+          "title": "L'inventaire avant l'opinion",
+          "body": "La plupart des organisations ne peuvent pas lister où l'IA touche leur travail : outils adoptés par les équipes, modèles intégrés aux produits, données qui y circulent. La revue commence par un inventaire des usages réels de l'IA, vérifié contre la réalité plutôt que contre des documents de politique. Travailler la posture d'une empreinte inconnue relève du théâtre. L'inventaire est le premier livrable."
+        },
+        {
+          "title": "Des contrôles, pas l'abstinence",
+          "body": "La question n'est pas s'il faut utiliser l'IA, mais quels contrôles entourent cet usage. La revue examine les usages approuvés contre les usages fantômes, l'exposition des données dans les prompts, les points de contrôle humains sur les sorties à conséquences et les limites de coûts. Notre passerelle de modèles applique la même logique : registre de fournisseurs, application de budget et pause plutôt que basculement quand les limites sont atteintes."
+        },
+        {
+          "title": "Une gouvernance avec des humains nommés",
+          "body": "Toute sortie à conséquence assistée par un modèle a besoin d'un humain nommé qui en répond. La revue cartographie où la sortie des modèles influence des décisions et si la responsabilité est attribuable. Nous le pratiquons en interne : les constats proposés par la sortie d'un modèle sont acceptés ou rejetés par un validateur humain, avec séparation des responsabilités, avant toute finalisation de rapport."
+        }
+      ]
+    },
+    "scope": {
+      "label": "Périmètre",
+      "title": "Ce que couvre une revue de posture IA",
+      "items": [
+        "Un inventaire des usages de l'IA dans l'organisation : outils, modèles intégrés, flux de données et décisions concernées.",
+        "L'examen des risques par usage : exposition des données, sorties non validées, dépendance aux fournisseurs et risque de concentration.",
+        "La revue des contrôles : chemins d'approbation des nouveaux usages, règles de traitement des prompts et des données, points de contrôle humains et limites de budget.",
+        "La cartographie de la gouvernance : qui possède les décisions liées à l'IA, qui valide les sorties assistées et comment les incidents seraient traités.",
+        "Un rapport final validé — inventaire, risques, contrôles, gouvernance — chaque constat étant enregistré comme preuve."
+      ]
+    },
+    "evidence": {
+      "label": "L'angle preuve",
+      "title": "L'angle preuve dans la posture IA",
+      "rows": [
+        {
+          "num": "01",
+          "title": "L'usage est enregistré, pas remémoré",
+          "body": "Une posture IA bâtie sur des entretiens dérive ; une posture bâtie sur l'usage enregistré tient. Les entrées d'inventaire, notes de risque et observations de contrôle deviennent des constats avec preuves jointes, vérifiés par hachage par le moteur de preuves implémenté. Des mois plus tard, le rapport montre encore ce qui était réellement en usage au moment de la revue. Cette durabilité fait la différence entre un document et un enregistrement."
+        },
+        {
+          "num": "02",
+          "title": "Nous testons le schéma sur nous-mêmes",
+          "body": "La plateforme conduit son propre usage de l'IA sous contrôles : un registre de fournisseurs, l'application de budget et une règle de pause plutôt que basculement, pour que les dépassements de limites remontent au lieu de rerouter en silence. La sortie des modèles qui propose des constats est vérifiée par hachage puis jugée par un humain. C'est une pratique d'ingénierie interne, pas une étude de cas client — et nous l'étiquetons ainsi."
+        },
+        {
+          "num": "03",
+          "title": "Aucune revendication de maturité gonflée",
+          "body": "La posture de sécurité de l'IA est une direction en développement. Ce qui existe aujourd'hui, c'est le schéma implémenté — cycle de vie, preuves, validation — plus un fournisseur simulé pour tester les chemins d'exécution et une suite de 22 tests automatisés. Les revues de posture client ne figurent pas encore dans notre historique. Nous décrivons la méthode honnêtement et laissons la méthode gagner le travail."
+        }
+      ]
+    },
+    "closing": {
+      "label": "Étape suivante",
+      "title": "Commencer par l'inventaire",
+      "lede": "Si vous voulez une image claire de la façon dont votre organisation utilise réellement l'IA, le contact est le point d'entrée. L'inventaire vient d'abord ; tout le reste en découle."
+    }
+  },
+  "engagement-lifecycle": {
+    "meta": {
+      "title": "Cycle de vie des engagements — direction de capacité",
+      "description": "Ce qu'est un engagement de bout en bout : entrée, planification, exécution, analyse, validation, livraison. Reflété dans la plateforme implémentée."
+    },
+    "hero": {
+      "label": "Capacité — Cycle de vie des engagements",
+      "title": "Un seul cycle de vie, du périmètre au rapport validé",
+      "lede": "Chaque engagement chez Harch Security traversera les mêmes états : entrée, planification, exécution, analyse, validation, livraison. Cette séquence n'est pas un schéma affiché au mur — c'est la machine à états d'orchestration des missions, implémentée, qui rejette toute transition que le processus n'autorise pas. Le cycle de vie est implémenté dans la plateforme ; les engagements qui le parcourront sont encore devant nous.",
+      "statusPayload": "DIRECTION EN DÉVELOPPEMENT — CYCLE DE VIE IMPLÉMENTÉ DANS LA PLATEFORME",
+      "primary": {
+        "label": "Voir le cycle de vie des missions",
+        "href": "/platform/task-lifecycle"
+      },
+      "secondary": {
+        "label": "Contact",
+        "href": "/contact"
+      }
+    },
+    "principles": {
+      "label": "Principes",
+      "title": "Les règles que le cycle de vie applique",
+      "items": [
+        {
+          "title": "Des états explicites, des transitions appliquées",
+          "body": "La machine à états d'orchestration des missions définit les transitions licites et rejette les autres. L'exécution ne peut pas commencer avant qu'un périmètre autorisé existe. La livraison ne peut pas survenir avant la validation. C'est appliqué dans le code, couvert par la suite de tests automatisés, pas laissé à la discipline de processus ou à la mémoire. Le cycle de vie est un contrôle, pas une suggestion."
+        },
+        {
+          "title": "Les preuves s'accumulent en chemin",
+          "body": "Pendant l'exécution, les constats sont enregistrés avec leurs preuves et un hachage au moment de la capture. L'analyse travaille sur ces enregistrements ; la validation les examine ; la livraison les finalise en rapport. Rien n'est reconstruit après coup à partir de notes ou de souvenirs. Le rapport que le client reçoit est l'état terminal d'une chaîne traçable, pas un résumé rédigé."
+        },
+        {
+          "title": "La validation est une autre paire de mains",
+          "body": "L'analyste qui propose un constat n'est pas le validateur qui l'accepte. La séparation des responsabilités est intégrée à la couche de validation, appuyée par cinq rôles RBAC. La finalisation du rapport n'a lieu qu'après cette barrière humaine. C'est le contrôle qualité auquel nous faisons assez confiance pour l'appliquer à chaque livrable que nous produirons."
+        }
+      ]
+    },
+    "scope": {
+      "label": "Périmètre",
+      "title": "Les états, dans l'ordre",
+      "items": [
+        "Entrée : le besoin et les contraintes du client sont enregistrés ; le périmètre est défini et autorisé par écrit avant tout le reste.",
+        "Planification : la mission est préparée dans ce périmètre — objectifs, frontières et chemin vers un rapport final.",
+        "Exécution : le travail de revue se déroule dans le périmètre autorisé, les constats étant capturés comme enregistrements appuyés par des preuves au moment de l'observation.",
+        "Analyse : les enregistrements sont examinés et priorisés ; l'analyse assistée par modèle reste un brouillon jusqu'à ce qu'un humain tranche.",
+        "Validation et livraison : un validateur distinct accepte ou rejette chaque constat, et c'est alors seulement que le rapport final est finalisé et livré."
+      ]
+    },
+    "evidence": {
+      "label": "L'angle preuve",
+      "title": "L'angle preuve à travers le cycle de vie",
+      "rows": [
+        {
+          "num": "01",
+          "title": "Une chaîne traçable, état par état",
+          "body": "Chaque transition d'état est enregistrée, si bien que la question de savoir comment on en est arrivé là a une réponse bâtie sur des données : quand le périmètre a été autorisé, quand l'exécution a commencé, quels constats ont été capturés, qui les a validés. La piste d'audit existe parce que la plateforme l'écrit au fil du travail, pas parce que quelqu'un l'assemble après coup. Reconstruire l'historique est précisément ce que la conception évite."
+        },
+        {
+          "num": "02",
+          "title": "Le travail des modèles reste dans les limites",
+          "body": "Pendant l'exécution et l'analyse, les appels de modèles passent par la passerelle de modèles : un registre de fournisseurs, l'application de budget et la pause plutôt que le basculement quand une limite est atteinte. Un fournisseur simulé existe pour tester les chemins d'exécution sans dépendances externes. Le cycle de vie contraint donc non seulement les humains et les constats, mais aussi les ressources d'IA que le travail consomme."
+        },
+        {
+          "num": "03",
+          "title": "Statut honnête : cycle réel, engagements à venir",
+          "body": "Le cycle de vie et ses contrôles — machine à états, moteur de preuves, validation avec séparation des responsabilités, finalisation du rapport — sont implémentés et couverts par 22 tests automatisés. Les engagements clients ne font pas encore partie de notre historique ; cette page décrit le processus qui les gouvernera. Nous préférons cette clarté à une crédibilité empruntée."
+        }
+      ]
+    },
+    "closing": {
+      "label": "Étape suivante",
+      "title": "Le cycle de vie est l'engagement",
+      "lede": "Avant même qu'un engagement n'existe, ses règles existent déjà. Si c'est ce niveau d'exigence que vous attendez, le contact est le point d'entrée."
+    }
+  }
+}

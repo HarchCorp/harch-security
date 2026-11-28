@@ -1,0 +1,390 @@
+{
+  "business-leaders": {
+    "meta": {
+      "title": "For business leaders — the Harch path",
+      "description": "Outcomes, oversight and cost discipline for business leaders, from an AI-native security platform stated honestly as development stage."
+    },
+    "hero": {
+      "label": "Audience — Business leaders",
+      "title": "For business leaders",
+      "lede": "You care about outcomes, oversight and cost discipline, not noise about tools. This page traces the path from what AI-native security actually changes to how work is governed, evidenced and paid for. Every statement here carries the same label: development stage, no client claims.",
+      "honestyLine": "ONE RECORD, HONESTLY STATED — DEVELOPMENT STAGE, NO CLIENT CLAIMS."
+    },
+    "journey": {
+      "label": "The path",
+      "title": "From governance to evidence, in five steps",
+      "lede": "Five steps that move from what changes at the top to where the record is kept.",
+      "steps": [
+        {
+          "num": "01",
+          "title": "See what AI-native changes",
+          "body": "AI-native is an organizational choice before it is a technical one. It changes who does the work, how it is supervised and how it is proven. The vision page sets out the long-term direction we build toward, with no operational claims attached. Read it first, because every later step assumes it.",
+          "href": "/about/vision"
+        },
+        {
+          "num": "02",
+          "title": "Follow how work is governed",
+          "body": "Oversight is designed, not promised. Missions move through a state machine that rejects illegal transitions, and five fixed roles — owner, admin, analyst, validator, viewer — define who can do what. Nothing reaches a report without human validation under separation of duties. The governance page explains the rules and why they are non-negotiable. That structure is already implemented.",
+          "href": "/trust/governance"
+        },
+        {
+          "num": "03",
+          "title": "Watch the money",
+          "body": "Cost discipline is enforced in the platform, not tracked on a spreadsheet. The Model Gateway holds a registry of providers and enforces budgets; when a limit is reached, work pauses rather than silently switching to a more expensive route. You will never discover model spending after the fact. The gateway page shows the mechanism.",
+          "href": "/platform/model-gateway"
+        },
+        {
+          "num": "04",
+          "title": "Inspect the evidence",
+          "body": "Every finding is hashed and verified by the evidence engine, so a report is a chain of proof rather than a well-written opinion. If a claim cannot be evidenced, it does not ship. For a business leader, this is the difference between assurance you can audit and assurance you must trust. The evidence engine page details the model.",
+          "href": "/platform/evidence-engine"
+        },
+        {
+          "num": "05",
+          "title": "Open a direct conversation",
+          "body": "We are in development stage, so the honest entry point is a direct conversation, not a sales funnel. Contact is where questions about direction, fit and timeline are answered without inflation. There are no client references to offer yet, and we will not pretend otherwise. What we can offer is the record: platform, methodology and rules.",
+          "href": "/contact"
+        }
+      ]
+    },
+    "questions": {
+      "label": "The questions you ask",
+      "title": "Asked and answered plainly",
+      "items": [
+        {
+          "q": "Can you show me customers in my sector?",
+          "a": "No. Harch Security is in development stage and has no clients, completed engagements or sector references to show. We will not manufacture the appearance of either. What we can show today is the implemented platform record: mission orchestration, role-based access control, tenant isolation, the evidence engine with cryptographic hash verification, and the Model Gateway. Evidence and transparency are the offer; credibility borrowed from future clients is not."
+        },
+        {
+          "q": "What does AI-native actually change for my governance?",
+          "a": "It moves supervision from periodic review to designed control. Agents work inside a mission orchestration state machine that rejects illegal transitions, so an agent cannot drift outside its mandate. Five fixed roles define human permissions. Findings must pass evidence verification and human validation before any report is finalized. The effect is governance you can inspect at each transition, rather than assurances delivered after the fact."
+        },
+        {
+          "q": "How are model costs kept under control?",
+          "a": "The Model Gateway keeps a provider registry and enforces budgets at the platform level. When a budget limit is reached, work pauses; it does not fail over to another provider and keep spending. There is no silent switching and no bill discovered after the fact. During development stage we run a mock provider, which holds costs at zero while we test the real behaviors around it."
+        },
+        {
+          "q": "Who is accountable when something goes wrong?",
+          "a": "A person, at a named step. The platform separates analysis from validation: analysts produce findings, validators confirm them, and no report is finalized without that human sign-off. Roles are fixed — owner, admin, analyst, validator, viewer — so responsibility is never diffuse. In development stage there is no operating history to hide behind, and we do not try. Accountability is designed into the workflow, not appended to it."
+        }
+      ]
+    },
+    "pathways": {
+      "label": "Go deeper",
+      "title": "Three places to continue",
+      "items": [
+        {
+          "title": "The platform",
+          "line": "Architecture, roles, evidence and the Model Gateway in one place.",
+          "href": "/platform"
+        },
+        {
+          "title": "The honesty record",
+          "line": "How we label development stage and refuse borrowed credibility.",
+          "href": "/about/principles"
+        },
+        {
+          "title": "Evidence and validation",
+          "line": "What a finding must survive before it reaches a report.",
+          "href": "/trust/evidence"
+        }
+      ]
+    },
+    "closing": {
+      "label": "Before you go",
+      "title": "One real entry point",
+      "lede": "During development stage, contact is the single real entry point — no references to offer, no history to imply. Write to us, and the answer will carry the same label as this page."
+    }
+  },
+  "security-professionals": {
+    "meta": {
+      "title": "For security professionals — the Harch path",
+      "description": "For CISOs and security professionals: the evidence model, validation rules and methodology of an AI-native platform in development stage."
+    },
+    "hero": {
+      "label": "Audience — Security professionals",
+      "title": "For security professionals",
+      "lede": "You will not take a report on trust, and you should not. This page is written for CISOs who want to see the evidence model, the validation rules and the methodology — and who want the means to re-verify both. The record is stated plainly, development stage included.",
+      "honestyLine": "EVIDENCE YOU CAN RE-VERIFY — DEVELOPMENT STAGE, NO CLIENT CLAIMS."
+    },
+    "journey": {
+      "label": "The path",
+      "title": "From method to re-verification, in five steps",
+      "lede": "Five steps that take you from methodology to evidence you can check yourself.",
+      "steps": [
+        {
+          "num": "01",
+          "title": "Read the methodology",
+          "body": "Start where every engagement would start: method. The methodology defines how missions are planned, scoped and executed, and what an agent is permitted to do at each state. It is written to be challenged. If your standards demand more, you should say so — in development stage, critique is one of the few currencies we can accept.",
+          "href": "/trust/methodology"
+        },
+        {
+          "num": "02",
+          "title": "Walk the task lifecycle",
+          "body": "Missions move through an orchestration state machine, and illegal transitions are rejected rather than logged and forgiven. A finding cannot skip validation; a report cannot skip finalization. This is the control an AI-native platform owes you: process that cannot be talked around. The task lifecycle page documents each state and each permitted transition.",
+          "href": "/platform/task-lifecycle"
+        },
+        {
+          "num": "03",
+          "title": "Inspect the evidence engine",
+          "body": "Findings carry cryptographic hashes, and the evidence engine verifies them. The point is not presentation; it is re-verification. You can take a finding, its hash and its trail, and check that the artifact has not been altered between collection and report. For a CISO, that is the difference between evidence and narrative.",
+          "href": "/platform/evidence-engine"
+        },
+        {
+          "num": "04",
+          "title": "Check the validation rules",
+          "body": "Human validation is a gate, not a gesture. Separation of duties is enforced: the analyst who produces a finding is not the validator who confirms it. Nothing is finalized by the agent that produced it. The validation page sets out the rules, the roles and the refusal conditions — including what happens when a human and a model disagree.",
+          "href": "/platform/validation"
+        },
+        {
+          "num": "05",
+          "title": "Question us directly",
+          "body": "The strongest control is a conversation you can weigh. Contact is where methodology, evidence and authorization are discussed without padding. There are no client engagements to cite and no reference calls to offer, so what you get is the platform and its rules, stated precisely. Ask the hard questions first; that is the order we prefer.",
+          "href": "/contact"
+        }
+      ]
+    },
+    "questions": {
+      "label": "The questions you ask",
+      "title": "Asked and answered without padding",
+      "items": [
+        {
+          "q": "Can you show me customers in my sector?",
+          "a": "No, and we will not dress the answer up. Harch Security is in development stage: no clients, no completed engagements, no sector references. What we can put in front of you is the implemented platform and its rules — the orchestration state machine, the five-role permission model, tenant isolation, hash-verified evidence, human validation with separation of duties, and the Model Gateway. Verify the design first; references, if they ever exist, come later."
+        },
+        {
+          "q": "How do I re-verify a finding myself?",
+          "a": "Findings are recorded with cryptographic hashes, and the evidence engine verifies those hashes at the platform level. When a report is finalized, each finding carries its evidence trail, so you can re-check that artifacts were not altered between collection and publication. The intent is that our conclusions remain checkable by you, with your tools, on your schedule — not merely convincing once, on our slide."
+        },
+        {
+          "q": "What happens when an agent attempts something outside its mandate?",
+          "a": "The mission orchestration state machine rejects illegal transitions. The action does not proceed; it does not get retro-legitimized. Work stops for human review instead of silently continuing. Combined with five fixed roles and tenant isolation, this is the boundary model: agents operate inside a defined state space, and every attempt to leave it is refused at the engine level, not debated afterwards."
+        },
+        {
+          "q": "What is your position on autonomous AI pentesting?",
+          "a": "Unsupervised autonomy is not the design. Agents produce work; humans validate it under separation of duties before anything is finalized. Model access is controlled through a gateway with a provider registry and budget enforcement, and when a budget is reached the work pauses rather than failing over. We think that is the only defensible posture for security work, where the cost of a silent error is measured in trust."
+        }
+      ]
+    },
+    "pathways": {
+      "label": "Go deeper",
+      "title": "Three places to continue",
+      "items": [
+        {
+          "title": "Security architecture",
+          "line": "Tenant isolation, permissions and the control boundaries.",
+          "href": "/platform/security-architecture"
+        },
+        {
+          "title": "Methodology",
+          "line": "How missions are planned, scoped and bounded.",
+          "href": "/trust/methodology"
+        },
+        {
+          "title": "Reporting",
+          "line": "What a finalized report contains and what it cannot.",
+          "href": "/platform/reporting"
+        }
+      ]
+    },
+    "closing": {
+      "label": "Before you go",
+      "title": "The standard you hold is the standard we state",
+      "lede": "During development stage there are no engagements behind this page — only design you can interrogate. Contact is where that interrogation begins."
+    }
+  },
+  "developers-engineering": {
+    "meta": {
+      "title": "For developers and engineering — the Harch path",
+      "description": "For developers and engineering teams: application security direction, agent permissions and the technical record of an AI-native platform in development."
+    },
+    "hero": {
+      "label": "Audience — Developers and engineering",
+      "title": "For developers and engineering",
+      "lede": "You build, so you ask different questions: what the application security direction actually covers, how agent permissions are modeled, and what is technically real today. This page keeps to the record. Where something is direction rather than implementation, it says so.",
+      "honestyLine": "TECHNICAL RECORD ONLY — DEVELOPMENT STAGE, NO CLIENT CLAIMS."
+    },
+    "journey": {
+      "label": "The path",
+      "title": "From direction to implementation, in five steps",
+      "lede": "Five steps from stated direction to what is implemented and tested today.",
+      "steps": [
+        {
+          "num": "01",
+          "title": "Read the AppSec direction",
+          "body": "Application security is a declared direction: code-level review concepts, secure design review, and findings that arrive as evidence rather than commentary. It is not a service with a history — there are no completed engagements to cite. Read it as a statement of scope and intent, written for people who can tell the difference.",
+          "href": "/capabilities/application-security"
+        },
+        {
+          "num": "02",
+          "title": "Study the architecture",
+          "body": "The architecture page is the map: mission orchestration as a state machine, role-based access control, tenant isolation, and the evidence engine at the center. If you want to know how an AI-native platform is assembled without magic, start there. Every component named on that page is implemented; nothing is drawn as aspiration.",
+          "href": "/platform/architecture"
+        },
+        {
+          "num": "03",
+          "title": "Model the permissions",
+          "body": "Permissions are explicit: five roles — owner, admin, analyst, validator, viewer — and tenant isolation between workspaces. There is no ambient authority and no role that can both produce and confirm a finding. For engineering teams, this is the interesting part: an RBAC model designed for separation of duties rather than organizational hierarchy alone.",
+          "href": "/platform/security-architecture"
+        },
+        {
+          "num": "04",
+          "title": "Understand the Model Gateway",
+          "body": "All model traffic passes through the Model Gateway: a provider registry, budget enforcement, and a pause-not-failover rule. When a limit is hit, work stops rather than switching providers mid-flight. During development stage a mock provider serves the pipeline, which is why the platform can be exercised without live model spend. It is honest scaffolding, not a demo prop.",
+          "href": "/platform/model-gateway"
+        },
+        {
+          "num": "05",
+          "title": "Open the technical conversation",
+          "body": "There is no public repository and no engagement history; in development stage the technical conversation is the exchange we can offer. Contact is where architecture decisions, permission modeling and the evidence pipeline can be discussed concretely. Twenty-two automated tests cover the implemented behavior; talk is cheap, so bring skepticism and we will answer in specifics.",
+          "href": "/contact"
+        }
+      ]
+    },
+    "questions": {
+      "label": "The questions you ask",
+      "title": "Asked and answered at the level you work at",
+      "items": [
+        {
+          "q": "What does application security cover at this stage?",
+          "a": "Direction, not delivery. The application security direction covers code-level review concepts and secure design review, with findings produced as hash-verified evidence. There are no completed engagements behind it and we say so plainly. What exists today is the platform those reviews would run on: orchestration, permissions, evidence, validation. Scope is stated; history is not implied."
+        },
+        {
+          "q": "How are agent permissions actually modeled?",
+          "a": "As a closed set. Five roles — owner, admin, analyst, validator, viewer — are defined in the platform, with tenant isolation between workspaces. The mission orchestration state machine rejects illegal transitions, so an agent's possible actions are bounded by the current state, not by goodwill. Producing a finding and confirming it are separated duties; no single role closes both ends."
+        },
+        {
+          "q": "What is the Model Gateway doing at the technical level?",
+          "a": "Three things, enforced in one place. It holds the provider registry, so every model call is routed through a known entry point. It enforces budgets, so calls stop at the limit. And it pauses instead of failing over, so a provider outage never becomes a silent switch to another model. During development stage a mock provider exercises the same path without live spend."
+        },
+        {
+          "q": "Can I see the code or the tests?",
+          "a": "Not yet. There is no public repository in development stage. What we can state is the implemented surface: the state machine, the five roles, tenant isolation, hash verification, the gateway with its registry and budgets, and twenty-two automated tests that cover this behavior. If you want to probe the design, contact is the door. Specifics over screenshots."
+        }
+      ]
+    },
+    "pathways": {
+      "label": "Go deeper",
+      "title": "Three places to continue",
+      "items": [
+        {
+          "title": "Platform architecture",
+          "line": "The map of components, all implemented.",
+          "href": "/platform/architecture"
+        },
+        {
+          "title": "Concepts",
+          "line": "Threat modeling, zero trust and testing, written plainly.",
+          "href": "/insights/concepts"
+        },
+        {
+          "title": "Documentation",
+          "line": "How the platform is documented for operators.",
+          "href": "/resources/documentation"
+        }
+      ]
+    },
+    "closing": {
+      "label": "Before you go",
+      "title": "The record is the pitch",
+      "lede": "No engagement history, no borrowed logos, no inflated stage. In development stage, contact is the single real entry point — bring your skepticism; it is welcome here."
+    }
+  },
+  "it-directors": {
+    "meta": {
+      "title": "For IT directors — the Harch path",
+      "description": "For IT directors: infrastructure and cloud configuration security, tenant isolation and model governance from an AI-native platform in development stage."
+    },
+    "hero": {
+      "label": "Audience — IT directors",
+      "title": "For IT directors",
+      "lede": "Your questions sit underneath the application: infrastructure and cloud configuration security, operational continuity, isolation between tenants, and who governs the models. This page treats those as engineering facts. Development stage is stated throughout, because you would find it anyway.",
+      "honestyLine": "TENANT ISOLATION IMPLEMENTED — DEVELOPMENT STAGE, NO CLIENT CLAIMS."
+    },
+    "journey": {
+      "label": "The path",
+      "title": "From configuration to continuity, in five steps",
+      "lede": "Five steps from what we cover to how the platform stays predictable.",
+      "steps": [
+        {
+          "num": "01",
+          "title": "See the coverage direction",
+          "body": "Infrastructure and cloud configuration security is our declared direction: reviewing configurations, boundaries and hardening as evidence-producing work. There is no engagement record to cite, and none is implied. What supports the direction is implemented: the pipeline that would carry such reviews already runs, with the same state machine and evidence discipline described below.",
+          "href": "/capabilities/infrastructure-cloud-security"
+        },
+        {
+          "num": "02",
+          "title": "Check tenant isolation",
+          "body": "Tenant isolation is implemented in the platform, not promised on a roadmap. Workspaces are separated; roles are scoped; nothing in one tenant's mission reads another tenant's data. The security architecture page documents the boundary model. For an IT director, isolation is the first question and the last answer — here it is answered before the pricing conversation.",
+          "href": "/platform/security-architecture"
+        },
+        {
+          "num": "03",
+          "title": "Govern the models",
+          "body": "Model governance is an infrastructure concern, so it is engineered like one. The Model Gateway holds the provider registry and enforces budgets; when a limit is reached, the platform pauses rather than failing over to a costlier provider. No silent switching, no surprise spend, no model you did not choose. That is the whole point of a gateway.",
+          "href": "/platform/model-gateway"
+        },
+        {
+          "num": "04",
+          "title": "Plan for continuity",
+          "body": "Continuity here means predictability, not uptime slogans. Work pauses at budget limits instead of silently degrading; evidence is hash-verified instead of trusted on color; reports finalize only through human validation. The platform is designed so that failure states are visible and named. We make no 24/7 operations claim — the operational posture is stated, not staged.",
+          "href": "/trust/data-protection"
+        },
+        {
+          "num": "05",
+          "title": "Bring the requirements",
+          "body": "You will have constraints we have not listed — jurisdictions, procurement, integration realities. In development stage, contact is where those meet the actual platform rather than a sales narrative. There are no client deployments to reference and we will not improvise any. What we can do is answer precisely, in writing, with the design as evidence.",
+          "href": "/contact"
+        }
+      ]
+    },
+    "questions": {
+      "label": "The questions you ask",
+      "title": "Asked and answered like infrastructure",
+      "items": [
+        {
+          "q": "How is tenant data actually isolated?",
+          "a": "By construction. The platform implements tenant isolation between workspaces, with roles scoped inside each tenant. Access control is a closed model — owner, admin, analyst, validator, viewer — and the mission orchestration state machine rejects transitions outside the mission's state. Isolation is not a policy document here; it is implemented behavior, documented on the security architecture page."
+        },
+        {
+          "q": "What happens if a model provider fails mid-mission?",
+          "a": "The platform pauses; it does not fail over. There is no silent switch to another provider and no uncontrolled retry at a different cost point. Budgets are enforced at the gateway, so a provider incident surfaces as a named, visible stop rather than a quiet change of behavior underneath you. During development stage a mock provider occupies that slot, so the path is exercised without live spend."
+        },
+        {
+          "q": "Do you run 24/7 operations?",
+          "a": "No, and we do not claim to. Harch Security is in development stage; there is no operations center, no on-call rotation and no monitoring promise to make. What exists is implemented platform behavior: orchestration, isolation, evidence verification, validation, gateway controls. Anything operational beyond that would be an invented claim, and invented claims are precisely what this company exists to avoid."
+        },
+        {
+          "q": "Can you show me customers in my sector?",
+          "a": "No. There are no clients and no completed engagements to show in any sector, and this page will never imply otherwise. The offer at this stage is design transparency: tenant isolation, the five-role permission model, the Model Gateway and its budgets, hash-verified evidence, and human validation. When sector references exist, they will be verifiable. Until then, honesty is the credential."
+        }
+      ]
+    },
+    "pathways": {
+      "label": "Go deeper",
+      "title": "Three places to continue",
+      "items": [
+        {
+          "title": "Security architecture",
+          "line": "Isolation, permissions and boundaries, documented.",
+          "href": "/platform/security-architecture"
+        },
+        {
+          "title": "Data protection",
+          "line": "How data is treated across the mission lifecycle.",
+          "href": "/trust/data-protection"
+        },
+        {
+          "title": "Model Gateway",
+          "line": "Provider registry, budgets and the pause rule.",
+          "href": "/platform/model-gateway"
+        }
+      ]
+    },
+    "closing": {
+      "label": "Before you go",
+      "title": "Named states, not promises",
+      "lede": "During development stage, contact is the single real entry point. The platform's states and limits are documented; there is nothing else to imply."
+    }
+  }
+}

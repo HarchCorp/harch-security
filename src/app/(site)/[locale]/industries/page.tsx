@@ -1,8 +1,10 @@
 import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import type { AppHref } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { PageHero, LightSection, DarkSection } from "@/components/site/page-kit";
 import { StatusChip, type ChipState } from "@/components/site/brand-v3";
-import type { AppHref } from "@/i18n/navigation";
+import { IndustryExplorer } from "@/components/site/industry-explorer";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -21,6 +23,14 @@ export default async function IndustriesPage() {
     requirements: string[];
     caps: string[];
   }>;
+
+  const detailPages: Record<string, AppHref> = {
+    "financial-services": "/industries/financial-services",
+    insurance: "/industries/insurance",
+    "industrial-ot": "/industries/industrial-ot",
+    "saas-technology": "/industries/saas-technology",
+    healthcare: "/industries/healthcare",
+  };
 
   return (
     <>
@@ -49,6 +59,27 @@ export default async function IndustriesPage() {
         </div>
       </LightSection>
 
+      {/* The interactive sector map */}
+      <LightSection
+        label={t("explorer.label")}
+        title={t("explorer.title")}
+        lede={t("explorer.lede")}
+      >
+        <IndustryExplorer
+          sectors={sectors}
+          labels={{
+            select: t("explorer.select"),
+            detailLabel: t("explorer.detailLabel"),
+            open: t("explorer.open"),
+            below: t("explorer.below"),
+          }}
+          detailPages={detailPages}
+        />
+        <p className="mt-8 text-caption leading-relaxed text-neutral-500">
+          {t("explorer.note")}
+        </p>
+      </LightSection>
+
       {/* The sectors — editorial ledger with anchors */}
       <LightSection
         bg="neutral-50"
@@ -68,7 +99,16 @@ export default async function IndustriesPage() {
                   {String(i + 1).padStart(2, "0")}
                 </p>
                 <h3 className="text-body-lg xl:text-subtitle font-bold text-neutral-950">
-                  {sector.name}
+                  {detailPages[sector.id] ? (
+                    <Link
+                      href={detailPages[sector.id]}
+                      className="group-hover:text-sky-700 underline decoration-neutral-300 underline-offset-8 hover:decoration-sky-600"
+                    >
+                      {sector.name} →
+                    </Link>
+                  ) : (
+                    sector.name
+                  )}
                 </h3>
                 <p className="text-caption xl:text-body leading-relaxed text-neutral-600">
                   {sector.line}

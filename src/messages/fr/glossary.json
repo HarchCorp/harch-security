@@ -1,0 +1,593 @@
+{
+  "index": {
+    "meta": {
+      "title": "Glossaire — vocabulaire de la plateforme, de A à Z",
+      "description": "Définitions en langage clair des termes employés par ce site et cette plateforme — mission, constat, validation, RBAC, empreinte et passerelle de modèles."
+    },
+    "hero": {
+      "label": "Glossaire",
+      "title": "Le vocabulaire de la plateforme, de A à Z",
+      "lede": "Dix-neuf termes, définis tels que cette plateforme les emploie. Recherchez, filtrez par lettre et suivez les liens vers les pages où chaque terme travaille."
+    },
+    "searchLabel": "Rechercher un terme",
+    "searchPlaceholder": "ex. : validation",
+    "filterAll": "Tous",
+    "azLabel": "Filtrer par lettre",
+    "footnote": "Ces définitions décrivent l’usage de chaque terme par cette plateforme et ce site — des définitions de travail, non des entrées de dictionnaire universelles. Les renvois mènent aux termes liés du glossaire et aux pages qui les emploient."
+  },
+  "terms": [
+    {
+      "slug": "audit-trail",
+      "meta": {
+        "title": "Piste d'audit — définition",
+        "description": "L'historique enregistré des actions dans la plateforme — qui a fait quoi, quand, sur quel objet — afin de tracer et examiner les décisions plus tard."
+      },
+      "term": "Piste d'audit",
+      "short": "Un relevé chronologique des actions menées dans la plateforme : qui a fait quoi, quand, et sur quel objet — tenu pour pouvoir examiner les décisions plus tard.",
+      "definition": [
+        "Une piste d’audit est l’enregistrement chronologique des actions significatives d’un système. Chaque entrée indique quel utilisateur ou quel processus a agi, ce que cette action a modifié et à quel moment. Son but est la redevabilité : lorsqu’une question se pose plus tard — pourquoi ce fichier a-t-il été ouvert, qui a approuvé ce changement — la réponse se trouve dans le relevé, pas dans la mémoire des personnes. C’est une exigence constante du travail de sécurité.",
+        "Dans une plateforme de sécurité, la piste d’audit couvre le flux de travail lui-même : création des missions, changements d’état, capture des preuves, décisions de validation et finalisation des rapports. Cela importe parce qu’une évaluation produit des affirmations, et que ces affirmations exigent une traçabilité. Le lecteur d’un rapport final peut remonter chaque constat jusqu’à sa validation, puis jusqu’à la preuve d’origine, et voir qui l’a traité à chaque étape.",
+        "Une piste d’audit se distingue d’un audit, qui est un examen : la piste est le relevé, l’audit en est la revue. Les notions voisines sont l’auditabilité et la non-répudiation — la capacité de prouver qu’une action a eu lieu et qu’on ne peut raisonnablement la nier."
+      ],
+      "inPlatform": {
+        "label": "Dans la plateforme",
+        "title": "Où le terme apparaît dans l’implémentation de Harch",
+        "body": "Chaque changement d’état d’une mission passe par la machine à états, qui rejette les transitions illégales : l’historique enregistré ne reflète donc que des enchaînements licites. Le contrôle d’accès fondé sur les rôles identifie l’utilisateur qui agit, chaque constat porte une empreinte cryptographique du moteur de preuves, et la finalisation du rapport est une étape explicite et journalisée, non une modification silencieuse."
+      },
+      "related": [
+        { "term": "Mission", "href": "/insights/glossary/mission" },
+        { "term": "Constat", "href": "/insights/glossary/finding" },
+        { "term": "Validation", "href": "/insights/glossary/validation" },
+        { "term": "Contrôle d'accès fondé sur les rôles (RBAC)", "href": "/insights/glossary/role-based-access-control" }
+      ],
+      "seeAlso": [
+        { "label": "Moteur de preuves", "href": "/platform/evidence-engine" },
+        { "label": "Gouvernance", "href": "/trust/governance" },
+        { "label": "Rapports", "href": "/platform/reporting" }
+      ]
+    },
+    {
+      "slug": "authorization",
+      "meta": {
+        "title": "Autorisation — définition",
+        "description": "L'autorisation formelle du client, qui définit ce qu'un engagement peut faire : quels systèmes, quelles actions, selon quelles limites."
+      },
+      "term": "Autorisation",
+      "short": "L'autorisation formelle accordée par le client, qui définit ce qu'un engagement peut faire — quels systèmes, quelles actions, selon quelles limites.",
+      "definition": [
+        "L’autorisation est l’acte d’accorder une permission. En sécurité, c’est la déclaration formelle du propriétaire d’un système, qui définit ce qu’un tiers peut faire : quels serveurs et quelles applications peuvent être testés, selon quelles techniques, à quels moments et sous quelles limites. Elle répond à la question de savoir si l’on peut agir ici — là où l’authentification demande seulement qui l’on est.",
+        "L’autorisation importe parce que les techniques de test de sécurité sont, par conception, celles qu’un attaquant emploierait. Ce qui sépare l’évaluation légitime de l’intrusion, c’est la permission. Pour cette raison, la pratique professionnelle fait d’une autorisation explicite, documentée et signée la condition préalable de tout engagement, et considère agir au-delà comme une faute grave de conduite, non comme un détail technique.",
+        "Sur ce site, autorisation désigne toujours les limites consenties par le client : les engagements y sont décrits comme s’exécutant uniquement dans des périmètres autorisés par le client. Les droits d’accès propres à la plateforme relèvent d’un autre sujet, couvert par le contrôle d’accès fondé sur les rôles et l’isolation des locataires, et l’autorisation ne se confond pas avec l’authentification, qui vérifie l’identité sans accorder de droits."
+      ],
+      "inPlatform": {
+        "label": "Dans la plateforme",
+        "title": "Où le terme apparaît dans l’implémentation de Harch",
+        "body": "La plateforme sépare deux couches d’autorisation : le périmètre consenti par le client pour un engagement, et les droits internes des utilisateurs de la plateforme. En interne, le contrôle d’accès fondé sur les rôles donne à cinq rôles — owner, admin, analyst, validator, viewer — leurs permissions exactes, et l’isolation des locataires garde les données de chaque organisation dans cette organisation."
+      },
+      "related": [
+        { "term": "Périmètre", "href": "/insights/glossary/scope" },
+        { "term": "Engagement", "href": "/insights/glossary/engagement" },
+        { "term": "Contrôle d'accès fondé sur les rôles (RBAC)", "href": "/insights/glossary/role-based-access-control" },
+        { "term": "Isolation des locataires (tenants)", "href": "/insights/glossary/tenant-isolation" }
+      ],
+      "seeAlso": [
+        { "label": "Autorisation", "href": "/trust/authorization" },
+        { "label": "Cycle de vie des engagements", "href": "/capabilities/engagement-lifecycle" },
+        { "label": "Architecture de sécurité", "href": "/platform/security-architecture" }
+      ]
+    },
+    {
+      "slug": "budget-enforcement",
+      "meta": {
+        "title": "Application des budgets — définition",
+        "description": "La règle de la passerelle de modèles : un plafond de dépenses par fournisseur ; une fois atteint, le flux se met en pause au lieu de basculer."
+      },
+      "term": "Application des budgets",
+      "short": "Le plafond de dépenses par fournisseur appliqué par la passerelle de modèles : à la limite, le flux se met en pause visiblement plutôt que de changer de fournisseur en silence.",
+      "definition": [
+        "L’application des budgets consiste à attacher un plafond strict de dépenses à un service et à le faire respecter par le code. Dans une plateforme d’IA, le coût concerné est l’usage des modèles : les jetons envoyés et reçus via un fournisseur. Un budget est fixé par fournisseur ; à mesure que les appels sont effectués, la dépense s’accumule ; au plafond, l’usage s’arrête.",
+        "La question de conception est ce qui se passe à la limite. Un défaut courant est le basculement silencieux : quand le fournisseur A est épuisé ou tombe en erreur, le système passe discrètement au fournisseur B. Le flux continue, mais le coût se masque et une panne peut se dissimuler. L’application des budgets met plutôt le flux en pause et signale la situation, pour qu’une personne décide de la suite.",
+        "La pause est un choix d’ingénierie délibéré : un peu de commodité immédiate est échangé contre de la visibilité et du contrôle. Elle rend aussi la dépense prévisible, ce qui compte pour une entreprise en phase de développement qui intègre la discipline des coûts dès le départ. La même règle s’applique que le fournisseur tombe en panne, soit bridé en débit, soit simplement hors budget."
+      ],
+      "inPlatform": {
+        "label": "Dans la plateforme",
+        "title": "Où le terme apparaît dans l’implémentation de Harch",
+        "body": "La passerelle de modèles applique des budgets par fournisseur, définis dans son registre de fournisseurs. Quand un fournisseur atteint son budget ou tombe en panne, la passerelle met le flux en pause plutôt que de basculer silencieusement vers un autre. Un fournisseur simulé (mock) sert au développement, et ce comportement est couvert par les tests automatisés de la plateforme."
+      },
+      "related": [
+        { "term": "Passerelle de modèles", "href": "/insights/glossary/model-gateway" },
+        { "term": "Registre de fournisseurs", "href": "/insights/glossary/provider-registry" },
+        { "term": "Humain dans la boucle", "href": "/insights/glossary/human-in-the-loop" },
+        { "term": "Piste d'audit", "href": "/insights/glossary/audit-trail" }
+      ],
+      "seeAlso": [
+        { "label": "Passerelle de modèles", "href": "/platform/model-gateway" },
+        { "label": "Architecture", "href": "/platform/architecture" },
+        { "label": "Gouvernance", "href": "/trust/governance" }
+      ]
+    },
+    {
+      "slug": "cvss",
+      "meta": {
+        "title": "CVSS — définition",
+        "description": "Le Common Vulnerability Scoring System, publié par FIRST : un cadre qui note les vulnérabilités de 0,0 à 10,0 afin de les classer de façon cohérente."
+      },
+      "term": "CVSS",
+      "short": "Le Common Vulnerability Scoring System, publié par FIRST : une méthode qui note les vulnérabilités de 0,0 à 10,0 pour pouvoir les classer de façon cohérente.",
+      "definition": [
+        "CVSS, le Common Vulnerability Scoring System, est un cadre publié pour évaluer la gravité des vulnérabilités logicielles. Il est maintenu par FIRST, le Forum of Incident Response and Security Teams. Une vulnérabilité est notée selon des facteurs tels que le mode d’exploitation, l’impact sur la confidentialité, l’intégrité et la disponibilité, et les privilèges requis par l’attaquant. Le résultat est un score de 0,0 à 10,0.",
+        "Le but du score est la priorisation, non le jugement. Quand des dizaines de vulnérabilités sont ouvertes, une échelle partagée permet à des personnes différentes de les classer dans un ordre à peu près identique. CVSS a été révisé au fil des années, et un score doit toujours se lire avec la version qui l’a produit. La même vulnérabilité peut se noter différemment selon les versions ou les environnements.",
+        "Un score CVSS est un paramètre d’entrée du triage, pas une preuve de danger. Il ne tient pas compte du contexte propre d’un environnement — exposition réelle du système, existence de contrôles compensatoires. La criticité est attribuée lors de l’analyse puis confirmée par la validation humaine, et le score seul ne tranche jamais une décision."
+      ],
+      "inPlatform": {
+        "label": "Dans la plateforme",
+        "title": "Où le terme apparaît dans l’implémentation de Harch",
+        "body": "La plateforme emploie CVSS comme échelle commune pour classer les constats lors du triage. La criticité figure dans l’enregistrement du constat, que le moteur de preuves protège par une empreinte cryptographique et qui peut donc être revérifié. Les scores alimentent la validation humaine — le jugement du validateur est l’étape qui tranche, pas le chiffre."
+      },
+      "related": [
+        { "term": "Criticité", "href": "/insights/glossary/severity" },
+        { "term": "Constat", "href": "/insights/glossary/finding" },
+        { "term": "Faux positif", "href": "/insights/glossary/false-positive" },
+        { "term": "Remédiation", "href": "/insights/glossary/remediation" }
+      ],
+      "seeAlso": [
+        { "label": "Gestion des vulnérabilités", "href": "/capabilities/vulnerability-management" },
+        { "label": "Méthodologie", "href": "/trust/methodology" },
+        { "label": "Qualité", "href": "/trust/quality" }
+      ]
+    },
+    {
+      "slug": "engagement",
+      "meta": {
+        "title": "Engagement — définition",
+        "description": "Un cadre de travail défini avec un client : un périmètre autorisé, un calendrier et des livrables convenus pour une évaluation de sécurité."
+      },
+      "term": "Engagement",
+      "short": "Un cadre de travail défini entre Harch et un client : un périmètre autorisé, des livrables convenus et une durée déterminée pour le travail.",
+      "definition": [
+        "Un engagement est un cadre de travail défini entre un prestataire et un client. Il comporte trois pièces porteuses : l’autorisation, qui énonce ce qui peut être fait ; le périmètre, qui délimite les systèmes et les frontières concernés ; et les livrables, qui précisent ce que le client reçoit au terme. Un engagement a un début, un déroulement et une clôture, et une durée encadrée par accord.",
+        "Le mot importe en sécurité parce que les techniques de test sont par nature intrusives. L’engagement est le contenant qui les rend légitimes : l’accord documenté qui transforme un inconnu qui sonde vos systèmes en un professionnel mandaté, travaillant sur un brief convenu. Agir hors de ce contenant n’est pas une erreur technique ; c’est une faute professionnelle.",
+        "Harch Security est en phase de développement : ce site décrit donc l’engagement comme une forme de travail définie, non comme un relevé d’engagements passés. Ce que la plateforme implémente aujourd’hui, c’est le flux de travail sur lequel un engagement s’exécute : missions, preuves, validation et rapport final."
+      ],
+      "inPlatform": {
+        "label": "Dans la plateforme",
+        "title": "Où le terme apparaît dans l’implémentation de Harch",
+        "body": "La plateforme implémente le flux de travail que suivent les engagements : des missions pilotées par une machine à états qui rejette les transitions illégales, des preuves empreintées à la capture, une validation avec séparation des tâches et une finalisation du rapport qui fixe le livrable. Vingt-deux tests automatisés couvrent ces comportements en l’état."
+      },
+      "related": [
+        { "term": "Autorisation", "href": "/insights/glossary/authorization" },
+        { "term": "Périmètre", "href": "/insights/glossary/scope" },
+        { "term": "Mission", "href": "/insights/glossary/mission" },
+        { "term": "Constat", "href": "/insights/glossary/finding" }
+      ],
+      "seeAlso": [
+        { "label": "Cycle de vie des engagements", "href": "/capabilities/engagement-lifecycle" },
+        { "label": "Autorisation", "href": "/trust/authorization" },
+        { "label": "Évaluations de sécurité", "href": "/capabilities/security-assessments" }
+      ]
+    },
+    {
+      "slug": "false-positive",
+      "meta": {
+        "title": "Faux positif — définition",
+        "description": "Un signalement qui n'est pas réel : l'outil ou l'analyste a signalé un problème qui, une fois inspecté, n'est pas une faiblesse effective."
+      },
+      "term": "Faux positif",
+      "short": "Un signalement qui s'avère n'être pas réel : l'alerte ou le constat ne correspond à aucune faiblesse effective une fois inspecté.",
+      "definition": [
+        "Un faux positif est une détection qui ne tient pas. Le système — un scanner, une règle, un analyste — signale un problème, mais à l’examen le problème n’est pas là. En sécurité, le terme couvre tout, de l’alerte d’antivirus sur un fichier sain au constat de vulnérabilité qui lit mal le système qu’il décrit.",
+        "Les faux positifs sont le tribut que paie tout système de détection. Ils coûtent du temps de revue, érodent la confiance dans les rapports et habituent les équipes à ignorer les alertes — c’est là l’issue dommageable. La contre-mesure standard est la vérification : une personne, ou une seconde méthode, confirme le constat avant de le tenir pour réel. Ce qui survit à ce contrôle est confirmé ; ce qui n’y survit pas est écarté.",
+        "Le miroir en est le faux négatif — un problème réel qui n’est pas signalé — d’ordinaire l’erreur la plus coûteuse. Une mesure mature tient les deux : une méthode se juge à ce qu’elle attrape, à ce qu’elle invente et à ce qu’elle laisse passer. Les deux types d’erreur s’échangent l’un contre l’autre, et régler une méthode, c’est choisir sa place dans ce compromis."
+      ],
+      "inPlatform": {
+        "label": "Dans la plateforme",
+        "title": "Où le terme apparaît dans l’implémentation de Harch",
+        "body": "La validation humaine est l’endroit où la plateforme traite les faux positifs : le constat d’un analyste doit être examiné par un validateur, et l’analyste ne peut pas valider son propre constat. Un constat qui ne résiste pas à l’examen est rejeté plutôt que d’entrer dans le rapport final, et les preuves attachées à chaque constat appuient la décision."
+      },
+      "related": [
+        { "term": "Constat", "href": "/insights/glossary/finding" },
+        { "term": "Validation", "href": "/insights/glossary/validation" },
+        { "term": "Humain dans la boucle", "href": "/insights/glossary/human-in-the-loop" },
+        { "term": "CVSS", "href": "/insights/glossary/cvss" }
+      ],
+      "seeAlso": [
+        { "label": "Validation", "href": "/platform/validation" },
+        { "label": "Supervision humaine", "href": "/trust/human-oversight" },
+        { "label": "Qualité", "href": "/trust/quality" }
+      ]
+    },
+    {
+      "slug": "finding",
+      "meta": {
+        "title": "Constat — définition",
+        "description": "Une observation unique et prouvée, issue d'une mission : une faiblesse décrite, avec ses preuves et sa criticité, en attente de validation."
+      },
+      "term": "Constat",
+      "short": "Une observation prouvée, produite par une mission : une faiblesse ou un problème décrit, accompagné de ses preuves et d'une criticité.",
+      "definition": [
+        "Un constat est une observation unique et prouvée, faite au cours d’un travail de sécurité : quelque chose de remarqué qui peut compter — une faiblesse, une exposition, une mauvaise configuration. Un constat n’est pas encore une conclusion. Il énonce ce qui a été vu, où, et comment cela a été démontré, et il porte les preuves qui soutiennent ces énoncés. Un constat demande à être vérifié, non cru.",
+        "Les constats sont l’unité de travail de l’évaluation. Ils sont produits pendant une mission, examinés pendant la validation et agrégés dans le rapport final. Chacun enregistre en général une description, une cible concernée, une criticité et les preuves qui s’y rattachent. Garder les constats séparés — au lieu de les fondre en prose — c’est ce qui permet de les vérifier un par un.",
+        "Un constat se distingue d’une alerte, qui est un signal en direct, et d’une entrée dans une base de vulnérabilités externe, qui est une description publiée. Un constat est l’enregistrement propre de cette plateforme, produit par ce travail et lié à ses propres preuves. Son statut évolue avec le flux : ouvert, validé ou rejeté, inclus au rapport ou écarté."
+      ],
+      "inPlatform": {
+        "label": "Dans la plateforme",
+        "title": "Où le terme apparaît dans l’implémentation de Harch",
+        "body": "Le moteur de preuves attache une empreinte cryptographique à chaque enregistrement de constat, si bien que l’enregistrement stocké peut être revérifié contre toute altération. Les constats passent de l’analyste au validateur — l’analyste ne peut pas valider son propre constat — et seul le rapport finalisé publie l’ensemble qui survit à la validation."
+      },
+      "related": [
+        { "term": "Validation", "href": "/insights/glossary/validation" },
+        { "term": "Vérification par empreinte (hash)", "href": "/insights/glossary/hash-verification" },
+        { "term": "Criticité", "href": "/insights/glossary/severity" },
+        { "term": "Mission", "href": "/insights/glossary/mission" },
+        { "term": "Faux positif", "href": "/insights/glossary/false-positive" }
+      ],
+      "seeAlso": [
+        { "label": "Moteur de preuves", "href": "/platform/evidence-engine" },
+        { "label": "Rapports", "href": "/platform/reporting" },
+        { "label": "Preuves", "href": "/trust/evidence" }
+      ]
+    },
+    {
+      "slug": "hash-verification",
+      "meta": {
+        "title": "Vérification par empreinte (hash) — définition",
+        "description": "Recalculer une empreinte cryptographique pour confirmer qu'un enregistrement n'a pas changé depuis son stockage — la base de l'intégrité des preuves."
+      },
+      "term": "Vérification par empreinte (hash)",
+      "short": "Calculer une empreinte cryptographique d'un enregistrement lors de son stockage, puis la recalculer plus tard pour prouver que l'enregistrement n'a pas changé.",
+      "definition": [
+        "Une fonction de hachage convertit une entrée quelconque — un fichier, un enregistrement, un message — en une valeur courte de longueur fixe, appelée hash ou empreinte. La même entrée donne toujours la même empreinte ; une petite modification de l’entrée donne une empreinte entièrement différente. La vérification par empreinte consiste à stocker ce condensé, puis à le recalculer plus tard pour vérifier que l’entrée est inchangée.",
+        "L’intérêt est l’intégrité, pas le secret. Le hachage ne cache rien : l’empreinte ne permet à personne de reconstruire l’enregistrement. Ce qu’elle donne, c’est la capacité d’énoncer — par les mathématiques plutôt que par la mémoire — qu’un enregistrement d’aujourd’hui est, bit à bit, celui qui a été stocké. Si l’empreinte recalculée diffère, l’enregistrement a changé ; si elle correspond, il n’a pas changé.",
+        "Dans le travail de preuve, c’est le mécanisme standard contre la falsification. Il ne prouve pas qu’un constat est vrai — il prouve qu’il est intact. La vérité s’établit par la validation ; l’intégrité s’établit par l’empreinte. Les deux vérifications sont distinctes, et toutes deux sont nécessaires."
+      ],
+      "inPlatform": {
+        "label": "Dans la plateforme",
+        "title": "Où le terme apparaît dans l’implémentation de Harch",
+        "body": "Le moteur de preuves calcule une empreinte cryptographique sur chaque enregistrement de constat à la capture : toute altération ultérieure — accidentelle ou délibérée — devient détectable par revérification. Avec la machine à états des missions et la séparation des tâches dans la validation, c’est ainsi que la plateforme rend ses propres enregistrements vérifiables."
+      },
+      "related": [
+        { "term": "Constat", "href": "/insights/glossary/finding" },
+        { "term": "Validation", "href": "/insights/glossary/validation" },
+        { "term": "Piste d'audit", "href": "/insights/glossary/audit-trail" },
+        { "term": "Mission", "href": "/insights/glossary/mission" }
+      ],
+      "seeAlso": [
+        { "label": "Moteur de preuves", "href": "/platform/evidence-engine" },
+        { "label": "Preuves", "href": "/trust/evidence" },
+        { "label": "Architecture de sécurité", "href": "/platform/security-architecture" }
+      ]
+    },
+    {
+      "slug": "human-in-the-loop",
+      "meta": {
+        "title": "Humain dans la boucle — définition",
+        "description": "Une conception du flux de travail où des points de décision définis exigent une personne : l'automatisation prépare, l'humain examine et décide."
+      },
+      "term": "Humain dans la boucle",
+      "short": "Une conception du flux de travail où des points de décision définis exigent une personne : l'automatisation prépare le travail, un humain examine et décide.",
+      "definition": [
+        "Humain dans la boucle décrit une automatisation qui achemine les décisions vers une personne en des points définis. La machine fait le travail de volume — collecter, corréler, rédiger — et l’humain porte les jugements qui comptent : ceci est-il réel, est-ce acceptable, cela avance-t-il. Le motif s’emploie partout où un résultat automatisé est conséquent mais faillible.",
+        "En sécurité, le motif vaut précisément parce que les deux types d’erreur coûtent cher. L’analyse automatisée produit du réel et du bruit ensemble ; seul un examinateur qualifié peut les départager à la frontière. La conception avec humain dans la boucle garde aussi la redevabilité lisible : une personne nommée a décidé, sur le relevé, et peut être interrogée sur les raisons. Tel est le sens de la séparation des tâches.",
+        "Le motif opposé est l’humain sur la boucle, où une personne supervise mais où le système peut agir sans elle. La pleine autonomie sans point de contrôle humain en est un troisième, approprié seulement là où les erreurs sont bon marché. Le rapport de sécurité n’est pas un tel cas — d’où une validation obligatoire, non optionnelle."
+      ],
+      "inPlatform": {
+        "label": "Dans la plateforme",
+        "title": "Où le terme apparaît dans l’implémentation de Harch",
+        "body": "La plateforme applique la validation humaine avec séparation des tâches : un analyste ne peut pas valider son propre constat, donc tout constat qui atteint un rapport a franchi le jugement d’une seconde personne nommée. La finalisation du rapport est une étape humaine explicite, non un processus en arrière-plan. La passerelle met le flux en pause au plafond de budget : les décisions de coût reviennent aux personnes."
+      },
+      "related": [
+        { "term": "Validation", "href": "/insights/glossary/validation" },
+        { "term": "Constat", "href": "/insights/glossary/finding" },
+        { "term": "Faux positif", "href": "/insights/glossary/false-positive" },
+        { "term": "Application des budgets", "href": "/insights/glossary/budget-enforcement" },
+        { "term": "Passerelle de modèles", "href": "/insights/glossary/model-gateway" }
+      ],
+      "seeAlso": [
+        { "label": "Supervision humaine", "href": "/trust/human-oversight" },
+        { "label": "Validation", "href": "/platform/validation" },
+        { "label": "Effectif IA", "href": "/platform/ai-workforce" }
+      ]
+    },
+    {
+      "slug": "mission",
+      "meta": {
+        "title": "Mission — définition",
+        "description": "L'unité de travail de sécurité de la plateforme : une exécution aux objectifs définis, qui traverse des états explicites jusqu'au rapport finalisé."
+      },
+      "term": "Mission",
+      "short": "L'unité de travail de sécurité de la plateforme : une exécution aux objectifs définis, de la création au rapport finalisé, par des états explicites.",
+      "definition": [
+        "Une mission est une unité unique de travail de sécurité dans la plateforme — une exécution d’activité d’évaluation aux objectifs définis. Une mission est créée, s’exécute, produit des constats, passe par la validation et se termine en rapport finalisé. C’est le conteneur que la plateforme suit : l’objet qui a un état, un responsable et un cycle de vie.",
+        "Le mot est choisi de préférence à tâche ou job, délibérément. Une mission suppose un mandat — quelque chose d’autorisé, borné et redevable — qui est la façon dont la plateforme considère le travail : rien ne s’exécute comme un processus en arrière-plan sans bornes. Les missions sont le niveau auquel périmètre, preuves et rapports se relient, et l’état d’une mission est toujours connu.",
+        "Parce qu’une mission est une machine à états, son histoire est bien formée par construction. Cela donne aux rapports leur traçabilité : le rapport finalisé peut être remonté à travers des transitions licites jusqu’à la façon dont le travail s’est réellement déroulé. Les transitions illégales — clore une mission jamais validée, par exemple — sont rejetées par conception."
+      ],
+      "inPlatform": {
+        "label": "Dans la plateforme",
+        "title": "Où le terme apparaît dans l’implémentation de Harch",
+        "body": "L’orchestration des missions est implémentée comme une machine à états qui rejette les transitions illégales : une mission ne peut avancer que par des étapes licites vers la finalisation du rapport. Le contrôle d’accès fondé sur les rôles régit qui peut agir sur une mission, et chaque constat produit porte une empreinte cryptographique dans le moteur de preuves."
+      },
+      "related": [
+        { "term": "Constat", "href": "/insights/glossary/finding" },
+        { "term": "Validation", "href": "/insights/glossary/validation" },
+        { "term": "Autorisation", "href": "/insights/glossary/authorization" },
+        { "term": "Périmètre", "href": "/insights/glossary/scope" }
+      ],
+      "seeAlso": [
+        { "label": "Cycle de vie des missions", "href": "/platform/task-lifecycle" },
+        { "label": "Cycle de vie des engagements", "href": "/capabilities/engagement-lifecycle" },
+        { "label": "Effectif IA", "href": "/platform/ai-workforce" }
+      ]
+    },
+    {
+      "slug": "model-gateway",
+      "meta": {
+        "title": "Passerelle de modèles — définition",
+        "description": "Le composant qui fait passer les appels de modèles d'IA par un point unique : registre de fournisseurs, budgets par fournisseur, pause sans basculement."
+      },
+      "term": "Passerelle de modèles",
+      "short": "Le composant de la plateforme par lequel passent tous les appels de modèles d'IA — avec registre de fournisseurs, budgets par fournisseur et règle de pause sans basculement.",
+      "definition": [
+        "Une passerelle de modèles est un point de contrôle entre une application et des fournisseurs externes de modèles d’IA. Au lieu que chaque partie du système appelle les fournisseurs directement, les appels passent par un composant unique qui connaît les fournisseurs, détient les identifiants, route les requêtes et observe ce qui revient. Le motif est celui d’une couche d’accès aux bases de données ou d’une passerelle d’API, appliqué aux modèles.",
+        "La passerelle est l’endroit où la politique devient exécutable. Budgets par fournisseur, identifiants des fournisseurs, comportement de repli et relevés d’usage résident au même endroit, donc peuvent être audités au même endroit. Sans passerelle, les contrôles de coûts et le choix des fournisseurs sont dispersés dans le code applicatif ; avec elle, ils deviennent de la configuration et du code dans un composant unique.",
+        "Le comportement qui définit la passerelle de Harch est la pause plutôt que le basculement : quand un fournisseur tombe ou atteint son budget, le flux se met en pause visiblement au lieu de changer silencieusement de fournisseur. Le basculement silencieux entretiendrait le mouvement tout en masquant le coût et la panne."
+      ],
+      "inPlatform": {
+        "label": "Dans la plateforme",
+        "title": "Où le terme apparaît dans l’implémentation de Harch",
+        "body": "La passerelle de modèles de la plateforme est implémentée avec un registre de fournisseurs et l’application de budgets par fournisseur. Quand un fournisseur échoue ou qu’un budget est atteint, la passerelle met le flux en pause au lieu de basculer en silence, et un fournisseur simulé (mock) sert le développement. Ce comportement est couvert par les tests automatisés de la plateforme."
+      },
+      "related": [
+        { "term": "Registre de fournisseurs", "href": "/insights/glossary/provider-registry" },
+        { "term": "Application des budgets", "href": "/insights/glossary/budget-enforcement" },
+        { "term": "Humain dans la boucle", "href": "/insights/glossary/human-in-the-loop" },
+        { "term": "Piste d'audit", "href": "/insights/glossary/audit-trail" }
+      ],
+      "seeAlso": [
+        { "label": "Passerelle de modèles", "href": "/platform/model-gateway" },
+        { "label": "Architecture", "href": "/platform/architecture" },
+        { "label": "Plateforme", "href": "/platform" }
+      ]
+    },
+    {
+      "slug": "provider-registry",
+      "meta": {
+        "title": "Registre de fournisseurs — définition",
+        "description": "La liste des fournisseurs d'IA configurés dans la passerelle : lesquels existent, avec leurs réglages et budgets, afin de ne router que vers du connu."
+      },
+      "term": "Registre de fournisseurs",
+      "short": "Le catalogue des fournisseurs d'IA configurés dans la passerelle de modèles — la liste connue qui dit quels fournisseurs existent, avec leurs réglages et budgets.",
+      "definition": [
+        "Un registre de fournisseurs est la liste faisant autorité des services externes qu’un système est configuré pour utiliser. Dans la passerelle de modèles, c’est l’enregistrement des fournisseurs d’IA connus : leurs points d’accès, leurs identifiants, leurs limites et leurs budgets. Les appels ne sont routés que vers les fournisseurs présents au registre ; un fournisseur non enregistré ne peut pas être utilisé.",
+        "La valeur d’un registre tient au contrôle et à la visibilité. Ajouter un fournisseur est un acte délibéré, non l’effet de bord d’un import ou d’un chemin de code. Chaque entrée peut porter son propre budget, si bien que la dépense est imputable fournisseur par fournisseur au lieu d’être fondue en un seul chiffre. Et quand un fournisseur se comporte mal, l’endroit où intervenir est connu et unique.",
+        "Un registre sert aussi la discipline de développement. Un fournisseur simulé — un faux qui se comporte comme un vrai — peut être enregistré pour le développement et les tests : les constructions et les tests tournent sans dépendance externe ni dépense. Le cycle de développement reste rapide, et la liste des fournisseurs reste honnête quant à ce qui est réel."
+      ],
+      "inPlatform": {
+        "label": "Dans la plateforme",
+        "title": "Où le terme apparaît dans l’implémentation de Harch",
+        "body": "La passerelle de modèles de la plateforme maintient son registre de fournisseurs avec l’application de budgets par fournisseur ; le fournisseur simulé (mock) est une entrée enregistrée, utilisée pour le développement. Quand un fournisseur échoue ou atteint son plafond, la passerelle met le flux en pause plutôt que de basculer en silence vers le fournisseur enregistré suivant."
+      },
+      "related": [
+        { "term": "Passerelle de modèles", "href": "/insights/glossary/model-gateway" },
+        { "term": "Application des budgets", "href": "/insights/glossary/budget-enforcement" },
+        { "term": "Piste d'audit", "href": "/insights/glossary/audit-trail" },
+        { "term": "Données synthétiques", "href": "/insights/glossary/synthetic-data" }
+      ],
+      "seeAlso": [
+        { "label": "Passerelle de modèles", "href": "/platform/model-gateway" },
+        { "label": "Architecture", "href": "/platform/architecture" },
+        { "label": "Plateforme", "href": "/platform" }
+      ]
+    },
+    {
+      "slug": "remediation",
+      "meta": {
+        "title": "Remédiation — définition",
+        "description": "Corriger une faiblesse confirmée — changer la configuration, le code ou le processus pour que le problème n'existe plus, puis vérifier la correction."
+      },
+      "term": "Remédiation",
+      "short": "Corriger un problème confirmé : modifier le code, la configuration ou le processus pour que la faiblesse n'existe plus, puis vérifier qu'elle a disparu.",
+      "definition": [
+        "La remédiation est l’acte de corriger : modifier un système pour qu’une faiblesse confirmée n’existe plus. C’est l’étape qui suit l’évaluation — la raison pour laquelle le constat existe en premier lieu. Remédier peut vouloir dire appliquer un correctif logiciel, changer une configuration, réécrire du code, modifier un processus ou retirer purement et simplement un service exposé.",
+        "Deux distinctions maintiennent le terme précis. La remédiation se distingue de l’atténuation, qui réduit le risque sans éliminer la faiblesse — une règle de pare-feu autour d’une faille non corrigée est une atténuation. Elle se distingue aussi de l’acceptation, où le risque est documenté et consciemment toléré. Ce sont des options, et choisir entre elles revient au client, éclairé par la criticité et le contexte.",
+        "La vérification ferme la boucle : après correction, le problème est retesté pour confirmer qu’il a réellement disparu. Une correction non vérifiée est une affirmation, pas une remédiation. Retester, c’est pourquoi évaluation et remédiation appartiennent à un seul cycle de vie plutôt qu’à deux mondes séparés."
+      ],
+      "inPlatform": {
+        "label": "Dans la plateforme",
+        "title": "Où le terme apparaît dans l’implémentation de Harch",
+        "body": "La remédiation est l’endroit où la sortie de la plateforme rencontre les systèmes du client : les constats validés, classés par criticité, forment la liste des corrections, et le rapport finalisé est l’artefact qui la porte. La plateforme ne corrige pas elle-même les systèmes du client — elle rend la liste exacte, prouvée et difficile à contester."
+      },
+      "related": [
+        { "term": "Constat", "href": "/insights/glossary/finding" },
+        { "term": "Criticité", "href": "/insights/glossary/severity" },
+        { "term": "Validation", "href": "/insights/glossary/validation" },
+        { "term": "Engagement", "href": "/insights/glossary/engagement" }
+      ],
+      "seeAlso": [
+        { "label": "Gestion des vulnérabilités", "href": "/capabilities/vulnerability-management" },
+        { "label": "Cycle de vie des engagements", "href": "/capabilities/engagement-lifecycle" },
+        { "label": "Évaluations de sécurité", "href": "/capabilities/security-assessments" }
+      ]
+    },
+    {
+      "slug": "role-based-access-control",
+      "meta": {
+        "title": "Contrôle d'accès fondé sur les rôles (RBAC) — définition",
+        "description": "Un accès accordé par rôles plutôt que par personne : les permissions s'attachent aux rôles, les utilisateurs les détiennent, la plateforme les applique."
+      },
+      "term": "Contrôle d'accès fondé sur les rôles (RBAC)",
+      "short": "Le contrôle d'accès par rôle : les permissions s'attachent aux rôles — owner, admin, analyst, validator, viewer — et les utilisateurs n'ont d'accès que par les rôles détenus.",
+      "definition": [
+        "Le contrôle d’accès fondé sur les rôles est un modèle où les permissions s’attachent à des rôles, et où les personnes n’obtiennent de permissions que par la détention d’un rôle. Au lieu d’accorder à Camille le droit d’approuver les rapports, le système accorde ce droit au rôle validator, puis attribue ce rôle à Camille. Les règles vivent dans les rôles ; les personnes passent.",
+        "Le modèle se paie en administration et en audit. Un nouvel arrivant est intégré par l’attribution d’un rôle, non par la reconstruction d’une liste de permissions personnelle. Les revues demandent qui détient le rôle admin, et non ce que chacune de quatre cents personnes peut faire. Les erreurs et les excès se réduisent à un ensemble consultable de rôles nommés et de leurs attributions.",
+        "Dans la plateforme de Harch, les rôles implémentés sont owner, admin, analyst, validator et viewer — cinq rôles aux permissions distinctes. La séparation entre analyste et validateur est délibérée : c’est l’expression, en contrôle d’accès, de la séparation des tâches dans la validation. Les contrôles s’appliquent au sein de chaque locataire, si bien que les rôles régissent le travail dans l’organisation propre de l’utilisateur."
+      ],
+      "inPlatform": {
+        "label": "Dans la plateforme",
+        "title": "Où le terme apparaît dans l’implémentation de Harch",
+        "body": "Le RBAC est implémenté dans la plateforme avec cinq rôles — owner, admin, analyst, validator, viewer — et il agit de pair avec l’isolation des locataires : les utilisateurs œuvrent dans leur propre organisation. La règle selon laquelle un analyste ne peut pas valider son propre constat s’applique par ces rôles, conjointement au rejet des transitions illégales par la machine à états des missions."
+      },
+      "related": [
+        { "term": "Autorisation", "href": "/insights/glossary/authorization" },
+        { "term": "Isolation des locataires (tenants)", "href": "/insights/glossary/tenant-isolation" },
+        { "term": "Validation", "href": "/insights/glossary/validation" },
+        { "term": "Piste d'audit", "href": "/insights/glossary/audit-trail" }
+      ],
+      "seeAlso": [
+        { "label": "Architecture de sécurité", "href": "/platform/security-architecture" },
+        { "label": "Gouvernance", "href": "/trust/governance" },
+        { "label": "Architecture", "href": "/platform/architecture" }
+      ]
+    },
+    {
+      "slug": "scope",
+      "meta": {
+        "title": "Périmètre — définition",
+        "description": "La frontière écrite d'un engagement : les systèmes, réseaux et actions couverts — et tout aussi important, ceux qui ne le sont pas."
+      },
+      "term": "Périmètre",
+      "short": "La frontière écrite d'un engagement : les systèmes, cibles et actions couverts par l'autorisation — et ceux qui, explicitement, ne le sont pas.",
+      "definition": [
+        "Le périmètre est la frontière du travail : l’énoncé écrit des systèmes, réseaux, applications et actions qu’un engagement couvre. Il est défini au départ, convenu par les deux parties et traité comme contraignant tout au long. Son espace négatif compte autant que son contenu — ce qui est hors périmètre est énoncé, pas suggéré.",
+        "En sécurité, le périmètre est un dispositif de sûreté. Les techniques de test atteignent des systèmes réels, et le périmètre est ce qui les maintient dans l’enceinte convenue. Un testeur qui découvre quelque chose d’intéressant un sous-réseau plus loin ne le suit pas : c’est hors périmètre. Cette discipline est ce qui distingue l’évaluation professionnelle de l’exploration.",
+        "Périmètre et autorisation forment une paire : l’autorisation est la permission, le périmètre est l’enceinte de cette permission. Sur ce site, les engagements sont décrits comme s’exécutant uniquement dans des périmètres autorisés par le client ; les droits propres des utilisateurs de la plateforme relèvent du contrôle d’accès fondé sur les rôles et de l’isolation des locataires."
+      ],
+      "inPlatform": {
+        "label": "Dans la plateforme",
+        "title": "Où le terme apparaît dans l’implémentation de Harch",
+        "body": "La discipline de périmètre apparaît dans la plateforme sous forme de missions bornées : une mission est une exécution aux objectifs définis, pilotée par une machine à états qui rejette les transitions hors séquence licite. L’autorisation et le périmètre d’un engagement sont des décisions documentées, et le contrôle d’accès fondé sur les rôles avec l’isolation des locataires régit ce que chaque utilisateur peut toucher."
+      },
+      "related": [
+        { "term": "Autorisation", "href": "/insights/glossary/authorization" },
+        { "term": "Engagement", "href": "/insights/glossary/engagement" },
+        { "term": "Mission", "href": "/insights/glossary/mission" },
+        { "term": "Isolation des locataires (tenants)", "href": "/insights/glossary/tenant-isolation" }
+      ],
+      "seeAlso": [
+        { "label": "Autorisation", "href": "/trust/authorization" },
+        { "label": "Cycle de vie des engagements", "href": "/capabilities/engagement-lifecycle" },
+        { "label": "Méthodologie", "href": "/trust/methodology" }
+      ]
+    },
+    {
+      "slug": "severity",
+      "meta": {
+        "title": "Criticité — définition",
+        "description": "Une mesure classée du tort qu'un problème confirmé pourrait causer — l'impact technique exprimé sur une échelle, pour ordonner la liste des corrections."
+      },
+      "term": "Criticité",
+      "short": "Une mesure classée du tort potentiel contenu dans un constat — les dégâts que le problème pourrait faire s'il était exploité, exprimée sur une échelle.",
+      "definition": [
+        "La criticité est une mesure du tort qu’un problème pourrait causer : son impact s’il est exploité, exprimé sur une échelle afin de pouvoir ordonner les problèmes. La criticité regarde l’effet technique — quelles données, quel service, quel contrôle sont compromis — et elle est attribuée à chaque constat pendant l’analyse, avant toute décision.",
+        "La criticité est un paramètre de priorisation, pas un verdict. Une criticité élevée sur le papier ne clôt pas le débat, car l’exposition réelle dépend du contexte : la joignabilité du système concerné, l’existence de contrôles compensatoires, ce qui en dépend. C’est pourquoi les scores informent la revue au lieu de la remplacer. L’attribution relève de l’analyse et se confirme par la validation humaine.",
+        "La criticité n’est pas le risque, qui intègre la vraisemblance et le contexte métier dans le jugement, ni l’urgence, qui est une décision de calendrier. Garder la criticité technique la garde honnête : elle mesure ce qu’est le problème, et laisse les conséquences à la discussion."
+      ],
+      "inPlatform": {
+        "label": "Dans la plateforme",
+        "title": "Où le terme apparaît dans l’implémentation de Harch",
+        "body": "Dans la plateforme, la criticité est portée par le constat, CVSS servant d’échelle commune pour le classement au triage. Les valeurs de criticité alimentent l’étape de validation humaine — un validateur examine le constat, criticité comprise — et le rapport finalisé ordonne les constats validés pour que la liste des corrections soit lisible."
+      },
+      "related": [
+        { "term": "CVSS", "href": "/insights/glossary/cvss" },
+        { "term": "Constat", "href": "/insights/glossary/finding" },
+        { "term": "Remédiation", "href": "/insights/glossary/remediation" },
+        { "term": "Validation", "href": "/insights/glossary/validation" }
+      ],
+      "seeAlso": [
+        { "label": "Gestion des vulnérabilités", "href": "/capabilities/vulnerability-management" },
+        { "label": "Rapports", "href": "/platform/reporting" },
+        { "label": "Qualité", "href": "/trust/quality" }
+      ]
+    },
+    {
+      "slug": "synthetic-data",
+      "meta": {
+        "title": "Données synthétiques — définition",
+        "description": "Des données fabriquées qui remplacent des données réelles — employées dans les démonstrations de ce site, clairement étiquetées comme telles."
+      },
+      "term": "Données synthétiques",
+      "short": "Des données fabriquées qui remplacent des données réelles. Les démonstrations de ce site emploient des données synthétiques clairement étiquetées, pour n'exposer aucun client ni système réel.",
+      "definition": [
+        "Les données synthétiques sont des données fabriquées plutôt que collectées : générées ou construites pour ressembler à des données réelles sans provenir d’aucune source réelle. On les emploie partout où montrer une chose exige des données — une démonstration, une capture, un jeu d’essai — mais où des données réelles seraient inappropriées : privées, sensibles, ou simplement inexistantes.",
+        "Pour une entreprise en phase de développement, les données synthétiques sont l’instrument honnête. Harch Security n’a pas d’engagements passés à illustrer : les démonstrations de ce site — constats d’exemple, missions types, rapports illustratifs — emploient des données construites pour l’occasion. L’étiquette compte plus que la donnée : synthétique veut dire le dire, au point d’usage, à chaque fois.",
+        "Les données synthétiques sont aussi une pratique de sécurité, pas seulement de présentation. Le développement et les tests tournent sur des entrées fabriquées — y compris le fournisseur simulé de modèles de la plateforme — si bien que construire et tester ne dépendent jamais de données clients réelles, ni ne les divulguent. Même discipline : des entrées construites, clairement connues comme telles."
+      ],
+      "inPlatform": {
+        "label": "Dans la plateforme",
+        "title": "Où le terme apparaît dans l’implémentation de Harch",
+        "body": "Tout le matériel de démonstration de ce site emploie des données synthétiques clairement étiquetées. Dans la plateforme, le fournisseur simulé enregistré dans la passerelle de modèles sert le développement sans appels externes ni dépense, et aucune démonstration de ce site ne provient d’un engagement réel. L’isolation des locataires et le contrôle d’accès fondé sur les rôles maintiennent toute donnée réelle dans l’organisation à laquelle elle appartient."
+      },
+      "related": [
+        { "term": "Registre de fournisseurs", "href": "/insights/glossary/provider-registry" },
+        { "term": "Passerelle de modèles", "href": "/insights/glossary/model-gateway" },
+        { "term": "Constat", "href": "/insights/glossary/finding" },
+        { "term": "Mission", "href": "/insights/glossary/mission" }
+      ],
+      "seeAlso": [
+        { "label": "Protection des données", "href": "/trust/data-protection" },
+        { "label": "Vie privée", "href": "/trust/privacy" },
+        { "label": "Qualité", "href": "/trust/quality" }
+      ]
+    },
+    {
+      "slug": "tenant-isolation",
+      "meta": {
+        "title": "Isolation des locataires (tenants) — définition",
+        "description": "La séparation entre organisations clientes dans une plateforme partagée : les données de chaque locataire ne franchissent pas cette frontière."
+      },
+      "term": "Isolation des locataires (tenants)",
+      "short": "La séparation stricte entre organisations dans une plateforme partagée : missions, constats et données de chaque locataire ne sont visibles et utilisables qu'en son sein.",
+      "definition": [
+        "Un locataire est une organisation cliente dans une plateforme partagée. L’isolation des locataires est la règle d’ingénierie qui les tient à l’écart : les données, le travail et l’activité d’une organisation ne sont visibles et utilisables qu’au sein de cette organisation. Dans un système multi-locataires, c’est la frontière qui rend la présence d’un client imperceptible pour un autre.",
+        "Le concept est d’ingénierie ordinaire à enjeux élevés. Là où l’isolation échoue, l’échec est silencieux : la requête d’un locataire renvoie les enregistrements d’un autre, et rien ne l’annonce. Pour une plateforme de sécurité, l’isolation est double — une rupture de séparation dans un outil de sécurité exposerait précisément les constats que l’outil existe pour protéger.",
+        "L’isolation des locataires complète le contrôle d’accès fondé sur les rôles. Le RBAC dit ce qu’une personne peut faire ; l’isolation dit dans les données de quelle organisation elle peut le faire. Ensemble, ils rendent l’expression un analyste précise : une personne, avec un rôle, au sein d’un seul locataire. La frontière d’isolation est une propriété structurelle, pas un réglage de politique."
+      ],
+      "inPlatform": {
+        "label": "Dans la plateforme",
+        "title": "Où le terme apparaît dans l’implémentation de Harch",
+        "body": "L’isolation des locataires est implémentée dans la plateforme, de pair avec les cinq rôles du contrôle d’accès fondé sur les rôles — owner, admin, analyst, validator, viewer. Les missions et leurs constats, protégés par les empreintes du moteur de preuves, demeurent dans le locataire qui les a produits, de la capture à la validation jusqu’au rapport finalisé."
+      },
+      "related": [
+        { "term": "Contrôle d'accès fondé sur les rôles (RBAC)", "href": "/insights/glossary/role-based-access-control" },
+        { "term": "Autorisation", "href": "/insights/glossary/authorization" },
+        { "term": "Mission", "href": "/insights/glossary/mission" },
+        { "term": "Constat", "href": "/insights/glossary/finding" }
+      ],
+      "seeAlso": [
+        { "label": "Architecture de sécurité", "href": "/platform/security-architecture" },
+        { "label": "Architecture", "href": "/platform/architecture" },
+        { "label": "Protection des données", "href": "/trust/data-protection" }
+      ]
+    },
+    {
+      "slug": "validation",
+      "meta": {
+        "title": "Validation — définition",
+        "description": "L'étape de revue où une seconde personne qualifiée confirme un constat avant qu'il ne compte — distincte de l'analyste qui l'a produit."
+      },
+      "term": "Validation",
+      "short": "L'étape de revue où une personne qualifiée, autre que l'analyste d'origine, examine un constat et le confirme ou le rejette avant qu'il ne compte.",
+      "definition": [
+        "La validation est l’acte de confirmer qu’une chose est ce qu’elle prétend être. Dans cette plateforme, le mot désigne une étape précise : un constat produit par un analyste est examiné par une autre personne qualifiée — un validateur — qui vérifie les preuves, le raisonnement et la criticité, puis confirme le constat ou le rejette.",
+        "Le détail porteur est la séparation des tâches : l’analyste qui a produit le constat ne peut pas le valider. C’est un motif de contrôle ancien, appliqué partout où l’auto-confirmation ne vaut rien — audit, approbation de paiement, revue de code. En sécurité, il existe parce qu’un constat est une affirmation, et qu’une affirmation vérifiée par son propre auteur n’est pas vérifiée.",
+        "La validation est ce qui transforme l’analyse en résultat publiable. Les constats non validés sont du matériau de travail ; les constats validés sont le contenu du rapport finalisé. Cette étape attrape aussi les faux positifs, et elle donne au rapport une chaîne de décisions humaines nommées, examinable après coup."
+      ],
+      "inPlatform": {
+        "label": "Dans la plateforme",
+        "title": "Où le terme apparaît dans l’implémentation de Harch",
+        "body": "La plateforme implémente la validation humaine avec séparation des tâches : un analyste ne peut pas valider son propre constat, et le flux de finalisation des rapports ne reçoit que ce qui survit à cette étape. Les constats en revue portent les empreintes cryptographiques du moteur de preuves : le validateur vérifie des enregistrements prouvés intacts."
+      },
+      "related": [
+        { "term": "Constat", "href": "/insights/glossary/finding" },
+        { "term": "Humain dans la boucle", "href": "/insights/glossary/human-in-the-loop" },
+        { "term": "Vérification par empreinte (hash)", "href": "/insights/glossary/hash-verification" },
+        { "term": "Faux positif", "href": "/insights/glossary/false-positive" },
+        { "term": "Mission", "href": "/insights/glossary/mission" }
+      ],
+      "seeAlso": [
+        { "label": "Validation", "href": "/platform/validation" },
+        { "label": "Supervision humaine", "href": "/trust/human-oversight" },
+        { "label": "Qualité", "href": "/trust/quality" }
+      ]
+    }
+  ]
+}

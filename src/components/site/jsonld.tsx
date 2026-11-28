@@ -8,7 +8,7 @@ export function OrgJsonLd({ locale }: { locale: string }) {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "Harch Security",
-    url: `https://harchsecurity.com${localePath(locale as "en" | "fr", "/")}`,
+    url: `https://harchsecurity.tech${localePath(locale as "en" | "fr", "/")}`,
     description:
       locale === "fr"
         ? "Entreprise de cybersécurité native IA, en phase de développement, construite par HarchCorp : orchestration de mission, effectif IA contrôlé, preuves vérifiées et validation humaine indépendante."
@@ -38,7 +38,7 @@ export function BreadcrumbJsonLd({
   items: Array<{ name: string; path: string }>;
   locale: string;
 }) {
-  const base = "https://harchsecurity.com";
+  const base = "https://harchsecurity.tech";
   const data = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",

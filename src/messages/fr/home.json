@@ -13,6 +13,7 @@
     "h1": "Des résultats de sécurité, produits par une plateforme opérationnelle à l'architecture native IA.",
     "lede": "Harch Security est une entreprise de cybersécurité native IA en phase de développement, construite par HarchCorp. Nous concevons une plateforme opérationnelle — missions autorisées, effectif IA maîtrisé, preuves vérifiées par empreinte et validation humaine indépendante — qui produit des résultats de sécurité au lieu de vendre l'accès à des outils.",
     "honestyLine": "Aucun service commercial n'est en fonctionnement aujourd'hui. Cette page dit ce qui existe et ce qui n'existe pas.",
+    "canvasCaption": "Le champ derrière cette déclaration est une illustration — motif déterministe, données synthétiques, aucun système réel.",
     "primary": {
       "label": "Explorer les capacités",
       "href": "/capabilities"

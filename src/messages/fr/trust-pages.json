@@ -1,0 +1,212 @@
+{
+  "privacy": {
+    "meta": {
+      "title": "Confidentialité — principe de confiance",
+      "description": "Confidentialité pour le site actuel et les opérations futures : pas de croissance par le pistage, données limitées, aucune certification revendiquée."
+    },
+    "hero": {
+      "label": "Confiance — Confidentialité",
+      "title": "La confidentialité comme règle d'exploitation, pas comme costume de conformité",
+      "lede": "La confidentialité chez Harch Security commence par le site que vous lisez et s'étend aux opérations que nous construisons. Nous sommes en phase de développement, et nous énonçons nos principes maintenant, avant qu'il y ait quoi que ce soit à grande échelle à défendre. Aucune certification n'est revendiquée.",
+      "honestyLine": "PRINCIPES POUR LE SITE ACTUEL ET LES OPÉRATIONS FUTURES — AUCUNE CERTIFICATION REVENDIQUÉE.",
+      "primary": {
+        "label": "Politique de confidentialité",
+        "href": "/legal/privacy"
+      },
+      "secondary": {
+        "label": "Protection des données",
+        "href": "/trust/data-protection"
+      }
+    },
+    "principles": {
+      "label": "Principes",
+      "title": "Ce à quoi nous tenons",
+      "items": [
+        {
+          "title": "Pas de croissance par le pistage",
+          "body": "Nous ne faisons pas croître ce site par la surveillance. Cela signifie aucun pixel publicitaire, aucun profilage comportemental, aucun traceur tiers récoltant les visites dans le jeu de données de quelqu'un d'autre. Le site doit fonctionner ; il n'a pas besoin de savoir qui vous êtes. Si des mesures d'audience existent un jour, elles seront locales, agrégées et annoncées ici d'abord."
+        },
+        {
+          "title": "Honnêteté de la phase de développement",
+          "body": "Nous sommes une entreprise en développement, pas un opérateur à grande échelle, et notre posture de confidentialité le dit. Les données traitées aujourd'hui sont limitées : messages de contact, activité de test de la plateforme et artefacts de développement. Nous décrivons ce qui existe. Quand les opérations grandiront, les principes grandiront avec elles — sans être renégociés dans le dos d'un lancement."
+        },
+        {
+          "title": "Le minimum de données, à dessein",
+          "body": "Le travail de sécurité a besoin de preuves, pas de dossiers. La conception de la plateforme le reflète : isolation des tenants par défaut, RBAC à cinq rôles pour que la visibilité suive le rôle, et preuves conservées pour leur valeur de vérification, pas pour un usage secondaire. Collecter moins n'est pas une limite que nous regrettons. C'est la conception, et elle est délibérée."
+        }
+      ]
+    },
+    "practices": {
+      "label": "Pratiques",
+      "title": "Ce que cela signifie en pratique",
+      "lede": "Quatre pratiques, en vigueur maintenant et reconduites dans les opérations futures.",
+      "rows": [
+        {
+          "num": "01",
+          "title": "Le site ne vous profile pas",
+          "body": "Pas de pistage intersites, pas d'identifiants publicitaires, pas de rejeu de session sur ce site. Nous ne menons pas d'expériences de croissance qui exigent de savoir qui lit quelle page. Si un formulaire de contact est utilisé, le message sert à répondre et à rien d'autre. L'énoncé complet figure dans la politique de confidentialité, que cette page résume honnêtement."
+        },
+        {
+          "num": "02",
+          "title": "Les données de la plateforme restent bornées",
+          "body": "Dans la plateforme, l'isolation des tenants sépare les engagements et l'accès suit cinq rôles RBAC : propriétaire, administrateur, analyste, validateur, observateur. Les preuves jointes aux constats sont conservées pour vérification, vérifiées par hachage pour que la conservation ait de l'intégrité. L'activité de développement, fournisseurs simulés compris, reste dans ce périmètre. La visibilité est une décision de rôle, pas une habitude."
+        },
+        {
+          "num": "03",
+          "title": "Des revendications limitées à ce qui existe",
+          "body": "Nous ne détenons aucune certification de confidentialité et ne présentons pas cette page comme preuve d'une certification. Ce que nous pouvons montrer, c'est un comportement implémenté : isolation, accès borné par rôle et traitement des preuves conçu pour la vérification. Quand un travail de conformité formel existera, il sera documenté comme tel, avec périmètre et limites énoncés. Les principes d'abord, les paperasses quand elles seront réelles."
+        },
+        {
+          "num": "04",
+          "title": "Cette page change au grand jour",
+          "body": "Si notre traitement des données change, cette page et la politique de confidentialité changent avec, datées et sans réécriture discrète de la substance. Les pages de confidentialité qui ne se rétrécissent qu'après la croissance sont un schéma que nous refusons de suivre. L'engagement est publié avant d'être mis à l'épreuve. Cet ordre est tout le sens de l'énoncer maintenant."
+        }
+      ]
+    },
+    "closing": {
+      "label": "Référence",
+      "title": "La version qui lie",
+      "lede": "Cette page énonce les principes ; la politique de confidentialité porte les termes. Lisez les deux — la politique fait foi."
+    }
+  },
+  "evidence": {
+    "meta": {
+      "title": "Preuves — principe de confiance",
+      "description": "La philosophie preuve d'abord : enregistrements traçables, vérifiables et contrôlés par hachage, implémentés dans le moteur de preuves de la plateforme."
+    },
+    "hero": {
+      "label": "Confiance — Preuves",
+      "title": "La preuve d'abord, dans tout ce que nous produisons",
+      "lede": "Les affirmations ne coûtent rien ; les enregistrements, si. Tout ce que Harch Security produit — un constat, un rapport, un énoncé sur elle-même — est construit pour être traçable et vérifiable. Le moteur de preuves implémenté vérifie les constats par hachage, si bien que les sorties peuvent être contrôlées plutôt que crues. Cette page décrit cette philosophie et l'endroit où elle est déjà réelle.",
+      "honestyLine": "PHILOSOPHIE DE PREUVE, IMPLÉMENTÉE DANS LE MOTEUR DE PREUVES — AUCUN HISTORIQUE CLIENT REVENDIQUÉ.",
+      "primary": {
+        "label": "Le moteur de preuves",
+        "href": "/platform/evidence-engine"
+      },
+      "secondary": {
+        "label": "Méthodologie",
+        "href": "/trust/methodology"
+      }
+    },
+    "principles": {
+      "label": "Principes",
+      "title": "Les règles de la preuve",
+      "items": [
+        {
+          "title": "Traçable",
+          "body": "Chaque enregistrement du système dit d'où il vient et ce qui l'a produit. Un constat nomme ses preuves ; un rapport nomme ses constats ; une validation nomme son validateur. Rien n'est du texte flottant. La chaîne de l'observation au livrable final se parcourt maillon par maillon, et la plateforme écrit cette chaîne au fil du travail."
+        },
+        {
+          "title": "Vérifiable",
+          "body": "Les enregistrements sont vérifiés par hachage : chaque constat et ses preuves portent un hachage, et toute modification ultérieure rompt le contrôle. La vérification n'est pas un exercice de confiance entre personnes ; c'est une arithmétique qu'une machine exécute. Le lecteur d'un rapport peut confirmer que ce qu'il lit est ce qui a été capturé. La croyance n'est pas requise — la nôtre non plus."
+        },
+        {
+          "title": "Honnête sur le périmètre",
+          "body": "La preuve s'applique à ce que nous construisons et à la façon dont nous nous décrivons. Le moteur de preuves vérifié par hachage est implémenté et testé ; les engagements clients ne font pas encore partie de notre historique, et aucune page de ce site ne laisse entendre le contraire. Nous appliquons à l'auto-description la discipline exigée des constats. Les affirmations vagues sont, pour nous, des défauts."
+        }
+      ]
+    },
+    "practices": {
+      "label": "Pratiques",
+      "title": "La preuve en pratique",
+      "lede": "Comment la philosophie se manifeste dans la plateforme et dans ces pages.",
+      "rows": [
+        {
+          "num": "01",
+          "title": "Les constats enregistrés à la capture",
+          "body": "Quand un constat est créé pendant l'exécution, sa preuve est enregistrée avec lui et un hachage est calculé. L'association n'est ni optionnelle ni rajustée au moment de la rédaction du rapport. L'analyse et la validation opèrent sur cette paire capturée. C'est le comportement implémenté du moteur de preuves, exercé par les tests automatisés de la plateforme à chaque exécution."
+        },
+        {
+          "num": "02",
+          "title": "La falsification devient visible",
+          "body": "Un contrôle de hachage qui échoue dit que quelque chose a changé, et le système le fait remonter au lieu de l'escamoter. Les éditions silencieuses après coup — le mode de défaillance discret des documents — sont précisément ce pour quoi la vérification existe. L'enregistrement correspond encore à sa capture, ou non. Ce booléen est tout le mécanisme, et il suffit."
+        },
+        {
+          "num": "03",
+          "title": "L'auto-description sous la même règle",
+          "body": "Ces pages suivent la règle qu'elles décrivent. Ce qui est implémenté est étiqueté implémenté ; ce qui est direction est étiqueté direction en développement. Aucun client, revenu, certification ou statistique d'exploitation n'est revendiqué, parce qu'aucun n'existe. Le jour où quelque chose devient vrai, le site le dit en toutes lettres. Jusque-là, la formulation reste exacte."
+        },
+        {
+          "num": "04",
+          "title": "Des termes de glossaire, définis au grand jour",
+          "body": "Le vocabulaire sur lequel ce site s'appuie — constat, validation, piste d'audit, vérification par hachage — est défini publiquement plutôt qu'inventé page par page. Des définitions partagées rendent la chaîne de preuve lisible pour tous les publics : une développeuse et un dirigeant lisent le même terme et y mettent la même chose. La précision du langage fait partie de la précision des enregistrements. Le verbiage approximatif est un défaut."
+        }
+      ]
+    },
+    "closing": {
+      "label": "En lien",
+      "title": "Où la preuve vit dans la plateforme",
+      "lede": "Le moteur de preuves implémente cette philosophie ; la page méthodologie explique comment elle façonne les engagements."
+    }
+  },
+  "quality": {
+    "meta": {
+      "title": "Qualité — principe de confiance",
+      "description": "Qualité par validation indépendante et séparation des responsabilités, reflétées dans la couche de validation implémentée. Aucune certification."
+    },
+    "hero": {
+      "label": "Confiance — Qualité",
+      "title": "La qualité comme séparation des responsabilités",
+      "lede": "La qualité chez Harch Security n'est pas un service ; c'est une propriété structurelle du flux de travail. La personne qui propose un constat ne le finalise jamais — un validateur distinct décide, et la plateforme applique cette barrière. C'est implémenté dans la couche de validation aujourd'hui, et cela régira chaque livrable.",
+      "honestyLine": "LA QUALITÉ PAR CONCEPTION — VALIDATION INDÉPENDANTE IMPLÉMENTÉE DANS LA PLATEFORME. AUCUNE CERTIFICATION REVENDIQUÉE.",
+      "primary": {
+        "label": "La couche de validation",
+        "href": "/platform/validation"
+      },
+      "secondary": {
+        "label": "Supervision humaine",
+        "href": "/trust/human-oversight"
+      }
+    },
+    "principles": {
+      "label": "Principes",
+      "title": "Les principes derrière la barrière",
+      "items": [
+        {
+          "title": "Indépendance",
+          "body": "La validation est réalisée par quelqu'un d'autre que l'auteur du travail. Dans la plateforme, cinq rôles RBAC — propriétaire, administrateur, analyste, validateur, observateur — rendent cette séparation structurelle plutôt qu'aspirationnelle. L'analyste propose ; le validateur dispose. Un rapport ne se finalise qu'après que cette deuxième paire d'yeux s'est prononcée sur chaque constat."
+        },
+        {
+          "title": "La sortie des modèles est un brouillon",
+          "body": "L'assistance par modèle accélère l'analyse, mais rien de généré par un modèle n'atteint un client sans examen. Les constats issus du travail de modèle franchissent la même barrière de validation que ceux proposés par un humain, preuves et hachage à l'appui. La partie nativement IA de Harch Security, c'est le flux de travail, pas le jugement. Le jugement est attribué, et il est attribué à des humains."
+        },
+        {
+          "title": "Une surface réduite, testée durement",
+          "body": "La revendication de qualité de la plateforme est étroite et vérifiable : un cycle de vie des missions aux transitions appliquées, des preuves vérifiées par hachage et une barrière de validation — couverts par 22 tests automatisés. Nous ne revendiquons ni processus matures à grande échelle, ni marques ISO, ni références clients. Les tests tournent, les barrières tiennent, et c'est le plafond honnête actuel."
+        }
+      ]
+    },
+    "practices": {
+      "label": "Pratiques",
+      "title": "Les contrôles qualité en pratique",
+      "lede": "Quatre contrôles, actifs aujourd'hui dans la plateforme implémentée.",
+      "rows": [
+        {
+          "num": "01",
+          "title": "La barrière de validation",
+          "body": "Entre l'analyse et la livraison se tient un validateur humain, avec séparation des responsabilités. Les constats y sont acceptés ou rejetés, et la finalisation du rapport dépend de l'existence de cette décision. Sauter la barrière n'est pas une option du flux de travail : la machine à états d'orchestration des missions rejette la transition. La qualité est appliquée avant la livraison, pas inspectée après les réclamations."
+        },
+        {
+          "num": "02",
+          "title": "Cinq rôles, un périmètre",
+          "body": "Le contrôle d'accès double le contrôle qualité. Avec propriétaire, administrateur, analyste, validateur et observateur comme rôles RBAC distincts, les responsabilités restent attachées à des fonctions nommées, et l'isolation des tenants maintient les engagements séparés. Un observateur ne peut pas valider ; un analyste ne peut pas finaliser. De telles contraintes rendent l'indépendance réelle au lieu de simplement voulue."
+        },
+        {
+          "num": "03",
+          "title": "Les tests comme plancher",
+          "body": "Les tests automatisés sont la preuve minimale sur la plateforme elle-même : 22 d'entre eux exercent aujourd'hui le cycle de vie, le moteur de preuves et le comportement de validation. C'est un plancher, pas un plafond, et nous disons lequel est lequel. Les tests ne prouvent pas que l'entreprise est excellente. Ils prouvent que les contrôles existent et échouent bruyamment quand ils cassent."
+        },
+        {
+          "num": "04",
+          "title": "Des limites honnêtes, énoncées",
+          "body": "Aucune certification, aucun engagement client terminé, aucune récompense de qualité — rien n'est revendiqué parce que rien n'existe. Ce qui existe, c'est une couche de validation, une règle de séparation des responsabilités et des tests qui les maintiennent honnêtes. Quand l'histoire de qualité de l'entreprise grandira, elle grandira sur cette base, documentée aussi simplement que cette page."
+        }
+      ]
+    },
+    "closing": {
+      "label": "En lien",
+      "title": "La supervision est l'autre moitié",
+      "lede": "La validation est la barrière ; la supervision humaine est le cadre autour. Lisez l'une et l'autre avant de faire confiance."
+    }
+  }
+}

@@ -16,9 +16,9 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: [
-      "https://harchsecurity.com/sitemap.xml",
-      "https://harchsecurity.com/en/sitemap.xml",
-      "https://harchsecurity.com/fr/sitemap.xml",
+      "https://harchsecurity.tech/sitemap.xml",
+      "https://harchsecurity.tech/en/sitemap.xml",
+      "https://harchsecurity.tech/fr/sitemap.xml",
     ],
   };
 }

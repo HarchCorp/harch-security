@@ -4,7 +4,8 @@ import type { AppHref } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { MissionStage } from "@/components/site/mission-stage";
 import { AudienceRouter } from "@/components/site/audience-router";
-import { PageHero, LightSection, DarkSection } from "@/components/site/page-kit";
+import { HomeHero } from "@/components/site/home-hero";
+import { LightSection, DarkSection } from "@/components/site/page-kit";
 import { StatusChip, type ChipState } from "@/components/site/brand-v3";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -52,12 +53,13 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Hero — the establishing shot */}
-      <PageHero
+      {/* Hero — the establishing shot: the Operations Canvas plays beneath */}
+      <HomeHero
         label={t("hero.badges.0")}
         title={t("hero.h1")}
         lede={t("hero.lede")}
         honestyLine={t("hero.honestyLine")}
+        canvasCaption={t("hero.canvasCaption")}
         stats={heroStats}
         primary={t.raw("hero.primary") as { label: string; href: AppHref }}
         secondary={t.raw("hero.secondary") as { label: string; href: AppHref }}

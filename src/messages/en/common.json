@@ -25,7 +25,9 @@
       "platform": "Platform",
       "audiences": "Audiences",
       "insights": "Knowledge",
-      "trust": "Trust"
+      "trust": "Trust",
+      "company": "Company",
+      "resources": "Resources"
     },
     "menus": {
       "capabilities": {
@@ -42,25 +44,30 @@
                 "label": "Vulnerability management",
                 "href": "/capabilities/vulnerability-management",
                 "status": "in-development"
+              },
+              {
+                "label": "The engagement lifecycle",
+                "href": "/capabilities/engagement-lifecycle",
+                "status": "in-development"
               }
             ]
           },
           {
-            "label": "Disciplines in preparation",
+            "label": "Disciplines",
             "items": [
               {
                 "label": "Application security",
-                "href": "/capabilities#application-security",
+                "href": "/capabilities/application-security",
                 "status": "in-development"
               },
               {
                 "label": "Infrastructure & cloud security",
-                "href": "/capabilities#infrastructure-cloud",
+                "href": "/capabilities/infrastructure-cloud-security",
                 "status": "in-development"
               },
               {
                 "label": "AI security posture",
-                "href": "/capabilities#ai-security-posture",
+                "href": "/capabilities/ai-security-posture",
                 "status": "in-development"
               }
             ]
@@ -90,22 +97,22 @@
             "items": [
               {
                 "label": "Financial services",
-                "href": "/industries#financial-services",
+                "href": "/industries/financial-services",
                 "status": null
               },
               {
                 "label": "SaaS & technology",
-                "href": "/industries#saas-technology",
+                "href": "/industries/saas-technology",
                 "status": null
               },
               {
                 "label": "Industry & OT",
-                "href": "/industries#industrial-ot",
+                "href": "/industries/industrial-ot",
                 "status": null
               },
               {
                 "label": "Healthcare",
-                "href": "/industries#healthcare",
+                "href": "/industries/healthcare",
                 "status": null
               },
               {
@@ -120,7 +127,7 @@
             "items": [
               {
                 "label": "Insurance",
-                "href": "/industries#insurance",
+                "href": "/industries/insurance",
                 "status": null
               },
               {
@@ -220,22 +227,22 @@
             "items": [
               {
                 "label": "Business leaders",
-                "href": "/audiences#business-leaders",
+                "href": "/audiences/business-leaders",
                 "status": null
               },
               {
                 "label": "Security professionals",
-                "href": "/audiences#security-professionals",
+                "href": "/audiences/security-professionals",
                 "status": null
               },
               {
                 "label": "Developers & engineering",
-                "href": "/audiences#developers-engineering",
+                "href": "/audiences/developers-engineering",
                 "status": null
               },
               {
                 "label": "IT directors",
-                "href": "/audiences#it-directors",
+                "href": "/audiences/it-directors",
                 "status": null
               }
             ]
@@ -290,13 +297,18 @@
               },
               {
                 "label": "Glossary A–Z",
-                "href": "/insights#glossary",
-                "status": "in-development"
+                "href": "/insights/glossary",
+                "status": "implemented"
               },
               {
                 "label": "Research",
                 "href": "/insights#research",
                 "status": "long-term"
+              },
+              {
+                "label": "Practical guides",
+                "href": "/insights/guides",
+                "status": "in-development"
               }
             ]
           },
@@ -316,6 +328,41 @@
           "line": "Every term this site uses, defined the way we use it.",
           "cta": "Open the library",
           "href": "/insights"
+        }
+      },
+      "resources": {
+        "groups": [
+          {
+            "label": "For builders",
+            "items": [
+              {
+                "label": "Platform documentation",
+                "href": "/resources/documentation",
+                "status": "implemented"
+              },
+              {
+                "label": "Knowledge library",
+                "href": "/insights",
+                "status": "implemented"
+              },
+              {
+                "label": "Glossary A–Z",
+                "href": "/insights/glossary",
+                "status": "implemented"
+              },
+              {
+                "label": "Practical guides",
+                "href": "/insights/guides",
+                "status": "in-development"
+              }
+            ]
+          }
+        ],
+        "promo": {
+          "title": "Documented from the implementation",
+          "line": "Platform concepts and the real operator API surface, documented as built.",
+          "cta": "Read the documentation",
+          "href": "/resources/documentation"
         }
       }
     },
@@ -414,6 +461,10 @@
           {
             "label": "Contact",
             "href": "/contact"
+          },
+          {
+            "label": "Resources",
+            "href": "/resources"
           }
         ]
       },
@@ -435,6 +486,14 @@
           {
             "label": "Knowledge",
             "href": "/insights"
+          },
+          {
+            "label": "Glossary",
+            "href": "/insights/glossary"
+          },
+          {
+            "label": "Documentation",
+            "href": "/resources/documentation"
           }
         ]
       },

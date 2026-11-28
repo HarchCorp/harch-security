@@ -12,7 +12,7 @@ import { localePath } from "@/lib/seo";
  * substance-complete pages belong in a sitemap (binding rule — never list
  * thin or placeholder pages).
  */
-export const ORIGIN = "https://harchsecurity.com";
+export const ORIGIN = "https://harchsecurity.tech";
 
 export interface SitemapEntry {
   key: string;
@@ -49,6 +49,67 @@ export const SITEMAP_PAGES: SitemapEntry[] = [
   { key: "/legal/privacy", priority: 0.3, changefreq: "yearly" },
   { key: "/legal/terms", priority: 0.3, changefreq: "yearly" },
   { key: "/legal/cookies", priority: 0.3, changefreq: "yearly" },
+
+  /* ------------------------------------------------------------- Wave 2 */
+  // A — corporate
+  { key: "/about/vision", priority: 0.6, changefreq: "yearly" },
+  { key: "/about/mission", priority: 0.6, changefreq: "yearly" },
+  { key: "/about/principles", priority: 0.6, changefreq: "yearly" },
+  { key: "/about/technology-philosophy", priority: 0.5, changefreq: "yearly" },
+  // B — capability directions
+  { key: "/capabilities/application-security", priority: 0.7, changefreq: "monthly" },
+  { key: "/capabilities/infrastructure-cloud-security", priority: 0.7, changefreq: "monthly" },
+  { key: "/capabilities/ai-security-posture", priority: 0.7, changefreq: "monthly" },
+  { key: "/capabilities/engagement-lifecycle", priority: 0.7, changefreq: "monthly" },
+  // C — industry framing pages
+  { key: "/industries/financial-services", priority: 0.6, changefreq: "monthly" },
+  { key: "/industries/insurance", priority: 0.6, changefreq: "monthly" },
+  { key: "/industries/industrial-ot", priority: 0.6, changefreq: "monthly" },
+  { key: "/industries/saas-technology", priority: 0.6, changefreq: "monthly" },
+  { key: "/industries/healthcare", priority: 0.6, changefreq: "monthly" },
+  // D — audience journeys
+  { key: "/audiences/business-leaders", priority: 0.6, changefreq: "monthly" },
+  { key: "/audiences/security-professionals", priority: 0.6, changefreq: "monthly" },
+  { key: "/audiences/developers-engineering", priority: 0.6, changefreq: "monthly" },
+  { key: "/audiences/it-directors", priority: 0.6, changefreq: "monthly" },
+  // E — trust
+  { key: "/trust/privacy", priority: 0.6, changefreq: "monthly" },
+  { key: "/trust/evidence", priority: 0.6, changefreq: "monthly" },
+  { key: "/trust/quality", priority: 0.6, changefreq: "monthly" },
+  // F — concept explainers
+  { key: "/insights/concepts/penetration-testing", priority: 0.6, changefreq: "monthly" },
+  { key: "/insights/concepts/red-team", priority: 0.6, changefreq: "monthly" },
+  { key: "/insights/concepts/vulnerability-management", priority: 0.6, changefreq: "monthly" },
+  { key: "/insights/concepts/threat-modeling", priority: 0.6, changefreq: "monthly" },
+  { key: "/insights/concepts/security-assessment", priority: 0.6, changefreq: "monthly" },
+  { key: "/insights/concepts/attack-surface", priority: 0.6, changefreq: "monthly" },
+  { key: "/insights/concepts/zero-trust", priority: 0.6, changefreq: "monthly" },
+  // G — glossary
+  { key: "/insights/glossary", priority: 0.7, changefreq: "weekly" },
+  { key: "/insights/glossary/mission", priority: 0.5, changefreq: "monthly" },
+  { key: "/insights/glossary/finding", priority: 0.5, changefreq: "monthly" },
+  { key: "/insights/glossary/hash-verification", priority: 0.5, changefreq: "monthly" },
+  { key: "/insights/glossary/validation", priority: 0.5, changefreq: "monthly" },
+  { key: "/insights/glossary/human-in-the-loop", priority: 0.5, changefreq: "monthly" },
+  { key: "/insights/glossary/severity", priority: 0.5, changefreq: "monthly" },
+  { key: "/insights/glossary/cvss", priority: 0.5, changefreq: "monthly" },
+  { key: "/insights/glossary/false-positive", priority: 0.5, changefreq: "monthly" },
+  { key: "/insights/glossary/remediation", priority: 0.5, changefreq: "monthly" },
+  { key: "/insights/glossary/authorization", priority: 0.5, changefreq: "monthly" },
+  { key: "/insights/glossary/scope", priority: 0.5, changefreq: "monthly" },
+  { key: "/insights/glossary/engagement", priority: 0.5, changefreq: "monthly" },
+  { key: "/insights/glossary/tenant-isolation", priority: 0.5, changefreq: "monthly" },
+  { key: "/insights/glossary/role-based-access-control", priority: 0.5, changefreq: "monthly" },
+  { key: "/insights/glossary/audit-trail", priority: 0.5, changefreq: "monthly" },
+  { key: "/insights/glossary/model-gateway", priority: 0.5, changefreq: "monthly" },
+  { key: "/insights/glossary/provider-registry", priority: 0.5, changefreq: "monthly" },
+  { key: "/insights/glossary/budget-enforcement", priority: 0.5, changefreq: "monthly" },
+  { key: "/insights/glossary/synthetic-data", priority: 0.5, changefreq: "monthly" },
+  // H — guides index (guides themselves publish wave 3)
+  { key: "/insights/guides", priority: 0.4, changefreq: "monthly" },
+  // K — resources
+  { key: "/resources", priority: 0.6, changefreq: "monthly" },
+  { key: "/resources/documentation", priority: 0.6, changefreq: "weekly" },
 ];
 
 export function pageUrl(locale: "en" | "fr", key: string): string {

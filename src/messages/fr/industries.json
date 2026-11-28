@@ -188,5 +188,15 @@
       ]
     }
   ],
-  "note": "Aucune référence inventée : Harch Security n'a achevé aucun mandat dans aucun secteur. Ce qui est réel, c'est la discipline opératoire — énoncée ci-dessus, implémentée dans la plateforme, et la même qui portera chaque futur mandat."
+  "note": "Aucune référence inventée : Harch Security n'a achevé aucun mandat dans aucun secteur. Ce qui est réel, c'est la discipline opératoire — énoncée ci-dessus, implémentée dans la plateforme, et la même qui portera chaque futur mandat.",
+  "explorer": {
+    "label": "Explorateur de secteurs",
+    "title": "Choisissez un secteur, voyez les exigences",
+    "lede": "Sélectionnez un secteur pour prévisualiser la pression de sécurité à l'intérieur. Cinq secteurs ont leur page de cadrage propre ; les dix sont détaillés dans le registre ci-dessous.",
+    "select": "Sélection du secteur",
+    "detailLabel": "Exigences au centre",
+    "open": "Ouvrir la page du secteur",
+    "below": "Lire le cadrage dans le registre",
+    "note": "Cadrage uniquement — aucun client ni engagement revendiqué dans un secteur."
+  }
 }

@@ -1,0 +1,527 @@
+{
+  "financial-services": {
+    "meta": {
+      "title": "Sécurité des services financiers — cadrage sectoriel",
+      "description": "Données régulées, intégrité des transactions, risque tiers, pression d'audit : le cadrage sectoriel de la sécurité dans les services financiers."
+    },
+    "hero": {
+      "label": "Secteur — Services financiers",
+      "title": "La sécurité dans les services financiers",
+      "lede": "Les services financiers opèrent sous des exigences de sécurité parmi les plus denses de tous les secteurs : données régulées, intégrité des transactions et pression d'audit permanente s'y combinent en une seule posture. Cette page cadre ce que signifie cette pression, comme contexte sectoriel. Il s'agit d'éducation sur le secteur, non d'une revendication d'y avoir travaillé.",
+      "honestyLine": "CADRAGE SECTORIEL — HARCH SECURITY PUBLIE UNIQUEMENT UN CONTEXTE D'EXIGENCES ; AUCUN CLIENT NI MANDAT N'EST REVENDIQUÉ."
+    },
+    "context": {
+      "label": "Contexte sectoriel",
+      "title": "Ce qui façonne la sécurité dans ce secteur",
+      "lede": "Quatre forces fixent le ton : les données, les transactions, les dépendances et les auditeurs.",
+      "rows": [
+        {
+          "num": "01",
+          "title": "Données régulées, en volume",
+          "body": "Les institutions financières détiennent certaines des données les plus régulées de l'économie : identités, comptes, historiques de transactions et dossiers de connaissance client, en volume et pour longtemps. Les attentes de protection sont fixées par les superviseurs et la loi, pas seulement par l'appétit de risque de l'établissement. La posture se mesure donc à la façon dont les flux de données sont cartographiés, restreints et consignés — du cœur bancaire aux plateformes analytiques — et à la possibilité d'expliquer après coup chaque accès aux données régulées, personne par personne, système par système."
+        },
+        {
+          "num": "02",
+          "title": "L'intégrité des transactions comme actif central",
+          "body": "Dans ce secteur, la sécurité ne se réduit pas à la confidentialité : elle consiste à prouver que les transactions sont ce qu'elles prétendent être. Paiements, relevés et mouvements de comptes doivent rester exacts, attribuables et reconstructibles. Un défaut d'intégrité n'est pas un incident informatique — c'est un événement métier aux conséquences financières et juridiques directes, découvert par des contreparties ou des superviseurs. La question qui suit est stricte : tout mouvement sur un enregistrement financier peut-il être rattaché à un acteur autorisé, à un instant, avec une preuve qui tient seule ?"
+        },
+        {
+          "num": "03",
+          "title": "Dépendance aux tiers, risque tiers",
+          "body": "Les institutions financières opèrent rarement seules. Prestataires de paiement, infrastructures de marché, fournisseurs cloud, vendeurs de données et fintechs partenaires siègent dans des processus critiques, et les superviseurs ont rendu la position explicite : le risque tiers est le risque de l'établissement, pas seulement celui du fournisseur. Le travail de sécurité s'étend donc au-delà du périmètre — inventaires de fournisseurs, exigences contractuelles, questions posées avant l'intégration, preuves demandées ensuite. Demander à un fournisseur de prouver sa posture par écrit est devenu une composante de la base du secteur, pas un différenciateur."
+        },
+        {
+          "num": "04",
+          "title": "La pression d'audit comme état permanent",
+          "body": "L'audit n'est pas un événement annuel dans les services financiers ; c'est une condition permanente. Audit interne, audit externe et revue de supervision posent une version de la même question : montrez ce qui a été décidé, par qui, sur quelles bases. Les registres doivent répondre des années plus tard, quand les mémoires et les systèmes ont changé. Le travail de sécurité hérite de cette attente — constats, décisions et autorisations doivent être documentés, attribuables et reproductibles, car la tolérance du secteur aux conclusions non documentées est structurellement basse."
+        }
+      ]
+    },
+    "requirements": {
+      "label": "Exigences de sécurité",
+      "title": "Ce que le secteur attend d'un travail de sécurité",
+      "lede": "Les attentes récurrentes sont constantes dans le secteur, quelle que soit la taille de l'établissement.",
+      "cards": [
+        {
+          "title": "Preuves traçables",
+          "body": "Les constats devraient être consignés au moment de leur capture, avec une intégrité qui survive à l'examen ultérieur. Une preuve empreintée — contenu haché dès la création — répond au test élémentaire de l'auditeur : ce registre est-il identique à ce qui fut capturé à l'origine ? Dans un secteur où les registres sont contre-examinés par routine, la discipline de preuve n'est pas un raffinement. C'est le ticket d'entrée."
+        },
+        {
+          "title": "L'autorisation avant l'action",
+          "body": "Aucun travail sur un système financier sans périmètre écrit et approbation préalable. Cela correspond directement aux attentes de supervision : les auditeurs demandent qui a autorisé l'action, sur quel périmètre, et quand. La discipline d'autorisation n'est donc pas une lourdeur bureaucratique. C'est le contrôle qui rend le travail de sécurité lui-même défendable dans un environnement régulé — la même propriété que les superviseurs testent dans chaque autre processus de l'établissement."
+        },
+        {
+          "title": "Séparation des responsabilités",
+          "body": "La culture de contrôle du secteur repose sur le double contrôle : une même personne n'exécute pas et approuve à la fois. Le travail de sécurité devrait refléter cela. L'analyste qui produit un constat n'est pas celui qui le valide dans un rapport — rôles distincts, jugement distinct. La séparation des responsabilités étend au travail de sécurité le principe que le secteur applique déjà aux paiements et à la trésorerie."
+        },
+        {
+          "title": "Des conclusions reproductibles",
+          "body": "Un constat non reproductible est une opinion. Dans ce secteur, les conclusions alimentent des budgets de remédiation et des conversations avec le régulateur : elles doivent donc être reproductibles depuis leur preuve — même entrée, même registre, même résultat. La reproductibilité transforme un rapport de sécurité en registre durable — un document qui survit à la contestation, aux transmissions d'équipe et au cycle des audits."
+        }
+      ]
+    },
+    "engagementFit": {
+      "label": "Compatibilité avec le modèle Harch",
+      "title": "Ce que les disciplines implémentées signifient ici",
+      "lede": "Harch Security est en phase de développement — la couche de disciplines implémentée est ce qui correspond aux attentes du secteur.",
+      "rows": [
+        {
+          "num": "01",
+          "title": "Moteur de preuves, vérification par empreinte",
+          "body": "Le moteur de preuves implémenté empreinte chaque preuve dès sa création et joint aux constats des registres vérifiés par hachage. Pour un secteur défini par la pression d'audit, c'est la propriété pertinente : ce qui fut capturé est ce qui est examiné, et le registre le dit de façon vérifiable. Énoncé honnêtement, aucun mandat dans les services financiers n'existe pour l'appliquer — le mécanisme est implémenté, et sa logique est celle décrite ci-dessus."
+        },
+        {
+          "num": "02",
+          "title": "Validation avec séparation des responsabilités",
+          "body": "La validation humaine est implémentée avec séparation des responsabilités : un analyste produit les constats ; un validateur distinct décide de ce qui entre dans le rapport final. Cela reflète la culture de double contrôle que les institutions financières pratiquent déjà en interne — une même personne n'exécute pas et approuve. Énoncé honnêtement : c'est une propriété de la plateforme implémentée, pas un registre de travail accompli dans le secteur."
+        },
+        {
+          "num": "03",
+          "title": "Cloisonnement et rapports finalisés",
+          "body": "Le cloisonnement par client est implémenté, séparant le travail par construction, et la finalisation des rapports verrouille ceux-ci en état propre à la revue plutôt qu'en brouillons qui dérivent. Ce sont deux propriétés structurelles : des frontières qui tiennent, des registres qui se finalisent. Pour les conversations voisines de l'audit, cette combinaison — séparation plus finalité — est la forme de preuve qu'attend le secteur. La plateforme fut construite pour la produire ; aucun mandat ne la démontre encore."
+        }
+      ]
+    },
+    "related": {
+      "label": "En lien",
+      "title": "Continuer par besoin",
+      "items": [
+        {
+          "title": "Évaluations de sécurité",
+          "line": "La direction vers laquelle ce contexte sectoriel pointe.",
+          "href": "/capabilities/security-assessments"
+        },
+        {
+          "title": "Système de preuves",
+          "line": "Comment les constats sont consignés et vérifiés.",
+          "href": "/platform/evidence-engine"
+        },
+        {
+          "title": "Dirigeants",
+          "line": "Pour les dirigeants qui portent la conversation réglementaire.",
+          "href": "/audiences/business-leaders"
+        }
+      ]
+    }
+  },
+  "insurance": {
+    "meta": {
+      "title": "Sécurité de l'assurance — cadrage sectoriel",
+      "description": "Sensibilité des données assurés, pression de fraude, dépendances actuarielles : le cadrage sectoriel de la sécurité dans l'assurance."
+    },
+    "hero": {
+      "label": "Secteur — Assurance",
+      "title": "La sécurité dans l'assurance",
+      "lede": "L'assurance concentre un mélange inhabituel : données assurés sensibles, exposition permanente à la fraude et dépendance profonde aux systèmes analytiques. La sécurité du secteur est façonnée par les trois à la fois. Cette page énonce ce contexte honnêtement, à visée pédagogique — ce n'est pas une description de travail accompli.",
+      "honestyLine": "CADRAGE SECTORIEL — CONTEXTE D'EXIGENCES SEULEMENT, PUBLIÉ À VISÉE PÉDAGOGIQUE ; AUCUN CLIENT NI MANDAT D'ASSURANCE N'EST REVENDIQUÉ."
+    },
+    "context": {
+      "label": "Contexte sectoriel",
+      "title": "Ce qui façonne la sécurité dans ce secteur",
+      "lede": "Les données assurés, la fraude et la dépendance actuarielle fixent le ton de la sécurité du secteur.",
+      "rows": [
+        {
+          "num": "01",
+          "title": "Données assurés, sensibilité maximale",
+          "body": "Le socle de données d'un assureur combine informations de santé, capacité financière, composition du foyer, véhicules et biens — souvent pour des familles entières, conservés des décennies, car la souscription fonctionne précisément en agrégeant cela. L'exigence de protection est donc élevée et durable : des registres collectés il y a des années restent sensibles aujourd'hui, et la garde doit tenir à travers les générations de systèmes. La posture se mesure à la qualité de cette longue garde, cartographiée, restreinte et explicable."
+        },
+        {
+          "num": "02",
+          "title": "La fraude comme adversaire permanent",
+          "body": "La fraude est une condition d'exploitation permanente dans l'assurance, pas un événement occasionnel. Fraude aux sinistres, fraude à la souscription et fraude interne pressent les mêmes actifs : intégrité des données et traçabilité des processus. La détection repose sur des registres fiables et attribuables — un dossier de sinistre en qui l'on ne peut pas se fier ne peut pas être instruit. Le travail de sécurité en hérite directement : constats et processus adjacents aux sinistres doivent être documentés assez solidement pour l'examen de personnes dont le métier est le scepticisme."
+        },
+        {
+          "num": "03",
+          "title": "Dépendances actuarielles et analytiques",
+          "body": "Les modèles de tarification, de provisionnement et de risque siègent au cœur du métier, alimentés par des pipelines qui déplacent des entrées sensibles vers des environnements analytiques. Cela crée deux questions de sécurité : les données alimentant les modèles sont-elles exactes et traçables, et les systèmes qui les exécutent sont-ils correctement bornés ? Une sortie de modèle qui reflète silencieusement des données corrompues ou mal exposées est un problème d'intégrité — qui surgit tard, en argent, dans des décisions de tarification et de provisionnement entre-temps considérées comme fiables."
+        },
+        {
+          "num": "04",
+          "title": "Réseaux de distribution et de tiers",
+          "body": "Les assureurs vendent par courtiers, agents, plateformes de comparaison et partenaires de réassurance, et chaque maillon porte des données : devis, déclarations de santé, dossiers de sinistre. Les attentes de supervision du secteur ont suivi les services financiers — le risque tiers est le risque de l'assureur, pas seulement celui du distributeur. Le travail de sécurité inclut donc la discipline des questions fournisseurs : demander par écrit l'état et la preuve de leur posture avant que les données ne bougent, et conserver ces réponses comme des registres plutôt que des conversations qui s'évaporent."
+        }
+      ]
+    },
+    "requirements": {
+      "label": "Exigences de sécurité",
+      "title": "Ce que le secteur attend d'un travail de sécurité",
+      "lede": "Les attentes découlent directement des données, de la fraude et des dépendances.",
+      "cards": [
+        {
+          "title": "Protection de données durables",
+          "body": "Les dossiers assurés restent sensibles des décennies. Les exigences concrètes sont sans glamour : cartographies de données tenues à jour, accès restreint au besoin, règles de conservation énoncées et appliquées, anciens registres traités avec le même soin que les nouveaux. La protection se mesure à la garde — comment les données sont gouvernées à travers les années et les changements de systèmes, et pas seulement au moment de la collecte."
+        },
+        {
+          "title": "Des registres qui survivent au scepticisme",
+          "body": "Instruction de fraude, contentieux et supervision récompensent la même propriété : des registres qui tiennent sous lecture hostile. Constats, approbations et décisions doivent être attribuables et reproductibles — qui a conclu quoi, sur quelle preuve, quand. Le travail de sécurité doit atteindre la même barre qu'il aide les autres à atteindre : chaque conclusion documentée assez solidement pour qu'un sceptique ayant du temps puisse la redériver."
+        },
+        {
+          "title": "Intégrité des pipelines analytiques",
+          "body": "L'honnêteté actuarielle dépend de l'intégrité des données en amont. L'exigence n'a rien d'exotique : les pipelines portant des entrées sensibles vers les systèmes analytiques doivent être bornés, surveillés et maîtrisés en changement, et l'accès à ces environnements doit être étroit et par rôle. Le mode de défaillance est silencieux — une tarification qui reflète des données que personne n'a vérifiées. La discipline est simple : entrées traçables, accès restreint, changements consignés."
+        },
+        {
+          "title": "La question fournisseur comme discipline",
+          "body": "Fournisseurs et partenaires de distribution doivent être invités à prouver leur posture par écrit avant que des données ne bougent — et à nouveau ensuite. L'exigence est une discipline répétable, pas de l'héroïsme : un inventaire tenu, des questions définies, la preuve plutôt que l'affirmation, des réponses conservées comme registres. La discipline qu'un assureur apprécie chez ses fournisseurs est celle qu'un partenaire de sécurité doit montrer dans sa propre conduite."
+        }
+      ]
+    },
+    "engagementFit": {
+      "label": "Compatibilité avec le modèle Harch",
+      "title": "Ce que les disciplines implémentées signifient ici",
+      "lede": "Phase de développement, énoncée sans détour : les disciplines implémentées sont ce qui correspond aux attentes du secteur.",
+      "rows": [
+        {
+          "num": "01",
+          "title": "Discipline de preuve pour le travail adjacent aux sinistres",
+          "body": "Le moteur de preuves implémenté joint aux constats, dès leur création, des registres vérifiés par empreinte. Pour l'assurance — un secteur où les dossiers de sinistre sont contre-examinés par conception — c'est la propriété pertinente : les conclusions portent leur propre preuve. Aucun mandat d'assurance n'existe pour l'appliquer ; l'énoncé concerne le mécanisme et sa compatibilité avec la façon dont le secteur lit déjà ses registres, pas une histoire dans le secteur."
+        },
+        {
+          "num": "02",
+          "title": "Séparation des responsabilités sur chaque constat",
+          "body": "La validation humaine est implémentée avec séparation des responsabilités : l'analyste qui produit un constat n'est jamais celui qui le valide dans le rapport final. L'assurance fonctionne déjà sur cette culture — revue à quatre yeux, contrôles, lecture sceptique des sinistres. La plateforme encode le principe au lieu de se contenter de le recommander. Énoncé honnêtement : c'est un comportement de plateforme, vérifié par des tests, pas un registre de travail sectoriel."
+        },
+        {
+          "num": "03",
+          "title": "Défauts synthétiques et cloisonnement",
+          "body": "Le cloisonnement par client est implémenté, et la posture par défaut de la plateforme maintient les données réelles hors de l'outillage — sources synthétiques et factices d'abord, rien ne bougeant par défaut. Pour un secteur dont la sensibilité loge dans les données assurés, cette retenue est le point de départ honnête : règles de traitement énoncées avant tout mouvement, frontières qui tiennent par construction. C'est une propriété de phase de développement aujourd'hui, et c'est la bonne pour ce secteur."
+        }
+      ]
+    },
+    "related": {
+      "label": "En lien",
+      "title": "Continuer par besoin",
+      "items": [
+        {
+          "title": "Gestion des vulnérabilités",
+          "line": "La direction vers laquelle ce contexte pointe.",
+          "href": "/capabilities/vulnerability-management"
+        },
+        {
+          "title": "Protection des données",
+          "line": "Comment les règles de traitement des données sont énoncées et tenues.",
+          "href": "/trust/data-protection"
+        },
+        {
+          "title": "DSI",
+          "line": "Pour les DSI qui possèdent la question fournisseurs.",
+          "href": "/audiences/it-directors"
+        }
+      ]
+    }
+  },
+  "industrial-ot": {
+    "meta": {
+      "title": "Sécurité industrielle et OT — cadrage sectoriel",
+      "description": "Sécurité d'abord, segmentation OT-IT, disponibilité avant correctifs, protocoles historiques : cadrage sectoriel de l'industrie et OT."
+    },
+    "hero": {
+      "label": "Secteur — Industrie et OT",
+      "title": "La sécurité dans les environnements industriels et OT",
+      "lede": "Dans les environnements industriels, les décisions de sécurité peuvent porter des conséquences physiques, et la disponibilité prime habituellement sur la confidentialité. Cela réordonne les priorités ; cela n'abaisse pas l'exigence. Cette page cadre les contraintes du secteur honnêtement — à visée pédagogique, sans incidents inventés ni clients revendiqués.",
+      "honestyLine": "CADRAGE SECTORIEL — CONTEXTE PUBLIÉ À VISÉE PÉDAGOGIQUE ; AUCUN CLIENT, MANDAT OU INCIDENT OT N'EST REVENDIQUÉ."
+    },
+    "context": {
+      "label": "Contexte sectoriel",
+      "title": "Ce qui distingue ce secteur",
+      "lede": "Quatre contraintes séparent la sécurité industrielle de l'informatique de bureau : sécurité, segmentation, disponibilité et âge des protocoles.",
+      "rows": [
+        {
+          "num": "01",
+          "title": "La sécurité avant tout",
+          "body": "Dans une usine, la première question n'est pas la confidentialité des données ; c'est la sécurité des personnes et des équipements. Les systèmes instrumentés de sécurité, les protections physiques et les procédures d'urgence priment sur toute autre considération, y compris le travail de sécurité lui-même. Toute activité de sécurité susceptible d'interférer avec les fonctions de sécurité est, selon la logique du secteur, erronée — quel que soit son mérite technique. La sécurité informatique du secteur part de cette inversion et conçoit autour d'elle."
+        },
+        {
+          "num": "02",
+          "title": "Deux mondes, un réseau",
+          "body": "La technologie opérationnelle et l'informatique de bureau ont convergé plus vite que leurs disciplines. Contrôleurs de production, historiens et interfaces opérateur partagent désormais des parcs avec les réseaux d'entreprise, les services cloud et l'accès distant. La réponse structurelle du secteur est la segmentation : zones, conduits et frontières contrôlées entre OT et IT, souvent décrites par des modèles de référence en couches. La question de sécurité est de savoir si ces frontières sont réelles, testées et surveillées — ou seulement tracées dans des schémas qui flattent l'architecture."
+        },
+        {
+          "num": "03",
+          "title": "La disponibilité avant les correctifs",
+          "body": "La production se mesure en temps de fonctionnement. Nombre d'actifs OT ne peuvent pas être redémarrés pour une mise à jour sans perte de production, et certains ne peuvent pas être corrigés du tout dans leur configuration certifiée. La réponse du secteur est le contrôle compensatoire : surveiller, restreindre l'accès, segmenter, et planifier les changements dans des fenêtres d'arrêt définies. La pratique de sécurité y est moins la remédiation rapide que le contrôle précis et patient de ce qui touche les systèmes de production — et quand cela est autorisé."
+        },
+        {
+          "num": "04",
+          "title": "La réalité des protocoles historiques",
+          "body": "Les protocoles de terrain qui font encore tourner les opérations industrielles furent conçus il y a des décennies, pour la fiabilité, sans authentification ni chiffrement comme objectifs de conception. C'est un énoncé sur l'histoire technologique, pas sur la défaillance d'un opérateur particulier. La conséquence est structurelle : les hypothèses de confiance inscrites dans les protocoles doivent être compensées par la conception du réseau — segmentation, contrôle d'accès, surveillance — car le câble lui-même ne peut pas être rendu digne de confiance rétroactivement. C'est la réalité du secteur, décrite sans incidents inventés."
+        }
+      ]
+    },
+    "requirements": {
+      "label": "Exigences de sécurité",
+      "title": "Ce que le secteur attend d'un travail de sécurité",
+      "lede": "Les attentes sont dominées par la retenue, la précision et la preuve — dans cet ordre.",
+      "cards": [
+        {
+          "title": "Autorisation écrite et bornée",
+          "body": "Les systèmes de production exigent la discipline de périmètre : une autorisation écrite et bornée avant toute action, avec des frontières explicites autour de ce qui peut être touché. La raison est structurelle — une interaction non bornée avec un contrôleur en production n'est pas une correction, c'est un événement de production. La pratique autorisation-d'abord est ce qui permet au secteur de tolérer le travail de sécurité sur des systèmes critiques."
+        },
+        {
+          "title": "La retenue comme posture",
+          "body": "L'improvisation est le contraire de ce dont les environnements OT ont besoin. Le comportement attendu est mettre-en-pause-et-consigner : face à l'inattendu, s'arrêter, documenter, escalader — ne pas expérimenter. Cela reflète la formation des opérateurs du secteur. Le travail de sécurité doit montrer la même retenue : actions prévisibles, étapes consignées, aucun accès alimenté par la curiosité au-delà du périmètre, aucune interaction exploratoire avec l'équipement de production."
+        },
+        {
+          "title": "Revue de segmentation et de frontières",
+          "body": "Le secteur attend d'une revue de sécurité qu'elle examine si les frontières OT-IT tiennent réellement : règles de pare-feu, chemins d'accès distant, poste de rebond, flux de données entre zones. La question n'est presque jamais de savoir si un schéma existe ; c'est de savoir si les frontières implémentées s'y conforment et si les franchissements sont journalisés. La revue de frontières est sans glamour, répétitive et centrale."
+        },
+        {
+          "title": "Des preuves à faible empreinte",
+          "body": "Les constats portant sur des systèmes de production doivent porter une preuve qui tient seule tout en ajoutant un minimum d'interaction : capturée une fois, empreintée, jointe au constat — pas recollectée pour chaque relecteur ultérieur. Dans des environnements où chaque interaction compte, la discipline de preuve est aussi une discipline d'empreinte. Consigner soigneusement, une fois, et laisser le registre voyager à la place de la sonde."
+        }
+      ]
+    },
+    "engagementFit": {
+      "label": "Compatibilité avec le modèle Harch",
+      "title": "Ce que les disciplines implémentées signifient ici",
+      "lede": "Les disciplines implémentées de la plateforme sont, dans ce secteur, moins une promesse qu'une description de la retenue.",
+      "rows": [
+        {
+          "num": "01",
+          "title": "Autorisation-d'abord par construction",
+          "body": "L'orchestration des missions de Harch est une machine à états : les missions déroulent des phases définies à partir de l'autorisation, et les périmètres contrôlés font partie du modèle implémenté — les frontières existent dans la plateforme, pas seulement dans des documents. Pour l'OT, où la discipline de périmètre est la condition d'entrée de tout travail de sécurité, cette construction compte plus que l'ambition. Elle est implémentée aujourd'hui ; aucun mandat en usine n'est revendiqué."
+        },
+        {
+          "num": "02",
+          "title": "Mettre en pause, pas basculer",
+          "body": "La passerelle de modèles implémente le comportement pause-sans-bascule : quand quelque chose cloche, l'exécution se met en pause au lieu de rerouter silencieusement. Le parallèle OT est direct — les conditions inattendues doivent s'arrêter et se consigner, pas s'improviser. Cet alignement entre la gestion d'arrêt implémentée de la plateforme et la culture d'exploitation du secteur est l'observation honnête ici : un fait d'ingénierie, pas une expérience sectorielle, et sans mandat industriel derrière."
+        },
+        {
+          "num": "03",
+          "title": "Des registres qui répondent seuls",
+          "body": "Les registres de preuve vérifiés par empreinte et les rapports finalisés signifient que chaque constat porte sa propre preuve — capturée une fois, attribuable, consultable sans retoucher la production. Dans un secteur où les interactions coûtent et où les réponses sont attendues par écrit, cette propriété est la compatibilité : le registre voyage pour que la sonde n'ait pas à le faire. Énoncé clairement : les mécanismes sont implémentés et testés en développement ; l'application sectorielle est une direction, pas une histoire."
+        }
+      ]
+    },
+    "related": {
+      "label": "En lien",
+      "title": "Continuer par besoin",
+      "items": [
+        {
+          "title": "Sécurité des infrastructures et du cloud",
+          "line": "La direction vers laquelle ce contexte pointe.",
+          "href": "/capabilities/infrastructure-cloud-security"
+        },
+        {
+          "title": "Méthodologie",
+          "line": "Autorisation, phases, retenue — comment les missions déroulent.",
+          "href": "/trust/methodology"
+        },
+        {
+          "title": "Professionnels de la sécurité",
+          "line": "Pour les praticiens qui portent les frontières OT.",
+          "href": "/audiences/security-professionals"
+        }
+      ]
+    }
+  },
+  "saas-technology": {
+    "meta": {
+      "title": "Sécurité SaaS et technologie — cadrage sectoriel",
+      "description": "Responsabilité multi-clients, assurance des acheteurs, dette produit : le cadrage sectoriel de la sécurité pour les éditeurs SaaS."
+    },
+    "hero": {
+      "label": "Secteur — SaaS et technologie",
+      "title": "La sécurité dans le SaaS et la technologie",
+      "lede": "Pour un éditeur SaaS, le produit est l'infrastructure du client : les défauts de cloisonnement deviennent par définition des incidents clients. La pression est structurelle : les acheteurs exigent des preuves avant de signer. Cette page cadre cette réalité comme éducation sectorielle — y compris la part que vit Harch Security elle-même en tant que plateforme en développement.",
+      "honestyLine": "CADRAGE SECTORIEL — CONTEXTE D'EXIGENCES SEULEMENT ; AUCUN CLIENT, MANDAT NI PARTENARIAT N'EST REVENDIQUÉ."
+    },
+    "context": {
+      "label": "Contexte sectoriel",
+      "title": "Ce qui façonne la sécurité dans ce secteur",
+      "lede": "Quatre pressions définissent la sécurité des éditeurs : la multi-location, les acheteurs, la dette et la preuve.",
+      "rows": [
+        {
+          "num": "01",
+          "title": "Le produit est l'infrastructure d'autrui",
+          "body": "Une application SaaS ne traite pas seulement les données de l'entreprise qui l'édite ; elle traite celles de chaque client, dans une plateforme partagée. Un seul défaut de cloisonnement n'est donc pas l'incident d'une entreprise — c'est l'incident de tous les clients à la fois. Cela porte les décisions d'architecture bien au-delà de l'informatique ordinaire : les frontières entre clients sont des murs porteurs. Le travail de sécurité du secteur commence par la façon dont ces murs sont construits, testés et prouvés."
+        },
+        {
+          "num": "02",
+          "title": "Les acheteurs questionnent avant de signer",
+          "body": "La vente aux entreprises inclut désormais une revue de sécurité avant signature — souvent plusieurs. Les acheteurs interrogent le cloisonnement, le contrôle d'accès, les pratiques de développement et le traitement des incidents, et attendent de plus en plus des preuves plutôt que des affirmations. La sécurité est passée d'un sujet technique à un seuil commercial : la qualité des réponses façonne directement le flux d'affaires. La réponse du secteur est de traiter l'assurance comme une surface produit — construite, maintenue et versionnée comme le produit lui-même."
+        },
+        {
+          "num": "03",
+          "title": "La dette de sécurité produit",
+          "body": "La vélocité récompense la livraison ; la dette de sécurité s'accumule discrètement dans les chemins de code, les dépendances, les configurations et les choix d'infrastructure. La dette est réelle et se compose : chaque couche posée sur des fondations non revues rétrécit les options futures. La question honnête n'est pas de savoir si la dette existe — elle existe partout — mais si elle est suivie, bornée et remboursée délibérément, ou si elle n'est découverte que sous pression, tard, devant les clients."
+        },
+        {
+          "num": "04",
+          "title": "La preuve de confiance, pas les affirmations",
+          "body": "Une page de sécurité qui affirme le soin ne prouve rien ; les acheteurs ont appris à déflater la prose. Ce qui pèse, c'est la preuve vérifiable : cloisonnement testé, processus documentés, registres qui existent avant d'être demandés. Le secteur apprend à produire la preuve comme une sortie ordinaire de l'ingénierie plutôt que comme un exercice de marketing — plus lent, structurel, et au bout plus durable que n'importe quelle affirmation que la page pourrait formuler."
+        }
+      ]
+    },
+    "requirements": {
+      "label": "Exigences de sécurité",
+      "title": "Ce que le secteur attend d'un travail de sécurité",
+      "lede": "Les attentes se concentrent sur le cloisonnement, les pratiques de développement et la prouvabilité.",
+      "cards": [
+        {
+          "title": "Cloisonnement multi-clients, testé",
+          "body": "Le cloisonnement entre clients doit être vérifié par des tests, pas affirmé dans la prose. L'exigence est mécanique : frontières définies dans l'architecture, exercées par une vérification automatisée, visibles dans une preuve qu'un acheteur peut relire. Le cloisonnement est le seul contrôle dont la défaillance se multiplie simultanément chez tous les clients — d'où une vérification permanente et dédiée plutôt qu'une assurance ponctuelle."
+        },
+        {
+          "title": "La sécurité tissée dans le développement",
+          "body": "La sécurité des applications qui arrive après la mise en production est de la remédiation ; tissée dans le cycle, c'est de l'ingénierie. L'attente est que revue de code, hygiène des dépendances et défauts sûrs tournent en continu avec le développement — pas comme une barrière tardive qui combat le calendrier de mise en production. La dette reste bornée quand elle est rendue visible dans le processus qui la crée."
+        },
+        {
+          "title": "Discipline de chaîne d'approvisionnement",
+          "body": "Les produits SaaS assemblent des dépendances : paquets, images, API, composants d'infrastructure. Chacune est de la confiance héritée. L'attente du secteur est une discipline d'inventaire, de sélection et de surveillance — savoir ce qui tourne dans le produit, mettre à jour délibérément, et pouvoir dire ce qu'une livraison donnée contenait. Les surprises de dépendances sont la blessure auto-infligée la plus courante du secteur, et la plus évitable."
+        },
+        {
+          "title": "Une assurance qui se répond elle-même",
+          "body": "Les questionnaires de sécurité se répondent au mieux par des registres qui existent déjà : architecture documentée, modèles d'accès, contrôles testés, processus rapportables. L'exigence est de générer l'assurance comme sous-produit d'une opération disciplinée, pour que répondre à un acheteur soit de la récupération plutôt que de l'improvisation. Les entreprises qui récupèrent au lieu de composer leurs réponses avancent plus vite dans toute conversation de confiance."
+        }
+      ]
+    },
+    "engagementFit": {
+      "label": "Compatibilité avec le modèle Harch",
+      "title": "Ce que les disciplines implémentées signifient ici",
+      "lede": "Harch Security est elle-même une plateforme en développement — les mêmes attentes s'appliquent d'abord vers l'intérieur.",
+      "rows": [
+        {
+          "num": "01",
+          "title": "Cloisonnement implémenté et testé",
+          "body": "Le cloisonnement par client est implémenté dans la plateforme de Harch et exercé par sa suite de tests — la même propriété que les éditeurs SaaS doivent prouver à leurs acheteurs. Le cadrage honnête : aucune charge de client n'existe encore à protéger, et la frontière reste construite, testée et documentée comme si les clients étaient présents. Cet ordre — le cloisonnement avant les clients — est lui-même la leçon du secteur, appliquée à la plateforme."
+        },
+        {
+          "num": "02",
+          "title": "Des rapports sans distorsion",
+          "body": "La finalisation des rapports et la validation humaine avec séparation des responsabilités sont implémentées : les analystes proposent, les validateurs décident, les rapports se finalisent en état consultable. Pour les éditeurs, le besoin analogue est un rapport qui passe entre l'ingénierie et les dirigeants sans distorsion — des constats ni adoucis par confort ni gonflés par urgence. La plateforme encode cette discipline. Cette page n'est pas une revendication de travail SaaS accompli."
+        },
+        {
+          "num": "03",
+          "title": "Étiquetage honnête du stade",
+          "body": "L'honnêteté que cette page pratique est la posture que les acheteurs SaaS attendent de plus en plus : énoncer ce qui est implémenté, énoncer ce qui est en développement, et ne pas brouiller les deux. Harch étiquette son propre statut sans détour — phase de développement, aucun service commercial, aucune revendication de clients. Cette discipline de transparence est celle de la plateforme et du site aujourd'hui, et c'est exactement le comportement que récompensent les acheteurs du secteur."
+        }
+      ]
+    },
+    "related": {
+      "label": "En lien",
+      "title": "Continuer par besoin",
+      "items": [
+        {
+          "title": "Sécurité des applications",
+          "line": "La direction vers laquelle ce contexte pointe.",
+          "href": "/capabilities/application-security"
+        },
+        {
+          "title": "Architecture",
+          "line": "Comment la plateforme est structurée et cloisonnée.",
+          "href": "/platform/architecture"
+        },
+        {
+          "title": "Développeurs et ingénierie",
+          "line": "Pour les équipes au plus près de la dette de sécurité produit.",
+          "href": "/audiences/developers-engineering"
+        }
+      ]
+    }
+  },
+  "healthcare": {
+    "meta": {
+      "title": "Sécurité de la santé — cadrage sectoriel",
+      "description": "Données patients sensibles, dispositifs médicaux contraints, continuité des soins, accès stricts : le cadrage sectoriel de la sécurité en santé."
+    },
+    "hero": {
+      "label": "Secteur — Santé",
+      "title": "La sécurité dans la santé",
+      "lede": "En santé, protéger les données, c'est protéger les patients : les dossiers alimentent des décisions prises au chevet. Sensibilité, contraintes des dispositifs, continuité des soins et gouvernance stricte des accès se combinent en l'un des secteurs les plus exigeants pour la sécurité. Cette page énonce ce contexte à visée pédagogique — aucun travail de santé n'est revendiqué.",
+      "honestyLine": "CADRAGE SECTORIEL — CONTEXTE D'EXIGENCES SEULEMENT ; AUCUN CLIENT NI MANDAT DE SANTÉ N'EST REVENDIQUÉ."
+    },
+    "context": {
+      "label": "Contexte sectoriel",
+      "title": "Ce qui façonne la sécurité dans ce secteur",
+      "lede": "Les données patients, les dispositifs contraints, la continuité des soins et la gouvernance des accès fixent le ton.",
+      "rows": [
+        {
+          "num": "01",
+          "title": "Données patients, sensibilité maximale",
+          "body": "Les dossiers médicaux combinent diagnostics, traitements, identités, détails d'assurance et souvent contexte familial — des données que les patients doivent divulguer pour être soignés et ne peuvent pas remplacer une fois exposées. Les dossiers vivent des décennies : la sensibilité persiste à travers les générations de systèmes. Les attentes de protection sont strictes, et la vie privée n'est pas une couche administrative posée sur les soins ; elle fait partie de la relation de soin elle-même. La posture se mesure à la qualité de la garde de cette confiance durable."
+        },
+        {
+          "num": "02",
+          "title": "Dispositifs médicaux, cycles de vie contraints",
+          "body": "Les équipements médicaux connectés — moniteurs, pompes, systèmes d'imagerie — vivent de longs cycles sur des plateformes logicielles qui vieillissent lentement et évoluent coûteusement, parfois sous des contraintes de certification qui limitent les mises à jour. Comme l'OT industriel, le secteur compense par la conception du réseau plutôt que par le correctif rapide : zones, accès restreint, frontières surveillées. La contrainte est structurelle et honnête à énoncer : nombre de dispositifs ne peuvent tout simplement pas suivre les rythmes de remédiation de l'informatique de bureau."
+        },
+        {
+          "num": "03",
+          "title": "La continuité des soins est la priorité",
+          "body": "Les opérations cliniques tolèrent mal l'interruption : les systèmes qui portent prescriptions, résultats et dossiers sont des infrastructures de sécurité des patients. Le travail de sécurité en hérite — les actions ne doivent pas perturber les parcours de soin, et la disponibilité pèse un poids quasi clinique dans les décisions de risque. Cela reflète la retenue du secteur industriel, appliquée aux personnes plutôt qu'à la production : périmètres prudents, comportement prévisible, rien d'improvisé au chevet. L'autorisation écrite est le préalable, pas la courtoisie."
+        },
+        {
+          "num": "04",
+          "title": "Gouvernance des accès sous règles strictes",
+          "body": "Qui peut lire quel dossier, quand, et pourquoi — la santé applique certaines des gouvernances d'accès les plus strictes de tous les secteurs, adossées au droit de la vie privée et à l'éthique professionnelle. L'accès par rôle est la norme, et l'accès est journalisé et auditable : la vie privée des patients dépend de l'attribuabilité après coup. Le travail de sécurité touchant des données de santé doit se tenir au même standard — ses propres accès bornés, consignés et explicables, personne par personne."
+        }
+      ]
+    },
+    "requirements": {
+      "label": "Exigences de sécurité",
+      "title": "Ce que le secteur attend d'un travail de sécurité",
+      "lede": "Les attentes tournent autour de la discipline des données, de la retenue et de la gouvernance.",
+      "cards": [
+        {
+          "title": "Des règles avant que les données ne bougent",
+          "body": "Les règles de traitement des données voisines des patients doivent être énoncées avant tout mouvement — ce qui peut être traité, où, sous quels contrôles, et ce qui ne doit jamais quitter sa source. L'exigence est l'ordre : les règles d'abord, le mouvement ensuite. Les interventions se conçoivent autour de la minimisation des données, car le traitement des données le plus défendable est celui qui n'a jamais exigé d'exposition."
+        },
+        {
+          "title": "Retenue autour des parcours de soin",
+          "body": "L'activité de sécurité près des systèmes cliniques doit être bornée, planifiée et prévisible — rien d'exploratoire sur des systèmes qui portent prescriptions et résultats. L'attente est la même retenue que celle des environnements industriels, avec une raison plus vive : l'interruption se mesure en risque clinique, pas en temps d'arrêt. Périmètres écrits, fenêtres approuvées et actions consignées sont le préalable par lequel le secteur tolère le travail de sécurité."
+        },
+        {
+          "title": "Accès par rôle, attribuable",
+          "body": "La gouvernance des accès du secteur est par rôle et journalisée, et le travail de sécurité doit atteindre la même barre qu'il évalue : rôles nommés, moindre privilège, chaque accès attribuable à un acteur et à un but. Cinq rôles distincts aux responsabilités séparées — consulter, analyser, valider, administrer, posséder — est un modèle raisonnable de cette attente, et une forme que la plupart des gouvernances du secteur reconnaissent déjà."
+        },
+        {
+          "title": "Des preuves pour des constats régulés",
+          "body": "Les constats touchant des systèmes régulés doivent porter des registres assez solides pour la revue de conformité et de vie privée : ce qui fut observé, par qui, sous quelle autorisation. Une preuve empreintée jointe dès la création répond à la forme de cette attente — des observations prouvables sans recollection, minimisant l'interaction répétée avec des systèmes sensibles. Un seul mécanisme répond aux auditeurs comme aux responsables de vie privée."
+        }
+      ]
+    },
+    "engagementFit": {
+      "label": "Compatibilité avec le modèle Harch",
+      "title": "Ce que les disciplines implémentées signifient ici",
+      "lede": "Phase de développement énoncée sans détour : les disciplines implémentées s'alignent avec les instincts de gouvernance du secteur.",
+      "rows": [
+        {
+          "num": "01",
+          "title": "RBAC, cinq rôles séparés",
+          "body": "Le modèle d'accès implémenté de Harch est par rôle, avec cinq rôles séparés — propriétaire, administrateur, analyste, validateur, lecteur — une structure que la gouvernance de la santé reconnaît immédiatement : responsabilités distinctes, permissions distinctes, attribution par construction. Le rôle de validateur sépare le jugement de la production, reflétant la culture de vérification clinique. C'est un comportement de plateforme implémenté, pas un registre de mandat santé ; l'alignement est structurel, l'application sectorielle prospective."
+        },
+        {
+          "num": "02",
+          "title": "Cloisonnement et défauts synthétiques",
+          "body": "Le cloisonnement par client est implémenté, et le défaut de la plateforme maintient les données réelles hors de l'outillage — sources factices et synthétiques d'abord, rien ne bougeant par défaut. Pour la santé, où la minimisation des données est le contrôle à plus grande valeur, ce défaut est le point de départ honnête de toute conversation : l'exposition évitée sauf exigence explicite, et alors bornée, consignée et explicable. Une propriété de phase de développement aujourd'hui, et la correcte pour ce secteur."
+        },
+        {
+          "num": "03",
+          "title": "Constats validés, rapports finalisés",
+          "body": "La validation humaine avec séparation des responsabilités est implémentée, et la finalisation des rapports verrouille les conclusions en état consultable. Pour un secteur qui répond aux responsables de vie privée et aux relecteurs, la forme compte : aucun constat n'atteint un rapport sur seul jugement machine, et les rapports ne dérivent pas après finalisation. Implémenté et testé en développement — offert ici comme alignement de mécanisme, pas comme expérience sectorielle, sans mandat de santé revendiqué."
+        }
+      ]
+    },
+    "related": {
+      "label": "En lien",
+      "title": "Continuer par besoin",
+      "items": [
+        {
+          "title": "Évaluations de sécurité",
+          "line": "La direction vers laquelle ce contexte pointe.",
+          "href": "/capabilities/security-assessments"
+        },
+        {
+          "title": "Vie privée",
+          "line": "Comment la discipline de vie privée est énoncée et tenue.",
+          "href": "/trust/privacy"
+        },
+        {
+          "title": "Industrie et OT",
+          "line": "Les contraintes des dispositifs font écho au secteur industriel.",
+          "href": "/industries/industrial-ot"
+        }
+      ]
+    }
+  }
+}

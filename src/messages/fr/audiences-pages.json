@@ -1,0 +1,390 @@
+{
+  "business-leaders": {
+    "meta": {
+      "title": "Pour les dirigeants — la voie Harch",
+      "description": "Résultats, supervision et discipline des coûts pour les dirigeants, portés par une plateforme de sécurité AI-native en phase de développement."
+    },
+    "hero": {
+      "label": "Audience — Dirigeants",
+      "title": "Pour les dirigeants",
+      "lede": "Ce qui vous importe, ce sont les résultats, la supervision et la discipline des coûts — pas le bruit autour des outils. Cette page suit la voie : ce que change réellement une sécurité AI-native, comment le travail est gouverné, prouvé et payé. Chaque affirmation porte la même étiquette : phase de développement, aucune référence client.",
+      "honestyLine": "UN SEUL REGISTRE, ÉNONCÉ HONNÊTEMENT — PHASE DE DÉVELOPPEMENT, AUCUNE RÉFÉRENCE CLIENT."
+    },
+    "journey": {
+      "label": "La voie",
+      "title": "De la gouvernance à la preuve, en cinq étapes",
+      "lede": "Cinq étapes, de ce qui change en haut de l'organisation jusqu'au lieu où le registre est tenu.",
+      "steps": [
+        {
+          "num": "01",
+          "title": "Voir ce que change l'AI-native",
+          "body": "L'AI-native est d'abord un choix d'organisation, avant d'être un choix technique. Cela change qui exécute le travail, comment il est supervisé et comment il est prouvé. La page vision fixe la direction long terme que nous construisons, sans aucune affirmation opérationnelle. Lisez-la en premier : chaque étape suivante la suppose. Le reste de la voie en découle.",
+          "href": "/about/vision"
+        },
+        {
+          "num": "02",
+          "title": "Suivre la gouvernance du travail",
+          "body": "La supervision se conçoit, elle ne se promet pas. Les missions traversent une machine à états qui rejette les transitions illégales, et cinq rôles fixes — propriétaire, administrateur, analyste, validateur, lecteur — définissent qui peut faire quoi. Rien n'atteint un rapport sans validation humaine, avec séparation des tâches. La page gouvernance explique les règles et pourquoi elles ne se négocient pas. Cette structure est déjà implémentée.",
+          "href": "/trust/governance"
+        },
+        {
+          "num": "03",
+          "title": "Surveiller la dépense",
+          "body": "La discipline des coûts est imposée par la plateforme, pas suivie dans un tableur. La Model Gateway tient un registre de fournisseurs et applique les budgets : quand une limite est atteinte, le travail s'interrompt plutôt que de basculer en silence vers une voie plus coûteuse. Vous ne découvrirez jamais la dépense de modèles après coup. La page passerelle montre le mécanisme.",
+          "href": "/platform/model-gateway"
+        },
+        {
+          "num": "04",
+          "title": "Inspecter les preuves",
+          "body": "Chaque constat est haché puis vérifié par le moteur de preuves : un rapport devient une chaîne de preuve, et non une opinion bien rédigée. Si une affirmation ne peut pas être prouvée, elle ne part pas. Pour un dirigeant, c'est toute la différence entre une assurance auditable et une assurance qu'il faut croire sur parole. La page moteur de preuves détaille le modèle.",
+          "href": "/platform/evidence-engine"
+        },
+        {
+          "num": "05",
+          "title": "Ouvrir une conversation directe",
+          "body": "Nous sommes en phase de développement : le point d'entrée honnête est une conversation directe, pas un tunnel commercial. Le contact est l'endroit où les questions de direction, de pertinence et de calendrier reçoivent une réponse sans gonflement. Il n'existe encore aucune référence client à proposer, et nous ne ferons pas semblant. Ce que nous pouvons offrir, c'est le registre : plateforme, méthodologie, règles.",
+          "href": "/contact"
+        }
+      ]
+    },
+    "questions": {
+      "label": "Les questions que vous posez",
+      "title": "Posées, répondues franchement",
+      "items": [
+        {
+          "q": "Pouvez-vous me présenter des clients de mon secteur ?",
+          "a": "Non. Harch Security est en phase de développement : aucun client, aucune mission achevée, aucune référence sectorielle à montrer. Nous ne fabriquerons pas l'apparence de l'un ou de l'autre. Ce que nous pouvons montrer aujourd'hui, c'est le registre implémenté de la plateforme : orchestration de missions, contrôle d'accès par rôles, cloisonnement des tenants, moteur de preuves avec vérification par hachage cryptographique, et la Model Gateway. Les preuves et la transparence sont l'offre ; la crédibilité empruntée à de futurs clients n'en fait pas partie."
+        },
+        {
+          "q": "Que change concrètement l'AI-native pour ma gouvernance ?",
+          "a": "Elle fait passer la supervision d'une revue périodique à un contrôle conçu. Les agents travaillent dans une machine à états d'orchestration de missions qui rejette les transitions illégales : un agent ne peut pas dériver hors de son mandat. Cinq rôles fixes définissent les permissions humaines. Les constats doivent passer la vérification des preuves et la validation humaine avant toute finalisation de rapport. Le résultat est une gouvernance inspectable à chaque transition, plutôt que des assurances données après coup."
+        },
+        {
+          "q": "Comment les coûts des modèles sont-ils maîtrisés ?",
+          "a": "La Model Gateway tient le registre des fournisseurs et applique les budgets au niveau de la plateforme. Quand une limite budgétaire est atteinte, le travail s'interrompt ; il ne bascule pas vers un autre fournisseur en continuant à dépenser. Aucune bascule silencieuse, aucune facture découverte après coup. En phase de développement, un fournisseur simulé fait tourner la chaîne : le coût reste nul pendant que les comportements réels sont éprouvés."
+        },
+        {
+          "q": "Qui est responsable quand quelque chose tourne mal ?",
+          "a": "Une personne, à une étape nommée. La plateforme sépare l'analyse de la validation : les analystes produisent les constats, les validateurs les confirment, et aucun rapport n'est finalisé sans cette signature humaine. Les rôles sont fixes — propriétaire, administrateur, analyste, validateur, lecteur — pour que la responsabilité ne soit jamais diffuse. En phase de développement, il n'y a aucun historique d'exploitation derrière lequel se cacher, et nous n'essayons pas. La responsabilité est conçue dans le flux de travail, pas plaquée après."
+        }
+      ]
+    },
+    "pathways": {
+      "label": "Aller plus loin",
+      "title": "Trois endroits pour continuer",
+      "items": [
+        {
+          "title": "La plateforme",
+          "line": "Architecture, rôles, preuves et Model Gateway en un seul lieu.",
+          "href": "/platform"
+        },
+        {
+          "title": "Le registre d'honnêteté",
+          "line": "Comment nous étiquetons la phase de développement et refusons la crédibilité empruntée.",
+          "href": "/about/principles"
+        },
+        {
+          "title": "Preuves et validation",
+          "line": "Ce qu'un constat doit survivre avant d'atteindre un rapport.",
+          "href": "/trust/evidence"
+        }
+      ]
+    },
+    "closing": {
+      "label": "Avant de partir",
+      "title": "Un seul point d'entrée réel",
+      "lede": "En phase de développement, le contact est l'unique point d'entrée réel — aucune référence à proposer, aucun historique à suggérer. Écrivez-nous : la réponse portera la même étiquette que cette page."
+    }
+  },
+  "security-professionals": {
+    "meta": {
+      "title": "Pour les professionnels de la sécurité — la voie Harch",
+      "description": "Pour les RSSI et professionnels de la sécurité : modèle de preuves, validation et méthodologie d'une plateforme AI-native en développement."
+    },
+    "hero": {
+      "label": "Audience — Professionnels de la sécurité",
+      "title": "Pour les professionnels de la sécurité",
+      "lede": "Vous ne prendrez pas un rapport sur parole, et vous avez raison. Cette page est écrite pour les RSSI qui veulent voir le modèle de preuves, les règles de validation et la méthodologie — et qui veulent les moyens de tout revérifier. Le registre est énoncé tel quel, phase de développement comprise.",
+      "honestyLine": "DES PREUVES QUE VOUS POUVEZ REVÉRIFIER — PHASE DE DÉVELOPPEMENT, AUCUNE RÉFÉRENCE CLIENT."
+    },
+    "journey": {
+      "label": "La voie",
+      "title": "De la méthode à la revérification, en cinq étapes",
+      "lede": "Cinq étapes, de la méthodologie aux preuves que vous pouvez contrôler vous-même.",
+      "steps": [
+        {
+          "num": "01",
+          "title": "Lire la méthodologie",
+          "body": "Commencez où toute mission commencerait : par la méthode. La méthodologie définit comment les missions sont planifiées, cadrées et exécutées, et ce qu'un agent a le droit de faire dans chaque état. Elle est écrite pour être contestée. Si vos standards exigent plus, dites-le — en phase de développement, la critique est l'une des rares monnaies que nous puissions accepter.",
+          "href": "/trust/methodology"
+        },
+        {
+          "num": "02",
+          "title": "Parcourir le cycle de vie des tâches",
+          "body": "Les missions traversent une machine à états d'orchestration, et les transitions illégales sont rejetées, pas consignées puis pardonnées. Un constat ne peut pas sauter la validation ; un rapport ne peut pas se finaliser seul. C'est le contrôle qu'une plateforme AI-native vous doit : un processus avec lequel on ne peut pas négocier. La page cycle de vie documente chaque état et chaque transition permise.",
+          "href": "/platform/task-lifecycle"
+        },
+        {
+          "num": "03",
+          "title": "Inspecter le moteur de preuves",
+          "body": "Les constats portent des empreintes cryptographiques, et le moteur de preuves les vérifie. L'enjeu n'est pas la présentation, c'est la revérification. Vous pouvez prendre un constat, son hachage et sa piste d'audit, et vérifier que l'artefact n'a pas été altéré entre la collecte et le rapport. Pour un RSSI, c'est la différence entre une preuve et un récit.",
+          "href": "/platform/evidence-engine"
+        },
+        {
+          "num": "04",
+          "title": "Contrôler les règles de validation",
+          "body": "La validation humaine est une porte, pas un geste. La séparation des tâches est imposée : l'analyste qui produit un constat n'est pas le validateur qui le confirme. Rien n'est finalisé par l'agent qui l'a produit. La page validation expose les règles, les rôles et les conditions de refus — y compris ce qui arrive quand un humain et un modèle divergent.",
+          "href": "/platform/validation"
+        },
+        {
+          "num": "05",
+          "title": "Nous interroger directement",
+          "body": "Le contrôle le plus fort est une conversation que l'on peut peser. Le contact est l'endroit où méthodologie, preuves et autorisation se discutent sans rembourrage. Aucune mission client à citer, aucun appel de référence à proposer : ce que vous obtenez, c'est la plateforme et ses règles, énoncées précisément. Commencez par les questions difficiles ; c'est l'ordre que nous préférons.",
+          "href": "/contact"
+        }
+      ]
+    },
+    "questions": {
+      "label": "Les questions que vous posez",
+      "title": "Posées et répondues sans rembourrage",
+      "items": [
+        {
+          "q": "Pouvez-vous me présenter des clients de mon secteur ?",
+          "a": "Non, et nous n'habillerons pas la réponse. Harch Security est en phase de développement : aucun client, aucune mission achevée, aucune référence sectorielle. Ce que nous pouvons mettre devant vous, c'est la plateforme implémentée et ses règles — la machine à états d'orchestration, le modèle de permissions à cinq rôles, le cloisonnement des tenants, les preuves vérifiées par hachage, la validation humaine avec séparation des tâches, et la Model Gateway. Vérifiez d'abord la conception ; les références, si elles existent un jour, viendront après."
+        },
+        {
+          "q": "Comment revérifier un constat moi-même ?",
+          "a": "Les constats sont enregistrés avec des empreintes cryptographiques, et le moteur de preuves les vérifie au niveau de la plateforme. Quand un rapport est finalisé, chaque constat porte sa piste de preuve : vous pouvez contrôler que les artefacts n'ont pas été altérés entre la collecte et la publication. L'intention est que nos conclusions restent vérifiables par vous, avec vos outils, à votre rythme — et non simplement convaincantes une fois, sur notre diapositive."
+        },
+        {
+          "q": "Que se passe-t-il quand un agent tente quelque chose hors de son mandat ?",
+          "a": "La machine à états d'orchestration de missions rejette les transitions illégales. L'action ne s'exécute pas ; elle n'est pas légitimée après coup. Le travail s'arrête pour revue humaine au lieu de continuer en silence. Avec les cinq rôles fixes et le cloisonnement des tenants, c'est le modèle de frontière : les agents opèrent dans un espace d'états défini, et toute tentative d'en sortir est refusée au niveau du moteur, pas débattue après coup."
+        },
+        {
+          "q": "Quelle est votre position sur le pentest autonome par IA ?",
+          "a": "L'autonomie sans supervision n'est pas la conception. Les agents produisent le travail ; des humains le valident, avec séparation des tâches, avant toute finalisation. L'accès aux modèles passe par une passerelle avec registre de fournisseurs et application des budgets ; quand un budget est atteint, le travail s'interrompt au lieu de basculer. C'est à nos yeux la seule posture défendable pour le travail de sécurité, où le coût d'une erreur silencieuse se mesure en confiance."
+        }
+      ]
+    },
+    "pathways": {
+      "label": "Aller plus loin",
+      "title": "Trois endroits pour continuer",
+      "items": [
+        {
+          "title": "Architecture de sécurité",
+          "line": "Cloisonnement des tenants, permissions et frontières de contrôle.",
+          "href": "/platform/security-architecture"
+        },
+        {
+          "title": "Méthodologie",
+          "line": "Comment les missions sont planifiées, cadrées et bornées.",
+          "href": "/trust/methodology"
+        },
+        {
+          "title": "Reporting",
+          "line": "Ce que contient un rapport finalisé — et ce qu'il ne peut pas contenir.",
+          "href": "/platform/reporting"
+        }
+      ]
+    },
+    "closing": {
+      "label": "Avant de partir",
+      "title": "Votre standard est le standard que nous énonçons",
+      "lede": "En phase de développement, aucune mission ne soutient cette page — seulement une conception que vous pouvez interroger. Le contact est là où cette interrogation commence."
+    }
+  },
+  "developers-engineering": {
+    "meta": {
+      "title": "Pour les développeurs et l'ingénierie — la voie Harch",
+      "description": "Sécurité applicative, permissions des agents et registre technique d'une plateforme AI-native, pour les développeurs et l'ingénierie."
+    },
+    "hero": {
+      "label": "Audience — Développeurs et ingénierie",
+      "title": "Pour les développeurs et l'ingénierie",
+      "lede": "Vous construisez, donc vos questions sont différentes : ce que couvre réellement la direction sécurité applicative, comment les permissions des agents sont modélisées, ce qui est techniquement réel aujourd'hui. Cette page s'en tient au registre. Quand quelque chose est une direction plutôt qu'une implémentation, elle le dit.",
+      "honestyLine": "REGISTRE TECHNIQUE UNIQUEMENT — PHASE DE DÉVELOPPEMENT, AUCUNE RÉFÉRENCE CLIENT."
+    },
+    "journey": {
+      "label": "La voie",
+      "title": "De la direction à l'implémentation, en cinq étapes",
+      "lede": "Cinq étapes, de la direction déclarée à ce qui est implémenté et testé aujourd'hui.",
+      "steps": [
+        {
+          "num": "01",
+          "title": "Lire la direction AppSec",
+          "body": "La sécurité applicative est une direction déclarée : concepts de revue au niveau du code, revue de conception sécurisée, et des constats qui arrivent comme des preuves plutôt que comme des commentaires. Ce n'est pas un service avec une histoire — aucune mission achevée à citer. Lisez-la comme un énoncé de périmètre et d'intention, écrit pour des personnes qui font la différence.",
+          "href": "/capabilities/application-security"
+        },
+        {
+          "num": "02",
+          "title": "Étudier l'architecture",
+          "body": "La page architecture est la carte : orchestration de missions sous forme de machine à états, contrôle d'accès par rôles, cloisonnement des tenants, moteur de preuves au centre. Si vous voulez savoir comment une plateforme AI-native s'assemble sans magie, commencez là. Chaque composant nommé sur cette page est implémenté ; rien n'y est dessiné en espérance.",
+          "href": "/platform/architecture"
+        },
+        {
+          "num": "03",
+          "title": "Modéliser les permissions",
+          "body": "Les permissions sont explicites : cinq rôles — propriétaire, administrateur, analyste, validateur, lecteur — et cloisonnement des tenants entre espaces de travail. Aucune autorité ambiante, aucun rôle qui peut à la fois produire et confirmer un constat. Pour les équipes d'ingénierie, c'est la partie intéressante : un modèle RBAC conçu pour la séparation des tâches, pas seulement pour l'organigramme.",
+          "href": "/platform/security-architecture"
+        },
+        {
+          "num": "04",
+          "title": "Comprendre la Model Gateway",
+          "body": "Tout le trafic de modèles passe par la Model Gateway : un registre de fournisseurs, l'application des budgets, et la règle de la pause plutôt que du basculement. Quand une limite est atteinte, le travail s'arrête au lieu de changer de fournisseur en plein vol. En phase de développement, un fournisseur simulé sert la chaîne : la plateforme s'exerce sans dépense live. C'est un échafaudage honnête, pas un accessoire de démonstration.",
+          "href": "/platform/model-gateway"
+        },
+        {
+          "num": "05",
+          "title": "Ouvrir la conversation technique",
+          "body": "Il n'existe pas de dépôt public ni d'historique de missions ; en phase de développement, la conversation technique est l'échange que nous pouvons offrir. Le contact est l'endroit où décisions d'architecture, modélisation des permissions et chaîne de preuve se discutent concrètement. Vingt-deux tests automatisés couvrent le comportement implémenté ; les mots sont faciles, alors venez avec votre scepticisme, nous répondrons en spécifique.",
+          "href": "/contact"
+        }
+      ]
+    },
+    "questions": {
+      "label": "Les questions que vous posez",
+      "title": "Posées et répondues au niveau où vous travaillez",
+      "items": [
+        {
+          "q": "Que couvre la sécurité applicative à ce stade ?",
+          "a": "Une direction, pas une livraison. La direction sécurité applicative couvre les concepts de revue au niveau du code et la revue de conception sécurisée, avec des constats produits comme des preuves vérifiées par hachage. Aucune mission achevée ne la soutient, et nous le disons franchement. Ce qui existe aujourd'hui, c'est la plateforme sur laquelle ces revues tourneraient : orchestration, permissions, preuves, validation. Le périmètre est énoncé ; l'histoire n'est pas suggérée."
+        },
+        {
+          "q": "Comment les permissions des agents sont-elles réellement modélisées ?",
+          "a": "Comme un ensemble fermé. Cinq rôles — propriétaire, administrateur, analyste, validateur, lecteur — sont définis dans la plateforme, avec cloisonnement des tenants entre espaces de travail. La machine à états d'orchestration rejette les transitions illégales : les actions possibles d'un agent sont bornées par l'état courant, pas par la bonne volonté. Produire un constat et le confirmer sont des tâches séparées ; aucun rôle ne ferme les deux bouts."
+        },
+        {
+          "q": "Que fait la Model Gateway au niveau technique ?",
+          "a": "Trois choses, imposées au même endroit. Elle tient le registre des fournisseurs : chaque appel de modèle passe par un point d'entrée connu. Elle applique les budgets : les appels s'arrêtent à la limite. Et elle fait une pause au lieu d'un basculement : une panne de fournisseur ne devient jamais un changement silencieux de modèle. En phase de développement, un fournisseur simulé exerce le même chemin, sans dépense live."
+        },
+        {
+          "q": "Puis-je voir le code ou les tests ?",
+          "a": "Pas encore. Il n'existe aucun dépôt public en phase de développement. Ce que nous pouvons énoncer, c'est la surface implémentée : la machine à états, les cinq rôles, le cloisonnement des tenants, la vérification par hachage, la passerelle avec son registre et ses budgets, et vingt-deux tests automatisés qui couvrent ce comportement. Si vous voulez sonder la conception, le contact est la porte. Du spécifique plutôt que des captures d'écran."
+        }
+      ]
+    },
+    "pathways": {
+      "label": "Aller plus loin",
+      "title": "Trois endroits pour continuer",
+      "items": [
+        {
+          "title": "Architecture de la plateforme",
+          "line": "La carte des composants, tous implémentés.",
+          "href": "/platform/architecture"
+        },
+        {
+          "title": "Concepts",
+          "line": "Modélisation des menaces, zero trust et tests d'intrusion, écrits simplement.",
+          "href": "/insights/concepts"
+        },
+        {
+          "title": "Documentation",
+          "line": "Comment la plateforme est documentée pour les opérateurs.",
+          "href": "/resources/documentation"
+        }
+      ]
+    },
+    "closing": {
+      "label": "Avant de partir",
+      "title": "Le registre est l'argumentaire",
+      "lede": "Aucun historique de missions, aucun logo emprunté, aucun stade exagéré. En phase de développement, le contact est l'unique point d'entrée réel — venez avec votre scepticisme, il est bienvenu."
+    }
+  },
+  "it-directors": {
+    "meta": {
+      "title": "Pour les DSI — la voie Harch",
+      "description": "Sécurité des configurations d'infrastructure et du cloud, cloisonnement des tenants et gouvernance des modèles pour les DSI, en développement."
+    },
+    "hero": {
+      "label": "Audience — DSI",
+      "title": "Pour les DSI",
+      "lede": "Vos questions se situent sous l'application : sécurité des configurations d'infrastructure et du cloud, continuité opérationnelle, cloisonnement entre tenants, et qui gouverne les modèles. Cette page traite ces sujets comme des faits d'ingénierie. La phase de développement est énoncée partout, parce que vous l'auriez trouvée de toute façon.",
+      "honestyLine": "CLOISONNEMENT DES TENANTS IMPLÉMENTÉ — PHASE DE DÉVELOPPEMENT, AUCUNE RÉFÉRENCE CLIENT."
+    },
+    "journey": {
+      "label": "La voie",
+      "title": "De la configuration à la continuité, en cinq étapes",
+      "lede": "Cinq étapes, de notre couverture à la prévisibilité de la plateforme.",
+      "steps": [
+        {
+          "num": "01",
+          "title": "Voir la direction de couverture",
+          "body": "La sécurité des configurations d'infrastructure et du cloud est notre direction déclarée : examiner configurations, frontières et durcissement comme un travail qui produit des preuves. Aucun historique de mission à citer, et rien n'est suggéré. Ce qui soutient la direction est implémenté : la chaîne qui porterait ces revues tourne déjà, avec la même machine à états et la même discipline de preuve décrites plus loin.",
+          "href": "/capabilities/infrastructure-cloud-security"
+        },
+        {
+          "num": "02",
+          "title": "Contrôler le cloisonnement des tenants",
+          "body": "Le cloisonnement des tenants est implémenté dans la plateforme, pas promis sur une feuille de route. Les espaces de travail sont séparés ; les rôles sont bornés ; rien dans la mission d'un tenant ne lit les données d'un autre. La page architecture de sécurité documente le modèle de frontières. Pour un DSI, l'isolation est la première question et la dernière réponse — ici, elle est répondue avant toute conversation tarifaire.",
+          "href": "/platform/security-architecture"
+        },
+        {
+          "num": "03",
+          "title": "Gouverner les modèles",
+          "body": "La gouvernance des modèles est un enjeu d'infrastructure : elle est donc construite comme telle. La Model Gateway tient le registre des fournisseurs et applique les budgets ; quand une limite est atteinte, la plateforme fait une pause au lieu de basculer vers un fournisseur plus coûteux. Aucune bascule silencieuse, aucune dépense surprise, aucun modèle que vous n'avez pas choisi. C'est tout l'intérêt d'une passerelle.",
+          "href": "/platform/model-gateway"
+        },
+        {
+          "num": "04",
+          "title": "Prévoir la continuité",
+          "body": "La continuité signifie ici la prévisibilité, pas des slogans de disponibilité. Le travail s'interrompt aux limites budgétaires au lieu de se dégrader en silence ; les preuves sont vérifiées par hachage au lieu d'être crues sur leur mise en forme ; les rapports ne se finalisent que par validation humaine. La plateforme est conçue pour que les états d'échec soient visibles et nommés. Aucune affirmation de service 24/7 : la posture opérationnelle est énoncée, pas mise en scène.",
+          "href": "/trust/data-protection"
+        },
+        {
+          "num": "05",
+          "title": "Apporter vos exigences",
+          "body": "Vous aurez des contraintes que nous n'avons pas listées — juridictions, achats, réalités d'intégration. En phase de développement, le contact est l'endroit où elles rencontrent la plateforme réelle plutôt qu'un récit commercial. Aucun déploiement client à référencer, et nous n'en improviserons aucun. Ce que nous pouvons faire : répondre précisément, par écrit, avec la conception pour preuve.",
+          "href": "/contact"
+        }
+      ]
+    },
+    "questions": {
+      "label": "Les questions que vous posez",
+      "title": "Posées et répondues comme de l'infrastructure",
+      "items": [
+        {
+          "q": "Comment les données des tenants sont-elles réellement isolées ?",
+          "a": "Par construction. La plateforme implémente le cloisonnement des tenants entre espaces de travail, avec des rôles bornés à l'intérieur de chaque tenant. Le contrôle d'accès est un modèle fermé — propriétaire, administrateur, analyste, validateur, lecteur — et la machine à états d'orchestration rejette les transitions hors de l'état de la mission. L'isolation n'est pas ici un document de politique : c'est un comportement implémenté, documenté sur la page architecture de sécurité."
+        },
+        {
+          "q": "Que se passe-t-il si un fournisseur de modèles tombe en panne en pleine mission ?",
+          "a": "La plateforme s'interrompt ; elle ne bascule pas. Aucun changement silencieux de fournisseur, aucun réessai incontrôlé à un autre point de coût. Les budgets sont appliqués à la passerelle : un incident fournisseur remonte comme un arrêt nommé et visible, pas comme un changement discret de comportement sous vos pieds. En phase de développement, un fournisseur simulé occupe ce poste : le chemin est exercé sans dépense live."
+        },
+        {
+          "q": "Exploitez-vous un service 24/7 ?",
+          "a": "Non, et nous ne le prétendons pas. Harch Security est en phase de développement : pas de centre d'exploitation, pas d'astreinte, aucune promesse de supervision à formuler. Ce qui existe, c'est le comportement implémenté de la plateforme : orchestration, isolation, vérification des preuves, validation, contrôles de la passerelle. Toute affirmation opérationnelle au-delà serait une invention — et les affirmations inventées sont précisément ce que cette entreprise existe pour éviter."
+        },
+        {
+          "q": "Pouvez-vous me présenter des clients de mon secteur ?",
+          "a": "Non. Aucun client, aucune mission achevée à montrer, dans aucun secteur — et cette page ne laissera jamais entendre le contraire. L'offre à ce stade, c'est la transparence de la conception : cloisonnement des tenants, modèle de permissions à cinq rôles, Model Gateway et ses budgets, preuves vérifiées par hachage, validation humaine. Quand des références sectorielles existeront, elles seront vérifiables. D'ici là, l'honnêteté est le seul titre."
+        }
+      ]
+    },
+    "pathways": {
+      "label": "Aller plus loin",
+      "title": "Trois endroits pour continuer",
+      "items": [
+        {
+          "title": "Architecture de sécurité",
+          "line": "Isolation, permissions et frontières, documentées.",
+          "href": "/platform/security-architecture"
+        },
+        {
+          "title": "Protection des données",
+          "line": "Comment les données sont traitées sur le cycle de vie des missions.",
+          "href": "/trust/data-protection"
+        },
+        {
+          "title": "Model Gateway",
+          "line": "Registre des fournisseurs, budgets et règle de la pause.",
+          "href": "/platform/model-gateway"
+        }
+      ]
+    },
+    "closing": {
+      "label": "Avant de partir",
+      "title": "Des états nommés, pas des promesses",
+      "lede": "En phase de développement, le contact est l'unique point d'entrée réel. Les états et les limites de la plateforme sont documentés ; il n'y a rien d'autre à suggérer."
+    }
+  }
+}

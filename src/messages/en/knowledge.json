@@ -24,14 +24,14 @@
         {
           "title": "Security concepts",
           "status": "in-development",
-          "line": "One concept per page — penetration testing, red teaming, threat modeling, mission orchestration — each explained from first principles with cross-links. First explainers in preparation.",
+          "line": "One concept per page — penetration testing, red teaming, threat modeling, vulnerability management and more, each explained from first principles with cross-links. Seven explainers are live; the set grows one page at a time.",
           "href": "/insights/concepts"
         },
         {
           "title": "The glossary",
-          "status": "in-development",
-          "line": "The platform's vocabulary — every term this site uses, defined the way we use it, cross-linked to the concept pages that explain it. Opening with the platform vocabulary set.",
-          "href": "/insights#glossary"
+          "status": "implemented",
+          "line": "Nineteen terms live — every term this site uses, defined the way we use it, cross-linked to the concept pages that explain it and the platform pages that use it.",
+          "href": "/insights/glossary"
         },
         {
           "title": "Research",
@@ -55,11 +55,11 @@
     "hero": {
       "label": "Concepts",
       "title": "One concept per page, explained properly",
-      "lede": "Each explainer takes one concept — what it is, what it is not, where the term is abused — and defines it the way the platform uses it. The library grows one page at a time; nothing publishes as a stub. The titles below are the planned set."
+      "lede": "Each explainer takes one concept — what it is, what it is not, where the term is abused — and defines it the way the platform uses it. Seven explainers are live; the remaining titles stay planned until their pages carry real substance."
     },
     "planned": {
       "label": "The planned set",
-      "title": "21 explainers, in preparation",
+      "title": "The remaining 14, in preparation",
       "note": "Each concept page will link to related concepts and glossary terms; the glossary defines, the concept explains — never both.",
       "items": [
         "Penetration testing",
@@ -87,8 +87,39 @@
     },
     "closing": {
       "label": "Concepts",
-      "title": "One concept per page, each substantive",
-      "lede": "The index is live; concept explainers land in a later wave — no thin pages will be published to fill the map."
+      "title": "Seven live, the rest on the way — no stubs",
+      "lede": "The library opens with seven substantive explainers and grows one page at a time — no thin pages will be published to fill the map."
+    },
+    "liveLabel": "Now live",
+    "liveTitle": "Seven explainers, published"
+  },
+  "guides": {
+    "meta": {
+      "title": "Guides — practical, when the practice is real",
+      "description": "Planned practical guides for security buyers and builders. The index is live; guides publish only with substance."
+    },
+    "hero": {
+      "label": "Guides",
+      "title": "Guides, when the practice is real",
+      "lede": "Guides are for doing: choosing a security direction, reading an assessment, running a remediation loop. They arrive after the concept library settles — the index opens now, honestly empty of guides."
+    },
+    "planned": {
+      "label": "The planned set",
+      "title": "First guides, in preparation",
+      "note": "Each guide will be written from practice inside the platform — nothing publishes as filler.",
+      "items": [
+        "How to read a security assessment",
+        "How to scope an authorized engagement",
+        "A remediation loop that actually closes",
+        "Choosing evidence over promises",
+        "Reading a findings ledger",
+        "Questions to ask any security company"
+      ]
+    },
+    "closing": {
+      "label": "Guides",
+      "title": "The index is live; the guides arrive with substance",
+      "lede": "No guide publishes before the practice behind it is real — the same rule that governs every page here."
     }
   }
 }

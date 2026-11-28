@@ -14,7 +14,7 @@ export function generateStaticParams() {
 }
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://harchsecurity.com"),
+  metadataBase: new URL("https://harchsecurity.tech"),
   title: {
     default: "Harch Security — AI-native cybersecurity engineering",
     template: "%s — Harch Security",

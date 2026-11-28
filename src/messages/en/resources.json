@@ -1,0 +1,135 @@
+{
+  "index": {
+    "meta": {
+      "title": "Resources — documentation & technical resources",
+      "description": "Harch Security resources: platform documentation written from the real implementation, the operator API surface, and the knowledge library."
+    },
+    "hero": {
+      "label": "Resources",
+      "title": "Documentation before marketing",
+      "lede": "This section documents what is actually built — the platform concepts, the operator API surface that runs the console, and the reading paths through the knowledge library. It grows with the platform, never ahead of it.",
+      "honestyLine": "DOCUMENTED FROM THE IMPLEMENTATION — DEVELOPMENT STAGE, NO PUBLIC API OFFERED"
+    },
+    "cards": {
+      "label": "The shelves",
+      "title": "Three shelves, one rule",
+      "lede": "Every resource states its own status. Documentation exists because the code exists; nothing else."
+    },
+    "cardsItems": [
+      {
+        "title": "Platform documentation",
+        "body": "Mission orchestration, evidence verification, validation duties, and the Model Gateway — each documented the way the code behaves, including the endpoints that actually exist.",
+        "href": "/resources/documentation",
+        "status": "implemented",
+        "cta": "Read the documentation"
+      },
+      {
+        "title": "The knowledge library",
+        "body": "Security concepts explained from first principles, the platform glossary defined the way this site uses it — educational, never a service offer.",
+        "href": "/insights",
+        "status": "implemented",
+        "cta": "Open the library"
+      },
+      {
+        "title": "Practical guides",
+        "body": "Guides for security buyers and builders are planned after the concept library settles. The index opens now; the guides arrive with substance.",
+        "href": "/insights/guides",
+        "status": "in-development",
+        "cta": "See what is planned"
+      }
+    ],
+    "closing": {
+      "label": "Resources",
+      "title": "If it is not built, it is not documented here",
+      "lede": "The documentation and the codebase move together. When the platform gains a capability, this section gains a page — and not before."
+    }
+  },
+  "documentation": {
+    "meta": {
+      "title": "Platform documentation — concepts & operator API",
+      "description": "How the Harch Security platform actually works: mission orchestration, evidence verification, validation duties, the Model Gateway, and the real operator API surface."
+    },
+    "hero": {
+      "label": "Documentation",
+      "title": "What is actually built, documented as built",
+      "lede": "Four platform concepts, one operator API surface. Everything on this page is read from the implementation — the state machine, the evidence engine, the validation rules and the gateway are described exactly as the code enforces them.",
+      "honestyLine": "THE OPERATOR API SERVES THE AUTHENTICATED CONSOLE — IT IS NOT A PUBLIC API"
+    },
+    "concepts": {
+      "label": "Platform concepts",
+      "title": "The four disciplines, as implemented",
+      "lede": "Each concept below maps to a running component with tests behind it.",
+      "rows": [
+        {
+          "num": "01",
+          "title": "Mission orchestration",
+          "body": "A mission is a unit of security work with a controlled lifecycle: intake, planning, execution, analysis, validation, delivery. The lifecycle is enforced by a state machine that accepts only legal transitions — an attempt to skip a stage is rejected by the service layer, not by convention. Every transition is recorded."
+        },
+        {
+          "num": "02",
+          "title": "Evidence and hash verification",
+          "body": "Findings carry evidence records whose content is hashed, so a finding can be re-verified after the fact: the same input must produce the same digest. The evidence engine is what lets a report say 'this was observed' rather than 'trust us'."
+        },
+        {
+          "num": "03",
+          "title": "Validation and separation of duties",
+          "body": "A finding produced by an analyst cannot be validated by that same analyst. Validation is a distinct role with distinct permissions; the platform blocks self-validation. This separation is a quality control, not a policy statement."
+        },
+        {
+          "num": "04",
+          "title": "The Model Gateway",
+          "body": "All model access flows through one gateway: a provider registry, per-provider budget enforcement, and a deliberate pause when a provider fails. The gateway never silently fails over to another provider. During development, a mock provider exercises the full path without external calls."
+        }
+      ]
+    },
+    "api": {
+      "label": "Operator API",
+      "title": "The console's real surface",
+      "lede": "These endpoints serve the authenticated operator console. They are listed here for transparency about what the platform actually does — they are not a public API, and they require an operator session with a role that permits the action.",
+      "note": "Role checks are enforced server-side (owner, admin, analyst, validator, viewer). Illegal mission transitions are rejected with the state machine's rules; validation attempts that violate separation of duties are refused.",
+      "routes": [
+        { "method": "POST", "path": "/api/auth/login", "purpose": "Operator session login" },
+        { "method": "GET", "path": "/api/auth/me", "purpose": "Current session identity and role" },
+        { "method": "POST", "path": "/api/auth/logout", "purpose": "End the operator session" },
+        { "method": "GET", "path": "/api/overview", "purpose": "Console dashboard aggregates" },
+        { "method": "GET", "path": "/api/missions", "purpose": "Mission ledger" },
+        { "method": "POST", "path": "/api/missions", "purpose": "Open a new mission" },
+        { "method": "POST", "path": "/api/missions/[id]/plan", "purpose": "Plan a mission" },
+        { "method": "POST", "path": "/api/missions/[id]/transition", "purpose": "Request a lifecycle transition (rejected if illegal)" },
+        { "method": "POST", "path": "/api/tasks/[id]/run", "purpose": "Run a mission task" },
+        { "method": "GET", "path": "/api/findings", "purpose": "Findings ledger for a mission" },
+        { "method": "POST", "path": "/api/findings", "purpose": "Record a finding with evidence" },
+        { "method": "POST", "path": "/api/findings/[id]/validate", "purpose": "Human validation (blocked for the producing analyst)" },
+        { "method": "POST", "path": "/api/reports/[id]/finalize", "purpose": "Finalize a mission report" },
+        { "method": "GET", "path": "/api/gateway", "purpose": "Provider registry and budget state" },
+        { "method": "POST", "path": "/api/gateway/providers/[key]/toggle", "purpose": "Enable or disable a provider" },
+        { "method": "GET", "path": "/api/audit", "purpose": "Audit trail of recorded actions" },
+        { "method": "GET", "path": "/api/costs", "purpose": "Cost records per provider budget" },
+        { "method": "POST", "path": "/api/contact", "purpose": "Public contact intake (validated, rate-limited)" }
+      ]
+    },
+    "principles": {
+      "label": "Documentation principles",
+      "title": "Three rules the documentation keeps",
+      "items": [
+        {
+          "title": "Written from the code",
+          "body": "A page documents a component because the component exists and is tested. When behavior changes, the page changes with it."
+        },
+        {
+          "title": "Statuses stay honest",
+          "body": "The development stage is stated on every page. Nothing here implies operational services, customers, or production AI activation."
+        },
+        {
+          "title": "No invented interfaces",
+          "body": "Endpoints are listed exactly as implemented. No endpoint is documented aspirationally, and no integration is implied to work before it does."
+        }
+      ]
+    },
+    "closing": {
+      "label": "Documentation",
+      "title": "The documentation grows with the platform",
+      "lede": "When the platform gains a public-facing surface, it will be documented here first — with the same rule that already governs every page: built first, documented second."
+    }
+  }
+}

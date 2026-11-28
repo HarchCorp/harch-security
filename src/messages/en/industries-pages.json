@@ -1,0 +1,527 @@
+{
+  "financial-services": {
+    "meta": {
+      "title": "Financial services security — sector framing",
+      "description": "Security in financial services: regulated data, transaction integrity, third-party risk and audit pressure — sector context, no client claims."
+    },
+    "hero": {
+      "label": "Sector — Financial services",
+      "title": "Security in financial services",
+      "lede": "Financial services operate under some of the densest security expectations of any sector: regulated data, transaction integrity and continuous audit pressure combine into a single posture. This page frames what that pressure means, as sector context. It is education about the sector, not a claim of work performed in it.",
+      "honestyLine": "SECTOR FRAMING — HARCH SECURITY PUBLISHES REQUIREMENTS CONTEXT ONLY; NO CLIENTS OR ENGAGEMENTS ARE CLAIMED."
+    },
+    "context": {
+      "label": "Sector context",
+      "title": "What shapes security in this sector",
+      "lede": "Four forces set the tone: the data, the transactions, the dependencies and the auditors.",
+      "rows": [
+        {
+          "num": "01",
+          "title": "Regulated data, held in volume",
+          "body": "Financial institutions hold some of the most regulated data in any economy: identities, account details, transaction histories and know-your-customer records, held in volume and for the long term. Protection expectations are set by supervisors and law, not only by a firm's own risk appetite. Security posture in the sector is therefore measured by how data flows are mapped, restricted and recorded — across core banking systems, partner interfaces and analytics platforms — and by whether access to regulated data can be explained afterwards, person by person and system by system."
+        },
+        {
+          "num": "02",
+          "title": "Transaction integrity as the core asset",
+          "body": "Security in this sector is not only about confidentiality; it is about proving that transactions are what they claim to be. Payments, trade records and account movements must remain accurate, attributable and reconstructible. An integrity failure is not an IT incident — it is a business event with direct financial and legal consequences, discovered by counterparties or supervisors. The question that follows is strict: can every change to a financial record be traced to an authorized actor, at a time, with evidence that stands on its own?"
+        },
+        {
+          "num": "03",
+          "title": "Third-party dependence, third-party risk",
+          "body": "Financial institutions rarely operate alone. Payment processors, market infrastructures, cloud providers, data vendors and fintech partners sit inside critical processes, and supervisors have made the position explicit: third-party risk is the institution's risk, not merely the vendor's problem. Security work extends accordingly beyond the perimeter — to vendor inventories, contractual security expectations, questions asked before onboarding and evidence requested afterwards. The discipline of asking a supplier to prove its posture in writing has become part of the sector's baseline, not a differentiator."
+        },
+        {
+          "num": "04",
+          "title": "Audit pressure as a permanent state",
+          "body": "Audit in financial services is not an annual event; it is a permanent condition. Internal audit, external audit and supervisory review all ask versions of the same question: show what was decided, by whom, on what basis. Records must answer months or years later, when memories and systems have both changed. Security work inherits that expectation — findings, decisions and authorizations are expected to be documented, attributable and reproducible, because the sector's tolerance for undocumented conclusions is structurally low."
+        }
+      ]
+    },
+    "requirements": {
+      "label": "Security requirements",
+      "title": "What the sector expects of security work",
+      "lede": "The recurring expectations are consistent across the sector, regardless of firm size.",
+      "cards": [
+        {
+          "title": "Traceable evidence",
+          "body": "Findings should be recorded at the moment they are captured, with integrity that survives later scrutiny. Hash-verified evidence — content fingerprinted when created — answers the auditor's basic test: is this record the same as what was originally captured? In a sector where records are cross-examined as a matter of routine, evidence discipline is not a refinement. It is the entry ticket."
+        },
+        {
+          "title": "Authorization before action",
+          "body": "No work on a financial system without written scope and prior approval. This maps directly onto supervisory expectations: auditors ask who authorized an action, on what perimeter and when. Authorization discipline is therefore not bureaucratic overhead. It is the control that makes security work itself defensible in a regulated environment — the same property supervisors test in every other process the institution runs."
+        },
+        {
+          "title": "Separation of duties",
+          "body": "The sector's control culture is built on dual control: no single person both executes and approves. Security work should mirror this. The analyst who produces a finding is not the person who validates it into a report — separate roles, separate judgment. Separation of duties in security work extends the principle the sector already applies to payments and treasury, and it is what reviewers look for in the output."
+        },
+        {
+          "title": "Reproducible conclusions",
+          "body": "A finding that cannot be reproduced is an opinion. In this sector, conclusions may feed remediation budgets and regulator conversations, so findings must be reproducible from their evidence: same input, same record, same result. Reproducibility is what turns a security report from a slide into a durable record — one that survives challenge, transfer between teams and the passage of audit cycles."
+        }
+      ]
+    },
+    "engagementFit": {
+      "label": "Fit with Harch's model",
+      "title": "What the implemented disciplines mean here",
+      "lede": "Harch Security is in development stage — the implemented discipline layer is what maps to this sector's expectations.",
+      "rows": [
+        {
+          "num": "01",
+          "title": "Evidence engine, hash verification",
+          "body": "The implemented evidence engine fingerprints evidence at creation and attaches hash-verified records to findings. For a sector defined by audit pressure, this is the relevant property: what was captured is what is reviewed, and the record says so verifiably. Stated honestly, no financial-services engagement exists to apply it to — the mechanism is implemented, and its logic is the one this page describes."
+        },
+        {
+          "num": "02",
+          "title": "Validation with separation of duties",
+          "body": "Human validation is implemented with separation of duties: an analyst produces findings; a separate validator decides what enters the final report. This mirrors the dual-control culture financial institutions already run internally — no single person both executes and approves. Again, stated honestly: this is a property of the implemented platform, not a record of work performed in the sector."
+        },
+        {
+          "num": "03",
+          "title": "Tenant isolation and finalized reporting",
+          "body": "Tenant isolation is implemented at the platform level, separating work by tenant by construction, and report finalization locks reports into a state fit for review rather than drafts that drift. Both are structural properties: boundaries that hold, records that finalize. For audit-adjacent conversations, that combination — separation plus finality — is the shape of evidence the sector expects. The platform was built to produce it; no engagement yet demonstrates it."
+        }
+      ]
+    },
+    "related": {
+      "label": "Related",
+      "title": "Continue by need",
+      "items": [
+        {
+          "title": "Security assessments",
+          "line": "The direction this sector context points to.",
+          "href": "/capabilities/security-assessments"
+        },
+        {
+          "title": "Evidence engine",
+          "line": "How findings are recorded and verified.",
+          "href": "/platform/evidence-engine"
+        },
+        {
+          "title": "Business leaders",
+          "line": "For leaders who carry the regulatory conversation.",
+          "href": "/audiences/business-leaders"
+        }
+      ]
+    }
+  },
+  "insurance": {
+    "meta": {
+      "title": "Insurance security — sector framing",
+      "description": "Security in insurance: sensitive policyholder data, fraud pressure and actuarial dependencies — sector context, no client claims."
+    },
+    "hero": {
+      "label": "Sector — Insurance",
+      "title": "Security in insurance",
+      "lede": "Insurance concentrates an unusual mix of sensitive policyholder data, standing fraud exposure and deep dependence on analytical systems. Security in the sector is shaped by all three at once. This page states that context honestly, as education — not as a description of work performed.",
+      "honestyLine": "SECTOR FRAMING — REQUIREMENTS CONTEXT ONLY, PUBLISHED FOR EDUCATION; NO INSURANCE CLIENTS OR ENGAGEMENTS ARE CLAIMED."
+    },
+    "context": {
+      "label": "Sector context",
+      "title": "What shapes security in this sector",
+      "lede": "Policyholder data, fraud pressure and actuarial dependence set the sector's security tone.",
+      "rows": [
+        {
+          "num": "01",
+          "title": "Policyholder data, unusually sensitive",
+          "body": "An insurer's core data set combines health information, financial capacity, household composition, vehicle and property details — often for entire families, held for decades, because underwriting works by aggregating exactly this. The protection bar is therefore high and long-lived: records collected years ago remain sensitive today, and custody must hold across system generations. Security posture in the sector is measured by how well that long custody is mapped, restricted and explainable — from collection to archives."
+        },
+        {
+          "num": "02",
+          "title": "Fraud as a permanent adversary",
+          "body": "Fraud is a standing operating condition in insurance, not an occasional event. Claims fraud, application fraud and internal fraud all pressure the same assets: data integrity and process traceability. Detection depends on records that are trustworthy and attributable — a claims file that cannot be trusted cannot be investigated. Security work in the sector inherits this directly: findings and processes adjacent to claims must be documented well enough to withstand examination by people whose profession is skepticism."
+        },
+        {
+          "num": "03",
+          "title": "Actuarial and analytical dependencies",
+          "body": "Pricing, reserving and risk models sit at the heart of the business, fed by pipelines that move sensitive inputs into analytical environments. This creates two security questions: is the data feeding the models accurate and traceable, and are the systems running the models properly bounded? Model output that silently reflects corrupted or wrongly exposed data is an integrity problem — one that surfaces late, in money, in pricing and reserving decisions that were trusted meanwhile."
+        },
+        {
+          "num": "04",
+          "title": "Distribution and third-party webs",
+          "body": "Insurers sell through brokers, agents, comparison platforms and reinsurance partners, and each link carries data: quotes, health statements, claims files. The sector's oversight expectations have followed financial services — third-party risk is the insurer's risk, not merely the distributor's problem. Security work therefore includes vendor-question discipline: asking suppliers to state and prove their posture in writing before data moves, and keeping those answers as records rather than as conversations that evaporate."
+        }
+      ]
+    },
+    "requirements": {
+      "label": "Security requirements",
+      "title": "What the sector expects of security work",
+      "lede": "The expectations follow directly from the data, the fraud pressure and the dependencies.",
+      "cards": [
+        {
+          "title": "Long-lived data protection",
+          "body": "Policyholder records stay sensitive for decades. The practical requirements are unglamorous: data maps that remain current, access restricted to need, retention rules stated and enforced, and old records treated with the same care as new ones. Protection is measured by custody — how data is governed across years and system changes, not only at the moment of collection."
+        },
+        {
+          "title": "Records that survive skepticism",
+          "body": "Fraud investigation, disputes and supervision all reward the same property: records that hold up under hostile reading. Findings, approvals and decisions must be attributable and reproducible — who concluded what, on which evidence, when. Security work in the sector should meet the same bar it helps others reach: every conclusion documented well enough that a skeptic with time could re-derive it."
+        },
+        {
+          "title": "Integrity for analytical pipelines",
+          "body": "Actuarial honesty depends on data integrity upstream. The requirement is not exotic: pipelines carrying sensitive inputs into analytical systems must be bounded, monitored and change-controlled, and access to those environments must be narrow and role-based. The failure mode is quiet — pricing that reflects data nobody verified. The discipline is correspondingly plain: traceable inputs, restricted access, recorded changes."
+        },
+        {
+          "title": "Vendor questioning as a discipline",
+          "body": "Suppliers and distribution partners should be asked to prove their posture in writing before data moves — and again afterwards. The requirement is a repeatable discipline, not heroics: a standing inventory, defined questions, evidence over assertions, answers kept as records. The same discipline insurers appreciate from their suppliers is the one a security partner should model in its own conduct first."
+        }
+      ]
+    },
+    "engagementFit": {
+      "label": "Fit with Harch's model",
+      "title": "What the implemented disciplines mean here",
+      "lede": "Development stage, stated plainly: the implemented disciplines are what map to this sector's expectations.",
+      "rows": [
+        {
+          "num": "01",
+          "title": "Evidence discipline for claims-adjacent work",
+          "body": "The implemented evidence engine attaches hash-verified records to findings at creation. For insurance — a sector where claims files are cross-examined by design — this is the relevant property: conclusions carry their own proof. No insurance engagement exists to apply it to; the statement concerns the mechanism and its fit with how the sector already reads records, not a history in the sector."
+        },
+        {
+          "num": "02",
+          "title": "Separation of duties on every finding",
+          "body": "Human validation is implemented with separation of duties: the analyst who produces a finding is never the one who validates it into the final report. Insurance already runs on this culture — four-eyes review, checks, skeptical reading of claims. The platform encodes the principle rather than merely recommending it. Stated honestly: this is platform behavior, verified by tests, not a record of sector work."
+        },
+        {
+          "num": "03",
+          "title": "Synthetic defaults and isolation",
+          "body": "Tenant isolation is implemented, and the platform's default posture keeps real data out of tooling — synthetic and mock sources first, nothing moving by default. For a sector whose sensitivity lives in policyholder data, that restraint is the honest starting point: data handling rules stated before any data moves, boundaries that hold by construction. That is a development-stage property today, and it is the right one for this sector."
+        }
+      ]
+    },
+    "related": {
+      "label": "Related",
+      "title": "Continue by need",
+      "items": [
+        {
+          "title": "Vulnerability management",
+          "line": "The direction this sector context points to.",
+          "href": "/capabilities/vulnerability-management"
+        },
+        {
+          "title": "Data protection",
+          "line": "How data handling rules are stated and kept.",
+          "href": "/trust/data-protection"
+        },
+        {
+          "title": "IT directors",
+          "line": "For IT directors who own the vendor question.",
+          "href": "/audiences/it-directors"
+        }
+      ]
+    }
+  },
+  "industrial-ot": {
+    "meta": {
+      "title": "Industrial and OT security — sector framing",
+      "description": "Industrial and OT security: safety-first constraints, OT–IT segmentation, availability over patching, legacy protocols — sector context, no claims."
+    },
+    "hero": {
+      "label": "Sector — Industry & OT",
+      "title": "Security in industrial and OT environments",
+      "lede": "In industrial environments, security decisions can carry physical consequences, and availability usually outranks confidentiality. That reorders priorities; it does not lower the bar. This page frames the sector's constraints honestly — as education, without invented incidents or client claims.",
+      "honestyLine": "SECTOR FRAMING — CONTEXT PUBLISHED FOR EDUCATION; NO OT CLIENTS, ENGAGEMENTS OR INCIDENTS ARE CLAIMED."
+    },
+    "context": {
+      "label": "Sector context",
+      "title": "What makes this sector different",
+      "lede": "Four constraints separate industrial security from office IT: safety, segmentation, availability and protocol age.",
+      "rows": [
+        {
+          "num": "01",
+          "title": "Safety before everything",
+          "body": "In an industrial plant, the first question is not whether data is confidential; it is whether people and equipment stay safe. Safety-instrumented systems, physical protections and emergency procedures take precedence over every other consideration, including security work itself. Any security activity that could interfere with safety functions is, by sector logic, wrong — whatever its technical merit. Security in this sector starts from that inversion and designs around it."
+        },
+        {
+          "num": "02",
+          "title": "Two worlds, one network",
+          "body": "Operational technology and office IT converged faster than their disciplines did. Production controllers, historians and control interfaces now share estates with corporate networks, cloud services and remote access. The sector's structural answer is segmentation: zones, conduits and controlled boundaries between OT and IT, often described through layered reference models. The security question is whether those boundaries are real, tested and monitored — or drawn only in diagrams that flatter the architecture."
+        },
+        {
+          "num": "03",
+          "title": "Availability over patching",
+          "body": "Production is measured in uptime. Many OT assets cannot be restarted for an update without production loss, and some cannot be patched at all within their certified configuration. The sector's answer is compensating control: monitor, restrict access, segment, and schedule changes into defined shutdown windows. Security practice here is less about rapid remediation and more about precise, patient control over what touches production systems — and when it is allowed to."
+        },
+        {
+          "num": "04",
+          "title": "Legacy protocol reality",
+          "body": "Field protocols that still run industrial operations were designed decades ago, for reliability, without authentication or encryption as design goals. That is a statement about technology history, not about any particular operator's failure. The consequence is structural: trust assumptions baked into protocol designs must be compensated by network design — segmentation, access control, monitoring — because the wire itself cannot be made trustworthy retroactively. This is the sector's daily reality, described generally, with no incidents invented."
+        }
+      ]
+    },
+    "requirements": {
+      "label": "Security requirements",
+      "title": "What the sector expects of security work",
+      "lede": "The expectations are dominated by restraint, precision and evidence — in that order.",
+      "cards": [
+        {
+          "title": "Bounded, written authorization",
+          "body": "Production systems demand scope discipline above all: written, bounded authorization before any action, with explicit boundaries around what may be touched. The reason is structural — an unbounded interaction with a live controller is not a cleanup task but a production event. Authorization-first practice is how the sector tolerates security work on critical systems at all."
+        },
+        {
+          "title": "Restraint as the posture",
+          "body": "Improvisation is the opposite of what OT environments need. The expected behavior is pause-and-record: when something is unexpected, stop, document, escalate — do not experiment. This mirrors how the sector already trains its operators. Security work should exhibit the same restraint: predictable actions, recorded steps, no curiosity-driven access beyond scope, no exploratory interaction with production equipment."
+        },
+        {
+          "title": "Segmentation and boundary review",
+          "body": "The sector expects security review to examine whether OT–IT boundaries actually hold: firewall rules, remote-access paths, jump hosts, data flows across zones. The question is rarely whether a diagram exists; it is whether the implemented boundaries match it and whether crossings are logged. Boundary review is unglamorous, repetitive and central — the plainest work in the sector, and the most consequential."
+        },
+        {
+          "title": "Evidence without footprint",
+          "body": "Findings about production systems must carry evidence that stands on its own while adding minimal interaction: captured once, fingerprinted, attached to the finding — not re-collected for every later reviewer. In environments where every interaction counts, evidence discipline is also footprint discipline. Record it well, once, and let the record travel instead of the probe."
+        }
+      ]
+    },
+    "engagementFit": {
+      "label": "Fit with Harch's model",
+      "title": "What the implemented disciplines mean here",
+      "lede": "The platform's implemented disciplines are, in this sector, less a pitch than a description of restraint.",
+      "rows": [
+        {
+          "num": "01",
+          "title": "Authorization-first by construction",
+          "body": "Harch's mission orchestration is a state machine: missions run defined phases from authorization onward, and controlled scopes are part of the implemented model — boundaries exist in the platform, not only in documents. For OT, where scope discipline is the entry condition for any security work, that construction matters more than ambition. It is implemented today; no plant engagement is claimed."
+        },
+        {
+          "num": "02",
+          "title": "Pause, not failover",
+          "body": "The Model Gateway implements pause-not-failover behavior: when something is off, execution pauses rather than silently rerouting. The OT parallel is direct — unexpected conditions should stop and record, not improvise. That behavioral alignment between the platform's implemented failure handling and the sector's operating culture is the honest observation here: stated as engineering fact, not as sector experience, and with no industrial engagement behind it."
+        },
+        {
+          "num": "03",
+          "title": "Records that answer for themselves",
+          "body": "Hash-verified evidence records and finalized reports mean every finding carries its own proof — captured once, attributable, reviewable without re-touching production. In a sector where interactions are expensive and answers are expected in writing, that property is the fit: the record travels so the probe does not have to. Stated plainly: the mechanisms are implemented and tested in development; the sector application is a direction, not a history."
+        }
+      ]
+    },
+    "related": {
+      "label": "Related",
+      "title": "Continue by need",
+      "items": [
+        {
+          "title": "Infrastructure & cloud security",
+          "line": "The direction this sector context points to.",
+          "href": "/capabilities/infrastructure-cloud-security"
+        },
+        {
+          "title": "Methodology",
+          "line": "Authorization, phases, restraint — how missions run.",
+          "href": "/trust/methodology"
+        },
+        {
+          "title": "Security professionals",
+          "line": "For practitioners who carry OT boundaries.",
+          "href": "/audiences/security-professionals"
+        }
+      ]
+    }
+  },
+  "saas-technology": {
+    "meta": {
+      "title": "SaaS and technology security — sector framing",
+      "description": "Security for SaaS and technology: multi-tenant responsibility, buyer assurance, product security debt — sector context, no client claims."
+    },
+    "hero": {
+      "label": "Sector — SaaS & technology",
+      "title": "Security in SaaS and technology",
+      "lede": "For a SaaS company, the product is the customer's infrastructure, so isolation failures become customer incidents by definition. The pressure is structural: buyers demand proof before signing. This page frames that reality as sector education, including the part Harch Security itself lives as a development-stage platform.",
+      "honestyLine": "SECTOR FRAMING — REQUIREMENTS CONTEXT ONLY; NO CLIENTS, ENGAGEMENTS OR PARTNERSHIPS ARE CLAIMED."
+    },
+    "context": {
+      "label": "Sector context",
+      "title": "What shapes security in this sector",
+      "lede": "Four pressures define security for product companies: tenancy, buyers, debt and evidence.",
+      "rows": [
+        {
+          "num": "01",
+          "title": "The product is someone else's infrastructure",
+          "body": "A SaaS application does not only process a company's own data; it processes every customer's data inside one shared platform. A single isolation failure is therefore not one company's incident — it is every tenant's incident at once. This raises the stakes of architecture decisions far beyond typical IT: tenant boundaries are load-bearing walls. Security work in the sector begins with how those walls are built, tested and proven."
+        },
+        {
+          "num": "02",
+          "title": "Buyers ask before signing",
+          "body": "Enterprise sales now include a security review before signature — often several. Buyers ask about isolation, access control, development practice and incident handling, and they increasingly expect evidence rather than assertion. Security has moved from a technical concern to a commercial gate: the quality of answers shapes deal flow directly. The sector's response is to treat assurance as a product surface — built, maintained and versioned like the product itself."
+        },
+        {
+          "num": "03",
+          "title": "Product security debt",
+          "body": "Velocity rewards shipping; security debt accumulates quietly in code paths, dependencies, configurations and infrastructure choices. The debt is real and compounds: each layer built on unreviewed foundations narrows future options. The honest question is not whether debt exists — it exists everywhere — but whether it is tracked, bounded and paid down deliberately, or discovered only under pressure, late, in front of customers."
+        },
+        {
+          "num": "04",
+          "title": "Trust evidence, not trust claims",
+          "body": "A security page that asserts care proves nothing; buyers have learned to discount prose. What carries weight is verifiable evidence: tested isolation, documented processes, records that exist before they are requested. The sector is learning to produce proof as a routine output of engineering rather than as a marketing exercise — slower, structural, and ultimately more durable than any claim the page could make."
+        }
+      ]
+    },
+    "requirements": {
+      "label": "Security requirements",
+      "title": "What the sector expects of security work",
+      "lede": "The expectations concentrate on isolation, development practice and provability.",
+      "cards": [
+        {
+          "title": "Tenant isolation, tested",
+          "body": "Isolation between tenants must be verified by tests, not asserted in prose. The requirement is mechanical: boundaries defined in architecture, exercised by automated verification, visible in evidence a buyer can review. Isolation is the one control whose failure multiplies across all customers at once — which is why it earns standing, dedicated verification rather than one-time assurance."
+        },
+        {
+          "title": "Security woven into development",
+          "body": "Application security that arrives after release is remediation; woven into the cycle, it is engineering. The expectation is that code review, dependency hygiene and secure defaults run continuously with development — not as a late gate that fights the release calendar. Security debt stays bounded when it is made visible inside the process that creates it, by people who can fix it."
+        },
+        {
+          "title": "Supply-chain discipline",
+          "body": "SaaS products assemble dependencies: packages, images, APIs, infrastructure components. Each one is inherited trust. The sector expectation is a discipline of inventory, selection and monitoring — knowing what runs in the product, updating deliberately, and being able to answer what a given release contained. Dependency surprises are the sector's most common self-inflicted wound, and the most preventable."
+        },
+        {
+          "title": "Assurance that answers itself",
+          "body": "Security questionnaires are answered best by records that already exist: documented architecture, access models, tested controls, reportable processes. The requirement is to generate assurance as a byproduct of disciplined operation, so that responding to a buyer is retrieval rather than improvisation. Companies that can retrieve rather than compose their answers move faster in every trust conversation."
+        }
+      ]
+    },
+    "engagementFit": {
+      "label": "Fit with Harch's model",
+      "title": "What the implemented disciplines mean here",
+      "lede": "Harch Security is itself a development-stage platform — the same expectations apply inward before outward.",
+      "rows": [
+        {
+          "num": "01",
+          "title": "Isolation, implemented and tested",
+          "body": "Tenant isolation is implemented in Harch's platform and exercised by its test suite — the same property SaaS companies are asked to prove to their buyers. The honest framing: no customer workload exists yet to protect, and the boundary is still built, tested and documented as if tenants were present. That ordering — isolation before customers — is itself the sector lesson, applied to the platform itself."
+        },
+        {
+          "num": "02",
+          "title": "Reporting without distortion",
+          "body": "Report finalization and human validation with separation of duties are implemented: analysts propose, validators decide, reports finalize into reviewable state. For product companies, the analogous need is reporting that passes between engineering and executives without distortion — findings neither softened for comfort nor inflated for urgency. The platform encodes that discipline. This page is not a claim of SaaS work performed."
+        },
+        {
+          "num": "03",
+          "title": "Honest stage labeling",
+          "body": "The honesty this page practices is the posture SaaS buyers increasingly expect: state what is implemented, state what is in development, and do not blur the two. Harch labels its own status plainly — development stage, no commercial services, no client claims. That transparency discipline is how the platform and this site describe themselves today, and it is the exact behavior the sector's buyers reward."
+        }
+      ]
+    },
+    "related": {
+      "label": "Related",
+      "title": "Continue by need",
+      "items": [
+        {
+          "title": "Application security",
+          "line": "The direction this sector context points to.",
+          "href": "/capabilities/application-security"
+        },
+        {
+          "title": "Architecture",
+          "line": "How the platform is layered and isolated.",
+          "href": "/platform/architecture"
+        },
+        {
+          "title": "Developers & engineering",
+          "line": "For the teams closest to product security debt.",
+          "href": "/audiences/developers-engineering"
+        }
+      ]
+    }
+  },
+  "healthcare": {
+    "meta": {
+      "title": "Healthcare security — sector framing",
+      "description": "Security in healthcare: patient-data sensitivity, medical device constraints, care continuity, strict access governance — sector context, no claims."
+    },
+    "hero": {
+      "label": "Sector — Healthcare",
+      "title": "Security in healthcare",
+      "lede": "In healthcare, protecting data is protecting patients: records feed decisions made at the bedside. Sensitivity, device constraints, care continuity and strict access governance combine into one of the most demanding sectors for security. This page states that context as education — no healthcare work is claimed.",
+      "honestyLine": "SECTOR FRAMING — REQUIREMENTS CONTEXT ONLY; NO HEALTHCARE CLIENTS OR ENGAGEMENTS ARE CLAIMED."
+    },
+    "context": {
+      "label": "Sector context",
+      "title": "What shapes security in this sector",
+      "lede": "Patient data, constrained devices, continuity of care and access governance set the sector's tone.",
+      "rows": [
+        {
+          "num": "01",
+          "title": "Patient data at maximum sensitivity",
+          "body": "Medical records combine diagnoses, treatments, identities, insurance details and often family context — data patients must disclose to be treated and cannot replace once exposed. Records also live for decades: sensitivity persists across system generations. Protection expectations are correspondingly strict, and privacy is not an administrative layer over care; it is part of the care relationship itself. Posture here is measured by the quality of custody over that long-lived trust."
+        },
+        {
+          "num": "02",
+          "title": "Medical devices, constrained lifecycles",
+          "body": "Connected medical equipment — monitors, pumps, imaging systems — runs long lifecycles on software platforms that age slowly and change expensively, sometimes under certification constraints that limit updates. Like industrial OT, the sector compensates with network design rather than rapid patching: zones, restricted access, monitored boundaries. The constraint is structural and honest to state: many devices simply cannot follow office-IT remediation rhythms."
+        },
+        {
+          "num": "03",
+          "title": "Continuity of care is the priority",
+          "body": "Clinical operations tolerate interruption poorly: systems that carry orders, results and records are patient-safety infrastructure. Security work in the sector inherits that priority — actions must not disrupt care pathways, and availability carries near-clinical weight in risk decisions. This mirrors the industrial sector's restraint, applied to people instead of production: careful scopes, predictable behavior, nothing improvised at the bedside. Written authorization is the precondition, not the courtesy."
+        },
+        {
+          "num": "04",
+          "title": "Access governance under strict rules",
+          "body": "Who may read which record, when and why — healthcare runs some of the strictest access-governance expectations of any sector, backed by privacy law and professional ethics. Role-based access is the norm, and access is logged and auditable: patient privacy depends on attributability after the fact. Security work touching health data must meet the same standard for itself — its own accesses bounded, recorded and explainable person by person."
+        }
+      ]
+    },
+    "requirements": {
+      "label": "Security requirements",
+      "title": "What the sector expects of security work",
+      "lede": "The expectations center on data discipline, restraint and governance.",
+      "cards": [
+        {
+          "title": "Data rules before data moves",
+          "body": "Handling rules for patient-adjacent data must be stated before any movement — what may be processed, where, under which controls, and what must never leave its source. The requirement is sequencing: rules first, then motion. Engagements in the sector are designed around data minimization, because the most defensible data handling is the one that never required exposure in the first place."
+        },
+        {
+          "title": "Restraint around care pathways",
+          "body": "Security activity near clinical systems must be bounded, scheduled and predictable — nothing exploratory on systems that carry orders and results. The expectation is the same restraint industrial environments demand, with a sharper reason: interruption is measured in clinical risk, not downtime. Written scopes, approved windows and recorded actions are the sector's precondition for tolerating security work at all."
+        },
+        {
+          "title": "Role-based, attributable access",
+          "body": "Access governance in the sector is role-based and audit-logged, and security work should meet the same bar it reviews: named roles, least privilege, every access attributable to an actor and a purpose. Five distinct roles with separated duties — viewing, analyzing, validating, administering, owning — is a reasonable model of that expectation, and a shape most sector governance already recognizes."
+        },
+        {
+          "title": "Evidence for regulated findings",
+          "body": "Findings that touch regulated systems must carry records solid enough for privacy and compliance review: what was observed, by whom, under which authorization. Hash-verified evidence attached at creation meets the shape of that expectation — observations provable without re-collection, minimizing repeat interaction with sensitive systems. One mechanism answers both auditors and privacy officers."
+        }
+      ]
+    },
+    "engagementFit": {
+      "label": "Fit with Harch's model",
+      "title": "What the implemented disciplines mean here",
+      "lede": "Development stage stated plainly: the implemented disciplines align with the sector's own governance instincts.",
+      "rows": [
+        {
+          "num": "01",
+          "title": "RBAC, five separated roles",
+          "body": "Harch's implemented access model is role-based with five separated roles — owner, admin, analyst, validator, viewer — a structure healthcare governance recognizes immediately: distinct duties, distinct permissions, attribution by construction. The validator role separates judgment from production, mirroring clinical verification culture. This is implemented platform behavior, not a healthcare engagement record; the alignment is structural, the sector application prospective."
+        },
+        {
+          "num": "02",
+          "title": "Isolation and synthetic defaults",
+          "body": "Tenant isolation is implemented, and the platform's default keeps real data out of tooling — mock and synthetic sources first, nothing moving by default. For healthcare, where data minimization is the highest-value control, that default is the honest starting point of any future conversation: exposure avoided unless explicitly required, and then bounded, recorded and explainable. A development-stage property today, and the correct one for this sector."
+        },
+        {
+          "num": "03",
+          "title": "Validated findings, finalized reports",
+          "body": "Human validation with separation of duties is implemented, and report finalization locks conclusions into reviewable state. For a sector that answers to privacy officers and reviewers, that shape matters: no finding reaches a report on machine judgment alone, and reports do not drift after finalization. Implemented and tested in development — offered here as mechanism alignment, not as sector experience, and with no healthcare engagement claimed."
+        }
+      ]
+    },
+    "related": {
+      "label": "Related",
+      "title": "Continue by need",
+      "items": [
+        {
+          "title": "Security assessments",
+          "line": "The direction this sector context points to.",
+          "href": "/capabilities/security-assessments"
+        },
+        {
+          "title": "Privacy",
+          "line": "How privacy discipline is stated and kept.",
+          "href": "/trust/privacy"
+        },
+        {
+          "title": "Industry & OT",
+          "line": "Device constraints echo the industrial sector's.",
+          "href": "/industries/industrial-ot"
+        }
+      ]
+    }
+  }
+}

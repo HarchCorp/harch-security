@@ -1,7 +1,9 @@
-import { getTranslations } from "next-intl/server";
+import { getTranslations, getLocale } from "next-intl/server";
 import { pageMetadata } from "@/lib/seo";
 import { PageHero, LightSection, DarkSection, EditorialRows, HonestSplit } from "@/components/site/page-kit";
 import { StatusChip, type ChipState } from "@/components/site/brand-v3";
+import { RelatedRail } from "@/components/site/related-rail";
+import { CATALOGS } from "@/i18n/catalogs";
 import type { AppHref } from "@/i18n/navigation";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -12,6 +14,22 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function CompanyPage() {
   const t = await getTranslations("company");
   const tChips = await getTranslations("common.chips");
+  const locale = await getLocale();
+
+  const corporate = (locale === "fr" ? CATALOGS.fr.corporate : CATALOGS.en.corporate) as Record<
+    string,
+    { hero: { title: string }; meta: { description: string } }
+  >;
+  const corporatePages = ["vision", "mission", "principles", "technology-philosophy"].map(
+    (slug) => ({
+      title: corporate[slug].hero.title,
+      line: corporate[slug].meta.description,
+      href: `/about/${slug}` as AppHref,
+    }),
+  );
+  const routesLabel = locale === "fr" ? "L'entreprise" : "The company";
+  const routesTitle =
+    locale === "fr" ? "Quatre pages, une seule entreprise" : "Four pages, one company";
 
   const stats = t.raw("hero.stats") as Array<{ key: string; value: string; accent?: boolean }>;
   const visionRows = t.raw("vision.rows") as Array<{ num: string; title: string; body: string }>;
@@ -38,6 +56,10 @@ export default async function CompanyPage() {
 
       <LightSection label={t("vision.label")} title={t("vision.title")}>
         <EditorialRows rows={visionRows} />
+      </LightSection>
+
+      <LightSection bg="neutral-50" label={routesLabel} title={routesTitle}>
+        <RelatedRail items={corporatePages} />
       </LightSection>
 
       <LightSection bg="neutral-50" label={t("principles.label")} title={t("principles.title")} id="principles">
