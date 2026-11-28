@@ -52,7 +52,7 @@
   "authorization": {
     "meta": {
       "title": "Client authorization",
-      "description": "Every engagement starts with a written authorization record and an explicit scope. Data classification is enforced at entry; boundaries are honored by construction."
+      "description": "Every engagement starts with a written authorization record and an explicit scope."
     },
     "hero": {
       "label": "Authorization",

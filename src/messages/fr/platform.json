@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Entreprise de cybersécurité native IA",
-    "description": "Harch Security est une entreprise de cybersécurité native IA en phase de développement, construite par HarchCorp : orchestration de mission, effectif IA maîtrisé, preuves vérifiées par empreinte, validation humaine. Anglais + Français."
+    "description": "Harch Security est une entreprise de cybersécurité native IA en phase de développement, construite par HarchCorp : orchestration de mission, effectif IA."
   },
   "stage": {
     "aria": "Phases du pipeline opérationnel",
@@ -80,7 +80,7 @@
   "index": {
     "meta": {
       "title": "La plateforme Harch",
-      "description": "Le socle implémenté de la plateforme : machine à états d'orchestration de mission, passerelle de modèles, preuves empreintées, portes de validation humaine et finalisation de rapport — testé de bout en bout sur données synthétiques."
+      "description": "Le socle implémenté de la plateforme : machine à états d'orchestration de mission, passerelle de modèles, preuves empreintées, portes de validation humaine."
     },
     "hero": {
       "label": "Plateforme",
@@ -169,7 +169,7 @@
   "architecture": {
     "meta": {
       "title": "Architecture de la plateforme",
-      "description": "La plateforme Harch est un monolithe modulaire sur Next.js 16 et TypeScript : console opérateur, services de domaine, passerelle de modèles et persistance avec des frontières strictes — chaque couche implémentée."
+      "description": "La plateforme Harch est un monolithe modulaire sur Next."
     },
     "hero": {
       "label": "Architecture",
@@ -256,7 +256,7 @@
   "workforce": {
     "meta": {
       "title": "L'effectif IA",
-      "description": "Quatre rôles logiques — coordinateur, analyste, validateur, rapporteur — avec des clés de permission appliquées par l'infrastructure, jamais par des invites. La séparation des tâches est du code, pas de la politique."
+      "description": "Quatre rôles logiques — coordinateur, analyste, validateur, rapporteur — avec des clés de permission appliquées par l'infrastructure, jamais par des invites."
     },
     "hero": {
       "label": "Effectif IA",
@@ -319,7 +319,7 @@
   "gateway": {
     "meta": {
       "title": "La passerelle de modèles",
-      "description": "Chaque appel de modèle gravit l'échelle : registre des fournisseurs, évaluation des politiques, classification des données, budgets, limites, validation structurée, suivi d'usage. Aucun basculement silencieux — jamais."
+      "description": "Chaque appel de modèle gravit l'échelle : registre des fournisseurs, évaluation des politiques, classification des données, budgets, limites, validation."
     },
     "hero": {
       "label": "Passerelle de modèles",
@@ -381,7 +381,7 @@
   "missionManagement": {
     "meta": {
       "title": "Gestion des missions",
-      "description": "Les missions traversent une machine à états testée — PLANNING, EXECUTING, VALIDATION, REPORTING, COMPLETED, avec branche PAUSED. Les transitions illégales sont rejetées dans la couche de services."
+      "description": "Les missions traversent une machine à états testée — PLANNING, EXECUTING, VALIDATION, REPORTING, COMPLETED, avec branche PAUSED."
     },
     "hero": {
       "label": "Gestion des missions",
@@ -420,7 +420,7 @@
   "evidence": {
     "meta": {
       "title": "Le système de preuves",
-      "description": "Chaque constat porte des fiches de preuve avec empreinte de contenu créée à la capture. Les preuves sont vérifiables plus tard contre leur fiche — le socle de la validation et du rapport."
+      "description": "Chaque constat porte des fiches de preuve avec empreinte de contenu créée à la capture."
     },
     "hero": {
       "label": "Preuves",
@@ -476,7 +476,7 @@
   "validation": {
     "meta": {
       "title": "Validation humaine",
-      "description": "Les constats restent des projets tant qu'un validateur humaine autorisée ne décide. La séparation des tâches est appliquée dans le code : l'exécutant ne peut jamais valider ses propres constats."
+      "description": "Les constats restent des projets tant qu'un validateur humaine autorisée ne décide."
     },
     "hero": {
       "label": "Validation",
@@ -510,7 +510,7 @@
   "reporting": {
     "meta": {
       "title": "Finalisation du rapport",
-      "description": "Les rapports sont assemblés uniquement à partir de constats validés. La finalisation est une action humaine avec entrée d'audit — et elle est bloquée tant qu'un constat est non validé."
+      "description": "Les rapports sont assemblés uniquement à partir de constats validés."
     },
     "hero": {
       "label": "Rapports",
@@ -548,7 +548,7 @@
   "operationalInfrastructure": {
     "meta": {
       "title": "Infrastructure opérationnelle",
-      "description": "RBAC à cinq rôles, cloisonnement des clients vérifié par tests, sessions scrypt avec cookies HttpOnly, et piste d'audit en ajout seul à chaque changement d'état."
+      "description": "RBAC à cinq rôles, cloisonnement des clients vérifié par tests, sessions scrypt avec cookies HttpOnly, et piste d'audit en ajout seul à chaque changement."
     },
     "hero": {
       "label": "Infrastructure opérationnelle",

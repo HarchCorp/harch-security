@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "AI-native cybersecurity company",
-    "description": "Harch Security is a development-stage AI-native cybersecurity company built by HarchCorp: mission orchestration, a controlled AI workforce, hash-verified evidence and human validation. English + Français."
+    "description": "Harch Security is a development-stage AI-native cybersecurity company built by HarchCorp: mission orchestration, a controlled AI workforce, hash-verified."
   },
   "stage": {
     "aria": "Operating pipeline stages",
@@ -80,7 +80,7 @@
   "index": {
     "meta": {
       "title": "The Harch Platform",
-      "description": "The implemented platform foundation: mission orchestration state machine, Model Gateway, hash-verified evidence, human validation gates and report finalization — tested end to end on synthetic data."
+      "description": "The implemented platform foundation: mission orchestration state machine, Model Gateway, hash-verified evidence, human validation gates and report."
     },
     "hero": {
       "label": "Platform",
@@ -169,7 +169,7 @@
   "architecture": {
     "meta": {
       "title": "Platform architecture",
-      "description": "The Harch Platform is a modular monolith on Next.js 16 and TypeScript: operator console, domain services, Model Gateway, and persistence with strict module boundaries — every layer implemented."
+      "description": "The Harch Platform is a modular monolith on Next."
     },
     "hero": {
       "label": "Architecture",
@@ -256,7 +256,7 @@
   "workforce": {
     "meta": {
       "title": "The AI workforce",
-      "description": "Four logical agent roles — coordinator, analyst, validator, reporter — with permission keys enforced by infrastructure, never by prompts. Separation of duties is code, not policy."
+      "description": "Four logical agent roles — coordinator, analyst, validator, reporter — with permission keys enforced by infrastructure, never by prompts."
     },
     "hero": {
       "label": "AI workforce",
@@ -319,7 +319,7 @@
   "gateway": {
     "meta": {
       "title": "The Model Gateway",
-      "description": "Every model call climbs the ladder: provider registry, policy evaluation, data classification, budgets, rate limits, structured output validation, usage accounting. No silent failover — ever."
+      "description": "Every model call climbs the ladder: provider registry, policy evaluation, data classification, budgets, rate limits, structured output validation, usage."
     },
     "hero": {
       "label": "Model Gateway",
@@ -381,7 +381,7 @@
   "missionManagement": {
     "meta": {
       "title": "Mission management",
-      "description": "Missions move through a tested state machine — PLANNING, EXECUTING, VALIDATION, REPORTING, COMPLETED, with a PAUSED branch. Illegal transitions are rejected in the service layer."
+      "description": "Missions move through a tested state machine — PLANNING, EXECUTING, VALIDATION, REPORTING, COMPLETED, with a PAUSED branch."
     },
     "hero": {
       "label": "Mission management",
@@ -420,7 +420,7 @@
   "evidence": {
     "meta": {
       "title": "The evidence system",
-      "description": "Every finding carries evidence records with content hashes created at capture. Evidence is checkable later against its record — the substrate for validation and reporting."
+      "description": "Every finding carries evidence records with content hashes created at capture."
     },
     "hero": {
       "label": "Evidence",
@@ -476,7 +476,7 @@
   "validation": {
     "meta": {
       "title": "Human validation",
-      "description": "Findings remain drafts until an authorized human validator decides. Separation of duties is enforced in code: the task executor can never validate their own findings."
+      "description": "Findings remain drafts until an authorized human validator decides."
     },
     "hero": {
       "label": "Validation",

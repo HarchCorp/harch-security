@@ -2,7 +2,7 @@
   "index": {
     "meta": {
       "title": "Capacités — directions de service",
-      "description": "Les directions de capacités de Harch Security : évaluations de sécurité, gestion des vulnérabilités, sécurité des applications, infrastructures et cloud, posture de sécurité de l'IA. Chacune énoncée honnêtement en développement."
+      "description": "Les directions de capacités de Harch Security : évaluations de sécurité, gestion des vulnérabilités, sécurité des applications, infrastructures et cloud,."
     },
     "hero": {
       "label": "Capacités",
@@ -207,7 +207,7 @@
   "assessments": {
     "meta": {
       "title": "Évaluations de sécurité",
-      "description": "Des examens autorisés et cadrés qui produisent des constats fondés sur preuves avec validation humaine — la direction, honnêtement étiquetée en développement, sur un socle implémenté."
+      "description": "Des examens autorisés et cadrés qui produisent des constats fondés sur preuves avec validation humaine — la direction, honnêtement étiquetée en."
     },
     "hero": {
       "label": "Direction de capacité",
@@ -262,7 +262,7 @@
   "vulnerability": {
     "meta": {
       "title": "Gestion des vulnérabilités",
-      "description": "Des faiblesses suivies sur un cycle complet : proposées avec preuves, validées par des humains, résolues et consignées — la boucle que la plateforme implémente déjà pour ses propres constats."
+      "description": "Des faiblesses suivies sur un cycle complet : proposées avec preuves, validées par des humains, résolues et consignées — la boucle que la plateforme."
     },
     "hero": {
       "label": "Direction de capacité",
@@ -316,7 +316,7 @@
   "methodology": {
     "meta": {
       "title": "Méthodologie — le déroulement des missions",
-      "description": "La méthodologie d'intervention de Harch Security : autorisation, cadrage, exécution via la passerelle, preuves, validation humaine, livraison. Un pipeline, implémenté et testé."
+      "description": "La méthodologie d'intervention de Harch Security : autorisation, cadrage, exécution via la passerelle, preuves, validation humaine, livraison."
     },
     "hero": {
       "label": "Méthodologie",

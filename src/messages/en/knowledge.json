@@ -2,7 +2,7 @@
   "index": {
     "meta": {
       "title": "Knowledge & research",
-      "description": "The knowledge library of Harch Security: security concepts explained, the platform glossary and the engineering record — honest lanes, published as substance exists."
+      "description": "The knowledge library of Harch Security: security concepts explained, the platform glossary and the engineering record — honest lanes, published as substance."
     },
     "hero": {
       "label": "Knowledge",
@@ -50,7 +50,7 @@
   "concepts": {
     "meta": {
       "title": "Security concepts, explained",
-      "description": "Concept explainers from first principles: penetration testing, red teaming, vulnerability management, threat modeling, evidence discipline, mission orchestration and more — in preparation, published one by one."
+      "description": "Concept explainers from first principles: penetration testing, red teaming, vulnerability management, threat modeling, evidence discipline, mission."
     },
     "hero": {
       "label": "Concepts",

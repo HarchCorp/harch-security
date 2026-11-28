@@ -2,7 +2,7 @@
   "index": {
     "meta": {
       "title": "Confiance et méthodologie",
-      "description": "L'architecture de confiance de Harch Security : autorisation client, supervision humaine, gouvernance et protection des données — chaque règle énoncée avec son lieu d'application."
+      "description": "L'architecture de confiance de Harch Security : autorisation client, supervision humaine, gouvernance et protection des données — chaque règle énoncée avec."
     },
     "hero": {
       "label": "Confiance",
@@ -52,7 +52,7 @@
   "authorization": {
     "meta": {
       "title": "Autorisation client",
-      "description": "Chaque mandat commence par un registre d'autorisation écrit et un périmètre explicite. La classification des données est imposée à l'entrée ; les frontières sont honorées par construction."
+      "description": "Chaque mandat commence par un registre d'autorisation écrit et un périmètre explicite."
     },
     "hero": {
       "label": "Autorisation",
@@ -94,7 +94,7 @@
   "humanOversight": {
     "meta": {
       "title": "Supervision humaine",
-      "description": "Le résultat d'une machine reste un projet tant qu'un humain autorisé ne décide. La séparation des tâches est appliquée dans le code : l'exécutant ne peut jamais valider ses propres constats."
+      "description": "Le résultat d'une machine reste un projet tant qu'un humain autorisé ne décide."
     },
     "hero": {
       "label": "Supervision",
@@ -131,7 +131,7 @@
   "governance": {
     "meta": {
       "title": "Gouvernance",
-      "description": "Les droits de décision dans la plateforme : accès fondé sur les rôles, gouvernance des modèles à la passerelle, et la règle de non-basculement — les opérations se mettent en pause plutôt que d'improviser."
+      "description": "Les droits de décision dans la plateforme : accès fondé sur les rôles, gouvernance des modèles à la passerelle, et la règle de non-basculement — les."
     },
     "hero": {
       "label": "Gouvernance",
@@ -168,7 +168,7 @@
   "dataProtection": {
     "meta": {
       "title": "Protection des données",
-      "description": "Données synthétiques uniquement, par défaut et par conception : ce qui peut entrer dans la plateforme, ce qui n'entre jamais, et comment cloisonnement et piste d'audit protègent ce qui entre."
+      "description": "Données synthétiques uniquement, par défaut et par conception : ce qui peut entrer dans la plateforme, ce qui n'entre jamais, et comment cloisonnement et."
     },
     "hero": {
       "label": "Protection des données",

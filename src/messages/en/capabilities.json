@@ -2,7 +2,7 @@
   "index": {
     "meta": {
       "title": "Capabilities — planned service directions",
-      "description": "The capability directions of Harch Security: security assessments, vulnerability management, application security, infrastructure & cloud security, AI security posture. Each stated honestly as in development."
+      "description": "The capability directions of Harch Security: security assessments, vulnerability management, application security, infrastructure & cloud security, AI."
     },
     "hero": {
       "label": "Capabilities",
@@ -207,7 +207,7 @@
   "assessments": {
     "meta": {
       "title": "Security assessments",
-      "description": "Authorized, scoped examinations that produce evidence-backed findings with human validation — the direction, honestly labeled in development, on a substrate that is implemented."
+      "description": "Authorized, scoped examinations that produce evidence-backed findings with human validation — the direction, honestly labeled in development, on a substrate."
     },
     "hero": {
       "label": "Capability direction",
@@ -262,7 +262,7 @@
   "vulnerability": {
     "meta": {
       "title": "Vulnerability management",
-      "description": "Weaknesses followed through a full lifecycle: proposed with evidence, validated by humans, resolved and recorded — the loop the platform already implements for its own findings."
+      "description": "Weaknesses followed through a full lifecycle: proposed with evidence, validated by humans, resolved and recorded — the loop the platform already implements."
     },
     "hero": {
       "label": "Capability direction",
@@ -316,7 +316,7 @@
   "methodology": {
     "meta": {
       "title": "Methodology — how missions run",
-      "description": "The engagement methodology of Harch Security: authorization, scoping, execution through the Model Gateway, evidence, human validation, delivery. One pipeline, implemented and tested."
+      "description": "The engagement methodology of Harch Security: authorization, scoping, execution through the Model Gateway, evidence, human validation, delivery."
     },
     "hero": {
       "label": "Methodology",

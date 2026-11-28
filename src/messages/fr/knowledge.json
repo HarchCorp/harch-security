@@ -2,7 +2,7 @@
   "index": {
     "meta": {
       "title": "Savoirs et recherche",
-      "description": "La bibliothèque de savoirs de Harch Security : concepts de sécurité expliqués, glossaire de la plateforme et registre d'ingénierie — des voies honnêtes, publiées à mesure que la substance existe."
+      "description": "La bibliothèque de savoirs de Harch Security : concepts de sécurité expliqués, glossaire de la plateforme et registre d'ingénierie — des voies honnêtes,."
     },
     "hero": {
       "label": "Savoirs",
@@ -50,7 +50,7 @@
   "concepts": {
     "meta": {
       "title": "Concepts de sécurité, expliqués",
-      "description": "Des articles explicatifs depuis les premiers principes : test d'intrusion, équipe rouge, gestion des vulnérabilités, modélisation des menaces, discipline de preuve, orchestration de mission et plus — en préparation, publiés un à un."
+      "description": "Des articles explicatifs depuis les premiers principes : test d'intrusion, équipe rouge, gestion des vulnérabilités, modélisation des menaces, discipline de."
     },
     "hero": {
       "label": "Concepts",

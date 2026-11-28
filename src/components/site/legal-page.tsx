@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { getLocale } from "next-intl/server";
 import { PageHero, DarkSection } from "@/components/site/page-kit";
 import { Breadcrumbs } from "@/components/site/brand-v3";
+import { BreadcrumbJsonLd } from "@/components/site/jsonld";
 
 /**
  * Shared renderer for the three legal skeleton pages (privacy, terms,
@@ -17,6 +18,13 @@ export async function LegalPage({ page }: { page: "privacy" | "terms" | "cookies
 
   return (
     <>
+      <BreadcrumbJsonLd
+        locale={locale}
+        items={[
+          { name: legalLabel, path: "/legal/privacy" },
+          { name: t("title"), path: `/legal/${page}` },
+        ]}
+      />
       <div className="mx-auto max-wide px-6 pt-4 md:px-12 xl:px-24">
         <Breadcrumbs
           homeLabel={locale === "fr" ? "Accueil" : "Home"}
