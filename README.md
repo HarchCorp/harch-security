@@ -1,8 +1,9 @@
-# Harch Security — Platform Foundation
+# Harch Security — Platform Foundation + Wave-1 Website
 
 > AI-native cybersecurity company built by **HarchCorp**. This repository contains
-> the first foundation release: the corporate website and the proprietary
-> operational platform ("Harch Platform"), engineered with **synthetic data only**.
+> the operational platform foundation ("Harch Platform") and the Wave-1 bilingual
+> corporate website (28 pages, EN + FR at 100% parity), engineered with
+> **synthetic data only**.
 
 **Status:** Engineering phase. No commercial cybersecurity service is operating.
 No production AI provider is activated. GLM connector is **disabled by default**
@@ -10,10 +11,16 @@ pending Z.ai contractual clearance.
 
 ## What this release contains
 
-1. **Corporate website** (`/`, `/company`, `/capabilities`, `/technology`,
-   `/methodology`, `/contact`) — honest capability statements, Harch brand
-   system, no invented references or claims.
-2. **Harch Platform** (`/login` → `/platform`) — operator application with:
+1. **Wave-1 corporate website** — 28 published page pairs under the canonical
+   URL architecture: explicit `/en/…` + `/fr/…` locale prefixes, translated FR
+   slugs (`/fr/plateforme/moteur-de-preuves`), a 302 language-negotiation root,
+   per-locale sitemaps (`/en/sitemap.xml`, `/fr/sitemap.xml`, `/sitemap.xml`),
+   hreflang clusters, legacy-URL 301 map, and 8+ interactive modules (mission
+   lifecycle state machine, evidence timeline, gateway ladder, capability
+   explorer, audience router…). Every claim carries an honesty label —
+   implemented / in development / long-term — and no client, certification,
+   PASSI or partnership is ever invented.
+2. **Harch Platform** (`/login` → `/console`) — operator application with:
    - Client, engagement and authorization management
    - Mission management with an enforced state machine
    - Task orchestration through four logical agent roles
@@ -28,12 +35,13 @@ pending Z.ai contractual clearance.
 bun install
 bun run db:push        # push the schema to the development database
 bun run seed           # seed synthetic fixtures (never real data)
-bun run dev            # http://localhost:3000
+bun run dev            # http://localhost:3000 → 302 → /en or /fr
 ```
 
-Demo accounts (`owner@harch.dev`,
-`admin@harch.dev`, `analyst@harch.dev`, `validator@harch.dev`,
-`viewer@harch.dev`) — the generated password is printed by `bun run seed` (override with `HARCH_DEV_SEED_PASSWORD`; never ship a shared default).
+Demo accounts (`owner@harch.dev`, `admin@harch.dev`, `analyst@harch.dev`,
+`validator@harch.dev`, `viewer@harch.dev`) — the generated password is printed
+by `bun run seed` (override with `HARCH_DEV_SEED_PASSWORD`; never ship a shared
+default).
 
 ## Tests
 
@@ -55,7 +63,11 @@ exists, not what is merely intended. Key entries:
 - `docs/03_SECURITY_DESIGN.md` — data classification and tenant isolation
 - `docs/04_MODEL_GATEWAY.md` — gateway specification
 - `docs/06_ZAI_DEPENDENCY_REGISTER.md` — contractual dependency
-- `docs/10_DELIVERY_REPORT.md` — this release's factual delivery record
+- `docs/10_DELIVERY_REPORT.md` — the R1 factual delivery record
+- `docs/design/` — the binding Phase-0 design system (benchmark, audiences,
+  187-page sitemap, geometry/tokens, localization architecture, SEO
+  architecture). `docs/design/README.md` lists the canonical decisions that
+  all later work must obey.
 
 ## Non-negotiable constraints honored in this phase
 
