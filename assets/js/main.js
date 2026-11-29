@@ -1,8 +1,11 @@
-/* Harch Security — main.js
-   Nav behaviors, A-Z product filtering. No dependencies, progressive enhancement.
-   v4 (2026-11): legacy nav link repair for pages generated before the template fix. */
+/* Harch Security — main.js v5
+   Nav behaviors, A-Z product filtering, scroll reveal. No dependencies, progressive enhancement.
+   v5 (2026-11): dark console design — reveal-on-scroll, fixed legacy v4 nav repair
+   (previous release shipped corrupted selectors "aref]" that never matched). */
 (function () {
   "use strict";
+
+  document.documentElement.classList.add("js");
 
   /* Mobile nav toggle */
   var toggle = document.querySelector("[data-nav-toggle]");
@@ -64,16 +67,49 @@
     });
     if (search) search.addEventListener("input", apply);
   }
+
+  /* Scroll reveal — sections, cards, stats, lists stagger in on first view */
+  if ("IntersectionObserver" in window) {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce) {
+      var targets = document.querySelectorAll(
+        ".section-head, .card, .stat, .use-list li, .faq-item, .term, .incident-box, .contact-mail, .cta-in"
+      );
+      var groups = new Map();
+      targets.forEach(function (el) {
+        var key = el.parentElement;
+        var n = (groups.get(key) || 0);
+        groups.set(key, n + 1);
+        el.classList.add("reveal");
+        if (n < 8) el.style.transitionDelay = (n * 70) + "ms";
+      });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+      targets.forEach(function (el) { io.observe(el); });
+    }
+  }
 })();
 
-/* --- v4 additions: legacy nav repair --------------------------------------
-   Repairs hrefs on pages generated before the template nav fix:
-   1) "/ensolutions/x" -> "/en/solutions/x" (missing slash after locale).
-   2) Mega-menu product links that collapsed to a single wrong target
-      ("/{loc}/products/ai-spm" for every product). Idempotent: correct links
-      are left untouched. */
+/* --- v4 additions -------------------------------------------------------
+   1) Repair legacy nav hrefs written before the template nav fix
+      ("/ensolutions/x" -> "/en/solutions/x").
+   2) Remap mega-menu product links that collapsed to a single wrong
+      target ("/{loc}/products/ai-spm" for every product).
+   3) Surface the v4 sections (blog, compliance, pricing, support) in
+      the Resources mega-menu column and the footer, on pages generated
+      before those sections existed. Idempotent. */
 (function () {
   "use strict";
+  var LANG = (document.documentElement.getAttribute("lang") || "en").slice(0, 2) === "fr" ? "fr" : "en";
+  var LINKS = LANG === "fr"
+    ? [["Blog", "blog"], ["Conformité", "compliance"], ["Offres", "pricing"], ["Assistance", "support"]]
+    : [["Blog", "blog"], ["Compliance", "compliance"], ["Pricing", "pricing"], ["Support", "support"]];
 
   /* 1) Missing slash after the locale prefix on legacy pages. */
   Array.prototype.forEach.call(document.querySelectorAll("a[href]"), function (a) {
@@ -152,6 +188,42 @@
     var slug = SLUGS[t];
     if (slug && slug !== "ai-spm") {
       a.setAttribute("href", a.getAttribute("href").replace(/\/products\/ai-spm$/, "/products/" + slug));
+    }
+  });
+
+  /* 3) v4 sections in the Resources mega-menu column and footer column. */
+  function ensure(ul, beforeLast) {
+    LINKS.forEach(function (item) {
+      var href = "/" + LANG + "/" + item[1];
+      if (ul.querySelector('a[href="' + href + '"]')) return;
+      var a = document.createElement("a");
+      a.href = href;
+      a.textContent = item[0];
+      var liEl = document.createElement("li");
+      liEl.appendChild(a);
+      if (beforeLast && ul.lastElementChild && ul.lastElementChild.tagName === "LI") {
+        ul.insertBefore(liEl, ul.lastElementChild);
+      } else {
+        ul.appendChild(liEl);
+      }
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".mega-col"), function (col) {
+    var h = col.querySelector(".mega-col-h");
+    if (!h) return;
+    var t = (h.textContent || "").trim();
+    if (t === (LANG === "fr" ? "Ressources" : "Resources")) {
+      var ul = col.querySelector("ul");
+      if (ul) ensure(ul, true);
+    }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".footer-col"), function (col) {
+    var h = col.querySelector(".footer-h");
+    if (!h) return;
+    var t = (h.textContent || "").trim();
+    if (t === (LANG === "fr" ? "Ressources" : "Resources")) {
+      var ul = col.querySelector("ul");
+      if (ul) ensure(ul, false);
     }
   });
 })();

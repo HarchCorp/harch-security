@@ -1,47 +1,72 @@
 # 08 — Design System (Harch Security)
 
-> Implements the Harch brand system (see `HARCH_BRAND_SYSTEM.md` and
-> `HARCH_DESIGN_SYSTEM_V2.md` in `HarchCorp/harch-corp`) for the Security
-> subsidiary. The accent choice is a documented assumption (ADR-006).
+> Two surfaces, two registers: the **marketing site** (static generator,
+> `site/src/harch/`) and the **platform operator UI** (`/console`).
+> Site design system v5 "Dark Console" (2026-11) — dark cinematic base with a
+> single electric-cyan signature, set after a VLM-assisted audit against
+> Cloudflare / CrowdStrike / Wiz references.
 
-## Tokens
+## Marketing site — v5 "Dark Console" (`assets/css/main.css`)
 
-| Token | Value (Tailwind) |
-|---|---|
-| Background dark | `bg-neutral-950` (#0a0a0a) |
-| Background light | `bg-white` |
-| Surface light | `bg-neutral-50` |
-| Surface dark | `bg-neutral-900` |
-| Text primary (light bg) | `text-neutral-950` |
-| Text primary (dark bg) | `text-white` |
-| Text secondary | `text-neutral-500` / `text-neutral-600` |
-| Text muted | `text-neutral-400` |
-| Border light / dark | `border-neutral-200` / `border-neutral-800` |
-| Brand CTA (always) | `bg-emerald-500 hover:bg-emerald-400 text-white` |
-| **Security accent** | **sky-500** (labels, stats, icons, hovers) |
+### Palette (CSS custom properties)
 
-## Typography
+| Token | Value | Use |
+|---|---|---|
+| `--bg0` | `#05070D` | page base |
+| `--bg1` | `#070B15` | alternate sections, breadcrumb |
+| `--bg2` | `#0B1220` | cards, FAQ, chips |
+| `--bg3` | `#101A30` | elevated surfaces (card hover) |
+| `--line` | `rgba(151,168,204,.13)` | hairline borders |
+| `--line2` | `rgba(151,168,204,.3)` | control borders |
+| `--text` | `#E9EEF9` | body text |
+| `--muted` | `#A6B3CE` | secondary text |
+| `--dim` | `#71809F` | tertiary / labels |
+| `--cyan` | `#00E0FF` | **signature accent** (links, icons, eyebrows, focus) |
+| `--azure` | `#3D8BFF` | gradient partner |
+| `--violet` | `#8B5CFF` | secondary gradient stop |
+| `--green` | `#3DFFA0` | terminal OK, live status |
+| `--red` | `#FF5D6E` | incident channel (topbar chip) |
+| `--grad` | `135deg #00E0FF → #3D8BFF → #8B5CFF` | primary buttons, stat numerals, logo |
 
-- Display & body: **Inter** (`next/font/google`, `--font-inter`).
-- Data/numbers/code: **Space Mono** (`--font-space-mono`).
-- H1: `text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight`.
-- H2: `text-2xl md:text-4xl font-bold tracking-tight`.
-- Section label: `text-xs font-semibold uppercase tracking-[0.2em] text-sky-500`.
+One accent, everywhere. No amber/gold in the site UI (reserved for the
+terminal window dots only, which mimic macOS chrome).
 
-## Rules honored
+### Typography
 
-- Alternating light/dark sections; `py-20 md:py-32`; container
-  `mx-auto max-w-6xl px-6`.
-- Primary CTA always emerald-500; secondary outline neutral.
-- Cards `rounded-2xl border p-8`; badges full-round with accent dot.
-- No custom hex colors, no serif fonts, no `transition-all` (colors only).
-- Unique subsidiary detail: **crosshair grid** (hero, SVG) — the Security
-  signature, not reused from other subsidiaries.
-- The site includes a Tesla-style interactive section (three stage buttons
-  switching a large screen) per the brand system's interaction mandate.
+- Display (H1–H3, wordmark, stat numerals): **Space Grotesk** 600–700.
+- Body / UI: **Inter** 400–700.
+- Labels, eyebrows, stats captions, breadcrumb, terminal, chips headers,
+  footer headers: **JetBrains Mono** 400–600, uppercase, `.14–.18em` tracking.
+- H1: `clamp(34px, 4.9vw, 58px)`, `-.025em`, `text-wrap: balance`.
+
+### Signature elements
+
+- **Logo**: hexagon + knocked-out "H" monogram, cyan→azure gradient
+  (`template.py: logo_svg()`); favicon mirrors it on `#05070D`.
+- **Hero terminal**: `.term` window (dots, `harch@platform:~` title,
+  coverage checks with dotted leaders, blinking block cursor). Honest by
+  construction: rows state capabilities, never invented metrics.
+- **Stats band**: 4 mono numerals with gradient text, computed from the data
+  modules at build time (products, industries, 24/7 channel, EN·FR parity).
+- **Buttons**: primary = gradient pill, dark text, cyan glow, `→` affordance
+  on hover; ghost = glass with cyan hover.
+- **Cards**: `--bg2`, 1px line, 18px radius, lift + cyan border + icon-chip
+  fill on hover.
+- **CTA band**: contained panel with gradient hairline border (mask-composite
+  xor trick) and dual radial glows.
+- **Section eyebrows**: `//` mono cyan prefix on every H2.
+
+### Interaction
+
+- Scroll reveal (IntersectionObserver, `html.js`-gated, staggered ≤8 per
+  group, fully disabled under `prefers-reduced-motion`).
+- Mega menus via `<details>` with hover-open on fine pointers; last two
+  menus right-align to avoid viewport overflow.
+- A–Z catalog: filter chips (active = gradient), search with inline glyph,
+  alphabetical sort per locale.
 
 ## Platform (internal operator UI)
 
 Deliberately restrained and dense: white surfaces, neutral borders, sky-600
-section labels, emerald actions, mono metadata. It is a production tool, not a
-marketing surface — no decorative gradients, honest empty states.
+section labels, emerald actions, mono metadata. It is a production tool, not
+a marketing surface — no decorative gradients, honest empty states.

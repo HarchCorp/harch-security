@@ -68,11 +68,18 @@ def page_url(loc, path=""):
     return "%s/%s%s" % (D, loc, path)
 
 # ---------------------------------------------------------------------------
+import itertools
+_logo_seq = itertools.count(1)
+
 def logo_svg(cls="logo-mark"):
+    """Hexagon-H monogram, cyan-to-azure gradient (v5 identity)."""
+    gid = "hxg%d" % next(_logo_seq)
     return ('<svg class="%s" viewBox="0 0 32 32" fill="none" aria-hidden="true">'
-            '<path d="M16 2.5l11 4.2v8.6c0 7.2-4.6 13.2-11 15.4C12.6 28.5 5 23.5 5 15.3V6.7z" fill="#12233F"/>'
-            '<path d="M16 2.5l11 4.2v8.6c0 7.2-4.6 13.2-11 15.4C12.6 28.5 5 23.5 5 15.3V6.7z" stroke="#2456E6" stroke-width="1.6"/>'
-            '<path d="M11 10.5h3.2v4.2h3.6v-4.2H21v11h-3.2v-4.4h-3.6v4.4H11z" fill="#FFFFFF"/></svg>' % cls)
+            '<defs><linearGradient id="%s" x1="6" y1="4" x2="26" y2="28" gradientUnits="userSpaceOnUse">'
+            '<stop stop-color="#00E0FF"/><stop offset="1" stop-color="#3D8BFF"/></linearGradient></defs>'
+            '<path d="M16 2.4 27.4 9v14L16 29.6 4.6 23V9Z" fill="url(#%s)"/>'
+            '<path d="M11.4 9.8v12.4M20.6 9.8v12.4M11.4 16h9.2" stroke="#05070D" stroke-width="3" stroke-linecap="square"/>'
+            '</svg>' % (cls, gid, gid))
 
 # ---------------------------------------------------------------------------
 def _head(loc, path, title, desc):
@@ -95,7 +102,8 @@ def _head(loc, path, title, desc):
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<meta name="theme-color" content="#05070D">
 <link rel="stylesheet" href="/assets/css/main.css">
 </head>"""
 
@@ -109,7 +117,6 @@ def _topbar(loc, path):
       <a class="topbar-link topbar-incident" href="{u(loc, '/services/incident-response')}">{esc(ui['topbar']['under_attack'])}</a>
       <span class="topbar-sep" aria-hidden="true"></span>
       <a class="lang-switch" href="{u(other, path)}" lang="{other}" hreflang="{other}">{esc(ui['lang_switch'])}</a>
-      <a class="btn btn-sm btn-primary" href="{u(loc, '/get-started')}">{esc(ui['topbar']['get_started'])}</a>
     </div>
   </div>
 </div>"""
@@ -243,31 +250,63 @@ def hero(loc, eyebrow, title, claim, primary_href, primary_label, secondary_href
     if secondary_href:
         out.append('<a class="btn btn-ghost" href="%s">%s</a>' % (esc(secondary_href), esc(secondary_label)))
     out.append('</div></div>')
-    # Panneau droit : carte de programme honnête (aucune métrique inventée)
-    if loc == "en":
-        side = ('<aside class="hero-panel"><p class="hero-panel-tag">Coverage</p>'
-                '<ul class="hero-panel-list">'
-                '<li>7 security domains</li>'
-                '<li>44 documented terms</li>'
-                '<li>EN / FR, 1:1 parity</li>'
-                '<li>24/7 incident channel</li>'
-                '</ul><p class="hero-panel-note">Services first — programs scoped to your estate.</p></aside>')
-    else:
-        side = ('<aside class="hero-panel"><p class="hero-panel-tag">Couverture</p>'
-                '<ul class="hero-panel-list">'
-                '<li>7 domaines de sécurité</li>'
-                '<li>44 termes documentés</li>'
-                '<li>EN / FR, parité 1:1</li>'
-                '<li>Canal d&#39;incidents 24h/24</li>'
-                '</ul><p class="hero-panel-note">Les services d&#39;abord — des programmes dimensionnés pour votre parc.</p></aside>')
-    out.append(side)
+    out.append(_terminal(loc))
     out.append('</div></div></section>')
     return "".join(out)
+
+def _terminal(loc):
+    """Hero side panel: SOC-style terminal window (honest preview, no invented metrics)."""
+    if loc == "en":
+        rows = [
+            ("network", "perimeter + transport"), ("cloud", "posture + runtime"),
+            ("endpoints", "XDR telemetry"), ("identities", "verified access"),
+            ("AI", "governance"),
+        ]
+        cmd = "harch platform --coverage"
+        badge, live, langs, aria = "Platform preview", "incident channel 24/7", "EN · FR", "Platform coverage preview"
+    else:
+        rows = [
+            ("réseau", "périmètre + transport"), ("cloud", "posture + runtime"),
+            ("terminaux", "télémétrie XDR"), ("identités", "accès vérifiés"),
+            ("IA", "gouvernance"),
+        ]
+        cmd = "harch platform --couverture"
+        badge, live, langs, aria = "Aperçu plateforme", "canal incidents 24/7", "EN · FR", "Aperçu couverture de la plateforme"
+    lines = ['<p class="t-line t-cmd" style="--i:0"><span class="t-p">$</span>%s</p>' % esc(" " + cmd)]
+    for i, (k, v) in enumerate(rows, start=1):
+        lines.append('<p class="t-line" style="--i:%d"><span class="t-s">✓</span>'
+                     '<span class="t-k">%s</span><span class="t-d" aria-hidden="true"></span>'
+                     '<span class="t-v">%s</span></p>' % (i, esc(k), esc(v)))
+    lines.append('<p class="t-line t-cmd" style="--i:%d"><span class="t-p">$</span> <span class="t-cursor">█</span></p>' % (len(rows) + 1))
+    return ('<aside class="term" aria-label="%s">'
+            '<div class="term-bar"><span class="term-dot r" aria-hidden="true"></span>'
+            '<span class="term-dot a" aria-hidden="true"></span><span class="term-dot g" aria-hidden="true"></span>'
+            '<span class="term-title">harch@platform:~</span><span class="term-badge">%s</span></div>'
+            '<div class="term-body">%s</div>'
+            '<div class="term-foot"><span class="t-live">%s</span><span class="t-sep" aria-hidden="true"></span><span>%s</span></div>'
+            '</aside>') % (esc(aria), esc(badge), "".join(lines), esc(live), esc(langs))
+
+def stats_band(loc):
+    """Deterministic stats row — counts computed from the data modules (no invention)."""
+    n_prods = len(PRODUCTS); n_ind = len(INDUSTRIES)
+    if loc == "en":
+        rows = [("%d+" % n_prods, "documented capabilities"),
+                (str(n_ind), "industries served"),
+                ("24/7", "incident channel"),
+                ("EN · FR", "bilingual — 1:1 parity")]
+    else:
+        rows = [("%d+" % n_prods, "capacités documentées"),
+                (str(n_ind), "secteurs couverts"),
+                ("24/7", "canal incidents"),
+                ("EN · FR", "bilingue — parité 1:1")]
+    cells = "".join('<div class="stat"><span class="stat-n">%s</span><span class="stat-l">%s</span></div>' % (n, esc(l)) for n, l in rows)
+    return '<section class="stats"><div class="container stats-in">%s</div></section>' % cells
 
 def section(title, inner, cls="", sub=None, idattr=None):
     sid = ' id="%s"' % idattr if idattr else ""
     sub_html = '<p class="lede">%s</p>' % esc(sub) if sub else ""
-    return '<section class="section %s"%s><div class="container"><div class="section-head">%s<h2>%s</h2>%s</div>%s</div></section>' % (cls, sid, "", esc(title), sub_html, inner)
+    h = '<h2>%s</h2>' % esc(title) if title else ""
+    return '<section class="section %s"%s><div class="container"><div class="section-head">%s%s</div>%s</div></section>' % (cls, sid, h, sub_html, inner)
 
 def cards(items, cls="grid cards"):
     cells = []
@@ -283,8 +322,11 @@ def link_cards(items):
                      % (esc(href), icon(SECTION_ICON[len(cells) % len(SECTION_ICON)]), esc(t), esc(d or "")))
     return '<div class="grid cards">%s</div>' % "".join(cells)
 
-def list_block(items):
-    lis = "".join('<li><span>%s</span><p>%s</p></li>' % (icon(SECTION_ICON[i % len(SECTION_ICON)], "ico ico-sm"), esc(x)) for i, x in enumerate(items))
+def list_block(items, numbered=False):
+    if numbered:
+        lis = "".join('<li><span class="num">%02d</span><p>%s</p></li>' % (i + 1, esc(x)) for i, x in enumerate(items))
+    else:
+        lis = "".join('<li><span>%s</span><p>%s</p></li>' % (icon(SECTION_ICON[i % len(SECTION_ICON)], "ico ico-sm"), esc(x)) for i, x in enumerate(items))
     return '<ol class="use-list">%s</ol>' % lis
 
 def faq(items):

@@ -37,60 +37,6 @@
   <priority>0.8</priority>
  </url>
  <url>
-  <loc>https://harchsecurity.tech/en/blog</loc>
-  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/blog"/>
-  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/blog"/>
-  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/blog"/>
-  <lastmod>2026-11-29</lastmod>
-  <changefreq>weekly</changefreq>
-  <priority>0.8</priority>
- </url>
- <url>
-  <loc>https://harchsecurity.tech/fr/blog</loc>
-  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/blog"/>
-  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/blog"/>
-  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/blog"/>
-  <lastmod>2026-11-29</lastmod>
-  <changefreq>weekly</changefreq>
-  <priority>0.8</priority>
- </url>
- <url>
-  <loc>https://harchsecurity.tech/en/blog/ransomware-defense-fundamentals</loc>
-  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/blog/ransomware-defense-fundamentals"/>
-  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/blog/ransomware-defense-fundamentals"/>
-  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/blog/ransomware-defense-fundamentals"/>
-  <lastmod>2026-11-29</lastmod>
-  <changefreq>weekly</changefreq>
-  <priority>0.6</priority>
- </url>
- <url>
-  <loc>https://harchsecurity.tech/fr/blog/ransomware-defense-fundamentals</loc>
-  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/blog/ransomware-defense-fundamentals"/>
-  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/blog/ransomware-defense-fundamentals"/>
-  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/blog/ransomware-defense-fundamentals"/>
-  <lastmod>2026-11-29</lastmod>
-  <changefreq>weekly</changefreq>
-  <priority>0.6</priority>
- </url>
- <url>
-  <loc>https://harchsecurity.tech/en/blog/zero-trust-five-phases</loc>
-  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/blog/zero-trust-five-phases"/>
-  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/blog/zero-trust-five-phases"/>
-  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/blog/zero-trust-five-phases"/>
-  <lastmod>2026-11-29</lastmod>
-  <changefreq>weekly</changefreq>
-  <priority>0.6</priority>
- </url>
- <url>
-  <loc>https://harchsecurity.tech/fr/blog/zero-trust-five-phases</loc>
-  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/blog/zero-trust-five-phases"/>
-  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/blog/zero-trust-five-phases"/>
-  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/blog/zero-trust-five-phases"/>
-  <lastmod>2026-11-29</lastmod>
-  <changefreq>weekly</changefreq>
-  <priority>0.6</priority>
- </url>
- <url>
   <loc>https://harchsecurity.tech/en/careers</loc>
   <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/careers"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/careers"/>
@@ -104,24 +50,6 @@
   <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/careers"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/careers"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/careers"/>
-  <lastmod>2026-11-29</lastmod>
-  <changefreq>weekly</changefreq>
-  <priority>0.8</priority>
- </url>
- <url>
-  <loc>https://harchsecurity.tech/en/compliance</loc>
-  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/compliance"/>
-  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/compliance"/>
-  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/compliance"/>
-  <lastmod>2026-11-29</lastmod>
-  <changefreq>weekly</changefreq>
-  <priority>0.8</priority>
- </url>
- <url>
-  <loc>https://harchsecurity.tech/fr/compliance</loc>
-  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/compliance"/>
-  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/compliance"/>
-  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/compliance"/>
   <lastmod>2026-11-29</lastmod>
   <changefreq>weekly</changefreq>
   <priority>0.8</priority>
@@ -431,24 +359,6 @@
   <lastmod>2026-11-29</lastmod>
   <changefreq>weekly</changefreq>
   <priority>0.7</priority>
- </url>
- <url>
-  <loc>https://harchsecurity.tech/en/pricing</loc>
-  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/pricing"/>
-  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/pricing"/>
-  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/pricing"/>
-  <lastmod>2026-11-29</lastmod>
-  <changefreq>weekly</changefreq>
-  <priority>0.9</priority>
- </url>
- <url>
-  <loc>https://harchsecurity.tech/fr/pricing</loc>
-  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/pricing"/>
-  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/pricing"/>
-  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/pricing"/>
-  <lastmod>2026-11-29</lastmod>
-  <changefreq>weekly</changefreq>
-  <priority>0.9</priority>
  </url>
  <url>
   <loc>https://harchsecurity.tech/en/privacy</loc>
@@ -2341,6 +2251,42 @@
   <priority>0.8</priority>
  </url>
  <url>
+  <loc>https://harchsecurity.tech/en/terms</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/terms"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/terms"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/terms"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.3</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/fr/terms</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/terms"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/terms"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/terms"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.3</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/en/pricing</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/pricing"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/pricing"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/pricing"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.9</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/fr/pricing</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/pricing"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/pricing"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/pricing"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.9</priority>
+ </url>
+ <url>
   <loc>https://harchsecurity.tech/en/support</loc>
   <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/support"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/support"/>
@@ -2359,21 +2305,183 @@
   <priority>0.8</priority>
  </url>
  <url>
-  <loc>https://harchsecurity.tech/en/terms</loc>
-  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/terms"/>
-  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/terms"/>
-  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/terms"/>
+  <loc>https://harchsecurity.tech/en/compliance</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/compliance"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/compliance"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/compliance"/>
   <lastmod>2026-11-29</lastmod>
   <changefreq>weekly</changefreq>
-  <priority>0.3</priority>
+  <priority>0.8</priority>
  </url>
  <url>
-  <loc>https://harchsecurity.tech/fr/terms</loc>
-  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/terms"/>
-  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/terms"/>
-  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/terms"/>
+  <loc>https://harchsecurity.tech/fr/compliance</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/compliance"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/compliance"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/compliance"/>
   <lastmod>2026-11-29</lastmod>
   <changefreq>weekly</changefreq>
-  <priority>0.3</priority>
+  <priority>0.8</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/en/blog</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/blog"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/blog"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/blog"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.8</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/fr/blog</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/blog"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/blog"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/blog"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.8</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/en/blog/zero-trust-five-phases</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/blog/zero-trust-five-phases"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/blog/zero-trust-five-phases"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/blog/zero-trust-five-phases"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.6</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/fr/blog/zero-trust-five-phases</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/blog/zero-trust-five-phases"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/blog/zero-trust-five-phases"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/blog/zero-trust-five-phases"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.6</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/en/blog/ransomware-defense-fundamentals</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/blog/ransomware-defense-fundamentals"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/blog/ransomware-defense-fundamentals"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/blog/ransomware-defense-fundamentals"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.6</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/fr/blog/ransomware-defense-fundamentals</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/blog/ransomware-defense-fundamentals"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/blog/ransomware-defense-fundamentals"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/blog/ransomware-defense-fundamentals"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.6</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/en/pricing</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/pricing"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/pricing"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/pricing"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.9</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/fr/pricing</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/pricing"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/pricing"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/pricing"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.9</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/en/support</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/support"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/support"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/support"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.8</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/fr/support</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/support"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/support"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/support"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.8</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/en/compliance</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/compliance"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/compliance"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/compliance"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.8</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/fr/compliance</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/compliance"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/compliance"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/compliance"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.8</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/en/blog</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/blog"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/blog"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/blog"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.8</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/fr/blog</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/blog"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/blog"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/blog"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.8</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/en/blog/zero-trust-five-phases</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/blog/zero-trust-five-phases"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/blog/zero-trust-five-phases"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/blog/zero-trust-five-phases"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.6</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/fr/blog/zero-trust-five-phases</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/blog/zero-trust-five-phases"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/blog/zero-trust-five-phases"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/blog/zero-trust-five-phases"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.6</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/en/blog/ransomware-defense-fundamentals</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/blog/ransomware-defense-fundamentals"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/blog/ransomware-defense-fundamentals"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/blog/ransomware-defense-fundamentals"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.6</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/fr/blog/ransomware-defense-fundamentals</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/blog/ransomware-defense-fundamentals"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/blog/ransomware-defense-fundamentals"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/blog/ransomware-defense-fundamentals"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.6</priority>
  </url>
 </urlset>

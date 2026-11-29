@@ -60,3 +60,6 @@ next-env.d.ts
 # skills (sandbox-local, not part of the product)
 /skills/
 __pycache__/
+
+# site build output (Vercel builds from source into dist at deploy time)
+/dist/

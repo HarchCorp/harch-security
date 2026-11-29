@@ -3,7 +3,7 @@
 
 import datetime, os, re
 import template as T
-from template import (esc, u, page, hero, section, cards, link_cards, list_block, faq, breadcrumb, icon, GROUP_ICON)
+from template import (esc, u, page, hero, section, cards, link_cards, list_block, faq, breadcrumb, icon, GROUP_ICON, stats_band)
 import site_data_core as C
 import site_data_misc as M
 import site_data_solutions as SOL
@@ -79,6 +79,7 @@ def render_home(loc):
     body = hero(loc, h["eyebrow"], h["h1"], h["sub"],
                  u(loc, "/get-started"), ui["buttons"]["demo"],
                  u(loc, "/products"), ui["buttons"]["explore"])
+    body += stats_band(loc)
     domains = []
     for g in GROUPS:
         gname = GROUPS[g][0 if loc == "en" else 1]
@@ -86,7 +87,8 @@ def render_home(loc):
         domains.append((u(loc, "/products/" + g), gname, GROUP_INTRO[g][loc == "fr"]))
     body += section(h["pillars_title"], link_cards(domains), sub=h["pillars_sub"], cls="alt")
     sol = [(u(loc, "/solutions/" + s["slug"]), s[loc]["title"], s[loc]["claim"]) for s in SOLUTIONS[:6]]
-    sol.append((u(loc, "/solutions"), ui["buttons"]["see_all_solutions"] if loc == "en" else ui["buttons"]["see_all_solutions"], SOLUTIONS[0][loc]["claim"] if False else (h["solutions_intro"])))
+    sol.append((u(loc, "/solutions"), ui["buttons"]["see_all_solutions"],
+                "All eight outcome-driven programs, side by side." if loc == "en" else "Les huit programmes orientés résultats, présentés côte à côte."))
     body += section(C.UI[loc]["nav"]["solutions"], link_cards(sol), sub=h["solutions_intro"])
     srv = [(u(loc, "/services/" + s["slug"]), s[loc]["title"], s[loc]["claim"]) for s in SERVICES[:4]]
     body += section(C.UI[loc]["nav"]["services"], link_cards(srv), sub=h["services_intro"], cls="alt")
@@ -104,13 +106,13 @@ def render_products_hub(loc):
     for g in GROUPS:
         chips.append('<button class="chip" data-filter="%s">%s</button>' % (g, esc(GROUPS[g][0 if loc == "en" else 1])))
     cards_html = []
-    for p in PRODUCTS:
+    for p in sorted(PRODUCTS, key=lambda x: x[loc]["title"]):
         cards_html.append('<article class="card az-card" data-group="%s"><a href="%s"><span class="card-ico">%s</span><h3>%s</h3><p>%s</p></a></article>' % (
             p["group"], u(loc, "/products/" + p["slug"]), icon(GROUP_ICON[p["group"]]), esc(p[loc]["title"]), esc(p[loc]["claim"])))
     inner = ('<div class="az-bar"><div class="chips">%s</div>'
              '<input class="az-search" type="search" placeholder="%s" data-az-search aria-label="%s"></div>'
              '<div class="grid cards" id="azGrid">%s</div>') % ("".join(chips), esc(ui["search_placeholder"]), esc(ui["search_placeholder"]), "".join(cards_html))
-    body += section(C.UI[loc]["nav"]["products"] if loc == "en" else C.UI[loc]["nav"]["products"], inner, cls="tight")
+    body += section("Catalogue A–Z" if loc == "fr" else "A–Z catalog", inner, cls="tight")
     return page(loc, "/products", title + BRAND_TAIL[loc],
                 "All Harch Security products: network security, SASE and Zero Trust, endpoint and XDR, security operations, cloud security, identity security, AI security." if loc == "en" else "Tous les produits Harch Security : sécurité réseau, SASE et Zero Trust, terminaux et XDR, opérations de sécurité, sécurité du cloud, identités, IA.",
                 body, [("Products", "/products")] if loc == "en" else [("Produits", "/products")])
@@ -130,7 +132,7 @@ def render_group_hub(loc, gslug):
     sol_items = [(u(loc, h), t, "") for t, h in sols]
     body += section(ui["sections"]["related_solutions"], link_cards(sol_items), cls="alt")
     return page(loc, "/products/" + gslug, gname + BRAND_TAIL[loc], intro + (" Complete coverage across %d capabilities." % len(prods) if loc == "en" else " Couverture complète sur %d capacités." % len(prods)),
-                body, [("Products", "/products"), (gname, "/products/" + gslug)])
+                body, [("Products" if loc == "en" else "Produits", "/products"), (gname, "/products/" + gslug)])
 
 def render_product(loc, p):
     gname = GROUPS[p["group"]][0 if loc == "en" else 1]
@@ -152,7 +154,7 @@ def render_product(loc, p):
         body += section(C.UI[loc]["footer"]["glossary"],
                         '<p class="lede-center"><a class="text-link" href="%s">%s →</a></p>' % (u(loc, "/resources/glossary/" + g["slug"]), (C.UI[loc]["sections"]["what_is"].format(t=g[loc]["term"]))))
     return page(loc, "/products/" + p["slug"], d["title"] + BRAND_TAIL[loc], cut(d["claim"] + " " + d["intro"]),
-                body, [("Products", "/products"), (gname, "/products/" + p["group"]), (d["title"], None)])
+                body, [("Products" if loc == "en" else "Produits", "/products"), (gname, "/products/" + p["group"]), (d["title"], None)])
 
 def render_solutions_hub(loc):
     ui = C.UI[loc]
@@ -245,7 +247,7 @@ def render_resources_hub(loc):
     body += section(C.UI[loc]["footer"]["glossary"], '<div class="term-chips">%s</div>' % "".join(chips), cls="alt")
     return page(loc, "/resources", C.UI[loc]["nav"]["resources"] + BRAND_TAIL[loc],
                 "Security reference resources: the cybersecurity glossary and getting started guide." if loc == "en" else "Ressources de référence sécurité : le glossaire de la cybersécurité et le guide de démarrage.",
-                body, [("Resources", "/resources")])
+                body, [("Resources" if loc == "en" else "Ressources", "/resources")])
 
 def render_glossary_index(loc):
     ui = C.UI[loc]
@@ -259,7 +261,7 @@ def render_glossary_index(loc):
     body += section(None or "", '<div class="term-grid">%s</div>' % "".join(items), cls="tight")
     return page(loc, "/resources/glossary", C.UI[loc]["footer"]["glossary"] + BRAND_TAIL[loc],
                 "Cybersecurity glossary: Zero Trust, SASE, SSE, ZTNA, NGFW, WAF, EDR, XDR, SIEM, SOAR, CSPM, CNAPP and more." if loc == "en" else "Glossaire de la cybersécurité : Zero Trust, SASE, SSE, ZTNA, NGFW, WAF, EDR, XDR, SIEM, SOAR, CSPM, CNAPP et plus.",
-                body, [("Resources", "/resources"), (C.UI[loc]["footer"]["glossary"], "/resources/glossary")])
+                body, [("Resources" if loc == "en" else "Ressources", "/resources"), (C.UI[loc]["footer"]["glossary"], "/resources/glossary")])
 
 def render_glossary_term(loc, g):
     d = g[loc]; ui = C.UI[loc]
@@ -274,7 +276,7 @@ def render_glossary_term(loc, g):
         p = BY[g["slug"]]
         body += section(ui["sections"]["related_products"], link_cards([(u(loc, "/products/" + p["slug"]), p[loc]["title"], p[loc]["claim"])]))
     return page(loc, "/resources/glossary/" + g["slug"], d["term"] + BRAND_TAIL[loc], cut(d["definition"] + " " + d["why"]),
-                body, [("Resources", "/resources"), (C.UI[loc]["footer"]["glossary"], "/resources/glossary"), (d["term"], None)])
+                body, [("Resources" if loc == "en" else "Ressources", "/resources"), (C.UI[loc]["footer"]["glossary"], "/resources/glossary"), (d["term"], None)])
 
 def render_partners_hub(loc):
     ui = C.UI[loc]
@@ -380,7 +382,7 @@ def render_404():
 <body class="body-404">
 <main class="wrap-404">
 <a class="logo-404" href="/en/" aria-label="Harch Security">
-<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 2.5l11 4.2v8.6c0 7.2-4.6 13.2-11 15.4C12.6 28.5 5 23.5 5 15.3V6.7z" fill="#12233F"/><path d="M16 2.5l11 4.2v8.6c0 7.2-4.6 13.2-11 15.4C12.6 28.5 5 23.5 5 15.3V6.7z" stroke="#2456E6" stroke-width="1.6"/><path d="M11 10.5h3.2v4.2h3.6v-4.2H21v11h-3.2v-4.4h-3.6v4.4H11z" fill="#FFFFFF"/></svg>
+<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="hxg404" x1="6" y1="4" x2="26" y2="28" gradientUnits="userSpaceOnUse"><stop stop-color="#00E0FF"/><stop offset="1" stop-color="#3D8BFF"/></linearGradient></defs><path d="M16 2.4 27.4 9v14L16 29.6 4.6 23V9Z" fill="url(#hxg404)"/><path d="M11.4 9.8v12.4M20.6 9.8v12.4M11.4 16h9.2" stroke="#05070D" stroke-width="3" stroke-linecap="square"/></svg>
 <span>HARCH SECURITY</span></a>
 <p class="code-404">404</p>
 <h1>Page not found · Page introuvable</h1>

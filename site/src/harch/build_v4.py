@@ -35,7 +35,7 @@ cut = build_site.cut
 # ---------------------------------------------------------------------------
 def render_pricing(loc):
     d = SEC.PRICING[loc]; ui = C.UI[loc]
-    eyebrow = "Pricing" if loc == "en" else "Tarification"
+    eyebrow = "How to engage with us" if loc == "en" else "Comment travailler avec nous"
     models_title = "Engagement models" if loc == "en" else "Modèles d'engagement"
     body = hero(loc, eyebrow, d["title"], d["claim"],
                 u(loc, "/get-started"), ui["buttons"]["demo"],
@@ -43,7 +43,7 @@ def render_pricing(loc):
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
     body += section(models_title, cards(d["models"]))
     body += section(d["drivers_title"], list_block(d["drivers"]), cls="alt")
-    body += section(d["steps_title"], list_block(d["steps"]))
+    body += section(d["steps_title"], list_block(d["steps"], numbered=True))
     body += section(ui["sections"]["faq"], faq(d["faq"]), cls="alt")
     return page(loc, "/pricing", d["title"] + BRAND_TAIL[loc],
                 cut(d["claim"] + " " + d["intro"]),
@@ -51,7 +51,7 @@ def render_pricing(loc):
 
 def render_support(loc):
     d = SEC.SUPPORT[loc]; ui = C.UI[loc]
-    eyebrow = "Support" if loc == "en" else "Assistance"
+    eyebrow = "How to reach us" if loc == "en" else "Comment nous joindre"
     channels = "Channels" if loc == "en" else "Canaux"
     body = hero(loc, eyebrow, d["title"], d["claim"],
                 u(loc, "/contact"), ui["buttons"]["contact"],
@@ -66,7 +66,7 @@ def render_support(loc):
 
 def render_compliance(loc):
     d = SEC.COMPLIANCE[loc]; ui = C.UI[loc]
-    eyebrow = "Compliance" if loc == "en" else "Conformité"
+    eyebrow = "Frameworks & controls" if loc == "en" else "Cadres & contrôles"
     frameworks_title = "Frameworks" if loc == "en" else "Référentiels"
     body = hero(loc, eyebrow, d["title"], d["claim"],
                 u(loc, "/get-started"), ui["buttons"]["demo"],

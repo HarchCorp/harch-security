@@ -1,8 +1,11 @@
-/* Harch Security — main.js
-   Nav behaviors, A-Z product filtering. No dependencies, progressive enhancement.
-   v4 (2026-11): legacy nav repair + v4 section surfacing for cached pages. */
+/* Harch Security — main.js v5
+   Nav behaviors, A-Z product filtering, scroll reveal. No dependencies, progressive enhancement.
+   v5 (2026-11): dark console design — reveal-on-scroll, fixed legacy v4 nav repair
+   (previous release shipped corrupted selectors "aref]" that never matched). */
 (function () {
   "use strict";
+
+  document.documentElement.classList.add("js");
 
   /* Mobile nav toggle */
   var toggle = document.querySelector("[data-nav-toggle]");
@@ -63,6 +66,33 @@
       });
     });
     if (search) search.addEventListener("input", apply);
+  }
+
+  /* Scroll reveal — sections, cards, stats, lists stagger in on first view */
+  if ("IntersectionObserver" in window) {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce) {
+      var targets = document.querySelectorAll(
+        ".section-head, .card, .stat, .use-list li, .faq-item, .term, .incident-box, .contact-mail, .cta-in"
+      );
+      var groups = new Map();
+      targets.forEach(function (el) {
+        var key = el.parentElement;
+        var n = (groups.get(key) || 0);
+        groups.set(key, n + 1);
+        el.classList.add("reveal");
+        if (n < 8) el.style.transitionDelay = (n * 70) + "ms";
+      });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+      targets.forEach(function (el) { io.observe(el); });
+    }
   }
 })();
 

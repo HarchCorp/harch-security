@@ -4,6 +4,46 @@
 > Generated 2026-11-28. Everything below is either executed and evidenced, or
 > explicitly listed as unfinished.
 
+## 0. Site redesign — v5 "Dark Console" (2026-11-30)
+
+Founder-directed full visual reboot of the bilingual corporate site, after an
+explicit verdict that the previous light corporate theme (single blue on
+white, gold-H logo) read as basic and dated. Delivered in-repo on `main`:
+
+- **Method**: live-site screenshots + competitor captures (Cloudflare,
+  CrowdStrike, Wiz homepages) analyzed with VLM; two design directions were
+  rejected implicitly (pastel-light, gold heritage) in favor of the dark
+  cinematic register the security market reads as premium.
+- **Identity**: new hexagon-H monogram logo (cyan→azure gradient, SVG,
+  `template.py: logo_svg()`), matching favicon; Space Grotesk display /
+  Inter body / JetBrains Mono technical labels.
+- **Design system v5**: dark console palette (`#05070D` base, `#00E0FF`
+  signature cyan, cyan→azure→violet gradient), documented in
+  `docs/08_DESIGN_SYSTEM.md` (rewritten).
+- **Hero**: SOC-style terminal window (coverage checks, dotted leaders,
+  blinking cursor) replacing the flat coverage list — honest by construction;
+  deterministic stats band (counts computed from data modules, none invented).
+- **UX**: gradient primary buttons with arrow affordance, hover-glow cards,
+  glass sticky nav with dark mega menus (last two right-aligned), scroll
+  reveal (reduced-motion safe, JS-gated), A–Z catalog sorted alphabetically
+  per locale with filter chips and inline-glyph search, numbered process
+  lists, FAQ with rotating plus, gradient-hairline CTA panel.
+- **QA**: three VLM-assisted passes over full-page screenshots (home FR/EN,
+  products A–Z, pricing, contact) — final verdicts 88/90/89 per page,
+  "ready to ship at premium level"; natural-scroll reveal verified PASS.
+  Fixed en route: corrupted `aref]` selectors in `main.js` v4 block (never
+  matched, so v4 nav surfacing was dead), CTA over-load in topbar, label
+  redundancies, contrast, section rhythm.
+- **Snapshots**: all committed build snapshots regenerated from the same
+  generator (`site/`, `harch-test/`, `site_v4/` — now the full v4 build —
+  and the root `fr/`+`en/` tree). Root `README.md` / `vercel.json` were
+  restored after the root build clobbered them (known sharp edge of running
+  `HARCH_OUT=.`, left unfixed in the builder and handled manually).
+- **Deployment**: unchanged pipeline — Vercel builds from source
+  (`build_v4.py` → `dist`), so the redesign ships on the next deploy of
+  `main` with no config change.
+
+
 ## 1. Audit (Phase 0) — completed
 
 | Integration | Result |

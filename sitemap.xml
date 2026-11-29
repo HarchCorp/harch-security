@@ -1117,6 +1117,24 @@
   <priority>0.8</priority>
  </url>
  <url>
+  <loc>https://harchsecurity.tech/en/resources/glossary/apt</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/apt"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/apt"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/apt"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/fr/resources/glossary/apt</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/apt"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/apt"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/apt"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
   <loc>https://harchsecurity.tech/en/resources/glossary/attack-surface</loc>
   <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/attack-surface"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/attack-surface"/>
@@ -1130,6 +1148,42 @@
   <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/attack-surface"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/attack-surface"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/attack-surface"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/en/resources/glossary/bec</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/bec"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/bec"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/bec"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/fr/resources/glossary/bec</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/bec"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/bec"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/bec"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/en/resources/glossary/botnet</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/botnet"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/botnet"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/botnet"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/fr/resources/glossary/botnet</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/botnet"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/botnet"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/botnet"/>
   <lastmod>2026-11-29</lastmod>
   <changefreq>weekly</changefreq>
   <priority>0.7</priority>
@@ -1184,6 +1238,24 @@
   <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/cnapp"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/cnapp"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/cnapp"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/en/resources/glossary/credential-stuffing</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/credential-stuffing"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/credential-stuffing"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/credential-stuffing"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/fr/resources/glossary/credential-stuffing</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/credential-stuffing"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/credential-stuffing"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/credential-stuffing"/>
   <lastmod>2026-11-29</lastmod>
   <changefreq>weekly</changefreq>
   <priority>0.7</priority>
@@ -1279,6 +1351,42 @@
   <priority>0.7</priority>
  </url>
  <url>
+  <loc>https://harchsecurity.tech/en/resources/glossary/epp</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/epp"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/epp"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/epp"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/fr/resources/glossary/epp</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/epp"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/epp"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/epp"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/en/resources/glossary/fwaas</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/fwaas"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/fwaas"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/fwaas"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/fr/resources/glossary/fwaas</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/fwaas"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/fwaas"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/fwaas"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
   <loc>https://harchsecurity.tech/en/resources/glossary/iam</loc>
   <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/iam"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/iam"/>
@@ -1292,6 +1400,24 @@
   <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/iam"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/iam"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/iam"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/en/resources/glossary/ids-ips</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/ids-ips"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/ids-ips"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/ids-ips"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/fr/resources/glossary/ids-ips</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/ids-ips"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/ids-ips"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/ids-ips"/>
   <lastmod>2026-11-29</lastmod>
   <changefreq>weekly</changefreq>
   <priority>0.7</priority>
@@ -1333,6 +1459,24 @@
   <priority>0.7</priority>
  </url>
  <url>
+  <loc>https://harchsecurity.tech/en/resources/glossary/mfa</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/mfa"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/mfa"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/mfa"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/fr/resources/glossary/mfa</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/mfa"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/mfa"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/mfa"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
   <loc>https://harchsecurity.tech/en/resources/glossary/mitre-attck</loc>
   <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/mitre-attck"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/mitre-attck"/>
@@ -1351,6 +1495,24 @@
   <priority>0.7</priority>
  </url>
  <url>
+  <loc>https://harchsecurity.tech/en/resources/glossary/mssp</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/mssp"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/mssp"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/mssp"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/fr/resources/glossary/mssp</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/mssp"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/mssp"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/mssp"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
   <loc>https://harchsecurity.tech/en/resources/glossary/ngfw</loc>
   <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/ngfw"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/ngfw"/>
@@ -1364,6 +1526,24 @@
   <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/ngfw"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/ngfw"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/ngfw"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/en/resources/glossary/owasp-top-10</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/owasp-top-10"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/owasp-top-10"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/owasp-top-10"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/fr/resources/glossary/owasp-top-10</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/owasp-top-10"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/owasp-top-10"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/owasp-top-10"/>
   <lastmod>2026-11-29</lastmod>
   <changefreq>weekly</changefreq>
   <priority>0.7</priority>
@@ -1441,6 +1621,24 @@
   <priority>0.7</priority>
  </url>
  <url>
+  <loc>https://harchsecurity.tech/en/resources/glossary/sd-wan</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/sd-wan"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/sd-wan"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/sd-wan"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/fr/resources/glossary/sd-wan</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/sd-wan"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/sd-wan"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/sd-wan"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
   <loc>https://harchsecurity.tech/en/resources/glossary/siem</loc>
   <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/siem"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/siem"/>
@@ -1477,6 +1675,42 @@
   <priority>0.7</priority>
  </url>
  <url>
+  <loc>https://harchsecurity.tech/en/resources/glossary/soc</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/soc"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/soc"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/soc"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/fr/resources/glossary/soc</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/soc"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/soc"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/soc"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/en/resources/glossary/sql-injection</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/sql-injection"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/sql-injection"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/sql-injection"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/fr/resources/glossary/sql-injection</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/sql-injection"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/sql-injection"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/sql-injection"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
   <loc>https://harchsecurity.tech/en/resources/glossary/sse</loc>
   <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/sse"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/sse"/>
@@ -1495,6 +1729,60 @@
   <priority>0.7</priority>
  </url>
  <url>
+  <loc>https://harchsecurity.tech/en/resources/glossary/sso</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/sso"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/sso"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/sso"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/fr/resources/glossary/sso</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/sso"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/sso"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/sso"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/en/resources/glossary/supply-chain-attack</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/supply-chain-attack"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/supply-chain-attack"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/supply-chain-attack"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/fr/resources/glossary/supply-chain-attack</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/supply-chain-attack"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/supply-chain-attack"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/supply-chain-attack"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/en/resources/glossary/swg</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/swg"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/swg"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/swg"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/fr/resources/glossary/swg</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/swg"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/swg"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/swg"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
   <loc>https://harchsecurity.tech/en/resources/glossary/threat-intelligence</loc>
   <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/threat-intelligence"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/threat-intelligence"/>
@@ -1508,6 +1796,24 @@
   <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/threat-intelligence"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/threat-intelligence"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/threat-intelligence"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/en/resources/glossary/vpn</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/vpn"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/vpn"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/vpn"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/fr/resources/glossary/vpn</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/vpn"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/vpn"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/vpn"/>
   <lastmod>2026-11-29</lastmod>
   <changefreq>weekly</changefreq>
   <priority>0.7</priority>
@@ -1544,6 +1850,24 @@
   <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/xdr"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/xdr"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/xdr"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/en/resources/glossary/zero-day</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/zero-day"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/zero-day"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/zero-day"/>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+ </url>
+ <url>
+  <loc>https://harchsecurity.tech/fr/resources/glossary/zero-day</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/zero-day"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/zero-day"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/zero-day"/>
   <lastmod>2026-11-29</lastmod>
   <changefreq>weekly</changefreq>
   <priority>0.7</priority>
