@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero Trust (confiance zéro) | Harch Security</title>
+<meta name="description" content="Une architecture de sécurité qui supprime la confiance implicite fondée sur la localisation réseau. Chaque demande d&#x27;accès est authentifiée, autorisée et vérifiée…">
+<link rel="canonical" href="https://harchsecurity.tech/fr/resources/glossary/zero-trust">
+<link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/resources/glossary/zero-trust">
+<link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/resources/glossary/zero-trust">
+<link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/resources/glossary/zero-trust">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Harch Security">
+<meta property="og:title" content="Zero Trust (confiance zéro) | Harch Security">
+<meta property="og:description" content="Une architecture de sécurité qui supprime la confiance implicite fondée sur la localisation réseau. Chaque demande d&#x27;accès est authentifiée, autorisée et vérifiée…">
+<meta property="og:url" content="https://harchsecurity.tech/fr/resources/glossary/zero-trust">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/css/main.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://harchsecurity.tech/fr/"},{"@type":"ListItem","position":2,"name":"Resources","item":"https://harchsecurity.tech/fr/resources"},{"@type":"ListItem","position":3,"name":"Glossaire de la cybersécurité","item":"https://harchsecurity.tech/fr/resources/glossary"},{"@type":"ListItem","position":4,"name":"Zero Trust (confiance zéro)"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="topbar">
+  <div class="container topbar-in">
+    <p class="topbar-tag">Sécurité d&#x27;entreprise — réseau, cloud, terminaux, identités et IA</p>
+    <div class="topbar-actions">
+      <a class="topbar-link topbar-incident" href="/fr/services/incident-response">Sous attaque ?</a>
+      <span class="topbar-sep" aria-hidden="true"></span>
+      <a class="lang-switch" href="/en/resources/glossary/zero-trust" lang="en" hreflang="en">English</a>
+      <a class="btn btn-sm btn-primary" href="/fr/get-started">Démarrer</a>
+    </div>
+  </div>
+</div>
+<header class="header">
+  <div class="container header-in">
+    <a class="brand" href="/fr/" aria-label="Harch Security">
+      <svg class="logo-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 2.5l11 4.2v8.6c0 7.2-4.6 13.2-11 15.4C12.6 28.5 5 23.5 5 15.3V6.7z" fill="#12233F"/><path d="M16 2.5l11 4.2v8.6c0 7.2-4.6 13.2-11 15.4C12.6 28.5 5 23.5 5 15.3V6.7z" stroke="#2456E6" stroke-width="1.6"/><path d="M11 10.5h3.2v4.2h3.6v-4.2H21v11h-3.2v-4.4h-3.6v4.4H11z" fill="#FFFFFF"/></svg>
+      <span class="brand-txt"><strong>HARCH</strong><em>SECURITY</em></span>
+    </a>
+    <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="nav-wrap" id="mainnav"><nav class="nav" aria-label="Main"><details class="nav-item" data-nav><summary><a href="/fr/products">Produits</a></summary><div class="mega"><div class="mega-grid"><div class="mega-tile"><a class="mega-tile-h" href="/fr/products/network-security"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v3m0 0l-6 7m6-7l6 7"/></svg> Sécurité réseau</a><ul><li><a href="/fr/products/ai-spm">Pare-feu nouvelle génération (NGFW)</a></li><li><a href="/fr/products/ai-spm">Pare-feu applicatif (WAF)</a></li><li><a href="/fr/products/ai-spm">Protection contre les attaques DDoS</a></li><li><a href="/fr/products/ai-spm">DNS protectif</a></li><li><a href="/fr/products/ai-spm">Sécurité des API</a></li></ul></div><div class="mega-tile"><a class="mega-tile-h" href="/fr/products/sase-zero-trust"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18-2.5-2.6-2.5-15.4 0-18"/></svg> SASE et Zero Trust</a><ul><li><a href="/fr/products/ai-spm">SASE (Secure Access Service Edge)</a></li><li><a href="/fr/products/ai-spm">Accès réseau Zero Trust (ZTNA)</a></li><li><a href="/fr/products/ai-spm">SD-WAN</a></li><li><a href="/fr/products/ai-spm">Courtier de sécurité d&#x27;accès au cloud (CASB)</a></li><li><a href="/fr/products/ai-spm">Sécurité de la messagerie</a></li><li><a href="/fr/products/ai-spm">Prévention des fuites de données (DLP)</a></li></ul></div><div class="mega-tile"><a class="mega-tile-h" href="/fr/products/endpoint-xdr"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg> Terminaux et XDR</a><ul><li><a href="/fr/products/ai-spm">Plateforme de protection des terminaux (EPP)</a></li><li><a href="/fr/products/ai-spm">Détection et réponse sur les terminaux (EDR)</a></li><li><a href="/fr/products/ai-spm">Détection et réponse étendue (XDR)</a></li></ul></div><div class="mega-tile"><a class="mega-tile-h" href="/fr/products/security-operations"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-6"/></svg> Opérations de sécurité</a><ul><li><a href="/fr/products/ai-spm">SIEM — gestion des informations et événements de sécurité</a></li><li><a href="/fr/products/ai-spm">SOAR — orchestration, automatisation et réponse de sécurité</a></li><li><a href="/fr/products/ai-spm">Plateforme de renseignement sur les menaces (TIP)</a></li><li><a href="/fr/products/ai-spm">Gestion des vulnérabilités</a></li><li><a href="/fr/products/ai-spm">Gestion de la surface d&#x27;attaque (ASM)</a></li></ul></div><div class="mega-tile"><a class="mega-tile-h" href="/fr/products/cloud-security"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 010-8 5.5 5.5 0 0110.6 1.6A3.5 3.5 0 0117 18z"/></svg> Sécurité du cloud</a><ul><li><a href="/fr/products/ai-spm">Plateforme de protection des applications cloud-natives (CNAPP)</a></li><li><a href="/fr/products/ai-spm">Gestion de la posture de sécurité du cloud (CSPM)</a></li><li><a href="/fr/products/ai-spm">Plateforme de protection des charges de travail cloud (CWPP)</a></li><li><a href="/fr/products/ai-spm">Gestion des droits d&#x27;infrastructure cloud (CIEM)</a></li><li><a href="/fr/products/ai-spm">Sécurité Kubernetes et des conteneurs</a></li></ul></div><div class="mega-tile"><a class="mega-tile-h" href="/fr/products/identity-security"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 4l3 3M13 7l3 3"/></svg> Sécurité des identités</a><ul><li><a href="/fr/products/ai-spm">Gestion des identités et des accès (IAM)</a></li><li><a href="/fr/products/ai-spm">Gestion des accès à privilèges (PAM)</a></li><li><a href="/fr/products/ai-spm">Détection et réponse aux menaces sur les identités (ITDR)</a></li><li><a href="/fr/products/ai-spm">Gestion des secrets</a></li></ul></div><div class="mega-tile"><a class="mega-tile-h" href="/fr/products/ai-security"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg> Sécurité de l&#x27;IA</a><ul><li><a href="/fr/products/ai-spm">Passerelle IA (AI Gateway)</a></li><li><a href="/fr/products/ai-spm">Sécurité IA à l&#x27;exécution (AI Runtime Security)</a></li><li><a href="/fr/products/ai-spm">Gestion de la posture de sécurité de l&#x27;IA (AI-SPM)</a></li></ul></div><div class="mega-tile mega-tile-all"><a class="mega-tile-h" href="/fr/products"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h6M10 16h6"/></svg> Tous les produits (A–Z)</a><ul><li><a href="/fr/solutions">Solutions</a></li><li><a href="/fr/services">Services</a></li><li><a href="/fr/get-started">Démarrer</a></li></ul></div></div></div></details><details class="nav-item" data-nav><summary><a href="/fr/solutions">Solutions</a></summary><div class="mega"><div class="mega-cols"><div class="mega-col"><p class="mega-col-h">Solutions</p><ul><li><a href="/frsolutions/zero-trust-transformation">Transformation Zero Trust</a></li>
+<li><a href="/frsolutions/sase-adoption">Adoption du SASE</a></li>
+<li><a href="/frsolutions/soc-modernization">Modernisation du SOC</a></li>
+<li><a href="/frsolutions/cloud-migration-security">Migration cloud sécurisée</a></li>
+<li><a href="/frsolutions/ransomware-defense">Défense contre le ransomware</a></li>
+<li><a href="/frsolutions/hybrid-workforce-security">Sécurité de la main-d&#x27;œuvre hybride</a></li>
+<li><a href="/frsolutions/ot-industrial-security">Sécurité OT et industrielle</a></li>
+<li><a href="/frsolutions/secure-ai-adoption">Adoption sécurisée de l&#x27;IA</a></li></ul></div><div class="mega-col"><p class="mega-col-h">Secteurs</p><ul><li><a href="/frindustries/financial-services">Services financiers</a></li>
+<li><a href="/frindustries/healthcare">Santé</a></li>
+<li><a href="/frindustries/public-sector">Secteur public</a></li>
+<li><a href="/frindustries/retail-ecommerce">Retail et e-commerce</a></li>
+<li><a href="/frindustries/manufacturing">Industrie manufacturière</a></li>
+<li><a href="/frindustries/energy-utilities">Énergie et services publics</a></li>
+<li><a href="/frindustries/education">Enseignement</a></li>
+<li><a href="/frindustries/transportation-logistics">Transport et logistique</a></li>
+<li><a href="/frindustries/small-medium-business">Petites et moyennes entreprises</a></li><li><a href="/fr/industries">Voir tous les secteurs</a></li></ul></div></div></div></details><details class="nav-item" data-nav><summary><a href="/fr/industries">Secteurs</a></summary><div class="mega"><div class="mega-cols"><div class="mega-col"><p class="mega-col-h">Secteurs</p><ul><li><a href="/frindustries/financial-services">Services financiers</a></li>
+<li><a href="/frindustries/healthcare">Santé</a></li>
+<li><a href="/frindustries/public-sector">Secteur public</a></li>
+<li><a href="/frindustries/retail-ecommerce">Retail et e-commerce</a></li>
+<li><a href="/frindustries/manufacturing">Industrie manufacturière</a></li>
+<li><a href="/frindustries/energy-utilities">Énergie et services publics</a></li>
+<li><a href="/frindustries/education">Enseignement</a></li>
+<li><a href="/frindustries/transportation-logistics">Transport et logistique</a></li>
+<li><a href="/frindustries/small-medium-business">Petites et moyennes entreprises</a></li><li><a href="/fr/industries">Voir tous les secteurs</a></li></ul></div></div></div></details><details class="nav-item" data-nav><summary><a href="/fr/services">Services</a></summary><div class="mega"><div class="mega-cols"><div class="mega-col"><p class="mega-col-h">Services</p><ul><li><a href="/frservices/incident-response">Réponse aux incidents</a></li>
+<li><a href="/frservices/mdr">Détection et réponse gérées (MDR)</a></li>
+<li><a href="/frservices/penetration-testing">Tests d&#x27;intrusion</a></li>
+<li><a href="/frservices/red-team">Opérations Red Team</a></li>
+<li><a href="/frservices/tabletop-exercises">Exercices sur table (tabletop)</a></li>
+<li><a href="/frservices/compromise-assessment">Évaluation de compromission</a></li>
+<li><a href="/frservices/soc-assessment">Évaluation du SOC</a></li>
+<li><a href="/frservices/virtual-ciso">RSSI virtuel (vCISO)</a></li>
+<li><a href="/frservices/security-awareness-training">Sensibilisation à la sécurité</a></li><li><a href="/fr/services">Voir tous les services</a></li></ul></div></div></div></details><details class="nav-item" data-nav><summary><a href="/fr/resources">Ressources</a></summary><div class="mega"><div class="mega-cols"><div class="mega-col"><p class="mega-col-h">Ressources</p><ul><li><a href="/fr/resources">Ressources</a></li><li><a href="/fr/resources/glossary">Glossaire de la cybersécurité</a></li><li><a href="/fr/get-started">Démarrer</a></li></ul></div><div class="mega-col"><p class="mega-col-h">Entreprise</p><ul><li><a href="/fr/about">À propos</a></li><li><a href="/fr/careers">Carrières</a></li><li><a href="/fr/newsroom">Salle de presse</a></li><li><a href="/fr/contact">Contact</a></li><li><a href="/fr/privacy">Politique de confidentialité</a></li><li><a href="/fr/terms">Conditions d&#x27;utilisation</a></li></ul></div></div></div></details><details class="nav-item" data-nav><summary><a href="/fr/partners">Partenaires</a></summary><div class="mega"><div class="mega-cols"><div class="mega-col"><p class="mega-col-h">Partenaires</p><ul><li><a href="/frpartners/mssp">Fournisseurs de services de sécurité gérés</a></li>
+<li><a href="/frpartners/technology-alliances">Alliances technologiques</a></li>
+<li><a href="/frpartners/resellers-distributors">Revendeurs et distributeurs</a></li></ul></div></div></div></details></nav></div>
+    <div class="header-cta"><a class="btn btn-primary" href="/fr/contact">Nous contacter</a></div>
+  </div>
+</header>
+<main id="main">
+<nav class="breadcrumb" aria-label="Fil d&#x27;Ariane"><ol><li><a href="/fr/">Accueil</a></li><li><a href="/fr/resources">Resources</a></li><li><a href="/fr/resources/glossary">Glossaire de la cybersécurité</a></li><li aria-current="page">Zero Trust (confiance zéro)</li></ol></nav>
+<section class="hero"><div class="container"><p class="eyebrow">Glossaire</p><h1>Qu&#x27;est-ce que Zero Trust (confiance zéro) ?</h1><div class="hero-cta"><a class="btn btn-primary" href="/fr/get-started">Demander une démo</a><a class="btn btn-ghost" href="/fr/resources/glossary">Voir tous les termes</a></div></div></section><section class="section prose-sec"><div class="container"><div class="prose"><p>Une architecture de sécurité qui supprime la confiance implicite fondée sur la localisation réseau. Chaque demande d&#x27;accès est authentifiée, autorisée et vérifiée en continu — qu&#x27;elle vienne de l&#x27;intérieur ou de l&#x27;extérieur du réseau de l&#x27;entreprise.</p><h2>Pourquoi c&#x27;est important</h2><p>Le périmètre traditionnel n&#x27;existe plus : charges de travail, utilisateurs et données sont partout. Le Zero Trust est la réponse de conception à cette réalité, et les injonctions du secteur public l&#x27;exigent de plus en plus.</p></div></div></section><section class="section alt"><div class="container"><div class="section-head"><h2>Termes associés</h2></div><div class="grid cards"><a class="card card-link" href="/fr/resources/glossary/sase"><span class="card-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/></svg></span><h3>SASE — Secure Access Service Edge</h3><p>Architecture</p></a><a class="card card-link" href="/fr/resources/glossary/ztna"><span class="card-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><h3>ZTNA — accès réseau Zero Trust</h3><p>Accès</p></a><a class="card card-link" href="/fr/resources/glossary/iam"><span class="card-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>IAM — gestion des identités et des accès</h3><p>Identités</p></a></div></div></section>
+</main>
+<section class="cta-band"><div class="container"><div class="cta-in"><div><h2>Parlez à un expert sécurité</h2><p>Décrivez-nous votre environnement et vos priorités. Nous les traduirons en contrôles concrets — réseau, cloud, terminaux, identités et IA.</p></div><div class="cta-actions"><a class="btn btn-light" href="/fr/get-started">Demander une démo</a><a class="btn btn-outline" href="/fr/contact">Nous contacter</a></div></div></div></section>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div class="footer-brand"><svg class="logo-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 2.5l11 4.2v8.6c0 7.2-4.6 13.2-11 15.4C12.6 28.5 5 23.5 5 15.3V6.7z" fill="#12233F"/><path d="M16 2.5l11 4.2v8.6c0 7.2-4.6 13.2-11 15.4C12.6 28.5 5 23.5 5 15.3V6.7z" stroke="#2456E6" stroke-width="1.6"/><path d="M11 10.5h3.2v4.2h3.6v-4.2H21v11h-3.2v-4.4h-3.6v4.4H11z" fill="#FFFFFF"/></svg><p class="footer-brand-name">HARCH <span>SECURITY</span></p><p class="footer-tag">Sécurité d&#x27;entreprise — réseau, cloud, terminaux, identités et IA</p></div>
+   <div class="footer-col"><p class="footer-h">Produits</p><ul><li><a href="/fr/products/network-security">Sécurité réseau</a></li><li><a href="/fr/products/sase-zero-trust">SASE et Zero Trust</a></li><li><a href="/fr/products/endpoint-xdr">Terminaux et XDR</a></li><li><a href="/fr/products/security-operations">Opérations de sécurité</a></li><li><a href="/fr/products/cloud-security">Sécurité du cloud</a></li><li><a href="/fr/products/identity-security">Sécurité des identités</a></li><li><a href="/fr/products/ai-security">Sécurité de l&#x27;IA</a></li><li><a href="/fr/products">Tous les produits (A–Z)</a></li></ul></div>
+   <div class="footer-col"><p class="footer-h">Solutions</p><ul><li><a href="/fr/solutions/zero-trust-transformation">Transformation Zero Trust</a></li><li><a href="/fr/solutions/sase-adoption">Adoption du SASE</a></li><li><a href="/fr/solutions/soc-modernization">Modernisation du SOC</a></li><li><a href="/fr/solutions/cloud-migration-security">Migration cloud sécurisée</a></li><li><a href="/fr/solutions/ransomware-defense">Défense contre le ransomware</a></li><li><a href="/fr/solutions/hybrid-workforce-security">Sécurité de la main-d&#x27;œuvre hybride</a></li><li><a href="/fr/solutions">Toutes les solutions</a></li></ul></div>
+   <div class="footer-col"><p class="footer-h">Secteurs</p><ul><li><a href="/fr/industries/financial-services">Services financiers</a></li><li><a href="/fr/industries/healthcare">Santé</a></li><li><a href="/fr/industries/public-sector">Secteur public</a></li><li><a href="/fr/industries/retail-ecommerce">Retail et e-commerce</a></li><li><a href="/fr/industries/manufacturing">Industrie manufacturière</a></li><li><a href="/fr/industries/energy-utilities">Énergie et services publics</a></li><li><a href="/fr/industries">Tous les secteurs</a></li></ul></div>
+   <div class="footer-col"><p class="footer-h">Services</p><ul><li><a href="/fr/services/incident-response">Réponse aux incidents</a></li><li><a href="/fr/services/mdr">Détection et réponse gérées (MDR)</a></li><li><a href="/fr/services/penetration-testing">Tests d&#x27;intrusion</a></li><li><a href="/fr/services/red-team">Opérations Red Team</a></li><li><a href="/fr/services/tabletop-exercises">Exercices sur table (tabletop)</a></li><li><a href="/fr/services/compromise-assessment">Évaluation de compromission</a></li><li><a href="/fr/services">Tous les services</a></li></ul></div>
+   <div class="footer-col"><p class="footer-h">Ressources</p><ul><li><a href="/fr/resources">Ressources</a></li><li><a href="/fr/resources/glossary">Glossaire de la cybersécurité</a></li></ul></div>
+   <div class="footer-col"><p class="footer-h">Entreprise</p><ul><li><a href="/fr/about">À propos</a></li><li><a href="/fr/careers">Carrières</a></li><li><a href="/fr/newsroom">Salle de presse</a></li><li><a href="/fr/contact">Contact</a></li><li><a href="/fr/get-started">Démarrer</a></li><li><a href="/fr/partners">Partenaires</a></li><li><a href="/fr/privacy">Politique de confidentialité</a></li><li><a href="/fr/terms">Conditions d&#x27;utilisation</a></li></ul></div>
+  </div>
+  <div class="footer-legal">
+   <p>&copy; 2026 Harch Corp. Tous droits réservés.</p>
+   <div class="footer-legal-links">
+    <a href="/fr/privacy">Politique de confidentialité</a>
+    <a href="/fr/terms">Conditions d&#x27;utilisation</a>
+    <a class="lang-switch" href="/en/" lang="en" hreflang="en">English</a>
+   </div>
+  </div>
+ </div>
+</footer>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>
