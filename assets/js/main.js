@@ -1,58 +1,66 @@
-/* Harch Security — v1 behaviors. No dependencies. */
+/* Harch Security — main.js
+   Nav behaviors, A-Z product filtering. No dependencies, progressive enhancement. */
 (function () {
-  'use strict';
+  "use strict";
 
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* reveal on scroll */
-  var els = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
-  function show(el) { el.classList.add('in'); }
-  if (reduce || !('IntersectionObserver' in window) || els.length === 0) {
-    els.forEach(show);
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-    els.forEach(function (el) { io.observe(el); });
+  /* Mobile nav toggle */
+  var toggle = document.querySelector("[data-nav-toggle]");
+  var wrap = document.getElementById("mainnav");
+  if (toggle && wrap) {
+    toggle.addEventListener("click", function () {
+      var open = wrap.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
   }
 
-  /* footer year */
-  var yr = document.getElementById('yr');
-  if (yr) yr.textContent = String(new Date().getFullYear());
+  /* Mega menus: one open at a time; hover-open on pointer-precise devices */
+  var items = Array.prototype.slice.call(document.querySelectorAll("[data-nav]"));
+  var hoverable = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  /* telemetry — illustrative highlight cycle (values are not live data) */
-  var tele = document.getElementById('tele');
-  if (tele && !reduce) {
-    var rows = Array.prototype.slice.call(tele.querySelectorAll('tr'));
-    if (rows.length) {
-      var i = 0;
-      window.setInterval(function () {
-        rows.forEach(function (r) { r.classList.remove('tick'); });
-        rows[i % rows.length].classList.add('tick');
-        i += 1;
-      }, 2400);
-    }
-  }
-
-  /* pulse line — illustrative signal, decorative only */
-  var cv = document.getElementById('pulse');
-  if (cv && cv.getContext && !reduce) {
-    var ctx = cv.getContext('2d');
-    var t = 0, W = cv.width, H = cv.height;
-    (function draw() {
-      ctx.clearRect(0, 0, W, H);
-      ctx.strokeStyle = 'rgba(200, 162, 75, 0.85)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      for (var x = 0; x <= W; x += 2) {
-        var y = H / 2 + Math.sin((x + t) * 0.055) * (H / 4) * (0.55 + 0.45 * Math.sin(x * 0.012 + t * 0.004));
-        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  items.forEach(function (item) {
+    item.addEventListener("toggle", function () {
+      if (item.open) {
+        items.forEach(function (other) {
+          if (other !== item && other.open) other.open = false;
+        });
       }
-      ctx.stroke();
-      t += 1.4;
-      window.requestAnimationFrame(draw);
-    })();
+    });
+    if (hoverable) {
+      item.addEventListener("mouseenter", function () { item.open = true; });
+      item.addEventListener("mouseleave", function () { item.open = false; });
+      var link = item.querySelector("summary a");
+      if (link) link.addEventListener("focus", function () { item.open = true; });
+    }
+  });
+  document.addEventListener("click", function (e) {
+    items.forEach(function (item) {
+      if (item.open && !item.contains(e.target)) item.open = false;
+    });
+  }, true);
+
+  /* A-Z product filter */
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip[data-filter]"));
+  var grid = document.getElementById("azGrid");
+  var search = document.querySelector("[data-az-search]");
+  if (chips.length && grid) {
+    var cards = Array.prototype.slice.call(grid.querySelectorAll(".az-card"));
+    var active = "all";
+    function apply() {
+      var q = (search && search.value ? search.value.toLowerCase() : "");
+      cards.forEach(function (c) {
+        var groupOk = active === "all" || c.getAttribute("data-group") === active;
+        var textOk = !q || c.textContent.toLowerCase().indexOf(q) !== -1;
+        c.hidden = !(groupOk && textOk);
+      });
+    }
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        chips.forEach(function (c) { c.classList.remove("is-on"); });
+        chip.classList.add("is-on");
+        active = chip.getAttribute("data-filter");
+        apply();
+      });
+    });
+    if (search) search.addEventListener("input", apply);
   }
 })();
