@@ -204,10 +204,21 @@ def render_home(loc):
         news_s = "Educational notes and references from the Harch Security team."
         all_az = "All products (A–Z)"
         all_az_d = "The 31 capabilities, grouped domain by domain."
+    n_prods = len(PRODUCTS); n_ind = len(INDUSTRIES)
+    if loc == "fr":
+        proof = ["%d+ capacités" % n_prods,
+                 "%d secteurs" % n_ind,
+                 "réponse 24/7",
+                 "EN · FR"]
+    else:
+        proof = ["%d+ capabilities" % n_prods,
+                 "%d industries" % n_ind,
+                 "24/7 response",
+                 "EN · FR"]
     body = hero(loc, None, h1, sub,
                 u(loc, "/get-started"), ui["buttons"]["demo"],
                 u(loc, "/products"), ui["buttons"]["explore"],
-                promo=promo_cards(loc))
+                promo=promo_cards(loc), proof=proof)
     # Editorial intro + big-number stats (Cloudflare-style network pitch)
     body += ('<section class="section editorial"><div class="container">'
              '<div class="section-head head-center"><h2>%s</h2><p class="lede">%s</p></div>'
@@ -246,15 +257,21 @@ def render_home(loc):
                   "A security model that follows the user — office, home or airport.")]
     body += section(bring_t, link_cards([(u(loc, h), t, d) for t, h, d in bring]),
                     sub=bring_s, cls="alt")
-    # Seven domains grid + A–Z card
+    # Seven domains grid (2 full rows of cards) + wide A–Z closing card
     domains = []
     for g in GROUPS:
         gname = GROUPS[g][0 if loc == "en" else 1]
         domains.append((u(loc, "/products/" + g), gname, GROUP_INTRO[g][loc == "fr"]))
-    domains.append((u(loc, "/products"), all_az, all_az_d))
-    body += section(pillars_t, link_cards(domains), sub=pillars_s)
-    # Services
-    srv = [(u(loc, "/services/" + s["slug"]), s[loc]["title"], s[loc]["claim"]) for s in SERVICES[:4]]
+    az_card = ('<a class="card card-link card-wide" href="%s">'
+               '<span class="card-ico">%s</span>'
+               '<span class="card-wide-txt"><h3>%s</h3><p>%s</p></span>'
+               '<span class="card-more" aria-hidden="true">→</span></a>') % (
+               u(loc, "/products"), icon("doc"), esc(all_az), esc(all_az_d))
+    domains_grid = link_cards(domains)
+    domains_grid = domains_grid[:domains_grid.rfind("</div>")] + az_card + "</div>"
+    body += section(pillars_t, domains_grid, sub=pillars_s)
+    # Services — six cards, two full rows
+    srv = [(u(loc, "/services/" + s["slug"]), s[loc]["title"], s[loc]["claim"]) for s in SERVICES[:6]]
     body += section(C.UI[loc]["nav"]["services"], link_cards(srv), sub=h["services_intro"], cls="alt")
     # News & resources — blog + glossary cards with category badges
     if loc == "fr":

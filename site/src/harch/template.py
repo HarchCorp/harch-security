@@ -189,6 +189,7 @@ def _nav(loc):
     for p in PRODUCTS:
         prods_by_group.setdefault(p["group"], []).append(p)
     # Products mega — 3 compact columns of groups (Cloudflare-style panel)
+    # Height-balanced columns: cloud+AI / operations+identities / network+access+endpoints
     MEGA_COLS = [
         ["cloud-security", "ai-security"],
         ["security-operations", "identity-security"],
@@ -213,17 +214,22 @@ def _nav(loc):
         u(loc, "/get-started"), esc(ui["topbar"]["get_started"]))
     products_mega = '<div class="mega mega-prod"><div class="mega-cols">%s</div>%s</div>' % ("".join(cols), all_row)
 
-    # Solutions mega
+    # Solutions mega — two columns + closing band
     sol_links = [(s[loc]["title"], s["slug"]) for s in SOLUTIONS]
     ind_links = [(i[loc]["title"], i["slug"]) for i in INDUSTRIES]
+    sol_all = ('<div class="mega-all"><a class="mega-all-main" href="%s">%s</a>'
+               '<a href="%s">%s</a></div>') % (
+        u(loc, "/solutions"), esc(ui["footer"]["all_solutions"]),
+        u(loc, "/industries"), esc(ui["footer"]["all_industries"]))
     solutions_mega = (
         '<div class="mega mega-two"><div class="mega-cols">'
         '<div class="mega-col"><p class="mega-col-h">%s</p><ul>%s</ul></div>'
         '<div class="mega-col"><p class="mega-col-h">%s</p><ul>%s<li><a href="%s">%s</a></li></ul></div>'
-        '</div></div>') % (
+        '</div>%s</div>') % (
         esc(ui["nav"]["solutions"]), _mega_col(sol_links, loc, "solutions"),
         esc(ui["nav"]["industries"]), _mega_col(ind_links, loc, "industries"),
-        u(loc, "/industries"), esc(ui["buttons"]["see_all_industries"]))
+        u(loc, "/industries"), esc(ui["buttons"]["see_all_industries"]),
+        sol_all)
 
     # Industries mega
     industries_mega = '<div class="mega"><div class="mega-cols"><div class="mega-col"><p class="mega-col-h">%s</p><ul>%s<li><a href="%s">%s</a></li></ul></div></div></div>' % (
@@ -282,8 +288,8 @@ def _header(loc):
     <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><span></span><span></span><span></span></button>
     <div class="nav-wrap" id="mainnav">{_nav(loc)}</div>
     <div class="header-cta">
-      <a class="btn btn-outline" href="{u(loc, '/get-started')}">{esc(ui['buttons']['demo'])}</a>
-      <a class="btn btn-primary btn-incident" href="{u(loc, '/services/incident-response')}">{esc(ui['topbar']['under_attack'])}</a>
+      <a class="cta-link" href="{u(loc, '/contact')}">{esc(ui['buttons']['contact'])}</a>
+      <a class="btn btn-primary" href="{u(loc, '/get-started')}">{esc(ui['buttons']['demo'])}</a>
     </div>
   </div>
 </header>"""
@@ -307,7 +313,7 @@ def _h1(title):
     return esc(title)
 
 def hero(loc, eyebrow, title, claim, primary_href, primary_label,
-         secondary_href=None, secondary_label=None, promo=None):
+         secondary_href=None, secondary_label=None, promo=None, proof=None):
     out = ['<section class="hero"><div class="container"><div class="hero-grid">']
     out.append('<div class="hero-copy">')
     if eyebrow:
@@ -319,6 +325,9 @@ def hero(loc, eyebrow, title, claim, primary_href, primary_label,
     if secondary_href:
         out.append('<a class="btn btn-outline btn-lg" href="%s">%s</a>' % (esc(secondary_href), esc(secondary_label)))
     out.append('</div>')
+    if proof:
+        out.append('<ul class="hero-proof">%s</ul>' % "".join(
+            '<li>%s</li>' % esc(x) for x in proof))
     if promo:
         out.append('<div class="promo-grid">%s</div>' % promo)
     out.append('</div>')
@@ -327,55 +336,44 @@ def hero(loc, eyebrow, title, claim, primary_href, primary_label,
     return "".join(out)
 
 def _hero_visual(loc):
-    """Hero side: connectivity globe in the Harch orange + live coverage chips.
-    Honest figures only (counts come from the data modules)."""
+    """Hero side: structured coverage panel — the seven domains, with honest
+    per-domain counts computed from the data modules (no invented figures)."""
     n_prods = len(PRODUCTS); n_groups = len(GROUPS)
-    gid = "hvg%d" % next(_logo_seq)
+    counts = {}
+    for p in PRODUCTS:
+        counts[p["group"]] = counts.get(p["group"], 0) + 1
     if loc == "fr":
-        chips = [
-            ("globe", "%d+ capacités" % n_prods, "réseau, cloud, terminaux, identités, IA"),
-            ("bolt", "24/7", "réponse aux incidents"),
-            ("users", "EN · FR", "accompagnement bilingue"),
-        ]
+        title = "Couverture de la plateforme"
+        sub = "%d domaines · %d capacités" % (n_groups, n_prods)
         aria = "Couverture de la plateforme Harch"
+        foot = [("bolt", "24/7", "réponse aux incidents"),
+                ("users", "EN · FR", "bilingue")]
     else:
-        chips = [
-            ("globe", "%d+ capabilities" % n_prods, "network, cloud, endpoint, identity, AI"),
-            ("bolt", "24/7", "incident response"),
-            ("users", "EN · FR", "bilingual delivery"),
-        ]
+        title = "Platform coverage"
+        sub = "%d domains · %d capabilities" % (n_groups, n_prods)
         aria = "Harch platform coverage"
-    chip_html = "".join(
-        '<div class="hv-chip">%s<span class="hv-chip-n">%s</span><span class="hv-chip-l">%s</span></div>'
-        % (icon(k, "ico hv-ico"), esc(n), esc(l)) for k, n, l in chips)
+        foot = [("bolt", "24/7", "incident response"),
+                ("users", "EN · FR", "bilingual")]
+    rows = "".join(
+        '<a class="cov-row" href="%s">%s<span class="cov-row-name">%s</span>'
+        '<span class="cov-row-n">%d</span></a>'
+        % (u(loc, "/products/" + gslug), icon(GROUP_ICON[gslug], "ico ico-sm cov-row-ico"),
+           esc(GROUPS[gslug][loc == "fr"]), counts.get(gslug, 0))
+        for gslug in GROUPS)
+    foot_html = "".join(
+        '<div class="cov-foot-item">%s<span class="cov-foot-txt"><strong>%s</strong><em>%s</em></span></div>'
+        % (icon(k, "ico ico-sm cov-foot-ico"), esc(n), esc(l)) for k, n, l in foot)
     return (
         '<aside class="hero-visual" aria-label="%s">'
-        '<svg class="hv-globe" viewBox="0 0 520 420" fill="none" aria-hidden="true">'
-        '<defs><linearGradient id="%s" x1="80" y1="40" x2="440" y2="380" gradientUnits="userSpaceOnUse">'
-        '<stop stop-color="#F6821F"/><stop offset="1" stop-color="#FBAD41"/></linearGradient></defs>'
-        '<g stroke="url(#%s)" stroke-width="1.7" opacity=".92">'
-        '<circle cx="260" cy="210" r="152"/>'
-        '<ellipse cx="260" cy="210" rx="152" ry="60"/>'
-        '<ellipse cx="260" cy="210" rx="152" ry="112"/>'
-        '<ellipse cx="260" cy="210" rx="60" ry="152"/>'
-        '<ellipse cx="260" cy="210" rx="112" ry="152"/>'
-        '<path d="M108 210h304M260 58v304"/>'
-        '</g>'
-        '<g stroke="#F6821F" stroke-width="1.6" stroke-dasharray="3 6" opacity=".55">'
-        '<path d="M108 118C160 44 360 44 412 118M108 302C160 376 360 376 412 302"/>'
-        '</g>'
-        '<g fill="#F6821F">'
-        '<circle cx="108" cy="210" r="5"/><circle cx="412" cy="210" r="5"/>'
-        '<circle cx="260" cy="58" r="5"/><circle cx="260" cy="362" r="5"/>'
-        '<circle cx="163" cy="112" r="4" fill="#FBAD41"/><circle cx="357" cy="112" r="4" fill="#FBAD41"/>'
-        '<circle cx="163" cy="308" r="4" fill="#FBAD41"/><circle cx="357" cy="308" r="4" fill="#FBAD41"/>'
-        '</g>'
-        '<g stroke="#F6821F" stroke-width="1.4" opacity=".5">'
-        '<path d="M108 210L163 112M412 210L357 112M108 210L163 308M412 210L357 308"/>'
-        '</g>'
-        '</svg>'
-        '<div class="hv-chips">%s</div>'
-        '</aside>') % (esc(aria), gid, gid, chip_html)
+        '<div class="cov-panel">'
+        '<a class="cov-head" href="%s">%s'
+        '<span class="cov-head-txt"><strong>%s</strong><span>%s</span></span>'
+        '<span class="cov-arrow" aria-hidden="true">→</span></a>'
+        '<div class="cov-body">%s</div>'
+        '<div class="cov-foot">%s</div>'
+        '</div></aside>') % (
+        esc(aria), u(loc, "/products"), icon("cloud", "ico cov-ico"),
+        esc(title), esc(sub), rows, foot_html)
 
 def promo_cards(loc):
     """Two resource cards under the hero CTAs (Cloudflare-style promo row)."""
