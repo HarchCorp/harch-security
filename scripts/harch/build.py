@@ -545,7 +545,8 @@ def main():
         other = lang_alt(r["path"], r["lang"])
         for code, href in (("en", r["path"] if r["lang"] == "en" else other), ("fr", r["path"] if r["lang"] == "fr" else other)):
             alts += f'<xhtml:link rel="alternate" hreflang="{code}" href="{SITE}{href}"/>'
-        alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{"fr/" if r["lang"]=="en" else "en/"}"/>'
+        xd = r["path"] if r["lang"] == "en" else other   # x-default -> EN version of the page
+        alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{xd}"/>'
         sm.append(f"<url><loc>{SITE}{r['path']}</loc>{alts}</url>")
     sm.append("</urlset>")
     written.append(write("sitemap.xml", "\n".join(sm)))

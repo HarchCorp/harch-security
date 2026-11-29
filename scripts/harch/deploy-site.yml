@@ -29,8 +29,8 @@ jobs:
           git config user.email "95189778+Vitalcheffe@users.noreply.github.com"
           # remove the previous generated site (v1 files or prior build), keep docs/, README, source
           git rm -r --quiet --ignore-unmatch en fr assets index.html 404.html vercel.json robots.txt sitemap.xml favicon.svg || true
-          # overlay the fresh build
-          cp -a site/out/site/. .
+          # overlay the fresh build (build.py writes to <script_dir>/../out/site => site/src/out/site)
+          cp -a site/src/out/site/. .
           git add -A en fr assets index.html 404.html vercel.json robots.txt sitemap.xml favicon.svg
           if git diff --cached --quiet; then
             echo "No site changes to publish."
