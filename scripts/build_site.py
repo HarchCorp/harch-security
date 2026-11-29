@@ -10,7 +10,19 @@ import site_data_solutions as SOL
 import site_data_services as SRV
 import site_data_glossary as GL
 
-OUT = "/home/z/my-project/site"
+BASE = os.path.dirname(os.path.abspath(__file__))
+
+def _default_out():
+    """Output dir: nearest ancestor holding vercel.json (the repo root when the
+    generator lives at site/src/harch/), else <scripts>/../site (sandbox)."""
+    d = BASE
+    for _ in range(4):
+        d = os.path.dirname(d)
+        if os.path.isfile(os.path.join(d, "vercel.json")):
+            return d
+    return os.path.abspath(os.path.join(BASE, "..", "site"))
+
+OUT = os.environ.get("HARCH_OUT") or _default_out()
 TODAY = "2026-11-29"
 BRAND_TAIL = {"en": " | Harch Security", "fr": " | Harch Security"}
 
@@ -440,8 +452,15 @@ Vercel auto-deploys from `main`. `cleanUrls` is enabled; pages are written as
 
 ## Regenerating
 
-The generator lives outside the repo (scripts maintained by the team) and
-emits this tree deterministically from the data modules.
+The generator lives in this repo at `site/src/harch/` and emits the tree
+deterministically from its data modules:
+
+    cd site/src/harch && python3 build_site.py        # rebuilds the whole tree
+    python3 build_dictionary.py                      # regenerates docs/en-fr-dictionary.md
+
+The builder auto-detects the output directory (nearest ancestor containing
+`vercel.json`, i.e. the repo root); override with `HARCH_OUT=<dir>`.
+The `site/` directory is excluded from deployment via `.vercelignore`.
 """
 
 # ---------------------------------------------------------------------------
@@ -483,16 +502,16 @@ def main():
     W("robots.txt", ROBOTS)
     W("vercel.json", VERCEL)
     W("README.md", README)
-    # static assets from canonical copies
+    # static assets from the generator's own assets/ (shipped with the repo)
     import shutil
     for sub in ("css", "js"):
-        src = os.path.join("/home/z/my-project/scripts/assets", sub)
+        src = os.path.join(BASE, "assets", sub)
         dst = os.path.join(OUT, "assets", sub)
         os.makedirs(dst, exist_ok=True)
         for fn in os.listdir(src):
             shutil.copyfile(os.path.join(src, fn), os.path.join(dst, fn))
-    # favicon from repo copy if present
-    fav = "/home/z/my-project/scripts/assets/favicon.svg"
+    # favicon from generator assets
+    fav = os.path.join(BASE, "assets", "favicon.svg")
     if os.path.isfile(fav):
         shutil.copyfile(fav, os.path.join(OUT, "favicon.svg"))
     seen = {}

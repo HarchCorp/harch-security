@@ -22,5 +22,12 @@ Vercel auto-deploys from `main`. `cleanUrls` is enabled; pages are written as
 
 ## Regenerating
 
-The generator lives outside the repo (scripts maintained by the team) and
-emits this tree deterministically from the data modules.
+The generator lives in this repo at `site/src/harch/` and emits the tree
+deterministically from its data modules:
+
+    cd site/src/harch && python3 build_site.py        # rebuilds the whole tree
+    python3 build_dictionary.py                      # regenerates docs/en-fr-dictionary.md
+
+The builder auto-detects the output directory (nearest ancestor containing
+`vercel.json`, i.e. the repo root); override with `HARCH_OUT=<dir>`.
+The `site/` directory is excluded from deployment via `.vercelignore`.
