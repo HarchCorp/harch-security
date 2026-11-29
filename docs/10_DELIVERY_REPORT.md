@@ -55,15 +55,17 @@ responsive.
 
 ## 5. Blockers and unfinished work (honest list)
 
-1. **GitHub delivery blocked at repository creation:** the GitHub plugin's
-   authorization does not include the `public_repo`/organization repository
-   creation scope (`POST /orgs/HarchCorp/repos` → 403). **No repository,
-   branch, commit or PR exists yet.** The complete source tree is packaged at
-   `download/harch-security-foundation-r1.tar.gz` (219 files) ready to push
-   once the repository exists. Required user action: create
-   `HarchCorp/harch-security` (private) on github.com, or reconnect the
-   plugin with repo-creation scope; the feature branch `feature/foundation-r1`
-   and draft PR will then be pushed in one step.
+1. **GitHub delivery — RESOLVED (2026-11-30):** `HarchCorp/harch-security`
+   (private) now carries the complete history on `main` at merge `63a116db`:
+   the v4 build line (waves 1–4, `build_v4.py`, Vercel build-from-source,
+   mega-menu generator fix) integrated with the market-parity v2 line (site,
+   flagship `harch-test/` build, docs, research). `feature/foundation-r1`
+   and PR #1 were already present from the earlier delivery. Delivered by
+   git CLI with a founder-supplied PAT — the token was never written to
+   disk, never echoed in outputs, and no MCP-plugin call was used. The v2
+   `site/` snapshot was also repaired in the same pass: 8,254
+   locale-concat hrefs (`/enindustries/…` → `/en/industries/…`) fixed
+   across 217 files (`scripts/fix_locale_hrefs.py`).
 2. Vercel preview not created (read-only integration; no deployment tool).
 3. Figma deliverables not produced (no enumerable files without a team ID).
 4. No production build executed (dev-server verification only in this
