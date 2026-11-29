@@ -1,5 +1,7 @@
 {
   "cleanUrls": true,
+  "buildCommand": "HARCH_OUT=dist python3 site/src/harch/build_site.py",
+  "outputDirectory": "dist",
   "redirects": [
     { "source": "/", "has": [{ "type": "header", "key": "accept-language", "value": ".*fr.*" }], "destination": "/fr/", "statusCode": 302 },
     { "source": "/", "destination": "/en/", "statusCode": 302 },

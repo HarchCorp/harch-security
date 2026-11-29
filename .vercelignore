@@ -1,1 +1,2 @@
-site
+# No exclusions — the build (site/src/harch/build_site.py) needs full repo access.
+# Output goes to dist/ so source files never reach the deployment.
