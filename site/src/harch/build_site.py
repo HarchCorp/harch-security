@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Harch Security — site builder: renders all pages, sitemap and root files."""
 
-import datetime, os, re
+import datetime, json, os, re
 import template as T
 from template import (esc, u, page, hero, section, cards, link_cards, list_block, faq, breadcrumb, icon, GROUP_ICON, stats_band, promo_cards)
 import site_data_core as C
@@ -114,41 +114,184 @@ ZIGZAG = {
 
 _ZZ_SVGS = {
  "connect": """<svg viewBox="0 0 460 340" fill="none" aria-hidden="true">
-<g stroke="#F6821F" stroke-width="1.8">
+<g stroke="#0E7A55" stroke-width="1.8">
 <circle cx="230" cy="170" r="104" stroke-dasharray="3 7" opacity=".5"/>
-<rect x="168" y="112" width="124" height="116" rx="16" fill="#FEF1E6"/>
-<path d="M200 160v36M260 160v36M200 178h60" stroke="#F6821F" stroke-width="7" stroke-linecap="round"/>
+<rect x="168" y="112" width="124" height="116" rx="16" fill="#E9F5EE"/>
+<path d="M200 160v36M260 160v36M200 178h60" stroke="#0E7A55" stroke-width="7" stroke-linecap="round"/>
 <path d="M120 78 176 132M340 78 284 132M120 262 176 208M340 262 284 208" stroke-dasharray="2 6"/>
 </g>
-<g fill="#fff" stroke="#F6821F" stroke-width="1.8">
+<g fill="#fff" stroke="#0E7A55" stroke-width="1.8">
 <circle cx="92" cy="62" r="26"/><circle cx="368" cy="62" r="26"/>
 <circle cx="92" cy="278" r="26"/><circle cx="368" cy="278" r="26"/>
 </g>
-<g stroke="#F6821F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<g stroke="#0E7A55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
 <path d="M84 62h16M92 54v16"/>
 <path d="M360 70a8 8 0 100-16 10 10 0 0120 4 6 6 0 01-2 12z"/>
 <path d="M84 278h16M92 270v16M86 286l12-16"/>
 <path d="M362 286h12M362 270h12M362 270l12 16-4-4"/>
 </g></svg>""",
  "protect": """<svg viewBox="0 0 460 340" fill="none" aria-hidden="true">
-<g stroke="#F6821F" stroke-width="1.8">
-<path d="M230 46l76 30v62c0 46-32 84-76 98-44-14-76-52-76-98V76z" fill="#FEF1E6"/>
+<g stroke="#0E7A55" stroke-width="1.8">
+<path d="M230 46l76 30v62c0 46-32 84-76 98-44-14-76-52-76-98V76z" fill="#E9F5EE"/>
 <path d="M196 152l24 26 46-52" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M110 286h240" />
 <path d="M148 286a82 26 0 01212 0" stroke-dasharray="3 7" opacity=".55"/>
-<circle cx="110" cy="286" r="5" fill="#F6821F"/><circle cx="230" cy="270" r="5" fill="#F6821F"/><circle cx="350" cy="286" r="5" fill="#F6821F"/>
+<circle cx="110" cy="286" r="5" fill="#0E7A55"/><circle cx="230" cy="270" r="5" fill="#0E7A55"/><circle cx="350" cy="286" r="5" fill="#0E7A55"/>
 </g></svg>""",
  "ai": """<svg viewBox="0 0 460 340" fill="none" aria-hidden="true">
-<g stroke="#F6821F" stroke-width="1.8">
-<rect x="170" y="110" width="120" height="120" rx="18" fill="#FEF1E6"/>
+<g stroke="#0E7A55" stroke-width="1.8">
+<rect x="170" y="110" width="120" height="120" rx="18" fill="#E9F5EE"/>
 <rect x="196" y="136" width="68" height="68" rx="10"/>
 <path d="M230 96v14M230 230v14M156 170h14M290 170h14M196 96v14M264 96v14M196 230v14M264 230v14M156 124h14M290 124h14M156 216h14M290 216h14"/>
 <path d="M120 60 170 100M340 60 290 100M120 280 170 240M340 280 290 240" stroke-dasharray="2 6"/>
 </g>
-<g fill="#F6821F"><circle cx="110" cy="52" r="6"/><circle cx="350" cy="52" r="6"/><circle cx="110" cy="288" r="6"/><circle cx="350" cy="288" r="6"/></g>
-<path d="M230 156l5 12 12 2-9 9 2 13-10-6-10 6 2-13-9-9 12-2z" fill="#F6821F"/></svg>""",
+<g fill="#0E7A55"><circle cx="110" cy="52" r="6"/><circle cx="350" cy="52" r="6"/><circle cx="110" cy="288" r="6"/><circle cx="350" cy="288" r="6"/></g>
+<path d="M230 156l5 12 12 2-9 9 2 13-10-6-10 6 2-13-9-9 12-2z" fill="#0E7A55"/></svg>""",
 }
 _ZZ_ART = ["connect", "protect", "ai"]
+
+# ---------------------------------------------------------------------------
+# v8 interaction layer — SOC pulse ticker + diagnostic wizard
+PULSE_EVENTS = {
+ "fr": ["Accès anormal refusé — MFA manquant",
+        "Pièce jointe malveillante isolée",
+        "Tentative d'hameçonnage bloquée",
+        "Compte compromis neutralisé",
+        "Scan de vulnérabilités terminé",
+        "Signal d'accès initial détecté — surveillance renforcée",
+        "Mise à jour des règles WAF déployée",
+        "Nouvelle campagne BEC identifiée"],
+ "en": ["Abnormal sign-in blocked — MFA challenge failed",
+        "Malicious attachment quarantined",
+        "Phishing attempt blocked",
+        "Compromised account contained",
+        "Vulnerability scan completed",
+        "Initial-access signal detected — monitoring raised",
+        "WAF rule update deployed",
+        "New BEC campaign identified"],
+}
+
+def pulse_ticker(loc):
+    """Slim always-on watch strip under the header (home only) — CSS marquee,
+    paused on hover, marked illustrative."""
+    if loc == "fr":
+        label = "Veille Harch · 24/7"
+        note = "flux illustratif"
+        aria = "Exemples de signaux surveillés en continu"
+    else:
+        label = "Harch watch · 24/7"
+        note = "illustrative feed"
+        aria = "Examples of continuously monitored signals"
+    items = "".join("<li>%s</li>" % esc(x) for x in PULSE_EVENTS[loc])
+    return ('<div class="pulse" aria-label="%s">'
+            '<p class="pulse-label"><i class="pulse-dot" aria-hidden="true"></i>%s</p>'
+            '<div class="pulse-track">'
+            '<ul class="pulse-list">%s</ul>'
+            '<ul class="pulse-list" aria-hidden="true">%s</ul>'
+            '</div>'
+            '<p class="pulse-note">%s</p></div>') % (
+        esc(aria), esc(label), items, items, esc(note))
+
+_DIAG_SECTORS = [("finance", "financial-services"), ("health", "healthcare"),
+                 ("public", "public-sector"), ("industry", "manufacturing"),
+                 ("retail", "retail-ecommerce"), ("smb", "small-medium-business")]
+_DIAG_PRIORITY = [("remote", "sase-adoption"), ("ransomware", "ransomware-defense"),
+                   ("soc", "soc-modernization"), ("cloud", "cloud-migration-security"),
+                   ("ai", "secure-ai-adoption"), ("compliance", None)]
+_DIAG_SERVICE = {"early": "virtual-ciso", "mid": "penetration-testing", "mature": "tabletop-exercises"}
+
+def _diag_module(loc):
+    """Interactive 3-question starter wizard — data-driven from the site modules."""
+    ind_by = {i["slug"]: i for i in INDUSTRIES}
+    sol_by = {s["slug"]: s for s in SOLUTIONS}
+    srv_by = {s["slug"]: s for s in SERVICES}
+    if loc == "fr":
+        title = "Trouvez votre point de départ"
+        sub = "Trois questions, une recommandation. Aucune donnée collectée."
+        steps = ["Votre secteur", "Votre priorité", "Votre maturité"]
+        out_k = "Recommandation"
+        ph = "Complétez les trois questions — votre recommandation s'affiche ici."
+        reset = "Recommencer"
+        cta1 = "Voir le programme"
+        cta2 = "Voir le service"
+        sec_ph = "Secteur"
+        sec_lead = "Pour votre secteur :"
+        compliance_t = "Conformité"
+        mat = {
+         "early": {"t": "On part de zéro",
+                   "d": "Commencez par structurer : cartographie des risques et écarts par rapport au référentiel."},
+         "mid": {"t": "Des bases existent",
+                 "d": "Vos bases tiennent — testez-les : audit technique ciblé et exercice de réponse."},
+         "mature": {"t": "Programme mature",
+                   "d": "Maintenez la vigilance : exercices tabletop réguliers et chasse aux menaces."},
+        }
+    else:
+        title = "Find your starting point"
+        sub = "Three questions, one recommendation. Zero data collected."
+        steps = ["Your sector", "Your priority", "Your maturity"]
+        out_k = "Recommendation"
+        ph = "Answer the three questions — your recommendation appears here."
+        reset = "Start over"
+        cta1 = "See the program"
+        cta2 = "See the service"
+        sec_ph = "Sector"
+        sec_lead = "For your sector:"
+        compliance_t = "Compliance"
+        mat = {
+         "early": {"t": "Starting from zero",
+                   "d": "Start by structuring: risk mapping and gaps against the framework."},
+         "mid": {"t": "Foundations in place",
+                 "d": "Your foundations hold — test them: targeted technical audit and a response exercise."},
+         "mature": {"t": "Mature program",
+                   "d": "Keep the edge: regular tabletop exercises and threat hunting."},
+        }
+    # option labels
+    sector_opts = {}
+    for key, slug in _DIAG_SECTORS:
+        ind = ind_by.get(slug)
+        if ind:
+            sector_opts[key] = {"t": ind[loc]["title"], "u": u(loc, "/industries/" + slug)}
+    prio_opts = {}
+    for key, slug in _DIAG_PRIORITY:
+        if slug is None:
+            prio_opts[key] = {"t": compliance_t, "s": {"t": compliance_t, "u": u(loc, "/compliance"),
+                                                        "d": ""}}
+            continue
+        s = sol_by.get(slug)
+        if s:
+            prio_opts[key] = {"t": s[loc]["title"], "s": {"t": s[loc]["title"], "u": u(loc, "/solutions/" + slug),
+                                                          "d": s[loc]["claim"]}}
+    mat_opts = {}
+    for key, slug in _DIAG_SERVICE.items():
+        srv = srv_by.get(slug)
+        m = dict(mat[key])
+        if srv:
+            m["v"] = {"t": srv[loc]["title"], "u": u(loc, "/services/" + slug)}
+        mat_opts[key] = m
+    data = {"sector": sector_opts, "priority": prio_opts, "maturity": mat_opts,
+            "strings": {"eyebrow": out_k, "ph": ph, "reset": reset, "cta1": cta1, "cta2": cta2,
+                        "sec": sec_ph, "sec_lead": sec_lead}}
+    step_html = ""
+    groups = [("sector", steps[0], sector_opts), ("priority", steps[1], prio_opts), ("maturity", steps[2], mat_opts)]
+    for q, label, opts in groups:
+        chips = "".join('<button type="button" class="chip" data-diag-q="%s" data-diag-v="%s">%s</button>'
+                        % (q, esc(k), esc(v["t"])) for k, v in opts.items())
+        step_html += ('<div class="diag-step"><p class="diag-step-h">%s</p>'
+                      '<div class="chips" role="group" aria-label="%s">%s</div></div>') % (
+            esc(label), esc(label), chips)
+    return ('<section class="section alt" id="diag"><div class="container">'
+            '<div class="section-head"><h2>%s</h2><p class="lede">%s</p></div>'
+            '<div class="diag" data-diag>%s'
+            '<div class="diag-out" data-diag-out hidden>'
+            '<p class="diag-out-k">%s</p><h3 class="diag-out-t"></h3><p class="diag-out-d"></p>'
+            '<div class="diag-out-ctas"></div>'
+            '<button type="button" class="diag-reset" data-diag-reset>%s</button></div>'
+            '<p class="diag-ph" data-diag-ph>%s</p>'
+            '</div>'
+            '<script type="application/json" data-diag-data>%s</script>'
+            '</div></section>') % (
+        esc(title), esc(sub), step_html, esc(out_k), esc(reset), esc(ph),
+        json.dumps(data, ensure_ascii=False))
 
 def _zigzag_row(loc, i, data):
     kicker, h2, p, cta, cta_h, link, link_h, also1, also2 = data
@@ -215,10 +358,11 @@ def render_home(loc):
                  "%d industries" % n_ind,
                  "24/7 response",
                  "EN · FR"]
-    body = hero(loc, None, h1, sub,
-                u(loc, "/get-started"), ui["buttons"]["demo"],
-                u(loc, "/products"), ui["buttons"]["explore"],
-                promo=promo_cards(loc), proof=proof)
+    body = pulse_ticker(loc)
+    body += hero(loc, None, h1, sub,
+                 u(loc, "/get-started"), ui["buttons"]["demo"],
+                 u(loc, "/products"), ui["buttons"]["explore"],
+                 promo=promo_cards(loc), proof=proof)
     # Editorial intro + big-number stats (Cloudflare-style network pitch)
     body += ('<section class="section editorial"><div class="container">'
              '<div class="section-head head-center"><h2>%s</h2><p class="lede">%s</p></div>'
@@ -228,6 +372,8 @@ def render_home(loc):
     for i, data in enumerate(ZIGZAG[loc]):
         body += _zigzag_row(loc, i, data)
     body += '</div></section>'
+    # Interactive starter wizard — three questions, one recommendation
+    body += _diag_module(loc)
     # "What Harch can do for you" — six outcome cards
     if loc == "fr":
         bring = [("Moderniser l'accès à distance", "/solutions/sase-adoption",
@@ -256,7 +402,7 @@ def render_home(loc):
                  ("Secure the hybrid workforce", "/solutions/hybrid-workforce-security",
                   "A security model that follows the user — office, home or airport.")]
     body += section(bring_t, link_cards([(u(loc, h), t, d) for t, h, d in bring]),
-                    sub=bring_s, cls="alt")
+                    sub=bring_s)
     # Seven domains grid (2 full rows of cards) + wide A–Z closing card
     domains = []
     for g in GROUPS:
@@ -269,10 +415,10 @@ def render_home(loc):
                u(loc, "/products"), icon("doc"), esc(all_az), esc(all_az_d))
     domains_grid = link_cards(domains)
     domains_grid = domains_grid[:domains_grid.rfind("</div>")] + az_card + "</div>"
-    body += section(pillars_t, domains_grid, sub=pillars_s)
+    body += section(pillars_t, domains_grid, sub=pillars_s, cls="alt")
     # Services — six cards, two full rows
     srv = [(u(loc, "/services/" + s["slug"]), s[loc]["title"], s[loc]["claim"]) for s in SERVICES[:6]]
-    body += section(C.UI[loc]["nav"]["services"], link_cards(srv), sub=h["services_intro"], cls="alt")
+    body += section(C.UI[loc]["nav"]["services"], link_cards(srv), sub=h["services_intro"])
     # News & resources — blog + glossary cards with category badges
     if loc == "fr":
         b1 = "Article"; b2 = "Référence"; read = "Lire l'article"; browse = "Parcourir"
@@ -323,9 +469,24 @@ def render_products_hub(loc):
     for p in sorted(PRODUCTS, key=lambda x: _sortkey(x[loc]["title"])):
         cards_html.append('<article class="card az-card" data-group="%s"><a href="%s"><span class="card-ico">%s</span><h3>%s</h3><p>%s</p></a></article>' % (
             p["group"], u(loc, "/products/" + p["slug"]), icon(GROUP_ICON[p["group"]]), esc(p[loc]["title"]), esc(p[loc]["claim"])))
+    if loc == "fr":
+        n_shown = "%d capacités affichées" % len(PRODUCTS)
+        empty_t = "Aucun résultat"
+        empty_d = "Aucune capacité ne correspond à ces filtres."
+        empty_r = "Réinitialiser les filtres"
+    else:
+        n_shown = "%d capabilities shown" % len(PRODUCTS)
+        empty_t = "No results"
+        empty_d = "No capability matches these filters."
+        empty_r = "Reset filters"
     inner = ('<div class="az-bar"><div class="chips">%s</div>'
              '<input class="az-search" type="search" placeholder="%s" data-az-search aria-label="%s"></div>'
-             '<div class="grid cards" id="azGrid">%s</div>') % ("".join(chips), esc(ui["search_placeholder"]), esc(ui["search_placeholder"]), "".join(cards_html))
+             '<div class="grid cards" id="azGrid">%s</div>'
+             '<p class="az-count" data-az-count aria-live="polite">%s</p>'
+             '<div class="az-empty" data-az-empty hidden><h3>%s</h3><p>%s</p>'
+             '<button type="button" class="btn btn-outline" data-az-reset>%s</button></div>') % (
+        "".join(chips), esc(ui["search_placeholder"]), esc(ui["search_placeholder"]), "".join(cards_html),
+        esc(n_shown), esc(empty_t), esc(empty_d), esc(empty_r))
     body += section("Catalogue A–Z" if loc == "fr" else "A–Z catalog", inner, cls="tight")
     return page(loc, "/products", title + BRAND_TAIL[loc],
                 "All Harch Security products: network security, SASE and Zero Trust, endpoint and XDR, security operations, cloud security, identity security, AI security." if loc == "en" else "Tous les produits Harch Security : sécurité réseau, SASE et Zero Trust, terminaux et XDR, opérations de sécurité, sécurité du cloud, identités, IA.",
@@ -511,6 +672,100 @@ def render_partner(loc, p):
     return page(loc, "/partners/" + p["slug"], d["title"] + BRAND_TAIL[loc], cut(d["claim"] + " " + d["intro"]),
                 body, [("Partners" if loc == "en" else "Partenaires", "/partners"), (d["title"], None)])
 
+def contact_form(loc, d):
+    """Working contact form: inline validation, mailto compose, success state."""
+    mail = C.SITE["email"]
+    ind_titles = [(i["slug"], i[loc]["title"]) for i in INDUSTRIES]
+    if loc == "fr":
+        h = "Écrivez-nous"
+        lead = d["form_note"]
+        f_name = "Nom complet"; f_mail = "E-mail professionnel"; f_co = "Entreprise"
+        f_sec = "Secteur"; f_top = "Sujet"; f_msg = "Message"
+        sec_def = "Choisir un secteur"; top_def = "Choisir un sujet"
+        topics = [("demo", "Demande de démo"), ("audit", "Audit et conseil"),
+                  ("incident", "Incident en cours"), ("partner", "Partenariat"), ("other", "Autre")]
+        consent = "J'accepte que ces informations soient utilisées pour me répondre."
+        send = "Préparer le message"
+        note = "Votre messagerie s'ouvre avec le message prérempli — rien n'est envoyé depuis cette page."
+        ok_t = "Message prêt"
+        ok_d = "Votre messagerie s'ouvre avec le message prérempli. Si rien ne se passe :"
+        ok_open = "Ouvrir ma messagerie"; ok_copy = "Copier l'adresse"; copied = "Adresse copiée"
+        e_req = "Champ obligatoire"; e_mail = "Adresse e-mail invalide"; e_msg = "Quelques mots de contexte (20 caractères minimum)"
+        ph_name = "Prénom et nom"; ph_mail = "prenom.nom@entreprise.com"; ph_co = "Nom de l'entreprise"; ph_msg = "Votre environnement, vos priorités, votre échéance…"
+    else:
+        h = "Write to us"
+        lead = d["form_note"]
+        f_name = "Full name"; f_mail = "Work email"; f_co = "Company"
+        f_sec = "Sector"; f_top = "Topic"; f_msg = "Message"
+        sec_def = "Pick a sector"; top_def = "Pick a topic"
+        topics = [("demo", "Demo request"), ("audit", "Audit and advisory"),
+                  ("incident", "Live incident"), ("partner", "Partnership"), ("other", "Other")]
+        consent = "I agree that this information may be used to reply to me."
+        send = "Prepare the message"
+        note = "Your mail client opens with the message pre-filled — nothing is sent from this page."
+        ok_t = "Message ready"
+        ok_d = "Your mail client is opening with the message pre-filled. If nothing happens:"
+        ok_open = "Open my mail client"; ok_copy = "Copy the address"; copied = "Address copied"
+        e_req = "This field is required"; e_mail = "Invalid email address"; e_msg = "A few words of context (20 characters minimum)"
+        ph_name = "First and last name"; ph_mail = "first.last@company.com"; ph_co = "Company name"; ph_msg = "Your environment, your priorities, your timeline…"
+    opts = "".join('<option value="%s">%s</option>' % (esc(s), esc(t)) for s, t in ind_titles)
+    tops = "".join('<option value="%s">%s</option>' % (v, esc(t)) for v, t in topics)
+    strings = json.dumps({"mail": mail, "req": e_req, "mailbad": e_mail, "msgshort": e_msg,
+                           "copied": copied, "topics": dict(topics)}, ensure_ascii=False)
+    return ('<section class="section" id="contact-form-sec"><div class="container">'
+            '<div class="cform-head"><h2>%s</h2><p class="lede">%s</p></div>'
+            '<form class="cform" data-contact-form novalidate>'
+            '<div class="cform-grid">'
+            '<div class="field"><label for="cf-name">%s <b aria-hidden="true">*</b></label>'
+            '<input id="cf-name" name="name" type="text" autocomplete="name" required placeholder="%s">'
+            '<p class="ferr" data-err></p></div>'
+            '<div class="field"><label for="cf-mail">%s <b aria-hidden="true">*</b></label>'
+            '<input id="cf-mail" name="email" type="email" autocomplete="email" required placeholder="%s">'
+            '<p class="ferr" data-err></p></div>'
+            '<div class="field"><label for="cf-co">%s</label>'
+            '<input id="cf-co" name="company" type="text" autocomplete="organization" placeholder="%s">'
+            '<p class="ferr" data-err></p></div>'
+            '<div class="field"><label for="cf-sec">%s</label>'
+            '<select id="cf-sec" name="sector"><option value="">%s</option>%s</select>'
+            '<p class="ferr" data-err></p></div>'
+            '<div class="field cform-span"><label for="cf-top">%s</label>'
+            '<select id="cf-top" name="topic"><option value="demo">%s</option>%s</select>'
+            '<p class="ferr" data-err></p></div>'
+            '<div class="field cform-span"><label for="cf-msg">%s <b aria-hidden="true">*</b></label>'
+            '<textarea id="cf-msg" name="message" rows="5" required minlength="20" placeholder="%s"></textarea>'
+            '<p class="ferr" data-err></p></div>'
+            '<div class="field cform-span cform-consent">'
+            '<input type="checkbox" id="cf-ok" name="consent" required>'
+            '<label for="cf-ok">%s <b aria-hidden="true">*</b></label>'
+            '<p class="ferr" data-err></p></div>'
+            '</div>'
+            '<div class="cform-foot">'
+            '<button type="submit" class="btn btn-primary btn-lg">%s</button>'
+            '<p class="cform-note">%s</p>'
+            '</div>'
+            '</form>'
+            '<div class="cform-ok" data-form-ok hidden>'
+            '<span class="cform-ok-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>'
+            '<h3>%s</h3><p>%s</p>'
+            '<div class="cform-ok-acts">'
+            '<a class="btn btn-primary" data-mailto href="#">%s</a>'
+            '<button type="button" class="btn btn-outline" data-copy>%s</button>'
+            '</div></div>'
+            '<script type="application/json" data-cform-strings>%s</script>'
+            '</div></section>') % (
+        esc(h), esc(lead),
+        esc(f_name), esc(ph_name),
+        esc(f_mail), esc(ph_mail),
+        esc(f_co), esc(ph_co),
+        esc(f_sec), esc(sec_def), opts,
+        esc(f_top), esc(topics[0][1]), "".join(tops.split("</option>", 1)[1:]),
+        esc(f_msg), esc(ph_msg),
+        esc(consent),
+        esc(send), esc(note),
+        esc(ok_t), esc(ok_d), esc(ok_open), esc(ok_copy),
+        strings)
+
+
 def _company_body(loc, key):
     d = M.COMPANY[key][loc]; ui = C.UI[loc]
     body = hero(loc, "Company" if loc == "en" else "Entreprise", d["title"], d["intro"],
@@ -526,11 +781,9 @@ def _company_body(loc, key):
         body += '<section class="section alt"><div class="container"><div class="prose"><p><strong>%s</strong> — <a class="text-link" href="mailto:%s">%s</a></p></div></div></section>' % (
             esc(d["apply"]), C.SITE["email"], C.SITE["email"])
     if key == "contact":
-        modes = cards(d["modes"])
-        note = ('<section class="section alt"><div class="container"><div class="contact-mail"><p>%s</p>'
-                '<a class="btn btn-primary" href="mailto:%s">%s</a></div></div></section>') % (
-                esc(d["form_note"]), C.SITE["email"], C.SITE["email"])
-        body += section("Channels" if loc == "en" else "Canaux", modes) + note
+        modes = cards(d["modes"], cls="grid cards cards-2")
+        body += section("Channels" if loc == "en" else "Canaux", modes, cls="alt")
+        body += contact_form(loc, d)
     return body
 
 COMPANY_PATH = {"about": "/about", "careers": "/careers", "newsroom": "/newsroom", "contact": "/contact"}
@@ -596,7 +849,7 @@ def render_404():
 <body class="body-404">
 <main class="wrap-404">
 <a class="logo-404" href="/en/" aria-label="Harch Security">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z" fill="#F6821F"/><path d="M8.6 8.2v7.6M15.4 8.2v7.6M8.6 12h6.8" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" fill="none"/></svg>
+<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="hxg404" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F8A5F"/><stop offset="1" stop-color="#0A5B41"/></linearGradient></defs><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z" fill="url(#hxg404)"/><path d="M8.6 8.2v7.6M15.4 8.2v7.6M8.6 12h6.8" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" fill="none"/></svg>
 <span>HARCH SECURITY</span></a>
 <p class="code-404">404</p>
 <h1>Page not found · Page introuvable</h1>

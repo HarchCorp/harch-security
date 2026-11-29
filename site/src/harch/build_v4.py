@@ -7,7 +7,7 @@ Kept separate from build_site.py so the base build remains untouched.
 
 Run: HARCH_OUT=dist python3 site/src/harch/build_v4.py
 """
-import os, sys
+import json, os, sys
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE)
@@ -128,6 +128,56 @@ for loc in ("en", "fr"):
     for p in SEC.POSTS:
         W("%s/blog/%s.html" % (loc, p["slug"]), render_blog_post(loc, p))
         new_entries.append(("/blog/" + p["slug"], "0.6"))
+
+# ---------------------------------------------------------------------------
+# v8: site search index — scan built pages, extract title + description
+# ---------------------------------------------------------------------------
+SECTION_LABEL = {
+    "fr": {"products": "Produits", "solutions": "Solutions", "services": "Services",
+           "industries": "Secteurs", "resources": "Ressources", "blog": "Blog",
+           "partners": "Partenaires", "company": "Entreprise", "home": "Accueil"},
+    "en": {"products": "Products", "solutions": "Solutions", "services": "Services",
+           "industries": "Industries", "resources": "Resources", "blog": "Blog",
+           "partners": "Partners", "company": "Company", "home": "Home"},
+}
+
+def _build_search_index():
+    import re as _re
+    items = []
+    for loc in ("en", "fr"):
+        base = os.path.join(OUT, loc)
+        for root, _dirs, files in os.walk(base):
+            for fn in files:
+                if not fn.endswith(".html"):
+                    continue
+                full = os.path.join(root, fn)
+                rel = os.path.relpath(full, base)[:-5]  # strip .html
+                url = "/%s/%s" % (loc, rel) if rel != "index" else "/%s/" % loc
+                try:
+                    with open(full, encoding="utf-8") as f:
+                        doc = f.read(30000)
+                except OSError:
+                    continue
+                mt = _re.search(r"<title>(.*?)</title>", doc, _re.S)
+                md = _re.search(r'<meta name="description" content="(.*?)"', doc, _re.S)
+                title = (mt.group(1) if mt else fn).replace(" | Harch Security", "")
+                desc = md.group(1) if md else ""
+                # section key from first URL segment
+                first = rel.split(os.sep)[0] if os.sep in rel else ""
+                key = first if first in SECTION_LABEL[loc] else ""
+                if rel == "index":
+                    key = "home"
+                elif not key:
+                    key = "company"
+                sec = SECTION_LABEL[loc].get(key, "Page")
+                items.append({"t": title, "d": desc[:150], "u": url, "s": sec, "l": loc})
+    return items
+
+_search = _build_search_index()
+os.makedirs(os.path.join(OUT, "assets", "js"), exist_ok=True)
+with open(os.path.join(OUT, "assets", "js", "search-index.json"), "w", encoding="utf-8") as f:
+    json.dump(_search, f, ensure_ascii=False, separators=(",", ":"))
+print("Search index: %d entries" % len(_search))
 
 # ---------------------------------------------------------------------------
 # Update sitemap: insert new URLs before </urlset>

@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """Harch Security — HTML layout templates and shared components.
 
-v6 design system: cloud identity, Cloudflare-grade layout language —
-white surfaces, single orange accent (#F6821F), full-width navigation,
-separate bordered cards (no monolithic boxes), no dark-terminal styling.
+v8 design system "Sentinel": ownable emerald-ivory identity, engineered
+monospace accents, warm ivory surfaces, deep-green anchor bands — plus an
+interaction layer (SOC pulse, site search, reveal, counters).
 """
 
 import html as _html
@@ -73,26 +73,28 @@ def page_url(loc, path=""):
     return "%s/%s%s" % (D, loc, path)
 
 # ---------------------------------------------------------------------------
-# Brand mark — orange cloud with a white H (cloud identity, Cloudflare-grade).
+# Brand mark — emerald cloud with a white H (Harch identity, v8).
 CLOUD_PATH = ("M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 "
               "2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 "
               "0-2.64-2.05-4.78-4.65-4.96z")
 
-def _cloud_mark(hcls="hm"):
-    return ('<svg viewBox="0 0 24 24" class="%s" aria-hidden="true">'
-            '<path d="%s" fill="#F6821F"/>'
-            '<path d="M8.6 8.2v7.6M15.4 8.2v7.6M8.6 12h6.8" stroke="#fff" '
-            'stroke-width="2.1" stroke-linecap="round" fill="none"/></svg>') % (hcls, CLOUD_PATH)
+def _cloud_svg(cls):
+    """Emerald-gradient cloud + ivory H. Unique gradient id per instance."""
+    i = next(_logo_seq)
+    return ('<svg class="%s" viewBox="0 0 24 24" fill="none" aria-hidden="true">'
+            '<defs><linearGradient id="hxg%d" x1="0" y1="0" x2="0" y2="1">'
+            '<stop offset="0" stop-color="#0F8A5F"/><stop offset="1" stop-color="#0A5B41"/>'
+            '</linearGradient></defs>'
+            '<path d="%s" fill="url(#hxg%d)"/>'
+            '<path d="M8.6 8.2v7.6M15.4 8.2v7.6M8.6 12h6.8" stroke="#FFFFFF" '
+            'stroke-width="2.1" stroke-linecap="round" fill="none"/></svg>') % (cls, i, CLOUD_PATH, i)
 
 import itertools
 _logo_seq = itertools.count(1)
 
 def logo_svg(cls="logo-mark"):
-    """Cloud + H monogram on the Harch orange (v6 identity)."""
-    return ('<svg class="%s" viewBox="0 0 24 24" fill="none" aria-hidden="true">'
-            '<path d="%s" fill="#F6821F"/>'
-            '<path d="M8.6 8.2v7.6M15.4 8.2v7.6M8.6 12h6.8" stroke="#FFFFFF" '
-            'stroke-width="2.1" stroke-linecap="round" fill="none"/></svg>') % (cls, CLOUD_PATH)
+    """Cloud + H monogram on the Harch emerald (v8 identity)."""
+    return _cloud_svg(cls)
 
 # ---------------------------------------------------------------------------
 def _head(loc, path, title, desc):
@@ -115,8 +117,8 @@ def _head(loc, path, title, desc):
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<meta name="theme-color" content="#FFFFFF">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<meta name="theme-color" content="#0C221A">
 <link rel="stylesheet" href="/assets/css/main.css">
 </head>"""
 
@@ -277,8 +279,14 @@ def _nav(loc):
             item(ui["nav"]["partners"], u(loc, "/partners"), partners_mega, "partners") +
             '</nav>')
 
-def _header(loc):
+def _header(loc, path=""):
     ui = C.UI[loc]
+    if loc == "fr":
+        s_lab = "Rechercher (Ctrl+K)"
+    else:
+        s_lab = "Search (Ctrl+K)"
+    contact_html = ('<span class="cta-link cta-current" aria-current="page">%s</span>' % esc(ui["buttons"]["contact"]) if path == "/contact" else
+                    '<a class="cta-link" href="%s">%s</a>' % (u(loc, "/contact"), esc(ui["buttons"]["contact"])))
     return f"""<header class="header">
   <div class="container header-in">
     <a class="brand" href="{u(loc)}" aria-label="Harch Security">
@@ -287,8 +295,11 @@ def _header(loc):
     </a>
     <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><span></span><span></span><span></span></button>
     <div class="nav-wrap" id="mainnav">{_nav(loc)}</div>
+    <button class="search-btn" data-search-open aria-label="{esc(s_lab)}" title="{esc(s_lab)}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+    </button>
     <div class="header-cta">
-      <a class="cta-link" href="{u(loc, '/contact')}">{esc(ui['buttons']['contact'])}</a>
+      {contact_html}
       <a class="btn btn-primary" href="{u(loc, '/get-started')}">{esc(ui['buttons']['demo'])}</a>
     </div>
   </div>
@@ -356,9 +367,11 @@ def _hero_visual(loc):
                 ("users", "EN · FR", "bilingual")]
     rows = "".join(
         '<a class="cov-row" href="%s">%s<span class="cov-row-name">%s</span>'
-        '<span class="cov-row-n">%d</span></a>'
+        '<span class="cov-row-n" data-count="%d" data-suffix="">%d</span>'
+        '<span class="cov-bar" aria-hidden="true"><i style="width:%d%%"></i></span></a>'
         % (u(loc, "/products/" + gslug), icon(GROUP_ICON[gslug], "ico ico-sm cov-row-ico"),
-           esc(GROUPS[gslug][loc == "fr"]), counts.get(gslug, 0))
+           esc(GROUPS[gslug][loc == "fr"]), counts.get(gslug, 0), counts.get(gslug, 0),
+           round(counts.get(gslug, 0) / float(max(counts.values())) * 100))
         for gslug in GROUPS)
     foot_html = "".join(
         '<div class="cov-foot-item">%s<span class="cov-foot-txt"><strong>%s</strong><em>%s</em></span></div>'
@@ -395,19 +408,25 @@ def promo_cards(loc):
     return "".join(cards)
 
 def stats_band(loc, cls="", bare=False):
-    """Deterministic stats row — counts computed from the data modules (no invention)."""
+    """Deterministic stats row — counts computed from the data modules (no invention).
+    Numeric stats carry data-count/data-suffix for the count-up animation."""
     n_prods = len(PRODUCTS); n_ind = len(INDUSTRIES); n_groups = len(GROUPS)
     if loc == "en":
-        rows = [("%d+" % n_prods, "documented capabilities"),
-                (str(n_ind), "industries served"),
-                ("24/7", "incident response"),
-                ("EN · FR", "bilingual — 1:1 parity")]
+        rows = [(n_prods, "+", "%d+" % n_prods, "documented capabilities"),
+                (n_ind, "", str(n_ind), "industries served"),
+                (24, "/7", "24/7", "incident response"),
+                (None, "", "EN · FR", "bilingual — 1:1 parity")]
     else:
-        rows = [("%d+" % n_prods, "capacités documentées"),
-                (str(n_ind), "secteurs couverts"),
-                ("24/7", "réponse aux incidents"),
-                ("EN · FR", "bilingue — parité 1:1")]
-    cells = "".join('<div class="stat"><span class="stat-n">%s</span><span class="stat-l">%s</span></div>' % (n, esc(l)) for n, l in rows)
+        rows = [(n_prods, "+", "%d+" % n_prods, "capacités documentées"),
+                (n_ind, "", str(n_ind), "secteurs couverts"),
+                (24, "/7", "24/7", "réponse aux incidents"),
+                (None, "", "EN · FR", "bilingue — parité 1:1")]
+    def _cell(num, suffix, shown, label):
+        if num is None:
+            return '<div class="stat"><span class="stat-n">%s</span><span class="stat-l">%s</span></div>' % (esc(shown), esc(label))
+        return ('<div class="stat"><span class="stat-n" data-count="%d" data-suffix="%s">%s</span>'
+                '<span class="stat-l">%s</span></div>') % (num, esc(suffix), esc(shown), esc(label))
+    cells = "".join(_cell(n, s, sh, l) for n, s, sh, l in rows)
     if bare:
         return '<div class="stats-in">%s</div>' % cells
     return '<section class="stats%s"><div class="container stats-in">%s</div></section>' % ((" " + cls) if cls else "", cells)
@@ -416,7 +435,7 @@ def section(title, inner, cls="", sub=None, idattr=None):
     sid = ' id="%s"' % idattr if idattr else ""
     sub_html = '<p class="lede">%s</p>' % esc(sub) if sub else ""
     h = '<h2>%s</h2>' % esc(title) if title else ""
-    return '<section class="section %s"%s><div class="container"><div class="section-head">%s%s</div>%s</div></section>' % (cls, sid, h, sub_html, inner)
+    return '<section class="section reveal %s"%s><div class="container"><div class="section-head">%s%s</div>%s</div></section>' % (cls, sid, h, sub_html, inner)
 
 def cards(items, cls="grid cards"):
     cells = []
@@ -440,7 +459,9 @@ def list_block(items, numbered=False):
     return '<ol class="use-list">%s</ol>' % lis
 
 def faq(items):
-    det = "".join('<details class="faq-item"><summary>%s</summary><div class="faq-a">%s</div></details>'
+    det = "".join('<details class="faq-item"><summary><span class="faq-q">%s</span>'
+                  '<span class="faq-x" aria-hidden="true"></span></summary>'
+                  '<div class="faq-a">%s</div></details>'
                   % (esc(q), esc(a)) for q, a in items)
     return '<div class="faq">%s</div>' % det
 
@@ -465,6 +486,42 @@ def _cta_band(loc):
     return ('<section class="cta-band"><div class="container cta-in">'
             '<h2>%s</h2><p class="cta-lede">%s</p><div class="cta-cards">%s</div></div></section>'
             % (esc(k), esc(t), cards))
+
+def _site_chrome(loc):
+    """Global widgets: scroll progress, back-to-top, search overlay."""
+    if loc == "fr":
+        top_lab = "Haut de page"
+        sch_lab = "Recherche"
+        sch_ph = "Rechercher un produit, une solution, un service…"
+        sch_hint = "Entrée — ouvrir · ↑↓ — naviguer · Échap — fermer"
+        sch_none = "Aucun résultat"
+        sch_open = "Ouvrir la recherche"
+    else:
+        top_lab = "Back to top"
+        sch_lab = "Search"
+        sch_ph = "Search a product, solution, service…"
+        sch_hint = "Enter — open · ↑↓ — navigate · Esc — close"
+        sch_none = "No results"
+        sch_open = "Open search"
+    return f"""<div class="progress" aria-hidden="true"><i data-progress></i></div>
+<button class="to-top" data-to-top aria-label="{esc(top_lab)}" title="{esc(top_lab)}" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V6M6 12l6-6 6 6"/></svg>
+</button>
+<div class="search" data-search hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="{esc(sch_lab)}">
+    <div class="search-row">
+      <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+      <input class="search-input" type="search" data-search-input placeholder="{esc(sch_ph)}" autocomplete="off" spellcheck="false" aria-label="{esc(sch_lab)}">
+      <button class="search-x" data-search-close aria-label="{esc(sch_open)}" title="Esc">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <ul class="search-results" data-search-results role="listbox" aria-label="{esc(sch_lab)}"></ul>
+    <p class="search-none" data-search-none hidden>{esc(sch_none)}</p>
+    <p class="search-foot">{esc(sch_hint)} · <kbd>Ctrl</kbd>+<kbd>K</kbd></p>
+  </div>
+</div>"""
 
 def _footer(loc):
     ui = C.UI[loc]; f_ = ui["footer"]; s = STRINGS[loc]
@@ -565,13 +622,14 @@ def page(loc, path, title, desc, body, trail, is_home=False, ld=None):
 <body>
 <a class="skip" href="#main">{esc(ui['skip'])}</a>
 {_topbar(loc, path)}
-{_header(loc)}
+{_header(loc, path)}
 <main id="main">
 {breadcrumb(loc, trail) if trail else ''}
 {body}
 </main>
 {_cta_band(loc)}
 {_footer(loc)}
+{_site_chrome(loc)}
 <script src="/assets/js/main.js" defer></script>
 </body>
 </html>"""
