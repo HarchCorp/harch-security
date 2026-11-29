@@ -81,15 +81,15 @@ def _head(loc, path, title, desc):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
-<meta name="description" content="{esc(desc)}">
+<meta name="description" content="{esc(desc)}">">
 <link rel="canonical" href="{cur}">
 <link rel="alternate" hreflang="en" href="{en}">
 <link rel="alternate" hreflang="fr" href="{fr}">
 <link rel="alternate" hreflang="x-default" href="{en}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Harch Security">
-<meta property="og:title" content="{esc(title)}">
-<meta property="og:description" content="{esc(desc)}">
+<meta property="og:title" content="{esc(title)}">">
+<meta property="og:description" content="{esc(desc)}">">
 <meta property="og:url" content="{cur}">
 <meta property="og:locale" content="{OG_LOCALE[loc]}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -115,8 +115,10 @@ def _topbar(loc, path):
 </div>"""
 
 def _mega_col(items, loc, prefix=""):
+    # FIX: leading slash so u() yields /en/<section>/<slug> instead of /en<section>/<slug>
     return "\n".join(
-        '<li><a href="%s">%s</a></li>' % (u(loc, ("%s/%s" % (prefix, it)) if prefix else it), esc(label))
+        '<li><a href="%s">%s</a></li>' % (
+            u(loc, ("/%s/%s" % (prefix, it)) if prefix else ("/" + it)), esc(label))
         for label, it in items)
 
 def _nav(loc):
@@ -128,10 +130,11 @@ def _nav(loc):
     tiles = []
     for gslug, (gname_en, gname_fr) in GROUPS.items():
         gname = gname_en if loc == "en" else gname_fr
-        links = [p[loc]["title"] for p in prods_by_group[gslug]]
+        # FIX: carry (title, slug) pairs so each capability link uses its own slug
+        links = [(p[loc]["title"], p["slug"]) for p in prods_by_group[gslug]]
         tile = '<div class="mega-tile"><a class="mega-tile-h" href="%s">%s %s</a><ul>%s</ul></div>' % (
             u(loc, "/products/" + gslug), icon(GROUP_ICON[gslug], "ico ico-sm"), esc(gname),
-            "".join('<li><a href="%s">%s</a></li>' % (u(loc, "/products/" + p["slug"]), esc(t)) for t in links))
+            "".join('<li><a href="%s">%s</a></li>' % (u(loc, "/products/" + slug), esc(t)) for t, slug in links))
         tiles.append(tile)
     all_label = ui["footer"]["all_products"]
     tiles.append('<div class="mega-tile mega-tile-all"><a class="mega-tile-h" href="%s">%s %s</a><ul><li><a href="%s">%s</a></li><li><a href="%s">%s</a></li><li><a href="%s">%s</a></li></ul></div>' % (
@@ -165,10 +168,6 @@ def _nav(loc):
         u(loc, "/services"), esc(ui["buttons"]["see_all_services"]))
 
     # Resources mega
-    res_col = [
-        (ui["footer"]["glossary"], "resources/glossary"),
-        (ui["sections"]["related_terms"].replace(ui["sections"]["related_terms"], ui["footer"]["glossary"]), "resources/glossary"),
-    ]
     resources_mega = (
         '<div class="mega"><div class="mega-cols">'
         '<div class="mega-col"><p class="mega-col-h">%s</p><ul>'
