@@ -81,15 +81,15 @@ def _head(loc, path, title, desc):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
-<meta name="description" content="{esc(desc)}">">
+<meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{cur}">
 <link rel="alternate" hreflang="en" href="{en}">
 <link rel="alternate" hreflang="fr" href="{fr}">
 <link rel="alternate" hreflang="x-default" href="{en}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Harch Security">
-<meta property="og:title" content="{esc(title)}">">
-<meta property="og:description" content="{esc(desc)}">">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{cur}">
 <meta property="og:locale" content="{OG_LOCALE[loc]}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -228,11 +228,12 @@ def breadcrumb(loc, trail):
         cls = ' aria-current="page"' if i == len(trail) - 1 else ""
         a = ('<a href="%s">%s</a>' % (esc(u(loc, href)), esc(label))) if href else esc(label)
         items.append('<li%s>%s</li>' % (cls, a))
-    return ('<nav class="breadcrumb" aria-label="%s"><ol>%s</ol></nav>'
+    return ('<nav class="breadcrumb" aria-label="%s"><div class="container"><ol>%s</ol></div></nav>'
             % (esc(ui["breadcrumb_aria"]), "".join(items)))
 
 def hero(loc, eyebrow, title, claim, primary_href, primary_label, secondary_href=None, secondary_label=None):
-    out = [f'<section class="hero"><div class="container">']
+    out = [f'<section class="hero"><div class="container"><div class="hero-grid">']
+    out.append('<div class="hero-copy">')
     if eyebrow:
         out.append(f'<p class="eyebrow">{esc(eyebrow)}</p>')
     out.append(f'<h1>{esc(title)}</h1>')
@@ -241,6 +242,25 @@ def hero(loc, eyebrow, title, claim, primary_href, primary_label, secondary_href
     out.append('<div class="hero-cta"><a class="btn btn-primary" href="%s">%s</a>' % (esc(primary_href), esc(primary_label)))
     if secondary_href:
         out.append('<a class="btn btn-ghost" href="%s">%s</a>' % (esc(secondary_href), esc(secondary_label)))
+    out.append('</div></div>')
+    # Panneau droit : carte de programme honnête (aucune métrique inventée)
+    if loc == "en":
+        side = ('<aside class="hero-panel"><p class="hero-panel-tag">Coverage</p>'
+                '<ul class="hero-panel-list">'
+                '<li>7 security domains</li>'
+                '<li>44 documented terms</li>'
+                '<li>EN / FR, 1:1 parity</li>'
+                '<li>24/7 incident channel</li>'
+                '</ul><p class="hero-panel-note">Services first — programs scoped to your estate.</p></aside>')
+    else:
+        side = ('<aside class="hero-panel"><p class="hero-panel-tag">Couverture</p>'
+                '<ul class="hero-panel-list">'
+                '<li>7 domaines de sécurité</li>'
+                '<li>44 termes documentés</li>'
+                '<li>EN / FR, parité 1:1</li>'
+                '<li>Canal d&#39;incidents 24h/24</li>'
+                '</ul><p class="hero-panel-note">Les services d&#39;abord — des programmes dimensionnés pour votre parc.</p></aside>')
+    out.append(side)
     out.append('</div></div></section>')
     return "".join(out)
 

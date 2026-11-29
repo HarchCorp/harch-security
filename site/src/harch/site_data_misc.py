@@ -125,15 +125,15 @@ COMPANY = {
    en=dict(title="Contact",
      intro="Tell us about your environment and priorities — or page us if something is already happening.",
      modes=[
-       ("General and commercial", "Programs, capabilities, partnerships: describe your context and we will route it to the right people."),
-       ("Security incident", "If an incident is in progress, mark it clearly in the subject — incident mail is triaged first."),
+       ("General and commercial — contact@harchsecurity.tech", "Programs, capabilities, partnerships: describe your context and we will route it to the right people."),
+       ("Security incident — contact@harchsecurity.tech, INCIDENT in the subject", "If an incident is in progress, mark it clearly in the subject — incident mail is triaged first."),
      ],
      form_note="Email us at the address below. For incidents, put 'INCIDENT' in the subject line so it reaches the response queue first."),
    fr=dict(title="Contact",
      intro="Décrivez-nous votre environnement et vos priorités — ou appelez-nous si quelque chose est déjà en train d'arriver.",
      modes=[
-       ("Général et commercial", "Programmes, capacités, partenariats : décrivez votre contexte, nous l'aiguillerons aux bonnes personnes."),
-       ("Incident de sécurité", "Si un incident est en cours, signalez-le clairement dans l'objet — le courrier incident est trié en premier."),
+       ("Général et commercial — contact@harchsecurity.tech", "Programmes, capacités, partenariats : décrivez votre contexte, nous l'aiguillerons aux bonnes personnes."),
+       ("Incident de sécurité — contact@harchsecurity.tech, INCIDENT en objet", "Si un incident est en cours, signalez-le clairement dans l'objet — le courrier incident est trié en premier."),
      ],
      form_note="Écrivez-nous à l'adresse ci-dessous. Pour les incidents, mettez « INCIDENT » en objet pour rejoindre la file de réponse en priorité.")),
 }
@@ -203,10 +203,10 @@ HOME = dict(
   fr=dict(
     eyebrow="Sécurité d'entreprise, de bout en bout",
     h1="Une sécurité qui couvre toute votre surface d'attaque",
-    sub="Harch Security bâtit et opère des programmes de sécurité d'entreprise sur réseau, cloud, terminaux, identités et IA — produits, solutions, réponse aux incidents 24h/24 et delivery anglais-français complet.",
+    sub="Harch Security bâtit et opère des programmes de sécurité d'entreprise sur réseau, cloud, terminaux, identités et IA — produits, solutions, réponse aux incidents 24h/24 et un accompagnement bilingue anglais-français.",
     pillars_title="Sept domaines, un programme",
     pillars_sub="Chaque domaine relie les contrôles, services et solutions qui l'opèrent.",
     domains_intro="La capacité produit sur sept domaines de sécurité.",
     solutions_intro="Des programmes pour les résultats que les organisations poursuivent réellement.",
     services_intro="Les services professionnels et gérés qui testent, opèrent et répondent.",
-    glossary_intro="Des définitions claires des termes sur lesquels tourne cette industrie."))
+    glossary_intro="Des définitions claires des termes clés de ce secteur."))

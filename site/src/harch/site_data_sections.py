@@ -42,7 +42,7 @@ PRICING = {
  "fr": dict(
    title="Offres et tarification",
    claim="Des engagements définis par les résultats, tarifiés sur le travail réel — pas sur la peur.",
-   intro="Harch Security ne publie pas de grille de prix unique, parce qu'un périmètre de sécurité efficace n'est jamais unique. Ce que nous publions, c'est la forme des engagements, ce qui drive le coût et comment l'achat se déroule — pour que chaque proposition reçue soit auditable, ligne par ligne.",
+   intro="Harch Security ne publie pas de grille de prix unique, parce qu'un périmètre de sécurité efficace n'est jamais unique. Ce que nous publions, c'est la forme des engagements, ce qui détermine le coût et comment l'achat se déroule — pour que chaque proposition reçue soit auditable, ligne par ligne.",
    models=[
      ("Projet — périmètre fixe", "Évaluations, tests d'intrusion, programmes de préparation aux incidents : périmètre, livrables et dates définis et convenus par écrit avant de commencer."),
      ("Service géré — récurrent", "MDR, surveillance, gestion des vulnérabilités et de l'exposition : une capacité opérée sous service périodique, avec actions de réponse convenues et revues."),
@@ -243,6 +243,6 @@ POST_RELATED = {
    ("/resources/glossary/edr", "EDR — Endpoint Detection & Response", "EDR — détection et réponse sur les terminaux",
     "Where intrusions become visible.", "Là où les intrusions deviennent visibles."),
    ("/blog/zero-trust-five-phases", "Zero Trust: five phases that actually matter", "Zero Trust : cinq phases qui comptent vraiment",
-    "The sequence that shrinks the blast radius.", "La séquence qui réduit le rayon d'impact."),
+    "The sequence that shrinks the blast radius.", "La séquence qui réduit le périmètre d'impact."),
  ],
 }

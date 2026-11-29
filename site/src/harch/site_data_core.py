@@ -111,7 +111,7 @@ UI = {
             "demo": "Demander une démo",
             "contact": "Nous contacter",
             "expert": "Parler à un expert",
-            "explore": "Explorer les produits",
+            "explore": "Découvrir les produits",
             "view_all": "Tout voir",
             "learn_more": "En savoir plus",
             "see_all_products": "Voir tous les produits",

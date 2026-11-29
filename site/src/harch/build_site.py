@@ -97,7 +97,7 @@ def render_home(loc):
 def render_products_hub(loc):
     ui = C.UI[loc]
     title = C.UI[loc]["nav"]["products"] + (": A–Z" if loc == "en" else " : A–Z")
-    body = hero(loc, "Products", title if loc == "en" else "Produits : A–Z",
+    body = hero(loc, "Products" if loc == "en" else "Produits", title if loc == "en" else "Produits : A–Z",
                 C.UI[loc]["buttons"]["see_all_products"] + "" if False else ("Complete capability coverage across seven security domains." if loc == "en" else "Une couverture complète sur sept domaines de sécurité."),
                 u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["contact"])
     chips = ['<button class="chip is-on" data-filter="all">%s</button>' % esc(ui["filter_all"])]
@@ -231,12 +231,15 @@ def render_service(loc, s):
 
 def render_resources_hub(loc):
     ui = C.UI[loc]
-    body = hero(loc, "Resources", C.UI[loc]["nav"]["resources"],
+    body = hero(loc, "Resources" if loc == "en" else "Ressources", C.UI[loc]["nav"]["resources"],
                 "Reference material: the glossary this industry runs on, and how to start." if loc == "en" else "Matériel de référence : le glossaire sur lequel tourne cette industrie, et comment démarrer.",
                 u(loc, "/resources/glossary"), ui["footer"]["glossary"], u(loc, "/contact"), ui["buttons"]["contact"])
     lc = [(u(loc, "/resources/glossary"), C.UI[loc]["footer"]["glossary"],
            "Plain definitions of %d core terms — Zero Trust, SASE, XDR, CNAPP and the rest." % len(GLOSSARY) if loc == "en" else "Des définitions claires de %d termes clés — Zero Trust, SASE, XDR, CNAPP et les autres." % len(GLOSSARY))]
     lc.append((u(loc, "/get-started"), ui["topbar"]["get_started"], M.GET_STARTED[loc]["claim"]))
+    lc.append((u(loc, "/blog"), "Blog" if loc == "en" else "Blog",
+               "Educational notes on security architecture and operations." if loc == "en"
+               else "Des notes éducatives d'architecture et d'opérations sécurité."))
     body += section("Explore" if loc == "en" else "Explorer", link_cards(lc))
     chips = ['<a class="term-chip" href="%s">%s</a>' % (u(loc, "/resources/glossary/" + g["slug"]), esc(g[loc]["term"])) for g in GLOSSARY]
     body += section(C.UI[loc]["footer"]["glossary"], '<div class="term-chips">%s</div>' % "".join(chips), cls="alt")
@@ -246,7 +249,7 @@ def render_resources_hub(loc):
 
 def render_glossary_index(loc):
     ui = C.UI[loc]
-    body = hero(loc, "Resources", C.UI[loc]["footer"]["glossary"],
+    body = hero(loc, "Resources" if loc == "en" else "Ressources", C.UI[loc]["footer"]["glossary"],
                 "Plain definitions of the terms this industry runs on." if loc == "en" else "Des définitions claires des termes sur lesquels tourne cette industrie.",
                 u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/resources"), ui["nav"]["resources"] if loc == "en" else ui["nav"]["resources"])
     items = []
@@ -338,7 +341,7 @@ def render_get_started(loc):
     lc = [(hrefs[c[2]], c[0], c[1]) for c in d["cards"]]
     body = hero(loc, "Get started" if loc == "en" else "Démarrer", d["title"], d["claim"], u(loc, "/contact"), ui["buttons"]["contact"])
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
-    body += section(d["title"], link_cards(lc))
+    body += section("Three ways to move" if loc == "en" else "Trois façons d'avancer", link_cards(lc))
     return page(loc, "/get-started", d["title"] + BRAND_TAIL[loc], cut(d["claim"] + " " + d["intro"]),
                 body, [(d["title"], None)])
 
@@ -376,12 +379,16 @@ def render_404():
 </head>
 <body class="body-404">
 <main class="wrap-404">
+<a class="logo-404" href="/en/" aria-label="Harch Security">
+<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 2.5l11 4.2v8.6c0 7.2-4.6 13.2-11 15.4C12.6 28.5 5 23.5 5 15.3V6.7z" fill="#12233F"/><path d="M16 2.5l11 4.2v8.6c0 7.2-4.6 13.2-11 15.4C12.6 28.5 5 23.5 5 15.3V6.7z" stroke="#2456E6" stroke-width="1.6"/><path d="M11 10.5h3.2v4.2h3.6v-4.2H21v11h-3.2v-4.4h-3.6v4.4H11z" fill="#FFFFFF"/></svg>
+<span>HARCH SECURITY</span></a>
 <p class="code-404">404</p>
 <h1>Page not found · Page introuvable</h1>
 <p>The page you requested does not exist. La page demandée n'existe pas.</p>
 <div class="cta-actions">
 <a class="btn btn-primary" href="/en/">English site</a>
 <a class="btn btn-ghost" href="/fr/">Site en français</a>
+<a class="btn btn-ghost" href="/en/contact">Contact</a>
 </div>
 </main>
 </body>

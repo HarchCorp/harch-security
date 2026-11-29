@@ -18,10 +18,10 @@ SERVICES = [
      ]),
    fr=dict(title="Réponse aux incidents",
      claim="Endiguement 24h/24 quand c'est déjà en train d'arriver.",
-     intro="Quand une intrusion est active, des heures décident du rayon d'impact. Notre service de réponse aux incidents s'engage à toute heure : délimitation, endiguement, éradication et récupération, avec une documentation de niveau preuve du premier contact à la clôture.",
+     intro="Quand une intrusion est active, des heures décident du périmètre d'impact. Notre service de réponse aux incidents s'engage à toute heure : délimitation, endiguement, éradication et récupération, avec une documentation probante du premier contact à la clôture.",
      deliver=[
        ("Engagement rapide", "Une équipe activée à votre signal — avec escalade et cadence de communication définies."),
-       ("Endiguement d'abord", "Actions séquencées pour arrêter la propagation en préservant preuves et fonction métier."),
+       ("Endiguement en priorité", "Actions séquencées pour arrêter la propagation en préservant preuves et fonction métier."),
        ("Éradication et récupération", "Accès de l'attaquant supprimé, persistance éliminée, environnement restauré avec validation."),
        ("Revue post-incident", "Chronologie, cause racine et recommandations documentées pour la direction et les régulateurs."),
      ],

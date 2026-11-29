@@ -82,7 +82,10 @@ def render_compliance(loc):
 def render_blog_hub(loc):
     ui = C.UI[loc]; h = SEC.BLOG_HUB[loc]
     lc = [(u(loc, "/blog/" + p["slug"]), p[loc]["title"], p[loc]["claim"]) for p in SEC.POSTS]
-    body = hero(loc, "Blog", h["title"], h["claim"],
+    lc.append((u(loc, "/resources/glossary"), C.UI[loc]["footer"]["glossary"],
+               "Reference definitions for the vocabulary used in these articles." if loc == "en"
+               else "Les définitions de référence du vocabulaire employé dans ces articles."))
+    body = hero(loc, "Blog" if loc == "en" else "Blog", h["title"], h["claim"],
                 u(loc, "/get-started"), ui["buttons"]["demo"],
                 u(loc, "/contact"), ui["buttons"]["contact"])
     body += section("Latest articles" if loc == "en" else "Derniers articles", link_cards(lc))
@@ -97,7 +100,7 @@ def render_blog_hub(loc):
 def render_blog_post(loc, p):
     ui = C.UI[loc]; d = p[loc]
     date_label = ("29 November 2026" if loc == "en" else "29 novembre 2026") + " — Harch Security"
-    body = hero(loc, "Blog", d["title"], d["claim"],
+    body = hero(loc, "Blog" if loc == "en" else "Blog", d["title"], d["claim"],
                 u(loc, "/get-started"), ui["buttons"]["demo"],
                 u(loc, "/blog"), ui["buttons"]["view_all"])
     inner = ['<p><em>%s</em></p><p>%s</p>' % (esc(date_label), esc(d["intro"]))]
