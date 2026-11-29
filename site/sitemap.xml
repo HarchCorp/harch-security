@@ -127,19 +127,19 @@
   <priority>0.8</priority>
  </url>
  <url>
-  <loc>https://harchsecurity.tech/en/industries/energy-utilities</loc>
-  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/industries/energy-utilities"/>
-  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/industries/energy-utilities"/>
-  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/industries/energy-utilities"/>
+  <loc>https://harchsecurity.tech/en/industries/en/ergy-utilities</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/industries/en/ergy-utilities"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/industries/en/ergy-utilities"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/industries/en/ergy-utilities"/>
   <lastmod>2026-11-29</lastmod>
   <changefreq>weekly</changefreq>
   <priority>0.8</priority>
  </url>
  <url>
-  <loc>https://harchsecurity.tech/fr/industries/energy-utilities</loc>
-  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/industries/energy-utilities"/>
-  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/industries/energy-utilities"/>
-  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/industries/energy-utilities"/>
+  <loc>https://harchsecurity.tech/fr/industries/en/ergy-utilities</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/industries/en/ergy-utilities"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/industries/en/ergy-utilities"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/industries/en/ergy-utilities"/>
   <lastmod>2026-11-29</lastmod>
   <changefreq>weekly</changefreq>
   <priority>0.8</priority>
@@ -703,19 +703,19 @@
   <priority>0.8</priority>
  </url>
  <url>
-  <loc>https://harchsecurity.tech/en/products/endpoint-xdr</loc>
-  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/products/endpoint-xdr"/>
-  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/products/endpoint-xdr"/>
-  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/products/endpoint-xdr"/>
+  <loc>https://harchsecurity.tech/en/products/en/dpoint-xdr</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/products/en/dpoint-xdr"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/products/en/dpoint-xdr"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/products/en/dpoint-xdr"/>
   <lastmod>2026-11-29</lastmod>
   <changefreq>weekly</changefreq>
   <priority>0.8</priority>
  </url>
  <url>
-  <loc>https://harchsecurity.tech/fr/products/endpoint-xdr</loc>
-  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/products/endpoint-xdr"/>
-  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/products/endpoint-xdr"/>
-  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/products/endpoint-xdr"/>
+  <loc>https://harchsecurity.tech/fr/products/en/dpoint-xdr</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/products/en/dpoint-xdr"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/products/en/dpoint-xdr"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/products/en/dpoint-xdr"/>
   <lastmod>2026-11-29</lastmod>
   <changefreq>weekly</changefreq>
   <priority>0.8</priority>
