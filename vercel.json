@@ -1,0 +1,17 @@
+{
+  "cleanUrls": true,
+  "buildCommand": "python3 site/src/harch/build_v4.py",
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/", "has": [{ "type": "header", "key": "accept-language", "value": ".*fr.*" }], "destination": "/fr/", "statusCode": 302 },
+    { "source": "/", "destination": "/en/", "statusCode": 302 },
+    { "source": "/en", "destination": "/en/", "statusCode": 308 },
+    { "source": "/fr", "destination": "/fr/", "statusCode": 308 }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+    ] }
+  ]
+}

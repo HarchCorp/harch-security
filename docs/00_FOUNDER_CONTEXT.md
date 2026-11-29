@@ -69,3 +69,23 @@ international transfer, retention, SLAs, model continuity, binding
 clarification) is a **blocking dependency for commercial activation** of the
 GLM connector. Engineering proceeds with the mock provider. See
 `docs/06_ZAI_DEPENDENCY_REGISTER.md`.
+
+## Site workstream — v3 market-parity build (2026-11-29)
+
+Decision: the public site (harchsecurity.tech) moves from the v1 one-pager to
+the full market-parity corporate site — 216 pages, EN/FR with strict 1:1
+parity, deployed on Vercel from `main`.
+
+- Information architecture merged from reverse-engineering the public sites of
+  Palo Alto Networks, CrowdStrike and Cloudflare
+  (docs/ia-research-three-leaders.md), normalized into the Harch URL system
+  (docs/architecture.md).
+- URL system: `/en` + `/fr` · products (7 groups, 31 capabilities) · solutions
+  (8) · industries (9) · services (9) · resources + glossary (26 terms) ·
+  partners (3) · company (4) · legal (2) · get-started. Vercel `cleanUrls`;
+  sitemap with EN/FR alternates and `x-default` → EN.
+- Generator ships in-repo at `site/src/harch/` (deterministic data modules):
+  `python3 build_site.py` rebuilds the tree, `python3 build_dictionary.py`
+  regenerates docs/en-fr-dictionary.md (160-entry EN/FR register).
+- Content policy unchanged: no invented customers, prices, certifications,
+  partners or press anywhere on the site (engineering constraint 6 above).
