@@ -647,6 +647,13 @@ main{counter-reset:sec}
 .sig-item-ico{width:1.05rem;height:1.05rem;color:var(--accent);margin-bottom:.15rem}
 .sig-item h4{font-size:1.0625rem;font-weight:600;margin:0;line-height:1.2}
 .sig-item p{font-size:.875rem;line-height:1.4;color:var(--txt-d-2);margin:0}
+/* spec-panel list of related links (solution pages) */
+.spec-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17.5rem),1fr));gap:1.3rem}
+.spec-list .sig-panel-h{grid-column:1/-1}
+a.sig-item{color:inherit;border-radius:var(--r-sm)}
+a.sig-item .sig-item-ico{color:var(--accent);transition:transform .18s ease}
+a.sig-item:hover .sig-item-ico{transform:translate(3px,-3px)}
+a.sig-item:hover h4{color:var(--accent)}
 @media (max-width:1049.98px){
   .sig-grid{grid-template-columns:1fr;gap:2.2rem}
   .sig-diagram{order:-1;max-width:26rem;margin:0 auto}
@@ -866,6 +873,17 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent)}
 
 /* solutions explorer */
 .sol-fam{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.8rem}
+/* family badge on program cards (reference: mono pill, family color) */
+.sol-card .sol-fam{
+  display:inline-flex;align-self:flex-start;align-items:center;gap:.45em;
+  font-family:var(--mono);font-size:.625rem;font-weight:500;letter-spacing:.12em;
+  text-transform:uppercase;padding:.4rem .75rem;border-radius:var(--r-sm);
+  background:var(--a,var(--lavender));color:var(--accent-ink);
+}
+.sol-card .sol-fam::before{content:"";width:.5em;height:.5em;background:var(--accent-ink)}
+.sol-fam--access{--a:#a6adff}
+.sol-fam--defend{--a:#fcff55}
+.sol-fam--build{--a:#c1ae99}
 .sol-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr));gap:var(--gutter)}
 .sol-card{position:relative;background:var(--band);border-radius:var(--r-md);padding:1.5rem;display:flex;flex-direction:column;gap:.8rem;transition:background .2s,opacity .3s,transform .3s}
 .sol-card:hover{background:var(--band-2)}
@@ -1069,6 +1087,10 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent)}
 
 /* ---------- Hero page heads (inner pages) ---------- */
 .page-hero{position:relative;background:var(--ink);padding-top:calc(var(--header-h) + clamp(2.4rem,5vw,4.6rem));padding-bottom:clamp(2.4rem,5vw,4.6rem);overflow:clip}
+.page-hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(2rem,4vw,4.5rem);align-items:center}
+.page-hero:has(.page-hero-art){padding-bottom:clamp(1.6rem,3vw,2.9rem)}
+.page-hero-art{position:relative}
+.page-hero-art svg{width:100%;max-width:30rem;height:auto;display:block;margin-inline:auto}
 .page-hero .container{position:relative}
 .page-hero .eyebrow{color:var(--barkhan);margin-bottom:1.2rem}
 .page-hero h1{max-width:22ch}
@@ -1313,3 +1335,15 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
 .search-results::-webkit-scrollbar-thumb{background:var(--band-2);border-radius:99px}
 
 .news-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* hub hero art — stack below the copy on narrow screens (must come after the
+   base .page-hero-grid rule to win the cascade at equal specificity) */
+@media (max-width:899.98px){
+  .page-hero-grid{grid-template-columns:minmax(0,1fr)}
+  .page-hero-art{max-width:34rem;margin:0 auto}
+  .hero-proof{gap:.6rem 1.1rem}
+}
+@media (min-width:900px) and (max-width:1049.98px){
+  .page-hero-grid{gap:2rem}
+  .page-hero-art svg{max-width:24rem}
+}

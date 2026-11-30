@@ -465,8 +465,10 @@ def _news_card(loc):
 # ---------------------------------------------------------------------------
 # Inner-page hero
 def hero(loc, eyebrow, title, claim, primary_href, primary_label,
-         secondary_href=None, secondary_label=None, promo=None, proof=None):
-    out = ['<section class="page-hero bg-grid"><div class="page-hero-bg" aria-hidden="true"></div><div class="container"><div class="hero-copy">']
+         secondary_href=None, secondary_label=None, promo=None, proof=None, art=None):
+    grid = '<div class="page-hero-grid">' if art else ''
+    close = '</div>' if art else ''
+    out = ['<section class="page-hero bg-grid"><div class="page-hero-bg" aria-hidden="true"></div><div class="container">%s<div class="hero-copy">' % grid]
     if eyebrow:
         out.append('<p class="eyebrow">%s</p>' % esc(eyebrow))
     out.append('<h1 class="t-page">%s</h1>' % _h1(title))
@@ -480,8 +482,94 @@ def hero(loc, eyebrow, title, claim, primary_href, primary_label,
         out.append('<ul class="hero-proof">%s</ul>' % "".join('<li>%s</li>' % esc(x) for x in proof))
     if promo:
         out.append('<div class="promo-grid">%s</div>' % promo)
-    out.append('</div></div></section>')
+    out.append('</div>')
+    if art:
+        out.append('<div class="page-hero-art">%s</div>' % art)
+    out.append('%s</div></section>' % close)
     return "".join(out)
+
+# ---------------------------------------------------------------------------
+# Hub hero art — isometric line-art panels (reference: capability sections)
+def families_art(loc):
+    """Solutions hub: the three outcome families as a stacked slab diagram."""
+    if loc == "fr":
+        l1 = "ACCÈS"; l2 = "DÉFENSE"; l3 = "CLOUD & IA"
+        side = ("TROIS FAMILLES", "DE RÉSULTATS")
+    else:
+        l1 = "ACCESS"; l2 = "DEFEND"; l3 = "CLOUD & AI"
+        side = ("THREE OUTCOME", "FAMILIES")
+    svg = """<svg viewBox="0 0 520 430" fill="none" aria-hidden="true">
+<path d="M150 96 L260 33 L370 96 L260 159 Z" fill="#15130f" stroke="#a6adff" stroke-width="1.5"/>
+<path d="M150 96 L150 112 L260 175 L260 159 Z" fill="#1b1913" stroke="#a6adff" stroke-opacity=".55" stroke-width="1.2"/>
+<path d="M370 96 L370 112 L260 175 L260 159 Z" fill="#221f18" stroke="#a6adff" stroke-opacity=".55" stroke-width="1.2"/>
+<path d="M150 112 L260 175 L370 112" fill="none" stroke="#a6adff" stroke-opacity=".6" stroke-width="1.3"/>
+<path d="M150 208 L260 145 L370 208 L260 271 Z" fill="#17150f" stroke="#fcff55" stroke-width="1.5"/>
+<path d="M150 208 L150 224 L260 287 L260 271 Z" fill="#1d1a13" stroke="#fcff55" stroke-opacity=".55" stroke-width="1.2"/>
+<path d="M370 208 L370 224 L260 287 L260 271 Z" fill="#24211a" stroke="#fcff55" stroke-opacity=".55" stroke-width="1.2"/>
+<path d="M150 224 L260 287 L370 224" fill="none" stroke="#fcff55" stroke-opacity=".6" stroke-width="1.3"/>
+<path d="M150 320 L260 257 L370 320 L260 383 Z" fill="#191610" stroke="#c1ae99" stroke-width="1.5"/>
+<path d="M150 320 L150 336 L260 399 L260 383 Z" fill="#201c15" stroke="#c1ae99" stroke-opacity=".55" stroke-width="1.2"/>
+<path d="M370 320 L370 336 L260 399 L260 383 Z" fill="#262218" stroke="#c1ae99" stroke-opacity=".55" stroke-width="1.2"/>
+<path d="M150 336 L260 399 L370 336" fill="none" stroke="#c1ae99" stroke-opacity=".6" stroke-width="1.3"/>
+<g stroke="#f3ecdc" stroke-opacity=".5" stroke-width="1.1" stroke-dasharray="4 5">
+<line x1="96" y1="150" x2="96" y2="198"/><line x1="96" y1="262" x2="96" y2="310"/>
+</g>
+<g stroke="#f3ecdc" stroke-opacity=".5" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M91 157 L96 150 L101 157"/><path d="M91 191 L96 198 L101 191"/>
+<path d="M91 269 L96 262 L101 269"/><path d="M91 303 L96 310 L101 303"/>
+</g>
+<g font-family="'IBM Plex Mono',monospace" font-size="12" font-weight="500" letter-spacing="1.3">
+<text transform="translate(160 104) rotate(-25.2)" fill="#a6adff">%s</text>
+<text transform="translate(160 216) rotate(-25.2)" fill="#fcff55">%s</text>
+<text transform="translate(160 328) rotate(-25.2)" fill="#c1ae99">%s</text>
+</g>
+<g font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="500" letter-spacing="1.1" fill="#f3ecdc" fill-opacity=".85">
+<text x="408" y="246">%s</text>
+<text x="408" y="262">%s</text>
+</g>
+</svg>""" % (l1, l2, l3, side[0], side[1])
+    return svg
+
+def sectors_art(loc):
+    """Industries hub: the estate platform with one dashed zone per sector."""
+    if loc == "fr":
+        env = "PROFIL DE MENACES PAR SECTEUR"
+        side = ("9", "SECTEURS")
+    else:
+        env = "THREAT PROFILE BY SECTOR"
+        side = ("9", "SECTORS")
+    svg = """<svg viewBox="0 0 520 430" fill="none" aria-hidden="true">
+<path d="M260 22 L478 152 L260 282 L42 152 Z" fill="#141311" stroke="#f3ecdc" stroke-opacity=".6" stroke-width="1.5"/>
+<path d="M260 282 L260 304 M478 152 L478 174 M42 152 L42 174" stroke="#f3ecdc" stroke-opacity=".5" stroke-width="1.2"/>
+<path d="M42 174 L260 304 L478 174" stroke="#f3ecdc" stroke-opacity=".55" stroke-width="1.3"/>
+<!-- one dashed zone per sector (3x3 isometric tiling of the face) -->
+<g stroke="#fcff55" stroke-width="1.4" stroke-dasharray="4 5" fill="none">
+<path d="M260 132 L294 152 L260 172 L226 152 Z"/>
+<path d="M300 155 L334 175 L300 195 L266 175 Z"/>
+<path d="M220 109 L254 129 L220 149 L186 129 Z"/>
+<path d="M220 155 L254 175 L220 195 L186 175 Z"/>
+<path d="M300 109 L334 129 L300 149 L266 129 Z"/>
+<path d="M260 178 L294 198 L260 218 L226 198 Z"/>
+<path d="M260 86 L294 106 L260 126 L226 106 Z"/>
+<path d="M340 132 L374 152 L340 172 L306 152 Z"/>
+<path d="M140 132 L174 152 L140 172 L106 152 Z"/>
+</g>
+<g fill="#fcff55"><rect x="256" y="148" width="8" height="8"/></g>
+<g font-family="'IBM Plex Mono',monospace" font-size="16" font-weight="500" letter-spacing="1.2" fill="#fcff55">
+<text x="408" y="139">%s</text>
+</g>
+<g font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="500" letter-spacing="1.2" fill="#f3ecdc" fill-opacity=".85">
+<text x="408" y="156">%s</text>
+</g>
+<g stroke="#f3ecdc" stroke-opacity=".4" stroke-width="1">
+<path d="M298 156 L400 156"/>
+</g>
+<text transform="translate(64 112) rotate(-30.8)" font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="500" letter-spacing="1.2" fill="#a6adff">%s</text>
+<g stroke="#f3ecdc" stroke-opacity=".4" stroke-width="1" stroke-dasharray="2 7">
+<line x1="260" y1="22" x2="260" y2="2"/><line x1="42" y1="152" x2="16" y2="152"/>
+</g>
+</svg>""" % (side[0], side[1], env)
+    return svg
 
 # ---------------------------------------------------------------------------
 def promo_cards(loc):

@@ -719,7 +719,11 @@ def render_solutions_hub(loc):
         related_prods = "Capabilities involved"
     body = hero(loc, "Solutions", C.UI[loc]["nav"]["solutions"],
                 "Programs for the outcomes organizations actually pursue." if loc == "en" else "Des programmes pour les résultats réellement poursuivis.",
-                u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["contact"])
+                u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["contact"],
+                art=T.families_art(loc),
+                proof=["%d programs" % len(SOLUTIONS) if loc == "en" else "%d programmes" % len(SOLUTIONS),
+                       "3 families" if loc == "en" else "3 familles",
+                       "EN · FR"])
     # ---- Solutions Explorer: outcome families + filtered card grid
     fam_of = {}
     for fkey, (fr, en), slugs in SOLUTION_FAMILIES:
@@ -732,13 +736,11 @@ def render_solutions_hub(loc):
     cards = []
     for s in SOLUTIONS:
         fam = fam_of.get(s["slug"], "")
-        rel = resolve_related(loc, s["related"][:3])
-        rel_links = "".join('<a class="sol-cap" href="%s">%s</a>' % (u(loc, "/products/" + r) , esc(r)) for r in [])
         cards.append(
             '<article class="card sol-card" data-family="%s">'
-            '<a href="%s"><span class="sol-fam">%s</span><h3>%s</h3><p>%s</p>'
+            '<a href="%s"><span class="sol-fam sol-fam--%s">%s</span><h3>%s</h3><p>%s</p>'
             '<span class="card-more" aria-hidden="true">→</span></a></article>' % (
-                fam, u(loc, "/solutions/" + s["slug"]),
+                fam, u(loc, "/solutions/" + s["slug"]), esc(fam),
                 esc(dict((k, l[loc == "en"]) for k, l, _ in SOLUTION_FAMILIES).get(fam, "")),
                 esc(s[loc]["title"]), esc(s[loc]["claim"])))
     sol_inner = ('<div class="chips sol-pills" role="group" aria-label="%s">%s</div>'
@@ -751,15 +753,28 @@ def render_solutions_hub(loc):
                 "Outcome-driven security programs: Zero Trust, SASE, SOC modernization, cloud migration, ransomware defense, hybrid workforce, OT, AI." if loc == "en" else "Programmes de sécurité orientés résultats : Zero Trust, SASE, modernisation SOC, migration cloud, ransomware, main-d'œuvre hybride, OT, IA.",
                 body, [("Solutions", "/solutions")])
 
+def spec_panel_list(items, title):
+    """Bordered spec-panel list of related links (reference panel anatomy).
+    items: list of (href, title, desc)."""
+    cells = "".join(
+        '<a class="sig-item" href="%s">'
+        '<span class="sig-item-ico" aria-hidden="true">'
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>'
+        '<h4>%s</h4><p>%s</p></a>' % (esc(h), esc(t), esc(d or ""))
+        for h, t, d in items)
+    return ('<aside class="sig-panel spec-list">'
+            '<h3 class="sig-panel-h">%s</h3>%s</aside>') % (esc(title), cells)
+
 def render_solution(loc, s):
     d = s[loc]; ui = C.UI[loc]
+    panel_h = ("Capabilities involved" if loc == "en" else "Capacités mobilisées")
     body = hero(loc, "Solutions", d["title"], d["claim"], u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["expert"])
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
     body += section(ui["sections"]["caps"], cards(d["caps"]))
     body += section(ui["sections"]["uses"], list_block(d["uses"]), cls="alt")
     rel = resolve_related(loc, s["related"])
     if rel:
-        body += section(ui["sections"]["related_products"] if all(x in BY for x in s["related"]) else ui["sections"]["related_products"], link_cards(rel))
+        body += section(ui["sections"]["related_products"], spec_panel_list(rel, panel_h))
     body += section(ui["sections"]["faq"], faq(d["faq"]))
     return page(loc, "/solutions/" + s["slug"], d["title"] + BRAND_TAIL[loc], cut(d["claim"] + " " + d["intro"]),
                 body, [("Solutions", "/solutions"), (d["title"], None)])
@@ -768,7 +783,9 @@ def render_industries_hub(loc):
     ui = C.UI[loc]
     body = hero(loc, "Industries" if loc == "en" else "Secteurs", C.UI[loc]["nav"]["industries"],
                 "Security shaped by sector: threat profile, regulation and operational reality." if loc == "en" else "Une sécurité façonnée par le secteur : profil de menaces, réglementation et réalité opérationnelle.",
-                u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/solutions"), ui["buttons"]["see_all_solutions"])
+                u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/solutions"), ui["buttons"]["see_all_solutions"],
+                art=T.sectors_art(loc),
+                proof=["%d sectors" % len(INDUSTRIES) if loc == "en" else "%d secteurs" % len(INDUSTRIES), "EN · FR"])
     lc = [(u(loc, "/industries/" + i["slug"]), i[loc]["title"], i[loc]["claim"]) for i in INDUSTRIES]
     body += section("By industry" if loc == "en" else "Par secteur", link_cards(lc))
     # Sector deep-dive previews — real priorities from the data modules
