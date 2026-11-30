@@ -279,6 +279,25 @@ def _nav(loc):
     partners_mega = '<div class="mega"><div class="mega-cols"><div class="mega-col"><p class="mega-col-h">%s</p><ul>%s</ul></div></div></div>' % (
         esc(ui["nav"]["partners"]), _mega_col(part_links, loc, "partners"))
 
+    # Company mega — reference IA: company visible in the main nav
+    f = ui["footer"]
+    comp_links = [(f["about"], "about"), (f["careers"], "careers"),
+                 (f["newsroom"], "newsroom"), (f["contact"], "contact")]
+    comp_mega = (
+        '<div class="mega mega-two"><div class="mega-cols">'
+        '<div class="mega-col"><p class="mega-col-h">%s</p><ul>%s</ul></div>'
+        '<div class="mega-col"><p class="mega-col-h">%s</p><ul>%s</ul></div>'
+        '</div></div>') % (
+        esc(f["company"]),
+        "".join('<li><a href="%s">%s</a></li>' % (u(loc, "/" + p), esc(l)) for l, p in comp_links),
+        ("Plans & company" if loc == "en" else "Offres & entreprise"),
+        "".join('<li><a href="%s">%s</a></li>' % (
+            u(loc, "/" + p), esc(l)) for l, p in (
+            [("Get started" if loc == "en" else "Démarrer", "get-started"),
+             (("Pricing" if loc == "en" else "Tarifs"), "pricing"),
+             (("Support" if loc == "en" else "Assistance"), "support"),
+             (f["privacy"], "privacy"), (f["terms"], "terms")])))
+
     def item(label, href, mega):
         return ('<details class="nav-item" data-nav><summary><a href="%s">%s%s</a></summary>%s</details>'
                 % (esc(href), esc(label), _CARET, mega))
@@ -288,6 +307,7 @@ def _nav(loc):
             item(ui["nav"]["services"], u(loc, "/services"), services_mega) +
             item(ui["nav"]["resources"], u(loc, "/resources"), resources_mega) +
             item(ui["nav"]["partners"], u(loc, "/partners"), partners_mega) +
+            item(f["company"], u(loc, "/about"), comp_mega) +
             '</nav>')
 
 def _header(loc, path=""):

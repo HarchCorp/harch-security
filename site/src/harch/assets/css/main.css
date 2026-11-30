@@ -214,6 +214,11 @@ main{counter-reset:sec}
   transition:background .16s ease,color .16s ease;
 }
 .nav-item>summary>a:hover{background:rgba(238,233,229,.09)}
+/* intermediate widths: keep the 6-item pill on one line */
+@media (min-width:1050px) and (max-width:1269.98px){
+  .nav-item>summary>a{padding:.55rem .6rem;font-size:.875rem;gap:.35em}
+  .nav{gap:.05rem}
+}
 .nav-item[open]>summary>a{background:var(--txt-d);color:var(--ink)}
 .nav-item.is-current>summary>a{background:var(--txt-d);color:var(--ink)}
 .nav-item>summary>a .nav-caret{width:.6em;height:.6em;opacity:.55;transition:transform .18s ease}
