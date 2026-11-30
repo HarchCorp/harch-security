@@ -110,14 +110,14 @@ COMPANY = {
    en=dict(title="Newsroom",
      intro="Company announcements, publications and program updates are published here.",
      points=[
-       ("Announcements", "Company and program news will be published on this page."),
+       ("Announcements", "Official announcements land here first — published only once verified, never speculated."),
        ("Publications", "Technical and program material — glossary expansions, architecture notes — appear in Resources."),
        ("Press contact", "For press inquiries, write to us and we will respond within one business day."),
      ]),
    fr=dict(title="Salle de presse",
      intro="Les annonces de l'entreprise, publications et mises à jour de programme sont publiées ici.",
      points=[
-       ("Annonces", "Les actualités de l'entreprise et du programme seront publiées sur cette page."),
+       ("Annonces", "Les annonces officielles arrivent ici en premier — publiées seulement une fois vérifiées, jamais spéculées."),
        ("Publications", "Le matériel technique et de programme — extensions du glossaire, notes d'architecture — paraît dans Ressources."),
        ("Contact presse", "Pour toute demande presse, écrivez-nous : réponse en un jour ouvré."),
      ])),

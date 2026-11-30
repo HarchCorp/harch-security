@@ -11,11 +11,23 @@ import urllib.parse
 import http.server
 import socketserver
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "dist"))
+ROOT = os.environ.get("HARCH_SERVE_ROOT") or os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "dist"))
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8088
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
+    def send_error(self, code, message=None, explain=None):
+        if code == 404:
+            p404 = os.path.join(ROOT, "404.html")
+            if os.path.isfile(p404):
+                body = open(p404, "rb").read()
+                self.send_response(404)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
+        super().send_error(code, message, explain)
     def __init__(self, *a, **kw):
         super().__init__(*a, directory=ROOT, **kw)
 

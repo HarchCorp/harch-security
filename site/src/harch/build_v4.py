@@ -57,7 +57,7 @@ def render_support(loc):
                 u(loc, "/contact"), ui["buttons"]["contact"],
                 u(loc, "/services/incident-response"), ui["topbar"]["incident"])
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
-    body += section(channels, cards(d["cards"]))
+    body += section(channels, cards(d["cards"], cls="grid cards cards-2"))
     body += section(d["list_title"], list_block(d["items"]), cls="alt")
     body += section(ui["sections"]["faq"], faq(d["faq"]))
     return page(loc, "/support", d["title"] + BRAND_TAIL[loc],
@@ -104,13 +104,12 @@ def render_blog_post(loc, p):
     mins = max(2, int(round(words / 200.0)))
     read_l = ("%d min de lecture" if loc == "fr" else "%d min read") % mins
     body = hero(loc, "Blog" if loc == "en" else "Blog", d["title"], d["claim"],
-                u(loc, "/get-started"), ui["buttons"]["demo"],
                 u(loc, "/blog"), ui["buttons"]["view_all"])
     body += ('<section class="post-meta-sec"><div class="container">'
              '<p class="post-meta"><span>%s</span><i class="post-meta-dot" aria-hidden="true"></i>'
              '<span class="post-meta-read">%s</span></p></div></section>') % (
         esc(date_label), esc(read_l))
-    inner = ['<p><em>%s</em></p><p>%s</p>' % (esc(date_label), esc(d["intro"]))]
+    inner = ['<p>%s</p>' % esc(d["intro"])]
     for t, x in d["sections"]:
         inner.append('<h2>%s</h2><p>%s</p>' % (esc(t), esc(x)))
     inner.append('<p>%s</p>' % esc(d["close"]))
@@ -167,8 +166,9 @@ def _build_search_index():
                     continue
                 mt = _re.search(r"<title>(.*?)</title>", doc, _re.S)
                 md = _re.search(r'<meta name="description" content="(.*?)"', doc, _re.S)
-                title = (mt.group(1) if mt else fn).replace(" | Harch Security", "")
-                desc = md.group(1) if md else ""
+                import html as _html
+                title = _html.unescape((mt.group(1) if mt else fn)).replace(" | Harch Security", "")
+                desc = _html.unescape(md.group(1)) if md else ""
                 # section key from first URL segment
                 first = rel.split(os.sep)[0] if os.sep in rel else ""
                 key = first if first in SECTION_LABEL[loc] else ""

@@ -1,12 +1,14 @@
 # -*- coding: utf-8 -*-
 """Harch Security — HTML layout templates and shared components.
 
-v8 design system "Sentinel": ownable emerald-ivory identity, engineered
-monospace accents, warm ivory surfaces, deep-green anchor bands — plus an
-interaction layer (SOC pulse, site search, reveal, counters).
+v10 design system “Chergui”: harmattan-grade visual language — warm near-black
+#0c0c0c + beige #eee9e5 layering, acid #fcff55 accent, Figtree + IBM Plex Mono,
+fluid 1vw rem scale, ■ mono eyebrows, split-cell buttons, tonal bands, hairline
+feature lists, floating pill nav, original “Sweep” radar logo.
 """
 
 import html as _html
+import itertools
 import site_data_core as C
 import site_data_products1 as P1
 import site_data_products2 as P2
@@ -61,7 +63,6 @@ def icon(name, cls="ico"):
     return ('<svg class="%s" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
             'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>' % (cls, d))
 
-# ---------------------------------------------------------------------------
 def u(loc, path=""):
     if path in ("", "/"):
         return "/%s/" % loc
@@ -73,33 +74,45 @@ def page_url(loc, path=""):
     return "%s/%s%s" % (D, loc, path)
 
 # ---------------------------------------------------------------------------
-# Brand mark — v9 "Meridian" Slab Cloud: flat-bottom cloud with a squared
-# right edge; a bold H floats in negative space, clear of every edge.
-CLOUD_PATH = ("M4 26 L4 20.6 C4 16.9 6.8 13.9 10.5 13.4 "
-              "C11.3 9.1 15 5.8 19.3 5.8 C23.5 5.8 27 9.2 27 13.4 L27 26 Z "
-              "M11.8 12.8 L14.2 12.8 L14.2 17.2 L19.4 17.2 L19.4 12.8 "
-              "L21.8 12.8 L21.8 23.6 L19.4 23.6 L19.4 19.5 L14.2 19.5 "
-              "L14.2 23.6 L11.8 23.6 Z")
+# Brand mark — v10 “Sweep”: three concentric radar arcs opening NE, sweep beam
+# and a square terminus (ties to the ■ eyebrow system). Original geometry.
+_ARC_D = [
+    "M29.038 14.885A13.200 13.200 0 1 1 17.655 3.655",   # computed below is rebuilt in python at gen time
+]
+import math as _math
+def _arc(cx, cy, r, a0, a1):
+    x0 = cx + r * _math.cos(_math.radians(a0)); y0 = cy + r * _math.sin(_math.radians(a0))
+    x1 = cx + r * _math.cos(_math.radians(a1)); y1 = cy + r * _math.sin(_math.radians(a1))
+    large = 1 if (a1 - a0) % 360 > 180 else 0
+    return "M %.3f %.3f A %.3f %.3f 0 %d 1 %.3f %.3f" % (x0, y0, r, r, large, x1, y1)
 
-def _cloud_svg(cls, dark=False):
-    """Slab cloud + negative-space H. Light: petrol gradient. Dark: ivory mass."""
-    i = next(_logo_seq)
-    if dark:
-        return ('<svg class="%s" viewBox="0 0 32 32" fill="none" aria-hidden="true">'
-                '<path fill="#F7F6F2" fill-rule="evenodd" d="%s"/></svg>') % (cls, CLOUD_PATH)
-    return ('<svg class="%s" viewBox="0 0 32 32" fill="none" aria-hidden="true">'
-            '<defs><linearGradient id="hxg%d" x1="0" y1="0" x2="0" y2="1">'
-            '<stop offset="0" stop-color="#1E6D68"/><stop offset="1" stop-color="#123F47"/>'
-            '</linearGradient></defs>'
-            '<path fill="url(#hxg%d)" fill-rule="evenodd" d="%s"/></svg>') % (
-        cls, i, i, CLOUD_PATH)
+_CX, _CY, _ROT, _GAP = 16, 16, -45, 40
+_A0, _A1 = _ROT + _GAP, _ROT - _GAP + 360
+_ARCS = [_arc(_CX, _CY, r, _A0, _A1) for r in (13.0, 8.8, 5.4)]
+_SQ = 3.6
+_BR = 14.2
+_SX = _CX + _BR * _math.cos(_math.radians(_ROT)); _SY = _CY + _BR * _math.sin(_math.radians(_ROT))
+_BEAM = "M %.3f %.3f L %.3f %.3f" % (_CX + 2.2 * _math.cos(_math.radians(_ROT)),
+                                     _CY + 2.2 * _math.sin(_math.radians(_ROT)), _SX, _SY)
+_SQD = "M %.3f %.3f h %.2f v %.2f h -%.2f Z" % (_SX - _SQ/2, _SY - _SQ/2, _SQ, _SQ, _SQ)
 
-import itertools
+def _sweep(stroke, square, sw=1.8, small=False):
+    arcs = _ARCS if not small else _ARCS[:2]
+    return ('<g fill="none" stroke="%s" stroke-width="%s" stroke-linecap="round">%s'
+            '<path d="%s"/>'
+            '<path d="%s" fill="%s" stroke="none"/></g>') % (
+        stroke, sw, "".join('<path d="%s"/>' % a for a in arcs), _BEAM, _SQD, square)
+
 _logo_seq = itertools.count(1)
 
-def logo_svg(cls="logo-mark"):
-    """Cloud + H monogram on the Harch petrol (v9 identity)."""
-    return _cloud_svg(cls)
+def logo_svg(cls="logo-mark", dark=True, small=False):
+    """Sweep mark — accent square on dark, taupe square on light."""
+    stroke = "#F3F1EC" if dark else "#101008"
+    square = "#fcff55" if dark else "#c1ae99"
+    if small:
+        square = "#fcff55" if dark else "#101008"
+    return ('<svg class="%s" viewBox="0 0 32 32" fill="none" aria-hidden="true">%s</svg>'
+            % (cls, _sweep(stroke, square, 1.8, small)))
 
 # ---------------------------------------------------------------------------
 def _head(loc, path, title, desc):
@@ -122,8 +135,8 @@ def _head(loc, path, title, desc):
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<meta name="theme-color" content="#101B24">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<meta name="theme-color" content="#0c0c0c">
 <link rel="stylesheet" href="/assets/css/main.css">
 </head>"""
 
@@ -169,34 +182,21 @@ STRINGS = {
  },
 }
 
-def _topbar(loc, path):
-    ui = C.UI[loc]; s = STRINGS[loc]; other = "fr" if loc == "en" else "en"
-    return f"""<div class="topbar">
-  <div class="container topbar-in">
-    <p class="topbar-mail"><a href="mailto:{esc(s['topbar_email'])}">{esc(s['topbar_email'])}</a></p>
-    <div class="topbar-actions">
-      <a class="topbar-link" href="{u(loc, '/support')}">{esc(s['topbar_support'])}</a>
-      <span class="topbar-sep" aria-hidden="true"></span>
-      <a class="topbar-link topbar-incident" href="{u(loc, '/services/incident-response')}">{esc(ui['topbar']['under_attack'])}</a>
-      <span class="topbar-sep" aria-hidden="true"></span>
-      <a class="lang-switch" href="{u(other, path)}" lang="{other}" hreflang="{other}">{esc(ui['lang_switch'])}</a>
-    </div>
-  </div>
-</div>"""
-
+# ---------------------------------------------------------------------------
 def _mega_col(items, loc, prefix=""):
     return "\n".join(
         '<li><a href="%s">%s</a></li>' % (
             u(loc, ("/%s/%s" % (prefix, it)) if prefix else ("/" + it)), esc(label))
         for label, it in items)
 
+_CARET = '<svg class="nav-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>'
+
 def _nav(loc):
     ui = C.UI[loc]
     prods_by_group = {}
     for p in PRODUCTS:
         prods_by_group.setdefault(p["group"], []).append(p)
-    # Products mega — 3 compact columns of groups (Cloudflare-style panel)
-    # Height-balanced columns: cloud+AI / operations+identities / network+access+endpoints
+    # Products mega — domain columns + featured + view-all band
     MEGA_COLS = [
         ["cloud-security", "ai-security"],
         ["security-operations", "identity-security"],
@@ -223,10 +223,9 @@ def _nav(loc):
     feat = ('<div class="mega-feat">'
             '<a class="mega-feat-a" href="%s"><span class="mega-feat-b">%s</span>'
             '<span class="mega-feat-t">%s</span><span class="mega-feat-d">%s</span>'
-            '<span class="mega-feat-l">%s →</span></a>'
-            '<a class="mega-feat-cta" href="%s">%s</a></div>') % (
+            '<span class="mega-feat-l">%s</span></a></div>') % (
         u(loc, "/blog/zero-trust-five-phases"), esc(feat_b), esc(feat_t),
-        esc(feat_d), esc(feat_l), u(loc, "/get-started"), esc(ui["buttons"]["demo"]))
+        esc(feat_d), esc(feat_l))
     all_row = ('<div class="mega-all"><a class="mega-all-main" href="%s">%s</a>'
                '<a href="%s">%s</a><a href="%s">%s</a><a href="%s">%s</a></div>') % (
         u(loc, "/products"), esc(all_label),
@@ -252,18 +251,13 @@ def _nav(loc):
         u(loc, "/industries"), esc(ui["buttons"]["see_all_industries"]),
         sol_all)
 
-    # Industries mega
-    industries_mega = '<div class="mega"><div class="mega-cols"><div class="mega-col"><p class="mega-col-h">%s</p><ul>%s<li><a href="%s">%s</a></li></ul></div></div></div>' % (
-        esc(ui["nav"]["industries"]), _mega_col(ind_links, loc, "industries"),
-        u(loc, "/industries"), esc(ui["buttons"]["see_all_industries"]))
-
     # Services mega
     srv_links = [(s[loc]["title"], s["slug"]) for s in SERVICES]
     services_mega = '<div class="mega"><div class="mega-cols"><div class="mega-col"><p class="mega-col-h">%s</p><ul>%s<li><a href="%s">%s</a></li></ul></div></div></div>' % (
         esc(ui["nav"]["services"]), _mega_col(srv_links, loc, "services"),
         u(loc, "/services"), esc(ui["buttons"]["see_all_services"]))
 
-    # Resources mega — blog, pricing, support and compliance surfaced directly.
+    # Resources mega
     if loc == "fr":
         r1h = "Apprendre"; r1 = [("Ressources", "resources"), ("Glossaire de la cybersécurité", "resources/glossary"), ("Blog", "blog")]
         r2h = "Offres & entreprise"
@@ -277,8 +271,7 @@ def _nav(loc):
         '<div class="mega-col"><p class="mega-col-h">%s</p><ul>%s</ul></div>'
         '<div class="mega-col"><p class="mega-col-h">%s</p><ul>%s</ul></div>'
         '</div></div>') % (
-        esc(r1h), _mega_col([(l, "/" + p) for l, p in r1], loc, "") if False else "".join(
-            '<li><a href="%s">%s</a></li>' % (u(loc, "/" + p), esc(l)) for l, p in r1),
+        esc(r1h), "".join('<li><a href="%s">%s</a></li>' % (u(loc, "/" + p), esc(l)) for l, p in r1),
         esc(r2h), "".join('<li><a href="%s">%s</a></li>' % (u(loc, "/" + p), esc(l)) for l, p in r2))
 
     # Partners mega
@@ -286,16 +279,15 @@ def _nav(loc):
     partners_mega = '<div class="mega"><div class="mega-cols"><div class="mega-col"><p class="mega-col-h">%s</p><ul>%s</ul></div></div></div>' % (
         esc(ui["nav"]["partners"]), _mega_col(part_links, loc, "partners"))
 
-    def item(label, href, mega, key):
-        return ('<details class="nav-item" data-nav><summary><a href="%s">%s</a></summary>%s</details>'
-                % (esc(href), esc(label), mega))
+    def item(label, href, mega):
+        return ('<details class="nav-item" data-nav><summary><a href="%s">%s%s</a></summary>%s</details>'
+                % (esc(href), esc(label), _CARET, mega))
     return ('<nav class="nav" aria-label="Main">' +
-            item(ui["nav"]["products"], u(loc, "/products"), products_mega, "products") +
-            item(ui["nav"]["solutions"], u(loc, "/solutions"), solutions_mega, "solutions") +
-            item(ui["nav"]["industries"], u(loc, "/industries"), industries_mega, "industries") +
-            item(ui["nav"]["services"], u(loc, "/services"), services_mega, "services") +
-            item(ui["nav"]["resources"], u(loc, "/resources"), resources_mega, "resources") +
-            item(ui["nav"]["partners"], u(loc, "/partners"), partners_mega, "partners") +
+            item(ui["nav"]["products"], u(loc, "/products"), products_mega) +
+            item(ui["nav"]["solutions"], u(loc, "/solutions"), solutions_mega) +
+            item(ui["nav"]["services"], u(loc, "/services"), services_mega) +
+            item(ui["nav"]["resources"], u(loc, "/resources"), resources_mega) +
+            item(ui["nav"]["partners"], u(loc, "/partners"), partners_mega) +
             '</nav>')
 
 def _header(loc, path=""):
@@ -307,19 +299,19 @@ def _header(loc, path=""):
     contact_html = ('<span class="cta-link cta-current" aria-current="page">%s</span>' % esc(ui["buttons"]["contact"]) if path == "/contact" else
                     '<a class="cta-link" href="%s">%s</a>' % (u(loc, "/contact"), esc(ui["buttons"]["contact"])))
     return f"""<header class="header">
-  <div class="container header-in">
+  <div class="header-in">
     <a class="brand" href="{u(loc)}" aria-label="Harch Security">
-      {logo_svg()}
-      <span class="brand-txt"><strong>HARCH</strong><span class="brand-sub">SECURITY</span></span>
+      {logo_svg(dark=True, small=True)}
+      <span class="brand-txt">Harch <i>Security</i></span>
     </a>
     <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><span></span><span></span><span></span></button>
-    <div class="nav-wrap" id="mainnav">{_nav(loc)}<div class="drawer-cta"><a class="btn btn-primary" href="{u(loc, '/get-started')}">{esc(ui['buttons']['demo'])}</a><a class="btn btn-outline" href="{u(loc, '/contact')}">{esc(ui['buttons']['contact'])}</a></div></div>
+    <div class="nav-wrap" id="mainnav">{_nav(loc)}<div class="drawer-cta"><a class="btn btn-primary" href="{u(loc, '/get-started')}"><span>{esc(ui['buttons']['demo'])}</span></a><a class="btn btn-outline" href="{u(loc, '/contact')}"><span>{esc(ui['buttons']['contact'])}</span></a></div></div>
     <button class="search-btn" data-search-open aria-label="{esc(s_lab)}" title="{esc(s_lab)}">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
     </button>
     <div class="header-cta">
       {contact_html}
-      <a class="btn btn-primary" href="{u(loc, '/get-started')}">{esc(ui['buttons']['demo'])}</a>
+      <a class="btn btn-primary" href="{u(loc, '/get-started')}"><span>{esc(ui['buttons']['demo'])}</span></a>
     </div>
   </div>
 </header>"""
@@ -336,99 +328,158 @@ def breadcrumb(loc, trail):
             % (esc(ui["breadcrumb_aria"]), "".join(items)))
 
 def _h1(title):
-    """H1 with optional accent: 'Left part|accented right part'."""
     if "|" in title:
         left, right = title.split("|", 1)
         return '%s <span class="h-accent">%s</span>' % (esc(left), esc(right))
     return esc(title)
 
+# ---------------------------------------------------------------------------
+# Cinematic hero art — warm datastorm (original generative composition)
+def _hero_art(loc):
+    return """<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0.7" y2="1">
+<stop offset="0" stop-color="#8a6f45"/><stop offset=".38" stop-color="#6d5738"/>
+<stop offset=".72" stop-color="#3a2f22"/><stop offset="1" stop-color="#171310"/>
+</linearGradient>
+<radialGradient id="glow" cx=".18" cy=".22" r=".55">
+<stop offset="0" stop-color="#d8b878" stop-opacity=".55"/><stop offset="1" stop-color="#d8b878" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="vig" cx=".5" cy=".46" r=".8">
+<stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/>
+</radialGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.85 0 0 0 0 0.75 0 0 0 0 0.6 0 0 0 .06 0"/></filter>
+<filter id="soft"><feGaussianBlur stdDeviation="26"/></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<rect width="1600" height="900" fill="url(#glow)"/>
+<g filter="url(#soft)" opacity=".5">
+<ellipse cx="1180" cy="240" rx="520" ry="120" fill="#c9a86b" opacity=".33"/>
+<ellipse cx="1290" cy="330" rx="380" ry="90" fill="#b28e56" opacity=".28"/>
+<ellipse cx="980" cy="160" rx="420" ry="80" fill="#d9bd88" opacity=".22"/>
+</g>
+<g stroke="#f3ecdc" stroke-opacity=".10" fill="none">
+<path d="M-80 700 Q400 560 820 640 T1680 520"/>
+<path d="M-80 760 Q500 640 980 700 T1680 610"/>
+<path d="M-80 830 Q600 730 1200 780 T1680 720"/>
+</g>
+<g stroke="#f3ecdc" stroke-opacity=".07" stroke-width="1">
+<path d="M0 620H1600M0 540H1600M0 460H1600M0 380H1600M0 300H1600M0 220H1600M0 140H1600"/>
+<path d="M200 0V900M400 0V900M600 0V900M800 0V900M1000 0V900M1200 0V900M1400 0V900"/>
+</g>
+<g fill="none" stroke="#fcff55" stroke-opacity=".5" stroke-width="1.6">
+<path d="M 130 760 A 320 320 0 0 1 356 534"/>
+<path d="M 130 760 A 430 430 0 0 1 566 324"/>
+<path d="M 130 760 A 540 540 0 0 1 566 220" stroke-dasharray="2 10"/>
+</g>
+<path d="M130 760 L512 378" stroke="#fcff55" stroke-opacity=".8" stroke-width="1.6"/>
+<rect x="508" y="374" width="9" height="9" fill="#fcff55"/>
+<g fill="#f3ecdc" fill-opacity=".65">
+<rect x="352" y="530" width="7" height="7"/><rect x="560" y="318" width="7" height="7"/>
+<rect x="822" y="452" width="5" height="5"/><rect x="1042" y="322" width="5" height="5"/>
+<rect x="1240" y="452" width="5" height="5"/><rect x="1120" y="560" width="5" height="5"/>
+</g>
+<g stroke="#f3ecdc" stroke-opacity=".14" stroke-width="1" stroke-dasharray="2 8">
+<path d="M567 322 L819 450 M824 455 L1044 325"/>
+</g>
+<rect width="1600" height="900" filter="url(#grain)" opacity=".8"/>
+<rect width="1600" height="900" fill="url(#vig)"/>
+</svg>"""
+
+def hero_home(loc, lines, sub, proof, primary_href, primary_label, secondary_href, secondary_label, news):
+    """Homepage cinematic hero — staggered display lines over the datastorm."""
+    ui = C.UI[loc]
+    out = ['<section class="hero hero-home"><div class="hero-media">%s</div>' % _hero_art(loc)]
+    if news:
+        out.append(news)
+    out.append('<div class="container"><div class="hero-copy">')
+    out.append('<h1>')
+    for i, ln in enumerate(lines):
+        if "|" in ln:
+            left, right = ln.split("|", 1)
+            out.append('<span class="hl"><i class="caret" aria-hidden="true"></i>%s <span class="h-accent">%s</span></span>' % (esc(left), esc(right)))
+        else:
+            out.append('<span class="hl"><i class="caret" aria-hidden="true"></i>%s</span>' % esc(ln))
+    out.append('</h1>')
+    out.append('<p class="hero-sub">%s</p>' % "".join('<span>%s</span>' % esc(x) for x in sub))
+    out.append('<div class="hero-cta"><a class="btn btn-primary btn-lg" href="%s"><span>%s</span></a>'
+               '<a class="btn btn-outline btn-lg" href="%s"><span>%s</span></a></div>' % (
+        esc(primary_href), esc(primary_label), esc(secondary_href), esc(secondary_label)))
+    if proof:
+        out.append('<ul class="hero-proof">%s</ul>' % "".join('<li>%s</li>' % esc(x) for x in proof))
+    out.append('</div></div>')
+    # bottom-right domain links (reference signature)
+    links = []
+    for gslug in GROUPS:
+        links.append('<a href="%s">%s</a>' % (
+            u(loc, "/products/" + gslug), esc(GROUPS[gslug][loc == "fr"])))
+    out.append('<div class="hero-links">%s</div>' % "".join(links))
+    out.append('</section>')
+    return "".join(out)
+
+def _news_card(loc):
+    s = STRINGS[loc]
+    if loc == "fr":
+        k = "Blog"; t = "Zero Trust : cinq phases qui comptent vraiment"
+        ln = "Lire l'article"
+    else:
+        k = "Blog"; t = "Zero Trust: five phases that actually matter"
+        ln = "Read the article"
+    art = ('<svg viewBox="0 0 64 64" fill="none" stroke="#fcff55" stroke-width="1.6" aria-hidden="true">'
+           '<path d="M32 6l22 9v18c0 15-10 20-22 25-12-5-22-10-22-25V15z" stroke="#c1ae99"/>'
+           '<path d="M24 33l7 8 13-15" stroke="#fcff55" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
+           '</svg>')
+    return ('<aside class="news-card" data-news>'
+            '<span class="news-thumb">%s</span>'
+            '<span class="news-body"><span class="news-k">%s</span>'
+            '<a class="news-t" href="%s">%s</a>'
+            '<a class="news-a" href="%s">%s</a></span>'
+            '<button class="news-x" data-news-close aria-label="%s">'
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+            '</button></aside>') % (
+        art, esc(k), u(loc, "/blog/zero-trust-five-phases"), esc(t),
+        u(loc, "/blog/zero-trust-five-phases"), esc(ln),
+        esc("Close" if loc == "en" else "Fermer"))
+
+# ---------------------------------------------------------------------------
+# Inner-page hero
 def hero(loc, eyebrow, title, claim, primary_href, primary_label,
          secondary_href=None, secondary_label=None, promo=None, proof=None):
-    out = ['<section class="hero"><div class="container"><div class="hero-grid">']
-    out.append('<div class="hero-copy">')
+    out = ['<section class="page-hero bg-grid"><div class="page-hero-bg" aria-hidden="true"></div><div class="container"><div class="hero-copy">']
     if eyebrow:
         out.append('<p class="eyebrow">%s</p>' % esc(eyebrow))
-    out.append('<h1>%s</h1>' % _h1(title))
+    out.append('<h1 class="t-page">%s</h1>' % _h1(title))
     if claim:
         out.append('<p class="hero-claim">%s</p>' % esc(claim))
-    out.append('<div class="hero-cta"><a class="btn btn-primary btn-lg" href="%s">%s</a>' % (esc(primary_href), esc(primary_label)))
+    out.append('<div class="hero-cta"><a class="btn btn-primary btn-lg" href="%s"><span>%s</span></a>' % (esc(primary_href), esc(primary_label)))
     if secondary_href:
-        out.append('<a class="btn btn-outline btn-lg" href="%s">%s</a>' % (esc(secondary_href), esc(secondary_label)))
+        out.append('<a class="btn btn-outline btn-lg" href="%s"><span>%s</span></a>' % (esc(secondary_href), esc(secondary_label)))
     out.append('</div>')
     if proof:
-        out.append('<ul class="hero-proof">%s</ul>' % "".join(
-            '<li>%s</li>' % esc(x) for x in proof))
+        out.append('<ul class="hero-proof">%s</ul>' % "".join('<li>%s</li>' % esc(x) for x in proof))
     if promo:
         out.append('<div class="promo-grid">%s</div>' % promo)
-    out.append('</div>')
-    out.append(_hero_visual(loc))
     out.append('</div></div></section>')
     return "".join(out)
 
-def _hero_visual(loc):
-    """Hero side: structured coverage panel — the seven domains, with honest
-    per-domain counts computed from the data modules (no invented figures)."""
-    n_prods = len(PRODUCTS); n_groups = len(GROUPS)
-    counts = {}
-    for p in PRODUCTS:
-        counts[p["group"]] = counts.get(p["group"], 0) + 1
-    if loc == "fr":
-        title = "Couverture de la plateforme"
-        sub = "%d domaines · %d capacités" % (n_groups, n_prods)
-        aria = "Couverture de la plateforme Harch"
-        foot = [("bolt", "24/7", "réponse aux incidents"),
-                ("users", "EN · FR", "bilingue")]
-    else:
-        title = "Platform coverage"
-        sub = "%d domains · %d capabilities" % (n_groups, n_prods)
-        aria = "Harch platform coverage"
-        foot = [("bolt", "24/7", "incident response"),
-                ("users", "EN · FR", "bilingual")]
-    rows = "".join(
-        '<a class="cov-row" href="%s">%s<span class="cov-row-name">%s</span>'
-        '<span class="cov-row-n" data-count="%d" data-suffix="">%d</span>'
-        '<span class="cov-bar" aria-hidden="true"><i style="width:%d%%"></i></span></a>'
-        % (u(loc, "/products/" + gslug), icon(GROUP_ICON[gslug], "ico ico-sm cov-row-ico"),
-           esc(GROUPS[gslug][loc == "fr"]), counts.get(gslug, 0), counts.get(gslug, 0),
-           round(counts.get(gslug, 0) / float(max(counts.values())) * 100))
-        for gslug in GROUPS)
-    foot_html = "".join(
-        '<div class="cov-foot-item">%s<span class="cov-foot-txt"><strong>%s</strong><em>%s</em></span></div>'
-        % (icon(k, "ico ico-sm cov-foot-ico"), esc(n), esc(l)) for k, n, l in foot)
-    return (
-        '<aside class="hero-visual" aria-label="%s">'
-        '<div class="cov-panel">'
-        '<a class="cov-head" href="%s">%s'
-        '<span class="cov-head-txt"><strong>%s</strong><span>%s</span></span>'
-        '<span class="cov-arrow" aria-hidden="true">→</span></a>'
-        '<div class="cov-body">%s</div>'
-        '<div class="cov-foot">%s</div>'
-        '</div></aside>') % (
-        esc(aria), u(loc, "/products"), icon("cloud", "ico cov-ico"),
-        esc(title), esc(sub), rows, foot_html)
-
+# ---------------------------------------------------------------------------
 def promo_cards(loc):
-    """Two resource cards under the hero CTAs (Cloudflare-style promo row)."""
     s = STRINGS[loc]
     if loc == "fr":
         d1 = "La trajectoire Zero Trust décrite en cinq phases, sans théorie inutile."
-        cta = "Découvrir les produits"
     else:
         d1 = "The Zero Trust journey, broken into five phases, without the theory."
-        cta = "Explore products"
     cards = [
         ('<a class="promo-card" href="%s"><span class="promo-badge">%s</span>'
-         '<h3>%s</h3><p>%s</p><span class="promo-link">%s <span aria-hidden="true">→</span></span></a>')
+         '<h3>%s</h3><p>%s</p><span class="promo-link">%s <span aria-hidden="true">↗</span></span></a>')
         % (u(loc, "/blog/zero-trust-five-phases"), esc(s["promo1_b"]), esc(s["promo1_t"]), esc(d1), esc(s["promo1_l"])),
         ('<a class="promo-card" href="%s"><span class="promo-badge">%s</span>'
-         '<h3>%s</h3><p>%s</p><span class="promo-link">%s <span aria-hidden="true">→</span></span></a>')
+         '<h3>%s</h3><p>%s</p><span class="promo-link">%s <span aria-hidden="true">↗</span></span></a>')
         % (u(loc, "/resources/glossary"), esc(s["promo2_b"]), esc(s["promo2_t"]), esc(s["promo2_d"]), esc(s["promo2_l"])),
     ]
     return "".join(cards)
 
 def stats_band(loc, cls="", bare=False):
-    """Deterministic stats row — counts computed from the data modules (no invention).
-    Numeric stats carry data-count/data-suffix for the count-up animation."""
     n_prods = len(PRODUCTS); n_ind = len(INDUSTRIES); n_groups = len(GROUPS)
     if loc == "en":
         rows = [(n_prods, "+", "%d+" % n_prods, "documented capabilities"),
@@ -448,12 +499,13 @@ def stats_band(loc, cls="", bare=False):
     cells = "".join(_cell(n, s, sh, l) for n, s, sh, l in rows)
     if bare:
         return '<div class="stats-in">%s</div>' % cells
-    return '<section class="stats%s"><div class="container stats-in">%s</div></section>' % ((" " + cls) if cls else "", cells)
+    return '<section class="section editorial%s"><div class="container"><div class="stats-in">%s</div></div></section>' % ((" " + cls) if cls else "", cells)
 
 def section(title, inner, cls="", sub=None, idattr=None):
     sid = ' id="%s"' % idattr if idattr else ""
     sub_html = '<p class="lede">%s</p>' % esc(sub) if sub else ""
     h = '<h2>%s</h2>' % esc(title) if title else ""
+    inner_sec = 'section--light' in cls or 'alt' in cls
     return '<section class="section reveal %s"%s><div class="container"><div class="section-head">%s%s</div>%s</div></section>' % (cls, sid, h, sub_html, inner)
 
 def cards(items, cls="grid cards"):
@@ -466,7 +518,7 @@ def cards(items, cls="grid cards"):
 def link_cards(items):
     cells = []
     for href, t, d in items:
-        cells.append('<a class="card card-link" href="%s"><span class="card-ico">%s</span><h3>%s</h3><p>%s</p><span class="card-more" aria-hidden="true">→</span></a>'
+        cells.append('<a class="card card-link" href="%s"><span class="card-ico">%s</span><h3>%s</h3><p>%s</p><span class="card-more" aria-hidden="true">↗</span></a>'
                      % (esc(href), icon(SECTION_ICON[len(cells) % len(SECTION_ICON)]), esc(t), esc(d or "")))
     return '<div class="grid cards">%s</div>' % "".join(cells)
 
@@ -484,32 +536,192 @@ def faq(items):
                   % (esc(q), esc(a)) for q, a in items)
     return '<div class="faq">%s</div>' % det
 
-def _cta_band(loc):
-    """Final CTA — three separate offer cards (Cloudflare-style close)."""
-    s = STRINGS[loc]; ui = C.UI[loc]
+# ---------------------------------------------------------------------------
+# Vision statement section (light, centered, watermark — reference signature)
+def vision_section(loc, statement):
     if loc == "fr":
-        k = "Commencez à sécuriser votre entreprise"
-        t = "Un premier pas, puis un programme. Dites-nous où vous en êtes — nous construisons la suite avec vous."
+        k = "Notre conviction"
     else:
-        k = "Start securing your business"
-        t = "One first step, then a program. Tell us where you stand — we build the rest with you."
-    cards = (
-        '<div class="cta-card"><h3>%s</h3><p>%s</p><a class="btn btn-primary" href="%s">%s</a></div>'
-        '<div class="cta-card"><h3>%s</h3><p>%s</p><a class="btn btn-outline" href="%s">%s</a></div>'
-        '<div class="cta-card"><h3>%s</h3><p>%s</p><a class="btn btn-outline" href="%s">%s</a></div>'
-    ) % (
-        esc(s["cta_card1_t"]), esc(s["cta_card1_d"]), u(loc, "/get-started"), esc(ui["buttons"]["demo"]),
-        esc(s["cta_card2_t"]), esc(s["cta_card2_d"]), u(loc, "/solutions"), esc(s["cta_card2_l"]),
-        esc(s["cta_card3_t"]), esc(s["cta_card3_d"]), u(loc, "/contact"), esc(s["cta_card3_l"]),
-    )
-    return ('<section class="cta-band"><svg class="cta-mark" viewBox="0 0 32 32" aria-hidden="true">'
-            '<path fill="none" stroke="#F7F6F2" stroke-width=".55" fill-rule="evenodd" d="%s"/></svg>'
-            '<div class="container cta-in">'
-            '<h2>%s</h2><p class="cta-lede">%s</p><div class="cta-cards">%s</div></div></section>'
-            % (CLOUD_PATH, esc(k), esc(t), cards))
+        k = "Our conviction"
+    mark = ('<div class="vision-mark">%s</div>' % logo_svg("vm", dark=False, small=True))
+    return ('<section class="vision-sec reveal"><div class="container">'
+            '<p class="eyebrow">%s</p>'
+            '<p class="vision-statement">%s</p>%s</div></section>') % (esc(k), esc(statement), mark)
 
+# ---------------------------------------------------------------------------
+# Two-layer diagram (reference-anatomy isometric slabs + badge nodes)
+def layer_diagram(loc):
+    if loc == "fr":
+        lab1 = "OPÉRATIONS DE SÉCURITÉ"; lab2 = "CONTRÔLES PRODUIT"
+        k = "Deux couches, un programme"
+        lead = "Les produits posent les contrôles ; les opérations les maintiennent vivants."
+    else:
+        lab1 = "SECURITY OPERATIONS"; lab2 = "PRODUCT CONTROLS"
+        k = "Two layers, one program"
+        lead = "Products set the controls; operations keep them alive."
+    svg = """<svg viewBox="0 0 760 430" fill="none" aria-hidden="true">
+<g stroke="#f3ecdc" stroke-opacity=".62" stroke-width="1.6">
+<path d="M118 240 L380 92 L642 240 L380 388 Z" fill="#211f1b"/>
+<path d="M118 142 L380 -6 L642 142 L380 290 Z" fill="#141311"/>
+</g>
+<g stroke="#f3ecdc" stroke-opacity=".24" stroke-width="1" stroke-dasharray="2 7">
+<path d="M380 92 L380 34 M642 240 L712 240 M118 240 L48 240 M380 388 L380 414"/>
+</g>
+<g stroke="#f3ecdc" stroke-opacity=".7" stroke-width="1.3">
+<path d="M296 120 h44 M296 128 h30 M296 136 h38"/>
+<path d="M428 202 h44 M428 210 h30 M428 218 h38"/>
+</g>
+<path d="M64 246 L118 246" stroke="#fcff55" stroke-width="1.8"/>
+<path d="M696 246 L642 246" stroke="#a6adff" stroke-width="1.8"/>
+<g fill="#fcff55"><rect x="58" y="241" width="10" height="10"/></g>
+<g fill="#a6adff"><rect x="692" y="241" width="10" height="10"/></g>
+<g fill="#f3ecdc" fill-opacity=".6">
+<rect x="376" y="88" width="8" height="8"/><rect x="638" y="236" width="8" height="8"/><rect x="116" y="236" width="8" height="8"/>
+</g>
+<g font-family="'IBM Plex Mono',monospace" font-size="11.5" letter-spacing="1.1">
+<rect x="24" y="258" width="196" height="26" fill="#fcff55"/>
+<text x="36" y="275" fill="#101008">■ %s</text>
+<rect x="540" y="258" width="196" height="26" fill="#a6adff"/>
+<text x="552" y="275" fill="#101008">◆ %s</text>
+</g>
+</svg>""" % (lab1, lab2)
+    return ('<section class="section layer-sec bg-grid reveal"><div class="container">'
+            '<div class="section-head"><h2>%s</h2><p class="lede">%s</p></div>'
+            '<div class="layer-diagram">%s</div>'
+            '</div></section>') % (esc(k), esc(lead), svg)
+
+# ---------------------------------------------------------------------------
+# Domain rail — media cards carousel (reference signature)
+_DOMAIN_ART = {
+ "network-security": ("#baae9b", '<path d="M40 96 L200 40 L360 96 L200 152 Z" fill="none" stroke="#baae9b" stroke-width="1.5"/><circle cx="40" cy="96" r="7" fill="#baae9b"/><circle cx="200" cy="40" r="7" fill="#baae9b"/><circle cx="360" cy="96" r="7" fill="#baae9b"/><circle cx="200" cy="152" r="7" fill="#baae9b"/><path d="M40 96 H360 M200 40 V152" stroke="#baae9b" stroke-opacity=".55"/>'),
+ "sase-zero-trust": ("#a6adff", '<circle cx="200" cy="96" r="80" fill="none" stroke="#a6adff" stroke-width="1.5"/><circle cx="200" cy="96" r="52" fill="none" stroke="#a6adff" stroke-opacity=".5" stroke-dasharray="3 8"/><circle cx="200" cy="96" r="12" fill="#a6adff"/><path d="M200 16 L200 44 M200 148 L200 176 M120 96 H148 M252 96 H280" stroke="#a6adff" stroke-opacity=".45"/>'),
+ "endpoint-xdr": ("#c1ae99", '<rect x="120" y="48" width="160" height="96" rx="4" fill="none" stroke="#c1ae99" stroke-width="1.5"/><path d="M120 144 L200 168 L280 144" fill="none" stroke="#c1ae99" stroke-opacity=".5"/><path d="M156 76 H244 M156 94 H214 M156 112 H230" stroke="#c1ae99" stroke-opacity=".8"/><rect x="228" y="104" width="16" height="16" fill="none" stroke="#c1ae99"/>'),
+ "security-operations": ("#fcff55", '<circle cx="200" cy="96" r="76" fill="none" stroke="#fcff55" stroke-opacity=".35" stroke-width="1.4"/><circle cx="200" cy="96" r="48" fill="none" stroke="#fcff55" stroke-opacity=".55" stroke-width="1.4"/><circle cx="200" cy="96" r="20" fill="none" stroke="#fcff55" stroke-width="1.4"/><path d="M200 96 L252 44" stroke="#fcff55" stroke-width="1.6"/><rect x="248" y="40" width="8" height="8" fill="#fcff55"/>'),
+ "cloud-security": ("#7a8185", '<path d="M140 128 L200 96 L260 128 L200 160 Z" fill="none" stroke="#7a8185" stroke-width="1.5"/><path d="M140 100 L200 68 L260 100 L200 132 Z" fill="none" stroke="#7a8185" stroke-width="1.5"/><path d="M140 72 L200 40 L260 72 L200 104 Z" fill="none" stroke="#7a8185" stroke-opacity=".45" stroke-width="1.5"/><path d="M140 72 V128 M260 72 V128" stroke="#7a8185" stroke-opacity=".55"/>'),
+ "identity-security": ("#baae9b", '<circle cx="200" cy="96" r="60" fill="none" stroke="#baae9b" stroke-width="1.5"/><circle cx="200" cy="80" r="16" fill="none" stroke="#baae9b" stroke-width="1.5"/><path d="M172 130 a28 28 0 0 1 56 0" fill="none" stroke="#baae9b" stroke-width="1.5"/><path d="M200 16 V36 M200 156 V176 M120 96 H140 M260 96 H280" stroke="#baae9b" stroke-opacity=".4"/>'),
+ "ai-security": ("#a6adff", '<rect x="140" y="56" width="120" height="80" rx="4" fill="none" stroke="#a6adff" stroke-width="1.5"/><path d="M164 76 l8 18 18 8 -18 8 -8 18 -8 -18 -18 -8 18 -8 z" fill="#a6adff" fill-opacity=".9"/><path d="M216 92 h28 M216 104 h20 M228 76 v-8 M228 116 v8" stroke="#a6adff" stroke-opacity=".7"/>'),
+}
+
+def domain_rail(loc):
+    prods_by_group = {}
+    for p in PRODUCTS:
+        prods_by_group.setdefault(p["group"], []).append(p)
+    if loc == "fr":
+        k = "Produits"
+        t = "Multi-domaines par conception"
+        lead = "Sept domaines qui se renforcent — réseau, accès, terminaux, opérations, cloud, identités et IA."
+        see = "Voir le domaine"
+    else:
+        k = "Products"
+        t = "Multi-domain by design"
+        lead = "Seven domains that reinforce each other — network, access, endpoint, operations, cloud, identity and AI."
+        see = "See domain"
+    cards = []
+    for i, gslug in enumerate(GROUPS):
+        color, art = _DOMAIN_ART.get(gslug, ("#baae9b", ""))
+        svg = '<svg viewBox="0 0 400 192" fill="none" aria-hidden="true"><rect width="400" height="192" fill="#121212"/>%s</svg>' % art
+        n = len(prods_by_group.get(gslug, []))
+        cards.append(
+            ('<a class="dcard" href="%s"><div class="dcard-art">%s</div>'
+             '<div class="dcard-body"><span class="dcard-k">%02d · %d %s</span>'
+             '<span class="dcard-t">%s</span><span class="dcard-d">%s</span>'
+             '<span class="card-more" aria-hidden="true">↗</span></div></a>') % (
+            u(loc, "/products/" + gslug), svg, i + 1, n,
+            esc(("capacités" if loc == "fr" else "capabilities")),
+            esc(GROUPS[gslug][loc == "fr"]),
+            esc(("Voir le domaine" if loc == "fr" else "See the domain"))))
+    if loc == "fr":
+        end_t = "Tous les produits"; end_d = "Les 31 capacités, domaine par domaine."
+    else:
+        end_t = "All products"; end_d = "The 31 capabilities, domain by domain."
+    cards.append(
+        ('<a class="dcard dcard--end" href="%s"><div class="dcard-art dcard-art--end">'
+         '<svg viewBox="0 0 400 192" fill="none" aria-hidden="true"><rect width="400" height="192" fill="#fcff55"/>'
+         '<path d="M188 96 L212 72 M204 72 h8 v8" stroke="#101008" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+         '<path d="M164 132 h72 M164 144 h48" stroke="#101008" stroke-opacity=".35" stroke-width="2"/>'
+         '</svg></div>'
+         '<div class="dcard-body"><span class="dcard-k">A–Z</span>'
+         '<span class="dcard-t">%s</span><span class="dcard-d">%s</span></div></a>') % (
+        u(loc, "/products"), esc(end_t), esc(end_d)))
+    arrows = ('<div class="rail-nav" data-rail-nav>'
+              '<button class="rail-btn" data-rail-prev aria-label="%s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>'
+              '<button class="rail-btn" data-rail-next aria-label="%s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>'
+              '</div>') % (esc("Previous" if loc == "en" else "Précédent"), esc("Next" if loc == "en" else "Suivant"))
+    return ('<section class="section rail-sec reveal"><div class="container">'
+            '<div class="rail-head"><div class="section-head"><p class="eyebrow">%s</p>'
+            '<h2>%s</h2><p class="lede">%s</p></div>%s</div>'
+            '<div class="rail" data-rail>%s</div></div></section>') % (
+        esc(k), esc(t), esc(lead), arrows, "".join(cards))
+
+# ---------------------------------------------------------------------------
+# Join band (careers — scrim panel over dark, reference anatomy)
+def join_band(loc):
+    if loc == "fr":
+        k = "Rejoindre la mission"
+        st = "Harch Security grandit et recrute des ingénieurs exigeants."
+        d = "Nous construisons un programme de sécurité honnête, mesurable et bilingue. Si l'exigence vous parle, parlez-nous."
+        c1 = "Carrières"; c2 = "Nous écrire"
+    else:
+        k = "Join the mission"
+        st = "Harch Security is growing and hiring exacting engineers."
+        d = "We are building an honest, measurable, bilingual security program. If the rigor speaks to you, talk to us."
+        c1 = "Careers"; c2 = "Join us"
+    art = """<svg viewBox="0 0 1600 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="jsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2620"/><stop offset="1" stop-color="#121110"/></linearGradient></defs>
+<rect width="1600" height="620" fill="url(#jsky)"/>
+<g stroke="#f3ecdc" stroke-opacity=".07"><path d="M0 470H1600M0 380H1600M0 290H1600M0 200H1600M0 110H1600M200 0V620M600 0V620M1000 0V620M1400 0V620"/></g>
+<g fill="none" stroke="#baae9b" stroke-opacity=".5" stroke-width="1.4">
+<path d="M240 470 A 190 190 0 0 1 430 280"/><path d="M240 470 A 300 300 0 0 1 540 170"/>
+</g>
+<path d="M240 470 L470 240" stroke="#fcff55" stroke-opacity=".45" stroke-width="1.4"/>
+<rect x="465" y="235" width="10" height="10" fill="#fcff55"/>
+<g fill="#f3ecdc" fill-opacity=".5"><rect x="425" y="275" width="8" height="8"/><rect x="533" y="163" width="8" height="8"/></g>
+<g stroke="#f3ecdc" stroke-opacity=".14" stroke-dasharray="2 8"><path d="M470 240 L1200 200"/></g>
+<rect width="1600" height="620" fill="#0c0c0c" opacity=".18"/>
+</svg>"""
+    return ('<section class="join-band">'
+            '<div class="join-media">%s</div>'
+            '<div class="join-scrim"><div class="join-in">'
+            '<p class="eyebrow">%s</p><h2 class="join-h">%s</h2><p class="join-d">%s</p>'
+            '<div class="join-cta"><a class="btn btn-light btn-lg" href="%s"><span>%s</span></a>'
+            '<a class="btn btn-light btn-lg" href="%s"><span>%s</span></a></div>'
+            '</div></div></section>') % (
+        art, esc(k), esc(st), esc(d),
+        u(loc, "/careers"), esc(c1), u(loc, "/contact"), esc(c2))
+
+# ---------------------------------------------------------------------------
+def _cta_band(loc):
+    """Get-in-touch band — taupe, asymmetric (reference signature)."""
+    s = STRINGS[loc]
+    if loc == "fr":
+        k = "Nous contacter"
+        st = "Un premier pas, puis un programme. Dites-nous où vous en êtes — nous construisons la suite avec vous."
+        l1 = "Demander une démo"; l2 = "Voir les solutions"; l3 = "Nous écrire"
+        tag = "Sécurité d'entreprise — de bout en bout."
+        legal = "HARCH SECURITY 2026 · TOUS DROITS RÉSERVÉS"
+    else:
+        k = "Get in touch"
+        st = "One first step, then a program. Tell us where you stand — we build the rest with you."
+        l1 = "Request a demo"; l2 = "See the solutions"; l3 = "Contact us"
+        tag = "Enterprise security — end to end."
+    cards = (
+        '<div class="cta-cards">'
+        '<div class="cta-card"><h3>%s</h3><p>%s</p><a class="btn btn-dark" href="%s"><span>%s</span></a></div>'
+        '<div class="cta-card"><h3>%s</h3><p>%s</p><a class="btn btn-dark" href="%s"><span>%s</span></a></div>'
+        '<div class="cta-card"><h3>%s</h3><p>%s</p><a class="btn btn-dark" href="%s"><span>%s</span></a></div>'
+        '</div>') % (
+        esc(s["cta_card1_t"]), esc(s["cta_card1_d"]), u(loc, "/get-started"), esc(l1),
+        esc(s["cta_card2_t"]), esc(s["cta_card2_d"]), u(loc, "/solutions"), esc(l2),
+        esc(s["cta_card3_t"]), esc(s["cta_card3_d"]), u(loc, "/contact"), esc(l3))
+    mark = ('<svg class="cta-mark" viewBox="0 0 32 32" aria-hidden="true">%s</svg>'
+            % _sweep("#141311", "#141311", 1.1, small=True))
+    return ('<section class="cta-band">%s<div class="cta-in">'
+            '<p class="eyebrow">%s</p>'
+            '<div class="cta-main"><h2 class="cta-h2">%s</h2><p class="cta-lede">%s</p>%s</div>'
+            '</div></section>') % (mark, esc(k), esc(tag), esc(st), cards)
+
+# ---------------------------------------------------------------------------
 def _site_chrome(loc):
-    """Global widgets: scroll progress, back-to-top, search overlay."""
     if loc == "fr":
         top_lab = "Haut de page"
         sch_lab = "Recherche"
@@ -544,67 +756,47 @@ def _site_chrome(loc):
   </div>
 </div>"""
 
+# ---------------------------------------------------------------------------
 def _footer(loc):
     ui = C.UI[loc]; f_ = ui["footer"]; s = STRINGS[loc]
-    prods_by_group = {}
-    for p in PRODUCTS:
-        prods_by_group.setdefault(p["group"], []).append(p)
-    col_products = "".join('<li><a href="%s">%s</a></li>' % (u(loc, "/products/" + g), esc(GROUPS[g][0 if loc == "en" else 1])) for g in GROUPS)
-    col_products += '<li><a href="%s">%s</a></li>' % (u(loc, "/products"), esc(f_["all_products"]))
-    col_solutions = "".join('<li><a href="%s">%s</a></li>' % (u(loc, "/solutions/" + s_["slug"]), esc(s_[loc]["title"])) for s_ in SOLUTIONS[:6])
-    col_solutions += '<li><a href="%s">%s</a></li>' % (u(loc, "/solutions"), esc(f_["all_solutions"]))
-    col_services = "".join('<li><a href="%s">%s</a></li>' % (u(loc, "/services/" + s_["slug"]), esc(s_[loc]["title"])) for s_ in SERVICES[:6])
-    col_services += '<li><a href="%s">%s</a></li>' % (u(loc, "/services"), esc(f_["all_services"]))
-    col_industries = "".join('<li><a href="%s">%s</a></li>' % (u(loc, "/industries/" + i["slug"]), esc(i[loc]["title"])) for i in INDUSTRIES[:4])
-    col_industries += '<li><a href="%s">%s</a></li>' % (u(loc, "/industries"), esc(f_["all_industries"]))
-    # "Get started" column (Cloudflare-style PRise en main)
-    if loc == "fr":
-        start_h = "Prise en main"
-        col_start = ('<li><a href="%s">Demander une démo</a></li>'
-                     '<li><a href="%s">Offres et engagement</a></li>'
-                     '<li><a href="%s">Assistance</a></li>'
-                     '<li><a href="%s">Conformité</a></li>'
-                     '<li><a href="%s">Démarrer</a></li>') % (
-                     u(loc, "/get-started"), u(loc, "/pricing"), u(loc, "/support"), u(loc, "/compliance"), u(loc, "/get-started"))
-        res_h = f_["resources"]
-        col_res = ('<li><a href="%s">Blog</a></li><li><a href="%s">%s</a></li><li><a href="%s">%s</a></li><li><a href="%s">%s</a></li>') % (
-                   u(loc, "/blog"), u(loc, "/resources/glossary"), f_["glossary"], u(loc, "/newsroom"), f_["newsroom"], u(loc, "/partners"), f_["partners"])
-    else:
-        start_h = "Get started"
-        col_start = ('<li><a href="%s">Request a demo</a></li>'
-                     '<li><a href="%s">Pricing & engagement</a></li>'
-                     '<li><a href="%s">Support</a></li>'
-                     '<li><a href="%s">Compliance</a></li>'
-                     '<li><a href="%s">Get started</a></li>') % (
-                     u(loc, "/get-started"), u(loc, "/pricing"), u(loc, "/support"), u(loc, "/compliance"), u(loc, "/get-started"))
-        res_h = f_["resources"]
-        col_res = ('<li><a href="%s">Blog</a></li><li><a href="%s">%s</a></li><li><a href="%s">%s</a></li><li><a href="%s">%s</a></li>') % (
-                   u(loc, "/blog"), u(loc, "/resources/glossary"), f_["glossary"], u(loc, "/newsroom"), f_["newsroom"], u(loc, "/partners"), f_["partners"])
-    col_company = ('<li><a href="%s">%s</a></li><li><a href="%s">%s</a></li><li><a href="%s">%s</a></li>'
-                   '<li><a href="%s">%s</a></li><li><a href="%s">%s</a></li><li><a href="%s">%s</a></li>'
-                   '<li><a href="%s">%s</a></li>') % (
-                   u(loc, "/about"), esc(f_["about"]), u(loc, "/careers"), esc(f_["careers"]),
-                   u(loc, "/contact"), esc(f_["contact"]), u(loc, "/get-started"), esc(f_["get_started"]),
-                   u(loc, "/privacy"), esc(f_["privacy"]), u(loc, "/terms"), esc(f_["terms"]),
-                   u(loc, "/support"), esc(s["topbar_support"]))
     other = "fr" if loc == "en" else "en"
-    year = "2026"
-    tagline = ("Sécurité d'entreprise — de bout en bout." if loc == "fr"
-               else "Enterprise security — end to end.")
+    if loc == "fr":
+        nav_h = "Naviguer"
+        col_nav = [("Produits", "/products"), ("Solutions", "/solutions"), ("Services", "/services"), ("Ressources", "/resources")]
+        comp_h = "Entreprise"
+        col_comp = [("À propos", "/about"), ("Carrières", "/careers"), ("Actualités", "/newsroom"), ("Partenaires", "/partners"), ("Contact", "/contact")]
+        ind_h = "Secteurs"
+        leg_h = "Informations légales"
+        support_h = "Assistance"
+        col_support = [("Assistance", "/support"), ("Conformité", "/compliance"), ("Offres", "/pricing"), ("Démarrer", "/get-started")]
+        tag = "Sécurité d'entreprise — de bout en bout."
+        legal = "HARCH SECURITY 2026 · TOUS DROITS RÉSERVÉS"
+    else:
+        nav_h = "Navigate"
+        col_nav = [("Products", "/products"), ("Solutions", "/solutions"), ("Services", "/services"), ("Resources", "/resources")]
+        comp_h = "Company"
+        col_comp = [("About", "/about"), ("Careers", "/careers"), ("Newsroom", "/newsroom"), ("Partners", "/partners"), ("Contact", "/contact")]
+        ind_h = "Industries"
+        leg_h = "Legals"
+        support_h = "Support"
+        col_support = [("Support", "/support"), ("Compliance", "/compliance"), ("Pricing", "/pricing"), ("Get started", "/get-started")]
+        tag = "Enterprise security — end to end."
+        legal = "HARCH SECURITY 2026 · ALL RIGHTS RESERVED"
+    col_ind = "".join('<li><a href="%s">%s</a></li>' % (u(loc, "/industries/" + i["slug"]), esc(i[loc]["title"])) for i in INDUSTRIES)
+    def col(title, links):
+        return '<div class="footer-col"><p class="footer-h">%s</p><ul>%s</ul></div>' % (
+            esc(title), "".join('<li><a href="%s">%s</a></li>' % (u(loc, h), esc(t)) for t, h in links))
     return f"""<footer class="footer">
  <div class="container">
   <div class="footer-grid">
-   <div class="footer-brand">{logo_svg()}<p class="footer-brand-name">HARCH <span>SECURITY</span></p><p class="footer-tag">{esc(tagline)}</p><p class="footer-mail"><a href="mailto:{esc(s['topbar_email'])}">{esc(s['topbar_email'])}</a></p></div>
-   <div class="footer-col"><p class="footer-h">{esc(start_h)}</p><ul>{col_start}</ul></div>
-   <div class="footer-col"><p class="footer-h">{esc(f_['products'])}</p><ul>{col_products}</ul></div>
-   <div class="footer-col"><p class="footer-h">{esc(f_['solutions'])}</p><ul>{col_solutions}</ul></div>
-   <div class="footer-col"><p class="footer-h">{esc(f_['services'])}</p><ul>{col_services}</ul></div>
-   <div class="footer-col"><p class="footer-h">{esc(res_h)}</p><ul>{col_res}</ul></div>
-   <div class="footer-col"><p class="footer-h">{esc(f_['industries'])}</p><ul>{col_industries}</ul></div>
-   <div class="footer-col"><p class="footer-h">{esc(f_['company'])}</p><ul>{col_company}</ul></div>
+   <div class="footer-brand">{logo_svg(dark=True)}<p class="footer-brand-name">Harch <span>Security</span></p><p class="footer-tag">{esc(tag)}</p><p class="footer-mail"><a href="mailto:{esc(s['topbar_email'])}">{esc(s['topbar_email'])}</a></p></div>
+   {col(nav_h, col_nav)}
+   {col(comp_h, col_comp)}
+   <div class="footer-col"><p class="footer-h">{esc(ind_h)}</p><ul>{col_ind}</ul></div>
+   {col(support_h, col_support)}
   </div>
   <div class="footer-legal">
-   <p>&copy; {year} {esc(f_['rights'])}</p>
+   <p>{esc(legal)}</p>
    <div class="footer-legal-links">
     <a href="{u(loc, '/privacy')}">{esc(f_['privacy'])}</a>
     <a href="{u(loc, '/terms')}">{esc(f_['terms'])}</a>
@@ -642,7 +834,6 @@ def page(loc, path, title, desc, body, trail, is_home=False, ld=None):
 {head}
 <body>
 <a class="skip" href="#main">{esc(ui['skip'])}</a>
-{_topbar(loc, path)}
 {_header(loc, path)}
 <main id="main">
 {breadcrumb(loc, trail) if trail else ''}

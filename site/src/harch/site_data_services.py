@@ -124,7 +124,7 @@ SERVICES = [
      faq=[
        ("Who should participate?", "Whoever owns decisions in a real incident: leadership, security, legal, communications and operations — an exercise without decision-makers rehearses nothing that matters."),
      ]),
-   fr=dict(title="Exercices sur table (tabletop)",
+   fr=dict(title="Exercices sur table",
      claim="Répéter les décisions avant que l'incident ne les impose.",
      intro="L'exercice sur table fait traverser à votre direction et à vos intervenants un scénario d'incident réaliste : qui décide quoi, qui parle à qui, quoi cède en premier. Les angles morts qu'il révèle se corrigent en réunion — au lieu d'en pleine crise.",
      deliver=[

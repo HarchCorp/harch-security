@@ -370,67 +370,59 @@ def _zigzag_row(loc, i, data):
 
 def render_home(loc):
     h = M.HOME[loc]; ui = C.UI[loc]
-    # Hero — Cloudflare-style: accent H1, two CTAs, two resource cards
+    n_prods = len(PRODUCTS); n_ind = len(INDUSTRIES)
     if loc == "fr":
-        h1 = "Protégez et défendez votre entreprise|sur tous les fronts"
-        sub = ("Sécurisez vos réseaux, vos clouds, vos terminaux, vos identités et vos usages de l'IA. "
-               "Harch Security conçoit, déploie et opère votre programme de sécurité de bout en bout — "
-               "avec une réponse aux incidents 24 h/24, 7 j/7, en français comme en anglais.")
-        ed_t = "Un programme de sécurité complet, comparable à aucun autre"
-        ed_s = ("Harch couvre vos sept domaines de sécurité — réseau, SASE et Zero Trust, terminaux, opérations, "
-                "cloud, identités et IA — avec des produits, des solutions et des services qui se renforcent mutuellement.")
-        pillars_t = "Sept domaines, un programme"
-        pillars_s = h["pillars_sub"]
-        bring_t = "Ce que Harch peut vous apporter"
+        hero_lines = ["Voir clair", "dans la", "|tempête"]
+        hero_sub = ["Couverture continue", "sur les sept domaines"]
+        ed_s = ("Harch couvre les sept domaines de sécurité — réseau, SASE et Zero Trust, terminaux, opérations, "
+                "cloud, identités et IA — avec des produits, des solutions et des services qui se renforcent.")
+        vision = ("Harch Security conçoit, déploie et opère des programmes de sécurité qui se mesurent : "
+                  "des contrôles explicites, une détection prouvée, une réponse qui tient ses délais — "
+                  "en français comme en anglais, sans jamais promettre ce qui ne se vérifie pas.")
+        bring_t = "Ce que Harch peut faire pour vous"
         bring_s = "Six résultats concrets, et la trajectoire pour les atteindre."
         news_t = "Actualités et ressources"
         news_s = "Notes éducatives et références de l'équipe Harch Security."
-        all_az = "Tous les produits (A–Z)"
-        all_az_d = "Les 31 capacités classées domaine par domaine."
+        read = "Lire l'article"
     else:
-        h1 = "Protect and defend your business|on every front"
-        sub = ("Secure your networks, clouds, endpoints, identities and AI usage. "
-               "Harch Security designs, deploys and operates your end-to-end security program — "
-               "with 24/7 incident response, in French and in English.")
-        ed_t = "A complete security program, like no other"
-        ed_s = ("Harch covers your seven security domains — network, SASE and Zero Trust, endpoint, operations, "
+        hero_lines = ["Seeing", "through the", "|storm"]
+        hero_sub = ["Continuous coverage", "across the seven domains"]
+        ed_s = ("Harch covers the seven security domains — network, SASE and Zero Trust, endpoint, operations, "
                 "cloud, identity and AI — with products, solutions and services that reinforce each other.")
-        pillars_t = "Seven domains, one program"
-        pillars_s = h["pillars_sub"]
+        vision = ("Harch Security designs, deploys and operates security programs that can be measured: "
+                  "explicit controls, proven detection, response that holds its deadlines — in French and in "
+                  "English, never promising what cannot be verified.")
         bring_t = "What Harch can do for you"
         bring_s = "Six concrete outcomes, and the path to reach them."
         news_t = "News and resources"
         news_s = "Educational notes and references from the Harch Security team."
-        all_az = "All products (A–Z)"
-        all_az_d = "The 31 capabilities, grouped domain by domain."
-    n_prods = len(PRODUCTS); n_ind = len(INDUSTRIES)
-    if loc == "fr":
-        proof = ["%d+ capacités" % n_prods,
-                 "%d secteurs" % n_ind,
-                 "réponse 24/7",
-                 "EN · FR"]
-    else:
-        proof = ["%d+ capabilities" % n_prods,
-                 "%d industries" % n_ind,
-                 "24/7 response",
-                 "EN · FR"]
-    body = pulse_ticker(loc)
-    body += hero(loc, None, h1, sub,
-                 u(loc, "/get-started"), ui["buttons"]["demo"],
-                 u(loc, "/products"), ui["buttons"]["explore"],
-                 promo=promo_cards(loc), proof=proof)
-    # Editorial intro + big-number stats (Cloudflare-style network pitch)
-    body += ('<section class="section editorial"><div class="container">'
+        read = "Read the article"
+    proof = ["%d+ capabilities" % n_prods if loc == "en" else "%d+ capacités" % n_prods,
+             "%d industries" % n_ind if loc == "en" else "%d secteurs" % n_ind,
+             "24/7" ,
+             "EN · FR"]
+    # 1 — cinematic hero with floating news card + domain links
+    body = T.hero_home(loc, hero_lines, hero_sub, proof,
+                       u(loc, "/get-started"), ui["buttons"]["demo"],
+                       u(loc, "/products"), ui["buttons"]["explore"],
+                       T._news_card(loc))
+    # 2 — watch feed strip
+    body += pulse_ticker(loc)
+    # 3 — vision statement (light)
+    body += T.vision_section(loc, vision)
+    # 4 — two-layer diagram + architecture explorer (dark)
+    body += T.layer_diagram(loc)
+    body += _architecture_section(loc)
+    # 5 — products domain rail
+    body += T.domain_rail(loc)
+    # 6 — editorial stats (light)
+    body += ('<section class="section editorial reveal"><div class="container">'
              '<div class="section-head head-center"><h2>%s</h2><p class="lede">%s</p></div>'
-             '%s</div></section>') % (esc(ed_t), esc(ed_s), stats_band(loc, bare=True))
-    # Zigzag rows — connect / protect / develop (Cloudflare pattern)
-    body += '<section class="section zz-sec"><div class="container">'
-    for i, data in enumerate(ZIGZAG[loc]):
-        body += _zigzag_row(loc, i, data)
-    body += '</div></section>'
-    # Interactive starter wizard — three questions, one recommendation
-    body += _diag_module(loc)
-    # "What Harch can do for you" — six outcome cards
+             '%s</div></section>') % (
+        esc("A complete security program, like no other" if loc == "en"
+            else "Un programme de sécurité complet, comparable à aucun autre"),
+        esc(ed_s), stats_band(loc, bare=True))
+    # 7 — outcomes (light)
     if loc == "fr":
         bring = [("Moderniser l'accès à distance", "/solutions/sase-adoption",
                   "Un accès explicite et vérifié à chaque application interne, au principe du moindre privilège."),
@@ -457,43 +449,46 @@ def render_home(loc):
                   "A safe adoption of AI, for internal tools and public-facing applications alike."),
                  ("Secure the hybrid workforce", "/solutions/hybrid-workforce-security",
                   "A security model that follows the user — office, home or airport.")]
-    body += section(bring_t, link_cards([(u(loc, h), t, d) for t, h, d in bring]),
-                    sub=bring_s)
-    # Interactive architecture explorer — the seven domains, selectable slabs
-    body += _architecture_section(loc)
-    # Services — six cards, two full rows
+    body += section(bring_t, link_cards([(u(loc, hh), t, d) for t, hh, d in bring]),
+                    cls="section--light", sub=bring_s)
+    # 8 — diagnostic wizard (light)
+    body += _diag_module(loc)
+    # 9 — services (dark)
     srv = [(u(loc, "/services/" + s["slug"]), s[loc]["title"], s[loc]["claim"]) for s in SERVICES[:6]]
     body += section(C.UI[loc]["nav"]["services"], link_cards(srv), sub=h["services_intro"])
-    # News & resources — blog + glossary cards with category badges
+    # 10 — news cards (blog)
     if loc == "fr":
-        b1 = "Article"; b2 = "Référence"; read = "Lire l'article"; browse = "Parcourir"
-        g_d = "44 termes de référence, définis clairement."
-        res_d = "Guides, articles et documents pour démarrer."
+        b1 = "Article"; b2 = "Référence"; g_d = "44 termes de référence, définis clairement."
+        d1 = "La trajectoire Zero Trust en cinq phases, sans théorie inutile."
+        d2 = "Préparer, détecter et répondre — la chaîne complète, étape par étape."
     else:
-        b1 = "Article"; b2 = "Reference"; read = "Read the article"; browse = "Browse"
-        g_d = "44 reference terms, clearly defined."
-        res_d = "Guides, articles and documents to get started."
+        b1 = "Article"; b2 = "Reference"; g_d = "44 reference terms, clearly defined."
+        d1 = "The Zero Trust journey in five phases, without the theory."
+        d2 = "Prepare, detect and respond — the full chain, step by step."
     news_cards = (
         '<div class="term-grid">'
-        '<article class="term-card"><a href="%s"><span class="badge">%s</span><h3>%s</h3>'
-        '<p>%s</p><span class="promo-link">%s <span aria-hidden="true">→</span></span></a></article>'
-        '<article class="term-card"><a href="%s"><span class="badge">%s</span><h3>%s</h3>'
-        '<p>%s</p><span class="promo-link">%s <span aria-hidden="true">→</span></span></a></article>'
-        '<article class="term-card"><a href="%s"><span class="badge">%s</span><h3>%s</h3>'
-        '<p>%s</p><span class="promo-link">%s <span aria-hidden="true">→</span></span></a></article>'
+        '<article class="term-card"><a href="%s"><span class="badge badge--acc">%s</span>'
+        '<h3>%s</h3><p>%s</p><span class="post-meta"><span>%s</span></span>'
+        '<span class="promo-link">%s <span aria-hidden="true">↗</span></span></a></article>'
+        '<article class="term-card"><a href="%s"><span class="badge badge--acc">%s</span>'
+        '<h3>%s</h3><p>%s</p><span class="post-meta"><span>%s</span></span>'
+        '<span class="promo-link">%s <span aria-hidden="true">↗</span></span></a></article>'
+        '<article class="term-card"><a href="%s"><span class="badge badge--lav">%s</span>'
+        '<h3>%s</h3><p>%s</p>'
+        '<span class="promo-link">%s <span aria-hidden="true">↗</span></span></a></article>'
         '</div>') % (
         u(loc, "/blog/zero-trust-five-phases"), esc(b1),
         esc("Zero Trust : cinq phases qui comptent vraiment" if loc == "fr" else "Zero Trust: five phases that actually matter"),
-        esc("La trajectoire Zero Trust décrite en cinq phases, sans théorie inutile." if loc == "fr" else "The Zero Trust journey, broken into five phases, without the theory."),
-        esc(read),
+        esc(d1), esc("18 Nov 2026" if loc == "en" else "18 nov. 2026"), esc(read),
         u(loc, "/blog/ransomware-defense-fundamentals"), esc(b1),
         esc("Défense contre le ransomware : préparer, détecter, répondre" if loc == "fr" else "Ransomware defense: prepare, detect, respond"),
-        esc("Préparer, détecter et répondre — la chaîne complète, étape par étape." if loc == "fr" else "Prepare, detect and respond — the full chain, step by step."),
-        esc(read),
+        esc(d2), esc("27 Oct 2026" if loc == "en" else "27 oct. 2026"), esc(read),
         u(loc, "/resources/glossary"), esc(b2),
         esc("Glossaire de la cybersécurité" if loc == "fr" else "Cybersecurity glossary"),
-        esc(g_d), esc(browse))
+        esc(g_d), esc("Parcourir" if loc == "fr" else "Browse"))
     body += section(news_t, news_cards, sub=news_s, cls="alt")
+    # 11 — join band
+    body += T.join_band(loc)
     home_title = ("Harch Security — sécurité d'entreprise, de bout en bout" if loc == "fr"
                   else "Harch Security — enterprise security, end to end")
     return page(loc, "", home_title, C.UI[loc]["meta_desc_home"], body, [], is_home=True)
@@ -754,6 +749,33 @@ def render_industries_hub(loc):
                 u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/solutions"), ui["buttons"]["see_all_solutions"])
     lc = [(u(loc, "/industries/" + i["slug"]), i[loc]["title"], i[loc]["claim"]) for i in INDUSTRIES]
     body += section("By industry" if loc == "en" else "Par secteur", link_cards(lc))
+    # Sector deep-dive previews — real priorities from the data modules
+    FEAT_IND = ["financial-services", "healthcare", "public-sector", "manufacturing", "retail-ecommerce", "energy-utilities"]
+    if loc == "fr":
+        dd_t = "Trois secteurs, trois priorités"
+        dd_s = "Un aperçu des priorités de sécurité par secteur — chaque secteur a sa page détaillée."
+        see = "Voir le programme sectoriel"
+        prio_l = "Priorités"
+    else:
+        dd_t = "Three sectors, three priorities"
+        dd_s = "A preview of security priorities by sector — every sector has its detailed page."
+        see = "See the sector program"
+        prio_l = "Priorities"
+    dd_cards = []
+    for slug in FEAT_IND:
+        ind = IBY.get(slug)
+        if not ind:
+            continue
+        pr = ind[loc].get("priorities", [])[:2]
+        pr_html = "".join("<li>%s</li>" % esc(t) for t, _d in pr)
+        dd_cards.append(
+            ('<article class="dd-card"><h3><a href="%s">%s</a></h3>'
+             '<p class="dd-k">%s</p><ul class="dd-list">%s</ul>'
+             '<a class="text-link" href="%s">%s <span aria-hidden="true">→</span></a></article>') % (
+            u(loc, "/industries/" + slug), esc(ind[loc]["title"]),
+            esc(prio_l), pr_html,
+            u(loc, "/industries/" + slug), esc(see)))
+    body += section(dd_t, '<div class="dd-grid">%s</div>' % "".join(dd_cards), cls="alt", sub=dd_s)
     return page(loc, "/industries", C.UI[loc]["nav"]["industries"] + BRAND_TAIL[loc],
                 "Sector security programs: financial services, healthcare, public sector, retail, manufacturing, energy, education, transportation, SMB." if loc == "en" else "Programmes sectoriels : services financiers, santé, secteur public, retail, industrie, énergie, enseignement, transport, PME.",
                 body, [("Industries", "/industries")] if loc == "en" else [("Secteurs", "/industries")])
@@ -846,7 +868,7 @@ def render_services_hub(loc):
     lc = [(u(loc, "/services/" + s["slug"]), s[loc]["title"], s[loc]["claim"]) for s in SERVICES]
     body += section("Service catalog" if loc == "en" else "Catalogue de services", link_cards(lc))
     body += section("Under attack?" if loc == "en" else "Sous attaque ?",
-                    '<div class="incident-box"><div><h3>%s</h3><p>%s</p></div><a class="btn btn-light" href="%s">%s</a></div>' % (
+                    '<div class="incident-box"><div><h3>%s</h3><p>%s</p></div><a class="btn btn-primary" href="%s">%s</a></div>' % (
                       "24/7 incident response" if loc == "en" else "Réponse aux incidents 24h/24",
                       "If an incident is in progress, contact us — incident mail is triaged first, at any hour." if loc == "en" else "Si un incident est en cours, écrivez-nous — le courrier incident est trié en premier, à toute heure.",
                       u(loc, "/services/incident-response"), ui["topbar"]["under_attack"]), cls="alt")
@@ -1159,6 +1181,30 @@ def _company_body(loc, key):
         body += section("Principles" if loc == "en" else "Principes", cards(d["values"]), cls="alt")
     if "points" in d:
         body += section("Details" if loc == "en" else "Détails", cards(d["points"]))
+    if key == "newsroom":
+        if loc == "fr":
+            notes_t = "Dernières notes"
+            notes_s = "En attendant les annonces officielles : nos notes éducatives, publiées quand elles sont prêtes."
+        else:
+            notes_t = "Latest notes"
+            notes_s = "While official announcements are pending: our educational notes, published when they are ready."
+        import site_data_sections as _SEC
+        posts = [(u(loc, "/blog/" + p["slug"]), p[loc]["title"], p[loc]["claim"]) for p in _SEC.POSTS]
+        body += section(notes_t, link_cards(posts), cls="alt", sub=notes_s)
+    if key == "careers":
+        if loc == "fr":
+            roles_t = "Postes ouverts"
+            roles_d = "Aucun poste publié pour l'instant — nous recrutons avec discernement, rôle par rôle. Écrivez-nous : les candidatures spontanées sérieuses reçoivent une réponse."
+            roles_cta = "Écrire à l'équipe"
+        else:
+            roles_t = "Open roles"
+            roles_d = "No published roles yet — we hire deliberately, role by role. Write to us: serious spontaneous applications get an answer."
+            roles_cta = "Write to the team"
+        body += ('<section class="section alt"><div class="container">'
+                 '<div class="dd-grid"><article class="dd-card"><h3>%s</h3>'
+                 '<p>%s</p>'
+                 '<a class="btn btn-primary" href="mailto:%s"><span>%s</span></a></article></div></div></section>') % (
+            esc(roles_t), esc(roles_d), C.SITE["email"], esc(roles_cta))
     if "apply" in d:
         body += '<section class="section alt"><div class="container"><div class="prose"><p><strong>%s</strong> — <a class="text-link" href="mailto:%s">%s</a></p></div></div></section>' % (
             esc(d["apply"]), C.SITE["email"], C.SITE["email"])
@@ -1218,6 +1264,7 @@ def root_redirect():
 </html>"""
 
 def render_404():
+    logo = T.logo_svg(dark=True, small=True)
     return """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1230,20 +1277,19 @@ def render_404():
 </head>
 <body class="body-404">
 <main class="wrap-404">
-<a class="logo-404" href="/en/" aria-label="Harch Security">
-<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="hxg404" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E6D68"/><stop offset="1" stop-color="#123F47"/></linearGradient></defs><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z" fill="url(#hxg404)"/><path d="M8.6 8.2v7.6M15.4 8.2v7.6M8.6 12h6.8" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" fill="none"/></svg>
-<span>HARCH SECURITY</span></a>
+<a class="logo-404" href="/en/" aria-label="Harch Security">%s</a>
+<p class="eyebrow">404 — Signal lost</p>
 <p class="code-404">404</p>
-<h1>Page not found · Page introuvable</h1>
-<p>The page you requested does not exist. La page demandée n'existe pas.</p>
+<h1 class="t-page-s">Page not found · Page introuvable</h1>
+<p class="tip">The page you requested does not exist. · La page demandée n'existe pas.</p>
 <div class="cta-actions">
-<a class="btn btn-primary" href="/en/">English site</a>
-<a class="btn btn-ghost" href="/fr/">Site en français</a>
-<a class="btn btn-ghost" href="/en/contact">Contact</a>
+<a class="btn btn-primary" href="/en/"><span>English site</span></a>
+<a class="btn btn-outline" href="/fr/"><span>Site en français</span></a>
+<a class="btn btn-outline" href="/en/contact"><span>Contact</span></a>
 </div>
 </main>
 </body>
-</html>"""
+</html>""" % logo
 
 def build_sitemap(entries):
     out = ['<?xml version="1.0" encoding="UTF-8"?>',

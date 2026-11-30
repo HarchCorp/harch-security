@@ -17,7 +17,7 @@ operating. No production AI provider is activated; the GLM connector is
    clusters, 302 language-negotiation root. Every claim carries an honesty
    label — implemented / in development / long-term — and no client,
    certification, PASSI or partnership is ever invented. Committed build
-   snapshots: `site/` (v2), `harch-test/` (flagship full build), `site_v4/`.
+   snapshots: `site/` (v2), `harch-test/` (flagship full build), `site_v4/`, `site_v10/` (current).
 2. **Harch Platform** (`/login` → `/console`) — operator application with:
    - Client, engagement and authorization management
    - Mission management with an enforced state machine
@@ -41,6 +41,13 @@ headers. Non-deployable trees are excluded via `.vercelignore`.
 ## Regenerating the site
 
     python3 site/src/harch/build_v4.py          # base build + v4 sections + sitemap
+
+Design system: v10 “Chergui” — reverse-engineered from harmattan.ai visual
+language (see `docs/design-system-v10-chergui.md`): warm near-black `#0c0c0c`
++ beige `#eee9e5` section rhythm, acid `#fcff55` accent, Figtree + IBM Plex
+Mono (■ square-glyph eyebrows, fluid `1vw` rem scale), split-cell buttons,
+tonal bands, hairline feature lists, floating pill nav with mega dropdowns,
+original “Sweep” radar logo. 266 pages, EN/FR 1:1 parity, zero broken links.
     python3 site/src/harch/build_site.py        # base build only
     python3 site/src/harch/build_dictionary.py  # regenerates docs/en-fr-dictionary.md
 
