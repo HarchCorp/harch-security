@@ -73,27 +73,32 @@ def page_url(loc, path=""):
     return "%s/%s%s" % (D, loc, path)
 
 # ---------------------------------------------------------------------------
-# Brand mark — emerald cloud with a white H (Harch identity, v8).
-CLOUD_PATH = ("M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 "
-              "2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 "
-              "0-2.64-2.05-4.78-4.65-4.96z")
+# Brand mark — v9 "Meridian" Slab Cloud: flat-bottom cloud with a squared
+# right edge; a bold H floats in negative space, clear of every edge.
+CLOUD_PATH = ("M4 26 L4 20.6 C4 16.9 6.8 13.9 10.5 13.4 "
+              "C11.3 9.1 15 5.8 19.3 5.8 C23.5 5.8 27 9.2 27 13.4 L27 26 Z "
+              "M11.8 12.8 L14.2 12.8 L14.2 17.2 L19.4 17.2 L19.4 12.8 "
+              "L21.8 12.8 L21.8 23.6 L19.4 23.6 L19.4 19.5 L14.2 19.5 "
+              "L14.2 23.6 L11.8 23.6 Z")
 
-def _cloud_svg(cls):
-    """Emerald-gradient cloud + ivory H. Unique gradient id per instance."""
+def _cloud_svg(cls, dark=False):
+    """Slab cloud + negative-space H. Light: petrol gradient. Dark: ivory mass."""
     i = next(_logo_seq)
-    return ('<svg class="%s" viewBox="0 0 24 24" fill="none" aria-hidden="true">'
+    if dark:
+        return ('<svg class="%s" viewBox="0 0 32 32" fill="none" aria-hidden="true">'
+                '<path fill="#F7F6F2" fill-rule="evenodd" d="%s"/></svg>') % (cls, CLOUD_PATH)
+    return ('<svg class="%s" viewBox="0 0 32 32" fill="none" aria-hidden="true">'
             '<defs><linearGradient id="hxg%d" x1="0" y1="0" x2="0" y2="1">'
-            '<stop offset="0" stop-color="#0F8A5F"/><stop offset="1" stop-color="#0A5B41"/>'
+            '<stop offset="0" stop-color="#1E6D68"/><stop offset="1" stop-color="#123F47"/>'
             '</linearGradient></defs>'
-            '<path d="%s" fill="url(#hxg%d)"/>'
-            '<path d="M8.6 8.2v7.6M15.4 8.2v7.6M8.6 12h6.8" stroke="#FFFFFF" '
-            'stroke-width="2.1" stroke-linecap="round" fill="none"/></svg>') % (cls, i, CLOUD_PATH, i)
+            '<path fill="url(#hxg%d)" fill-rule="evenodd" d="%s"/></svg>') % (
+        cls, i, i, CLOUD_PATH)
 
 import itertools
 _logo_seq = itertools.count(1)
 
 def logo_svg(cls="logo-mark"):
-    """Cloud + H monogram on the Harch emerald (v8 identity)."""
+    """Cloud + H monogram on the Harch petrol (v9 identity)."""
     return _cloud_svg(cls)
 
 # ---------------------------------------------------------------------------
@@ -118,7 +123,7 @@ def _head(loc, path, title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<meta name="theme-color" content="#0C221A">
+<meta name="theme-color" content="#101B24">
 <link rel="stylesheet" href="/assets/css/main.css">
 </head>"""
 
@@ -203,18 +208,32 @@ def _nav(loc):
         for gslug in glist:
             gname = GROUPS[gslug][0 if loc == "en" else 1]
             links = [(p[loc]["title"], p["slug"]) for p in prods_by_group[gslug][:4]]
-            blocks.append('<p class="mega-col-h"><a href="%s">%s<span>%s</span></a></p><ul>%s</ul>' % (
+            blocks.append('<p class="mega-col-h"><a href="%s">%s<span>%s</span><b class="mega-n">%d</b></a></p><ul>%s</ul>' % (
                 u(loc, "/products/" + gslug), icon(GROUP_ICON[gslug], "ico ico-sm"), esc(gname),
+                len(prods_by_group[gslug]),
                 "".join('<li><a href="%s">%s</a></li>' % (u(loc, "/products/" + slug), esc(t)) for t, slug in links)))
         cols.append('<div class="mega-col">%s</div>' % "".join(blocks))
     all_label = ui["footer"]["all_products"]
+    if loc == "fr":
+        feat_b = "En vedette"; feat_t = "Zero Trust : cinq phases qui comptent"
+        feat_d = "La trajectoire complète, sans théorie inutile."; feat_l = "Lire le guide"
+    else:
+        feat_b = "Featured"; feat_t = "Zero Trust: five phases that matter"
+        feat_d = "The complete journey, without the theory."; feat_l = "Read the guide"
+    feat = ('<div class="mega-feat">'
+            '<a class="mega-feat-a" href="%s"><span class="mega-feat-b">%s</span>'
+            '<span class="mega-feat-t">%s</span><span class="mega-feat-d">%s</span>'
+            '<span class="mega-feat-l">%s →</span></a>'
+            '<a class="mega-feat-cta" href="%s">%s</a></div>') % (
+        u(loc, "/blog/zero-trust-five-phases"), esc(feat_b), esc(feat_t),
+        esc(feat_d), esc(feat_l), u(loc, "/get-started"), esc(ui["buttons"]["demo"]))
     all_row = ('<div class="mega-all"><a class="mega-all-main" href="%s">%s</a>'
                '<a href="%s">%s</a><a href="%s">%s</a><a href="%s">%s</a></div>') % (
         u(loc, "/products"), esc(all_label),
         u(loc, "/solutions"), esc(ui["nav"]["solutions"]),
         u(loc, "/services"), esc(ui["nav"]["services"]),
         u(loc, "/get-started"), esc(ui["topbar"]["get_started"]))
-    products_mega = '<div class="mega mega-prod"><div class="mega-cols">%s</div>%s</div>' % ("".join(cols), all_row)
+    products_mega = '<div class="mega mega-prod"><div class="mega-cols">%s</div>%s%s</div>' % ("".join(cols), feat, all_row)
 
     # Solutions mega — two columns + closing band
     sol_links = [(s[loc]["title"], s["slug"]) for s in SOLUTIONS]
@@ -294,7 +313,7 @@ def _header(loc, path=""):
       <span class="brand-txt"><strong>HARCH</strong><span class="brand-sub">SECURITY</span></span>
     </a>
     <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><span></span><span></span><span></span></button>
-    <div class="nav-wrap" id="mainnav">{_nav(loc)}</div>
+    <div class="nav-wrap" id="mainnav">{_nav(loc)}<div class="drawer-cta"><a class="btn btn-primary" href="{u(loc, '/get-started')}">{esc(ui['buttons']['demo'])}</a><a class="btn btn-outline" href="{u(loc, '/contact')}">{esc(ui['buttons']['contact'])}</a></div></div>
     <button class="search-btn" data-search-open aria-label="{esc(s_lab)}" title="{esc(s_lab)}">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
     </button>
@@ -483,9 +502,11 @@ def _cta_band(loc):
         esc(s["cta_card2_t"]), esc(s["cta_card2_d"]), u(loc, "/solutions"), esc(s["cta_card2_l"]),
         esc(s["cta_card3_t"]), esc(s["cta_card3_d"]), u(loc, "/contact"), esc(s["cta_card3_l"]),
     )
-    return ('<section class="cta-band"><div class="container cta-in">'
+    return ('<section class="cta-band"><svg class="cta-mark" viewBox="0 0 32 32" aria-hidden="true">'
+            '<path fill="none" stroke="#F7F6F2" stroke-width=".55" fill-rule="evenodd" d="%s"/></svg>'
+            '<div class="container cta-in">'
             '<h2>%s</h2><p class="cta-lede">%s</p><div class="cta-cards">%s</div></div></section>'
-            % (esc(k), esc(t), cards))
+            % (CLOUD_PATH, esc(k), esc(t), cards))
 
 def _site_chrome(loc):
     """Global widgets: scroll progress, back-to-top, search overlay."""

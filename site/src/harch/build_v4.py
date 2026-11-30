@@ -100,9 +100,16 @@ def render_blog_hub(loc):
 def render_blog_post(loc, p):
     ui = C.UI[loc]; d = p[loc]
     date_label = ("29 November 2026" if loc == "en" else "29 novembre 2026") + " — Harch Security"
+    words = len((d["intro"] + " " + " ".join(x for _, x in d["sections"]) + " " + d["close"]).split())
+    mins = max(2, int(round(words / 200.0)))
+    read_l = ("%d min de lecture" if loc == "fr" else "%d min read") % mins
     body = hero(loc, "Blog" if loc == "en" else "Blog", d["title"], d["claim"],
                 u(loc, "/get-started"), ui["buttons"]["demo"],
                 u(loc, "/blog"), ui["buttons"]["view_all"])
+    body += ('<section class="post-meta-sec"><div class="container">'
+             '<p class="post-meta"><span>%s</span><i class="post-meta-dot" aria-hidden="true"></i>'
+             '<span class="post-meta-read">%s</span></p></div></section>') % (
+        esc(date_label), esc(read_l))
     inner = ['<p><em>%s</em></p><p>%s</p>' % (esc(date_label), esc(d["intro"]))]
     for t, x in d["sections"]:
         inner.append('<h2>%s</h2><p>%s</p>' % (esc(t), esc(x)))

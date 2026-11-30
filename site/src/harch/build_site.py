@@ -114,39 +114,39 @@ ZIGZAG = {
 
 _ZZ_SVGS = {
  "connect": """<svg viewBox="0 0 460 340" fill="none" aria-hidden="true">
-<g stroke="#0E7A55" stroke-width="1.8">
+<g stroke="#17595A" stroke-width="1.8">
 <circle cx="230" cy="170" r="104" stroke-dasharray="3 7" opacity=".5"/>
-<rect x="168" y="112" width="124" height="116" rx="16" fill="#E9F5EE"/>
-<path d="M200 160v36M260 160v36M200 178h60" stroke="#0E7A55" stroke-width="7" stroke-linecap="round"/>
+<rect x="168" y="112" width="124" height="116" rx="16" fill="#DCEBE7"/>
+<path d="M200 160v36M260 160v36M200 178h60" stroke="#17595A" stroke-width="7" stroke-linecap="round"/>
 <path d="M120 78 176 132M340 78 284 132M120 262 176 208M340 262 284 208" stroke-dasharray="2 6"/>
 </g>
-<g fill="#fff" stroke="#0E7A55" stroke-width="1.8">
+<g fill="#fff" stroke="#17595A" stroke-width="1.8">
 <circle cx="92" cy="62" r="26"/><circle cx="368" cy="62" r="26"/>
 <circle cx="92" cy="278" r="26"/><circle cx="368" cy="278" r="26"/>
 </g>
-<g stroke="#0E7A55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<g stroke="#17595A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
 <path d="M84 62h16M92 54v16"/>
 <path d="M360 70a8 8 0 100-16 10 10 0 0120 4 6 6 0 01-2 12z"/>
 <path d="M84 278h16M92 270v16M86 286l12-16"/>
 <path d="M362 286h12M362 270h12M362 270l12 16-4-4"/>
 </g></svg>""",
  "protect": """<svg viewBox="0 0 460 340" fill="none" aria-hidden="true">
-<g stroke="#0E7A55" stroke-width="1.8">
-<path d="M230 46l76 30v62c0 46-32 84-76 98-44-14-76-52-76-98V76z" fill="#E9F5EE"/>
+<g stroke="#17595A" stroke-width="1.8">
+<path d="M230 46l76 30v62c0 46-32 84-76 98-44-14-76-52-76-98V76z" fill="#DCEBE7"/>
 <path d="M196 152l24 26 46-52" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M110 286h240" />
 <path d="M148 286a82 26 0 01212 0" stroke-dasharray="3 7" opacity=".55"/>
-<circle cx="110" cy="286" r="5" fill="#0E7A55"/><circle cx="230" cy="270" r="5" fill="#0E7A55"/><circle cx="350" cy="286" r="5" fill="#0E7A55"/>
+<circle cx="110" cy="286" r="5" fill="#17595A"/><circle cx="230" cy="270" r="5" fill="#17595A"/><circle cx="350" cy="286" r="5" fill="#17595A"/>
 </g></svg>""",
  "ai": """<svg viewBox="0 0 460 340" fill="none" aria-hidden="true">
-<g stroke="#0E7A55" stroke-width="1.8">
-<rect x="170" y="110" width="120" height="120" rx="18" fill="#E9F5EE"/>
+<g stroke="#17595A" stroke-width="1.8">
+<rect x="170" y="110" width="120" height="120" rx="18" fill="#DCEBE7"/>
 <rect x="196" y="136" width="68" height="68" rx="10"/>
 <path d="M230 96v14M230 230v14M156 170h14M290 170h14M196 96v14M264 96v14M196 230v14M264 230v14M156 124h14M290 124h14M156 216h14M290 216h14"/>
 <path d="M120 60 170 100M340 60 290 100M120 280 170 240M340 280 290 240" stroke-dasharray="2 6"/>
 </g>
-<g fill="#0E7A55"><circle cx="110" cy="52" r="6"/><circle cx="350" cy="52" r="6"/><circle cx="110" cy="288" r="6"/><circle cx="350" cy="288" r="6"/></g>
-<path d="M230 156l5 12 12 2-9 9 2 13-10-6-10 6 2-13-9-9 12-2z" fill="#0E7A55"/></svg>""",
+<g fill="#17595A"><circle cx="110" cy="52" r="6"/><circle cx="350" cy="52" r="6"/><circle cx="110" cy="288" r="6"/><circle cx="350" cy="288" r="6"/></g>
+<path d="M230 156l5 12 12 2-9 9 2 13-10-6-10 6 2-13-9-9 12-2z" fill="#17595A"/></svg>""",
 }
 _ZZ_ART = ["connect", "protect", "ai"]
 
@@ -293,6 +293,62 @@ def _diag_module(loc):
         esc(title), esc(sub), step_html, esc(out_k), esc(reset), esc(ph),
         json.dumps(data, ensure_ascii=False))
 
+def _architecture_section(loc):
+    """Interactive architecture explorer — the seven domains of the program,
+    stacked as selectable slabs with a live detail panel (home showpiece)."""
+    prods_by_group = {}
+    for p in PRODUCTS:
+        prods_by_group.setdefault(p["group"], []).append(p)
+    if loc == "fr":
+        kick = "L'architecture du programme"
+        title = "Sept domaines qui se renforcent"
+        lede = "Chaque domaine du programme Harch renforce les autres — sélectionnez un domaine pour voir son rôle et ses capacités."
+        role = "Rôle du domaine"
+        caps_l = "Capacités"
+        cta = "Explorer ce domaine"
+        auto = "Parcours automatique — cliquez pour prendre la main"
+    else:
+        kick = "The program architecture"
+        title = "Seven domains that reinforce each other"
+        lede = "Every Harch domain strengthens the others — select a domain to see its role and capabilities."
+        role = "Domain role"
+        caps_l = "Capabilities"
+        cta = "Explore this domain"
+        auto = "Auto-tour running — click to take over"
+    slabs = []
+    panels = []
+    for gi, gslug in enumerate(GROUPS):
+        gname = GROUPS[gslug][loc == "fr"]
+        n = len(prods_by_group.get(gslug, []))
+        active = " is-on" if gi == 0 else ""
+        slabs.append(
+            '<button type="button" class="arch-slab%s" data-arch="%s" id="arch-tab-%s"'
+            ' aria-controls="arch-panel-%s" aria-expanded="%s">'
+            '%s<span class="arch-slab-txt"><strong>%s</strong><em>%d %s</em></span>'
+            '<span class="arch-slab-n" aria-hidden="true">%02d</span></button>' % (
+                active, gslug, gslug, gslug, "true" if gi == 0 else "false",
+                icon(GROUP_ICON[gslug], "ico arch-slab-ico"), esc(gname), n,
+                esc(("capacités" if loc == "fr" else "capabilities")), gi + 1))
+        chips = "".join('<a class="arch-chip" href="%s">%s</a>' % (
+            u(loc, "/products/" + p["slug"]), esc(p[loc]["title"])) for p in prods_by_group.get(gslug, []))
+        panels.append(
+            '<div class="arch-panel%s" id="arch-panel-%s" role="region" aria-labelledby="arch-tab-%s"%s>'
+            '<p class="arch-panel-k">%s</p><h3>%s</h3><p>%s</p>'
+            '<p class="arch-caps-l">%s · %d</p><div class="arch-chips">%s</div>'
+            '<a class="btn btn-outline btn-arch" href="%s">%s</a></div>' % (
+                " is-on" if gi == 0 else "", gslug, gslug, "" if gi == 0 else ' hidden',
+                esc(role), esc(gname), esc(GROUP_INTRO[gslug][loc == "fr"]),
+                esc(caps_l), n, chips,
+                u(loc, "/products/" + gslug), esc(cta)))
+    return ('<section class="arch-sec"><div class="container">'
+            '<div class="section-head"><p class="arch-k">%s</p><h2 class="arch-h">%s</h2>'
+            '<p class="arch-lede">%s</p></div>'
+            '<div class="arch" data-arch data-auto-note="%s">'
+            '<div class="arch-stack" role="tablist" aria-label="%s">%s</div>'
+            '<div class="arch-panels">%s</div>'
+            '</div></div></section>') % (
+        esc(kick), esc(title), esc(lede), esc(auto), esc(title), "".join(slabs), "".join(panels))
+
 def _zigzag_row(loc, i, data):
     kicker, h2, p, cta, cta_h, link, link_h, also1, also2 = data
     flip = ' zz-flip' if i % 2 == 1 else ''
@@ -403,19 +459,8 @@ def render_home(loc):
                   "A security model that follows the user — office, home or airport.")]
     body += section(bring_t, link_cards([(u(loc, h), t, d) for t, h, d in bring]),
                     sub=bring_s)
-    # Seven domains grid (2 full rows of cards) + wide A–Z closing card
-    domains = []
-    for g in GROUPS:
-        gname = GROUPS[g][0 if loc == "en" else 1]
-        domains.append((u(loc, "/products/" + g), gname, GROUP_INTRO[g][loc == "fr"]))
-    az_card = ('<a class="card card-link card-wide" href="%s">'
-               '<span class="card-ico">%s</span>'
-               '<span class="card-wide-txt"><h3>%s</h3><p>%s</p></span>'
-               '<span class="card-more" aria-hidden="true">→</span></a>') % (
-               u(loc, "/products"), icon("doc"), esc(all_az), esc(all_az_d))
-    domains_grid = link_cards(domains)
-    domains_grid = domains_grid[:domains_grid.rfind("</div>")] + az_card + "</div>"
-    body += section(pillars_t, domains_grid, sub=pillars_s, cls="alt")
+    # Interactive architecture explorer — the seven domains, selectable slabs
+    body += _architecture_section(loc)
     # Services — six cards, two full rows
     srv = [(u(loc, "/services/" + s["slug"]), s[loc]["title"], s[loc]["claim"]) for s in SERVICES[:6]]
     body += section(C.UI[loc]["nav"]["services"], link_cards(srv), sub=h["services_intro"])
@@ -456,9 +501,68 @@ def render_home(loc):
 def render_products_hub(loc):
     ui = C.UI[loc]
     title = C.UI[loc]["nav"]["products"] + (": A–Z" if loc == "en" else " : A–Z")
+    if loc == "fr":
+        xp_t = "Explorer par domaine"
+        xp_s = "Sept domaines, trente et une capacités — sélectionnez un domaine pour voir sa carte et ses capacités."
+        az_t = "Catalogue A–Z"
+        view_l = "Vue"
+        n_shown = "%d capacités affichées" % len(PRODUCTS)
+        empty_t = "Aucun résultat"
+        empty_d = "Aucune capacité ne correspond à ces filtres."
+        empty_r = "Réinitialiser les filtres"
+        in_domain = "Dans ce domaine"
+        see_domain = "Voir le domaine"
+    else:
+        xp_t = "Explore by domain"
+        xp_s = "Seven domains, thirty-one capabilities — select a domain to see its map and capabilities."
+        az_t = "A–Z catalog"
+        view_l = "View"
+        n_shown = "%d capabilities shown" % len(PRODUCTS)
+        empty_t = "No results"
+        empty_d = "No capability matches these filters."
+        empty_r = "Reset filters"
+        in_domain = "In this domain"
+        see_domain = "See domain"
+    prods_by_group = {}
+    for p in PRODUCTS:
+        prods_by_group.setdefault(p["group"], []).append(p)
     body = hero(loc, "Products" if loc == "en" else "Produits", title if loc == "en" else "Produits : A–Z",
                 C.UI[loc]["buttons"]["see_all_products"] + "" if False else ("Complete capability coverage across seven security domains." if loc == "en" else "Une couverture complète sur sept domaines de sécurité."),
                 u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["contact"])
+    # ---- Capability Explorer (rail + domain panels)
+    rail = []
+    panels = []
+    for gi, gslug in enumerate(GROUPS):
+        gname = GROUPS[gslug][0 if loc == "en" else 1]
+        prods = prods_by_group.get(gslug, [])
+        active = " is-on" if gi == 0 else ""
+        rail.append('<button type="button" class="xp-rail-btn%s" data-xp="%s"'
+                    ' id="xp-tab-%s" aria-controls="xp-panel-%s" aria-expanded="%s">'
+                    '%s<span class="xp-rail-txt"><strong>%s</strong><em>%d %s</em></span>'
+                    '<span class="xp-rail-a" aria-hidden="true">→</span></button>' % (
+                    active, gslug, gslug, gslug, "true" if gi == 0 else "false",
+                    icon(GROUP_ICON[gslug], "ico ico-sm xp-rail-ico"), esc(gname), len(prods),
+                    esc(("capacités" if loc == "fr" else "capabilities"))))
+        cells = "".join(
+            '<article class="card xp-card"><a href="%s"><span class="card-ico">%s</span>'
+            '<h3>%s</h3><p>%s</p></a></article>' % (
+                u(loc, "/products/" + p["slug"]), icon(T.SECTION_ICON[pi % len(T.SECTION_ICON)]),
+                esc(p[loc]["title"]), esc(p[loc]["claim"])) for pi, p in enumerate(prods))
+        panels.append(
+            '<div class="xp-panel%s" id="xp-panel-%s" role="region" aria-labelledby="xp-tab-%s"%s>'
+            '<div class="xp-panel-head"><div><p class="xp-panel-k">%s</p><h3>%s</h3></div>'
+            '<a class="text-link" href="%s">%s <span aria-hidden="true">→</span></a></div>'
+            '<p class="xp-panel-d">%s</p>'
+            '<div class="grid cards xp-grid">%s</div></div>' % (
+                " is-on" if gi == 0 else "", gslug, gslug, "" if gi == 0 else ' hidden',
+                esc(in_domain), esc(gname),
+                u(loc, "/products/" + gslug), esc(see_domain),
+                esc(GROUP_INTRO[gslug][loc == "fr"]), cells))
+    explorer = ('<div class="xp" data-xp-root>'
+                '<div class="xp-rail" role="tablist" aria-label="%s">%s</div>'
+                '<div class="xp-panels">%s</div></div>') % (
+        esc(xp_t), "".join(rail), "".join(panels))
+    # ---- A–Z catalog (kept, toggleable)
     chips = ['<button class="chip is-on" data-filter="all">%s</button>' % esc(ui["filter_all"])]
     for g in GROUPS:
         chips.append('<button class="chip" data-filter="%s">%s</button>' % (g, esc(GROUPS[g][0 if loc == "en" else 1])))
@@ -469,17 +573,7 @@ def render_products_hub(loc):
     for p in sorted(PRODUCTS, key=lambda x: _sortkey(x[loc]["title"])):
         cards_html.append('<article class="card az-card" data-group="%s"><a href="%s"><span class="card-ico">%s</span><h3>%s</h3><p>%s</p></a></article>' % (
             p["group"], u(loc, "/products/" + p["slug"]), icon(GROUP_ICON[p["group"]]), esc(p[loc]["title"]), esc(p[loc]["claim"])))
-    if loc == "fr":
-        n_shown = "%d capacités affichées" % len(PRODUCTS)
-        empty_t = "Aucun résultat"
-        empty_d = "Aucune capacité ne correspond à ces filtres."
-        empty_r = "Réinitialiser les filtres"
-    else:
-        n_shown = "%d capabilities shown" % len(PRODUCTS)
-        empty_t = "No results"
-        empty_d = "No capability matches these filters."
-        empty_r = "Reset filters"
-    inner = ('<div class="az-bar"><div class="chips">%s</div>'
+    az_inner = ('<div class="az-bar"><div class="chips">%s</div>'
              '<input class="az-search" type="search" placeholder="%s" data-az-search aria-label="%s"></div>'
              '<div class="grid cards" id="azGrid">%s</div>'
              '<p class="az-count" data-az-count aria-live="polite">%s</p>'
@@ -487,10 +581,54 @@ def render_products_hub(loc):
              '<button type="button" class="btn btn-outline" data-az-reset>%s</button></div>') % (
         "".join(chips), esc(ui["search_placeholder"]), esc(ui["search_placeholder"]), "".join(cards_html),
         esc(n_shown), esc(empty_t), esc(empty_d), esc(empty_r))
-    body += section("Catalogue A–Z" if loc == "fr" else "A–Z catalog", inner, cls="tight")
+    # ---- combined section with view toggle
+    inner = ('<div class="xp-toggle" role="tablist" aria-label="%s">'
+             '<button type="button" class="xp-tg is-on" data-xp-view="xp" role="tab" aria-selected="true">%s</button>'
+             '<button type="button" class="xp-tg" data-xp-view="az" role="tab" aria-selected="false">%s</button>'
+             '</div>'
+             '<div class="xp-view" data-view="xp">%s</div>'
+             '<div class="xp-view" data-view="az" hidden>%s</div>') % (
+        esc(view_l), esc(xp_t), esc(az_t), explorer, az_inner)
+    body += section(xp_t, inner, cls="tight", sub=xp_s)
     return page(loc, "/products", title + BRAND_TAIL[loc],
                 "All Harch Security products: network security, SASE and Zero Trust, endpoint and XDR, security operations, cloud security, identity security, AI security." if loc == "en" else "Tous les produits Harch Security : sécurité réseau, SASE et Zero Trust, terminaux et XDR, opérations de sécurité, sécurité du cloud, identités, IA.",
                 body, [("Products", "/products")] if loc == "en" else [("Produits", "/products")])
+
+def _group_compare(loc, gslug, prods):
+    """Side-by-side comparison of a domain's first three products — claims and
+    capability titles restated verbatim from the data modules (no invention)."""
+    if len(prods) < 3:
+        return ""
+    prods = prods[:3]
+    if loc == "fr":
+        t = "Comparatif express"
+        s = "Trois briques du domaine, côte à côte — chacune avec son rôle et ses capacités propres."
+        caps_l = "Capacités couvertes"
+        see = "Voir la fiche"
+    else:
+        t = "At a glance"
+        s = "Three building blocks of the domain, side by side — each with its own role and capabilities."
+        caps_l = "Capabilities covered"
+        see = "See the page"
+    cols = []
+    for p in prods:
+        d = p[loc]
+        caps = "".join('<li>%s</li>' % esc(c[0]) for c in d["caps"][:5])
+        cols.append(
+            '<article class="cmp-col">'
+            '<a class="cmp-t" href="%s">%s</a>'
+            '<p class="cmp-c">%s</p>'
+            '<p class="cmp-h">%s</p>'
+            '<ul class="cmp-list">%s</ul>'
+            '<a class="cmp-link" href="%s">%s <span aria-hidden="true">→</span></a>'
+            '</article>' % (
+                u(loc, "/products/" + p["slug"]), esc(d["title"]),
+                esc(d["claim"]), esc(caps_l), caps,
+                u(loc, "/products/" + p["slug"]), esc(see)))
+    return ('<section class="section reveal cmp-sec" id="comparatif"><div class="container">'
+            '<div class="section-head"><h2>%s</h2><p class="lede">%s</p></div>'
+            '<div class="cmp-grid">%s</div></div></section>') % (
+        esc(t), esc(s), "".join(cols))
 
 def render_group_hub(loc, gslug):
     gname = GROUPS[gslug][0 if loc == "en" else 1]
@@ -501,6 +639,7 @@ def render_group_hub(loc, gslug):
                 u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/products"), ui["buttons"]["see_all_products"])
     lc = [(u(loc, "/products/" + p["slug"]), p[loc]["title"], p[loc]["claim"]) for p in prods]
     body += section(ui["sections"]["in_this_group"], link_cards(lc))
+    body += _group_compare(loc, gslug, prods)
     sols = solutions_using(loc, gslug)
     if not sols:
         sols = [(s[loc]["title"], "/solutions/" + s["slug"]) for s in SOLUTIONS[:4]]
@@ -527,17 +666,68 @@ def render_product(loc, p):
     if p["slug"] in GBY:
         g = GBY[p["slug"]]
         body += section(C.UI[loc]["footer"]["glossary"],
-                        '<p class="lede-center"><a class="text-link" href="%s">%s →</a></p>' % (u(loc, "/resources/glossary/" + g["slug"]), (C.UI[loc]["sections"]["what_is"].format(t=g[loc]["term"]))))
+                        '<p class="lede-center"><a class="text-link tip" href="%s" data-tip="%s">%s →</a></p>' % (
+                            u(loc, "/resources/glossary/" + g["slug"]), esc(g[loc]["definition"]),
+                            (C.UI[loc]["sections"]["what_is"].format(t=g[loc]["term"]))))
     return page(loc, "/products/" + p["slug"], d["title"] + BRAND_TAIL[loc], cut(d["claim"] + " " + d["intro"]),
                 body, [("Products" if loc == "en" else "Produits", "/products"), (gname, "/products/" + p["group"]), (d["title"], None)])
 
+SOLUTION_FAMILIES = [
+    ("access", ("Accès et mobilité", "Access & mobility"),
+     ["zero-trust-transformation", "sase-adoption", "hybrid-workforce-security"]),
+    ("defend", ("Défendre et répondre", "Defend & respond"),
+     ["ransomware-defense", "soc-modernization"]),
+    ("build", ("Cloud et innovation", "Cloud & innovation"),
+     ["cloud-migration-security", "secure-ai-adoption", "ot-industrial-security"]),
+]
+
 def render_solutions_hub(loc):
     ui = C.UI[loc]
+    prods_by_group = {}
+    for p in PRODUCTS:
+        prods_by_group.setdefault(p["group"], []).append(p)
+    if loc == "fr":
+        exp_t = "Trouvez la solution qui correspond à votre besoin"
+        exp_s = "Trois familles de résultats — filtrez pour voir les programmes qui y mènent."
+        fam_all = "Tous les programmes"
+        by_need = "Par besoin"
+        sol_in = "Programmes"
+        related_prods = "Capacités mobilisées"
+    else:
+        exp_t = "Find the solution that matches your need"
+        exp_s = "Three outcome families — filter to see the programs that lead there."
+        fam_all = "All programs"
+        by_need = "By need"
+        sol_in = "Programs"
+        related_prods = "Capabilities involved"
     body = hero(loc, "Solutions", C.UI[loc]["nav"]["solutions"],
                 "Programs for the outcomes organizations actually pursue." if loc == "en" else "Des programmes pour les résultats réellement poursuivis.",
                 u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["contact"])
-    lc = [(u(loc, "/solutions/" + s["slug"]), s[loc]["title"], s[loc]["claim"]) for s in SOLUTIONS]
-    body += section("Use cases" if loc == "en" else "Cas d'usage", link_cards(lc))
+    # ---- Solutions Explorer: outcome families + filtered card grid
+    fam_of = {}
+    for fkey, (fr, en), slugs in SOLUTION_FAMILIES:
+        for s in slugs:
+            fam_of[s] = fkey
+    pills = ['<button type="button" class="chip is-on" data-sol-filter="all">%s <span class="chip-n">%d</span></button>' % (esc(fam_all), len(SOLUTIONS))]
+    for fkey, labels, slugs in SOLUTION_FAMILIES:
+        pills.append('<button type="button" class="chip" data-sol-filter="%s">%s <span class="chip-n">%d</span></button>' % (
+            fkey, esc(labels[loc == "en"]), len(slugs)))
+    cards = []
+    for s in SOLUTIONS:
+        fam = fam_of.get(s["slug"], "")
+        rel = resolve_related(loc, s["related"][:3])
+        rel_links = "".join('<a class="sol-cap" href="%s">%s</a>' % (u(loc, "/products/" + r) , esc(r)) for r in [])
+        cards.append(
+            '<article class="card sol-card" data-family="%s">'
+            '<a href="%s"><span class="sol-fam">%s</span><h3>%s</h3><p>%s</p>'
+            '<span class="card-more" aria-hidden="true">→</span></a></article>' % (
+                fam, u(loc, "/solutions/" + s["slug"]),
+                esc(dict((k, l[loc == "en"]) for k, l, _ in SOLUTION_FAMILIES).get(fam, "")),
+                esc(s[loc]["title"]), esc(s[loc]["claim"])))
+    sol_inner = ('<div class="chips sol-pills" role="group" aria-label="%s">%s</div>'
+                 '<div class="grid cards sol-grid" data-sol-grid>%s</div>') % (
+        esc(by_need), "".join(pills), "".join(cards))
+    body += section(exp_t, sol_inner, cls="tight", sub=exp_s)
     ind = [(u(loc, "/industries/" + i["slug"]), i[loc]["title"], i[loc]["claim"]) for i in INDUSTRIES]
     body += section(C.UI[loc]["nav"]["industries"], link_cards(ind), cls="alt")
     return page(loc, "/solutions", C.UI[loc]["nav"]["solutions"] + BRAND_TAIL[loc],
@@ -579,11 +769,80 @@ def render_industry(loc, i):
     return page(loc, "/industries/" + i["slug"], d["title"] + BRAND_TAIL[loc], cut(d["claim"] + " " + d["intro"]),
                 body, [("Industries" if loc == "en" else "Secteurs", "/industries"), (d["title"], None)])
 
+SERVICE_JOURNEY = [
+    ("frame", ("Cadrage", "Frame"),
+     ("Le programme est défini : périmètre, priorités et contraintes, convenus par écrit.",
+      "The program is defined: scope, priorities and constraints, agreed in writing."),
+     ["virtual-ciso", "soc-assessment"]),
+    ("assess", ("Évaluation", "Assess"),
+     ("L'existant est testé et mesuré : audit, tests d'intrusion, évaluation de compromission.",
+      "The current state is tested and measured: audits, penetration tests, compromise assessment."),
+     ["penetration-testing", "compromise-assessment", "soc-assessment"]),
+    ("deploy", ("Déploiement", "Deploy"),
+     ("Les contrôles retenus sont intégrés à l'environnement réel, sans présupposer d'outils.",
+      "The selected controls are integrated into the real environment, without assuming tooling."),
+     ["virtual-ciso", "mdr"]),
+    ("operate", ("Opération", "Operate"),
+     ("Détection et réponse gérées en continu, avec une ligne incident 24 h/24.",
+      "Continuously managed detection and response, with a 24/7 incident line."),
+     ["mdr", "incident-response"]),
+    ("drill", ("Entraînement", "Drill"),
+     ("Les équipes s'exercent : tabletop, sensibilisation, retours d'expérience.",
+      "Teams rehearse: tabletop exercises, awareness, lessons learned."),
+     ["tabletop-exercises", "security-awareness-training"]),
+]
+
+def _service_journey(loc):
+    """Interactive engagement journey — how the actual services fit together."""
+    srv_by = {s["slug"]: s for s in SERVICES}
+    if loc == "fr":
+        kick = "Le déroulé d'un engagement"
+        title = "Comment les services s'articulent"
+        lede = "Du cadrage à l'entraînement — sélectionnez une étape pour voir les services concernés."
+        svc_l = "Services concernés"
+        phase = "Étape"
+    else:
+        kick = "The engagement flow"
+        title = "How the services fit together"
+        lede = "From framing to drilling — select a step to see the services involved."
+        svc_l = "Services involved"
+        phase = "Step"
+    steps = []
+    panels = []
+    for pi, (key, labels, desc, slugs) in enumerate(SERVICE_JOURNEY):
+        on = " is-on" if pi == 0 else ""
+        steps.append(
+            '<button type="button" class="jr-step%s" data-jr="%s" id="jr-tab-%s" '
+            'aria-controls="jr-panel-%s" aria-expanded="%s">'
+            '<span class="jr-dot" aria-hidden="true">%d</span>'
+            '<span class="jr-name">%s</span></button>' % (
+                on, key, key, key, "true" if pi == 0 else "false", pi + 1, esc(labels[loc == "en"])))
+        chips = "".join(
+            '<a class="arch-chip" href="%s">%s</a>' % (u(loc, "/services/" + s), esc(srv_by[s][loc]["title"]))
+            for s in slugs if s in srv_by)
+        panels.append(
+            '<div class="jr-panel%s" id="jr-panel-%s" role="region" aria-labelledby="jr-tab-%s"%s>'
+            '<p class="arch-panel-k">%s %d — %s</p><p class="jr-d">%s</p>'
+            '<p class="arch-caps-l">%s</p><div class="arch-chips">%s</div></div>' % (
+                on, key, key, "" if pi == 0 else ' hidden',
+                esc(phase), pi + 1, esc(labels[loc == "en"]), esc(desc[loc == "en"]),
+                esc(svc_l), chips))
+    return ('<section class="jr-sec"><div class="container">'
+            '<div class="section-head"><p class="arch-k">%s</p><h2 class="arch-h">%s</h2>'
+            '<p class="arch-lede">%s</p></div>'
+            '<div class="jr" data-jr-root>'
+            '<div class="jr-track" role="tablist" aria-label="%s">%s<span class="jr-line" aria-hidden="true"></span></div>'
+            '<div class="jr-panels">%s</div>'
+            '</div></div></section>') % (
+        esc(kick), esc(title), esc(lede), esc(title),
+        "".join(steps), "".join(panels))
+
 def render_services_hub(loc):
     ui = C.UI[loc]
     body = hero(loc, "Services", C.UI[loc]["nav"]["services"],
                 "Professional and managed services that test, operate and respond." if loc == "en" else "Services professionnels et gérés qui testent, opèrent et répondent.",
                 u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/get-started"), ui["topbar"]["get_started"])
+    body += _service_journey(loc)
     lc = [(u(loc, "/services/" + s["slug"]), s[loc]["title"], s[loc]["claim"]) for s in SERVICES]
     body += section("Service catalog" if loc == "en" else "Catalogue de services", link_cards(lc))
     body += section("Under attack?" if loc == "en" else "Sous attaque ?",
@@ -608,9 +867,64 @@ def render_service(loc, s):
 
 def render_resources_hub(loc):
     ui = C.UI[loc]
+    if loc == "fr":
+        lib_t = "Explorer les ressources"
+        lib_s = "Glossaire, blog et guides — tout le matériel de référence au même endroit."
+        tabs = [("all", "Tout"), ("glossary", "Glossaire"), ("blog", "Blog"), ("start", "Démarrer")]
+        search_ph = "Rechercher dans les ressources…"
+        g_badge = "Glossaire"; b_badge = "Blog"; s_badge = "Guide"
+        read = "Lire"; browse = "Parcourir"
+        empty_t = "Aucune ressource trouvée"
+        empty_d = "Essayez un autre mot-clé ou changez d'onglet."
+        n_l = "%d ressources affichées" % (len(GLOSSARY) + 3)
+        g_d = "44 termes de référence, définis clairement."
+        res_d = "Guides, articles et documents pour démarrer."
+    else:
+        lib_t = "Explore the resources"
+        lib_s = "Glossary, blog and guides — all the reference material in one place."
+        tabs = [("all", "All"), ("glossary", "Glossary"), ("blog", "Blog"), ("start", "Get started")]
+        search_ph = "Search the resources…"
+        g_badge = "Glossary"; b_badge = "Blog"; s_badge = "Guide"
+        read = "Read"; browse = "Browse"
+        empty_t = "No resources found"
+        empty_d = "Try another keyword or switch tabs."
+        n_l = "%d resources shown" % (len(GLOSSARY) + 3)
+        g_d = "44 reference terms, clearly defined."
+        res_d = "Guides, articles and documents to get started."
     body = hero(loc, "Resources" if loc == "en" else "Ressources", C.UI[loc]["nav"]["resources"],
                 "Reference material: the glossary this industry runs on, and how to start." if loc == "en" else "Matériel de référence : le glossaire sur lequel tourne cette industrie, et comment démarrer.",
                 u(loc, "/resources/glossary"), ui["footer"]["glossary"], u(loc, "/contact"), ui["buttons"]["contact"])
+    # ---- Library explorer: tabs + live search + unified grid
+    def item(href, badge, badge_cls, title, desc, cta, kind):
+        return ('<article class="card lib-card" data-lib-kind="%s"><a href="%s">'
+                '<span class="badge %s">%s</span><h3>%s</h3><p>%s</p>'
+                '<span class="promo-link">%s <span aria-hidden="true">→</span></span></a></article>' % (
+                kind, href, badge_cls, esc(badge), esc(title), esc(desc), esc(cta)))
+    lib_items = []
+    lib_items.append(item(u(loc, "/resources/glossary"), g_badge, "b-g",
+        C.UI[loc]["footer"]["glossary"],
+        "Des définitions claires des termes sur lesquels tourne cette industrie." if loc == "fr" else "Plain definitions of the terms this industry runs on.", browse, "glossary"))
+    lib_items.append(item(u(loc, "/blog"), b_badge, "b-b", "Blog",
+        "Des notes éducatives d'architecture et d'opérations sécurité." if loc == "fr" else "Educational notes on security architecture and operations.", read, "blog"))
+    for p in __import__("site_data_sections").POSTS:
+        lib_items.append(item(u(loc, "/blog/" + p["slug"]), b_badge, "b-b",
+            p[loc]["title"], p[loc]["claim"], read, "blog"))
+    lib_items.append(item(u(loc, "/get-started"), s_badge, "b-s",
+        __import__("site_data_misc").GET_STARTED[loc]["title"],
+        __import__("site_data_misc").GET_STARTED[loc]["claim"], browse, "start"))
+    for g in GLOSSARY:
+        lib_items.append(item(u(loc, "/resources/glossary/" + g["slug"]), g_badge, "b-g",
+            g[loc]["term"], cut(g[loc]["definition"], 110), browse, "glossary"))
+    tabs_html = "".join('<button type="button" class="chip lib-tab is-on" data-lib="%s">%s</button>' % (
+        k, esc(l)) for k, l in [("all", tabs[0][1])] + tabs[1:])
+    lib_inner = ('<div class="lib-bar"><div class="chips" role="tablist" aria-label="%s">%s</div>'
+                 '<input class="az-search lib-search" type="search" placeholder="%s" data-lib-search aria-label="%s"></div>'
+                 '<div class="grid cards lib-grid" data-lib-grid>%s</div>'
+                 '<p class="az-count" data-lib-count aria-live="polite">%s</p>'
+                 '<div class="az-empty" data-lib-empty hidden><h3>%s</h3><p>%s</p></div>') % (
+        esc(lib_t), tabs_html, esc(search_ph), esc(search_ph), "".join(lib_items),
+        esc(n_l), esc(empty_t), esc(empty_d))
+    body += section(lib_t, lib_inner, cls="tight", sub=lib_s)
     lc = [(u(loc, "/resources/glossary"), C.UI[loc]["footer"]["glossary"],
            "Plain definitions of %d core terms — Zero Trust, SASE, XDR, CNAPP and the rest." % len(GLOSSARY) if loc == "en" else "Des définitions claires de %d termes clés — Zero Trust, SASE, XDR, CNAPP et les autres." % len(GLOSSARY))]
     lc.append((u(loc, "/get-started"), ui["topbar"]["get_started"], M.GET_STARTED[loc]["claim"]))
@@ -626,14 +940,64 @@ def render_resources_hub(loc):
 
 def render_glossary_index(loc):
     ui = C.UI[loc]
+    if loc == "fr":
+        gl_t = "Chercher un terme"
+        gl_s = "44 termes, 12 familles — cherchez, filtrez par initiale ou par famille."
+        fam_l = "Familles"
+        all_l = "Tout"
+        search_ph = "Rechercher un terme…"
+        n_l = "%d termes affichés" % len(GLOSSARY)
+        empty_t = "Aucun terme trouvé"
+        empty_d = "Essayez un autre mot-clé ou réinitialisez les filtres."
+        reset_l = "Réinitialiser"
+    else:
+        gl_t = "Search a term"
+        gl_s = "44 terms, 12 families — search, filter by initial or family."
+        fam_l = "Families"
+        all_l = "All"
+        search_ph = "Search a term…"
+        n_l = "%d terms shown" % len(GLOSSARY)
+        empty_t = "No terms found"
+        empty_d = "Try another keyword or reset the filters."
+        reset_l = "Reset"
     body = hero(loc, "Resources" if loc == "en" else "Ressources", C.UI[loc]["footer"]["glossary"],
                 "Plain definitions of the terms this industry runs on." if loc == "en" else "Des définitions claires des termes sur lesquels tourne cette industrie.",
                 u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/resources"), ui["nav"]["resources"] if loc == "en" else ui["nav"]["resources"])
-    items = []
+    import unicodedata as _ud
+    def _init(t):
+        c = _ud.normalize("NFKD", t[0]).encode("ascii", "ignore").decode().upper()
+        return c if c else "#"
+    cats = sorted(set(g[loc]["category"] for g in GLOSSARY))
+    letters = sorted(set(_init(g[loc]["term"]) for g in GLOSSARY))
+    cat_counts = {}
     for g in GLOSSARY:
-        items.append('<article class="term-card"><a href="%s"><span class="badge">%s</span><h3>%s</h3><p>%s</p></a></article>' % (
-            u(loc, "/resources/glossary/" + g["slug"]), esc(g[loc]["category"]), esc(g[loc]["term"]), cut(g[loc]["definition"], 110)))
-    body += section(None or "", '<div class="term-grid">%s</div>' % "".join(items), cls="tight")
+        c0 = g[loc]["category"]
+        cat_counts[c0] = cat_counts.get(c0, 0) + 1
+    cat_chips = ['<button type="button" class="chip lib-tab is-on" data-gl-cat="all">%s <span class="chip-n">%d</span></button>' % (esc(all_l), len(GLOSSARY))]
+    cat_chips += ['<button type="button" class="chip lib-tab" data-gl-cat="%s">%s <span class="chip-n">%d</span></button>' % (esc(c), esc(c), cat_counts.get(c, 0)) for c in cats]
+    letter_chips = ['<button type="button" class="gl-letter is-on" data-gl-letter="all">·</button>']
+    letter_chips += ['<button type="button" class="gl-letter" data-gl-letter="%s">%s</button>' % (l, l) for l in letters]
+    items = []
+    import unicodedata as _ud2
+    def _sortterm(g):
+        return _ud2.normalize("NFKD", g[loc]["term"]).encode("ascii", "ignore").decode().lower()
+    for g in sorted(GLOSSARY, key=_sortterm):
+        items.append('<article class="term-card gl-item" data-gl-cat="%s" data-gl-letter="%s">'
+                     '<a href="%s"><span class="badge">%s</span><h3>%s</h3><p>%s</p></a></article>' % (
+            esc(g[loc]["category"]), _init(g[loc]["term"]),
+            u(loc, "/resources/glossary/" + g["slug"]), esc(g[loc]["category"]),
+            esc(g[loc]["term"]), cut(g[loc]["definition"], 110)))
+    gl_inner = ('<div class="gl-bar"><input class="az-search gl-search" type="search" placeholder="%s" data-gl-search aria-label="%s">'
+                '<div class="gl-letters" role="group" aria-label="A–Z">%s</div></div>'
+                '<div class="chips gl-cats" role="group" aria-label="%s">%s</div>'
+                '<div class="term-grid" data-gl-grid>%s</div>'
+                '<p class="az-count" data-gl-count aria-live="polite">%s</p>'
+                '<div class="az-empty" data-gl-empty hidden><h3>%s</h3><p>%s</p>'
+                '<button type="button" class="btn btn-outline" data-gl-reset>%s</button></div>') % (
+        esc(search_ph), esc(search_ph), "".join(letter_chips),
+        esc(fam_l), "".join(cat_chips), "".join(items),
+        esc(n_l), esc(empty_t), esc(empty_d), esc(reset_l))
+    body += section(gl_t, gl_inner, cls="tight", sub=gl_s)
     return page(loc, "/resources/glossary", C.UI[loc]["footer"]["glossary"] + BRAND_TAIL[loc],
                 "Cybersecurity glossary: Zero Trust, SASE, SSE, ZTNA, NGFW, WAF, EDR, XDR, SIEM, SOAR, CSPM, CNAPP and more." if loc == "en" else "Glossaire de la cybersécurité : Zero Trust, SASE, SSE, ZTNA, NGFW, WAF, EDR, XDR, SIEM, SOAR, CSPM, CNAPP et plus.",
                 body, [("Resources" if loc == "en" else "Ressources", "/resources"), (C.UI[loc]["footer"]["glossary"], "/resources/glossary")])
@@ -686,6 +1050,10 @@ def contact_form(loc, d):
                   ("incident", "Incident en cours"), ("partner", "Partenariat"), ("other", "Autre")]
         consent = "J'accepte que ces informations soient utilisées pour me répondre."
         send = "Préparer le message"
+        next_b = "Continuer"
+        back_b = "Retour"
+        step1_l = "Votre contexte"
+        step2_l = "Votre message"
         note = "Votre messagerie s'ouvre avec le message prérempli — rien n'est envoyé depuis cette page."
         ok_t = "Message prêt"
         ok_d = "Votre messagerie s'ouvre avec le message prérempli. Si rien ne se passe :"
@@ -702,6 +1070,10 @@ def contact_form(loc, d):
                   ("incident", "Live incident"), ("partner", "Partnership"), ("other", "Other")]
         consent = "I agree that this information may be used to reply to me."
         send = "Prepare the message"
+        next_b = "Continue"
+        back_b = "Back"
+        step1_l = "Your context"
+        step2_l = "Your message"
         note = "Your mail client opens with the message pre-filled — nothing is sent from this page."
         ok_t = "Message ready"
         ok_d = "Your mail client is opening with the message pre-filled. If nothing happens:"
@@ -711,10 +1083,15 @@ def contact_form(loc, d):
     opts = "".join('<option value="%s">%s</option>' % (esc(s), esc(t)) for s, t in ind_titles)
     tops = "".join('<option value="%s">%s</option>' % (v, esc(t)) for v, t in topics)
     strings = json.dumps({"mail": mail, "req": e_req, "mailbad": e_mail, "msgshort": e_msg,
-                           "copied": copied, "topics": dict(topics)}, ensure_ascii=False)
+                           "copied": copied, "topics": dict(topics),
+                           "send": send, "next": next_b}, ensure_ascii=False)
     return ('<section class="section" id="contact-form-sec"><div class="container">'
             '<div class="cform-head"><h2>%s</h2><p class="lede">%s</p></div>'
-            '<form class="cform" data-contact-form novalidate>'
+            '<form class="cform" data-contact-form data-step="1" novalidate>'
+            '<ol class="cform-progress" data-cform-progress>'
+            '<li class="is-on"><i>1</i><span>%s</span></li>'
+            '<li><i>2</i><span>%s</span></li></ol>'
+            '<div class="cform-step" data-step="1">'
             '<div class="cform-grid">'
             '<div class="field"><label for="cf-name">%s <b aria-hidden="true">*</b></label>'
             '<input id="cf-name" name="name" type="text" autocomplete="name" required placeholder="%s">'
@@ -731,16 +1108,20 @@ def contact_form(loc, d):
             '<div class="field cform-span"><label for="cf-top">%s</label>'
             '<select id="cf-top" name="topic"><option value="demo">%s</option>%s</select>'
             '<p class="ferr" data-err></p></div>'
+            '</div></div>'
+            '<div class="cform-step" data-step="2" hidden>'
+            '<div class="cform-grid">'
             '<div class="field cform-span"><label for="cf-msg">%s <b aria-hidden="true">*</b></label>'
-            '<textarea id="cf-msg" name="message" rows="5" required minlength="20" placeholder="%s"></textarea>'
+            '<textarea id="cf-msg" name="message" rows="6" required minlength="20" placeholder="%s"></textarea>'
             '<p class="ferr" data-err></p></div>'
             '<div class="field cform-span cform-consent">'
             '<input type="checkbox" id="cf-ok" name="consent" required>'
             '<label for="cf-ok">%s <b aria-hidden="true">*</b></label>'
             '<p class="ferr" data-err></p></div>'
-            '</div>'
+            '</div></div>'
             '<div class="cform-foot">'
-            '<button type="submit" class="btn btn-primary btn-lg">%s</button>'
+            '<button type="button" class="btn btn-ghost" data-cform-back hidden>%s</button>'
+            '<button type="submit" class="btn btn-primary btn-lg" data-cform-submit>%s</button>'
             '<p class="cform-note">%s</p>'
             '</div>'
             '</form>'
@@ -754,6 +1135,7 @@ def contact_form(loc, d):
             '<script type="application/json" data-cform-strings>%s</script>'
             '</div></section>') % (
         esc(h), esc(lead),
+        esc(step1_l), esc(step2_l),
         esc(f_name), esc(ph_name),
         esc(f_mail), esc(ph_mail),
         esc(f_co), esc(ph_co),
@@ -761,7 +1143,7 @@ def contact_form(loc, d):
         esc(f_top), esc(topics[0][1]), "".join(tops.split("</option>", 1)[1:]),
         esc(f_msg), esc(ph_msg),
         esc(consent),
-        esc(send), esc(note),
+        esc(back_b), esc(next_b), esc(note),
         esc(ok_t), esc(ok_d), esc(ok_open), esc(ok_copy),
         strings)
 
@@ -849,7 +1231,7 @@ def render_404():
 <body class="body-404">
 <main class="wrap-404">
 <a class="logo-404" href="/en/" aria-label="Harch Security">
-<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="hxg404" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F8A5F"/><stop offset="1" stop-color="#0A5B41"/></linearGradient></defs><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z" fill="url(#hxg404)"/><path d="M8.6 8.2v7.6M15.4 8.2v7.6M8.6 12h6.8" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" fill="none"/></svg>
+<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="hxg404" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E6D68"/><stop offset="1" stop-color="#123F47"/></linearGradient></defs><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z" fill="url(#hxg404)"/><path d="M8.6 8.2v7.6M15.4 8.2v7.6M8.6 12h6.8" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" fill="none"/></svg>
 <span>HARCH SECURITY</span></a>
 <p class="code-404">404</p>
 <h1>Page not found · Page introuvable</h1>
