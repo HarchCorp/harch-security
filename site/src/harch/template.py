@@ -408,8 +408,9 @@ def hero_home(loc, lines, sub, proof, primary_href, primary_label, secondary_hre
     if proof:
         out.append('<ul class="hero-proof">%s</ul>' % "".join('<li>%s</li>' % esc(x) for x in proof))
     out.append('</div></div>')
-    # bottom-right domain links (reference signature)
-    links = []
+    # bottom-right domain links (reference signature: labeled corner index)
+    k = ("Seven domains" if loc == "en" else "Les sept domaines")
+    links = ['<p class="hero-links-h"><span aria-hidden="true">+</span> %s</p>' % esc(k)]
     for gslug in GROUPS:
         links.append('<a href="%s">%s</a>' % (
             u(loc, "/products/" + gslug), esc(GROUPS[gslug][loc == "fr"])))
@@ -553,38 +554,59 @@ def vision_section(loc, statement):
 def layer_diagram(loc):
     if loc == "fr":
         lab1 = "OPÉRATIONS DE SÉCURITÉ"; lab2 = "CONTRÔLES PRODUIT"
+        side = ("TÉLÉMÉTRIE PARTAGÉE", "ET RÉPONSE EN BOUCLE FERMÉE")
         k = "Deux couches, un programme"
         lead = "Les produits posent les contrôles ; les opérations les maintiennent vivants."
     else:
         lab1 = "SECURITY OPERATIONS"; lab2 = "PRODUCT CONTROLS"
+        side = ("SHARED TELEMETRY", "AND CLOSED-LOOP RESPONSE")
         k = "Two layers, one program"
         lead = "Products set the controls; operations keep them alive."
-    svg = """<svg viewBox="0 0 760 430" fill="none" aria-hidden="true">
-<g stroke="#f3ecdc" stroke-opacity=".62" stroke-width="1.6">
-<path d="M118 240 L380 92 L642 240 L380 388 Z" fill="#211f1b"/>
-<path d="M118 142 L380 -6 L642 142 L380 290 Z" fill="#141311"/>
+    svg = """<svg viewBox="0 0 890 470" fill="none" aria-hidden="true">
+<!-- top slab: security operations -->
+<path d="M210 120 L380 40 L550 120 L380 200 Z" fill="#141311" stroke="#f3ecdc" stroke-opacity=".62" stroke-width="1.6"/>
+<path d="M210 120 L210 140 L380 220 L380 200 Z" fill="#1b1913" stroke="#f3ecdc" stroke-opacity=".5" stroke-width="1.2"/>
+<path d="M550 120 L550 140 L380 220 L380 200 Z" fill="#221f17" stroke="#f3ecdc" stroke-opacity=".5" stroke-width="1.2"/>
+<path d="M210 140 L380 220 L550 140" fill="none" stroke="#f3ecdc" stroke-opacity=".55" stroke-width="1.4"/>
+<!-- bottom slab: product controls -->
+<path d="M210 320 L380 240 L550 320 L380 400 Z" fill="#1d1b15" stroke="#f3ecdc" stroke-opacity=".62" stroke-width="1.6"/>
+<path d="M210 320 L210 340 L380 420 L380 400 Z" fill="#211e18" stroke="#f3ecdc" stroke-opacity=".5" stroke-width="1.2"/>
+<path d="M550 320 L550 340 L380 420 L380 400 Z" fill="#28241c" stroke="#f3ecdc" stroke-opacity=".5" stroke-width="1.2"/>
+<path d="M210 340 L380 420 L550 340" fill="none" stroke="#f3ecdc" stroke-opacity=".55" stroke-width="1.4"/>
+<!-- zone dashes on top faces -->
+<g stroke="#f3ecdc" stroke-opacity=".28" stroke-width="1" stroke-dasharray="2 6">
+<path d="M262 150 L380 95 L498 150 L380 205"/>
+<path d="M262 350 L380 295 L498 350 L380 405"/>
 </g>
-<g stroke="#f3ecdc" stroke-opacity=".24" stroke-width="1" stroke-dasharray="2 7">
-<path d="M380 92 L380 34 M642 240 L712 240 M118 240 L48 240 M380 388 L380 414"/>
+<!-- four dashed bidirectional arrows between the slabs -->
+<g stroke="#f3ecdc" stroke-opacity=".68" stroke-width="1.3" stroke-dasharray="4 5">
+<line x1="160" y1="172" x2="160" y2="288"/><line x1="300" y1="190" x2="300" y2="270"/>
+<line x1="480" y1="190" x2="480" y2="270"/><line x1="620" y1="172" x2="620" y2="288"/>
 </g>
-<g stroke="#f3ecdc" stroke-opacity=".7" stroke-width="1.3">
-<path d="M296 120 h44 M296 128 h30 M296 136 h38"/>
-<path d="M428 202 h44 M428 210 h30 M428 218 h38"/>
+<g stroke="#f3ecdc" stroke-opacity=".68" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M155 180 L160 172 L165 180"/><path d="M155 280 L160 288 L165 280"/>
+<path d="M295 197 L300 190 L305 197"/><path d="M295 263 L300 270 L305 263"/>
+<path d="M475 197 L480 190 L485 197"/><path d="M475 263 L480 270 L485 263"/>
+<path d="M615 180 L620 172 L625 180"/><path d="M615 280 L620 288 L625 280"/>
 </g>
-<path d="M64 246 L118 246" stroke="#fcff55" stroke-width="1.8"/>
-<path d="M696 246 L642 246" stroke="#a6adff" stroke-width="1.8"/>
-<g fill="#fcff55"><rect x="58" y="241" width="10" height="10"/></g>
-<g fill="#a6adff"><rect x="692" y="241" width="10" height="10"/></g>
-<g fill="#f3ecdc" fill-opacity=".6">
-<rect x="376" y="88" width="8" height="8"/><rect x="638" y="236" width="8" height="8"/><rect x="116" y="236" width="8" height="8"/>
+<!-- square nodes on slab edges -->
+<g fill="#f3ecdc" fill-opacity=".65">
+<rect x="375" y="96" width="9" height="9"/><rect x="375" y="296" width="9" height="9"/>
 </g>
-<g font-family="'IBM Plex Mono',monospace" font-size="11.5" letter-spacing="1.1">
-<rect x="24" y="258" width="196" height="26" fill="#fcff55"/>
-<text x="36" y="275" fill="#101008">■ %s</text>
-<rect x="540" y="258" width="196" height="26" fill="#a6adff"/>
-<text x="552" y="275" fill="#101008">◆ %s</text>
+<!-- face labels, skewed to the isometric plane -->
+<g font-family="'IBM Plex Mono',monospace" font-size="11.5" font-weight="500" letter-spacing="1.4">
+<text transform="translate(213 130) rotate(-25.2)" fill="#a6adff">%s</text>
+<text transform="translate(213 330) rotate(-25.2)" fill="#fcff55">%s</text>
 </g>
-</svg>""" % (lab1, lab2)
+<!-- coordination label, right of the gap -->
+<g font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="500" letter-spacing="1" fill="#f3ecdc" fill-opacity=".9">
+<text x="652" y="224">%s</text>
+<text x="652" y="240">%s</text>
+</g>
+<g stroke="#f3ecdc" stroke-opacity=".4" stroke-width="1">
+<path d="M641 228 L649 228"/>
+</g>
+</svg>""" % (lab1, lab2, side[0], side[1])
     return ('<section class="section layer-sec bg-grid reveal"><div class="container">'
             '<div class="section-head"><h2>%s</h2><p class="lede">%s</p></div>'
             '<div class="layer-diagram">%s</div>'
@@ -609,12 +631,12 @@ def domain_rail(loc):
     if loc == "fr":
         k = "Produits"
         t = "Multi-domaines par conception"
-        lead = "Sept domaines qui se renforcent — réseau, accès, terminaux, opérations, cloud, identités et IA."
+        lead = "Chaque domaine porte sa propre carte de capacités — parcourez-les, puis entrez dedans."
         see = "Voir le domaine"
     else:
         k = "Products"
         t = "Multi-domain by design"
-        lead = "Seven domains that reinforce each other — network, access, endpoint, operations, cloud, identity and AI."
+        lead = "Each domain carries its own map of capabilities — browse them, then step inside."
         see = "See domain"
     cards = []
     for i, gslug in enumerate(GROUPS):
@@ -719,6 +741,114 @@ def _cta_band(loc):
             '<p class="eyebrow">%s</p>'
             '<div class="cta-main"><h2 class="cta-h2">%s</h2><p class="cta-lede">%s</p>%s</div>'
             '</div></section>') % (mark, esc(k), esc(tag), esc(st), cards)
+
+# ---------------------------------------------------------------------------
+# Principles stack — sticky light cards, numbered 01/02/03 (reference anatomy:
+# full-viewport light cards stacked over a dark page, number top-left, title
+# and body in a right-hand column)
+def principles_stack(loc, items, kick):
+    """items: list of (num, title, body) — 3 cards."""
+    cards = []
+    for i, (num, title, body) in enumerate(items):
+        cards.append(
+            '<article class="stack-card" style="--i:%d">'
+            '<span class="stack-n">%s</span>'
+            '<div class="stack-copy"><h3 class="stack-t">%s</h3><p class="stack-d">%s</p></div>'
+            '</article>' % (i, esc(num), esc(title), esc(body)))
+    return ('<section class="stack-sec"><div class="container">'
+            '<p class="stack-k">%s</p>'
+            '<div class="stack-cards">%s</div>'
+            '</div></section>') % (esc(kick), "".join(cards))
+
+# ---------------------------------------------------------------------------
+# Loop strip — numbered horizontal panels, one isometric line-art scene per
+# step, paragraph under the art (reference: CORE OPERATIONAL LOOP)
+def loop_strip(loc, kick, steps, more=None):
+    """steps: list of (num, title, body, art_key)."""
+    arts = {
+     "triage": """<svg viewBox="0 0 300 190" fill="none" aria-hidden="true"><g stroke="#a6adff" stroke-width="1.4">
+<path d="M60 150 L150 100 L240 150 L150 200 Z" transform="translate(0,-14)"/>
+<path d="M60 136 L150 86 L240 136" stroke-opacity=".45" stroke-dasharray="3 6"/>
+<path d="M150 8 L150 30 M92 44 L108 58 M208 44 L192 58" stroke-opacity=".7"/>
+<path d="M96 24 L104 30 M204 24 L196 30" stroke-opacity=".7"/></g>
+<g fill="#a6adff"><rect x="146" y="26" width="8" height="8"/><circle cx="90" cy="20" r="3.5"/><circle cx="210" cy="20" r="3.5"/></g>
+<path d="M90 20 L150 34 L210 20" stroke="#a6adff" stroke-opacity=".5" stroke-dasharray="3 5"/>
+<g stroke="#f3ecdc" stroke-opacity=".55" stroke-width="1.2"><path d="M70 172 h36 M70 180 h24"/></g></svg>""",
+     "contain": """<svg viewBox="0 0 300 190" fill="none" aria-hidden="true"><g stroke="#fcff55" stroke-width="1.4">
+<path d="M40 120 L150 58 L260 120 L150 182 Z" stroke-opacity=".8"/>
+<path d="M70 104 L150 60 L230 104" stroke-dasharray="4 5" stroke-opacity=".9"/>
+<path d="M70 104 L150 148 L230 104" stroke-dasharray="4 5" stroke-opacity=".9"/></g>
+<path d="M150 60 L150 148" stroke="#fcff55" stroke-opacity=".5" stroke-dasharray="3 5"/>
+<g fill="#fcff55"><rect x="146" y="102" width="8" height="8"/></g>
+<g fill="none" stroke="#f3ecdc" stroke-opacity=".6" stroke-width="1.2"><circle cx="26" cy="30" r="5"/><circle cx="274" cy="30" r="5"/><circle cx="274" cy="158" r="5"/><circle cx="26" cy="158" r="5"/></g>
+<g stroke="#f3ecdc" stroke-opacity=".3" stroke-dasharray="2 6"><path d="M32 30 L142 106 M268 30 L158 106 M268 158 L158 112 M32 158 L142 112"/></g></svg>""",
+     "eradicate": """<svg viewBox="0 0 300 190" fill="none" aria-hidden="true"><g stroke="#a6adff" stroke-width="1.4">
+<path d="M70 130 L150 86 L230 130 L150 174 Z"/></g>
+<g stroke="#a6adff" stroke-width="1.2"><circle cx="150" cy="130" r="26"/><path d="M150 96 V124 M150 136 V164 M116 130 H144 M156 130 H184" stroke-opacity=".85"/></g>
+<g stroke="#f3ecdc" stroke-opacity=".5" stroke-width="1.1"><path d="M64 44 l8 8 M72 44 l-8 8 M236 44 l8 8 M244 44 l-8 8 M64 160 l0 0"/></g>
+<path d="M40 30 h16 M244 30 h16" stroke="#f3ecdc" stroke-opacity=".4" stroke-dasharray="2 6"/>
+<g stroke="#a6adff" stroke-opacity=".4" stroke-dasharray="3 5"><path d="M110 60 L138 100 M190 60 L162 100"/></g></svg>""",
+     "recover": """<svg viewBox="0 0 300 190" fill="none" aria-hidden="true"><g stroke="#baae9b" stroke-width="1.4">
+<path d="M70 128 L150 84 L230 128 L150 172 Z"/></g>
+<path d="M132 122 l12 12 24 -26" stroke="#fcff55" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<g stroke="#f3ecdc" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="3 6"><path d="M52 160 L96 128 M248 160 L204 128"/></g>
+<path d="M60 44 L120 24 L180 44" stroke="#a6adff" stroke-opacity=".55" stroke-dasharray="4 5"/>
+<g fill="#a6adff"><rect x="116" y="20" width="8" height="8"/><rect x="176" y="40" width="8" height="8"/></g></svg>""",
+    }
+    panels = []
+    for num, title, body, key in steps:
+        panels.append(
+            '<div class="loop-panel"><div class="loop-head"><span class="loop-n">%s</span>'
+            '<h3 class="loop-t">%s</h3></div>'
+            '<div class="loop-art">%s</div><p class="loop-d">%s</p></div>' % (
+                esc(num), esc(title), arts.get(key, ""), esc(body)))
+    more_html = ""
+    if more:
+        more_html = ('<div class="loop-more"><a class="text-link" href="%s">%s <span aria-hidden="true">→</span></a></div>'
+                     % (u(loc, more[1]), esc(more[0])))
+    return ('<section class="loop-sec"><div class="container">'
+            '<p class="loop-k"><span aria-hidden="true">▪</span> %s</p>'
+            '<div class="loop-strip" data-rail>%s</div>%s</div></section>') % (
+        esc(kick), "".join(panels), more_html)
+
+# ---------------------------------------------------------------------------
+# Signature section — 3-column badge+paragraph | isometric slab diagram |
+# bordered spec panel (reference: autonomy page section anatomy)
+def signature_section(loc, accent, badge, para, panel_title, items):
+    """items: list of (title, desc). accent: hex color for the active slab."""
+    dim = "#5a554c"
+    svg = """<svg viewBox="0 0 420 320" fill="none" aria-hidden="true">
+<path d="M96 118 L210 56 L324 118 L210 180 Z" fill="#15130f" stroke="%s" stroke-width="1.6"/>
+<path d="M96 118 L96 132 L210 194 L210 180 Z" fill="#1c1a14" stroke="%s" stroke-opacity=".55" stroke-width="1.2"/>
+<path d="M324 118 L324 132 L210 194 L210 180 Z" fill="#221f18" stroke="%s" stroke-opacity=".55" stroke-width="1.2"/>
+<path d="M96 132 L210 194 L324 132" fill="none" stroke="%s" stroke-opacity=".6" stroke-width="1.3"/>
+<g stroke="%s" stroke-width="1" stroke-dasharray="3 6" stroke-opacity=".5">
+<path d="M136 112 L210 70 L284 112 L210 154 Z"/></g>
+<g fill="%s"><rect x="206" y="72" width="8" height="8"/></g>
+<g stroke="#f3ecdc" stroke-opacity=".38" stroke-width="1.2" stroke-dasharray="4 5">
+<line x1="60" y1="176" x2="60" y2="216"/><line x1="86" y1="196" x2="86" y2="230"/></g>
+<g stroke="#f3ecdc" stroke-opacity=".38" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M56 183 L60 176 L64 183"/><path d="M56 209 L60 216 L64 209"/>
+<path d="M82 203 L86 196 L90 203"/><path d="M82 223 L86 230 L90 223"/></g>
+<g stroke="%s" stroke-width="1.3">
+<path d="M96 252 L210 190 L324 252 L210 314 Z" fill="#1a1812" stroke-opacity=".8"/>
+</g>
+<g font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="500" letter-spacing="1.2">
+<text transform="translate(104 124) rotate(-25.2)" fill="%s">%s</text>
+<text transform="translate(104 258) rotate(-25.2)" fill="#8f8b82">HARCH PROGRAM</text>
+</g>
+</svg>""" % (accent, accent, accent, accent, accent, accent, dim, accent, badge.upper())
+    items_html = "".join(
+        '<div class="sig-item"><span class="sig-item-ico" aria-hidden="true">'
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>'
+        '<h4>%s</h4><p>%s</p></div>' % (esc(t), esc(d)) for t, d in items)
+    return ('<section class="sig-sec bg-grid"><div class="container">'
+            '<div class="sig-grid">'
+            '<div class="sig-copy"><span class="sig-badge" style="--a:%s">%s</span><p class="sig-p">%s</p></div>'
+            '<div class="sig-diagram">%s</div>'
+            '<aside class="sig-panel"><h3 class="sig-panel-h">%s</h3>%s</aside>'
+            '</div></div></section>') % (
+        accent, esc(badge.upper()), esc(para), svg, esc(panel_title), items_html)
 
 # ---------------------------------------------------------------------------
 def _site_chrome(loc):

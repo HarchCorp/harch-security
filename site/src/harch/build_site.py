@@ -625,6 +625,26 @@ def _group_compare(loc, gslug, prods):
             '<div class="cmp-grid">%s</div></div></section>') % (
         esc(t), esc(s), "".join(cols))
 
+_DOMAIN_ACCENT = {
+ "network-security": "#baae9b", "sase-zero-trust": "#a6adff", "endpoint-xdr": "#c1ae99",
+ "security-operations": "#fcff55", "cloud-security": "#7a8185",
+ "identity-security": "#baae9b", "ai-security": "#a6adff",
+}
+
+def _signature_for_group(loc, gslug):
+    """Reference signature: 3-col badge+paragraph | slab diagram | spec panel."""
+    prods = [p for p in PRODUCTS if p["group"] == gslug][:3]
+    gname = GROUPS[gslug][loc == "fr"]
+    accent = _DOMAIN_ACCENT.get(gslug, "#baae9b")
+    para = GROUP_INTRO[gslug][loc == "fr"]
+    if loc == "fr":
+        panel = "Au cœur du domaine"
+        items = [(p[loc]["title"], p[loc]["claim"]) for p in prods]
+    else:
+        panel = "Inside the domain"
+        items = [(p[loc]["title"], p[loc]["claim"]) for p in prods]
+    return T.signature_section(loc, accent, gname, para, panel, items)
+
 def render_group_hub(loc, gslug):
     gname = GROUPS[gslug][0 if loc == "en" else 1]
     intro = GROUP_INTRO[gslug][loc == "fr"]
@@ -632,6 +652,7 @@ def render_group_hub(loc, gslug):
     prods = [p for p in PRODUCTS if p["group"] == gslug]
     body = hero(loc, "Products" if loc == "en" else "Produits", gname, intro,
                 u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/products"), ui["buttons"]["see_all_products"])
+    body += _signature_for_group(loc, gslug)
     lc = [(u(loc, "/products/" + p["slug"]), p[loc]["title"], p[loc]["claim"]) for p in prods]
     body += section(ui["sections"]["in_this_group"], link_cards(lc))
     body += _group_compare(loc, gslug, prods)
@@ -880,6 +901,41 @@ def render_service(loc, s):
     d = s[loc]; ui = C.UI[loc]
     body = hero(loc, "Services", d["title"], d["claim"], u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/services"), ui["buttons"]["see_all_services"])
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
+    if s["slug"] == "incident-response":
+        # reference signature: numbered loop strip, line-art per step
+        if loc == "fr":
+            kick = "BOUCLE DE RÉPONSE"
+            steps = [
+             ("01", "Délimiter",
+              "L'horloge démarre à votre appel : périmètre d'impact évalué, sévérité posée, preuves figées.",
+              "triage"),
+             ("02", "Endiguer",
+              "Actions séquencées pour arrêter la propagation — comptes, terminaux, segments — en préservant preuves et fonction métier.",
+              "contain"),
+             ("03", "Éradiquer",
+              "Accès de l'attaquant supprimé, persistance éliminée, chemin d'entrée initial refermé.",
+              "eradicate"),
+             ("04", "Récupérer et durcir",
+              "Environnement restauré avec validation, puis revue écrite : chaque constat nourrit les contrôles.",
+              "recover"),
+            ]
+        else:
+            kick = "CORE RESPONSE LOOP"
+            steps = [
+             ("01", "Scope",
+              "The clock starts at your call: blast radius assessed, severity called, evidence frozen.",
+              "triage"),
+             ("02", "Contain",
+              "Actions sequenced to stop spread — accounts, endpoints, segments — while preserving evidence and business function.",
+              "contain"),
+             ("03", "Eradicate",
+              "Attacker access removed, persistence eliminated, the initial entry path closed.",
+              "eradicate"),
+             ("04", "Recover and harden",
+              "Environment restored with validation, then a written review: every finding feeds the controls.",
+              "recover"),
+            ]
+        body += T.loop_strip(loc, kick, steps)
     body += section("Deliverables" if loc == "en" else "Livrables", cards(d["deliver"]))
     body += section("Engagement model" if loc == "en" else "Modalités d'engagement",
                     '<div class="prose"><p>%s</p></div>' % esc(d["process"]), cls="alt")
@@ -1178,7 +1234,47 @@ def _company_body(loc, key):
         blocks = "".join('<div class="prose"><h2>%s</h2><p>%s</p></div>' % (esc(t), esc(x)) for t, x in d["body"])
         body += '<section class="section prose-sec"><div class="container">%s</div></section>' % blocks
     if "values" in d:
-        body += section("Principles" if loc == "en" else "Principes", cards(d["values"]), cls="alt")
+        if key == "about":
+            # reference signature: sticky light cards, numbered, on dark page
+            if loc == "fr":
+                kick = "Quatre principes"
+                stack = [
+                 ("01", "Le spécifique plutôt que le générique",
+                  "Des recommandations liées au parc réel du client, pas aux moyennes du secteur. "
+                  "Nous partons des expositions réelles de l'organisation — secteur, parc, maturité — "
+                  "et séquençons les contrôles par risque réduit par unité d'effort, pas par catalogue de produits."),
+                 ("02", "La preuve plutôt que l'affirmation",
+                  "Des programmes mesurés : couverture cartographiée, délai de réponse connu, progression suivie. "
+                  "Nous ne promettons jamais ce qui ne peut pas se vérifier."),
+                 ("03", "L'architecture plutôt que l'accumulation",
+                  "Des contrôles choisis pour leur coopération, pas pour leur démo isolée. "
+                  "Sept domaines, un programme : chacun renforce les autres au lieu d'empiler de la complexité."),
+                 ("04", "Bilingue par conception",
+                  "Anglais et français traités en langues d'exploitation de première classe. "
+                  "Documentation, site et services délivrés en parité complète EN/FR : "
+                  "les programmes de sécurité ne perdent pas de fidélité en traduction."),
+                ]
+            else:
+                kick = "Four principles"
+                stack = [
+                 ("01", "Specificity over generality",
+                  "Recommendations tied to the client's actual estate, not industry averages. "
+                  "We start from the organization's actual exposures — sector, estate, maturity — "
+                  "and sequence controls by risk reduced per unit of effort, not by product catalog."),
+                 ("02", "Evidence over assertion",
+                  "Programs measured: coverage mapped, response time known, improvement tracked. "
+                  "Never promising what cannot be verified."),
+                 ("03", "Architecture over accumulation",
+                  "Controls chosen for how they work together, not how they demo apart. "
+                  "Seven domains, one program: each reinforces the others instead of stacking into complexity."),
+                 ("04", "Bilingual by design",
+                  "English and French treated as first-class operating languages. "
+                  "Documentation, site and services delivered with full EN/FR parity — "
+                  "security programs do not lose fidelity in translation."),
+                ]
+            body += T.principles_stack(loc, stack, kick)
+        else:
+            body += section("Principles" if loc == "en" else "Principes", cards(d["values"]), cls="alt")
     if "points" in d:
         body += section("Details" if loc == "en" else "Détails", cards(d["points"]))
     if key == "newsroom":
