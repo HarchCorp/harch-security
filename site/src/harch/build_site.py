@@ -668,7 +668,9 @@ def render_group_hub(loc, gslug):
 def render_product(loc, p):
     gname = GROUPS[p["group"]][0 if loc == "en" else 1]
     d = p[loc]; ui = C.UI[loc]
-    body = hero(loc, gname, d["title"], d["claim"], u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["expert"])
+    _n = len([q for q in PRODUCTS if q["group"] == p["group"]])
+    body = hero(loc, gname, d["title"], d["claim"], u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["expert"],
+                art=T.domain_art(loc, p["group"], _n))
     body += section(None if False else "", '<div class="prose"><p>%s</p></div>' % esc(d["intro"]), cls="prose-sec")
     body += section(ui["sections"]["caps"], cards(d["caps"]))
     body += section(ui["sections"]["uses"], list_block(d["uses"]), cls="alt")
@@ -902,7 +904,11 @@ def render_services_hub(loc):
     ui = C.UI[loc]
     body = hero(loc, "Services", C.UI[loc]["nav"]["services"],
                 "Professional and managed services that test, operate and respond." if loc == "en" else "Services professionnels et gérés qui testent, opèrent et répondent.",
-                u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/get-started"), ui["topbar"]["get_started"])
+                u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/get-started"), ui["topbar"]["get_started"],
+                art=T.services_art(loc),
+                proof=["%d services" % len(SERVICES) if loc == "en" else "%d services" % len(SERVICES),
+                       "5 stages" if loc == "en" else "5 étapes",
+                       "EN · FR"])
     body += _service_journey(loc)
     lc = [(u(loc, "/services/" + s["slug"]), s[loc]["title"], s[loc]["claim"]) for s in SERVICES]
     body += section("Service catalog" if loc == "en" else "Catalogue de services", link_cards(lc))

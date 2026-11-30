@@ -571,6 +571,63 @@ def sectors_art(loc):
 </svg>""" % (side[0], side[1], env)
     return svg
 
+def services_art(loc):
+    """Services hub: the engagement journey — five stages on the platform."""
+    if loc == "fr":
+        env = "UN ENGAGEMENT, CINQ ÉTAPES"
+        side = ("5", "ÉTAPES")
+    else:
+        env = "ONE ENGAGEMENT, FIVE STAGES"
+        side = ("5", "STAGES")
+    svg = """<svg viewBox="0 0 520 430" fill="none" aria-hidden="true">
+<path d="M260 22 L478 152 L260 282 L42 152 Z" fill="#141311" stroke="#f3ecdc" stroke-opacity=".6" stroke-width="1.5"/>
+<path d="M260 282 L260 304 M478 152 L478 174 M42 152 L42 174" stroke="#f3ecdc" stroke-opacity=".5" stroke-width="1.2"/>
+<path d="M42 174 L260 304 L478 174" stroke="#f3ecdc" stroke-opacity=".55" stroke-width="1.3"/>
+<!-- one dashed zone per journey stage (frame, assess, deploy, operate, drill) -->
+<g stroke="#fcff55" stroke-width="1.4" stroke-dasharray="4 5" fill="none">
+<path d="M260 132 L294 152 L260 172 L226 152 Z"/>
+<path d="M300 109 L334 129 L300 149 L266 129 Z"/>
+<path d="M300 155 L334 175 L300 195 L266 175 Z"/>
+<path d="M220 109 L254 129 L220 149 L186 129 Z"/>
+<path d="M220 155 L254 175 L220 195 L186 175 Z"/>
+</g>
+<g fill="#fcff55"><rect x="256" y="148" width="8" height="8"/></g>
+<g font-family="'IBM Plex Mono',monospace" font-size="16" font-weight="500" letter-spacing="1.2" fill="#fcff55">
+<text x="408" y="139">%s</text>
+</g>
+<g font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="500" letter-spacing="1.2" fill="#f3ecdc" fill-opacity=".85">
+<text x="408" y="156">%s</text>
+</g>
+<g stroke="#f3ecdc" stroke-opacity=".4" stroke-width="1">
+<path d="M298 156 L400 156"/>
+</g>
+<text transform="translate(64 112) rotate(-30.8)" font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="500" letter-spacing="1.2" fill="#a6adff">%s</text>
+<g stroke="#f3ecdc" stroke-opacity=".4" stroke-width="1" stroke-dasharray="2 7">
+<line x1="260" y1="22" x2="260" y2="2"/><line x1="42" y1="152" x2="16" y2="152"/>
+</g>
+</svg>""" % (side[0], side[1], env)
+    return svg
+
+def domain_art(loc, gslug, n=None):
+    """Product pages: the domain's wireframe motif as the hero panel."""
+    color, art = _DOMAIN_ART.get(gslug, ("#baae9b", ""))
+    gname = GROUPS[gslug][loc == "fr"]
+    if n:
+        cap = ("capabilities" if loc == "en" else "capacités")
+        label = "%s · %d %s" % (gname.upper(), n, cap.upper())
+    else:
+        label = gname.upper()
+    return """<svg viewBox="0 0 520 270" fill="none" role="img" aria-label="%s">
+<g transform="translate(60 14)">%s</g>
+<g stroke="%s" stroke-opacity=".4" stroke-width="1.2" stroke-dasharray="4 6">
+<line x1="52" y1="80" x2="52" y2="180"/><line x1="468" y1="80" x2="468" y2="180"/>
+</g>
+<g font-family="'IBM Plex Mono',monospace" font-size="12" font-weight="500" letter-spacing="1.4" fill="#f3ecdc" fill-opacity=".9">
+<text x="46" y="238">%s</text>
+</g>
+<g fill="%s"><rect x="32" y="227" width="11" height="11"/></g>
+</svg>""" % (esc(gname), art, color, esc(label), color)
+
 # ---------------------------------------------------------------------------
 def promo_cards(loc):
     s = STRINGS[loc]
