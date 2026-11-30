@@ -585,6 +585,7 @@ def render_products_hub(loc):
              '<div class="xp-view" data-view="az" hidden>%s</div>') % (
         esc(view_l), esc(xp_t), esc(az_t), explorer, az_inner)
     body += section(xp_t, inner, cls="tight", sub=xp_s)
+    body += T.estate_map(loc)
     return page(loc, "/products", title + BRAND_TAIL[loc],
                 "All Harch Security products: network security, SASE and Zero Trust, endpoint and XDR, security operations, cloud security, identity security, AI security." if loc == "en" else "Tous les produits Harch Security : sécurité réseau, SASE et Zero Trust, terminaux et XDR, opérations de sécurité, sécurité du cloud, identités, IA.",
                 body, [("Products", "/products")] if loc == "en" else [("Produits", "/products")])

@@ -657,6 +657,14 @@ main{counter-reset:sec}
 }
 
 
+/* ---------- Estate map — full-bleed isometric org-map (reference) ---------- */
+.estate-sec{position:relative;padding:clamp(2.6rem,5vw,4.5rem) 0}
+.estate-sec .section-head{margin-bottom:1.4rem}
+.estate-wrap{position:relative;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--band) transparent}
+.estate-wrap svg{width:100%;min-width:56rem;max-height:min(66vh,42rem);height:auto;display:block;margin-inline:auto}
+.estate-wrap::-webkit-scrollbar{height:4px}
+.estate-wrap::-webkit-scrollbar-thumb{background:var(--band-2);border-radius:99px}
+
 /* ---------- Cards (generic) ---------- */
 .card{
   position:relative;background:var(--band);border-radius:var(--r-md);

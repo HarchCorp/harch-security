@@ -851,6 +851,122 @@ def signature_section(loc, accent, badge, para, panel_title, items):
         accent, esc(badge.upper()), esc(para), svg, esc(panel_title), items_html)
 
 # ---------------------------------------------------------------------------
+# Estate map — full-bleed isometric org-map (reference: kalahari architecture
+# diagram — platform with dashed zones, plinth workstations, rotated labels,
+# dashed telemetry arcs). Harch vocabulary: sensors watch the estate zones,
+# analysts coordinate, the operations console oversees the whole picture.
+def estate_map(loc):
+    if loc == "fr":
+        kick = "CARTE DU PROGRAMME"
+        k = "Le parc, en une image"
+        lead = ("Les capteurs surveillent les zones du parc, les analystes coordonnent, "
+                "la console d'opérations garde la vue d'ensemble — une seule image, "
+                "sept domaines.")
+        l_zone = ("PARC", "SURVEILLÉ")
+        l_env = "VISIBILITÉ OPÉRATIONS"
+        l_sensors = "CAPTEURS"
+        l_analysts = "ANALYSTES"
+        l_soc = "OPÉRATIONS DE SÉCURITÉ"
+    else:
+        kick = "PROGRAM MAP"
+        k = "The estate, one picture"
+        lead = ("Sensors watch the estate zones, analysts coordinate, the operations "
+                "console keeps the whole picture — one image, seven domains.")
+        l_zone = ("MONITORED", "ESTATE")
+        l_env = "OPERATIONS VISIBILITY"
+        l_sensors = "SENSORS"
+        l_analysts = "ANALYSTS"
+        l_soc = "SECURITY OPERATIONS"
+
+    def laptop(x, y, color):
+        return ('<g transform="translate(%d %d)"><path d="M-30 14 L0 32 L30 14 L0 -4 Z" fill="%s" fill-opacity=".14"/>'
+                '<path d="M-30 14 L0 32 L30 14 L0 -4 Z" fill="none" stroke="%s" stroke-width="1.3"/>'
+                '<path d="M-14 6 L0 14 L14 6" fill="none" stroke="%s" stroke-opacity=".55" stroke-width="1.1"/>'
+                '<path d="M-11 -6 h22 l-3 10 h-16 z" fill="#141311" stroke="%s" stroke-width="1.4"/>'
+                '<path d="M-8 -3 h13 M-8 1 h9" stroke="%s" stroke-opacity=".7" stroke-width="1"/></g>') % (
+            x, y, color, color, color, color, color)
+
+    # 2 analysts (cream) + 3 sensors (yellow) on a descending diagonal
+    la1 = laptop(190, 380, "#f3ecdc")
+    la2 = laptop(270, 425, "#f3ecdc")
+    ls1 = laptop(350, 470, "#fcff55")
+    ls2 = laptop(430, 515, "#fcff55")
+    ls3 = laptop(510, 560, "#fcff55")
+    marks_x = ('<g stroke="#f3ecdc" stroke-opacity=".6" stroke-width="1.2">'
+               '<path d="M186 342 l7 7 M193 342 l-7 7"/>'
+               '<path d="M266 387 l7 7 M273 387 l-7 7"/></g>')
+    arcs = ('<g stroke="#fcff55" stroke-opacity=".75" stroke-width="1.2" fill="none">'
+            '<path d="M348 430 a12 12 0 0 1 16 0 M352 424 a20 20 0 0 1 26 0"/>'
+            '<path d="M428 475 a12 12 0 0 1 16 0 M432 469 a20 20 0 0 1 26 0"/>'
+            '<path d="M508 520 a12 12 0 0 1 16 0 M512 514 a20 20 0 0 1 26 0"/></g>')
+
+    # operations console — 3-screen bank on a slab (lavender)
+    soc = ('<g transform="translate(105 505)">'
+           '<path d="M-52 28 L0 58 L52 28 L0 -2 Z" fill="#1b1913" stroke="#a6adff" stroke-width="1.4"/>'
+           '<path d="M-52 28 L-52 36 L0 66 L0 58 M52 28 L52 36 L0 66 L0 58" fill="none" stroke="#a6adff" stroke-opacity=".6" stroke-width="1.1"/>'
+           '<g stroke="#a6adff" stroke-width="1.5" fill="#141311">'
+           '<rect x="-44" y="4" width="24" height="15"/><rect x="-12" y="4" width="24" height="15"/><rect x="20" y="4" width="24" height="15"/></g>'
+           '<g stroke="#a6adff" stroke-opacity=".7" stroke-width="1.2" fill="none">'
+           '<path d="M-14 -14 a14 14 0 0 1 18 0 M-10 -20 a22 22 0 0 1 28 0"/></g></g>')
+
+    svg = """<svg viewBox="0 0 1180 620" fill="none" role="img" aria-label="%s">
+<!-- faint isometric grid -->
+<g stroke="#f3ecdc" stroke-opacity=".05">
+<path d="M0 310 L590 0 M0 350 L666 40 M0 390 L742 80 M0 430 L818 120 M0 470 L894 160 M0 510 L970 200 M0 550 L1046 240 M120 620 L1180 220 M240 620 L1180 306 M360 620 L1180 392 M480 620 L1180 478 M600 620 L1180 564"/>
+<path d="M0 270 L514 620 M130 210 L704 620 M260 150 L894 620 M390 90 L1084 620 M520 30 L1180 540 M650 -10 L1180 380"/>
+</g>
+<!-- operations visibility enclosure (dashed lavender) -->
+<path d="M830 6 L1136 178 L830 350 L524 178 Z" stroke="#a6adff" stroke-opacity=".75" stroke-width="1.4" stroke-dasharray="6 7"/>
+<!-- monitored estate platform -->
+<path d="M830 59 L1080 202 L830 345 L580 202 Z" fill="#141311" stroke="#f3ecdc" stroke-opacity=".6" stroke-width="1.5"/>
+<path d="M830 345 L830 367 M1080 202 L1080 224 M580 202 L580 224" stroke="#f3ecdc" stroke-opacity=".5" stroke-width="1.2"/>
+<path d="M580 224 L830 367 L1080 224" stroke="#f3ecdc" stroke-opacity=".55" stroke-width="1.3"/>
+<!-- dashed zones on the top face (yellow) -->
+<g stroke="#fcff55" stroke-width="1.3" stroke-dasharray="4 5">
+<path d="M725 139 L773 167 L725 195 L677 167 Z"/>
+<path d="M895 139 L943 167 L895 195 L847 167 Z"/>
+<path d="M830 190 L898 229 L830 268 L762 229 Z" stroke-opacity=".9"/>
+</g>
+<g fill="#fcff55"><rect x="893" y="221" width="8" height="8"/></g>
+<g font-family="'IBM Plex Mono',monospace" font-size="11" font-weight="500" letter-spacing="1" fill="#fcff55">
+<text transform="translate(786 224) rotate(-25.2)">%s</text>
+<text transform="translate(783 239) rotate(-25.2)">%s</text>
+</g>
+<!-- enclosure label (lavender, along the upper-right edge) -->
+<text transform="translate(905 74) rotate(29.3)" font-family="'IBM Plex Mono',monospace" font-size="11.5" font-weight="500" letter-spacing="1.4" fill="#a6adff">%s</text>
+<!-- telemetry arcs: zones -> sensors (dashed yellow curves) -->
+<g stroke="#fcff55" stroke-opacity=".6" stroke-width="1.2" stroke-dasharray="4 6" fill="none">
+<path d="M725 195 C 600 300, 420 390, 350 452"/>
+<path d="M895 195 C 720 310, 500 430, 430 498"/>
+<path d="M830 268 C 720 370, 580 480, 508 542"/>
+</g>
+<!-- analyst chain (solid) + console feed (lavender) -->
+<path d="M190 396 L270 441" stroke="#f3ecdc" stroke-opacity=".55" stroke-width="1.2"/>
+<path d="M270 441 L350 486" stroke="#f3ecdc" stroke-opacity=".3" stroke-width="1.1"/>
+<path d="M157 470 L196 398" stroke="#a6adff" stroke-opacity=".7" stroke-width="1.3"/>
+<!-- workstations -->
+%s%s%s%s%s%s%s%s
+<!-- role labels (mono, rotated to the isometric axes) -->
+<g font-family="'IBM Plex Mono',monospace" font-size="11" font-weight="500" letter-spacing="1.2" fill="#f3ecdc" fill-opacity=".85">
+<text transform="translate(216 352) rotate(28)">%s</text>
+<text transform="translate(392 452) rotate(28)">%s</text>
+<text transform="translate(150 565) rotate(-25.2)" fill="#a6adff">%s</text>
+</g>
+<g stroke="#f3ecdc" stroke-opacity=".5" stroke-width="1.1">
+<rect x="204" y="342" width="9" height="9" transform="rotate(28 209 347)"/>
+<path d="M388 440 h13 v13 h-13 z" transform="rotate(28 395 447)"/>
+</g>
+</svg>""" % (
+        esc(lead), l_zone[0], l_zone[1], l_env,
+        la1, la2, marks_x, arcs, ls1, ls2, ls3, soc,
+        l_analysts, l_sensors, l_soc)
+    return ('<section class="estate-sec bg-grid reveal"><div class="container">'
+            '<div class="section-head"><p class="eyebrow">%s</p><h2>%s</h2>'
+            '<p class="lede">%s</p></div>'
+            '<div class="estate-wrap">%s</div></div></section>') % (
+        esc(kick), esc(k), esc(lead), svg)
+
+# ---------------------------------------------------------------------------
 def _site_chrome(loc):
     if loc == "fr":
         top_lab = "Haut de page"
