@@ -795,30 +795,51 @@ def render_industries_hub(loc):
     # Sector deep-dive previews — real priorities from the data modules
     FEAT_IND = ["financial-services", "healthcare", "public-sector", "manufacturing", "retail-ecommerce", "energy-utilities"]
     if loc == "fr":
-        dd_t = "Trois secteurs, trois priorités"
-        dd_s = "Un aperçu des priorités de sécurité par secteur — chaque secteur a sa page détaillée."
+        dd_t = "Matrice des secteurs"
+        dd_s = "Sélectionnez un secteur pour voir son profil de menaces et ses priorités — chaque secteur a sa page détaillée."
         see = "Voir le programme sectoriel"
         prio_l = "Priorités"
+        sel_l = "Secteurs"
+        pane_k = "Profil du secteur"
     else:
-        dd_t = "Three sectors, three priorities"
-        dd_s = "A preview of security priorities by sector — every sector has its detailed page."
+        dd_t = "Sector matrix"
+        dd_s = "Select a sector to see its threat profile and priorities — every sector has its detailed page."
         see = "See the sector program"
         prio_l = "Priorities"
-    dd_cards = []
-    for slug in FEAT_IND:
-        ind = IBY.get(slug)
-        if not ind:
-            continue
-        pr = ind[loc].get("priorities", [])[:2]
-        pr_html = "".join("<li>%s</li>" % esc(t) for t, _d in pr)
-        dd_cards.append(
-            ('<article class="dd-card"><h3><a href="%s">%s</a></h3>'
-             '<p class="dd-k">%s</p><ul class="dd-list">%s</ul>'
-             '<a class="text-link" href="%s">%s <span aria-hidden="true">→</span></a></article>') % (
-            u(loc, "/industries/" + slug), esc(ind[loc]["title"]),
-            esc(prio_l), pr_html,
-            u(loc, "/industries/" + slug), esc(see)))
-    body += section(dd_t, '<div class="dd-grid">%s</div>' % "".join(dd_cards), cls="alt", sub=dd_s)
+        sel_l = "Sectors"
+        pane_k = "Sector profile"
+    chips = ['<div class="chips sec-chips" data-sec-chips role="group" aria-label="%s">' % esc(sel_l)]
+    panes = []
+    for si, ind in enumerate(INDUSTRIES):
+        slug = ind["slug"]
+        on = " is-on" if si == 0 else ""
+        chips.append('<button type="button" class="chip%s" data-sec="%s" aria-pressed="%s">%s</button>'
+                     % (on, slug, "true" if si == 0 else "false", esc(ind[loc]["title"])))
+        pr = ind[loc].get("priorities", [])[:3]
+        pr_html = "".join('<li><b>%s</b><span>%s</span></li>' % (esc(t), esc(d)) for t, d in pr)
+        n_prio = len(ind[loc].get("priorities", []))
+        panes.append(
+            '<div class="sec-pane%s" data-sec-pane="%s"%s>'
+            '<div class="sec-pane-main">'
+            '<p class="sec-pane-k">%s · %s</p><h3>%s</h3>'
+            '<p class="sec-pane-claim">%s</p>'
+            '<ul class="sec-pane-list">%s</ul></div>'
+            '<aside class="sec-pane-side">'
+            '<p class="sec-pane-stat"><b>%d</b>%s</p>'
+            '<p class="sec-pane-stat"><b>9</b>%s</p>'
+            '<a class="btn btn-outline" href="%s"><span>%s</span></a>'
+            '</aside></div>' % (
+                " is-on" if si == 0 else "", slug, "" if si == 0 else ' hidden',
+                esc(pane_k), esc(ind[loc]["title"]),
+                esc(ind[loc]["title"]), esc(ind[loc]["claim"]), pr_html,
+                n_prio,
+                ("priorités documentées" if loc == "fr" else "documented priorities"),
+                ("secteurs servis" if loc == "fr" else "sectors served"),
+                u(loc, "/industries/" + slug), esc(see)))
+    chips.append("</div>")
+    matrix = ('%s<div class="sec-matrix" data-sec-matrix>%s</div>'
+              % ("".join(chips), "".join(panes)))
+    body += section(dd_t, matrix, cls="alt", sub=dd_s)
     return page(loc, "/industries", C.UI[loc]["nav"]["industries"] + BRAND_TAIL[loc],
                 "Sector security programs: financial services, healthcare, public sector, retail, manufacturing, energy, education, transportation, SMB." if loc == "en" else "Programmes sectoriels : services financiers, santé, secteur public, retail, industrie, énergie, enseignement, transport, PME.",
                 body, [("Industries", "/industries")] if loc == "en" else [("Secteurs", "/industries")])

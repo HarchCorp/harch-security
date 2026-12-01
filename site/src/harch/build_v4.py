@@ -41,6 +41,53 @@ def render_pricing(loc):
                 u(loc, "/get-started"), ui["buttons"]["demo"],
                 u(loc, "/contact"), ui["buttons"]["contact"], film="3130284")
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
+    # ---- Interactive engagement estimator: three chip groups -> recommended model
+    if loc == "fr":
+        est_t = "Estimateur d'engagement"; est_s = "Trois questions, une orientation — le modèle d'engagement qui correspond à votre besoin."
+        q1 = "Votre environnement"; a1 = ["Un site, un cloud", "Multi-sites, multi-cloud", "Régulé, multi-régions"]
+        q2 = "La couverture"; a2 = ["Heures ouvrées", "Horaires étendus", "24/7"]
+        q3 = "Votre priorité"; a3 = ["Évaluer et corriger", "Nous opérer la sécurité", "Être prêt à répondre"]
+        rec_k = "Recommandation"; rec_hint = "Sélectionnez une réponse par question pour voir l'orientation."
+        m_p = ("Projet — périmètre fixe", "Un périmètre défini, des livrables datés : évaluation, test, programme de préparation. Point de départ honnête pour tout le reste.")
+        m_m = ("Service géré — récurrent", "Une capacité opérée en continu : MDR, surveillance, gestion des vulnérabilités — avec les actions de réponse convenues.")
+        m_r = ("Retainer — disponible", "Un accès pré-convenu à la réponse aux incidents et au conseil, sans recontracter en pleine crise.")
+        m_mr = ("Géré + retainer", "Une base continue (service géré) doublée d'une capacité de crise pré-agrée (retainer) — la combinaison retenue par la plupart des environnements régulés.")
+        rec_note = "Orientation indicative — la conversation de cadrage reste la première étape, et chaque proposition reste auditable ligne par ligne."
+        est_cta = "Parler du bon modèle"; est_reset = "Réinitialiser"
+    else:
+        est_t = "Engagement estimator"; est_s = "Three questions, one direction — the engagement model that matches your need."
+        q1 = "Your estate"; a1 = ["One site, one cloud", "Multi-site, multi-cloud", "Regulated, multi-region"]
+        q2 = "Coverage window"; a2 = ["Business hours", "Extended hours", "24/7"]
+        q3 = "Your priority"; a3 = ["Assess and fix", "Operate security for us", "Be ready to respond"]
+        rec_k = "Direction"; rec_hint = "Pick one answer per question to see the recommended direction."
+        m_p = ("Project — fixed scope", "A defined scope with dated deliverables: assessment, testing, readiness program. The honest starting point for everything else.")
+        m_m = ("Managed service — recurring", "An operating capability in continuous service: MDR, monitoring, vulnerability management — with agreed response actions.")
+        m_r = ("Retainer — on-call", "Pre-agreed access to incident response and advisory capacity, without re-contracting mid-crisis.")
+        m_mr = ("Managed + retainer", "A continuous base (managed service) plus a pre-agreed crisis capacity (retainer) — the combination most regulated estates settle on.")
+        rec_note = "Indicative direction — the scoping conversation stays the first step, and every proposal remains auditable line by line."
+        est_cta = "Talk through the right model"; est_reset = "Reset"
+    def _grp(gi, label, opts):
+        chips = "".join('<button type="button" class="chip" data-est-q="%d" data-est-v="%d" aria-pressed="false">%s</button>'
+                        % (gi, oi, esc(o)) for oi, o in enumerate(opts))
+        return '<div class="est-grp"><p class="est-grp-k">%s</p><div class="chips">%s</div></div>' % (esc(label), chips)
+    import json as _json
+    est_data = _json.dumps({"p": m_p, "m": m_m, "r": m_r, "mr": m_mr}, ensure_ascii=False)
+    est_inner = (
+        '<div class="est" data-est=\'%s\'>'
+        '<div class="est-grps">%s%s%s</div>'
+        '<aside class="est-rec" data-est-rec>'
+        '<p class="est-rec-k">%s</p><p class="est-rec-hint" data-est-hint>%s</p>'
+        '<div class="est-rec-out" data-est-out hidden>'
+        '<h3 class="est-rec-model" data-est-model></h3><p class="est-rec-d" data-est-desc></p></div>'
+        '<p class="est-rec-note">%s</p>'
+        '<div class="est-rec-cta"><a class="btn btn-outline" href="%s"><span>%s</span></a>'
+        '<button type="button" class="text-link" data-est-reset>%s</button></div>'
+        '</aside></div>') % (
+        est_data.replace("'", "&#39;"),
+        _grp(0, q1, a1), _grp(1, q2, a2), _grp(2, q3, a3),
+        esc(rec_k), esc(rec_hint), esc(rec_note),
+        u(loc, "/contact"), esc(est_cta), esc(est_reset))
+    body += section(est_t, est_inner, sub=est_s)
     body += section(models_title, cards(d["models"]))
     body += section(d["drivers_title"], list_block(d["drivers"]), cls="alt")
     body += section(d["steps_title"], list_block(d["steps"], numbered=True))
@@ -81,14 +128,65 @@ def render_compliance(loc):
 
 def render_blog_hub(loc):
     ui = C.UI[loc]; h = SEC.BLOG_HUB[loc]
-    lc = [(u(loc, "/blog/" + p["slug"]), p[loc]["title"], p[loc]["claim"]) for p in SEC.POSTS]
-    lc.append((u(loc, "/resources/glossary"), C.UI[loc]["footer"]["glossary"],
-               "Reference definitions for the vocabulary used in these articles." if loc == "en"
-               else "Les définitions de référence du vocabulaire employé dans ces articles."))
+    # ---- Blog filter: category chips + client-side search over the article cards
+    POST_CAT = {
+        "zero-trust-five-phases": "architecture",
+        "ransomware-defense-fundamentals": "operations",
+        "law-05-20-vital-operator-proof": "compliance",
+        "passi-how-to-verify-a-security-provider": "compliance",
+    }
+    if loc == "fr":
+        latest = "Derniers articles"
+        cats = [("all", "Tous"), ("architecture", "Architecture"), ("operations", "Opérations"), ("compliance", "Conformité")]
+        search_ph = "Filtrer les articles…"
+        n_all = "%d articles"
+        empty = "Aucun article ne correspond."
+        reset = "Réinitialiser"
+    else:
+        latest = "Latest articles"
+        cats = [("all", "All"), ("architecture", "Architecture"), ("operations", "Operations"), ("compliance", "Compliance")]
+        search_ph = "Filter articles…"
+        n_all = "%d articles"
+        empty = "No article matches."
+        reset = "Reset"
+    cat_labels = dict(cats)
+    chips = "".join('<button type="button" class="chip%s" data-blog-cat="%s" aria-pressed="%s">%s</button>'
+                    % (" is-on" if c == "all" else "", c, "true" if c == "all" else "false", esc(l))
+                    for c, l in cats)
+    cards = []
+    for p in SEC.POSTS:
+        cat = POST_CAT.get(p["slug"], "architecture")
+        cards.append(
+            '<article class="card blog-card" data-cat="%s" data-q="%s">'
+            '<a href="%s"><span class="blog-meta"><span class="blog-cat blog-cat--%s">%s</span>'
+            '<span class="blog-date">%s</span></span><h3>%s</h3><p>%s</p>'
+            '<span class="card-more" aria-hidden="true">↗</span></a></article>' % (
+                cat, esc((p[loc]["title"] + " " + p[loc]["claim"]).lower()),
+                u(loc, "/blog/" + p["slug"]), cat, esc(cat_labels.get(cat, cat)),
+                esc(p["date"]), esc(p[loc]["title"]), esc(p[loc]["claim"])))
+    cards.append(
+        '<article class="card blog-card" data-cat="all" data-q="%s">'
+        '<a href="%s"><span class="blog-meta"><span class="blog-cat blog-cat--all">%s</span>'
+        '<span class="blog-date"></span></span><h3>%s</h3><p>%s</p>'
+        '<span class="card-more" aria-hidden="true">↗</span></a></article>' % (
+            esc((C.UI[loc]["footer"]["glossary"] + " reference definitions").lower()),
+            u(loc, "/resources/glossary"), esc(cat_labels["all"]),
+            C.UI[loc]["footer"]["glossary"],
+            "Reference definitions for the vocabulary used in these articles." if loc == "en"
+            else "Les définitions de référence du vocabulaire employé dans ces articles."))
+    blog_inner = (
+        '<div class="blog-tools" data-blog-tools>'
+        '<div class="chips" role="group" aria-label="Catégories">%s</div>'
+        '<div class="blog-search"><input type="search" data-blog-q placeholder="%s" '
+        'aria-label="%s" autocomplete="off"></div></div>'
+        '<p class="blog-n" data-blog-n>%s</p>'
+        '<div class="grid cards blog-grid" data-blog-grid>%s</div>'
+        '<p class="blog-empty" data-blog-empty hidden>%s <button type="button" class="text-link" data-blog-reset>%s</button></p>'
+        ) % (chips, esc(search_ph), esc(search_ph), esc(n_all % (len(SEC.POSTS) + 1)), "".join(cards), esc(empty), esc(reset))
     body = hero(loc, "Blog" if loc == "en" else "Blog", h["title"], h["claim"],
                 u(loc, "/get-started"), ui["buttons"]["demo"],
                 u(loc, "/contact"), ui["buttons"]["contact"], film="2278095")
-    body += section("Latest articles" if loc == "en" else "Derniers articles", link_cards(lc))
+    body += section(latest, blog_inner)
     about = ("Educational notes from the Harch Security team — architecture and operations, written to be useful without being shouted." if loc == "en"
              else "Des notes éducatives de l'équipe Harch Security — architecture et opérations, écrites pour être utiles sans être hurlées.")
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(about)
