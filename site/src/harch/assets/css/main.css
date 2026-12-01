@@ -1888,3 +1888,15 @@ html.no-js .hero-home .hero-proof,html.no-js .page-hero .hero-copy,html.no-js .p
 .join-ops .chip-mini{border-color:rgba(243,236,220,.3);color:var(--txt-d)}
 .join-ops .chip-mini:hover{border-color:var(--accent)}
 @media (max-width:899.98px){.join-in{flex-direction:column}}
+
+/* ---------- v19 D: hub hero console art (product-UI heroes) ---------- */
+.lconsole-hero{margin-inline:auto;max-width:30rem;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lconsole-hero .lc-body{padding:.85rem .95rem 1rem}
+.lconsole-hero .lc-row{padding:.42rem .6rem}
+.lconsole-hero .lc-name{font-size:.875rem}
+.lconsole-hero .lc-meta{font-size:.6875rem}
+.lconsole-hero .lc-spark{margin-top:.7rem;padding-top:.7rem}
+.lconsole-hero .lc-spark svg{height:2.2rem}
+.lconsole-hero .lc-layer{margin:.7rem 0 .2rem}
+.page-hero-art .lconsole-hero{max-width:none}
+@media (max-width:899.98px){.lconsole-hero{margin-inline:0}}

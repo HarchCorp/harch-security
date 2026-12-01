@@ -700,6 +700,27 @@ def hero(loc, eyebrow, title, claim, primary_href, primary_label,
     return "".join(out) + trust_strip(loc)
 
 # ---------------------------------------------------------------------------
+# Hub hero console art — product-UI panel per hub (the market-leader pattern:
+# a believable console surface instead of decorative wireframes)
+def console_art(loc, title, rows, live=True):
+    """rows: list of (name, meta). Renders a compact program-console window."""
+    def _row(name, meta):
+        return ('<div class="lc-row" tabindex="0"><span class="lc-dot" aria-hidden="true"></span>'
+                '<span class="lc-name">%s</span><span class="lc-meta">%s</span>'
+                '<span class="lc-toggle is-on" role="img" aria-label="on" aria-hidden="true"><i></i></span></div>' % (
+                    esc(name), esc(meta)))
+    live_html = ('<span class="lc-live"><i aria-hidden="true"></i>LIVE</span>') if live else ""
+    spark = ('<div class="lc-spark"><svg viewBox="0 0 520 48" preserveAspectRatio="none" aria-hidden="true">'
+             '<polyline points="0,38 44,32 88,35 132,22 176,28 220,16 264,24 308,10 352,20 396,12 440,22 484,14 520,8" '
+             'fill="none" stroke="#fcff55" stroke-width="2"/></svg></div>')
+    return ('<div class="lconsole lconsole-hero">'
+            '<div class="lc-chrome"><span class="lc-dot-r" aria-hidden="true"></span>'
+            '<span class="lc-dot-y" aria-hidden="true"></span><span class="lc-dot-g" aria-hidden="true"></span>'
+            '<span class="lc-title">%s</span>%s</div>'
+            '<div class="lc-body">%s%s</div></div>') % (
+        esc(title), live_html, "".join(_row(a, b) for a, b in rows), spark)
+
+# ---------------------------------------------------------------------------
 # Hub hero art — isometric line-art panels (reference: capability sections)
 def families_art(loc):
     """Solutions hub: the three outcome families as a stacked slab diagram."""

@@ -535,9 +535,12 @@ def render_products_hub(loc):
     prods_by_group = {}
     for p in PRODUCTS:
         prods_by_group.setdefault(p["group"], []).append(p)
+    cap_l = "capabilities" if loc == "en" else "capacités"
+    dom_rows = [(GROUPS[g][loc == "fr"], "%d %s" % (len(prods_by_group.get(g, [])), cap_l)) for g in GROUPS]
     body = hero(loc, "Products" if loc == "en" else "Produits", title if loc == "en" else "Produits : A–Z",
                 C.UI[loc]["buttons"]["see_all_products"] + "" if False else ("Complete capability coverage across seven security domains." if loc == "en" else "Une couverture complète sur sept domaines de sécurité."),
-                u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["contact"], film="3129671")
+                u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["contact"],
+                art=T.console_art(loc, "harch://domains", dom_rows), film="3129671")
     # ---- Capability Explorer (rail + domain panels)
     rail = []
     panels = []
@@ -733,10 +736,11 @@ def render_solutions_hub(loc):
         by_need = "By need"
         sol_in = "Programs"
         related_prods = "Capabilities involved"
+    fam_rows = [(labels[loc == "en"], "%d programs" % len(slugs) if loc == "en" else "%d programmes" % len(slugs)) for fkey, labels, slugs in SOLUTION_FAMILIES]
     body = hero(loc, "Solutions", C.UI[loc]["nav"]["solutions"],
                 "Programs for the outcomes organizations actually pursue." if loc == "en" else "Des programmes pour les résultats réellement poursuivis.",
                 u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["contact"],
-                art=T.families_art(loc), film="3129671",
+                art=T.console_art(loc, "harch://programs", fam_rows), film="3129671",
                 proof=["%d programs" % len(SOLUTIONS) if loc == "en" else "%d programmes" % len(SOLUTIONS),
                        "3 families" if loc == "en" else "3 familles",
                        "EN · FR"])
@@ -797,10 +801,11 @@ def render_solution(loc, s):
 
 def render_industries_hub(loc):
     ui = C.UI[loc]
+    ind_rows = [(i[loc]["title"], "profiled" if loc == "en" else "profilé") for i in INDUSTRIES[:7]]
     body = hero(loc, "Industries" if loc == "en" else "Secteurs", C.UI[loc]["nav"]["industries"],
                 "Security shaped by sector: threat profile, regulation and operational reality." if loc == "en" else "Une sécurité façonnée par le secteur : profil de menaces, réglementation et réalité opérationnelle.",
                 u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/solutions"), ui["buttons"]["see_all_solutions"],
-                art=T.sectors_art(loc), film="6534500",
+                art=T.console_art(loc, "harch://sectors", ind_rows, live=False), film="6534500",
                 proof=["%d sectors" % len(INDUSTRIES) if loc == "en" else "%d secteurs" % len(INDUSTRIES), "EN · FR"])
     lc = [(u(loc, "/industries/" + i["slug"]), i[loc]["title"], i[loc]["claim"]) for i in INDUSTRIES]
     body += section("By industry" if loc == "en" else "Par secteur", link_cards(lc))
@@ -950,10 +955,15 @@ def _service_journey(loc):
 
 def render_services_hub(loc):
     ui = C.UI[loc]
+    stage_of = {}
+    for key, labels, desc, slugs in SERVICE_JOURNEY:
+        for sl in slugs:
+            stage_of[sl] = labels[loc == "en"]
+    svc_rows = [(s[loc]["title"], stage_of.get(s["slug"], "")) for s in SERVICES[:7]]
     body = hero(loc, "Services", C.UI[loc]["nav"]["services"],
                 "Professional and managed services that test, operate and respond." if loc == "en" else "Services professionnels et gérés qui testent, opèrent et répondent.",
                 u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/get-started"), ui["topbar"]["get_started"],
-                art=T.services_art(loc), film="1085656",
+                art=T.console_art(loc, "harch://services", svc_rows, live=False), film="1085656",
                 proof=["%d services" % len(SERVICES) if loc == "en" else "%d services" % len(SERVICES),
                        "5 stages" if loc == "en" else "5 étapes",
                        "EN · FR"])
