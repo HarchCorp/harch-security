@@ -1364,9 +1364,10 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
 .film.is-live .film-video{opacity:1}
 .film-grade{position:absolute;inset:0;
   background:
-    radial-gradient(130% 90% at 50% 8%, rgba(138,111,69,.20), transparent 62%),
-    linear-gradient(90deg, rgba(12,12,12,.46), rgba(12,12,12,0) 42%, rgba(12,12,12,.38)),
-    linear-gradient(180deg, rgba(12,12,12,.52), rgba(12,12,12,.14) 34%, rgba(12,12,12,0) 58%, rgba(12,12,12,.7))}
+    radial-gradient(130% 90% at 50% 8%, rgba(138,111,69,.16), transparent 62%),
+    linear-gradient(90deg, rgba(12,12,12,.40), rgba(12,12,12,0) 42%, rgba(12,12,12,.30)),
+    linear-gradient(180deg, rgba(12,12,12,.44), rgba(12,12,12,.10) 34%, rgba(12,12,12,0) 58%, rgba(12,12,12,.62))}
+.film-poster{filter:brightness(1.1) contrast(1.05)}
 /* poster slow drift until the video takes over (still frame, alive) */
 @keyframes filmDrift{from{transform:scale(1.04) translateY(0)}to{transform:scale(1.1) translateY(-1.2%)}}
 .film:not(.is-live) .film-poster{animation:filmDrift 16s ease-in-out infinite alternate}
@@ -1383,14 +1384,15 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
 /* ---------- inner-page hero film (subtle, melts into the page) ---------- */
 .page-hero.has-film .page-hero-bg{opacity:.88}
 .page-hero.has-film .page-hero-bg::after{
-  background:linear-gradient(rgba(12,12,12,.38),rgba(12,12,12,0) 26%,rgba(12,12,12,0) 64%,var(--ink))
+  background:linear-gradient(rgba(12,12,12,.30),rgba(12,12,12,0) 26%,rgba(12,12,12,0) 64%,var(--ink))
 }
 .page-hero-bg .film{z-index:0}
 .page-hero-bg .film-grade{background:
-    radial-gradient(120% 90% at 50% 0%, rgba(138,111,69,.14), transparent 60%),
-    linear-gradient(90deg, rgba(12,12,12,.5), rgba(12,12,12,.12) 46%, rgba(12,12,12,.4)),
-    linear-gradient(180deg, rgba(12,12,12,.55), rgba(12,12,12,.22) 42%, rgba(12,12,12,.62))}
-.page-hero-bg .film-video{filter:saturate(.78) contrast(1.05) sepia(.18) brightness(.86)}
+    radial-gradient(120% 90% at 50% 0%, rgba(138,111,69,.10), transparent 60%),
+    linear-gradient(90deg, rgba(12,12,12,.38), rgba(12,12,12,.08) 46%, rgba(12,12,12,.30)),
+    linear-gradient(180deg, rgba(12,12,12,.42), rgba(12,12,12,.14) 42%, rgba(12,12,12,.48))}
+.page-hero-bg .film-video{filter:saturate(.92) contrast(1.08) sepia(.06) brightness(.95)}
+.page-hero-bg .film-poster{filter:brightness(1.08) contrast(1.06) saturate(.95)}
 .page-hero-bg .film:not(.is-live) .film-poster{animation-duration:22s}
 
 /* ---------- cinematic film strip (home) ---------- */

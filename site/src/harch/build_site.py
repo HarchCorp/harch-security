@@ -1431,7 +1431,7 @@ def render_get_started(loc):
     d = M.GET_STARTED[loc]; ui = C.UI[loc]
     hrefs = {"demo": u(loc, "/contact"), "scope": u(loc, "/contact"), "incident": u(loc, "/services/incident-response")}
     lc = [(hrefs[c[2]], c[0], c[1]) for c in d["cards"]]
-    body = hero(loc, "Get started" if loc == "en" else "Démarrer", d["title"], d["claim"], u(loc, "/contact"), ui["buttons"]["contact"], film="3130284")
+    body = hero(loc, "Get started" if loc == "en" else "Démarrer", d["title"], d["claim"], u(loc, "/contact"), ui["buttons"]["contact"], film="3141207")
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
     body += section("Three ways to move" if loc == "en" else "Trois façons d'avancer", link_cards(lc))
     return page(loc, "/get-started", d["title"] + BRAND_TAIL[loc], cut(d["claim"] + " " + d["intro"]),

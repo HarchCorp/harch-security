@@ -34,8 +34,8 @@ clip swap: 12 clips in rotation, 4 retired from routes (kept in the library).
 - **Web variants:** 1920.mp4 + 960.mp4, poster-1920.jpg + poster-960.jpg
 - **License:** Pexels License — commercial use: yes, attribution: not required
 - **Restrictions:** Pexels License: free for commercial use, no attribution required; do not sell unaltered copies, do not imply endorsement by people/brands depicted
-- **Role:** network topology motion (dark)
-- **Routes (v18):** / (home hero); /products (hub + all leaf pages, motif)
+- **Role:** network topology motion (dark) — poster re-extracted at t=10 (cleanest geometric frame, fewest icons)
+- **Routes (v19):** /products (hub + all leaf pages, motif)
 
 ## HS-V1085656 — Blue Colored Cables
 
@@ -58,8 +58,8 @@ clip swap: 12 clips in rotation, 4 retired from routes (kept in the library).
 - **Web variants:** 1280.mp4 + 960.mp4, poster-1920.jpg + poster-960.jpg
 - **License:** Pexels License — commercial use: yes, attribution: not required
 - **Restrictions:** Pexels License: free for commercial use, no attribution required; do not sell unaltered copies, do not imply endorsement by people/brands depicted
-- **Role:** code editor (dark, typing)
-- **Routes (v18):** /solutions (hub + all leaf pages); /blog (hub + posts)
+- **Role:** code editor (dark, typing) — DEFOCUSED v19: web variants re-encoded with gblur (sigma 7 hi / 5 lo) + eq (brightness -0.04, saturation 0.85) so no readable source code ever shows; poster re-extracted at t=14 from the defocused encode
+- **Routes (v19):** /solutions (hub + all leaf pages); /blog (hub + posts); / (home film strip scene 1 — the code)
 
 ## HS-V2887463 — A Computer Monitor Flashing Digital Information
 
@@ -71,7 +71,7 @@ clip swap: 12 clips in rotation, 4 retired from routes (kept in the library).
 - **License:** Pexels License — commercial use: yes, attribution: not required
 - **Restrictions:** Pexels License: free for commercial use, no attribution required; do not sell unaltered copies, do not imply endorsement by people/brands depicted
 - **Role:** code screen (angled, blue)
-- **Routes (v18):** / (home film strip scene 1 — the code)
+- **Routes (v19):** retired from routes — replaced by the defocused 2278095 in home film strip scene 1 (poster read blurry/illegible per audit)
 
 ## HS-V11274341 — Close up of a Computer Screen with Javascript Code
 
@@ -119,8 +119,8 @@ clip swap: 12 clips in rotation, 4 retired from routes (kept in the library).
 - **Web variants:** 1920.mp4 + 960.mp4, poster-1920.jpg + poster-960.jpg
 - **License:** Pexels License — commercial use: yes, attribution: not required
 - **Restrictions:** Pexels License: free for commercial use, no attribution required; do not sell unaltered copies, do not imply endorsement by people/brands depicted
-- **Role:** data grid flythrough (dark)
-- **Routes (v18):** /resources (hub + glossary)
+- **Role:** data grid flythrough (dark) — DEFOCUSED v19 (downscale-upscale bicubic + eq grade, no readable labels)
+- **Routes (v19):** / (home hero); /resources (hub + glossary); /get-started
 
 ## HS-V3130284 — Digital Presentation Of Data And Information
 
@@ -131,8 +131,8 @@ clip swap: 12 clips in rotation, 4 retired from routes (kept in the library).
 - **Web variants:** 1920.mp4 + 960.mp4, poster-1920.jpg + poster-960.jpg
 - **License:** Pexels License — commercial use: yes, attribution: not required
 - **Restrictions:** Pexels License: free for commercial use, no attribution required; do not sell unaltered copies, do not imply endorsement by people/brands depicted
-- **Role:** data particles (dark abstract)
-- **Routes (v18):** /pricing; /get-started
+- **Role:** data particles (dark abstract) — DEFOCUSED v19 (downscale-upscale bicubic + eq grade; poster had readable JS `switch (errorCode)` — now unreadable)
+- **Routes (v19):** /pricing
 
 ## HS-V38779108 — High-Tech Control Room in Action
 
@@ -167,8 +167,8 @@ clip swap: 12 clips in rotation, 4 retired from routes (kept in the library).
 - **Web variants:** 1920.mp4 + 960.mp4, poster-1920.jpg + poster-960.jpg
 - **License:** Pexels License — commercial use: yes, attribution: not required
 - **Restrictions:** Pexels License: free for commercial use, no attribution required; do not sell unaltered copies, do not imply endorsement by people/brands depicted
-- **Role:** critical infrastructure aerial (dusk)
-- **Routes (v18):** /industries (hub)
+- **Role:** critical infrastructure aerial (dusk) — DEFOCUSED v19 (soft blur + grade; reads cinematic, not muddy)
+- **Routes (v19):** /industries (hub)
 
 ## HS-V9339646 — Cell Tower on the Mountain
 
