@@ -963,6 +963,32 @@ def render_service(loc, s):
               "recover"),
             ]
         body += T.loop_strip(loc, kick, steps)
+        # published response targets — rivals sell promises, we publish numbers
+        if loc == "fr":
+            rt_k = "OBJECTIFS PUBLIÉS"
+            rt_t = "Des engagements chiffrés, pas des promesses"
+            rt_note = "Publiés, pas promis : ce sont les nombres que nos clients peuvent nous opposer."
+            rt = [
+              ("15 min", "Premier humain sur votre pont", "Incident critique : un analyste répond, pas un standard téléphonique."),
+              ("1 h", "Évaluation d'endiguement engagée", "Le triage commence : périmètre posé, preuves figées, décideurs briefés."),
+              ("1 jour ouvré", "Rapport écrit d'engagement", "Faits horodatés, actions menées, prochaines étapes — par écrit, à chaque fois."),
+            ]
+        else:
+            rt_k = "PUBLISHED TARGETS"
+            rt_t = "Numbers you can hold us to"
+            rt_note = "Published, not promised: these are the figures our clients can hold us to."
+            rt = [
+              ("15 min", "First human on your bridge", "Critical incident: an analyst answers, not a switchboard."),
+              ("1 hour", "Containment assessment engaged", "Triage underway: scope called, evidence frozen, decision-makers briefed."),
+              ("1 business day", "Written engagement report", "Timestamped facts, actions taken, next steps — in writing, every time."),
+            ]
+        rt_cards = "".join('<article class="card rt-card"><span class="rt-num">%s</span><h3>%s</h3><p>%s</p></article>'
+                           % (esc(n), esc(t), esc(d)) for n, t, d in rt)
+        body += ('<section class="section section--targets"><div class="container">'
+                 '<div class="section-head"><p class="eyebrow">%s</p><h2 class="t-sec">%s</h2>'
+                 '<p class="lede">%s</p></div>'
+                 '<div class="grid cards cards-3">%s</div></div></section>') % (
+            esc(rt_k), esc(rt_t), esc(rt_note), rt_cards)
     body += section("Deliverables" if loc == "en" else "Livrables", cards(d["deliver"]))
     body += section("Engagement model" if loc == "en" else "Modalités d'engagement",
                     '<div class="prose"><p>%s</p></div>' % esc(d["process"]), cls="alt")

@@ -1495,3 +1495,11 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
 }
 html.no-js .filmstrip-scene{opacity:1;position:relative;inset:auto;aspect-ratio:16/9}
 html.no-js .filmstrip-ctrl{display:none}
+
+/* ---------- published response targets (IR page) ---------- */
+.rt-card{text-align:left}
+.rt-num{font-family:var(--mono);font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:600;color:var(--accent);
+  letter-spacing:-.01em;display:block;margin-bottom:.4rem}
+.section--targets .lede{color:var(--txt-d-2);max-width:52rem;margin-top:.6rem}
+.cards-3{grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+@media (min-width:900px){.cards-3{grid-template-columns:repeat(3,1fr)}}

@@ -225,11 +225,41 @@ POSTS = [
        ("Répondre", "Un plan avec des décideurs nommés, l'endiguement avant l'éradication, et une séquence de restauration par ordre de priorité métier. La qualité de réponse se joue dans les minutes qui précèdent l'arrivée de la direction."),
      ],
      close="Préparer là où ça fait mal, détecter là où ça bouge, répondre là où ça compte — et l'économie de l'extorsion cesse de fonctionner.")),
+
+ dict(slug="law-05-20-vital-operator-proof", date="2026-12-01",
+   en=dict(title="Law 05-20: what a vital-infrastructure operator must prove",
+     claim="The Moroccan framework turns security from intention into evidence — here is what an operator must actually be able to show.",
+     intro="Law 05-20 is not a brochure: it attaches binding security, audit and incident-reporting duties to vital-infrastructure operators, with fines that double on repeat offences. The question a CISO should ask is not whether the organization cares about security — it is what it can prove, on paper, on request. This note lists the proof obligations that matter, in the order an inspector or a client will ask for them.",
+     sections=[
+       ("Know what you are", "The framework presumes an operator knows its vital systems, their interconnections and their data flows. In practice this means a living inventory with named owners — not a slide from a strategy deck. If the inventory is stale, every downstream proof inherits the staleness."),
+       ("Prove the controls exist", "Security obligations resolve to demonstrable controls: access governed and reviewed, privileged accounts managed, critical systems hardened and patched on a defined cadence, backups tested rather than assumed. Each control needs an owner, a record and a date — the audit trail is the deliverable."),
+       ("Prove you can detect", "Logging has to actually be collected, kept, and watched. This is where most operators fail the proof test: the logs exist, but nobody was looking. Continuous monitoring — internal or contracted — with alert triage that a human performs is the control an examiner probes first."),
+       ("Prove you can report", "The framework binds incident notification to deadlines. That obligation cannot be met improvising: it requires a named decision chain, pre-drafted notification templates, and a rehearsed bridge. The written incident review after the fact is part of the same proof chain — regulators read the paper trail, not the adrenaline."),
+       ("Prove continuity", "Continuity and recovery plans with tested restore paths close the loop. A recovery plan that has never been exercised is an assumption, not a control. Rehearse it, date it, file it."),
+     ],
+     close="The law does not ask whether you are secure; it asks what you can evidence. Build the evidence as you build the controls — that is the entire discipline, and it is exactly what a managed 24/7 program produces as a by-product of operating."),
+   fr=dict(title="Loi 05-20 : ce qu'un opérateur d'infrastructure vitale doit pouvoir prouver",
+     claim="Le cadre marocain fait passer la sécurité de l'intention à la preuve — voici ce qu'un opérateur doit réellement pouvoir montrer.",
+     intro="La loi 05-20 n'est pas une plaquette : elle attache des obligations contraignantes de sécurité, d'audit et de notification d'incident aux opérateurs d'infrastructures vitales, avec des amendes doublées en cas de récidive. La question que doit se poser un RSSI n'est pas de savoir si l'organisation se soucie de la sécurité — c'est ce qu'elle peut prouver, sur papier, à la demande. Cette note liste les obligations de preuve qui comptent, dans l'ordre où un inspecteur ou un client les demandera.",
+     sections=[
+       ("Savoir ce que l'on est", "Le cadre suppose que l'opérateur connaît ses systèmes vitaux, leurs interconnexions et leurs flux de données. En pratique : un inventaire vivant avec des propriétaires nommés — pas une diapositive d'une présentation stratégique. Si l'inventaire est périmé, toute preuve en aval hérite de ce retard."),
+       ("Prouver que les contrôles existent", "Les obligations de sécurité se résolvent en contrôles démontrables : accès gouvernés et revus, comptes privilégiés gérés, systèmes critiques durcis et corrigés à un rythme défini, sauvegardes testées plutôt que supposées. Chaque contrôle doit avoir un propriétaire, un enregistrement et une date — la piste d'audit est le livrable."),
+       ("Prouver que l'on sait détecter", "Les journaux doivent être réellement collectés, conservés et surveillés. C'est là que la plupart des opérateurs échouent à l'épreuve de la preuve : les journaux existent, mais personne ne les regardait. La surveillance continue — interne ou sous contrat — avec un triage d'alertes effectué par des humains, c'est le contrôle qu'un examinateur sonde en premier."),
+       ("Prouver que l'on sait notifier", "Le cadre lie la notification d'incident à des délais. Cette obligation ne se satisfait pas dans l'improvisation : elle exige une chaîne de décision nommée, des modèles de notification pré-rédigés et une cellule de crise répétée. La revue écrite après incident fait partie de la même chaîne de preuve — le régulateur lit la paperasse, pas l'adrénaline."),
+       ("Prouver la continuité", "Les plans de continuité et de reprise avec des chemins de restauration testés ferment la boucle. Un plan de reprise jamais exercé est une supposition, pas un contrôle. Répétez-le, datez-le, archivez-le."),
+     ],
+     close="La loi ne demande pas si vous êtes sécurisé ; elle demande ce que vous pouvez prouver. Construisez la preuve en construisant les contrôles — c'est toute la discipline, et c'est exactement ce qu'un programme géré 24h/24 produit comme sous-produit de son fonctionnement.")),
 ]
 
 # Related content per post: (path-suffix, en title, fr title, en desc, fr desc)
 POST_RELATED = {
+ "law-05-20-vital-operator-proof": [
+   ("/compliance", "Compliance: frameworks and controls", "Conformité : cadres et contrôles", "Frameworks mapped to the controls that satisfy them.", "Les cadres mappés aux contrôles qui les satisfont."),
+   ("/services/incident-response", "Incident response: published targets", "Réponse aux incidents : objectifs publiés", "Numbers you can hold us to — engagement, triage, written reporting.", "Des engagements chiffrés — engagement, triage, rapport écrit."),
+   ("/resources/glossary", "The cybersecurity glossary", "Le glossaire de la cybersécurité", "44 reference terms, clearly defined.", "44 termes de référence, définis clairement."),
+ ],
  "zero-trust-five-phases": [
+   ("/blog/law-05-20-vital-operator-proof", "Law 05-20: what a vital-infrastructure operator must prove", "Loi 05-20 : ce qu'un opérateur d'infrastructure vitale doit pouvoir prouver", "The proof obligations, in the order an examiner asks for them.", "Les obligations de preuve, dans l'ordre où un examinateur les demande."),
    ("/solutions/zero-trust-transformation", "Zero Trust Transformation", "Transformation Zero Trust",
     "The program behind the phases.", "Le programme derrière les phases."),
    ("/resources/glossary/ztna", "ZTNA — Zero Trust Network Access", "ZTNA — accès réseau Zero Trust",
@@ -238,6 +268,7 @@ POST_RELATED = {
     "The other chain worth breaking.", "L'autre chaîne à rompre."),
  ],
  "ransomware-defense-fundamentals": [
+   ("/blog/law-05-20-vital-operator-proof", "Law 05-20: what a vital-infrastructure operator must prove", "Loi 05-20 : ce qu'un opérateur d'infrastructure vitale doit pouvoir prouver", "The proof obligations, in the order an examiner asks for them.", "Les obligations de preuve, dans l'ordre où un examinateur les demande."),
    ("/solutions/ransomware-defense", "Ransomware Defense", "Défense contre le ransomware",
     "The full defense program.", "Le programme de défense complet."),
    ("/resources/glossary/edr", "EDR — Endpoint Detection & Response", "EDR — détection et réponse sur les terminaux",
