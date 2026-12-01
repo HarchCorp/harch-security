@@ -805,7 +805,7 @@ def render_industries_hub(loc):
     body = hero(loc, "Industries" if loc == "en" else "Secteurs", C.UI[loc]["nav"]["industries"],
                 "Security shaped by sector: threat profile, regulation and operational reality." if loc == "en" else "Une sécurité façonnée par le secteur : profil de menaces, réglementation et réalité opérationnelle.",
                 u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/solutions"), ui["buttons"]["see_all_solutions"],
-                art=T.console_art(loc, "harch://sectors", ind_rows, live=False), film="6534500",
+                art=T.console_art(loc, "harch://sectors", ind_rows, live=False), film="4377018",
                 proof=["%d sectors" % len(INDUSTRIES) if loc == "en" else "%d secteurs" % len(INDUSTRIES), "EN · FR"])
     lc = [(u(loc, "/industries/" + i["slug"]), i[loc]["title"], i[loc]["claim"]) for i in INDUSTRIES]
     body += section("By industry" if loc == "en" else "Par secteur", link_cards(lc))

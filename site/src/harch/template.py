@@ -409,7 +409,7 @@ def _hero_art(loc):
 # ---------------------------------------------------------------------------
 # FILM SYSTEM — real footage only (Pexels License), see docs/design/footage-ledger.md
 FILM_CLIPS = {
-    "4377018":  "aerial city dusk",      # HOME HERO, about, partners, industries leaves
+    "4377018":  "aerial city dusk",      # HOME HERO, about, partners, industries hub + leaves
     "3129671":  "network topology",      # products (hub + leaves)
     "1085656":  "blue cables",           # services (dim band), pricing
     "11274341": "code close-up",         # (retired from routes — bright static web-dev shot)
@@ -420,7 +420,7 @@ FILM_CLIPS = {
     "3130284":  "data particles",        # (retired from routes — matrix-rain cliché flagged twice)
     "38779108": "control room action",   # home film strip scene 3 (the response), newsroom, support
     "38779098": "traffic monitoring",    # (retired from routes — visible "Connection failed" on screen)
-    "6534500":  "nuclear plant aerial",   # industries hub, partners reserve
+    "6534500":  "nuclear plant aerial",   # energy-utilities leaf (contextual), partners reserve
     "9339646":  "cell tower dusk",       # (retired from routes — pastel haze, fights the palette)
     "3038486":  "building low angle",    # (retired from routes — blown white sky)
     "19217898": "dark corridor",         # contact, legal
