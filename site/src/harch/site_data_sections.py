@@ -249,6 +249,30 @@ POSTS = [
        ("Prouver la continuité", "Les plans de continuité et de reprise avec des chemins de restauration testés ferment la boucle. Un plan de reprise jamais exercé est une supposition, pas un contrôle. Répétez-le, datez-le, archivez-le."),
      ],
      close="La loi ne demande pas si vous êtes sécurisé ; elle demande ce que vous pouvez prouver. Construisez la preuve en construisant les contrôles — c'est toute la discipline, et c'est exactement ce qu'un programme géré 24h/24 produit comme sous-produit de son fonctionnement.")),
+
+ dict(slug="passi-how-to-verify-a-security-provider", date="2026-12-01",
+   en=dict(title="PASSI: how to verify a security provider in Morocco",
+     claim="The qualification exists, the public list does not — here is the checklist that protects you either way.",
+     intro="Under Law 05-20, buyers increasingly verify that their audit and security providers hold the DGSSI PASSI qualification before engaging. There is a catch: no public, always-current list of qualified providers is easy to find. That is exactly why the verification has to run in the other direction — you ask the provider, and you know what a real answer looks like. This note is that checklist.",
+     sections=[
+       ("Ask for the qualification scope, not the badge", "A provider can be qualified for one audit domain and sell you another service. The correct question is: qualified for which domains, valid until when, under which reference? A serious provider answers with the reference and the scope, not with the word 'certified'."),
+       ("Ask for proof of operations", "An audit qualification says nothing about a 24/7 SOC. If you are buying detection and response, ask: who watches, from where, in which languages, at what times, and what do they escalate? Ask for the escalation path in writing — names or roles, not a hotline."),
+       ("Ask for numbers you can hold them to", "Response engagements are sold with adjectives — 'rapid', 'dedicated', 'senior'. Ask for the three numbers that matter: how fast a human answers, how fast triage starts, how fast you get the written report. If the numbers are not published, they are not commitments."),
+       ("Ask what leaving costs", "Lock-in hides in the engagement letter. Ask what happens to your logs, your evidence and your configurations if you leave. A provider confident in its service can describe the exit in one paragraph — documentation, handover, exportable evidence."),
+       ("Ask for references you can actually call", "Sector-adjacent references, not logo walls. Two questions settle it: would you re-engage them for an incident at 03:00, and did the written report match what was said in the room?"),
+     ],
+     close="Qualification opens the door; verification decides who walks through it. Ask the five questions in this note to any provider — including us. The answers are the product."),
+   fr=dict(title="PASSI : comment vérifier un prestataire de sécurité au Maroc",
+     claim="La qualification existe, la liste publique n'est pas facile à trouver — voici la liste de contrôle qui vous protège dans tous les cas.",
+     intro="Dans le cadre de la loi 05-20, les acheteurs vérifient de plus en plus que leurs prestataires d'audit et de sécurité détiennent la qualification PASSI de la DGSSI avant de s'engager. Un détail : aucune liste publique, constamment à jour, des prestataires qualifiés n'est facile à trouver. C'est précisément pour cela que la vérification doit fonctionner dans l'autre sens — vous interrogez le prestataire, et vous savez à quoi ressemble une vraie réponse. Cette note est cette liste de contrôle.",
+     sections=[
+       ("Exigez le périmètre de la qualification, pas le badge", "Un prestataire peut être qualifié pour un domaine d'audit et vous vendre un autre service. La bonne question : qualifié pour quels domaines, valable jusqu'à quand, sous quelle référence ? Un prestataire sérieux répond avec la référence et le périmètre, pas avec le mot « certifié »."),
+       ("Exigez la preuve opérationnelle", "Une qualification d'audit ne dit rien d'un SOC 24h/24. Si vous achetez de la détection et de la réponse, demandez : qui surveille, depuis où, dans quelles langues, à quels horaires, et qu'est-ce qui est escaladé ? Exigez le chemin d'escalade par écrit — des noms ou des rôles, pas un numéro vert."),
+       ("Exigez des chiffres opposables", "Les engagements de réponse se vendent avec des adjectifs — « rapide », « dédié », « senior ». Demandez les trois chiffres qui comptent : en combien de temps un humain répond, en combien de temps le triage démarre, en combien de temps vous recevez le rapport écrit. Si les chiffres ne sont pas publiés, ce ne sont pas des engagements."),
+       ("Exigez le coût du départ", "L'enfermement se cache dans la lettre d'engagement. Demandez ce qu'il advient de vos journaux, de vos preuves et de vos configurations si vous partez. Un prestataire confiant dans son service décrit la sortie en un paragraphe — documentation, passation, preuves exportables."),
+       ("Exigez des références que vous pouvez appeler", "Des références proches de votre secteur, pas des murs de logos. Deux questions suffisent : le réengageriez-vous pour un incident à 03h00, et le rapport écrit a-t-il correspondu à ce qui s'est dit en réunion ?"),
+     ],
+     close="La qualification ouvre la porte ; la vérification décide qui la franchit. Posez les cinq questions de cette note à n'importe quel prestataire — y compris à nous. Les réponses sont le produit.")),
 ]
 
 # Related content per post: (path-suffix, en title, fr title, en desc, fr desc)
@@ -257,6 +281,11 @@ POST_RELATED = {
    ("/compliance", "Compliance: frameworks and controls", "Conformité : cadres et contrôles", "Frameworks mapped to the controls that satisfy them.", "Les cadres mappés aux contrôles qui les satisfont."),
    ("/services/incident-response", "Incident response: published targets", "Réponse aux incidents : objectifs publiés", "Numbers you can hold us to — engagement, triage, written reporting.", "Des engagements chiffrés — engagement, triage, rapport écrit."),
    ("/resources/glossary", "The cybersecurity glossary", "Le glossaire de la cybersécurité", "44 reference terms, clearly defined.", "44 termes de référence, définis clairement."),
+ ],
+ "passi-how-to-verify-a-security-provider": [
+   ("/blog/law-05-20-vital-operator-proof", "Law 05-20: what a vital-infrastructure operator must prove", "Loi 05-20 : ce qu'un opérateur d'infrastructure vitale doit pouvoir prouver", "The proof obligations, in examiner order.", "Les obligations de preuve, dans l'ordre de l'examinateur."),
+   ("/compliance", "Compliance: frameworks and controls", "Conformité : cadres et contrôles", "Frameworks mapped to the controls that satisfy them.", "Les cadres mappés aux contrôles qui les satisfont."),
+   ("/pricing", "Engagement models", "Modèles d'engagement", "Three shapes, five cost drivers, zero blind quotes.", "Trois formes, cinq facteurs de coût, aucun devis aveugle."),
  ],
  "zero-trust-five-phases": [
    ("/blog/law-05-20-vital-operator-proof", "Law 05-20: what a vital-infrastructure operator must prove", "Loi 05-20 : ce qu'un opérateur d'infrastructure vitale doit pouvoir prouver", "The proof obligations, in the order an examiner asks for them.", "Les obligations de preuve, dans l'ordre où un examinateur les demande."),

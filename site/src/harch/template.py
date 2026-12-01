@@ -493,7 +493,7 @@ FILM_STRINGS = {
   "strip_cta": "See how we work", "strip_foot": "Real footage. Real operations. No AI-generated imagery.",
   "ticker_k": "Watchtower",
   "ticker_items": [
-    "MTDS — managed detection & response, 24/7, French & Arabic speaking SOC",
+    "MDR — managed detection & response, 24/7, French & Arabic speaking SOC",
     "Zero Trust — five phases, ninety days, mapped to your real estate",
     "Ransomware tabletop — executive war-game, board-ready report",
     "AI gateway — guardrails on every model your teams call",
@@ -510,9 +510,9 @@ FILM_STRINGS = {
   "strip_cta": "Voir comment nous travaillons", "strip_foot": "Images réelles. Opérations réelles. Aucune image générée par IA.",
   "ticker_k": "Vigie",
   "ticker_items": [
-    "MDTS — détection et réponse gérées, SOC 24/7 francophone et arabophone",
+    "MDR — détection et réponse gérées, SOC 24/7 francophone et arabophone",
     "Zero Trust — cinq phases, quatre-vingt-dix jours, sur votre patrimoine réel",
-    "Exercise rançongiciel — wargame exécutif, rapport prêt pour le conseil",
+    "Exercice rançongiciel — wargame exécutif, rapport prêt pour le conseil",
     "Passerelle IA — garde-fous sur chaque modèle appelé par vos équipes",
     "Réponse à incident — premier humain sur votre pont en moins de 15 minutes",
     "Posture cloud — un plan de contrôle de Casablanca à Abidjan",
