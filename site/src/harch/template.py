@@ -1,10 +1,12 @@
 # -*- coding: utf-8 -*-
 """Harch Security — HTML layout templates and shared components.
 
-v10 design system “Chergui”: harmattan-grade visual language — warm near-black
-#0c0c0c + beige #eee9e5 layering, acid #fcff55 accent, Figtree + IBM Plex Mono,
-fluid 1vw rem scale, ■ mono eyebrows, split-cell buttons, tonal bands, hairline
-feature lists, floating pill nav, original “Sweep” radar logo.
+v21 design system “Basalte”: warm near-black #0c0c0c + bone #eee9e5 rhythm,
+periwinkle #a6adff accent with sage #71865d data tones (acid yellow retired),
+Figtree + IBM Plex Mono, fixed 16px rem scale (sentence-case headlines),
+■ mono eyebrows, split-cell buttons, hairline feature lists, floating pill
+nav, “Prisme” gradient-orbit logo, aurora animated backdrops. No footage,
+no ticker, no console chrome: editorial restraint, market-leader grade.
 """
 
 import html as _html
@@ -74,45 +76,35 @@ def page_url(loc, path=""):
     return "%s/%s%s" % (D, loc, path)
 
 # ---------------------------------------------------------------------------
-# Brand mark — v10 “Sweep”: three concentric radar arcs opening NE, sweep beam
-# and a square terminus (ties to the ■ eyebrow system). Original geometry.
-_ARC_D = [
-    "M29.038 14.885A13.200 13.200 0 1 1 17.655 3.655",   # computed below is rebuilt in python at gen time
-]
+# Brand mark — v21 “Prisme”: gradient orbit + sheared H monogram + node diamond.
+# Layered color planes (sage → periwinkle), slow rotating dashed orbit.
 import math as _math
-def _arc(cx, cy, r, a0, a1):
-    x0 = cx + r * _math.cos(_math.radians(a0)); y0 = cy + r * _math.sin(_math.radians(a0))
-    x1 = cx + r * _math.cos(_math.radians(a1)); y1 = cy + r * _math.sin(_math.radians(a1))
-    large = 1 if (a1 - a0) % 360 > 180 else 0
-    return "M %.3f %.3f A %.3f %.3f 0 %d 1 %.3f %.3f" % (x0, y0, r, r, large, x1, y1)
-
-_CX, _CY, _ROT, _GAP = 16, 16, -45, 40
-_A0, _A1 = _ROT + _GAP, _ROT - _GAP + 360
-_ARCS = [_arc(_CX, _CY, r, _A0, _A1) for r in (13.0, 8.8, 5.4)]
-_SQ = 3.6
-_BR = 14.2
-_SX = _CX + _BR * _math.cos(_math.radians(_ROT)); _SY = _CY + _BR * _math.sin(_math.radians(_ROT))
-_BEAM = "M %.3f %.3f L %.3f %.3f" % (_CX + 2.2 * _math.cos(_math.radians(_ROT)),
-                                     _CY + 2.2 * _math.sin(_math.radians(_ROT)), _SX, _SY)
-_SQD = "M %.3f %.3f h %.2f v %.2f h -%.2f Z" % (_SX - _SQ/2, _SY - _SQ/2, _SQ, _SQ, _SQ)
-
-def _sweep(stroke, square, sw=1.8, small=False):
-    arcs = _ARCS if not small else _ARCS[:2]
-    return ('<g fill="none" stroke="%s" stroke-width="%s" stroke-linecap="round">%s'
-            '<path d="%s"/>'
-            '<path d="%s" fill="%s" stroke="none"/></g>') % (
-        stroke, sw, "".join('<path d="%s"/>' % a for a in arcs), _BEAM, _SQD, square)
 
 _logo_seq = itertools.count(1)
 
 def logo_svg(cls="logo-mark", dark=True, small=False):
-    """Sweep mark — accent square on dark, taupe square on light."""
-    stroke = "#F3F1EC" if dark else "#101008"
-    square = "#fcff55" if dark else "#c1ae99"
-    if small:
-        square = "#fcff55" if dark else "#101008"
-    return ('<svg class="%s" viewBox="0 0 32 32" fill="none" aria-hidden="true">%s</svg>'
-            % (cls, _sweep(stroke, square, 1.8, small)))
+    """Prisme mark — gradient orbit, sheared H, terminal node. Original geometry."""
+    n = next(_logo_seq)
+    gid = "prisme-g-%d" % n
+    node = "#a6adff" if dark else "#5f68c9"
+    return (
+        '<svg class="%s" viewBox="0 0 32 32" fill="none" aria-hidden="true">'
+        '<defs>'
+        '<linearGradient id="%s-orb" x1="5" y1="27" x2="27" y2="5" gradientUnits="userSpaceOnUse">'
+        '<stop offset="0" stop-color="#71865d"/><stop offset=".5" stop-color="#8fa074"/>'
+        '<stop offset="1" stop-color="#a6adff"/></linearGradient>'
+        '<linearGradient id="%s-gly" x1="8" y1="24" x2="24" y2="8" gradientUnits="userSpaceOnUse">'
+        '<stop offset="0" stop-color="#8b8ff2"/><stop offset="1" stop-color="#a6adff"/></linearGradient>'
+        '</defs>'
+        '<circle class="prisme-orbit" cx="16" cy="16" r="13.4" stroke="url(#%s-orb)" '
+        'stroke-width="1.2" stroke-dasharray="3.4 6"/>'
+        '<g class="prisme-glyph" stroke="url(#%s-gly)" stroke-width="2.7" stroke-linecap="round" '
+        'transform="rotate(-10 16 16)" stroke-linejoin="round">'
+        '<path d="M11.7 10.6 v10.8"/><path d="M20.3 10.6 v10.8"/><path d="M11.7 15.7 h8.6"/>'
+        '</g>'
+        '<rect class="prisme-node" x="23.3" y="4.3" width="4.4" height="4.4" '
+        'transform="rotate(45 25.5 6.5)" fill="%s"/>'
+        '</svg>') % (cls, gid, gid, gid, gid, node)
 
 # ---------------------------------------------------------------------------
 def _head(loc, path, title, desc):
@@ -354,290 +346,49 @@ def _h1(title):
     return esc(title)
 
 # ---------------------------------------------------------------------------
-# Cinematic hero art — warm datastorm (original generative composition)
-def _hero_art(loc):
-    return """<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs>
-<linearGradient id="sky" x1="0" y1="0" x2="0.7" y2="1">
-<stop offset="0" stop-color="#8a6f45"/><stop offset=".38" stop-color="#6d5738"/>
-<stop offset=".72" stop-color="#3a2f22"/><stop offset="1" stop-color="#171310"/>
-</linearGradient>
-<radialGradient id="glow" cx=".18" cy=".22" r=".55">
-<stop offset="0" stop-color="#d8b878" stop-opacity=".55"/><stop offset="1" stop-color="#d8b878" stop-opacity="0"/>
-</radialGradient>
-<radialGradient id="vig" cx=".5" cy=".46" r=".8">
-<stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/>
-</radialGradient>
-<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.85 0 0 0 0 0.75 0 0 0 0 0.6 0 0 0 .06 0"/></filter>
-<filter id="soft"><feGaussianBlur stdDeviation="26"/></filter>
-</defs>
-<rect width="1600" height="900" fill="url(#sky)"/>
-<rect width="1600" height="900" fill="url(#glow)"/>
-<g filter="url(#soft)" opacity=".5">
-<ellipse cx="1180" cy="240" rx="520" ry="120" fill="#c9a86b" opacity=".33"/>
-<ellipse cx="1290" cy="330" rx="380" ry="90" fill="#b28e56" opacity=".28"/>
-<ellipse cx="980" cy="160" rx="420" ry="80" fill="#d9bd88" opacity=".22"/>
-</g>
-<g stroke="#f3ecdc" stroke-opacity=".10" fill="none">
-<path d="M-80 700 Q400 560 820 640 T1680 520"/>
-<path d="M-80 760 Q500 640 980 700 T1680 610"/>
-<path d="M-80 830 Q600 730 1200 780 T1680 720"/>
-</g>
-<g stroke="#f3ecdc" stroke-opacity=".07" stroke-width="1">
-<path d="M0 620H1600M0 540H1600M0 460H1600M0 380H1600M0 300H1600M0 220H1600M0 140H1600"/>
-<path d="M200 0V900M400 0V900M600 0V900M800 0V900M1000 0V900M1200 0V900M1400 0V900"/>
-</g>
-<g fill="none" stroke="#fcff55" stroke-opacity=".5" stroke-width="1.6">
-<path d="M 130 760 A 320 320 0 0 1 356 534"/>
-<path d="M 130 760 A 430 430 0 0 1 566 324"/>
-<path d="M 130 760 A 540 540 0 0 1 566 220" stroke-dasharray="2 10"/>
-</g>
-<path d="M130 760 L512 378" stroke="#fcff55" stroke-opacity=".8" stroke-width="1.6"/>
-<rect x="508" y="374" width="9" height="9" fill="#fcff55"/>
-<g fill="#f3ecdc" fill-opacity=".65">
-<rect x="352" y="530" width="7" height="7"/><rect x="560" y="318" width="7" height="7"/>
-<rect x="822" y="452" width="5" height="5"/><rect x="1042" y="322" width="5" height="5"/>
-<rect x="1240" y="452" width="5" height="5"/><rect x="1120" y="560" width="5" height="5"/>
-</g>
-<g stroke="#f3ecdc" stroke-opacity=".14" stroke-width="1" stroke-dasharray="2 8">
-<path d="M567 322 L819 450 M824 455 L1044 325"/>
-</g>
-<rect width="1600" height="900" filter="url(#grain)" opacity=".8"/>
-<rect width="1600" height="900" fill="url(#vig)"/>
-</svg>"""
+# Aurora field — animated gradient backdrop (v21). Pure CSS motion,
+# reduced-motion aware. Replaces the v19/v20 footage layer.
+# Deux étages : blobs dérivants + anneau orbital en line-work (mouvement lent,
+# sans gimmick) pour habiter la moitié droite du hero.
+def aurora():
+    orbit = ("<svg class='aurora-orbit' viewBox='0 0 800 800' aria-hidden='true' preserveAspectRatio='xMidYMid meet'>"
+             "<g class='orb-spin orb-1'>"
+             "<circle cx='400' cy='400' r='372' fill='none' stroke='#a6adff' stroke-opacity='.28' stroke-width='1' stroke-dasharray='3 9'/></g>"
+             "<g class='orb-spin orb-2'>"
+             "<circle cx='400' cy='400' r='296' fill='none' stroke='#8fa074' stroke-opacity='.3' stroke-width='1' stroke-dasharray='2 12'/></g>"
+             "<g class='orb-spin orb-3'>"
+             "<circle cx='400' cy='400' r='218' fill='none' stroke='#baae9b' stroke-opacity='.26' stroke-width='1' stroke-dasharray='1 10'/></g>"
+             "<circle cx='400' cy='400' r='140' fill='none' stroke='#a6adff' stroke-opacity='.34' stroke-width='1.1'/></g>"
+             "<g class='orb-spin orb-3'>"
+             "<path d='M400 60 A340 340 0 0 1 740 400' fill='none' stroke='#d8b878' stroke-opacity='.4' stroke-width='1.3'/></g>"
+             "<g class='orb-spin orb-2'>"
+             "<path d='M400 132 A268 268 0 0 0 132 400' fill='none' stroke='#a6adff' stroke-opacity='.42' stroke-width='1.3'/></g>"
+             "<g fill='#f3f1ec' fill-opacity='.55'>"
+             "<rect x='396' y='24' width='8' height='8' transform='rotate(45 400 28)'/></g>"
+             "<g fill='#a6adff' fill-opacity='.7'>"
+             "<rect x='528' y='268' width='9' height='9' transform='rotate(45 532 272)'/></g>"
+             "<g fill='#d8b878' fill-opacity='.55'>"
+             "<rect x='260' y='510' width='8' height='8' transform='rotate(45 264 514)'/></g>"
+             "<g stroke='#f3f1ec' stroke-opacity='.16' stroke-dasharray='2 7'>"
+             "<path d='M528 272 L740 400'/><path d='M264 514 L132 400'/></g>"
+             "</svg>")
+    return ('<div class="aurora" aria-hidden="true">'
+            '<div class="aurora-blob a1"></div>'
+            '<div class="aurora-blob a2"></div>'
+            '<div class="aurora-blob a3"></div>'
+            '<div class="aurora-blob a4"></div>'
+            '%s'
+            '<div class="aurora-veil"></div>'
+            '</div>') % orbit
 
 # ---------------------------------------------------------------------------
-# FILM SYSTEM — real footage only (Pexels License), see docs/design/footage-ledger.md
-FILM_CLIPS = {
-    "4377018":  "aerial city dusk",      # HOME HERO, about, partners, industries hub + leaves
-    "3129671":  "network topology",      # products (hub + leaves)
-    "1085656":  "blue cables",           # services (dim band), pricing
-    "11274341": "code close-up",         # (retired from routes — bright static web-dev shot)
-    "2887463":  "monitor flashing",      # (retired from routes — replaced by defocused code editor in film strip scene 1)
-    "18382358": "developer dark",        # careers
-    "6754824":  "circuit board",         # home film strip scene 2 (the estate)
-    "3141207":  "data grid map",         # resources, glossary, get-started (defocused)
-    "3130284":  "data particles",        # (retired from routes — matrix-rain cliché flagged twice)
-    "38779108": "control room action",   # home film strip scene 3 (the response), newsroom, support
-    "38779098": "traffic monitoring",    # (retired from routes — visible "Connection failed" on screen)
-    "6534500":  "nuclear plant aerial",   # energy-utilities leaf (contextual), partners reserve
-    "9339646":  "cell tower dusk",       # (retired from routes — pastel haze, fights the palette)
-    "3038486":  "building low angle",    # (retired from routes — blown white sky)
-    "19217898": "dark corridor",         # contact, legal
-    "2278095":  "code editor (defocused)",  # home film strip scene 1 (the code), solutions, blog
-}
-
-# clips native to 1080p ship a 1280 hi variant instead of 1920
-FILM_HI = {"2887463": "1280", "2278095": "1280", "38779098": "1280", "38779108": "1280"}
-
-def film_layer(clip, cls="film", poster=True):
-    """Lazy ambient film layer — poster first, video source attached on view."""
-    base = "/assets/film/%s" % clip
-    hi = FILM_HI.get(clip, "1920")
-    html = ('<div class="%s" data-film="%s" aria-hidden="true">' % (cls, clip))
-    if poster:
-        html += ('<img class="film-poster" src="%s/poster-960.jpg" '
-                 'srcset="%s/poster-960.jpg 960w, %s/poster-1920.jpg 1920w" '
-                 'sizes="100vw" alt="" decoding="async" fetchpriority="high">' % (base, base, base))
-    html += ('<video class="film-video" muted loop playsinline preload="none" '
-             'disablepictureinpicture disableremoteplayback '
-             'poster="%s/poster-1920.jpg" '
-             'data-film-960="%s/960.mp4" data-film-1920="%s/%s.mp4"></video>' % (base, base, base, hi))
-    html += '<div class="film-grade"></div></div>'
-    return html
-
-def _hero_art_lines(loc):
-    """Datastorm line-work, transparent variant — drawn over the film."""
-    return """<svg class="hero-lines" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs>
-<radialGradient id="vigL" cx=".5" cy=".46" r=".8">
-<stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/>
-</radialGradient>
-<filter id="grainL"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.85 0 0 0 0 0.75 0 0 0 0 0.6 0 0 0 .05 0"/></filter>
-</defs>
-<g stroke="#f3ecdc" stroke-opacity=".10" fill="none">
-<path d="M-80 700 Q400 560 820 640 T1680 520"/>
-<path d="M-80 760 Q500 640 980 700 T1680 610"/>
-<path d="M-80 830 Q600 730 1200 780 T1680 720"/>
-</g>
-<g stroke="#f3ecdc" stroke-opacity=".07" stroke-width="1">
-<path d="M0 620H1600M0 540H1600M0 460H1600M0 380H1600M0 300H1600M0 220H1600M0 140H1600"/>
-<path d="M200 0V900M400 0V900M600 0V900M800 0V900M1000 0V900M1200 0V900M1400 0V900"/>
-</g>
-<g fill="none" stroke="#fcff55" stroke-opacity=".5" stroke-width="1.6">
-<path d="M 130 760 A 320 320 0 0 1 356 534"/>
-<path d="M 130 760 A 430 430 0 0 1 566 324"/>
-<path d="M 130 760 A 540 540 0 0 1 566 220" stroke-dasharray="2 10"/>
-</g>
-<path d="M130 760 L512 378" stroke="#fcff55" stroke-opacity=".8" stroke-width="1.6"/>
-<rect x="508" y="374" width="9" height="9" fill="#fcff55"/>
-<!-- trajectory continuation: sweeps the mid-right void, square terminus -->
-<g fill="none" stroke="#fcff55" stroke-opacity=".5" stroke-width="1.4">
-<path d="M512 378 Q900 306 1320 296"/>
-</g>
-<g fill="none" stroke="#fcff55" stroke-opacity=".28" stroke-width="1.3" stroke-dasharray="2 10">
-<path d="M512 378 Q950 470 1378 432"/>
-</g>
-<rect x="1316" y="288" width="9" height="9" fill="#fcff55"/>
-<g stroke="#fcff55" stroke-opacity=".35" stroke-width="1.2">
-<path d="M1320 288 v-22"/><path d="M1329 292 h22"/>
-</g>
-<g fill="#f3ecdc" fill-opacity=".65">
-<rect x="352" y="530" width="7" height="7"/><rect x="560" y="318" width="7" height="7"/>
-<rect x="822" y="452" width="5" height="5"/><rect x="1042" y="322" width="5" height="5"/>
-<rect x="1240" y="452" width="5" height="5"/><rect x="1120" y="560" width="5" height="5"/>
-<rect x="906" y="332" width="6" height="6"/><rect x="1090" y="312" width="6" height="6"/>
-<rect x="960" y="436" width="5" height="5"/><rect x="1180" y="446" width="5" height="5"/>
-</g>
-<g stroke="#f3ecdc" stroke-opacity=".14" stroke-width="1" stroke-dasharray="2 8">
-<path d="M567 322 L819 450 M824 455 L1044 325"/>
-</g>
-<rect width="1600" height="900" filter="url(#grainL)" opacity=".8"/>
-<rect width="1600" height="900" fill="url(#vigL)"/>
-</svg>"""
-
-FILM_STRINGS = {
- "en": {
-  "pause": "Pause film", "play": "Play film",
-  "strip_kicker": "Field footage", "strip_title": "The estate, filmed end to end",
-  "scene1_k": "Scene 01", "scene1_t": "The code", "scene1_d": "Every line ships as attack surface. We read it the way an adversary does — before it reaches production.",
-  "scene2_k": "Scene 02", "scene2_t": "The estate", "scene2_d": "Cables, racks, clouds, endpoints — one map, no orphan infrastructure.",
-  "scene3_k": "Scene 03", "scene3_t": "The response", "scene3_d": "When the alert fires at 03:00, humans are already on it. That is the whole product.",
-  "strip_cta": "See how we work", "strip_foot": "Real footage. Real operations. No AI-generated imagery.",
-  "ticker_k": "Watchtower",
-  "ticker_items": [
-    "MDR — managed detection & response, 24/7, French & Arabic speaking SOC",
-    "Zero Trust — five phases, ninety days, mapped to your real estate",
-    "Ransomware tabletop — executive war-game, board-ready report",
-    "AI gateway — guardrails on every model your teams call",
-    "Incident response — first human on your bridge in under 15 minutes",
-    "Cloud posture — one control plane from Casablanca to Abidjan",
-  ],
- },
- "fr": {
-  "pause": "Mettre le film en pause", "play": "Lire le film",
-  "strip_kicker": "Images du terrain", "strip_title": "Le patrimoine, filmé de bout en bout",
-  "scene1_k": "Scène 01", "scene1_t": "Le code", "scene1_d": "Chaque ligne livrée est une surface d'attaque. Nous la lisons comme un adversaire — avant la production.",
-  "scene2_k": "Scène 02", "scene2_t": "Le patrimoine", "scene2_d": "Câbles, baies, clouds, terminaux — une seule carte, aucune infrastructure orpheline.",
-  "scene3_k": "Scène 03", "scene3_t": "La réponse", "scene3_d": "Quand l'alerte sonne à 03:00, des humains sont déjà dessus. C'est tout le produit.",
-  "strip_cta": "Voir comment nous travaillons", "strip_foot": "Images réelles. Opérations réelles. Aucune image générée par IA.",
-  "ticker_k": "Vigie",
-  "ticker_items": [
-    "MDR — détection et réponse gérées, SOC 24/7 francophone et arabophone",
-    "Zero Trust — cinq phases, quatre-vingt-dix jours, sur votre patrimoine réel",
-    "Exercice rançongiciel — wargame exécutif, rapport prêt pour le conseil",
-    "Passerelle IA — garde-fous sur chaque modèle appelé par vos équipes",
-    "Réponse à incident — premier humain sur votre pont en moins de 15 minutes",
-    "Posture cloud — un plan de contrôle de Casablanca à Abidjan",
-  ],
- },
-}
-
-def film_strip(loc):
-    """Home cinematic strip — three real-footage scenes, scroll crossfade + controls."""
-    s = FILM_STRINGS[loc]
-    scenes = [
-        ("2278095", s["scene1_k"], s["scene1_t"], s["scene1_d"]),
-        ("6754824", s["scene2_k"], s["scene2_t"], s["scene2_d"]),
-        ("38779108", s["scene3_k"], s["scene3_t"], s["scene3_d"]),
-    ]
-    out = ['<section class="filmstrip-sec" data-filmstrip>']
-    out.append('<div class="container">')
-    out.append('<p class="eyebrow">%s</p>' % esc(s["strip_kicker"]))
-    out.append('<h2 class="t-sec">%s</h2>' % esc(s["strip_title"]))
-    out.append('</div>')
-    out.append('<div class="filmstrip-frame">')
-    out.append('<div class="filmstrip-screen">')
-    for i, (clip, k, t, d) in enumerate(scenes):
-        base = "/assets/film/%s" % clip
-        active = ' is-active' if i == 0 else ''
-        hi = FILM_HI.get(clip, "1920")
-        out.append(
-            '<figure class="filmstrip-scene%s" data-scene="%d">'
-            '%s'
-            '<figcaption class="filmstrip-cap"><span class="fs-k">%s</span>'
-            '<span class="fs-t">%s</span><span class="fs-d">%s</span></figcaption>'
-            '</figure>' % (
-                active, i,
-                ('<img class="film-poster" src="%s/poster-960.jpg" alt="" decoding="async">'
-                 '<video class="film-video" muted loop playsinline preload="none" '
-                 'poster="%s/poster-1920.jpg" data-film-960="%s/960.mp4" '
-                 'data-film-1920="%s/%s.mp4"></video>'
-                 '<div class="film-grade"></div>') % (base, base, base, base, hi),
-                esc(k), esc(t), esc(d)))
-    out.append('</div>')
-    # controls: scene dots + play/pause + running timecode
-    out.append('<div class="filmstrip-ctrl">')
-    out.append('<span class="fs-dots" role="tablist" aria-label="Scènes">')
-    for i, (clip, k, t, d) in enumerate(scenes):
-        cur = ' aria-selected="true"' if i == 0 else ''
-        out.append('<button class="fs-dot%s" data-fs-dot="%d" role="tab" aria-label="%s %s"%s></button>'
-                   % (' is-on' if i == 0 else '', i, esc(k), esc(t), cur))
-    out.append('</span>')
-    out.append('<span class="fs-right">')
-    out.append('<span class="fs-tc" data-fs-tc aria-hidden="true">00:00</span>')
-    out.append('<button class="fs-play" data-fs-toggle aria-label="%s" aria-pressed="false">'
-               '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-               '<path class="ic-pause" d="M9 5v14M15 5v14"/><path class="ic-play" d="M7 4l14 8-14 8z"/>'
-               '</svg></button>')
-    out.append('</span>')
-    out.append('</div>')
-    out.append('</div>')
-    out.append('<div class="container filmstrip-foot">')
-    out.append('<p class="fs-note">%s</p>' % esc(s["strip_foot"]))
-    out.append('<a class="btn btn-outline" href="%s"><span>%s</span></a>'
-               % (u(loc, "/services"), esc(s["strip_cta"])))
-    out.append('</div>')
-    out.append('</section>')
-    return "".join(out)
-
-def ticker_band(loc):
-    """Watchtower marquee — scroll-linked intel ticker, pauses on hover."""
-    s = FILM_STRINGS[loc]
-    items = "".join('<li class="tk-item"><span class="tk-dot" aria-hidden="true"></span>%s</li>' % esc(x)
-                    for x in s["ticker_items"])
-    dup = items
-    return ('<aside class="ticker" data-ticker aria-label="%s">'
-            '<span class="ticker-k"><span class="tk-live" aria-hidden="true"></span>%s</span>'
-            '<div class="ticker-vp"><ul class="ticker-track" data-ticker-track>%s%s</ul></div>'
-            '</aside>') % (esc(s["ticker_k"]), esc(s["ticker_k"]), items, dup)
-
-def trust_strip(loc):
-    """Operating-posture proof band under heroes — the pre-client equivalent of a
-    logo wall: standards, coverage and response commitments, stated honestly
-    (aligned/mapped/target phrasing — no fabricated certifications)."""
-    if loc == "fr":
-        k = "Posture opérationnelle"
-        chips = [("NIST CSF 2.0", "cadre d'exploitation"),
-                 ("ISO/IEC 27001", "démarche alignée"),
-                 ("ANSSI · PASSI", "référentiel suivi"),
-                 ("RGPD", "protection des données"),
-                 ("24/7/365", "astreinte continue"),
-                 ("< 15 min", "cible de prise en charge"),
-                 ("EN · FR", "parité documentaire 1:1")]
-    else:
-        k = "Operating posture"
-        chips = [("NIST CSF 2.0", "operating framework"),
-                 ("ISO/IEC 27001", "aligned program"),
-                 ("ANSSI · PASSI", "mapped checklist"),
-                 ("GDPR", "data protection"),
-                 ("24/7/365", "continuous watch"),
-                 ("< 15 min", "triage target"),
-                 ("EN · FR", "1:1 documented parity")]
-    lis = "".join('<li><b>%s</b><span>%s</span></li>' % (esc(a), esc(b)) for a, b in chips)
-    return ('<aside class="trust-band" aria-label="%s"><div class="container trust-in">'
-            '<span class="trust-k">%s</span><ul class="trust-row">%s</ul>'
-            '</div></aside>') % (esc(k), esc(k), lis)
-
-def hero_home(loc, lines, sub, proof, primary_href, primary_label, secondary_href, secondary_label, news):
-    """Homepage cinematic hero — real film (Pexels aerial) under the datastorm lines."""
-    ui = C.UI[loc]
-    out = ['<section class="hero hero-home"><div class="hero-media">%s%s</div>' % (film_layer("4377018"), _hero_art_lines(loc))]
-    if news:
-        out.append(news)
+def hero_home(loc, lines, sub, proof, primary_href, primary_label, secondary_href, secondary_label, news=None):
+    """Homepage hero — aurora backdrop, editorial headline, corner index.
+    v21: no footage, no floating news card, no ticker."""
+    out = ['<section class="hero hero-home"><div class="hero-media">%s</div>' % aurora()]
     out.append('<div class="container"><div class="hero-copy">')
     out.append('<h1>')
-    for i, ln in enumerate(lines):
+    for ln in lines:
         if "|" in ln:
             left, right = ln.split("|", 1)
             out.append('<span class="hl"><i class="caret" aria-hidden="true"></i>%s <span class="h-accent">%s</span></span>' % (esc(left), esc(right)))
@@ -661,35 +412,14 @@ def hero_home(loc, lines, sub, proof, primary_href, primary_label, secondary_hre
     out.append('</section>')
     return "".join(out)
 
-def _news_card(loc):
-    s = STRINGS[loc]
-    if loc == "fr":
-        k = "Blog"; t = "Zero Trust : cinq phases qui comptent vraiment"
-        ln = "Lire l'article"
-    else:
-        k = "Blog"; t = "Zero Trust: five phases that actually matter"
-        ln = "Read the article"
-    art = ('<img src="/assets/film/38779108/poster-960.jpg" alt="" loading="lazy" decoding="async">')
-    return ('<aside class="news-card" data-news>'
-            '<span class="news-thumb">%s</span>'
-            '<span class="news-body"><span class="news-k">%s</span>'
-            '<a class="news-t" href="%s">%s</a>'
-            '<a class="news-a" href="%s">%s</a></span>'
-            '<button class="news-x" data-news-close aria-label="%s">'
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
-            '</button></aside>') % (
-        art, esc(k), u(loc, "/blog/zero-trust-five-phases"), esc(t),
-        u(loc, "/blog/zero-trust-five-phases"), esc(ln),
-        esc("Close" if loc == "en" else "Fermer"))
-
 # ---------------------------------------------------------------------------
 # Inner-page hero
 def hero(loc, eyebrow, title, claim, primary_href, primary_label,
          secondary_href=None, secondary_label=None, promo=None, proof=None, art=None, film=None):
+    """v21 — film param conservé pour compat, ignoré (aucune vidéo)."""
     grid = '<div class="page-hero-grid">' if art else ''
     close = '</div>' if art else ''
-    fl = film_layer(film, cls="film film-hero") if film else ''
-    out = ['<section class="page-hero bg-grid%s"><div class="page-hero-bg" aria-hidden="true">%s</div><div class="container">%s<div class="hero-copy">' % (' has-film' if film else '', fl, grid)]
+    out = ['<section class="page-hero bg-grid"><div class="page-hero-bg" aria-hidden="true"></div><div class="container">%s<div class="hero-copy">' % (grid,)]
     if eyebrow:
         out.append('<p class="eyebrow">%s</p>' % esc(eyebrow))
     out.append('<h1 class="t-page">%s</h1>' % _h1(title))
@@ -707,28 +437,22 @@ def hero(loc, eyebrow, title, claim, primary_href, primary_label,
     if art:
         out.append('<div class="page-hero-art">%s</div>' % art)
     out.append('%s</div></section>' % close)
-    return "".join(out) + trust_strip(loc)
+    return "".join(out)
 
 # ---------------------------------------------------------------------------
 # Hub hero console art — product-UI panel per hub (the market-leader pattern:
 # a believable console surface instead of decorative wireframes)
 def console_art(loc, title, rows, live=True):
-    """rows: list of (name, meta). Renders a compact program-console window."""
+    """v21.2 : panneau sobre — étiquette mono, lignes d'état. Zéro chrome HUD :
+    plus de toggles, plus de badge LIVE, plus de sparkline décorative."""
     def _row(name, meta):
         return ('<div class="lc-row" tabindex="0"><span class="lc-dot" aria-hidden="true"></span>'
-                '<span class="lc-name">%s</span><span class="lc-meta">%s</span>'
-                '<span class="lc-toggle is-on" role="img" aria-label="on" aria-hidden="true"><i></i></span></div>' % (
+                '<span class="lc-name">%s</span><span class="lc-meta">%s</span></div>' % (
                     esc(name), esc(meta)))
-    live_html = ('<span class="lc-live"><i aria-hidden="true"></i>LIVE</span>') if live else ""
-    spark = ('<div class="lc-spark"><svg viewBox="0 0 520 48" preserveAspectRatio="none" aria-hidden="true">'
-             '<polyline points="0,38 44,32 88,35 132,22 176,28 220,16 264,24 308,10 352,20 396,12 440,22 484,14 520,8" '
-             'fill="none" stroke="#fcff55" stroke-width="2"/></svg></div>')
     return ('<div class="lconsole lconsole-hero">'
-            '<div class="lc-chrome"><span class="lc-dot-r" aria-hidden="true"></span>'
-            '<span class="lc-dot-y" aria-hidden="true"></span><span class="lc-dot-g" aria-hidden="true"></span>'
-            '<span class="lc-title">%s</span>%s</div>'
-            '<div class="lc-body">%s%s</div></div>') % (
-        esc(title), live_html, "".join(_row(a, b) for a, b in rows), spark)
+            '<div class="lc-chrome"><span class="lc-title">%s</span></div>'
+            '<div class="lc-body">%s</div></div>') % (
+        esc(title), "".join(_row(a, b) for a, b in rows))
 
 # ---------------------------------------------------------------------------
 # Hub hero art — isometric line-art panels (reference: capability sections)
@@ -745,10 +469,10 @@ def families_art(loc):
 <path d="M150 96 L150 112 L260 175 L260 159 Z" fill="#1b1913" stroke="#e4ded4" stroke-opacity=".55" stroke-width="1.2"/>
 <path d="M370 96 L370 112 L260 175 L260 159 Z" fill="#221f18" stroke="#e4ded4" stroke-opacity=".55" stroke-width="1.2"/>
 <path d="M150 112 L260 175 L370 112" fill="none" stroke="#e4ded4" stroke-opacity=".6" stroke-width="1.3"/>
-<path d="M150 208 L260 145 L370 208 L260 271 Z" fill="#17150f" stroke="#fcff55" stroke-width="1.5"/>
-<path d="M150 208 L150 224 L260 287 L260 271 Z" fill="#1d1a13" stroke="#fcff55" stroke-opacity=".55" stroke-width="1.2"/>
-<path d="M370 208 L370 224 L260 287 L260 271 Z" fill="#24211a" stroke="#fcff55" stroke-opacity=".55" stroke-width="1.2"/>
-<path d="M150 224 L260 287 L370 224" fill="none" stroke="#fcff55" stroke-opacity=".6" stroke-width="1.3"/>
+<path d="M150 208 L260 145 L370 208 L260 271 Z" fill="#17150f" stroke="#a6adff" stroke-width="1.5"/>
+<path d="M150 208 L150 224 L260 287 L260 271 Z" fill="#1d1a13" stroke="#a6adff" stroke-opacity=".55" stroke-width="1.2"/>
+<path d="M370 208 L370 224 L260 287 L260 271 Z" fill="#24211a" stroke="#a6adff" stroke-opacity=".55" stroke-width="1.2"/>
+<path d="M150 224 L260 287 L370 224" fill="none" stroke="#a6adff" stroke-opacity=".6" stroke-width="1.3"/>
 <path d="M150 320 L260 257 L370 320 L260 383 Z" fill="#191610" stroke="#c1ae99" stroke-width="1.5"/>
 <path d="M150 320 L150 336 L260 399 L260 383 Z" fill="#201c15" stroke="#c1ae99" stroke-opacity=".55" stroke-width="1.2"/>
 <path d="M370 320 L370 336 L260 399 L260 383 Z" fill="#262218" stroke="#c1ae99" stroke-opacity=".55" stroke-width="1.2"/>
@@ -762,7 +486,7 @@ def families_art(loc):
 </g>
 <g font-family="'IBM Plex Mono',monospace" font-size="12" font-weight="500" letter-spacing="1.3">
 <text transform="translate(160 104) rotate(-25.2)" fill="#e4ded4">%s</text>
-<text transform="translate(160 216) rotate(-25.2)" fill="#fcff55">%s</text>
+<text transform="translate(160 216) rotate(-25.2)" fill="#a6adff">%s</text>
 <text transform="translate(160 328) rotate(-25.2)" fill="#c1ae99">%s</text>
 </g>
 <g font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="500" letter-spacing="1.1" fill="#f3ecdc" fill-opacity=".85">
@@ -785,7 +509,7 @@ def sectors_art(loc):
 <path d="M260 282 L260 304 M478 152 L478 174 M42 152 L42 174" stroke="#f3ecdc" stroke-opacity=".5" stroke-width="1.2"/>
 <path d="M42 174 L260 304 L478 174" stroke="#f3ecdc" stroke-opacity=".55" stroke-width="1.3"/>
 <!-- one dashed zone per sector (3x3 isometric tiling of the face) -->
-<g stroke="#fcff55" stroke-width="1.4" stroke-dasharray="4 5" fill="none">
+<g stroke="#a6adff" stroke-width="1.4" stroke-dasharray="4 5" fill="none">
 <path d="M260 132 L294 152 L260 172 L226 152 Z"/>
 <path d="M300 155 L334 175 L300 195 L266 175 Z"/>
 <path d="M220 109 L254 129 L220 149 L186 129 Z"/>
@@ -796,8 +520,8 @@ def sectors_art(loc):
 <path d="M340 132 L374 152 L340 172 L306 152 Z"/>
 <path d="M140 132 L174 152 L140 172 L106 152 Z"/>
 </g>
-<g fill="#fcff55"><rect x="256" y="148" width="8" height="8"/></g>
-<g font-family="'IBM Plex Mono',monospace" font-size="16" font-weight="500" letter-spacing="1.2" fill="#fcff55">
+<g fill="#a6adff"><rect x="256" y="148" width="8" height="8"/></g>
+<g font-family="'IBM Plex Mono',monospace" font-size="16" font-weight="500" letter-spacing="1.2" fill="#a6adff">
 <text x="408" y="139">%s</text>
 </g>
 <g font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="500" letter-spacing="1.2" fill="#f3ecdc" fill-opacity=".85">
@@ -826,15 +550,15 @@ def services_art(loc):
 <path d="M260 282 L260 304 M478 152 L478 174 M42 152 L42 174" stroke="#f3ecdc" stroke-opacity=".5" stroke-width="1.2"/>
 <path d="M42 174 L260 304 L478 174" stroke="#f3ecdc" stroke-opacity=".55" stroke-width="1.3"/>
 <!-- one dashed zone per journey stage (frame, assess, deploy, operate, drill) -->
-<g stroke="#fcff55" stroke-width="1.4" stroke-dasharray="4 5" fill="none">
+<g stroke="#a6adff" stroke-width="1.4" stroke-dasharray="4 5" fill="none">
 <path d="M260 132 L294 152 L260 172 L226 152 Z"/>
 <path d="M300 109 L334 129 L300 149 L266 129 Z"/>
 <path d="M300 155 L334 175 L300 195 L266 175 Z"/>
 <path d="M220 109 L254 129 L220 149 L186 129 Z"/>
 <path d="M220 155 L254 175 L220 195 L186 175 Z"/>
 </g>
-<g fill="#fcff55"><rect x="256" y="148" width="8" height="8"/></g>
-<g font-family="'IBM Plex Mono',monospace" font-size="16" font-weight="500" letter-spacing="1.2" fill="#fcff55">
+<g fill="#a6adff"><rect x="256" y="148" width="8" height="8"/></g>
+<g font-family="'IBM Plex Mono',monospace" font-size="16" font-weight="500" letter-spacing="1.2" fill="#a6adff">
 <text x="408" y="139">%s</text>
 </g>
 <g font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="500" letter-spacing="1.2" fill="#f3ecdc" fill-opacity=".85">
@@ -893,14 +617,12 @@ def stats_band(loc, cls="", bare=False):
         rows = [(n_groups, "", str(n_groups), "security domains"),
                 (n_prods, "+", "%d+" % n_prods, "documented capabilities"),
                 (n_ind, "", str(n_ind), "industries served"),
-                (24, "/7", "24/7", "incident response"),
-                (None, "", "EN · FR", "bilingual — 1:1 parity")]
+                (len(GLOSSARY), "", str(len(GLOSSARY)), "reference terms defined")]
     else:
         rows = [(n_groups, "", str(n_groups), "domaines de sécurité"),
                 (n_prods, "+", "%d+" % n_prods, "capacités documentées"),
                 (n_ind, "", str(n_ind), "secteurs couverts"),
-                (24, "/7", "24/7", "réponse aux incidents"),
-                (None, "", "EN · FR", "bilingue — parité 1:1")]
+                (len(GLOSSARY), "", str(len(GLOSSARY)), "références définies")]
     def _cell(num, suffix, shown, label):
         if num is None:
             return '<div class="stat"><span class="stat-n">%s</span><span class="stat-l">%s</span></div>' % (esc(shown), esc(label))
@@ -959,117 +681,41 @@ def vision_section(loc, statement):
             '<p class="vision-statement">%s</p>%s</div></section>') % (esc(k), esc(statement), mark)
 
 # ---------------------------------------------------------------------------
-# AI posture band — "human-led, AI-accelerated operations" (the delivery
-# story; the client-facing story lives on secure-ai-adoption). Honest framing:
-# VLMs draft, analysts decide; validation gates; traceable evidence.
-def ai_posture_band(loc):
-    if loc == "fr":
-        k = "Posture IA"
-        h = "Des opérations dirigées par l'humain, accélérées par l'IA."
-        sub = ("Les modèles vision-langage assistent nos analystes : rédaction du triage d'alertes, "
-               "lecture des pièces jointes et des captures d'écran, corrélation des preuves à vitesse machine. "
-               "Chaque résultat reste un brouillon jusqu'à sa validation par un analyste autorisé. "
-               "Rien n'agit seul.")
-        rows = [
-            ("Triage assisté par VLM",
-             "Des brouillons d'alertes assemblés en secondes — la décision appartient à l'analyste."),
-            ("Portes de validation humaines",
-             "Chaque action automatisée passe par un point de contrôle humain nommé."),
-            ("Preuves traçables",
-             "Chaque décision assistée par IA est journalisée, horodatée et vérifiable."),
-        ]
-        cta = "Voir comment nous sécurisons votre IA"
-        cta_h = u(loc, "/solutions/secure-ai-adoption")
-    else:
-        k = "AI posture"
-        h = "Human-led, AI-accelerated operations."
-        sub = ("Vision-language models assist our analysts: drafting alert triage, reading attachments "
-               "and screenshots, correlating evidence at machine speed. Every output stays a draft until "
-               "an authorized analyst validates it. Nothing acts alone.")
-        rows = [
-            ("VLM-assisted triage",
-             "Alert drafts assembled in seconds — the verdict belongs to the analyst."),
-            ("Human validation gates",
-             "Every automated action passes a named human checkpoint."),
-            ("Traceable evidence",
-             "Every AI-assisted decision is logged, timestamped and verifiable."),
-        ]
-        cta = "See how we secure your AI"
-        cta_h = u(loc, "/solutions/secure-ai-adoption")
-    lis = "".join(
-        '<li><span class="aip-ix" aria-hidden="true">%02d</span>'
-        '<div><h3>%s</h3><p>%s</p></div></li>' % (i + 1, esc(t), esc(d))
-        for i, (t, d) in enumerate(rows))
-    return ('<section class="section aip-sec reveal"><div class="container">'
-            '<div class="aip-grid">'
-            '<div class="aip-lead"><p class="eyebrow">%s</p>'
-            '<h2 class="aip-h">%s</h2><p class="aip-sub">%s</p>'
-            '<a class="text-link" href="%s">%s <span aria-hidden="true">↗</span></a></div>'
-            '<ol class="aip-proofs">%s</ol>'
-            '</div></div></section>') % (esc(k), esc(h), esc(sub), esc(cta_h), esc(cta), lis)
-
-# ---------------------------------------------------------------------------
-# Two-layer program — console mock + spec rail (replaces floating slabs:
-# product-UI density instead of wireframe emptiness)
+# Program flow — diagramme éditorial v21 (fine linéaire, zéro console mock).
+# Trois mouvements + boucle fermée ; specs numérotées en ral.
 def layer_diagram(loc):
     if loc == "fr":
-        k = "Deux couches, un programme"
-        lead = "Les produits posent les contrôles ; les opérations les maintiennent vivants."
-        console_t = "harch://program.map"
-        live = "EN DIRECT"
-        layer1 = "COUCHE 01 — OPÉRATIONS DE SÉCURITÉ"
-        layer2 = "COUCHE 02 — CONTRÔLES PRODUIT"
-        rows1 = [("Veille détection", "24/7/365"), ("Triage & réponse", "cible < 15 min"), ("Renseignement de menace", "flux continus")]
-        rows2 = [("Contrôles réseau", "12 actifs"), ("Contrôles identité", "9 actifs"), ("Contrôles cloud & IA", "10 actifs")]
-        spark = "télémétrie partagée → réponse en boucle fermée"
-        spec = [("Télémétrie partagée", "Un seul plan de signal pour les deux couches — chaque détection alimente les contrôles, chaque contrôle renvoie sa preuve.", ["1 plan de signal", "EN · FR"]),
-                ("Réponse en boucle fermée", "Détecter, contenir, corriger, apprendre — chaque incident referme la boucle sur la carte du programme.", ["détecter → apprendre", "cible < 15 min"]),
+        k = "Le programme"
+        lead = "Les produits posent les contrôles ; les opérations les maintiennent vivants — et chaque incident referme la boucle."
+        steps = [
+            ("Poser les contrôles", "Sept domaines, des contrôles explicites — déployés, documentés, sur une seule carte."),
+            ("Opérer la veille", "Surveillance continue, triage, réponse : l'équipe qui tient ses délais."),
+            ("Prouver les résultats", "Détections démontrées, réponse mesurée, preuves vérifiables — le programme se lit."),
+        ]
+        loop_k = "Boucle fermée"
+        loop = "détecter → contenir → corriger → apprendre"
+        spec = [("Télémétrie partagée", "Un seul plan de signal pour tout le programme — chaque détection alimente les contrôles, chaque contrôle renvoie sa preuve.", ["1 plan de signal"]),
+                ("Réponse en boucle fermée", "Détecter, contenir, corriger, apprendre — chaque incident referme la boucle sur la carte du programme.", ["détecter → apprendre"]),
                 ("Un fichier programme", "Sept domaines, une seule carte : plus de tableaux disparates, une traçabilité de bout en bout.", ["7 domaines", "31+ capacités"]),
-                ("Responsabilité nommée", "Une équipe désignée, joignable, qui répond de la boucle entière — pas un ticket dans le vide.", ["astreinte 24/7", "contact direct"])]
+                ("Responsabilité nommée", "Une équipe désignée, joignable, qui répond de la boucle entière — pas un ticket dans le vide.", ["astreinte continue", "contact direct"])]
     else:
-        k = "Two layers, one program"
-        lead = "Products set the controls; operations keep them alive."
-        console_t = "harch://program.map"
-        live = "LIVE"
-        layer1 = "LAYER 01 — SECURITY OPERATIONS"
-        layer2 = "LAYER 02 — PRODUCT CONTROLS"
-        rows1 = [("Detection watch", "24/7/365"), ("Triage & response", "<15 min target"), ("Threat intelligence", "continuous feeds")]
-        rows2 = [("Network controls", "12 active"), ("Identity controls", "9 active"), ("Cloud & AI controls", "10 active")]
-        spark = "shared telemetry → closed-loop response"
-        spec = [("Shared telemetry", "One signal plane for both layers — every detection feeds the controls, every control returns its proof.", ["1 signal plane", "EN · FR"]),
-                ("Closed-loop response", "Detect, contain, fix, learn — every incident closes the loop back into the program map.", ["detect → learn", "<15 min target"]),
+        k = "The program"
+        lead = "Products set the controls; operations keep them alive — and every incident closes the loop."
+        steps = [
+            ("Set the controls", "Seven domains, explicit controls — deployed, documented, on a single map."),
+            ("Operate the watch", "Continuous monitoring, triage, response: the team that holds its deadlines."),
+            ("Prove the results", "Demonstrated detections, measured response, verifiable evidence — the program reads."),
+        ]
+        loop_k = "Closed loop"
+        loop = "detect → contain → fix → learn"
+        spec = [("Shared telemetry", "One signal plane for the whole program — every detection feeds the controls, every control returns its proof.", ["1 signal plane"]),
+                ("Closed-loop response", "Detect, contain, fix, learn — every incident closes the loop back into the program map.", ["detect → learn"]),
                 ("One program file", "Seven domains, one map: no scattered spreadsheets, end-to-end traceability.", ["7 domains", "31+ capabilities"]),
-                ("Named accountability", "A named team on call, answerable for the whole loop — not a ticket into the void.", ["24/7 watch", "direct line"])]
-    def lrow(name, meta):
-        return ('<div class="lc-row" tabindex="0"><span class="lc-dot" aria-hidden="true"></span>'
-                '<span class="lc-name">%s</span><span class="lc-meta">%s</span>'
-                '<span class="lc-toggle is-on" role="img" aria-label="on" aria-hidden="true"><i></i></span></div>' % (esc(name), esc(meta)))
-    if loc == "fr":
-        log_rows = [("14:02:11", "IDENTITÉ — tentative MFA bloquée", "CONF"),
-                    ("14:04:37", "RÉSEAU — scan de ports contenu au périmètre", "CONTENU"),
-                    ("14:07:52", "ENDPOINT — isolement d'un poste terminé", "RÉSOLU")]
-    else:
-        log_rows = [("14:02:11", "IDENTITY — MFA brute-force blocked", "CONTAINED"),
-                    ("14:04:37", "NETWORK — perimeter scan contained at edge", "CONTAINED"),
-                    ("14:07:52", "ENDPOINT — host isolation completed", "RESOLVED")]
-    log = ('<div class="lc-log">%s</div>' % "".join(
-        '<div class="lc-log-row" tabindex="0"><span class="lc-log-t">%s</span>'
-        '<span class="lc-log-e">%s</span><span class="lc-log-s s-ok">%s</span></div>' % (
-            esc(t), esc(e), esc(s)) for t, e, s in log_rows))
-    console = (
-        '<div class="lconsole" data-lconsole>'
-        '<div class="lc-chrome"><span class="lc-dot-r" aria-hidden="true"></span><span class="lc-dot-y" aria-hidden="true"></span><span class="lc-dot-g" aria-hidden="true"></span>'
-        '<span class="lc-title">%s</span><span class="lc-live"><i aria-hidden="true"></i>%s</span></div>'
-        '<div class="lc-body">'
-        '<p class="lc-layer">%s</p>%s'
-        '<p class="lc-layer">%s</p>%s%s'
-        '<div class="lc-spark"><svg viewBox="0 0 520 64" preserveAspectRatio="none" aria-hidden="true">'
-        '<polyline points="0,52 34,44 68,48 102,30 136,38 170,22 204,32 238,16 272,26 306,12 340,24 374,18 408,28 442,14 476,22 520,10" fill="none" stroke="#fcff55" stroke-width="2"/>'
-        '<polyline points="0,58 34,56 68,59 102,54 136,57 170,52 204,56 238,50 272,54 306,48 340,52 374,49 408,53 442,47 476,50 520,46" fill="none" stroke="#e4ded4" stroke-width="1.4" stroke-opacity=".7"/>'
-        '</svg><span>%s</span></div>'
-        '</div></div>') % (
-        esc(console_t), esc(live), esc(layer1), "".join(lrow(a, b) for a, b in rows1),
-        esc(layer2), "".join(lrow(a, b) for a, b in rows2), log, esc(spark))
+                ("Named accountability", "A named team on call, answerable for the whole loop — not a ticket into the void.", ["continuous watch", "direct line"])]
+    steps_html = "".join(
+        '<div class="prog-step"><span class="prog-n">%02d</span><h3>%s</h3><p>%s</p></div>' % (
+            i + 1, esc(t), esc(d)) for i, (t, d) in enumerate(steps))
+    loop_html = ('<p class="prog-loop"><span class="prog-loop-k">%s</span>%s</p>') % (esc(loop_k), esc(loop))
     specs = "".join(
         '<div class="lspec" tabindex="0"><div class="lspec-head"><span class="lspec-n">%02d</span><h3 class="lspec-t">%s</h3></div>'
         '<p class="lspec-d">%s</p><div class="lspec-chips">%s</div></div>' % (
@@ -1077,9 +723,9 @@ def layer_diagram(loc):
         for i, (t, d, chips) in enumerate(spec))
     return ('<section class="section layer-sec bg-grid reveal"><div class="container">'
             '<div class="section-head"><h2>%s</h2><p class="lede">%s</p></div>'
-            '<div class="layer-grid"><div class="layer-console">%s</div>'
-            '<div class="layer-specs">%s</div></div>'
-            '</div></section>') % (esc(k), esc(lead), console, specs)
+            '<div class="prog-flow">%s</div>%s'
+            '<div class="layer-specs">%s</div>'
+            '</div></section>') % (esc(k), esc(lead), steps_html, loop_html, specs)
 
 # ---------------------------------------------------------------------------
 # Domain rail — media cards carousel (reference signature)
@@ -1087,7 +733,7 @@ _DOMAIN_ART = {
  "network-security": ("#baae9b", '<path d="M40 96 L200 40 L360 96 L200 152 Z" fill="none" stroke="#baae9b" stroke-width="1.5"/><circle cx="40" cy="96" r="7" fill="#baae9b"/><circle cx="200" cy="40" r="7" fill="#baae9b"/><circle cx="360" cy="96" r="7" fill="#baae9b"/><circle cx="200" cy="152" r="7" fill="#baae9b"/><path d="M40 96 H360 M200 40 V152" stroke="#baae9b" stroke-opacity=".55"/>'),
  "sase-zero-trust": ("#e4ded4", '<circle cx="200" cy="96" r="80" fill="none" stroke="#e4ded4" stroke-width="1.5"/><circle cx="200" cy="96" r="52" fill="none" stroke="#e4ded4" stroke-opacity=".5" stroke-dasharray="3 8"/><circle cx="200" cy="96" r="12" fill="#e4ded4"/><path d="M200 16 L200 44 M200 148 L200 176 M120 96 H148 M252 96 H280" stroke="#e4ded4" stroke-opacity=".45"/>'),
  "endpoint-xdr": ("#c1ae99", '<rect x="120" y="48" width="160" height="96" rx="4" fill="none" stroke="#c1ae99" stroke-width="1.5"/><path d="M120 144 L200 168 L280 144" fill="none" stroke="#c1ae99" stroke-opacity=".5"/><path d="M156 76 H244 M156 94 H214 M156 112 H230" stroke="#c1ae99" stroke-opacity=".8"/><rect x="228" y="104" width="16" height="16" fill="none" stroke="#c1ae99"/>'),
- "security-operations": ("#fcff55", '<circle cx="200" cy="96" r="76" fill="none" stroke="#fcff55" stroke-opacity=".35" stroke-width="1.4"/><circle cx="200" cy="96" r="48" fill="none" stroke="#fcff55" stroke-opacity=".55" stroke-width="1.4"/><circle cx="200" cy="96" r="20" fill="none" stroke="#fcff55" stroke-width="1.4"/><path d="M200 96 L252 44" stroke="#fcff55" stroke-width="1.6"/><rect x="248" y="40" width="8" height="8" fill="#fcff55"/>'),
+ "security-operations": ("#a6adff", '<circle cx="200" cy="96" r="76" fill="none" stroke="#a6adff" stroke-opacity=".35" stroke-width="1.4"/><circle cx="200" cy="96" r="48" fill="none" stroke="#a6adff" stroke-opacity=".55" stroke-width="1.4"/><circle cx="200" cy="96" r="20" fill="none" stroke="#a6adff" stroke-width="1.4"/><path d="M200 96 L252 44" stroke="#a6adff" stroke-width="1.6"/><rect x="248" y="40" width="8" height="8" fill="#a6adff"/>'),
  "cloud-security": ("#7a8185", '<path d="M140 128 L200 96 L260 128 L200 160 Z" fill="none" stroke="#7a8185" stroke-width="1.5"/><path d="M140 100 L200 68 L260 100 L200 132 Z" fill="none" stroke="#7a8185" stroke-width="1.5"/><path d="M140 72 L200 40 L260 72 L200 104 Z" fill="none" stroke="#7a8185" stroke-opacity=".45" stroke-width="1.5"/><path d="M140 72 V128 M260 72 V128" stroke="#7a8185" stroke-opacity=".55"/>'),
  "identity-security": ("#baae9b", '<circle cx="200" cy="96" r="60" fill="none" stroke="#baae9b" stroke-width="1.5"/><circle cx="200" cy="80" r="16" fill="none" stroke="#baae9b" stroke-width="1.5"/><path d="M172 130 a28 28 0 0 1 56 0" fill="none" stroke="#baae9b" stroke-width="1.5"/><path d="M200 16 V36 M200 156 V176 M120 96 H140 M260 96 H280" stroke="#baae9b" stroke-opacity=".4"/>'),
  "ai-security": ("#e4ded4", '<rect x="140" y="56" width="120" height="80" rx="4" fill="none" stroke="#e4ded4" stroke-width="1.5"/><path d="M164 76 l8 18 18 8 -18 8 -8 18 -8 -18 -18 -8 18 -8 z" fill="#e4ded4" fill-opacity=".9"/><path d="M216 92 h28 M216 104 h20 M228 76 v-8 M228 116 v8" stroke="#e4ded4" stroke-opacity=".7"/>'),
@@ -1127,9 +773,9 @@ def domain_rail(loc):
         end_t = "All products"; end_d = "The 31 capabilities, domain by domain."
     cards.append(
         ('<a class="dcard dcard--end" href="%s"><div class="dcard-art dcard-art--end">'
-         '<svg viewBox="0 0 400 192" fill="none" aria-hidden="true"><rect width="400" height="192" fill="#fcff55"/>'
-         '<path d="M188 96 L212 72 M204 72 h8 v8" stroke="#101008" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
-         '<path d="M164 132 h72 M164 144 h48" stroke="#101008" stroke-opacity=".35" stroke-width="2"/>'
+         '<svg viewBox="0 0 400 192" fill="none" aria-hidden="true"><rect width="400" height="192" fill="#eee9e5"/>'
+         '<path d="M188 96 L212 72 M204 72 h8 v8" stroke="#141311" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+         '<path d="M164 132 h72 M164 144 h48" stroke="#141311" stroke-opacity=".35" stroke-width="2"/>'
          '</svg></div>'
          '<div class="dcard-body"><span class="dcard-k">A–Z</span>'
          '<span class="dcard-t">%s</span><span class="dcard-d">%s</span></div></a>') % (
@@ -1164,8 +810,8 @@ def join_band(loc):
 <g fill="none" stroke="#baae9b" stroke-opacity=".5" stroke-width="1.4">
 <path d="M240 470 A 190 190 0 0 1 430 280"/><path d="M240 470 A 300 300 0 0 1 540 170"/>
 </g>
-<path d="M240 470 L470 240" stroke="#fcff55" stroke-opacity=".45" stroke-width="1.4"/>
-<rect x="465" y="235" width="10" height="10" fill="#fcff55"/>
+<path d="M240 470 L470 240" stroke="#a6adff" stroke-opacity=".4" stroke-width="1.4"/>
+<rect x="465" y="235" width="10" height="10" fill="#a6adff"/>
 <g fill="#f3ecdc" fill-opacity=".5"><rect x="425" y="275" width="8" height="8"/><rect x="533" y="163" width="8" height="8"/></g>
 <g stroke="#f3ecdc" stroke-opacity=".14" stroke-dasharray="2 8"><path d="M470 240 L1200 200"/></g>
 <rect width="1600" height="620" fill="#0c0c0c" opacity=".18"/>
@@ -1174,12 +820,12 @@ def join_band(loc):
         rl_k = "Nous recrutons"
         roles = [("Ingénieur sécurité offensive", "Pentest, red team, exigence"), ("Analyste SOC", "Veille, triage, réponse"), ("Ingénieur cloud & IA", "Contrôles, automatisation")]
         ops_k = "Ce que nous opérons"
-        ops = ["7 domaines", "EN · FR", "astreinte 24/7"]
+        ops = ["7 domaines", "astreinte continue"]
     else:
         rl_k = "We are hiring"
         roles = [("Offensive security engineer", "Pentest, red team, rigor"), ("SOC analyst", "Watch, triage, response"), ("Cloud & AI engineer", "Controls, automation")]
         ops_k = "What we operate"
-        ops = ["7 domains", "EN · FR", "24/7 watch"]
+        ops = ["7 domains", "continuous watch"]
     roles_html = ('<div class="join-rail"><p class="join-rail-k">%s</p>%s'
                    '<p class="join-rail-k join-ops-k">%s</p><div class="join-ops">%s</div></div>') % (
         esc(rl_k),
@@ -1205,13 +851,13 @@ def _cta_band(loc):
         l1 = "Demander une démo"; l2 = "Voir les solutions"; l3 = "Nous écrire"
         tag = "Sécurité d'entreprise — de bout en bout."
         legal = "HARCH SECURITY 2026 · TOUS DROITS RÉSERVÉS"
-        sla = [("cible < 15 min", "prise en charge du signalement"), ("24/7/365", "astreinte continue"), ("EN · FR", "une seule parité, zéro traduction à froid"), ("contact direct", "une équipe nommée, pas un ticket")]
+        sla = [("cible < 15 min", "prise en charge du signalement"), ("astreinte continue", "24/7/365"), ("contact direct", "une équipe nommée, pas un ticket")]
     else:
         k = "Get in touch"
         st = "One first step, then a program. Tell us where you stand — we build the rest with you."
         l1 = "Request a demo"; l2 = "See the solutions"; l3 = "Contact us"
         tag = "Enterprise security — end to end."
-        sla = [("<15 min target", "triage of any report"), ("24/7/365", "continuous watch"), ("EN · FR", "one parity, zero cold translation"), ("direct line", "a named team, not a ticket")]
+        sla = [("<15 min target", "triage of any report"), ("continuous watch", "24/7/365"), ("direct line", "a named team, not a ticket")]
     sla_html = ('<ul class="cta-sla">%s</ul>' % "".join(
         '<li><b>%s</b><span>%s</span></li>' % (esc(a), esc(b)) for a, b in sla))
     cards = (
@@ -1223,8 +869,7 @@ def _cta_band(loc):
         esc(s["cta_card1_t"]), esc(s["cta_card1_d"]), u(loc, "/get-started"), esc(l1),
         esc(s["cta_card2_t"]), esc(s["cta_card2_d"]), u(loc, "/solutions"), esc(l2),
         esc(s["cta_card3_t"]), esc(s["cta_card3_d"]), u(loc, "/contact"), esc(l3))
-    mark = ('<svg class="cta-mark" viewBox="0 0 32 32" aria-hidden="true">%s</svg>'
-            % _sweep("#141311", "#141311", 1.1, small=True))
+    mark = logo_svg("cta-mark", dark=False, small=True)
     return ('<section class="cta-band">%s<div class="cta-in">'
             '<p class="eyebrow">%s</p>'
             '<div class="cta-main"><h2 class="cta-h2">%s</h2><p class="cta-lede">%s</p>%s%s</div>'
@@ -1262,12 +907,12 @@ def loop_strip(loc, kick, steps, more=None):
 <g fill="#e4ded4"><rect x="146" y="26" width="8" height="8"/><circle cx="90" cy="20" r="3.5"/><circle cx="210" cy="20" r="3.5"/></g>
 <path d="M90 20 L150 34 L210 20" stroke="#e4ded4" stroke-opacity=".5" stroke-dasharray="3 5"/>
 <g stroke="#f3ecdc" stroke-opacity=".55" stroke-width="1.2"><path d="M70 172 h36 M70 180 h24"/></g></svg>""",
-     "contain": """<svg viewBox="0 0 300 190" fill="none" aria-hidden="true"><g stroke="#fcff55" stroke-width="1.4">
+     "contain": """<svg viewBox="0 0 300 190" fill="none" aria-hidden="true"><g stroke="#a6adff" stroke-width="1.4">
 <path d="M40 120 L150 58 L260 120 L150 182 Z" stroke-opacity=".8"/>
 <path d="M70 104 L150 60 L230 104" stroke-dasharray="4 5" stroke-opacity=".9"/>
 <path d="M70 104 L150 148 L230 104" stroke-dasharray="4 5" stroke-opacity=".9"/></g>
-<path d="M150 60 L150 148" stroke="#fcff55" stroke-opacity=".5" stroke-dasharray="3 5"/>
-<g fill="#fcff55"><rect x="146" y="102" width="8" height="8"/></g>
+<path d="M150 60 L150 148" stroke="#a6adff" stroke-opacity=".5" stroke-dasharray="3 5"/>
+<g fill="#a6adff"><rect x="146" y="102" width="8" height="8"/></g>
 <g fill="none" stroke="#f3ecdc" stroke-opacity=".6" stroke-width="1.2"><circle cx="26" cy="30" r="5"/><circle cx="274" cy="30" r="5"/><circle cx="274" cy="158" r="5"/><circle cx="26" cy="158" r="5"/></g>
 <g stroke="#f3ecdc" stroke-opacity=".3" stroke-dasharray="2 6"><path d="M32 30 L142 106 M268 30 L158 106 M268 158 L158 112 M32 158 L142 112"/></g></svg>""",
      "eradicate": """<svg viewBox="0 0 300 190" fill="none" aria-hidden="true"><g stroke="#e4ded4" stroke-width="1.4">
@@ -1278,7 +923,7 @@ def loop_strip(loc, kick, steps, more=None):
 <g stroke="#e4ded4" stroke-opacity=".4" stroke-dasharray="3 5"><path d="M110 60 L138 100 M190 60 L162 100"/></g></svg>""",
      "recover": """<svg viewBox="0 0 300 190" fill="none" aria-hidden="true"><g stroke="#baae9b" stroke-width="1.4">
 <path d="M70 128 L150 84 L230 128 L150 172 Z"/></g>
-<path d="M132 122 l12 12 24 -26" stroke="#fcff55" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M132 122 l12 12 24 -26" stroke="#a6adff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 <g stroke="#f3ecdc" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="3 6"><path d="M52 160 L96 128 M248 160 L204 128"/></g>
 <path d="M60 44 L120 24 L180 44" stroke="#e4ded4" stroke-opacity=".55" stroke-dasharray="4 5"/>
 <g fill="#e4ded4"><rect x="116" y="20" width="8" height="8"/><rect x="176" y="40" width="8" height="8"/></g></svg>""",
@@ -1377,13 +1022,13 @@ def estate_map(loc):
     # 2 analysts (cream) + 3 sensors (yellow) on a descending diagonal
     la1 = laptop(190, 380, "#f3ecdc")
     la2 = laptop(270, 425, "#f3ecdc")
-    ls1 = laptop(350, 470, "#fcff55")
-    ls2 = laptop(430, 515, "#fcff55")
-    ls3 = laptop(510, 560, "#fcff55")
+    ls1 = laptop(350, 470, "#a6adff")
+    ls2 = laptop(430, 515, "#a6adff")
+    ls3 = laptop(510, 560, "#a6adff")
     marks_x = ('<g stroke="#f3ecdc" stroke-opacity=".6" stroke-width="1.2">'
                '<path d="M186 342 l7 7 M193 342 l-7 7"/>'
                '<path d="M266 387 l7 7 M273 387 l-7 7"/></g>')
-    arcs = ('<g stroke="#fcff55" stroke-opacity=".75" stroke-width="1.2" fill="none">'
+    arcs = ('<g stroke="#a6adff" stroke-opacity=".75" stroke-width="1.2" fill="none">'
             '<path d="M348 430 a12 12 0 0 1 16 0 M352 424 a20 20 0 0 1 26 0"/>'
             '<path d="M428 475 a12 12 0 0 1 16 0 M432 469 a20 20 0 0 1 26 0"/>'
             '<path d="M508 520 a12 12 0 0 1 16 0 M512 514 a20 20 0 0 1 26 0"/></g>')
@@ -1410,20 +1055,20 @@ def estate_map(loc):
 <path d="M830 345 L830 367 M1080 202 L1080 224 M580 202 L580 224" stroke="#f3ecdc" stroke-opacity=".5" stroke-width="1.2"/>
 <path d="M580 224 L830 367 L1080 224" stroke="#f3ecdc" stroke-opacity=".55" stroke-width="1.3"/>
 <!-- dashed zones on the top face (yellow) -->
-<g stroke="#fcff55" stroke-width="1.3" stroke-dasharray="4 5">
+<g stroke="#a6adff" stroke-width="1.3" stroke-dasharray="4 5">
 <path d="M725 139 L773 167 L725 195 L677 167 Z"/>
 <path d="M895 139 L943 167 L895 195 L847 167 Z"/>
 <path d="M830 190 L898 229 L830 268 L762 229 Z" stroke-opacity=".9"/>
 </g>
-<g fill="#fcff55"><rect x="893" y="221" width="8" height="8"/></g>
-<g font-family="'IBM Plex Mono',monospace" font-size="11" font-weight="500" letter-spacing="1" fill="#fcff55">
+<g fill="#a6adff"><rect x="893" y="221" width="8" height="8"/></g>
+<g font-family="'IBM Plex Mono',monospace" font-size="11" font-weight="500" letter-spacing="1" fill="#a6adff">
 <text transform="translate(786 224) rotate(-25.2)">%s</text>
 <text transform="translate(783 239) rotate(-25.2)">%s</text>
 </g>
 <!-- enclosure label (lavender, along the upper-right edge) -->
 <text transform="translate(905 74) rotate(29.3)" font-family="'IBM Plex Mono',monospace" font-size="11.5" font-weight="500" letter-spacing="1.4" fill="#e4ded4">%s</text>
 <!-- telemetry arcs: zones -> sensors (dashed yellow curves) -->
-<g stroke="#fcff55" stroke-opacity=".6" stroke-width="1.2" stroke-dasharray="4 6" fill="none">
+<g stroke="#a6adff" stroke-opacity=".6" stroke-width="1.2" stroke-dasharray="4 6" fill="none">
 <path d="M725 195 C 600 300, 420 390, 350 452"/>
 <path d="M895 195 C 720 310, 500 430, 430 498"/>
 <path d="M830 268 C 720 370, 580 480, 508 542"/>

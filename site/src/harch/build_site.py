@@ -152,7 +152,7 @@ _ZZ_ART = ["connect", "protect", "ai"]
 
 # ---------------------------------------------------------------------------
 # v8 interaction layer — SOC pulse ticker + diagnostic wizard
-PULSE_EVENTS = {
+PULSE_EVENTS_REMOVED = {
  "fr": ["Accès anormal refusé — MFA manquant",
         "Pièce jointe malveillante isolée",
         "Tentative d'hameçonnage bloquée",
@@ -170,34 +170,12 @@ PULSE_EVENTS = {
         "WAF rule update deployed",
         "New BEC campaign identified"],
 }
-
-def pulse_ticker(loc):
-    """Slim always-on watch strip under the header (home only) — CSS marquee,
-    paused on hover, marked illustrative."""
-    if loc == "fr":
-        label = "Veille Harch · 24/7"
-        note = "flux démo"
-        aria = "Exemples de signaux surveillés en continu"
-    else:
-        label = "Harch watch · 24/7"
-        note = "demo feed"
-        aria = "Examples of continuously monitored signals"
-    items = "".join("<li>%s</li>" % esc(x) for x in PULSE_EVENTS[loc])
-    return ('<div class="pulse" aria-label="%s">'
-            '<p class="pulse-label"><i class="pulse-dot" aria-hidden="true"></i>%s</p>'
-            '<div class="pulse-track">'
-            '<ul class="pulse-list">%s</ul>'
-            '<ul class="pulse-list" aria-hidden="true">%s</ul>'
-            '</div>'
-            '<p class="pulse-note">%s</p></div>') % (
-        esc(aria), esc(label), items, items, esc(note))
-
 _DIAG_SECTORS = [("finance", "financial-services"), ("health", "healthcare"),
                  ("public", "public-sector"), ("industry", "manufacturing"),
                  ("retail", "retail-ecommerce"), ("smb", "small-medium-business")]
 _DIAG_PRIORITY = [("remote", "sase-adoption"), ("ransomware", "ransomware-defense"),
-                   ("soc", "soc-modernization"), ("cloud", "cloud-migration-security"),
-                   ("ai", "secure-ai-adoption"), ("compliance", None)]
+                  ("soc", "soc-modernization"), ("cloud", "cloud-migration-security"),
+                  ("ai", "secure-ai-adoption"), ("compliance", None)]
 _DIAG_SERVICE = {"early": "virtual-ciso", "mid": "penetration-testing", "mature": "tabletop-exercises"}
 
 def _diag_module(loc):
@@ -383,60 +361,55 @@ def render_home(loc):
     h = M.HOME[loc]; ui = C.UI[loc]
     n_prods = len(PRODUCTS); n_ind = len(INDUSTRIES)
     if loc == "fr":
-        hero_lines = ["Voir clair", "dans la", "|tempête"]
-        hero_sub = ["Couverture continue", "sur les sept domaines"]
+        hero_lines = ["La sécurité", "qui se |prouve."]
+        hero_sub = ["Produits, solutions et services", "conçus comme un seul programme"]
         ed_s = ("Harch couvre les sept domaines de sécurité — réseau, SASE et Zero Trust, terminaux, opérations, "
                 "cloud, identités et IA — avec des produits, des solutions et des services qui se renforcent.")
         vision = ("Harch Security conçoit, déploie et opère des programmes de sécurité qui se mesurent : "
                   "des contrôles explicites, une détection prouvée, une réponse qui tient ses délais — "
-                  "en français comme en anglais, sans jamais promettre ce qui ne se vérifie pas.")
+                  "sans jamais promettre ce qui ne se vérifie pas.")
         bring_t = "Ce que Harch peut faire pour vous"
         bring_s = "Six résultats concrets, et la trajectoire pour les atteindre."
         news_t = "Actualités et ressources"
         news_s = "Notes éducatives et références de l'équipe Harch Security."
         read = "Lire l'article"
     else:
-        hero_lines = ["Seeing", "through the", "|storm"]
-        hero_sub = ["Continuous coverage", "across the seven domains"]
+        hero_lines = ["Security", "that |proves itself."]
+        hero_sub = ["Products, solutions and services", "engineered as one program"]
         ed_s = ("Harch covers the seven security domains — network, SASE and Zero Trust, endpoint, operations, "
                 "cloud, identity and AI — with products, solutions and services that reinforce each other.")
         vision = ("Harch Security designs, deploys and operates security programs that can be measured: "
-                  "explicit controls, proven detection, response that holds its deadlines — in French and in "
-                  "English, never promising what cannot be verified.")
+                  "explicit controls, proven detection, response that holds its deadlines — never "
+                  "promising what cannot be verified.")
         bring_t = "What Harch can do for you"
         bring_s = "Six concrete outcomes, and the path to reach them."
         news_t = "News and resources"
         news_s = "Educational notes and references from the Harch Security team."
         read = "Read the article"
-    proof = ["%d+ capabilities" % n_prods if loc == "en" else "%d+ capacités" % n_prods,
-             "%d industries" % n_ind if loc == "en" else "%d secteurs" % n_ind,
-             "24/7" ,
-             "EN · FR"]
+    proof = ["%d domaines" % 7 if loc == "fr" else "7 domains",
+             "%d+ capacités" % n_prods if loc == "fr" else "%d+ capabilities" % n_prods,
+             "%d secteurs" % n_ind if loc == "fr" else "%d industries" % n_ind]
     # 1 — cinematic hero with floating news card + domain links
     body = T.hero_home(loc, hero_lines, hero_sub, proof,
                        u(loc, "/get-started"), ui["buttons"]["demo"],
                        u(loc, "/products"), ui["buttons"]["explore"],
-                       T._news_card(loc))
-    # 2 — watch feed strip
-    body += pulse_ticker(loc)
-    body += T.trust_strip(loc)
-    # 2b — cinematic film strip (real footage, three scenes)
-    body += T.film_strip(loc)
+                       None)
+    # 2 — (v21: ticker et bandeau posture supprimés)
+    # 2b — (v21: strip vidéo supprimé)
     # 3 — vision statement (light)
     body += T.vision_section(loc, vision)
     # 4 — two-layer diagram + architecture explorer (dark)
     body += T.layer_diagram(loc)
     body += _architecture_section(loc)
-    # 4b — AI posture band (human-led, AI-accelerated operations)
-    body += T.ai_posture_band(loc)
+    # 4b — (v21: bandeau « Posture IA » supprimé)
     # 5 — products domain rail
     body += T.domain_rail(loc)
     # 6 — editorial stats (light)
     body += ('<section class="section editorial reveal"><div class="container">'
              '<div class="section-head head-center"><h2>%s</h2><p class="lede">%s</p></div>'
              '%s</div></section>') % (
-        esc("A complete security program, like no other" if loc == "en"
-            else "Un programme de sécurité complet, comparable à aucun autre"),
+        esc("The program, in numbers" if loc == "en"
+            else "Le programme, en chiffres"),
         esc(ed_s), stats_band(loc, bare=True))
     # 7 — outcomes (light)
     if loc == "fr":
@@ -542,7 +515,7 @@ def render_products_hub(loc):
     body = hero(loc, "Products" if loc == "en" else "Produits", title if loc == "en" else "Produits : A–Z",
                 C.UI[loc]["buttons"]["see_all_products"] + "" if False else ("Complete capability coverage across seven security domains." if loc == "en" else "Une couverture complète sur sept domaines de sécurité."),
                 u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["contact"],
-                art=T.console_art(loc, "harch://domains", dom_rows), film="3129671")
+                art=T.console_art(loc, "Carte des domaines" if loc == "fr" else "Domain map", dom_rows), film="3129671")
     # ---- Capability Explorer (rail + domain panels)
     rail = []
     panels = []
@@ -742,10 +715,9 @@ def render_solutions_hub(loc):
     body = hero(loc, "Solutions", C.UI[loc]["nav"]["solutions"],
                 "Programs for the outcomes organizations actually pursue." if loc == "en" else "Des programmes pour les résultats réellement poursuivis.",
                 u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["contact"],
-                art=T.console_art(loc, "harch://programs", fam_rows), film="3129671",
+                art=T.console_art(loc, "Programmes par résultat" if loc == "fr" else "Programs by outcome", fam_rows), film="3129671",
                 proof=["%d programs" % len(SOLUTIONS) if loc == "en" else "%d programmes" % len(SOLUTIONS),
-                       "3 families" if loc == "en" else "3 familles",
-                       "EN · FR"])
+                       "3 families" if loc == "en" else "3 familles"])
     # ---- Solutions Explorer: outcome families + filtered card grid
     fam_of = {}
     for fkey, (fr, en), slugs in SOLUTION_FAMILIES:
@@ -807,8 +779,8 @@ def render_industries_hub(loc):
     body = hero(loc, "Industries" if loc == "en" else "Secteurs", C.UI[loc]["nav"]["industries"],
                 "Security shaped by sector: threat profile, regulation and operational reality." if loc == "en" else "Une sécurité façonnée par le secteur : profil de menaces, réglementation et réalité opérationnelle.",
                 u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/solutions"), ui["buttons"]["see_all_solutions"],
-                art=T.console_art(loc, "harch://sectors", ind_rows, live=False), film="4377018",
-                proof=["%d sectors" % len(INDUSTRIES) if loc == "en" else "%d secteurs" % len(INDUSTRIES), "EN · FR"])
+                art=T.console_art(loc, "Secteurs profilés" if loc == "fr" else "Sectors profiled", ind_rows, live=False), film="4377018",
+                proof=["%d sectors" % len(INDUSTRIES) if loc == "en" else "%d secteurs" % len(INDUSTRIES)])
     lc = [(u(loc, "/industries/" + i["slug"]), i[loc]["title"], i[loc]["claim"]) for i in INDUSTRIES]
     body += section("By industry" if loc == "en" else "Par secteur", link_cards(lc))
     # Sector deep-dive previews — real priorities from the data modules
@@ -965,10 +937,9 @@ def render_services_hub(loc):
     body = hero(loc, "Services", C.UI[loc]["nav"]["services"],
                 "Professional and managed services that test, operate and respond." if loc == "en" else "Services professionnels et gérés qui testent, opèrent et répondent.",
                 u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/get-started"), ui["topbar"]["get_started"],
-                art=T.console_art(loc, "harch://services", svc_rows, live=False), film="1085656",
+                art=T.console_art(loc, "Services par étape" if loc == "fr" else "Services by stage", svc_rows, live=False), film="1085656",
                 proof=["%d services" % len(SERVICES) if loc == "en" else "%d services" % len(SERVICES),
-                       "5 stages" if loc == "en" else "5 étapes",
-                       "EN · FR"])
+                       "5 stages" if loc == "en" else "5 étapes"])
     body += _service_journey(loc)
     lc = [(u(loc, "/services/" + s["slug"]), s[loc]["title"], s[loc]["claim"]) for s in SERVICES]
     body += section("Service catalog" if loc == "en" else "Catalogue de services", link_cards(lc))
@@ -1616,23 +1587,15 @@ def main():
     W("vercel.json", VERCEL)
     # static assets from the generator's own assets/ (shipped with the repo)
     import shutil
-    for sub in ("css", "js", "film"):
+    for sub in ("css", "js"):
         src = os.path.join(BASE, "assets", sub)
         dst = os.path.join(OUT, "assets", sub)
         if not os.path.isdir(src):
             continue
         os.makedirs(dst, exist_ok=True)
-        if sub == "film":
-            # each clip ships its own folder (1920.mp4, 960.mp4, posters)
-            for clip in sorted(os.listdir(src)):
-                csrc = os.path.join(src, clip)
-                cdst = os.path.join(dst, clip)
-                os.makedirs(cdst, exist_ok=True)
-                for fn in os.listdir(csrc):
-                    shutil.copyfile(os.path.join(csrc, fn), os.path.join(cdst, fn))
-            continue
         for fn in os.listdir(src):
             shutil.copyfile(os.path.join(src, fn), os.path.join(dst, fn))
+    # v21 — plus de films : footage retiré du repo (zéro vidéo déployée)
     # favicon from generator assets
     fav = os.path.join(BASE, "assets", "favicon.svg")
     if os.path.isfile(fav):

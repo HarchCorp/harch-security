@@ -42,12 +42,14 @@ headers. Non-deployable trees are excluded via `.vercelignore`.
 
     python3 site/src/harch/build_v4.py          # base build + v4 sections + sitemap
 
-Design system: v10 “Chergui” — reverse-engineered from harmattan.ai visual
-language (see `docs/design-system-v10-chergui.md`): warm near-black `#0c0c0c`
-+ beige `#eee9e5` section rhythm, acid `#fcff55` accent, Figtree + IBM Plex
-Mono (■ square-glyph eyebrows, fluid `1vw` rem scale), split-cell buttons,
-tonal bands, hairline feature lists, floating pill nav with mega dropdowns,
-original “Sweep” radar logo. 266 pages, EN/FR 1:1 parity, zero broken links.
+Design system: v21 “Basalte” (see `docs/design-system-v21-basalte.md`) — the
+harmattan-grade dark-warm base rebuilt at CrowdStrike/Palantir restraint: fixed
+16px scale, sentence-case headlines, periwinkle `#a6adff` + sage `#71865d`
+accents (acid yellow retired), Figtree + IBM Plex Mono (■ mono eyebrows),
+split-cell buttons, hairline lists, floating pill nav, “Prisme” gradient-orbit
+logo, animated aurora backdrops (no footage — the v20 film system and its
+39 MB of clips were removed), no ticker, no console chrome. 252 pages, EN/FR
+1:1 parity, zero broken links.
     python3 site/src/harch/build_site.py        # base build only
     python3 site/src/harch/build_dictionary.py  # regenerates docs/en-fr-dictionary.md
 

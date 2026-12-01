@@ -1,3 +1,8 @@
+> **OBSOLÈTE (v21 « Basalte », déc. 2026)** — le système film a été
+> entièrement retiré : zéro vidéo déployée, assets supprimés du repo.
+> Ce document reste pour l'historique des licences Pexels des clips
+> utilisés jusqu'en v20.
+
 # Cinematic Footage Asset Ledger
 
 Real footage only — 16 clips, all genuine stock footage from Pexels (no AI-generated

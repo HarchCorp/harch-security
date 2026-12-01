@@ -69,26 +69,14 @@
     if (window.innerWidth >= 1050) closeDrawer();
   });
 
-  /* pause the watch ticker while any overlay is open */
+  /* scrim body state while any overlay is open */
   function syncPulse() {
     var menuOpen = items.some(function (i) { return i.open; });
-    var sr = document.querySelector("[data-search]");
-    document.body.classList.toggle("pulse-hold", menuOpen || (sr && !sr.hidden));
     document.body.classList.toggle("mega-open", menuOpen);
   }
   items.forEach(function (item) { item.addEventListener("toggle", syncPulse); });
 
-  /* hero news card — dismiss */
-  var newsCard = document.querySelector("[data-news]");
-  if (newsCard) {
-    var nx = newsCard.querySelector("[data-news-close]");
-    if (nx) nx.addEventListener("click", function () {
-      newsCard.classList.add("is-out");
-      setTimeout(function () { newsCard.hidden = true; }, 300);
-    });
-  }
-
-  /* ---------------------------------------------------------------- rail carousel */
+  /* rail carousel — flèches */
   Array.prototype.forEach.call(document.querySelectorAll("[data-rail]"), function (rail) {
     var nav = rail.closest(".rail-sec") ? rail.closest(".rail-sec").querySelector("[data-rail-nav]") : null;
     if (!nav) return;
@@ -805,167 +793,6 @@
    source attached only when the layer enters the viewport; paused when off
    screen or when the tab is hidden. Reduced motion keeps the poster still. */
 (function () {
-  var films = Array.prototype.slice.call(document.querySelectorAll("[data-film]"));
-  if (!films.length) return;
-
-  function pickSource(v) {
-    var wide = window.innerWidth >= 1400 && window.devicePixelRatio < 2;
-    return wide ? (v.getAttribute("data-film-1920") || v.getAttribute("data-film-960"))
-                : (v.getAttribute("data-film-960") || v.getAttribute("data-film-1920"));
-  }
-  function withFallback(v) {
-    /* clips native to 1080p ship 1280 instead of 1920 — if the picked
-       variant 404s, fall back to the other one */
-    var hi = v.getAttribute("data-film-1920"), lo = v.getAttribute("data-film-960");
-    v.addEventListener("error", function () {
-      if (v.src.indexOf(hi) !== -1 && lo && v.getAttribute("data-fallback") !== "1") {
-        v.setAttribute("data-fallback", "1"); v.src = lo; tryPlay(v);
-      } else if (hi && v.getAttribute("data-fallback") !== "1") {
-        v.setAttribute("data-fallback", "1"); v.src = hi; tryPlay(v);
-      }
-    });
-  }
-  function tryPlay(v) {
-    var p = v.play();
-    if (p && p.catch) p.catch(function () {});
-  }
-  function arm(film) {
-    var v = film.querySelector(".film-video");
-    if (!v || film.getAttribute("data-armed")) return;
-    film.setAttribute("data-armed", "1");
-    var src = pickSource(v);
-    if (!src) return;
-    withFallback(v);
-    v.src = src;
-    v.addEventListener("canplay", function () { film.classList.add("is-live"); }, { once: true });
-  }
-  function play(film) {
-    var v = film.querySelector(".film-video");
-    if (!v || !v.src) return;
-    var p = v.play();
-    if (p && p.catch) p.catch(function () {});
-  }
-  function pause(film) {
-    var v = film.querySelector(".film-video");
-    if (v && !v.paused) v.pause();
-  }
-
-  if (REDUCED || !("IntersectionObserver" in window)) return; /* poster only */
-
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      var film = e.target;
-      if (e.isIntersecting && e.intersectionRatio > 0.16) {
-        arm(film); play(film);
-      } else {
-        pause(film);
-      }
-    });
-  }, { threshold: [0, 0.2, 0.6] });
-  films.forEach(function (f) { io.observe(f); });
-
-  document.addEventListener("visibilitychange", function () {
-    if (document.hidden) films.forEach(pause);
-    else films.forEach(function (f) { if (inView(f)) play(f); });
-  });
-  function inView(el) {
-    var r = el.getBoundingClientRect();
-    return r.bottom > 0 && r.top < window.innerHeight;
-  }
-})();
-
-/* ================================================================ FILMSTRIP
-   Home cinematic strip — scene crossfade, dot navigation, play/pause,
-   running timecode. Auto-advance pauses off-screen and on hover. */
-(function () {
-  var box = document.querySelector("[data-filmstrip]");
-  if (!box) return;
-  var scenes = Array.prototype.slice.call(box.querySelectorAll(".filmstrip-scene"));
-  var dots = Array.prototype.slice.call(box.querySelectorAll("[data-fs-dot]"));
-  var playBtn = box.querySelector("[data-fs-toggle]");
-  var tc = box.querySelector("[data-fs-tc]");
-  if (!scenes.length) return;
-  var SCENE_MS = 7000;
-  var cur = 0, timer = null, paused = false, raf = null;
-
-  function show(i, user) {
-    cur = (i + scenes.length) % scenes.length;
-    scenes.forEach(function (s, k) { s.classList.toggle("is-active", k === cur); });
-    dots.forEach(function (d, k) {
-      d.classList.toggle("is-on", k === cur);
-      d.setAttribute("aria-selected", k === cur ? "true" : "false");
-    });
-    /* restart the dot fill from zero */
-    var d0 = dots[cur];
-    if (d0) { d0.style.setProperty("--dot-fill", (paused ? 0 : SCENE_MS) + "ms");
-      d0.style.transform = "none"; void d0.offsetWidth; }
-    syncVideos();
-    if (user) restart();
-  }
-  function restart() {
-    if (timer) clearTimeout(timer);
-    if (!paused) timer = setTimeout(function () { show(cur + 1); }, SCENE_MS);
-  }
-  if (playBtn) playBtn.addEventListener("click", function () {
-    paused = !paused;
-    playBtn.classList.toggle("is-paused", paused);
-    playBtn.setAttribute("aria-pressed", paused ? "true" : "false");
-    var v = scenes[cur] && scenes[cur].querySelector(".film-video");
-    if (paused) { if (timer) clearTimeout(timer); if (v) v.pause(); }
-    else { if (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } restart(); }
-    var d0 = dots[cur];
-    if (d0) d0.style.setProperty("--dot-fill", (paused ? 0 : SCENE_MS) + "ms");
-  });
-  dots.forEach(function (d) {
-    d.addEventListener("click", function () {
-      show(parseInt(d.getAttribute("data-fs-dot"), 10) || 0, true);
-    });
-  });
-  function armScene(s) {
-    var v = s.querySelector(".film-video");
-    if (!v || v.src) return;
-    var wide = window.innerWidth >= 1400 && window.devicePixelRatio < 2;
-    var src = wide ? (v.getAttribute("data-film-1920") || v.getAttribute("data-film-960"))
-                   : (v.getAttribute("data-film-960") || v.getAttribute("data-film-1920"));
-    if (src) v.src = src;
-  }
-  /* only one scene's video plays at a time */
-  function syncVideos() {
-    scenes.forEach(function (s, k) {
-      armScene(s);
-      var v = s.querySelector(".film-video");
-      if (!v || !v.src) return;
-      if (k === cur && !paused) { s.classList.add("is-live"); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-      else if (!v.paused) { v.pause(); v.classList.remove("is-live"); }
-    });
-  }
-  /* arm + play the active scene's video as the strip enters view */
-  if ("IntersectionObserver" in window && !REDUCED) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { syncVideos(); restart(); }
-        else { if (timer) clearTimeout(timer); scenes.forEach(function (s) {
-          var v = s.querySelector(".film-video"); if (v && !v.paused) v.pause(); }); }
-      });
-    }, { threshold: 0.3 });
-    io.observe(box);
-  }
-  /* timecode from the active scene video */
-  function tick() {
-    if (tc) {
-      var v = scenes[cur] && scenes[cur].querySelector(".film-video");
-      var t = v && v.currentTime ? v.currentTime : 0;
-      var m = Math.floor(t / 60), s = Math.floor(t % 60);
-      tc.textContent = (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
-    }
-    raf = requestAnimationFrame(tick);
-  }
-  if (!REDUCED) raf = requestAnimationFrame(tick);
-  show(0);
-})();
-
-/* ================================================================ SCROLL PROGRESS */
-(function () {
   if (document.querySelector(".scroll-progress")) return;
   var bar = document.createElement("div");
   bar.className = "scroll-progress";
@@ -1193,17 +1020,6 @@
     var h = document.querySelector(".page-hero");
     if (!h) return;
     requestAnimationFrame(function () { h.classList.add("hero-go"); });
-  })();
-
-  /* -- film strip scene dots: focus activates ------------------------------- */
-  (function () {
-    var dots = document.querySelectorAll("[data-fs-dot]");
-    if (!dots.length) return;
-    Array.prototype.forEach.call(dots, function (d) {
-      d.addEventListener("focus", function () {
-        d.click && d.click();
-      });
-    });
   })();
 
   /* -- rail carousel: keyboard arrows ----------------------------------------- */
