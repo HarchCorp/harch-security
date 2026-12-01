@@ -55,7 +55,7 @@ def render_support(loc):
     channels = "Channels" if loc == "en" else "Canaux"
     body = hero(loc, eyebrow, d["title"], d["claim"],
                 u(loc, "/contact"), ui["buttons"]["contact"],
-                u(loc, "/services/incident-response"), ui["topbar"]["incident"], film="38779098")
+                u(loc, "/services/incident-response"), ui["topbar"]["incident"], film="38779108")
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
     body += section(channels, cards(d["cards"], cls="grid cards cards-2"))
     body += section(d["list_title"], list_block(d["items"]), cls="alt")
@@ -87,7 +87,7 @@ def render_blog_hub(loc):
                else "Les définitions de référence du vocabulaire employé dans ces articles."))
     body = hero(loc, "Blog" if loc == "en" else "Blog", h["title"], h["claim"],
                 u(loc, "/get-started"), ui["buttons"]["demo"],
-                u(loc, "/contact"), ui["buttons"]["contact"], film="11274341")
+                u(loc, "/contact"), ui["buttons"]["contact"], film="2278095")
     body += section("Latest articles" if loc == "en" else "Derniers articles", link_cards(lc))
     about = ("Educational notes from the Harch Security team — architecture and operations, written to be useful without being shouted." if loc == "en"
              else "Des notes éducatives de l'équipe Harch Security — architecture et opérations, écrites pour être utiles sans être hurlées.")
@@ -104,7 +104,7 @@ def render_blog_post(loc, p):
     mins = max(2, int(round(words / 200.0)))
     read_l = ("%d min de lecture" if loc == "fr" else "%d min read") % mins
     body = hero(loc, "Blog" if loc == "en" else "Blog", d["title"], d["claim"],
-                u(loc, "/blog"), ui["buttons"]["view_all"], film="11274341")
+                u(loc, "/blog"), ui["buttons"]["view_all"], film="2278095")
     body += ('<section class="post-meta-sec"><div class="container">'
              '<p class="post-meta"><span>%s</span><i class="post-meta-dot" aria-hidden="true"></i>'
              '<span class="post-meta-read">%s</span></p></div></section>') % (

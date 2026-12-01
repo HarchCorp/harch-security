@@ -409,22 +409,22 @@ def _hero_art(loc):
 # ---------------------------------------------------------------------------
 # FILM SYSTEM — real footage only (Pexels License), see docs/design/footage-ledger.md
 FILM_CLIPS = {
-    "4377018":  "aerial city dusk",      # home hero, industries
-    "3129671":  "network topology",      # products
-    "1085656":  "blue cables",           # home film strip scene 2
-    "11274341": "code close-up",         # home film strip scene 1, blog
-    "2887463":  "monitor flashing",      # services
-    "18382358": "developer dark",        # solutions, careers
-    "6754824":  "circuit board",         # compliance
+    "4377018":  "aerial city dusk",      # about, partners, industries leaves
+    "3129671":  "network topology",      # home hero, products
+    "1085656":  "blue cables",           # services (dim band)
+    "11274341": "code close-up",         # (retired from routes — bright static web-dev shot)
+    "2887463":  "monitor flashing",      # home film strip scene 1 (the code)
+    "18382358": "developer dark",        # careers
+    "6754824":  "circuit board",         # home film strip scene 2 (the estate)
     "3141207":  "data grid map",         # resources, glossary
     "3130284":  "data particles",        # pricing, get-started
-    "38779108": "control room action",   # home film strip scene 3, newsroom
-    "38779098": "traffic monitoring",    # support
-    "6534500":  "nuclear plant aerial",   # energy industry (reserve)
-    "9339646":  "cell tower dusk",       # partners
-    "3038486":  "building low angle",    # about
+    "38779108": "control room action",   # home film strip scene 3 (the response), newsroom, support
+    "38779098": "traffic monitoring",    # (retired from routes — visible "Connection failed" on screen)
+    "6534500":  "nuclear plant aerial",   # industries hub, partners reserve
+    "9339646":  "cell tower dusk",       # (retired from routes — pastel haze, fights the palette)
+    "3038486":  "building low angle",    # (retired from routes — blown white sky)
     "19217898": "dark corridor",         # contact, legal
-    "2278095":  "code editor",          # reserve
+    "2278095":  "code editor",           # solutions, blog
 }
 
 # clips native to 1080p ship a 1280 hi variant instead of 1920
@@ -524,8 +524,8 @@ def film_strip(loc):
     """Home cinematic strip — three real-footage scenes, scroll crossfade + controls."""
     s = FILM_STRINGS[loc]
     scenes = [
-        ("11274341", s["scene1_k"], s["scene1_t"], s["scene1_d"]),
-        ("1085656", s["scene2_k"], s["scene2_t"], s["scene2_d"]),
+        ("2887463", s["scene1_k"], s["scene1_t"], s["scene1_d"]),
+        ("6754824", s["scene2_k"], s["scene2_t"], s["scene2_d"]),
         ("38779108", s["scene3_k"], s["scene3_t"], s["scene3_d"]),
     ]
     out = ['<section class="filmstrip-sec" data-filmstrip>']
@@ -592,7 +592,7 @@ def ticker_band(loc):
 def hero_home(loc, lines, sub, proof, primary_href, primary_label, secondary_href, secondary_label, news):
     """Homepage cinematic hero — real film (Pexels aerial) under the datastorm lines."""
     ui = C.UI[loc]
-    out = ['<section class="hero hero-home"><div class="hero-media">%s%s</div>' % (film_layer("4377018"), _hero_art_lines(loc))]
+    out = ['<section class="hero hero-home"><div class="hero-media">%s%s</div>' % (film_layer("3129671"), _hero_art_lines(loc))]
     if news:
         out.append(news)
     out.append('<div class="container"><div class="hero-copy">')
@@ -882,7 +882,7 @@ def list_block(items, numbered=False):
 def faq(items):
     det = "".join('<details class="faq-item"><summary><span class="faq-q">%s</span>'
                   '<span class="faq-x" aria-hidden="true"></span></summary>'
-                  '<div class="faq-a">%s</div></details>'
+                  '<div class="faq-a"><p>%s</p></div></details>'
                   % (esc(q), esc(a)) for q, a in items)
     return '<div class="faq">%s</div>' % det
 

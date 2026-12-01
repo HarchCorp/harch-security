@@ -1029,3 +1029,182 @@
   setTimeout(function () { grids.forEach(function (g) { g.classList.add("is-in"); }); }, 2400);
 })();
 })();
+
+/* ================================================================ v18 MICRO-INTERACTION LAYER
+   Magnetic CTAs, card tilt + cursor shine, smooth FAQ, hover mega-menu,
+   "/" search shortcut, copy toast, hero headline stagger.
+   Reduced-motion aware, desktop-only where pointer-dependent. */
+(function () {
+  var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var HOVERABLE = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var FINE = HOVERABLE && !REDUCED;
+
+  /* -- magnetic CTAs -------------------------------------------------- */
+  (function () {
+    if (!FINE) return;
+    var btns = document.querySelectorAll(".btn");
+    if (!btns.length) return;
+    Array.prototype.forEach.call(btns, function (b) {
+      b.addEventListener("mousemove", function (e) {
+        var r = b.getBoundingClientRect();
+        var x = (e.clientX - r.left - r.width / 2) / (r.width / 2);
+        var y = (e.clientY - r.top - r.height / 2) / (r.height / 2);
+        b.style.setProperty("--mag-x", (x * 5).toFixed(2) + "px");
+        b.style.setProperty("--mag-y", (y * 4).toFixed(2) + "px");
+        b.classList.add("is-magnetic");
+      });
+      b.addEventListener("mouseleave", function () {
+        b.classList.remove("is-magnetic");
+      });
+    });
+  })();
+
+  /* -- card tilt + cursor shine ---------------------------------------- */
+  (function () {
+    if (!FINE) return;
+    var cards = document.querySelectorAll(".grid.cards > .card");
+    if (!cards.length) return;
+    Array.prototype.forEach.call(cards, function (c) {
+      c.addEventListener("pointermove", function (e) {
+        var r = c.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width;
+        var y = (e.clientY - r.top) / r.height;
+        c.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+        c.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+        var ty = ((y - 0.5) * -2.4).toFixed(2);
+        var tx = ((x - 0.5) * 3.2).toFixed(2);
+        c.style.setProperty("--rx", tx + "deg");
+        c.style.setProperty("--ry", ty + "deg");
+        c.classList.add("is-tilt");
+      });
+      c.addEventListener("pointerleave", function () {
+        c.classList.remove("is-tilt");
+      });
+    });
+  })();
+
+  /* -- smooth FAQ accordion -------------------------------------------- */
+  (function () {
+    var items = document.querySelectorAll("details.faq-item");
+    if (!items.length || REDUCED) return;
+    Array.prototype.forEach.call(items, function (d) {
+      var a = d.querySelector(".faq-a");
+      if (!a) return;
+      a.style.display = "grid";
+      a.style.gridTemplateRows = "0fr";
+      a.style.overflow = "hidden";
+      d.addEventListener("toggle", function () {
+        a.style.transition = "grid-template-rows .28s cubic-bezier(.2,.7,.2,1)";
+        a.style.gridTemplateRows = d.open ? "1fr" : "0fr";
+        d.classList.toggle("is-open", !!d.open);
+      });
+    });
+  })();
+
+  /* -- hover mega-menu (desktop) --------------------------------------- */
+  (function () {
+    if (!HOVERABLE) return;
+    var items = document.querySelectorAll("nav .nav-item");
+    if (!items.length) return;
+    var openOne = function (t) {
+      Array.prototype.forEach.call(items, function (n) {
+        if (n !== t) n.removeAttribute("open");
+      });
+      if (t) t.setAttribute("open", "");
+    };
+    Array.prototype.forEach.call(items, function (n) {
+      var t = null;
+      n.addEventListener("mouseenter", function () {
+        clearTimeout(t);
+        t = setTimeout(function () { openOne(n); }, 90);
+      });
+      n.addEventListener("mouseleave", function () {
+        clearTimeout(t);
+        t = setTimeout(function () { openOne(null); }, 160);
+      });
+    });
+    document.addEventListener("mouseover", function (e) {
+      if (!e.target.closest("nav .nav-item") && !e.target.closest(".nav-mega")) {
+        Array.prototype.forEach.call(items, function (n) { n.removeAttribute("open"); });
+      }
+    }, true);
+  })();
+
+  /* -- "/" focuses search ----------------------------------------------- */
+  (function () {
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+      var t = e.target;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+      var btn = document.querySelector("[data-search-open]");
+      if (btn) { e.preventDefault(); btn.click(); }
+    });
+  })();
+
+  /* -- global copy toast ------------------------------------------------- */
+  (function () {
+    var zone = document.querySelector("[data-copy]");
+    if (!zone) return;
+    var box = document.createElement("div");
+    box.className = "toast";
+    box.setAttribute("role", "status");
+    box.setAttribute("aria-live", "polite");
+    box.textContent = "Copied";
+    document.body.appendChild(box);
+    var timer = null;
+    document.addEventListener("click", function (e) {
+      var el = e.target.closest("[data-copy]");
+      if (!el) return;
+      var val = el.getAttribute("data-copy") || el.textContent.trim();
+      if (!val || !navigator.clipboard) return;
+      navigator.clipboard.writeText(val).then(function () {
+        box.classList.add("is-on");
+        clearTimeout(timer);
+        timer = setTimeout(function () { box.classList.remove("is-on"); }, 1600);
+      });
+    });
+  })();
+
+  /* -- hero headline stagger ---------------------------------------------- */
+  (function () {
+    if (REDUCED) return;
+    var h = document.querySelector(".hero-home");
+    if (!h) return;
+    requestAnimationFrame(function () { h.classList.add("hero-go"); });
+  })();
+
+  /* -- page-hero eyebrow/title entrance ----------------------------------- */
+  (function () {
+    if (REDUCED) return;
+    var h = document.querySelector(".page-hero");
+    if (!h) return;
+    requestAnimationFrame(function () { h.classList.add("hero-go"); });
+  })();
+
+  /* -- film strip scene dots: focus activates ------------------------------- */
+  (function () {
+    var dots = document.querySelectorAll("[data-fs-dot]");
+    if (!dots.length) return;
+    Array.prototype.forEach.call(dots, function (d) {
+      d.addEventListener("focus", function () {
+        d.click && d.click();
+      });
+    });
+  })();
+
+  /* -- rail carousel: keyboard arrows ----------------------------------------- */
+  (function () {
+    var rail = document.querySelector("[data-rail]");
+    if (!rail) return;
+    rail.setAttribute("tabindex", "0");
+    rail.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        var nxt = document.querySelector("[data-rail-next]");
+        var prv = document.querySelector("[data-rail-prev]");
+        if (!nxt || !prv) return;
+        e.preventDefault();
+        (e.key === "ArrowRight" ? nxt : prv).click();
+      }
+    });
+  })();
+})();

@@ -724,7 +724,7 @@ def render_solutions_hub(loc):
     body = hero(loc, "Solutions", C.UI[loc]["nav"]["solutions"],
                 "Programs for the outcomes organizations actually pursue." if loc == "en" else "Des programmes pour les résultats réellement poursuivis.",
                 u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["contact"],
-                art=T.families_art(loc), film="18382358",
+                art=T.families_art(loc), film="3129671",
                 proof=["%d programs" % len(SOLUTIONS) if loc == "en" else "%d programmes" % len(SOLUTIONS),
                        "3 families" if loc == "en" else "3 familles",
                        "EN · FR"])
@@ -772,7 +772,7 @@ def spec_panel_list(items, title):
 def render_solution(loc, s):
     d = s[loc]; ui = C.UI[loc]
     panel_h = ("Capabilities involved" if loc == "en" else "Capacités mobilisées")
-    body = hero(loc, "Solutions", d["title"], d["claim"], u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["expert"], film="18382358")
+    body = hero(loc, "Solutions", d["title"], d["claim"], u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["expert"], film="2278095")
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
     body += section(ui["sections"]["caps"], cards(d["caps"]))
     body += section(ui["sections"]["uses"], list_block(d["uses"]), cls="alt")
@@ -788,7 +788,7 @@ def render_industries_hub(loc):
     body = hero(loc, "Industries" if loc == "en" else "Secteurs", C.UI[loc]["nav"]["industries"],
                 "Security shaped by sector: threat profile, regulation and operational reality." if loc == "en" else "Une sécurité façonnée par le secteur : profil de menaces, réglementation et réalité opérationnelle.",
                 u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/solutions"), ui["buttons"]["see_all_solutions"],
-                art=T.sectors_art(loc), film="4377018",
+                art=T.sectors_art(loc), film="6534500",
                 proof=["%d sectors" % len(INDUSTRIES) if loc == "en" else "%d secteurs" % len(INDUSTRIES), "EN · FR"])
     lc = [(u(loc, "/industries/" + i["slug"]), i[loc]["title"], i[loc]["claim"]) for i in INDUSTRIES]
     body += section("By industry" if loc == "en" else "Par secteur", link_cards(lc))
@@ -908,7 +908,7 @@ def render_services_hub(loc):
     body = hero(loc, "Services", C.UI[loc]["nav"]["services"],
                 "Professional and managed services that test, operate and respond." if loc == "en" else "Services professionnels et gérés qui testent, opèrent et répondent.",
                 u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/get-started"), ui["topbar"]["get_started"],
-                art=T.services_art(loc), film="2887463",
+                art=T.services_art(loc), film="1085656",
                 proof=["%d services" % len(SERVICES) if loc == "en" else "%d services" % len(SERVICES),
                        "5 stages" if loc == "en" else "5 étapes",
                        "EN · FR"])
@@ -926,7 +926,7 @@ def render_services_hub(loc):
 
 def render_service(loc, s):
     d = s[loc]; ui = C.UI[loc]
-    body = hero(loc, "Services", d["title"], d["claim"], u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/services"), ui["buttons"]["see_all_services"], film="2887463")
+    body = hero(loc, "Services", d["title"], d["claim"], u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/services"), ui["buttons"]["see_all_services"], film="1085656")
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
     if s["slug"] == "incident-response":
         # reference signature: numbered loop strip, line-art per step
@@ -1152,7 +1152,7 @@ def render_partners_hub(loc):
     ui = C.UI[loc]
     body = hero(loc, "Partners", C.UI[loc]["nav"]["partners"],
                 "Three ways to build on Harch capability: operate, integrate, distribute." if loc == "en" else "Trois façons de bâtir sur la capacité Harch : opérer, intégrer, distribuer.",
-                u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/products"), ui["buttons"]["explore"], film="9339646")
+                u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/products"), ui["buttons"]["explore"], film="4377018")
     lc = [(u(loc, "/partners/" + p["slug"]), p[loc]["title"], p[loc]["claim"]) for p in M.PARTNERS]
     body += section("Partner programs" if loc == "en" else "Programmes partenaires", link_cards(lc))
     return page(loc, "/partners", C.UI[loc]["nav"]["partners"] + BRAND_TAIL[loc],
@@ -1161,7 +1161,7 @@ def render_partners_hub(loc):
 
 def render_partner(loc, p):
     d = p[loc]; ui = C.UI[loc]
-    body = hero(loc, "Partners", d["title"], d["claim"], u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/partners"), C.UI[loc]["nav"]["partners"], film="9339646")
+    body = hero(loc, "Partners", d["title"], d["claim"], u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/partners"), C.UI[loc]["nav"]["partners"], film="4377018")
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
     body += section("Program" if loc == "en" else "Programme", cards(d["points"]))
     return page(loc, "/partners/" + p["slug"], d["title"] + BRAND_TAIL[loc], cut(d["claim"] + " " + d["intro"]),
@@ -1281,7 +1281,7 @@ def contact_form(loc, d):
 
 def _company_body(loc, key):
     d = M.COMPANY[key][loc]; ui = C.UI[loc]
-    film_by_key = {"about": "3038486", "careers": "18382358", "newsroom": "38779108", "contact": "19217898"}
+    film_by_key = {"about": "4377018", "careers": "18382358", "newsroom": "38779108", "contact": "19217898"}
     body = hero(loc, "Company" if loc == "en" else "Entreprise", d["title"], d["intro"],
                 u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/get-started"), ui["topbar"]["get_started"], film=film_by_key.get(key))
     if "body" in d:

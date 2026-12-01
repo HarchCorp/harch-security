@@ -944,7 +944,8 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent)}
 .faq-x::before{width:100%;height:1.5px;transform:translate(-50%,-50%)}
 .faq-x::after{width:1.5px;height:100%;transform:translate(-50%,-50%)}
 .faq-item[open] .faq-x::after{transform:translate(-50%,-50%) rotate(90deg)}
-.faq-a{padding:0 0 1.3rem;color:var(--txt-d-2);max-width:42rem;font-size:.9375rem;line-height:1.5}
+.faq-a{padding:0;color:var(--txt-d-2);max-width:42rem;font-size:.9375rem;line-height:1.5}
+.faq-a>p{margin:0;padding:0 0 1.3rem;min-height:0}
 .section--light .faq-a{color:var(--txt-l-2)}
 
 /* ---------- Promo cards (hero bottom) ---------- */
@@ -1503,3 +1504,104 @@ html.no-js .filmstrip-ctrl{display:none}
 .section--targets .lede{color:var(--txt-d-2);max-width:52rem;margin-top:.6rem}
 .cards-3{grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
 @media (min-width:900px){.cards-3{grid-template-columns:repeat(3,1fr)}}
+
+/* ================================================================ v18 MICRO-INTERACTION LAYER
+   Magnetic CTAs, card tilt + cursor shine, smooth FAQ, hero entrance,
+   toast, focus rings, film-strip grade tune. Reduced-motion safe. */
+
+/* -- magnetic buttons --------------------------------------------------- */
+.btn{will-change:transform}
+.btn.is-magnetic{transform:translate(var(--mag-x,0),var(--mag-y,0))}
+.btn.is-magnetic .btn-arrow{transform:translateX(2px)}
+
+/* -- card tilt + cursor shine -------------------------------------------- */
+.grid.cards>.card{will-change:transform;position:relative}
+.grid.cards>.card.is-tilt{
+  transform:perspective(950px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-3px);
+  z-index:2;
+}
+.grid.cards>.card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(252,255,85,.09),transparent 58%);
+  opacity:0;transition:opacity .25s ease;
+}
+.grid.cards>.card.is-tilt::after{opacity:1}
+.card-ico{transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.grid.cards>.card.is-tilt .card-ico{transform:translateY(-3px) scale(1.06)}
+
+/* -- link-card arrow spring ----------------------------------------------- */
+.card-link .card-more{transform:translate(0,0)}
+.card-link:hover .card-more,.card-link:focus-visible .card-more{
+  opacity:1;color:var(--accent);transform:translate(3px,-3px)
+}
+
+/* -- smooth FAQ (JS drives grid-template-rows) ------------------------------ */
+details.faq-item .faq-a{display:grid;grid-template-rows:1fr}
+details.faq-item[open] .faq-a{grid-template-rows:1fr}
+.faq-item summary:hover .faq-q{color:var(--accent-hi)}
+.section--light .faq-item summary:hover .faq-q{color:var(--txt-l)}
+.faq-item summary{transition:padding-left .18s ease}
+.faq-item summary:hover{padding-left:.35rem}
+
+/* -- hero entrance stagger --------------------------------------------------- */
+.hero-home .hl{opacity:0}
+.hero-go .hl{animation:hlUp .68s cubic-bezier(.2,.7,.2,1) both}
+.hero-go .hl:nth-child(2){animation-delay:.09s}
+.hero-go .hl:nth-child(3){animation-delay:.17s}
+.hero-go .hl:nth-child(4){animation-delay:.25s}
+@keyframes hlUp{
+  from{opacity:0;transform:translateY(.55em)}
+  to{opacity:1;transform:none}
+}
+.hero-home .hero-sub>span{opacity:0}
+.hero-go .hero-sub>span{animation:hlUp .5s .34s cubic-bezier(.2,.7,.2,1) both}
+.hero-home .hero-cta{opacity:0}
+.hero-go .hero-cta{animation:hlUp .5s .44s cubic-bezier(.2,.7,.2,1) both}
+.hero-home .hero-proof{opacity:0}
+.hero-go .hero-proof{animation:hlUp .5s .54s cubic-bezier(.2,.7,.2,1) both}
+
+/* -- page-hero entrance ------------------------------------------------------- */
+.page-hero .hero-copy{opacity:0;transform:translateY(.4em)}
+.page-hero.hero-go .hero-copy{animation:hlUp .55s .05s cubic-bezier(.2,.7,.2,1) both}
+.page-hero .page-hero-art{opacity:0}
+.page-hero.hero-go .page-hero-art{animation:hlUp .6s .18s cubic-bezier(.2,.7,.2,1) both}
+
+/* -- toast ------------------------------------------------------------------------ */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,140%);
+  background:var(--band-2);color:var(--txt-d);border:1px solid var(--hairline);
+  font-family:var(--mono);font-size:.8rem;letter-spacing:.04em;
+  padding:.65rem 1.1rem;border-radius:var(--r-sm);z-index:1200;
+  box-shadow:0 12px 32px rgba(0,0,0,.45);
+  transition:transform .3s cubic-bezier(.2,.7,.2,1);
+}
+.toast.is-on{transform:translate(-50%,0)}
+.toast::before{content:"■";color:var(--accent);margin-right:.55em;font-size:.7em;vertical-align:.12em}
+
+/* -- focus-visible rings (site-wide) ------------------------------------------------- */
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+a:focus-visible,summary:focus-visible{outline-offset:2px}
+.btn:focus-visible{outline-offset:4px}
+
+/* -- film-strip grade tune: darker first paint --------------------------------------- */
+.filmstrip-scene .film-grade{background:linear-gradient(180deg,rgba(12,12,12,.58),rgba(12,12,12,.30) 38%,rgba(12,12,12,.78))}
+.filmstrip-scene.is-active .film-grade{background:linear-gradient(180deg,rgba(12,12,12,.44),rgba(12,12,12,.18) 40%,rgba(12,12,12,.72))}
+
+/* -- eyebrow micro-motion -------------------------------------------------------------- */
+.eyebrow{transition:letter-spacing .25s ease}
+section:hover>.container>.eyebrow{letter-spacing:.16em}
+
+/* -- reduced-motion discipline for the whole v18 layer ---------------------------------- */
+@media (prefers-reduced-motion:reduce){
+  .btn.is-magnetic{transform:none}
+  .grid.cards>.card.is-tilt{transform:none}
+  .grid.cards>.card.is-tilt::after{opacity:0}
+  .hero-home .hl,.hero-home .hero-sub>span,.hero-home .hero-cta,.hero-home .hero-proof,
+  .page-hero .hero-copy,.page-hero .page-hero-art{opacity:1;animation:none;transform:none}
+  .toast{transition:none}
+  .faq-item summary:hover{padding-left:0}
+}
+html.no-js .hero-home .hl,html.no-js .hero-home .hero-sub>span,html.no-js .hero-home .hero-cta,
+html.no-js .hero-home .hero-proof,html.no-js .page-hero .hero-copy,html.no-js .page-hero .page-hero-art{
+  opacity:1;animation:none;transform:none
+}
