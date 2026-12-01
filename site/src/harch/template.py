@@ -589,6 +589,33 @@ def ticker_band(loc):
             '<div class="ticker-vp"><ul class="ticker-track" data-ticker-track>%s%s</ul></div>'
             '</aside>') % (esc(s["ticker_k"]), esc(s["ticker_k"]), items, dup)
 
+def trust_strip(loc):
+    """Operating-posture proof band under heroes — the pre-client equivalent of a
+    logo wall: standards, coverage and response commitments, stated honestly
+    (aligned/mapped/target phrasing — no fabricated certifications)."""
+    if loc == "fr":
+        k = "Posture opérationnelle"
+        chips = [("NIST CSF 2.0", "cadre d'exploitation"),
+                 ("ISO/IEC 27001", "démarche alignée"),
+                 ("ANSSI · PASSI", "référentiel suivi"),
+                 ("RGPD", "protection des données"),
+                 ("24/7/365", "astreinte continue"),
+                 ("< 15 min", "cible de prise en charge"),
+                 ("EN · FR", "parité documentaire 1:1")]
+    else:
+        k = "Operating posture"
+        chips = [("NIST CSF 2.0", "operating framework"),
+                 ("ISO/IEC 27001", "aligned program"),
+                 ("ANSSI · PASSI", "mapped checklist"),
+                 ("GDPR", "data protection"),
+                 ("24/7/365", "continuous watch"),
+                 ("< 15 min", "triage target"),
+                 ("EN · FR", "1:1 documented parity")]
+    lis = "".join('<li><b>%s</b><span>%s</span></li>' % (esc(a), esc(b)) for a, b in chips)
+    return ('<aside class="trust-band" aria-label="%s"><div class="container trust-in">'
+            '<span class="trust-k">%s</span><ul class="trust-row">%s</ul>'
+            '</div></aside>') % (esc(k), esc(k), lis)
+
 def hero_home(loc, lines, sub, proof, primary_href, primary_label, secondary_href, secondary_label, news):
     """Homepage cinematic hero — real film (Pexels aerial) under the datastorm lines."""
     ui = C.UI[loc]
@@ -670,7 +697,7 @@ def hero(loc, eyebrow, title, claim, primary_href, primary_label,
     if art:
         out.append('<div class="page-hero-art">%s</div>' % art)
     out.append('%s</div></section>' % close)
-    return "".join(out)
+    return "".join(out) + trust_strip(loc)
 
 # ---------------------------------------------------------------------------
 # Hub hero art — isometric line-art panels (reference: capability sections)
@@ -832,12 +859,14 @@ def promo_cards(loc):
 def stats_band(loc, cls="", bare=False):
     n_prods = len(PRODUCTS); n_ind = len(INDUSTRIES); n_groups = len(GROUPS)
     if loc == "en":
-        rows = [(n_prods, "+", "%d+" % n_prods, "documented capabilities"),
+        rows = [(n_groups, "", str(n_groups), "security domains"),
+                (n_prods, "+", "%d+" % n_prods, "documented capabilities"),
                 (n_ind, "", str(n_ind), "industries served"),
                 (24, "/7", "24/7", "incident response"),
                 (None, "", "EN · FR", "bilingual — 1:1 parity")]
     else:
-        rows = [(n_prods, "+", "%d+" % n_prods, "capacités documentées"),
+        rows = [(n_groups, "", str(n_groups), "domaines de sécurité"),
+                (n_prods, "+", "%d+" % n_prods, "capacités documentées"),
                 (n_ind, "", str(n_ind), "secteurs couverts"),
                 (24, "/7", "24/7", "réponse aux incidents"),
                 (None, "", "EN · FR", "bilingue — parité 1:1")]
@@ -899,67 +928,77 @@ def vision_section(loc, statement):
             '<p class="vision-statement">%s</p>%s</div></section>') % (esc(k), esc(statement), mark)
 
 # ---------------------------------------------------------------------------
-# Two-layer diagram (reference-anatomy isometric slabs + badge nodes)
+# Two-layer program — console mock + spec rail (replaces floating slabs:
+# product-UI density instead of wireframe emptiness)
 def layer_diagram(loc):
     if loc == "fr":
-        lab1 = "OPÉRATIONS DE SÉCURITÉ"; lab2 = "CONTRÔLES PRODUIT"
-        side = ("TÉLÉMÉTRIE PARTAGÉE", "ET RÉPONSE EN BOUCLE FERMÉE")
         k = "Deux couches, un programme"
         lead = "Les produits posent les contrôles ; les opérations les maintiennent vivants."
+        console_t = "harch://program.map"
+        live = "EN DIRECT"
+        layer1 = "COUCHE 01 — OPÉRATIONS DE SÉCURITÉ"
+        layer2 = "COUCHE 02 — CONTRÔLES PRODUIT"
+        rows1 = [("Veille détection", "24/7/365"), ("Triage & réponse", "cible < 15 min"), ("Renseignement de menace", "flux continus")]
+        rows2 = [("Contrôles réseau", "12 actifs"), ("Contrôles identité", "9 actifs"), ("Contrôles cloud & IA", "10 actifs")]
+        spark = "télémétrie partagée → réponse en boucle fermée"
+        spec = [("Télémétrie partagée", "Un seul plan de signal pour les deux couches — chaque détection alimente les contrôles, chaque contrôle renvoie sa preuve.", ["1 plan de signal", "EN · FR"]),
+                ("Réponse en boucle fermée", "Détecter, contenir, corriger, apprendre — chaque incident referme la boucle sur la carte du programme.", ["détecter → apprendre", "cible < 15 min"]),
+                ("Un fichier programme", "Sept domaines, une seule carte : plus de tableaux disparates, une traçabilité de bout en bout.", ["7 domaines", "31+ capacités"]),
+                ("Responsabilité nommée", "Une équipe désignée, joignable, qui répond de la boucle entière — pas un ticket dans le vide.", ["astreinte 24/7", "contact direct"])]
     else:
-        lab1 = "SECURITY OPERATIONS"; lab2 = "PRODUCT CONTROLS"
-        side = ("SHARED TELEMETRY", "AND CLOSED-LOOP RESPONSE")
         k = "Two layers, one program"
         lead = "Products set the controls; operations keep them alive."
-    svg = """<svg viewBox="0 0 890 470" fill="none" aria-hidden="true">
-<!-- top slab: security operations -->
-<path d="M210 120 L380 40 L550 120 L380 200 Z" fill="#141311" stroke="#f3ecdc" stroke-opacity=".62" stroke-width="1.6"/>
-<path d="M210 120 L210 140 L380 220 L380 200 Z" fill="#1b1913" stroke="#f3ecdc" stroke-opacity=".5" stroke-width="1.2"/>
-<path d="M550 120 L550 140 L380 220 L380 200 Z" fill="#221f17" stroke="#f3ecdc" stroke-opacity=".5" stroke-width="1.2"/>
-<path d="M210 140 L380 220 L550 140" fill="none" stroke="#f3ecdc" stroke-opacity=".55" stroke-width="1.4"/>
-<!-- bottom slab: product controls -->
-<path d="M210 320 L380 240 L550 320 L380 400 Z" fill="#1d1b15" stroke="#f3ecdc" stroke-opacity=".62" stroke-width="1.6"/>
-<path d="M210 320 L210 340 L380 420 L380 400 Z" fill="#211e18" stroke="#f3ecdc" stroke-opacity=".5" stroke-width="1.2"/>
-<path d="M550 320 L550 340 L380 420 L380 400 Z" fill="#28241c" stroke="#f3ecdc" stroke-opacity=".5" stroke-width="1.2"/>
-<path d="M210 340 L380 420 L550 340" fill="none" stroke="#f3ecdc" stroke-opacity=".55" stroke-width="1.4"/>
-<!-- zone dashes on top faces -->
-<g stroke="#f3ecdc" stroke-opacity=".28" stroke-width="1" stroke-dasharray="2 6">
-<path d="M262 150 L380 95 L498 150 L380 205"/>
-<path d="M262 350 L380 295 L498 350 L380 405"/>
-</g>
-<!-- four dashed bidirectional arrows between the slabs -->
-<g stroke="#f3ecdc" stroke-opacity=".68" stroke-width="1.3" stroke-dasharray="4 5">
-<line x1="160" y1="172" x2="160" y2="288"/><line x1="300" y1="190" x2="300" y2="270"/>
-<line x1="480" y1="190" x2="480" y2="270"/><line x1="620" y1="172" x2="620" y2="288"/>
-</g>
-<g stroke="#f3ecdc" stroke-opacity=".68" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<path d="M155 180 L160 172 L165 180"/><path d="M155 280 L160 288 L165 280"/>
-<path d="M295 197 L300 190 L305 197"/><path d="M295 263 L300 270 L305 263"/>
-<path d="M475 197 L480 190 L485 197"/><path d="M475 263 L480 270 L485 263"/>
-<path d="M615 180 L620 172 L625 180"/><path d="M615 280 L620 288 L625 280"/>
-</g>
-<!-- square nodes on slab edges -->
-<g fill="#f3ecdc" fill-opacity=".65">
-<rect x="375" y="96" width="9" height="9"/><rect x="375" y="296" width="9" height="9"/>
-</g>
-<!-- face labels, skewed to the isometric plane -->
-<g font-family="'IBM Plex Mono',monospace" font-size="11.5" font-weight="500" letter-spacing="1.4">
-<text transform="translate(213 130) rotate(-25.2)" fill="#a6adff">%s</text>
-<text transform="translate(213 330) rotate(-25.2)" fill="#fcff55">%s</text>
-</g>
-<!-- coordination label, right of the gap -->
-<g font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="500" letter-spacing="1" fill="#f3ecdc" fill-opacity=".9">
-<text x="652" y="224">%s</text>
-<text x="652" y="240">%s</text>
-</g>
-<g stroke="#f3ecdc" stroke-opacity=".4" stroke-width="1">
-<path d="M641 228 L649 228"/>
-</g>
-</svg>""" % (lab1, lab2, side[0], side[1])
+        console_t = "harch://program.map"
+        live = "LIVE"
+        layer1 = "LAYER 01 — SECURITY OPERATIONS"
+        layer2 = "LAYER 02 — PRODUCT CONTROLS"
+        rows1 = [("Detection watch", "24/7/365"), ("Triage & response", "<15 min target"), ("Threat intelligence", "continuous feeds")]
+        rows2 = [("Network controls", "12 active"), ("Identity controls", "9 active"), ("Cloud & AI controls", "10 active")]
+        spark = "shared telemetry → closed-loop response"
+        spec = [("Shared telemetry", "One signal plane for both layers — every detection feeds the controls, every control returns its proof.", ["1 signal plane", "EN · FR"]),
+                ("Closed-loop response", "Detect, contain, fix, learn — every incident closes the loop back into the program map.", ["detect → learn", "<15 min target"]),
+                ("One program file", "Seven domains, one map: no scattered spreadsheets, end-to-end traceability.", ["7 domains", "31+ capabilities"]),
+                ("Named accountability", "A named team on call, answerable for the whole loop — not a ticket into the void.", ["24/7 watch", "direct line"])]
+    def lrow(name, meta):
+        return ('<div class="lc-row" tabindex="0"><span class="lc-dot" aria-hidden="true"></span>'
+                '<span class="lc-name">%s</span><span class="lc-meta">%s</span>'
+                '<span class="lc-toggle is-on" role="img" aria-label="on" aria-hidden="true"><i></i></span></div>' % (esc(name), esc(meta)))
+    if loc == "fr":
+        log_rows = [("14:02:11", "IDENTITÉ — tentative MFA bloquée", "CONF"),
+                    ("14:04:37", "RÉSEAU — scan de ports contenu au périmètre", "CONTENU"),
+                    ("14:07:52", "ENDPOINT — isolement d'un poste terminé", "RÉSOLU")]
+    else:
+        log_rows = [("14:02:11", "IDENTITY — MFA brute-force blocked", "CONTAINED"),
+                    ("14:04:37", "NETWORK — perimeter scan contained at edge", "CONTAINED"),
+                    ("14:07:52", "ENDPOINT — host isolation completed", "RESOLVED")]
+    log = ('<div class="lc-log">%s</div>' % "".join(
+        '<div class="lc-log-row" tabindex="0"><span class="lc-log-t">%s</span>'
+        '<span class="lc-log-e">%s</span><span class="lc-log-s s-ok">%s</span></div>' % (
+            esc(t), esc(e), esc(s)) for t, e, s in log_rows))
+    console = (
+        '<div class="lconsole" data-lconsole>'
+        '<div class="lc-chrome"><span class="lc-dot-r" aria-hidden="true"></span><span class="lc-dot-y" aria-hidden="true"></span><span class="lc-dot-g" aria-hidden="true"></span>'
+        '<span class="lc-title">%s</span><span class="lc-live"><i aria-hidden="true"></i>%s</span></div>'
+        '<div class="lc-body">'
+        '<p class="lc-layer">%s</p>%s'
+        '<p class="lc-layer">%s</p>%s%s'
+        '<div class="lc-spark"><svg viewBox="0 0 520 64" preserveAspectRatio="none" aria-hidden="true">'
+        '<polyline points="0,52 34,44 68,48 102,30 136,38 170,22 204,32 238,16 272,26 306,12 340,24 374,18 408,28 442,14 476,22 520,10" fill="none" stroke="#fcff55" stroke-width="2"/>'
+        '<polyline points="0,58 34,56 68,59 102,54 136,57 170,52 204,56 238,50 272,54 306,48 340,52 374,49 408,53 442,47 476,50 520,46" fill="none" stroke="#a6adff" stroke-width="1.4" stroke-opacity=".7"/>'
+        '</svg><span>%s</span></div>'
+        '</div></div>') % (
+        esc(console_t), esc(live), esc(layer1), "".join(lrow(a, b) for a, b in rows1),
+        esc(layer2), "".join(lrow(a, b) for a, b in rows2), log, esc(spark))
+    specs = "".join(
+        '<div class="lspec" tabindex="0"><div class="lspec-head"><span class="lspec-n">%02d</span><h3 class="lspec-t">%s</h3></div>'
+        '<p class="lspec-d">%s</p><div class="lspec-chips">%s</div></div>' % (
+            i + 1, esc(t), esc(d), "".join('<span class="chip-mini">%s</span>' % esc(c) for c in chips))
+        for i, (t, d, chips) in enumerate(spec))
     return ('<section class="section layer-sec bg-grid reveal"><div class="container">'
             '<div class="section-head"><h2>%s</h2><p class="lede">%s</p></div>'
-            '<div class="layer-diagram">%s</div>'
-            '</div></section>') % (esc(k), esc(lead), svg)
+            '<div class="layer-grid"><div class="layer-console">%s</div>'
+            '<div class="layer-specs">%s</div></div>'
+            '</div></section>') % (esc(k), esc(lead), console, specs)
 
 # ---------------------------------------------------------------------------
 # Domain rail — media cards carousel (reference signature)
@@ -1050,15 +1089,30 @@ def join_band(loc):
 <g stroke="#f3ecdc" stroke-opacity=".14" stroke-dasharray="2 8"><path d="M470 240 L1200 200"/></g>
 <rect width="1600" height="620" fill="#0c0c0c" opacity=".18"/>
 </svg>"""
+    if loc == "fr":
+        rl_k = "Nous recrutons"
+        roles = [("Ingénieur sécurité offensive", "Pentest, red team, exigence"), ("Analyste SOC", "Veille, triage, réponse"), ("Ingénieur cloud & IA", "Contrôles, automatisation")]
+        ops_k = "Ce que nous opérons"
+        ops = ["7 domaines", "EN · FR", "astreinte 24/7"]
+    else:
+        rl_k = "We are hiring"
+        roles = [("Offensive security engineer", "Pentest, red team, rigor"), ("SOC analyst", "Watch, triage, response"), ("Cloud & AI engineer", "Controls, automation")]
+        ops_k = "What we operate"
+        ops = ["7 domains", "EN · FR", "24/7 watch"]
+    roles_html = ('<div class="join-rail"><p class="join-rail-k">%s</p>%s'
+                   '<p class="join-rail-k join-ops-k">%s</p><div class="join-ops">%s</div></div>') % (
+        esc(rl_k),
+        "".join('<a class="join-role" href="%s"><b>%s</b><span>%s</span></a>' % (u(loc, "/careers"), esc(t), esc(d)) for t, d in roles),
+        esc(ops_k), "".join('<span class="chip-mini">%s</span>' % esc(o) for o in ops))
     return ('<section class="join-band">'
             '<div class="join-media">%s</div>'
             '<div class="join-scrim"><div class="join-in">'
-            '<p class="eyebrow">%s</p><h2 class="join-h">%s</h2><p class="join-d">%s</p>'
+            '<div class="join-copy"><p class="eyebrow">%s</p><h2 class="join-h">%s</h2><p class="join-d">%s</p>'
             '<div class="join-cta"><a class="btn btn-light btn-lg" href="%s"><span>%s</span></a>'
-            '<a class="btn btn-light btn-lg" href="%s"><span>%s</span></a></div>'
+            '<a class="btn btn-light btn-lg" href="%s"><span>%s</span></a></div></div>%s'
             '</div></div></section>') % (
         art, esc(k), esc(st), esc(d),
-        u(loc, "/careers"), esc(c1), u(loc, "/contact"), esc(c2))
+        u(loc, "/careers"), esc(c1), u(loc, "/contact"), esc(c2), roles_html)
 
 # ---------------------------------------------------------------------------
 def _cta_band(loc):
@@ -1070,11 +1124,15 @@ def _cta_band(loc):
         l1 = "Demander une démo"; l2 = "Voir les solutions"; l3 = "Nous écrire"
         tag = "Sécurité d'entreprise — de bout en bout."
         legal = "HARCH SECURITY 2026 · TOUS DROITS RÉSERVÉS"
+        sla = [("cible < 15 min", "prise en charge du signalement"), ("24/7/365", "astreinte continue"), ("EN · FR", "une seule parité, zéro traduction à froid"), ("contact direct", "une équipe nommée, pas un ticket")]
     else:
         k = "Get in touch"
         st = "One first step, then a program. Tell us where you stand — we build the rest with you."
         l1 = "Request a demo"; l2 = "See the solutions"; l3 = "Contact us"
         tag = "Enterprise security — end to end."
+        sla = [("<15 min target", "triage of any report"), ("24/7/365", "continuous watch"), ("EN · FR", "one parity, zero cold translation"), ("direct line", "a named team, not a ticket")]
+    sla_html = ('<ul class="cta-sla">%s</ul>' % "".join(
+        '<li><b>%s</b><span>%s</span></li>' % (esc(a), esc(b)) for a, b in sla))
     cards = (
         '<div class="cta-cards">'
         '<div class="cta-card"><h3>%s</h3><p>%s</p><a class="btn btn-dark" href="%s"><span>%s</span></a></div>'
@@ -1088,8 +1146,8 @@ def _cta_band(loc):
             % _sweep("#141311", "#141311", 1.1, small=True))
     return ('<section class="cta-band">%s<div class="cta-in">'
             '<p class="eyebrow">%s</p>'
-            '<div class="cta-main"><h2 class="cta-h2">%s</h2><p class="cta-lede">%s</p>%s</div>'
-            '</div></section>') % (mark, esc(k), esc(tag), esc(st), cards)
+            '<div class="cta-main"><h2 class="cta-h2">%s</h2><p class="cta-lede">%s</p>%s%s</div>'
+            '</div></section>') % (mark, esc(k), esc(tag), esc(st), sla_html, cards)
 
 # ---------------------------------------------------------------------------
 # Principles stack — sticky light cards, numbered 01/02/03 (reference anatomy:
@@ -1378,18 +1436,35 @@ def _footer(loc):
         tag = "Enterprise security — end to end."
         legal = "HARCH SECURITY 2026 · ALL RIGHTS RESERVED"
     col_ind = "".join('<li><a href="%s">%s</a></li>' % (u(loc, "/industries/" + i["slug"]), esc(i[loc]["title"])) for i in INDUSTRIES)
+    if loc == "fr":
+        std_h = "Standards"
+        std = "NIST CSF 2.0 · ISO/IEC 27001 (démarche alignée) · ANSSI PASSI (référentiel) · RGPD"
+        follow = "Suivre"
+    else:
+        std_h = "Standards"
+        std = "NIST CSF 2.0 · ISO/IEC 27001 (aligned program) · ANSSI PASSI (mapped) · GDPR"
+        follow = "Follow"
+    def soc(net, label, d):
+        return ('<a class="footer-soc" href="https://%s.com/harchsecurity" target="_blank" rel="noopener" aria-label="%s">'
+                '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">%s</svg></a>' % (net, label, d))
+    soc_row = ("<p class=\"footer-h\">%s</p><div class=\"footer-social\">%s%s%s</div>" % (
+        esc(follow),
+        soc("linkedin", "LinkedIn", '<path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.31h4.52V23H.24zM8.34 8.31h4.33v2h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.51v-7.13c0-1.7-.03-3.88-2.37-3.88-2.37 0-2.73 1.85-2.73 3.76V23H8.34z"/>'),
+        soc("x", "X", '<path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.59-6.64 7.59H.47l8.6-9.83L0 1.15h7.6l5.24 6.93zm-1.29 19.5h2.04L6.49 3.24H4.3z"/>'),
+        soc("github", "GitHub", '<path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.51-1.45.11-3.03 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.74.12 3.03.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.11v3.13c0 .3.2.67.8.55A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>')))
     def col(title, links):
         return '<div class="footer-col"><p class="footer-h">%s</p><ul>%s</ul></div>' % (
             esc(title), "".join('<li><a href="%s">%s</a></li>' % (u(loc, h), esc(t)) for t, h in links))
     return f"""<footer class="footer">
  <div class="container">
   <div class="footer-grid">
-   <div class="footer-brand">{logo_svg(dark=True)}<p class="footer-brand-name">Harch <span>Security</span></p><p class="footer-tag">{esc(tag)}</p><p class="footer-mail"><a href="mailto:{esc(s['topbar_email'])}">{esc(s['topbar_email'])}</a></p></div>
+   <div class="footer-brand">{logo_svg(dark=True)}<p class="footer-brand-name">Harch <span>Security</span></p><p class="footer-tag">{esc(tag)}</p><p class="footer-mail"><a href="mailto:{esc(s['topbar_email'])}">{esc(s['topbar_email'])}</a></p><div class="footer-soc-block">{soc_row}</div></div>
    {col(nav_h, col_nav)}
    {col(comp_h, col_comp)}
    <div class="footer-col"><p class="footer-h">{esc(ind_h)}</p><ul>{col_ind}</ul></div>
    {col(support_h, col_support)}
   </div>
+  <div class="footer-standards"><span class="footer-std-k">{esc(std_h)}</span><span class="footer-std">{esc(std)}</span></div>
   <div class="footer-legal">
    <p>{esc(legal)}</p>
    <div class="footer-legal-links">

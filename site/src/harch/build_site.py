@@ -176,11 +176,11 @@ def pulse_ticker(loc):
     paused on hover, marked illustrative."""
     if loc == "fr":
         label = "Veille Harch · 24/7"
-        note = "flux illustratif"
+        note = "flux démo"
         aria = "Exemples de signaux surveillés en continu"
     else:
         label = "Harch watch · 24/7"
-        note = "illustrative feed"
+        note = "demo feed"
         aria = "Examples of continuously monitored signals"
     items = "".join("<li>%s</li>" % esc(x) for x in PULSE_EVENTS[loc])
     return ('<div class="pulse" aria-label="%s">'
@@ -279,6 +279,17 @@ def _diag_module(loc):
         step_html += ('<div class="diag-step"><p class="diag-step-h">%s</p>'
                       '<div class="chips" role="group" aria-label="%s">%s</div></div>') % (
             esc(label), esc(label), chips)
+    if loc == "fr":
+        ex_k = "Exemples de recommandations"
+        ex = [("Finance", "Zero Trust d'abord", "Accès étendu, flux critiques"), ("Santé", "Conformité d'abord", "Données sensibles, exigences fortes"), ("Secteur public", "SOC d'abord", "Menaces soutenues, moyens comptés")]
+    else:
+        ex_k = "Example recommendations"
+        ex = [("Finance", "Zero Trust first", "Broad access, critical flows"), ("Healthcare", "Compliance first", "Sensitive data, hard requirements"), ("Public sector", "SOC first", "Sustained threats, counted means")]
+    ex_html = ('<div class="diag-examples"><p class="diag-ex-k">%s</p><div class="diag-ex-grid">%s</div></div>' % (
+        esc(ex_k), "".join(
+            '<div class="diag-ex-card" tabindex="0"><span class="diag-ex-s">%s</span><b>%s</b><span>%s</span></div>' % (
+                esc(s), esc(t), esc(d)) for s, t, d in ex)))
+    ph_full = esc(ph)
     return ('<section class="section alt" id="diag"><div class="container">'
             '<div class="section-head"><h2>%s</h2><p class="lede">%s</p></div>'
             '<div class="diag" data-diag>%s'
@@ -286,11 +297,11 @@ def _diag_module(loc):
             '<p class="diag-out-k">%s</p><h3 class="diag-out-t"></h3><p class="diag-out-d"></p>'
             '<div class="diag-out-ctas"></div>'
             '<button type="button" class="diag-reset" data-diag-reset>%s</button></div>'
-            '<p class="diag-ph" data-diag-ph>%s</p>'
+            '<p class="diag-ph" data-diag-ph>%s</p>%s'
             '</div>'
             '<script type="application/json" data-diag-data>%s</script>'
             '</div></section>') % (
-        esc(title), esc(sub), step_html, esc(out_k), esc(reset), esc(ph),
+        esc(title), esc(sub), step_html, esc(out_k), esc(reset), ph_full, ex_html,
         json.dumps(data, ensure_ascii=False))
 
 def _architecture_section(loc):
@@ -408,6 +419,7 @@ def render_home(loc):
                        T._news_card(loc))
     # 2 — watch feed strip
     body += pulse_ticker(loc)
+    body += T.trust_strip(loc)
     # 2b — cinematic film strip (real footage, three scenes)
     body += T.film_strip(loc)
     # 3 — vision statement (light)
@@ -888,12 +900,14 @@ def _service_journey(loc):
         lede = "Du cadrage à l'entraînement — sélectionnez une étape pour voir les services concernés."
         svc_l = "Services concernés"
         phase = "Étape"
+        map_k = "Les cinq étapes, de bout en bout"
     else:
         kick = "The engagement flow"
         title = "How the services fit together"
         lede = "From framing to drilling — select a step to see the services involved."
         svc_l = "Services involved"
         phase = "Step"
+        map_k = "All five steps, end to end"
     steps = []
     panels = []
     for pi, (key, labels, desc, slugs) in enumerate(SERVICE_JOURNEY):
@@ -914,15 +928,25 @@ def _service_journey(loc):
                 on, key, key, "" if pi == 0 else ' hidden',
                 esc(phase), pi + 1, esc(labels[loc == "en"]), esc(desc[loc == "en"]),
                 esc(svc_l), chips))
+    # static mini-map of ALL five steps — density even without clicking
+    map_cards = []
+    for pi, (key, labels, desc, slugs) in enumerate(SERVICE_JOURNEY):
+        names = " · ".join(srv_by[s][loc]["title"] for s in slugs if s in srv_by)
+        map_cards.append(
+            '<div class="jmap-card" tabindex="0"><span class="jmap-n">%02d</span>'
+            '<span class="jmap-t">%s</span><span class="jmap-svc">%s</span></div>' % (
+                pi + 1, esc(labels[loc == "en"]), esc(names)))
+    jmap = ('<div class="jmap"><p class="jmap-k">%s</p><div class="jmap-grid">%s</div></div>'
+            % (esc(map_k), "".join(map_cards)))
     return ('<section class="jr-sec"><div class="container">'
             '<div class="section-head"><p class="arch-k">%s</p><h2 class="arch-h">%s</h2>'
             '<p class="arch-lede">%s</p></div>'
             '<div class="jr" data-jr-root>'
             '<div class="jr-track" role="tablist" aria-label="%s">%s<span class="jr-line" aria-hidden="true"></span></div>'
             '<div class="jr-panels">%s</div>'
-            '</div></div></section>') % (
+            '</div>%s</div></section>') % (
         esc(kick), esc(title), esc(lede), esc(title),
-        "".join(steps), "".join(panels))
+        "".join(steps), "".join(panels), jmap)
 
 def render_services_hub(loc):
     ui = C.UI[loc]
