@@ -779,3 +779,253 @@
     });
   })();
 })();
+
+/* ================================================================ v17 FILM+ */
+(function () {
+  "use strict";
+  var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var HOVERABLE = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+/* ================================================================ v17 FILM
+   Real footage layer (Pexels License — no AI imagery). Poster first, video
+   source attached only when the layer enters the viewport; paused when off
+   screen or when the tab is hidden. Reduced motion keeps the poster still. */
+(function () {
+  var films = Array.prototype.slice.call(document.querySelectorAll("[data-film]"));
+  if (!films.length) return;
+
+  function pickSource(v) {
+    var wide = window.innerWidth >= 1400 && window.devicePixelRatio < 2;
+    return wide ? (v.getAttribute("data-film-1920") || v.getAttribute("data-film-960"))
+                : (v.getAttribute("data-film-960") || v.getAttribute("data-film-1920"));
+  }
+  function withFallback(v) {
+    /* clips native to 1080p ship 1280 instead of 1920 — if the picked
+       variant 404s, fall back to the other one */
+    var hi = v.getAttribute("data-film-1920"), lo = v.getAttribute("data-film-960");
+    v.addEventListener("error", function () {
+      if (v.src.indexOf(hi) !== -1 && lo && v.getAttribute("data-fallback") !== "1") {
+        v.setAttribute("data-fallback", "1"); v.src = lo; tryPlay(v);
+      } else if (hi && v.getAttribute("data-fallback") !== "1") {
+        v.setAttribute("data-fallback", "1"); v.src = hi; tryPlay(v);
+      }
+    });
+  }
+  function tryPlay(v) {
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+  function arm(film) {
+    var v = film.querySelector(".film-video");
+    if (!v || film.getAttribute("data-armed")) return;
+    film.setAttribute("data-armed", "1");
+    var src = pickSource(v);
+    if (!src) return;
+    withFallback(v);
+    v.src = src;
+    v.addEventListener("canplay", function () { film.classList.add("is-live"); }, { once: true });
+  }
+  function play(film) {
+    var v = film.querySelector(".film-video");
+    if (!v || !v.src) return;
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+  function pause(film) {
+    var v = film.querySelector(".film-video");
+    if (v && !v.paused) v.pause();
+  }
+
+  if (REDUCED || !("IntersectionObserver" in window)) return; /* poster only */
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var film = e.target;
+      if (e.isIntersecting && e.intersectionRatio > 0.16) {
+        arm(film); play(film);
+      } else {
+        pause(film);
+      }
+    });
+  }, { threshold: [0, 0.2, 0.6] });
+  films.forEach(function (f) { io.observe(f); });
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) films.forEach(pause);
+    else films.forEach(function (f) { if (inView(f)) play(f); });
+  });
+  function inView(el) {
+    var r = el.getBoundingClientRect();
+    return r.bottom > 0 && r.top < window.innerHeight;
+  }
+})();
+
+/* ================================================================ FILMSTRIP
+   Home cinematic strip — scene crossfade, dot navigation, play/pause,
+   running timecode. Auto-advance pauses off-screen and on hover. */
+(function () {
+  var box = document.querySelector("[data-filmstrip]");
+  if (!box) return;
+  var scenes = Array.prototype.slice.call(box.querySelectorAll(".filmstrip-scene"));
+  var dots = Array.prototype.slice.call(box.querySelectorAll("[data-fs-dot]"));
+  var playBtn = box.querySelector("[data-fs-toggle]");
+  var tc = box.querySelector("[data-fs-tc]");
+  if (!scenes.length) return;
+  var SCENE_MS = 7000;
+  var cur = 0, timer = null, paused = false, raf = null;
+
+  function show(i, user) {
+    cur = (i + scenes.length) % scenes.length;
+    scenes.forEach(function (s, k) { s.classList.toggle("is-active", k === cur); });
+    dots.forEach(function (d, k) {
+      d.classList.toggle("is-on", k === cur);
+      d.setAttribute("aria-selected", k === cur ? "true" : "false");
+    });
+    /* restart the dot fill from zero */
+    var d0 = dots[cur];
+    if (d0) { d0.style.setProperty("--dot-fill", (paused ? 0 : SCENE_MS) + "ms");
+      d0.style.transform = "none"; void d0.offsetWidth; }
+    syncVideos();
+    if (user) restart();
+  }
+  function restart() {
+    if (timer) clearTimeout(timer);
+    if (!paused) timer = setTimeout(function () { show(cur + 1); }, SCENE_MS);
+  }
+  if (playBtn) playBtn.addEventListener("click", function () {
+    paused = !paused;
+    playBtn.classList.toggle("is-paused", paused);
+    playBtn.setAttribute("aria-pressed", paused ? "true" : "false");
+    var v = scenes[cur] && scenes[cur].querySelector(".film-video");
+    if (paused) { if (timer) clearTimeout(timer); if (v) v.pause(); }
+    else { if (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } restart(); }
+    var d0 = dots[cur];
+    if (d0) d0.style.setProperty("--dot-fill", (paused ? 0 : SCENE_MS) + "ms");
+  });
+  dots.forEach(function (d) {
+    d.addEventListener("click", function () {
+      show(parseInt(d.getAttribute("data-fs-dot"), 10) || 0, true);
+    });
+  });
+  function armScene(s) {
+    var v = s.querySelector(".film-video");
+    if (!v || v.src) return;
+    var wide = window.innerWidth >= 1400 && window.devicePixelRatio < 2;
+    var src = wide ? (v.getAttribute("data-film-1920") || v.getAttribute("data-film-960"))
+                   : (v.getAttribute("data-film-960") || v.getAttribute("data-film-1920"));
+    if (src) v.src = src;
+  }
+  /* only one scene's video plays at a time */
+  function syncVideos() {
+    scenes.forEach(function (s, k) {
+      armScene(s);
+      var v = s.querySelector(".film-video");
+      if (!v || !v.src) return;
+      if (k === cur && !paused) { s.classList.add("is-live"); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else if (!v.paused) { v.pause(); v.classList.remove("is-live"); }
+    });
+  }
+  /* arm + play the active scene's video as the strip enters view */
+  if ("IntersectionObserver" in window && !REDUCED) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { syncVideos(); restart(); }
+        else { if (timer) clearTimeout(timer); scenes.forEach(function (s) {
+          var v = s.querySelector(".film-video"); if (v && !v.paused) v.pause(); }); }
+      });
+    }, { threshold: 0.3 });
+    io.observe(box);
+  }
+  /* timecode from the active scene video */
+  function tick() {
+    if (tc) {
+      var v = scenes[cur] && scenes[cur].querySelector(".film-video");
+      var t = v && v.currentTime ? v.currentTime : 0;
+      var m = Math.floor(t / 60), s = Math.floor(t % 60);
+      tc.textContent = (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+    }
+    raf = requestAnimationFrame(tick);
+  }
+  if (!REDUCED) raf = requestAnimationFrame(tick);
+  show(0);
+})();
+
+/* ================================================================ SCROLL PROGRESS */
+(function () {
+  if (document.querySelector(".scroll-progress")) return;
+  var bar = document.createElement("div");
+  bar.className = "scroll-progress";
+  bar.setAttribute("aria-hidden", "true");
+  document.body.appendChild(bar);
+  var update = function () {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? h.scrollTop / max : 0;
+    bar.style.transform = "scaleX(" + p + ")";
+  };
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();
+
+/* ================================================================ MAGNETIC CTAs */
+(function () {
+  if (!HOVERABLE || REDUCED) return;
+  var cta = document.querySelector(".hero .btn-primary, .hero-cta .btn-primary, .page-hero .btn-primary");
+  if (!cta) return;
+  Array.prototype.forEach.call(
+    document.querySelectorAll(".hero .btn-primary, .page-hero .btn-primary"), function (b) {
+      b.setAttribute("data-magnetic", "");
+      b.addEventListener("mousemove", function (e) {
+        var r = b.getBoundingClientRect();
+        var x = (e.clientX - r.left - r.width / 2) / (r.width / 2);
+        var y = (e.clientY - r.top - r.height / 2) / (r.height / 2);
+        b.style.setProperty("--mx", (x * 7).toFixed(1) + "px");
+        b.style.setProperty("--my", (y * 5).toFixed(1) + "px");
+      });
+      b.addEventListener("mouseleave", function () {
+        b.style.setProperty("--mx", "0px"); b.style.setProperty("--my", "0px");
+      });
+    });
+})();
+
+/* ================================================================ HERO ART TILT */
+(function () {
+  if (!HOVERABLE || REDUCED) return;
+  var art = document.querySelector(".page-hero-art");
+  if (!art) return;
+  var host = art.closest(".page-hero") || art;
+  art.setAttribute("data-tilt", "");
+  host.addEventListener("mousemove", function (e) {
+    var r = host.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width - 0.5;
+    var y = (e.clientY - r.top) / r.height - 0.5;
+    art.classList.add("is-tilting");
+    art.style.transform = "perspective(900px) rotateY(" + (x * 5).toFixed(2) + "deg) rotateX(" + (-y * 4).toFixed(2) + "deg)";
+  });
+  host.addEventListener("mouseleave", function () {
+    art.classList.remove("is-tilting");
+    art.style.transform = "";
+  });
+})();
+
+/* ================================================================ STAGGERED CARD REVEALS */
+(function () {
+  var grids = Array.prototype.slice.call(document.querySelectorAll(".grid.cards"));
+  if (!grids.length) return;
+  if (REDUCED || !("IntersectionObserver" in window)) {
+    grids.forEach(function (g) { g.classList.add("reveal-stagger", "is-in"); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+  grids.forEach(function (g) {
+    g.classList.add("reveal-stagger");
+    io.observe(g);
+  });
+  setTimeout(function () { grids.forEach(function (g) { g.classList.add("is-in"); }); }, 2400);
+})();
+})();

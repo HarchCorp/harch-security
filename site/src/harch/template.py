@@ -406,10 +406,193 @@ def _hero_art(loc):
 <rect width="1600" height="900" fill="url(#vig)"/>
 </svg>"""
 
+# ---------------------------------------------------------------------------
+# FILM SYSTEM — real footage only (Pexels License), see docs/design/footage-ledger.md
+FILM_CLIPS = {
+    "4377018":  "aerial city dusk",      # home hero, industries
+    "3129671":  "network topology",      # products
+    "1085656":  "blue cables",           # home film strip scene 2
+    "11274341": "code close-up",         # home film strip scene 1, blog
+    "2887463":  "monitor flashing",      # services
+    "18382358": "developer dark",        # solutions, careers
+    "6754824":  "circuit board",         # compliance
+    "3141207":  "data grid map",         # resources, glossary
+    "3130284":  "data particles",        # pricing, get-started
+    "38779108": "control room action",   # home film strip scene 3, newsroom
+    "38779098": "traffic monitoring",    # support
+    "6534500":  "nuclear plant aerial",   # energy industry (reserve)
+    "9339646":  "cell tower dusk",       # partners
+    "3038486":  "building low angle",    # about
+    "19217898": "dark corridor",         # contact, legal
+    "2278095":  "code editor",          # reserve
+}
+
+# clips native to 1080p ship a 1280 hi variant instead of 1920
+FILM_HI = {"2887463": "1280", "38779098": "1280", "38779108": "1280"}
+
+def film_layer(clip, cls="film", poster=True):
+    """Lazy ambient film layer — poster first, video source attached on view."""
+    base = "/assets/film/%s" % clip
+    hi = FILM_HI.get(clip, "1920")
+    html = ('<div class="%s" data-film="%s" aria-hidden="true">' % (cls, clip))
+    if poster:
+        html += ('<img class="film-poster" src="%s/poster-960.jpg" '
+                 'srcset="%s/poster-960.jpg 960w, %s/poster-1920.jpg 1920w" '
+                 'sizes="100vw" alt="" decoding="async" fetchpriority="high">' % (base, base, base))
+    html += ('<video class="film-video" muted loop playsinline preload="none" '
+             'disablepictureinpicture disableremoteplayback '
+             'poster="%s/poster-1920.jpg" '
+             'data-film-960="%s/960.mp4" data-film-1920="%s/%s.mp4"></video>' % (base, base, base, hi))
+    html += '<div class="film-grade"></div></div>'
+    return html
+
+def _hero_art_lines(loc):
+    """Datastorm line-work, transparent variant — drawn over the film."""
+    return """<svg class="hero-lines" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<radialGradient id="vigL" cx=".5" cy=".46" r=".8">
+<stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/>
+</radialGradient>
+<filter id="grainL"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.85 0 0 0 0 0.75 0 0 0 0 0.6 0 0 0 .05 0"/></filter>
+</defs>
+<g stroke="#f3ecdc" stroke-opacity=".10" fill="none">
+<path d="M-80 700 Q400 560 820 640 T1680 520"/>
+<path d="M-80 760 Q500 640 980 700 T1680 610"/>
+<path d="M-80 830 Q600 730 1200 780 T1680 720"/>
+</g>
+<g stroke="#f3ecdc" stroke-opacity=".07" stroke-width="1">
+<path d="M0 620H1600M0 540H1600M0 460H1600M0 380H1600M0 300H1600M0 220H1600M0 140H1600"/>
+<path d="M200 0V900M400 0V900M600 0V900M800 0V900M1000 0V900M1200 0V900M1400 0V900"/>
+</g>
+<g fill="none" stroke="#fcff55" stroke-opacity=".5" stroke-width="1.6">
+<path d="M 130 760 A 320 320 0 0 1 356 534"/>
+<path d="M 130 760 A 430 430 0 0 1 566 324"/>
+<path d="M 130 760 A 540 540 0 0 1 566 220" stroke-dasharray="2 10"/>
+</g>
+<path d="M130 760 L512 378" stroke="#fcff55" stroke-opacity=".8" stroke-width="1.6"/>
+<rect x="508" y="374" width="9" height="9" fill="#fcff55"/>
+<g fill="#f3ecdc" fill-opacity=".65">
+<rect x="352" y="530" width="7" height="7"/><rect x="560" y="318" width="7" height="7"/>
+<rect x="822" y="452" width="5" height="5"/><rect x="1042" y="322" width="5" height="5"/>
+<rect x="1240" y="452" width="5" height="5"/><rect x="1120" y="560" width="5" height="5"/>
+</g>
+<g stroke="#f3ecdc" stroke-opacity=".14" stroke-width="1" stroke-dasharray="2 8">
+<path d="M567 322 L819 450 M824 455 L1044 325"/>
+</g>
+<rect width="1600" height="900" filter="url(#grainL)" opacity=".8"/>
+<rect width="1600" height="900" fill="url(#vigL)"/>
+</svg>"""
+
+FILM_STRINGS = {
+ "en": {
+  "pause": "Pause film", "play": "Play film",
+  "strip_kicker": "Field footage", "strip_title": "The estate, filmed end to end",
+  "scene1_k": "Scene 01", "scene1_t": "The code", "scene1_d": "Every line ships as attack surface. We read it the way an adversary does — before it reaches production.",
+  "scene2_k": "Scene 02", "scene2_t": "The estate", "scene2_d": "Cables, racks, clouds, endpoints — one map, no orphan infrastructure.",
+  "scene3_k": "Scene 03", "scene3_t": "The response", "scene3_d": "When the alert fires at 03:00, humans are already on it. That is the whole product.",
+  "strip_cta": "See how we work", "strip_foot": "Real footage. Real operations. No AI-generated imagery.",
+  "ticker_k": "Watchtower",
+  "ticker_items": [
+    "MTDS — managed detection & response, 24/7, French & Arabic speaking SOC",
+    "Zero Trust — five phases, ninety days, mapped to your real estate",
+    "Ransomware tabletop — executive war-game, board-ready report",
+    "AI gateway — guardrails on every model your teams call",
+    "Incident response — first human on your bridge in under 15 minutes",
+    "Cloud posture — one control plane from Casablanca to Abidjan",
+  ],
+ },
+ "fr": {
+  "pause": "Mettre le film en pause", "play": "Lire le film",
+  "strip_kicker": "Images du terrain", "strip_title": "Le patrimoine, filmé de bout en bout",
+  "scene1_k": "Scène 01", "scene1_t": "Le code", "scene1_d": "Chaque ligne livrée est une surface d'attaque. Nous la lisons comme un adversaire — avant la production.",
+  "scene2_k": "Scène 02", "scene2_t": "Le patrimoine", "scene2_d": "Câbles, baies, clouds, terminaux — une seule carte, aucune infrastructure orpheline.",
+  "scene3_k": "Scène 03", "scene3_t": "La réponse", "scene3_d": "Quand l'alerte sonne à 03:00, des humains sont déjà dessus. C'est tout le produit.",
+  "strip_cta": "Voir comment nous travaillons", "strip_foot": "Images réelles. Opérations réelles. Aucune image générée par IA.",
+  "ticker_k": "Vigie",
+  "ticker_items": [
+    "MDTS — détection et réponse gérées, SOC 24/7 francophone et arabophone",
+    "Zero Trust — cinq phases, quatre-vingt-dix jours, sur votre patrimoine réel",
+    "Exercise rançongiciel — wargame exécutif, rapport prêt pour le conseil",
+    "Passerelle IA — garde-fous sur chaque modèle appelé par vos équipes",
+    "Réponse à incident — premier humain sur votre pont en moins de 15 minutes",
+    "Posture cloud — un plan de contrôle de Casablanca à Abidjan",
+  ],
+ },
+}
+
+def film_strip(loc):
+    """Home cinematic strip — three real-footage scenes, scroll crossfade + controls."""
+    s = FILM_STRINGS[loc]
+    scenes = [
+        ("11274341", s["scene1_k"], s["scene1_t"], s["scene1_d"]),
+        ("1085656", s["scene2_k"], s["scene2_t"], s["scene2_d"]),
+        ("38779108", s["scene3_k"], s["scene3_t"], s["scene3_d"]),
+    ]
+    out = ['<section class="filmstrip-sec" data-filmstrip>']
+    out.append('<div class="container">')
+    out.append('<p class="eyebrow">%s</p>' % esc(s["strip_kicker"]))
+    out.append('<h2 class="t-sec">%s</h2>' % esc(s["strip_title"]))
+    out.append('</div>')
+    out.append('<div class="filmstrip-frame">')
+    out.append('<div class="filmstrip-screen">')
+    for i, (clip, k, t, d) in enumerate(scenes):
+        base = "/assets/film/%s" % clip
+        active = ' is-active' if i == 0 else ''
+        hi = FILM_HI.get(clip, "1920")
+        out.append(
+            '<figure class="filmstrip-scene%s" data-scene="%d">'
+            '%s'
+            '<figcaption class="filmstrip-cap"><span class="fs-k">%s</span>'
+            '<span class="fs-t">%s</span><span class="fs-d">%s</span></figcaption>'
+            '</figure>' % (
+                active, i,
+                ('<img class="film-poster" src="%s/poster-960.jpg" alt="" decoding="async">'
+                 '<video class="film-video" muted loop playsinline preload="none" '
+                 'poster="%s/poster-1920.jpg" data-film-960="%s/960.mp4" '
+                 'data-film-1920="%s/%s.mp4"></video>'
+                 '<div class="film-grade"></div>') % (base, base, base, base, hi),
+                esc(k), esc(t), esc(d)))
+    out.append('</div>')
+    # controls: scene dots + play/pause + running timecode
+    out.append('<div class="filmstrip-ctrl">')
+    out.append('<span class="fs-dots" role="tablist" aria-label="Scènes">')
+    for i, (clip, k, t, d) in enumerate(scenes):
+        cur = ' aria-selected="true"' if i == 0 else ''
+        out.append('<button class="fs-dot%s" data-fs-dot="%d" role="tab" aria-label="%s %s"%s></button>'
+                   % (' is-on' if i == 0 else '', i, esc(k), esc(t), cur))
+    out.append('</span>')
+    out.append('<span class="fs-right">')
+    out.append('<span class="fs-tc" data-fs-tc aria-hidden="true">00:00</span>')
+    out.append('<button class="fs-play" data-fs-toggle aria-label="%s" aria-pressed="false">'
+               '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+               '<path class="ic-pause" d="M9 5v14M15 5v14"/><path class="ic-play" d="M7 4l14 8-14 8z"/>'
+               '</svg></button>')
+    out.append('</span>')
+    out.append('</div>')
+    out.append('</div>')
+    out.append('<div class="container filmstrip-foot">')
+    out.append('<p class="fs-note">%s</p>' % esc(s["strip_foot"]))
+    out.append('<a class="btn btn-outline" href="%s"><span>%s</span></a>'
+               % (u(loc, "/services"), esc(s["strip_cta"])))
+    out.append('</div>')
+    out.append('</section>')
+    return "".join(out)
+
+def ticker_band(loc):
+    """Watchtower marquee — scroll-linked intel ticker, pauses on hover."""
+    s = FILM_STRINGS[loc]
+    items = "".join('<li class="tk-item"><span class="tk-dot" aria-hidden="true"></span>%s</li>' % esc(x)
+                    for x in s["ticker_items"])
+    dup = items
+    return ('<aside class="ticker" data-ticker aria-label="%s">'
+            '<span class="ticker-k"><span class="tk-live" aria-hidden="true"></span>%s</span>'
+            '<div class="ticker-vp"><ul class="ticker-track" data-ticker-track>%s%s</ul></div>'
+            '</aside>') % (esc(s["ticker_k"]), esc(s["ticker_k"]), items, dup)
+
 def hero_home(loc, lines, sub, proof, primary_href, primary_label, secondary_href, secondary_label, news):
-    """Homepage cinematic hero — staggered display lines over the datastorm."""
+    """Homepage cinematic hero — real film (Pexels aerial) under the datastorm lines."""
     ui = C.UI[loc]
-    out = ['<section class="hero hero-home"><div class="hero-media">%s</div>' % _hero_art(loc)]
+    out = ['<section class="hero hero-home"><div class="hero-media">%s%s</div>' % (film_layer("4377018"), _hero_art_lines(loc))]
     if news:
         out.append(news)
     out.append('<div class="container"><div class="hero-copy">')
@@ -465,10 +648,11 @@ def _news_card(loc):
 # ---------------------------------------------------------------------------
 # Inner-page hero
 def hero(loc, eyebrow, title, claim, primary_href, primary_label,
-         secondary_href=None, secondary_label=None, promo=None, proof=None, art=None):
+         secondary_href=None, secondary_label=None, promo=None, proof=None, art=None, film=None):
     grid = '<div class="page-hero-grid">' if art else ''
     close = '</div>' if art else ''
-    out = ['<section class="page-hero bg-grid"><div class="page-hero-bg" aria-hidden="true"></div><div class="container">%s<div class="hero-copy">' % grid]
+    fl = film_layer(film, cls="film film-hero") if film else ''
+    out = ['<section class="page-hero bg-grid%s"><div class="page-hero-bg" aria-hidden="true">%s</div><div class="container">%s<div class="hero-copy">' % (' has-film' if film else '', fl, grid)]
     if eyebrow:
         out.append('<p class="eyebrow">%s</p>' % esc(eyebrow))
     out.append('<h1 class="t-page">%s</h1>' % _h1(title))

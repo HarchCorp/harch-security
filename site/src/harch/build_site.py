@@ -408,6 +408,8 @@ def render_home(loc):
                        T._news_card(loc))
     # 2 — watch feed strip
     body += pulse_ticker(loc)
+    # 2b — cinematic film strip (real footage, three scenes)
+    body += T.film_strip(loc)
     # 3 — vision statement (light)
     body += T.vision_section(loc, vision)
     # 4 — two-layer diagram + architecture explorer (dark)
@@ -523,7 +525,7 @@ def render_products_hub(loc):
         prods_by_group.setdefault(p["group"], []).append(p)
     body = hero(loc, "Products" if loc == "en" else "Produits", title if loc == "en" else "Produits : A–Z",
                 C.UI[loc]["buttons"]["see_all_products"] + "" if False else ("Complete capability coverage across seven security domains." if loc == "en" else "Une couverture complète sur sept domaines de sécurité."),
-                u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["contact"])
+                u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["contact"], film="3129671")
     # ---- Capability Explorer (rail + domain panels)
     rail = []
     panels = []
@@ -652,7 +654,7 @@ def render_group_hub(loc, gslug):
     ui = C.UI[loc]
     prods = [p for p in PRODUCTS if p["group"] == gslug]
     body = hero(loc, "Products" if loc == "en" else "Produits", gname, intro,
-                u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/products"), ui["buttons"]["see_all_products"])
+                u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/products"), ui["buttons"]["see_all_products"], film="3129671")
     body += _signature_for_group(loc, gslug)
     lc = [(u(loc, "/products/" + p["slug"]), p[loc]["title"], p[loc]["claim"]) for p in prods]
     body += section(ui["sections"]["in_this_group"], link_cards(lc))
@@ -669,7 +671,7 @@ def render_product(loc, p):
     gname = GROUPS[p["group"]][0 if loc == "en" else 1]
     d = p[loc]; ui = C.UI[loc]
     _n = len([q for q in PRODUCTS if q["group"] == p["group"]])
-    body = hero(loc, gname, d["title"], d["claim"], u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["expert"],
+    body = hero(loc, gname, d["title"], d["claim"], u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["expert"], film="3129671",
                 art=T.domain_art(loc, p["group"], _n))
     body += section(None if False else "", '<div class="prose"><p>%s</p></div>' % esc(d["intro"]), cls="prose-sec")
     body += section(ui["sections"]["caps"], cards(d["caps"]))
@@ -722,7 +724,7 @@ def render_solutions_hub(loc):
     body = hero(loc, "Solutions", C.UI[loc]["nav"]["solutions"],
                 "Programs for the outcomes organizations actually pursue." if loc == "en" else "Des programmes pour les résultats réellement poursuivis.",
                 u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["contact"],
-                art=T.families_art(loc),
+                art=T.families_art(loc), film="18382358",
                 proof=["%d programs" % len(SOLUTIONS) if loc == "en" else "%d programmes" % len(SOLUTIONS),
                        "3 families" if loc == "en" else "3 familles",
                        "EN · FR"])
@@ -770,7 +772,7 @@ def spec_panel_list(items, title):
 def render_solution(loc, s):
     d = s[loc]; ui = C.UI[loc]
     panel_h = ("Capabilities involved" if loc == "en" else "Capacités mobilisées")
-    body = hero(loc, "Solutions", d["title"], d["claim"], u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["expert"])
+    body = hero(loc, "Solutions", d["title"], d["claim"], u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["expert"], film="18382358")
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
     body += section(ui["sections"]["caps"], cards(d["caps"]))
     body += section(ui["sections"]["uses"], list_block(d["uses"]), cls="alt")
@@ -786,7 +788,7 @@ def render_industries_hub(loc):
     body = hero(loc, "Industries" if loc == "en" else "Secteurs", C.UI[loc]["nav"]["industries"],
                 "Security shaped by sector: threat profile, regulation and operational reality." if loc == "en" else "Une sécurité façonnée par le secteur : profil de menaces, réglementation et réalité opérationnelle.",
                 u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/solutions"), ui["buttons"]["see_all_solutions"],
-                art=T.sectors_art(loc),
+                art=T.sectors_art(loc), film="4377018",
                 proof=["%d sectors" % len(INDUSTRIES) if loc == "en" else "%d secteurs" % len(INDUSTRIES), "EN · FR"])
     lc = [(u(loc, "/industries/" + i["slug"]), i[loc]["title"], i[loc]["claim"]) for i in INDUSTRIES]
     body += section("By industry" if loc == "en" else "Par secteur", link_cards(lc))
@@ -823,7 +825,8 @@ def render_industries_hub(loc):
 
 def render_industry(loc, i):
     d = i[loc]; ui = C.UI[loc]
-    body = hero(loc, "Industries" if loc == "en" else "Secteurs", d["title"], d["claim"], u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["expert"])
+    clip = "6534500" if i.get("slug") == "energy-utilities" else "4377018"
+    body = hero(loc, "Industries" if loc == "en" else "Secteurs", d["title"], d["claim"], u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["expert"], film=clip)
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
     body += section("Security priorities" if loc == "en" else "Priorités de sécurité", cards(d["priorities"]))
     rel = resolve_related(loc, i["related"])
@@ -905,7 +908,7 @@ def render_services_hub(loc):
     body = hero(loc, "Services", C.UI[loc]["nav"]["services"],
                 "Professional and managed services that test, operate and respond." if loc == "en" else "Services professionnels et gérés qui testent, opèrent et répondent.",
                 u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/get-started"), ui["topbar"]["get_started"],
-                art=T.services_art(loc),
+                art=T.services_art(loc), film="2887463",
                 proof=["%d services" % len(SERVICES) if loc == "en" else "%d services" % len(SERVICES),
                        "5 stages" if loc == "en" else "5 étapes",
                        "EN · FR"])
@@ -923,7 +926,7 @@ def render_services_hub(loc):
 
 def render_service(loc, s):
     d = s[loc]; ui = C.UI[loc]
-    body = hero(loc, "Services", d["title"], d["claim"], u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/services"), ui["buttons"]["see_all_services"])
+    body = hero(loc, "Services", d["title"], d["claim"], u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/services"), ui["buttons"]["see_all_services"], film="2887463")
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
     if s["slug"] == "incident-response":
         # reference signature: numbered loop strip, line-art per step
@@ -995,7 +998,7 @@ def render_resources_hub(loc):
         res_d = "Guides, articles and documents to get started."
     body = hero(loc, "Resources" if loc == "en" else "Ressources", C.UI[loc]["nav"]["resources"],
                 "Reference material: the glossary this industry runs on, and how to start." if loc == "en" else "Matériel de référence : le glossaire sur lequel tourne cette industrie, et comment démarrer.",
-                u(loc, "/resources/glossary"), ui["footer"]["glossary"], u(loc, "/contact"), ui["buttons"]["contact"])
+                u(loc, "/resources/glossary"), ui["footer"]["glossary"], u(loc, "/contact"), ui["buttons"]["contact"], film="3141207")
     # ---- Library explorer: tabs + live search + unified grid
     def item(href, badge, badge_cls, title, desc, cta, kind):
         return ('<article class="card lib-card" data-lib-kind="%s"><a href="%s">'
@@ -1064,7 +1067,7 @@ def render_glossary_index(loc):
         reset_l = "Reset"
     body = hero(loc, "Resources" if loc == "en" else "Ressources", C.UI[loc]["footer"]["glossary"],
                 "Plain definitions of the terms this industry runs on." if loc == "en" else "Des définitions claires des termes sur lesquels tourne cette industrie.",
-                u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/resources"), ui["nav"]["resources"] if loc == "en" else ui["nav"]["resources"])
+                u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/resources"), ui["nav"]["resources"] if loc == "en" else ui["nav"]["resources"], film="3141207")
     import unicodedata as _ud
     def _init(t):
         c = _ud.normalize("NFKD", t[0]).encode("ascii", "ignore").decode().upper()
@@ -1107,7 +1110,7 @@ def render_glossary_index(loc):
 def render_glossary_term(loc, g):
     d = g[loc]; ui = C.UI[loc]
     body = hero(loc, "Glossary" if loc == "en" else "Glossaire", ui["sections"]["what_is"].format(t=d["term"]), None,
-                u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/resources/glossary"), ui["buttons"]["see_all_glossary"])
+                u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/resources/glossary"), ui["buttons"]["see_all_glossary"], film="3141207")
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p><h2>%s</h2><p>%s</p></div></div></section>' % (
         esc(d["definition"]), esc(ui["sections"]["why_matters"]), esc(d["why"]))
     rel = [(u(loc, "/resources/glossary/" + GBY[r]["slug"]), GBY[r][loc]["term"], GBY[r][loc]["category"]) for r in g["related"] if r in GBY]
@@ -1123,7 +1126,7 @@ def render_partners_hub(loc):
     ui = C.UI[loc]
     body = hero(loc, "Partners", C.UI[loc]["nav"]["partners"],
                 "Three ways to build on Harch capability: operate, integrate, distribute." if loc == "en" else "Trois façons de bâtir sur la capacité Harch : opérer, intégrer, distribuer.",
-                u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/products"), ui["buttons"]["explore"])
+                u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/products"), ui["buttons"]["explore"], film="9339646")
     lc = [(u(loc, "/partners/" + p["slug"]), p[loc]["title"], p[loc]["claim"]) for p in M.PARTNERS]
     body += section("Partner programs" if loc == "en" else "Programmes partenaires", link_cards(lc))
     return page(loc, "/partners", C.UI[loc]["nav"]["partners"] + BRAND_TAIL[loc],
@@ -1132,7 +1135,7 @@ def render_partners_hub(loc):
 
 def render_partner(loc, p):
     d = p[loc]; ui = C.UI[loc]
-    body = hero(loc, "Partners", d["title"], d["claim"], u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/partners"), C.UI[loc]["nav"]["partners"])
+    body = hero(loc, "Partners", d["title"], d["claim"], u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/partners"), C.UI[loc]["nav"]["partners"], film="9339646")
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
     body += section("Program" if loc == "en" else "Programme", cards(d["points"]))
     return page(loc, "/partners/" + p["slug"], d["title"] + BRAND_TAIL[loc], cut(d["claim"] + " " + d["intro"]),
@@ -1252,8 +1255,9 @@ def contact_form(loc, d):
 
 def _company_body(loc, key):
     d = M.COMPANY[key][loc]; ui = C.UI[loc]
+    film_by_key = {"about": "3038486", "careers": "18382358", "newsroom": "38779108", "contact": "19217898"}
     body = hero(loc, "Company" if loc == "en" else "Entreprise", d["title"], d["intro"],
-                u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/get-started"), ui["topbar"]["get_started"])
+                u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/get-started"), ui["topbar"]["get_started"], film=film_by_key.get(key))
     if "body" in d:
         blocks = "".join('<div class="prose"><h2>%s</h2><p>%s</p></div>' % (esc(t), esc(x)) for t, x in d["body"])
         body += '<section class="section prose-sec"><div class="container">%s</div></section>' % blocks
@@ -1346,7 +1350,7 @@ def render_company(loc, key):
 
 def render_legal(loc, key):
     d = M.LEGAL[key][loc]
-    body = hero(loc, "Legal" if loc == "en" else "Informations légales", d["title"], None, u(loc, "/contact"), C.UI[loc]["buttons"]["contact"])
+    body = hero(loc, "Legal" if loc == "en" else "Informations légales", d["title"], None, u(loc, "/contact"), C.UI[loc]["buttons"]["contact"], film="19217898")
     blocks = "".join('<div class="prose"><h2>%s</h2><p>%s</p></div>' % (esc(t), esc(x)) for t, x in d["sections"])
     body += '<section class="section prose-sec"><div class="container">%s</div></section>' % blocks
     path = "/" + key
@@ -1356,7 +1360,7 @@ def render_get_started(loc):
     d = M.GET_STARTED[loc]; ui = C.UI[loc]
     hrefs = {"demo": u(loc, "/contact"), "scope": u(loc, "/contact"), "incident": u(loc, "/services/incident-response")}
     lc = [(hrefs[c[2]], c[0], c[1]) for c in d["cards"]]
-    body = hero(loc, "Get started" if loc == "en" else "Démarrer", d["title"], d["claim"], u(loc, "/contact"), ui["buttons"]["contact"])
+    body = hero(loc, "Get started" if loc == "en" else "Démarrer", d["title"], d["claim"], u(loc, "/contact"), ui["buttons"]["contact"], film="3130284")
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
     body += section("Three ways to move" if loc == "en" else "Trois façons d'avancer", link_cards(lc))
     return page(loc, "/get-started", d["title"] + BRAND_TAIL[loc], cut(d["claim"] + " " + d["intro"]),
@@ -1529,10 +1533,21 @@ def main():
     W("vercel.json", VERCEL)
     # static assets from the generator's own assets/ (shipped with the repo)
     import shutil
-    for sub in ("css", "js"):
+    for sub in ("css", "js", "film"):
         src = os.path.join(BASE, "assets", sub)
         dst = os.path.join(OUT, "assets", sub)
+        if not os.path.isdir(src):
+            continue
         os.makedirs(dst, exist_ok=True)
+        if sub == "film":
+            # each clip ships its own folder (1920.mp4, 960.mp4, posters)
+            for clip in sorted(os.listdir(src)):
+                csrc = os.path.join(src, clip)
+                cdst = os.path.join(dst, clip)
+                os.makedirs(cdst, exist_ok=True)
+                for fn in os.listdir(csrc):
+                    shutil.copyfile(os.path.join(csrc, fn), os.path.join(cdst, fn))
+            continue
         for fn in os.listdir(src):
             shutil.copyfile(os.path.join(src, fn), os.path.join(dst, fn))
     # favicon from generator assets
