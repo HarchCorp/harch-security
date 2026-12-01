@@ -371,6 +371,20 @@
       });
       out.hidden = true; ph.hidden = false;
     });
+    /* pre-seed the most common profile so the section never ships blank */
+    try {
+      ["finance", "soc", "mid"].forEach(function (v, qi) {
+        var q = ["sector", "priority", "maturity"][qi];
+        var c = box.querySelector('[data-diag-q="' + q + '"][data-diag-v="' + v + '"]')
+             || box.querySelector('[data-diag-q="' + q + '"]');
+        if (!c) return;
+        state[q] = c.getAttribute("data-diag-v");
+        Array.prototype.forEach.call(box.querySelectorAll('[data-diag-q="' + q + '"]'), function (b) {
+          b.classList.toggle("is-on", b === c);
+        });
+      });
+      if (state.sector && state.priority && state.maturity) show();
+    } catch (e) { /* neutral */ }
   })();
 
   /* ---------------------------------------------------------------- 2-step contact form */
@@ -1286,6 +1300,18 @@
     out.hidden = true;
     if (hint) hint.hidden = false;
   });
+  /* pre-seed the most requested profile so the estimator visibly computes */
+  try {
+    [1, 2, 1].forEach(function (v, g) {
+      var c = box.querySelector('[data-est-q="' + g + '"][data-est-v="' + v + '"]');
+      if (!c) return;
+      c.classList.add("is-on");
+      c.setAttribute("aria-pressed", "true");
+      sel[g] = v;
+    });
+    render();
+    if (hint) hint.hidden = true;
+  } catch (e) { /* neutral */ }
 })();
 
 /* -- blog filter ---------------------------------------------------------- */

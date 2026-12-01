@@ -12,6 +12,16 @@ Deployment: static generator (`site/src/harch/`), clips under `site/src/harch/as
 Routing lives in `template.py` (`FILM_ROUTES`). Routes below are current as of the v18
 clip swap: 12 clips in rotation, 4 retired from routes (kept in the library).
 
+## v20 warm regrade (2026-12-02)
+
+The v19 defocus re-encode left five active clips too dark or off-palette (near-black
+posters on 2278095 lum 15 / 3141207 lum 2; deep teal on 3129671; saturated blue on
+1085656). All five were re-graded with ffmpeg (gamma lift + warm color balance — real
+color grading, footage unchanged in content) and their posters re-extracted from the
+brightest warm frame. Residual blue on 1085656 (blue cables) and teal on 6754824
+(circuit board) get a per-clip CSS finish (`main.css` — per-clip warm finish rules).
+No routing changes in v20; license terms unaffected.
+
 ## HS-V4377018 — Drone Footage Of High Rise Buildings In The City
 
 - **Pexels page:** https://www.pexels.com/video/drone-footage-of-high-rise-buildings-in-the-city-4377018/

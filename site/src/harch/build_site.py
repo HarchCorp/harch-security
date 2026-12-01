@@ -427,6 +427,8 @@ def render_home(loc):
     # 4 — two-layer diagram + architecture explorer (dark)
     body += T.layer_diagram(loc)
     body += _architecture_section(loc)
+    # 4b — AI posture band (human-led, AI-accelerated operations)
+    body += T.ai_posture_band(loc)
     # 5 — products domain rail
     body += T.domain_rail(loc)
     # 6 — editorial stats (light)

@@ -471,10 +471,23 @@ def _hero_art_lines(loc):
 </g>
 <path d="M130 760 L512 378" stroke="#fcff55" stroke-opacity=".8" stroke-width="1.6"/>
 <rect x="508" y="374" width="9" height="9" fill="#fcff55"/>
+<!-- trajectory continuation: sweeps the mid-right void, square terminus -->
+<g fill="none" stroke="#fcff55" stroke-opacity=".5" stroke-width="1.4">
+<path d="M512 378 Q900 306 1320 296"/>
+</g>
+<g fill="none" stroke="#fcff55" stroke-opacity=".28" stroke-width="1.3" stroke-dasharray="2 10">
+<path d="M512 378 Q950 470 1378 432"/>
+</g>
+<rect x="1316" y="288" width="9" height="9" fill="#fcff55"/>
+<g stroke="#fcff55" stroke-opacity=".35" stroke-width="1.2">
+<path d="M1320 288 v-22"/><path d="M1329 292 h22"/>
+</g>
 <g fill="#f3ecdc" fill-opacity=".65">
 <rect x="352" y="530" width="7" height="7"/><rect x="560" y="318" width="7" height="7"/>
 <rect x="822" y="452" width="5" height="5"/><rect x="1042" y="322" width="5" height="5"/>
 <rect x="1240" y="452" width="5" height="5"/><rect x="1120" y="560" width="5" height="5"/>
+<rect x="906" y="332" width="6" height="6"/><rect x="1090" y="312" width="6" height="6"/>
+<rect x="960" y="436" width="5" height="5"/><rect x="1180" y="446" width="5" height="5"/>
 </g>
 <g stroke="#f3ecdc" stroke-opacity=".14" stroke-width="1" stroke-dasharray="2 8">
 <path d="M567 322 L819 450 M824 455 L1044 325"/>
@@ -656,10 +669,7 @@ def _news_card(loc):
     else:
         k = "Blog"; t = "Zero Trust: five phases that actually matter"
         ln = "Read the article"
-    art = ('<svg viewBox="0 0 64 64" fill="none" stroke="#fcff55" stroke-width="1.6" aria-hidden="true">'
-           '<path d="M32 6l22 9v18c0 15-10 20-22 25-12-5-22-10-22-25V15z" stroke="#c1ae99"/>'
-           '<path d="M24 33l7 8 13-15" stroke="#fcff55" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
-           '</svg>')
+    art = ('<img src="/assets/film/38779108/poster-960.jpg" alt="" loading="lazy" decoding="async">')
     return ('<aside class="news-card" data-news>'
             '<span class="news-thumb">%s</span>'
             '<span class="news-body"><span class="news-k">%s</span>'
@@ -731,10 +741,10 @@ def families_art(loc):
         l1 = "ACCESS"; l2 = "DEFEND"; l3 = "CLOUD & AI"
         side = ("THREE OUTCOME", "FAMILIES")
     svg = """<svg viewBox="0 0 520 430" fill="none" aria-hidden="true">
-<path d="M150 96 L260 33 L370 96 L260 159 Z" fill="#15130f" stroke="#a6adff" stroke-width="1.5"/>
-<path d="M150 96 L150 112 L260 175 L260 159 Z" fill="#1b1913" stroke="#a6adff" stroke-opacity=".55" stroke-width="1.2"/>
-<path d="M370 96 L370 112 L260 175 L260 159 Z" fill="#221f18" stroke="#a6adff" stroke-opacity=".55" stroke-width="1.2"/>
-<path d="M150 112 L260 175 L370 112" fill="none" stroke="#a6adff" stroke-opacity=".6" stroke-width="1.3"/>
+<path d="M150 96 L260 33 L370 96 L260 159 Z" fill="#15130f" stroke="#e4ded4" stroke-width="1.5"/>
+<path d="M150 96 L150 112 L260 175 L260 159 Z" fill="#1b1913" stroke="#e4ded4" stroke-opacity=".55" stroke-width="1.2"/>
+<path d="M370 96 L370 112 L260 175 L260 159 Z" fill="#221f18" stroke="#e4ded4" stroke-opacity=".55" stroke-width="1.2"/>
+<path d="M150 112 L260 175 L370 112" fill="none" stroke="#e4ded4" stroke-opacity=".6" stroke-width="1.3"/>
 <path d="M150 208 L260 145 L370 208 L260 271 Z" fill="#17150f" stroke="#fcff55" stroke-width="1.5"/>
 <path d="M150 208 L150 224 L260 287 L260 271 Z" fill="#1d1a13" stroke="#fcff55" stroke-opacity=".55" stroke-width="1.2"/>
 <path d="M370 208 L370 224 L260 287 L260 271 Z" fill="#24211a" stroke="#fcff55" stroke-opacity=".55" stroke-width="1.2"/>
@@ -751,7 +761,7 @@ def families_art(loc):
 <path d="M91 269 L96 262 L101 269"/><path d="M91 303 L96 310 L101 303"/>
 </g>
 <g font-family="'IBM Plex Mono',monospace" font-size="12" font-weight="500" letter-spacing="1.3">
-<text transform="translate(160 104) rotate(-25.2)" fill="#a6adff">%s</text>
+<text transform="translate(160 104) rotate(-25.2)" fill="#e4ded4">%s</text>
 <text transform="translate(160 216) rotate(-25.2)" fill="#fcff55">%s</text>
 <text transform="translate(160 328) rotate(-25.2)" fill="#c1ae99">%s</text>
 </g>
@@ -796,7 +806,7 @@ def sectors_art(loc):
 <g stroke="#f3ecdc" stroke-opacity=".4" stroke-width="1">
 <path d="M298 156 L400 156"/>
 </g>
-<text transform="translate(64 112) rotate(-30.8)" font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="500" letter-spacing="1.2" fill="#a6adff">%s</text>
+<text transform="translate(64 112) rotate(-30.8)" font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="500" letter-spacing="1.2" fill="#e4ded4">%s</text>
 <g stroke="#f3ecdc" stroke-opacity=".4" stroke-width="1" stroke-dasharray="2 7">
 <line x1="260" y1="22" x2="260" y2="2"/><line x1="42" y1="152" x2="16" y2="152"/>
 </g>
@@ -833,7 +843,7 @@ def services_art(loc):
 <g stroke="#f3ecdc" stroke-opacity=".4" stroke-width="1">
 <path d="M298 156 L400 156"/>
 </g>
-<text transform="translate(64 112) rotate(-30.8)" font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="500" letter-spacing="1.2" fill="#a6adff">%s</text>
+<text transform="translate(64 112) rotate(-30.8)" font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="500" letter-spacing="1.2" fill="#e4ded4">%s</text>
 <g stroke="#f3ecdc" stroke-opacity=".4" stroke-width="1" stroke-dasharray="2 7">
 <line x1="260" y1="22" x2="260" y2="2"/><line x1="42" y1="152" x2="16" y2="152"/>
 </g>
@@ -949,6 +959,56 @@ def vision_section(loc, statement):
             '<p class="vision-statement">%s</p>%s</div></section>') % (esc(k), esc(statement), mark)
 
 # ---------------------------------------------------------------------------
+# AI posture band — "human-led, AI-accelerated operations" (the delivery
+# story; the client-facing story lives on secure-ai-adoption). Honest framing:
+# VLMs draft, analysts decide; validation gates; traceable evidence.
+def ai_posture_band(loc):
+    if loc == "fr":
+        k = "Posture IA"
+        h = "Des opérations dirigées par l'humain, accélérées par l'IA."
+        sub = ("Les modèles vision-langage assistent nos analystes : rédaction du triage d'alertes, "
+               "lecture des pièces jointes et des captures d'écran, corrélation des preuves à vitesse machine. "
+               "Chaque résultat reste un brouillon jusqu'à sa validation par un analyste autorisé. "
+               "Rien n'agit seul.")
+        rows = [
+            ("Triage assisté par VLM",
+             "Des brouillons d'alertes assemblés en secondes — la décision appartient à l'analyste."),
+            ("Portes de validation humaines",
+             "Chaque action automatisée passe par un point de contrôle humain nommé."),
+            ("Preuves traçables",
+             "Chaque décision assistée par IA est journalisée, horodatée et vérifiable."),
+        ]
+        cta = "Voir comment nous sécurisons votre IA"
+        cta_h = u(loc, "/solutions/secure-ai-adoption")
+    else:
+        k = "AI posture"
+        h = "Human-led, AI-accelerated operations."
+        sub = ("Vision-language models assist our analysts: drafting alert triage, reading attachments "
+               "and screenshots, correlating evidence at machine speed. Every output stays a draft until "
+               "an authorized analyst validates it. Nothing acts alone.")
+        rows = [
+            ("VLM-assisted triage",
+             "Alert drafts assembled in seconds — the verdict belongs to the analyst."),
+            ("Human validation gates",
+             "Every automated action passes a named human checkpoint."),
+            ("Traceable evidence",
+             "Every AI-assisted decision is logged, timestamped and verifiable."),
+        ]
+        cta = "See how we secure your AI"
+        cta_h = u(loc, "/solutions/secure-ai-adoption")
+    lis = "".join(
+        '<li><span class="aip-ix" aria-hidden="true">%02d</span>'
+        '<div><h3>%s</h3><p>%s</p></div></li>' % (i + 1, esc(t), esc(d))
+        for i, (t, d) in enumerate(rows))
+    return ('<section class="section aip-sec reveal"><div class="container">'
+            '<div class="aip-grid">'
+            '<div class="aip-lead"><p class="eyebrow">%s</p>'
+            '<h2 class="aip-h">%s</h2><p class="aip-sub">%s</p>'
+            '<a class="text-link" href="%s">%s <span aria-hidden="true">↗</span></a></div>'
+            '<ol class="aip-proofs">%s</ol>'
+            '</div></div></section>') % (esc(k), esc(h), esc(sub), esc(cta_h), esc(cta), lis)
+
+# ---------------------------------------------------------------------------
 # Two-layer program — console mock + spec rail (replaces floating slabs:
 # product-UI density instead of wireframe emptiness)
 def layer_diagram(loc):
@@ -1005,7 +1065,7 @@ def layer_diagram(loc):
         '<p class="lc-layer">%s</p>%s%s'
         '<div class="lc-spark"><svg viewBox="0 0 520 64" preserveAspectRatio="none" aria-hidden="true">'
         '<polyline points="0,52 34,44 68,48 102,30 136,38 170,22 204,32 238,16 272,26 306,12 340,24 374,18 408,28 442,14 476,22 520,10" fill="none" stroke="#fcff55" stroke-width="2"/>'
-        '<polyline points="0,58 34,56 68,59 102,54 136,57 170,52 204,56 238,50 272,54 306,48 340,52 374,49 408,53 442,47 476,50 520,46" fill="none" stroke="#a6adff" stroke-width="1.4" stroke-opacity=".7"/>'
+        '<polyline points="0,58 34,56 68,59 102,54 136,57 170,52 204,56 238,50 272,54 306,48 340,52 374,49 408,53 442,47 476,50 520,46" fill="none" stroke="#e4ded4" stroke-width="1.4" stroke-opacity=".7"/>'
         '</svg><span>%s</span></div>'
         '</div></div>') % (
         esc(console_t), esc(live), esc(layer1), "".join(lrow(a, b) for a, b in rows1),
@@ -1025,12 +1085,12 @@ def layer_diagram(loc):
 # Domain rail — media cards carousel (reference signature)
 _DOMAIN_ART = {
  "network-security": ("#baae9b", '<path d="M40 96 L200 40 L360 96 L200 152 Z" fill="none" stroke="#baae9b" stroke-width="1.5"/><circle cx="40" cy="96" r="7" fill="#baae9b"/><circle cx="200" cy="40" r="7" fill="#baae9b"/><circle cx="360" cy="96" r="7" fill="#baae9b"/><circle cx="200" cy="152" r="7" fill="#baae9b"/><path d="M40 96 H360 M200 40 V152" stroke="#baae9b" stroke-opacity=".55"/>'),
- "sase-zero-trust": ("#a6adff", '<circle cx="200" cy="96" r="80" fill="none" stroke="#a6adff" stroke-width="1.5"/><circle cx="200" cy="96" r="52" fill="none" stroke="#a6adff" stroke-opacity=".5" stroke-dasharray="3 8"/><circle cx="200" cy="96" r="12" fill="#a6adff"/><path d="M200 16 L200 44 M200 148 L200 176 M120 96 H148 M252 96 H280" stroke="#a6adff" stroke-opacity=".45"/>'),
+ "sase-zero-trust": ("#e4ded4", '<circle cx="200" cy="96" r="80" fill="none" stroke="#e4ded4" stroke-width="1.5"/><circle cx="200" cy="96" r="52" fill="none" stroke="#e4ded4" stroke-opacity=".5" stroke-dasharray="3 8"/><circle cx="200" cy="96" r="12" fill="#e4ded4"/><path d="M200 16 L200 44 M200 148 L200 176 M120 96 H148 M252 96 H280" stroke="#e4ded4" stroke-opacity=".45"/>'),
  "endpoint-xdr": ("#c1ae99", '<rect x="120" y="48" width="160" height="96" rx="4" fill="none" stroke="#c1ae99" stroke-width="1.5"/><path d="M120 144 L200 168 L280 144" fill="none" stroke="#c1ae99" stroke-opacity=".5"/><path d="M156 76 H244 M156 94 H214 M156 112 H230" stroke="#c1ae99" stroke-opacity=".8"/><rect x="228" y="104" width="16" height="16" fill="none" stroke="#c1ae99"/>'),
  "security-operations": ("#fcff55", '<circle cx="200" cy="96" r="76" fill="none" stroke="#fcff55" stroke-opacity=".35" stroke-width="1.4"/><circle cx="200" cy="96" r="48" fill="none" stroke="#fcff55" stroke-opacity=".55" stroke-width="1.4"/><circle cx="200" cy="96" r="20" fill="none" stroke="#fcff55" stroke-width="1.4"/><path d="M200 96 L252 44" stroke="#fcff55" stroke-width="1.6"/><rect x="248" y="40" width="8" height="8" fill="#fcff55"/>'),
  "cloud-security": ("#7a8185", '<path d="M140 128 L200 96 L260 128 L200 160 Z" fill="none" stroke="#7a8185" stroke-width="1.5"/><path d="M140 100 L200 68 L260 100 L200 132 Z" fill="none" stroke="#7a8185" stroke-width="1.5"/><path d="M140 72 L200 40 L260 72 L200 104 Z" fill="none" stroke="#7a8185" stroke-opacity=".45" stroke-width="1.5"/><path d="M140 72 V128 M260 72 V128" stroke="#7a8185" stroke-opacity=".55"/>'),
  "identity-security": ("#baae9b", '<circle cx="200" cy="96" r="60" fill="none" stroke="#baae9b" stroke-width="1.5"/><circle cx="200" cy="80" r="16" fill="none" stroke="#baae9b" stroke-width="1.5"/><path d="M172 130 a28 28 0 0 1 56 0" fill="none" stroke="#baae9b" stroke-width="1.5"/><path d="M200 16 V36 M200 156 V176 M120 96 H140 M260 96 H280" stroke="#baae9b" stroke-opacity=".4"/>'),
- "ai-security": ("#a6adff", '<rect x="140" y="56" width="120" height="80" rx="4" fill="none" stroke="#a6adff" stroke-width="1.5"/><path d="M164 76 l8 18 18 8 -18 8 -8 18 -8 -18 -18 -8 18 -8 z" fill="#a6adff" fill-opacity=".9"/><path d="M216 92 h28 M216 104 h20 M228 76 v-8 M228 116 v8" stroke="#a6adff" stroke-opacity=".7"/>'),
+ "ai-security": ("#e4ded4", '<rect x="140" y="56" width="120" height="80" rx="4" fill="none" stroke="#e4ded4" stroke-width="1.5"/><path d="M164 76 l8 18 18 8 -18 8 -8 18 -8 -18 -18 -8 18 -8 z" fill="#e4ded4" fill-opacity=".9"/><path d="M216 92 h28 M216 104 h20 M228 76 v-8 M228 116 v8" stroke="#e4ded4" stroke-opacity=".7"/>'),
 }
 
 def domain_rail(loc):
@@ -1194,13 +1254,13 @@ def principles_stack(loc, items, kick):
 def loop_strip(loc, kick, steps, more=None):
     """steps: list of (num, title, body, art_key)."""
     arts = {
-     "triage": """<svg viewBox="0 0 300 190" fill="none" aria-hidden="true"><g stroke="#a6adff" stroke-width="1.4">
+     "triage": """<svg viewBox="0 0 300 190" fill="none" aria-hidden="true"><g stroke="#e4ded4" stroke-width="1.4">
 <path d="M60 150 L150 100 L240 150 L150 200 Z" transform="translate(0,-14)"/>
 <path d="M60 136 L150 86 L240 136" stroke-opacity=".45" stroke-dasharray="3 6"/>
 <path d="M150 8 L150 30 M92 44 L108 58 M208 44 L192 58" stroke-opacity=".7"/>
 <path d="M96 24 L104 30 M204 24 L196 30" stroke-opacity=".7"/></g>
-<g fill="#a6adff"><rect x="146" y="26" width="8" height="8"/><circle cx="90" cy="20" r="3.5"/><circle cx="210" cy="20" r="3.5"/></g>
-<path d="M90 20 L150 34 L210 20" stroke="#a6adff" stroke-opacity=".5" stroke-dasharray="3 5"/>
+<g fill="#e4ded4"><rect x="146" y="26" width="8" height="8"/><circle cx="90" cy="20" r="3.5"/><circle cx="210" cy="20" r="3.5"/></g>
+<path d="M90 20 L150 34 L210 20" stroke="#e4ded4" stroke-opacity=".5" stroke-dasharray="3 5"/>
 <g stroke="#f3ecdc" stroke-opacity=".55" stroke-width="1.2"><path d="M70 172 h36 M70 180 h24"/></g></svg>""",
      "contain": """<svg viewBox="0 0 300 190" fill="none" aria-hidden="true"><g stroke="#fcff55" stroke-width="1.4">
 <path d="M40 120 L150 58 L260 120 L150 182 Z" stroke-opacity=".8"/>
@@ -1210,18 +1270,18 @@ def loop_strip(loc, kick, steps, more=None):
 <g fill="#fcff55"><rect x="146" y="102" width="8" height="8"/></g>
 <g fill="none" stroke="#f3ecdc" stroke-opacity=".6" stroke-width="1.2"><circle cx="26" cy="30" r="5"/><circle cx="274" cy="30" r="5"/><circle cx="274" cy="158" r="5"/><circle cx="26" cy="158" r="5"/></g>
 <g stroke="#f3ecdc" stroke-opacity=".3" stroke-dasharray="2 6"><path d="M32 30 L142 106 M268 30 L158 106 M268 158 L158 112 M32 158 L142 112"/></g></svg>""",
-     "eradicate": """<svg viewBox="0 0 300 190" fill="none" aria-hidden="true"><g stroke="#a6adff" stroke-width="1.4">
+     "eradicate": """<svg viewBox="0 0 300 190" fill="none" aria-hidden="true"><g stroke="#e4ded4" stroke-width="1.4">
 <path d="M70 130 L150 86 L230 130 L150 174 Z"/></g>
-<g stroke="#a6adff" stroke-width="1.2"><circle cx="150" cy="130" r="26"/><path d="M150 96 V124 M150 136 V164 M116 130 H144 M156 130 H184" stroke-opacity=".85"/></g>
+<g stroke="#e4ded4" stroke-width="1.2"><circle cx="150" cy="130" r="26"/><path d="M150 96 V124 M150 136 V164 M116 130 H144 M156 130 H184" stroke-opacity=".85"/></g>
 <g stroke="#f3ecdc" stroke-opacity=".5" stroke-width="1.1"><path d="M64 44 l8 8 M72 44 l-8 8 M236 44 l8 8 M244 44 l-8 8 M64 160 l0 0"/></g>
 <path d="M40 30 h16 M244 30 h16" stroke="#f3ecdc" stroke-opacity=".4" stroke-dasharray="2 6"/>
-<g stroke="#a6adff" stroke-opacity=".4" stroke-dasharray="3 5"><path d="M110 60 L138 100 M190 60 L162 100"/></g></svg>""",
+<g stroke="#e4ded4" stroke-opacity=".4" stroke-dasharray="3 5"><path d="M110 60 L138 100 M190 60 L162 100"/></g></svg>""",
      "recover": """<svg viewBox="0 0 300 190" fill="none" aria-hidden="true"><g stroke="#baae9b" stroke-width="1.4">
 <path d="M70 128 L150 84 L230 128 L150 172 Z"/></g>
 <path d="M132 122 l12 12 24 -26" stroke="#fcff55" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 <g stroke="#f3ecdc" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="3 6"><path d="M52 160 L96 128 M248 160 L204 128"/></g>
-<path d="M60 44 L120 24 L180 44" stroke="#a6adff" stroke-opacity=".55" stroke-dasharray="4 5"/>
-<g fill="#a6adff"><rect x="116" y="20" width="8" height="8"/><rect x="176" y="40" width="8" height="8"/></g></svg>""",
+<path d="M60 44 L120 24 L180 44" stroke="#e4ded4" stroke-opacity=".55" stroke-dasharray="4 5"/>
+<g fill="#e4ded4"><rect x="116" y="20" width="8" height="8"/><rect x="176" y="40" width="8" height="8"/></g></svg>""",
     }
     panels = []
     for num, title, body, key in steps:
@@ -1330,11 +1390,11 @@ def estate_map(loc):
 
     # operations console — 3-screen bank on a slab (lavender)
     soc = ('<g transform="translate(105 505)">'
-           '<path d="M-52 28 L0 58 L52 28 L0 -2 Z" fill="#1b1913" stroke="#a6adff" stroke-width="1.4"/>'
-           '<path d="M-52 28 L-52 36 L0 66 L0 58 M52 28 L52 36 L0 66 L0 58" fill="none" stroke="#a6adff" stroke-opacity=".6" stroke-width="1.1"/>'
-           '<g stroke="#a6adff" stroke-width="1.5" fill="#141311">'
+           '<path d="M-52 28 L0 58 L52 28 L0 -2 Z" fill="#1b1913" stroke="#e4ded4" stroke-width="1.4"/>'
+           '<path d="M-52 28 L-52 36 L0 66 L0 58 M52 28 L52 36 L0 66 L0 58" fill="none" stroke="#e4ded4" stroke-opacity=".6" stroke-width="1.1"/>'
+           '<g stroke="#e4ded4" stroke-width="1.5" fill="#141311">'
            '<rect x="-44" y="4" width="24" height="15"/><rect x="-12" y="4" width="24" height="15"/><rect x="20" y="4" width="24" height="15"/></g>'
-           '<g stroke="#a6adff" stroke-opacity=".7" stroke-width="1.2" fill="none">'
+           '<g stroke="#e4ded4" stroke-opacity=".7" stroke-width="1.2" fill="none">'
            '<path d="M-14 -14 a14 14 0 0 1 18 0 M-10 -20 a22 22 0 0 1 28 0"/></g></g>')
 
     svg = """<svg viewBox="0 0 1180 620" fill="none" role="img" aria-label="%s">
@@ -1344,7 +1404,7 @@ def estate_map(loc):
 <path d="M0 270 L514 620 M130 210 L704 620 M260 150 L894 620 M390 90 L1084 620 M520 30 L1180 540 M650 -10 L1180 380"/>
 </g>
 <!-- operations visibility enclosure (dashed lavender) -->
-<path d="M830 6 L1136 178 L830 350 L524 178 Z" stroke="#a6adff" stroke-opacity=".75" stroke-width="1.4" stroke-dasharray="6 7"/>
+<path d="M830 6 L1136 178 L830 350 L524 178 Z" stroke="#e4ded4" stroke-opacity=".75" stroke-width="1.4" stroke-dasharray="6 7"/>
 <!-- monitored estate platform -->
 <path d="M830 59 L1080 202 L830 345 L580 202 Z" fill="#141311" stroke="#f3ecdc" stroke-opacity=".6" stroke-width="1.5"/>
 <path d="M830 345 L830 367 M1080 202 L1080 224 M580 202 L580 224" stroke="#f3ecdc" stroke-opacity=".5" stroke-width="1.2"/>
@@ -1361,7 +1421,7 @@ def estate_map(loc):
 <text transform="translate(783 239) rotate(-25.2)">%s</text>
 </g>
 <!-- enclosure label (lavender, along the upper-right edge) -->
-<text transform="translate(905 74) rotate(29.3)" font-family="'IBM Plex Mono',monospace" font-size="11.5" font-weight="500" letter-spacing="1.4" fill="#a6adff">%s</text>
+<text transform="translate(905 74) rotate(29.3)" font-family="'IBM Plex Mono',monospace" font-size="11.5" font-weight="500" letter-spacing="1.4" fill="#e4ded4">%s</text>
 <!-- telemetry arcs: zones -> sensors (dashed yellow curves) -->
 <g stroke="#fcff55" stroke-opacity=".6" stroke-width="1.2" stroke-dasharray="4 6" fill="none">
 <path d="M725 195 C 600 300, 420 390, 350 452"/>
@@ -1371,14 +1431,14 @@ def estate_map(loc):
 <!-- analyst chain (solid) + console feed (lavender) -->
 <path d="M190 396 L270 441" stroke="#f3ecdc" stroke-opacity=".55" stroke-width="1.2"/>
 <path d="M270 441 L350 486" stroke="#f3ecdc" stroke-opacity=".3" stroke-width="1.1"/>
-<path d="M157 470 L196 398" stroke="#a6adff" stroke-opacity=".7" stroke-width="1.3"/>
+<path d="M157 470 L196 398" stroke="#e4ded4" stroke-opacity=".7" stroke-width="1.3"/>
 <!-- workstations -->
 %s%s%s%s%s%s%s%s
 <!-- role labels (mono, rotated to the isometric axes) -->
 <g font-family="'IBM Plex Mono',monospace" font-size="11" font-weight="500" letter-spacing="1.2" fill="#f3ecdc" fill-opacity=".85">
 <text transform="translate(216 352) rotate(28)">%s</text>
 <text transform="translate(392 452) rotate(28)">%s</text>
-<text transform="translate(150 565) rotate(-25.2)" fill="#a6adff">%s</text>
+<text transform="translate(150 565) rotate(-25.2)" fill="#e4ded4">%s</text>
 </g>
 <g stroke="#f3ecdc" stroke-opacity=".5" stroke-width="1.1">
 <rect x="204" y="342" width="9" height="9" transform="rotate(28 209 347)"/>
