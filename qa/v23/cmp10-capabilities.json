@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Analyse de fidélité visuelle — Harch Security (image 1) vs harmattan.ai (image 2).\n\nLa structure générale est bien reproduite : navigation centrale avec onglet actif en fond clair, CTA jaune à droite, méga-menu déroulant à deux panneaux, hero plein écran avec imagerie désertique/paneaux d'accentuation en mono majuscule, grand titre serif-like en bas à gauche, section « 01 » avec label square jaune et titre large, séparateurs horizontaux fins. Palette (noir/beige crème/jaune), casse et imagerie sont globalement fidèles.\n\nÉcarts résiduels :\n\n1. **Majeure** — Méga-menu : la référence utilise un panneau latéral droit à fond semi-transparent avec titre jaune de l'item actif, description, liens produits et mini-grille de noms en bas du panneau ; l'implémentation utilise une liste gauche à fond gris avec compteurs numériques et un panneau droit opaque plus dense (liste de liens indentée), sans la vignette de produits en bas à droite. La géométrie et le traitement de transparence diffèrent sensiblement.\n\n2. **Moyenne** — Hero : le titre de référence « Mission Capabilities » est blanc pur, plus grand, chevauchant le méga-menu et aligné au bord gauche extrême ; « Products » est en crème/beige, plus petit et décalé plus bas. Le sous-titre descriptif présent dans l'implémentation n'existe pas à la même position dans la référence, et la rangée de liens d'accentuation est positionnée différemment (pleine largeur à droite vs alignée sous le titre).\n\n3. **Faible** — Section « 01 » : dans la référence, le numéro « 01 » est petit et le bloc texte à droite occupe la colonne de droite avec une liste de fonctionnalités icônées ; dans l'implémentation le « 01 » est très grand (échelle typographique exagérée) et le contenu droit diffère structurellement (liste de domaines vs liste de points architecturaux).\n\nFIDÉLITÉ: 78%",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796228384,
+  "id": "20261203001933528836baf8b24df6",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261203001933528836baf8b24df6",
+  "usage": {
+    "completion_tokens": 490,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 5434,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5924
+  }
+}

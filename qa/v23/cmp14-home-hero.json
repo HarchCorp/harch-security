@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Comparaison fidélité visuelle — Harch Security vs harmattan.ai (home-hero).\n\nÉcarts résiduels les plus importants :\n\n1. Trait vertical décoratif manquant. La référence présente un fin trait vertical blanc partant du bord supérieur jusqu'au début du titre « BUILDING », au-dessus de la première ligne du H1. L'implémentation ne reproduit pas cet élément graphique. Sévérité : moyenne.\n\n2. Positionnement du bloc titre et de la flèche jaune. Dans la référence, le titre est légèrement décalé à droite du centre avec la flèche insérée à gauche de la dernière ligne (« FORCES ») alignée avec la ligne du bas. Dans l'implémentation, la flèche est placée à gauche de la ligne « PROVES » de façon proche mais le bloc titre est plus resserré et légèrement plus haut dans le viewport ; le ratio titre/sous-titre et l'espacement entre les deux diffèrent légèrement. Sévérité : faible.\n\n3. Carte de blog en bas à droite : proportions et indentation du texte. Dans la référence, la carte est plus compacte, le titre « BLOG » est aligné à gauche avec le badge carré, et le texte du titre s'étend sur trois lignes justifiées à gauche avec une croix de fermeture en haut à droite. L'implémentation présente un texte centré/indenté à droite, sans croix de fermeture visible, et des proportions de vignette différentes. Sévérité : faible.\n\nPoints conformes : chrome de navigation (logo à gauche, groupe de liens centré sur fond sombre semi-transparent, bouton CTA jaune vif en haut à droite avec flèche diagonale), palette générale (tons bruns/havane désaturés, jaune accent, blanc cassé), typographie titres en capitales sans-serif très grande avec flèche jaune diagonale, sous-titre en monospace capitales espacées sur deux lignes centré, imagerie plein écran de tempête/poussière avec assombrissement en bas de page, badge « BLOG » avec pastille jaune. Composition globale et hiérarchie très proches.\n\nFIDÉLITÉ: 92%",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796229588,
+  "id": "202612030039373933b3d29ab848d4",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612030039373933b3d29ab848d4",
+  "usage": {
+    "completion_tokens": 495,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 5435,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5930
+  }
+}

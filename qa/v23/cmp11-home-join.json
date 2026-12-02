@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **CTA inversés et style de boutons** (moyenne) — dans la référence, les boutons « Careers / Join us » sont compacts, texte à gauche avec flèche séparée à droite en monospace ; l'implémentation utilise des blocs blancs plus larges et réguliers avec flèche en coin, et l'ordre « Join us / Careers » est permuté.\n\n2. **Échelle et position de la typo hero** (moyenne) — le titre est nettement plus petit dans l'implémentation et positionné plus bas/droite ; dans la référence il est plus large, aligné avec les boutons directement sous le texte, occupant davantage la largeur du panneau droit.\n\n3. **Imagerie et cadre de la zone hero** (moyenne) — la référence montre une photo nette plein cadre allant jusqu'au bord droit avec un panneau sombre à droite ; l'implémentation est une image très floue/bruitée dans un conteneur à marges visibles sur les côtés, ce qui change la composition d'ensemble.\n\nFIDÉLITÉ: 84%",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796228633,
+  "id": "20261203002346b87964c70aeb467b",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261203002346b87964c70aeb467b",
+  "usage": {
+    "completion_tokens": 256,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 5436,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5692
+  }
+}

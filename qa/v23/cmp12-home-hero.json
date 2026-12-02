@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. Majeure — Typographie du titre hero : la référence présente des interlignes très serrés et des lignes décalées en retrait (effet pile de texte, avec barre verticale), tandis que l'implémentation a un interligne plus lâche et un alignement centré régulier, ce qui change la structure visuelle du bloc titre.\n2. Moyenne — Imagerie et cadrage de fond : la référence montre une route désertique au premier plan avec tornade à droite et teinte ambrée dominante ; l'implémentation montre une vue urbaine/ciel avec tornade à droite, plus claire et plus désaturée sur le tiers supérieur, ce qui modifie la lecture tonale globale du hero.\n3. Faible — Chrome de navigation et bouton : le bouton CTA jaune est nettement plus large et plus haut dans l'implémentation (grand pavé avec icône), la référence a un bouton plus compact ; la carte blog en bas à droite est aussi plus sobre (pastille jaune vs carré blanc, bouton de fermeture absent).\n\nFIDÉLITÉ: 88%",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796228932,
+  "id": "202612030028294a439a1c36c4475a",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612030028294a439a1c36c4475a",
+  "usage": {
+    "completion_tokens": 257,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 5435,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5692
+  }
+}

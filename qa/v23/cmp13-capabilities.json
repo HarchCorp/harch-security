@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **Écart majeur** — Titre de héros : « Products » en Image 1 est en quasi-totalité des caractères bas de casse avec empattements visibles et un poids léger ; « Mission Capabilities » en Image 2 est plus large, s'étendant sur toute la moitié gauche, avec une graisse similaire mais un corps effectif plus grand et un débordement tronqué par l'image. L'échelle et la longueur du titre diffèrent sensiblement, ce qui modifie la composition de la zone héros.\n\n2. **Écart moyen** — Méga-menu : dans l'Image 2, la colonne de gauche est une liste d'items avec un item actif surligné en jaune/olive, et un bloc descriptif séparé à droite contenant des tags produits en bas (Gobi, Gobi Tempest, Kalahari) ; dans l'Image 1, la liste de gauche a un item actif en surbrillance grise/brune, le panneau droit liste des sous-entrées (NGFW, WAF, DDoS) sans bloc de tags produits, et un bandeau de liens secondaires (Solutions ↘, Services ↘) apparaît sous le menu, absent de la référence. Structure de composant non identique.\n\n3. **Écart faible** — Chrome de navigation : l'Image 1 comporte un bouton « Get started » pleine largeur avec fond jaune et icône encadrée noire, tandis que l'Image 2 propose « Join us » avec icône flèche diagonale sans encadré noir ; la largeur du bouton et le traitement de l'icône diffèrent légèrement. De même, les liens d'accroche à droite du héros (NETWORK SECURITY ↘ etc.) sont en majuscules monospace dans l'Image 1, en casse mixte proportionnelle dans l'Image 2.\n\nFIDÉLITÉ: 78%",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796229220,
+  "id": "20261203003329736c00985e904ded",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261203003329736c00985e904ded",
+  "usage": {
+    "completion_tokens": 440,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 5434,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5874
+  }
+}

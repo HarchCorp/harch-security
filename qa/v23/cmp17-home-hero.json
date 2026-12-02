@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **Majeure — Palette de fond.** La référence présente un fond sombre, brune/sépia très contrasté (tempête de sable dramatique, texte blanc pur très lisible) ; l'implémentation est nettement plus claire, délavée, presque beige/gris laiteux, avec un titre blanc translucide qui manque de contraste. L'ambiance générale est trop pâle par rapport au rendu sombre et saturé attendu.\n\n2. **Moyenne — Traitement de l'image de fond et vignettage.** La référence a une photo nette, contrastée, avec un vignettage marqué sur les bords ; l'implémentation paraît sur-exposée/voilée (calque blanc), réduisant le rendu cinématographique de l'héro. De plus, la variante de paysage (ville/ciel nuageux vs désert/tempête) dilue la tonalité harmattan.\n\n3. **Moyenne — Chrome de navigation.** La barre de menu centrale de la référence est un bloc discret semi-transparent sans fond proéminent ; dans l'implémentation le conteneur gris clair est plus visible/opaque. Le bouton « Get started » jaune occupe un rectangle plus large que le « Join us » compact de la référence. Le widget blog en bas à droite est globalement conforme mais sans bouton de fermeture.\n\nFIDÉLITÉ: 78%",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796230154,
+  "id": "2026120300483116895edf905446c8",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026120300483116895edf905446c8",
+  "usage": {
+    "completion_tokens": 324,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 5435,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5759
+  }
+}

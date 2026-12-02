@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. Majeure : badges de catégorie — la référence affiche deux badges par carte (ex. « COMPANY » + « GENERAL ») avec carré jaune et fond translucide sombre ; l'implémentation n'en montre qu'un seul par carte, avec carré clair et pastille grise différente.\n2. Moyenne : cartes comportant un logo/texte superposé au centre (marque et logos partenaires visibles en surimpression) ; l'implémentation utilise des images brutes sans surimpression graphique, ce qui change le rendu des visuels.\n3. Faible : bouton « Read more » — la référence montre un bouton blanc compact avec flèche intégrée sur un seul bloc ; l'implémentation le scinde en deux segments (texte + bloc flèche séparé) avec un espacement plus large.\n\nFIDÉLITÉ: 78%",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796228685,
+  "id": "2026120300243916aa981d743e4fe1",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026120300243916aa981d743e4fe1",
+  "usage": {
+    "completion_tokens": 195,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 5434,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5629
+  }
+}

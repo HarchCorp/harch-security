@@ -2507,3 +2507,366 @@ body.v23[data-scene="sky"] .page-hero::after{
   .v23 .rail-sec .rail-nav{position:static;margin-top:1.4rem}
   .v23 .rail-head .rail-nav{position:static}
 }
+
+/* ---------- 28. v23 pass 16 : verdicts cmp9 (8 vues) ----------------------- */
+
+/* AUTONOMY (SCR-007) : nav liens simples sans conteneur sur la vue solutions - */
+body.v23[data-scene="sky"] .nav{background:transparent;border:0;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.v23[data-scene="sky"] .nav-item.is-current>summary>a{background:transparent;color:var(--txt-d)}
+body.v23[data-scene="sky"] .nav-item[open]>summary>a{background:transparent;color:var(--txt-d)}
+/* trame losange (texture diamant) sur le hero solutions */
+body.v23[data-scene="sky"] .page-hero::after{
+  background-image:
+    repeating-linear-gradient(45deg, rgba(238,233,229,.07) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(-45deg, rgba(238,233,229,.07) 0 1px, transparent 1px 26px);
+}
+/* iso : plaques contenues, centrées, sans débord */
+.v23 .iso-wrap{max-width:46rem}
+
+/* CAPABILITIES (SCR-003) : intro asymétrique « 01 » / liste des domaines ---- */
+.caps-grid{display:grid;grid-template-columns:minmax(0,.3fr) minmax(0,.7fr);gap:clamp(2rem,5vw,5rem);align-items:start}
+.caps-n{font-size:clamp(3.4rem,6vw,5.2rem);font-weight:500;line-height:1;color:var(--txt-d)}
+.caps-h2{font-size:clamp(1.9rem,3.2vw,2.9rem);font-weight:500;letter-spacing:-.01em;margin:.9rem 0 0}
+.caps-list{list-style:none;margin:1.7rem 0 0;padding:0}
+.caps-list li{display:flex;align-items:center;gap:1.1rem;padding:1rem 0;border-top:1px solid var(--hairline)}
+.caps-list li:last-child{border-bottom:1px solid var(--hairline)}
+.caps-i{color:var(--taupe);flex:none;display:inline-flex}
+.caps-txt{display:flex;align-items:baseline;gap:1.2rem;min-width:0}
+.caps-txt strong{font-size:1.0625rem;font-weight:500;color:var(--txt-d)}
+.caps-txt em{font-family:var(--mono);font-style:normal;font-size:.6875rem;letter-spacing:.06em;text-transform:uppercase;color:var(--txt-d-3);margin-left:auto;white-space:nowrap}
+@media (max-width:899.98px){
+  .caps-grid{grid-template-columns:1fr}
+  .caps-txt em{margin-left:0}
+}
+/* hero produits : titre crème pâle, échelle réduite (référence) */
+.v23 .page-hero--caps h1.t-page{color:#e9e1c2;font-size:clamp(2.2rem,5.4vw,5.4rem)}
+
+/* PRODUCTS-RAIL (SCR-005) : 4 cartes pleines, flèches épaisses, en-tête 1 ligne */
+@media (min-width:1050px){
+  .v23 .rail{grid-auto-columns:calc((100% - 5.25rem)/4);gap:1.75rem}
+}
+.v23 .dcard-body{padding:1.25rem 1.35rem 4.6rem}
+.dcard-more{position:absolute;right:1.35rem;bottom:1.4rem;width:2.5rem;height:2.5rem;
+  color:var(--txt-d);opacity:.85;transform:none;font-size:0}
+.dcard-more svg{width:100%;height:100%;display:block}
+.dcard:hover .dcard-more,.dcard:focus-visible .dcard-more{opacity:1;color:var(--acid)}
+.v23 .rail-head{flex-direction:row;align-items:baseline;justify-content:flex-start;gap:1.6rem;text-align:left}
+.v23 .rail-head .section-head{text-align:left;margin:0;display:flex;align-items:baseline;gap:1.6rem;max-width:none}
+.v23 .rail-h2{justify-content:flex-start}
+.v23 .rail-head .lede{display:inline;margin:0;max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* GET IN TOUCH (SCR-001/002) : 2 colonnes — label gauche, bloc droit -------- */
+.v23 .cta-in{grid-template-columns:minmax(0,.34fr) minmax(0,.66fr);align-items:start;gap:clamp(2rem,4vw,4rem)}
+.v23 .cta-band .cta-mark{display:none}
+.v23 .cta-band .btn-dark{background:var(--paper);color:var(--txt-l);margin-top:1.4rem}
+.v23 .cta-band .btn-dark::after{order:0;width:2rem;min-width:2rem;background-color:#0c0c0c;border:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23eee9e5' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E")}
+
+/* FOOTER : pas d'icônes sociales ni barre inférieure ; logo plus grand ------ */
+.v23 .footer-soc-block{display:none}
+.v23 .footer-legal-links{display:none}
+.v23 .footer-credits{display:none}
+.v23 .footer-legal{border-top:0;padding-top:0}
+.v23 .footer-brand svg{width:3.4rem;height:3.4rem}
+
+/* JOIN (SCR-001) : label en haut du panneau, titre + boutons en bas ---------- */
+.v23 .join-scrim .join-in{display:flex;flex-direction:column;align-items:stretch}
+.v23 .join-in .join-k{margin:0 0 auto}
+.v23 .join-copy{margin-top:auto}
+/* carré de flèche AVANT le libellé (référence) */
+.v23 .join-band .btn-light::after{order:-1}
+/* bouton Careers compact */
+.v23 .join-band .btn-careers>span,.v23 .join-band .btn-careers .btn-l{min-height:1.7rem;padding:0 .6rem;font-size:.78rem}
+.v23 .join-band .btn-careers::after{width:1.6rem;min-width:1.6rem}
+
+/* HERO (SCR-004) : carré noir + flèche acide AVANT « Get started » ---------- */
+.v23 .header .btn-acid::after{display:flex;order:-1;width:1.55rem;min-width:1.55rem}
+/* image hero plus claire, brume beige homogène (référence plus chaude) */
+.v23 .hero-home .hero-media video{filter:brightness(1.16) contrast(.84) sepia(.3) saturate(.72)}
+/* widget blog : vignette plus grande, arrondie, cadrée ; × bien visible */
+.widget-blog-thumb{width:7.2rem;border-radius:.4rem;border:1px solid rgba(238,233,229,.22);
+  padding:2px;background:rgba(12,12,12,.5)}
+.widget-blog-x{opacity:1;width:1.9rem;height:1.9rem;background:rgba(238,233,229,.08)}
+
+/* VISION (SCR-006) : bande visuelle chaude ~250px au-dessus du bloc beige ---- */
+.v23 .vision-sec{min-height:84svh;display:flex;flex-direction:column;justify-content:center}
+.v23 .vision-sec::before{content:"";position:absolute;top:0;left:0;right:0;height:15.6rem;
+  background:url("/assets/video/still-sand-04.jpg") center 35%/cover no-repeat;
+  filter:brightness(.94) sepia(.35) saturate(.7);
+  -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);
+  mask-image:linear-gradient(180deg,#000 55%,transparent)}
+
+/* BLOG (SCR-009) : badges gris translucides sans-serif (2 par carte) --------- */
+.v23 .blog-card .blog-cat,.v23 .blog-card .blog-date{
+  font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:0;text-transform:none;
+  background:rgba(60,56,50,.55);color:#eee9e5;padding:.42rem .85rem;border-radius:2px;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.v23 .blog-card .blog-cat::before{content:none}
+.v23 .blog-card .blog-cat::after{content:none}
+.v23 .blog-card .blog-meta{top:.85rem;left:.85rem;gap:.5rem}
+.v23 .blog-card h3{display:none}
+.v23 .blog-card .blog-infos{display:none}
+/* tuile sombre : fond photographique pleine hauteur, texte au-dessus */
+.v23 .blog-card--dark{position:relative}
+.blog-art--darkbg{position:absolute;inset:0;overflow:hidden}
+.blog-art--darkbg img{width:100%;height:100%;object-fit:cover;filter:brightness(.32) saturate(.6)}
+.v23 .blog-card--dark>a{position:relative;z-index:1}
+.v23 .blog-card--dark .blog-meta{position:absolute;top:.85rem;left:.85rem;margin:0}
+/* titre du hub plus grand (référence) */
+.v23 .page-hero--compact h1.t-page{font-size:clamp(2rem,3.4vw,3rem)}
+
+/* ---------- 29. v23 pass 17 : verdicts cmp10 -------------------------------- */
+
+/* VISION : bande brun foncé nette (pas beige floue) -------------------------- */
+.v23 .vision-sec::before{filter:brightness(.5) sepia(.22) saturate(.85)}
+/* widget mini : sombre translucide, sans vignette (référence) --------------- */
+.v23 .widget-blog--mini{background:rgba(12,12,12,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  color:var(--txt-d);border:1px solid rgba(238,233,229,.08);box-shadow:none;border-radius:.25rem}
+.v23 .widget-blog--mini .widget-blog-thumb{display:none}
+.v23 .widget-blog--mini .widget-blog-k{color:var(--txt-d-2)}
+.v23 .widget-blog--mini .widget-blog-k::before{background:var(--acid)}
+.v23 .widget-blog--mini .widget-blog-t{color:var(--txt-d)}
+.v23 .widget-blog--mini .widget-blog-x{color:var(--txt-d-3);background:transparent}
+.v23 .widget-blog--mini .widget-blog-body:hover .widget-blog-t{color:var(--white);text-decoration:underline}
+/* nav : conteneur supprimé à l'état défilé (liens simples, référence) -------- */
+.v23 .header.is-solid .nav{background:transparent;border:0;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* JOIN : média plein cadre, texte en surimpression directe (SCR-001) --------- */
+.v23 .join-band{min-height:clamp(34rem,70svh,46rem)}
+.v23 .join-scrim{background:linear-gradient(180deg,rgba(12,12,12,.5) 0%,rgba(12,12,12,.06) 42%,rgba(12,12,12,.6) 100%)}
+.v23 .join-scrim .join-in{width:100%;height:auto;min-height:0;margin:0;padding:clamp(2.2rem,4.5vw,3.6rem);
+  background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0;
+  display:flex;flex-direction:column}
+.v23 .join-in .join-k{margin:0 0 auto;align-self:flex-end}
+.v23 .join-copy{margin-top:auto;align-self:flex-end;max-width:40rem}
+/* boutons join compacts sur une ligne (référence) ---------------------------- */
+.v23 .join-band .btn-light>span,.v23 .join-band .btn-light .btn-l{min-height:1.9rem;padding:0 .65rem;font-size:.8125rem}
+.v23 .join-band .btn-light::after{width:1.8rem;min-width:1.8rem}
+
+/* CONTACT : bouton noir uni, flèche intégrée à GAUCHE (référence) ------------ */
+.v23 .cta-band .btn-dark{background:#0c0c0c;color:var(--txt-d)}
+.v23 .cta-band .btn-dark::after{order:-1;width:2rem;min-width:2rem;background-color:#1d1c1a;border:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23eee9e5' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E")}
+
+/* FOOTER : 3 colonnes x 2 rangées, grand logo, copyright à droite ------------- */
+.footer-cols{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v23 .footer-brand svg{width:4.4rem;height:4.4rem}
+.v23 .footer-legal{display:flex;justify-content:flex-end;align-items:center}
+.v23 .footer-legal p{margin:0}
+@media (max-width:1049.98px){.footer-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* BLOG : 3 colonnes égales, cartes hautes coupées par le bas (SCR-009) ------- */
+.v23 .blog-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+.v23 .blog-art{aspect-ratio:350/620}
+/* tags : rectangles à coins droits, puce carrée, capitales, sans date ------- */
+.v23 .blog-card .blog-cat{border-radius:0;font-size:.72rem;text-transform:uppercase;letter-spacing:.02em;
+  background:rgba(58,54,48,.6);color:#eee9e5;padding:.4rem .7rem;font-weight:700}
+.v23 .blog-card .blog-cat::before{content:"";width:.5em;height:.5em;background:#eee9e5;display:inline-block;margin-right:.55em;vertical-align:baseline}
+.v23 .blog-card .blog-date{display:none}
+/* en-tête hub resserré, titre plus petit (référence) ------------------------- */
+.v23 .page-hero--compact{padding-top:calc(3.2rem + 1.4rem);padding-bottom:1rem}
+.v23 .page-hero--compact h1.t-page{font-size:clamp(1.75rem,2.2vw,2.1rem)}
+
+/* CAPABILITIES : méga translucide, panneau titre acide, sans compteurs ------ */
+.v23 .mega{background:rgba(16,15,13,.82);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.mega-panel-h{color:var(--acid)}
+.mega-list .mega-n{display:none}
+.mega-panel-prods{display:grid;grid-template-columns:1fr 1fr;gap:.35rem .9rem}
+/* hero produits : titre blanc pur, plus grand, sans claim (référence) ------- */
+.v23 .page-hero--caps h1.t-page{color:var(--white);font-size:clamp(2.6rem,6.4vw,6.2rem)}
+.v23 .page-hero--caps .hero-claim{display:none}
+/* index « 01 » petit en mono (référence) ------------------------------------- */
+.caps-n{font-family:var(--mono);font-size:clamp(1.05rem,1.5vw,1.3rem);font-weight:500;letter-spacing:.04em}
+
+/* RAIL : en-tête CENTRÉ (icône + titre + sous-ligne), pas de to-top --------- */
+.v23 .rail-head{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.6rem}
+.v23 .rail-head .section-head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:.55rem;margin:0 auto;max-width:none}
+.v23 .rail-h2{justify-content:center}
+.v23 .rail-head .lede{display:block;margin:.1rem auto 0;max-width:70ch;white-space:normal;
+  text-align:center;overflow:visible;text-overflow:unset}
+.v23 .to-top{display:none}
+
+/* ---------- 30. v23 pass 18 : verdicts cmp11 -------------------------------- */
+
+/* BOUTONS : la cellule flèche redevient un segment EN LIGNE (la règle
+   absolute right:0 la rendait « détachée » à droite du fond) ----------------- */
+.v23 .btn::after{position:static;top:auto;right:auto;bottom:auto;margin:0}
+/* CTA navbar : carré noir + flèche acide AVANT le libellé, compact ---------- */
+.v23 .header .btn-acid>span,.v23 .header .btn-acid .btn-l{min-height:2rem;padding:0 .95rem;font-size:.875rem}
+.v23 .header .btn-acid::after{order:-1;width:1.8rem;min-width:1.8rem}
+/* Learn more (autonomy) : carré taupe foncé AVANT le libellé ---------------- */
+.v23 .page-hero--center .hero-cta .btn-primary::after{order:-1;background-color:#a2957f;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141311' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E")}
+/* Read more (blog) : un seul bloc blanc, flèche intégrée -------------------- */
+.v23 .page-hero--compact .hero-cta .btn-primary::after{background-color:var(--white);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230c0c0c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E")}
+
+/* HERO home : titre plus large et plus gras (référence ~2 lignes dominantes) - */
+.v23 .hero-home h1{font-size:clamp(4.6rem,7.2vw,7rem);font-weight:600;letter-spacing:-.02em}
+
+/* JOIN : panneau sombre droit rétabli, photo nette plein cadre -------------- */
+.v23 .join-scrim{background:none;padding:0}
+.v23 .join-scrim .join-in{width:min(34rem,38%);height:100%;min-height:0;margin:0 0 0 auto;
+  background:rgba(12,12,12,.88);backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0;
+  display:flex;flex-direction:column;padding:2.2rem 2.6rem}
+.v23 .join-in .join-k{margin:0 0 auto;align-self:flex-start}
+.v23 .join-copy{margin-top:auto;align-self:flex-start;max-width:100%}
+.v23 .join-band .join-h{font-size:clamp(2rem,3.6vw,3.1rem)}
+.v23 .join-band .btn-light::after{order:0}
+
+/* VISION : bande nette contrastée, coupure franche, ~340px ----------------- */
+.v23 .vision-sec::before{height:21rem;filter:brightness(.68) contrast(1.05) saturate(.85);
+  -webkit-mask-image:none;mask-image:none}
+/* widget mini : vignette rétablie, carte sombre translucide ---------------- */
+.v23 .widget-blog--mini .widget-blog-thumb{display:block;width:6.4rem}
+
+/* FOOTER : colonnes démarrées vers la moitié droite ------------------------- */
+.v23 .footer-grid{grid-template-columns:minmax(0,.28fr) minmax(0,.72fr)}
+/* bande beige plus basse, label proche du bord haut -------------------------- */
+.v23 .cta-band .cta-in{padding-block:clamp(1.5rem,2.8vw,2.4rem)}
+
+/* AUTONOMY : hero plus court, diagramme plus haut --------------------------- */
+.v23 .page-hero--center{padding-top:10rem}
+
+/* BLOG : deux badges (carré jaune + fond sombre translucide), marque centrée - */
+.v23 .blog-card .blog-cat,.v23 .blog-card .blog-date{
+  border-radius:0;background:rgba(12,12,12,.55);color:#eee9e5}
+.v23 .blog-card .blog-date{display:inline-flex}
+.v23 .blog-card .blog-cat::before{background:var(--acid)}
+.blog-mark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:1rem;font-weight:500;letter-spacing:.35em;text-transform:uppercase;
+  color:rgba(238,233,229,.92);z-index:1;pointer-events:none}
+
+/* RAIL : pas de compteur « 02 », cartes aérées, flèches discrètes au bord --- */
+.v23 .rail-sec .section-head h2::before{display:none;content:none}
+@media (min-width:1050px){
+  .v23 .rail{grid-auto-columns:calc((100% - 7.2rem)/4);gap:2.4rem}
+}
+.v23 .dcard-art{aspect-ratio:1/1.12}
+.v23 .rail-sec .rail-nav{top:50%;bottom:auto;right:var(--margin);transform:translateY(-50%)}
+.v23 .rail-btn{width:2.4rem;height:2.4rem;background:rgba(12,12,12,.6);
+  border:1px solid rgba(238,233,229,.14);color:var(--txt-d);border-radius:.25rem}
+
+/* ---------- 31. v23 pass 19 : verdicts cmp12 -------------------------------- */
+
+/* VISION : kicker SOUS la bande (padding-top > hauteur de bande) ------------ */
+.v23 .vision-sec{padding-top:calc(21rem + 2.4rem);padding-bottom:clamp(3.6rem,7vw,6.4rem)}
+.v23 .vision-sec::before{filter:brightness(.5) contrast(1.18) saturate(.72)}
+/* nav : la pill translucide RESTE à l'état défilé (référence vision) -------- */
+.v23 .header.is-solid .nav{background:rgba(12,12,12,.72);border:1px solid rgba(238,233,229,.07);
+  border-radius:.25rem;padding:.28rem;backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px)}
+/* CTA navbar plus compact (référence ~130x30) ------------------------------- */
+.v23 .header .btn-acid>span,.v23 .header .btn-acid .btn-l{min-height:1.8rem;padding:0 .75rem;font-size:.8125rem}
+.v23 .header .btn-acid::after{width:1.5rem;min-width:1.5rem}
+
+/* AUTONOMY : bouton Learn more compact, carré icône à droite -------------- */
+.v23 .page-hero--center .hero-cta{margin-top:1rem}
+.v23 .page-hero--center .hero-cta .btn-primary>span,.v23 .page-hero--center .hero-cta .btn-primary .btn-l{
+  min-height:1.9rem;padding:0 .85rem;font-size:.8125rem}
+.v23 .page-hero--center .hero-cta .btn-primary::after{order:0;width:1.7rem;min-width:1.7rem;
+  background-color:#a2957f;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141311' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E")}
+
+/* MEGA (SCR-003) : panneau descriptif sombre séparé, étroit, contour ------- */
+.v23 .mega-panel{background:rgba(12,12,12,.86);border:1px solid rgba(238,233,229,.12);
+  border-radius:.25rem;padding:1.3rem 1.5rem;max-width:23rem}
+.mega-panel-prods{display:flex;flex-direction:column;gap:.6rem}
+/* « View all » en bouton jaune plein (référence) --------------------------- */
+.mega-all-main{background:var(--acid);color:#0c0c0c;display:inline-block;
+  padding:.62rem 1.05rem;border-radius:.25rem;font-weight:600;font-size:.875rem}
+.mega-all-main:hover{background:#fdff77;color:#0c0c0c}
+
+/* JOIN : photo lumineuse nette + voile brun translucide --------------------- */
+.v23 .join-media video{filter:brightness(1.12) contrast(1.05) saturate(1.02) sepia(.1)}
+.v23 .join-scrim .join-in{background:rgba(30,24,17,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.v23 .join-in .join-k{margin:0 0 1rem;align-self:flex-start}
+.v23 .join-band .join-h{margin-top:0}
+.v23 .join-cta{margin-top:auto}
+/* flèches join : pastilles carrées sombres DÉTACHÉES à droite (référence) -- */
+.v23 .join-band .btn-light::after{background-color:#0c0c0c;margin-left:.5rem;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23eee9e5' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E")}
+
+/* ---------- 32. v23 pass 20 : verdicts cmp13 -------------------------------- */
+
+/* HERO produits : titre long grande échelle (référent « Mission Capabilities ») */
+.v23 .page-hero--caps h1.t-page{font-size:clamp(2.8rem,6.8vw,6.6rem);font-weight:600;
+  letter-spacing:-.015em;max-width:14ch;line-height:.92}
+
+/* MEGA : item actif surligné jaune ; produits du panneau en tags ------------- */
+.v23 .mega-list li.is-active a{background:var(--acid);color:#0c0c0c}
+.mega-panel-prods{display:flex;flex-wrap:wrap;gap:.4rem}
+.mega-panel-prods a{background:rgba(238,233,229,.09);padding:.32rem .6rem;border-radius:2px;
+  font-size:.75rem;color:var(--txt-d-2);display:inline-flex}
+.mega-panel-prods a:hover{background:rgba(238,233,229,.16);color:var(--txt-d)}
+
+/* CTA navbar : flèche acide SANS encadré noir (référence) --------------------- */
+.v23 .header .btn-acid::after{background-color:transparent;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230c0c0c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E")}
+
+/* ancres de domaine du hero : casse mixte proportionnelle (référence) -------- */
+.hero-anchors a{font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:.875rem;font-weight:500}
+
+/* RAIL : en-tête calé sur la colonne droite, cartes larges coupées,
+   flèches bas-droite, vignettes froides désaturées (référence) ---------------- */
+.v23 .rail-head{flex-direction:row;justify-content:flex-end;align-items:flex-start}
+.v23 .rail-head .section-head{max-width:46%;margin-left:auto;text-align:left;display:block}
+.v23 .rail-h2{justify-content:flex-start}
+.v23 .rail-head .lede{text-align:left;margin:.2rem 0 0;white-space:normal}
+@media (min-width:1050px){
+  .v23 .rail{grid-auto-columns:calc((100% - 6rem)/4.35);gap:2rem}
+}
+.v23 .rail-sec .rail-nav{top:auto;bottom:1.6rem;right:var(--margin);transform:none}
+.v23 .dcard-art img{filter:saturate(.55) brightness(.92) contrast(1.06)}
+.v23 .dcard{background:#0b0a09}
+
+/* BLOG : logo en filigrane (pas de texte), deux tags sans date --------------- */
+.v23 .blog-card .blog-date{display:none}
+.blog-mark{z-index:1}
+.blog-mark svg{width:4.5rem;height:auto;opacity:.95}
+
+/* ---------- 33. v23 pass 21 : verdicts cmp14 -------------------------------- */
+
+/* MEGA : item actif en TEXTE jaune (pas de fond plein), sous-entrées en
+   liste simple, « View all ↘ » en lien texte (référence) --------------------- */
+.v23 .mega-list li.is-active a{background:transparent;color:var(--acid)}
+.mega-panel-prods{display:flex;flex-direction:column;gap:.5rem}
+.mega-panel-prods a{background:transparent;padding:0;font-size:.875rem;border-radius:0}
+.mega-all-main{background:transparent;color:var(--txt-d);padding:0;font-weight:500;font-size:.875rem}
+.mega-all-main::after{content:"↘";margin-left:.55em;color:var(--acid)}
+
+/* HERO produits : titre UPPERCASE très grand, image plus claire (référent) ---- */
+.v23 .page-hero--caps h1.t-page{text-transform:uppercase;
+  font-size:clamp(3rem,7.4vw,7.2rem);line-height:.9;max-width:16ch}
+.v23 .page-hero--caps .page-hero-bg video{filter:brightness(1.14) saturate(.9)}
+
+/* RAIL : cartes pleine largeur (~4 visibles), en-tête aligné à gauche,
+   chevrons nus, fondu du bord droit (référence) ------------------------------ */
+@media (min-width:1050px){
+  .v23 .rail{grid-auto-columns:calc((100% - 4.5rem)/4.06);gap:1.5rem}
+}
+.v23 .rail-head{justify-content:flex-start}
+.v23 .rail-head .section-head{max-width:none;margin:0}
+.v23 .rail-btn{background:transparent;border:0}
+.v23 .rail{
+  -webkit-mask-image:linear-gradient(90deg,#000 95%,transparent 100%);
+  mask-image:linear-gradient(90deg,#000 95%,transparent 100%)}
+
+/* ---------- 34. v23 pass 22 : verdicts cmp15 -------------------------------- */
+
+/* HERO home : brume homogène claire — pas de vignette ni de grille ----------- */
+.v23 .hero-home .hero-media video{filter:brightness(1.3) contrast(.75) sepia(.32) saturate(.55)}
+.v23 .hero-home .ambient-veil{background:rgba(238,233,229,.16)}
+.v23 .hero-home .ambient-veil::after{display:none}
+/* caret vertical visible devant la première ligne (référence) ----------------- */
+.v23 .hero-home .hl .caret{display:inline-block}
+/* × du widget blog : barres bien visibles ------------------------------------- */
+.widget-blog-x{color:var(--txt-d)}
+.widget-blog-x::before,.widget-blog-x::after{background:currentColor}
+
+/* JOIN : titre + boutons GROUPÉS en bas de la colonne, pleine hauteur -------- */
+.v23 .join-band{min-height:100svh}
+.v23 .join-media video{filter:brightness(.92) contrast(1.12) saturate(.9)}
+.v23 .join-scrim .join-in{background:rgba(20,16,12,.62)}
+.v23 .join-in .join-k{margin:0 0 auto}
+.v23 .join-band .join-h{margin-top:0}
+.v23 .join-cta{margin-top:1.4rem}

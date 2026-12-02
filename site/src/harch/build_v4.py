@@ -182,39 +182,52 @@ def render_blog_hub(loc):
     chips = "".join('<button type="button" class="chip%s" data-blog-cat="%s" aria-pressed="%s">%s</button>'
                     % (" is-on" if c == "all" else "", c, "true" if c == "all" else "false", esc(l))
                     for c, l in cats)
-    # v23 pass 9 (SCR-009) : cartes dominées par l'image (portrait ~350/430),
-    # tag catégorie en haut à gauche SUR l'image, date mono sous l'image,
-    # titre court en heading-4 — structure card-blog du référent.
-    cards = []
-    for p in SEC.POSTS:
+    # v23 pass 16 (SCR-009) : deux badges gris translucides par carte
+    # (catégorie + date) sur l'image ; cartes purement imagées en vue grille.
+    # v23 pass 20 (SCR-009) : logo en filigrane (pas de texte mono), deux tags
+    # sans date, tuile sombre en 3e position de la rangée (référent).
+    if loc == "fr":
+        tag_company = "Entreprise"
+    else:
+        tag_company = "Company"
+
+    def post_card(p):
         cat = POST_CAT.get(p["slug"], "architecture")
         img = BLOG_IMG.get(p["slug"], BLOG_IMG_CAT.get(cat, "/assets/video/still-dunes-01.jpg"))
-        cards.append(
+        return (
             '<article class="card blog-card" data-cat="%s" data-q="%s">'
             '<a href="%s">'
             '<span class="blog-art" aria-hidden="true"><img src="%s" alt="" loading="lazy">'
-            '<span class="blog-meta"><span class="blog-cat blog-cat--%s">%s</span></span></span>'
-            '<span class="blog-infos"><span class="blog-date">%s</span></span>'
+            '<span class="blog-mark">%s</span>'
+            '<span class="blog-meta"><span class="blog-cat blog-cat--%s">%s</span>'
+            '<span class="blog-cat blog-cat--co">%s</span></span></span>'
             '<h3>%s</h3>'
             '</a></article>' % (
                 cat, esc((p[loc]["title"] + " " + p[loc]["claim"]).lower()),
                 u(loc, "/blog/" + p["slug"]), img,
-                cat, esc(cat_labels.get(cat, cat)),
-                esc(p["date"]), esc(p[loc]["title"])))
-    # v23 pass 14 (SCR-009) : tuile sombre en bord droit de la grille
+                T.logo_svg("blog-mark-logo", dark=False, small=True),
+                cat, esc(cat_labels.get(cat, cat)), esc(tag_company),
+                esc(p[loc]["title"])))
+
+    posts = list(SEC.POSTS)
+    cards = [post_card(p) for p in posts[:2]]
+    # tuile sombre : 3e position de la rangée (référence : fin de rangée sombre)
     cards.append(
         '<article class="card blog-card blog-card--dark" data-cat="all" data-q="%s">'
         '<a href="%s">'
-        '<span class="blog-meta"><span class="blog-cat blog-cat--all">%s</span></span>'
+        '<span class="blog-art--darkbg" aria-hidden="true"><img src="/assets/video/still-sand-04.jpg" alt="" loading="lazy"></span>'
+        '<span class="blog-meta"><span class="blog-cat blog-cat--all">%s</span>'
+        '<span class="blog-cat blog-cat--co">%s</span></span>'
         '<h3>%s</h3>'
         '<p>%s</p>'
         '<span class="card-more" aria-hidden="true">↘</span>'
         '</a></article>' % (
             esc((C.UI[loc]["footer"]["glossary"] + " reference definitions").lower()),
-            u(loc, "/resources/glossary"), esc(cat_labels["all"]),
+            u(loc, "/resources/glossary"), esc(cat_labels["all"]), esc(tag_company),
             C.UI[loc]["footer"]["glossary"],
             esc("44 reference terms, clearly defined." if loc == "en"
                 else "44 termes de référence, définis clairement.")))
+    cards += [post_card(p) for p in posts[2:]]
     # v23 pass 9 : outils de filtre SOUS la grille (référence : viewport de
     # départ = photos uniquement) ; compteur conservé pour l'accessibilité.
     blog_inner = (

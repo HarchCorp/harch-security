@@ -42,6 +42,7 @@ ICONS = {
  "key": '<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 4l3 3M13 7l3 3"/>',
  "monitor": '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>',
  "radar": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-6"/>',
+ "waves": '<path d="M2 10c2.7-3.4 5.3-3.4 8 0s5.3 3.4 8 0"/><path d="M2 15c2.7-3.4 5.3-3.4 8 0s5.3 3.4 8 0"/>',
  "spark": '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
  "doc": '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h6M10 16h6"/>',
  "users": '<circle cx="9" cy="9" r="3"/><path d="M4 20c0-3 2.2-5 5-5s5 2 5 5M16 7a3 3 0 010 6M15 20c0-2 .5-3.6 1.5-4.8"/>',
@@ -230,11 +231,8 @@ def _nav(loc, path=""):
         esc(g0_name), esc(g0_desc), panel_rows,
         u(loc, "/products/" + g0), esc(know))
     all_label = ui["footer"]["all_products"]
-    all_row = ('<div class="mega-all"><a class="mega-all-main" href="%s">%s</a>'
-               '<a href="%s">%s</a><a href="%s">%s</a></div>') % (
-        u(loc, "/products"), esc(all_label),
-        u(loc, "/solutions"), esc(ui["nav"]["solutions"]),
-        u(loc, "/services"), esc(ui["nav"]["services"]))
+    all_row = ('<div class="mega-all"><a class="mega-all-main" href="%s">%s</a></div>') % (
+        u(loc, "/products"), esc(all_label))
     products_mega = ('<div class="mega mega-prod">'
                      '<div class="mega-split"><ul class="mega-list">%s</ul>%s</div>'
                      '%s</div>') % ("".join(list_items), panel, all_row)
@@ -804,8 +802,9 @@ _DOMAIN_ART = {
 }
 
 def iso_layers(loc):
-    """v23 pass 13 (SCR-007) : deux dalles 3D empilées (faces pleines, line-work
-    blanc), callouts-badges beige + acide reliés par lignes directrices."""
+    """v23 pass 16 (SCR-007) : deux plaques iso MINCES au trait clair (pas de
+    faces remplies), contenues et centrées, connecteurs ancrés aux étiquettes
+    (lavande référent pour l'orchestration), viewBox sans débord."""
     if loc == "fr":
         b1 = "ORCHESTRATION DES MISSIONS"; b2 = "AUTONOMIE DE LA PLATEFORME"
     else:
@@ -820,35 +819,30 @@ def iso_layers(loc):
                 '<text x="28" y="20" fill="#0c0c0c">%s</text></g>') % (
             x, y, w, bg, esc(label))
 
-    c1 = chip(70, 62, b1, "#baae9b")    # beige (violet référent banni, P5)
-    c2 = chip(560, 62, b2, "#fcff55")   # acide
+    c1 = chip(64, 40, b1, "#b3a6d9")   # lavande mesurée sur le référent
+    c2 = chip(610, 506, b2, "#fcff55") # acide, en bas à droite (référent)
     svg = ('<svg viewBox="0 0 900 560" fill="none" role="img" '
            'aria-label="Two-layer autonomy model" class="iso-svg">'
            # -- dalle haute (MISSION ORCHESTRATION)
-           '<g stroke="#f3f1ec" stroke-width="1.6">'
-           '<path d="M170 250 L450 130 L730 250 L450 370 Z" fill="#15130f"/>'
-           '<path d="M170 250 L170 296 L450 416 L450 370 Z" fill="#1c1a14" stroke-opacity=".6"/>'
-           '<path d="M730 250 L730 296 L450 416 L450 370 Z" fill="#221f18" stroke-opacity=".6"/>'
+           '<g stroke="#f3f1ec" stroke-width="1.4">'
+           '<path d="M450 120 L250 210 L450 300 L650 210 Z"/>'
+           '<path d="M250 210 L250 240 L450 330 L450 300 Z" stroke-opacity=".6"/>'
+           '<path d="M650 210 L650 240 L450 330 L450 300 Z" stroke-opacity=".6"/>'
            '</g>'
-           # -- dalle basse (PLATFORM AUTONOMY), plus petite, empilée dessous
-           '<g stroke="#baae9b" stroke-width="1.6">'
-           '<path d="M235 392 L450 268 L665 392 L450 516 Z" fill="#191610"/>'
-           '<path d="M235 392 L235 438 L450 562 L450 516 Z" fill="#201c15" stroke-opacity=".6"/>'
-           '<path d="M665 392 L665 438 L450 562 L450 516 Z" fill="#262218" stroke-opacity=".6"/>'
+           # -- dalle basse (PLATFORM AUTONOMY), pile compacte dessous
+           '<g stroke="#f3f1ec" stroke-width="1.4" stroke-opacity=".9">'
+           '<path d="M450 330 L318 393 L450 456 L582 393 Z"/>'
+           '<path d="M318 393 L318 419 L450 482 L450 456 Z" stroke-opacity=".6"/>'
+           '<path d="M582 393 L582 419 L450 482 L450 456 Z" stroke-opacity=".6"/>'
            '</g>'
-           # -- connecteurs inter-dalles (lignes verticales directrices)
-           '<g stroke="#f3f1ec" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="4 6">'
-           '<path d="M450 416 L450 516"/><path d="M170 296 L235 392"/><path d="M730 296 L665 392"/>'
+           # -- connecteurs COUDÉS (angles droits) + ancrages carrés
+           '<g stroke="#f3f1ec" stroke-opacity=".8" stroke-width="1.3">'
+           '<path d="M236 70 V174 H330"/>'
+           '<path d="M600 506 V423 H582"/>'
            '</g>'
-           # -- connecteurs des badges vers les dalles
-           '<g stroke="#f3f1ec" stroke-opacity=".7" stroke-width="1.2" stroke-dasharray="3 6">'
-           '<path d="M250 96 L370 190"/><path d="M660 96 L620 350"/>'
-           '</g>'
-           '<g fill="#f3f1ec" fill-opacity=".9">'
-           '<rect x="444" y="124" width="12" height="12" transform="rotate(45 450 130)"/>'
-           '<rect x="164" y="244" width="12" height="12" transform="rotate(45 170 250)"/>'
-           '<rect x="724" y="244" width="12" height="12" transform="rotate(45 730 250)"/>'
-           '<rect x="444" y="510" width="12" height="12" transform="rotate(45 450 516)"/>'
+           '<g fill="#f3f1ec" fill-opacity=".95">'
+           '<rect x="324" y="168" width="12" height="12"/>'
+           '<rect x="576" y="417" width="12" height="12"/>'
            '</g>'
            '%s%s'
            '</svg>') % (c1, c2)
@@ -866,7 +860,7 @@ def domain_rail(loc):
         see = "Voir le domaine"
     else:
         k = "Products"
-        t = "Multi-domain by design"
+        t = "Multi-Domain By Design"
         lead = "Each domain carries its own map of capabilities — browse them, then step inside."
         see = "See domain"
     cards = []
@@ -899,7 +893,9 @@ def domain_rail(loc):
             ('<a class="dcard" href="%s"><div class="dcard-art">%s</div>'
              '<div class="dcard-body"><span class="dcard-k">%s</span>'
              '<span class="dcard-t">%s</span><span class="dcard-d">%s</span>'
-             '<span class="card-more" aria-hidden="true">↘</span></div></a>') % (
+             '<span class="card-more dcard-more" aria-hidden="true">'
+             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6 L18 18 M18 8 v10 H8"/></svg>'
+             '</span></div></a>') % (
             u(loc, "/products/" + gslug), art,
             esc(("%d capacités" % n if loc == "fr" else "%d capabilities" % n)),
             esc(GROUPS[gslug][loc == "fr"]),
@@ -926,7 +922,7 @@ def domain_rail(loc):
             '<div class="rail-head"><div class="section-head"><p class="eyebrow">%s</p>'
             '<h2 class="rail-h2"><span class="rail-h2-ico" aria-hidden="true">%s</span>%s</h2><p class="lede">%s</p></div>%s</div>'
             '<div class="rail" data-rail>%s</div></div></section>') % (
-        esc(k), icon("globe", "ico ico-sm"), esc(t), esc(lead), arrows, "".join(cards))
+        esc(k), icon("waves", "ico ico-sm"), esc(t), esc(lead), arrows, "".join(cards))
 
 # ---------------------------------------------------------------------------
 # Join band (careers — scrim panel over dark, reference anatomy)
@@ -941,14 +937,16 @@ def join_band(loc):
         st = "Harch Security is growing and hiring exacting engineers."
         d = ""
         c1 = "Careers"; c2 = "Join us"
-    art = ambient_video("real-dust-phoenix")
-    # v23 (SCR-001) : vidéo plein cadre, badge ■ en haut à droite, copy à droite
+    art = ambient_video("real-dunes")
+    # v23 pass 19 (SCR-001) : photo nette plein cadre + voile brun translucide
+    # droit ; label et titre en haut du panneau, CTA ancrés en bas.
     return ('<section class="join-band">'
             '<div class="join-media">%s</div>'
             '<div class="join-scrim"><div class="container join-in">'
-            '<div class="join-copy"><p class="eyebrow">%s</p><h2 class="join-h">%s</h2>%s'
-            '<div class="join-cta"><a class="btn btn-light btn-lg" href="%s"><span>%s</span></a>'
-            '<a class="btn btn-light btn-lg" href="%s"><span>%s</span></a></div></div>'
+            '<p class="eyebrow join-k">%s</p>'
+            '<h2 class="join-h">%s</h2>%s'
+            '<div class="join-cta"><a class="btn btn-light btn-careers" href="%s"><span>%s</span></a>'
+            '<a class="btn btn-light btn-lg" href="%s"><span>%s</span></a></div>'
             '</div></div></section>') % (
         art, esc(k), esc(st), ('<p class="join-d">%s</p>' % esc(d)) if d else "",
         u(loc, "/careers"), esc(c1), u(loc, "/get-started"), esc(c2))

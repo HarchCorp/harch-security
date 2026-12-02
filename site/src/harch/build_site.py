@@ -491,6 +491,9 @@ def render_home(loc):
 def render_products_hub(loc):
     ui = C.UI[loc]
     title = C.UI[loc]["nav"]["products"]  # v23 : titre court à l'échelle référence (4rem)
+    # v23 pass 20 : le h1 du hero reprend le titre LONG du référent
+    # (« Mission Capabilities » — s'étend sur la moitié gauche du hero).
+    h1_title = "Mission capabilities" if loc == "en" else "Capacités de mission"
     if loc == "fr":
         xp_t = "Explorer par domaine"
         xp_s = "Sept domaines, trente et une capacités — sélectionnez un domaine pour voir sa carte et ses capacités."
@@ -521,11 +524,34 @@ def render_products_hub(loc):
     # v23 pass 9 (SCR-003) : ancres de domaines ↘ bas-droite du hero
     domain_anchor_slugs = list(GROUPS)[:4]
     domain_anchors = [(GROUPS[g][loc == "fr"], u(loc, "/products/" + g)) for g in domain_anchor_slugs]
-    body = hero(loc, "Products" if loc == "en" else "Produits", title,
-                C.UI[loc]["buttons"]["see_all_products"] + "" if False else ("Complete capability coverage across seven security domains." if loc == "en" else "Une couverture complète sur sept domaines de sécurité."),
+    body = hero(loc, "", h1_title,
+                "Complete capability coverage across seven security domains." if loc == "en" else "Une couverture complète sur sept domaines de sécurité.",
                 u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["contact"],
                 scene="real-dunes", hero_cls="page-hero--caps",
-                anchors=domain_anchors)  # v23 pass 10 : pas de panneau latéral — hero vidéo plein cadre (SCR-003)
+                anchors=domain_anchors)  # v23 pass 16 (SCR-003) : pas d'eyebrow dans le hero — il descend dans la colonne de contenu
+    # v23 pass 16 (SCR-003) : intro asymétrique « 01 / MISSION CAPABILITIES » —
+    # index seul à gauche, eyebrow + liste des domaines (icône + sous-titre) à droite.
+    if loc == "fr":
+        caps_k = "Capacités de mission"
+        caps_h = xp_s
+        caps_noun = "capacités"
+    else:
+        caps_k = "Mission capabilities"
+        caps_h = xp_s
+        caps_noun = "capabilities"
+    caps_rows = "".join(
+        '<li><span class="caps-i">%s</span><span class="caps-txt">'
+        '<strong>%s</strong><em>%d %s</em></span></li>' % (
+            icon(GROUP_ICON[g], "ico ico-sm"), esc(GROUPS[g][loc == "fr"]),
+            len(prods_by_group.get(g, [])), caps_noun)
+        for g in GROUPS)
+    caps_intro = ('<section class="section caps-intro"><div class="container caps-grid">'
+                  '<div class="caps-n-col"><span class="caps-n">01</span></div>'
+                  '<div class="caps-list-col"><p class="eyebrow">%s</p><h2 class="caps-h2">%s</h2>'
+                  '<ul class="caps-list">%s</ul></div></div></section>') % (
+        esc(caps_k), esc(caps_h), caps_rows)
+    body += caps_intro
+
     # ---- Capability Explorer (rail + domain panels)
     rail = []
     panels = []
@@ -586,7 +612,7 @@ def render_products_hub(loc):
              '<div class="xp-view" data-view="xp">%s</div>'
              '<div class="xp-view" data-view="az" hidden>%s</div>') % (
         esc(view_l), esc(xp_t), esc(az_t), explorer, az_inner)
-    body += section(xp_t, inner, cls="tight", sub=xp_s)
+    body += section("", inner, cls="tight")  # v23 pass 16 : l'intro caps-intro porte le titre
     body += T.estate_map(loc)
     # v23 pass 9 (SCR-003) : la référence n'a pas de fil d'Ariane sur le hub —
     # le mega-menu ouvert marque la section active.

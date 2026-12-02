@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. Casse du titre hero : la référence « Mission Capabilities » est en title case sur une seule ligne à gauche, l'implémentation utilise deux lignes en capitales — sévérité moyenne.\n2. Ligne « ALL PRODUCTS (A-Z) ↘ » en monospace en bas du mega-menu au lieu du bloc jaune « View all ↘ » de la référence — sévérité moyenne.\n3. Panneau de droite du menu plus complet dans l'implémentation (liste de sous-capacités en plus du texte descriptif), et titres hero légèrement plus grands — sévérité faible.\n\nPalette, imagerie (fond désertique/militaire), chrome de navigation (onglet actif blanc, CTA jaune) et composants bas de page sont globalement conformes.\n\nFIDÉLITÉ: 86%",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796230023,
+  "id": "20261203004647a0d8128668ce45b4",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261203004647a0d8128668ce45b4",
+  "usage": {
+    "completion_tokens": 188,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 5434,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5622
+  }
+}

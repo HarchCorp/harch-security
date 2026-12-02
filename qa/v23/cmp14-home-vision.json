@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Analyse de fidélité visuelle — vue « home-vision », Harch Security vs harmattan.ai :\n\n**Structure générale :** très proche. Barre de navigation sombre en haut (logo à gauche, liens centrés, bouton jaune avec flèche diagonale à droite), bandeau vidéo/visuel brun en dessous avec notification de blog en haut à droite, puis section claire avec label « OUR VISION » (casse mono, carré précédant le texte), paragraphe manifeste centré en grande police, spinner/logo en filigrane sous le texte, fond clair se terminant par une bande sombre en bas. Palette et composition globalement fidèles.\n\n**Écarts résiduels :**\n\n1. **Hauteur et cadrage du bandeau visuel** — **majeure.** Le bandeau brun/violette occupe nettement moins de hauteur dans l'implémentation (~35 % de la zone utile) que dans la référence, où il descend plus bas ; la section « OUR VISION » démarre donc à une position différente, ce qui décale tout le rythme vertical de la page.\n\n2. **Bloc de notification blog en haut à droite** — **moyenne.** Dans la référence, la vignette chevauche le bandeau visuel et la barre de navigation, avec un titre plus long et un chevron visible ; dans l'implémentation, le bloc est entièrement sous la nav, avec une vignette plus grande et une carte plus resserrée. Positionnement relatif et proportions du composant divergent.\n\n3. **Largeur et césures du paragraphe manifeste** — **faible.** Le bloc de texte implémenté est légèrement plus large (cinq lignes avec césures différentes) et la police affiche un rendu un peu plus condensé que la référence, mais l'échelle, le graissage, l'alignement centré et l'interlignage restent très proches.\n\nPoints conformes notables : palette (brun chaud, jaune vif du bouton, fond crème), casse et style du label mono, chrome de navigation (groupement des liens dans un conteneur, bouton CTA jaune à droite avec flèche ↘), bande sombre terminale.\n\nFIDÉLITÉ: 88%",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796229601,
+  "id": "2026120300394935d18ac4e4d64271",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026120300394935d18ac4e4d64271",
+  "usage": {
+    "completion_tokens": 509,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 5436,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5945
+  }
+}

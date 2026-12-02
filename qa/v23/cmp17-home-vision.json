@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Audit de fidélité visuelle — Harch Security vs harmattan.ai (home-vision)\n\nPoints conformes : structure générale identique (barre sombre flottante avec logo à gauche, liens centrés, CTA jaune à droite avec flèche diagonale ; bandeau média/blog en haut à droite avec vignette et libellé « BLOG » ; section vision sur fond beige clair avec eyebrow mono « ■ OUR VISION » et grand paragraphe centré ; spinner/logo fantôme sous le texte ; bandeau sombre en pied de page). Palette (noir, jaune vif, beige, brun chaud), casse typographique et échelle du paragraphe vision sont bien reproduites.\n\nÉcarts résiduels :\n\n1. **Nav — hauteur et traitement des liens (moyenne)** : sur la référence, la barre de navigation est plus basse et les liens reposent directement sur la bande sombre continue sans encadré ; dans l'implémentation, les liens sont regroupés dans un bloc rectangulaire plus clair/en relief et la barre est plus épaisse, ce qui alourdit le chrome.\n\n2. **CTA — géométrie et contraste (moyenne)** : le bouton « Get started » est plus large, avec un remplissage jaune plein et un libellé plus petit ; la référence montre un bouton plus compact, aux coins légèrement plus arrondis, avec la flèche et le texte plus resserrés. L'échelle relative du CTA dans la barre diffère visiblement.\n\n3. **Bandeau blog — proportions et fond de hero (faible)** : la carte média en haut à droite est plus haute et plus large dans l'implémentation, avec un bloc de texte sur trois lignes vs deux, et le dégradé brun du hero est plus clair/plus uniforme que la référence, qui est plus sombre et texturée.\n\nFIDÉLITÉ: 88%",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796230163,
+  "id": "20261203004914532c4eb0ce214431",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261203004914532c4eb0ce214431",
+  "usage": {
+    "completion_tokens": 433,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 5436,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5869
+  }
+}

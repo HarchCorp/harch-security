@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. Échelle du titre héros : le titre de la référence occupe nettement plus de largeur (≈ 700 px sur trois lignes massives) tandis que l'implémentation est plus petite et plus resserrée ; sévérité moyenne.\n2. Curseur/caret blanc à gauche de la première ligne du titre, présent dans la référence et absent de l'implémentation (qui possède l'icône dans le bouton nav, non présente dans la référence) ; sévérité faible.\n3. Fond vidéo : la référence montre une route désertique avec tempête de sable nettement visible au premier plan ; l'implémentation utilise une image plus sombre et brumeuse avec horizon urbain, rendant la scène moins lisible et plus floue ; sévérité moyenne.\n\nFIDÉLITÉ: 91%",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796228323,
+  "id": "20261203001837f72974768d474174",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261203001837f72974768d474174",
+  "usage": {
+    "completion_tokens": 189,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 5435,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5624
+  }
+}

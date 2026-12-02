@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Audit de fidélité visuelle — vue « home-contact » (section contact + footer).\n\nLa structure générale est bien reproduite : bande « GET IN TOUCH » beige avec titre à puce carrée et label monospace, bloc de texte aligné à droite avec CTA noir, puis footer noir sur quatre colonnes (NAVIGATE / JOIN US / LOCATIONS, puis LEGALS / PRESS / CERT), copyright monospace en bas à droite. La palette (beige #c9b899 env., noir profond, texte crème), la casse des labels (monospace uppercase) et l'ordre des blocs correspondent.\n\nÉcarts résiduels :\n\n1. **Style du CTA « Contact us » — majeure.** La référence utilise un petit bouton noir plat et compact avec la flèche placée à gauche du libellé ; l'implémentation présente un bouton nettement plus grand, aux coins arrondis, avec la flèche isolée dans une tuile à droite. Le gabarit et le poids visuel du composant clé de la section divergent.\n\n2. **Logo du footer — moyenne.** La référence affiche une icône spirale blanche suivie d'un mot-symbole « Harmattan AI » en gras, de grande taille ; l'implémentation montre un petit pictogramme circulaire pointillé avec un libellé plus petit et bicolore. L'emplacement est correct mais l'emprise et le style du logo diffèrent sensiblement.\n\n3. **Géométrie des boutons d'en-tête et densité des colonnes — faible.** Les boutons « Careers » / « Join us » en haut sont des rectangles à coins vifs dans l'implémentation contre des pilules arrondies dans la référence ; par ailleurs les colonnes du footer sont légèrement plus resserrées et le bloc de texte de la section contact plus étroit, modifiant marginalement le rythme horizontal.\n\nFIDÉLITÉ: 88%",
+        "reasoning_content": "Compare. Similarities high. Differences: CTA button style (reference: flat black small button, arrow left; impl: large rounded button with arrow tile). Logo (spiral icon + large bold text vs small circular icon + smaller two-tone text). Contact CTA arrow position and button shape/size. Also section paddings/hero image crop. Three écarts:\n\n1. Style du bouton CTA \"Contact us\" — majeure (impl: grand bouton sombre arrondi avec tuile flèche; ref: petit bouton noir plat, flèche à gauche).\n2. Logo footer — moyenne (ref: icône spirale blanche + mot-symbole gras grand; impl: petit pictogramme circulaire + texte plus petit, deux tons).\n3. Densité/échelle des sections — faible/moyenne (colonnes plus resserrées, largeur du bloc texte, lien LinkedIn flèche, pill button Careers/Join us rounding).\n\nActually buttons Careers/Join us pills vs rectangles — visible top. Put that. Score ~88%.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796229633,
+  "id": "202612030040172173d96b0dcf4ba0",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612030040172173d96b0dcf4ba0",
+  "usage": {
+    "completion_tokens": 653,
+    "completion_tokens_details": {
+      "reasoning_tokens": 223
+    },
+    "prompt_tokens": 5435,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 6088
+  }
+}
