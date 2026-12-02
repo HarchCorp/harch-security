@@ -618,10 +618,17 @@ def _group_compare(loc, gslug, prods):
             '<div class="cmp-grid">%s</div></div></section>') % (
         esc(t), esc(s), "".join(cols))
 
+# Scènes d'ambiance par domaine (protocole v22) : plus d'accent unique ni
+# d'acide — chaque hub vit dans sa propre ambiance (sahara / terre / ciel…).
+_DOMAIN_SCENE = {
+ "network-security": "earth", "sase-zero-trust": "sky", "endpoint-xdr": "terra",
+ "security-operations": "night", "cloud-security": "dusk",
+ "identity-security": "sahara", "ai-security": "void",
+}
 _DOMAIN_ACCENT = {
- "network-security": "#baae9b", "sase-zero-trust": "#a6adff", "endpoint-xdr": "#c1ae99",
- "security-operations": "#fcff55", "cloud-security": "#7a8185",
- "identity-security": "#baae9b", "ai-security": "#a6adff",
+ "network-security": "#c1ae99", "sase-zero-trust": "#97b4ce", "endpoint-xdr": "#9a7c65",
+ "security-operations": "#7a8185", "cloud-security": "#baa494",
+ "identity-security": "#d8b878", "ai-security": "#e9e4db",
 }
 
 def _signature_for_group(loc, gslug):
@@ -1587,7 +1594,7 @@ def main():
     W("vercel.json", VERCEL)
     # static assets from the generator's own assets/ (shipped with the repo)
     import shutil
-    for sub in ("css", "js"):
+    for sub in ("css", "js", "video"):
         src = os.path.join(BASE, "assets", sub)
         dst = os.path.join(OUT, "assets", sub)
         if not os.path.isdir(src):

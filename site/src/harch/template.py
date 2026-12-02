@@ -2,7 +2,7 @@
 """Harch Security — HTML layout templates and shared components.
 
 v21 design system “Basalte”: warm near-black #0c0c0c + bone #eee9e5 rhythm,
-periwinkle #a6adff accent with sage #71865d data tones (acid yellow retired),
+periwinkle var(--aur, #f3f1ec) accent with sage #71865d data tones (acid yellow retired),
 Figtree + IBM Plex Mono, fixed 16px rem scale (sentence-case headlines),
 ■ mono eyebrows, split-cell buttons, hairline feature lists, floating pill
 nav, “Prisme” gradient-orbit logo, aurora animated backdrops. No footage,
@@ -77,34 +77,39 @@ def page_url(loc, path=""):
 
 # ---------------------------------------------------------------------------
 # Brand mark — v21 “Prisme”: gradient orbit + sheared H monogram + node diamond.
-# Layered color planes (sage → periwinkle), slow rotating dashed orbit.
+# Abstract mark — no letters. Sonar waves + dashed orbit + scene-tinted node.
+import itertools as _it
 import math as _math
 
-_logo_seq = itertools.count(1)
+_logo_seq = _it.count(1)
 
 def logo_svg(cls="logo-mark", dark=True, small=False):
-    """Prisme mark — gradient orbit, sheared H, terminal node. Original geometry."""
-    n = next(_logo_seq)
-    gid = "prisme-g-%d" % n
-    node = "#a6adff" if dark else "#5f68c9"
+    """« Signal » mark — concentric wave arcs, dashed orbit, living node.
+    Ultra-minimal, letter-free. Monochrome currentColor; the node dot is
+    tinted by the page scene via CSS (.sig-node uses var(--accent))."""
+    next(_logo_seq)
     return (
-        '<svg class="%s" viewBox="0 0 32 32" fill="none" aria-hidden="true">'
-        '<defs>'
-        '<linearGradient id="%s-orb" x1="5" y1="27" x2="27" y2="5" gradientUnits="userSpaceOnUse">'
-        '<stop offset="0" stop-color="#71865d"/><stop offset=".5" stop-color="#8fa074"/>'
-        '<stop offset="1" stop-color="#a6adff"/></linearGradient>'
-        '<linearGradient id="%s-gly" x1="8" y1="24" x2="24" y2="8" gradientUnits="userSpaceOnUse">'
-        '<stop offset="0" stop-color="#8b8ff2"/><stop offset="1" stop-color="#a6adff"/></linearGradient>'
-        '</defs>'
-        '<circle class="prisme-orbit" cx="16" cy="16" r="13.4" stroke="url(#%s-orb)" '
-        'stroke-width="1.2" stroke-dasharray="3.4 6"/>'
-        '<g class="prisme-glyph" stroke="url(#%s-gly)" stroke-width="2.7" stroke-linecap="round" '
-        'transform="rotate(-10 16 16)" stroke-linejoin="round">'
-        '<path d="M11.7 10.6 v10.8"/><path d="M20.3 10.6 v10.8"/><path d="M11.7 15.7 h8.6"/>'
-        '</g>'
-        '<rect class="prisme-node" x="23.3" y="4.3" width="4.4" height="4.4" '
-        'transform="rotate(45 25.5 6.5)" fill="%s"/>'
-        '</svg>') % (cls, gid, gid, gid, gid, node)
+        '<svg class="%(c)s sig-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">'
+        # dashed orbit — slow rotation (CSS .sig-orbit)
+        '<circle class="sig-orbit" cx="16" cy="16" r="13.2" stroke="currentColor"'
+        ' stroke-opacity=".4" stroke-width="1.1" stroke-dasharray="2.4 5.2"/>'
+        # wave arcs — sonar ping opening up-right, all endpoints on the 45° ray
+        '<g class="sig-wave sig-w1" stroke="currentColor" stroke-width="1.8"'
+        ' stroke-linecap="round" stroke-opacity=".95">'
+        '<path d="M16 16 A 4.6 4.6 0 0 1 19.7 12.3"/></g>'
+        '<g class="sig-wave sig-w2" stroke="currentColor" stroke-width="1.5"'
+        ' stroke-linecap="round" stroke-opacity=".58">'
+        '<path d="M16 16 A 8.6 8.6 0 0 1 22.5 9.5"/></g>'
+        '<g class="sig-wave sig-w3" stroke="currentColor" stroke-width="1.2"'
+        ' stroke-linecap="round" stroke-opacity=".32">'
+        '<path d="M16 16 A 12.6 12.6 0 0 1 25.3 6.7"/></g>'
+        # node — the only warm/colored element, breathes (CSS .sig-node)
+        '<circle class="sig-node" cx="16" cy="16" r="2.1" fill="currentColor"/>'
+        # arrow on the orbit — direction of rotation (CSS .sig-tip)
+        '<path class="sig-tip" d="M13.6 2.9 h4.6 l-1.7 -1.7 m1.7 1.7 l-1.7 1.7"'
+        ' stroke="currentColor" stroke-width="1.3" stroke-linecap="round"'
+        ' stroke-linejoin="round" stroke-opacity=".75" fill="none"/>'
+        '</svg>') % {"c": cls}
 
 # ---------------------------------------------------------------------------
 def _head(loc, path, title, desc):
@@ -350,24 +355,37 @@ def _h1(title):
 # reduced-motion aware. Replaces the v19/v20 footage layer.
 # Deux étages : blobs dérivants + anneau orbital en line-work (mouvement lent,
 # sans gimmick) pour habiter la moitié droite du hero.
+def ambient_video(scene="sahara", sources=None, cls=""):
+    """Hero vidéo d'ambiance full-bleed (protocole v22) : vidéo générée par
+    scène (research/videos), silencieuse, loop, poster en fallback.
+    `sources` : liste (srcset-like) de (url, media) optionnelle."""
+    if sources is None:
+        sources = ["/assets/video/ambient-%s.mp4" % scene]
+    srcs = "".join('<source src="%s">' % esc(s) for s, _m in sources) if sources and isinstance(sources[0], (list, tuple)) \
+        else "".join('<source src="%s">' % esc(s) for s in sources)
+    return ('<div class="ambient-video %s" aria-hidden="true">'
+            '<video muted autoplay loop playsinline preload="metadata"'
+            ' poster="/assets/video/poster-%s.jpg">%s</video>'
+            '<div class="ambient-veil"></div></div>') % (esc(cls), esc(scene), srcs)
+
 def aurora():
     orbit = ("<svg class='aurora-orbit' viewBox='0 0 800 800' aria-hidden='true' preserveAspectRatio='xMidYMid meet'>"
              "<g class='orb-spin orb-1'>"
-             "<circle cx='400' cy='400' r='372' fill='none' stroke='#a6adff' stroke-opacity='.28' stroke-width='1' stroke-dasharray='3 9'/></g>"
+             "<circle cx='400' cy='400' r='372' fill='none' stroke='var(--aur, #f3f1ec)' stroke-opacity='.28' stroke-width='1' stroke-dasharray='3 9'/></g>"
              "<g class='orb-spin orb-2'>"
-             "<circle cx='400' cy='400' r='296' fill='none' stroke='#8fa074' stroke-opacity='.3' stroke-width='1' stroke-dasharray='2 12'/></g>"
+             "<circle cx='400' cy='400' r='296' fill='none' stroke='var(--aur, #f3f1ec)' stroke-opacity='.3' stroke-width='1' stroke-dasharray='2 12'/></g>"
              "<g class='orb-spin orb-3'>"
-             "<circle cx='400' cy='400' r='218' fill='none' stroke='#baae9b' stroke-opacity='.26' stroke-width='1' stroke-dasharray='1 10'/></g>"
-             "<circle cx='400' cy='400' r='140' fill='none' stroke='#a6adff' stroke-opacity='.34' stroke-width='1.1'/></g>"
+             "<circle cx='400' cy='400' r='218' fill='none' stroke='var(--aur, #f3f1ec)' stroke-opacity='.26' stroke-width='1' stroke-dasharray='1 10'/></g>"
+             "<circle cx='400' cy='400' r='140' fill='none' stroke='var(--aur, #f3f1ec)' stroke-opacity='.34' stroke-width='1.1'/></g>"
              "<g class='orb-spin orb-3'>"
-             "<path d='M400 60 A340 340 0 0 1 740 400' fill='none' stroke='#d8b878' stroke-opacity='.4' stroke-width='1.3'/></g>"
+             "<path d='M400 60 A340 340 0 0 1 740 400' fill='none' stroke='var(--aur, #f3f1ec)' stroke-opacity='.4' stroke-width='1.3'/></g>"
              "<g class='orb-spin orb-2'>"
-             "<path d='M400 132 A268 268 0 0 0 132 400' fill='none' stroke='#a6adff' stroke-opacity='.42' stroke-width='1.3'/></g>"
+             "<path d='M400 132 A268 268 0 0 0 132 400' fill='none' stroke='var(--aur, #f3f1ec)' stroke-opacity='.42' stroke-width='1.3'/></g>"
              "<g fill='#f3f1ec' fill-opacity='.55'>"
              "<rect x='396' y='24' width='8' height='8' transform='rotate(45 400 28)'/></g>"
-             "<g fill='#a6adff' fill-opacity='.7'>"
+             "<g fill='var(--aur, #f3f1ec)' fill-opacity='.7'>"
              "<rect x='528' y='268' width='9' height='9' transform='rotate(45 532 272)'/></g>"
-             "<g fill='#d8b878' fill-opacity='.55'>"
+             "<g fill='var(--aur, #f3f1ec)' fill-opacity='.55'>"
              "<rect x='260' y='510' width='8' height='8' transform='rotate(45 264 514)'/></g>"
              "<g stroke='#f3f1ec' stroke-opacity='.16' stroke-dasharray='2 7'>"
              "<path d='M528 272 L740 400'/><path d='M264 514 L132 400'/></g>"
@@ -382,10 +400,11 @@ def aurora():
             '</div>') % orbit
 
 # ---------------------------------------------------------------------------
-def hero_home(loc, lines, sub, proof, primary_href, primary_label, secondary_href, secondary_label, news=None):
-    """Homepage hero — aurora backdrop, editorial headline, corner index.
-    v21: no footage, no floating news card, no ticker."""
-    out = ['<section class="hero hero-home"><div class="hero-media">%s</div>' % aurora()]
+def hero_home(loc, lines, sub, proof, primary_href, primary_label, secondary_href, secondary_label, news=None, scene=None):
+    """Homepage hero — ambient video backdrop, editorial headline, corner index.
+    v22 « Calque » : vidéo d'ambiance full-bleed (large), scènes par page."""
+    sc = scene or "sahara"
+    out = ['<section class="hero hero-home"><div class="hero-media">%s</div>' % ambient_video(sc)]
     out.append('<div class="container"><div class="hero-copy">')
     out.append('<h1>')
     for ln in lines:
@@ -415,11 +434,13 @@ def hero_home(loc, lines, sub, proof, primary_href, primary_label, secondary_hre
 # ---------------------------------------------------------------------------
 # Inner-page hero
 def hero(loc, eyebrow, title, claim, primary_href, primary_label,
-         secondary_href=None, secondary_label=None, promo=None, proof=None, art=None, film=None):
-    """v21 — film param conservé pour compat, ignoré (aucune vidéo)."""
+         secondary_href=None, secondary_label=None, promo=None, proof=None, art=None, film=None, scene=None):
+    """v22 « Calque » — hero des pages internes : vidéo d'ambiance de la scène
+    de la page (film param ignoré, conservé pour compat)."""
     grid = '<div class="page-hero-grid">' if art else ''
     close = '</div>' if art else ''
-    out = ['<section class="page-hero bg-grid"><div class="page-hero-bg" aria-hidden="true"></div><div class="container">%s<div class="hero-copy">' % (grid,)]
+    bg = ambient_video(scene or "void", cls="ambient-video--page")
+    out = ['<section class="page-hero bg-grid"><div class="page-hero-bg" aria-hidden="true">%s</div><div class="container">%s<div class="hero-copy">' % (bg, grid)]
     if eyebrow:
         out.append('<p class="eyebrow">%s</p>' % esc(eyebrow))
     out.append('<h1 class="t-page">%s</h1>' % _h1(title))
@@ -469,10 +490,10 @@ def families_art(loc):
 <path d="M150 96 L150 112 L260 175 L260 159 Z" fill="#1b1913" stroke="#e4ded4" stroke-opacity=".55" stroke-width="1.2"/>
 <path d="M370 96 L370 112 L260 175 L260 159 Z" fill="#221f18" stroke="#e4ded4" stroke-opacity=".55" stroke-width="1.2"/>
 <path d="M150 112 L260 175 L370 112" fill="none" stroke="#e4ded4" stroke-opacity=".6" stroke-width="1.3"/>
-<path d="M150 208 L260 145 L370 208 L260 271 Z" fill="#17150f" stroke="#a6adff" stroke-width="1.5"/>
-<path d="M150 208 L150 224 L260 287 L260 271 Z" fill="#1d1a13" stroke="#a6adff" stroke-opacity=".55" stroke-width="1.2"/>
-<path d="M370 208 L370 224 L260 287 L260 271 Z" fill="#24211a" stroke="#a6adff" stroke-opacity=".55" stroke-width="1.2"/>
-<path d="M150 224 L260 287 L370 224" fill="none" stroke="#a6adff" stroke-opacity=".6" stroke-width="1.3"/>
+<path d="M150 208 L260 145 L370 208 L260 271 Z" fill="#17150f" stroke="var(--aur, #f3f1ec)" stroke-width="1.5"/>
+<path d="M150 208 L150 224 L260 287 L260 271 Z" fill="#1d1a13" stroke="var(--aur, #f3f1ec)" stroke-opacity=".55" stroke-width="1.2"/>
+<path d="M370 208 L370 224 L260 287 L260 271 Z" fill="#24211a" stroke="var(--aur, #f3f1ec)" stroke-opacity=".55" stroke-width="1.2"/>
+<path d="M150 224 L260 287 L370 224" fill="none" stroke="var(--aur, #f3f1ec)" stroke-opacity=".6" stroke-width="1.3"/>
 <path d="M150 320 L260 257 L370 320 L260 383 Z" fill="#191610" stroke="#c1ae99" stroke-width="1.5"/>
 <path d="M150 320 L150 336 L260 399 L260 383 Z" fill="#201c15" stroke="#c1ae99" stroke-opacity=".55" stroke-width="1.2"/>
 <path d="M370 320 L370 336 L260 399 L260 383 Z" fill="#262218" stroke="#c1ae99" stroke-opacity=".55" stroke-width="1.2"/>
@@ -486,7 +507,7 @@ def families_art(loc):
 </g>
 <g font-family="'IBM Plex Mono',monospace" font-size="12" font-weight="500" letter-spacing="1.3">
 <text transform="translate(160 104) rotate(-25.2)" fill="#e4ded4">%s</text>
-<text transform="translate(160 216) rotate(-25.2)" fill="#a6adff">%s</text>
+<text transform="translate(160 216) rotate(-25.2)" fill="var(--aur, #f3f1ec)">%s</text>
 <text transform="translate(160 328) rotate(-25.2)" fill="#c1ae99">%s</text>
 </g>
 <g font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="500" letter-spacing="1.1" fill="#f3ecdc" fill-opacity=".85">
@@ -509,7 +530,7 @@ def sectors_art(loc):
 <path d="M260 282 L260 304 M478 152 L478 174 M42 152 L42 174" stroke="#f3ecdc" stroke-opacity=".5" stroke-width="1.2"/>
 <path d="M42 174 L260 304 L478 174" stroke="#f3ecdc" stroke-opacity=".55" stroke-width="1.3"/>
 <!-- one dashed zone per sector (3x3 isometric tiling of the face) -->
-<g stroke="#a6adff" stroke-width="1.4" stroke-dasharray="4 5" fill="none">
+<g stroke="var(--aur, #f3f1ec)" stroke-width="1.4" stroke-dasharray="4 5" fill="none">
 <path d="M260 132 L294 152 L260 172 L226 152 Z"/>
 <path d="M300 155 L334 175 L300 195 L266 175 Z"/>
 <path d="M220 109 L254 129 L220 149 L186 129 Z"/>
@@ -520,8 +541,8 @@ def sectors_art(loc):
 <path d="M340 132 L374 152 L340 172 L306 152 Z"/>
 <path d="M140 132 L174 152 L140 172 L106 152 Z"/>
 </g>
-<g fill="#a6adff"><rect x="256" y="148" width="8" height="8"/></g>
-<g font-family="'IBM Plex Mono',monospace" font-size="16" font-weight="500" letter-spacing="1.2" fill="#a6adff">
+<g fill="var(--aur, #f3f1ec)"><rect x="256" y="148" width="8" height="8"/></g>
+<g font-family="'IBM Plex Mono',monospace" font-size="16" font-weight="500" letter-spacing="1.2" fill="var(--aur, #f3f1ec)">
 <text x="408" y="139">%s</text>
 </g>
 <g font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="500" letter-spacing="1.2" fill="#f3ecdc" fill-opacity=".85">
@@ -550,15 +571,15 @@ def services_art(loc):
 <path d="M260 282 L260 304 M478 152 L478 174 M42 152 L42 174" stroke="#f3ecdc" stroke-opacity=".5" stroke-width="1.2"/>
 <path d="M42 174 L260 304 L478 174" stroke="#f3ecdc" stroke-opacity=".55" stroke-width="1.3"/>
 <!-- one dashed zone per journey stage (frame, assess, deploy, operate, drill) -->
-<g stroke="#a6adff" stroke-width="1.4" stroke-dasharray="4 5" fill="none">
+<g stroke="var(--aur, #f3f1ec)" stroke-width="1.4" stroke-dasharray="4 5" fill="none">
 <path d="M260 132 L294 152 L260 172 L226 152 Z"/>
 <path d="M300 109 L334 129 L300 149 L266 129 Z"/>
 <path d="M300 155 L334 175 L300 195 L266 175 Z"/>
 <path d="M220 109 L254 129 L220 149 L186 129 Z"/>
 <path d="M220 155 L254 175 L220 195 L186 175 Z"/>
 </g>
-<g fill="#a6adff"><rect x="256" y="148" width="8" height="8"/></g>
-<g font-family="'IBM Plex Mono',monospace" font-size="16" font-weight="500" letter-spacing="1.2" fill="#a6adff">
+<g fill="var(--aur, #f3f1ec)"><rect x="256" y="148" width="8" height="8"/></g>
+<g font-family="'IBM Plex Mono',monospace" font-size="16" font-weight="500" letter-spacing="1.2" fill="var(--aur, #f3f1ec)">
 <text x="408" y="139">%s</text>
 </g>
 <g font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="500" letter-spacing="1.2" fill="#f3ecdc" fill-opacity=".85">
@@ -576,7 +597,7 @@ def services_art(loc):
 
 def domain_art(loc, gslug, n=None):
     """Product pages: the domain's wireframe motif as the hero panel."""
-    color, art = _DOMAIN_ART.get(gslug, ("#baae9b", ""))
+    color, art = _DOMAIN_ART.get(gslug, ("var(--aur, #f3f1ec)", ""))
     gname = GROUPS[gslug][loc == "fr"]
     if n:
         cap = ("capabilities" if loc == "en" else "capacités")
@@ -730,12 +751,12 @@ def layer_diagram(loc):
 # ---------------------------------------------------------------------------
 # Domain rail — media cards carousel (reference signature)
 _DOMAIN_ART = {
- "network-security": ("#baae9b", '<path d="M40 96 L200 40 L360 96 L200 152 Z" fill="none" stroke="#baae9b" stroke-width="1.5"/><circle cx="40" cy="96" r="7" fill="#baae9b"/><circle cx="200" cy="40" r="7" fill="#baae9b"/><circle cx="360" cy="96" r="7" fill="#baae9b"/><circle cx="200" cy="152" r="7" fill="#baae9b"/><path d="M40 96 H360 M200 40 V152" stroke="#baae9b" stroke-opacity=".55"/>'),
+ "network-security": ("var(--aur, #f3f1ec)", '<path d="M40 96 L200 40 L360 96 L200 152 Z" fill="none" stroke="var(--aur, #f3f1ec)" stroke-width="1.5"/><circle cx="40" cy="96" r="7" fill="var(--aur, #f3f1ec)"/><circle cx="200" cy="40" r="7" fill="var(--aur, #f3f1ec)"/><circle cx="360" cy="96" r="7" fill="var(--aur, #f3f1ec)"/><circle cx="200" cy="152" r="7" fill="var(--aur, #f3f1ec)"/><path d="M40 96 H360 M200 40 V152" stroke="var(--aur, #f3f1ec)" stroke-opacity=".55"/>'),
  "sase-zero-trust": ("#e4ded4", '<circle cx="200" cy="96" r="80" fill="none" stroke="#e4ded4" stroke-width="1.5"/><circle cx="200" cy="96" r="52" fill="none" stroke="#e4ded4" stroke-opacity=".5" stroke-dasharray="3 8"/><circle cx="200" cy="96" r="12" fill="#e4ded4"/><path d="M200 16 L200 44 M200 148 L200 176 M120 96 H148 M252 96 H280" stroke="#e4ded4" stroke-opacity=".45"/>'),
  "endpoint-xdr": ("#c1ae99", '<rect x="120" y="48" width="160" height="96" rx="4" fill="none" stroke="#c1ae99" stroke-width="1.5"/><path d="M120 144 L200 168 L280 144" fill="none" stroke="#c1ae99" stroke-opacity=".5"/><path d="M156 76 H244 M156 94 H214 M156 112 H230" stroke="#c1ae99" stroke-opacity=".8"/><rect x="228" y="104" width="16" height="16" fill="none" stroke="#c1ae99"/>'),
- "security-operations": ("#a6adff", '<circle cx="200" cy="96" r="76" fill="none" stroke="#a6adff" stroke-opacity=".35" stroke-width="1.4"/><circle cx="200" cy="96" r="48" fill="none" stroke="#a6adff" stroke-opacity=".55" stroke-width="1.4"/><circle cx="200" cy="96" r="20" fill="none" stroke="#a6adff" stroke-width="1.4"/><path d="M200 96 L252 44" stroke="#a6adff" stroke-width="1.6"/><rect x="248" y="40" width="8" height="8" fill="#a6adff"/>'),
+ "security-operations": ("var(--aur, #f3f1ec)", '<circle cx="200" cy="96" r="76" fill="none" stroke="var(--aur, #f3f1ec)" stroke-opacity=".35" stroke-width="1.4"/><circle cx="200" cy="96" r="48" fill="none" stroke="var(--aur, #f3f1ec)" stroke-opacity=".55" stroke-width="1.4"/><circle cx="200" cy="96" r="20" fill="none" stroke="var(--aur, #f3f1ec)" stroke-width="1.4"/><path d="M200 96 L252 44" stroke="var(--aur, #f3f1ec)" stroke-width="1.6"/><rect x="248" y="40" width="8" height="8" fill="var(--aur, #f3f1ec)"/>'),
  "cloud-security": ("#7a8185", '<path d="M140 128 L200 96 L260 128 L200 160 Z" fill="none" stroke="#7a8185" stroke-width="1.5"/><path d="M140 100 L200 68 L260 100 L200 132 Z" fill="none" stroke="#7a8185" stroke-width="1.5"/><path d="M140 72 L200 40 L260 72 L200 104 Z" fill="none" stroke="#7a8185" stroke-opacity=".45" stroke-width="1.5"/><path d="M140 72 V128 M260 72 V128" stroke="#7a8185" stroke-opacity=".55"/>'),
- "identity-security": ("#baae9b", '<circle cx="200" cy="96" r="60" fill="none" stroke="#baae9b" stroke-width="1.5"/><circle cx="200" cy="80" r="16" fill="none" stroke="#baae9b" stroke-width="1.5"/><path d="M172 130 a28 28 0 0 1 56 0" fill="none" stroke="#baae9b" stroke-width="1.5"/><path d="M200 16 V36 M200 156 V176 M120 96 H140 M260 96 H280" stroke="#baae9b" stroke-opacity=".4"/>'),
+ "identity-security": ("var(--aur, #f3f1ec)", '<circle cx="200" cy="96" r="60" fill="none" stroke="var(--aur, #f3f1ec)" stroke-width="1.5"/><circle cx="200" cy="80" r="16" fill="none" stroke="var(--aur, #f3f1ec)" stroke-width="1.5"/><path d="M172 130 a28 28 0 0 1 56 0" fill="none" stroke="var(--aur, #f3f1ec)" stroke-width="1.5"/><path d="M200 16 V36 M200 156 V176 M120 96 H140 M260 96 H280" stroke="var(--aur, #f3f1ec)" stroke-opacity=".4"/>'),
  "ai-security": ("#e4ded4", '<rect x="140" y="56" width="120" height="80" rx="4" fill="none" stroke="#e4ded4" stroke-width="1.5"/><path d="M164 76 l8 18 18 8 -18 8 -8 18 -8 -18 -18 -8 18 -8 z" fill="#e4ded4" fill-opacity=".9"/><path d="M216 92 h28 M216 104 h20 M228 76 v-8 M228 116 v8" stroke="#e4ded4" stroke-opacity=".7"/>'),
 }
 
@@ -755,7 +776,7 @@ def domain_rail(loc):
         see = "See domain"
     cards = []
     for i, gslug in enumerate(GROUPS):
-        color, art = _DOMAIN_ART.get(gslug, ("#baae9b", ""))
+        color, art = _DOMAIN_ART.get(gslug, ("var(--aur, #f3f1ec)", ""))
         svg = '<svg viewBox="0 0 400 192" fill="none" aria-hidden="true"><rect width="400" height="192" fill="#121212"/>%s</svg>' % art
         n = len(prods_by_group.get(gslug, []))
         cards.append(
@@ -807,11 +828,11 @@ def join_band(loc):
 <defs><linearGradient id="jsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2620"/><stop offset="1" stop-color="#121110"/></linearGradient></defs>
 <rect width="1600" height="620" fill="url(#jsky)"/>
 <g stroke="#f3ecdc" stroke-opacity=".07"><path d="M0 470H1600M0 380H1600M0 290H1600M0 200H1600M0 110H1600M200 0V620M600 0V620M1000 0V620M1400 0V620"/></g>
-<g fill="none" stroke="#baae9b" stroke-opacity=".5" stroke-width="1.4">
+<g fill="none" stroke="var(--aur, #f3f1ec)" stroke-opacity=".5" stroke-width="1.4">
 <path d="M240 470 A 190 190 0 0 1 430 280"/><path d="M240 470 A 300 300 0 0 1 540 170"/>
 </g>
-<path d="M240 470 L470 240" stroke="#a6adff" stroke-opacity=".4" stroke-width="1.4"/>
-<rect x="465" y="235" width="10" height="10" fill="#a6adff"/>
+<path d="M240 470 L470 240" stroke="var(--aur, #f3f1ec)" stroke-opacity=".4" stroke-width="1.4"/>
+<rect x="465" y="235" width="10" height="10" fill="var(--aur, #f3f1ec)"/>
 <g fill="#f3ecdc" fill-opacity=".5"><rect x="425" y="275" width="8" height="8"/><rect x="533" y="163" width="8" height="8"/></g>
 <g stroke="#f3ecdc" stroke-opacity=".14" stroke-dasharray="2 8"><path d="M470 240 L1200 200"/></g>
 <rect width="1600" height="620" fill="#0c0c0c" opacity=".18"/>
@@ -907,12 +928,12 @@ def loop_strip(loc, kick, steps, more=None):
 <g fill="#e4ded4"><rect x="146" y="26" width="8" height="8"/><circle cx="90" cy="20" r="3.5"/><circle cx="210" cy="20" r="3.5"/></g>
 <path d="M90 20 L150 34 L210 20" stroke="#e4ded4" stroke-opacity=".5" stroke-dasharray="3 5"/>
 <g stroke="#f3ecdc" stroke-opacity=".55" stroke-width="1.2"><path d="M70 172 h36 M70 180 h24"/></g></svg>""",
-     "contain": """<svg viewBox="0 0 300 190" fill="none" aria-hidden="true"><g stroke="#a6adff" stroke-width="1.4">
+     "contain": """<svg viewBox="0 0 300 190" fill="none" aria-hidden="true"><g stroke="var(--aur, #f3f1ec)" stroke-width="1.4">
 <path d="M40 120 L150 58 L260 120 L150 182 Z" stroke-opacity=".8"/>
 <path d="M70 104 L150 60 L230 104" stroke-dasharray="4 5" stroke-opacity=".9"/>
 <path d="M70 104 L150 148 L230 104" stroke-dasharray="4 5" stroke-opacity=".9"/></g>
-<path d="M150 60 L150 148" stroke="#a6adff" stroke-opacity=".5" stroke-dasharray="3 5"/>
-<g fill="#a6adff"><rect x="146" y="102" width="8" height="8"/></g>
+<path d="M150 60 L150 148" stroke="var(--aur, #f3f1ec)" stroke-opacity=".5" stroke-dasharray="3 5"/>
+<g fill="var(--aur, #f3f1ec)"><rect x="146" y="102" width="8" height="8"/></g>
 <g fill="none" stroke="#f3ecdc" stroke-opacity=".6" stroke-width="1.2"><circle cx="26" cy="30" r="5"/><circle cx="274" cy="30" r="5"/><circle cx="274" cy="158" r="5"/><circle cx="26" cy="158" r="5"/></g>
 <g stroke="#f3ecdc" stroke-opacity=".3" stroke-dasharray="2 6"><path d="M32 30 L142 106 M268 30 L158 106 M268 158 L158 112 M32 158 L142 112"/></g></svg>""",
      "eradicate": """<svg viewBox="0 0 300 190" fill="none" aria-hidden="true"><g stroke="#e4ded4" stroke-width="1.4">
@@ -921,9 +942,9 @@ def loop_strip(loc, kick, steps, more=None):
 <g stroke="#f3ecdc" stroke-opacity=".5" stroke-width="1.1"><path d="M64 44 l8 8 M72 44 l-8 8 M236 44 l8 8 M244 44 l-8 8 M64 160 l0 0"/></g>
 <path d="M40 30 h16 M244 30 h16" stroke="#f3ecdc" stroke-opacity=".4" stroke-dasharray="2 6"/>
 <g stroke="#e4ded4" stroke-opacity=".4" stroke-dasharray="3 5"><path d="M110 60 L138 100 M190 60 L162 100"/></g></svg>""",
-     "recover": """<svg viewBox="0 0 300 190" fill="none" aria-hidden="true"><g stroke="#baae9b" stroke-width="1.4">
+     "recover": """<svg viewBox="0 0 300 190" fill="none" aria-hidden="true"><g stroke="var(--aur, #f3f1ec)" stroke-width="1.4">
 <path d="M70 128 L150 84 L230 128 L150 172 Z"/></g>
-<path d="M132 122 l12 12 24 -26" stroke="#a6adff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M132 122 l12 12 24 -26" stroke="var(--aur, #f3f1ec)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 <g stroke="#f3ecdc" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="3 6"><path d="M52 160 L96 128 M248 160 L204 128"/></g>
 <path d="M60 44 L120 24 L180 44" stroke="#e4ded4" stroke-opacity=".55" stroke-dasharray="4 5"/>
 <g fill="#e4ded4"><rect x="116" y="20" width="8" height="8"/><rect x="176" y="40" width="8" height="8"/></g></svg>""",
@@ -1022,13 +1043,13 @@ def estate_map(loc):
     # 2 analysts (cream) + 3 sensors (yellow) on a descending diagonal
     la1 = laptop(190, 380, "#f3ecdc")
     la2 = laptop(270, 425, "#f3ecdc")
-    ls1 = laptop(350, 470, "#a6adff")
-    ls2 = laptop(430, 515, "#a6adff")
-    ls3 = laptop(510, 560, "#a6adff")
+    ls1 = laptop(350, 470, "var(--aur, #f3f1ec)")
+    ls2 = laptop(430, 515, "var(--aur, #f3f1ec)")
+    ls3 = laptop(510, 560, "var(--aur, #f3f1ec)")
     marks_x = ('<g stroke="#f3ecdc" stroke-opacity=".6" stroke-width="1.2">'
                '<path d="M186 342 l7 7 M193 342 l-7 7"/>'
                '<path d="M266 387 l7 7 M273 387 l-7 7"/></g>')
-    arcs = ('<g stroke="#a6adff" stroke-opacity=".75" stroke-width="1.2" fill="none">'
+    arcs = ('<g stroke="var(--aur, #f3f1ec)" stroke-opacity=".75" stroke-width="1.2" fill="none">'
             '<path d="M348 430 a12 12 0 0 1 16 0 M352 424 a20 20 0 0 1 26 0"/>'
             '<path d="M428 475 a12 12 0 0 1 16 0 M432 469 a20 20 0 0 1 26 0"/>'
             '<path d="M508 520 a12 12 0 0 1 16 0 M512 514 a20 20 0 0 1 26 0"/></g>')
@@ -1055,20 +1076,20 @@ def estate_map(loc):
 <path d="M830 345 L830 367 M1080 202 L1080 224 M580 202 L580 224" stroke="#f3ecdc" stroke-opacity=".5" stroke-width="1.2"/>
 <path d="M580 224 L830 367 L1080 224" stroke="#f3ecdc" stroke-opacity=".55" stroke-width="1.3"/>
 <!-- dashed zones on the top face (yellow) -->
-<g stroke="#a6adff" stroke-width="1.3" stroke-dasharray="4 5">
+<g stroke="var(--aur, #f3f1ec)" stroke-width="1.3" stroke-dasharray="4 5">
 <path d="M725 139 L773 167 L725 195 L677 167 Z"/>
 <path d="M895 139 L943 167 L895 195 L847 167 Z"/>
 <path d="M830 190 L898 229 L830 268 L762 229 Z" stroke-opacity=".9"/>
 </g>
-<g fill="#a6adff"><rect x="893" y="221" width="8" height="8"/></g>
-<g font-family="'IBM Plex Mono',monospace" font-size="11" font-weight="500" letter-spacing="1" fill="#a6adff">
+<g fill="var(--aur, #f3f1ec)"><rect x="893" y="221" width="8" height="8"/></g>
+<g font-family="'IBM Plex Mono',monospace" font-size="11" font-weight="500" letter-spacing="1" fill="var(--aur, #f3f1ec)">
 <text transform="translate(786 224) rotate(-25.2)">%s</text>
 <text transform="translate(783 239) rotate(-25.2)">%s</text>
 </g>
 <!-- enclosure label (lavender, along the upper-right edge) -->
 <text transform="translate(905 74) rotate(29.3)" font-family="'IBM Plex Mono',monospace" font-size="11.5" font-weight="500" letter-spacing="1.4" fill="#e4ded4">%s</text>
 <!-- telemetry arcs: zones -> sensors (dashed yellow curves) -->
-<g stroke="#a6adff" stroke-opacity=".6" stroke-width="1.2" stroke-dasharray="4 6" fill="none">
+<g stroke="var(--aur, #f3f1ec)" stroke-opacity=".6" stroke-width="1.2" stroke-dasharray="4 6" fill="none">
 <path d="M725 195 C 600 300, 420 390, 350 452"/>
 <path d="M895 195 C 720 310, 500 430, 430 498"/>
 <path d="M830 268 C 720 370, 580 480, 508 542"/>
@@ -1206,7 +1227,30 @@ def _footer(loc):
 LD_ORG = ('{"@context":"https://schema.org","@type":"Organization","name":"Harch Security",'
           '"url":"https://harchsecurity.tech/","description":"Enterprise security across network, cloud, endpoint, identity and AI."}')
 
-def page(loc, path, title, desc, body, trail, is_home=False, ld=None):
+# ---------------------------------------------------------------------------
+# Scènes d'ambiance par route (protocole v22 « Calque ») : la page définit
+# son ambiance, jamais une couleur de marque globale.
+_SCENE_BY_PREFIX = [
+    ("", "sahara"), ("/products", "earth"), ("/solutions", "sky"),
+    ("/services", "dusk"), ("/industries", "terra"), ("/resources", "night"),
+    ("/blog", "night"), ("/partners", "earth"), ("/pricing", "sahara"),
+    ("/support", "dusk"), ("/compliance", "earth"), ("/contact", "void"),
+    ("/get-started", "void"), ("/company", "dusk"), ("/about", "dusk"),
+    ("/legal", "void"), ("/privacy", "void"), ("/terms", "void"),
+]
+
+def scene_for(path, override=None):
+    if override:
+        return override
+    p = path or ""
+    best, best_len = "void", -1
+    for prefix, sc in _SCENE_BY_PREFIX:
+        if p == prefix or p.startswith(prefix + "/"):
+            if len(prefix) > best_len:
+                best, best_len = sc, len(prefix)
+    return best
+
+def page(loc, path, title, desc, body, trail, is_home=False, ld=None, scene=None):
     head = _head(loc, path, title, desc)
     if is_home:
         head = head.replace("</head>", '<script type="application/ld+json">%s</script>\n</head>' % LD_ORG)
@@ -1225,10 +1269,15 @@ def page(loc, path, title, desc, body, trail, is_home=False, ld=None):
         ldcrumb = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[%s]}</script>' % ",".join(ld_items)
         head = head.replace("</head>", ldcrumb + "\n</head>")
     ui = C.UI[loc]
+    # v22 : la vidéo d'ambiance du hero interne est un placeholder « void » ;
+    # la page connaissant sa route, on lui substitue la scène réelle.
+    sc = scene_for(path, scene)
+    body = body.replace("video/ambient-void.mp4", "video/ambient-%s.mp4" % sc)
+    body = body.replace("poster-void.jpg", "poster-%s.jpg" % sc)
     return f"""<!DOCTYPE html>
 <html lang="{loc}">
 {head}
-<body>
+<body data-scene="{sc}">
 <a class="skip" href="#main">{esc(ui['skip'])}</a>
 {_header(loc, path)}
 <main id="main">

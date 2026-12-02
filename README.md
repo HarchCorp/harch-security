@@ -42,14 +42,17 @@ headers. Non-deployable trees are excluded via `.vercelignore`.
 
     python3 site/src/harch/build_v4.py          # base build + v4 sections + sitemap
 
-Design system: v21 “Basalte” (see `docs/design-system-v21-basalte.md`) — the
-harmattan-grade dark-warm base rebuilt at CrowdStrike/Palantir restraint: fixed
-16px scale, sentence-case headlines, periwinkle `#a6adff` + sage `#71865d`
-accents (acid yellow retired), Figtree + IBM Plex Mono (■ mono eyebrows),
-split-cell buttons, hairline lists, floating pill nav, “Prisme” gradient-orbit
-logo, animated aurora backdrops (no footage — the v20 film system and its
-39 MB of clips were removed), no ticker, no console chrome. 252 pages, EN/FR
-1:1 parity, zero broken links.
+Design system: v22 “Calque” (see `docs/design-system-v22-calque.md` and the
+governing `docs/clone_protocol_v22.md`) — zero brand color: neutral ivory
+chrome over ink, color lives only in per-page ambient scenes (`data-scene`:
+sahara / earth / sky / dusk / terra / night / void) that tint hover glows,
+the logo node and full-bleed ambient-video heroes (7 generated ffmpeg loops,
+18–45 KB each, poster fallback, reduced-motion aware). Letter-free “Signal”
+logo (sonar waves + dashed orbit + breathing node). Fixed 16px scale,
+sentence-case headlines, Figtree + IBM Plex Mono (■ mono eyebrows),
+split-cell buttons, hairline lists, floating pill nav. All future design
+changes flow through the measured clone protocol (screenshot intake tool +
+quantified QA tolerances). 252 pages, EN/FR 1:1 parity, zero broken links.
     python3 site/src/harch/build_site.py        # base build only
     python3 site/src/harch/build_dictionary.py  # regenerates docs/en-fr-dictionary.md
 
