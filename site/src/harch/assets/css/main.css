@@ -3034,3 +3034,27 @@ html{overflow-x:clip}
 .scope-out li::before{background:var(--barkhan);transform:rotate(45deg)}
 .scope-pre li::before{border:1px solid var(--txt-d-3);width:.4rem;height:.4rem;background:transparent}
 @media (max-width:899.98px){.scope-grid{grid-template-columns:1fr}}
+
+/* ---------- 39. Chantier 30 — branche Cryptographic Intelligence ----------
+   1. Numéros mono des six chantiers (hub /crypto-intelligence).
+   2. Lisibilité du hero d'accueil : l'audit VLM (capture réelle 1440×900)
+      note ~68/100 — la tagline mono et le titre passent sur des zones de
+      ciel clair de la tempête de sable. Voile progressif derrière la copie
+      + ombres de texte ; la vidéo d'ambiance et le widget blog (z-index:3)
+      conservent leur rôle.
+   3. Switch de langue du header : fond translucide renforcé (.32 → .58),
+      le bouton restait faible sur les zones claires du hero. */
+.crypto-n{font-family:var(--mono);font-size:.8125rem;color:var(--barkhan);
+  margin-right:.55rem;letter-spacing:.06em}
+.hero-home .hero-media::before{content:"";position:absolute;inset:0;z-index:2;
+  background:linear-gradient(100deg,rgba(12,12,12,.62) 6%,rgba(12,12,12,.34) 42%,rgba(12,12,12,.06) 76%);
+  pointer-events:none}
+.hero-home .hero-sub,.hero-home .hero-proof{
+  text-shadow:0 1px 10px rgba(12,12,12,.85),0 0 2px rgba(12,12,12,.7)}
+.hero-home h1 .hl{text-shadow:0 2px 26px rgba(12,12,12,.85),0 1px 3px rgba(12,12,12,.55)}
+.header-cta .lang-switch{background:rgba(12,12,12,.58)}
+/* Chantier 30 (retour VLM v2) : le switch de langue reste l'élément le plus
+   faible du hero (fond photo clair derrière) — bordure marquée et fond plus
+   opaque ; halo doux supplémentaire sur la tagline mono. */
+.header-cta .lang-switch{background:rgba(12,12,12,.66);border-color:rgba(238,233,229,.32)}
+.hero-home .hero-sub{text-shadow:0 1px 10px rgba(12,12,12,.85),0 0 2px rgba(12,12,12,.7),0 0 24px rgba(12,12,12,.55)}

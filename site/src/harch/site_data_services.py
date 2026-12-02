@@ -317,4 +317,43 @@ SERVICES = [
      faq=[
        ("La sensibilisation fonctionne-t-elle vraiment ?", "Les diapositives annuelles génériques, non. Des programmes précis, répétés, mesurés réduisent démontrablement la vulnérabilité au phishing — c'est une discipline de changement de comportement, pas de transfert d'information."),
      ])),
+
+ # ---- Chantier 30 : branche Cryptographic Intelligence & PQC Readiness ----
+ dict(slug="pqc-readiness",
+   en=dict(
+     rules=dict(included=['Discovery scoping workshop: crown-jewel data flows and their confidentiality horizons', 'Cryptographic inventory on the authorized scope: algorithms, key sizes, certificates, protocol versions', 'Risk ranking by data sensitivity, confidentiality lifetime and replacement complexity', 'Migration priorities aligned with NIST IR 8547 and the FIPS 203/204/205 standards', 'Written report: inventory, exposure, priorities, dependencies and a sequenced roadmap'],
+       excluded=['Attempting to break, stress or weaken any cryptographic mechanism — this service is defensive', 'Migration implementation (replacement engineering is scoped as a separate project)', 'Product certifications or FIPS validation support for third-party vendors'],
+       prerequisites=['A written authorization defining the systems and networks in scope', 'Named system owners available for inventory validation', 'A view of the data whose confidentiality must outlive 2030']),
+     title="Post-Quantum Readiness Review",
+     claim="Where RSA and ECC sit in your estate — and what the 2030 deadline means for you.",
+     intro="NIST IR 8547 deprecates every quantum-vulnerable public-key algorithm after 2030, at any key size. The review delivers the two things every migration plan starts with: a defensible inventory of where cryptography is used, and a prioritized view of what the transition touches first.",
+     deliver=[
+       ("Scoped discovery", "A defined perimeter — the systems, flows and dependencies the review will map, agreed in writing before work starts."),
+       ("Cryptographic inventory", "Algorithms, key sizes, certificates and protocol versions: where they sit, what they protect, who owns them."),
+       ("Risk ranking", "Each dependence scored on data sensitivity, confidentiality lifetime and replacement complexity — priorities, not panic."),
+       ("Sequenced roadmap", "What migrates first, why, and what agility work makes every later migration cheaper."),
+     ],
+     process="The review opens with a scoping workshop, proceeds through inventory collection and validation with system owners, ranks exposures against the NIST IR 8547 schedule, and closes with a written report and a walkthrough with your security leadership.",
+     faq=[
+       ("Do we need to be a US federal contractor to care?", "No. The dates reach most organizations through vendors and supply chains, and NIST positions the report as a blueprint beyond federal systems. If your data must stay confidential past 2030, the schedule applies to you in practice."),
+       ("Is this a product we install?", "No. It is a scoped engagement. Harch CryptoMap — our inventory engine — is a laboratory prototype in development; the review is delivered by our engineers, with the methodology described on the Cryptographic Intelligence branch page."),
+     ]),
+   fr=dict(
+     rules=dict(included=['Atelier de cadrage de la découverte : flux de données critiques et horizons de confidentialité', 'Inventaire cryptographique sur le périmètre autorisé : algorithmes, tailles de clé, certificats, versions de protocoles', 'Classement des risques par sensibilité des données, durée de confidentialité et complexité de remplacement', 'Priorités de migration alignées sur NIST IR 8547 et les normes FIPS 203/204/205', 'Rapport écrit : inventaire, exposition, priorités, dépendances et feuille de route séquencée'],
+       excluded=['Tenter de casser, éprouver ou affaiblir un mécanisme cryptographique — ce service est défensif', 'Mise en œuvre de la migration (l\u2019ingénierie de remplacement se cadre en projet séparé)', 'Certifications produit ou accompagnement de validation FIPS pour des fournisseurs tiers'],
+       prerequisites=['Une autorisation écrite définissant les systèmes et réseaux concernés', 'Des propriétaires de systèmes nommés, disponibles pour valider l\u2019inventaire', 'Une vue des données dont la confidentialité doit dépasser 2030']),
+     title="Revue de préparation post-quantique",
+     claim="Où se trouvent RSA et l'ECC dans votre parc — et ce que l'échéance 2030 signifie pour vous.",
+     intro="Le rapport NIST IR 8547 déprécie tous les algorithmes à clé publique vulnérables après 2030, quelle que soit la taille de clé. La revue livre les deux points de départ de tout plan de migration : un inventaire défendable de l'usage de la cryptographie, et une vue priorisée de ce que la transition touche d'abord.",
+     deliver=[
+       ("Découverte à périmètre défini", "Un périmètre défini — systèmes, flux et dépendances que la revue cartographiera, agréé par écrit avant de commencer."),
+       ("Inventaire cryptographique", "Algorithmes, tailles de clé, certificats et versions de protocoles : où ils se trouvent, ce qu'ils protègent, qui les possède."),
+       ("Classement des risques", "Chaque dépendance notée selon la sensibilité des données, la durée de confidentialité et la complexité de remplacement — des priorités, pas de panique."),
+       ("Feuille de route séquencée", "Ce qui migre en premier, pourquoi, et quels travaux d'agilité rendent chaque migration ultérieure moins coûteuse."),
+     ],
+     process="La revue s'ouvre par un atelier de cadrage, se poursuit par la collecte et la validation de l'inventaire avec les propriétaires de systèmes, classe les expositions au regard du calendrier NIST IR 8547, et se clôt par un rapport écrit et une revue avec votre direction sécurité.",
+     faq=[
+       ("Faut-il être sous-traitant du gouvernement américain pour que cela compte ?", "Non. Les dates atteignent la plupart des organisations par les fournisseurs et les chaînes d'approvisionnement, et le NIST présente le rapport comme une feuille de route au-delà des systèmes fédéraux. Si vos données doivent rester confidentielles au-delà de 2030, le calendrier vous concerne en pratique."),
+       ("Est-ce un produit à installer ?", "Non. C'est un engagement à périmètre défini. Harch CryptoMap — notre moteur d'inventaire — est un prototype de laboratoire en développement ; la revue est livrée par nos ingénieurs, avec la méthodologie décrite sur la page de la branche Intelligence cryptographique."),
+     ])),
 ]

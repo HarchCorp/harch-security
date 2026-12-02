@@ -259,8 +259,17 @@ def _nav(loc, path=""):
         esc(g0_name), esc(g0_desc), panel_rows,
         u(loc, "/products/" + g0), esc(know))
     all_label = ui["footer"]["all_products"]
-    all_row = ('<div class="mega-all"><a class="mega-all-main" href="%s">%s</a></div>') % (
-        u(loc, "/products"), esc(all_label))
+    # Chantier 30 : la branche Cryptographic Intelligence vit à côté du
+    # catalogue — deuxième lien de la bande de fermeture, comme le méga
+    # Solutions associe « toutes les solutions » et « tous les secteurs ».
+    if loc == "fr":
+        branch_l = "Intelligence cryptographique"
+    else:
+        branch_l = "Cryptographic Intelligence"
+    all_row = ('<div class="mega-all"><a class="mega-all-main" href="%s">%s</a>'
+               '<a href="%s">%s <span aria-hidden="true">↗</span></a></div>') % (
+        u(loc, "/products"), esc(all_label),
+        u(loc, "/crypto-intelligence"), esc(branch_l))
     products_mega = ('<div class="mega mega-prod">'
                      '<div class="mega-split"><ul class="mega-list">%s</ul>%s</div>'
                      '%s</div>') % ("".join(list_items), panel, all_row)
@@ -290,11 +299,11 @@ def _nav(loc, path=""):
 
     # Resources mega
     if loc == "fr":
-        r1h = "Apprendre"; r1 = [("Ressources", "resources"), ("Glossaire de la cybersécurité", "resources/glossary"), ("Blog", "blog")]
+        r1h = "Apprendre"; r1 = [("Ressources", "resources"), ("Glossaire de la cybersécurité", "resources/glossary"), ("Blog", "blog"), ("Intelligence cryptographique", "crypto-intelligence")]
         r2h = "Offres & entreprise"
         r2 = [("Offres et modèles d'engagement", "pricing"), ("Méthode d'intervention", "method"), ("Assistance", "support"), ("Conformité", "compliance"), ("Démarrer", "get-started")]
     else:
-        r1h = "Learn"; r1 = [("Resources", "resources"), ("Cybersecurity glossary", "resources/glossary"), ("Blog", "blog")]
+        r1h = "Learn"; r1 = [("Resources", "resources"), ("Cybersecurity glossary", "resources/glossary"), ("Blog", "blog"), ("Cryptographic Intelligence", "crypto-intelligence")]
         r2h = "Plans & company"
         r2 = [("Pricing and engagement models", "pricing"), ("Engagement method", "method"), ("Support", "support"), ("Compliance", "compliance"), ("Get started", "get-started")]
     resources_mega = (
@@ -1279,7 +1288,7 @@ def _footer(loc, path=""):
     if loc == "fr":
         nav_h = "Naviguer"
         col_nav = [("Produits", "/products"), ("Solutions", "/solutions"), ("Services", "/services"),
-                   ("Méthode", "/method"),
+                   ("Méthode", "/method"), ("Intelligence cryptographique", "/crypto-intelligence"),
                    ("Ressources", "/resources"), ("Secteurs", "/industries"), ("Partenaires", "/partners")]
         comp_h = "Nous rejoindre"
         col_comp = [("Carrières", "/careers"), ("Offres", "/pricing"), ("Démarrer", "/get-started")]
@@ -1298,7 +1307,7 @@ def _footer(loc, path=""):
     else:
         nav_h = "Navigate"
         col_nav = [("Products", "/products"), ("Solutions", "/solutions"), ("Services", "/services"),
-                   ("Method", "/method"),
+                   ("Method", "/method"), ("Cryptographic Intelligence", "/crypto-intelligence"),
                    ("Resources", "/resources"), ("Industries", "/industries"), ("Partners", "/partners")]
         comp_h = "Join us"
         col_comp = [("Careers", "/careers"), ("Pricing", "/pricing"), ("Get started", "/get-started")]
@@ -1362,6 +1371,7 @@ LD_ORG = ('{"@context":"https://schema.org","@type":"Organization","name":"Harch
 # son ambiance, jamais une couleur de marque globale.
 _SCENE_BY_PREFIX = [
     ("", "sahara"), ("/products", "earth"), ("/solutions", "sky"),
+    ("/crypto-intelligence", "night"),
     ("/services", "dusk"), ("/industries", "terra"), ("/resources", "night"),
     ("/blog", "night"), ("/partners", "earth"), ("/pricing", "sahara"),
     ("/support", "dusk"), ("/compliance", "earth"), ("/contact", "void"),

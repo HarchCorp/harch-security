@@ -1,0 +1,365 @@
+{
+ "base": "http://127.0.0.1:8088",
+ "passed": 51,
+ "total": 51,
+ "results": [
+  {
+   "suite": "pages",
+   "device": "desktop",
+   "name": "32 pages × 2 locales : h1, console, 4xx, overflow",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[en] bandeau statut honnête",
+   "ok": true,
+   "detail": "In development — specialized branch"
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[en] six chantiers numérotés 01-06",
+   "ok": true,
+   "detail": "['01', '02', '03', '04', '05', '06']"
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[en] axe 01 : Cryptographic Asset Discovery",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[en] badge concept Harch CryptoMap",
+   "ok": true,
+   "detail": "Concept — in development, laboratory prototype"
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[en] timeline contient 2024",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[en] timeline contient 2030",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[en] timeline contient 2035",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[en] timeline contient 8547",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[en] charte séparation recherche/commerce",
+   "ok": true,
+   "detail": "never presented as operational attack capabilities"
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[en] mention « prototype de laboratoire »",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[en] intégrité : aucun claim de cassage",
+   "ok": true,
+   "detail": "We do not attempt to break"
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[en] sept critères de réussite numérotés",
+   "ok": true,
+   "detail": "['01', '02', '03', '04', '05', '06', '07']"
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[en] FAQ ≥ 6 questions",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[en] alternates hreflang",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[en] JSON-LD FAQPage valide",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[fr] bandeau statut honnête",
+   "ok": true,
+   "detail": "En développement — branche de spécialisation"
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[fr] six chantiers numérotés 01-06",
+   "ok": true,
+   "detail": "['01', '02', '03', '04', '05', '06']"
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[fr] axe 01 : Découverte des actifs cryptographi",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[fr] badge concept Harch CryptoMap",
+   "ok": true,
+   "detail": "Concept — en développement, prototype de laboratoire"
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[fr] timeline contient 2024",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[fr] timeline contient 2030",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[fr] timeline contient 2035",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[fr] timeline contient 8547",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[fr] charte séparation recherche/commerce",
+   "ok": true,
+   "detail": "capacités d'attaque opérationnelles"
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[fr] mention « prototype de laboratoire »",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[fr] intégrité : aucun claim de cassage",
+   "ok": true,
+   "detail": "Nous ne tentons pas de casser"
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[fr] sept critères de réussite numérotés",
+   "ok": true,
+   "detail": "['01', '02', '03', '04', '05', '06', '07']"
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[fr] FAQ ≥ 6 questions",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[fr] alternates hreflang",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[fr] JSON-LD FAQPage valide",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "suite": "service",
+   "device": "shared",
+   "name": "[en] inclus : Cryptographic inventory on the authorize",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "service",
+   "device": "shared",
+   "name": "[en] exclus défensif",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "service",
+   "device": "shared",
+   "name": "[en] prérequis : A written authorization",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "service",
+   "device": "shared",
+   "name": "[en] JSON-LD Service",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "suite": "service",
+   "device": "shared",
+   "name": "[fr] inclus : Inventaire cryptographique sur le périmè",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "service",
+   "device": "shared",
+   "name": "[fr] exclus défensif",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "service",
+   "device": "shared",
+   "name": "[fr] prérequis : Une autorisation écrite",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "service",
+   "device": "shared",
+   "name": "[fr] JSON-LD Service",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "suite": "maillage",
+   "device": "shared",
+   "name": "méga-menu produits → branche (EN)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "maillage",
+   "device": "shared",
+   "name": "méga-menu produits → branche (FR)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "maillage",
+   "device": "shared",
+   "name": "footer → branche (EN)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "maillage",
+   "device": "shared",
+   "name": "hub services → revue PQC (10e prestation)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "maillage",
+   "device": "shared",
+   "name": "hub services FR → revue PQC",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "maillage",
+   "device": "shared",
+   "name": "home → article NIST IR 8547",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "maillage",
+   "device": "shared",
+   "name": "home : compteur glossaire dynamique (50 termes)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "maillage",
+   "device": "shared",
+   "name": "hub blog : 2 nouveaux articles",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "maillage",
+   "device": "shared",
+   "name": "glossaire FR : 50 termes, famille Cryptographie",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "sitemap",
+   "device": "shared",
+   "name": "9 URLs chantier 30 présentes + hreflang",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "suite": "crawl",
+   "device": "shared",
+   "name": "63 liens internes de la page branche répondent < 400",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "suite": "pages",
+   "device": "mobile",
+   "name": "32 pages × 2 locales : h1, console, 4xx, overflow",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "console_issues": []
+}

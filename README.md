@@ -12,9 +12,11 @@ operating. No production AI provider is activated; the GLM connector is
 ## What this repository contains
 
 1. **Corporate website (EN/FR)** — market-parity build: products (7 groups /
-   31+ capabilities), solutions (8), industries (9), services (9), resources +
-   glossary, partners, company, get-started; per-locale sitemaps, hreflang
-   clusters, 302 language-negotiation root. Every claim carries an honesty
+   31+ capabilities), solutions (8), industries (9), services (10), the
+   Cryptographic Intelligence specialized branch (post-quantum readiness),
+   resources + glossary (50 terms), partners, company, get-started;
+   per-locale sitemaps, hreflang clusters, 302 language-negotiation root.
+   Every claim carries an honesty
    label — implemented / in development / long-term — and no client,
    certification, PASSI or partnership is ever invented. Committed build
    snapshots: `site/` (v2), `harch-test/` (flagship full build), `site_v4/`, `site_v10/` (current).
@@ -52,7 +54,7 @@ logo (sonar waves + dashed orbit + breathing node). Fixed 16px scale,
 sentence-case headlines, Figtree + IBM Plex Mono (■ mono eyebrows),
 split-cell buttons, hairline lists, floating pill nav. All future design
 changes flow through the measured clone protocol (screenshot intake tool +
-quantified QA tolerances). 252 pages, EN/FR 1:1 parity, zero broken links.
+quantified QA tolerances). 296 pages, EN/FR 1:1 parity, zero broken links.
     python3 site/src/harch/build_site.py        # base build only
     python3 site/src/harch/build_dictionary.py  # regenerates docs/en-fr-dictionary.md
 

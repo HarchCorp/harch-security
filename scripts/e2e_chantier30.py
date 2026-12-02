@@ -1,0 +1,300 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""e2e_chantier30.py — suite E2E du chantier 30 (Cryptographic Intelligence).
+
+Couvre, desktop 1280×800 et mobile 375×667 :
+  1. 16 pages du chantier × 2 locales : chargement, h1, 0 erreur console,
+     0 requête 4xx/5xx, overflow horizontal 0 px.
+  2. Hub /crypto-intelligence EN/FR : bandeau de statut honnête, six
+     chantiers numérotés 01-06, badge concept Harch CryptoMap, timeline
+     publiée (2024→2035), charte de séparation, 7 critères, FAQ ≥ 6,
+     JSON-LD FAQPage valide.
+  3. Intégrité défensive : la page ne prétend jamais casser un cryptosystème
+     (mentions explicites « we do not attempt to break » / « nous ne tentons
+     pas de casser »).
+  4. Service /services/pqc-readiness : périmètres inclus/exclus/prérequis,
+     statut, JSON-LD.
+  5. Maillage : méga-menu produits → branche, footer → branche, hub blog →
+     2 nouveaux articles, glossaire 50 termes avec famille Cryptographie,
+     home → article NIST IR 8547 (widget + carte actualité).
+  6. Sitemap : URLs EN/FR de la branche, du service, des articles et des
+     6 termes, avec alternates hreflang.
+  7. Crawl : tous les liens internes de la page branche répondent < 400.
+
+Usage : python3 scripts/e2e_chantier30.py [base_url]
+Écrit qa/e2e_chantier30.json ; code sortie 1 si échec.
+"""
+import json
+import os
+import sys
+
+from playwright.sync_api import sync_playwright
+
+BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8088"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "qa", "e2e_chantier30.json")
+
+DESKTOP = {"viewport": {"width": 1280, "height": 800}}
+MOBILE = {"viewport": {"width": 375, "height": 667}, "is_mobile": True, "has_touch": True, "device_scale_factor": 2}
+
+PAGES = [
+    "/crypto-intelligence",
+    "/services/pqc-readiness",
+    "/blog", "/blog/nist-ir-8547-what-changes",
+    "/blog/cryptographic-inventory-where-rsa-hides",
+    "/resources/glossary/post-quantum-cryptography",
+    "/resources/glossary/cryptographic-agility",
+    "/resources/glossary/ml-kem",
+    "/resources/glossary/cbom",
+    "/resources/glossary/harvest-now-decrypt-later",
+    "/resources/glossary/nist-ir-8547",
+    "/", "/products", "/services", "/resources", "/resources/glossary",
+]
+
+results = []
+console_issues = []
+
+
+def record(suite, name, ok, detail="", device="shared"):
+    results.append({"suite": suite, "device": device, "name": name,
+                    "ok": bool(ok), "detail": str(detail)[:250]})
+    print("  %s [%s][%s] %s%s" % ("✓" if ok else "✗", suite, device, name,
+                                  "" if ok else " — " + str(detail)[:150]))
+
+
+def new_page(browser, ctx_opts):
+    ctx = browser.new_context(**ctx_opts)
+    page = ctx.new_page()
+    page.set_default_timeout(12000)
+    page.console_errors = []
+    page.bad_responses = []
+    page.on("console", lambda m: page.console_errors.append(m.text) if m.type == "error" else None)
+    page.on("response", lambda r: page.bad_responses.append((r.url, r.status)) if r.status >= 400 else None)
+    return ctx, page
+
+
+def valid_jsonld(page):
+    """Tous les blocs JSON-LD de la page parsent en JSON valide."""
+    scripts = page.locator('script[type="application/ld+json"]').all()
+    out = []
+    for s in scripts:
+        try:
+            data = json.loads(s.inner_text())
+            out.append(data)
+        except Exception as e:
+            return None, "JSON-LD invalide: %s" % str(e)[:80]
+    return out, ""
+
+
+def run_suite(browser, device, ctx_opts):
+    # ---------------------------------------------------------- 1. pages × locales
+    ctx, page = new_page(browser, ctx_opts)
+    try:
+        bad_pages = []
+        for loc in ("en", "fr"):
+            for path in PAGES:
+                url = BASE + "/" + loc + path
+                try:
+                    page.goto(url, wait_until="load")
+                    page.wait_for_timeout(150)
+                except Exception as e:
+                    bad_pages.append((loc + path, "goto: " + str(e)[:80]))
+                    continue
+                if page.locator("h1").count() < 1:
+                    bad_pages.append((loc + path, "no h1"))
+                ov = page.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
+                if ov > 0:
+                    bad_pages.append((loc + path, "overflow %dpx" % ov))
+                if page.console_errors:
+                    console_issues.append((device, loc + path, "console", page.console_errors[:2]))
+                    bad_pages.append((loc + path, "console: " + page.console_errors[0][:60]))
+                bad = [b for b in page.bad_responses if "favicon" not in b[0]]
+                if bad:
+                    console_issues.append((device, loc + path, "http", bad[:2]))
+                    bad_pages.append((loc + path, "http %d" % bad[0][1]))
+        record("pages", "%d pages × 2 locales : h1, console, 4xx, overflow" % (len(PAGES) * 2),
+               not bad_pages, bad_pages[:4], device)
+    finally:
+        ctx.close()
+
+    # ------------------------------------------------- 2. hub branche (desktop)
+    if device != "desktop":
+        return
+    ctx, page = new_page(browser, ctx_opts)
+    try:
+        for loc, checks in (
+            ("en", dict(status="In development — specialized branch",
+                        axes="Cryptographic Asset Discovery",
+                        charta="never presented as operational attack capabilities",
+                        proto="laboratory prototype",
+                        honesty="We do not attempt to break")),
+            ("fr", dict(status="En développement — branche de spécialisation",
+                        axes="Découverte des actifs cryptographiques",
+                        charta="capacités d'attaque opérationnelles",
+                        proto="prototype de laboratoire",
+                        honesty="Nous ne tentons pas de casser")),
+        ):
+            page.goto(BASE + "/" + loc + "/crypto-intelligence", wait_until="load")
+            page.wait_for_timeout(200)
+            body = page.content()
+            # statut honnête
+            ok = checks["status"] in body
+            record("hub", "[%s] bandeau statut honnête" % loc, ok, checks["status"])
+            # six chantiers numérotés
+            nums = page.locator(".crypto-n").all()
+            labels = [n.inner_text().strip() for n in nums]
+            ok = labels == ["01", "02", "03", "04", "05", "06"]
+            record("hub", "[%s] six chantiers numérotés 01-06" % loc, ok, labels)
+            # premier chantier présent
+            record("hub", "[%s] axe 01 : %s" % (loc, checks["axes"][:34]),
+                   checks["axes"] in body, "")
+            # badge concept CryptoMap
+            badge = ("Concept — in development, laboratory prototype" if loc == "en"
+                     else "Concept — en développement, prototype de laboratoire")
+            record("hub", "[%s] badge concept Harch CryptoMap" % loc, badge in body, badge)
+            # timeline publiée : 2024 → 2035 + fait clé IR 8547
+            for needle in ("2024", "2030", "2035", "8547"):
+                record("hub", "[%s] timeline contient %s" % (loc, needle), needle in body, "")
+            # charte de séparation
+            record("hub", "[%s] charte séparation recherche/commerce" % loc,
+                   checks["charta"] in body, checks["charta"][:60])
+            # prototype labo mentionné (honnêteté)
+            record("hub", "[%s] mention « prototype de laboratoire »" % loc,
+                   checks["proto"] in body, "")
+            # intégrité défensive
+            record("hub", "[%s] intégrité : aucun claim de cassage" % loc,
+                   checks["honesty"] in body, checks["honesty"])
+            # 7 critères numérotés
+            crit = page.locator(".use-list .num").all()
+            crit_labels = [c.inner_text().strip() for c in crit]
+            ok = crit_labels[:7] == ["01", "02", "03", "04", "05", "06", "07"]
+            record("hub", "[%s] sept critères de réussite numérotés" % loc, ok, crit_labels[:9])
+            # FAQ ≥ 6
+            faq_n = page.locator(".faq-item").count()
+            record("hub", "[%s] FAQ ≥ 6 questions" % loc, faq_n >= 6, faq_n)
+            # hreflang
+            ok = page.locator('link[rel="alternate"][hreflang="fr"]').count() >= 1
+            record("hub", "[%s] alternates hreflang" % loc, ok, "")
+            # JSON-LD FAQPage valide
+            lds, err = valid_jsonld(page)
+            ok = lds is not None and any(d.get("@type") == "FAQPage" for d in lds)
+            record("hub", "[%s] JSON-LD FAQPage valide" % loc, ok, err or "ok")
+
+        # ------------------------------------------ 3. service pqc-readiness
+        for loc, inc, exc, pre in (
+            ("en", "Cryptographic inventory on the authorized scope",
+             "this service is defensive", "A written authorization"),
+            ("fr", "Inventaire cryptographique sur le périmètre autorisé",
+             "ce service est défensif", "Une autorisation écrite"),
+        ):
+            page.goto(BASE + "/" + loc + "/services/pqc-readiness", wait_until="load")
+            page.wait_for_timeout(200)
+            body = page.content()
+            record("service", "[%s] inclus : %s" % (loc, inc[:40]), inc in body, "")
+            record("service", "[%s] exclus défensif" % loc, exc in body, "")
+            record("service", "[%s] prérequis : %s" % (loc, pre[:30]), pre in body, "")
+            lds, err = valid_jsonld(page)
+            ok = lds is not None and any(d.get("@type") == "Service" for d in lds)
+            record("service", "[%s] JSON-LD Service" % loc, ok, err or "ok")
+
+        # ------------------------------------------ 4. maillage et hubs
+        page.goto(BASE + "/en/products", wait_until="load")
+        page.wait_for_timeout(200)
+        ok = page.locator('a[href="/en/crypto-intelligence"]').count() >= 1
+        record("maillage", "méga-menu produits → branche (EN)", ok, "")
+        page.goto(BASE + "/fr/products", wait_until="load")
+        ok = page.locator('a[href="/fr/crypto-intelligence"]').count() >= 1
+        record("maillage", "méga-menu produits → branche (FR)", ok, "")
+
+        page.goto(BASE + "/en/crypto-intelligence", wait_until="load")
+        ok = page.locator('footer a[href="/en/crypto-intelligence"]').count() >= 1
+        record("maillage", "footer → branche (EN)", ok, "")
+
+        page.goto(BASE + "/en/services", wait_until="load")
+        page.wait_for_timeout(200)
+        ok = page.locator('a[href="/en/services/pqc-readiness"]').count() >= 1
+        record("maillage", "hub services → revue PQC (10e prestation)", ok, "")
+        page.goto(BASE + "/fr/services", wait_until="load")
+        ok = page.locator('a[href="/fr/services/pqc-readiness"]').count() >= 1
+        record("maillage", "hub services FR → revue PQC", ok, "")
+
+        page.goto(BASE + "/en/", wait_until="load")
+        page.wait_for_timeout(300)
+        ok = page.locator('a[href="/en/blog/nist-ir-8547-what-changes"]').count() >= 1
+        record("maillage", "home → article NIST IR 8547", ok, "")
+        g50 = page.locator("text=50 reference terms").count() if False else ("50 reference terms" in page.content())
+        record("maillage", "home : compteur glossaire dynamique (50 termes)", g50, "")
+
+        page.goto(BASE + "/en/blog", wait_until="load")
+        page.wait_for_timeout(300)
+        body = page.content()
+        ok = ("NIST IR 8547 is final" in body) and ("where RSA actually hides" in body)
+        record("maillage", "hub blog : 2 nouveaux articles", ok, "")
+
+        page.goto(BASE + "/fr/resources/glossary", wait_until="load")
+        page.wait_for_timeout(200)
+        body = page.content()
+        ok = ("50 termes" in body) and ("Cryptographie" in body)
+        record("maillage", "glossaire FR : 50 termes, famille Cryptographie", ok, "")
+
+        # ------------------------------------------ 5. sitemap
+        page.goto(BASE + "/sitemap.xml", wait_until="load")
+        sm = page.content()
+        expected = [
+            "https://harchsecurity.tech/en/crypto-intelligence",
+            "https://harchsecurity.tech/fr/crypto-intelligence",
+            "https://harchsecurity.tech/en/services/pqc-readiness",
+            "https://harchsecurity.tech/fr/services/pqc-readiness",
+            "https://harchsecurity.tech/en/blog/nist-ir-8547-what-changes",
+            "https://harchsecurity.tech/fr/blog/nist-ir-8547-what-changes",
+            "https://harchsecurity.tech/en/blog/cryptographic-inventory-where-rsa-hides",
+            "https://harchsecurity.tech/en/resources/glossary/post-quantum-cryptography",
+            "https://harchsecurity.tech/fr/resources/glossary/nist-ir-8547",
+        ]
+        missing = [u for u in expected if u not in sm]
+        record("sitemap", "%d URLs chantier 30 présentes + hreflang" % len(expected),
+               not missing, missing)
+
+        # ------------------------------------------ 6. crawl liens internes
+        page.goto(BASE + "/en/crypto-intelligence", wait_until="load")
+        hrefs = page.eval_on_selector_all(
+            "a[href^='/en/']", "els => els.map(e => e.getAttribute('href'))")
+        hrefs = sorted(set(hrefs))
+        bad = []
+        for h in hrefs:
+            r = ctx.request.get(BASE + h)
+            if r.status >= 400:
+                bad.append((h, r.status))
+        record("crawl", "%d liens internes de la page branche répondent < 400" % len(hrefs),
+               not bad, bad[:4])
+    finally:
+        ctx.close()
+
+
+def main():
+    print("e2e chantier 30 — base:", BASE)
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        try:
+            run_suite(browser, "desktop", DESKTOP)
+            run_suite(browser, "mobile", MOBILE)
+        finally:
+            browser.close()
+    passed = sum(1 for r in results if r["ok"])
+    failed = [r for r in results if not r["ok"]]
+    print("\n%d/%d vérifications passées" % (passed, len(results)))
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump({"base": BASE, "passed": passed, "total": len(results),
+                   "results": results, "console_issues": console_issues},
+                  f, ensure_ascii=False, indent=1)
+    if failed:
+        print("ÉCHECS :")
+        for r in failed:
+            print("  ✗ [%s][%s] %s — %s" % (r["suite"], r["device"], r["name"], r["detail"]))
+        sys.exit(1)
+    print("OK — qa/e2e_chantier30.json")
+
+
+if __name__ == "__main__":
+    main()

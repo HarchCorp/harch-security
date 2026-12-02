@@ -323,6 +323,54 @@ POSTS = [
      ],
      close="L'article 12 est une opportunité déguisée : il force la conversation sécurité dans le contrat, là où elle a des dents."),
   ),
+
+ # ---- Chantier 30 : branche Cryptographic Intelligence & PQC Readiness ----
+ dict(slug="nist-ir-8547-what-changes", date="2026-12-03",
+   en=dict(title="NIST IR 8547 is final: what the 2030 and 2035 deadlines actually say",
+     claim="The report that ended the debate about when — and it is stricter than the draft.",
+     intro="On October 27, 2026, NIST published the final version of IR 8547, its report on transitioning to post-quantum cryptography standards. It replaces the November 2024 draft, and the difference matters: the final text is stricter.",
+     sections=[
+      ["What the report is", "IR 8547 maps each quantum-vulnerable algorithm family to its post-quantum replacement — ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) for signatures — and sets the schedule for retiring the old ones. It is the technical reference behind the US federal migration program: Executive Order 14412 and OMB memorandum M-26-15 both direct agencies to align their plans with it."],
+      ["What changed from the draft", "The draft deprecated only 112-bit security parameter sets — such as RSA-2048 — after 2030, which left RSA-3072, P-256 and Ed25519 looking acceptable until 2035. The final report removes that distinction: every quantum-vulnerable public-key algorithm is deprecated after 2030 and disallowed after 2035, regardless of key size. Roadmaps that treated today's strong classical defaults as safe through 2035 need revisiting."],
+      ["The dates that bind first", "US federal high-value assets and high-impact systems must use post-quantum key establishment by December 31, 2030, and post-quantum digital signatures by December 31, 2031. Federal agencies must support TLS 1.3 by January 2, 2030, and SHA-1 is disallowed in FIPS-validated modules after 2030. A proposed FAR rule would extend the 2030 requirement to covered contractors — which is how these dates reach commercial supply chains."],
+      ["What it means outside the United States", "IR 8547 is written for federal systems, but NIST positions it as a blueprint for critical-infrastructure operators and other organizations, and vendors are unlikely to maintain separate federal and commercial cryptographic baselines for long. Most national authorities align with NIST standards; organizations outside the US will feel the transition through the products and services they buy."],
+      ["Where to start", "Not with mathematics — with discovery. OMB's phase model begins with an inventory of where cryptography is used, and CISA is directed to publish minimum elements for a cryptographic bill of materials (CBOM). NIST recommends ML-KEM-768 as the default parameter set and explicitly permits hybrid key establishment during the transition. The organizations that will meet 2030 comfortably are the ones building the inventory now."],
+     ],
+     close="The question is no longer whether the transition happens, only whether your inventory exists when the deadlines arrive."),
+   fr=dict(title="NIST IR 8547 est final : ce que disent vraiment les échéances 2030 et 2035",
+     claim="Le rapport qui a clos le débat sur le quand — et il est plus strict que le brouillon.",
+     intro="Le 27 octobre 2026, le NIST a publié la version finale de l'IR 8547, son rapport sur la transition vers les normes de cryptographie post-quantique. Il remplace le brouillon de novembre 2024, et la différence compte : le texte final est plus strict.",
+     sections=[
+      ["Ce qu'est le rapport", "L'IR 8547 associe chaque famille d'algorithmes vulnérables à son remplaçant post-quantique — ML-KEM (FIPS 203) pour l'établissement de clé, ML-DSA (FIPS 204) et SLH-DSA (FIPS 205) pour les signatures — et fixe le calendrier de retraite des anciens. C'est la référence technique du programme de migration fédéral américain : l'Executive Order 14412 et le mémorandum OMB M-26-15 demandent tous deux aux agences d'aligner leurs plans sur lui."],
+      ["Ce qui a changé par rapport au brouillon", "Le brouillon ne dépréciait après 2030 que les jeux de paramètres à sécurité de 112 bits — comme RSA-2048 — ce qui laissait croire RSA-3072, P-256 et Ed25519 acceptables jusqu'en 2035. Le rapport final supprime cette distinction : tout algorithme à clé publique vulnérable est déprécié après 2030 et interdit après 2035, quelle que soit la taille de clé. Les feuilles de route qui traitaient les défauts classiques « forts » d'aujourd'hui comme sûrs jusqu'en 2035 sont à revoir."],
+      ["Les dates qui engagent en premier", "Les actifs fédéraux américains à haute valeur et les systèmes à fort impact doivent utiliser l'établissement de clé post-quantique au 31 décembre 2030, et les signatures numériques post-quantiques au 31 décembre 2031. Les agences fédérales doivent prendre en charge TLS 1.3 au 2 janvier 2030, et SHA-1 est interdit dans les modules validés FIPS après 2030. Une règle FAR proposée étendrait l'exigence 2030 aux sous-traitants couverts — c'est ainsi que ces dates atteignent les chaînes d'approvisionnement commerciales."],
+      ["Ce que cela signifie hors des États-Unis", "L'IR 8547 est écrit pour les systèmes fédéraux, mais le NIST le présente comme une feuille de route pour les opérateurs d'infrastructures critiques et les autres organisations, et les fournisseurs ne maintiendront pas longtemps deux bases cryptographiques distinctes, fédérale et commerciale. La plupart des autorités nationales s'alignent sur les normes NIST ; les organisations hors des États-Unis ressentiront la transition à travers les produits et services qu'elles achètent."],
+      ["Par où commencer", "Pas par les mathématiques — par la découverte. Le modèle de phases de l'OMB commence par un inventaire des usages de la cryptographie, et la CISA doit publier les éléments minimaux d'une nomenclature cryptographique (CBOM). Le NIST recommande ML-KEM-768 comme jeu de paramètres par défaut et autorise explicitement l'établissement de clé hybride pendant la transition. Les organisations qui traverseront 2030 sans crise sont celles qui construisent l'inventaire maintenant."],
+     ],
+     close="La question n'est plus de savoir si la transition aura lieu, mais si votre inventaire existera quand les échéances arriveront.")),
+ dict(slug="cryptographic-inventory-where-rsa-hides", date="2026-12-03",
+   en=dict(title="Cryptographic inventory: where RSA actually hides in a modern enterprise",
+     claim="Certificates are the visible fraction. The migration plan has to find the rest.",
+     intro="Every post-quantum roadmap starts with the same instruction: inventory your cryptography. Most organizations discover that the certificate list they maintain is the small, visible part of a much larger surface.",
+     sections=[
+      ["The visible part", "Public TLS certificates are the easy ten percent: certificate transparency logs and external scans will find them. Internal PKI, API gateways and load balancers take slightly more work, but they remain documented infrastructure with owners."],
+      ["The parts nobody lists", "Then it goes dark: embedded keys in vendor appliances and IoT firmware, code-signing certificates in CI pipelines, SSH host keys accumulated over a decade, SSO tokens and session cookies, database and backup encryption, message-level crypto in middleware, keys inside HSMs under split custody — and encrypted archives whose confidentiality must outlive every system that created them."],
+      ["Why this blocks the migration", "NIST IR 8547 deprecates every quantum-vulnerable public-key algorithm after 2030, regardless of key size. You cannot sequence what you cannot see: an appliance with an embedded RSA key that only the vendor can replace is a dependency on someone else's roadmap — and it needs to be in your inventory years before it needs to be in your migration."],
+      ["How discovery actually works", "A defensible inventory combines several sources: certificate and endpoint scanning, protocol negotiation logs, configuration and code scanning, vendor declarations — a cryptographic bill of materials, CBOM — and interviews with system owners to classify data by how long it must stay confidential. That lifetime, not the algorithm alone, is what sets priority."],
+      ["From inventory to plan", "Once mapped, each dependence is ranked on three axes: what it protects, how long that must remain confidential, and how hard the replacement is. That ranking — not the deadline — determines the order of migration, and it is exactly what our cryptographic intelligence branch builds."],
+     ],
+     close="The transition will be won by the organizations that know what they run. Start the inventory before the roadmap; the roadmap writes itself from there."),
+   fr=dict(title="Inventaire cryptographique : où se cache vraiment RSA dans l'entreprise moderne",
+     claim="Les certificats sont la fraction visible. Le plan de migration doit trouver le reste.",
+     intro="Toute feuille de route post-quantique commence par la même consigne : inventorier votre cryptographie. La plupart des organisations découvrent que la liste de certificats qu'elles tiennent n'est que la partie visible — et minime — d'une surface bien plus vaste.",
+     sections=[
+      ["La partie visible", "Les certificats TLS publics sont les dix pourcents faciles : les journaux de transparence des certificats et les scans externes les trouvent. La PKI interne, les passerelles API et les répartiteurs de charge demandent un peu plus de travail, mais restent de l'infrastructure documentée, avec des propriétaires."],
+      ["Ce que personne ne liste", "Puis ça devient sombre : les clés embarquées dans les appliances fournisseurs et les micrologiciels IoT, les certificats de signature de code dans les chaînes CI, les clés hôtes SSH accumulées sur une décennie, les jetons SSO et cookies de session, le chiffrement des bases et des sauvegardes, la cryptographie au niveau message dans le middleware, les clés dans des HSM sous garde partagée — et les archives chiffrées dont la confidentialité doit survivre à tous les systèmes qui les ont créées."],
+      ["Pourquoi cela bloque la migration", "NIST IR 8547 déprécie tous les algorithmes à clé publique vulnérables après 2030, quelle que soit la taille de clé. On ne peut pas séquencer ce qu'on ne voit pas : une appliance avec une clé RSA embarquée que seul le fournisseur peut remplacer est une dépendance à la feuille de route de quelqu'un d'autre — et elle doit figurer dans votre inventaire des années avant de figurer dans votre migration."],
+      ["Comment la découverte fonctionne vraiment", "Un inventaire défendable combine plusieurs sources : scans de certificats et de points de terminaison, journaux de négociation de protocoles, analyse de configurations et de code, déclarations des fournisseurs — une nomenclature cryptographique, CBOM — et les entretiens avec les propriétaires de systèmes pour classer les données selon leur durée de confidentialité requise. Cette durée de vie, et pas l'algorithme seul, fixe la priorité."],
+      ["De l'inventaire au plan", "Une fois cartographiée, chaque dépendance est notée sur trois axes : ce qu'elle protège, combien de temps cela doit rester confidentiel, et la difficulté du remplacement. Ce classement — et non l'échéance — détermine l'ordre de migration, et c'est exactement ce que construit notre branche d'intelligence cryptographique."],
+     ],
+     close="La transition sera gagnée par les organisations qui savent ce qu'elles exploitent. Commencez l'inventaire avant la feuille de route ; la feuille de route s'écrit toute seule ensuite.")),
 ]
 
 # Related content per post: (path-suffix, en title, fr title, en desc, fr desc)
@@ -364,5 +412,22 @@ POST_RELATED = {
     "Where intrusions become visible.", "Là où les intrusions deviennent visibles."),
    ("/blog/zero-trust-five-phases", "Zero Trust: five phases that actually matter", "Zero Trust : cinq phases qui comptent vraiment",
     "The sequence that shrinks the blast radius.", "La séquence qui réduit le périmètre d'impact."),
+ ],
+ # ---- Chantier 30 : branche Cryptographic Intelligence & PQC Readiness ----
+ "nist-ir-8547-what-changes": [
+   ("/crypto-intelligence", "Cryptographic Intelligence: the branch", "Intelligence cryptographique : la branche",
+    "Discovery, risk and migration — the specialized branch behind this note.", "Découverte, risque et migration — la branche de spécialisation derrière cette note."),
+   ("/services/pqc-readiness", "Post-Quantum Readiness Review", "Revue de préparation post-quantique",
+    "The scoped engagement that turns the schedule into your plan.", "L'engagement à périmètre défini qui transforme le calendrier en votre plan."),
+   ("/resources/glossary/nist-ir-8547", "NIST IR 8547: the definition", "NIST IR 8547 : la définition",
+    "The transition report, defined in plain terms.", "Le rapport de transition, défini simplement."),
+ ],
+ "cryptographic-inventory-where-rsa-hides": [
+   ("/crypto-intelligence", "Cryptographic Intelligence: the branch", "Intelligence cryptographique : la branche",
+    "Inventory, risk ranking and migration engineering.", "Inventaire, classement des risques et ingénierie de migration."),
+   ("/blog/nist-ir-8547-what-changes", "NIST IR 8547 is final", "NIST IR 8547 est final",
+    "What the 2030 and 2035 deadlines actually say.", "Ce que disent vraiment les échéances 2030 et 2035."),
+   ("/resources/glossary/cbom", "CBOM: the definition", "CBOM : la définition",
+    "The cryptographic bill of materials, defined.", "La nomenclature cryptographique, définie."),
  ],
 }

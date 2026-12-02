@@ -37,6 +37,7 @@ import template as T
 from template import esc, u, page, hero, section, cards, list_block, faq, link_cards
 import site_data_core as C
 import site_data_sections as SEC
+import site_data_crypto as CR
 
 OUT = build_site.OUT
 W = build_site.W
@@ -141,11 +142,15 @@ def render_compliance(loc):
 
 # v23 pass 9 (SCR-009) : vraies photographies (registre footage v23)
 # par article — dunes (PD), haboob (CC BY 3.0, crédité en pied de page), CNC (CC0).
+# Chantier 30 : les deux articles de la branche cryptographique réutilisent
+# le registre existant (aucun nouveau binaire).
 BLOG_IMG = {
     "zero-trust-five-phases": "/assets/video/still-dunes-02.jpg",
     "ransomware-defense-fundamentals": "/assets/video/still-sand-03.jpg",
     "law-05-20-vital-operator-proof": "/assets/video/still-cnc-03.jpg",
     "passi-how-to-verify-a-security-provider": "/assets/video/still-cnc-04.jpg",
+    "nist-ir-8547-what-changes": "/assets/video/still-cnc-04.jpg",
+    "cryptographic-inventory-where-rsa-hides": "/assets/video/still-dunes-01.jpg",
 }
 BLOG_IMG_CAT = {
     "architecture": "/assets/video/still-dunes-02.jpg",
@@ -163,6 +168,8 @@ def render_blog_hub(loc):
         "passi-how-to-verify-a-security-provider": "compliance",
         "morocco-09-08-personal-data-security": "compliance",
         "morocco-outsourcing-article-12-controls": "architecture",
+        "nist-ir-8547-what-changes": "compliance",
+        "cryptographic-inventory-where-rsa-hides": "architecture",
     }
     if loc == "fr":
         latest = "Derniers articles"
@@ -227,8 +234,8 @@ def render_blog_hub(loc):
             esc((C.UI[loc]["footer"]["glossary"] + " reference definitions").lower()),
             u(loc, "/resources/glossary"), esc(cat_labels["all"]), esc(tag_company),
             C.UI[loc]["footer"]["glossary"],
-            esc("44 reference terms, clearly defined." if loc == "en"
-                else "44 termes de référence, définis clairement.")))
+            esc("%d reference terms, clearly defined." % len(T.GLOSSARY) if loc == "en"
+                else "%d termes de référence, définis clairement." % len(T.GLOSSARY))))
     cards += [post_card(p) for p in posts[2:]]
     # v23 pass 9 : outils de filtre SOUS la grille (référence : viewport de
     # départ = photos uniquement) ; compteur conservé pour l'accessibilité.
@@ -248,7 +255,7 @@ def render_blog_hub(loc):
     # v23 pass 9 : titre sentence-case court + bouton Read more à droite
     # du titre (SCR-009) pointant vers le dernier article ; pas de claim.
     body = hero(loc, blog_eyebrow, blog_title, "",
-                u(loc, "/blog/zero-trust-five-phases"), ("Read more" if loc == "en" else "Lire la suite"),
+                u(loc, "/blog/nist-ir-8547-what-changes"), ("Read more" if loc == "en" else "Lire la suite"),
                 u(loc, "/contact"), ui["buttons"]["contact"], scene="night", hero_cls="page-hero--compact")
     body += ('<section class="section" style="padding-top:1.2rem"><div class="container">%s</div></section>' % blog_inner)
     # marker for v23 CSS: compact hero layout applies to .page-hero:has(.hero-copy) + blog tools
@@ -286,6 +293,103 @@ def render_blog_post(loc, p):
                 body, [("Blog", "/blog"), (d["title"], None)])
 
 # ---------------------------------------------------------------------------
+# Chantier 30 — Harch Cryptographic Intelligence & Post-Quantum Readiness
+# Hub de la branche de spécialisation : statut honnête, six chantiers,
+# concept Harch CryptoMap, calendrier NIST publié, charte de séparation
+# recherche/commerce, critères de réussite, FAQ. Aucun fait inventé.
+# ---------------------------------------------------------------------------
+def render_crypto_division(loc):
+    d = CR.CRYPTO[loc]; ui = C.UI[loc]
+    if loc == "fr":
+        cta_review = "Demander une revue de préparation"
+        review_t = "Revue de préparation post-quantique"
+        review_d = ("L'engagement à périmètre défini qui transforme le calendrier "
+                    "NIST en un plan priorisé pour votre parc.")
+        contact_d = "Décrivez votre environnement et vos priorités de confidentialité."
+        method_t = "Comment se déroulent nos engagements"
+        method_d = "Cadrage, séquençage, réalisation, preuve — les cinq phases de la méthode."
+        review_l = "Lire la note" ; branch_l = "La branche"
+    else:
+        cta_review = "Start a readiness review"
+        review_t = "Post-Quantum Readiness Review"
+        review_d = ("The scoped engagement that turns the NIST schedule into a "
+                    "prioritized plan for your estate.")
+        contact_d = "Tell us about your environment and your confidentiality priorities."
+        method_t = "How engagements run"
+        method_d = "Scoping, sequencing, delivery, proof — the five phases of the method."
+        review_l = "Read the note" ; branch_l = "The branch"
+    body = hero(loc, d["eyebrow"], d["title"], d["claim"],
+                u(loc, "/services/pqc-readiness"), cta_review,
+                u(loc, "/contact"), ui["buttons"]["contact"], scene="night")
+    # — bandeau de statut honnête (convention du programme)
+    body += ('<section class="section status-band" aria-label="%s">'
+             '<div class="container"><div class="status-in">'
+             '<span class="status-k">%s</span>'
+             '<div><p class="status-t">%s</p><p class="status-d">%s</p></div>'
+             '</div></div></section>') % (
+        esc(d["status_k"]), esc(d["status_k"]), esc(d["status_t"]), esc(d["status_d"]))
+    # — pourquoi maintenant (prose) — convention du site : h2 nu, pas d'eyebrow
+    body += ('<section class="section reveal prose-sec"><div class="container">'
+             '<div class="section-head"><h2>%s</h2></div>'
+             '<div class="prose"><p>%s</p><p>%s</p></div></div></section>') % (
+        esc(d["why_t"]), esc(d["why_p1"]), esc(d["why_p2"]))
+    # — les six chantiers de la branche (cartes numérotées 01-06)
+    axes_cells = []
+    for i, (t, x) in enumerate(d["axes"]):
+        axes_cells.append(
+            '<article class="card"><span class="card-ico">%s</span>'
+            '<h3><span class="crypto-n" aria-hidden="true">%02d</span>%s</h3><p>%s</p></article>' % (
+                T.icon(T.SECTION_ICON[i % len(T.SECTION_ICON)]), i + 1, esc(t), esc(x)))
+    body += section(d["axes_t"], '<div class="grid cards">%s</div>' % "".join(axes_cells),
+                    sub=d["axes_s"])
+    # — Harch CryptoMap : concept produit interne
+    body += ('<section class="section reveal alt"><div class="container">'
+             '<div class="section-head"><h2>%s</h2>'
+             '<p class="lede"><span class="badge badge--acc">%s</span></p></div>'
+             '<div class="prose"><p>%s</p></div>%s</div></section>') % (
+        esc(d["map_t"]), esc(d["map_s"]),
+        esc(d["map_intro"]), list_block(d["map_qs"]))
+    body += section(d["map_scope_t"], list_block(d["map_scope"]))
+    # — calendrier publié (références publiques uniquement)
+    body += section(d["tl_t"], list_block(["%s — %s" % (t, x) for t, x in d["timeline"]]),
+                    cls="alt", sub=d["tl_s"])
+    # — charte de séparation recherche / commerce
+    body += ('<section class="section reveal prose-sec"><div class="container">'
+             '<div class="section-head"><h2>%s</h2></div>'
+             '<div class="prose"><p>%s</p></div>%s</div></section>') % (
+        esc(d["sep_t"]), esc(d["sep_p"]), list_block(d["sep_rules"]))
+    # — critères de réussite (liste numérotée 01-07)
+    body += section(d["crit_t"], list_block(d["criteria"], numbered=True), sub=d["crit_s"])
+    # — engager la branche
+    engage = [
+        (u(loc, "/services/pqc-readiness"), review_t, review_d),
+        (u(loc, "/contact"), ui["buttons"]["contact"], contact_d),
+        (u(loc, "/method"), method_t, method_d),
+    ]
+    body += section(d["engage_t"], link_cards(engage), cls="alt", sub=d["engage_s"])
+    # — FAQ + JSON-LD
+    body += section(ui["sections"]["faq"], faq(d["faq"]))
+    _ld = [{"@context": "https://schema.org", "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q,
+                            "acceptedAnswer": {"@type": "Answer", "text": a}}
+                           for q, a in d["faq"]]}]
+    # — références associées : définitions du glossaire + notes de la branche
+    rel = []
+    for gs in ("post-quantum-cryptography", "cryptographic-agility", "nist-ir-8547"):
+        g = build_site.GBY.get(gs)
+        if g:
+            rel.append((u(loc, "/resources/glossary/" + gs), g[loc]["term"], g[loc]["definition"]))
+    for pslug in ("nist-ir-8547-what-changes", "cryptographic-inventory-where-rsa-hides"):
+        p = next((p for p in SEC.POSTS if p["slug"] == pslug), None)
+        if p:
+            rel.append((u(loc, "/blog/" + pslug), p[loc]["title"], p[loc]["claim"]))
+    body += section(d["related_t"], link_cards(rel), cls="alt")
+    # JSON-LD sérialisé via le helper du build de base (str(dict) Python
+    # produirait des quotes simples → JSON invalide).
+    return page(loc, "/crypto-intelligence", d["title"] + BRAND_TAIL[loc],
+                d["meta_desc"], body, [(d["title"], None)], ld=build_site._ld_jsonld(_ld))
+
+# ---------------------------------------------------------------------------
 # Build v4 pages
 # ---------------------------------------------------------------------------
 new_entries = []
@@ -297,6 +401,9 @@ for loc in ("en", "fr"):
     for p in SEC.POSTS:
         W("%s/blog/%s.html" % (loc, p["slug"]), render_blog_post(loc, p))
         new_entries.append(("/blog/" + p["slug"], "0.6"))
+    # Chantier 30 : hub de la branche Cryptographic Intelligence
+    W("%s/crypto-intelligence.html" % loc, render_crypto_division(loc))
+    new_entries.append(("/crypto-intelligence", "0.8"))
 
 # ---------------------------------------------------------------------------
 # v8: site search index — scan built pages, extract title + description
@@ -304,10 +411,12 @@ for loc in ("en", "fr"):
 SECTION_LABEL = {
     "fr": {"products": "Produits", "solutions": "Solutions", "services": "Services",
            "industries": "Secteurs", "resources": "Ressources", "blog": "Blog",
-           "partners": "Partenaires", "company": "Entreprise", "home": "Accueil"},
+           "partners": "Partenaires", "company": "Entreprise", "home": "Accueil",
+           "crypto-intelligence": "Intelligence cryptographique"},
     "en": {"products": "Products", "solutions": "Solutions", "services": "Services",
            "industries": "Industries", "resources": "Resources", "blog": "Blog",
-           "partners": "Partners", "company": "Company", "home": "Home"},
+           "partners": "Partners", "company": "Company", "home": "Home",
+           "crypto-intelligence": "Cryptographic Intelligence"},
 }
 
 def _build_search_index():

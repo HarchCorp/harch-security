@@ -10,7 +10,7 @@
    "name": "home→produits (nav)",
    "ok": true,
    "detail": "http://127.0.0.1:8088/en/products",
-   "ms": 919
+   "ms": 1361
   },
   {
    "suite": "parcours-entree",
@@ -97,7 +97,7 @@
    "device": "desktop",
    "name": "filtre catégorie blog",
    "ok": true,
-   "detail": "avant=7 après=7",
+   "detail": "avant=9 après=9",
    "ms": null
   },
   {
@@ -162,7 +162,7 @@
    "name": "home→produits (nav)",
    "ok": true,
    "detail": "http://127.0.0.1:8088/en/products",
-   "ms": 1762
+   "ms": 1715
   },
   {
    "suite": "parcours-entree",
@@ -241,7 +241,7 @@
    "device": "mobile",
    "name": "filtre catégorie blog",
    "ok": true,
-   "detail": "avant=7 après=7",
+   "detail": "avant=9 après=9",
    "ms": null
   },
   {

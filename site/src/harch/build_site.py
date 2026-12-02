@@ -400,12 +400,14 @@ def render_home(loc):
              "%d+ capacités" % n_prods if loc == "fr" else "%d+ capabilities" % n_prods,
              "%d secteurs" % n_ind if loc == "fr" else "%d industries" % n_ind]
     # 1 — cinematic hero with floating news card + domain links
+    # Chantier 30 : le widget blog met en avant la dernière note — l'analyse
+    # du rapport NIST IR 8547 final (27 octobre 2026).
     if loc == "fr":
-        news = (u(loc, "/blog/zero-trust-five-phases"), "Blog",
-                "Harch Security publie la trajectoire Zero Trust en cinq phases, sans théorie inutile")
+        news = (u(loc, "/blog/nist-ir-8547-what-changes"), "Blog",
+                "NIST IR 8547 est final : ce que disent vraiment les échéances 2030 et 2035")
     else:
-        news = (u(loc, "/blog/zero-trust-five-phases"), "Blog",
-                "Harch Security publishes the Zero Trust journey in five phases, without the theory")
+        news = (u(loc, "/blog/nist-ir-8547-what-changes"), "Blog",
+                "NIST IR 8547 is final: what the 2030 and 2035 deadlines actually say")
     body = T.hero_home(loc, hero_lines, hero_sub, proof,
                        u(loc, "/get-started"), ui["buttons"]["demo"],
                        u(loc, "/products"), ui["buttons"]["explore"],
@@ -463,12 +465,14 @@ def render_home(loc):
     body += section(C.UI[loc]["nav"]["services"], link_cards(srv), sub=h["services_intro"])
     # 10 — news cards (blog)
     if loc == "fr":
-        b1 = "Article"; b2 = "Référence"; g_d = "44 termes de référence, définis clairement."
-        d1 = "La trajectoire Zero Trust en cinq phases, sans théorie inutile."
+        b1 = "Article"; b2 = "Référence"
+        g_d = "%d termes de référence, définis clairement." % len(GLOSSARY)
+        d1 = "Le rapport NIST final déprécie RSA et ECDSA après 2030 — voici ce que ça change."
         d2 = "Préparer, détecter et répondre — la chaîne complète, étape par étape."
     else:
-        b1 = "Article"; b2 = "Reference"; g_d = "44 reference terms, clearly defined."
-        d1 = "The Zero Trust journey in five phases, without the theory."
+        b1 = "Article"; b2 = "Reference"
+        g_d = "%d reference terms, clearly defined." % len(GLOSSARY)
+        d1 = "The final NIST report deprecates RSA and ECC after 2030 — here is what changes."
         d2 = "Prepare, detect and respond — the full chain, step by step."
     news_cards = (
         '<div class="term-grid">'
@@ -482,9 +486,9 @@ def render_home(loc):
         '<h3>%s</h3><p>%s</p>'
         '<span class="promo-link">%s <span aria-hidden="true">↗</span></span></a></article>'
         '</div>') % (
-        u(loc, "/blog/zero-trust-five-phases"), esc(b1),
-        esc("Zero Trust : cinq phases qui comptent vraiment" if loc == "fr" else "Zero Trust: five phases that actually matter"),
-        esc(d1), esc("18 Nov 2026" if loc == "en" else "18 nov. 2026"), esc(read),
+        u(loc, "/blog/nist-ir-8547-what-changes"), esc(b1),
+        esc("NIST IR 8547 est final : ce que disent vraiment les échéances 2030 et 2035" if loc == "fr" else "NIST IR 8547 is final: what the 2030 and 2035 deadlines actually say"),
+        esc(d1), esc("03 Dec 2026" if loc == "en" else "3 déc. 2026"), esc(read),
         u(loc, "/blog/ransomware-defense-fundamentals"), esc(b1),
         esc("Défense contre le ransomware : préparer, détecter, répondre" if loc == "fr" else "Ransomware defense: prepare, detect, respond"),
         esc(d2), esc("27 Oct 2026" if loc == "en" else "27 oct. 2026"), esc(read),
@@ -1202,7 +1206,7 @@ def render_resources_hub(loc):
         empty_t = "Aucune ressource trouvée"
         empty_d = "Essayez un autre mot-clé ou changez d'onglet."
         n_l = "%d ressources affichées" % (len(GLOSSARY) + 3)
-        g_d = "44 termes de référence, définis clairement."
+        g_d = "%d termes de référence, définis clairement." % len(GLOSSARY)
         res_d = "Guides, articles et documents pour démarrer."
     else:
         lib_t = "Explore the resources"
@@ -1214,7 +1218,7 @@ def render_resources_hub(loc):
         empty_t = "No resources found"
         empty_d = "Try another keyword or switch tabs."
         n_l = "%d resources shown" % (len(GLOSSARY) + 3)
-        g_d = "44 reference terms, clearly defined."
+        g_d = "%d reference terms, clearly defined." % len(GLOSSARY)
         res_d = "Guides, articles and documents to get started."
     body = hero(loc, "Resources" if loc == "en" else "Ressources", C.UI[loc]["nav"]["resources"],
                 "Reference material: the glossary this industry runs on, and how to start." if loc == "en" else "Matériel de référence : le glossaire sur lequel tourne cette industrie, et comment démarrer.",
@@ -1267,7 +1271,8 @@ def render_glossary_index(loc):
     ui = C.UI[loc]
     if loc == "fr":
         gl_t = "Chercher un terme"
-        gl_s = "44 termes, 12 familles — cherchez, filtrez par initiale ou par famille."
+        gl_s = "%d termes, %d familles — cherchez, filtrez par initiale ou par famille." % (
+            len(GLOSSARY), len(set(g[loc]["category"] for g in GLOSSARY)))
         fam_l = "Familles"
         all_l = "Tout"
         search_ph = "Rechercher un terme…"
@@ -1277,7 +1282,8 @@ def render_glossary_index(loc):
         reset_l = "Réinitialiser"
     else:
         gl_t = "Search a term"
-        gl_s = "44 terms, 12 families — search, filter by initial or family."
+        gl_s = "%d terms, %d families — search, filter by initial or family." % (
+            len(GLOSSARY), len(set(g[loc]["category"] for g in GLOSSARY)))
         fam_l = "Families"
         all_l = "All"
         search_ph = "Search a term…"
