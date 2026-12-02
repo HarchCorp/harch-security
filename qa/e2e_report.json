@@ -10,7 +10,7 @@
    "name": "home→produits (nav)",
    "ok": true,
    "detail": "http://127.0.0.1:8088/en/products",
-   "ms": 934
+   "ms": 919
   },
   {
    "suite": "parcours-entree",
@@ -97,7 +97,7 @@
    "device": "desktop",
    "name": "filtre catégorie blog",
    "ok": true,
-   "detail": "avant=5 après=5",
+   "detail": "avant=7 après=7",
    "ms": null
   },
   {
@@ -113,7 +113,7 @@
    "device": "desktop",
    "name": "étape1 vide → erreurs",
    "ok": true,
-   "detail": "erreurs=7",
+   "detail": "erreurs=9",
    "ms": null
   },
   {
@@ -129,7 +129,7 @@
    "device": "desktop",
    "name": "message trop court → erreur",
    "ok": true,
-   "detail": "erreurs=7",
+   "detail": "erreurs=9",
    "ms": null
   },
   {
@@ -162,7 +162,7 @@
    "name": "home→produits (nav)",
    "ok": true,
    "detail": "http://127.0.0.1:8088/en/products",
-   "ms": 1734
+   "ms": 1762
   },
   {
    "suite": "parcours-entree",
@@ -241,7 +241,7 @@
    "device": "mobile",
    "name": "filtre catégorie blog",
    "ok": true,
-   "detail": "avant=5 après=5",
+   "detail": "avant=7 après=7",
    "ms": null
   },
   {
@@ -257,7 +257,7 @@
    "device": "mobile",
    "name": "étape1 vide → erreurs",
    "ok": true,
-   "detail": "erreurs=7",
+   "detail": "erreurs=9",
    "ms": null
   },
   {
@@ -273,7 +273,7 @@
    "device": "mobile",
    "name": "message trop court → erreur",
    "ok": true,
-   "detail": "erreurs=7",
+   "detail": "erreurs=9",
    "ms": null
   },
   {

@@ -1,0 +1,212 @@
+{
+ "base": "http://127.0.0.1:8088",
+ "total": 29,
+ "passed": 29,
+ "failed": 0,
+ "results": [
+  {
+   "suite": "pages",
+   "device": "desktop",
+   "name": "40 pages × locales : h1, console, 4xx, overflow",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "suite": "keyboard",
+   "device": "desktop",
+   "name": "premier Tab → skip-link",
+   "ok": true,
+   "detail": "skip|Skip to content"
+  },
+  {
+   "suite": "keyboard",
+   "device": "desktop",
+   "name": "Enter skip-link → #main",
+   "ok": true,
+   "detail": "main"
+  },
+  {
+   "suite": "keyboard",
+   "device": "desktop",
+   "name": "mega-menu accessible au clavier (focus/Enter)",
+   "ok": true,
+   "detail": "focus=True enter=False"
+  },
+  {
+   "suite": "keyboard",
+   "device": "desktop",
+   "name": "Escape ferme le mega-menu",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "keyboard",
+   "device": "desktop",
+   "name": "formulaire navigable au clavier (Enter submit)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "cwv",
+   "device": "desktop",
+   "name": "LCP < 4s et CLS < 0.25 sur 10 pages",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "suite": "pages",
+   "device": "mobile",
+   "name": "40 pages × locales : h1, console, 4xx, overflow",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "suite": "keyboard",
+   "device": "mobile",
+   "name": "premier Tab → skip-link",
+   "ok": true,
+   "detail": "skip|Skip to content"
+  },
+  {
+   "suite": "keyboard",
+   "device": "mobile",
+   "name": "Enter skip-link → #main",
+   "ok": true,
+   "detail": "main"
+  },
+  {
+   "suite": "keyboard",
+   "device": "mobile",
+   "name": "mega-menu accessible au clavier (focus/Enter)",
+   "ok": true,
+   "detail": "focus=False enter=True"
+  },
+  {
+   "suite": "keyboard",
+   "device": "mobile",
+   "name": "Escape ferme le mega-menu",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "keyboard",
+   "device": "mobile",
+   "name": "formulaire navigable au clavier (Enter submit)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "form",
+   "device": "shared",
+   "name": "routing ?topic=partner",
+   "ok": true,
+   "detail": "partner"
+  },
+  {
+   "suite": "form",
+   "device": "shared",
+   "name": "routing ?topic=incident",
+   "ok": true,
+   "detail": "incident"
+  },
+  {
+   "suite": "form",
+   "device": "shared",
+   "name": "honeypot → faux succès sans mailto",
+   "ok": true,
+   "detail": "{'ok': True, 'm': '#', 'ref': '—'}"
+  },
+  {
+   "suite": "form",
+   "device": "shared",
+   "name": "qualification taille+échéance dans le mailto",
+   "ok": true,
+   "detail": "HS-20261202-AUD-VGPL"
+  },
+  {
+   "suite": "form",
+   "device": "shared",
+   "name": "référence de suivi HS-…-AUD-…",
+   "ok": true,
+   "detail": "HS-20261202-AUD-VGPL"
+  },
+  {
+   "suite": "form",
+   "device": "shared",
+   "name": "FR: sujet INCIDENT + échéance 48h",
+   "ok": true,
+   "detail": "mailto:contact@harchsecurity.tech?subject=Incident en cours — INCIDENT&body=Réfé"
+  },
+  {
+   "suite": "cta",
+   "device": "shared",
+   "name": "partenaire MSSP → contact?topic=partner",
+   "ok": true,
+   "detail": "/en/contact?topic=partner"
+  },
+  {
+   "suite": "cta",
+   "device": "shared",
+   "name": "IR → contact?topic=incident",
+   "ok": true,
+   "detail": "/en/contact?topic=incident"
+  },
+  {
+   "suite": "ld-json",
+   "device": "shared",
+   "name": "service MDR : Service + FAQPage LD valides",
+   "ok": true,
+   "detail": "['Service', 'FAQPage', 'BreadcrumbList']"
+  },
+  {
+   "suite": "ld-json",
+   "device": "shared",
+   "name": "produit NGFW : FAQPage LD",
+   "ok": true,
+   "detail": "['FAQPage', 'BreadcrumbList']"
+  },
+  {
+   "suite": "ld-json",
+   "device": "shared",
+   "name": "og:image présente",
+   "ok": true,
+   "detail": "https://harchsecurity.tech/assets/og-default.png"
+  },
+  {
+   "suite": "ld-json",
+   "device": "shared",
+   "name": "og:image servie (200)",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "suite": "scope",
+   "device": "shared",
+   "name": "9 services : inclus/exclus/prérequis affichés",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "suite": "method",
+   "device": "shared",
+   "name": "5 phases, 4 familles, 12 livrables, règles + NDA",
+   "ok": true,
+   "detail": "{'phases': 5, 'fams': 4, 'deliverables': 12, 'auth': True, 'nda': True}"
+  },
+  {
+   "suite": "method",
+   "device": "shared",
+   "name": "FR : 5 phases + NDA mutuel",
+   "ok": true,
+   "detail": "{'phases': 5, 'nda': True}"
+  },
+  {
+   "suite": "method",
+   "device": "shared",
+   "name": "lien /method dans le footer",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "console_issues": []
+}

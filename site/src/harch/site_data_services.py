@@ -3,7 +3,11 @@
 
 SERVICES = [
  dict(slug="incident-response",
-   en=dict(title="Incident Response",
+   en=dict(
+     rules=dict(included=['Scoping call and immediate containment assessment', 'Containment, eradication and recovery actions under agreed rules', 'Evidence-grade documentation from first contact to closure', 'Post-incident review with control recommendations'],
+       excluded=['Forensic imaging beyond what containment requires', 'Legal counsel or regulator liaison (we support yours)', 'Long-term remediation projects — scoped separately'],
+       prerequisites=['A reachable decision-maker during the engagement', 'Access to affected systems and logs', 'Agreed containment authorizations in the operating charter']),
+     title="Incident Response",
      claim="24/7 containment when it is already happening.",
      intro="When an intrusion is active, hours decide the blast radius. Our incident response service engages around the clock: scoping, containment, eradication and recovery, with evidence-grade documentation from first contact to closure.",
      deliver=[
@@ -16,7 +20,11 @@ SERVICES = [
      faq=[
        ("How fast can you engage?", "Contact initiates the process immediately; containment assessment begins within the hour for critical incidents, with the cadence and communication plan set on activation."),
      ]),
-   fr=dict(title="Réponse aux incidents",
+   fr=dict(
+     rules=dict(included=["Appel de cadrage et évaluation d'endiguement immédiate", "Actions d'endiguement, éradication et récupération sous règles agréées", 'Documentation probante du premier contact à la clôture', 'Revue post-incident avec recommandations de contrôle'],
+       excluded=["Imagerie forensique au-delà de ce que l'endiguement requiert", 'Liaison conseil juridique ou régulateur (nous appuyons la vôtre)', 'Projets de remédiation long terme — cadrés à part'],
+       prerequisites=["Un décideur joignable pendant l'engagement", 'Accès aux systèmes et journaux concernés', "Autorisations d'endiguement agréées dans la charte d'exploitation"]),
+     title="Réponse aux incidents",
      claim="Endiguement 24h/24 quand c'est déjà en train d'arriver.",
      intro="Quand une intrusion est active, des heures décident du périmètre d'impact. Notre service de réponse aux incidents s'engage à toute heure : délimitation, endiguement, éradication et récupération, avec une documentation probante du premier contact à la clôture.",
      deliver=[
@@ -30,7 +38,11 @@ SERVICES = [
        ("Avec quelle rapidité intervenez-vous ?", "Le contact déclenche le processus immédiatement ; l'évaluation d'endiguement débute dans l'heure pour les incidents critiques, la cadence et le plan de communication fixés à l'activation."),
      ])),
  dict(slug="mdr",
-   en=dict(title="Managed Detection & Response (MDR)",
+   en=dict(
+     rules=dict(included=['Continuous monitoring of agreed telemetry sources', 'Alert triage into incidents with context', 'Contained response actions under your playbook', 'Monthly operations report with measured figures'],
+       excluded=['Building or running your SOC platform (we operate on yours)', 'Vulnerability remediation execution (we report, you fix or contract it)', '24/7 coverage before commercial operation is live — see status'],
+       prerequisites=['Telemetry sources inventoried and onboarded', 'An operating charter signed before first alert', 'Response permissions defined per action type']),
+     title="Managed Detection & Response (MDR)",
      claim="24/7 monitoring, investigation and response — without building a SOC.",
      intro="Managed detection and response puts an operated security team behind your controls: continuous monitoring of endpoint, identity and network telemetry, investigation of what matters, and response actions taken under agreed rules of engagement.",
      deliver=[
@@ -43,7 +55,11 @@ SERVICES = [
      faq=[
        ("MDR versus MSSP monitoring?", "Classic MSSP monitoring watches devices and forwards alerts; MDR investigates, hunts and responds — measured by outcomes on incidents, not by tickets closed."),
      ]),
-   fr=dict(title="Détection et réponse gérées (MDR)",
+   fr=dict(
+     rules=dict(included=['Supervision continue des sources de télémétrie agréées', 'Tri des alertes en incidents avec contexte', 'Actions de réponse endiguées sous votre playbook', "Rapport d'exploitation mensuel aux chiffres mesurés"],
+       excluded=['Construire ou opérer votre plateforme SOC (nous opérons sur la vôtre)', 'Exécution de la remédiation des vulnérabilités (nous rapportons, vous corrigez ou contractualisez)', 'Couverture 24h/24 avant la mise en exploitation — voir statut'],
+       prerequisites=['Sources de télémétrie inventoriées et intégrées', "Charte d'exploitation signée avant la première alerte", "Permissions de réponse définies par type d'action"]),
+     title="Détection et réponse gérées (MDR)",
      claim="Surveillance, investigation et réponse 24h/24 — sans construire de SOC.",
      intro="La détection et réponse gérées mettent une équipe sécurité opérée derrière vos contrôles : surveillance continue de la télémétrie terminaux, identités et réseau, investigation de ce qui compte, et actions de réponse menées selon des règles d'engagement convenues.",
      deliver=[
@@ -57,7 +73,11 @@ SERVICES = [
        ("MDR ou surveillance MSSP ?", "La surveillance MSSP classique observe des équipements et transmet des alertes ; le MDR enquête, chasse et répond — mesuré aux résultats sur incidents, pas aux tickets fermés."),
      ])),
  dict(slug="penetration-testing",
-   en=dict(title="Penetration Testing",
+   en=dict(
+     rules=dict(included=['Scope agreed in writing: targets, windows, rules of engagement', 'Exploit chain demonstrated with evidence, not scan dumps', 'Remediation playbook ordered by attacker value', 'Retest of fixes within the engagement window'],
+       excluded=['Social engineering of your staff unless explicitly scoped', 'Denial-of-service testing against production systems', 'Physical intrusion testing unless separately contracted'],
+       prerequisites=['Written authorization for every target in scope', 'A technical contact reachable during test windows', 'Test windows that avoid your business-critical periods']),
+     title="Penetration Testing",
      claim="Adversary-grade testing of your exposed reality.",
      intro="Penetration testing attacks your environment the way an adversary would: reconnaissance, exploitation, privilege escalation and lateral movement — then documents every step with remediation-ready evidence.",
      deliver=[
@@ -70,7 +90,11 @@ SERVICES = [
      faq=[
        ("What is the difference between a vulnerability scan and a penetration test?", "A scan lists weaknesses; a test chains them into the actual impact — the difference between knowing a lock is loose and watching an attacker walk through the building."),
      ]),
-   fr=dict(title="Tests d'intrusion",
+   fr=dict(
+     rules=dict(included=["Périmètre agréé par écrit : cibles, fenêtres, règles d'engagement", "Chaîne d'exploitation démontrée avec preuves, pas des dumps de scan", "Playbook de remédiation ordonné par valeur pour l'attaquant", "Re-test des correctifs dans la fenêtre d'engagement"],
+       excluded=['Ingénierie sociale de vos équipes sauf périmètre explicite', 'Tests de déni de service contre les systèmes de production', "Tests d'intrusion physique sauf contrat séparé"],
+       prerequisites=['Autorisation écrite pour chaque cible dans le périmètre', 'Un contact technique joignable pendant les fenêtres de test', 'Des fenêtres de test évitant vos périodes critiques']),
+     title="Tests d'intrusion",
      claim="Des tests de niveau adversaire sur votre réalité exposée.",
      intro="Le test d'intrusion attaque votre environnement comme le ferait un adversaire : reconnaissance, exploitation, élévation de privilèges et mouvement latéral — puis documente chaque étape avec des preuves prêtes à la remédiation.",
      deliver=[
@@ -84,7 +108,11 @@ SERVICES = [
        ("Quelle différence entre scan de vulnérabilités et test d'intrusion ?", "Un scan dresse la liste des faiblesses ; un test les enchaîne en l'impact réel — la différence entre savoir qu'une serrure est desserrée et regarder un attaquant traverser l'immeuble."),
      ])),
  dict(slug="red-team",
-   en=dict(title="Red Team Operations",
+   en=dict(
+     rules=dict(included=['Objective-based adversary simulation agreed in writing', 'Attack narrative with evidence at each step', 'Detection coverage findings mapped to MITRE ATT&CK', 'Debrief with detection and control improvements'],
+       excluded=['Action against systems outside the agreed scope', 'Engagement without a designated blue-team owner', 'Unbounded duration — campaigns are windowed'],
+       prerequisites=['Written scope including objectives and out-of-bounds', 'A blue-team owner informed of the exercise window (not the details)', 'Escalation contact available throughout']),
+     title="Red Team Operations",
      claim="Long-game adversary emulation against your whole defense.",
      intro="Red teaming goes beyond breaking one system: it emulates a determined adversary's campaign — initial access, stealth, persistence, objective — against your detection and response capabilities, measuring how the program behaves, not just the perimeter.",
      deliver=[
@@ -97,7 +125,11 @@ SERVICES = [
      faq=[
        ("Penetration test or red team?", "A penetration test answers 'can this be broken'; a red team answers 'how does our whole defense behave against a patient attacker'. Both matter, at different cadence."),
      ]),
-   fr=dict(title="Opérations Red Team",
+   fr=dict(
+     rules=dict(included=["Simulation d'adversaire par objectif, agréée par écrit", "Narratif d'attaque avec preuve à chaque étape", 'Constats de couverture de détection cartographiés MITRE ATT&CK', 'Debrief avec améliorations de détection et de contrôle'],
+       excluded=['Action contre des systèmes hors du périmètre agréé', 'Engagement sans propriétaire bleu désigné', 'Durée non bornée — les campagnes sont fenêtrées'],
+       prerequisites=['Périmètre écrit incluant objectifs et hors-limites', 'Un propriétaire bleu informé de la fenêtre (pas des détails)', "Contact d'escalade disponible pendant toute la campagne"]),
+     title="Opérations Red Team",
      claim="Émulation d'adversaire en partie longue contre toute votre défense.",
      intro="Le red teaming dépasse le fait de casser un système : il émule la campagne d'un adversaire déterminé — accès initial, furtivité, persistance, objectif — contre vos capacités de détection et de réponse, mesurant le comportement du programme, pas seulement le périmètre.",
      deliver=[
@@ -111,7 +143,11 @@ SERVICES = [
        ("Test d'intrusion ou red team ?", "Le test d'intrusion répond à « cela peut-il être cassé » ; la red team répond à « comment se comporte toute notre défense face à un attaquant patient ». Les deux comptent, à des cadences différentes."),
      ])),
  dict(slug="tabletop-exercises",
-   en=dict(title="Tabletop Exercises",
+   en=dict(
+     rules=dict(included=['Scenario design from your actual environment and risks', 'Facilitated session with your decision-makers', 'Written findings: decisions that worked, gaps that appeared', 'Follow-up priorities ranked by risk reduced per unit of effort'],
+       excluded=['Live technical response (that is incident response, not a tabletop)', 'Regulatory audit preparation as the primary goal (adjacent, scoped separately)'],
+       prerequisites=['Participants from the functions that decide in a crisis', 'A realistic scenario baseline we can build from', 'Two to four hours of participant availability']),
+     title="Tabletop Exercises",
      claim="Rehearse the decisions before the incident forces them.",
      intro="A tabletop exercise walks your leadership and responders through a realistic incident scenario: who decides what, who talks to whom, what breaks first. The gaps it exposes are fixed in a meeting — instead of in a crisis.",
      deliver=[
@@ -124,7 +160,11 @@ SERVICES = [
      faq=[
        ("Who should participate?", "Whoever owns decisions in a real incident: leadership, security, legal, communications and operations — an exercise without decision-makers rehearses nothing that matters."),
      ]),
-   fr=dict(title="Exercices sur table",
+   fr=dict(
+     rules=dict(included=['Conception de scénario depuis votre environnement et risques réels', 'Session facilitée avec vos décideurs', 'Constats écrits : décisions qui ont marché, écarts apparus', "Priorités de suivi classées par risque réduit par unité d'effort"],
+       excluded=["Réponse technique en direct (c'est la réponse aux incidents, pas un exercice)", "Préparation d'audit réglementaire comme objectif premier (adjacent, cadré à part)"],
+       prerequisites=['Participants des fonctions qui décident en crise', 'Une base de scénario réaliste sur laquelle bâtir', 'Deux à quatre heures de disponibilité des participants']),
+     title="Exercices sur table",
      claim="Répéter les décisions avant que l'incident ne les impose.",
      intro="L'exercice sur table fait traverser à votre direction et à vos intervenants un scénario d'incident réaliste : qui décide quoi, qui parle à qui, quoi cède en premier. Les angles morts qu'il révèle se corrigent en réunion — au lieu d'en pleine crise.",
      deliver=[
@@ -138,7 +178,11 @@ SERVICES = [
        ("Qui doit participer ?", "Quiconque détient des décisions dans un incident réel : direction, sécurité, juridique, communication et opérations — un exercice sans décideurs ne répète rien qui compte."),
      ])),
  dict(slug="compromise-assessment",
-   en=dict(title="Compromise Assessment",
+   en=dict(
+     rules=dict(included=['Hunt for attacker presence across agreed telemetry', 'Findings register with severity and evidence', 'Remediation path per finding', 'Clear statement of what was and was not covered'],
+       excluded=['A guarantee of absence — a clean assessment covers what it examined', 'Continuous monitoring after the assessment (that is MDR)'],
+       prerequisites=['Access to the telemetry sources in scope', 'A defined assessment window', 'Understanding that coverage statements are scope-bound']),
+     title="Compromise Assessment",
      claim="Find out whether someone is already inside.",
      intro="A compromise assessment examines your environment for evidence of current or past intrusions: persistence mechanisms, anomalous identity behavior, covert channels and unauthorized access — answering the question most organizations cannot answer with confidence.",
      deliver=[
@@ -151,7 +195,11 @@ SERVICES = [
      faq=[
        ("When should you run one?", "Before major events (M&A due diligence, audits), after suspicious indicators, and as a periodic assurance practice — not only after an obvious incident."),
      ]),
-   fr=dict(title="Évaluation de compromission",
+   fr=dict(
+     rules=dict(included=["Chasse à la présence d'attaquant sur la télémétrie agréée", 'Registre de constats avec sévérité et preuve', 'Chemin de remédiation par constat', "Déclaration claire de ce qui a été et n'a pas été couvert"],
+       excluded=["Une garantie d'absence — une évaluation propre couvre ce qu'elle a examiné", "Supervision continue après l'évaluation (c'est le MDR)"],
+       prerequisites=['Accès aux sources de télémétrie du périmètre', "Une fenêtre d'évaluation définie", 'Compréhension que les déclarations de couverture sont liées au périmètre']),
+     title="Évaluation de compromission",
      claim="Savoir si quelqu'un est déjà à l'intérieur.",
      intro="L'évaluation de compromission examine votre environnement pour trouver des traces d'intrusions présentes ou passées : mécanismes de persistance, comportements d'identité anormaux, canaux dissimulés et accès non autorisés — répondant à la question que peu d'organisations savent trancher avec assurance.",
      deliver=[
@@ -165,7 +213,11 @@ SERVICES = [
        ("Quand en mener une ?", "Avant les grands événements (due diligence M&A, audits), après des indicateurs suspects, et en pratique périodique d'assurance — pas seulement après un incident évident."),
      ])),
  dict(slug="soc-assessment",
-   en=dict(title="SOC Assessment",
+   en=dict(
+     rules=dict(included=['Current-state map: coverage, tools, processes, people', 'Gap analysis against your actual threat profile', 'Prioritized improvement roadmap with effort estimates', 'Executive summary in business language'],
+       excluded=['Staffing recommendations beyond capability structure', 'Tool procurement decisions made for you (we advise, you decide)'],
+       prerequisites=['Access to SOC staff for structured interviews', 'Representative samples of alerts, tickets and processes', 'Visibility on existing tooling and its usage']),
+     title="SOC Assessment",
      claim="Measure the SOC you have against the mission it must carry.",
      intro="A SOC assessment evaluates your security operations against its real mission: coverage against adversary behavior, time to detect and contain, quality of investigations and the sustainability of the operating model — producing a prioritized improvement roadmap.",
      deliver=[
@@ -178,7 +230,11 @@ SERVICES = [
      faq=[
        ("What separates a good SOC from a bad one?", "Not headcount or tools: coverage that is measured, detections that are engineered, and response time that is known — everything else follows from those three."),
      ]),
-   fr=dict(title="Évaluation du SOC",
+   fr=dict(
+     rules=dict(included=["Carte de l'état actuel : couverture, outillage, processus, personnes", 'Analyse des écarts face à votre profil de menace réel', "Feuille de route d'amélioration priorisée avec estimations d'effort", 'Synthèse direction en langage métier'],
+       excluded=['Recommandations de staffing au-delà de la structure de capacité', "Décisions d'achat d'outils prises à votre place (nous conseillons, vous décidez)"],
+       prerequisites=['Accès au personnel SOC pour entretiens structurés', "Échantillons représentatifs d'alertes, tickets et processus", "Visibilité sur l'outillage existant et son usage"]),
+     title="Évaluation du SOC",
      claim="Mesurer le SOC que vous avez face à la mission qu'il doit porter.",
      intro="L'évaluation du SOC confronte vos opérations de sécurité à leur mission réelle : couverture face aux comportements d'adversaires, délais de détection et d'endiguement, qualité des enquêtes et soutenabilité du modèle d'exploitation — produisant une feuille de route priorisée.",
      deliver=[
@@ -192,7 +248,11 @@ SERVICES = [
        ("Qu'est-ce qui sépare un bon SOC d'un mauvais ?", "Ni l'effectif ni les outils : une couverture mesurée, des détections d'ingénierie et un temps de réponse connu — tout le reste découle de ces trois-là."),
      ])),
  dict(slug="virtual-ciso",
-   en=dict(title="Virtual CISO",
+   en=dict(
+     rules=dict(included=['A named security officer accountable for the program', 'Sequenced roadmap reviewed at a fixed cadence', 'Board and management reporting in their language', 'Vendor-neutral control decisions'],
+       excluded=['Full-time presence (fractional by design)', 'Becoming the internal security team (we build and guide yours)', 'Signing authority on your behalf'],
+       prerequisites=['A management sponsor with authority to act on recommendations', 'Access to existing risk and audit material', 'A decision cadence that matches your governance']),
+     title="Virtual CISO",
      claim="Executive security leadership, on demand.",
      intro="A virtual CISO gives your organization senior security leadership without the full-time seat: strategy, risk governance, board reporting, program oversight and vendor challenge — embedded at the cadence you need.",
      deliver=[
@@ -205,7 +265,11 @@ SERVICES = [
      faq=[
        ("When does a vCISO make sense?", "When security leadership is required but the organization cannot yet justify a permanent hire — growth-stage companies, new regulatory obligations, or transitions between permanent CISOs."),
      ]),
-   fr=dict(title="RSSI virtuel (vCISO)",
+   fr=dict(
+     rules=dict(included=['Un responsable sécurité nommé, redevable du programme', 'Feuille de route séquencée revue à cadence fixe', 'Reporting direction et comité dans leur langue', 'Décisions de contrôle neutres vis-à-vis des éditeurs'],
+       excluded=['Présence à temps plein (fractionné par conception)', "Devenir l'équipe sécurité interne (nous bâtissons et guidons la vôtre)", 'Pouvoir de signature en votre nom'],
+       prerequisites=['Un sponsor direction avec autorité pour agir sur les recommandations', "Accès au matériel de risque et d'audit existant", 'Une cadence de décision alignée sur votre gouvernance']),
+     title="RSSI virtuel (vCISO)",
      claim="Une direction sécurité exécutive, à la demande.",
      intro="Le RSSI virtuel donne à votre organisation un leadership sécurité senior sans le poste à temps plein : stratégie, gouvernance des risques, reporting au conseil, supervision de programme et contestation des fournisseurs — à la cadence qu'il vous faut.",
      deliver=[
@@ -219,7 +283,11 @@ SERVICES = [
        ("Quand un vCISO a-t-il du sens ?", "Quand le leadership sécurité est nécessaire mais l'organisation ne justifie pas encore un recrutement permanent — entreprises en croissance, nouvelles obligations réglementaires, ou transitions entre RSSI permanents."),
      ])),
  dict(slug="security-awareness-training",
-   en=dict(title="Security Awareness Training",
+   en=dict(
+     rules=dict(included=['Program design around your actual threat exposure', "Sessions built for your teams' roles, not generic slides", 'Measurement: what changed after the program', 'Written material you keep and reuse'],
+       excluded=['One-off phishing campaigns presented as a program', 'Certification or compliance attestation (we train, we do not certify)', 'Disciplinary action design (that is HR policy)'],
+       prerequisites=['A picture of your current incident and phishing exposure', "Time slots that fit your teams' operations", 'A sponsor for the measurement follow-up']),
+     title="Security Awareness Training",
      claim="Turn the largest attack surface — people — into a sensor network.",
      intro="Awareness training that works is specific, uncomfortable and repeated: real scenarios from your sector, decisions your staff actually face, and measurement that tracks behavior rather than attendance.",
      deliver=[
@@ -232,7 +300,11 @@ SERVICES = [
      faq=[
        ("Does awareness training actually work?", "Generic annual slides, no. Specific, repeated, measured programs demonstrably reduce phishing susceptibility — it is a behavior change discipline, not an information transfer one."),
      ]),
-   fr=dict(title="Sensibilisation à la sécurité",
+   fr=dict(
+     rules=dict(included=['Conception du programme autour de votre exposition réelle', 'Sessions construites pour les rôles de vos équipes, pas des diapositives génériques', 'Mesure : ce qui a changé après le programme', 'Support écrit que vous conservez et réutilisez'],
+       excluded=['Campagnes de phishing uniques présentées comme un programme', 'Attestation de certification ou conformité (nous formons, nous ne certifions pas)', "Conception de mesures disciplinaires (c'est la politique RH)"],
+       prerequisites=['Une image de votre exposition incident et phishing actuelle', 'Des créneaux compatibles avec les opérations de vos équipes', 'Un sponsor pour le suivi de la mesure']),
+     title="Sensibilisation à la sécurité",
      claim="Transformer la plus grande surface d'attaque — les humains — en réseau de capteurs.",
      intro="La sensibilisation qui fonctionne est précise, inconfortable et répétée : des scénarios réels de votre secteur, des décisions que vos équipes rencontrent vraiment, et une mesure qui suit le comportement plutôt que la présence.",
      deliver=[

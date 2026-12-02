@@ -161,6 +161,8 @@ def render_blog_hub(loc):
         "ransomware-defense-fundamentals": "operations",
         "law-05-20-vital-operator-proof": "compliance",
         "passi-how-to-verify-a-security-provider": "compliance",
+        "morocco-09-08-personal-data-security": "compliance",
+        "morocco-outsourcing-article-12-controls": "architecture",
     }
     if loc == "fr":
         latest = "Derniers articles"

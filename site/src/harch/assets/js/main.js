@@ -78,6 +78,18 @@
       var link = item.querySelector("summary a");
       if (link) link.addEventListener("focus", function () { item.open = true; });
     }
+    // Chantier 24 (Axe 4, a11y clavier) : Enter sur le lien du summary ouvre
+    // le mega-menu au lieu de naviguer — le lien reste accessible via son
+    // bouton dédié dans le menu, et Shift+Enter force la navigation directe.
+    var summaryLink = item.querySelector("summary a");
+    if (summaryLink) {
+      summaryLink.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          item.open = !item.open;
+        }
+      });
+    }
   });
   document.addEventListener("click", function (e) {
     items.forEach(function (item) {
@@ -407,6 +419,20 @@
     var sEl = document.querySelector("[data-cform-strings]");
     var S = {};
     try { S = JSON.parse(sEl.textContent); } catch (e) { S = {}; }
+    // Chantier 24 (Axe 1) : anti-spam passif — le time-trap mesure le temps
+    // passé sur le formulaire ; un robot soumet en quelques secondes.
+    var t0 = Date.now();
+    // ?topic=incident|audit|partner|other présélectionne le sujet (routing
+    // d'intention : liens « Pager la réponse », « Devenir partenaire »…)
+    try {
+      var qp = new URLSearchParams(window.location.search);
+      var qtopic = qp.get("topic");
+      if (qtopic) {
+        var topSel0 = form.querySelector("#cf-top");
+        var allowed = { demo: 1, audit: 1, incident: 1, partner: 1, other: 1 };
+        if (topSel0 && allowed[qtopic]) topSel0.value = qtopic;
+      }
+    } catch (e) { /* neutral */ }
     var ok = document.querySelector("[data-form-ok]");
     var mailtoA = ok ? ok.querySelector("[data-mailto]") : null;
     var copyB = ok ? ok.querySelector("[data-copy]") : null;
@@ -470,17 +496,37 @@
         if (fb2) fb2.focus();
         return;
       }
+      // Anti-spam passif : honeypot rempli ou soumission quasi instantanée →
+      // on fait semblant de réussir (aucune indice pour le robot), rien ne part.
+      var hp = form.querySelector("#cf-city");
+      if ((hp && hp.value) || (Date.now() - t0) < 2500) {
+        form.hidden = true;
+        if (head) head.hidden = true;
+        if (ok) ok.hidden = false;
+        return;
+      }
       var secSel = form.querySelector("#cf-sec");
       var topSel = form.querySelector("#cf-top");
+      var sizeSel = form.querySelector("#cf-size");
+      var whenSel = form.querySelector("#cf-when");
       var secT = (secSel && secSel.selectedIndex > 0) ? secSel.options[secSel.selectedIndex].text : "";
       var topicV = topSel ? topSel.value : "";
       var topicT = (topSel && topSel.selectedIndex >= 0) ? topSel.options[topSel.selectedIndex].text : "";
+      var sizeT = (sizeSel && sizeSel.selectedIndex >= 0) ? sizeSel.options[sizeSel.selectedIndex].text : "";
+      var whenT = (whenSel && whenSel.selectedIndex >= 0) ? whenSel.options[whenSel.selectedIndex].text : "";
       var subject = topicT + (topicV === "incident" ? " — INCIDENT" : "");
+      // référence de suivi locale : date + sujet, sans donnée stockée
+      var d = new Date();
+      var ref = "HS-" + d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0") +
+        "-" + (topicV || "other").slice(0, 3).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
       var lines = [
+        (S.lref || "Reference") + ": " + ref,
         val("#cf-name") ? (S.lname || "Name") + ": " + val("#cf-name") : "",
         val("#cf-mail") ? "E-mail: " + val("#cf-mail") : "",
         val("#cf-co") ? (S.lco || "Company") + ": " + val("#cf-co") : "",
         secT ? (S.lsec || "Sector") + ": " + secT : "",
+        sizeT ? (S.lsize || "Team size") + ": " + sizeT : "",
+        whenT ? (S.lwhen || "Timeline") + ": " + whenT : "",
         (S.ltopic || "Topic") + ": " + topicT,
         "",
         val("#cf-msg")
@@ -492,6 +538,8 @@
       form.hidden = true;
       if (head) head.hidden = true;
       if (ok) ok.hidden = false;
+      var refEl = ok ? ok.querySelector("[data-cform-ref]") : null;
+      if (refEl) refEl.textContent = ref;
       try { window.location.href = href; } catch (err) { /* mailto may be blocked — panel shows the link */ }
     });
     form.addEventListener("input", function (e) {

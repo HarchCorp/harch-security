@@ -2980,3 +2980,57 @@ html{overflow-x:clip}
 .status-t{font-weight:600;font-size:.9375rem;margin:0 0 .15rem;color:var(--txt-d)}
 .status-d{font-size:.875rem;line-height:1.55;margin:0;color:var(--txt-d-2);max-width:72ch}
 @media (max-width:649.98px){.status-in{flex-direction:column;gap:.55rem}}
+
+
+/* ---------- 40. Chantier 24 (Axe 1) : anti-spam + référence de suivi -------- */
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cform-ref{display:flex;align-items:center;gap:.6rem;margin:.9rem 0 .2rem}
+.cform-ref-k{font-family:var(--mono);font-size:.625rem;letter-spacing:.14em;text-transform:uppercase;color:var(--txt-d-3)}
+.cform-ref-v{font-family:var(--mono);font-size:.9375rem;color:var(--txt-d);background:rgba(238,233,229,.06);
+  border:1px solid var(--hairline);padding:.25rem .55rem;border-radius:var(--r-sm)}
+.cform-ref-d{font-size:.8125rem;color:var(--txt-d-2);margin:0 0 1rem;max-width:60ch}
+
+
+/* ---------- 41. Chantier 24 (Axe 1) : routes d'intention (page contact) ------ */
+.topic-routes{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem;
+  padding-top:1.4rem;border-top:1px dashed var(--hairline)}
+.topic-routes-l{font-size:.8125rem;color:var(--txt-d-2);margin:0}
+.chip-route{font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--txt-d);border:1px solid var(--hairline);padding:.42rem .85rem;border-radius:var(--r-sm);
+  text-decoration:none;transition:border-color .15s ease,color .15s ease}
+.chip-route:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- 42. Chantier 24 (Axe 2) : page /method --------------------------- */
+.m-phases{display:flex;flex-direction:column;gap:1.1rem}
+.m-phase{display:grid;grid-template-columns:8.5rem 1fr;gap:1.4rem;
+  padding:1.3rem 1.5rem;border:1px solid var(--hairline);border-radius:var(--r-md);background:rgba(238,233,229,.03)}
+.m-phase-k{font-family:var(--mono);font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--barkhan);padding-top:.35rem}
+.m-phase-b h3{font-size:1.0625rem;margin:0 0 .5rem}
+.m-phase-b p{font-size:.9375rem;line-height:1.6;color:var(--txt-d-2);margin:0 0 .55rem}
+.m-phase-out{font-size:.875rem;color:var(--txt-d);margin:0}
+.m-phase-out b{color:var(--barkhan);font-weight:600}
+.m-deliv-fam{margin-bottom:2.4rem}
+.m-deliv-fam:last-child{margin-bottom:0}
+.m-deliv-fam>h3{font-size:1.125rem;margin:0 0 1rem}
+.m-deliv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.m-deliv{border:1px solid var(--hairline);border-radius:var(--r-md);padding:1.1rem 1.2rem;background:rgba(238,233,229,.03)}
+.m-deliv h4{font-size:.9375rem;margin:0 0 .5rem}
+.m-deliv p{font-size:.875rem;line-height:1.55;color:var(--txt-d-2);margin:0 0 .55rem}
+.m-deliv-f{font-size:.8125rem;color:var(--barkhan);margin:0}
+@media (max-width:899.98px){.m-phase{grid-template-columns:1fr;gap:.5rem}
+  .m-deliv-grid{grid-template-columns:1fr}}
+
+
+/* ---------- 43. Chantier 24 (Axe 2) : périmètre inclus/exclus/prérequis ------ */
+.scope-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.scope-col{border:1px solid var(--hairline);border-radius:var(--r-md);padding:1.2rem 1.3rem;background:rgba(238,233,229,.03)}
+.scope-col h3{font-family:var(--mono);font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--barkhan);margin:0 0 .8rem}
+.scope-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.55rem}
+.scope-col li{font-size:.875rem;line-height:1.5;color:var(--txt-d-2);padding-left:1.1rem;position:relative}
+.scope-col li::before{content:"";position:absolute;left:0;top:.5rem;width:.45rem;height:.45rem;border-radius:1px}
+.scope-in li::before{background:var(--acid,#c8ff4d)}
+.scope-out li::before{background:var(--barkhan);transform:rotate(45deg)}
+.scope-pre li::before{border:1px solid var(--txt-d-3);width:.4rem;height:.4rem;background:transparent}
+@media (max-width:899.98px){.scope-grid{grid-template-columns:1fr}}

@@ -152,6 +152,11 @@ def _head(loc, path, title, desc):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{cur}">
+<meta property="og:image" content="{D}/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Harch Security — enterprise security, engineered end to end">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="{OG_LOCALE[loc]}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -287,11 +292,11 @@ def _nav(loc, path=""):
     if loc == "fr":
         r1h = "Apprendre"; r1 = [("Ressources", "resources"), ("Glossaire de la cybersécurité", "resources/glossary"), ("Blog", "blog")]
         r2h = "Offres & entreprise"
-        r2 = [("Offres et modèles d'engagement", "pricing"), ("Assistance", "support"), ("Conformité", "compliance"), ("Démarrer", "get-started")]
+        r2 = [("Offres et modèles d'engagement", "pricing"), ("Méthode d'intervention", "method"), ("Assistance", "support"), ("Conformité", "compliance"), ("Démarrer", "get-started")]
     else:
         r1h = "Learn"; r1 = [("Resources", "resources"), ("Cybersecurity glossary", "resources/glossary"), ("Blog", "blog")]
         r2h = "Plans & company"
-        r2 = [("Pricing and engagement models", "pricing"), ("Support", "support"), ("Compliance", "compliance"), ("Get started", "get-started")]
+        r2 = [("Pricing and engagement models", "pricing"), ("Engagement method", "method"), ("Support", "support"), ("Compliance", "compliance"), ("Get started", "get-started")]
     resources_mega = (
         '<div class="mega mega-two"><div class="mega-cols">'
         '<div class="mega-col"><p class="mega-col-h">%s</p><ul>%s</ul></div>'
@@ -1274,6 +1279,7 @@ def _footer(loc, path=""):
     if loc == "fr":
         nav_h = "Naviguer"
         col_nav = [("Produits", "/products"), ("Solutions", "/solutions"), ("Services", "/services"),
+                   ("Méthode", "/method"),
                    ("Ressources", "/resources"), ("Secteurs", "/industries"), ("Partenaires", "/partners")]
         comp_h = "Nous rejoindre"
         col_comp = [("Carrières", "/careers"), ("Offres", "/pricing"), ("Démarrer", "/get-started")]
@@ -1292,6 +1298,7 @@ def _footer(loc, path=""):
     else:
         nav_h = "Navigate"
         col_nav = [("Products", "/products"), ("Solutions", "/solutions"), ("Services", "/services"),
+                   ("Method", "/method"),
                    ("Resources", "/resources"), ("Industries", "/industries"), ("Partners", "/partners")]
         comp_h = "Join us"
         col_comp = [("Careers", "/careers"), ("Pricing", "/pricing"), ("Get started", "/get-started")]
@@ -1377,6 +1384,14 @@ def page(loc, path, title, desc, body, trail, is_home=False, ld=None, scene=None
     head = _head(loc, path, title, desc)
     if is_home:
         head = head.replace("</head>", '<script type="application/ld+json">%s</script>\n</head>' % LD_ORG)
+    # Chantier 24 (Axe 5) : ld= peut porter des objets JSON-LD additionnels
+    # (Service, FAQPage) — injectés tels quels avant </head>.
+    if ld:
+        if isinstance(ld, str):
+            head = head.replace("</head>", ld + "\n</head>")
+        else:
+            for obj in ld:
+                head = head.replace("</head>", '<script type="application/ld+json">%s</script>\n</head>' % obj)
     if trail:
         ld_items = []
         nm = {"en": "Home", "fr": "Accueil"}[loc]
@@ -1404,7 +1419,7 @@ def page(loc, path, title, desc, body, trail, is_home=False, ld=None, scene=None
 <body class="v23{' pg-blog' if path == '/blog' else ''}" data-scene="{sc}">
 <a class="skip" href="#main">{esc(ui['skip'])}</a>
 {_header(loc, path)}
-<main id="main">
+<main id="main" tabindex="-1">
 {breadcrumb(loc, trail) if trail else ''}
 {body}
 </main>

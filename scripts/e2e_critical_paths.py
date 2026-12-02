@@ -180,6 +180,8 @@ def run_device(browser, device, ctx_opts):
     ctx, page = new_page(browser, device, ctx_opts)
     try:
         page.goto(BASE + "/en/contact", wait_until="load")
+        # chantier 24 : time-trap anti-spam (2.5 s) — attendre comme un humain
+        settle(page, 2700)
         # étape 1 vide → erreurs visibles
         page.click("button[data-cform-submit]")
         settle(page)

@@ -9,6 +9,7 @@ import site_data_misc as M
 import site_data_solutions as SOL
 import site_data_services as SRV
 import site_data_glossary as GL
+import site_data_method as METHOD
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 
@@ -24,6 +25,11 @@ def _default_out():
 
 OUT = os.environ.get("HARCH_OUT") or _default_out()
 TODAY = "2026-11-29"
+def _ld_jsonld(items):
+    """Sérialise une liste d'objets JSON-LD en balises <script>."""
+    return "".join('<script type="application/ld+json">%s</script>\n' % json.dumps(o, ensure_ascii=False) for o in items)
+
+
 BRAND_TAIL = {"en": " | Harch Security", "fr": " | Harch Security"}
 
 def W(path, content):
@@ -758,6 +764,10 @@ def render_product(loc, p):
     if sols:
         body += section(ui["sections"]["related_solutions"], link_cards([(u(loc, h), t, "") for t, h in sols]), cls="alt")
     body += section(ui["sections"]["faq"], faq(d["faq"]))
+    # Chantier 24 (Axe 5) : FAQPage JSON-LD sur les pages produit à FAQ
+    _ld = [{"@context": "https://schema.org", "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q,
+                            "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in d["faq"]]}]
     if p["slug"] in GBY:
         g = GBY[p["slug"]]
         body += section(C.UI[loc]["footer"]["glossary"],
@@ -765,7 +775,8 @@ def render_product(loc, p):
                             u(loc, "/resources/glossary/" + g["slug"]), esc(g[loc]["definition"]),
                             (C.UI[loc]["sections"]["what_is"].format(t=g[loc]["term"]))))
     return page(loc, "/products/" + p["slug"], d["title"] + BRAND_TAIL[loc], cut(d["claim"] + " " + d["intro"]),
-                body, [("Products" if loc == "en" else "Produits", "/products"), (gname, "/products/" + p["group"]), (d["title"], None)])
+                body, [("Products" if loc == "en" else "Produits", "/products"), (gname, "/products/" + p["group"]), (d["title"], None)],
+                ld=_ld_jsonld(_ld))
 
 SOLUTION_FAMILIES = [
     ("access", ("Accès et mobilité", "Access & mobility"),
@@ -1044,7 +1055,16 @@ def render_services_hub(loc):
 
 def render_service(loc, s):
     d = s[loc]; ui = C.UI[loc]
-    body = hero(loc, "Services", d["title"], d["claim"], u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/services"), ui["buttons"]["see_all_services"], film="1085656")
+    # Chantier 24 (Axe 1) : sur la page IR, le CTA primaire pré-route le sujet
+    # « incident » — dans une crise, chaque friction perdue compte.
+    if s["slug"] == "incident-response":
+        if loc == "fr":
+            _ir_cta = "Alerter la réponse — INCIDENT"
+        else:
+            _ir_cta = "Page the response team — INCIDENT"
+        body = hero(loc, "Services", d["title"], d["claim"], u(loc, "/contact") + "?topic=incident", _ir_cta, u(loc, "/services"), ui["buttons"]["see_all_services"], film="1085656")
+    else:
+        body = hero(loc, "Services", d["title"], d["claim"], u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/services"), ui["buttons"]["see_all_services"], film="1085656")
     # Axe 2 : statut honnête — le régime décrit (24/7, SLA) est le régime cible
     # du programme ; les engagements actuels sont des périmètres définis.
     if loc == "fr":
@@ -1062,6 +1082,36 @@ def render_service(loc, s):
         esc("Régime cible — engagements sur périmètre" if loc == "fr" else "Target regime — scoped engagements"),
         esc(sv_st))
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
+    # Chantier 24 (Axe 3) : maillage contextuel — chaque prestation renvoie
+    # à la méthodologie documentée (phases, livrables, règles d'autorisation).
+    if loc == "fr":
+        _m_link = "Comment cette prestation se déroule — phases, livrables et règles d'engagement"
+    else:
+        _m_link = "How this engagement runs — phases, deliverables and authorization rules"
+    body += ('<section class="section" style="padding-top:0"><div class="container">'
+             '<p class="lede-center"><a class="text-link tip" href="%s">%s →</a></p></div></section>'
+             ) % (u(loc, "/method"), esc(_m_link))
+    # Chantier 24 (Axe 2) : périmètre précis — inclus / exclus / prérequis.
+    # La prestation dit ce qu'elle n'est PAS, autant que ce qu'elle est.
+    if "rules" in d:
+        R = d["rules"]
+        if loc == "fr":
+            _sc_t = "Périmètre de l'engagement"
+            _sc_d = "Ce qui est inclus, ce qui ne l'est pas, et ce qu'il faut en place avant de commencer. Le périmètre réel est toujours révisé et signé avant le travail."
+            _inc, _exc, _pre = "Inclus", "Exclu", "Prérequis"
+        else:
+            _sc_t = "Engagement scope"
+            _sc_d = "What is included, what is not, and what must be in place before starting. The binding scope is always reviewed and signed before work begins."
+            _inc, _exc, _pre = "Included", "Excluded", "Prerequisites"
+        def _scope_col(title, items, cls):
+            lis = "".join('<li>%s</li>' % esc(x) for x in items)
+            return ('<div class="scope-col %s"><h3>%s</h3><ul>%s</ul></div>' % (cls, esc(title), lis))
+        body += section(_sc_t,
+                        '<div class="scope-grid">%s%s%s</div>' % (
+                            _scope_col(_inc, R["included"], "scope-in"),
+                            _scope_col(_exc, R["excluded"], "scope-out"),
+                            _scope_col(_pre, R["prerequisites"], "scope-pre")),
+                        cls="alt", sub=_sc_d)
     if s["slug"] == "incident-response":
         # reference signature: numbered loop strip, line-art per step
         if loc == "fr":
@@ -1127,8 +1177,18 @@ def render_service(loc, s):
     body += section("Engagement model" if loc == "en" else "Modalités d'engagement",
                     '<div class="prose"><p>%s</p></div>' % esc(d["process"]), cls="alt")
     body += section(ui["sections"]["faq"], faq(d["faq"]))
+    # Chantier 24 (Axe 5) : JSON-LD Service + FAQPage sur chaque prestation
+    _ld = [{"@context": "https://schema.org", "@type": "Service",
+            "name": d["title"], "description": cut(d["claim"] + " " + d["intro"]),
+            "provider": {"@type": "Organization", "name": "Harch Security", "url": "https://harchsecurity.tech/"},
+            "areaServed": ["MA", "FR", "Global"],
+            "serviceType": "Cybersecurity professional service"}]
+    if d.get("faq"):
+        _ld.append({"@context": "https://schema.org", "@type": "FAQPage",
+                    "mainEntity": [{"@type": "Question", "name": q,
+                                    "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in d["faq"]]})
     return page(loc, "/services/" + s["slug"], d["title"] + BRAND_TAIL[loc], cut(d["claim"] + " " + d["intro"]),
-                body, [("Services", "/services"), (d["title"], None)])
+                body, [("Services", "/services"), (d["title"], None)], ld=_ld_jsonld(_ld))
 
 def render_resources_hub(loc):
     ui = C.UI[loc]
@@ -1285,11 +1345,108 @@ def render_glossary_term(loc, g):
     return page(loc, "/resources/glossary/" + g["slug"], gloss_title, cut(d["definition"] + " " + d["why"]),
                 body, [("Resources" if loc == "en" else "Ressources", "/resources"), (C.UI[loc]["footer"]["glossary"], "/resources/glossary"), (d["term"], None)])
 
+
+
+# ---------------------------------------------------------------------------
+# Chantier 24 (Axe 2) : page /method — méthodologie d'intervention documentée.
+# La crédibilité vient de la précision du processus : phases, livrables,
+# règles d'autorisation, confidentialité. Aucune référence inventée.
+def render_method(loc):
+    ui = C.UI[loc]
+    L = 0 if loc == "en" else 1
+    if loc == "en":
+        claim = ("How an engagement runs, from first session to improvement loop — "
+                 "phases, deliverables, authorization rules and confidentiality, written down.")
+        intro = ("This page documents the way Harch Security engagements operate. It is deliberately "
+                 "specific: what happens in each phase, what you receive for each type of work, and the "
+                 "rules that govern every action on your estate. If anything here is unclear, that is a "
+                 "finding against this page — tell us.")
+        ph_t = "The five phases of an engagement"
+        ph_d = "Every engagement — assessment, test, managed service or incident — follows the same skeleton. Variations are in the deliverables, not in the rigor."
+        dv_t = "What you receive, per type of work"
+        dv_d = "Concrete deliverables for each engagement family: format, content and granularity. This is what a contract buys, line by line."
+        au_t = "Authorization rules"
+        au_d = "What we may do, when, and under whose approval. The framework a management team can hand to its risk committee."
+        co_t = "Confidentiality"
+        co_d = "What we see, what we keep, what we destroy — and what this site stores about you (nothing)."
+        dl_k = "You receive"
+        ph_n = ["Phase %d" % (i + 1) for i in range(5)]
+    else:
+        claim = ("Comment se déroule un engagement, de la première session à la boucle d'amélioration — "
+                 "phases, livrables, règles d'autorisation et confidentialité, par écrit.")
+        intro = ("Cette page documente la manière dont les engagements Harch Security se déroulent. Elle est "
+                 "volontairement précise : ce qui se passe à chaque phase, ce que vous recevez pour chaque type "
+                 "de travail, et les règles qui gouvernent chaque action sur votre parc. Si quelque chose ici "
+                 "est obscur, c'est un constat contre cette page — dites-le-nous.")
+        ph_t = "Les cinq phases d'un engagement"
+        ph_d = "Tout engagement — évaluation, test, service géré ou incident — suit le même squelette. Les variations sont dans les livrables, pas dans la rigueur."
+        dv_t = "Ce que vous recevez, par type de travail"
+        dv_d = "Des livrables concrets pour chaque famille d'engagement : format, contenu et granularité. C'est ce qu'un contrat achète, ligne par ligne."
+        au_t = "Règles d'autorisation"
+        au_d = "Ce que nous pouvons faire, quand, et sous l'approbation de qui. Le cadre qu'une direction peut remettre à son comité des risques."
+        co_t = "Confidentialité"
+        co_d = "Ce que nous voyons, ce que nous gardons, ce que nous détruisons — et ce que ce site stocke sur vous (rien)."
+        dl_k = "Vous recevez"
+        ph_n = ["Phase %d" % (i + 1) for i in range(5)]
+
+    body = hero(loc, ("Method" if loc == "en" else "Méthode"),
+                ("How we work, written down" if loc == "en" else "Notre manière de travailler, par écrit"),
+                claim, u(loc, "/contact"), ui["buttons"]["contact"],
+                u(loc, "/services"), ui["buttons"]["see_all_services"], scene="terra")
+    body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(intro)
+
+    # --- phases : liste numérotée avec livrable par phase
+    ph_html = []
+    for i, (key, titles, descs, out) in enumerate(METHOD.PHASES):
+        ph_html.append(
+            '<article class="m-phase"><div class="m-phase-k">%s</div>'
+            '<div class="m-phase-b"><h3>%s</h3><p>%s</p>'
+            '<p class="m-phase-out"><b>%s :</b> %s</p></div></article>'
+            % (esc(ph_n[i]), esc(titles[L]), esc(descs[L]), esc(dl_k), esc(out[L])))
+    body += section(ph_t, '<div class="m-phases">%s</div>' % "".join(ph_html), sub=ph_d)
+
+    # --- livrables par famille : cartes avec 3 livrables détaillés chacun
+    dv_html = []
+    for row in METHOD.DELIVERABLES:
+        fam = row[1]
+        cells = "".join(
+            '<article class="m-deliv"><h4>%s</h4><p>%s</p><p class="m-deliv-f">%s</p></article>'
+            % (esc(t[L]), esc(d[L]), esc(f[L])) for t, d, f in row[2:])
+        dv_html.append(
+            '<div class="m-deliv-fam"><h3>%s</h3><div class="m-deliv-grid">%s</div></div>'
+            % (esc(fam[L]), cells))
+    body += section(dv_t, "".join(dv_html), cls="alt", sub=dv_d)
+
+    # --- règles d'autorisation
+    au_html = "".join(
+        '<article class="card"><h3>%s</h3><p>%s</p></article>' % (esc(t[L]), esc(d[L]))
+        for _k, t, d in METHOD.AUTH_RULES)
+    body += section(au_t, '<div class="grid cards">%s</div>' % au_html, sub=au_d)
+
+    # --- confidentialité
+    co_html = "".join(
+        '<article class="card"><h3>%s</h3><p>%s</p></article>' % (esc(t[L]), esc(d[L]))
+        for _k, t, d in METHOD.CONFIDENTIALITY)
+    body += section(co_t, '<div class="grid cards">%s</div>' % co_html, cls="alt", sub=co_d)
+
+    return page(loc, "/method",
+                ("Method — how engagements run | Harch Security" if loc == "en"
+                 else "Méthode — comment se déroulent les engagements | Harch Security"),
+                cut(claim + " Phases, deliverables, authorization and confidentiality, documented." if loc == "en"
+                    else claim + " Phases, livrables, autorisation et confidentialité, documentés."),
+                body, [("Method" if loc == "en" else "Méthode", None)])
+
 def render_partners_hub(loc):
     ui = C.UI[loc]
+    # Chantier 24 (Axe 1) : CTA adapté à l'intention — un partenaire n'est pas
+    # un client ; le sujet « Partenariat » est présélectionné via ?topic=.
+    if loc == "fr":
+        _p_cta = "Devenir partenaire"
+    else:
+        _p_cta = "Become a partner"
     body = hero(loc, "Partners", C.UI[loc]["nav"]["partners"],
                 "Three ways to build on Harch capability: operate, integrate, distribute." if loc == "en" else "Trois façons de bâtir sur la capacité Harch : opérer, intégrer, distribuer.",
-                u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/products"), ui["buttons"]["explore"], film="4377018")
+                u(loc, "/contact") + "?topic=partner", _p_cta, u(loc, "/products"), ui["buttons"]["explore"], film="4377018")
     lc = [(u(loc, "/partners/" + p["slug"]), p[loc]["title"], p[loc]["claim"]) for p in M.PARTNERS]
     body += section("Partner programs" if loc == "en" else "Programmes partenaires", link_cards(lc))
     return page(loc, "/partners", C.UI[loc]["nav"]["partners"] + BRAND_TAIL[loc],
@@ -1298,7 +1455,11 @@ def render_partners_hub(loc):
 
 def render_partner(loc, p):
     d = p[loc]; ui = C.UI[loc]
-    body = hero(loc, "Partners", d["title"], d["claim"], u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/partners"), C.UI[loc]["nav"]["partners"], film="4377018")
+    if loc == "fr":
+        _pd_cta = "Discuter du programme"
+    else:
+        _pd_cta = "Discuss the program"
+    body = hero(loc, "Partners", d["title"], d["claim"], u(loc, "/contact") + "?topic=partner", _pd_cta, u(loc, "/partners"), C.UI[loc]["nav"]["partners"], film="4377018")
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
     body += section("Program" if loc == "en" else "Programme", cards(d["points"]))
     return page(loc, "/partners/" + p["slug"], d["title"] + BRAND_TAIL[loc], cut(d["claim"] + " " + d["intro"]),
@@ -1316,7 +1477,7 @@ def contact_form(loc, d):
         sec_def = "Choisir un secteur"; top_def = "Choisir un sujet"
         topics = [("demo", "Demande de démo"), ("audit", "Audit et conseil"),
                   ("incident", "Incident en cours"), ("partner", "Partenariat"), ("other", "Autre")]
-        consent = "J'accepte que ces informations soient utilisées pour me répondre."
+        consent = "J'accepte que ces informations soient utilisées pour me répondre, conformément à la <a href='/fr/privacy'>politique de confidentialité</a>."
         send = "Préparer le message"
         next_b = "Continuer"
         back_b = "Retour"
@@ -1328,6 +1489,14 @@ def contact_form(loc, d):
         ok_open = "Ouvrir ma messagerie"; ok_copy = "Copier l'adresse"; copied = "Adresse copiée"
         e_req = "Champ obligatoire"; e_mail = "Adresse e-mail invalide"; e_msg = "Quelques mots de contexte (20 caractères minimum)"
         ph_name = "Prénom et nom"; ph_mail = "prenom.nom@entreprise.com"; ph_co = "Nom de l'entreprise"; ph_msg = "Votre environnement, vos priorités, votre échéance…"
+        # Axe 1 (chantier 24) : qualification + anti-spam + référence de suivi
+        f_size = "Taille de l'équipe à sécuriser"
+        size_opts = [("1-49", "1 à 49 personnes"), ("50-249", "50 à 249"), ("250-999", "250 à 999"), ("1000+", "1 000 et plus"), ("unknown", "Je ne sais pas encore")]
+        f_when = "Votre échéance"
+        when_opts = [("now", "Incident en cours / sous 48 h"), ("month", "Sous 1 à 3 mois"), ("quarter", "Ce trimestre / semestre"), ("explore", "En exploration, pas de date")]
+        hp_label = "Ne pas remplir ce champ (protection anti-spam)"
+        ref_t = "Référence de suivi"
+        ref_d = "Conservez cette référence et citez-la dans vos échanges avec nous : elle relie votre demande à votre contexte, sans compte ni donnée stockée."
     else:
         h = "Write to us"
         lead = d["form_note"]
@@ -1336,7 +1505,7 @@ def contact_form(loc, d):
         sec_def = "Pick a sector"; top_def = "Pick a topic"
         topics = [("demo", "Demo request"), ("audit", "Audit and advisory"),
                   ("incident", "Live incident"), ("partner", "Partnership"), ("other", "Other")]
-        consent = "I agree that this information may be used to reply to me."
+        consent = "I agree that this information may be used to reply to me, as described in the <a href='/en/privacy'>privacy policy</a>."
         send = "Prepare the message"
         next_b = "Continue"
         back_b = "Back"
@@ -1348,11 +1517,26 @@ def contact_form(loc, d):
         ok_open = "Open my mail client"; ok_copy = "Copy the address"; copied = "Address copied"
         e_req = "This field is required"; e_mail = "Invalid email address"; e_msg = "A few words of context (20 characters minimum)"
         ph_name = "First and last name"; ph_mail = "first.last@company.com"; ph_co = "Company name"; ph_msg = "Your environment, your priorities, your timeline…"
+        # Axe 1 (chantier 24) : qualification + anti-spam + référence de suivi
+        f_size = "Team size to secure"
+        size_opts = [("1-49", "1 to 49 people"), ("50-249", "50 to 249"), ("250-999", "250 to 999"), ("1000+", "1,000 and more"), ("unknown", "Not sure yet")]
+        f_when = "Your timeline"
+        when_opts = [("now", "Live incident / within 48 hours"), ("month", "Within 1 to 3 months"), ("quarter", "This quarter / semester"), ("explore", "Exploring, no date yet")]
+        hp_label = "Leave this field empty (spam protection)"
+        ref_t = "Tracking reference"
+        ref_d = "Keep this reference and quote it in your exchanges with us: it ties your request to its context, with no account and no stored data."
     opts = "".join('<option value="%s">%s</option>' % (esc(s), esc(t)) for s, t in ind_titles)
-    tops = "".join('<option value="%s">%s</option>' % (v, esc(t)) for v, t in topics)
+    size_o = "".join('<option value="%s">%s</option>' % (esc(v), esc(t)) for v, t in size_opts)
+    when_o = "".join('<option value="%s">%s</option>' % (esc(v), esc(t)) for v, t in when_opts)
+    tops = "".join('<option value="%s">%s</option>' % (v, esc(t)) for v, t in topics)  # les 5 options, plus de split hack
+    if loc == "fr":
+        _lsize, _lwhen, _lref = "Taille d'équipe", "Échéance", "Référence"
+    else:
+        _lsize, _lwhen, _lref = "Team size", "Timeline", "Reference"
     strings = json.dumps({"mail": mail, "req": e_req, "mailbad": e_mail, "msgshort": e_msg,
                            "copied": copied, "topics": dict(topics),
-                           "send": send, "next": next_b}, ensure_ascii=False)
+                           "send": send, "next": next_b,
+                           "lsize": _lsize, "lwhen": _lwhen, "lref": _lref}, ensure_ascii=False)
     return ('<section class="section" id="contact-form-sec"><div class="container">'
             '<div class="cform-head"><h2>%s</h2><p class="lede">%s</p></div>'
             '<form class="cform" data-contact-form data-step="1" novalidate>'
@@ -1373,10 +1557,21 @@ def contact_form(loc, d):
             '<div class="field"><label for="cf-sec">%s</label>'
             '<select id="cf-sec" name="sector"><option value="">%s</option>%s</select>'
             '<p class="ferr" data-err></p></div>'
-            '<div class="field cform-span"><label for="cf-top">%s</label>'
-            '<select id="cf-top" name="topic"><option value="demo">%s</option>%s</select>'
+            '<div class="field"><label for="cf-size">%s</label>'
+            '<select id="cf-size" name="teamsize">%s</select>'
             '<p class="ferr" data-err></p></div>'
-            '</div></div>'
+            '<div class="field"><label for="cf-when">%s</label>'
+            '<select id="cf-when" name="timeline">%s</select>'
+            '<p class="ferr" data-err></p></div>'
+            '<div class="field cform-span"><label for="cf-top">%s</label>'
+            '<select id="cf-top" name="topic">%s</select>'
+            '<p class="ferr" data-err></p></div>'
+            '</div>'
+            # honeypot anti-spam : hors écran, tabindex -1, autocomplete off —
+            # un robot le remplit, un humain ne le voit jamais
+            '<div class="hp-field" aria-hidden="true"><label for="cf-city">%s</label>'
+            '<input id="cf-city" name="city" type="text" tabindex="-1" autocomplete="off"></div>'
+            '</div>'
             '<div class="cform-step" data-step="2" hidden>'
             '<div class="cform-grid">'
             '<div class="field cform-span"><label for="cf-msg">%s <b aria-hidden="true">*</b></label>'
@@ -1396,6 +1591,8 @@ def contact_form(loc, d):
             '<div class="cform-ok" data-form-ok hidden>'
             '<span class="cform-ok-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>'
             '<h3>%s</h3><p>%s</p>'
+            '<p class="cform-ref"><span class="cform-ref-k">%s</span> <code class="cform-ref-v" data-cform-ref>—</code></p>'
+            '<p class="cform-ref-d">%s</p>'
             '<div class="cform-ok-acts">'
             '<a class="btn btn-primary" data-mailto href="#">%s</a>'
             '<button type="button" class="btn btn-outline" data-copy>%s</button>'
@@ -1408,11 +1605,14 @@ def contact_form(loc, d):
         esc(f_mail), esc(ph_mail),
         esc(f_co), esc(ph_co),
         esc(f_sec), esc(sec_def), opts,
-        esc(f_top), esc(topics[0][1]), "".join(tops.split("</option>", 1)[1:]),
+        esc(f_size), size_o,
+        esc(f_when), when_o,
+        esc(f_top), tops,
+        esc(hp_label),
         esc(f_msg), esc(ph_msg),
-        esc(consent),
+        consent,  # contient un lien HTML vers la politique de confidentialité
         esc(back_b), esc(next_b), esc(note),
-        esc(ok_t), esc(ok_d), esc(ok_open), esc(ok_copy),
+        esc(ok_t), esc(ok_d), esc(ref_t), esc(ref_d), esc(ok_open), esc(ok_copy),
         strings)
 
 
@@ -1497,7 +1697,28 @@ def _company_body(loc, key):
             esc(d["apply"]), C.SITE["email"], C.SITE["email"])
     if key == "contact":
         modes = cards(d["modes"], cls="grid cards cards-2")
-        body += section("Channels" if loc == "en" else "Canaux", modes, cls="alt")
+        # Chantier 24 (Axe 1) : chaque canal a son action pré-routée — le
+        # visiteur n'a plus à reformuler son intention dans le formulaire.
+        if loc == "fr":
+            _route_l = "Aller directement au bon sujet :"
+            _r1 = "Demande commerciale"
+            _r2 = "Incident en cours"
+            _r3 = "Partenariat"
+            _r4 = "Audit et conseil"
+        else:
+            _route_l = "Go straight to the right topic:"
+            _r1 = "Commercial enquiry"
+            _r2 = "Live incident"
+            _r3 = "Partnership"
+            _r4 = "Audit and advisory"
+        body += section("Channels" if loc == "en" else "Canaux",
+                        modes + ('<div class="topic-routes"><p class="topic-routes-l">%s</p>'
+                                 '<a class="chip-route" href="?topic=demo">%s</a>'
+                                 '<a class="chip-route" href="?topic=incident">%s</a>'
+                                 '<a class="chip-route" href="?topic=partner">%s</a>'
+                                 '<a class="chip-route" href="?topic=audit">%s</a>'
+                                 '</div>') % (esc(_route_l), esc(_r1), esc(_r2), esc(_r3), esc(_r4)),
+                        cls="alt")
         # Axe 5 (conversion honnête) : bande « ce qui se passe ensuite » —
         # SLA de première réponse vérifiable, aucune statistique inventée,
         # aucun témoignage. Anticipe les objections avant le formulaire.
@@ -1730,6 +1951,8 @@ def main():
         for key in ("privacy", "terms"):
             W("%s/%s.html" % (loc, key), render_legal(loc, key)); entries.append(("/" + key, "0.3"))
         W("%s/get-started.html" % loc, render_get_started(loc)); entries.append(("/get-started", "0.9"))
+        # Chantier 24 (Axe 2) : page méthodologie
+        W("%s/method.html" % loc, render_method(loc)); entries.append(("/method", "0.8"))
 
     W("index.html", root_redirect())
     W("404.html", render_404())
@@ -1747,6 +1970,9 @@ def main():
             shutil.copyfile(os.path.join(src, fn), os.path.join(dst, fn))
     # v21 — plus de films : footage retiré du repo (zéro vidéo déployée)
     # favicon from generator assets
+    ogimg = os.path.join(BASE, "assets", "og-default.png")
+    if os.path.isfile(ogimg):
+        shutil.copyfile(ogimg, os.path.join(OUT, "assets", "og-default.png"))
     fav = os.path.join(BASE, "assets", "favicon.svg")
     if os.path.isfile(fav):
         shutil.copyfile(fav, os.path.join(OUT, "favicon.svg"))
