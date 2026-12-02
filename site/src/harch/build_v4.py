@@ -14,6 +14,19 @@ sys.path.insert(0, BASE)
 os.environ.setdefault("HARCH_OUT", "dist")
 
 # ---------------------------------------------------------------------------
+# v23 (passes 9-15) : les médias réels (3 clips + posters + 12 clichés) sont
+# générés au build depuis les sources Wikimedia documentées — aucun binaire
+# dans le dépôt. Localement, les fichiers existants court-circuitent chaque
+# étape (idempotent).
+# ---------------------------------------------------------------------------
+try:
+    import fetch_footage
+    fetch_footage.ensure_real_footage()
+    fetch_footage.ensure_stills()
+except Exception as _fe:
+    print("footage pipeline skipped: %s" % _fe)
+
+# ---------------------------------------------------------------------------
 # Run the base build first (generates all base pages + sitemap to OUT)
 # ---------------------------------------------------------------------------
 import build_site

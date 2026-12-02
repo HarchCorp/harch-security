@@ -63,3 +63,9 @@ __pycache__/
 
 # site build output (Vercel builds from source into dist at deploy time)
 /dist/
+
+# v23 real footage — generated at build time (site/src/harch/fetch_footage.py)
+site/src/harch/assets/video/real-*.mp4
+site/src/harch/assets/video/poster-real-*.jpg
+site/src/harch/assets/video/still-*.jpg
+site/src/harch/assets/.footage-cache/
