@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**Audit de fidélité visuelle — Harch Security vs harmattan.ai (home-vision)**\n\nStructure générale bien reproduite : barre de navigation sombre pleine largeur avec logo à gauche, liens centrés dans un bloc délimité, CTA jaune à droite ; bandeau héro brun/sépia avec carte blog en surimpression en haut à droite ; section claire « OUR VISION » avec label mono précédé d'un carré, grand paragraphe centré sur 4–5 lignes, petite icône en dessous, puis bande noire en bas de page. Casse, étiquette « BLOG »/« OUR VISION », imagerie sépia et palette brun/crème/noir/jaune sont conformes.\n\nÉcarts résiduels :\n\n1. **Moyenne** — Bloc « OUR VISION » : l'implémentation occupe sensiblement plus de hauteur (le paragraphe est plus grand, interlignes plus généreux, section s'étendant plus bas avec un grand vide avant la bande noire), alors que la référence est plus compacte avec un fond légèrement plus gris/neutre.\n\n2. **Moyenne** — Fond du héro : la référence montre une texture photographique désertique visible (gradation avec matière), tandis que l'implémentation tend vers un dégradé brun quasi uni, plus sombre et moins texturé ; la zone héro est aussi plus haute.\n\n3. **Faible** — Chrome de navigation et CTA : le bouton « Get started » est plus large et moins arrondi que le « Join us » jaune compact de la référence ; la carte blog de l'implémentation est plus grande, sans le pictogramme de fermeture/flèche présent en haut à droite chez la référence ; l'encadré des liens de nav est légèrement plus prononcé.\n\nFIDÉLITÉ: 88%",
+        "reasoning_content": "Compare. Ecarts: nav pill dark distinct? In ref, nav is dark bar across, brand left. Impl similar. Écarts: (1) hero image diff: impl shows dark brown gradient fill vs ref has photographic desert image; but similar tones — faible/moyenne. (2) blog card position/size: impl card larger, positioned similar top-right; ref card partially scrolled with close arrow — faible. (3) nav CTA style: ref \"Join us\" yellow pill smaller rounded; impl larger yellow rectangle — faible. Also section spacing: impl vision block taller/larger text vs ref slightly smaller — moyenne. Body background: impl beige/cream (#efe9e4?) vs ref lighter gray — faible. Bottom black band present in both.\n\nGive 3 écarts with severity.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796240885,
+  "id": "202612030347519115ffe91d2648f1",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612030347519115ffe91d2648f1",
+  "usage": {
+    "completion_tokens": 584,
+    "completion_tokens_details": {
+      "reasoning_tokens": 165
+    },
+    "prompt_tokens": 5436,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 6020
+  }
+}

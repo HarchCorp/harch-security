@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **Majeure** — Absence, dans l'implémentation, de la section bas de page « GET IN TOUCH » (bandeau beige clair avec label, paragraphe et bouton « Contact us ») visible sous le hero dans la référence ; la page s'arrête au bloc sombre sans cette zone de contraste.\n\n2. **Moyenne** — Proportions du bloc texte : dans la référence le panneau droit est plus étroit et le titre tient sur deux lignes avec un corps plus petit, alors que dans l'implémentation le bloc texte est plus large et le titre passe sur trois lignes, modifiant l'équilibre gauche/droite du hero.\n\n3. **Faible** — Estompage de l'image : la référence laisse l'image nette jusqu'au bord du panneau droit avec un fondu sombre discret, tandis que l'implémentation présente un flou d'image plus prononcé et une transition légèrement différente entre la photo et le panneau.\n\nFIDÉLITÉ: 82%",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796240891,
+  "id": "20261203034805b4025eb1e193408d",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261203034805b4025eb1e193408d",
+  "usage": {
+    "completion_tokens": 233,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 5436,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5669
+  }
+}

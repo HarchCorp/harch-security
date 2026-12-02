@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Comparaison globale : la composition est très proche — hero plein écran avec imagerie de tempête de sable, titre monumental blanc en capitales sur trois lignes avec flèche diagonale jaune, sous-titre monospace centré, barre de navigation en pilier sombre centrée, logo à gauche, CTA jaune à droite, carte blog en bas à droite. Palette sépia/brun dominante, chrome identique.\n\nÉcarts résiduels :\n\n1. **Majeure — Alignement du titre hero.** Dans la référence, le bloc titre est décalé vers la droite avec une indentation (le mot « BUILDING » démarre après un grand retrait, composition asymétrique, ligne verticale visible) ; l'implémentation centre strictement les trois lignes sur l'axe vertical. La géométrie du bloc textuel diffère sensiblement.\n\n2. **Moyenne — CTA de navigation.** Le bouton « Get started » de l'implémentation est nettement plus grand (rectangle jaune large et haut, format carte) que le « Join us » compact de la référence (petit bouton pill avec flèche, même jaune mais échelle réduite).\n\n3. **Faible — Traitement de l'image de fond.** L'implémentation applique un assombrissement/vignettage plus marqué, notamment sur la partie basse urbaine ; la référence conserve une image plus lumineuse et contrastée naturellement.\n\nAutres points conformes : casse du titre et du sous-titre, police monospace du sous-titre, position de la carte blog, structure du menu.\n\nFIDÉLITÉ: 87%",
+        "reasoning_content": "High fidelity. Deviations: hero title alignment (centered vs left-ish/indented), CTA button size/color (larger yellow block vs compact), nav pill styling differences minor. Also image 1 vignette/darkening.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796240871,
+  "id": "202612030347429bdc56f843b64d79",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612030347429bdc56f843b64d79",
+  "usage": {
+    "completion_tokens": 415,
+    "completion_tokens_details": {
+      "reasoning_tokens": 48
+    },
+    "prompt_tokens": 5435,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5850
+  }
+}

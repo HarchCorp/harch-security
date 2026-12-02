@@ -2870,3 +2870,85 @@ body.v23[data-scene="sky"] .page-hero::after{
 .v23 .join-in .join-k{margin:0 0 auto}
 .v23 .join-band .join-h{margin-top:0}
 .v23 .join-cta{margin-top:1.4rem}
+
+/* ---------- 35. v23 pass 18 : verdicts cmp17 -------------------------------- */
+
+/* HERO home : corrige l'overshoot p22 — la référence est SOMBRE et contrastée
+   (haboob dense, texte blanc pur) ; la brume claire rendait l'image laiteuse.
+   Retour à un grade dense + vignettage marqué (SCR-004). */
+.v23 .hero-home .hero-media video{filter:brightness(.86) contrast(1.14) sepia(.22) saturate(.85)}
+.v23 .hero-home .ambient-veil{background:linear-gradient(180deg,rgba(12,10,8,.32),rgba(12,10,8,.05) 30%,rgba(12,10,8,.18) 72%,rgba(12,10,8,.5))}
+.v23 .hero-home .ambient-veil::after{display:none}
+.v23 .hero-home .hero-copy h1{color:var(--white);text-shadow:0 2px 24px rgba(0,0,0,.45)}
+
+/* CTA navbar : « Join us » compact de la référence (bloc jaune trop large) --- */
+.v23 .header-cta .btn-acid{--btn-span-pad:0 .8rem}
+.v23 .header-cta .btn-acid>span,.v23 .header-cta .btn-acid .btn-l{padding:.42rem .8rem;min-height:2.2rem;font-size:.9375rem}
+.v23 .header-cta .btn-acid::after{width:2rem;min-width:2rem}
+/* nav pill : à peine perceptible (référence = bloc discret semi-transparent) - */
+.v23 .nav{background:rgba(12,12,12,.32);border-color:rgba(238,233,229,.05)}
+
+/* RAIL : en-tête à DROITE (référence : titre + sous-titre dans la colonne de
+   droite), cartes plus larges, masque droit plus long pour couvrir la carte
+   partielle ET son texte (fuite « C », « P »). */
+.v23 .rail-head{justify-content:flex-end;text-align:right}
+.v23 .rail-head .section-head{text-align:right}
+.v23 .rail-head .section-head .eyebrow{justify-content:flex-end}
+.v23 .rail-head .rail-nav{position:static;order:-1;align-self:center}
+@media (min-width:1050px){
+  .v23 .rail{grid-auto-columns:calc((100% - 4.5rem)/3.85);gap:1.5rem}
+}
+.v23 .rail{
+  -webkit-mask-image:linear-gradient(90deg,#000 82%,transparent 99%);
+  mask-image:linear-gradient(90deg,#000 82%,transparent 99%)}
+
+/* CAPABILITIES hero : titre casse MIXTE sur UNE ligne (SCR-003 — le référent
+   affiche « Mission Capabilities », pas « MISSION / CAPABILITIES »). */
+.v23 .page-hero--caps h1.t-page{text-transform:none;letter-spacing:-.015em;
+  font-size:clamp(2.4rem,5.2vw,5rem);max-width:20ch;line-height:1.02}
+/* mega : chevron › sur l'item actif + icône ↘ de « Know more » correcte ------ */
+.mega-list li.is-active a::after{content:"›";font-family:var(--mono);font-size:1.1em;line-height:1}
+.mega-list li.is-active a .mega-n{display:none}
+.v23 .mega-panel-more span[aria-hidden]{display:inline-block;transform:translateY(1px)}
+
+/* JOIN : panneau fondu dans l'image — dégradé continu sans couture ni cadre
+   (référence SCR-001 : pas de bordure visible autour de la vidéo). */
+.v23 .join-scrim{background:linear-gradient(90deg,rgba(20,16,12,0) 34%,rgba(20,16,12,.55) 52%,rgba(20,16,12,.86) 72%,rgba(18,14,11,.96) 100%)}
+.v23 .join-media video{filter:brightness(.9) contrast(1.1) sepia(.14) saturate(1.05)}
+.v23 .join-in{background:transparent}
+
+/* JOIN suite : boutons blancs COMPACTS avec carré flèche séparé, alignés
+   sur une ligne (référence SCR-001 : deux petits boutons, poids léger). */
+.v23 .join-band .btn-light>span,.v23 .join-band .btn-light .btn-l{min-height:1.9rem;padding:0 .7rem;font-size:.875rem}
+.v23 .join-band .btn-light::after{width:1.9rem;min-width:1.9rem}
+.v23 .join-cta{display:flex;gap:.7rem;flex-wrap:wrap}
+/* widget blog : bouton × toujours rendu (visible, contraste sûr) */
+.v23 .widget-blog .widget-blog-x{display:block;opacity:.9}
+
+/* ---------- 36. v23 pass 19 : verdicts cmp18 -------------------------------- */
+
+/* BLOG : pas de filigrane sur les cartes (le référent n'en montre aucun ;
+   les anneaux du logo se lisaient comme des artefacts de curseur). */
+.v23 .blog-card .blog-mark{display:none}
+/* tuile sombre 3e position : image quasi noire (référence SCR-009) */
+.v23 .blog-card--dark .blog-art img{filter:brightness(.28) saturate(.6) contrast(1.05)}
+.v23 .blog-card--dark .blog-art{background:#0c0c0c}
+
+/* RAIL : flèches ‹ › en BAS à droite de la section, discrètes sur fond sombre
+   (référence SCR-005 — pas de contrôle au-dessus des cartes). */
+.v23 .rail-sec{position:relative;padding-bottom:4.2rem}
+.v23 .rail-head .rail-nav{position:absolute;order:0;top:auto;right:clamp(1rem,2.5vw,2.2rem);
+  bottom:clamp(1rem,2.5vw,2.2rem);align-self:auto}
+.v23 .rail-btn{background:rgba(12,12,12,.5);border:1px solid rgba(238,233,229,.18)}
+.v23 .rail-btn:hover{background:var(--txt-d);border-color:var(--txt-d)}
+
+/* ---------- 37. v23 pass 19b : garde-fou mobile ----------------------------- */
+/* Le rail (scroll horizontal natif) doit rester contenu ; sur mobile on retire
+   la hauteur pleine page + le padding bas du pass-19 qui poussaient 2 px hors
+   cadre sur /fr/. Filet de sécurité : la page ne défile jamais horizontalement. */
+@media (max-width:1049.98px){
+  .v23 .rail-sec{min-height:0;display:block;padding-bottom:0}
+  .v23 .rail-head .rail-nav{position:static;order:0;bottom:auto;align-self:auto}
+}
+body{overflow-x:clip}
+html{overflow-x:clip}

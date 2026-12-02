@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **Majeure** — Section « GET IN TOUCH » absente : la référence montre sous le hero une bande beige claire avec label mono et bloc contact ; l'implémentation s'arrête au hero, sans cette zone ni le fond beige.\n\n2. **Moyenne** — Netteté de l'imagerie : la référence affiche une photo industrielle nette et contrastée ; l'implémentation présente une image fortement floue et plus claire, ce qui modifie la lisibilité et l'ambiance du hero.\n\n3. **Moyenne** — Échelle et justification du titre : le titre de l'implémentation est plus grand et s'enroule sur trois lignes alignées à gauche avec texte blanc pur, contre deux lignes plus compactes dans la référence ; les boutons « Careers / Join us » sont de plus larges blocs blancs séparés plutôt que des pilules compactes accolées. Chrome de navigation également présent (barre sombre avec filet blanc) alors que la zone correspondante de la référence est occupée par l'image plein écran sans bande distincte.\n\nFIDÉLITÉ: 78%",
+        "reasoning_content": "Compare: layout matches (image left, dark brown panel right, \"JOIN THE MISSION\" mono label, headline, two buttons). Deviations: image 1 lacks the \"GET IN TOUCH\" beige section below; nav chrome top differs (dark bar/white line in image 1 vs browser chrome in image 2 — image 1 has no nav?); overlay panel opacity/scale of headline (image 1 headline larger, wraps on 3 lines vs 2); buttons position/sizing. Also image 1 video is heavily blurred vs sharp reference.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796240216,
+  "id": "202612030336472784acffdc584996",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612030336472784acffdc584996",
+  "usage": {
+    "completion_tokens": 369,
+    "completion_tokens_details": {
+      "reasoning_tokens": 115
+    },
+    "prompt_tokens": 5436,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5805
+  }
+}

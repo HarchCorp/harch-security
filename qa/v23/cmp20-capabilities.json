@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **Majeure** — Ouverture du menu : dans l'implémentation, le panneau déroulant est flottant et recouvre la section héro ; dans la référence, le menu est une surcouche intégrée au héro avec un bloc descriptif collé à droite de la liste et le CTA « View all » en bouton jaune plein en bas de la colonne, alors que l'implémentation place « All Products (A–Z) » en simple lien texte.\n\n2. **Moyenne** — Typographie et casse du titre héro : la référence utilise « Mission Capabilities » avec majuscules initiales et la police affiche une largueur/graisse proche mais distincte ; l'implémentation affiche « Mission capabilities » (minuscule sur « capabilities ») avec un corps légèrement plus grand et un crénage plus serré.\n\n3. **Faible** — Imagerie et dégradé : la référence présente une photographie montagneuse contrastée s'étendant derrière le héro jusqu'au bloc de contenu, avec fondu court ; l'implémentation utilise une image désert/militaire avec un dégradé de masquage plus long et plus uniforme vers le noir, réduisant la présence photographique dans la zone médiane.\n\nFIDÉLITÉ: 88%",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796240922,
+  "id": "2026120303483599a32cbd221b4bc3",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026120303483599a32cbd221b4bc3",
+  "usage": {
+    "completion_tokens": 296,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 5434,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5730
+  }
+}
