@@ -328,7 +328,7 @@ def _header(loc, path=""):
     </button>
     <div class="header-cta">
       {contact_html}
-      <a class="btn btn-primary" href="{u(loc, '/get-started')}"><span>{esc(ui['buttons']['demo'])}</span></a>
+      <a class="btn btn-acid" href="{u(loc, '/get-started')}"><span>{esc(ui['buttons']['demo'])}</span></a>
     </div>
   </div>
 </header>"""
@@ -363,10 +363,14 @@ def ambient_video(scene="sahara", sources=None, cls=""):
         sources = ["/assets/video/ambient-%s.mp4" % scene]
     srcs = "".join('<source src="%s">' % esc(s) for s, _m in sources) if sources and isinstance(sources[0], (list, tuple)) \
         else "".join('<source src="%s">' % esc(s) for s in sources)
+    poster = "/assets/video/poster-real-%s.jpg" % scene if scene.startswith("real-") else "/assets/video/poster-%s.jpg" % scene
+    src = "/assets/video/%s.mp4" % scene if scene.startswith("real-") else None
+    if src:
+        srcs = '<source src="%s">' % esc(src)
     return ('<div class="ambient-video %s" aria-hidden="true">'
             '<video muted autoplay loop playsinline preload="metadata"'
-            ' poster="/assets/video/poster-%s.jpg">%s</video>'
-            '<div class="ambient-veil"></div></div>') % (esc(cls), esc(scene), srcs)
+            ' poster="%s">%s</video>'
+            '<div class="ambient-veil"></div></div>') % (esc(cls), esc(poster), srcs)
 
 def aurora():
     orbit = ("<svg class='aurora-orbit' viewBox='0 0 800 800' aria-hidden='true' preserveAspectRatio='xMidYMid meet'>"
@@ -401,16 +405,17 @@ def aurora():
 
 # ---------------------------------------------------------------------------
 def hero_home(loc, lines, sub, proof, primary_href, primary_label, secondary_href, secondary_label, news=None, scene=None):
-    """Homepage hero — ambient video backdrop, editorial headline, corner index.
-    v22 « Calque » : vidéo d'ambiance full-bleed (large), scènes par page."""
-    sc = scene or "sahara"
+    """Homepage hero — v23 « Harmattan » : titre 3 lignes UPPERCASE 5rem lh .7,
+    caret clignotant, flèche acide inline (SCR-004), sous-titre mono,
+    widget blog flottant bas-droite, index de domaines."""
+    sc = scene or "real-sandstorm"
     out = ['<section class="hero hero-home"><div class="hero-media">%s</div>' % ambient_video(sc)]
     out.append('<div class="container"><div class="hero-copy">')
     out.append('<h1>')
     for ln in lines:
         if "|" in ln:
             left, right = ln.split("|", 1)
-            out.append('<span class="hl"><i class="caret" aria-hidden="true"></i>%s <span class="h-accent">%s</span></span>' % (esc(left), esc(right)))
+            out.append('<span class="hl"><i class="caret" aria-hidden="true"></i>%s <span class="hl-arrow" aria-hidden="true"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M0.235174 0.234252C0.547824 -0.0774933 1.05498 -0.0770466 1.36701 0.235229L9.20367 8.09053C9.64441 8.53232 10.3992 8.22018 10.3992 7.59615V2.83093C10.3992 2.38922 10.7574 2.03131 11.199 2.03113C11.6408 2.03115 11.9988 2.38912 11.9988 2.83093V11.2999C11.9988 11.6865 11.6854 11.9999 11.2988 11.9999H2.8299C2.38823 11.9997 2.0301 11.6408 2.0301 11.1991C2.03035 10.7576 2.38839 10.3995 2.8299 10.3993H7.55796C8.18117 10.3993 8.49368 9.64616 8.05355 9.20493L0.234197 1.36609C-0.0774526 1.05331 -0.0773738 0.546188 0.235174 0.234252Z"/></svg></span>%s</span>' % (esc(left), esc(right)))
         else:
             out.append('<span class="hl"><i class="caret" aria-hidden="true"></i>%s</span>' % esc(ln))
     out.append('</h1>')
@@ -421,26 +426,36 @@ def hero_home(loc, lines, sub, proof, primary_href, primary_label, secondary_hre
     if proof:
         out.append('<ul class="hero-proof">%s</ul>' % "".join('<li>%s</li>' % esc(x) for x in proof))
     out.append('</div></div>')
-    # bottom-right domain links (reference signature: labeled corner index)
-    k = ("Seven domains" if loc == "en" else "Les sept domaines")
-    links = ['<p class="hero-links-h"><span aria-hidden="true">+</span> %s</p>' % esc(k)]
-    for gslug in GROUPS:
-        links.append('<a href="%s">%s</a>' % (
-            u(loc, "/products/" + gslug), esc(GROUPS[gslug][loc == "fr"])))
-    out.append('<div class="hero-links">%s</div>' % "".join(links))
+    # v23 : CTA/proof/panneau latéral masqués en CSS desktop (référence SCR-004) ;
+    # le widget blog flottant reste le seul élément d'interface du hero.
+    if news:
+        n_href, n_label, n_title = news
+        out.append(
+            '<aside class="widget-blog" data-widget-blog>'
+            '<a class="widget-blog-body" href="%s">'
+            '<span class="widget-blog-k">%s</span>'
+            '<span class="widget-blog-t">%s</span></a>'
+            '<span class="widget-blog-thumb" aria-hidden="true"><svg viewBox="0 0 64 40" fill="none">'
+            '<rect width="64" height="40" fill="#26231e"/>'
+            '<circle cx="32" cy="20" r="11" fill="none" stroke="#dbd6c9" stroke-width="1.6"/>'
+            '<path d="M32 9v22M21 20h22" stroke="#dbd6c9" stroke-width="1.2" stroke-opacity=".7"/>'
+            '<rect x="6" y="8" width="8" height="8" fill="#fcff55"/>'
+            '</svg></span>'
+            '<button class="widget-blog-x" data-widget-close aria-label="%s" type="button"></button>'
+            '</aside>' % (esc(n_href), esc(n_label), esc(n_title), esc("Close" if loc == "en" else "Fermer")))
     out.append('</section>')
     return "".join(out)
 
 # ---------------------------------------------------------------------------
 # Inner-page hero
 def hero(loc, eyebrow, title, claim, primary_href, primary_label,
-         secondary_href=None, secondary_label=None, promo=None, proof=None, art=None, film=None, scene=None):
+         secondary_href=None, secondary_label=None, promo=None, proof=None, art=None, film=None, scene=None, hero_cls=""):
     """v22 « Calque » — hero des pages internes : vidéo d'ambiance de la scène
     de la page (film param ignoré, conservé pour compat)."""
     grid = '<div class="page-hero-grid">' if art else ''
     close = '</div>' if art else ''
     bg = ambient_video(scene or "void", cls="ambient-video--page")
-    out = ['<section class="page-hero bg-grid"><div class="page-hero-bg" aria-hidden="true">%s</div><div class="container">%s<div class="hero-copy">' % (bg, grid)]
+    out = ['<section class="page-hero bg-grid %s"><div class="page-hero-bg" aria-hidden="true">%s</div><div class="container">%s<div class="hero-copy">' % (hero_cls, bg, grid)]
     if eyebrow:
         out.append('<p class="eyebrow">%s</p>' % esc(eyebrow))
     out.append('<h1 class="t-page">%s</h1>' % _h1(title))
@@ -597,7 +612,8 @@ def services_art(loc):
 
 def domain_art(loc, gslug, n=None):
     """Product pages: the domain's wireframe motif as the hero panel."""
-    color, art = _DOMAIN_ART.get(gslug, ("var(--aur, #f3f1ec)", ""))
+    art = _DOMAIN_ART.get(gslug, "")
+    color = "var(--aur, #f3f1ec)"
     gname = GROUPS[gslug][loc == "fr"]
     if n:
         cap = ("capabilities" if loc == "en" else "capacités")
@@ -693,9 +709,9 @@ def faq(items):
 # Vision statement section (light, centered, watermark — reference signature)
 def vision_section(loc, statement):
     if loc == "fr":
-        k = "Notre conviction"
+        k = "Notre vision"
     else:
-        k = "Our conviction"
+        k = "Our vision"
     mark = ('<div class="vision-mark">%s</div>' % logo_svg("vm", dark=False, small=True))
     return ('<section class="vision-sec reveal"><div class="container">'
             '<p class="eyebrow">%s</p>'
@@ -750,15 +766,48 @@ def layer_diagram(loc):
 
 # ---------------------------------------------------------------------------
 # Domain rail — media cards carousel (reference signature)
+# v23 : vignettes « photographiques » par domaine (gradients de scène + silhouettes),
+# pas de line-art — référence SCR-005 (cartes image + texte).
 _DOMAIN_ART = {
- "network-security": ("var(--aur, #f3f1ec)", '<path d="M40 96 L200 40 L360 96 L200 152 Z" fill="none" stroke="var(--aur, #f3f1ec)" stroke-width="1.5"/><circle cx="40" cy="96" r="7" fill="var(--aur, #f3f1ec)"/><circle cx="200" cy="40" r="7" fill="var(--aur, #f3f1ec)"/><circle cx="360" cy="96" r="7" fill="var(--aur, #f3f1ec)"/><circle cx="200" cy="152" r="7" fill="var(--aur, #f3f1ec)"/><path d="M40 96 H360 M200 40 V152" stroke="var(--aur, #f3f1ec)" stroke-opacity=".55"/>'),
- "sase-zero-trust": ("#e4ded4", '<circle cx="200" cy="96" r="80" fill="none" stroke="#e4ded4" stroke-width="1.5"/><circle cx="200" cy="96" r="52" fill="none" stroke="#e4ded4" stroke-opacity=".5" stroke-dasharray="3 8"/><circle cx="200" cy="96" r="12" fill="#e4ded4"/><path d="M200 16 L200 44 M200 148 L200 176 M120 96 H148 M252 96 H280" stroke="#e4ded4" stroke-opacity=".45"/>'),
- "endpoint-xdr": ("#c1ae99", '<rect x="120" y="48" width="160" height="96" rx="4" fill="none" stroke="#c1ae99" stroke-width="1.5"/><path d="M120 144 L200 168 L280 144" fill="none" stroke="#c1ae99" stroke-opacity=".5"/><path d="M156 76 H244 M156 94 H214 M156 112 H230" stroke="#c1ae99" stroke-opacity=".8"/><rect x="228" y="104" width="16" height="16" fill="none" stroke="#c1ae99"/>'),
- "security-operations": ("var(--aur, #f3f1ec)", '<circle cx="200" cy="96" r="76" fill="none" stroke="var(--aur, #f3f1ec)" stroke-opacity=".35" stroke-width="1.4"/><circle cx="200" cy="96" r="48" fill="none" stroke="var(--aur, #f3f1ec)" stroke-opacity=".55" stroke-width="1.4"/><circle cx="200" cy="96" r="20" fill="none" stroke="var(--aur, #f3f1ec)" stroke-width="1.4"/><path d="M200 96 L252 44" stroke="var(--aur, #f3f1ec)" stroke-width="1.6"/><rect x="248" y="40" width="8" height="8" fill="var(--aur, #f3f1ec)"/>'),
- "cloud-security": ("#7a8185", '<path d="M140 128 L200 96 L260 128 L200 160 Z" fill="none" stroke="#7a8185" stroke-width="1.5"/><path d="M140 100 L200 68 L260 100 L200 132 Z" fill="none" stroke="#7a8185" stroke-width="1.5"/><path d="M140 72 L200 40 L260 72 L200 104 Z" fill="none" stroke="#7a8185" stroke-opacity=".45" stroke-width="1.5"/><path d="M140 72 V128 M260 72 V128" stroke="#7a8185" stroke-opacity=".55"/>'),
- "identity-security": ("var(--aur, #f3f1ec)", '<circle cx="200" cy="96" r="60" fill="none" stroke="var(--aur, #f3f1ec)" stroke-width="1.5"/><circle cx="200" cy="80" r="16" fill="none" stroke="var(--aur, #f3f1ec)" stroke-width="1.5"/><path d="M172 130 a28 28 0 0 1 56 0" fill="none" stroke="var(--aur, #f3f1ec)" stroke-width="1.5"/><path d="M200 16 V36 M200 156 V176 M120 96 H140 M260 96 H280" stroke="var(--aur, #f3f1ec)" stroke-opacity=".4"/>'),
- "ai-security": ("#e4ded4", '<rect x="140" y="56" width="120" height="80" rx="4" fill="none" stroke="#e4ded4" stroke-width="1.5"/><path d="M164 76 l8 18 18 8 -18 8 -8 18 -8 -18 -18 -8 18 -8 z" fill="#e4ded4" fill-opacity=".9"/><path d="M216 92 h28 M216 104 h20 M228 76 v-8 M228 116 v8" stroke="#e4ded4" stroke-opacity=".7"/>'),
+ "network-security": '<defs><linearGradient id="dn1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232b33"/><stop offset="1" stop-color="#5c6a78"/></linearGradient></defs><rect width="400" height="192" fill="url(#dn1)"/><path d="M0 150 L80 118 L150 142 L230 108 L310 136 L400 112 V192 H0 Z" fill="#0d1015" opacity=".9"/><path d="M0 168 L90 140 L180 162 L270 132 L360 158 L400 148 V192 H0 Z" fill="#080a0d"/><circle cx="316" cy="46" r="4" fill="#fcff55"/><circle cx="352" cy="66" r="3" fill="#fcff55" opacity=".7"/><path d="M316 46 L352 66 L368 44" stroke="#fcff55" stroke-width="1.2" fill="none" opacity=".6"/>',
+ "sase-zero-trust": '<defs><linearGradient id="dn2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c3138"/><stop offset="1" stop-color="#8d99a8"/></linearGradient></defs><rect width="400" height="192" fill="url(#dn2)"/><circle cx="200" cy="96" r="74" fill="none" stroke="#e4ded4" stroke-opacity=".7" stroke-width="1.6" stroke-dasharray="4 9"/><circle cx="200" cy="96" r="40" fill="none" stroke="#e4ded4" stroke-opacity=".9" stroke-width="1.6"/><circle cx="200" cy="96" r="7" fill="#fcff55"/><circle cx="274" cy="96" r="4" fill="#e4ded4"/>',
+ "endpoint-xdr": '<defs><linearGradient id="dn3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2317"/><stop offset="1" stop-color="#8a734f"/></linearGradient></defs><rect width="400" height="192" fill="url(#dn3)"/><rect x="128" y="42" width="144" height="92" rx="3" fill="#0c0c0c" opacity=".55" stroke="#c1ae99" stroke-opacity=".8"/><path d="M138 60 h124 M138 78 h96 M138 96 h110 M138 114 h72" stroke="#c1ae99" stroke-opacity=".65"/><rect x="230" y="102" width="26" height="20" fill="none" stroke="#fcff55" stroke-opacity=".9"/><path d="M0 158 L70 132 L140 154 L220 124 L300 150 L400 128 V192 H0 Z" fill="#0d0b07" opacity=".9"/>',
+ "security-operations": '<defs><linearGradient id="dn4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c222b"/><stop offset="1" stop-color="#4c5b6e"/></linearGradient></defs><rect width="400" height="192" fill="url(#dn4)"/><circle cx="200" cy="96" r="72" fill="none" stroke="#e4ded4" stroke-opacity=".4" stroke-width="1.5"/><circle cx="200" cy="96" r="46" fill="none" stroke="#e4ded4" stroke-opacity=".6" stroke-width="1.5"/><circle cx="200" cy="96" r="18" fill="none" stroke="#e4ded4" stroke-opacity=".9" stroke-width="1.6"/><path d="M200 96 L258 38" stroke="#fcff55" stroke-width="2"/><circle cx="258" cy="38" r="4" fill="#fcff55"/>',
+ "cloud-security": '<defs><linearGradient id="dn5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26303c"/><stop offset="1" stop-color="#7f93aa"/></linearGradient></defs><rect width="400" height="192" fill="url(#dn5)"/><path d="M96 132 L200 76 L304 132 L200 188 Z" fill="#0e1319" opacity=".92"/><path d="M96 96 L200 40 L304 96 L200 152 Z" fill="#182230" opacity=".92"/><path d="M200 40 V76 M96 96 V132 M304 96 V132" stroke="#aebfce" stroke-opacity=".5"/>',
+ "identity-security": '<defs><linearGradient id="dn6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24211b"/><stop offset="1" stop-color="#7d7462"/></linearGradient></defs><rect width="400" height="192" fill="url(#dn6)"/><circle cx="200" cy="82" r="26" fill="none" stroke="#e4ded4" stroke-width="1.8"/><path d="M152 150 a48 48 0 0 1 96 0" fill="none" stroke="#e4ded4" stroke-width="1.8"/><circle cx="200" cy="82" r="4.5" fill="#fcff55"/><path d="M200 16 V30 M200 172 V186 M120 96 H134 M266 96 H280" stroke="#e4ded4" stroke-opacity=".4"/>',
+ "ai-security": '<defs><linearGradient id="dn7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f1a26"/><stop offset="1" stop-color="#6e5f85"/></linearGradient></defs><rect width="400" height="192" fill="url(#dn7)"/><rect x="140" y="48" width="120" height="84" rx="3" fill="#0c0c0c" opacity=".5" stroke="#e4ded4" stroke-opacity=".75"/><path d="M170 74 l9 20 20 9 -20 9 -9 20 -9 -20 -20 -9 20 -9 z" fill="#e4ded4" fill-opacity=".9"/><path d="M226 92 h22 M226 106 h16" stroke="#e4ded4" stroke-opacity=".7"/><circle cx="316" cy="56" r="3.5" fill="#fcff55"/><circle cx="348" cy="88" r="2.5" fill="#fcff55" opacity=".7"/><circle cx="330" cy="126" r="3" fill="#fcff55" opacity=".5"/><path d="M316 56 L348 88 L330 126" stroke="#fcff55" stroke-width="1" fill="none" opacity=".5"/>',
 }
+
+def iso_layers(loc):
+    """v23 (SCR-007) : diagramme isométrique deux couches — line-work blanc,
+    badges mono MISSION ORCHESTRATION / PLATFORM AUTONOMY."""
+    if loc == "fr":
+        b1 = "ORCHESTRATION DES MISSIONS"; b2 = "AUTONOMIE DE LA PLATEFORME"
+    else:
+        b1 = "MISSION ORCHESTRATION"; b2 = "PLATFORM AUTONOMY"
+    svg = """<svg viewBox="0 0 900 480" fill="none" role="img" aria-label="Two-layer autonomy model" class="iso-svg">
+<g stroke="#f3f1ec" stroke-opacity=".92" stroke-width="1.6">
+  <path d="M170 250 L450 130 L730 250 L450 370 Z"/>
+  <path d="M170 250 L450 370 L450 420 L170 300 Z" stroke-opacity=".4"/>
+  <path d="M730 250 L450 370 L450 420 L730 300 Z" stroke-opacity=".4"/>
+  <path d="M170 330 L450 450 L730 330" stroke-opacity=".55" stroke-dasharray="3 7"/>
+  <path d="M120 220 L450 70 L780 220" stroke-opacity=".3" stroke-dasharray="2 8"/>
+</g>
+<g fill="#f3f1ec" fill-opacity=".9">
+  <rect x="444" y="124" width="12" height="12" transform="rotate(45 450 130)"/>
+  <rect x="164" y="244" width="12" height="12" transform="rotate(45 170 250)"/>
+  <rect x="724" y="244" width="12" height="12" transform="rotate(45 730 250)"/>
+  <rect x="444" y="364" width="12" height="12" transform="rotate(45 450 370)"/>
+</g>
+<g stroke="#baae9b" stroke-opacity=".8" stroke-width="1.4" stroke-dasharray="4 6">
+  <path d="M450 130 L450 60"/><path d="M170 250 L110 200"/><path d="M730 250 L790 200"/>
+</g>
+</svg>"""
+    badges = ('<div class="iso-badges">'
+              '<span class="layer-badge layer-badge--lav">%s</span>'
+              '<span class="layer-badge layer-badge--acc">%s</span></div>') % (esc(b1), esc(b2))
+    return ('<section class="section iso-sec"><div class="container">'
+            '<div class="iso-wrap">%s</div>%s</div></section>') % (svg, badges)
 
 def domain_rail(loc):
     prods_by_group = {}
@@ -775,19 +824,29 @@ def domain_rail(loc):
         lead = "Each domain carries its own map of capabilities — browse them, then step inside."
         see = "See domain"
     cards = []
+    DOM_D = {
+      "network-security": ("Perimeter, transport and application-layer controls for the networks your business runs on.", "Contrôles de périmètre, transport et applicatifs pour les réseaux de l'entreprise."),
+      "sase-zero-trust": ("Cloud-delivered access and data security that follows every user, site and SaaS session.", "Accès et sécurité des données délivrés depuis le cloud, pour chaque utilisateur et session SaaS."),
+      "endpoint-xdr": ("Prevention, telemetry and cross-layer response on every endpoint and workload.", "Prévention, télémétrie et réponse multicouche sur chaque terminal et charge de travail."),
+      "security-operations": ("Detection, intelligence and response operations that are measured, not asserted.", "Détection, renseignement et réponse qui se mesurent au lieu de se déclarer."),
+      "cloud-security": ("Posture, workloads, entitlements and runtime across your cloud estates.", "Posture, charges, droits et exécution sur l'ensemble des patrimoines cloud."),
+      "identity-security": ("Human and machine identity as the primary control plane of security.", "Les identités humaines et machine comme plan de contrôle principal."),
+      "ai-security": ("Governance, runtime defense and posture for secure AI adoption.", "Gouvernance, défense à l'exécution et posture pour une adoption sûre de l'IA."),
+    }
     for i, gslug in enumerate(GROUPS):
-        color, art = _DOMAIN_ART.get(gslug, ("var(--aur, #f3f1ec)", ""))
-        svg = '<svg viewBox="0 0 400 192" fill="none" aria-hidden="true"><rect width="400" height="192" fill="#121212"/>%s</svg>' % art
+        art = _DOMAIN_ART.get(gslug, "")
+        svg = '<svg viewBox="0 0 400 192" fill="none" aria-hidden="true">%s</svg>' % art
         n = len(prods_by_group.get(gslug, []))
+        d = DOM_D.get(gslug, ("", ""))
         cards.append(
             ('<a class="dcard" href="%s"><div class="dcard-art">%s</div>'
-             '<div class="dcard-body"><span class="dcard-k">%02d · %d %s</span>'
+             '<div class="dcard-body"><span class="dcard-k">%s</span>'
              '<span class="dcard-t">%s</span><span class="dcard-d">%s</span>'
              '<span class="card-more" aria-hidden="true">↗</span></div></a>') % (
-            u(loc, "/products/" + gslug), svg, i + 1, n,
-            esc(("capacités" if loc == "fr" else "capabilities")),
+            u(loc, "/products/" + gslug), svg,
+            esc(("%d capacités" % n if loc == "fr" else "%d capabilities" % n)),
             esc(GROUPS[gslug][loc == "fr"]),
-            esc(("Voir le domaine" if loc == "fr" else "See the domain"))))
+            esc(d[loc == "fr"])))
     if loc == "fr":
         end_t = "Tous les produits"; end_d = "Les 31 capacités, domaine par domaine."
     else:
@@ -817,50 +876,24 @@ def join_band(loc):
     if loc == "fr":
         k = "Rejoindre la mission"
         st = "Harch Security grandit et recrute des ingénieurs exigeants."
-        d = "Nous construisons un programme de sécurité honnête, mesurable et bilingue. Si l'exigence vous parle, parlez-nous."
-        c1 = "Carrières"; c2 = "Nous écrire"
+        d = ""
+        c1 = "Carrières"; c2 = "Nous rejoindre"
     else:
         k = "Join the mission"
         st = "Harch Security is growing and hiring exacting engineers."
-        d = "We are building an honest, measurable, bilingual security program. If the rigor speaks to you, talk to us."
+        d = ""
         c1 = "Careers"; c2 = "Join us"
-    art = """<svg viewBox="0 0 1600 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs><linearGradient id="jsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2620"/><stop offset="1" stop-color="#121110"/></linearGradient></defs>
-<rect width="1600" height="620" fill="url(#jsky)"/>
-<g stroke="#f3ecdc" stroke-opacity=".07"><path d="M0 470H1600M0 380H1600M0 290H1600M0 200H1600M0 110H1600M200 0V620M600 0V620M1000 0V620M1400 0V620"/></g>
-<g fill="none" stroke="var(--aur, #f3f1ec)" stroke-opacity=".5" stroke-width="1.4">
-<path d="M240 470 A 190 190 0 0 1 430 280"/><path d="M240 470 A 300 300 0 0 1 540 170"/>
-</g>
-<path d="M240 470 L470 240" stroke="var(--aur, #f3f1ec)" stroke-opacity=".4" stroke-width="1.4"/>
-<rect x="465" y="235" width="10" height="10" fill="var(--aur, #f3f1ec)"/>
-<g fill="#f3ecdc" fill-opacity=".5"><rect x="425" y="275" width="8" height="8"/><rect x="533" y="163" width="8" height="8"/></g>
-<g stroke="#f3ecdc" stroke-opacity=".14" stroke-dasharray="2 8"><path d="M470 240 L1200 200"/></g>
-<rect width="1600" height="620" fill="#0c0c0c" opacity=".18"/>
-</svg>"""
-    if loc == "fr":
-        rl_k = "Nous recrutons"
-        roles = [("Ingénieur sécurité offensive", "Pentest, red team, exigence"), ("Analyste SOC", "Veille, triage, réponse"), ("Ingénieur cloud & IA", "Contrôles, automatisation")]
-        ops_k = "Ce que nous opérons"
-        ops = ["7 domaines", "astreinte continue"]
-    else:
-        rl_k = "We are hiring"
-        roles = [("Offensive security engineer", "Pentest, red team, rigor"), ("SOC analyst", "Watch, triage, response"), ("Cloud & AI engineer", "Controls, automation")]
-        ops_k = "What we operate"
-        ops = ["7 domains", "continuous watch"]
-    roles_html = ('<div class="join-rail"><p class="join-rail-k">%s</p>%s'
-                   '<p class="join-rail-k join-ops-k">%s</p><div class="join-ops">%s</div></div>') % (
-        esc(rl_k),
-        "".join('<a class="join-role" href="%s"><b>%s</b><span>%s</span></a>' % (u(loc, "/careers"), esc(t), esc(d)) for t, d in roles),
-        esc(ops_k), "".join('<span class="chip-mini">%s</span>' % esc(o) for o in ops))
+    art = ambient_video("real-dust-phoenix")
+    # v23 (SCR-001) : vidéo plein cadre, badge ■ en haut à droite, copy à droite
     return ('<section class="join-band">'
             '<div class="join-media">%s</div>'
-            '<div class="join-scrim"><div class="join-in">'
-            '<div class="join-copy"><p class="eyebrow">%s</p><h2 class="join-h">%s</h2><p class="join-d">%s</p>'
+            '<div class="join-scrim"><div class="container join-in">'
+            '<div class="join-copy"><p class="eyebrow">%s</p><h2 class="join-h">%s</h2>%s'
             '<div class="join-cta"><a class="btn btn-light btn-lg" href="%s"><span>%s</span></a>'
-            '<a class="btn btn-light btn-lg" href="%s"><span>%s</span></a></div></div>%s'
+            '<a class="btn btn-light btn-lg" href="%s"><span>%s</span></a></div></div>'
             '</div></div></section>') % (
-        art, esc(k), esc(st), esc(d),
-        u(loc, "/careers"), esc(c1), u(loc, "/contact"), esc(c2), roles_html)
+        art, esc(k), esc(st), ('<p class="join-d">%s</p>' % esc(d)) if d else "",
+        u(loc, "/careers"), esc(c1), u(loc, "/get-started"), esc(c2))
 
 # ---------------------------------------------------------------------------
 def _cta_band(loc):
@@ -868,33 +901,27 @@ def _cta_band(loc):
     s = STRINGS[loc]
     if loc == "fr":
         k = "Nous contacter"
-        st = "Un premier pas, puis un programme. Dites-nous où vous en êtes — nous construisons la suite avec vous."
-        l1 = "Demander une démo"; l2 = "Voir les solutions"; l3 = "Nous écrire"
+        st = ("Pour discuter de capacités, de partenariats ou d'exigences de sécurité précises, contactez notre équipe. "
+              "Toute demande est traitée avec discrétion et priorité.")
+        l1 = "Demander une démo"; l2 = "Voir les solutions"; l3 = "Contactez-nous"
         tag = "Sécurité d'entreprise — de bout en bout."
         legal = "HARCH SECURITY 2026 · TOUS DROITS RÉSERVÉS"
-        sla = [("cible < 15 min", "prise en charge du signalement"), ("astreinte continue", "24/7/365"), ("contact direct", "une équipe nommée, pas un ticket")]
+        sla = []
     else:
         k = "Get in touch"
-        st = "One first step, then a program. Tell us where you stand — we build the rest with you."
+        st = ("To discuss capabilities, partnerships, or specific security requirements, please contact our team. "
+              "All enquiries are handled with the highest level of discretion and priority.")
         l1 = "Request a demo"; l2 = "See the solutions"; l3 = "Contact us"
         tag = "Enterprise security — end to end."
-        sla = [("<15 min target", "triage of any report"), ("continuous watch", "24/7/365"), ("direct line", "a named team, not a ticket")]
+        sla = []
     sla_html = ('<ul class="cta-sla">%s</ul>' % "".join(
-        '<li><b>%s</b><span>%s</span></li>' % (esc(a), esc(b)) for a, b in sla))
-    cards = (
-        '<div class="cta-cards">'
-        '<div class="cta-card"><h3>%s</h3><p>%s</p><a class="btn btn-dark" href="%s"><span>%s</span></a></div>'
-        '<div class="cta-card"><h3>%s</h3><p>%s</p><a class="btn btn-dark" href="%s"><span>%s</span></a></div>'
-        '<div class="cta-card"><h3>%s</h3><p>%s</p><a class="btn btn-dark" href="%s"><span>%s</span></a></div>'
-        '</div>') % (
-        esc(s["cta_card1_t"]), esc(s["cta_card1_d"]), u(loc, "/get-started"), esc(l1),
-        esc(s["cta_card2_t"]), esc(s["cta_card2_d"]), u(loc, "/solutions"), esc(l2),
-        esc(s["cta_card3_t"]), esc(s["cta_card3_d"]), u(loc, "/contact"), esc(l3))
+        '<li><b>%s</b><span>%s</span></li>' % (esc(a), esc(b)) for a, b in sla)) if sla else ""
     mark = logo_svg("cta-mark", dark=False, small=True)
+    btn = ('<a class="btn btn-dark btn-lg" href="%s"><span>%s</span></a>' % (u(loc, "/contact"), esc(l3)))
     return ('<section class="cta-band">%s<div class="cta-in">'
             '<p class="eyebrow">%s</p>'
-            '<div class="cta-main"><h2 class="cta-h2">%s</h2><p class="cta-lede">%s</p>%s%s</div>'
-            '</div></section>') % (mark, esc(k), esc(tag), esc(st), sla_html, cards)
+            '<div class="cta-main"><p class="cta-lede">%s</p>%s%s</div>'
+            '</div></section>') % (mark, esc(k), esc(st), sla_html, btn)
 
 # ---------------------------------------------------------------------------
 # Principles stack — sticky light cards, numbered 01/02/03 (reference anatomy:
@@ -1163,23 +1190,23 @@ def _footer(loc):
     if loc == "fr":
         nav_h = "Naviguer"
         col_nav = [("Produits", "/products"), ("Solutions", "/solutions"), ("Services", "/services"), ("Ressources", "/resources")]
-        comp_h = "Entreprise"
-        col_comp = [("À propos", "/about"), ("Carrières", "/careers"), ("Actualités", "/newsroom"), ("Partenaires", "/partners"), ("Contact", "/contact")]
+        comp_h = "Nous rejoindre"
+        col_comp = [("Carrières", "/careers"), ("Offres", "/pricing"), ("Démarrer", "/get-started")]
         ind_h = "Secteurs"
         leg_h = "Informations légales"
-        support_h = "Assistance"
-        col_support = [("Assistance", "/support"), ("Conformité", "/compliance"), ("Offres", "/pricing"), ("Démarrer", "/get-started")]
+        support_h = "Presse"
+        col_support = [("contact@harchsecurity.tech", "/contact"), ("Conformité", "/compliance")]
         tag = "Sécurité d'entreprise — de bout en bout."
         legal = "HARCH SECURITY 2026 · TOUS DROITS RÉSERVÉS"
     else:
         nav_h = "Navigate"
         col_nav = [("Products", "/products"), ("Solutions", "/solutions"), ("Services", "/services"), ("Resources", "/resources")]
-        comp_h = "Company"
-        col_comp = [("About", "/about"), ("Careers", "/careers"), ("Newsroom", "/newsroom"), ("Partners", "/partners"), ("Contact", "/contact")]
+        comp_h = "Join us"
+        col_comp = [("Careers", "/careers"), ("Pricing", "/pricing"), ("Get started", "/get-started")]
         ind_h = "Industries"
         leg_h = "Legals"
-        support_h = "Support"
-        col_support = [("Support", "/support"), ("Compliance", "/compliance"), ("Pricing", "/pricing"), ("Get started", "/get-started")]
+        support_h = "Press"
+        col_support = [("contact@harchsecurity.tech", "/contact"), ("Compliance", "/compliance")]
         tag = "Enterprise security — end to end."
         legal = "HARCH SECURITY 2026 · ALL RIGHTS RESERVED"
     col_ind = "".join('<li><a href="%s">%s</a></li>' % (u(loc, "/industries/" + i["slug"]), esc(i[loc]["title"])) for i in INDUSTRIES)
@@ -1272,12 +1299,13 @@ def page(loc, path, title, desc, body, trail, is_home=False, ld=None, scene=None
     # v22 : la vidéo d'ambiance du hero interne est un placeholder « void » ;
     # la page connaissant sa route, on lui substitue la scène réelle.
     sc = scene_for(path, scene)
-    body = body.replace("video/ambient-void.mp4", "video/ambient-%s.mp4" % sc)
-    body = body.replace("poster-void.jpg", "poster-%s.jpg" % sc)
+    if not sc.startswith("real-"):
+        body = body.replace("video/ambient-void.mp4", "video/ambient-%s.mp4" % sc)
+        body = body.replace("poster-void.jpg", "poster-%s.jpg" % sc)
     return f"""<!DOCTYPE html>
 <html lang="{loc}">
 {head}
-<body data-scene="{sc}">
+<body class="v23" data-scene="{sc}">
 <a class="skip" href="#main">{esc(ui['skip'])}</a>
 {_header(loc, path)}
 <main id="main">

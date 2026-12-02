@@ -126,6 +126,13 @@ def render_compliance(loc):
                 cut(d["claim"] + " " + d["intro"]),
                 body, [(d["title"], None)])
 
+# v23 (SCR-009) : vignettes photographiques (gradients de scène) par catégorie
+BLOG_ART = {
+    "architecture": '<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e3a2f"/><stop offset=".55" stop-color="#5a6b4a"/><stop offset="1" stop-color="#b39a68"/></linearGradient></defs><rect width="400" height="250" fill="url(#g1)"/><circle cx="318" cy="58" r="26" fill="#e8d9ae" opacity=".85"/><path d="M0 196 L64 148 L120 176 L188 128 L268 170 L340 136 L400 168 V250 H0 Z" fill="#241f18" opacity=".85"/><path d="M0 214 L70 178 L150 206 L230 168 L310 198 L400 172 V250 H0 Z" fill="#151210" opacity=".9"/></svg>',
+    "operations": '<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2430"/><stop offset=".6" stop-color="#43536a"/><stop offset="1" stop-color="#8d9db5"/></linearGradient></defs><rect width="400" height="250" fill="url(#g2)"/><path d="M0 208 L90 160 L170 190 L250 150 L330 182 L400 156 V250 H0 Z" fill="#10141c" opacity=".88"/><circle cx="86" cy="64" r="3.5" fill="#fcff55"/><circle cx="150" cy="44" r="2.5" fill="#fcff55" opacity=".8"/><circle cx="210" cy="70" r="3" fill="#fcff55" opacity=".6"/><path d="M86 64 L150 44 L210 70" stroke="#fcff55" stroke-width="1" opacity=".5"/></svg>',
+    "compliance": '<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241d16"/><stop offset=".55" stop-color="#57493a"/><stop offset="1" stop-color="#a08a6b"/></linearGradient></defs><rect width="400" height="250" fill="url(#g3)"/><rect x="58" y="84" width="284" height="122" fill="#0c0c0c" opacity=".35" stroke="#e4ded4" stroke-opacity=".5"/><path d="M58 118 h284 M58 150 h284 M58 184 h284 M150 84 v122 M252 84 v122" stroke="#e4ded4" stroke-opacity=".22"/><rect x="188" y="132" width="24" height="24" fill="#fcff55"/></svg>',
+}
+
 def render_blog_hub(loc):
     ui = C.UI[loc]; h = SEC.BLOG_HUB[loc]
     # ---- Blog filter: category chips + client-side search over the article cards
@@ -158,11 +165,15 @@ def render_blog_hub(loc):
         cat = POST_CAT.get(p["slug"], "architecture")
         cards.append(
             '<article class="card blog-card" data-cat="%s" data-q="%s">'
-            '<a href="%s"><span class="blog-meta"><span class="blog-cat blog-cat--%s">%s</span>'
-            '<span class="blog-date">%s</span></span><h3>%s</h3><p>%s</p>'
+            '<a href="%s"><span class="blog-art blog-art--%s" aria-hidden="true">%s'
+            '<span class="blog-meta"><span class="blog-cat blog-cat--%s">%s</span>'
+            '<span class="blog-date">%s</span></span></span>'
+            '<h3>%s</h3><p>%s</p>'
             '<span class="card-more" aria-hidden="true">↗</span></a></article>' % (
                 cat, esc((p[loc]["title"] + " " + p[loc]["claim"]).lower()),
-                u(loc, "/blog/" + p["slug"]), cat, esc(cat_labels.get(cat, cat)),
+                u(loc, "/blog/" + p["slug"]), cat,
+                BLOG_ART.get(cat, BLOG_ART["architecture"]),
+                cat, esc(cat_labels.get(cat, cat)),
                 esc(p["date"]), esc(p[loc]["title"]), esc(p[loc]["claim"])))
     cards.append(
         '<article class="card blog-card" data-cat="all" data-q="%s">'
@@ -183,10 +194,15 @@ def render_blog_hub(loc):
         '<div class="grid cards blog-grid" data-blog-grid>%s</div>'
         '<p class="blog-empty" data-blog-empty hidden>%s <button type="button" class="text-link" data-blog-reset>%s</button></p>'
         ) % (chips, esc(search_ph), esc(search_ph), esc(n_all % (len(SEC.POSTS) + 1)), "".join(cards), esc(empty), esc(reset))
-    body = hero(loc, "Blog" if loc == "en" else "Blog", h["title"], h["claim"],
-                u(loc, "/get-started"), ui["buttons"]["demo"],
-                u(loc, "/contact"), ui["buttons"]["contact"], film="2278095")
-    body += section(latest, blog_inner)
+    if loc == "fr":
+        blog_eyebrow = "Blog"; blog_title = "Découvrez nos actualités et nos notes techniques."
+    else:
+        blog_eyebrow = "Blog"; blog_title = "Discover our company news & tech feed."
+    body = hero(loc, blog_eyebrow, blog_title, h["claim"],
+                u(loc, "/get-started"), ("Read more" if loc == "en" else "Lire la suite"),
+                u(loc, "/contact"), ui["buttons"]["contact"], scene="night", hero_cls="page-hero--compact")
+    body += ('<section class="section" style="padding-top:1.2rem"><div class="container">%s</div></section>' % blog_inner)
+    # marker for v23 CSS: compact hero layout applies to .page-hero:has(.hero-copy) + blog tools
     about = ("Educational notes from the Harch Security team — architecture and operations, written to be useful without being shouted." if loc == "en"
              else "Des notes éducatives de l'équipe Harch Security — architecture et opérations, écrites pour être utiles sans être hurlées.")
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(about)

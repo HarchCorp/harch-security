@@ -21,6 +21,13 @@
   window.addEventListener("scroll", onScrollHeader, { passive: true });
   onScrollHeader();
 
+  /* ---------------------------------------------------------------- widget blog */
+  var widget = document.querySelector("[data-widget-blog]");
+  if (widget) {
+    var wx = widget.querySelector("[data-widget-close]");
+    if (wx) wx.addEventListener("click", function () { widget.hidden = true; });
+  }
+
   /* ---------------------------------------------------------------- nav + drawer */
   var toggle = document.querySelector("[data-nav-toggle]");
   var wrap = document.getElementById("mainnav");

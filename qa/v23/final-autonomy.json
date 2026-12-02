@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **Section héro trop haute / contenu décalé** — Dans l'image 1, le titre et le bouton sont poussés bien plus bas (~370px d'espace vide avant le label \"SOLUTIONS\"), alors que la référence affiche le label dès ~265px. Sévérité : moyenne.\n\n2. **Sous-titre absent dans la référence, présent dans l'implémentation** — Image 1 inclut une ligne descriptive (\"Programs for the outcomes...\") sous le titre ; la référence passe directement du titre au bouton \"Learn more\". Sévérité : moyenne.\n\n3. **Diagramme de couches manquant** — La référence montre un schéma isométrique à deux couches avec les étiquettes \"MISSION ORCHESTRATION\" et \"PLATFORM AUTONOMY\" ; l'implémentation n'a aucun diagramme (seul un début d'élément apparaît en bas de page). Sévérité : élevée.\n\nFIDÉLITÉ: 72%",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796207129,
+  "id": "2026120218252083683efe47344e81",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026120218252083683efe47344e81",
+  "usage": {
+    "completion_tokens": 223,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 5324,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5547
+  }
+}

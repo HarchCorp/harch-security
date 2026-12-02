@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **Disposition de l'en-tête** — La référence n'a pas de barre de navigation visible et place le bouton « Read more » à droite du titre sur la même ligne, alors que notre version affiche une navigation complète et le bouton sous le titre à gauche. Sévérité : moyenne.\n2. **Images des cartes** — La référence utilise de grandes images photographiques réalistes occupant presque toute la carte (sans titre/texte visible), tandis que nos cartes utilisent des illustrations SVG stylisées (montagnes, graphiques) avec titres et dates en superposition. Sévérité : majeure.\n3. **Badges des cartes** — La référence affiche des badges de catégorie (COMPANY, GENERAL, PRODUCT) en haut à gauche sans dates, alors que nos cartes montrent des catégories différentes (ARCHITECTURE, OPERATIONS) accompagnées de dates. Sévérité : faible.\n\nFIDÉLITÉ: 62%",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796207134,
+  "id": "2026120218252927617d1cd7604c04",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026120218252927617d1cd7604c04",
+  "usage": {
+    "completion_tokens": 212,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 5324,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5536
+  }
+}

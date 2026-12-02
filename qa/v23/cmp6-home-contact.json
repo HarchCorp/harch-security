@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **Footer entièrement absent** (sévérité : haute) — La référence contient un footer complet avec colonnes NAVIGATE, JOIN US, LOCATIONS, LEGALS, PRESS, CERT, logo et copyright ; notre implémentation s'arrête après la section contact, sans aucun footer.\n\n2. **Style du bouton « Contact us » différent** (sévérité : moyenne) — Dans la référence, la flèche (↘) est intégrée dans un bouton noir compact à gauche du texte ; dans notre version, le bouton est un grand bloc noir avec la flèche (↗) à droite à l'intérieur.\n\n3. **Position et alignement de la section « GET IN TOUCH »** (sévérité : faible) — Dans la référence, le label est aligné tout à gauche avec le texte de contact à droite en haut de section ; dans notre version, le label est décalé et le paragraphe occupe une position différente (plus bas, moins large).\n\nFIDÉLITÉ: 72%",
+        "reasoning_content": "Discrepancies: missing footer section entirely (nav/join/locations/legals columns), contact button style differs (arrow inside vs split), \"GET IN TOUCH\" label positioning larger spacing, hero buttons arrow style. Max 3 in French + fidelity %.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796205015,
+  "id": "202612021750061d90d998a26e4cae",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612021750061d90d998a26e4cae",
+  "usage": {
+    "completion_tokens": 284,
+    "completion_tokens_details": {
+      "reasoning_tokens": 53
+    },
+    "prompt_tokens": 5335,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5619
+  }
+}

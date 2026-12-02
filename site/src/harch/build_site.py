@@ -361,8 +361,8 @@ def render_home(loc):
     h = M.HOME[loc]; ui = C.UI[loc]
     n_prods = len(PRODUCTS); n_ind = len(INDUSTRIES)
     if loc == "fr":
-        hero_lines = ["La sécurité", "qui se |prouve."]
-        hero_sub = ["Produits, solutions et services", "conçus comme un seul programme"]
+        hero_lines = ["Sécurité", "qui se", "|prouve"]
+        hero_sub = ["Un programme mesurable,", "de bout en bout"]
         ed_s = ("Harch couvre les sept domaines de sécurité — réseau, SASE et Zero Trust, terminaux, opérations, "
                 "cloud, identités et IA — avec des produits, des solutions et des services qui se renforcent.")
         vision = ("Harch Security conçoit, déploie et opère des programmes de sécurité qui se mesurent : "
@@ -374,8 +374,8 @@ def render_home(loc):
         news_s = "Notes éducatives et références de l'équipe Harch Security."
         read = "Lire l'article"
     else:
-        hero_lines = ["Security", "that |proves itself."]
-        hero_sub = ["Products, solutions and services", "engineered as one program"]
+        hero_lines = ["SECURITY", "THAT", "|PROVES"]
+        hero_sub = ["one measurable program,", "end to end"]
         ed_s = ("Harch covers the seven security domains — network, SASE and Zero Trust, endpoint, operations, "
                 "cloud, identity and AI — with products, solutions and services that reinforce each other.")
         vision = ("Harch Security designs, deploys and operates security programs that can be measured: "
@@ -390,10 +390,16 @@ def render_home(loc):
              "%d+ capacités" % n_prods if loc == "fr" else "%d+ capabilities" % n_prods,
              "%d secteurs" % n_ind if loc == "fr" else "%d industries" % n_ind]
     # 1 — cinematic hero with floating news card + domain links
+    if loc == "fr":
+        news = (u(loc, "/blog/zero-trust-five-phases"), "Blog",
+                "Harch Security publie la trajectoire Zero Trust en cinq phases, sans théorie inutile")
+    else:
+        news = (u(loc, "/blog/zero-trust-five-phases"), "Blog",
+                "Harch Security publishes the Zero Trust journey in five phases, without the theory")
     body = T.hero_home(loc, hero_lines, hero_sub, proof,
                        u(loc, "/get-started"), ui["buttons"]["demo"],
                        u(loc, "/products"), ui["buttons"]["explore"],
-                       None)
+                       news)
     # 2 — (v21: ticker et bandeau posture supprimés)
     # 2b — (v21: strip vidéo supprimé)
     # 3 — vision statement (light)
@@ -484,7 +490,7 @@ def render_home(loc):
 
 def render_products_hub(loc):
     ui = C.UI[loc]
-    title = C.UI[loc]["nav"]["products"] + (": A–Z" if loc == "en" else " : A–Z")
+    title = C.UI[loc]["nav"]["products"]  # v23 : titre court à l'échelle référence (4rem)
     if loc == "fr":
         xp_t = "Explorer par domaine"
         xp_s = "Sept domaines, trente et une capacités — sélectionnez un domaine pour voir sa carte et ses capacités."
@@ -512,10 +518,10 @@ def render_products_hub(loc):
         prods_by_group.setdefault(p["group"], []).append(p)
     cap_l = "capabilities" if loc == "en" else "capacités"
     dom_rows = [(GROUPS[g][loc == "fr"], "%d %s" % (len(prods_by_group.get(g, [])), cap_l)) for g in GROUPS]
-    body = hero(loc, "Products" if loc == "en" else "Produits", title if loc == "en" else "Produits : A–Z",
+    body = hero(loc, "Products" if loc == "en" else "Produits", title,
                 C.UI[loc]["buttons"]["see_all_products"] + "" if False else ("Complete capability coverage across seven security domains." if loc == "en" else "Une couverture complète sur sept domaines de sécurité."),
                 u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["contact"],
-                art=T.console_art(loc, "Carte des domaines" if loc == "fr" else "Domain map", dom_rows), film="3129671")
+                art=T.console_art(loc, "Carte des domaines" if loc == "fr" else "Domain map", dom_rows), scene="real-dunes")
     # ---- Capability Explorer (rail + domain panels)
     rail = []
     panels = []
@@ -719,12 +725,16 @@ def render_solutions_hub(loc):
         sol_in = "Programs"
         related_prods = "Capabilities involved"
     fam_rows = [(labels[loc == "en"], "%d programs" % len(slugs) if loc == "en" else "%d programmes" % len(slugs)) for fkey, labels, slugs in SOLUTION_FAMILIES]
-    body = hero(loc, "Solutions", C.UI[loc]["nav"]["solutions"],
+    sol_h1 = ("Outcomes that hold, across the whole estate." if loc == "en"
+          else "Des résultats qui tiennent, sur tout le patrimoine.")
+    body = hero(loc, "Solutions", sol_h1,
                 "Programs for the outcomes organizations actually pursue." if loc == "en" else "Des programmes pour les résultats réellement poursuivis.",
-                u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["contact"],
-                art=T.console_art(loc, "Programmes par résultat" if loc == "fr" else "Programs by outcome", fam_rows), film="3129671",
-                proof=["%d programs" % len(SOLUTIONS) if loc == "en" else "%d programmes" % len(SOLUTIONS),
-                       "3 families" if loc == "en" else "3 familles"])
+                u(loc, "/get-started"), ("Learn more" if loc == "en" else "En savoir plus"),
+                u(loc, "/contact"), ui["buttons"]["contact"],
+                scene="sky", hero_cls="page-hero--center")
+    # v23 (SCR-007) : diagramme isométrique deux couches sous le hero
+    body += T.iso_layers(loc)
+    body += T.layer_diagram(loc)
     # ---- Solutions Explorer: outcome families + filtered card grid
     fam_of = {}
     for fkey, (fr, en), slugs in SOLUTION_FAMILIES:

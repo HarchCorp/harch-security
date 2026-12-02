@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**Discrepancies visuelles :**\n\n1. **Structure du hero très différente** — sévérité : haute. La référence affiche une image/vidéo plein écran avec le bloc \"JOIN THE MISSION\" et le texte alignés à droite en bas ; notre version a un panneau sombre encadré, texte à gauche, colonne d'offres d'emploi au centre-droit.\n\n2. **Colonnes d'offres d'emploi absentes dans la référence** — sévérité : haute. Les listes \"WE ARE HIRING\" (3 cartes) et \"WHAT WE OPERATE\" (badges) n'existent pas dans la référence.\n\n3. **Boutons différent** — sévérité : moyenne. Dans la référence, \"Careers\" et \"Join us\" sont des boutons blancs compacts avec flèches diagonales simples (↘), sans case noire séparée ; les nôtres ont des carrés noirs d'icône détachés et plus grands.\n\n4. **Section \"GET IN TOUCH\" incomplète** — sévérité : moyenne. La référence montre à droite un paragraphe descriptif et un bouton \"Contact us\" ; notre version n'affiche que le label à gauche, contenu vide.\n\nFIDÉLITÉ: 45%",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796204354,
+  "id": "20261202173906ddd6a3eec6824898",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261202173906ddd6a3eec6824898",
+  "usage": {
+    "completion_tokens": 293,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 5322,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5615
+  }
+}

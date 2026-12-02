@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **Composition du titre** : la référence centre le titre au milieu de l'écran (3 lignes, centrées, avec flèche jaune intégrée) ; notre version l'aligne à gauche avec un décalage en escalier et sans flèche. **(fort)**\n2. **Image de fond** : la référence utilise une photo/vidéo réaliste (tempête de sable, route) ; notre version est un dégradé abstrait flou multicolore. **(fort)**\n3. **Navigation** : la référence a un menu regroupé dans une barre compacte centrée (4 liens) ; notre version répartit 6 liens avec chevrons sur toute la largeur. **(moyen)**\n4. **Bouton d'action** : la référence a un bouton « Join us » avec flèche diagonale jaune compact ; notre version a un grand bouton « Request a demo » jaune plein sans icône visible à l'intérieur. **(faible)**\n5. **Sous-titre et carte blog** : le sous-titre est centré dans la référence (monospace) mais aligné à gauche chez nous ; la carte blog en bas à droite inclut une vignette image et un bouton fermer dans la référence, absents de notre version. **(moyen)**\n\nFIDÉLITÉ: 62%",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796203331,
+  "id": "202612021722043c0e2b8f5fe84014",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612021722043c0e2b8f5fe84014",
+  "usage": {
+    "completion_tokens": 304,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 5353,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5657
+  }
+}

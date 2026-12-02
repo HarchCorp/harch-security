@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **Hero : absence du panneau de navigation déroulant (menu avec liste de capacités + carte descriptive + \"View all\") présent au centre du hero dans la référence** — fort.\n2. **Composition du hero : le titre et le bouton sont centrés/pleine largeur dans la référence, tandis que l'implémentation les aligne à gauche avec un panneau \"Domain map\" à droite** — fort.\n3. **Couleur d'accent : la référence utilise du jaune sur toute l'interface (boutons, soulignés, étiquettes), l'implémentation utilise un jaune limité au bouton header et un CTA blanc en hero** — moyen.\n4. **Boutons de bas de hero : la référence affiche une rangée de liens (\"Persistent ISR\", \"Deep Strike\", etc.) avec flèches diagonales, absente de l'implémentation** — moyen.\n\nFIDÉLITÉ: 58%",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796204235,
+  "id": "20261202173708285d543108004eaa",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261202173708285d543108004eaa",
+  "usage": {
+    "completion_tokens": 212,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 5353,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5565
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **Panneau latéral absent (majeur)** — La référence affiche un menu déroulant ouvert (liste VSHORAD, Mission Management, etc. avec panneau de description et \"View all\") ; notre version montre un simple panneau \"Domain map\", moins dense et sans interaction visible.\n\n2. **Boutons de navigation en bas du hero manquants (majeur)** — La référence comporte des liens \"Persistent ISR ↘, Deep Strike ↘, Tactical Strike ↘, Force Readiness ↘\" en bas à droite du hero ; absents dans notre implémentation.\n\n3. **Fil d'Ariane et sous-navigation (mineur)** — Notre version affiche un fil d'Ariane \"Home → Products\" et une barre de navigation à liens multiples avec boutons jaunes, alors que la référence a une navigation centrale simplifiée (onglet actif surligné blanc) sans fil d'Ariane.\n\nFIDÉLITÉ: 62%",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796207113,
+  "id": "202612021825073530c10c31c04295",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612021825073530c10c31c04295",
+  "usage": {
+    "completion_tokens": 216,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 5324,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5540
+  }
+}
