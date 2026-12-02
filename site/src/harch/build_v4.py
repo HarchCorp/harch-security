@@ -126,11 +126,18 @@ def render_compliance(loc):
                 cut(d["claim"] + " " + d["intro"]),
                 body, [(d["title"], None)])
 
-# v23 (SCR-009) : vignettes photographiques (gradients de scène) par catégorie
-BLOG_ART = {
-    "architecture": '<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e3a2f"/><stop offset=".55" stop-color="#5a6b4a"/><stop offset="1" stop-color="#b39a68"/></linearGradient></defs><rect width="400" height="250" fill="url(#g1)"/><circle cx="318" cy="58" r="26" fill="#e8d9ae" opacity=".85"/><path d="M0 196 L64 148 L120 176 L188 128 L268 170 L340 136 L400 168 V250 H0 Z" fill="#241f18" opacity=".85"/><path d="M0 214 L70 178 L150 206 L230 168 L310 198 L400 172 V250 H0 Z" fill="#151210" opacity=".9"/></svg>',
-    "operations": '<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2430"/><stop offset=".6" stop-color="#43536a"/><stop offset="1" stop-color="#8d9db5"/></linearGradient></defs><rect width="400" height="250" fill="url(#g2)"/><path d="M0 208 L90 160 L170 190 L250 150 L330 182 L400 156 V250 H0 Z" fill="#10141c" opacity=".88"/><circle cx="86" cy="64" r="3.5" fill="#fcff55"/><circle cx="150" cy="44" r="2.5" fill="#fcff55" opacity=".8"/><circle cx="210" cy="70" r="3" fill="#fcff55" opacity=".6"/><path d="M86 64 L150 44 L210 70" stroke="#fcff55" stroke-width="1" opacity=".5"/></svg>',
-    "compliance": '<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241d16"/><stop offset=".55" stop-color="#57493a"/><stop offset="1" stop-color="#a08a6b"/></linearGradient></defs><rect width="400" height="250" fill="url(#g3)"/><rect x="58" y="84" width="284" height="122" fill="#0c0c0c" opacity=".35" stroke="#e4ded4" stroke-opacity=".5"/><path d="M58 118 h284 M58 150 h284 M58 184 h284 M150 84 v122 M252 84 v122" stroke="#e4ded4" stroke-opacity=".22"/><rect x="188" y="132" width="24" height="24" fill="#fcff55"/></svg>',
+# v23 pass 9 (SCR-009) : vraies photographies (registre footage v23)
+# par article — dunes (PD), haboob (CC BY 3.0, crédité en pied de page), CNC (CC0).
+BLOG_IMG = {
+    "zero-trust-five-phases": "/assets/video/still-dunes-02.jpg",
+    "ransomware-defense-fundamentals": "/assets/video/still-sand-03.jpg",
+    "law-05-20-vital-operator-proof": "/assets/video/still-cnc-03.jpg",
+    "passi-how-to-verify-a-security-provider": "/assets/video/still-cnc-04.jpg",
+}
+BLOG_IMG_CAT = {
+    "architecture": "/assets/video/still-dunes-02.jpg",
+    "operations": "/assets/video/still-sand-03.jpg",
+    "compliance": "/assets/video/still-cnc-03.jpg",
 }
 
 def render_blog_hub(loc):
@@ -145,6 +152,7 @@ def render_blog_hub(loc):
     if loc == "fr":
         latest = "Derniers articles"
         cats = [("all", "Tous"), ("architecture", "Architecture"), ("operations", "Opérations"), ("compliance", "Conformité")]
+        cats_aria = "Catégories"
         search_ph = "Filtrer les articles…"
         n_all = "%d articles"
         empty = "Aucun article ne correspond."
@@ -152,6 +160,7 @@ def render_blog_hub(loc):
     else:
         latest = "Latest articles"
         cats = [("all", "All"), ("architecture", "Architecture"), ("operations", "Operations"), ("compliance", "Compliance")]
+        cats_aria = "Categories"
         search_ph = "Filter articles…"
         n_all = "%d articles"
         empty = "No article matches."
@@ -160,46 +169,58 @@ def render_blog_hub(loc):
     chips = "".join('<button type="button" class="chip%s" data-blog-cat="%s" aria-pressed="%s">%s</button>'
                     % (" is-on" if c == "all" else "", c, "true" if c == "all" else "false", esc(l))
                     for c, l in cats)
+    # v23 pass 9 (SCR-009) : cartes dominées par l'image (portrait ~350/430),
+    # tag catégorie en haut à gauche SUR l'image, date mono sous l'image,
+    # titre court en heading-4 — structure card-blog du référent.
     cards = []
     for p in SEC.POSTS:
         cat = POST_CAT.get(p["slug"], "architecture")
+        img = BLOG_IMG.get(p["slug"], BLOG_IMG_CAT.get(cat, "/assets/video/still-dunes-01.jpg"))
         cards.append(
             '<article class="card blog-card" data-cat="%s" data-q="%s">'
-            '<a href="%s"><span class="blog-art blog-art--%s" aria-hidden="true">%s'
-            '<span class="blog-meta"><span class="blog-cat blog-cat--%s">%s</span>'
-            '<span class="blog-date">%s</span></span></span>'
-            '<h3>%s</h3><p>%s</p>'
-            '<span class="card-more" aria-hidden="true">↗</span></a></article>' % (
+            '<a href="%s">'
+            '<span class="blog-art" aria-hidden="true"><img src="%s" alt="" loading="lazy">'
+            '<span class="blog-meta"><span class="blog-cat blog-cat--%s">%s</span></span></span>'
+            '<span class="blog-infos"><span class="blog-date">%s</span></span>'
+            '<h3>%s</h3>'
+            '</a></article>' % (
                 cat, esc((p[loc]["title"] + " " + p[loc]["claim"]).lower()),
-                u(loc, "/blog/" + p["slug"]), cat,
-                BLOG_ART.get(cat, BLOG_ART["architecture"]),
+                u(loc, "/blog/" + p["slug"]), img,
                 cat, esc(cat_labels.get(cat, cat)),
-                esc(p["date"]), esc(p[loc]["title"]), esc(p[loc]["claim"])))
+                esc(p["date"]), esc(p[loc]["title"])))
+    # v23 pass 14 (SCR-009) : tuile sombre en bord droit de la grille
     cards.append(
-        '<article class="card blog-card" data-cat="all" data-q="%s">'
-        '<a href="%s"><span class="blog-meta"><span class="blog-cat blog-cat--all">%s</span>'
-        '<span class="blog-date"></span></span><h3>%s</h3><p>%s</p>'
-        '<span class="card-more" aria-hidden="true">↗</span></a></article>' % (
+        '<article class="card blog-card blog-card--dark" data-cat="all" data-q="%s">'
+        '<a href="%s">'
+        '<span class="blog-meta"><span class="blog-cat blog-cat--all">%s</span></span>'
+        '<h3>%s</h3>'
+        '<p>%s</p>'
+        '<span class="card-more" aria-hidden="true">↘</span>'
+        '</a></article>' % (
             esc((C.UI[loc]["footer"]["glossary"] + " reference definitions").lower()),
             u(loc, "/resources/glossary"), esc(cat_labels["all"]),
             C.UI[loc]["footer"]["glossary"],
-            "Reference definitions for the vocabulary used in these articles." if loc == "en"
-            else "Les définitions de référence du vocabulaire employé dans ces articles."))
+            esc("44 reference terms, clearly defined." if loc == "en"
+                else "44 termes de référence, définis clairement.")))
+    # v23 pass 9 : outils de filtre SOUS la grille (référence : viewport de
+    # départ = photos uniquement) ; compteur conservé pour l'accessibilité.
     blog_inner = (
+        '<div class="grid cards blog-grid" data-blog-grid>%s</div>'
         '<div class="blog-tools" data-blog-tools>'
-        '<div class="chips" role="group" aria-label="Catégories">%s</div>'
+        '<div class="chips" role="group" aria-label="%s">%s</div>'
         '<div class="blog-search"><input type="search" data-blog-q placeholder="%s" '
         'aria-label="%s" autocomplete="off"></div></div>'
         '<p class="blog-n" data-blog-n>%s</p>'
-        '<div class="grid cards blog-grid" data-blog-grid>%s</div>'
         '<p class="blog-empty" data-blog-empty hidden>%s <button type="button" class="text-link" data-blog-reset>%s</button></p>'
-        ) % (chips, esc(search_ph), esc(search_ph), esc(n_all % (len(SEC.POSTS) + 1)), "".join(cards), esc(empty), esc(reset))
+        ) % ("".join(cards), esc(cats_aria), chips, esc(search_ph), esc(search_ph), esc(n_all % (len(SEC.POSTS) + 1)), esc(empty), esc(reset))
     if loc == "fr":
         blog_eyebrow = "Blog"; blog_title = "Découvrez nos actualités et nos notes techniques."
     else:
         blog_eyebrow = "Blog"; blog_title = "Discover our company news & tech feed."
-    body = hero(loc, blog_eyebrow, blog_title, h["claim"],
-                u(loc, "/get-started"), ("Read more" if loc == "en" else "Lire la suite"),
+    # v23 pass 9 : titre sentence-case court + bouton Read more à droite
+    # du titre (SCR-009) pointant vers le dernier article ; pas de claim.
+    body = hero(loc, blog_eyebrow, blog_title, "",
+                u(loc, "/blog/zero-trust-five-phases"), ("Read more" if loc == "en" else "Lire la suite"),
                 u(loc, "/contact"), ui["buttons"]["contact"], scene="night", hero_cls="page-hero--compact")
     body += ('<section class="section" style="padding-top:1.2rem"><div class="container">%s</div></section>' % blog_inner)
     # marker for v23 CSS: compact hero layout applies to .page-hero:has(.hero-copy) + blog tools
@@ -209,7 +230,7 @@ def render_blog_hub(loc):
     desc = ("Harch Security blog: Zero Trust, ransomware defense, security architecture and operations." if loc == "en"
             else "Blog Harch Security : Zero Trust, défense contre le ransomware, architecture et opérations de sécurité.")
     return page(loc, "/blog", h["title"] + BRAND_TAIL[loc], desc,
-                body, [(h["title"], "/blog")])
+                body, [])  # v23 pass 10 : pas de fil d'Ariane (SCR-009)
 
 def render_blog_post(loc, p):
     ui = C.UI[loc]; d = p[loc]

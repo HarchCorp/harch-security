@@ -518,10 +518,14 @@ def render_products_hub(loc):
         prods_by_group.setdefault(p["group"], []).append(p)
     cap_l = "capabilities" if loc == "en" else "capacités"
     dom_rows = [(GROUPS[g][loc == "fr"], "%d %s" % (len(prods_by_group.get(g, [])), cap_l)) for g in GROUPS]
+    # v23 pass 9 (SCR-003) : ancres de domaines ↘ bas-droite du hero
+    domain_anchor_slugs = list(GROUPS)[:4]
+    domain_anchors = [(GROUPS[g][loc == "fr"], u(loc, "/products/" + g)) for g in domain_anchor_slugs]
     body = hero(loc, "Products" if loc == "en" else "Produits", title,
                 C.UI[loc]["buttons"]["see_all_products"] + "" if False else ("Complete capability coverage across seven security domains." if loc == "en" else "Une couverture complète sur sept domaines de sécurité."),
                 u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["contact"],
-                art=T.console_art(loc, "Carte des domaines" if loc == "fr" else "Domain map", dom_rows), scene="real-dunes")
+                scene="real-dunes", hero_cls="page-hero--caps",
+                anchors=domain_anchors)  # v23 pass 10 : pas de panneau latéral — hero vidéo plein cadre (SCR-003)
     # ---- Capability Explorer (rail + domain panels)
     rail = []
     panels = []
@@ -584,9 +588,11 @@ def render_products_hub(loc):
         esc(view_l), esc(xp_t), esc(az_t), explorer, az_inner)
     body += section(xp_t, inner, cls="tight", sub=xp_s)
     body += T.estate_map(loc)
+    # v23 pass 9 (SCR-003) : la référence n'a pas de fil d'Ariane sur le hub —
+    # le mega-menu ouvert marque la section active.
     return page(loc, "/products", title + BRAND_TAIL[loc],
                 "All Harch Security products: network security, SASE and Zero Trust, endpoint and XDR, security operations, cloud security, identity security, AI security." if loc == "en" else "Tous les produits Harch Security : sécurité réseau, SASE et Zero Trust, terminaux et XDR, opérations de sécurité, sécurité du cloud, identités, IA.",
-                body, [("Products", "/products")] if loc == "en" else [("Produits", "/products")])
+                body, [])
 
 def _group_compare(loc, gslug, prods):
     """Side-by-side comparison of a domain's first three products — claims and
@@ -727,8 +733,10 @@ def render_solutions_hub(loc):
     fam_rows = [(labels[loc == "en"], "%d programs" % len(slugs) if loc == "en" else "%d programmes" % len(slugs)) for fkey, labels, slugs in SOLUTION_FAMILIES]
     sol_h1 = ("Outcomes that hold, across the whole estate." if loc == "en"
           else "Des résultats qui tiennent, sur tout le patrimoine.")
+    # v23 pass 9 (SCR-007) : pas de sous-titre — la référence passe du titre
+    # au bouton ; le claim vit dans les sections suivantes.
     body = hero(loc, "Solutions", sol_h1,
-                "Programs for the outcomes organizations actually pursue." if loc == "en" else "Des programmes pour les résultats réellement poursuivis.",
+                "",
                 u(loc, "/get-started"), ("Learn more" if loc == "en" else "En savoir plus"),
                 u(loc, "/contact"), ui["buttons"]["contact"],
                 scene="sky", hero_cls="page-hero--center")
@@ -762,7 +770,7 @@ def render_solutions_hub(loc):
     body += section(C.UI[loc]["nav"]["industries"], link_cards(ind), cls="alt")
     return page(loc, "/solutions", C.UI[loc]["nav"]["solutions"] + BRAND_TAIL[loc],
                 "Outcome-driven security programs: Zero Trust, SASE, SOC modernization, cloud migration, ransomware defense, hybrid workforce, OT, AI." if loc == "en" else "Programmes de sécurité orientés résultats : Zero Trust, SASE, modernisation SOC, migration cloud, ransomware, main-d'œuvre hybride, OT, IA.",
-                body, [("Solutions", "/solutions")])
+                body, [])  # v23 pass 10 : pas de fil d'Ariane sur le hub (SCR-007)
 
 def spec_panel_list(items, title):
     """Bordered spec-panel list of related links (reference panel anatomy).

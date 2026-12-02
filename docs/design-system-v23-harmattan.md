@@ -97,3 +97,37 @@ Règle v23 : l'accent acide `#fcff55` **existe uniquement comme** CTA navbar + c
 2. `template.py` : `_header()` (navbar flottante, onglet actif pilule blanche, CTA acide split), `_footer()` (6 colonnes ■ + barre mono), boutons split partout (`btn` devient `[span label][span icon ↘]`), `hero_home()` (titre 3 lignes uppercase 5rem lh .7 + caret + ↘ inline + sous-titre mono + widget blog), `hero()` (titre 4rem bas-gauche + ancre bas-droite), `vision_section()`, section numérotée 01, carrousel cartes.
 3. `build_site.py` : home (vision, join-the-mission vidéo, get-in-touch beige), pages capacités (mega-menu + rail latéral + carrousel), blog grid.
 4. Accent usage strict : `.btn-acid` (CTA navbar + Join us), `.sq-acid` (carrés ■ actifs/tags blog), `.btn-beige` (Learn more), jamais ailleurs.
+
+## 3. Addendum d'implémentation — passes 9-15 (2026-12-02)
+
+- **Vraie photographie (SCR-005/009)** : 12 clichés extraits des 3 clips du
+  registre (`still-dunes-01..04`, `still-sand-01..04`, `still-cnc-01..04`,
+  1152×720 q5, extraction `scripts/extract_stills_v23.sh`) — rail produits,
+  cartes blog, vignettes widgets. Crédit footage mono en pied de page.
+- **Navbar** : `.v23 .nav` = pilule translucide (rgba(12,12,12,.4), blur
+  40 px, radius .25rem) ; `.header-in` transparent ; carets masqués au repos ;
+  CTA acide compact sans carré (`.header .btn-acid::after{display:none}`) ;
+  hide-on-scroll translateY(-4.5rem) pendant le défilement descendant avec
+  retour à l'arrêt (420 ms) — main.js ; le module « hover mega » historique est
+  supprimé (fermait le mega ouvert au repos).
+- **Mega produits ouvert au repos** : `<details open>` sur /products (is-current
+  + open) ; structure liste+panneau (`.mega-split`), ancres de domaines ↘
+  horizontales en base de hero (`.hero-anchors`), fil d'Ariane retiré sur les
+  hubs products/solutions/blog.
+- **Blog (SCR-009)** : grille 2 grandes tuiles + tuile sombre (glossaire),
+  images portrait 350/430, tags à carré acide haut-gauche, date mono sous
+  l'image (sous la ligne de flottage), filtres sous la grille, pas de navbar
+  sur le hub (body.pg-blog).
+- **Autonomy (SCR-007)** : deux dalles 3D empilées à faces pleines, badges
+  callout beige #baae9b + acide #fcff55 reliés par lignes directrices internes,
+  hero `page-hero--center` compact (padding-top 13.5rem), damier 5.5rem en
+  overlay `::after`.
+- **Footer (SCR-002)** : une rangée de 6 colonnes ■ (Navigate/Join us/Locations/
+  Legals/Press/Cert), marque compacte à gauche, barre mono + crédits médias
+  (CC BY 3.0 — Phoenix DustStorm).
+- **Flèches split ↘** : tous les carrés d'icône utilisent le glyphe ↘
+  (`M7 7l10 10M17 9v8H9`) ; Contact us = pastille à gauche (row-reverse) sans
+  séparateur contrasté sur la bande beige.
+- **Mobile** : mega statique dans le drawer (min-width:0), footer empilé,
+  rail-sec sans flex plein-viewport < 1050 px — 0 px de débordement
+  375/768/1440/1920.

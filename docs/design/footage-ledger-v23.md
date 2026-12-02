@@ -49,3 +49,13 @@
 `ambient-{sahara,earth,sky,dusk,night,terra,void}.mp4` (960×540, ~6 s,
 `scripts/gen_ambient_videos.py`) restent utilisées pour les scènes des pages
 internes sans héros réels. Aucune donnée externe, aucune licence.
+
+## Photographic stills — v23 passes 9-15 (2026-12-02)
+
+`still-dunes-01..04.jpg` (PD), `still-sand-01..04.jpg` (CC BY 3.0 — crédité
+en pied de page), `still-cnc-01..04.jpg` (CC0) : 1152×720 (crop 16:10),
+extraits des boucles ci-dessus via `scripts/extract_stills_v23.sh`
+(unsharp léger sur CNC). Usages : cartes du rail produits (SCR-005), cartes
+blog (SCR-009), vignettes des widgets blog. Le clip haboob a été regradé
+(beige/brumeux, contrastes abaissés) ; l'affichage reste licencié par le
+crédit mono en pied de page.

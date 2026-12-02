@@ -188,48 +188,56 @@ def _mega_col(items, loc, prefix=""):
 
 _CARET = '<svg class="nav-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>'
 
-def _nav(loc):
+def _nav(loc, path=""):
     ui = C.UI[loc]
     prods_by_group = {}
     for p in PRODUCTS:
         prods_by_group.setdefault(p["group"], []).append(p)
-    # Products mega — domain columns + featured + view-all band
-    MEGA_COLS = [
-        ["cloud-security", "ai-security"],
-        ["security-operations", "identity-security"],
-        ["network-security", "sase-zero-trust", "endpoint-xdr"],
-    ]
-    cols = []
-    for glist in MEGA_COLS:
-        blocks = []
-        for gslug in glist:
-            gname = GROUPS[gslug][0 if loc == "en" else 1]
-            links = [(p[loc]["title"], p["slug"]) for p in prods_by_group[gslug][:4]]
-            blocks.append('<p class="mega-col-h"><a href="%s">%s<span>%s</span><b class="mega-n">%d</b></a></p><ul>%s</ul>' % (
-                u(loc, "/products/" + gslug), icon(GROUP_ICON[gslug], "ico ico-sm"), esc(gname),
-                len(prods_by_group[gslug]),
-                "".join('<li><a href="%s">%s</a></li>' % (u(loc, "/products/" + slug), esc(t)) for t, slug in links)))
-        cols.append('<div class="mega-col">%s</div>' % "".join(blocks))
+    # Products mega — v23 pass 13 (SCR-003) : liste des domaines à gauche
+    # (premier = surligné actif) + panneau descriptif à droite (intro, produits,
+    # « Know more ») — anatomy du menu ouvert du référent.
+    MEGA_PANEL_DESC = {
+        "network-security": ("Perimeter, transport and application-layer controls.", "Contrôles de périmètre, transport et applicatifs."),
+        "sase-zero-trust": ("Cloud-delivered access that follows every user and session.", "Un accès délivré depuis le cloud, pour chaque utilisateur et session."),
+        "endpoint-xdr": ("Prevention and cross-layer response on every endpoint.", "Prévention et réponse multicouche sur chaque terminal."),
+        "security-operations": ("Detection and response operations that are measured.", "Des opérations de détection et de réponse qui se mesurent."),
+        "cloud-security": ("Posture, workloads and entitlements across cloud estates.", "Posture, charges et droits sur l'ensemble du cloud."),
+        "identity-security": ("Human and machine identity as the control plane.", "Les identités humaines et machine comme plan de contrôle."),
+        "ai-security": ("Governance and runtime defense for secure AI adoption.", "Gouvernance et défense à l'exécution pour l'IA."),
+    }
+    list_items = []
+    for gi, gslug in enumerate(GROUPS):
+        gname = GROUPS[gslug][0 if loc == "en" else 1]
+        n = len(prods_by_group.get(gslug, []))
+        list_items.append(
+            '<li class="%s"><a href="%s">%s<span class="mega-n">%d</span></a></li>' % (
+                " is-active" if gi == 0 else "",
+                u(loc, "/products/" + gslug), esc(gname), n))
+    g0 = list(GROUPS)[0]
+    g0_name = GROUPS[g0][0 if loc == "en" else 1]
+    g0_desc = MEGA_PANEL_DESC.get(g0, ("", ""))[0 if loc == "en" else 1]
+    g0_prods = prods_by_group.get(g0, [])[:3]
+    know = ("Know more" if loc == "en" else "En savoir plus")
+    panel_rows = "".join(
+        '<li><a href="%s">%s</a></li>' % (u(loc, "/products/" + p["slug"]), esc(p[loc]["title"]))
+        for p in g0_prods)
+    panel = ('<div class="mega-panel">'
+             '<p class="mega-panel-h">%s</p>'
+             '<p class="mega-panel-d">%s</p>'
+             '<ul class="mega-panel-prods">%s</ul>'
+             '<a class="mega-panel-more" href="%s">%s<span aria-hidden="true">↘</span></a>'
+             '</div>') % (
+        esc(g0_name), esc(g0_desc), panel_rows,
+        u(loc, "/products/" + g0), esc(know))
     all_label = ui["footer"]["all_products"]
-    if loc == "fr":
-        feat_b = "En vedette"; feat_t = "Zero Trust : cinq phases qui comptent"
-        feat_d = "La trajectoire complète, sans théorie inutile."; feat_l = "Lire le guide"
-    else:
-        feat_b = "Featured"; feat_t = "Zero Trust: five phases that matter"
-        feat_d = "The complete journey, without the theory."; feat_l = "Read the guide"
-    feat = ('<div class="mega-feat">'
-            '<a class="mega-feat-a" href="%s"><span class="mega-feat-b">%s</span>'
-            '<span class="mega-feat-t">%s</span><span class="mega-feat-d">%s</span>'
-            '<span class="mega-feat-l">%s</span></a></div>') % (
-        u(loc, "/blog/zero-trust-five-phases"), esc(feat_b), esc(feat_t),
-        esc(feat_d), esc(feat_l))
     all_row = ('<div class="mega-all"><a class="mega-all-main" href="%s">%s</a>'
-               '<a href="%s">%s</a><a href="%s">%s</a><a href="%s">%s</a></div>') % (
+               '<a href="%s">%s</a><a href="%s">%s</a></div>') % (
         u(loc, "/products"), esc(all_label),
         u(loc, "/solutions"), esc(ui["nav"]["solutions"]),
-        u(loc, "/services"), esc(ui["nav"]["services"]),
-        u(loc, "/get-started"), esc(ui["topbar"]["get_started"]))
-    products_mega = '<div class="mega mega-prod"><div class="mega-cols">%s</div>%s%s</div>' % ("".join(cols), feat, all_row)
+        u(loc, "/services"), esc(ui["nav"]["services"]))
+    products_mega = ('<div class="mega mega-prod">'
+                     '<div class="mega-split"><ul class="mega-list">%s</ul>%s</div>'
+                     '%s</div>') % ("".join(list_items), panel, all_row)
 
     # Solutions mega — two columns + closing band
     sol_links = [(s[loc]["title"], s["slug"]) for s in SOLUTIONS]
@@ -295,26 +303,31 @@ def _nav(loc):
              (("Support" if loc == "en" else "Assistance"), "support"),
              (f["privacy"], "privacy"), (f["terms"], "terms")])))
 
-    def item(label, href, mega):
-        return ('<details class="nav-item" data-nav><summary><a href="%s">%s%s</a></summary>%s</details>'
-                % (esc(href), esc(label), _CARET, mega))
+    # v23 pass 9 (SCR-004/006) : navbar référence = 4 liens simples.
+    # Partners & Company restent joignables (footer + ressources).
+    def item(label, href, mega, current=False, open_rest=False):
+        cur = ' is-current' if current else ''
+        op = ' open' if open_rest else ''
+        return ('<details class="nav-item%s"%s data-nav><summary><a href="%s">%s%s</a></summary>%s</details>'
+                % (cur, op, esc(href), esc(label), _CARET, mega))
+
+    def _cur(prefix):
+        p = path or ""
+        return p == prefix or p.startswith(prefix + "/")
+
     return ('<nav class="nav" aria-label="Main">' +
-            item(ui["nav"]["products"], u(loc, "/products"), products_mega) +
-            item(ui["nav"]["solutions"], u(loc, "/solutions"), solutions_mega) +
-            item(ui["nav"]["services"], u(loc, "/services"), services_mega) +
-            item(ui["nav"]["resources"], u(loc, "/resources"), resources_mega) +
-            item(ui["nav"]["partners"], u(loc, "/partners"), partners_mega) +
-            item(f["company"], u(loc, "/about"), comp_mega) +
+            item(ui["nav"]["products"], u(loc, "/products"), products_mega,
+                 current=_cur("/products"), open_rest=(path == "/products")) +
+            item(ui["nav"]["solutions"], u(loc, "/solutions"), solutions_mega, current=_cur("/solutions")) +
+            item(ui["nav"]["services"], u(loc, "/services"), services_mega, current=_cur("/services")) +
+            item(ui["nav"]["resources"], u(loc, "/resources"), resources_mega, current=_cur("/resources")) +
             '</nav>')
 
 def _header(loc, path=""):
     ui = C.UI[loc]
-    if loc == "fr":
-        s_lab = "Rechercher (Ctrl+K)"
-    else:
-        s_lab = "Search (Ctrl+K)"
-    contact_html = ('<span class="cta-link cta-current" aria-current="page">%s</span>' % esc(ui["buttons"]["contact"]) if path == "/contact" else
-                    '<a class="cta-link" href="%s">%s</a>' % (u(loc, "/contact"), esc(ui["buttons"]["contact"])))
+    # v23 pass 9 : pill flottante = liens centrés ; à droite, seul le petit
+    # split acide (Join us référence → notre « Get started »). Pas de loupe
+    # (Ctrl+K reste actif), pas de lien contact redondant.
     return f"""<header class="header">
   <div class="header-in">
     <a class="brand" href="{u(loc)}" aria-label="Harch Security">
@@ -322,13 +335,9 @@ def _header(loc, path=""):
       <span class="brand-txt">Harch <i>Security</i></span>
     </a>
     <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><span></span><span></span><span></span></button>
-    <div class="nav-wrap" id="mainnav">{_nav(loc)}<div class="drawer-cta"><a class="btn btn-primary" href="{u(loc, '/get-started')}"><span>{esc(ui['buttons']['demo'])}</span></a><a class="btn btn-outline" href="{u(loc, '/contact')}"><span>{esc(ui['buttons']['contact'])}</span></a></div></div>
-    <button class="search-btn" data-search-open aria-label="{esc(s_lab)}" title="{esc(s_lab)}">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
-    </button>
+    <div class="nav-wrap" id="mainnav">{_nav(loc, path)}<div class="drawer-cta"><a class="btn btn-acid" href="{u(loc, '/get-started')}"><span>{esc(ui['topbar']['get_started'])}</span></a><a class="btn btn-outline" href="{u(loc, '/contact')}"><span>{esc(ui['buttons']['contact'])}</span></a></div></div>
     <div class="header-cta">
-      {contact_html}
-      <a class="btn btn-acid" href="{u(loc, '/get-started')}"><span>{esc(ui['buttons']['demo'])}</span></a>
+      <a class="btn btn-acid" href="{u(loc, '/get-started')}"><span>{esc(ui['topbar']['get_started'])}</span></a>
     </div>
   </div>
 </header>"""
@@ -435,12 +444,7 @@ def hero_home(loc, lines, sub, proof, primary_href, primary_label, secondary_hre
             '<a class="widget-blog-body" href="%s">'
             '<span class="widget-blog-k">%s</span>'
             '<span class="widget-blog-t">%s</span></a>'
-            '<span class="widget-blog-thumb" aria-hidden="true"><svg viewBox="0 0 64 40" fill="none">'
-            '<rect width="64" height="40" fill="#26231e"/>'
-            '<circle cx="32" cy="20" r="11" fill="none" stroke="#dbd6c9" stroke-width="1.6"/>'
-            '<path d="M32 9v22M21 20h22" stroke="#dbd6c9" stroke-width="1.2" stroke-opacity=".7"/>'
-            '<rect x="6" y="8" width="8" height="8" fill="#fcff55"/>'
-            '</svg></span>'
+            '<span class="widget-blog-thumb" aria-hidden="true"><img src="/assets/video/still-dunes-01.jpg" alt=""></span>'
             '<button class="widget-blog-x" data-widget-close aria-label="%s" type="button"></button>'
             '</aside>' % (esc(n_href), esc(n_label), esc(n_title), esc("Close" if loc == "en" else "Fermer")))
     out.append('</section>')
@@ -449,9 +453,10 @@ def hero_home(loc, lines, sub, proof, primary_href, primary_label, secondary_hre
 # ---------------------------------------------------------------------------
 # Inner-page hero
 def hero(loc, eyebrow, title, claim, primary_href, primary_label,
-         secondary_href=None, secondary_label=None, promo=None, proof=None, art=None, film=None, scene=None, hero_cls=""):
+         secondary_href=None, secondary_label=None, promo=None, proof=None, art=None, film=None, scene=None, hero_cls="", anchors=None):
     """v22 « Calque » — hero des pages internes : vidéo d'ambiance de la scène
-    de la page (film param ignoré, conservé pour compat)."""
+    de la page (film param ignoré, conservé pour compat).
+    v23 pass 9 — anchors : liens d'ancrage ↘ bas-droite (SCR-003)."""
     grid = '<div class="page-hero-grid">' if art else ''
     close = '</div>' if art else ''
     bg = ambient_video(scene or "void", cls="ambient-video--page")
@@ -469,6 +474,10 @@ def hero(loc, eyebrow, title, claim, primary_href, primary_label,
         out.append('<ul class="hero-proof">%s</ul>' % "".join('<li>%s</li>' % esc(x) for x in proof))
     if promo:
         out.append('<div class="promo-grid">%s</div>' % promo)
+    if anchors:
+        out.append('<div class="hero-anchors">%s</div>' % "".join(
+            '<a href="%s">%s<span class="hero-anchor-a" aria-hidden="true">↘</span></a>' % (esc(h), esc(t))
+            for t, h in anchors))
     out.append('</div>')
     if art:
         out.append('<div class="page-hero-art">%s</div>' % art)
@@ -710,12 +719,28 @@ def faq(items):
 def vision_section(loc, statement):
     if loc == "fr":
         k = "Notre vision"
+        w_label = "Blog"
+        w_title = "Zero Trust : cinq phases qui comptent"
+        w_close = "Fermer"
     else:
         k = "Our vision"
+        w_label = "Blog"
+        w_title = "Zero Trust: five phases that matter"
+        w_close = "Close"
     mark = ('<div class="vision-mark">%s</div>' % logo_svg("vm", dark=False, small=True))
+    # v23 pass 9 (SCR-006) : widget blog compact haut-droit sur la section
+    widget = ('<aside class="widget-blog widget-blog--mini" data-widget-blog>'
+              '<a class="widget-blog-body" href="%s">'
+              '<span class="widget-blog-k">%s</span>'
+              '<span class="widget-blog-t">%s</span></a>'
+              '<span class="widget-blog-thumb" aria-hidden="true"><img src="/assets/video/still-cnc-02.jpg" alt=""></span>'
+              '<button class="widget-blog-x" data-widget-close aria-label="%s" type="button"></button>'
+              '</aside>') % (
+        u(loc, "/blog/zero-trust-five-phases"), esc(w_label), esc(w_title), esc(w_close))
     return ('<section class="vision-sec reveal"><div class="container">'
             '<p class="eyebrow">%s</p>'
-            '<p class="vision-statement">%s</p>%s</div></section>') % (esc(k), esc(statement), mark)
+            '<p class="vision-statement">%s</p>%s%s</div></section>') % (
+        esc(k), esc(statement), widget, mark)
 
 # ---------------------------------------------------------------------------
 # Program flow — diagramme éditorial v21 (fine linéaire, zéro console mock).
@@ -779,35 +804,56 @@ _DOMAIN_ART = {
 }
 
 def iso_layers(loc):
-    """v23 (SCR-007) : diagramme isométrique deux couches — line-work blanc,
-    badges mono MISSION ORCHESTRATION / PLATFORM AUTONOMY."""
+    """v23 pass 13 (SCR-007) : deux dalles 3D empilées (faces pleines, line-work
+    blanc), callouts-badges beige + acide reliés par lignes directrices."""
     if loc == "fr":
         b1 = "ORCHESTRATION DES MISSIONS"; b2 = "AUTONOMIE DE LA PLATEFORME"
     else:
         b1 = "MISSION ORCHESTRATION"; b2 = "PLATFORM AUTONOMY"
-    svg = """<svg viewBox="0 0 900 480" fill="none" role="img" aria-label="Two-layer autonomy model" class="iso-svg">
-<g stroke="#f3f1ec" stroke-opacity=".92" stroke-width="1.6">
-  <path d="M170 250 L450 130 L730 250 L450 370 Z"/>
-  <path d="M170 250 L450 370 L450 420 L170 300 Z" stroke-opacity=".4"/>
-  <path d="M730 250 L450 370 L450 420 L730 300 Z" stroke-opacity=".4"/>
-  <path d="M170 330 L450 450 L730 330" stroke-opacity=".55" stroke-dasharray="3 7"/>
-  <path d="M120 220 L450 70 L780 220" stroke-opacity=".3" stroke-dasharray="2 8"/>
-</g>
-<g fill="#f3f1ec" fill-opacity=".9">
-  <rect x="444" y="124" width="12" height="12" transform="rotate(45 450 130)"/>
-  <rect x="164" y="244" width="12" height="12" transform="rotate(45 170 250)"/>
-  <rect x="724" y="244" width="12" height="12" transform="rotate(45 730 250)"/>
-  <rect x="444" y="364" width="12" height="12" transform="rotate(45 450 370)"/>
-</g>
-<g stroke="#baae9b" stroke-opacity=".8" stroke-width="1.4" stroke-dasharray="4 6">
-  <path d="M450 130 L450 60"/><path d="M170 250 L110 200"/><path d="M730 250 L790 200"/>
-</g>
-</svg>"""
-    badges = ('<div class="iso-badges">'
-              '<span class="layer-badge layer-badge--lav">%s</span>'
-              '<span class="layer-badge layer-badge--acc">%s</span></div>') % (esc(b1), esc(b2))
+
+    def chip(x, y, label, bg):
+        w = int(8.75 * len(label)) + 44
+        return ('<g transform="translate(%d %d)" font-family="\'IBM Plex Mono\',monospace" '
+                'font-size="12.5" font-weight="600" letter-spacing="1.2">'
+                '<rect width="%d" height="30" fill="%s"/>'
+                '<rect x="11" y="11" width="8" height="8" fill="#0c0c0c"/>'
+                '<text x="28" y="20" fill="#0c0c0c">%s</text></g>') % (
+            x, y, w, bg, esc(label))
+
+    c1 = chip(70, 62, b1, "#baae9b")    # beige (violet référent banni, P5)
+    c2 = chip(560, 62, b2, "#fcff55")   # acide
+    svg = ('<svg viewBox="0 0 900 560" fill="none" role="img" '
+           'aria-label="Two-layer autonomy model" class="iso-svg">'
+           # -- dalle haute (MISSION ORCHESTRATION)
+           '<g stroke="#f3f1ec" stroke-width="1.6">'
+           '<path d="M170 250 L450 130 L730 250 L450 370 Z" fill="#15130f"/>'
+           '<path d="M170 250 L170 296 L450 416 L450 370 Z" fill="#1c1a14" stroke-opacity=".6"/>'
+           '<path d="M730 250 L730 296 L450 416 L450 370 Z" fill="#221f18" stroke-opacity=".6"/>'
+           '</g>'
+           # -- dalle basse (PLATFORM AUTONOMY), plus petite, empilée dessous
+           '<g stroke="#baae9b" stroke-width="1.6">'
+           '<path d="M235 392 L450 268 L665 392 L450 516 Z" fill="#191610"/>'
+           '<path d="M235 392 L235 438 L450 562 L450 516 Z" fill="#201c15" stroke-opacity=".6"/>'
+           '<path d="M665 392 L665 438 L450 562 L450 516 Z" fill="#262218" stroke-opacity=".6"/>'
+           '</g>'
+           # -- connecteurs inter-dalles (lignes verticales directrices)
+           '<g stroke="#f3f1ec" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="4 6">'
+           '<path d="M450 416 L450 516"/><path d="M170 296 L235 392"/><path d="M730 296 L665 392"/>'
+           '</g>'
+           # -- connecteurs des badges vers les dalles
+           '<g stroke="#f3f1ec" stroke-opacity=".7" stroke-width="1.2" stroke-dasharray="3 6">'
+           '<path d="M250 96 L370 190"/><path d="M660 96 L620 350"/>'
+           '</g>'
+           '<g fill="#f3f1ec" fill-opacity=".9">'
+           '<rect x="444" y="124" width="12" height="12" transform="rotate(45 450 130)"/>'
+           '<rect x="164" y="244" width="12" height="12" transform="rotate(45 170 250)"/>'
+           '<rect x="724" y="244" width="12" height="12" transform="rotate(45 730 250)"/>'
+           '<rect x="444" y="510" width="12" height="12" transform="rotate(45 450 516)"/>'
+           '</g>'
+           '%s%s'
+           '</svg>') % (c1, c2)
     return ('<section class="section iso-sec"><div class="container">'
-            '<div class="iso-wrap">%s</div>%s</div></section>') % (svg, badges)
+            '<div class="iso-wrap">%s</div></div></section>') % svg
 
 def domain_rail(loc):
     prods_by_group = {}
@@ -824,6 +870,17 @@ def domain_rail(loc):
         lead = "Each domain carries its own map of capabilities — browse them, then step inside."
         see = "See domain"
     cards = []
+    # v23 pass 9 (SCR-005) : vraies photographies (registre footage v23)
+    # par domaine — dunes (PD), haboob (CC BY 3.0, crédité), CNC plasma (CC0).
+    DOM_IMG = {
+      "network-security": "/assets/video/still-sand-02.jpg",
+      "sase-zero-trust": "/assets/video/still-dunes-02.jpg",
+      "endpoint-xdr": "/assets/video/still-cnc-02.jpg",
+      "security-operations": "/assets/video/still-sand-03.jpg",
+      "cloud-security": "/assets/video/still-dunes-03.jpg",
+      "identity-security": "/assets/video/still-cnc-03.jpg",
+      "ai-security": "/assets/video/still-dunes-04.jpg",
+    }
     DOM_D = {
       "network-security": ("Perimeter, transport and application-layer controls for the networks your business runs on.", "Contrôles de périmètre, transport et applicatifs pour les réseaux de l'entreprise."),
       "sase-zero-trust": ("Cloud-delivered access and data security that follows every user, site and SaaS session.", "Accès et sécurité des données délivrés depuis le cloud, pour chaque utilisateur et session SaaS."),
@@ -834,16 +891,16 @@ def domain_rail(loc):
       "ai-security": ("Governance, runtime defense and posture for secure AI adoption.", "Gouvernance, défense à l'exécution et posture pour une adoption sûre de l'IA."),
     }
     for i, gslug in enumerate(GROUPS):
-        art = _DOMAIN_ART.get(gslug, "")
-        svg = '<svg viewBox="0 0 400 192" fill="none" aria-hidden="true">%s</svg>' % art
+        img = DOM_IMG.get(gslug, "/assets/video/still-dunes-01.jpg")
+        art = '<img src="%s" alt="" loading="lazy">' % img
         n = len(prods_by_group.get(gslug, []))
         d = DOM_D.get(gslug, ("", ""))
         cards.append(
             ('<a class="dcard" href="%s"><div class="dcard-art">%s</div>'
              '<div class="dcard-body"><span class="dcard-k">%s</span>'
              '<span class="dcard-t">%s</span><span class="dcard-d">%s</span>'
-             '<span class="card-more" aria-hidden="true">↗</span></div></a>') % (
-            u(loc, "/products/" + gslug), svg,
+             '<span class="card-more" aria-hidden="true">↘</span></div></a>') % (
+            u(loc, "/products/" + gslug), art,
             esc(("%d capacités" % n if loc == "fr" else "%d capabilities" % n)),
             esc(GROUPS[gslug][loc == "fr"]),
             esc(d[loc == "fr"])))
@@ -864,11 +921,12 @@ def domain_rail(loc):
               '<button class="rail-btn" data-rail-prev aria-label="%s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>'
               '<button class="rail-btn" data-rail-next aria-label="%s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>'
               '</div>') % (esc("Previous" if loc == "en" else "Précédent"), esc("Next" if loc == "en" else "Suivant"))
+    # v23 pass 12 (SCR-005) : titre centré avec icône + sous-titre une ligne
     return ('<section class="section rail-sec reveal"><div class="container">'
             '<div class="rail-head"><div class="section-head"><p class="eyebrow">%s</p>'
-            '<h2>%s</h2><p class="lede">%s</p></div>%s</div>'
+            '<h2 class="rail-h2"><span class="rail-h2-ico" aria-hidden="true">%s</span>%s</h2><p class="lede">%s</p></div>%s</div>'
             '<div class="rail" data-rail>%s</div></div></section>') % (
-        esc(k), esc(t), esc(lead), arrows, "".join(cards))
+        esc(k), icon("globe", "ico ico-sm"), esc(t), esc(lead), arrows, "".join(cards))
 
 # ---------------------------------------------------------------------------
 # Join band (careers — scrim panel over dark, reference anatomy)
@@ -1187,36 +1245,43 @@ def _site_chrome(loc):
 def _footer(loc):
     ui = C.UI[loc]; f_ = ui["footer"]; s = STRINGS[loc]
     other = "fr" if loc == "en" else "en"
+    # v23 pass 9 (SCR-002) : footer référence = 6 colonnes ■
+    # NAVIGATE / JOIN US / LOCATIONS / LEGALS / PRESS / CERT.
     if loc == "fr":
         nav_h = "Naviguer"
-        col_nav = [("Produits", "/products"), ("Solutions", "/solutions"), ("Services", "/services"), ("Ressources", "/resources")]
+        col_nav = [("Produits", "/products"), ("Solutions", "/solutions"), ("Services", "/services"),
+                   ("Ressources", "/resources"), ("Secteurs", "/industries"), ("Partenaires", "/partners")]
         comp_h = "Nous rejoindre"
         col_comp = [("Carrières", "/careers"), ("Offres", "/pricing"), ("Démarrer", "/get-started")]
-        ind_h = "Secteurs"
+        loc_h = "Implantations"
+        loc_items = ["Maroc", "Global — à distance"]
         leg_h = "Informations légales"
+        col_leg = [(f_["privacy"], "/privacy"), (f_["terms"], "/terms")]
         support_h = "Presse"
-        col_support = [("contact@harchsecurity.tech", "/contact"), ("Conformité", "/compliance")]
+        col_support = [("Salle de presse", "/newsroom"), ("À propos", "/about"), ("Contact", "/contact"), ("Conformité", "/compliance")]
+        cert_h = "Certifications"
+        cert_items = ["NIST CSF 2.0", "ISO/IEC 27001 — démarche alignée", "ANSSI PASSI — référentiel", "RGPD"]
         tag = "Sécurité d'entreprise — de bout en bout."
         legal = "HARCH SECURITY 2026 · TOUS DROITS RÉSERVÉS"
-    else:
-        nav_h = "Navigate"
-        col_nav = [("Products", "/products"), ("Solutions", "/solutions"), ("Services", "/services"), ("Resources", "/resources")]
-        comp_h = "Join us"
-        col_comp = [("Careers", "/careers"), ("Pricing", "/pricing"), ("Get started", "/get-started")]
-        ind_h = "Industries"
-        leg_h = "Legals"
-        support_h = "Press"
-        col_support = [("contact@harchsecurity.tech", "/contact"), ("Compliance", "/compliance")]
-        tag = "Enterprise security — end to end."
-        legal = "HARCH SECURITY 2026 · ALL RIGHTS RESERVED"
-    col_ind = "".join('<li><a href="%s">%s</a></li>' % (u(loc, "/industries/" + i["slug"]), esc(i[loc]["title"])) for i in INDUSTRIES)
-    if loc == "fr":
-        std_h = "Standards"
-        std = "NIST CSF 2.0 · ISO/IEC 27001 (démarche alignée) · ANSSI PASSI (référentiel) · RGPD"
+        credits = "IMAGES ET VIDÉOS : PHOENIX DUSTSTORM — CC BY 3.0 · IMPERIAL SAND DUNES — DOMAINE PUBLIC · CNC PLASMA — CC0"
         follow = "Suivre"
     else:
-        std_h = "Standards"
-        std = "NIST CSF 2.0 · ISO/IEC 27001 (aligned program) · ANSSI PASSI (mapped) · GDPR"
+        nav_h = "Navigate"
+        col_nav = [("Products", "/products"), ("Solutions", "/solutions"), ("Services", "/services"),
+                   ("Resources", "/resources"), ("Industries", "/industries"), ("Partners", "/partners")]
+        comp_h = "Join us"
+        col_comp = [("Careers", "/careers"), ("Pricing", "/pricing"), ("Get started", "/get-started")]
+        loc_h = "Locations"
+        loc_items = ["Morocco", "Global — remote"]
+        leg_h = "Legals"
+        col_leg = [(f_["privacy"], "/privacy"), (f_["terms"], "/terms")]
+        support_h = "Press"
+        col_support = [("Newsroom", "/newsroom"), ("About", "/about"), ("Contact", "/contact"), ("Compliance", "/compliance")]
+        cert_h = "Cert"
+        cert_items = ["NIST CSF 2.0", "ISO/IEC 27001 — aligned program", "ANSSI PASSI — mapped", "GDPR"]
+        tag = "Enterprise security — end to end."
+        legal = "HARCH SECURITY 2026 · ALL RIGHTS RESERVED"
+        credits = "FOOTAGE & STILLS: PHOENIX DUSTSTORM — CC BY 3.0 · IMPERIAL SAND DUNES — PUBLIC DOMAIN · CNC PLASMA — CC0"
         follow = "Follow"
     def soc(net, label, d):
         return ('<a class="footer-soc" href="https://%s.com/harchsecurity" target="_blank" rel="noopener" aria-label="%s">'
@@ -1229,16 +1294,22 @@ def _footer(loc):
     def col(title, links):
         return '<div class="footer-col"><p class="footer-h">%s</p><ul>%s</ul></div>' % (
             esc(title), "".join('<li><a href="%s">%s</a></li>' % (u(loc, h), esc(t)) for t, h in links))
+    def col_txt(title, items):
+        return ('<div class="footer-col footer-col--txt"><p class="footer-h">%s</p><ul>%s</ul></div>' % (
+            esc(title), "".join('<li>%s</li>' % esc(x) for x in items)))
     return f"""<footer class="footer">
  <div class="container">
   <div class="footer-grid">
    <div class="footer-brand">{logo_svg(dark=True)}<p class="footer-brand-name">Harch <span>Security</span></p><p class="footer-tag">{esc(tag)}</p><p class="footer-mail"><a href="mailto:{esc(s['topbar_email'])}">{esc(s['topbar_email'])}</a></p><div class="footer-soc-block">{soc_row}</div></div>
+   <div class="footer-cols">
    {col(nav_h, col_nav)}
    {col(comp_h, col_comp)}
-   <div class="footer-col"><p class="footer-h">{esc(ind_h)}</p><ul>{col_ind}</ul></div>
+   {col_txt(loc_h, loc_items)}
+   {col(leg_h, col_leg)}
    {col(support_h, col_support)}
+   {col_txt(cert_h, cert_items)}
+   </div>
   </div>
-  <div class="footer-standards"><span class="footer-std-k">{esc(std_h)}</span><span class="footer-std">{esc(std)}</span></div>
   <div class="footer-legal">
    <p>{esc(legal)}</p>
    <div class="footer-legal-links">
@@ -1247,6 +1318,7 @@ def _footer(loc):
     <a class="lang-switch" href="{u(other)}" lang="{other}" hreflang="{other}">{esc(ui['lang_switch'])}</a>
    </div>
   </div>
+  <p class="footer-credits">{esc(credits)}</p>
  </div>
 </footer>"""
 
@@ -1305,7 +1377,7 @@ def page(loc, path, title, desc, body, trail, is_home=False, ld=None, scene=None
     return f"""<!DOCTYPE html>
 <html lang="{loc}">
 {head}
-<body class="v23" data-scene="{sc}">
+<body class="v23{' pg-blog' if path == '/blog' else ''}" data-scene="{sc}">
 <a class="skip" href="#main">{esc(ui['skip'])}</a>
 {_header(loc, path)}
 <main id="main">

@@ -14,19 +14,37 @@
 
   /* ---------------------------------------------------------------- header state */
   var header = document.querySelector(".header");
+  var lastY = window.scrollY || 0;
+  var navTimer = null;
   var onScrollHeader = function () {
     if (!header) return;
-    header.classList.toggle("is-solid", window.scrollY > 24);
+    var y = window.scrollY;
+    header.classList.toggle("is-solid", y > 24);
+    /* v23 (mesuré sur le référent) : la navbar se replie (translateY -4.5rem)
+       pendant le défilement descendant, puis REVIENT à l'arrêt — les captures
+       au repos du référent montrent la navbar présente. Bloquée pendant un
+       mega-menu ouvert ou le drawer mobile. */
+    var mainnav = document.getElementById("mainnav");
+    var menuOpen = document.body.classList.contains("mega-open");
+    var drawer = !!(mainnav && mainnav.classList.contains("is-open"));
+    if (y > 320 && y > lastY + 4 && !menuOpen && !drawer) {
+      header.classList.add("is-hidden");
+      if (navTimer) clearTimeout(navTimer);
+      navTimer = setTimeout(function () { header.classList.remove("is-hidden"); }, 420);
+    } else if (y < lastY - 4 || y < 120) {
+      header.classList.remove("is-hidden");
+    }
+    lastY = y;
   };
   window.addEventListener("scroll", onScrollHeader, { passive: true });
   onScrollHeader();
 
   /* ---------------------------------------------------------------- widget blog */
-  var widget = document.querySelector("[data-widget-blog]");
-  if (widget) {
+  /* v23 : plusieurs widgets par page (hero bas-droit + vision haut-droit) */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-widget-blog]"), function (widget) {
     var wx = widget.querySelector("[data-widget-close]");
     if (wx) wx.addEventListener("click", function () { widget.hidden = true; });
-  }
+  });
 
   /* ---------------------------------------------------------------- nav + drawer */
   var toggle = document.querySelector("[data-nav-toggle]");
@@ -949,34 +967,9 @@
     });
   })();
 
-  /* -- hover mega-menu (desktop) --------------------------------------- */
-  (function () {
-    if (!HOVERABLE) return;
-    var items = document.querySelectorAll("nav .nav-item");
-    if (!items.length) return;
-    var openOne = function (t) {
-      Array.prototype.forEach.call(items, function (n) {
-        if (n !== t) n.removeAttribute("open");
-      });
-      if (t) t.setAttribute("open", "");
-    };
-    Array.prototype.forEach.call(items, function (n) {
-      var t = null;
-      n.addEventListener("mouseenter", function () {
-        clearTimeout(t);
-        t = setTimeout(function () { openOne(n); }, 90);
-      });
-      n.addEventListener("mouseleave", function () {
-        clearTimeout(t);
-        t = setTimeout(function () { openOne(null); }, 160);
-      });
-    });
-    document.addEventListener("mouseover", function (e) {
-      if (!e.target.closest("nav .nav-item") && !e.target.closest(".nav-mega")) {
-        Array.prototype.forEach.call(items, function (n) { n.removeAttribute("open"); });
-      }
-    }, true);
-  })();
+  /* -- hover mega-menu : module historique supprimé (v23 pass 11) -------
+     Doublait le module nav principal (mouseleave/outside-closer document
+     mouseover) et fermait le mega ouvert au repos sur /products (SCR-003). */
 
   /* -- "/" focuses search ----------------------------------------------- */
   (function () {

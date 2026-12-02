@@ -142,19 +142,19 @@ main{counter-reset:sec}
 .btn-lg>span,.btn-lg .btn-l{padding:.8rem 1.2rem;min-height:2.7rem}
 .btn:active{transform:translateY(1px)}
 .btn-primary{background:var(--accent);color:var(--accent-ink)}
-.btn-primary::after{background-color:var(--accent-ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3f1ec' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M9 7h8v8'/%3E%3C/svg%3E")}
+.btn-primary::after{background-color:var(--accent-ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3f1ec' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E")}
 .btn-primary:hover{background:var(--accent-hi)}
 .btn-dark{background:#0e0d0b;color:var(--txt-d)}
-.btn-dark::after{background-color:#0e0d0b;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3f1ec' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M9 7h8v8'/%3E%3C/svg%3E");border:1px solid var(--hairline);border-left:0}
+.btn-dark::after{background-color:#0e0d0b;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3f1ec' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E");border:1px solid var(--hairline);border-left:0}
 .btn-dark:hover{background:#171512}
 .btn-light{background:var(--white);color:var(--txt-l)}
-.btn-light::after{background-color:var(--txt-l);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 7v8h-8'/%3E%3C/svg%3E")}
+.btn-light::after{background-color:var(--txt-l);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E")}
 .btn-light:hover{background:#e8e5de}
 .btn-outline{background:transparent;color:var(--txt-d);box-shadow:inset 0 0 0 1px var(--hairline)}
-.btn-outline::after{background-color:var(--band);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3f1ec' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M9 7h8v8'/%3E%3C/svg%3E");border:1px solid var(--hairline);border-left:0;border-radius:0 var(--r-sm) var(--r-sm) 0;margin-left:0}
+.btn-outline::after{background-color:var(--band);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3f1ec' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E");border:1px solid var(--hairline);border-left:0;border-radius:0 var(--r-sm) var(--r-sm) 0;margin-left:0}
 .btn-outline:hover{background:var(--band)}
 .section--light .btn-outline{color:var(--txt-l);box-shadow:inset 0 0 0 1px var(--hairline-l)}
-.section--light .btn-outline::after{background-color:var(--sand);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141311' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M9 7h8v8'/%3E%3C/svg%3E");border:1px solid var(--hairline-l);border-left:0;border-radius:0 var(--r-sm) var(--r-sm) 0;margin-left:0}
+.section--light .btn-outline::after{background-color:var(--sand);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141311' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E");border:1px solid var(--hairline-l);border-left:0;border-radius:0 var(--r-sm) var(--r-sm) 0;margin-left:0}
 .section--light .btn-outline:hover{background:var(--sand)}
 .btn-ghost{color:var(--txt-d);padding:.6rem .2rem;position:relative}
 .btn-ghost::after{display:none}
@@ -278,7 +278,7 @@ main{counter-reset:sec}
 .mega li a:hover{background:var(--band-2);color:var(--txt-d)}
 .mega li a::after{
   content:"";width:.85em;height:.85em;opacity:0;transition:opacity .14s ease;flex:none;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3f1ec' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M9 7h8v8'/%3E%3C/svg%3E") center/contain no-repeat;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3f1ec' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E") center/contain no-repeat;
 }
 .mega li a:hover::after{opacity:1}
 .mega-col .mega-col-h+.mega-col-h,.mega-col .mega-col-h:not(:first-child){margin-top:1.2rem}
@@ -289,7 +289,7 @@ main{counter-reset:sec}
 .mega-cols+.mega-all,.mega-cols+.mega-feat+.mega-all{border-top:1px solid var(--hairline);padding-top:.9rem}
 .mega-all{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap}
 .mega-all a{font-size:.875rem;font-weight:600;color:var(--txt-d-2);display:inline-flex;gap:.45em;align-items:center}
-.mega-all a::after{content:"";width:.8em;height:.8em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3f1ec' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M9 7h8v8'/%3E%3C/svg%3E") center/contain no-repeat}
+.mega-all a::after{content:"";width:.8em;height:.8em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3f1ec' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E") center/contain no-repeat}
 .mega-all a:hover{color:var(--txt-d)}
 .mega-all-main{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)!important}
 .mega-feat{
@@ -409,7 +409,7 @@ main{counter-reset:sec}
   display:inline-flex;align-items:center;gap:.55em;font-size:.75rem;font-weight:500;color:var(--txt-d-2);
   padding:.2rem 0;transition:color .16s ease,transform .16s ease;
 }
-.hero-links a::after{content:"";width:.8em;height:.8em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3f1ec' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M9 7h8v8'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .18s ease}
+.hero-links a::after{content:"";width:.8em;height:.8em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3f1ec' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .18s ease}
 .hero-links a:hover{color:var(--txt-d);transform:translateX(-2px)}
 .hero-links a:hover::after{transform:translate(2px,-2px)}
 
@@ -1905,11 +1905,11 @@ html.no-js .hero-home .hero-proof,html.no-js .page-hero .hero-copy,html.no-js .p
 }
 /* accent acide — CTA navbar uniquement */
 .btn-acid{background:var(--acid);color:#0c0c0c}
-.btn-acid::after{background-color:#0c0c0c;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fcff55' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M9 7h8v8'/%3E%3C/svg%3E")}
+.btn-acid::after{background-color:#0c0c0c;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fcff55' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E")}
 .btn-acid:hover{background:#fcff55cc}
 /* beige — boutons secondaires sur fond clair (Learn more) */
 .btn-beige{background:var(--taupe);color:#0c0c0c}
-.btn-beige::after{background-color:#0c0c0c;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23baae9b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M9 7h8v8'/%3E%3C/svg%3E")}
+.btn-beige::after{background-color:#0c0c0c;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23baae9b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E")}
 .btn-beige:hover{background:#baae9bcc}
 
 /* ---------- 3. Navbar : flottante translucide fine (SCR-003/004, 64px) ----- */
@@ -2072,7 +2072,7 @@ html.no-js .hero-home .hero-proof,html.no-js .page-hero .hero-copy,html.no-js .p
 .v23 .page-hero .hero-cta{margin-top:1.4rem}
 .v23 .page-hero .hero-cta .btn-outline{display:none}
 .v23 .page-hero .hero-cta .btn-primary{background:var(--white);color:var(--ink)}
-.v23 .page-hero .hero-cta .btn-primary::after{background-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M9 7h8v8'/%3E%3C/svg%3E")}
+.v23 .page-hero .hero-cta .btn-primary::after{background-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E")}
 /* vision : eyebrow centré + plus d'air (SCR-006) */
 .v23 .vision-sec .eyebrow{justify-content:center}
 /* join band : boutons blancs splits visibles sur vidéo sombre */
@@ -2159,7 +2159,7 @@ body.v23[data-scene="sky"] .page-hero .ambient-video,body.v23[data-scene="sky"] 
 body.v23[data-scene="sky"] .page-hero-bg .ambient-video{display:none}
 /* bouton Learn more : beige plein, flèche intégrée (référence SCR-007) */
 .v23 .page-hero--center .hero-cta .btn-primary{background:var(--taupe);color:#0c0c0c}
-.v23 .page-hero--center .hero-cta .btn-primary::after{background-color:#0c0c0c;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23baae9b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 7v8h-8'/%3E%3C/svg%3E")}
+.v23 .page-hero--center .hero-cta .btn-primary::after{background-color:#0c0c0c;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23baae9b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E")}
 .v23 .page-hero--center{background-image:
   linear-gradient(var(--paper) .5px,transparent .5px),
   linear-gradient(90deg,var(--paper) .5px,transparent .5px);
@@ -2170,3 +2170,340 @@ body.v23[data-scene="sky"] .page-hero-bg .ambient-video{display:none}
 .iso-wrap{max-width:56rem;margin-inline:auto}
 .iso-svg{width:100%;height:auto}
 .iso-badges{display:flex;justify-content:center;gap:1rem;margin-top:.6rem;flex-wrap:wrap}
+
+/* ---------- 19. v23 pass 9 : pill translucide, scroll-hide, photos réelles -- */
+/* Navbar : la boîte sombre ne borde QUE les liens centrés (SCR-004/006) ------- */
+.v23 .header-in{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0;box-shadow:none}
+.v23 .header{transition:background .3s ease,transform .5s cubic-bezier(.65,0,.35,1)}
+.v23 .header.is-hidden{transform:translateY(-4.5rem)}
+body.mega-open .header{transform:none}
+.v23 .nav{
+  background:rgba(12,12,12,.4);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);
+  border:1px solid rgba(238,233,229,.07);border-radius:.25rem;padding:.28rem;
+}
+.v23 .header.is-solid .nav{background:rgba(12,12,12,.72)}
+/* chevrons masqués au repos — 4 liens simples (référence) */
+.v23 .nav-item>summary>a .nav-caret{opacity:0;transition:opacity .18s ease}
+.v23 .nav-item:hover>summary>a .nav-caret,.v23 .nav-item[open]>summary>a .nav-caret{opacity:.55}
+/* ancres de domaines ↘ bas-droite du hero produits (SCR-003) */
+.hero-anchors{position:absolute;right:clamp(1rem,2.5vw,2.2rem);bottom:clamp(1.2rem,3vw,2.4rem);z-index:2;
+  display:flex;flex-direction:column;gap:.35rem;align-items:flex-end}
+.hero-anchors a{display:inline-flex;align-items:center;gap:.55em;
+  font-family:var(--mono);font-size:.75rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--txt-d);background:rgba(12,12,12,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  padding:.42rem .7rem;border-radius:2px;transition:background .16s ease,color .16s ease}
+.hero-anchors a:hover{background:var(--txt-d);color:var(--ink)}
+.hero-anchor-a{color:var(--acid);font-size:.95em;line-height:1}
+@media (max-width:1049.98px){.hero-anchors{display:none}}
+
+/* Domain rail : vraies photographies, section plein viewport (SCR-005) ------ */
+.v23 .rail-sec{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.v23 .dcard-art{position:relative;overflow:hidden;background:#0c0c0c}
+.v23 .dcard-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transition:transform .8s cubic-bezier(.33,1,.68,1);transform:scale(1.01)}
+@media (pointer:fine){.v23 .dcard:hover .dcard-art img{transform:scale(1.05)}}
+.v23 .dcard .card-more{font-size:1.05rem}
+/* flèches du carrousel : révélées au survol (référence : pas de chrome au repos) */
+.v23 .rail-nav{opacity:0;transition:opacity .25s ease;pointer-events:none}
+.v23 .rail-sec:hover .rail-nav,.v23 .rail-nav:focus-within{opacity:1;pointer-events:auto}
+@media (pointer:coarse){.v23 .rail-nav{opacity:1;pointer-events:auto}}
+
+/* Blog : cartes image portrait 350/430, tag haut-gauche, date mono sous l'image */
+.v23 .blog-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,22rem),1fr));gap:clamp(1rem,2vw,1.5rem)}
+.v23 .blog-card{background:transparent;border:0}
+.v23 .blog-card>a{padding:0;gap:0;display:flex;flex-direction:column}
+.v23 .blog-art{position:relative;display:block;aspect-ratio:350/430;overflow:hidden;
+  border-radius:.25rem;background:#0c0c0c;font-size:0;border-bottom:0}
+.v23 .blog-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transform:scale(1.01);transition:transform .8s cubic-bezier(.33,1,.68,1)}
+@media (pointer:fine){.v23 .blog-card:hover .blog-art img{transform:scale(1.05)}}
+.v23 .blog-card .blog-meta{position:absolute;top:.75rem;left:.75rem;margin:0;display:flex;gap:.5rem;flex-wrap:wrap}
+.v23 .blog-card .blog-cat{font-family:var(--mono);font-size:.625rem;font-weight:500;letter-spacing:.04em;
+  text-transform:uppercase;background:rgba(12,12,12,.66);color:#dbd6c9;padding:.3rem .55rem;border-radius:2px}
+.v23 .blog-card .blog-cat::after{content:none}
+.v23 .blog-infos{display:flex;gap:.75rem;padding:.8rem 0 0;margin:0}
+.v23 .blog-card .blog-date{font-family:var(--mono);font-size:.6875rem;letter-spacing:.04em;
+  text-transform:uppercase;color:#dbd6c9}
+.v23 .blog-card h3{margin:.4rem 0 0;font-size:1.25rem;font-weight:500;line-height:1.2;color:var(--txt-d)}
+.v23 .blog-card p{display:none}
+/* outils de filtre : sous la grille, visibles (référence : viewport de départ photos seules) */
+.v23 .blog-tools{display:flex;margin-top:2.4rem}
+.v23 .blog-n{display:block;margin:1rem 0 0}
+
+/* Footer : colonnes texte (LOCATIONS/CERT) + barre de crédits mono ---------- */
+.v23 .footer-col--txt ul{gap:.5rem}
+.v23 .footer-col--txt li{font-family:var(--mono);font-size:.6875rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--txt-d-2);line-height:1.35}
+.footer-credits{font-family:var(--mono);font-size:.5625rem;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--txt-d-3);margin:1.1rem 0 0;overflow-wrap:anywhere}
+
+/* Widget blog : vignettes photographiques + variante compacte haut-droit --- */
+.widget-blog-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.widget-blog-thumb{overflow:hidden}
+.vision-sec{position:relative}
+.widget-blog--mini{position:absolute;top:1.1rem;right:clamp(1rem,2.5vw,2.2rem);bottom:auto;
+  min-width:0;max-width:22rem;opacity:1;transform:none;transition:none}
+.widget-blog--mini .widget-blog-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:899.98px){.widget-blog--mini{display:none}}
+
+/* Contact us : icône carrée séparée à droite avec ↘, fond contrasté (SCR-002) */
+.v23 .cta-band .btn-dark{flex-direction:row}
+.v23 .cta-band .btn-dark::after{order:0;border-left:1px solid rgba(238,233,229,.22);background-color:#171512}
+
+/* Join band : hauteur resserrée, label en haut / titre bas du panneau (SCR-001) */
+.v23 .join-band{min-height:clamp(26rem,48svh,34rem)}
+.v23 .join-scrim .join-in{min-height:22rem;margin:2.5rem;align-items:stretch}
+.v23 .join-copy{height:100%}
+.v23 .join-copy .join-h{margin-top:auto}
+
+/* Autonomy : hero compact — label vers 265px, diagramme visible (SCR-007) --- */
+.v23 .page-hero--center{min-height:0;align-items:flex-start;padding-top:16rem;padding-bottom:clamp(2rem,4vw,3rem)}
+.v23 .iso-sec{padding-top:0}
+
+/* ---------- 20. v23 pass 10 : vision widget clair, CTA navbar sans carré ---- */
+/* CTA navbar : pilule acide compacte, SANS carré d'icône séparé (SCR-004) ---- */
+.v23 .header .btn-acid::after{display:none}
+.v23 .header .btn-acid>span,.v23 .header .btn-acid .btn-l{min-height:2rem;padding:0 1.1rem}
+.v23 .header .btn-acid{border-radius:.25rem}
+
+/* Widget vision (SCR-006) : carte CLAIRE chevauchant le bord bas du hero,
+   grande vignette à GAUCHE du texte, badge ■ BLOG. -------------------------- */
+.v23 .widget-blog--mini{
+  position:absolute;top:-4.4rem;right:clamp(1rem,2.5vw,2.2rem);bottom:auto;
+  min-width:0;max-width:23rem;opacity:1;transform:none;transition:none;
+  background:#eee9e5;color:#0c0c0c;border:1px solid rgba(12,12,12,.16);
+  border-radius:.25rem;box-shadow:0 .6rem 1.6rem rgba(12,12,12,.28);
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.v23 .widget-blog--mini .widget-blog-thumb{order:-1;width:6.5rem;aspect-ratio:16/10}
+.v23 .widget-blog--mini .widget-blog-k{color:#5a554c}
+.v23 .widget-blog--mini .widget-blog-k::before{background:var(--acid)}
+.v23 .widget-blog--mini .widget-blog-t{color:#0c0c0c}
+.v23 .widget-blog--mini .widget-blog-x{color:#5a554c}
+.v23 .widget-blog--mini .widget-blog-body:hover .widget-blog-t{color:#0c0c0c;text-decoration:underline}
+/* iso : plus d'air vertical pour les callouts internes */
+.v23 .iso-wrap{padding-top:1rem}
+
+
+/* ---------- 21. v23 pass 11 : footer 2 rangées, rail centré, badges ------- */
+/* Footer référence : grande marque à gauche pleine hauteur, 6 colonnes en
+   deux rangées de trois à droite (SCR-002). --------------------------------- */
+.v23 .footer-grid{grid-template-columns:minmax(15rem,24%) minmax(0,1fr);gap:clamp(2rem,4vw,4rem);align-items:stretch;padding-bottom:2.2rem}
+.v23 .footer-brand{grid-column:auto;flex-direction:column;align-items:flex-start;gap:1.1rem;flex-wrap:nowrap}
+.v23 .footer-brand svg{width:3.2rem;height:3.2rem}
+.v23 .footer-brand-name{font-size:1.15rem}
+.v23 .footer-tag{display:block;margin-top:.4rem}
+.v23 .footer-soc-block{margin-left:0;margin-top:1.2rem}
+.footer-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.6rem 2.2rem}
+@media (max-width:1049.98px){
+  .v23 .footer-grid{grid-template-columns:1fr}
+  .footer-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:649.98px){.footer-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Products hub : hero sans CTA visible (SCR-003 — vidéo + titre + ancres) --- */
+.v23 .page-hero--caps .hero-cta{display:none}
+
+/* Rail : en-tête centré, titre Title Case, cartes larges image ~1:1 (SCR-005) - */
+.v23 .rail-head{flex-direction:column;align-items:center;gap:1.2rem;text-align:center}
+.v23 .rail-head .section-head{text-align:center;margin-inline:auto;max-width:none}
+.v23 .rail-head .section-head .eyebrow{justify-content:center}
+.v23 .rail-head .lede{display:none}
+.v23 .rail-head .rail-nav{position:absolute;top:0;right:clamp(1rem,2.5vw,2.2rem)}
+.v23 .rail-sec{position:relative}
+.v23 .rail{grid-auto-columns:min(72vw,26rem)}
+.v23 .dcard-art{aspect-ratio:1/1}
+@media (max-width:1049.98px){.v23 .dcard-art{aspect-ratio:16/10}.v23 .rail{grid-auto-columns:82vw}}
+
+/* Blog : tag avec carré acide, infos compactes (SCR-009 — tags à pastille) --- */
+.v23 .blog-card .blog-cat::before{content:"";width:.55em;height:.55em;background:var(--acid);display:inline-block;margin-right:.55em;vertical-align:baseline}
+.v23 .blog-card .blog-infos{padding-top:.6rem}
+.v23 .blog-card .blog-date{font-size:.625rem;color:#dbd6c9cc}
+.v23 .blog-card h3{font-size:1.0625rem;margin-top:.35rem}
+
+/* Vision : le widget clair ne déborde plus dans le hero --------------------- */
+.v23 .widget-blog--mini{top:.9rem}
+
+/* Contact us : carré d'icône à gauche du libellé (SCR-001/002) --------------- */
+.v23 .cta-band .btn-dark{flex-direction:row-reverse}
+.v23 .cta-band .btn-dark::after{order:-1;border-left:0;border-right:1px solid rgba(238,233,229,.22);background-color:#171512}
+
+/* Autonomy : texture damier discrète sur tout le hero (référence) ------------ */
+body.v23[data-scene="sky"] .page-hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(238,233,229,.05) .5px,transparent .5px),
+    linear-gradient(90deg,rgba(238,233,229,.05) .5px,transparent .5px);
+  background-size:5.5rem 5.5rem;
+}
+
+/* ---------- 22. v23 pass 12 : détails de composition (SCR-001..009) ------- */
+/* Pas de barre pleine largeur au state solide : seule la pill fonce ---------- */
+.v23 .header.is-solid{background:transparent}
+.v23 .header.is-solid::after{opacity:0}
+
+/* Widget hero : vignette à GAUCHE, carte plus large, × visible (SCR-004) --- */
+.widget-blog-thumb{order:-1;width:6.4rem}
+.widget-blog{min-width:24rem;max-width:28rem;gap:1rem}
+.widget-blog-x{width:1.6rem;height:1.6rem;color:var(--txt-d)}
+
+/* Join : panneau plein hauteur collé à droite, sans halo (SCR-001) ---------- */
+.v23 .join-scrim .join-in{
+  margin:0;width:min(34rem,38%);height:100%;min-height:0;border-radius:0;
+  background:rgba(12,12,12,.86);backdrop-filter:none;-webkit-backdrop-filter:none;
+  display:flex;align-items:flex-end;padding:2.4rem 2.6rem;
+}
+.v23 .join-copy{height:auto}
+.v23 .join-band .join-d{display:none}
+
+/* Contact us : icône carrée à gauche du libellé, compact (SCR-001/002) ------ */
+.v23 .cta-band .btn-dark>span,.v23 .cta-band .btn-dark .btn-l{min-height:2rem;padding:0 .9rem;font-size:.9375rem}
+.v23 .cta-band .btn-dark::after{width:2rem;min-width:2rem;order:0}
+
+/* Footer : pas de tagline dans la colonne de marque (référence = logo seul) -- */
+.v23 .footer-tag{display:none}
+
+/* Autonomy : chips non tronqués, damier plus lisible, hero plus court ------- */
+.v23 .page-hero--center{padding-top:13.5rem}
+body.v23[data-scene="sky"] .page-hero::after{
+  background-image:
+    linear-gradient(rgba(238,233,229,.09) .5px,transparent .5px),
+    linear-gradient(90deg,rgba(238,233,229,.09) .5px,transparent .5px);
+}
+
+/* Blog : images 7/10 — le texte passe sous la ligne de flottage (référence) - */
+.v23 .blog-art{aspect-ratio:7/10}
+.v23 .page-hero--compact{padding-top:calc(4rem + 2.2rem);padding-bottom:1.6rem}
+.v23 .page-hero--compact h1.t-page{font-size:clamp(1.8rem,2.4vw,2.4rem)}
+
+/* Products : ancres horizontales le long de la base du hero (SCR-003) ------ */
+.hero-anchors{flex-direction:row;flex-wrap:wrap;justify-content:flex-end;gap:.5rem;column-gap:.6rem}
+.hero-anchors a{gap:.45em;padding:.4rem .65rem}
+.hero-anchors .hero-anchor-a{font-size:.9em}
+
+/* Rail : icône dans le titre + lede une ligne (SCR-005) --------------------- */
+.rail-h2{display:inline-flex;align-items:center;gap:.55em;justify-content:center}
+.rail-h2-ico{width:1.05em;height:1.05em;color:var(--accent);flex:none}
+.rail-h2-ico svg{width:100%;height:100%;display:block}
+.v23 .rail-head .lede{display:block;max-width:60ch;margin-inline:auto;margin-top:.8rem}
+
+/* ---------- 23. v23 pass 13 : mega liste+panneau, footer 1 rangée, détails - */
+/* Mega produits (SCR-003) : liste domaines à gauche + panneau descriptif ----- */
+.mega-prod{min-width:52rem;max-width:min(58rem,92vw)}
+.mega-split{display:grid;grid-template-columns:minmax(14rem,32%) minmax(0,68%);gap:1.4rem}
+.mega-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.15rem}
+.mega-list a{display:flex;align-items:center;justify-content:space-between;gap:.8rem;
+  padding:.44rem .65rem;border-radius:2px;color:var(--txt-d-2);font-size:.9375rem;font-weight:500}
+.mega-list a:hover{background:rgba(238,233,229,.08);color:var(--txt-d)}
+.mega-list li.is-active a{background:rgba(186,174,155,.3);color:var(--txt-d)}
+.mega-list .mega-n{font-family:var(--mono);font-size:.625rem;color:var(--txt-d-3)}
+.mega-panel{border-left:1px solid var(--hairline);padding-left:1.5rem;min-width:0}
+.mega-panel-h{font-size:1.2rem;font-weight:600;color:var(--txt-d);margin:0}
+.mega-panel-d{color:var(--txt-d-2);font-size:.9rem;line-height:1.45;margin:.5rem 0 0;max-width:38ch}
+.mega-panel-prods{list-style:none;margin:.95rem 0 0;padding:0;display:flex;flex-direction:column;gap:.45rem}
+.mega-panel-prods a{font-size:.875rem;color:var(--txt-d-2);display:inline-flex;gap:.5em;align-items:baseline}
+.mega-panel-prods a:hover{color:var(--txt-d)}
+.mega-panel-more{display:inline-flex;gap:.55em;align-items:center;margin-top:1.1rem;
+  font-family:var(--mono);font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.mega-panel-more:hover{color:var(--txt-d)}
+@media (max-width:1049.98px){.mega-split{grid-template-columns:1fr}.mega-panel{border-left:0;padding-left:0;border-top:1px solid var(--hairline);padding-top:1rem}}
+
+/* Footer : une seule rangée de 6 colonnes, marque compacte à gauche (SCR-002) */
+.v23 .footer-grid{grid-template-columns:auto minmax(0,1fr);align-items:start}
+.v23 .footer-brand{flex-direction:row;align-items:center;gap:.8rem;flex-wrap:wrap}
+.v23 .footer-brand svg{width:2.6rem;height:2.6rem}
+.v23 .footer-brand-name{font-size:1rem;margin:0}
+.v23 .footer-mail{display:none}
+.v23 .footer-soc-block{margin:0;flex-basis:100%}
+.footer-cols{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media (max-width:1049.98px){.footer-cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Contact us : pastille icône intégrée (même fond, pas de séparateur) -------- */
+.v23 .cta-band .btn-dark::after{background-color:#0e0d0b;border:0}
+/* bande contact plus compacte, lede plus large (2 lignes) ------------------- */
+.v23 .cta-band .cta-lede{max-width:54rem}
+.v23 .cta-band .cta-in{padding-block:clamp(2.4rem,4.5vw,4rem)}
+
+/* Blog hero : label au-dessus du titre, Read more à droite centré (SCR-009) - */
+.v23 .page-hero--compact .hero-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:2.4rem}
+.v23 .page-hero--compact .eyebrow{grid-column:1}
+.v23 .page-hero--compact h1.t-page{grid-column:1}
+.v23 .page-hero--compact .hero-claim{grid-column:1;flex-basis:auto;max-width:56ch}
+.v23 .page-hero--compact .hero-cta{grid-column:2;grid-row:1/4;align-self:center;margin-top:0}
+
+/* Rail : surtitre de carte masqué, en-tête calé à droite, 4 cartes visibles,
+   flèches en bas à droite du viewport (SCR-005) ------------------------------ */
+.v23 .dcard-k{display:none}
+.v23 .rail-head{align-items:flex-end;text-align:right}
+.v23 .rail-head .section-head{text-align:right;margin-left:auto}
+.v23 .rail-head .section-head .eyebrow{display:none}
+.v23 .rail-h2{justify-content:flex-end}
+.v23 .rail-head .lede{margin-left:auto;margin-right:0;max-width:44ch}
+@media (min-width:1050px){
+  .v23 .rail{grid-auto-columns:calc((100% - 5.3125rem)/4)}
+  .v23 .rail-sec .rail-nav{position:absolute;top:auto;bottom:1.6rem;right:var(--margin)}
+  .v23 .to-top{right:auto;left:var(--margin)}
+}
+/* Join : carré d'icône blanc intégré au bouton (flèche sombre, SCR-001) ----- */
+.v23 .join-band .btn-light::after{
+  background-color:var(--white);border:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230c0c0c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E")
+}
+
+/* ---------- 24. v23 pass 14 : compositions finales ------------------------- */
+/* Blog hub : pas de navbar (SCR-009 — la référence n'en expose aucune) ------- */
+.pg-blog .header{display:none}
+.pg-blog .page-hero--compact{padding-top:3.2rem}
+
+/* Blog grid : deux grandes tuiles + une tuile sombre à droite (SCR-009) ----- */
+.v23 .blog-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.62fr);gap:.75rem}
+.v23 .blog-art{aspect-ratio:350/430}
+.v23 .blog-card--dark{background:var(--band-2,#1d1c1a);border-radius:.25rem}
+.v23 .blog-card--dark>a{padding:1.4rem 1.3rem 3.2rem;gap:.8rem;display:flex;flex-direction:column;height:100%}
+.v23 .blog-card--dark .blog-meta{position:static;margin:0}
+.v23 .blog-card--dark h3{margin:0;font-size:1.25rem}
+.v23 .blog-card--dark p{display:block;color:var(--txt-d-2);font-size:.9rem;margin:0}
+.v23 .blog-card--dark .card-more{position:absolute;right:1.1rem;bottom:1rem;display:block;
+  color:var(--txt-d-2);font-size:1.1rem}
+@media (max-width:1049.98px){.v23 .blog-grid{grid-template-columns:1fr 1fr}.v23 .blog-card--dark{grid-column:1/-1}}
+
+/* Get in touch : colonne unique — titre haut-gauche, lede large, bouton (SCR-001) */
+.v23 .cta-in{grid-template-columns:1fr;gap:1rem;padding-block:clamp(2.2rem,4vw,3.4rem)}
+.v23 .cta-band .cta-lede{max-width:60rem}
+.v23 .cta-band .btn-dark{margin-top:1.2rem}
+
+/* Join : le panneau occupe toute la hauteur, contenu en bas (SCR-001) ------- */
+.v23 .join-band{align-items:stretch}
+.v23 .join-scrim{align-self:stretch;width:100%}
+.v23 .join-cta{display:flex;gap:.6rem;flex-wrap:wrap}
+
+/* Rail : flèches visibles au repos (SCR-005) -------------------------------- */
+.v23 .rail-nav{opacity:1;pointer-events:auto}
+
+/* ---------- 25. v23 pass 15 : mobile — débordements corrigés --------------- */
+@media (max-width:1049.98px){
+  /* le mega produits devient statique plein Drawer, sans largeur imposée */
+  .v23 .mega-prod{min-width:0;max-width:none;position:static;transform:none;
+    opacity:1;visibility:visible;pointer-events:auto;box-shadow:none;
+    background:transparent;border:0;padding:0}
+  .v23 .mega-split{grid-template-columns:1fr}
+  .v23 .mega-panel{border-left:0;padding-left:0;border-top:1px solid var(--hairline);padding-top:1rem;margin-top:1rem}
+  .v23 .mega-list li.is-active a{background:transparent}
+  .v23 .nav-item[open]>summary>a{background:transparent;color:var(--txt-d)}
+}
+/* footer : mots longs mono + pistes rétrécissables, 2 colonnes en mobile ---- */
+.footer-col{min-width:0}
+.v23 .footer-col--txt li{overflow-wrap:anywhere}
+@media (max-width:649.98px){
+  .footer-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .v23 .footer-col--txt li{font-size:.625rem}
+}
+
+/* ---------- 26. v23 pass 15b : grille footer empilée en mobile -------------- */
+@media (max-width:1049.98px){
+  .v23 .footer-grid{grid-template-columns:minmax(0,1fr)}
+  .v23 .footer-brand{margin-bottom:2rem}
+  .v23 .rail-sec{min-height:0;display:block}
+  .v23 .rail-sec .rail-nav{position:static;margin-top:1.4rem}
+  .v23 .rail-head .rail-nav{position:static}
+}
