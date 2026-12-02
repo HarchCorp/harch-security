@@ -113,8 +113,31 @@ def logo_svg(cls="logo-mark", dark=True, small=False):
         '</svg>') % {"c": cls}
 
 # ---------------------------------------------------------------------------
+def _clip_desc(desc, hard=165):
+    """SEO : Google tronque ~155-165 chars. Coupe à la dernière frontière de
+    mot sous la limite ; préserve les descriptions courtes telles quelles."""
+    d = " ".join(desc.split())
+    if len(d) <= hard:
+        return d
+    cut = d[:hard]
+    # prefer cutting at sentence boundary, then word boundary
+    for sep in (". ", "— ", " — ", " "):
+        i = cut.rfind(sep)
+        if i > hard - 60:  # only use a boundary close to the limit
+            return cut[:i].rstrip(" .—-")
+    return cut.rstrip()
+
 def _head(loc, path, title, desc):
     en = page_url("en", path); fr = page_url("fr", path); cur = page_url(loc, path)
+    desc = _clip_desc(desc)
+    # SEO : lever la collision produit ↔ glossaire (SIEM/SOAR portent le même
+    # nom) — le glossaire précise son rôle de page de définition.
+    if path.startswith("/resources/glossary/") and "|" not in title:
+        head_term = title.split(" — ")[0]
+        tail = "definition | Harch Security" if loc == "en" else "définition | Harch Security"
+        title = "%s — %s" % (head_term, tail)
+    if "|" not in title:
+        title = "%s | Harch Security" % title
     return f"""<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -323,6 +346,8 @@ def _nav(loc, path=""):
 
 def _header(loc, path=""):
     ui = C.UI[loc]
+    other = "fr" if loc == "en" else "en"
+    other_label = "FR" if other == "fr" else "EN"
     # v23 pass 9 : pill flottante = liens centrés ; à droite, seul le petit
     # split acide (Join us référence → notre « Get started »). Pas de loupe
     # (Ctrl+K reste actif), pas de lien contact redondant.
@@ -335,6 +360,7 @@ def _header(loc, path=""):
     <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><span></span><span></span><span></span></button>
     <div class="nav-wrap" id="mainnav">{_nav(loc, path)}<div class="drawer-cta"><a class="btn btn-acid" href="{u(loc, '/get-started')}"><span>{esc(ui['topbar']['get_started'])}</span></a><a class="btn btn-outline" href="{u(loc, '/contact')}"><span>{esc(ui['buttons']['contact'])}</span></a></div></div>
     <div class="header-cta">
+      <a class="lang-switch" href="{u(other, path)}" lang="{other}" hreflang="{other}" aria-label="{esc(ui['lang_switch_aria'])}">{esc(other_label)}</a>
       <a class="btn btn-acid" href="{u(loc, '/get-started')}"><span>{esc(ui['topbar']['get_started'])}</span></a>
     </div>
   </div>
@@ -370,7 +396,7 @@ def ambient_video(scene="sahara", sources=None, cls=""):
         sources = ["/assets/video/ambient-%s.mp4" % scene]
     srcs = "".join('<source src="%s">' % esc(s) for s, _m in sources) if sources and isinstance(sources[0], (list, tuple)) \
         else "".join('<source src="%s">' % esc(s) for s in sources)
-    poster = "/assets/video/poster-real-%s.jpg" % scene if scene.startswith("real-") else "/assets/video/poster-%s.jpg" % scene
+    poster = "/assets/video/poster-%s.jpg" % scene  # scene déjà préfixée : poster-real-dunes.jpg etc.
     src = "/assets/video/%s.mp4" % scene if scene.startswith("real-") else None
     if src:
         srcs = '<source src="%s">' % esc(src)
@@ -890,7 +916,7 @@ def domain_rail(loc):
         n = len(prods_by_group.get(gslug, []))
         d = DOM_D.get(gslug, ("", ""))
         cards.append(
-            ('<a class="dcard" href="%s"><div class="dcard-art">%s</div>'
+            ('<a class="dcard" href="%s"><div class="dcard-art" aria-hidden="true">%s</div>'
              '<div class="dcard-body"><span class="dcard-k">%s</span>'
              '<span class="dcard-t">%s</span><span class="dcard-d">%s</span>'
              '<span class="card-more dcard-more" aria-hidden="true">'
@@ -1240,7 +1266,7 @@ def _site_chrome(loc):
 </div>"""
 
 # ---------------------------------------------------------------------------
-def _footer(loc):
+def _footer(loc, path=""):
     ui = C.UI[loc]; f_ = ui["footer"]; s = STRINGS[loc]
     other = "fr" if loc == "en" else "en"
     # v23 pass 9 (SCR-002) : footer référence = 6 colonnes ■
@@ -1313,7 +1339,7 @@ def _footer(loc):
    <div class="footer-legal-links">
     <a href="{u(loc, '/privacy')}">{esc(f_['privacy'])}</a>
     <a href="{u(loc, '/terms')}">{esc(f_['terms'])}</a>
-    <a class="lang-switch" href="{u(other)}" lang="{other}" hreflang="{other}">{esc(ui['lang_switch'])}</a>
+    <a class="lang-switch" href="{u(other, path)}" lang="{other}" hreflang="{other}">{esc(ui['lang_switch'])}</a>
    </div>
   </div>
   <p class="footer-credits">{esc(credits)}</p>
@@ -1383,7 +1409,7 @@ def page(loc, path, title, desc, body, trail, is_home=False, ld=None, scene=None
 {body}
 </main>
 {_cta_band(loc)}
-{_footer(loc)}
+{_footer(loc, path)}
 {_site_chrome(loc)}
 <script src="/assets/js/main.js" defer></script>
 </body>

@@ -71,7 +71,11 @@ def solutions_using(loc, slug):
     return [(s[loc]["title"], "/solutions/" + s["slug"]) for s in SOLUTIONS if slug in s["related"]]
 
 def cut(text, n=165):
-    return text if len(text) <= n else text[:n].rsplit(" ", 1)[0] + "…"
+    """SEO : coupe à la frontière de mot sous n chars (max effectif n, pas n+1
+    avec l'ellipse) — délègue au clip harmonisé du template."""
+    import template as _T
+    clipped = _T._clip_desc(text, hard=n)
+    return clipped if len(clipped) <= n else clipped[:n].rsplit(" ", 1)[0]
 
 # ---------------------------------------------------------------------------
 # Homepage zigzag illustrations (line art, Harch orange)
@@ -529,6 +533,22 @@ def render_products_hub(loc):
                 u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["contact"],
                 scene="real-dunes", hero_cls="page-hero--caps",
                 anchors=domain_anchors)  # v23 pass 16 (SCR-003) : pas d'eyebrow dans le hero — il descend dans la colonne de contenu
+    # Axe 2 : note de statut honnête sur le hub aussi — le catalogue décrit le
+    # programme en cours d'ingénierie, pas une offre en exploitation.
+    if loc == "fr":
+        hub_st = ("Ce catalogue décrit le programme Harch Security en cours d'ingénierie : chaque domaine et "
+                  "capacité est spécifié, aucun n'est encore en exploitation commerciale. Les engagements actuels "
+                  "se font par notre équipe sur périmètre défini, avec livrables écrits.")
+    else:
+        hub_st = ("This catalog describes the Harch Security program as it is being engineered: every domain and "
+                  "capability is specified; none is in commercial operation yet. Current engagements run through "
+                  "our team on a defined scope, with written deliverables.")
+    body += ('<section class="section status-band" aria-label="Status"><div class="container">'
+             '<div class="status-in"><span class="status-k">%s</span>'
+             '<div><p class="status-t">%s</p><p class="status-d">%s</p></div></div></section>') % (
+        esc(("Statut" if loc == "fr" else "Status")),
+        esc(("En développement" if loc == "fr" else "In development")),
+        esc(hub_st))
     # v23 pass 16 (SCR-003) : intro asymétrique « 01 / MISSION CAPABILITIES » —
     # index seul à gauche, eyebrow + liste des domaines (icône + sous-titre) à droite.
     if loc == "fr":
@@ -708,6 +728,25 @@ def render_product(loc, p):
     _n = len([q for q in PRODUCTS if q["group"] == p["group"]])
     body = hero(loc, gname, d["title"], d["claim"], u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["expert"], film="3129671",
                 art=T.domain_art(loc, p["group"], _n))
+    # Axe 2 (crédibilité) : bandeau de statut honnête — statut réel du programme,
+    # pas de promesse de service en exploitation. Même mention sur les 31 pages.
+    if loc == "fr":
+        st_k = "Statut"
+        st_t = "En développement"
+        st_d = ("Cette capacité fait partie du programme Harch Security, en phase d'ingénierie : "
+                "l'architecture et les livrables sont définis, l'offre n'est pas encore en exploitation commerciale. "
+                "Les premiers engagements se font sur périmètre défini, par notre équipe, avec un pilot évaluable.")
+    else:
+        st_k = "Status"
+        st_t = "In development"
+        st_d = ("This capability is part of the Harch Security program, currently in engineering: "
+                "architecture and deliverables are defined; the offering is not yet in commercial operation. "
+                "First engagements run on a defined scope, delivered by our team, with an evaluable pilot.")
+    body += ('<section class="section status-band" aria-label="%s">'
+             '<div class="container"><div class="status-in">'
+             '<span class="status-k">%s</span>'
+             '<div><p class="status-t">%s</p><p class="status-d">%s</p></div>'
+             '</div></div></section>') % (esc(st_k), esc(st_k), esc(st_t), esc(st_d))
     body += section(None if False else "", '<div class="prose"><p>%s</p></div>' % esc(d["intro"]), cls="prose-sec")
     body += section(ui["sections"]["caps"], cards(d["caps"]))
     body += section(ui["sections"]["uses"], list_block(d["uses"]), cls="alt")
@@ -1006,6 +1045,22 @@ def render_services_hub(loc):
 def render_service(loc, s):
     d = s[loc]; ui = C.UI[loc]
     body = hero(loc, "Services", d["title"], d["claim"], u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/services"), ui["buttons"]["see_all_services"], film="1085656")
+    # Axe 2 : statut honnête — le régime décrit (24/7, SLA) est le régime cible
+    # du programme ; les engagements actuels sont des périmètres définis.
+    if loc == "fr":
+        sv_st = ("Le régime de service décrit ici est celui du programme Harch Security en cours "
+                 "d'ingénierie. Les engagements actuels se font sur périmètre et calendrier définis "
+                 "par écrit ; la couverture continue 24h/24 sera effective à la mise en exploitation.")
+    else:
+        sv_st = ("The service regime described here is that of the Harch Security program, currently "
+                 "in engineering. Today's engagements run on scope and schedule defined in writing; "
+                 "round-the-clock coverage becomes effective at commercial operation.")
+    body += ('<section class="section status-band" aria-label="Statut"><div class="container">'
+             '<div class="status-in"><span class="status-k">%s</span>'
+             '<div><p class="status-t">%s</p><p class="status-d">%s</p></div></div></section>') % (
+        esc("Statut" if loc == "fr" else "Status"),
+        esc("Régime cible — engagements sur périmètre" if loc == "fr" else "Target regime — scoped engagements"),
+        esc(sv_st))
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
     if s["slug"] == "incident-response":
         # reference signature: numbered loop strip, line-art per step
@@ -1044,18 +1099,18 @@ def render_service(loc, s):
         body += T.loop_strip(loc, kick, steps)
         # published response targets — rivals sell promises, we publish numbers
         if loc == "fr":
-            rt_k = "OBJECTIFS PUBLIÉS"
+            rt_k = "OBJECTIFS CONTRACTUELS"
             rt_t = "Des engagements chiffrés, pas des promesses"
-            rt_note = "Publiés, pas promis : ce sont les nombres que nos clients peuvent nous opposer."
+            rt_note = "Objectifs d'engagement contractualisables par écrit — ils lient nos interventions dès le premier périmètre, et seront mesurés publiquement à mesure des engagements."
             rt = [
               ("15 min", "Premier humain sur votre pont", "Incident critique : un analyste répond, pas un standard téléphonique."),
               ("1 h", "Évaluation d'endiguement engagée", "Le triage commence : périmètre posé, preuves figées, décideurs briefés."),
               ("1 jour ouvré", "Rapport écrit d'engagement", "Faits horodatés, actions menées, prochaines étapes — par écrit, à chaque fois."),
             ]
         else:
-            rt_k = "PUBLISHED TARGETS"
+            rt_k = "CONTRACTUAL TARGETS"
             rt_t = "Numbers you can hold us to"
-            rt_note = "Published, not promised: these are the figures our clients can hold us to."
+            rt_note = "Engagement targets we contract for in writing — they bind our work from the first scoped engagement, and will be publicly measured as engagements accumulate."
             rt = [
               ("15 min", "First human on your bridge", "Critical incident: an analyst answers, not a switchboard."),
               ("1 hour", "Containment assessment engaged", "Triage underway: scope called, evidence frozen, decision-makers briefed."),
@@ -1224,7 +1279,10 @@ def render_glossary_term(loc, g):
     if g["slug"] in BY:
         p = BY[g["slug"]]
         body += section(ui["sections"]["related_products"], link_cards([(u(loc, "/products/" + p["slug"]), p[loc]["title"], p[loc]["claim"])]))
-    return page(loc, "/resources/glossary/" + g["slug"], d["term"] + BRAND_TAIL[loc], cut(d["definition"] + " " + d["why"]),
+    # SEO : « Définition : » distingue la page glossaire de la page produit
+    # homonyme (SIEM, SOAR) — plus de titres dupliqués même-locale.
+    gloss_title = (("Definition: " if loc == "en" else "Définition : ") + d["term"] + BRAND_TAIL[loc])
+    return page(loc, "/resources/glossary/" + g["slug"], gloss_title, cut(d["definition"] + " " + d["why"]),
                 body, [("Resources" if loc == "en" else "Ressources", "/resources"), (C.UI[loc]["footer"]["glossary"], "/resources/glossary"), (d["term"], None)])
 
 def render_partners_hub(loc):
@@ -1440,6 +1498,31 @@ def _company_body(loc, key):
     if key == "contact":
         modes = cards(d["modes"], cls="grid cards cards-2")
         body += section("Channels" if loc == "en" else "Canaux", modes, cls="alt")
+        # Axe 5 (conversion honnête) : bande « ce qui se passe ensuite » —
+        # SLA de première réponse vérifiable, aucune statistique inventée,
+        # aucun témoignage. Anticipe les objections avant le formulaire.
+        if loc == "fr":
+            nx_k = "Après votre message"
+            nx = [
+              ("Réponse sous 1 jour ouvré", "Un membre de l'équipe — pas un robot ni un standard — lit et répond à chaque message entrant, en français ou en anglais."),
+              ("Un échange de cadrage, pas un tunnel de vente", "Premier échange de 30 minutes pour comprendre votre environnement et vos priorités. Si nous ne sommes pas le bon fit, nous le disons et orientons ailleurs."),
+              ("Incident en cours : immédiat", "Mettez INCIDENT en objet : le message est traité en priorité par la file de réponse, avec rappel immédiat sur les heures ouvrées."),
+              ("Vos données restent yours", "Le formulaire prépare un e-mail depuis votre messagerie : rien n'est stocké ni envoyé depuis cette page. Les échanges restent entre vous et l'équipe."),
+            ]
+        else:
+            nx_k = "After your message"
+            nx = [
+              ("Reply within 1 business day", "A member of the team — not a bot, not a switchboard — reads and answers every inbound message, in English or French."),
+              ("A scoping exchange, not a sales tunnel", "A 30-minute first exchange to understand your environment and priorities. If we are not the right fit, we say so and point you elsewhere."),
+              ("Live incident: immediate", "Put INCIDENT in the subject line: the message is prioritized into the response queue, with immediate callback during business hours."),
+              ("Your data stays yours", "The form prepares an e-mail from your own mail client: nothing is stored or sent from this page. Exchanges stay between you and the team."),
+            ]
+        nx_cards = "".join('<article class="card"><span class="card-ico">%s</span><h3>%s</h3><p>%s</p></article>'
+                           % (T.icon("mail" if i == 0 else ("users" if i == 1 else ("alert" if i == 2 else "lock"))), esc(t), esc(dd))
+                           for i, (t, dd) in enumerate(nx))
+        body += ('<section class="section"><div class="container">'
+                 '<div class="section-head"><p class="eyebrow">■ %s</p></div>'
+                 '<div class="grid cards">%s</div></div></section>') % (esc(nx_k), nx_cards)
         body += contact_form(loc, d)
     return body
 
@@ -1468,6 +1551,22 @@ def render_get_started(loc):
     body = hero(loc, "Get started" if loc == "en" else "Démarrer", d["title"], d["claim"], u(loc, "/contact"), ui["buttons"]["contact"], film="3141207")
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
     body += section("Three ways to move" if loc == "en" else "Trois façons d'avancer", link_cards(lc))
+    # Axe 5 : honnêteté de conversion — la démo montre le programme en cours
+    # d'ingénierie (architecture, livrables), pas un service en exploitation.
+    if loc == "fr":
+        gs_note = ("Ce que vous verrez : l'architecture du programme et ses livrables définis — le programme est "
+                   "en phase d'ingénierie, la démonstration porte sur la conception et le plan d'engagement, "
+                   "et les premiers périmètres se pilotent par écrit avec notre équipe.")
+    else:
+        gs_note = ("What you will see: the program's architecture and its defined deliverables — the program is "
+                   "in its engineering phase, so the walkthrough covers design and engagement plan, and first "
+                   "scopes are piloted in writing with our team.")
+    body += ('<section class="section status-band" aria-label="Statut"><div class="container">'
+             '<div class="status-in"><span class="status-k">%s</span>'
+             '<div><p class="status-t">%s</p><p class="status-d">%s</p></div></div></section>') % (
+        esc("Statut" if loc == "fr" else "Status"),
+        esc("En développement — démonstrations sur conception" if loc == "fr" else "In development — design walkthroughs"),
+        esc(gs_note))
     return page(loc, "/get-started", d["title"] + BRAND_TAIL[loc], cut(d["claim"] + " " + d["intro"]),
                 body, [(d["title"], None)])
 

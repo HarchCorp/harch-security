@@ -88,7 +88,7 @@ UI = {
         "meta_desc_home": "Harch Security — enterprise security across network, cloud, endpoint, identity and AI. Products, solutions and 24/7 incident response services.",
         "search_placeholder": "Filter products…",
         "filter_all": "All",
-        "lang_switch": "Français",
+        "lang_switch": "Français", "lang_switch_aria": "Switch to French",
         "lang_label": "Language",
     },
     "fr": {
@@ -166,7 +166,7 @@ UI = {
         "meta_desc_home": "Harch Security — sécurité d'entreprise couvrant réseau, cloud, terminaux, identités et IA. Produits, solutions et services de réponse aux incidents 24h/24.",
         "search_placeholder": "Filtrer les produits…",
         "filter_all": "Tous",
-        "lang_switch": "English",
+        "lang_switch": "English", "lang_switch_aria": "Passer à l'anglais",
         "lang_label": "Langue",
     },
 }

@@ -4,25 +4,25 @@
       "finish_reason": "stop",
       "index": 0,
       "message": {
-        "content": "1. **Majeure** — Ouverture du menu : dans l'implémentation, le panneau déroulant est flottant et recouvre la section héro ; dans la référence, le menu est une surcouche intégrée au héro avec un bloc descriptif collé à droite de la liste et le CTA « View all » en bouton jaune plein en bas de la colonne, alors que l'implémentation place « All Products (A–Z) » en simple lien texte.\n\n2. **Moyenne** — Typographie et casse du titre héro : la référence utilise « Mission Capabilities » avec majuscules initiales et la police affiche une largueur/graisse proche mais distincte ; l'implémentation affiche « Mission capabilities » (minuscule sur « capabilities ») avec un corps légèrement plus grand et un crénage plus serré.\n\n3. **Faible** — Imagerie et dégradé : la référence présente une photographie montagneuse contrastée s'étendant derrière le héro jusqu'au bloc de contenu, avec fondu court ; l'implémentation utilise une image désert/militaire avec un dégradé de masquage plus long et plus uniforme vers le noir, réduisant la présence photographique dans la zone médiane.\n\nFIDÉLITÉ: 88%",
+        "content": "1. **Majeure** — Position verticale du titre hero : centré/grand « Mission capabilities » chez Harch, aligné à gauche et plus haut chez harmattan ; la page hero est plus courte (l'implémentation affiche un bandeau image plus haut, la référence commence la section 01 dès ~600px).\n2. **Moyenne** — Structure de la section 01 : la référence inclut un séparateur horizontal et une liste de points (« A Modular System Architecture », icônes incluses) sous le paragraphe, absents de l'implémentation qui s'arrête au paragraphe.\n3. **Faible** — Méga-menu : dans la référence le panneau de droite contient les noms de produits en bas du bloc (Gobi, Kalahari) et un bouton « View all ↘ » jaune plein ; l'implémentation utilise « ALL PRODUCTS (A–Z) ↘ » en lien texte et les items en pile simple avec écart typographique (police mono).\n\nFIDÉLITÉ: 82%",
         "role": "assistant"
       }
     }
   ],
-  "created": 1796240922,
-  "id": "2026120303483599a32cbd221b4bc3",
+  "created": 1796243859,
+  "id": "202612030437320b91aa62a7fb48f2",
   "model": "glm-5.3-flash",
   "object": "chat.completion",
-  "request_id": "2026120303483599a32cbd221b4bc3",
+  "request_id": "202612030437320b91aa62a7fb48f2",
   "usage": {
-    "completion_tokens": 296,
+    "completion_tokens": 240,
     "completion_tokens_details": {
-      "reasoning_tokens": 0
+      "reasoning_tokens": 1
     },
     "prompt_tokens": 5434,
     "prompt_tokens_details": {
       "cached_tokens": 0
     },
-    "total_tokens": 5730
+    "total_tokens": 5674
   }
 }

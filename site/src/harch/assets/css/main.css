@@ -2952,3 +2952,31 @@ body.v23[data-scene="sky"] .page-hero::after{
 }
 body{overflow-x:clip}
 html{overflow-x:clip}
+
+/* ---------- 38. v23 pass 20 : lang-switch réintroduit dans le header --------
+   v23 pass 13 avait masqué .footer-legal-links (fidélité référent) — du même
+   coup le seul switch de langue du site avait disparu. Réintroduit dans la
+   barre d'en-tête : petit bouton mono discret à gauche du CTA acide. */
+.header-cta .lang-switch{font-family:var(--mono);font-size:.6875rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--txt-d-2);border:1px solid var(--hairline);
+  padding:.42rem .7rem;border-radius:var(--r-sm);background:rgba(12,12,12,.32);flex:none}
+.header-cta .lang-switch:hover{color:var(--txt-d);border-color:rgba(238,233,229,.4)}
+@media (max-width:1049.98px){
+  .header-cta .lang-switch{display:inline-flex}
+}
+/* mobile : le lang-switch reste visible même si le CTA acide passe au drawer */
+@media (max-width:1049.98px){
+  .header-cta{display:flex;align-items:center;gap:.6rem}
+  .header-cta .btn-acid{display:none}   /* le CTA vit dans le drawer mobile */
+}
+
+/* ---------- 39. Axe 2 : bandeau de statut honnête (pages produits) ---------- */
+.status-band{padding-top:1.1rem;padding-bottom:1.1rem;border-bottom:1px solid var(--hairline)}
+.status-band .container{max-width:var(--container)}
+.status-in{display:flex;gap:1.2rem;align-items:flex-start;flex-wrap:wrap}
+.status-k{font-family:var(--mono);font-size:.625rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--txt-d-3);border:1px solid var(--hairline);padding:.28rem .55rem;border-radius:var(--r-sm);
+  white-space:nowrap;margin-top:.15rem}
+.status-t{font-weight:600;font-size:.9375rem;margin:0 0 .15rem;color:var(--txt-d)}
+.status-d{font-size:.875rem;line-height:1.55;margin:0;color:var(--txt-d-2);max-width:72ch}
+@media (max-width:649.98px){.status-in{flex-direction:column;gap:.55rem}}
