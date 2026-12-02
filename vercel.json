@@ -1,6 +1,6 @@
 {
   "cleanUrls": true,
-  "buildCommand": "pip3 install imageio-ffmpeg && python3 site/src/harch/build_v4.py",
+  "buildCommand": "python3 -m pip install --user imageio-ffmpeg || python3 -m pip install --break-system-packages imageio-ffmpeg || true; python3 site/src/harch/build_v4.py",
   "outputDirectory": "dist",
   "redirects": [
     {
