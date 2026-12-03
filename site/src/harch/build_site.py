@@ -1547,8 +1547,8 @@ def contact_form(loc, d):
             '<div class="cform-head"><h2>%s</h2><p class="lede">%s</p></div>'
             '<form class="cform" data-contact-form data-step="1" novalidate>'
             '<ol class="cform-progress" data-cform-progress>'
-            '<li class="is-on"><i>1</i><span>%s</span></li>'
-            '<li><i>2</i><span>%s</span></li></ol>'
+            '<li class="is-on"><b>1.</b><span>%s</span><i></i></li>'
+            '<li><b>2.</b><span>%s</span><i></i></li></ol>'
             '<div class="cform-step" data-step="1">'
             '<div class="cform-grid">'
             '<div class="field"><label for="cf-name">%s <b aria-hidden="true">*</b></label>'
@@ -1589,8 +1589,8 @@ def contact_form(loc, d):
             '<p class="ferr" data-err></p></div>'
             '</div></div>'
             '<div class="cform-foot">'
-            '<button type="button" class="btn btn-ghost" data-cform-back hidden>%s</button>'
-            '<button type="submit" class="btn btn-primary btn-lg" data-cform-submit>%s</button>'
+            '<button type="button" class="btn btn-ghost" data-cform-back hidden><span>%s</span></button>'
+            '<button type="submit" class="btn btn-primary btn-lg" data-cform-submit><span>%s</span></button>'
             '<p class="cform-note">%s</p>'
             '</div>'
             '</form>'
@@ -1749,7 +1749,7 @@ def _company_body(loc, key):
                            for i, (t, dd) in enumerate(nx))
         body += ('<section class="section"><div class="container">'
                  '<div class="section-head"><p class="eyebrow">■ %s</p></div>'
-                 '<div class="grid cards">%s</div></div></section>') % (esc(nx_k), nx_cards)
+                 '<div class="grid cards cards-2">%s</div></div></section>') % (esc(nx_k), nx_cards)
         body += contact_form(loc, d)
     return body
 
@@ -1805,16 +1805,27 @@ def root_redirect():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harch Security</title>
+<meta name="description" content="Harch Security — one measurable security program, end to end. English and French parity.">
 <link rel="canonical" href="https://harchsecurity.tech/en/">
 <link rel="alternate" hreflang="en" href="https://harchsecurity.tech/en/">
 <link rel="alternate" hreflang="fr" href="https://harchsecurity.tech/fr/">
 <link rel="alternate" hreflang="x-default" href="https://harchsecurity.tech/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Harch Security">
+<meta property="og:title" content="Harch Security">
+<meta property="og:description" content="Harch Security — one measurable security program, end to end. English and French parity.">
+<meta property="og:url" content="https://harchsecurity.tech/en/">
+<meta property="og:image" content="https://harchsecurity.tech/assets/og-default.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta http-equiv="refresh" content="0; url=/en/">
 </head>
 <body>
+<main>
+<h1>Harch Security</h1>
+<p>One measurable security program, end to end — English and French.</p>
 <script>window.location.replace('/en/');</script>
 <a href="/en/">Harch Security — English</a> · <a href="/fr/">Français</a>
+</main>
 </body>
 </html>"""
 
@@ -1826,6 +1837,7 @@ def render_404():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>404 — Harch Security</title>
+<meta name="description" content="Page not found — return to the Harch Security site in English or French.">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/assets/css/main.css">

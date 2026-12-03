@@ -147,10 +147,16 @@ def render_compliance(loc):
 BLOG_IMG = {
     "zero-trust-five-phases": "/assets/video/still-dunes-02.jpg",
     "ransomware-defense-fundamentals": "/assets/video/still-sand-03.jpg",
-    "law-05-20-vital-operator-proof": "/assets/video/still-cnc-03.jpg",
-    "passi-how-to-verify-a-security-provider": "/assets/video/still-cnc-04.jpg",
-    "nist-ir-8547-what-changes": "/assets/video/still-cnc-04.jpg",
-    "cryptographic-inventory-where-rsa-hides": "/assets/video/still-dunes-01.jpg",
+    "law-05-20-vital-operator-proof": "/assets/video/still-sand-02.jpg",
+    # chantier 31 : motif cyclique dunes→sand→cnc sur la grille 3×3 — aucune
+    # paire de tuiles adjacentes (horizontale ou verticale) ne partage le
+    # même clip ; les clichés d'un même clip sont quasi identiques (diff
+    # 0.02–0.08 vs 0.26 entre clips).
+    "passi-how-to-verify-a-security-provider": "/assets/video/still-cnc-03.jpg",
+    "nist-ir-8547-what-changes": "/assets/video/still-dunes-04.jpg",
+    "cryptographic-inventory-where-rsa-hides": "/assets/video/still-sand-01.jpg",
+    "morocco-09-08-personal-data-security": "/assets/video/still-dunes-03.jpg",
+    "morocco-outsourcing-article-12-controls": "/assets/video/still-cnc-04.jpg",
 }
 BLOG_IMG_CAT = {
     "architecture": "/assets/video/still-dunes-02.jpg",
@@ -205,7 +211,7 @@ def render_blog_hub(loc):
         img = BLOG_IMG.get(p["slug"], BLOG_IMG_CAT.get(cat, "/assets/video/still-dunes-01.jpg"))
         return (
             '<article class="card blog-card" data-cat="%s" data-q="%s">'
-            '<a href="%s">'
+            '<a href="%s" aria-label="%s">'
             '<span class="blog-art" aria-hidden="true"><img src="%s" alt="" loading="lazy">'
             '<span class="blog-mark">%s</span>'
             '<span class="blog-meta"><span class="blog-cat blog-cat--%s">%s</span>'
@@ -213,7 +219,7 @@ def render_blog_hub(loc):
             '<h3>%s</h3>'
             '</a></article>' % (
                 cat, esc((p[loc]["title"] + " " + p[loc]["claim"]).lower()),
-                u(loc, "/blog/" + p["slug"]), img,
+                u(loc, "/blog/" + p["slug"]), esc(p[loc]["title"]), img,
                 T.logo_svg("blog-mark-logo", dark=False, small=True),
                 cat, esc(cat_labels.get(cat, cat)), esc(tag_company),
                 esc(p[loc]["title"])))
@@ -223,8 +229,8 @@ def render_blog_hub(loc):
     # tuile sombre : 3e position de la rangée (référence : fin de rangée sombre)
     cards.append(
         '<article class="card blog-card blog-card--dark" data-cat="all" data-q="%s">'
-        '<a href="%s">'
-        '<span class="blog-art--darkbg" aria-hidden="true"><img src="/assets/video/still-sand-04.jpg" alt="" loading="lazy"></span>'
+        '<a href="%s" aria-label="%s">'
+        '<span class="blog-art--darkbg" aria-hidden="true"><img src="/assets/video/still-cnc-01.jpg" alt="" loading="lazy"></span>'
         '<span class="blog-meta"><span class="blog-cat blog-cat--all">%s</span>'
         '<span class="blog-cat blog-cat--co">%s</span></span>'
         '<h3>%s</h3>'
@@ -232,7 +238,7 @@ def render_blog_hub(loc):
         '<span class="card-more" aria-hidden="true">↘</span>'
         '</a></article>' % (
             esc((C.UI[loc]["footer"]["glossary"] + " reference definitions").lower()),
-            u(loc, "/resources/glossary"), esc(cat_labels["all"]), esc(tag_company),
+            u(loc, "/resources/glossary"), esc(C.UI[loc]["footer"]["glossary"]), esc(cat_labels["all"]), esc(tag_company),
             C.UI[loc]["footer"]["glossary"],
             esc("%d reference terms, clearly defined." % len(T.GLOSSARY) if loc == "en"
                 else "%d termes de référence, définis clairement." % len(T.GLOSSARY))))
@@ -358,8 +364,13 @@ def render_crypto_division(loc):
              '<div class="section-head"><h2>%s</h2></div>'
              '<div class="prose"><p>%s</p></div>%s</div></section>') % (
         esc(d["sep_t"]), esc(d["sep_p"]), list_block(d["sep_rules"]))
-    # — critères de réussite (liste numérotée 01-07)
-    body += section(d["crit_t"], list_block(d["criteria"], numbered=True), sub=d["crit_s"])
+    # — critères de réussite (liste numérotée 01-07, chacun avec son état
+    # réel — chantier 31 : la checklist publique devient traçable)
+    crit_lis = "".join(
+        '<li><span class="num">%02d</span><p>'
+        '<span class="badge badge--acc crit-st">%s</span>%s</p></li>'
+        % (i + 1, esc(st), esc(x)) for i, (st, x) in enumerate(d["criteria"]))
+    body += section(d["crit_t"], '<ol class="use-list">%s</ol>' % crit_lis, sub=d["crit_s"])
     # — engager la branche
     engage = [
         (u(loc, "/services/pqc-readiness"), review_t, review_d),

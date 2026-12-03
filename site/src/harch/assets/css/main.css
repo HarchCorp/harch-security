@@ -115,6 +115,8 @@ p{margin:0}
 @media (min-width:1500px){.term-grid{grid-template-columns:repeat(3,1fr)}}
 .prose{max-width:46rem;font-size:1.0625rem;line-height:1.55;color:var(--txt-d-2);margin-inline:auto}
 .prose p+p{margin-top:1em}
+.prose-sec .prose+.prose{margin-top:clamp(2.2rem,4vw,3.6rem)}
+.prose h2{margin-bottom:.7rem}
 .prose-sec{padding-block:clamp(2.5rem,4vw,4.5rem)}
 
 /* section counter — mono 01/02 numbers (reference signature) */
@@ -713,6 +715,8 @@ a.sig-item:hover h4{color:var(--accent)}
 }
 .badge--acc{background:rgba(var(--acc-rgb),.12);color:var(--accent)}
 .badge--lav{background:rgba(228,222,212,.12);color:var(--paper)}
+/* chantier 31 : état courant des 7 critères de la branche cryptographique */
+.crit-st{display:inline-block;margin-right:.6rem;vertical-align:.08em}
 .term-card h3{font-size:1.15rem;font-weight:600;line-height:1.25}
 .term-card p{font-size:.9375rem;color:var(--txt-d-2)}
 .term-card .promo-link{margin-top:auto;color:var(--txt-d-2);font-size:.875rem;font-weight:600}
@@ -1032,6 +1036,9 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent)}
 /* ---------- Forms (contact) ---------- */
 .cform{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
 .cform .cform-span{grid-column:1/-1}
+.cform-step{grid-column:1/-1}
+.cform-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.cform-grid .cform-span{grid-column:1/-1}
 .cform label{display:flex;flex-direction:column;gap:.45rem;font-family:var(--mono);font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--txt-d-3)}
 .cform-note{font-size:.8125rem;color:var(--txt-d-3)}
 .cform-consent{display:flex;gap:.8rem;align-items:flex-start;font-size:.875rem;color:var(--txt-d-2)}
@@ -1044,11 +1051,15 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent)}
 .cform-ok-ico{color:var(--accent)}
 .cform-head{margin-bottom:1.8rem;display:flex;flex-direction:column;gap:.9rem}
 .cform-foot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:1.4rem;flex-wrap:wrap;margin-top:.4rem}
-.cform-progress{grid-column:1/-1;display:flex;gap:.4rem}
+.cform-progress{grid-column:1/-1;display:flex;gap:1.6rem;list-style:none;margin:0 0 .6rem;padding:0;flex-wrap:wrap}
+.cform-progress li{display:flex;align-items:center;gap:.55rem;flex:1;min-width:14rem;margin:0}
+.cform-progress b,.cform-progress span{font-family:var(--mono);font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--txt-d-3);white-space:nowrap}
+.cform-progress li.is-on b,.cform-progress li.is-on span{color:var(--txt-d)}
 .cform-progress i{height:2px;flex:1;background:var(--hairline);border-radius:99px;overflow:hidden}
 .cform-progress i::before{content:"";display:block;height:100%;width:0;background:var(--accent);transition:width .3s ease}
 .cform-progress i.is-done::before{width:100%}
-.cform-step{font-family:var(--mono);font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--txt-d-3)}
+.cform-step{grid-column:1/-1}
+.cform-step .field label{font-family:var(--mono);font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--txt-d-3)}
 
 /* incident box */
 .incident-box{background:var(--band);border:1px solid rgba(221,20,19,.6);border-left:3px solid var(--error);border-radius:var(--r-md);padding:1.4rem 1.5rem;display:flex;gap:1.6rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -2972,7 +2983,7 @@ html{overflow-x:clip}
 
 /* ---------- 39. Axe 2 : bandeau de statut honnête (pages produits) ---------- */
 .status-band{padding-top:1.1rem;padding-bottom:1.1rem;border-bottom:1px solid var(--hairline)}
-.status-band .container{max-width:var(--container)}
+.status-band .container{max-width:none}
 .status-in{display:flex;gap:1.2rem;align-items:flex-start;flex-wrap:wrap}
 .status-k{font-family:var(--mono);font-size:.625rem;letter-spacing:.16em;text-transform:uppercase;
   color:var(--txt-d-3);border:1px solid var(--hairline);padding:.28rem .55rem;border-radius:var(--r-sm);
@@ -3058,3 +3069,13 @@ html{overflow-x:clip}
    opaque ; halo doux supplémentaire sur la tagline mono. */
 .header-cta .lang-switch{background:rgba(12,12,12,.66);border-color:rgba(238,233,229,.32)}
 .hero-home .hero-sub{text-shadow:0 1px 10px rgba(12,12,12,.85),0 0 2px rgba(12,12,12,.7),0 0 24px rgba(12,12,12,.55)}
+
+/* ---------- 41. Chantier 31 (perfect pass) : correctifs VLM ---------- */
+/* mobile : l'en-tête du rail repasse en colonne à gauche et les flèches
+   descendent sous le titre — plus aucune proximité serrée titre/flèches. */
+@media (max-width:649.98px){
+  .v23 .rail-head{flex-direction:column;align-items:flex-start;text-align:left;gap:.7rem}
+  .v23 .rail-head .section-head{text-align:left;margin-left:0}
+  .v23 .rail-h2{justify-content:flex-start}
+  .v23 .rail-head .rail-nav{position:static;margin-top:.2rem}
+}

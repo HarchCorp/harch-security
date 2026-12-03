@@ -70,7 +70,10 @@ CRYPTO = {
    map_k="Internal product",
    map_t="Harch CryptoMap",
    map_s="Concept — in development, laboratory prototype.",
-   map_intro="One instrument to answer the questions every board will ask between now and 2035:",
+   map_intro=("One instrument to answer the questions every board will ask between now and 2035. "
+              "A laboratory prototype (v0) already runs: it inventories certificates, TLS endpoints, "
+              "tokens and code references, ranks the risks, and exports a board-ready report — "
+              "in the branch's laboratory only, never as a deployed product."),
    map_qs=[
      "Where is cryptography used in our infrastructure?",
      "Which systems depend on RSA or ECC today?",
@@ -129,15 +132,15 @@ CRYPTO = {
    ],
    crit_k="Success criteria",
    crit_t="What done means",
-   crit_s="Seven verifiable criteria — the branch is finished when these hold.",
+   crit_s="Seven verifiable criteria — each tracked with its current state.",
    criteria=[
-     "A functioning inventory engine — Harch CryptoMap operating on laboratory infrastructure.",
-     "A dependency map: which systems rely on which cryptographic mechanisms.",
-     "A documented, reproducible risk-prioritization engine.",
-     "A methodology aligned with the applicable NIST publications — IR 8547 and FIPS 203/204/205.",
-     "A prototype tested on laboratory infrastructure, not on claims.",
-     "An exportable report a security leader can hand to their board.",
-     "A commercial offer that is real, bounded and honestly described.",
+     ("Lab v0", "A functioning inventory engine — Harch CryptoMap operating on laboratory infrastructure."),
+     ("Partial", "A dependency map: which systems rely on which cryptographic mechanisms."),
+     ("Lab v0", "A documented, reproducible risk-prioritization engine."),
+     ("Documented", "A methodology aligned with the applicable NIST publications — IR 8547 and FIPS 203/204/205."),
+     ("Tested 18/18", "A prototype tested on laboratory infrastructure, not on claims."),
+     ("Lab v0", "An exportable report a security leader can hand to their board."),
+     ("Scoped pilot", "A commercial offer that is real, bounded and honestly described."),
    ],
    engage_k="Start here",
    engage_t="Engage the branch",
@@ -243,7 +246,10 @@ CRYPTO = {
    map_k="Produit interne",
    map_t="Harch CryptoMap",
    map_s="Concept — en développement, prototype de laboratoire.",
-   map_intro="Un instrument pour répondre aux questions que chaque comité se posera d'ici 2035 :",
+   map_intro=("Un instrument pour répondre aux questions que chaque comité se posera d'ici 2035. "
+              "Un prototype de laboratoire (v0) tourne déjà : il inventorie certificats, endpoints TLS, "
+              "jetons et références de code, classe les risques et exporte un rapport pour la "
+              "direction — en laboratoire uniquement, jamais comme produit déployé."),
    map_qs=[
      "Où la cryptographie est-elle utilisée dans notre infrastructure ?",
      "Quels systèmes dépendent aujourd'hui de RSA ou de l'ECC ?",
@@ -307,18 +313,18 @@ CRYPTO = {
    ],
    crit_k="Critères de réussite",
    crit_t="Ce que « terminé » veut dire",
-   crit_s="Sept critères vérifiables — la branche est terminée quand ils tiennent.",
+   crit_s="Sept critères vérifiables — chacun suivi dans son état courant.",
    criteria=[
-     "Un moteur d'inventaire fonctionnel — Harch CryptoMap opérant sur une infrastructure "
-     "de laboratoire.",
-     "Une cartographie des dépendances : quels systèmes reposent sur quels mécanismes "
-     "cryptographiques.",
-     "Un moteur de priorisation des risques documenté et reproductible.",
-     "Une méthodologie alignée sur les publications NIST applicables — IR 8547 et FIPS "
-     "203/204/205.",
-     "Un prototype testé sur une infrastructure de laboratoire, pas sur des affirmations.",
-     "Un rapport exportable qu'un responsable sécurité peut présenter à sa direction.",
-     "Une offre commerciale réelle, délimitée et honnêtement décrite.",
+     ("Lab v0", "Un moteur d'inventaire fonctionnel — Harch CryptoMap opérant sur une infrastructure "
+      "de laboratoire."),
+     ("Partiel", "Une cartographie des dépendances : quels systèmes reposent sur quels mécanismes "
+      "cryptographiques."),
+     ("Lab v0", "Un moteur de priorisation des risques documenté et reproductible."),
+     ("Documentée", "Une méthodologie alignée sur les publications NIST applicables — IR 8547 et FIPS "
+      "203/204/205."),
+     ("Testé 18/18", "Un prototype testé sur une infrastructure de laboratoire, pas sur des affirmations."),
+     ("Lab v0", "Un rapport exportable qu'un responsable sécurité peut présenter à sa direction."),
+     ("Pilote cadré", "Une offre commerciale réelle, délimitée et honnêtement décrite."),
    ],
    engage_k="Commencer ici",
    engage_t="Engager la branche",

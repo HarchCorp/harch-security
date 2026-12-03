@@ -325,7 +325,7 @@ SERVICES = [
        excluded=['Attempting to break, stress or weaken any cryptographic mechanism — this service is defensive', 'Migration implementation (replacement engineering is scoped as a separate project)', 'Product certifications or FIPS validation support for third-party vendors'],
        prerequisites=['A written authorization defining the systems and networks in scope', 'Named system owners available for inventory validation', 'A view of the data whose confidentiality must outlive 2030']),
      title="Post-Quantum Readiness Review",
-     claim="Where RSA and ECC sit in your estate — and what the 2030 deadline means for you.",
+     claim="Where RSA and ECC sit in your estate — and what the 2030 deadline means for you.",
      intro="NIST IR 8547 deprecates every quantum-vulnerable public-key algorithm after 2030, at any key size. The review delivers the two things every migration plan starts with: a defensible inventory of where cryptography is used, and a prioritized view of what the transition touches first.",
      deliver=[
        ("Scoped discovery", "A defined perimeter — the systems, flows and dependencies the review will map, agreed in writing before work starts."),
@@ -343,7 +343,7 @@ SERVICES = [
        excluded=['Tenter de casser, éprouver ou affaiblir un mécanisme cryptographique — ce service est défensif', 'Mise en œuvre de la migration (l\u2019ingénierie de remplacement se cadre en projet séparé)', 'Certifications produit ou accompagnement de validation FIPS pour des fournisseurs tiers'],
        prerequisites=['Une autorisation écrite définissant les systèmes et réseaux concernés', 'Des propriétaires de systèmes nommés, disponibles pour valider l\u2019inventaire', 'Une vue des données dont la confidentialité doit dépasser 2030']),
      title="Revue de préparation post-quantique",
-     claim="Où se trouvent RSA et l'ECC dans votre parc — et ce que l'échéance 2030 signifie pour vous.",
+     claim="Où se trouvent RSA et l'ECC dans votre parc — et ce que l'échéance 2030 signifie pour vous.",
      intro="Le rapport NIST IR 8547 déprécie tous les algorithmes à clé publique vulnérables après 2030, quelle que soit la taille de clé. La revue livre les deux points de départ de tout plan de migration : un inventaire défendable de l'usage de la cryptographie, et une vue priorisée de ce que la transition touche d'abord.",
      deliver=[
        ("Découverte à périmètre défini", "Un périmètre défini — systèmes, flux et dépendances que la revue cartographiera, agréé par écrit avant de commencer."),

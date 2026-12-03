@@ -106,6 +106,11 @@ for path in sorted(pages):
         continue
     all_html[path] = html
     soup = BeautifulSoup(html, "html.parser")
+    # 404 : page noindex volontairement hors périmètre SEO (canonical/hreflang/
+    # OG/meta desc n'ont pas de sens sur une page que les moteurs ne doivent
+    # pas indexer). Le stub de redirection « / » canonicalise vers /en/ — c'est
+    # le comportement attendu, pas une erreur.
+    is_noindex = soup.find("meta", attrs={"name": "robots"}) and "noindex" in (soup.find("meta", attrs={"name": "robots"}).get("content") or "")
 
     # ---- titles
     t = soup.find("title")
@@ -117,10 +122,11 @@ for path in sorted(pages):
     # ---- meta description
     md = soup.find("meta", attrs={"name": "description"})
     if not md or not md.get("content", "").strip():
-        report["meta_desc"]["missing"].append(path)
+        if not is_noindex:
+            report["meta_desc"]["missing"].append(path)
     else:
         c = md["content"].strip()
-        if len(c) < 70:
+        if len(c) < 70 and not is_noindex:
             report["meta_desc"]["too_short"].append((path, len(c)))
         elif len(c) > 170:
             report["meta_desc"]["too_long"].append((path, len(c)))
@@ -135,21 +141,26 @@ for path in sorted(pages):
     # ---- canonical
     can = soup.find("link", rel="canonical")
     if not can:
-        report["canonical"]["missing"].append(path)
+        if not is_noindex:
+            report["canonical"]["missing"].append(path)
     else:
         expected = "https://harchsecurity.tech" + (path if path.endswith("/") else path + "/")
-        if can.get("href", "").rstrip("/") != expected.rstrip("/"):
+        # le stub « / » redirige vers la locale par défaut : canonical → /en/ est correct
+        if path == "/" and can.get("href", "").rstrip("/") == "https://harchsecurity.tech/en":
+            pass
+        elif can.get("href", "").rstrip("/") != expected.rstrip("/"):
             report["canonical"]["wrong"].append((path, can.get("href"), expected))
 
     # ---- hreflang cluster (en + fr + x-default)
     alts = {a.get("hreflang"): a.get("href", "") for a in soup.find_all("link", rel="alternate")}
-    if not {"en", "fr"}.issubset(alt for alt in alts if alt):
-        report["hreflang"]["missing"].append(path)
-    elif "x-default" not in [a for a in alts if a]:
-        report["hreflang"]["incomplete"].append((path, sorted(k for k in alts if k)))
+    if not is_noindex:
+        if not {"en", "fr"}.issubset(alt for alt in alts if alt):
+            report["hreflang"]["missing"].append(path)
+        elif "x-default" not in [a for a in alts if a]:
+            report["hreflang"]["incomplete"].append((path, sorted(k for k in alts if k)))
 
     # ---- OG tags
-    if not soup.find("meta", attrs={"property": "og:title"}):
+    if not is_noindex and not soup.find("meta", attrs={"property": "og:title"}):
         report["og"]["missing"].append(path)
 
     # ---- images alt
@@ -198,8 +209,9 @@ for k in sorted(fr_map):
 
 # ---------------------------------------------------------------- orphans
 NAV_PATHS = {"/en/", "/fr/", "/en", "/fr", "/"}
+EXEMPT_ORPHANS = {"/404"}  # une page d'erreur ne doit PAS être reliée
 for p in sorted(pages):
-    if p in NAV_PATHS:
+    if p in NAV_PATHS or p in EXEMPT_ORPHANS:
         continue
     if not inbound.get(p):
         report["orphans"].append(p)
@@ -213,16 +225,23 @@ if os.path.exists(SITEMAP):
         if lp:
             sm_paths.add(lp)
 built = set(all_html.keys())
+# « / » (redirection vers la locale) et « /404 » (noindex) n'ont pas à être
+# dans le sitemap — leur absence est correcte.
+SITEMAP_EXEMPT = {"/", "/404"}
 for p in sorted(sm_paths - built):
     report["sitemap_diff"]["in_sitemap_not_built"].append(p)
-for p in sorted(built - sm_paths):
+for p in sorted(built - sm_paths - SITEMAP_EXEMPT):
     report["sitemap_diff"]["built_not_in_sitemap"].append(p)
 
 # ---------------------------------------------------------------- duplicated titles/descs
+# Un même titre entre /en/x et /fr/x est légitime quand le mot est identique
+# dans les deux langues (Blog, Contact, SD-WAN…). Seuls les doublons AU SEIN
+# d'une même locale sont des erreurs.
 seen_titles = defaultdict(list)
 for p, t in report["titles"].items():
-    seen_titles[t].append(p)
-for t, ps in seen_titles.items():
+    locale = "fr" if p.startswith("/fr") else "en"
+    seen_titles[(locale, t)].append(p)
+for (locale, t), ps in seen_titles.items():
     if len(ps) > 1:
         report["meta_desc"]["duplicated"][t] = ps
 
