@@ -492,7 +492,17 @@ print("Search index: %d entries" % len(_search))
 
 # ---------------------------------------------------------------------------
 # Update sitemap: insert new URLs before </urlset>
+# Chantier 34+ (audit 2026-12-04) : la boucle d'écriture ci-dessus itère sur
+# (en, fr) et enregistre chaque chemin DEUX fois (une par locale) alors que
+# les chemins sont indépendants de la locale — l'émission sitemap (qui
+# re-boucle sur les deux locales) doublait chaque URL v4. Déduplication par
+# chemin, comme le fait build_site.main() sur ses propres entrées.
 # ---------------------------------------------------------------------------
+_seen = {}
+for _p, _pr in new_entries:
+    _seen.setdefault(_p, _pr)
+new_entries = sorted(_seen.items())
+
 sm_path = os.path.join(OUT, "sitemap.xml")
 with open(sm_path, encoding="utf-8") as f:
     sm = f.read()
