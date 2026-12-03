@@ -29,6 +29,12 @@ et mettre à jour la documentation de l'écosystème en conséquence.
 - Vérifié : **36 tests unitaires** (22 repris + 14 nouveaux), **selftest
   laboratoire 31/31** (contre 18 auparavant), **zéro dérive de score** sur
   les actifs préexistants. **Critère n°2 du Chantier 30 : fait.**
+- Correctif post-push : la CI GitHub (openssl 3.0.x) échouait sur un seul
+  contrôle — les DN subject/issuer sont désormais normalisés à l'analyse
+  (`norm_dn` : openssl 3.0.x imprime « CN = x », 3.4+ « CN=x ») ; +2 tests
+  unitaires de normalisation (38 au total), selftest 31/31 re-vérifié,
+  dataset de démonstration inchangé (la normalisation est inopérante sur le
+  format compact local).
 
 ### 2 — `harch-cryptomap` v0.2.0 (la section graphe)
 
