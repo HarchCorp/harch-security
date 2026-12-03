@@ -3084,3 +3084,21 @@ html{overflow-x:clip}
   .v23 .rail-h2{justify-content:flex-start}
   .v23 .rail-head .rail-nav{position:static;margin-top:.2rem}
 }
+
+/* ---------- 45. Chantier 33 (QA live du site) : SCR-009 amendé + éco ---------
+   1. Hub blog : deux audits VLM indépendants jugent la grille inutilisable
+      sans titres — le pass 16 masquait les h3 (cartes « purement imagées »).
+      Amendement : titres rétablis SOUS l'image, taille modeste (1.0625rem,
+      marges latérales 1.15rem) — l'image reste dominante, les deux badges
+      et la tuile sombre (titre + description d'une ligne) sont conservés.
+      Ce bloc est le dernier mot de la cascade : il écrase le display:none
+      du pass 16 et restitue les valeurs propres à la tuile sombre. */
+.v23 .blog-card h3{display:block;font-size:1.0625rem;font-weight:500;line-height:1.25;
+  margin:1rem 1.15rem 1.1rem;color:var(--txt-d)}
+.v23 .blog-card--dark h3{margin:0;font-size:1.25rem}
+/* 2. Écosystème crypto (/crypto-intelligence) : 4 cartes en grille
+      3 colonnes → rangée 2 orpheline (3+1, mesuré en production). Le
+      passage en .cards-2 (2×2 ≥1050px, 1 colonne en mobile) vit dans le
+      gabarit ; ici, l'alignement des badges d'état sur une même ligne de
+      base malgré des descriptions de longueurs différentes. */
+.eco-st-row{margin-top:auto}

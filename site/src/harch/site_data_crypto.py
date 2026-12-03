@@ -100,13 +100,13 @@ CRYPTO = {
              "are being deployed; the repositories are the source of truth today."),
    eco_items=[
      ("https://github.com/HarchCorp/harch-crypto-engine", "harch-crypto-engine",
-      "The discovery and risk engine (Python, v0.1.0): defensive inventory, deterministic "
+      "The discovery and risk engine (Python, v0.2.0): defensive inventory, deterministic "
       "prioritization, board-ready reports. CI-tested on every push.",
-      "v0.1.0 · CI green", "ok"),
+      "v0.2.0 · CI green", "ok"),
      ("https://github.com/HarchCorp/harch-cryptomap", "harch-cryptomap",
-      "The product application: the dashboard over the laboratory dataset — exposure KPIs, "
-      "the justified migration queue, live context tuning, exports.",
-      "app.harchsecurity.tech · deployment pending", "pending"),
+      "The product application (app.harchsecurity.tech): the dashboard over the laboratory "
+      "dataset — exposure KPIs, the justified migration queue, live context tuning, exports.",
+      "v0.2.0 · CI green · deployment pending", "pending"),
      ("https://github.com/HarchCorp/harch-crypto-lab", "harch-crypto-lab",
       "The mathematical research laboratory: number theory, quantum algorithm theory, "
       "the standards landscape — structurally separated from the product.",
@@ -163,7 +163,9 @@ CRYPTO = {
    criteria=[
      ("Lab v0 · CI", "A functioning inventory engine — Harch CryptoMap operating on laboratory "
       "infrastructure, in its dedicated repository, tested at every change."),
-     ("Partial", "A dependency map: which systems rely on which cryptographic mechanisms."),
+     ("Done · v0.2.0", "A dependency map: which systems rely on which cryptographic mechanisms — "
+      "shipped as the system-level dependency graph in engine v0.2.0: five evidence-derived "
+      "edge types, deprecation-impact chains, tested; the graph exports as JSON."),
      ("Lab v0", "A documented, reproducible risk-prioritization engine."),
      ("Documented", "A methodology aligned with the applicable NIST publications — IR 8547 and FIPS 203/204/205."),
      ("Tested 18/18", "A prototype tested on laboratory infrastructure, not on claims."),
@@ -307,13 +309,14 @@ CRYPTO = {
              "aujourd'hui."),
    eco_items=[
      ("https://github.com/HarchCorp/harch-crypto-engine", "harch-crypto-engine",
-      "Le moteur de découverte et de risque (Python, v0.1.0) : inventaire défensif, "
+      "Le moteur de découverte et de risque (Python, v0.2.0) : inventaire défensif, "
       "priorisation déterministe, rapports pour la direction. Testé par CI à chaque changement.",
-      "v0.1.0 · CI verte", "ok"),
+      "v0.2.0 · CI verte", "ok"),
      ("https://github.com/HarchCorp/harch-cryptomap", "harch-cryptomap",
-      "L'application produit : le tableau de bord sur le jeu de données de laboratoire — "
-      "indicateurs d'exposition, file de migration justifiée, réglage de contexte en direct, exports.",
-      "app.harchsecurity.tech · déploiement en cours", "pending"),
+      "L'application produit (app.harchsecurity.tech) : le tableau de bord sur le jeu de "
+      "données de laboratoire — indicateurs d'exposition, file de migration justifiée, "
+      "réglage de contexte en direct, exports.",
+      "v0.2.0 · CI verte · déploiement en cours", "pending"),
      ("https://github.com/HarchCorp/harch-crypto-lab", "harch-crypto-lab",
       "Le laboratoire de recherche mathématique : théorie des nombres, algorithmes "
       "quantiques, paysage des normes — séparé structurellement du produit.",
@@ -374,8 +377,10 @@ CRYPTO = {
    criteria=[
      ("Lab v0 · CI", "Un moteur d'inventaire fonctionnel — Harch CryptoMap opérant sur une "
       "infrastructure de laboratoire, dans son dépôt dédié, testé à chaque changement."),
-     ("Partiel", "Une cartographie des dépendances : quels systèmes reposent sur quels mécanismes "
-      "cryptographiques."),
+     ("Fait · v0.2.0", "Une cartographie des dépendances : quels systèmes reposent sur quels mécanismes "
+      "cryptographiques — livrée comme graphe de dépendances système dans le moteur v0.2.0 : "
+      "cinq types d'arêtes à preuve, chaînes d'impact de dépréciation, testé ; le graphe "
+      "s'exporte en JSON."),
      ("Lab v0", "Un moteur de priorisation des risques documenté et reproductible."),
      ("Documentée", "Une méthodologie alignée sur les publications NIST applicables — IR 8547 et FIPS "
       "203/204/205."),

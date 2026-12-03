@@ -364,12 +364,17 @@ def render_crypto_division(loc):
         eco_cells.append(
             '<a class="card card-link" href="%s" target="_blank" rel="noopener">'
             '<span class="card-ico">%s</span><h3>%s</h3><p>%s</p>'
-            '<p><span class="badge badge--acc eco-st eco-st--%s">%s</span></p>'
+            '<p class="eco-st-row"><span class="badge badge--acc eco-st eco-st--%s">%s</span></p>'
             '<span class="card-more" aria-hidden="true">↗</span></a>'
             % (esc(href), T.icon(T.SECTION_ICON[len(eco_cells) % len(T.SECTION_ICON)]),
                esc(name), esc(role), esc(st_class), esc(status)))
+    # Chantier 33 (QA live) : 4 cartes — la grille 3 colonnes laissait la
+    # rangée 2 orpheline (3+1, mesuré en production). Passage en 2×2
+    # (.cards-2 existant, ≥1050px ; 1 colonne en mobile conservée) + badges
+    # d'état alignés sur la même ligne de base malgré les descriptions de
+    # longueurs différentes (.eco-st-row = margin-top:auto en flex column).
     body += section(d["eco_t"],
-                    '<div class="grid cards">%s</div>'
+                    '<div class="grid cards cards-2">%s</div>'
                     '<p class="eco-note">%s</p>' % ("".join(eco_cells), esc(d["eco_note"])),
                     sub=d["eco_s"])
     # — calendrier publié (références publiques uniquement)
