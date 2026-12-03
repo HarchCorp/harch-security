@@ -720,6 +720,24 @@ def render_group_hub(loc, gslug):
     prods = [p for p in PRODUCTS if p["group"] == gslug]
     body = hero(loc, "Products" if loc == "en" else "Produits", gname, intro,
                 u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/products"), ui["buttons"]["see_all_products"], film="3129671")
+    # Axe 2 (audit 2026-12-04) : bandeau de statut honnête — les 7 pages de
+    # domaine décrivent des capacités (« couverture complète sur N capacités »)
+    # et sont les seules pages produits sans étiquette de statut, alors que le
+    # hub et les 31 pages capacité en portent une. Même mention que le hub.
+    if loc == "fr":
+        grp_st = ("Ce domaine fait partie du programme Harch Security en cours d'ingénierie : chaque "
+                  "capacité est spécifiée, aucune n'est encore en exploitation commerciale. Les engagements "
+                  "actuels se font par notre équipe sur périmètre défini, avec livrables écrits.")
+    else:
+        grp_st = ("This domain is part of the Harch Security program as it is being engineered: every "
+                  "capability is specified; none is in commercial operation yet. Current engagements run "
+                  "through our team on a defined scope, with written deliverables.")
+    body += ('<section class="section status-band" aria-label="Status"><div class="container">'
+             '<div class="status-in"><span class="status-k">%s</span>'
+             '<div><p class="status-t">%s</p><p class="status-d">%s</p></div></div></section>') % (
+        esc(("Statut" if loc == "fr" else "Status")),
+        esc(("En développement" if loc == "fr" else "In development")),
+        esc(grp_st))
     body += _signature_for_group(loc, gslug)
     lc = [(u(loc, "/products/" + p["slug"]), p[loc]["title"], p[loc]["claim"]) for p in prods]
     body += section(ui["sections"]["in_this_group"], link_cards(lc))
