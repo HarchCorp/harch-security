@@ -1376,6 +1376,7 @@ def render_method(loc):
         co_t = "Confidentiality"
         co_d = "What we see, what we keep, what we destroy — and what this site stores about you (nothing)."
         dl_k = "You receive"
+        dl_c = ":"
         ph_n = ["Phase %d" % (i + 1) for i in range(5)]
     else:
         claim = ("Comment se déroule un engagement, de la première session à la boucle d'amélioration — "
@@ -1393,6 +1394,7 @@ def render_method(loc):
         co_t = "Confidentialité"
         co_d = "Ce que nous voyons, ce que nous gardons, ce que nous détruisons — et ce que ce site stocke sur vous (rien)."
         dl_k = "Vous recevez"
+        dl_c = " :"
         ph_n = ["Phase %d" % (i + 1) for i in range(5)]
 
     body = hero(loc, ("Method" if loc == "en" else "Méthode"),
@@ -1407,8 +1409,8 @@ def render_method(loc):
         ph_html.append(
             '<article class="m-phase"><div class="m-phase-k">%s</div>'
             '<div class="m-phase-b"><h3>%s</h3><p>%s</p>'
-            '<p class="m-phase-out"><b>%s :</b> %s</p></div></article>'
-            % (esc(ph_n[i]), esc(titles[L]), esc(descs[L]), esc(dl_k), esc(out[L])))
+            '<p class="m-phase-out"><b>%s%s</b> %s</p></div></article>'
+            % (esc(ph_n[i]), esc(titles[L]), esc(descs[L]), esc(dl_k), esc(dl_c), esc(out[L])))
     body += section(ph_t, '<div class="m-phases">%s</div>' % "".join(ph_html), sub=ph_d)
 
     # --- livrables par famille : cartes avec 3 livrables détaillés chacun
