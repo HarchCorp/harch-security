@@ -65,8 +65,9 @@ quantified QA tolerances). 296 pages, EN/FR 1:1 parity, zero broken links.
     python3 site/src/harch/build_site.py        # base build only
     python3 site/src/harch/build_dictionary.py  # regenerates docs/en-fr-dictionary.md
 
-The builder auto-detects the output directory (nearest ancestor containing
-`vercel.json`, i.e. the repo root); override with `HARCH_OUT=<dir>`.
+The builder auto-detects the output directory (`dist/` under the nearest
+ancestor containing `vercel.json`, i.e. the repo root's `dist/`); override
+with `HARCH_OUT=<dir>`.
 
 ## Testing
 

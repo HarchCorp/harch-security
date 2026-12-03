@@ -14,13 +14,18 @@ import site_data_method as METHOD
 BASE = os.path.dirname(os.path.abspath(__file__))
 
 def _default_out():
-    """Output dir: nearest ancestor holding vercel.json (the repo root when the
-    generator lives at site/src/harch/), else <scripts>/../site (sandbox)."""
+    """Output dir: dist/ under the nearest ancestor holding vercel.json (the
+    repo root when the generator lives at site/src/harch/), else
+    <scripts>/../site (sandbox). Before 2026-12-04 this returned the ancestor
+    itself: running the documented `python3 site/src/harch/build_site.py`
+    dumped the whole site into the repo root and OVERWROTE the root
+    vercel.json (the production build config) with the generator's stale
+    embedded copy. The ancestor is the project root, never the output."""
     d = BASE
     for _ in range(4):
         d = os.path.dirname(d)
         if os.path.isfile(os.path.join(d, "vercel.json")):
-            return d
+            return os.path.join(d, "dist")
     return os.path.abspath(os.path.join(BASE, "..", "site"))
 
 OUT = os.environ.get("HARCH_OUT") or _default_out()
@@ -1902,25 +1907,6 @@ Allow: /
 Sitemap: https://harchsecurity.tech/sitemap.xml
 """
 
-VERCEL = """{
-  "cleanUrls": true,
-  "buildCommand": "python3 site/src/harch/build_v4.py",
-  "outputDirectory": "dist",
-  "redirects": [
-    { "source": "/", "has": [{ "type": "header", "key": "accept-language", "value": ".*fr.*" }], "destination": "/fr/", "statusCode": 302 },
-    { "source": "/", "destination": "/en/", "statusCode": 302 },
-    { "source": "/en", "destination": "/en/", "statusCode": 308 },
-    { "source": "/fr", "destination": "/fr/", "statusCode": 308 }
-  ],
-  "headers": [
-    { "source": "/(.*)", "headers": [
-      { "key": "X-Content-Type-Options", "value": "nosniff" },
-      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
-    ] }
-  ]
-}
-"""
-
 README = """# Harch Security — harchsecurity.tech
 
 Static bilingual (EN/FR) corporate site for Harch Security, generated from
@@ -1995,7 +1981,12 @@ def main():
     W("index.html", root_redirect())
     W("404.html", render_404())
     W("robots.txt", ROBOTS)
-    W("vercel.json", VERCEL)
+    # 2026-12-04 : plus de vercel.json dans la sortie. Le dépôt porte la
+    # configuration réelle à sa racine (seule copie lue par Vercel) ; la
+    # constante embarquée datait d'avant le correctif buildCommand (pip
+    # imageio-ffmpeg) et servait de copie publique trompeuse (/vercel.json)
+    # et de piège : un build de base exécuté à la racine écrasait la
+    # configuration de production.
     # static assets from the generator's own assets/ (shipped with the repo)
     import shutil
     for sub in ("css", "js", "video"):
