@@ -709,11 +709,14 @@ def _signature_for_group(loc, gslug):
     prods = [p for p in PRODUCTS if p["group"] == gslug][:3]
     gname = GROUPS[gslug][loc == "fr"]
     accent = _DOMAIN_ACCENT.get(gslug, "#baae9b")
-    para = GROUP_INTRO[gslug][loc == "fr"]
+    # Ne pas répéter le lede du hero (GROUP_INTRO) ici : la même phrase
+    # apparaissait verbatim en haut de page et dans cette section.
     if loc == "fr":
+        para = "La signature du domaine : trois capacités d'ancrage, l'inventaire complet plus bas."
         panel = "Au cœur du domaine"
         items = [(p[loc]["title"], p[loc]["claim"]) for p in prods]
     else:
+        para = "The domain's reference signature: three anchor capabilities, the full inventory below."
         panel = "Inside the domain"
         items = [(p[loc]["title"], p[loc]["claim"]) for p in prods]
     return T.signature_section(loc, accent, gname, para, panel, items)

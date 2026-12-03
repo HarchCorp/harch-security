@@ -7,8 +7,10 @@
    No footage. No ticker. No console chrome.
    ========================================================================== */
 
-/* ---------- Fonts & fluid base (reference-exact scaling) ---------- */
-@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+/* ---------- Fonts & fluid base (reference-exact scaling) ----------
+   Fonts are loaded once via <link rel="stylesheet"> + preconnect in the HTML
+   head (template.py) — the former @import here was a duplicate and chained a
+   render-blocking request after this stylesheet. */
 
 :root{
   /* palette — base neutre. AUCUNE couleur de marque globale (protocole v22) :
@@ -1161,7 +1163,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent)}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .section.reveal{opacity:1;transform:none}
 }
-.will-fade{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+html.js .will-fade{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .will-fade.is-in{opacity:1;transform:none}
 
 /* ---------- Responsive ---------- */
@@ -1411,7 +1413,7 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
 }
 
 /* ---------- staggered child reveal ---------- */
-.reveal-stagger>*{opacity:0;transform:translateY(1.1rem);
+html.js .reveal-stagger>*{opacity:0;transform:translateY(1.1rem);
   transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.3,1)}
 .reveal-stagger.is-in>*{opacity:1;transform:none}
 .reveal-stagger.is-in>*:nth-child(1){transition-delay:.02s}

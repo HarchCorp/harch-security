@@ -68,7 +68,7 @@ COMPANY = {
      body=[
        ("What we do", "We assemble market-proven security disciplines into coherent programs: architecture and product capability across the seven domains, professional services that test and operate them, and bilingual delivery (English and French) for international organizations."),
        ("How we work", "Security programs succeed when they are specific. We start from the organization's actual exposures — sector, estate, maturity — and sequence controls by risk reduced per unit of effort, not by product catalog."),
-       ("Language and reach", "Our documentation, site and services are delivered with full English and French parity, so security programs do not lose fidelity in translation."),
+       ("Language and reach", "Our documentation, site and services are fully bilingual, so international teams run the same program in English or French."),
      ],
      values=[
        ("Specificity over generality", "Recommendations tied to the client's actual estate, not industry averages."),
@@ -81,7 +81,7 @@ COMPANY = {
      body=[
        ("Ce que nous faisons", "Nous assemblons des disciplines de sécurité éprouvées par le marché en programmes cohérents : architecture et capacité produit sur les sept domaines, services professionnels qui les testent et les opèrent, et delivery bilingue (anglais et français) pour les organisations internationales."),
        ("Notre méthode", "Un programme de sécurité réussit quand il est spécifique. Nous partons des expositions réelles de l'organisation — secteur, parc, maturité — et séquençons les contrôles par risque réduit par unité d'effort, pas par catalogue de produits."),
-       ("Langue et portée", "Notre documentation, notre site et nos services sont délivrés en parité complète anglais-français : les programmes de sécurité ne perdent pas de fidélité en traduction."),
+       ("Langue et portée", "Notre documentation, notre site et nos services sont entièrement bilingues : les équipes internationales conduisent le même programme en anglais comme en français."),
      ],
      values=[
        ("Le spécifique plutôt que le générique", "Des recommandations liées au parc réel du client, pas aux moyennes du secteur."),
@@ -172,7 +172,7 @@ LEGAL = {
 }
 
 GET_STARTED = dict(
-  en=dict(title="Get Started",
+  en=dict(title="Get started",
     claim="Experience the program before committing — on your terms.",
     intro="Three ways to move: see the capability, scope your program, or page the response team. Choose the one that matches where you are.",
     cards=[
