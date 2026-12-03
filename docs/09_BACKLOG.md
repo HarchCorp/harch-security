@@ -42,10 +42,13 @@
       ready).
 - [ ] Real contact channels once the company is formally established.
 - [ ] Public deployment decision (explicit founder authorization required).
-- [ ] Remove the dead Next.js tree (`src/`, `prisma/`, related configs) —
+- [x] Remove the dead Next.js tree (`src/`, `prisma/`, related configs) —
       the live site is the static generator (`site/src/harch/build_v4.py` →
       `dist/`); requires a test/script audit first (tests/, scripts/ and
       workflow files may still reference the tree). (Chantier 33)
+      **Fait — Chantier 34** (audit de références complet, suppression
+      242 fichiers, `package.json` minimal conservé pour les générateurs
+      docx ; voir `docs/34_CHANTIER34_RAPPORT_FINAL.md`).
 - [ ] Deferred design items from the Chantier 33 live-audit triage
       (subjective, non-blocking): spacing rhythm standardization, footer
       column balance, hero CTA alignment pattern, mobile text density on

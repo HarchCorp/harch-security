@@ -1,5 +1,12 @@
 # 08 — Design System (Harch Security)
 
+> **Note Chantier 34 (2026-12-04).** Ce document reste valable pour le
+> site vitrine (générateur statique). Sa partie « platform operator UI »
+> (`/console`) décrit l'application opérateur retirée du dépôt au
+> Chantier 34 — conservée comme trace historique. Voir
+> `docs/34_CHANTIER34_RAPPORT_FINAL.md`.
+
+
 > Two surfaces, two registers: the **marketing site** (static generator,
 > `site/src/harch/`) and the **platform operator UI** (`/console`).
 > Site design system v5 "Dark Console" (2026-11) — dark cinematic base with a

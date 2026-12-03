@@ -1,13 +1,12 @@
-# Harch Security — Platform Foundation + bilingual corporate site
+# Harch Security — bilingual corporate site
 
 > AI-native cybersecurity company built by **HarchCorp**. This repository
-> contains the operational platform foundation ("Harch Platform") and the
-> bilingual (EN/FR) corporate website, generated deterministically from
-> structured data. Engineered with **synthetic data only**.
+> contains the bilingual (EN/FR) corporate website, generated
+> deterministically from structured data. Engineered with **synthetic data
+> only**.
 
 **Status:** Engineering phase. No commercial cybersecurity service is
-operating. No production AI provider is activated; the GLM connector is
-**disabled by default** pending Z.ai contractual clearance.
+operating.
 
 ## What this repository contains
 
@@ -18,20 +17,17 @@ operating. No production AI provider is activated; the GLM connector is
    per-locale sitemaps, hreflang clusters, 302 language-negotiation root.
    Every claim carries an honesty
    label — implemented / in development / long-term — and no client,
-   certification, PASSI or partnership is ever invented. Committed build
-   snapshots: `site/` (v2), `harch-test/` (flagship full build), `site_v4/`, `site_v10/` (current).
-2. **Harch Platform** (`/login` → `/console`) — operator application with:
-   - Client, engagement and authorization management
-   - Mission management with an enforced state machine
-   - Task orchestration through four logical agent roles
-   - **Harch Model Gateway** (mock provider enabled; GLM connector disabled)
-   - Findings with hash-verified evidence and human validation
-   - Reports, cost records and a complete audit trail
-   - Tenant isolation, RBAC and session auth (scrypt)
-3. **Deterministic generator** (`site/src/harch/`) — emits the whole site
+   certification, PASSI or partnership is ever invented.
+2. **Deterministic generator** (`site/src/harch/`) — emits the whole site
    tree from its data modules. `build_v4.py` wraps the base build and adds
    the v4 sections (pricing, support, compliance, blog, extended glossary)
    plus the sitemap update.
+
+The former **Harch Platform** operator application (`src/`, `prisma/`,
+Next.js tree) was removed in Chantier 34 (2026-12-04) — see
+`docs/34_CHANTIER34_RAPPORT_FINAL.md`; its history remains in git. Its
+documentation (`docs/02–04`, `docs/08`, `docs/10`, ADRs) is kept as a
+historical record.
 
 The Cryptographic Intelligence branch lives on as a **dedicated ecosystem**
 (Chantier 32): the CryptoMap engine moved to
@@ -72,29 +68,15 @@ quantified QA tolerances). 296 pages, EN/FR 1:1 parity, zero broken links.
 The builder auto-detects the output directory (nearest ancestor containing
 `vercel.json`, i.e. the repo root); override with `HARCH_OUT=<dir>`.
 
-## Quick start (platform)
+## Testing
 
-```bash
-bun install
-bun run db:push        # push the schema to the development database
-bun run seed           # seed synthetic fixtures (never real data)
-bun run dev            # http://localhost:3000 → 302 → /en or /fr
-```
+    bash scripts/test_build.sh                        # build + static integrity + 11 URLs
+    python3 scripts/serve_dev.py 8088 &               # Vercel-faithful static server (dist/)
+    python3 scripts/e2e_chantier30.py http://127.0.0.1:8088   # 51-check E2E regression suite
 
-Demo accounts (`owner@harch.dev`, `admin@harch.dev`, `analyst@harch.dev`,
-`validator@harch.dev`, `viewer@harch.dev`) — the generated password is
-printed by `bun run seed` (override with `HARCH_DEV_SEED_PASSWORD`; never
-ship a shared default).
-
-## Tests
-
-```bash
-bun run test           # pushes schema to db/test.db and runs vitest
-```
-
-22 automated tests: unit (state machine, RBAC, fixtures), integration
-(full workflow, tenant isolation, gateway enforcement, no-failover
-guarantee).
+Node dependencies are intentionally minimal (`package.json`: `docx`,
+`image-size`) and serve only the one-off docx report generators in
+`scripts/`. The site itself and all E2E tooling are pure Python.
 
 ## Documentation
 
@@ -104,10 +86,14 @@ exists, not what is merely intended. Key entries:
 - `docs/00_FOUNDER_CONTEXT.md` — vision, confirmed and open decisions
 - `docs/01_AUDIT_BASELINE.md` — environment audit evidence (Phase 0)
 - `docs/02_ARCHITECTURE.md` — system architecture and data model
+  *(historical: platform tree removed in Chantier 34)*
 - `docs/03_SECURITY_DESIGN.md` — data classification and tenant isolation
+  *(historical: platform tree removed in Chantier 34)*
 - `docs/04_MODEL_GATEWAY.md` — gateway specification
+  *(historical: platform tree removed in Chantier 34)*
 - `docs/06_ZAI_DEPENDENCY_REGISTER.md` — contractual dependency
 - `docs/10_DELIVERY_REPORT.md` — the R1 factual delivery record
+  *(historical: platform tree removed in Chantier 34)*
 - `docs/design/` — the binding Phase-0 design system (benchmark, audiences,
   sitemap plan, geometry/tokens, localization and SEO architecture).
   `docs/design/README.md` lists the canonical decisions that all later work

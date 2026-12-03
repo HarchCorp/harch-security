@@ -1,5 +1,11 @@
 # Domain Readiness — harchsecurity.tech
 
+> **Historique partiel — Chantier 34 (2026-12-04).** Les références aux
+> fichiers `src/…` ci-dessous décrivent l'arbre Next.js retiré du dépôt
+> au Chantier 34 ; les URL et décisions de domaine restent valables.
+> Voir `docs/34_CHANTIER34_RAPPORT_FINAL.md`.
+
+
 > Official domain of Harch Security, purchased by the founder.
 > **Status: NOT yet connected.** No DNS record has been created and no
 > deployment has been made to the domain. This document records everything

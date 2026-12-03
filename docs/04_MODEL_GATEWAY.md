@@ -1,5 +1,13 @@
 # 04 — Harch Model Gateway Specification
 
+> **Historique — Chantier 34 (2026-12-04).** Ce document décrit
+> l'application opérateur « Harch Platform » (`src/`, `prisma/`, arbre
+> Next.js), retirée de ce dépôt lors du Chantier 34. Le site vivant est le
+> générateur statique (`site/src/harch/build_v4.py` → `dist/`). Le document
+> est conservé comme trace historique ; l'historique git garde le code.
+> Voir `docs/34_CHANTIER34_RAPPORT_FINAL.md`.
+
+
 > Implemented in `src/server/gateway/`. Everything below exists in code and
 > is covered by tests.
 
