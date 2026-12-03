@@ -6,15 +6,18 @@
   "/en/": "Harch Security — enterprise security, end to end | Harch Security",
   "/en/about": "About Harch Security | Harch Security",
   "/en/blog": "Blog | Harch Security",
+  "/en/blog/cryptographic-inventory-where-rsa-hides": "Cryptographic inventory: where RSA actually hides in a modern enterprise | Harch Security",
   "/en/blog/law-05-20-vital-operator-proof": "Law 05-20: what a vital-infrastructure operator must prove | Harch Security",
   "/en/blog/morocco-09-08-personal-data-security": "Law 09-08 in practice: what personal-data security means for your systems | Harch Security",
   "/en/blog/morocco-outsourcing-article-12-controls": "Outsourcing sensitive IT under Law 05-20: the controls article 12 actually requires | Harch Security",
+  "/en/blog/nist-ir-8547-what-changes": "NIST IR 8547 is final: what the 2030 and 2035 deadlines actually say | Harch Security",
   "/en/blog/passi-how-to-verify-a-security-provider": "PASSI: how to verify a security provider in Morocco | Harch Security",
   "/en/blog/ransomware-defense-fundamentals": "Ransomware defense: prepare, detect, respond | Harch Security",
   "/en/blog/zero-trust-five-phases": "Zero Trust: five phases that actually matter | Harch Security",
   "/en/careers": "Careers | Harch Security",
   "/en/compliance": "Compliance & regulations | Harch Security",
   "/en/contact": "Contact | Harch Security",
+  "/en/crypto-intelligence": "Cryptographic Intelligence | Harch Security",
   "/en/get-started": "Get Started | Harch Security",
   "/en/industries": "Industries | Harch Security",
   "/en/industries/education": "Education | Harch Security",
@@ -80,9 +83,11 @@
   "/en/resources/glossary/bec": "Definition: BEC — Business Email Compromise | Harch Security",
   "/en/resources/glossary/botnet": "Definition: Botnet | Harch Security",
   "/en/resources/glossary/casb": "Definition: CASB — Cloud Access Security Broker | Harch Security",
+  "/en/resources/glossary/cbom": "Definition: CBOM — Cryptographic Bill of Materials | Harch Security",
   "/en/resources/glossary/ciem": "Definition: CIEM — Cloud Infrastructure Entitlement Management | Harch Security",
   "/en/resources/glossary/cnapp": "Definition: CNAPP — Cloud-Native Application Protection Platform | Harch Security",
   "/en/resources/glossary/credential-stuffing": "Definition: Credential Stuffing | Harch Security",
+  "/en/resources/glossary/cryptographic-agility": "Definition: Cryptographic Agility | Harch Security",
   "/en/resources/glossary/cspm": "Definition: CSPM — Cloud Security Posture Management | Harch Security",
   "/en/resources/glossary/cwpp": "Definition: CWPP — Cloud Workload Protection Platform | Harch Security",
   "/en/resources/glossary/ddos": "Definition: DDoS — Distributed Denial of Service | Harch Security",
@@ -90,17 +95,21 @@
   "/en/resources/glossary/edr": "Definition: EDR — Endpoint Detection & Response | Harch Security",
   "/en/resources/glossary/epp": "Definition: EPP — Endpoint Protection Platform | Harch Security",
   "/en/resources/glossary/fwaas": "Definition: FWaaS — Firewall-as-a-Service | Harch Security",
+  "/en/resources/glossary/harvest-now-decrypt-later": "Definition: Harvest Now, Decrypt Later | Harch Security",
   "/en/resources/glossary/iam": "Definition: IAM — Identity & Access Management | Harch Security",
   "/en/resources/glossary/ids-ips": "Definition: IDS / IPS — Intrusion Detection & Prevention | Harch Security",
   "/en/resources/glossary/itdr": "Definition: ITDR — Identity Threat Detection & Response | Harch Security",
   "/en/resources/glossary/mdr": "Definition: MDR — Managed Detection & Response | Harch Security",
   "/en/resources/glossary/mfa": "Definition: MFA — Multi-Factor Authentication | Harch Security",
   "/en/resources/glossary/mitre-attck": "Definition: MITRE ATT&CK | Harch Security",
+  "/en/resources/glossary/ml-kem": "Definition: ML-KEM — Module-Lattice Key Encapsulation Mechanism | Harch Security",
   "/en/resources/glossary/mssp": "Definition: MSSP — Managed Security Service Provider | Harch Security",
   "/en/resources/glossary/ngfw": "Definition: NGFW — Next-Generation Firewall | Harch Security",
+  "/en/resources/glossary/nist-ir-8547": "Definition: NIST IR 8547 — Transition to Post-Quantum Cryptography Standards | Harch Security",
   "/en/resources/glossary/owasp-top-10": "Definition: OWASP Top 10 | Harch Security",
   "/en/resources/glossary/pam": "Definition: PAM — Privileged Access Management | Harch Security",
   "/en/resources/glossary/phishing": "Definition: Phishing | Harch Security",
+  "/en/resources/glossary/post-quantum-cryptography": "Definition: Post-Quantum Cryptography (PQC) | Harch Security",
   "/en/resources/glossary/ransomware": "Definition: Ransomware | Harch Security",
   "/en/resources/glossary/sase": "Definition: SASE — Secure Access Service Edge | Harch Security",
   "/en/resources/glossary/sd-wan": "Definition: SD-WAN — Software-Defined WAN | Harch Security",
@@ -124,6 +133,7 @@
   "/en/services/incident-response": "Incident Response | Harch Security",
   "/en/services/mdr": "Managed Detection & Response (MDR) | Harch Security",
   "/en/services/penetration-testing": "Penetration Testing | Harch Security",
+  "/en/services/pqc-readiness": "Post-Quantum Readiness Review | Harch Security",
   "/en/services/red-team": "Red Team Operations | Harch Security",
   "/en/services/security-awareness-training": "Security Awareness Training | Harch Security",
   "/en/services/soc-assessment": "SOC Assessment | Harch Security",
@@ -143,15 +153,18 @@
   "/fr/": "Harch Security — sécurité d'entreprise, de bout en bout | Harch Security",
   "/fr/about": "À propos de Harch Security | Harch Security",
   "/fr/blog": "Blog | Harch Security",
+  "/fr/blog/cryptographic-inventory-where-rsa-hides": "Inventaire cryptographique : où se cache vraiment RSA dans l'entreprise moderne | Harch Security",
   "/fr/blog/law-05-20-vital-operator-proof": "Loi 05-20 : ce qu'un opérateur d'infrastructure vitale doit pouvoir prouver | Harch Security",
   "/fr/blog/morocco-09-08-personal-data-security": "Loi 09-08 en pratique : ce que la protection des données impose à vos systèmes | Harch Security",
   "/fr/blog/morocco-outsourcing-article-12-controls": "Externaliser un SI sensible au regard de la loi 05-20 : les contrôles que l'article 12 exige vraiment | Harch Security",
+  "/fr/blog/nist-ir-8547-what-changes": "NIST IR 8547 est final : ce que disent vraiment les échéances 2030 et 2035 | Harch Security",
   "/fr/blog/passi-how-to-verify-a-security-provider": "PASSI : comment vérifier un prestataire de sécurité au Maroc | Harch Security",
   "/fr/blog/ransomware-defense-fundamentals": "Défense contre le ransomware : préparer, détecter, répondre | Harch Security",
   "/fr/blog/zero-trust-five-phases": "Zero Trust : cinq phases qui comptent vraiment | Harch Security",
   "/fr/careers": "Carrières | Harch Security",
   "/fr/compliance": "Conformité et réglementations | Harch Security",
   "/fr/contact": "Contact | Harch Security",
+  "/fr/crypto-intelligence": "Intelligence cryptographique | Harch Security",
   "/fr/get-started": "Démarrer | Harch Security",
   "/fr/industries": "Secteurs | Harch Security",
   "/fr/industries/education": "Enseignement | Harch Security",
@@ -217,9 +230,11 @@
   "/fr/resources/glossary/bec": "Définition : BEC — compromission de messagerie professionnelle | Harch Security",
   "/fr/resources/glossary/botnet": "Définition : Botnet | Harch Security",
   "/fr/resources/glossary/casb": "Définition : CASB — courtier de sécurité d'accès au cloud | Harch Security",
+  "/fr/resources/glossary/cbom": "Définition : CBOM — nomenclature cryptographique | Harch Security",
   "/fr/resources/glossary/ciem": "Définition : CIEM — gestion des droits d'infrastructure cloud | Harch Security",
   "/fr/resources/glossary/cnapp": "Définition : CNAPP — plateforme de protection des applications cloud-natives | Harch Security",
   "/fr/resources/glossary/credential-stuffing": "Définition : Credential stuffing (bourrage d'identifiants) | Harch Security",
+  "/fr/resources/glossary/cryptographic-agility": "Définition : Agilité cryptographique | Harch Security",
   "/fr/resources/glossary/cspm": "Définition : CSPM — gestion de la posture de sécurité du cloud | Harch Security",
   "/fr/resources/glossary/cwpp": "Définition : CWPP — plateforme de protection des charges de travail cloud | Harch Security",
   "/fr/resources/glossary/ddos": "Définition : DDoS — déni de service distribué | Harch Security",
@@ -227,17 +242,21 @@
   "/fr/resources/glossary/edr": "Définition : EDR — détection et réponse sur les terminaux | Harch Security",
   "/fr/resources/glossary/epp": "Définition : EPP — plateforme de protection des terminaux | Harch Security",
   "/fr/resources/glossary/fwaas": "Définition : FWaaS — pare-feu en tant que service | Harch Security",
+  "/fr/resources/glossary/harvest-now-decrypt-later": "Définition : Collecter maintenant, déchiffrer plus tard | Harch Security",
   "/fr/resources/glossary/iam": "Définition : IAM — gestion des identités et des accès | Harch Security",
   "/fr/resources/glossary/ids-ips": "Définition : IDS / IPS — détection et prévention d'intrusions | Harch Security",
   "/fr/resources/glossary/itdr": "Définition : ITDR — détection et réponse sur les menaces d'identité | Harch Security",
   "/fr/resources/glossary/mdr": "Définition : MDR — détection et réponse gérées | Harch Security",
   "/fr/resources/glossary/mfa": "Définition : MFA — authentification multifacteur | Harch Security",
   "/fr/resources/glossary/mitre-attck": "Définition : MITRE ATT&CK | Harch Security",
+  "/fr/resources/glossary/ml-kem": "Définition : ML-KEM — mécanisme d'encapsulation de clé sur réseaux de modules | Harch Security",
   "/fr/resources/glossary/mssp": "Définition : MSSP — fournisseur de services de sécurité gérés | Harch Security",
   "/fr/resources/glossary/ngfw": "Définition : NGFW — pare-feu nouvelle génération | Harch Security",
+  "/fr/resources/glossary/nist-ir-8547": "Définition : NIST IR 8547 — Transition to Post-Quantum Cryptography Standards | Harch Security",
   "/fr/resources/glossary/owasp-top-10": "Définition : OWASP Top 10 | Harch Security",
   "/fr/resources/glossary/pam": "Définition : PAM — gestion des accès à privilèges | Harch Security",
   "/fr/resources/glossary/phishing": "Définition : Phishing (hameçonnage) | Harch Security",
+  "/fr/resources/glossary/post-quantum-cryptography": "Définition : Cryptographie post-quantique (PQC) | Harch Security",
   "/fr/resources/glossary/ransomware": "Définition : Ransomware (rançongiciel) | Harch Security",
   "/fr/resources/glossary/sase": "Définition : SASE — Secure Access Service Edge | Harch Security",
   "/fr/resources/glossary/sd-wan": "Définition : SD-WAN — réseau étendu défini par logiciel | Harch Security",
@@ -261,6 +280,7 @@
   "/fr/services/incident-response": "Réponse aux incidents | Harch Security",
   "/fr/services/mdr": "Détection et réponse gérées (MDR) | Harch Security",
   "/fr/services/penetration-testing": "Tests d'intrusion | Harch Security",
+  "/fr/services/pqc-readiness": "Revue de préparation post-quantique | Harch Security",
   "/fr/services/red-team": "Opérations Red Team | Harch Security",
   "/fr/services/security-awareness-training": "Sensibilisation à la sécurité | Harch Security",
   "/fr/services/soc-assessment": "Évaluation du SOC | Harch Security",
@@ -280,79 +300,35 @@
  },
  "missing_title": [],
  "meta_desc": {
-  "missing": [
-   "/",
-   "/404"
-  ],
+  "missing": [],
   "too_short": [],
   "too_long": [],
-  "duplicated": {
-   "Blog | Harch Security": [
-    "/en/blog",
-    "/fr/blog"
-   ],
-   "Contact | Harch Security": [
-    "/en/contact",
-    "/fr/contact"
-   ],
-   "SD-WAN | Harch Security": [
-    "/en/products/sd-wan",
-    "/fr/products/sd-wan"
-   ],
-   "Services | Harch Security": [
-    "/en/services",
-    "/fr/services"
-   ],
-   "Solutions | Harch Security": [
-    "/en/solutions",
-    "/fr/solutions"
-   ]
-  }
+  "duplicated": {}
  },
  "h1": {
-  "missing": [
-   "/"
-  ],
+  "missing": [],
   "multiple": []
  },
  "canonical": {
-  "missing": [
-   "/404"
-  ],
-  "wrong": [
-   [
-    "/",
-    "https://harchsecurity.tech/en/",
-    "https://harchsecurity.tech/"
-   ]
-  ]
+  "missing": [],
+  "wrong": []
  },
  "hreflang": {
-  "missing": [
-   "/404"
-  ],
+  "missing": [],
   "incomplete": []
  },
  "og": {
-  "missing": [
-   "/",
-   "/404"
-  ]
+  "missing": []
  },
  "alt": [],
  "parity": {
   "en_only": [],
   "fr_only": []
  },
- "orphans": [
-  "/404"
- ],
+ "orphans": [],
  "sitemap_diff": {
   "in_sitemap_not_built": [],
-  "built_not_in_sitemap": [
-   "/",
-   "/404"
-  ]
+  "built_not_in_sitemap": []
  },
  "console_errors": [],
  "redirects": []

@@ -69,3 +69,6 @@ site/src/harch/assets/video/real-*.mp4
 site/src/harch/assets/video/poster-real-*.jpg
 site/src/harch/assets/video/still-*.jpg
 site/src/harch/assets/.footage-cache/
+
+# Harch CryptoMap lab — generated fixtures are never committed
+cryptomap/lab/out/
