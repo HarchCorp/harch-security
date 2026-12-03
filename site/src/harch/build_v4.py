@@ -356,6 +356,22 @@ def render_crypto_division(loc):
         esc(d["map_t"]), esc(d["map_s"]),
         esc(d["map_intro"]), list_block(d["map_qs"]))
     body += section(d["map_scope_t"], list_block(d["map_scope"]))
+    # — l'écosystème de la branche (chantier 32) : dépôts dédiés, statuts
+    # réels, liens externes. Cartes du système de design + badge d'état,
+    # note d'honnêteté dans la même section (rythme alt/plain conservé).
+    eco_cells = []
+    for href, name, role, status, st_class in d["eco_items"]:
+        eco_cells.append(
+            '<a class="card card-link" href="%s" target="_blank" rel="noopener">'
+            '<span class="card-ico">%s</span><h3>%s</h3><p>%s</p>'
+            '<p><span class="badge badge--acc eco-st eco-st--%s">%s</span></p>'
+            '<span class="card-more" aria-hidden="true">↗</span></a>'
+            % (esc(href), T.icon(T.SECTION_ICON[len(eco_cells) % len(T.SECTION_ICON)]),
+               esc(name), esc(role), esc(st_class), esc(status)))
+    body += section(d["eco_t"],
+                    '<div class="grid cards">%s</div>'
+                    '<p class="eco-note">%s</p>' % ("".join(eco_cells), esc(d["eco_note"])),
+                    sub=d["eco_s"])
     # — calendrier publié (références publiques uniquement)
     body += section(d["tl_t"], list_block(["%s — %s" % (t, x) for t, x in d["timeline"]]),
                     cls="alt", sub=d["tl_s"])

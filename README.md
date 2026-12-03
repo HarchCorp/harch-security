@@ -33,6 +33,17 @@ operating. No production AI provider is activated; the GLM connector is
    the v4 sections (pricing, support, compliance, blog, extended glossary)
    plus the sitemap update.
 
+The Cryptographic Intelligence branch lives on as a **dedicated ecosystem**
+(Chantier 32): the CryptoMap engine moved to
+[`HarchCorp/harch-crypto-engine`](https://github.com/HarchCorp/harch-crypto-engine)
+(v0.1.0, CI-tested), the product application to
+[`HarchCorp/harch-cryptomap`](https://github.com/HarchCorp/harch-cryptomap),
+the research laboratory to
+[`HarchCorp/harch-crypto-lab`](https://github.com/HarchCorp/harch-crypto-lab),
+and the ecosystem's governance to
+[`HarchCorp/harch-crypto-docs`](https://github.com/HarchCorp/harch-crypto-docs).
+This repository keeps the corporate site and the branch's public pages.
+
 ## Deployment
 
 Vercel auto-deploys from `main`. Root `vercel.json`: `cleanUrls` enabled,

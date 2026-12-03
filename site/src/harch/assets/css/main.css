@@ -717,6 +717,11 @@ a.sig-item:hover h4{color:var(--accent)}
 .badge--lav{background:rgba(228,222,212,.12);color:var(--paper)}
 /* chantier 31 : état courant des 7 critères de la branche cryptographique */
 .crit-st{display:inline-block;margin-right:.6rem;vertical-align:.08em}
+/* chantier 32 : statuts réels des dépôts de l'écosystème crypto */
+.eco-st{display:inline-block;pointer-events:none}
+.eco-st--ok{background:rgba(113,134,93,.16);color:#8ba472}
+.eco-st--pending{background:rgba(var(--acc-rgb),.1);color:var(--accent)}
+.eco-note{margin-top:1.6rem;font-size:.9375rem;color:var(--txt-d-2);max-width:56rem}
 .term-card h3{font-size:1.15rem;font-weight:600;line-height:1.25}
 .term-card p{font-size:.9375rem;color:var(--txt-d-2)}
 .term-card .promo-link{margin-top:auto;color:var(--txt-d-2);font-size:.875rem;font-weight:600}

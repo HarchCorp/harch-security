@@ -71,7 +71,8 @@ CRYPTO = {
    map_t="Harch CryptoMap",
    map_s="Concept — in development, laboratory prototype.",
    map_intro=("One instrument to answer the questions every board will ask between now and 2035. "
-              "A laboratory prototype (v0) already runs: it inventories certificates, TLS endpoints, "
+              "A laboratory prototype (v0) already runs — in a dedicated repository, tested by "
+              "continuous integration at every change: it inventories certificates, TLS endpoints, "
               "tokens and code references, ranks the risks, and exports a board-ready report — "
               "in the branch's laboratory only, never as a deployed product."),
    map_qs=[
@@ -88,6 +89,32 @@ CRYPTO = {
      "Protocols and protocol versions — TLS, SSH, IPsec, VPN.",
      "Cryptographic dependencies in applications, appliances and vendor products.",
      "Data whose confidentiality must outlive 2030 — the harvest-now-decrypt-later horizon.",
+   ],
+   eco_k="The ecosystem",
+   eco_t="Where the engineering lives",
+   eco_s=("The branch is built as a dedicated ecosystem — repositories with explicit "
+          "boundaries, so the corporate site never ships product internals and research "
+          "never mixes with commerce. Every component states its real status."),
+   eco_note=("The engine and the application are laboratory prototypes, published for "
+             "review — not deployed products. The application and documentation subdomains "
+             "are being deployed; the repositories are the source of truth today."),
+   eco_items=[
+     ("https://github.com/HarchCorp/harch-crypto-engine", "harch-crypto-engine",
+      "The discovery and risk engine (Python, v0.1.0): defensive inventory, deterministic "
+      "prioritization, board-ready reports. CI-tested on every push.",
+      "v0.1.0 · CI green", "ok"),
+     ("https://github.com/HarchCorp/harch-cryptomap", "harch-cryptomap",
+      "The product application: the dashboard over the laboratory dataset — exposure KPIs, "
+      "the justified migration queue, live context tuning, exports.",
+      "app.harchsecurity.tech · deployment pending", "pending"),
+     ("https://github.com/HarchCorp/harch-crypto-lab", "harch-crypto-lab",
+      "The mathematical research laboratory: number theory, quantum algorithm theory, "
+      "the standards landscape — structurally separated from the product.",
+      "research · non-operational", "ok"),
+     ("https://github.com/HarchCorp/harch-crypto-docs", "harch-crypto-docs",
+      "The ecosystem's governance: architecture, decision records, the documented risk "
+      "methodology, deployment runbooks.",
+      "docs.harchsecurity.tech · deployment pending", "pending"),
    ],
    tl_k="Reference dates",
    tl_t="The transition, as published",
@@ -134,7 +161,8 @@ CRYPTO = {
    crit_t="What done means",
    crit_s="Seven verifiable criteria — each tracked with its current state.",
    criteria=[
-     ("Lab v0", "A functioning inventory engine — Harch CryptoMap operating on laboratory infrastructure."),
+     ("Lab v0 · CI", "A functioning inventory engine — Harch CryptoMap operating on laboratory "
+      "infrastructure, in its dedicated repository, tested at every change."),
      ("Partial", "A dependency map: which systems rely on which cryptographic mechanisms."),
      ("Lab v0", "A documented, reproducible risk-prioritization engine."),
      ("Documented", "A methodology aligned with the applicable NIST publications — IR 8547 and FIPS 203/204/205."),
@@ -247,7 +275,8 @@ CRYPTO = {
    map_t="Harch CryptoMap",
    map_s="Concept — en développement, prototype de laboratoire.",
    map_intro=("Un instrument pour répondre aux questions que chaque comité se posera d'ici 2035. "
-              "Un prototype de laboratoire (v0) tourne déjà : il inventorie certificats, endpoints TLS, "
+              "Un prototype de laboratoire (v0) tourne déjà — dans un dépôt dédié, testé par "
+              "intégration continue à chaque changement : il inventorie certificats, endpoints TLS, "
               "jetons et références de code, classe les risques et exporte un rapport pour la "
               "direction — en laboratoire uniquement, jamais comme produit déployé."),
    map_qs=[
@@ -265,6 +294,34 @@ CRYPTO = {
      "Dépendances cryptographiques des applications, appliances et produits fournisseurs.",
      "Données dont la confidentialité doit dépasser 2030 — l'horizon du « collecter "
      "aujourd'hui, déchiffrer demain ».",
+   ],
+   eco_k="L'écosystème",
+   eco_t="Là où vit l'ingénierie",
+   eco_s=("La branche est construite comme un écosystème dédié — des dépôts à frontières "
+          "explicites, pour que le site corporate ne livre jamais d'internals produit et "
+          "que la recherche ne se mélange jamais avec le commerce. Chaque composant "
+          "affiche son statut réel."),
+   eco_note=("Le moteur et l'application sont des prototypes de laboratoire, publiés pour "
+             "revue — pas des produits déployés. Les sous-domaines de l'application et de "
+             "la documentation sont en cours de déploiement ; les dépôts font foi "
+             "aujourd'hui."),
+   eco_items=[
+     ("https://github.com/HarchCorp/harch-crypto-engine", "harch-crypto-engine",
+      "Le moteur de découverte et de risque (Python, v0.1.0) : inventaire défensif, "
+      "priorisation déterministe, rapports pour la direction. Testé par CI à chaque changement.",
+      "v0.1.0 · CI verte", "ok"),
+     ("https://github.com/HarchCorp/harch-cryptomap", "harch-cryptomap",
+      "L'application produit : le tableau de bord sur le jeu de données de laboratoire — "
+      "indicateurs d'exposition, file de migration justifiée, réglage de contexte en direct, exports.",
+      "app.harchsecurity.tech · déploiement en cours", "pending"),
+     ("https://github.com/HarchCorp/harch-crypto-lab", "harch-crypto-lab",
+      "Le laboratoire de recherche mathématique : théorie des nombres, algorithmes "
+      "quantiques, paysage des normes — séparé structurellement du produit.",
+      "recherche · non opérationnel", "ok"),
+     ("https://github.com/HarchCorp/harch-crypto-docs", "harch-crypto-docs",
+      "La gouvernance de l'écosystème : architecture, records de décision, méthodologie "
+      "de risque documentée, runbooks de déploiement.",
+      "docs.harchsecurity.tech · déploiement en cours", "pending"),
    ],
    tl_k="Dates de référence",
    tl_t="La transition, telle que publiée",
@@ -315,8 +372,8 @@ CRYPTO = {
    crit_t="Ce que « terminé » veut dire",
    crit_s="Sept critères vérifiables — chacun suivi dans son état courant.",
    criteria=[
-     ("Lab v0", "Un moteur d'inventaire fonctionnel — Harch CryptoMap opérant sur une infrastructure "
-      "de laboratoire."),
+     ("Lab v0 · CI", "Un moteur d'inventaire fonctionnel — Harch CryptoMap opérant sur une "
+      "infrastructure de laboratoire, dans son dépôt dédié, testé à chaque changement."),
      ("Partiel", "Une cartographie des dépendances : quels systèmes reposent sur quels mécanismes "
       "cryptographiques."),
      ("Lab v0", "Un moteur de priorisation des risques documenté et reproductible."),
