@@ -174,7 +174,8 @@ CRYPTO = {
    ],
    engage_k="Start here",
    engage_t="Engage the branch",
-   engage_s="Two doors: a scoped readiness review, or a conversation about the program.",
+   engage_s="Two doors — a scoped readiness review, or a conversation about the program — "
+            "and the method behind both.",
    faq=[
      ("Is this about breaking RSA?",
       "No. We do not attempt to break RSA, ECC or any deployed cryptosystem, and this branch "
@@ -390,8 +391,8 @@ CRYPTO = {
    ],
    engage_k="Commencer ici",
    engage_t="Engager la branche",
-   engage_s="Deux portes : une revue de préparation à périmètre défini, ou une conversation "
-            "sur le programme.",
+   engage_s="Deux portes — une revue de préparation à périmètre défini, ou une conversation "
+            "sur le programme — et la méthode derrière les deux.",
    faq=[
      ("S'agit-il de casser RSA ?",
       "Non. Nous ne tentons pas de casser RSA, l'ECC ou un cryptosystème déployé, et cette "

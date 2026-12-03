@@ -775,6 +775,10 @@ a.sig-item:hover h4{color:var(--accent)}
 .chip:hover{border-color:var(--ink)}
 .section:not(.section--light) .chip:hover{border-color:var(--txt-d)}
 .chip.is-on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+/* spécificité : le sélecteur de section (.section:not(.section--light) .chip)
+   écrase la couleur de l'état actif — rétabli l'encre sur fond ivoire. */
+.section:not(.section--light) .chip.is-on{color:var(--accent-ink)}
+.section:not(.section--light) .chip.is-on:hover{color:var(--accent-ink)}
 .diag-out{grid-column:1/-1;background:var(--ink);color:var(--txt-d);border-radius:var(--r-md);padding:1.8rem;display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:center}
 .diag-out-k{font-family:var(--mono);font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0}
 .diag-out-t{font-size:1.35rem;font-weight:600;margin:.5rem 0 .3rem}
