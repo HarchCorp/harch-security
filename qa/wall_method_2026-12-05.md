@@ -135,3 +135,14 @@ méthode du chantier 45.
 - Mur 3 : 3 constats VLM réfutés au DOM (artefacts), 1 réfutation de
   backlog par la mesure, 1 défaut réel d'accessibilité (WCAG 2.5.8)
   corrigé et re-défi sur 9 pages, 2 constats design ajoutés au backlog.
+
+## Passe supplémentaire (le mur demandait de ne pas s'arrêter)
+
+8. **Course non déterministe dans `test_live_contact.py` détectée après le
+   déploiement du correctif WCAG** (échecs EN puis FR puis 12/12 sur trois
+   exécutions) : le second envoi du formulaire à deux étapes entrait en
+   course avec le piège temporel client (≥ 2,5 s) — attente de 700 ms
+   seulement. Correctif : attente explicite 2,6 s avant l'envoi + 1,5 s
+   après (même classe que le chantier 45 côté e2e). Vérifié : **3 exécutions
+   consécutives 12/12**. Vérification post-déploiement : scan vivant 12/12,
+   estate 12/12, production 0 sub-24px sur 5 pages.

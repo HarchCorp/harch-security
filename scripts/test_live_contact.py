@@ -63,8 +63,13 @@ def main():
             page.wait_for_timeout(300)
             page.fill("#cf-msg", "Live verification of the full form flow in production, no real request.")
             page.check("#cf-ok")
+            # chantier 50 : le piège temporel client (>= 2,5 s depuis l'ouverture
+            # du formulaire) bloquait le second envoi selon la vitesse machine —
+            # la course est rendue déterministe (même correctif que le chantier
+            # 45 côté e2e : attente explicite 2,6 s avant l'envoi).
+            page.wait_for_timeout(2600)
             page.click("[data-cform-submit]")
-            page.wait_for_timeout(700)
+            page.wait_for_timeout(1500)
             rec("[%s] POST /api/lead parti (payload capturé)" % loc, bool(seen.get("body")), (seen.get("body") or "")[:60])
             try:
                 payload = json.loads(seen.get("body") or "{}")
