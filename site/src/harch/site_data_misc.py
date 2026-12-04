@@ -125,15 +125,15 @@ COMPANY = {
    en=dict(title="Contact",
      intro="Tell us about your environment and priorities — or page us if something is already happening.",
      modes=[
-       ("General and commercial — contact@harchsecurity.tech", "Programs, capabilities, partnerships: describe your context and we will route it to the right people."),
-       ("Security incident — contact@harchsecurity.tech, INCIDENT in the subject", "If an incident is in progress, mark it clearly in the subject — incident mail is triaged first."),
+       ("General and commercial — amine@harchcorp.com", "Programs, capabilities, partnerships: describe your context and we will route it to the right people."),
+       ("Security incident — amine@harchcorp.com, INCIDENT in the subject", "If an incident is in progress, mark it clearly in the subject — incident mail is triaged first."),
      ],
      form_note="Email us at the address below. For incidents, put 'INCIDENT' in the subject line so it reaches the response queue first."),
    fr=dict(title="Contact",
      intro="Décrivez-nous votre environnement et vos priorités — ou appelez-nous si quelque chose est déjà en train d'arriver.",
      modes=[
-       ("Général et commercial — contact@harchsecurity.tech", "Programmes, capacités, partenariats : décrivez votre contexte, nous l'aiguillerons aux bonnes personnes."),
-       ("Incident de sécurité — contact@harchsecurity.tech, INCIDENT en objet", "Si un incident est en cours, signalez-le clairement dans l'objet — le courrier incident est trié en premier."),
+       ("Général et commercial — amine@harchcorp.com", "Programmes, capacités, partenariats : décrivez votre contexte, nous l'aiguillerons aux bonnes personnes."),
+       ("Incident de sécurité — amine@harchcorp.com, INCIDENT en objet", "Si un incident est en cours, signalez-le clairement dans l'objet — le courrier incident est trié en premier."),
      ],
      form_note="Écrivez-nous à l'adresse ci-dessous. Pour les incidents, mettez « INCIDENT » en objet pour rejoindre la file de réponse en priorité.")),
 }

@@ -170,7 +170,7 @@ def _head(loc, path, title, desc):
 STRINGS = {
  "fr": {
   "topbar_support": "Assistance",
-  "topbar_email": "contact@harchsecurity.tech",
+  "topbar_email": "amine@harchcorp.com",
   "cta_card1_t": "Demander une démo",
   "cta_card1_d": "Décrivez-nous votre environnement et vos priorités. Nous les traduisons en contrôles concrets.",
   "cta_card2_t": "Bénéficier d'une recommandation",
@@ -189,7 +189,7 @@ STRINGS = {
  },
  "en": {
   "topbar_support": "Support",
-  "topbar_email": "contact@harchsecurity.tech",
+  "topbar_email": "amine@harchcorp.com",
   "cta_card1_t": "Request a demo",
   "cta_card1_d": "Describe your environment and priorities. We turn them into concrete controls.",
   "cta_card2_t": "Get a recommendation",

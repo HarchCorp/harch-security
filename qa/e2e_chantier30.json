@@ -491,7 +491,7 @@
    "device": "shared",
    "name": "rapport : référence affichée (HAR-RPTTEST01)",
    "ok": true,
-   "detail": "Report request recorded — your reference: HAR-RPTTEST01"
+   "detail": "Report request recorded. HAR-RPTTEST01"
   },
   {
    "suite": "scan",
@@ -568,7 +568,7 @@
    "device": "shared",
    "name": "[en] parc : référence HAR-ESTTEST01 affichée",
    "ok": true,
-   "detail": "Report request recorded — your reference: HAR-ESTTEST01"
+   "detail": "Estate report request recorded. HAR-ESTTEST01"
   },
   {
    "suite": "scan",

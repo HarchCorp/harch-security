@@ -24,7 +24,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 VIDEO = os.path.join(HERE, "assets", "video")
 CACHE = os.path.join(HERE, "assets", ".footage-cache")
-UA = {"User-Agent": "HarchSecurity-site-build/1.0 (contact@harchsecurity.tech)"}
+UA = {"User-Agent": "HarchSecurity-site-build/1.0 (amine@harchcorp.com)"}
 
 # direct upload URLs first (no redirect), Special:FilePath as fallback
 SOURCES = {

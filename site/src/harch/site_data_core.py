@@ -5,7 +5,7 @@ SITE = {
     "domain": "https://harchsecurity.tech",
     "brand": "Harch Security",
     "legal_name": "Harch Corp",
-    "email": "contact@harchsecurity.tech",
+    "email": "amine@harchcorp.com",
     "locales": ["en", "fr"],
 }
 

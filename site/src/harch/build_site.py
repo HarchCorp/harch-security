@@ -220,7 +220,11 @@ def _scan_client_js(loc):
         if (!out) return;
         out.hidden = false;
         if (p.ok && p.j && p.j.ok) {
-          out.textContent = S.rpt_done + " " + (p.j.ref || "");
+          // Chantier 44 : la note du serveur dit la vérité (rapport PDF
+          // envoyé automatiquement si configuré, sinon réponse humaine) —
+          // on l'affiche telle quelle, repli local sinon.
+          var note = (p.j.note && String(p.j.note).length > 10) ? String(p.j.note) : S.rpt_done;
+          out.textContent = note + " " + (p.j.ref || "");
           out.classList.add("scan-report-out--ok");
         } else {
           out.textContent = S.rpt_bad;
@@ -2294,6 +2298,10 @@ def build_sitemap(entries):
 INDEXNOW_KEY = "9c2f74e1a5d83b06f41a2c9d6e7b8a04"
 ROBOTS = """User-agent: *
 Allow: /
+# Chantier 44 : the ambient hero videos are heavy fetches that crawlers do
+# not need to replay (the poster images carry the visual). This keeps
+# search-bot traffic from burning edge requests on multi-megabyte assets.
+Disallow: /assets/video/
 
 Sitemap: https://harchsecurity.tech/sitemap.xml
 """
@@ -2386,7 +2394,7 @@ def main():
     # d'évaluation fournisseurs). Contact : le formulaire de contact du site
     # (fonction /api/lead, serveur-side) + l'adresse e-mail du domaine.
     W(".well-known/security.txt",
-      "Contact: mailto:contact@harchsecurity.tech\n"
+      "Contact: mailto:amine@harchcorp.com\n"
       "Contact: https://harchsecurity.tech/en/contact\n"
       "Expires: 2027-12-31T23:59:00Z\n"
       "Encryption: https://harchsecurity.tech/.well-known/security.txt\n"

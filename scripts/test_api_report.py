@@ -10,6 +10,8 @@
 4. Parc (Chantier 41) : source, résumé, dédoublonnage.
 5. PDF (Chantier 43) : rendu direct (structure, EN/FR, parc, sans constat,
    valeur > 96 caractères rejetée) + chemins HTTP format=pdf.
+6. E-mail sortant (Chantier 44) : non configuré → honnête ; configuré +
+   transport simulé → PDF joint envoyé ; échec transport → piste conservée.
 Exit 1 si échec.
 """
 import importlib.util
@@ -135,7 +137,8 @@ def test_estate():
         out = m.submit_report_request({"tokens": [t1, t2, t1], "email": "e@example.com", "elapsed_ms": 9000})
     finally:
         sys.stderr = old
-    record = _json.loads(cap.getvalue().split("[LEAD] ", 1)[1])
+    lead_line = cap.getvalue().split("[LEAD] ", 1)[1].split("\n", 1)[0]
+    record = _json.loads(lead_line)
     rec("estate: source=pqc-scan-report-estate", record.get("source") == "pqc-scan-report-estate", record.get("source"))
     es = record.get("estate_summary") or {}
     rec("estate: résumé (2 hôtes, 1 qv, 1 pq_kex)", es == {"hosts": 2, "quantum_vulnerable_hosts": 1, "pq_kex_hosts": 1}, str(es))
@@ -251,6 +254,117 @@ def test_pdf_http():
         srv.shutdown()
 
 
+def test_email_outbound():
+    """Chantier 44 : e-mail sortant du rapport (transport simulé).
+
+    1. Non configuré → email_sent False, note « enregistrée », piste stockée.
+    2. Configuré + transport local 200 → email_sent True ; le transport a reçu
+       Authorization Bearer, to = visiteur, pièce jointe = PDF valide.
+    3. Configuré + transport 500 → email_sent False MAIS piste stockée
+       (le ref est renvoyé — l'échec d'envoi ne perd jamais la piste).
+    """
+    import base64
+    import io
+    import threading
+    from http.server import HTTPServer, BaseHTTPRequestHandler
+
+    tok = m.make_token("example.com", 3, False,
+                       findings=[["sig", "sha256WithRSAEncryption", "qv"],
+                                 ["spki", "rsaEncryption (2048 bits)", "qv"],
+                                 ["kex", "classical only", "qv"]],
+                       kb="engine-v0.2.0")
+
+    # --- 1. non configuré
+    old_key = os.environ.pop("REPORT_EMAIL_API_KEY", None)
+    try:
+        out = m.submit_report_request({"token": tok, "email": "v@example.com",
+                                      "locale": "en", "elapsed_ms": 9000})
+    finally:
+        pass
+    rec("non configuré → email_sent False", out.get("email_sent") is False, out.get("email_sent"))
+    rec("non configuré : note « recorded »", "Report request recorded" in out.get("note", ""), out.get("note", "")[:60])
+
+    # --- 2. configuré + transport local qui répond 200
+    seen = {}
+
+    class Mock200(BaseHTTPRequestHandler):
+        def do_POST(self):
+            n = int(self.headers.get("Content-Length") or 0)
+            seen["auth"] = self.headers.get("Authorization") or ""
+            seen["body"] = self.rfile.read(n)
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", "2")
+            self.end_headers()
+            self.wfile.write(b"{}")
+
+        def log_message(self, fmt, *args):
+            pass
+
+    srv = HTTPServer(("127.0.0.1", 8769), Mock200)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    os.environ["REPORT_EMAIL_API_KEY"] = "re_test_key_0123456789"
+    os.environ["REPORT_EMAIL_API_URL"] = "http://127.0.0.1:8769/emails"
+    import importlib
+    try:
+        old, cap = sys.stderr, io.StringIO()
+        sys.stderr = cap
+        out = m.submit_report_request({"token": tok, "email": "v@example.com",
+                                      "locale": "en", "elapsed_ms": 9000})
+    finally:
+        sys.stderr = old
+        srv.shutdown()
+    rec("configuré + transport 200 → email_sent True", out.get("email_sent") is True, out.get("email_sent"))
+    rec("note « has just been sent »", "has just been sent" in out.get("note", ""), out.get("note", "")[:80])
+    rec("log [REPORT-EMAIL] sent", "[REPORT-EMAIL] sent" in cap.getvalue(), cap.getvalue()[:80])
+    rec("transport : Authorization Bearer", seen.get("auth") == "Bearer re_test_key_0123456789", seen.get("auth"))
+    try:
+        req = json.loads(seen.get("body") or b"{}")
+    except Exception:
+        req = {}
+    rec("transport : to = visiteur", req.get("to") == ["v@example.com"], req.get("to"))
+    rec("transport : sujet contient l'hôte", "example.com" in (req.get("subject") or ""), req.get("subject"))
+    att = (req.get("attachments") or [{}])[0]
+    try:
+        pdf = base64.b64decode(att.get("content") or "")
+    except Exception:
+        pdf = b""
+    rec("transport : pièce jointe = PDF valide", pdf.startswith(b"%PDF-") and len(pdf) > 500,
+        "len=%d" % len(pdf))
+    rec("transport : nom de fichier rapport", (att.get("filename") or "").startswith("harch-pqc-scan-example.com-"), att.get("filename"))
+
+    # --- 3. configuré + transport en échec (500) → piste conservée
+    class Mock500(BaseHTTPRequestHandler):
+        def do_POST(self):
+            self.send_response(500)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+
+        def log_message(self, fmt, *args):
+            pass
+
+    srv2 = HTTPServer(("127.0.0.1", 8770), Mock500)
+    threading.Thread(target=srv2.serve_forever, daemon=True).start()
+    os.environ["REPORT_EMAIL_API_URL"] = "http://127.0.0.1:8770/emails"
+    try:
+        old, cap = sys.stderr, io.StringIO()
+        sys.stderr = cap
+        out = m.submit_report_request({"token": tok, "email": "v@example.com",
+                                      "locale": "en", "elapsed_ms": 9000})
+    finally:
+        sys.stderr = old
+        srv2.shutdown()
+    rec("échec 500 → email_sent False", out.get("email_sent") is False, out.get("email_sent"))
+    rec("échec 500 : ref quand même renvoyé (piste conservée)", (out.get("ref") or "").startswith("HAR-"), out.get("ref"))
+    rec("échec 500 : piste stockée ([LEAD])", "[LEAD]" in cap.getvalue(), "")
+    rec("échec 500 : note « manually »", "reply manually" in out.get("note", ""), out.get("note", "")[:80])
+    rec("échec 500 : log [REPORT-EMAIL] failed", "[REPORT-EMAIL] failed" in cap.getvalue(), "")
+
+    # nettoyage : retour à l'état non configuré pour les autres tests
+    os.environ.pop("REPORT_EMAIL_API_KEY", None)
+    os.environ.pop("REPORT_EMAIL_API_URL", None)
+
+
 def main():
     print("== 1/3 tokens")
     test_tokens()
@@ -262,8 +376,10 @@ def main():
     test_estate()
     print("== 5/6 PDF rendu (Chantier 43)")
     test_pdf()
-    print("== 6/6 PDF HTTP (Chantier 43)")
+    print("== 6/7 PDF HTTP (Chantier 43)")
     test_pdf_http()
+    print("== 7/7 e-mail sortant (Chantier 44)")
+    test_email_outbound()
     bad = [r for r in results if not r[1]]
     print("\n%d/%d tests pass" % (len(results) - len(bad), len(results)))
     if bad:

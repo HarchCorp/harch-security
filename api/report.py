@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""api/report.py — Harch Security scan-result report intake (Chantiers 39/41/43).
+"""api/report.py — Harch Security scan-result report intake (Chantiers 39/41/43/44).
 
-Two rungs live here:
+Rungs live here:
 - Email-me-this-report (39/41): the visitor asks for the report by email;
   the request is validated against the scan token and stored as a lead
   (Blob when BLOB_STORE_ID exists, logged otherwise).
@@ -10,6 +10,11 @@ Two rungs live here:
   stored, nothing retained. The PDF shows only what the signed token
   carries (host, verdict counts, compact findings), so an edited report
   cannot carry this function's signature chain.
+- Outbound report email (44): when REPORT_EMAIL_API_KEY is set, the
+  "email me this report" step ALSO delivers the rendered PDF to the
+  visitor through a Resend-compatible HTTPS endpoint (pure stdlib).
+  Storage happens FIRST — a send failure never loses the lead — and the
+  response tells the visitor exactly whether the email went out.
 
 Token design (stateless, no DB, no PII in the token itself):
   token = base64url(payload) + "." + hex(hmac_sha256(secret, payload))
@@ -35,6 +40,20 @@ import uuid
 MAX_BODY = 12 * 1024        # Chantier 43: tokens now carry compact findings (estate ≈ 5 KB)
 MAX_TOKENS = 5            # estate scan: up to 5 hosts per report request
 TOKEN_TTL = 6 * 3600          # a scan result is valuable for 6 hours
+
+# Chantier 44 — outbound report email (optional, env-activated).
+# REPORT_EMAIL_API_KEY set → the rendered PDF is ALSO emailed to the visitor
+# through a Resend-compatible REST endpoint (pure stdlib HTTPS, one request,
+# PDF attached as base64). Unset (the default) → current behaviour: request
+# stored, a human replies. The response says which one happened — a send is
+# never claimed unless the provider accepted it. A send failure never loses
+# the lead: storage happens first, sending is attempted after.
+# REPORT_EMAIL_API_URL (default https://api.resend.com/emails) is read at
+# call time so tests can point the transport at a local mock;
+# REPORT_EMAIL_FROM lets the founder switch the verified sender (with
+# Resend's free tier the day-one address is onboarding@resend.dev until a
+# domain is verified there).
+REPORT_EMAIL_FROM = os.environ.get("REPORT_EMAIL_FROM", "Harch Security <onboarding@resend.dev>")
 
 def _derive_secret():
     """SCAN_TOKEN_SECRET if set; else derive from Vercel runtime env vars
@@ -196,7 +215,7 @@ PDF_COPY = {
            "certificates, algorithm usage, dependencies — ranked against the same schedule. "
            "Fixed fees, published."),
     tiers="Baseline €1,900 · Estate €4,900 · Regulated €12,500 (ex. VAT)",
-    offer="harchsecurity.tech/pqc-assessment", mail="contact@harchsecurity.tech",
+    offer="harchsecurity.tech/pqc-assessment", mail="amine@harchcorp.com",
     estate_t="Estate summary", e1="Host", e2="QV mechanisms", e3="PQ key exchange", e4="Verdict",
     yes="yes", no="no", exposed="Exposed", clean="Clean",
     est_line="%d host(s) scanned — %d carry a quantum-vulnerable finding, %d negotiate quantum-safe key exchange",
@@ -235,7 +254,7 @@ PDF_COPY = {
            "certificats, usages d'algorithmes, dépendances — classés au regard du même calendrier. "
            "Tarifs fixes, publiés."),
     tiers="Baseline 1 900 € · Estate 4 900 € · Regulated 12 500 € HT",
-    offer="harchsecurity.tech/pqc-assessment", mail="contact@harchsecurity.tech",
+    offer="harchsecurity.tech/pqc-assessment", mail="amine@harchcorp.com",
     estate_t="Synthèse du parc", e1="Hôte", e2="Mécanismes QV", e3="Échange PQ", e4="Verdict",
     yes="oui", no="non", exposed="Exposé", clean="Propre",
     est_line="%d hôte(s) scanné(s) — %d portent un constat vulnérable au quantique, %d négocient un échange quantique-sûr",
@@ -591,6 +610,78 @@ def render_scan_pdf(records, locale):
 # ---------------------------------------------------------------------------
 # shared lead-storage path (identical cascade to api/lead.py)
 # ---------------------------------------------------------------------------
+def _pdf_filename(records):
+    """Chantier 43/44: deterministic report filename from validated tokens."""
+    if len(records) == 1:
+        host = records[0].get("h") or "scan"
+        safe = "".join(ch for ch in host.lower() if ch.isalnum() or ch in ".-") or "scan"
+        date = time.strftime("%Y%m%d", time.gmtime(records[0].get("t") or time.time()))
+        return "harch-pqc-scan-%s-%s.pdf" % (safe, date)
+    return "harch-pqc-estate-%s.pdf" % time.strftime("%Y%m%d", time.gmtime())
+
+
+def send_report_email(email, records, locale):
+    """Chantier 44: email the rendered PDF to the visitor (defensive, honest).
+
+    Returns (sent_bool, detail). Requires REPORT_EMAIL_API_KEY; the transport
+    is a single HTTPS POST (Resend-compatible JSON + base64 attachment) to
+    REPORT_EMAIL_API_URL. Any failure returns (False, reason) — the caller
+    keeps the stored lead and tells the visitor the truth.
+    """
+    key = os.environ.get("REPORT_EMAIL_API_KEY", "")
+    if not key:
+        return False, "not_configured"
+    loc = "fr" if str(locale or "").strip().lower().startswith("fr") else "en"
+    try:
+        pdf = render_scan_pdf(records, loc)
+    except Exception as e:  # noqa: BLE001
+        return False, "pdf_error:%s" % str(e)[:80]
+    fname = _pdf_filename(records)
+    qv_hosts = sum(1 for r in records if (r.get("q") or 0) > 0)
+    if loc == "fr":
+        subject = "Rapport d'exposition post-quantique — %s" % (
+            records[0].get("h") if len(records) == 1 else "%d hôtes" % len(records))
+        body = ("Bonjour,\n\nVotre rapport d'exposition post-quantique est en pièce "
+                "jointe (%d hôte(s) porteur(s) de mécanismes vulnérables au quantique "
+                "sur %d analysé(s)). Il est issu de votre scan signé — aucun compte "
+                "n'est nécessaire, rien d'autre n'est conservé.\n\nCalendrier de "
+                "référence : NIST IR 8547 — dépréciation après 2030, interdiction "
+                "après 2035.\n\nHarch Security\nharchsecurity.tech/pqc-scan\n"
+                % (qv_hosts, len(records)))
+    else:
+        subject = "Post-quantum exposure report — %s" % (
+            records[0].get("h") if len(records) == 1 else "%d hosts" % len(records))
+        body = ("Hello,\n\nYour post-quantum exposure report is attached (%d of %d "
+                "scanned host(s) carry quantum-vulnerable mechanisms). It is rendered "
+                "from your signed scan — no account needed, nothing else retained.\n\n"
+                "Reference schedule: NIST IR 8547 — deprecated after 2030, disallowed "
+                "after 2035.\n\nHarch Security\nharchsecurity.tech/pqc-scan\n"
+                % (qv_hosts, len(records)))
+    payload = {
+        "from": REPORT_EMAIL_FROM,
+        "to": [email],
+        "subject": subject,
+        "text": body,
+        "attachments": [{"filename": fname,
+                         "content": base64.b64encode(pdf).decode("ascii")}],
+    }
+    import urllib.request
+    url = os.environ.get("REPORT_EMAIL_API_URL", "https://api.resend.com/emails")
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+        headers={"Authorization": "Bearer " + key,
+                 "Content-Type": "application/json; charset=utf-8"},
+        method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=15) as r:
+            return 200 <= r.status < 300, "http_%d" % r.status
+    except urllib.error.HTTPError as e:
+        return False, "http_%d" % e.code
+    except Exception as e:  # noqa: BLE001 — transport failure must not lose the lead
+        return False, "transport:%s" % str(e)[:80]
+
+
 def _store(record):
     import sys
     store_id = os.environ.get("BLOB_STORE_ID")
@@ -690,24 +781,79 @@ def submit_report_request(payload):
                               scanned_at=d.get("t")),
         )
     mode, detail = _store(record)
+    # Chantier 44 : storage first (a lead is never lost to a send failure),
+    # then attempt the outbound report email when configured. The response
+    # tells the visitor exactly which one happened.
+    sent, send_detail = send_report_email(email, results, locale)
     if len(results) > 1:
-        note = ("Estate report request recorded. The verdicts for all scanned "
-                "hosts are attached; we will reply to the email you gave, with "
-                "the estate findings and what the NIST IR 8547 schedule means "
-                "for each host." if locale == "en" else
-                "Demande de rapport de parc enregistrée. Les verdicts de tous les "
-                "hôtes scannés sont joints ; nous répondrons à l'e-mail indiqué, avec "
-                "les constats et ce que le calendrier NIST IR 8547 signifie pour "
-                "chaque hôte.")
+        if sent and locale == "en":
+            note = ("Estate report request recorded — and the PDF report for all "
+                    "%d scanned hosts has just been sent to the email you gave. "
+                    "Your reference is below; quote it in any follow-up."
+                    % len(results))
+        elif sent:
+            note = ("Demande de rapport de parc enregistrée — et le rapport PDF "
+                    "des %d hôtes scannés vient d'être envoyé à l'e-mail indiqué. "
+                    "Votre référence est ci-dessous ; citez-la dans tout suivi."
+                    % len(results))
+        elif send_detail == "not_configured" and locale == "en":
+            note = ("Estate report request recorded. The verdicts for all scanned "
+                    "hosts are attached; we will reply to the email you gave, with "
+                    "the estate findings and what the NIST IR 8547 schedule means "
+                    "for each host.")
+        elif send_detail == "not_configured":
+            note = ("Demande de rapport de parc enregistrée. Les verdicts de tous les "
+                    "hôtes scannés sont joints ; nous répondrons à l'e-mail indiqué, avec "
+                    "les constats et ce que le calendrier NIST IR 8547 signifie pour "
+                    "chaque hôte.")
+        elif locale == "en":
+            note = ("Estate report request recorded. The automatic email could not "
+                    "be delivered, so we will reply manually to the email you gave.")
+        else:
+            note = ("Demande de rapport de parc enregistrée. L'envoi automatique n'a "
+                    "pas abouti ; nous répondrons manuellement à l'e-mail indiqué.")
     else:
-        note = ("Report request recorded. The scan verdict is attached; we will "
-                "reply to the email you gave, with the findings and what the "
-                "NIST IR 8547 schedule means for the scanned host." if locale == "en" else
-                "Demande de rapport enregistrée. Le verdict du scan est joint ; nous "
-                "répondrons à l'e-mail indiqué, avec les constats et ce que le calendrier "
-                "NIST IR 8547 signifie pour l'hôte scanné.")
+        if sent and locale == "en":
+            note = ("Report request recorded — and the PDF report has just been "
+                    "sent to the email you gave. Your reference is below; quote it "
+                    "in any follow-up.")
+        elif sent:
+            note = ("Demande de rapport enregistrée — et le rapport PDF vient "
+                    "d'être envoyé à l'e-mail indiqué. Votre référence est "
+                    "ci-dessous ; citez-la dans tout suivi.")
+        elif send_detail == "not_configured" and locale == "en":
+            note = ("Report request recorded. The scan verdict is attached; we will "
+                    "reply to the email you gave, with the findings and what the "
+                    "NIST IR 8547 schedule means for the scanned host.")
+        elif send_detail == "not_configured":
+            note = ("Demande de rapport enregistrée. Le verdict du scan est joint ; nous "
+                    "répondrons à l'e-mail indiqué, avec les constats et ce que le calendrier "
+                    "NIST IR 8547 signifie pour l'hôte scanné.")
+        elif locale == "en":
+            note = ("Report request recorded. The automatic email could not be "
+                    "delivered, so we will reply manually to the email you gave.")
+        else:
+            note = ("Demande de rapport enregistrée. L'envoi automatique n'a pas "
+                    "abouti ; nous répondrons manuellement à l'e-mail indiqué.")
+    if sent:
+        try:
+            import sys
+            sys.stderr.write("[REPORT-EMAIL] sent ref=%s to=%s file=%s\n"
+                             % (ref, email, _pdf_filename(results)))
+        except Exception:
+            pass
+    elif send_detail != "not_configured":
+        # not_configured is the default state, not a failure — stay quiet;
+        # a real transport failure is logged so the founder can trace it.
+        try:
+            import sys
+            sys.stderr.write("[REPORT-EMAIL] failed ref=%s to=%s reason=%s\n"
+                             % (ref, email, send_detail))
+        except Exception:
+            pass
     return dict(ok=True, ref=ref, storage_mode=mode, storage_detail=detail,
-                received_at=received_at, note=note)
+                received_at=received_at, email_sent=bool(sent),
+                note=note)
 
 
 class handler(BaseHTTPRequestHandler):
