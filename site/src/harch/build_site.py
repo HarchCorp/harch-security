@@ -2235,6 +2235,8 @@ def build_sitemap(entries):
     out.append("</urlset>")
     return "\n".join(out) + "\n"
 
+# Chantier 42 : clé IndexNow (32 hex, publique par protocole, fixe)
+INDEXNOW_KEY = "9c2f74e1a5d83b06f41a2c9d6e7b8a04"
 ROBOTS = """User-agent: *
 Allow: /
 
@@ -2315,6 +2317,14 @@ def main():
     W("index.html", root_redirect())
     W("404.html", render_404())
     W("robots.txt", ROBOTS)
+    # Chantier 42 (acquisition) : IndexNow — soumission auto-déclarée des URLs
+    # aux moteurs participants (Bing, Yandex, Seznam…), SANS compte : la clé
+    # est publique par protocole (le fichier {clé}.txt à la racine prouve la
+    # propriété du domaine). Google n'y participe pas — Search Console reste
+    # le levier fondateur ; IndexNow ouvre l'autre moitié du réseau dès
+    # maintenant. La clé est fixe : la régénérer invaliderait les
+    # soumissions précédentes.
+    W(INDEXNOW_KEY + ".txt", INDEXNOW_KEY)
     # Chantier 40 (RFC 9116) : security.txt — canal de divulgation
     # responsable. Pour un éditeur de sécurité, son absence est un signal
     # négatif (mentionné par les clients potentiels et certains référentiels
