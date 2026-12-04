@@ -1,6 +1,6 @@
 # MASTER ECOSYSTEM STATE — HarchCorp
 
-> Lead-agent coordination file. Last updated: 2026-12-05 (session 4 — chantier 46: reproducible engine output + dataset sync CI on both sides). One state file per repository lives at
+> Lead-agent coordination file. Last updated: 2026-12-05 (session 4 — chantier 46: reproducible engine output + dataset sync CI; chantier 47: sentinel cross-run enrichment + store purity). One state file per repository lives at
 > that repository's root (see table). This file is the single cross-repo view.
 
 ## What the ecosystem is
@@ -142,6 +142,33 @@ domain root — no founder account needed). Engines reached: Bing, Yandex,
 Seznam, Naver, Yep. Google is NOT part of IndexNow — Search Console remains
 founder-gated. Web search confirms /en/blog, /en/terms, /en/partners are
 already indexed somewhere. Trace: qa/indexnow_submission.json.
+
+### Chantier 47 — sentinel cross-run enrichment + store purity (2026-12-05)
+
+Trigger: the 2026-12-04 15:14 UTC sentinel ingest run **failed** at the
+test step — investigation found two correlated defects, both fixed in
+`0981d0b` (roadmap rank 7 closed, CI re-green, ingest workflow_dispatch
+run triggered to close the data gap):
+
+- **Store purity** — `publish()` never reset the SQLite cache; on the CI
+  runner the real ingest step had populated `pipeline/intel.db`, then the
+  test suite (DATA monkeypatched, DB not) leaked 1965 foreign rows into its
+  tmp index. Now `Store.reset()` runs first: publish is a pure function of
+  (committed snapshot, fresh records); removed records no longer resurrect
+  from cache; outage tests patch `cli.DB` for full isolation.
+- **Cross-run enrichment** — a CVE entering KEV after leaving the NVD
+  window overwrote the NVD record (same rec_id), losing
+  CVSS/summary/references. `normalize.merge_cross_run()` applies the
+  ADR-S002 `_merge_vuln` rules in every direction: the record becomes
+  corroborated, NVD technical data retained, CISA corroboration added.
+- **Total-outage alert** — the abort guard emits a
+  `::error::title=SENTINEL TOTAL OUTAGE` annotation (explicit cause in the
+  scheduled-run failure email / Actions page).
+
+Verification: 53/53 tests (44+9), real-data e2e on a scratch copy (1811
+KEV / 118 NVD / 25 CERT-FR / 25 DGSSI / 10 Talos / 9 observatory → 2053
+files = index = stats, validate PASS, site rebuild 1974 pages, the 4
+existing corroborated records kept their CVSS), CI green on 0981d0b.
 
 ### Session 4 — 2026-12-05 (chantier 46 — roadmap rank 5: dataset sync machine-enforced)
 
