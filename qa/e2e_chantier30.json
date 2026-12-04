@@ -1,12 +1,12 @@
 {
- "base": "http://127.0.0.1:8092",
- "passed": 51,
- "total": 51,
+ "base": "http://127.0.0.1:8093",
+ "passed": 65,
+ "total": 65,
  "results": [
   {
    "suite": "pages",
    "device": "desktop",
-   "name": "32 pages × 2 locales : h1, console, 4xx, overflow",
+   "name": "34 pages × 2 locales : h1, console, 4xx, overflow",
    "ok": true,
    "detail": "[]"
   },
@@ -221,6 +221,104 @@
    "detail": "ok"
   },
   {
+   "suite": "offer",
+   "device": "shared",
+   "name": "[en] titre h1 de l'offre",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "offer",
+   "device": "shared",
+   "name": "[en] trois niveaux : Baseline présent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "offer",
+   "device": "shared",
+   "name": "[en] tarif publié €1,900",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "offer",
+   "device": "shared",
+   "name": "[en] bandeau statut",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "offer",
+   "device": "shared",
+   "name": "[en] intégrité défensive",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "offer",
+   "device": "shared",
+   "name": "[en] CTA → /contact?topic=audit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "offer",
+   "device": "shared",
+   "name": "[en] JSON-LD Service",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "suite": "offer",
+   "device": "shared",
+   "name": "[fr] titre h1 de l'offre",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "offer",
+   "device": "shared",
+   "name": "[fr] trois niveaux : Baseline présent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "offer",
+   "device": "shared",
+   "name": "[fr] tarif publié 1 900 €",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "offer",
+   "device": "shared",
+   "name": "[fr] bandeau statut",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "offer",
+   "device": "shared",
+   "name": "[fr] intégrité défensive",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "offer",
+   "device": "shared",
+   "name": "[fr] CTA → /contact?topic=audit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "offer",
+   "device": "shared",
+   "name": "[fr] JSON-LD Service",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
    "suite": "service",
    "device": "shared",
    "name": "[en] inclus : Cryptographic inventory on the authorize",
@@ -342,21 +440,21 @@
   {
    "suite": "sitemap",
    "device": "shared",
-   "name": "9 URLs chantier 30 présentes + hreflang",
+   "name": "11 URLs chantier 30 présentes + hreflang",
    "ok": true,
    "detail": "[]"
   },
   {
    "suite": "crawl",
    "device": "shared",
-   "name": "63 liens internes de la page branche répondent < 400",
+   "name": "64 liens internes de la page branche répondent < 400",
    "ok": true,
    "detail": "[]"
   },
   {
    "suite": "pages",
    "device": "mobile",
-   "name": "32 pages × 2 locales : h1, console, 4xx, overflow",
+   "name": "34 pages × 2 locales : h1, console, 4xx, overflow",
    "ok": true,
    "detail": "[]"
   }

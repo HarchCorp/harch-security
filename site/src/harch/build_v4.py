@@ -38,6 +38,7 @@ from template import esc, u, page, hero, section, cards, list_block, faq, link_c
 import site_data_core as C
 import site_data_sections as SEC
 import site_data_crypto as CR
+import site_data_offers as OFF
 
 OUT = build_site.OUT
 W = build_site.W
@@ -55,6 +56,25 @@ def render_pricing(loc):
                 u(loc, "/get-started"), ui["buttons"]["demo"],
                 u(loc, "/contact"), ui["buttons"]["contact"], film="1085656")
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
+    # Chantier 35 : premier tarif publié — l'évaluation PQC à tarif fixe,
+    # mise en avant depuis la page tarifs (les deux langues).
+    if loc == "fr":
+        _of_k = "Premier tarif publié"
+        _of_t = "Évaluation d'exposition post-quantique — trois niveaux à tarif fixe (1 900 / 4 900 / 12 500 € HT)"
+        _of_d = ("Un périmètre défini, un rapport écrit, un tarif publié : la forme d'engagement la plus simple "
+                 "à décider. Voir l'offre complète — périmètres, livrables et modalités.")
+        _of_l = "Voir l'offre"
+    else:
+        _of_k = "First published fee"
+        _of_t = "Post-Quantum Exposure Assessment — three fixed-fee tiers (€1,900 / €4,900 / €12,500 ex. VAT)"
+        _of_d = ("One defined scope, one written report, one published fee: the simplest engagement to decide on. "
+                 "See the full offer — scopes, deliverables and terms.")
+        _of_l = "See the offer"
+    body += ('<section class="section reveal"><div class="container">'
+             '<div class="offer-strip"><div><p class="offer-k">%s</p>'
+             '<h3 class="offer-t">%s</h3><p class="offer-d">%s</p></div>'
+             '<a class="btn btn-primary" href="%s"><span>%s</span></a></div></div></section>') % (
+        esc(_of_k), esc(_of_t), esc(_of_d), u(loc, "/pqc-assessment"), esc(_of_l))
     # ---- Interactive engagement estimator: three chip groups -> recommended model
     if loc == "fr":
         est_t = "Estimateur d'engagement"; est_s = "Trois questions, une orientation — le modèle d'engagement qui correspond à votre besoin."
@@ -109,6 +129,76 @@ def render_pricing(loc):
     return page(loc, "/pricing", d["title"] + BRAND_TAIL[loc],
                 cut(d["claim"] + " " + d["intro"]),
                 body, [(d["title"], None)])
+
+# ---------------------------------------------------------------------------
+# Chantier 35 : offre commerciale — évaluation PQC à tarif fixe.
+# Première page avec tarifs publiés (politique : tarifs fixes publiés pour
+# des engagements à périmètre défini, hors TVA, honnêteté sur le statut).
+# ---------------------------------------------------------------------------
+def render_pqc_offer(loc):
+    d = OFF.PQC_ASSESS[loc]; ui = C.UI[loc]
+    eyebrow = d["eyebrow"]
+    # CTA primaire : pré-route le sujet « audit » du formulaire de contact.
+    body = hero(loc, eyebrow, d["title"], d["claim"],
+                u(loc, "/contact") + "?topic=audit",
+                "Book the Baseline tier" if loc == "en" else "Réserver le niveau Baseline",
+                u(loc, "/services/pqc-readiness"), ui["buttons"]["learn_more"])
+    # — statut honnête (convention du site : bandeau sous le hero)
+    body += ('<section class="section status-band" aria-label="%s">'
+             '<div class="container"><div class="status-in">'
+             '<span class="status-k">%s</span>'
+             '<div><p class="status-t">%s</p><p class="status-d">%s</p></div>'
+             '</div></div></section>') % (
+        esc("Status" if loc == "en" else "Statut"),
+        esc("Status" if loc == "en" else "Statut"),
+        esc(d["status_t"]), esc(d["status_d"]))
+    body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
+    # — les trois niveaux à tarif publié : cartes avec prix en avant
+    tiers_t = "Published fees — pick a scope" if loc == "en" else "Tarifs publiés — choisissez un périmètre"
+    tiers_s = d["vat_note"]
+    tier_cells = []
+    for name, price, scope, blurb, (dur, items) in d["tiers"]:
+        lis = "".join('<li><span aria-hidden="true">✓</span>%s</li>' % esc(x) for x in items)
+        tier_cells.append(
+            '<article class="card tier-card">'
+            '<p class="tier-name">%s</p>'
+            '<p class="tier-price"><span>%s</span></p>'
+            '<p class="tier-scope">%s</p>'
+            '<p class="tier-blurb">%s</p>'
+            '<p class="tier-dur">%s</p>'
+            '<ul class="tier-list">%s</ul>'
+            '<a class="btn btn-primary" href="%s"><span>%s</span></a>'
+            '</article>' % (
+                esc(name), esc(price), esc(scope), esc(blurb), esc(dur), lis,
+                u(loc, "/contact") + "?topic=audit",
+                esc("Book this tier" if loc == "en" else "Réserver ce niveau")))
+    tier_grid = '<div class="grid cards tier-grid">%s</div>' % "".join(tier_cells)
+    body += section(tiers_t, tier_grid, sub=tiers_s)
+    # — note de crédibilité : pourquoi moins cher que les grands cabinets
+    body += ('<section class="section reveal prose-sec"><div class="container">'
+             '<div class="section-head"><h2>%s</h2></div>'
+             '<div class="prose"><p>%s</p></div></div></section>') % (
+        esc("Why these fees" if loc == "en" else "Pourquoi ces tarifs"),
+        esc(d["cred_note"]))
+    # — comment se passe un tarif fixe (liste numérotée 01-04)
+    body += section(d["engage_t"], list_block(d["engage"], numbered=True), cls="alt")
+    # — comparaison de marché (recherche datée, sources publiques)
+    body += section(d["benchmarks_t"], list_block(d["benchmarks"]), cls="alt" if loc == "fr" else "")
+    # — FAQ + JSON-LD (Service + FAQPage, convention Chantier 24 Axe 5)
+    body += section(ui["sections"]["faq"], faq(d["faq"]), cls="alt")
+    _ld = [{"@context": "https://schema.org", "@type": "Service",
+            "name": d["title"], "description": cut(d["claim"] + " " + d["intro"]),
+            "provider": {"@type": "Organization", "name": "Harch Security", "url": "https://harchsecurity.tech/"},
+            "areaServed": ["MA", "FR", "Global"],
+            "serviceType": "Cybersecurity professional service"}]
+    _ld.append({"@context": "https://schema.org", "@type": "FAQPage",
+                "mainEntity": [{"@type": "Question", "name": q,
+                                "acceptedAnswer": {"@type": "Answer", "text": a}}
+                               for q, a in d["faq"]]})
+    return page(loc, "/pqc-assessment", d["title"] + BRAND_TAIL[loc],
+                cut(d["claim"] + " " + d["intro"]),
+                body, [("Pricing", "/pricing"), (d["title"], None)],
+                ld=build_site._ld_jsonld(_ld))
 
 def render_support(loc):
     d = SEC.SUPPORT[loc]; ui = C.UI[loc]
@@ -436,6 +526,9 @@ for loc in ("en", "fr"):
     # Chantier 30 : hub de la branche Cryptographic Intelligence
     W("%s/crypto-intelligence.html" % loc, render_crypto_division(loc))
     new_entries.append(("/crypto-intelligence", "0.8"))
+    # Chantier 35 : offre d'évaluation PQC à tarif fixe
+    W("%s/pqc-assessment.html" % loc, render_pqc_offer(loc))
+    new_entries.append(("/pqc-assessment", "0.9"))
 
 # ---------------------------------------------------------------------------
 # v8: site search index — scan built pages, extract title + description
@@ -444,11 +537,13 @@ SECTION_LABEL = {
     "fr": {"products": "Produits", "solutions": "Solutions", "services": "Services",
            "industries": "Secteurs", "resources": "Ressources", "blog": "Blog",
            "partners": "Partenaires", "company": "Entreprise", "home": "Accueil",
-           "crypto-intelligence": "Intelligence cryptographique"},
+           "crypto-intelligence": "Intelligence cryptographique",
+           "pqc-assessment": "Offre"},
     "en": {"products": "Products", "solutions": "Solutions", "services": "Services",
            "industries": "Industries", "resources": "Resources", "blog": "Blog",
            "partners": "Partners", "company": "Company", "home": "Home",
-           "crypto-intelligence": "Cryptographic Intelligence"},
+           "crypto-intelligence": "Cryptographic Intelligence",
+           "pqc-assessment": "Offer"},
 }
 
 def _build_search_index():

@@ -1112,6 +1112,22 @@ def render_service(loc, s):
         esc("Régime cible — engagements sur périmètre" if loc == "fr" else "Target regime — scoped engagements"),
         esc(sv_st))
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
+    # Chantier 35 : renvoi vers l'offre à tarif fixe depuis la page du service
+    # PQC — même méthodologie, périmètre pré-établi, tarif publié.
+    if s["slug"] == "pqc-readiness":
+        if loc == "fr":
+            _ofk = "Tarif publié"
+            _oft = "Cette revue existe aussi en trois niveaux à tarif fixe : 1 900 / 4 900 / 12 500 € HT."
+            _ofl = "Voir l'offre à tarif fixe"
+        else:
+            _ofk = "Published fee"
+            _oft = "This review is also available as three fixed-fee tiers: €1,900 / €4,900 / €12,500 ex. VAT."
+            _ofl = "See the fixed-fee offer"
+        body += ('<section class="section" style="padding-top:0"><div class="container">'
+                 '<div class="offer-strip"><div><p class="offer-k">%s</p>'
+                 '<h3 class="offer-t">%s</h3></div>'
+                 '<a class="btn btn-primary" href="%s"><span>%s</span></a></div></div></section>') % (
+            esc(_ofk), esc(_oft), u(loc, "/pqc-assessment"), esc(_ofl))
     # Chantier 24 (Axe 3) : maillage contextuel — chaque prestation renvoie
     # à la méthodologie documentée (phases, livrables, règles d'autorisation).
     if loc == "fr":

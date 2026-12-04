@@ -39,6 +39,7 @@ MOBILE = {"viewport": {"width": 375, "height": 667}, "is_mobile": True, "has_tou
 
 PAGES = [
     "/crypto-intelligence",
+    "/pqc-assessment",
     "/services/pqc-readiness",
     "/blog", "/blog/nist-ir-8547-what-changes",
     "/blog/cryptographic-inventory-where-rsa-hides",
@@ -180,6 +181,29 @@ def run_suite(browser, device, ctx_opts):
             ok = lds is not None and any(d.get("@type") == "FAQPage" for d in lds)
             record("hub", "[%s] JSON-LD FAQPage valide" % loc, ok, err or "ok")
 
+        # ------------------------------------------ 3bis. offre PQC à tarif fixe (chantier 35)
+        for loc, t1, t3, fee in (
+            ("en", "Post-Quantum Exposure Assessment", "Baseline", "€1,900"),
+            ("fr", "Évaluation d'exposition post-quantique", "Baseline", "1 900 €"),
+        ):
+            page.goto(BASE + "/" + loc + "/pqc-assessment", wait_until="load")
+            page.wait_for_timeout(200)
+            body = page.content()
+            record("offer", "[%s] titre h1 de l'offre" % loc, t1 in body, "")
+            record("offer", "[%s] trois niveaux : %s présent" % (loc, t3), t3 in body, "")
+            record("offer", "[%s] tarif publié %s" % (loc, fee), fee in body, "")
+            # statut honnête + intégrité défensive
+            ok = ("Scoped engagements — delivered today" in body) if loc == "en" else ("Engagements à périmètre — livrés aujourd'hui" in body)
+            record("offer", "[%s] bandeau statut" % loc, ok, "")
+            ok = ("We do not attempt to break" in body) if loc == "en" else ("Nous ne tentons pas de casser" in body)
+            record("offer", "[%s] intégrité défensive" % loc, ok, "")
+            # CTA de réservation pré-route le sujet audit
+            record("offer", "[%s] CTA → /contact?topic=audit" % loc,
+                   'href="/%s/contact?topic=audit"' % loc in body, "")
+            lds, err = valid_jsonld(page)
+            ok = lds is not None and any(d.get("@type") == "Service" for d in lds)
+            record("offer", "[%s] JSON-LD Service" % loc, ok, err or "ok")
+
         # ------------------------------------------ 3. service pqc-readiness
         for loc, inc, exc, pre in (
             ("en", "Cryptographic inventory on the authorized scope",
@@ -243,6 +267,8 @@ def run_suite(browser, device, ctx_opts):
         expected = [
             "https://harchsecurity.tech/en/crypto-intelligence",
             "https://harchsecurity.tech/fr/crypto-intelligence",
+            "https://harchsecurity.tech/en/pqc-assessment",
+            "https://harchsecurity.tech/fr/pqc-assessment",
             "https://harchsecurity.tech/en/services/pqc-readiness",
             "https://harchsecurity.tech/fr/services/pqc-readiness",
             "https://harchsecurity.tech/en/blog/nist-ir-8547-what-changes",

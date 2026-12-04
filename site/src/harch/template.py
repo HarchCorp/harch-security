@@ -301,11 +301,11 @@ def _nav(loc, path=""):
     if loc == "fr":
         r1h = "Apprendre"; r1 = [("Ressources", "resources"), ("Glossaire de la cybersécurité", "resources/glossary"), ("Blog", "blog"), ("Intelligence cryptographique", "crypto-intelligence")]
         r2h = "Offres & entreprise"
-        r2 = [("Offres et modèles d'engagement", "pricing"), ("Méthode d'intervention", "method"), ("Assistance", "support"), ("Conformité", "compliance"), ("Démarrer", "get-started")]
+        r2 = [("Offres et modèles d'engagement", "pricing"), ("Évaluation PQC — tarifs publiés", "pqc-assessment"), ("Méthode d'intervention", "method"), ("Assistance", "support"), ("Conformité", "compliance"), ("Démarrer", "get-started")]
     else:
         r1h = "Learn"; r1 = [("Resources", "resources"), ("Cybersecurity glossary", "resources/glossary"), ("Blog", "blog"), ("Cryptographic Intelligence", "crypto-intelligence")]
         r2h = "Plans & company"
-        r2 = [("Pricing and engagement models", "pricing"), ("Engagement method", "method"), ("Support", "support"), ("Compliance", "compliance"), ("Get started", "get-started")]
+        r2 = [("Pricing and engagement models", "pricing"), ("PQC assessment — published fees", "pqc-assessment"), ("Engagement method", "method"), ("Support", "support"), ("Compliance", "compliance"), ("Get started", "get-started")]
     resources_mega = (
         '<div class="mega mega-two"><div class="mega-cols">'
         '<div class="mega-col"><p class="mega-col-h">%s</p><ul>%s</ul></div>'
@@ -1291,7 +1291,9 @@ def _footer(loc, path=""):
                    ("Méthode", "/method"), ("Intelligence cryptographique", "/crypto-intelligence"),
                    ("Ressources", "/resources"), ("Secteurs", "/industries"), ("Partenaires", "/partners")]
         comp_h = "Nous rejoindre"
-        col_comp = [("Carrières", "/careers"), ("Offres", "/pricing"), ("Démarrer", "/get-started")]
+        col_comp = [("Carrières", "/careers"), ("Offres", "/pricing"),
+                    ("Évaluation PQC — tarifs publiés", "/pqc-assessment"),
+                    ("Démarrer", "/get-started")]
         loc_h = "Implantations"
         loc_items = ["Maroc", "Global — à distance"]
         leg_h = "Informations légales"
@@ -1310,7 +1312,9 @@ def _footer(loc, path=""):
                    ("Method", "/method"), ("Cryptographic Intelligence", "/crypto-intelligence"),
                    ("Resources", "/resources"), ("Industries", "/industries"), ("Partners", "/partners")]
         comp_h = "Join us"
-        col_comp = [("Careers", "/careers"), ("Pricing", "/pricing"), ("Get started", "/get-started")]
+        col_comp = [("Careers", "/careers"), ("Pricing", "/pricing"),
+                    ("PQC assessment — published fees", "/pqc-assessment"),
+                    ("Get started", "/get-started")]
         loc_h = "Locations"
         loc_items = ["Morocco", "Global — remote"]
         leg_h = "Legals"
@@ -1371,7 +1375,7 @@ LD_ORG = ('{"@context":"https://schema.org","@type":"Organization","name":"Harch
 # son ambiance, jamais une couleur de marque globale.
 _SCENE_BY_PREFIX = [
     ("", "sahara"), ("/products", "earth"), ("/solutions", "sky"),
-    ("/crypto-intelligence", "night"),
+    ("/crypto-intelligence", "night"), ("/pqc-assessment", "sahara"),
     ("/services", "dusk"), ("/industries", "terra"), ("/resources", "night"),
     ("/blog", "night"), ("/partners", "earth"), ("/pricing", "sahara"),
     ("/support", "dusk"), ("/compliance", "earth"), ("/contact", "void"),
