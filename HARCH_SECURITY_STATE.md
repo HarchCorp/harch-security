@@ -2,7 +2,7 @@
 
 ## Status
 
-Healthy — 296-page deterministic bilingual site, build/tests/E2E green; 3 real bugs fixed this session (duplicate sitemap URLs, repo-root build clobbering production `vercel.json`, missing honesty labels on product-domain pages). Last updated 2026-12-04.
+Healthy — 298-page deterministic bilingual site, build/tests/E2E green; **Chantier 35 (2026-12-04): the site's first published fees** — a fixed-fee PQC assessment offer at `/pqc-assessment` (EN/FR), wired into nav/footer/pricing/service pages with a contact-intake route (`?topic=audit`). Last updated 2026-12-04.
 
 ## What the project is
 
@@ -39,6 +39,7 @@ All verified by re-running build + test_build.sh + 51/51 E2E + independent audit
 1. `e63e5f2` — `fix(seo)` : sitemap v4 URLs duplicated (each of the 13 v4 paths was recorded once per locale in the writing loop, then emitted once per locale again → every v4 URL twice; 320 `<url>` blocks → 294, zero duplicates; final print now correctly says 26 new pages). Site: `site/src/harch/build_v4.py`.
 2. `5472f06` — `fix(contenu — honnêteté)` : the 7 product-domain pages (`/en|fr/products/{network-security,sase-zero-trust,endpoint-xdr,security-operations,cloud-security,identity-security,ai-security}`) claimed "Complete coverage across N capabilities" with no honesty label while the hub and all 31 capability pages carry one; added the standard "In development / En développement" status band (same markup/copy family as the products hub). Site: `site/src/harch/build_site.py` (`render_group_hub`).
 3. `fa1c3cf` — `fix(build)` : (a) `_default_out()` returned the repo root instead of its `dist/`, so the README-documented `python3 site/src/harch/build_site.py` dumped 300+ files at the repo root and overwrote the production `vercel.json` with the generator's embedded stale copy (verified live: the embedded copy lacks the `pip install imageio-ffmpeg` fallback from commit 44cd502 — a push after such a run would have broken the Vercel build); (b) removed the stale embedded `VERCEL` constant and its write into `dist/` (it was publicly served at `/vercel.json` — 200 — with outdated content). README output-dir sentence updated.
+4. `ebe48f4` — `feat(commerce — chantier 35)` : **first published fees on the site** — new page `/pqc-assessment` (EN/FR): fixed-fee Post-Quantum Exposure Assessment, three tiers (Baseline €1,900 / Estate €4,900 / Regulated €12,500 ex. VAT), each with scope, deliverables list, duration and explicit defensive boundary; honesty status band ("Scoped engagements — delivered today"; CryptoMap = laboratory prototype; no client track record claimed); market-benchmark section sourced from same-day research; full fee credited to a follow-on engagement within 60 days. Conversion wiring: hero + tier CTAs → `/contact?topic=audit` (preselects the intake form), offer strip on `/pricing` and on `/services/pqc-readiness`, Resources mega-menu + footer links, sitemap priority 0.9 with hreflang. New module `site_data_offers.py`, renderer `render_pqc_offer` (build_v4.py), `.tier-*`/`.offer-strip` CSS. E2E extended: 65/65.
 
 ## Tests & verification (commands + results)
 
