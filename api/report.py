@@ -27,7 +27,8 @@ import os
 import time
 import uuid
 
-MAX_BODY = 2 * 1024
+MAX_BODY = 4 * 1024
+MAX_TOKENS = 5            # estate scan: up to 5 hosts per report request
 TOKEN_TTL = 6 * 3600          # a scan result is valuable for 6 hours
 
 def _derive_secret():
@@ -118,13 +119,42 @@ def _store(record):
 
 
 def submit_report_request(payload):
-    """Validate the scan token + email, store the request. Returns the response."""
+    """Validate the scan token(s) + email, store the request. Returns the response.
+
+    Chantier 41: `payload["tokens"]` may carry up to 5 scan tokens (estate
+    scan). The record then stores the per-host verdicts plus an estate
+    summary — a lead pre-qualified across its estate, not one host.
+    A single `token` keeps the previous single-host record shape.
+    """
     if not isinstance(payload, dict):
         raise ValueError("bad_payload")
-    token = payload.get("token") or ""
-    data = check_token(token)
-    if data is None:
-        raise ValueError("token")
+    # --- token(s): single (legacy) or batch (estate, max 5)
+    batch = payload.get("tokens")
+    results = []
+    if isinstance(batch, list) and batch:
+        if len(batch) > MAX_TOKENS:
+            raise ValueError("tokens")
+        for tok in batch:
+            if not isinstance(tok, str):
+                raise ValueError("token")
+            d = check_token(tok)
+            if d is None:
+                raise ValueError("token")
+            results.append(d)
+        # dedupe by host (a visitor re-scanning the same host adds nothing)
+        seen = set()
+        dedup = []
+        for d in results:
+            if d["h"] not in seen:
+                seen.add(d["h"])
+                dedup.append(d)
+        results = dedup
+    else:
+        token = payload.get("token") or ""
+        data = check_token(token)
+        if data is None:
+            raise ValueError("token")
+        results = [data]
     email = (payload.get("email") or "").strip()
     if not isinstance(email, str) or len(email) > 254 or "@" not in email \
             or "." not in email.split("@")[-1] or " " in email:
@@ -140,24 +170,50 @@ def submit_report_request(payload):
     if elapsed_ms and elapsed_ms < 2500:
         raise ValueError("spam")
     ref = "HAR-" + uuid.uuid4().hex[:10].upper()
-    record = dict(
-        ref=ref,
-        received_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        source="pqc-scan-report",
-        locale=locale, email=email,
-        scanned_host=data["h"],
-        scan_verdict=dict(quantum_vulnerable=data.get("q"), pq_kex=data.get("p"),
-                          scanned_at=data.get("t")),
-    )
+    received_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    if len(results) > 1:
+        # estate record: per-host verdicts + summary
+        hosts = [dict(host=d["h"], quantum_vulnerable=d.get("q"), pq_kex=d.get("p"),
+                      scanned_at=d.get("t")) for d in results]
+        qv_hosts = sum(1 for h in hosts if h["quantum_vulnerable"])
+        pq_hosts = sum(1 for h in hosts if h["pq_kex"])
+        record = dict(
+            ref=ref, received_at=received_at,
+            source="pqc-scan-report-estate",
+            locale=locale, email=email,
+            scanned_hosts=hosts,
+            estate_summary=dict(hosts=len(hosts), quantum_vulnerable_hosts=qv_hosts,
+                                pq_kex_hosts=pq_hosts),
+        )
+    else:
+        d = results[0]
+        record = dict(
+            ref=ref, received_at=received_at,
+            source="pqc-scan-report",
+            locale=locale, email=email,
+            scanned_host=d["h"],
+            scan_verdict=dict(quantum_vulnerable=d.get("q"), pq_kex=d.get("p"),
+                              scanned_at=d.get("t")),
+        )
     mode, detail = _store(record)
-    note = ("Report request recorded. The scan verdict is attached; we will "
-            "reply to the email you gave, with the findings and what the "
-            "NIST IR 8547 schedule means for the scanned host." if locale == "en" else
-            "Demande de rapport enregistrée. Le verdict du scan est joint ; nous "
-            "répondrons à l'e-mail indiqué, avec les constats et ce que le calendrier "
-            "NIST IR 8547 signifie pour l'hôte scanné.")
+    if len(results) > 1:
+        note = ("Estate report request recorded. The verdicts for all scanned "
+                "hosts are attached; we will reply to the email you gave, with "
+                "the estate findings and what the NIST IR 8547 schedule means "
+                "for each host." if locale == "en" else
+                "Demande de rapport de parc enregistrée. Les verdicts de tous les "
+                "hôtes scannés sont joints ; nous répondrons à l'e-mail indiqué, avec "
+                "les constats et ce que le calendrier NIST IR 8547 signifie pour "
+                "chaque hôte.")
+    else:
+        note = ("Report request recorded. The scan verdict is attached; we will "
+                "reply to the email you gave, with the findings and what the "
+                "NIST IR 8547 schedule means for the scanned host." if locale == "en" else
+                "Demande de rapport enregistrée. Le verdict du scan est joint ; nous "
+                "répondrons à l'e-mail indiqué, avec les constats et ce que le calendrier "
+                "NIST IR 8547 signifie pour l'hôte scanné.")
     return dict(ok=True, ref=ref, storage_mode=mode, storage_detail=detail,
-                received_at=record["received_at"], note=note)
+                received_at=received_at, note=note)
 
 
 class handler(BaseHTTPRequestHandler):

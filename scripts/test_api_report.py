@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_api_report.py — Chantier 39 : tests du pont scan → rapport.
+"""test_api_report.py — Chantiers 39+41 : tests du pont scan → rapport (simple + parc).
 
 1. Token : émission (make_token) + validation (check_token) ; jetons
    expirés, falsifiés, mal formés → None.
@@ -106,8 +106,39 @@ def test_http():
         rec("POST valid → 200 + ref", code == 200 and j.get("ref", "").startswith("HAR-"), j)
         code, j = post({"token": "bad.token", "email": "v@example.com"})
         rec("POST invalid token → 401", code == 401 and j.get("code") == "token", j)
+        # Chantier 41 : lot de jetons (parc)
+        t1 = m.make_token("a.example.com", 2, True)
+        t2 = m.make_token("b.example.com", 0, False)
+        code, j = post({"tokens": [t1, t2, t1], "email": "v@example.com", "elapsed_ms": 9000})
+        rec("POST lot (dédupe 3→2) → 200", code == 200 and j.get("ok"), j)
+        six = [m.make_token("h%d.example.com" % i, 1, False) for i in range(6)]
+        code, j = post({"tokens": six, "email": "v@example.com", "elapsed_ms": 9000})
+        rec("POST 6 jetons → 400 tokens", code == 400 and j.get("code") == "tokens", j)
+        code, j = post({"tokens": [t1, "bad.token"], "email": "v@example.com"})
+        rec("POST lot avec jeton falsifié → 401", code == 401, j)
     finally:
         srv.shutdown()
+
+
+def test_estate():
+    """Chantier 41 : enregistrement de parc (résumé + hôtes par hôte)."""
+    import io
+    import json as _json
+    t1 = m.make_token("a.example.com", 2, True)
+    t2 = m.make_token("b.example.com", 0, False)
+    old, cap = sys.stderr, io.StringIO()
+    sys.stderr = cap
+    try:
+        out = m.submit_report_request({"tokens": [t1, t2, t1], "email": "e@example.com", "elapsed_ms": 9000})
+    finally:
+        sys.stderr = old
+    record = _json.loads(cap.getvalue().split("[LEAD] ", 1)[1])
+    rec("estate: source=pqc-scan-report-estate", record.get("source") == "pqc-scan-report-estate", record.get("source"))
+    es = record.get("estate_summary") or {}
+    rec("estate: résumé (2 hôtes, 1 qv, 1 pq_kex)", es == {"hosts": 2, "quantum_vulnerable_hosts": 1, "pq_kex_hosts": 1}, str(es))
+    hosts = [h["host"] for h in record.get("scanned_hosts", [])]
+    rec("estate: dédoublonnage par hôte", hosts == ["a.example.com", "b.example.com"], str(hosts))
+    rec("estate: note EN mentionne le parc", "Estate report request recorded" in out.get("note", ""), out.get("note", "")[:60])
 
 
 def main():
@@ -117,6 +148,8 @@ def main():
     test_submit()
     print("== 3/3 HTTP")
     test_http()
+    print("== 4/4 estate (Chantier 41)")
+    test_estate()
     bad = [r for r in results if not r[1]]
     print("\n%d/%d tests pass" % (len(results) - len(bad), len(results)))
     if bad:

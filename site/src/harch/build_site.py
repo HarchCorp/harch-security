@@ -109,6 +109,12 @@ def _scan_client_js(loc):
         rpt_t=d.get("res_report_t", ""), rpt_d=d.get("res_report_d", ""),
         rpt_btn=d.get("res_report_btn", ""), rpt_done=d.get("res_report_done", ""),
         rpt_bad=d.get("res_report_bad", ""), rpt_mail=d.get("res_report_mail", ""),
+        est_single=d.get("estate_single", ""), est_multi=d.get("estate_multi", ""),
+        est_label=d.get("estate_label", ""), est_ph=d.get("estate_ph", ""),
+        est_progress=d.get("estate_progress", ""), est_toomany=d.get("estate_err_toomany", ""),
+        est_badhosts=d.get("estate_err_badhosts", ""), est_summary_t=d.get("estate_summary_t", ""),
+        est_qv_txt=d.get("estate_qv_txt", ""), est_pq_txt=d.get("estate_pq_txt", ""),
+        est_host=d.get("estate_host", ""), est_export=d.get("estate_export", ""),
     )
     payload = _json.dumps(strings, ensure_ascii=False)
     js = """
@@ -156,7 +162,8 @@ def _scan_client_js(loc):
       + renderReport(data);
   }
   function renderReport(data) {
-    if (!data.token) return ""; // no token issued (secret unset) — step hidden
+    var tok = data && data.token, toks = data && data.tokens;
+    if (!tok && !(toks && toks.length)) return ""; // no token issued — step hidden
     return '<div class="scan-report" data-scan-report>'
       + '<div class="scan-report-head">'
       + '<div><h3 class="scan-report-t">' + esc(S.rpt_t) + '</h3>'
@@ -168,7 +175,7 @@ def _scan_client_js(loc):
       + '<p class="scan-report-out" data-scan-report-out hidden></p>'
       + '</div>';
   }
-  function reportSubmit(ev, token) {
+  function reportSubmit(ev, tokenOrTokens) {
     ev.preventDefault();
     var mailEl = document.querySelector("[data-scan-report-mail]");
     var out = document.querySelector("[data-scan-report-out]");
@@ -180,10 +187,16 @@ def _scan_client_js(loc):
     if (lbl) lbl.textContent = S.rpt_btn + "…";
     if (btn) btn.disabled = true;
     var t0 = Date.now();
+    var payload = {email: mail, locale: S.loc || "en",
+                   elapsed_ms: Date.now() - (window.__scanAt || t0 - 10000)};
+    if (Object.prototype.toString.call(tokenOrTokens) === "[object Array]") {
+      payload.tokens = tokenOrTokens;
+    } else {
+      payload.token = tokenOrTokens;
+    }
     fetch("/api/report", {method: "POST",
       headers: {"Content-Type": "application/json", "Accept": "application/json"},
-      body: JSON.stringify({token: token, email: mail, locale: S.loc || "en",
-                            elapsed_ms: Date.now() - (window.__scanAt || t0 - 10000)})
+      body: JSON.stringify(payload)
     }).then(function (r) { return r.json().then(function (j) { return {ok: r.ok, j: j}; }); })
       .then(function (p) {
         if (lbl) lbl.textContent = old;
@@ -206,12 +219,162 @@ def _scan_client_js(loc):
   document.addEventListener("submit", function (ev) {
     var rf = ev.target.closest ? ev.target.closest("[data-scan-report-form]") : null;
     if (rf) {
+      var toksEl = document.querySelector("[data-scan-tokens]");
       var tokEl = document.querySelector("[data-scan-token]");
-      reportSubmit(ev, tokEl ? tokEl.getAttribute("data-scan-token") : "");
+      var toks = null, tok = null;
+      if (toksEl) { try { toks = JSON.parse(toksEl.getAttribute("data-scan-tokens") || "null"); } catch (e) { toks = null; } }
+      if (tokEl) tok = tokEl.getAttribute("data-scan-token");
+      reportSubmit(ev, (toks && toks.length) ? toks : tok);
     }
   });
+  // ---------------------------------------------------------------- Chantier 41 : mode « parc »
+  var mode = "single";
+  var modeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-scan-mode]"));
+  var area = form.querySelector("#scan-hosts");
+  var labelMulti = form.querySelector("[data-scan-label-multi]");
+  function setMode(m) {
+    mode = m;
+    modeBtns.forEach(function (b) { b.classList.toggle("is-on", b.getAttribute("data-scan-mode") === m); });
+    if (area) area.hidden = m !== "multi";
+    if (labelMulti) labelMulti.hidden = m !== "multi";
+    // en mode parc : l'input simple est masqué et désactivé (la validation
+    // « required » ne doit pas bloquer la soumission du textarea) ; le
+    // bouton d'envoi reste visible dans les deux modes
+    input.hidden = m === "multi";
+    input.disabled = m === "multi";
+    var hostLbl = form.querySelector('label[for="scan-host"]');
+    if (hostLbl) hostLbl.hidden = m === "multi";
+  }
+  modeBtns.forEach(function (b) { b.addEventListener("click", function () { setMode(b.getAttribute("data-scan-mode")); }); });
+  function parseHosts(txt) {
+    var lines = (txt || "").split(/[\\n,\\s;]+/);
+    var hosts = [], bad = [], seen = {};
+    lines.forEach(function (l) {
+      var h = l.trim().toLowerCase().replace(/^https?:\\/\\//, "").replace(/\\/$/, "").split(":")[0].split("/")[0];
+      if (!h) return;
+      if (/^[a-z0-9.-]+$/.test(h) && h.indexOf("..") === -1 && !seen[h]) { seen[h] = 1; hosts.push(h); }
+      else if (!/^[a-z0-9.-]+$/.test(h) || h.indexOf("..") !== -1) { if (bad.indexOf(h) < 0) bad.push(h); }
+    });
+    return {hosts: hosts, bad: bad};
+  }
+  function scanOne(host) {
+    return fetch("/api/scan?host=" + encodeURIComponent(host), {headers: {Accept: "application/json"}})
+      .then(function (r) { return r.json().then(function (j) { return {ok: r.ok, j: j}; }); });
+  }
+  function renderEstate(results) {
+    // results: [{ok, j}] — un scan peut échouer (DNS, timeout) : le bloc
+    // l'affiche honnêtement, les autres continuent
+    var good = results.filter(function (p) { return p.ok && p.j && p.j.findings; });
+    var blocks = results.map(function (p) {
+      if (!p.ok || !p.j || !p.j.findings) {
+        var host = (p.j && p.j.host) || p.host || "?";
+        return '<div class="scan-host" data-scan-host-blk><h3 class="scan-host-h">'
+          + esc(S.est_host) + ' <code>' + esc(host) + '</code></h3>'
+          + '<p class="scan-host-err">' + esc(S.ve_t) + '</p></div>';
+      }
+      var qv = (p.j.summary && p.j.summary.quantum_vulnerable) || 0;
+      var v = qv > 0 ? {t: S.vq_t, cls: "scan-host-qp--qv"} : {t: S.vc_t, cls: "scan-host-qp--ok"};
+      var rows = (p.j.findings || []).map(function (f) {
+        var label = f.nist_label || (f.nist_label === null ? S.note_unknown : "");
+        return '<tr><td>' + esc(f.surface) + '</td><td><code>' + esc(f.value) + '</code></td>'
+          + '<td>' + badgeFor(f) + ' <span class="scan-note-txt">' + esc(label) + '</span></td></tr>';
+      }).join("");
+      return '<div class="scan-host" data-scan-host-blk>'
+        + '<h3 class="scan-host-h">' + esc(S.est_host) + ' <code>' + esc(p.j.host) + '</code>'
+        + '<span class="scan-host-qp ' + v.cls + '">' + esc(v.t) + '</span></h3>'
+        + '<table class="scan-table"><thead><tr><th>' + esc(S.th_surface) + '</th><th>' + esc(S.th_value) + '</th><th>' + esc(S.th_verdict) + '</th></tr></thead>'
+        + '<tbody>' + rows + '</tbody></table></div>';
+    }).join("");
+    var tot = good.length;
+    var qvHosts = 0, pqHosts = 0;
+    good.forEach(function (p) {
+      if ((p.j.summary && p.j.summary.quantum_vulnerable) > 0) qvHosts++;
+      var kex = (p.j.findings || []).filter(function (f) { return f.surface === "Key-exchange group (transport)" && f.value === "X25519MLKEM768"; });
+      if (kex.length) pqHosts++;
+    });
+    var summary = '<div class="scan-estate-sum"><h3>' + esc(S.est_summary_t) + '</h3><ul class="scan-estate-ul">'
+      + '<li><b>' + qvHosts + ' / ' + tot + '</b> ' + esc(S.est_qv_txt) + '</li>'
+      + '<li><b>' + pqHosts + ' / ' + tot + '</b> ' + esc(S.est_pq_txt) + '</li></ul>'
+      + csvButton(good)
+      + '</div>';
+    var toks = good.map(function (p) { return p.j.token; }).filter(Boolean);
+    var badNote = "";
+    if (window.__estateBad && window.__estateBad.length) {
+      badNote = '<p class="scan-progress scan-badnote">' + esc(S.est_badhosts) + ' '
+        + esc(window.__estateBad.join(", ")) + '</p>';
+      window.__estateBad = null;
+    }
+    out.hidden = false;
+    out.innerHTML = badNote + summary + blocks
+      + (toks.length ? renderReport({tokens: toks}) : "");
+    // jetons du lot, pour le listener délégué
+    var holder = document.createElement("i");
+    holder.hidden = true;
+    holder.setAttribute("data-scan-tokens", JSON.stringify(toks));
+    out.insertBefore(holder, out.firstChild);
+    window.__scanAt = Date.now();
+  }
+  function csvButton(good) {
+    if (!good.length) return "";
+    return '<button type="button" class="btn btn-outline" data-scan-csv><span>' + esc(S.est_export) + '</span></button>';
+  }
+  document.addEventListener("click", function (ev) {
+    if (!ev.target.closest || !ev.target.closest("[data-scan-csv]")) return;
+    var rows = [["host", "surface", "value", "quantum_vulnerable", "nist_verdict"]];
+    window.__estateData && window.__estateData.forEach(function (p) {
+      (p.j.findings || []).forEach(function (f) {
+        rows.push([p.j.host, f.surface, f.value,
+                   f.quantum_vulnerable === true ? "yes" : (f.quantum_vulnerable === false ? "no" : "n/a"),
+                   f.nist_label || ""]);
+      });
+    });
+    var csv = rows.map(function (r) {
+      return r.map(function (c) { return '"' + String(c == null ? "" : c).replace(/"/g, '""') + '"'; }).join(",");
+    }).join("\\r\\n");
+    var blob = new Blob(["\\ufeff" + csv], {type: "text/csv;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "harch-pqc-estate.csv";
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 400);
+  });
+  function runEstate(hosts) {
+    var lbl = btn.querySelector("span") || btn;
+    var oldT2 = lbl.textContent;
+    lbl.textContent = S.running; btn.disabled = true;
+    out.hidden = false;
+    out.innerHTML = '<p class="scan-progress" data-scan-progress>' + esc(S.est_progress) + ' 0/' + hosts.length + '</p>';
+    var results = [];
+    var chain = Promise.resolve();
+    hosts.forEach(function (h, i) {
+      chain = chain.then(function () {
+        var pg = document.querySelector("[data-scan-progress]");
+        if (pg) pg.textContent = S.est_progress + " " + (i + 1) + "/" + hosts.length + " — " + h;
+        return scanOne(h).then(function (p) { p.host = h; results.push(p); })
+          .catch(function () { results.push({ok: false, host: h, j: {host: h}}); });
+      });
+    });
+    chain.then(function () {
+      lbl.textContent = oldT2; btn.disabled = false;
+      window.__estateData = results;
+      renderEstate(results);
+    });
+  }
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
+    if (mode === "multi") {
+      // ---- Chantier 41 : parc — jusqu'à 5 hôtes, séquentiel, progressif
+      if (!area || !area.value.trim()) { renderErr(S.err_empty); return; }
+      var parsed = parseHosts(area.value);
+      if (parsed.hosts.length > 5) { renderErr(S.est_toomany); return; }
+      if (!parsed.hosts.length) { renderErr(S.err_invalid); return; }
+      // hôtes invalides retirés : on continue avec les valides, en le disant
+      // (la note est réaffichée dans le rendu final du parc)
+      window.__estateBad = parsed.bad.length ? parsed.bad : null;
+      if (parsed.hosts.length) runEstate(parsed.hosts);
+      else { renderErr(S.err_invalid); }
+      return;
+    }
     var host = (input.value || "").trim().toLowerCase();
     if (!host) { renderErr(S.err_empty); return; }
     if (!/^[a-z0-9.-]+$/.test(host) || host.indexOf("..") !== -1) { renderErr(S.err_invalid); return; }

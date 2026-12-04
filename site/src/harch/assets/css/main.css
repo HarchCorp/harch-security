@@ -3199,3 +3199,30 @@ html{overflow-x:clip}
 .scan-report-out{margin:.2rem 0 0;font-size:.85rem;color:var(--txt-d-2)}
 .scan-report-out--ok{color:#166534}
 .scan-report-out--bad{color:#9a3412}
+
+/* ---------- Chantier 41 : mode parc (estate scan) ------------------------ */
+.scan-mode{display:flex;gap:.4rem;margin-bottom:.8rem;flex-wrap:wrap}
+.scan-mode-btn{border:1px solid var(--hairline);background:var(--bg);color:var(--txt-d-2);
+  border-radius:999px;padding:.4rem .95rem;font:inherit;font-size:.85rem;cursor:pointer;
+  transition:border-color .2s,color .2s}
+.scan-mode-btn.is-on{border-color:var(--accent);color:var(--txt-d);font-weight:600}
+.scan-area{width:100%;background:var(--bg);border:1px solid var(--hairline);border-radius:var(--r-sm);
+  color:var(--txt-d);font:inherit;font-size:.95rem;padding:.6rem .8rem;resize:vertical;
+  font-family:var(--mono,monospace)}
+.scan-area:focus{outline:none;border-color:var(--accent)}
+.scan-progress{color:var(--txt-d-2);font-size:.9rem;margin:.4rem 0}
+.scan-badnote{color:#9a3412}
+.scan-estate-sum{border:1px solid var(--hairline);border-left:3px solid var(--accent);
+  border-radius:var(--r-md);background:var(--band);padding:1rem 1.2rem;margin-bottom:1rem}
+.scan-estate-sum h3{margin:0 0 .5rem;font-size:1.02rem;font-weight:600;color:var(--txt-d)}
+.scan-estate-ul{list-style:none;margin:0 0 .7rem;padding:0;display:flex;flex-direction:column;gap:.35rem}
+.scan-estate-ul b{color:var(--txt-d)}
+.scan-host{border:1px solid var(--hairline);border-radius:var(--r-md);padding:.9rem 1rem;
+  margin-bottom:1rem;background:var(--bg)}
+.scan-host-h{margin:0 0 .6rem;font-size:.95rem;font-weight:600;color:var(--txt-d);
+  display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.scan-host-h code{font-size:.9rem}
+.scan-host-qp{font-size:.75rem;font-weight:600;padding:.18rem .6rem;border-radius:999px}
+.scan-host-qp--qv{background:#fee2e2;color:#991b1b}
+.scan-host-qp--ok{background:#dcfce7;color:#166534}
+.scan-host-err{color:var(--txt-d-2);font-size:.9rem;margin:0}

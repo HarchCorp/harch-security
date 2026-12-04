@@ -64,8 +64,14 @@ def render_pqc_scan(loc):
                 u(loc, "/services/pqc-readiness"), ui["buttons"]["contact"])
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
     # ---- scan form (no-JS fallback: plain POST to the API endpoint)
+    # Chantier 41 : mode « parc » — jusqu'à 5 hôtes scannés séquentiellement
+    # côté client, synthèse agrégée + export CSV + rapport de parc.
     form = (
         '<form class="scan-form" method="GET" action="/api/scan" data-scan-form>'
+        '<div class="scan-mode" role="group">'
+        '<button type="button" class="scan-mode-btn is-on" data-scan-mode="single">%s</button>'
+        '<button type="button" class="scan-mode-btn" data-scan-mode="multi">%s</button>'
+        '</div>'
         '<label class="scan-label" for="scan-host">%s</label>'
         '<div class="scan-row">'
         '<input id="scan-host" name="host" type="text" inputmode="url" autocomplete="off" '
@@ -73,11 +79,18 @@ def render_pqc_scan(loc):
         'title="%s" aria-describedby="scan-note">'
         '<button class="btn btn-primary btn-lg" type="submit" data-scan-btn><span>%s</span></button>'
         '</div>'
+        '<label class="scan-label" for="scan-hosts" data-scan-label-multi hidden>%s</label>'
+        '<textarea class="scan-area" id="scan-hosts" data-scan-hosts hidden rows="5" '
+        'spellcheck="false" autocomplete="off" placeholder="%s" '
+        'aria-describedby="scan-note"></textarea>'
         '<p class="scan-note" id="scan-note">%s</p>'
         '<p class="scan-nojs">%s</p>'
         '</form>'
-    ) % (esc(d["form_host_label"]), esc(d["form_placeholder"]), esc(d["err_invalid"]),
-         esc(d["form_button"]), esc(d["form_note"]), esc(no_js))
+    ) % (esc(d["estate_single"]), esc(d["estate_multi"]),
+         esc(d["form_host_label"]), esc(d["form_placeholder"]), esc(d["err_invalid"]),
+         esc(d["form_button"]),
+         esc(d["estate_label"]), esc(d["estate_ph"]),
+         esc(d["form_note"]), esc(no_js))
     body += ('<section class="section reveal" id="scan"><div class="container">'
              '<div class="scan-wrap">%s'
              '<div class="scan-results" data-scan-results hidden></div>'

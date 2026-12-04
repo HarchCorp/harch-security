@@ -322,6 +322,74 @@ def run_suite(browser, device, ctx_opts):
                 out_txt = page.locator("[data-scan-report-out]").inner_text()
                 record("scan", "rapport : référence affichée (HAR-RPTTEST01)", "HAR-RPTTEST01" in out_txt, out_txt)
                 page.unroute("**/api/report**")
+            # ---- Chantier 41 : mode parc — 2 hôtes, synthèse, CSV, lot de jetons
+            try:
+                # le scan mocké doit répondre par hôte : a.example.com qv,
+                # b.example.com propre ; tokens distincts
+                def scan_per_host(route):
+                    url = route.request.url
+                    if "a.example.com" in url:
+                        body = json.dumps({
+                            "host": "a.example.com", "tls_version": "TLSv1.3",
+                            "cipher": "TLS_AES_128_GCM_SHA256", "elapsed_ms": 40,
+                            "findings": [
+                                {"surface": "Certificate public key", "value": "rsaEncryption (2048 bits)",
+                                 "family": "rsa", "quantum_vulnerable": True, "nist": "deprecated_2030",
+                                 "nist_label": "Quantum-vulnerable — deprecated after 2030 (NIST IR 8547)"}],
+                            "summary": {"quantum_vulnerable": 1, "already_pqc": 0, "total": 1},
+                            "token": "tokA.sig", "defensive_note": "n"})
+                    else:
+                        body = json.dumps({
+                            "host": "b.example.com", "tls_version": "TLSv1.3",
+                            "cipher": "TLS_AES_256_GCM_SHA384", "elapsed_ms": 35,
+                            "findings": [
+                                {"surface": "Key-exchange group (transport)", "value": "X25519MLKEM768",
+                                 "family": "ml-kem-hybrid", "quantum_vulnerable": False, "nist": "pqc_standard",
+                                 "nist_label": "Quantum-safe hybrid key exchange (ML-KEM, FIPS 203) negotiated"}],
+                            "summary": {"quantum_vulnerable": 0, "already_pqc": 1, "total": 1},
+                            "token": "tokB.sig", "defensive_note": "n"})
+                    route.fulfill(status=200, content_type="application/json", body=body)
+                page.unroute("**/api/scan**")
+                page.route("**/api/scan**", scan_per_host)
+                page.click('[data-scan-mode="multi"]')
+                ok = page.locator("#scan-hosts").is_visible() and not page.locator("#scan-host").is_visible()
+                record("scan", "[en] bascule mode parc : textarea visible, input masqué", ok, "")
+                page.fill("#scan-hosts", "a.example.com\na.example.com\nb.example.com")
+                page.click("[data-scan-btn]")
+                page.wait_for_timeout(900)
+                ok = page.locator("[data-scan-host-blk]").count() == 2
+                record("scan", "[en] parc : 2 blocs hôtes (dédoublonné)", ok, "")
+                ok = page.locator(".scan-estate-sum").count() == 1 and "1 / 2" in page.content()
+                record("scan", "[en] parc : synthèse agrégée (1/2 vulnérable)", ok, "")
+                ok = page.locator("[data-scan-csv]").count() == 1
+                record("scan", "[en] parc : bouton export CSV présent", ok, "")
+                # rapport de parc : la soumission doit porter le LOT de jetons
+                seen_batch = {}
+                def handle_report_estate(route):
+                    seen_batch["body"] = route.request.post_data
+                    route.fulfill(status=200, content_type="application/json",
+                                  body=json.dumps({"ok": True, "ref": "HAR-ESTTEST01",
+                                                    "storage_mode": "logged", "storage_detail": "function-log",
+                                                    "received_at": "2026-12-04T00:00:00Z",
+                                                    "note": "Estate report request recorded."}))
+                page.route("**/api/report**", handle_report_estate)
+                page.fill("[data-scan-report-mail]", "e2e@example.com")
+                page.click("[data-scan-report-btn]")
+                page.wait_for_timeout(500)
+                payload = json.loads(seen_batch.get("body") or "{}")
+                ok = payload.get("tokens") == ["tokA.sig", "tokB.sig"]
+                record("scan", "[en] parc : rapport porte le lot de jetons (2)", ok, str(payload.get("tokens")))
+                out_txt = page.locator("[data-scan-report-out]").inner_text()
+                record("scan", "[en] parc : référence HAR-ESTTEST01 affichée", "HAR-ESTTEST01" in out_txt, out_txt)
+                page.unroute("**/api/report**")
+                page.unroute("**/api/scan**")
+            except Exception as ex:
+                record("scan", "[en] mode parc : flux complet", False, str(ex)[:150])
+            # retour au mode simple pour la suite
+            try:
+                page.click('[data-scan-mode="single"]')
+            except Exception:
+                pass
             # erreur : hôte vide — le navigateur bloque la soumission via
             # `required` (validation native) ; on teste le chemin JS avec un
             # hôte mal formé (le motif HTML5 accepte "..a" mais le garde JS le

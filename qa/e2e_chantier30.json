@@ -1,7 +1,7 @@
 {
- "base": "http://127.0.0.1:8103",
- "passed": 91,
- "total": 91,
+ "base": "http://127.0.0.1:8105",
+ "passed": 97,
+ "total": 97,
  "results": [
   {
    "suite": "pages",
@@ -492,6 +492,48 @@
    "name": "rapport : référence affichée (HAR-RPTTEST01)",
    "ok": true,
    "detail": "Report request recorded — your reference: HAR-RPTTEST01"
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[en] bascule mode parc : textarea visible, input masqué",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[en] parc : 2 blocs hôtes (dédoublonné)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[en] parc : synthèse agrégée (1/2 vulnérable)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[en] parc : bouton export CSV présent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[en] parc : rapport porte le lot de jetons (2)",
+   "ok": true,
+   "detail": "['tokA.sig', 'tokB.sig']"
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[en] parc : référence HAR-ESTTEST01 affichée",
+   "ok": true,
+   "detail": "Report request recorded — your reference: HAR-ESTTEST01"
   },
   {
    "suite": "scan",
