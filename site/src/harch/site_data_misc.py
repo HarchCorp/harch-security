@@ -154,6 +154,21 @@ LEGAL = {
        ("Vos droits", "Selon votre juridiction, vous pouvez demander l'accès, la rectification ou l'effacement des données personnelles que nous détenons sur vous, en écrivant à l'adresse de contact du site."),
        ("Cookies", "Ce site n'utilise aucun cookie de suivi et n'embarque aucun script tiers d'analytique ou de publicité."),
      ])),
+ "responsible-disclosure": dict(
+   en=dict(title="Responsible Disclosure Policy",
+     sections=[
+       ("Scope", "This policy applies to harchsecurity.tech and its public endpoints (the website, the free TLS scanner and its documented API surfaces). It does not extend to third-party infrastructure we do not operate."),
+       ("How to report", "Use the contact form (subject: Other) or the email address in our security.txt file. Describe the finding, reproduction steps and impact. The free scanner is a read-only classifier of published properties; attempts to make it probe, stress or break cryptographic mechanisms are out of scope by design and by charter."),
+       ("Our commitments", "We acknowledge reports within 5 business days. We do not pursue legal action against good-faith researchers who avoid privacy violations, service degradation and data exfiltration, and who give us a reasonable window before public disclosure."),
+       ("Safe harbor", "If a finding involves a third-party service we operate on (for example our hosting platform), we relay it to the operator and coordinate the public timeline with them."),
+     ]),
+   fr=dict(title="Politique de divulgation responsable",
+     sections=[
+       ("Périmètre", "Cette politique s'applique à harchsecurity.tech et à ses points de terminaison publics (le site, le scanneur TLS gratuit et ses surfaces d'API documentées). Elle ne s'étend pas aux infrastructures tierces que nous n'exploitons pas."),
+       ("Comment signaler", "Utilisez le formulaire de contact (sujet : Autre) ou l'adresse e-mail de notre fichier security.txt. Décrivez la constatation, les étapes de reproduction et l'impact. Le scanneur gratuit est un classificateur en lecture seule de propriétés publiées ; les tentatives de lui faire sonder, éprouver ou casser des mécanismes cryptographiques sont hors périmètre par conception et par charte."),
+       ("Nos engagements", "Nous accusons réception sous 5 jours ouvrés. Nous n'engageons pas d'action juridique contre les chercheurs de bonne foi qui évitent les violations de vie privée, la dégradation du service et l'exfiltration de données, et qui nous laissent un délai raisonnable avant divulgation publique."),
+       ("Terrain neutre", "Si une constatation implique un service tiers que nous utilisons (par exemple notre plateforme d'hébergement), nous la transmettons à l'opérateur et coordonnons le calendrier public avec lui."),
+     ])),
  "terms": dict(
    en=dict(title="Terms of Use",
      sections=[

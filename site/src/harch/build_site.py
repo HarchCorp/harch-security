@@ -2143,7 +2143,7 @@ def main():
             W("%s/partners/%s.html" % (loc, p["slug"]), render_partner(loc, p)); entries.append(("/partners/" + p["slug"], "0.7"))
         for key in ("about", "careers", "newsroom", "contact"):
             W("%s/%s.html" % (loc, key), render_company(loc, key)); entries.append(("/" + key, "0.8"))
-        for key in ("privacy", "terms"):
+        for key in ("privacy", "terms", "responsible-disclosure"):
             W("%s/%s.html" % (loc, key), render_legal(loc, key)); entries.append(("/" + key, "0.3"))
         W("%s/get-started.html" % loc, render_get_started(loc)); entries.append(("/get-started", "0.9"))
         # Chantier 24 (Axe 2) : page méthodologie
@@ -2152,6 +2152,19 @@ def main():
     W("index.html", root_redirect())
     W("404.html", render_404())
     W("robots.txt", ROBOTS)
+    # Chantier 40 (RFC 9116) : security.txt — canal de divulgation
+    # responsable. Pour un éditeur de sécurité, son absence est un signal
+    # négatif (mentionné par les clients potentiels et certains référentiels
+    # d'évaluation fournisseurs). Contact : le formulaire de contact du site
+    # (fonction /api/lead, serveur-side) + l'adresse e-mail du domaine.
+    W(".well-known/security.txt",
+      "Contact: mailto:contact@harchsecurity.tech\n"
+      "Contact: https://harchsecurity.tech/en/contact\n"
+      "Expires: 2027-12-31T23:59:00Z\n"
+      "Encryption: https://harchsecurity.tech/.well-known/security.txt\n"
+      "Preferred-Languages: en, fr\n"
+      "Canonical: https://harchsecurity.tech/.well-known/security.txt\n"
+      "Policy: https://harchsecurity.tech/en/responsible-disclosure\n")
     # 2026-12-04 : plus de vercel.json dans la sortie. Le dépôt porte la
     # configuration réelle à sa racine (seule copie lue par Vercel) ; la
     # constante embarquée datait d'avant le correctif buildCommand (pip
