@@ -21,8 +21,8 @@
   },
   {
     "name": "EN : z\u00e9ro erreur console",
-    "ok": false,
-    "detail": "['Pattern attribute value [A-Za-z0-9.-]+[A-Za-z0-9] is not a valid regular expression: Uncaught SyntaxError: Invalid regular expression: /[A-Za-z0-9.-]+[A-Za-z0-9]/v: Invalid character in character cl"
+    "ok": true,
+    "detail": "[]"
   },
   {
     "name": "FR : verdict quantum rendu",
