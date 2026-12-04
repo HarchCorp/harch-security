@@ -126,6 +126,15 @@ Founder actions surfaced (documented in repo state):
   The PLG ladder is fully live: free scan → verdict → report lead → paid
   assessment → contact intake.
 
+### Chantier 41 — estate scan live (2026-12-04, rung 3)
+
+/pqc-scan now scans up to 5 hosts per pass (mode toggle, sequential scans,
+per-host verdicts, aggregated estate summary, client-side CSV export). The
+report step sends the token batch; the lead stores per-host verdicts +
+estate summary (source=pqc-scan-report-estate). PLG ladder complete:
+single scan → estate scan → verdict → estate report lead → paid assessment
+→ contact intake. All live and browser-verified (12/12 in production).
+
 ### Revenue status
 
 €0 — no paying customer yet, and nothing fake is claimed anywhere. Fastest
