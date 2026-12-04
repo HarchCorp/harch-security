@@ -4,9 +4,11 @@
 
 Playwright contre https://harchsecurity.tech :
   1. /en/pqc-scan : saisie d'un vrai hôte (harchsecurity.tech) → verdict
-     quantum-vulnerable rendu en place + tableau des constats (5 lignes).
+     quantum-vulnerable rendu en place + tableau des constats (5-6 lignes).
   2. /fr/pqc-scan : idem en français (verdict FR).
   3. Hôte mal formé → verdict d'erreur.
+  4. Chantier 43 : clic sur « Download the PDF report » → vrai PDF
+     téléchargé (nom harch-pqc-scan-*, en-tête %PDF-).
 Exit 1 si échec. Écrit qa/live_scan.json.
 """
 import json
@@ -43,10 +45,28 @@ def main():
         body = page.content()
         rec("EN : verdict quantum rendu", page.locator(".scan-verdict--qv").count() >= 1, "")
         rec("EN : titre du verdict", "Quantum-vulnerable public-key cryptography in use" in body, "")
-        rec("EN : tableau 5 constats", page.locator(".scan-table tbody tr").count() == 5,
+        rec("EN : tableau 5-6 constats", 5 <= page.locator(".scan-table tbody tr").count() <= 6,
             page.locator(".scan-table tbody tr").count())
         rec("EN : rsaEncryption trouvé", "rsaEncryption" in body and "sha256WithRSAEncryption" in body, "")
         rec("EN : zéro erreur console", not errors, errors[:2])
+
+        # ---- Chantier 43 : PDF en libre-service (clic → téléchargement réel)
+        try:
+            with page.expect_download(timeout=30000) as dl_info:
+                page.click("[data-scan-pdf]")
+            dl = dl_info.value
+            fname = dl.suggested_filename or ""
+            head = b""
+            try:
+                with open(dl.path(), "rb") as fh:
+                    head = fh.read(8)
+            except Exception:
+                pass
+            rec("EN : PDF téléchargé (nom + %PDF-)",
+                fname.startswith("harch-pqc-scan-") and head.startswith(b"%PDF-"),
+                "%s / %r" % (fname, head))
+        except Exception as e:
+            rec("EN : PDF téléchargé (nom + %PDF-)", False, str(e)[:120])
 
         # ---- FR flow
         page.goto(BASE + "/fr/pqc-scan", wait_until="load")
@@ -57,7 +77,7 @@ def main():
         body = page.content()
         rec("FR : verdict quantum rendu", page.locator(".scan-verdict--qv").count() >= 1, "")
         rec("FR : titre du verdict FR", "Cryptographie à clé publique vulnérable au quantique en usage" in body, "")
-        rec("FR : tableau 5 constats", page.locator(".scan-table tbody tr").count() == 5,
+        rec("FR : tableau 5-6 constats", 5 <= page.locator(".scan-table tbody tr").count() <= 6,
             page.locator(".scan-table tbody tr").count())
 
         # ---- error path

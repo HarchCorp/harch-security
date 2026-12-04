@@ -10,9 +10,9 @@
     "detail": ""
   },
   {
-    "name": "EN : tableau 5 constats",
+    "name": "EN : tableau 5-6 constats",
     "ok": true,
-    "detail": "5"
+    "detail": "6"
   },
   {
     "name": "EN : rsaEncryption trouv\u00e9",
@@ -25,6 +25,11 @@
     "detail": "[]"
   },
   {
+    "name": "EN : PDF t\u00e9l\u00e9charg\u00e9 (nom + %PDF-)",
+    "ok": true,
+    "detail": "harch-pqc-scan-harchsecurity.tech-20261204.pdf / b'%PDF-1.4'"
+  },
+  {
     "name": "FR : verdict quantum rendu",
     "ok": true,
     "detail": ""
@@ -35,9 +40,9 @@
     "detail": ""
   },
   {
-    "name": "FR : tableau 5 constats",
+    "name": "FR : tableau 5-6 constats",
     "ok": true,
-    "detail": "5"
+    "detail": "6"
   },
   {
     "name": "ERREUR : h\u00f4te mal form\u00e9 \u2192 verdict d'erreur",
