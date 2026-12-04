@@ -1,5 +1,5 @@
 {
- "base": "http://127.0.0.1:8100",
+ "base": "http://127.0.0.1:8102",
  "passed": 89,
  "total": 89,
  "results": [
@@ -475,7 +475,7 @@
   {
    "suite": "scan",
    "device": "shared",
-   "name": "flux JS : tableau des constats (2 lignes)",
+   "name": "flux JS : tableau des constats (3 lignes, dont couche KEX)",
    "ok": true,
    "detail": ""
   },

@@ -290,8 +290,11 @@ def run_suite(browser, device, ctx_opts):
                         {"surface": "Certificate public key", "value": "rsaEncryption (2048 bits)",
                          "family": "rsa", "quantum_vulnerable": True, "nist": "deprecated_2030",
                          "nist_label": "Quantum-vulnerable — deprecated after 2030 (NIST IR 8547)"},
+                        {"surface": "Key-exchange group (transport)", "value": "X25519MLKEM768",
+                         "family": "ml-kem-hybrid", "quantum_vulnerable": False, "nist": "pqc_standard",
+                         "nist_label": "Quantum-safe hybrid key exchange (ML-KEM, FIPS 203) negotiated"},
                     ],
-                    "summary": {"quantum_vulnerable": 2, "already_pqc": 0, "total": 2},
+                    "summary": {"quantum_vulnerable": 2, "already_pqc": 1, "total": 3},
                     "defensive_note": "One handshake, published properties only.",
                 })))
             page.fill("#scan-host", "example.com")
@@ -299,8 +302,8 @@ def run_suite(browser, device, ctx_opts):
             page.wait_for_timeout(400)
             ok = page.locator(".scan-verdict--qv").count() >= 1 and "Quantum-vulnerable public-key cryptography in use" in page.content()
             record("scan", "flux JS : saisie → verdict rendu en place", ok, "")
-            ok = page.locator(".scan-table tbody tr").count() == 2
-            record("scan", "flux JS : tableau des constats (2 lignes)", ok, "")
+            ok = page.locator(".scan-table tbody tr").count() == 3
+            record("scan", "flux JS : tableau des constats (3 lignes, dont couche KEX)", ok, "")
             # erreur : hôte vide — le navigateur bloque la soumission via
             # `required` (validation native) ; on teste le chemin JS avec un
             # hôte mal formé (le motif HTML5 accepte "..a" mais le garde JS le

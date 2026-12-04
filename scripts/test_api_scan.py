@@ -71,10 +71,25 @@ def test_live():
     surfaces = [f["surface"] for f in r["findings"]]
     rec("sig finding present", "Certificate signature algorithm" in surfaces)
     rec("spki finding present", "Certificate public key" in surfaces)
+    rec("KEX finding present", "Key-exchange group (transport)" in surfaces)
+    kexf = next((f for f in r["findings"] if f["surface"] == "Key-exchange group (transport)"), None)
+    rec("KEX finding value coherent", kexf is not None and kexf["value"] in ("X25519MLKEM768", "classical only", "not probed"), kexf and kexf["value"])
+    rec("KEX probe boolean coherent", m._probe_pq_kex("harchsecurity.tech") in (True, False, None), "")
     qv = r["summary"]["quantum_vulnerable"]
     rec("summary qv counted", qv >= 1, qv)
     rec("kb_version stamped", r.get("kb_version") == m.KB_VERSION)
     rec("defensive note present", "attempt to break" in r.get("defensive_note", ""))
+
+# KEX discriminator against a control pair: harchsecurity.tech (PQ, Vercel)
+# vs github.com (classical at scan time) — network-dependent, tolerated
+def test_kex_discriminator():
+    a = m._probe_pq_kex("harchsecurity.tech")
+    b = m._probe_pq_kex("github.com")
+    if a is None and b is None:
+        print("  (openssl CLI unavailable — KEX discriminator tests skipped)")
+        return
+    rec("KEX: harchsecurity.tech (Vercel) = PQ hybrid", a is True, a)
+    rec("KEX: github.com = classical only", b is False, b)
 
 # --------------------------------------------------------------- 3. HTTP
 def test_http():
@@ -109,6 +124,8 @@ def main():
     test_oid_maps()
     print("== 3/3 live scan")
     test_live()
+    print("== 3b/3 KEX discriminator")
+    test_kex_discriminator()
     print("== 4/4 HTTP handler")
     test_http()
     bad = [r for r in results if not r[1]]

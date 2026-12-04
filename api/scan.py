@@ -277,6 +277,30 @@ def scan_host(host, port=443):
         family="tls", quantum_vulnerable=None, nist=None,
         nist_label="Protocol version recorded; not itself a public-key mechanism"))
 
+    # --- key-exchange layer (transport): does the endpoint negotiate a
+    # quantum-safe hybrid group? One extra handshake offering ONLY
+    # X25519MLKEM768 (FIPS 203 + RFC 9370 hybrid). If the handshake
+    # succeeds, the server does PQ key exchange today; if it fails, every
+    # connection it accepts uses a classical (quantum-vulnerable) KEM.
+    pq_kex = _probe_pq_kex(host, port)
+    if pq_kex is True:
+        findings.append(dict(
+            surface="Key-exchange group (transport)", value="X25519MLKEM768",
+            family="ml-kem-hybrid", quantum_vulnerable=False, nist="pqc_standard",
+            nist_label="Quantum-safe hybrid key exchange (ML-KEM, FIPS 203) negotiated — the transport layer of this endpoint is post-quantum"))
+    elif pq_kex is False:
+        findings.append(dict(
+            surface="Key-exchange group (transport)", value="classical only",
+            family="classical-kex", quantum_vulnerable=True, nist="deprecated_2030",
+            nist_label="No quantum-safe key exchange offered — classical groups only (quantum-vulnerable, NIST IR 8547); enable hybrid X25519MLKEM768"))
+    else:
+        # probe unavailable (no openssl CLI on the platform): say so
+        # honestly rather than guessing
+        findings.append(dict(
+            surface="Key-exchange group (transport)", value="not probed",
+            family="kex", quantum_vulnerable=None, nist=None,
+            nist_label="Key-exchange layer not probed on this platform — certificate findings stand; a full assessment covers the transport layer"))
+
     # --- expiry (published property, maintenance signal)
     not_after = cert.get("notAfter")
     if not_after:
@@ -321,6 +345,44 @@ def _valid_host(h):
     if ".." in host or host.startswith(".") or host.endswith("."):
         return False
     return True
+
+
+# ---------------------------------------------------------------------------
+# Key-exchange layer probe (transport). Offers ONLY the quantum-safe hybrid
+# group X25519MLKEM768 in a fresh TLS 1.3 handshake: if the server accepts,
+# it performs PQ key exchange today. Uses the openssl CLI when present
+# (OpenSSL >= 3.5 knows the group); returns None when the CLI or group is
+# unavailable — the caller then says "not probed" honestly.
+# ---------------------------------------------------------------------------
+PQ_KEX_GROUP = "X25519MLKEM768"
+
+def _probe_pq_kex(host, port=443):
+    """True = PQ hybrid negotiated; False = classical only; None = not probed."""
+    import shutil
+    import subprocess
+    exe = shutil.which("openssl")
+    if not exe:
+        return None
+    try:
+        p = subprocess.run(
+            [exe, "s_client", "-connect", "%s:%d" % (host, port),
+             "-groups", PQ_KEX_GROUP, "-tls1_3", "-brief"],
+            input=b"", capture_output=True, timeout=SCAN_TIMEOUT + 4)
+    except (subprocess.TimeoutExpired, OSError):
+        return None
+    out = (p.stdout or b"") + (p.stderr or b"")
+    try:
+        text = out.decode("utf-8", "replace")
+    except Exception:
+        return None
+    if PQ_KEX_GROUP in text:
+        return True
+    # handshake refused → no PQ group on the server side
+    if ("SSL routines" in text or "no protocols" in text.lower()
+            or "handshake failure" in text.lower() or p.returncode != 0):
+        return False
+    return None
+
 
 class handler(BaseHTTPRequestHandler):
     def _send(self, code, payload):
