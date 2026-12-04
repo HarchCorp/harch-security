@@ -113,6 +113,19 @@ Founder actions surfaced (documented in repo state):
 2. Add an MX record for harchsecurity.tech to make contact@ receive mail.
 3. Google Search Console verification for the /pqc-scan SEO surface.
 
+### Chantiers 38-39 — scanner now exceeds the incumbent; scan→lead bridge live (2026-12-04)
+
+- 38: two-layer scan (identity + transport). Recon showed DigiCert's free
+  PQC Checker tests only key exchange; ours now covers BOTH the certificate
+  layer (sig algorithm, key family/size vs NIST IR 8547) and the transport
+  layer (X25519MLKEM768-only handshake probe via openssl CLI, verified live:
+  Vercel hosts PQ, github.com classical). Strictly exceeds the incumbent.
+- 39: scan-to-lead bridge. HMAC-signed result token (auto-derived secret from
+  Vercel runtime env — no dashboard), "Email me this report" step after a
+  scan, request stored with the verdict attached (source=pqc-scan-report).
+  The PLG ladder is fully live: free scan → verdict → report lead → paid
+  assessment → contact intake.
+
 ### Revenue status
 
 €0 — no paying customer yet, and nothing fake is claimed anywhere. Fastest
