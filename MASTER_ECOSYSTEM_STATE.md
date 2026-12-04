@@ -1,6 +1,6 @@
 # MASTER ECOSYSTEM STATE — HarchCorp
 
-> Lead-agent coordination file. Last updated: 2026-12-05 (session 4 — chantiers 46/47/48: engine reproducibility + dataset sync CI, sentinel cross-run enrichment + store purity + deploy-after-data fix, cryptomap viewport automation). One state file per repository lives at
+> Lead-agent coordination file. Last updated: 2026-12-05 (session 4 — chantiers 46/47/48/49: engine reproducibility + dataset sync CI (v0.2.1), sentinel cross-run enrichment + store purity + deploy-after-data fix, cryptomap viewport automation, crv-only JWK classification (engine v0.2.2)). One state file per repository lives at
 > that repository's root (see table). This file is the single cross-repo view.
 
 ## What the ecosystem is
@@ -142,6 +142,19 @@ domain root — no founder account needed). Engines reached: Bing, Yandex,
 Seznam, Naver, Yep. Google is NOT part of IndexNow — Search Console remains
 founder-gated. Web search confirms /en/blog, /en/terms, /en/partners are
 already indexed somewhere. Trace: qa/indexnow_submission.json.
+
+### Chantier 49 — crv-only JWK classification (2026-12-05, engine v0.2.2)
+
+Roadmap rank 10 (partial — the classification part): the JOSE collector
+captures a JWK's `crv` as `algorithm` when `alg` is absent; `P-256`/
+`secp256r1`/… fell to "unknown" and scored 0 — a false "no risk" for a
+quantum-vulnerable public-key mechanism. Eight curve names are now
+ec-family KB entries on BOTH sides (engine `da3f4f9` 87/87 + tag v0.2.2 +
+GitHub release; cryptomap `5c99719` 41/41, dataset refreshed from the tag —
+zero drift, check_sync exit 0). Both CIs verified green including the
+cross-repo dataset-sync jobs. Remaining under rank 10 (needs product
+decisions, founder-input welcome): SPKI public-key PEM collection and SSH
+`serves` edges.
 
 ### Chantier 48 — cryptomap viewport automation + chain-edge collision (2026-12-05)
 
