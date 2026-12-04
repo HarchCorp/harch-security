@@ -170,6 +170,16 @@ KEV / 118 NVD / 25 CERT-FR / 25 DGSSI / 10 Talos / 9 observatory → 2053
 files = index = stats, validate PASS, site rebuild 1974 pages, the 4
 existing corroborated records kept their CVSS), CI green on 0981d0b.
 
+Follow-up production defect found and fixed (`ab8eb65`): the daily data
+commit is pushed with GITHUB_TOKEN, which does NOT trigger the ci workflow
+(GitHub blocks recursive runs) — every daily ingest silently left the live
+site one data-generation stale (observed: last deployment was at code
+commit 0981d0b; the data commit fdf2680 never deployed). The ingest
+workflow now carries its own gated `deploy-pages` job; verified live —
+deployment ab8eb65 serves today's data (feed pubDates 2026-12-04, newest
+CVEs), and the dispatched ingest run + signed data commit + deploy chain
+all verified end-to-end.
+
 ### Session 4 — 2026-12-05 (chantier 46 — roadmap rank 5: dataset sync machine-enforced)
 
 Mandate: continue autonomously across the ecosystem. Result: the engine's
