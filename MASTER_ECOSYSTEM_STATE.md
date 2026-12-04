@@ -11,7 +11,7 @@ repositories, deployed on four surfaces:
 
 | Repository | Role | Deploy surface | Repo state file |
 |---|---|---|---|
-| `harch-security` | Bilingual (EN/FR) corporate site, 294 pages, deterministic pure-Python generator | https://harchsecurity.tech (Vercel, auto-deploy from `main`) | `HARCH_SECURITY_STATE.md` |
+| `harch-security` | Bilingual (EN/FR) corporate site, 298 pages, deterministic pure-Python generator + first commercial offer (/pqc-assessment, published fees) | https://harchsecurity.tech (Vercel, auto-deploy from `main`) | `HARCH_SECURITY_STATE.md` |
 | `harch-sentinel` | CTI observatory: 5-source ingestion → provenance gate → committed JSON snapshot → static site | https://harchcorp.github.io/harch-sentinel/ (GitHub Pages) | `HARCH_SENTINEL_STATE.md` |
 | `harch-crypto-engine` | Cryptographic risk engine (discovery, NIST IR 8547 scoring, dependency graph v0.2.0, reporting, CLI) — Python stdlib only | none (pip-style package + CLI; feeds cryptomap) | `CRYPTO_ENGINE_STATE.md` |
 | `harch-cryptomap` | Product application: Next.js 16 + TS risk port, parity-tested | app.harchsecurity.tech (**Vercel project pending**) | `CRYPTOMAP_STATE.md` |
@@ -36,6 +36,53 @@ cross-checked, screenshot/VLM-audited the live site and pushed a second QA pass.
 | harch-crypto-docs | `2c00856` `66fe3ae` `13be7e9` `2fa93c5` | engine test counts 36→38; architecture.md console-removal correction (Chantier 34); deployment.md DNS re-verification dated 2026-12-04 | link check 15 files/23 links, 0 broken; engine↔cryptomap dataset parity proven byte-identical; every major factual claim verified against source repos |
 
 Total: 24 signed commits across six repositories, one session.
+
+## Session 2 — 2026-12-04 (commercial layer, "make money" mandate)
+
+Mandate shifted from audit to revenue. Market research (competitors, pricing
+benchmarks, 2026–2035 regulatory triggers) + architecture study ran in
+parallel, then the lead built the ecosystem's **first sellable offer**:
+
+- **harch-security `ebe48f4`** (Chantier 35): new page `/pqc-assessment`
+  (EN/FR) — Post-Quantum Exposure Assessment, three fixed-fee tiers
+  (€1,900 / €4,900 / €12,500 ex. VAT), each with scope/deliverables/
+  defensive boundary; honesty band; sourced market benchmarks; 100% fee
+  credit to follow-on engagement within 60 days. Conversion: CTAs →
+  `/contact?topic=audit`; cross-links from pricing + PQC service page,
+  Resources mega-menu, footer; sitemap 0.9. E2E 65/65 (was 51).
+- **harch-cryptomap `64df7b0`**: homepage conversion section "From the lab
+  to your estate" → the published-fee offer; footer link. 35/35 tests,
+  lint/tsc/build clean.
+- State files updated in both repos; master files here updated.
+
+### Why this offer (research-backed)
+
+- Triggers are dated and public: NIST IR 8547 final (Oct 27, 2026): quantum-
+  vulnerable public-key deprecated after 2030, disallowed after 2035; CNSA 2.0
+  new NSS acquisitions Jan 1, 2027; FAR contractor rule proposed Dec 2026;
+  NY DFS PQC industry letter Dec 3, 2026; DORA for EU finance.
+- Competitors publish **no pricing** (Keyfactor, ISARA, IBM, SandboxAQ,
+  CyberArk, Deloitte, Accenture); specialist boutiques publish fixed fees:
+  Scrutari $9.5K–$15K, PQC Consultancy $6.5K/$27.5K, Quantum Audit Engine
+  $997–$1,197. Big-firm engagements $500K–$1M/6 months. The published
+  fixed fee with honest scoping is the proven SMB-entry pattern and a real
+  differentiation (transparency vs. "contact sales").
+- Harch's own crypto-engine work makes the deliverable genuine, not
+  vaporware: discovery + NIST IR 8547 scoring exist and are tested (62
+  unit tests, parity-tested TS port).
+
+### Commercial funnel (now live)
+
+`/pqc-assessment` (published fees) → `/contact?topic=audit` (two-step intake
+form, topic preselected) → scoping email → signed fixed scope → assessment
+delivered by engineers. Cryptomap demo → same offer. No backend, no
+invented claims: honesty policy kept.
+
+### Revenue status
+
+€0 — no paying customer yet, and nothing fake is claimed anywhere. Fastest
+credible path to first revenue is now deployed on the live site (Vercel
+auto-deploys `main`; offer page verified live after push).
 
 ## Commit signing (the standing rule)
 

@@ -85,3 +85,9 @@ still 0.2.0 so cryptomap's parity metadata does not move.
 - Cryptomap: 35/35 tests, 5 routes built, 0 px mobile overflow policy.
 - Lab: E1 sieve 78,498 primes < 10⁶ (largest 999,983) verified; E2 records
   table internally consistent.
+
+
+## Commercial surface (Chantier 35, 2026-12-04)
+- harchsecurity.tech `/pqc-assessment` (EN/FR): fixed-fee PQC assessment, three tiers,
+  conversion → `/contact?topic=audit`.
+- harch-cryptomap home: "From the lab to your estate" section → the offer.
