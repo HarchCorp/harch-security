@@ -3233,3 +3233,23 @@ html{overflow-x:clip}
 .scan-host-qp--qv{background:#fee2e2;color:#991b1b}
 .scan-host-qp--ok{background:#dcfce7;color:#166534}
 .scan-host-err{color:var(--txt-d-2);font-size:.9rem;margin:0}
+
+/* ------------ chantier 50 — WALL 3 : cibles tactiles WCAG 2.5.8 AA (≥24px)
+   Mesuré en production 2026-12-05 (sweep mobile 390px, 140 éléments
+   interactifs) : 20 échecs AA — liens .footer-col a 17px,
+   .diag-out-sec-link 16px, .diag-reset 22px, .mega-all a 20px ;
+   seconde passe (défi du correctif) : .breadcrumb a 15px, .mega-panel-more
+   17px, .text-link 21px sur les autres pages.
+   Expansion de zone tactile uniquement (padding vertical, compensé où
+   nécessaire par margin négative) : aucun changement typographique ni
+   visuel, layout inchangé. Les <44px restants (58) restent au backlog
+   design (protocole v22) : c'est le minimum AA qui est garanti ici. */
+@media (max-width:640px){
+  .footer-col a{display:inline-block;padding-block:.25rem;margin-block:-.25rem}
+  .diag-out-sec-link{display:inline-block;padding-block:.3rem}
+  .diag-reset{padding-block:.5rem}
+  .mega-all a{padding-block:.3rem}
+  .breadcrumb a{display:inline-block;padding-block:.3rem;margin-block:-.3rem}
+  .mega-panel-more{padding-block:.3rem}
+  .text-link{padding-block:.2rem}
+}

@@ -10,7 +10,7 @@
    "name": "home→produits (nav)",
    "ok": true,
    "detail": "http://127.0.0.1:8088/en/products",
-   "ms": 1423
+   "ms": 1276
   },
   {
    "suite": "parcours-entree",
@@ -137,7 +137,7 @@
    "device": "desktop",
    "name": "envoi → mailto/succès",
    "ok": true,
-   "detail": "panel=True mailto=mailto:contact@harchsecurity.tech?subject=Demo%20request&bod",
+   "detail": "panel=True mailto=mailto:amine@harchcorp.com?subject=Demo%20request&body=Refer",
    "ms": null
   },
   {
@@ -162,7 +162,7 @@
    "name": "home→produits (nav)",
    "ok": true,
    "detail": "http://127.0.0.1:8088/en/products",
-   "ms": 1494
+   "ms": 1783
   },
   {
    "suite": "parcours-entree",
@@ -281,7 +281,7 @@
    "device": "mobile",
    "name": "envoi → mailto/succès",
    "ok": true,
-   "detail": "panel=True mailto=mailto:contact@harchsecurity.tech?subject=Demo%20request&bod",
+   "detail": "panel=True mailto=mailto:amine@harchcorp.com?subject=Demo%20request&body=Refer",
    "ms": null
   },
   {

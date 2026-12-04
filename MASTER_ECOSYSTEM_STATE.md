@@ -1,7 +1,21 @@
 # MASTER ECOSYSTEM STATE — HarchCorp
 
-> Lead-agent coordination file. Last updated: 2026-12-05 (session 4 — chantiers 46/47/48/49: engine reproducibility + dataset sync CI (v0.2.1), sentinel cross-run enrichment + store purity + deploy-after-data fix, cryptomap viewport automation, crv-only JWK classification (engine v0.2.2)). One state file per repository lives at
+> Lead-agent coordination file. Last updated: 2026-12-05 (session 5 — chantier 50 WALL METHOD; session 4 — chantiers 46/47/48/49: engine reproducibility + dataset sync CI (v0.2.1), sentinel cross-run enrichment + store purity + deploy-after-data fix, cryptomap viewport automation, crv-only JWK classification (engine v0.2.2)). One state file per repository lives at
 > that repository's root (see table). This file is the single cross-repo view.
+
+> **Session 5 (2026-12-05, chantier 50) — WALL METHOD triple validation**: after a
+> sandbox recycle wiped all six local working copies, the environment was rebuilt
+> (PAT `` defect fixed → GitHub auth restored; re-clones + GPG signing rewired),
+> then all claims were re-verified LIVE: engine 87/87, sentinel 53/53 (+ live
+> feed/CVE pages current), cryptomap 41/41 + build + 390px viewport 3/3 + demo
+> graph, security 44/44 + 22/22 + 52/52 + live 12/12 ×3 + e2e 37/37 + build
+> harness 302 pages/150-150 parity, production byte-identical to HEAD. One real
+> accessibility defect fixed (WCAG 2.5.8 sub-24px mobile touch targets, 20+7
+> elements → 0 across 9 pages, `main.css` mobile-only hit-area expansion); VLM
+> capture artifacts refuted at the DOM (nav/H1 overlap, footer opacity); the
+> chantier-45 "contrast ≈ 3:1" backlog claim closed by measurement (633
+> elements, 0 AA failures); live-evidence path defect in the live test scripts
+> fixed. Evidence: `harch-security/qa/wall_method_2026-12-05.md`.
 
 ## What the ecosystem is
 

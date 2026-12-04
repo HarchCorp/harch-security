@@ -17,7 +17,8 @@ import sys
 from playwright.sync_api import sync_playwright
 
 BASE = "https://harchsecurity.tech"
-OUT = "/home/z/my-project/repos/harch-security/qa/live_scan.json"
+import pathlib as _pl
+OUT = str(_pl.Path(__file__).resolve().parents[1] / "qa" / "live_scan.json")
 
 results = []
 
