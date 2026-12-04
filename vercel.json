@@ -53,6 +53,10 @@
     "api/lead.py": {
       "excludeFiles": "{dist/**,site/**,qa/**,docs/**,scripts/**,research/**,data/**,node_modules/**}",
       "maxDuration": 10
+    },
+    "api/report.py": {
+      "excludeFiles": "{dist/**,site/**,qa/**,docs/**,scripts/**,research/**,data/**,node_modules/**}",
+      "maxDuration": 10
     }
   }
 }

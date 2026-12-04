@@ -3186,3 +3186,16 @@ html{overflow-x:clip}
 .cform-srvnote{margin:.6rem 0 0;padding:.7rem .9rem;border-left:3px solid var(--accent);
   background:var(--band);border-radius:var(--r-sm);color:var(--txt-d-2);
   font-size:.9rem;line-height:1.5;max-width:44rem}
+
+/* ---------- Chantier 39 : étape rapport après scan ---------------------- */
+.scan-report{margin-top:.2rem;border:1px solid var(--hairline);border-radius:var(--r-md);
+  background:var(--bg);padding:1.2rem 1.3rem;display:flex;flex-direction:column;gap:.8rem}
+.scan-report-t{margin:0;font-size:1.02rem;font-weight:600;color:var(--txt-d)}
+.scan-report-d{margin:.25rem 0 0;color:var(--txt-d-2);font-size:.85rem;line-height:1.5;max-width:44rem}
+.scan-report-form{display:flex;gap:.6rem;flex-wrap:wrap}
+.scan-report-form input{flex:1 1 14rem;background:var(--bg);border:1px solid var(--hairline);
+  border-radius:var(--r-sm);color:var(--txt-d);font:inherit;font-size:.95rem;padding:.6rem .8rem}
+.scan-report-form input:focus{outline:none;border-color:var(--accent)}
+.scan-report-out{margin:.2rem 0 0;font-size:.85rem;color:var(--txt-d-2)}
+.scan-report-out--ok{color:#166534}
+.scan-report-out--bad{color:#9a3412}

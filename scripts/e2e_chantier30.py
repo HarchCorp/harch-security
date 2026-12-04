@@ -295,7 +295,8 @@ def run_suite(browser, device, ctx_opts):
                          "nist_label": "Quantum-safe hybrid key exchange (ML-KEM, FIPS 203) negotiated"},
                     ],
                     "summary": {"quantum_vulnerable": 2, "already_pqc": 1, "total": 3},
-                    "defensive_note": "One handshake, published properties only.",
+                    "token": "eyJhbGciOiJub25lIn0.deadbeef",
+                    "defensive_note": "One handshake per layer, published properties only.",
                 })))
             page.fill("#scan-host", "example.com")
             page.click("[data-scan-btn]")
@@ -304,6 +305,23 @@ def run_suite(browser, device, ctx_opts):
             record("scan", "flux JS : saisie → verdict rendu en place", ok, "")
             ok = page.locator(".scan-table tbody tr").count() == 3
             record("scan", "flux JS : tableau des constats (3 lignes, dont couche KEX)", ok, "")
+            # étape rapport (chantier 39) : visible si le scan porte un token
+            rep_ok = page.locator("[data-scan-report]").count() >= 1
+            record("scan", "étape rapport visible après scan", rep_ok, "")
+            if rep_ok:
+                def handle_report(route):
+                    route.fulfill(status=200, content_type="application/json",
+                                  body=json.dumps({"ok": True, "ref": "HAR-RPTTEST01",
+                                                    "storage_mode": "logged", "storage_detail": "function-log",
+                                                    "received_at": "2026-12-04T00:00:00Z",
+                                                    "note": "Report request recorded."}))
+                page.route("**/api/report**", handle_report)
+                page.fill("[data-scan-report-mail]", "e2e@example.com")
+                page.click("[data-scan-report-btn]")
+                page.wait_for_timeout(500)
+                out_txt = page.locator("[data-scan-report-out]").inner_text()
+                record("scan", "rapport : référence affichée (HAR-RPTTEST01)", "HAR-RPTTEST01" in out_txt, out_txt)
+                page.unroute("**/api/report**")
             # erreur : hôte vide — le navigateur bloque la soumission via
             # `required` (validation native) ; on teste le chemin JS avec un
             # hôte mal formé (le motif HTML5 accepte "..a" mais le garde JS le

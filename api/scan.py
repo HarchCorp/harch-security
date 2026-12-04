@@ -314,6 +314,23 @@ def scan_host(host, port=443):
     sans = [v for k, v in (cert.get("subjectAltName") or ({})).get("DNS", [])] if isinstance(cert.get("subjectAltName"), dict) else []
     qv_count = sum(1 for f in findings if f["quantum_vulnerable"])
     pqc_count = sum(1 for f in findings if f.get("nist") == "pqc_standard")
+    # scan-result token (lets the visitor request the report by email; the
+    # /api/report function validates it — stateless, HMAC)
+    token = None
+    try:
+        from api.report import make_token  # same deployment root
+    except ImportError:
+        try:
+            import report as _report_mod  # Vercel python runtime: flat imports
+            make_token = _report_mod.make_token
+        except ImportError:
+            make_token = None
+    if make_token is not None:
+        try:
+            pq_flag = any(f.get("value") == "X25519MLKEM768" for f in findings)
+            token = make_token(host, qv_count, pq_flag)
+        except Exception:
+            token = None
     return dict(
         host=host, port=port, tls_version=version, cipher=cipher[0] if cipher else None,
         subject=subject.get("commonName") or subject.get("organizationName") or host,
@@ -325,9 +342,10 @@ def scan_host(host, port=443):
         elapsed_ms=elapsed_ms,
         kb_version=KB_VERSION,
         scanned_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        defensive_note=("One handshake, published properties only — this scan classifies "
-                        "what the endpoint already announces; it does not attempt to "
-                        "break, stress or weaken any cryptographic mechanism."),
+        token=token,
+        defensive_note=("One handshake per layer, published properties only — this scan "
+                        "classifies what the endpoint already announces; it does not "
+                        "attempt to break, stress or weaken any cryptographic mechanism."),
     )
 
 _INVALID = ("is not a valid hostname",)

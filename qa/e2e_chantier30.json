@@ -1,7 +1,7 @@
 {
- "base": "http://127.0.0.1:8102",
- "passed": 89,
- "total": 89,
+ "base": "http://127.0.0.1:8103",
+ "passed": 91,
+ "total": 91,
  "results": [
   {
    "suite": "pages",
@@ -478,6 +478,20 @@
    "name": "flux JS : tableau des constats (3 lignes, dont couche KEX)",
    "ok": true,
    "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "étape rapport visible après scan",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "rapport : référence affichée (HAR-RPTTEST01)",
+   "ok": true,
+   "detail": "Report request recorded — your reference: HAR-RPTTEST01"
   },
   {
    "suite": "scan",

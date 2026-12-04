@@ -106,6 +106,9 @@ def _scan_client_js(loc):
         vq_k=d["res_verdict_quantum"]["k"], vq_t=d["res_verdict_quantum"]["t"], vq_d=d["res_verdict_quantum"]["d"],
         vc_k=d["res_verdict_clean"]["k"], vc_t=d["res_verdict_clean"]["t"], vc_d=d["res_verdict_clean"]["d"],
         ve_k=d["res_verdict_error"]["k"], ve_t=d["res_verdict_error"]["t"],
+        rpt_t=d.get("res_report_t", ""), rpt_d=d.get("res_report_d", ""),
+        rpt_btn=d.get("res_report_btn", ""), rpt_done=d.get("res_report_done", ""),
+        rpt_bad=d.get("res_report_bad", ""), rpt_mail=d.get("res_report_mail", ""),
     )
     payload = _json.dumps(strings, ensure_ascii=False)
     js = """
@@ -149,8 +152,64 @@ def _scan_client_js(loc):
       + '<table class="scan-table"><caption class="scan-tbl-title">' + esc(S.find_title) + '</caption>'
       + '<thead><tr><th>' + esc(S.th_surface) + '</th><th>' + esc(S.th_value) + '</th><th>' + esc(S.th_verdict) + '</th></tr></thead>'
       + '<tbody>' + rows + '</tbody></table>'
-      + '<p class="scan-kbv">' + esc(data.defensive_note || "") + '</p>';
+      + '<p class="scan-kbv">' + esc(data.defensive_note || "") + '</p>'
+      + renderReport(data);
   }
+  function renderReport(data) {
+    if (!data.token) return ""; // no token issued (secret unset) — step hidden
+    return '<div class="scan-report" data-scan-report>'
+      + '<div class="scan-report-head">'
+      + '<div><h3 class="scan-report-t">' + esc(S.rpt_t) + '</h3>'
+      + '<p class="scan-report-d">' + esc(S.rpt_d) + '</p></div></div>'
+      + '<form class="scan-report-form" data-scan-report-form>'
+      + '<input type="email" required placeholder="you@company.com" aria-label="' + esc(S.rpt_mail) + '" data-scan-report-mail>'
+      + '<button type="submit" class="btn btn-primary" data-scan-report-btn><span>' + esc(S.rpt_btn) + '</span></button>'
+      + '</form>'
+      + '<p class="scan-report-out" data-scan-report-out hidden></p>'
+      + '</div>';
+  }
+  function reportSubmit(ev, token) {
+    ev.preventDefault();
+    var mailEl = document.querySelector("[data-scan-report-mail]");
+    var out = document.querySelector("[data-scan-report-out]");
+    var btn = document.querySelector("[data-scan-report-btn]");
+    var mail = (mailEl && mailEl.value || "").trim();
+    if (!mail || mail.indexOf("@") < 1) return;
+    var lbl = btn && (btn.querySelector("span") || btn);
+    var old = lbl ? lbl.textContent : "";
+    if (lbl) lbl.textContent = S.rpt_btn + "…";
+    if (btn) btn.disabled = true;
+    var t0 = Date.now();
+    fetch("/api/report", {method: "POST",
+      headers: {"Content-Type": "application/json", "Accept": "application/json"},
+      body: JSON.stringify({token: token, email: mail, locale: S.loc || "en",
+                            elapsed_ms: Date.now() - (window.__scanAt || t0 - 10000)})
+    }).then(function (r) { return r.json().then(function (j) { return {ok: r.ok, j: j}; }); })
+      .then(function (p) {
+        if (lbl) lbl.textContent = old;
+        if (btn) btn.disabled = false;
+        if (!out) return;
+        out.hidden = false;
+        if (p.ok && p.j && p.j.ok) {
+          out.textContent = S.rpt_done + " " + (p.j.ref || "");
+          out.classList.add("scan-report-out--ok");
+        } else {
+          out.textContent = S.rpt_bad;
+          out.classList.add("scan-report-out--bad");
+        }
+      }).catch(function () {
+        if (lbl) lbl.textContent = old;
+        if (btn) btn.disabled = false;
+        if (out) { out.hidden = false; out.textContent = S.rpt_bad; }
+      });
+  }
+  document.addEventListener("submit", function (ev) {
+    var rf = ev.target.closest ? ev.target.closest("[data-scan-report-form]") : null;
+    if (rf) {
+      var tokEl = document.querySelector("[data-scan-token]");
+      reportSubmit(ev, tokEl ? tokEl.getAttribute("data-scan-token") : "");
+    }
+  });
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
     var host = (input.value || "").trim().toLowerCase();
@@ -170,6 +229,7 @@ def _scan_client_js(loc):
                    invalid: S.err_invalid, network: S.err_network}[p.j && p.j.error] || S.err_generic + (p.j && p.j.detail || p.j && p.j.error || "");
           renderErr(m); return;
         }
+        window.__scanAt = Date.now();
         render(p.j);
       })
       .catch(function () { old.textContent = oldT; btn.disabled = false; renderErr(S.err_network); });
