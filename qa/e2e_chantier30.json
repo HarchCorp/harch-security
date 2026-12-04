@@ -1,7 +1,7 @@
 {
- "base": "http://127.0.0.1:8105",
- "passed": 97,
- "total": 97,
+ "base": "http://127.0.0.1:8088",
+ "passed": 102,
+ "total": 102,
  "results": [
   {
    "suite": "pages",
@@ -492,6 +492,41 @@
    "name": "rapport : référence affichée (HAR-RPTTEST01)",
    "ok": true,
    "detail": "Report request recorded — your reference: HAR-RPTTEST01"
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "rapport simple : le jeton du scan est envoyé (fix 43)",
+   "ok": true,
+   "detail": "eyJhbGciOiJub25lIn0.deadbeef"
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "rapport simple : porte-jeton présent dans le DOM",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "rapport simple : locale envoyée avec la demande",
+   "ok": true,
+   "detail": "en"
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "PDF : bouton de téléchargement présent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "PDF : requête format=pdf avec le jeton du scan",
+   "ok": true,
+   "detail": "{'format': 'pdf', 'locale': 'en', 'token': 'eyJhbGciOiJub25lIn0.deadbeef'}"
   },
   {
    "suite": "scan",

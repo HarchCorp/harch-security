@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_api_report.py — Chantiers 39+41 : tests du pont scan → rapport (simple + parc).
+"""test_api_report.py — Chantiers 39+41+43 : tests du pont scan → rapport.
 
 1. Token : émission (make_token) + validation (check_token) ; jetons
    expirés, falsifiés, mal formés → None.
 2. submit_report_request : email valide + token valide → ok + ref ;
    mauvais email → ValueError ; token invalide → ValueError(token).
 3. HTTP : POST ok (200), token invalide (401), GET probe (200).
+4. Parc (Chantier 41) : source, résumé, dédoublonnage.
+5. PDF (Chantier 43) : rendu direct (structure, EN/FR, parc, sans constat,
+   valeur > 96 caractères rejetée) + chemins HTTP format=pdf.
 Exit 1 si échec.
 """
 import importlib.util
@@ -141,6 +144,113 @@ def test_estate():
     rec("estate: note EN mentionne le parc", "Estate report request recorded" in out.get("note", ""), out.get("note", "")[:60])
 
 
+def _valid_pdf(b):
+    """(nb_pages, erreur) — structure PDF minimale valide."""
+    if not isinstance(b, (bytes, bytearray)) or len(b) < 500:
+        return 0, "corps trop petit"
+    if not b.startswith(b"%PDF-"):
+        return 0, "en-tête absent"
+    if b"%%EOF" not in b[-64:]:
+        return 0, "EOF absent"
+    if b"xref" not in b:
+        return 0, "xref absent"
+    return b.count(b"/Type /Page") - b.count(b"/Type /Pages"), ""
+
+
+def test_pdf():
+    """Chantier 43 : rapport PDF en libre-service (rendu + HTTP)."""
+    f_classical = [["sig", "sha256WithRSAEncryption", "qv"],
+                   ["spki", "rsaEncryption (2048 bits)", "qv"],
+                   ["cipher", "TLS_AES_128_GCM_SHA256", "info"],
+                   ["tlsver", "TLSv1.3", "info"],
+                   ["kex", "classical only", "qv"],
+                   ["expiry", "Mar 12 2027", "info"]]
+    tok = m.make_token("example.com", 3, False, findings=f_classical, kb="engine-v0.2.0")
+    d = m.check_token(tok)
+    rec("jeton porte les constats (6)", isinstance(d.get("f"), list) and len(d["f"]) == 6, d.get("f"))
+    rec("jeton porte la version de BD", d.get("v") == "engine-v0.2.0", d.get("v"))
+
+    pdf = m.render_scan_pdf([d], "en")
+    n, err = _valid_pdf(pdf)
+    rec("PDF simple EN valide (1 page)", n == 1 and not err, "pages=%s err=%s" % (n, err))
+
+    # FR + parc (2 hôtes) — au moins 1 page, synthèse présente
+    t1 = m.make_token("a.example.com", 2, False,
+                      findings=f_classical[:3], kb="engine-v0.2.0")
+    t2 = m.make_token("b.example.com", 0, True,
+                      findings=[["kex", "X25519MLKEM768", "pqc"]], kb="engine-v0.2.0")
+    d1, d2 = m.check_token(t1), m.check_token(t2)
+    pdf = m.render_scan_pdf([d1, d2], "fr")
+    n, err = _valid_pdf(pdf)
+    rec("PDF parc FR valide", n >= 1 and not err, "pages=%s err=%s" % (n, err))
+
+    # jeton sans constats du tout → PDF quand même (verdict compteur seul)
+    bare = m.check_token(m.make_token("bare.example.com", 0, False))
+    pdf = m.render_scan_pdf([bare], "en")
+    n, err = _valid_pdf(pdf)
+    rec("PDF sans constats valide", n >= 1 and not err, "pages=%s err=%s" % (n, err))
+
+    # valeur > 96 caractères → jeton refusé (garde-fou structurel)
+    longtok = m.make_token("x.example.com", 0, False,
+                           findings=[["spki", "v" * 97, "info"]])
+    rec("constat > 96 caractères → jeton refusé", m.check_token(longtok) is None)
+
+    # code 5 non normalisé → jeton refusé
+    badcode = m.make_token("y.example.com", 0, False,
+                           findings=[["sig", "sha256WithRSAEncryption", "zzz"]])
+    rec("verdict non normalisé → jeton refusé", m.check_token(badcode) is None)
+
+
+def test_pdf_http():
+    """Chantier 43 : chemins HTTP format=pdf (POST + GET)."""
+    srv = HTTPServer(("127.0.0.1", 8768), m.handler)
+    t = threading.Thread(target=srv.serve_forever, daemon=True)
+    t.start()
+
+    def post(body):
+        req = urllib.request.Request("http://127.0.0.1:8768/api/report",
+                                     data=json.dumps(body).encode(),
+                                     headers={"Content-Type": "application/json"}, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return r.status, dict(r.headers), r.read()
+        except urllib.error.HTTPError as e:
+            return e.code, dict(e.headers), e.read()
+
+    try:
+        f_classical = [["sig", "sha256WithRSAEncryption", "qv"],
+                       ["spki", "rsaEncryption (2048 bits)", "qv"],
+                       ["kex", "classical only", "qv"]]
+        tok = m.make_token("example.com", 3, False, findings=f_classical, kb="engine-v0.2.0")
+        code, hd, body = post({"format": "pdf", "locale": "en", "token": tok})
+        n, err = _valid_pdf(body)
+        rec("POST pdf simple → 200 application/pdf", code == 200 and (hd.get("Content-Type") or "").startswith("application/pdf"),
+            "code=%s ct=%s" % (code, hd.get("Content-Type")))
+        rec("POST pdf simple : corps valide (1 page)", n == 1 and not err, "pages=%s err=%s" % (n, err))
+        cd = hd.get("Content-Disposition") or ""
+        rec("POST pdf simple : nom de fichier hôte+date", "harch-pqc-scan-example.com-" in cd, cd)
+
+        toks = [m.make_token("h%d.example.com" % i, i, False, findings=f_classical, kb="engine-v0.2.0") for i in range(2)]
+        code, hd, body = post({"format": "pdf", "locale": "fr", "tokens": toks + toks[:1]})
+        rec("POST pdf parc (dédupe) → 200", code == 200 and body.startswith(b"%PDF-"), "code=%s" % code)
+        rec("POST pdf parc : nom estate", "estate" in (hd.get("Content-Disposition") or ""), hd.get("Content-Disposition") or "")
+
+        code, hd, body = post({"format": "pdf", "locale": "en", "token": "forged.0000"})
+        rec("POST pdf falsifié → 401", code == 401, "code=%s" % code)
+        code, hd, body = post({"format": "pdf", "locale": "en"})
+        rec("POST pdf sans jeton → 400", code == 400, "code=%s" % code)
+        six = [m.make_token("h%d.example.com" % i, 1, False) for i in range(6)]
+        code, hd, body = post({"format": "pdf", "locale": "en", "tokens": six})
+        rec("POST pdf 6 jetons → 400", code == 400, "code=%s" % code)
+
+        url = "http://127.0.0.1:8768/api/report?format=pdf&locale=en&token=" + tok
+        with urllib.request.urlopen(url, timeout=20) as r:
+            gb = r.read()
+            rec("GET pdf simple → 200 PDF", r.status == 200 and gb.startswith(b"%PDF-"), "code=%s" % r.status)
+    finally:
+        srv.shutdown()
+
+
 def main():
     print("== 1/3 tokens")
     test_tokens()
@@ -148,8 +258,12 @@ def main():
     test_submit()
     print("== 3/3 HTTP")
     test_http()
-    print("== 4/4 estate (Chantier 41)")
+    print("== 4/6 estate (Chantier 41)")
     test_estate()
+    print("== 5/6 PDF rendu (Chantier 43)")
+    test_pdf()
+    print("== 6/6 PDF HTTP (Chantier 43)")
+    test_pdf_http()
     bad = [r for r in results if not r[1]]
     print("\n%d/%d tests pass" % (len(results) - len(bad), len(results)))
     if bad:

@@ -3199,6 +3199,9 @@ html{overflow-x:clip}
 .scan-report-out{margin:.2rem 0 0;font-size:.85rem;color:var(--txt-d-2)}
 .scan-report-out--ok{color:#166534}
 .scan-report-out--bad{color:#9a3412}
+/* Chantier 43 : bouton PDF + note de politique (même bloc que l'étape rapport) */
+.scan-report-actions{display:flex;gap:.9rem;align-items:center;flex-wrap:wrap;margin:.75rem 0 0}
+.scan-report-note{margin:0;font-size:.78rem;color:var(--txt-d-3);max-width:26rem;flex:1 1 16rem}
 
 /* ---------- Chantier 41 : mode parc (estate scan) ------------------------ */
 .scan-mode{display:flex;gap:.4rem;margin-bottom:.8rem;flex-wrap:wrap}

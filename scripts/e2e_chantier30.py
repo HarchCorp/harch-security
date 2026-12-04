@@ -309,7 +309,9 @@ def run_suite(browser, device, ctx_opts):
             rep_ok = page.locator("[data-scan-report]").count() >= 1
             record("scan", "étape rapport visible après scan", rep_ok, "")
             if rep_ok:
+                seen_body = {}
                 def handle_report(route):
+                    seen_body["body"] = route.request.post_data
                     route.fulfill(status=200, content_type="application/json",
                                   body=json.dumps({"ok": True, "ref": "HAR-RPTTEST01",
                                                     "storage_mode": "logged", "storage_detail": "function-log",
@@ -321,6 +323,37 @@ def run_suite(browser, device, ctx_opts):
                 page.wait_for_timeout(500)
                 out_txt = page.locator("[data-scan-report-out]").inner_text()
                 record("scan", "rapport : référence affichée (HAR-RPTTEST01)", "HAR-RPTTEST01" in out_txt, out_txt)
+                # Chantier 43 (fix critique) : la soumission DOIT porter le jeton du scan
+                # (avant : aucun porte-jeton en mode simple → 401 silencieux, piste perdue)
+                try:
+                    sent = json.loads(seen_body.get("body") or "{}")
+                except Exception:
+                    sent = {}
+                ok = sent.get("token") == "eyJhbGciOiJub25lIn0.deadbeef"
+                record("scan", "rapport simple : le jeton du scan est envoyé (fix 43)", ok, str(sent.get("token")))
+                ok = page.locator("[data-scan-token]").count() >= 1
+                record("scan", "rapport simple : porte-jeton présent dans le DOM", ok, "")
+                ok = sent.get("locale") == "en"
+                record("scan", "rapport simple : locale envoyée avec la demande", ok, str(sent.get("locale")))
+                # Chantier 43 : bouton PDF — la requête doit porter format=pdf + le jeton
+                ok = page.locator("[data-scan-pdf]").count() >= 1
+                record("scan", "PDF : bouton de téléchargement présent", ok, "")
+                if ok:
+                    seen_pdf = {}
+                    def handle_pdf(route):
+                        seen_pdf["body"] = route.request.post_data
+                        route.fulfill(status=200, content_type="application/pdf",
+                                      headers={"Content-Disposition": 'attachment; filename="harch-pqc-scan-example.com.pdf"'},
+                                      body=b"%PDF-1.4\n%e2e3cfd3\nxref\n0 1\n0000000000 65535 f \ntrailer<<>>\nstartxref\n9\n%%EOF")
+                    page.route("**/api/report**", handle_pdf)
+                    page.click("[data-scan-pdf]")
+                    page.wait_for_timeout(500)
+                    try:
+                        psent = json.loads(seen_pdf.get("body") or "{}")
+                    except Exception:
+                        psent = {}
+                    ok = psent.get("format") == "pdf" and psent.get("token") == "eyJhbGciOiJub25lIn0.deadbeef"
+                    record("scan", "PDF : requête format=pdf avec le jeton du scan", ok, str(psent))
                 page.unroute("**/api/report**")
             # ---- Chantier 41 : mode parc — 2 hôtes, synthèse, CSV, lot de jetons
             try:

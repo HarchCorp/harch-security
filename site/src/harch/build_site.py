@@ -115,6 +115,9 @@ def _scan_client_js(loc):
         est_badhosts=d.get("estate_err_badhosts", ""), est_summary_t=d.get("estate_summary_t", ""),
         est_qv_txt=d.get("estate_qv_txt", ""), est_pq_txt=d.get("estate_pq_txt", ""),
         est_host=d.get("estate_host", ""), est_export=d.get("estate_export", ""),
+        loc=loc,
+        pdf_btn=d.get("pdf_btn", ""), pdf_run=d.get("pdf_run", ""),
+        pdf_bad=d.get("pdf_bad", ""), pdf_note=d.get("pdf_note", ""),
     )
     payload = _json.dumps(strings, ensure_ascii=False)
     js = """
@@ -160,6 +163,14 @@ def _scan_client_js(loc):
       + '<tbody>' + rows + '</tbody></table>'
       + '<p class="scan-kbv">' + esc(data.defensive_note || "") + '</p>'
       + renderReport(data);
+    // Chantier 43 (fix) : le jeton doit vivre dans le DOM — sans porte-jeton,
+    // la soumission « envoyez-moi ce rapport » partait sans jeton (401 silencieux)
+    if (data.token) {
+      var hold = document.createElement("i");
+      hold.hidden = true;
+      hold.setAttribute("data-scan-token", data.token);
+      out.insertBefore(hold, out.firstChild);
+    }
   }
   function renderReport(data) {
     var tok = data && data.token, toks = data && data.tokens;
@@ -172,7 +183,12 @@ def _scan_client_js(loc):
       + '<input type="email" required placeholder="you@company.com" aria-label="' + esc(S.rpt_mail) + '" data-scan-report-mail>'
       + '<button type="submit" class="btn btn-primary" data-scan-report-btn><span>' + esc(S.rpt_btn) + '</span></button>'
       + '</form>'
+      + '<div class="scan-report-actions">'
+      + '<button type="button" class="btn btn-outline" data-scan-pdf><span>' + esc(S.pdf_btn) + '</span></button>'
+      + '<p class="scan-report-note">' + esc(S.pdf_note) + '</p>'
+      + '</div>'
       + '<p class="scan-report-out" data-scan-report-out hidden></p>'
+      + '<p class="scan-report-out" data-scan-pdf-out hidden></p>'
       + '</div>';
   }
   function reportSubmit(ev, tokenOrTokens) {
@@ -216,16 +232,55 @@ def _scan_client_js(loc):
         if (out) { out.hidden = false; out.textContent = S.rpt_bad; }
       });
   }
+  function collectTokens() {
+    var toksEl = document.querySelector("[data-scan-tokens]");
+    var tokEl = document.querySelector("[data-scan-token]");
+    var toks = null, tok = null;
+    if (toksEl) { try { toks = JSON.parse(toksEl.getAttribute("data-scan-tokens") || "null"); } catch (e) { toks = null; } }
+    if (tokEl) tok = tokEl.getAttribute("data-scan-token");
+    return (toks && toks.length) ? toks : tok;
+  }
   document.addEventListener("submit", function (ev) {
     var rf = ev.target.closest ? ev.target.closest("[data-scan-report-form]") : null;
-    if (rf) {
-      var toksEl = document.querySelector("[data-scan-tokens]");
-      var tokEl = document.querySelector("[data-scan-token]");
-      var toks = null, tok = null;
-      if (toksEl) { try { toks = JSON.parse(toksEl.getAttribute("data-scan-tokens") || "null"); } catch (e) { toks = null; } }
-      if (tokEl) tok = tokEl.getAttribute("data-scan-token");
-      reportSubmit(ev, (toks && toks.length) ? toks : tok);
-    }
+    if (rf) reportSubmit(ev, collectTokens());
+  });
+  // ---------------------------------------------- Chantier 43 : PDF en libre-service
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest ? ev.target.closest("[data-scan-pdf]") : null;
+    if (!b) return;
+    var toks = collectTokens();
+    if (!toks) return;
+    var lbl = b.querySelector("span") || b;
+    var old = lbl ? lbl.textContent : "";
+    if (lbl) lbl.textContent = S.pdf_run || old;
+    b.disabled = true;
+    var payload = {format: "pdf", locale: S.loc || "en"};
+    if (Object.prototype.toString.call(toks) === "[object Array]") payload.tokens = toks;
+    else payload.token = toks;
+    fetch("/api/report", {method: "POST",
+      headers: {"Content-Type": "application/json", "Accept": "application/pdf"},
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      if (!r.ok) throw new Error("http " + r.status);
+      var cd = r.headers.get("Content-Disposition") || "";
+      var m = /filename="?([^";]+)"?/i.exec(cd);
+      return r.blob().then(function (blob) {
+        return {blob: blob, name: (m && m[1]) || "harch-pqc-scan.pdf"};
+      });
+    }).then(function (p) {
+      var url = URL.createObjectURL(p.blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = p.name;
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 400);
+      if (lbl) lbl.textContent = old;
+      b.disabled = false;
+    }).catch(function () {
+      if (lbl) lbl.textContent = old;
+      b.disabled = false;
+      var o = document.querySelector("[data-scan-pdf-out]");
+      if (o) { o.hidden = false; o.textContent = S.pdf_bad; o.classList.add("scan-report-out--bad"); }
+    });
   });
   // ---------------------------------------------------------------- Chantier 41 : mode « parc »
   var mode = "single";

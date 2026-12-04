@@ -198,6 +198,37 @@ def _pubkey_family(cert):
             return cert[key]
     return None
 
+# Chantier 43 : compact findings carried inside the signed token (the PDF
+# renders exactly this — nothing client-side can alter it). Surfaces map to
+# short codes; values capped; verdicts normalized to 5 codes.
+_SURFACE_CODES = {
+    "Certificate signature algorithm": "sig",
+    "Certificate public key": "spki",
+    "Negotiated cipher suite": "cipher",
+    "TLS protocol version": "tlsver",
+    "Key-exchange group (transport)": "kex",
+    "Certificate expiry": "expiry",
+}
+
+def _compact_findings(findings):
+    out = []
+    for f in findings:
+        qv = f.get("quantum_vulnerable")
+        if qv is True:
+            code = "qv"
+        elif f.get("value") == "X25519MLKEM768" or f.get("nist") == "pqc_standard":
+            code = "pqc"
+        elif qv is False:
+            code = "ok"
+        elif f.get("family") == "unknown":
+            code = "unk"
+        else:
+            code = "info"
+        surface = f.get("surface") or ""
+        out.append([_SURFACE_CODES.get(surface, surface[:28]),
+                    str(f.get("value") or "")[:96], code])
+    return out[:8]
+
 def scan_host(host, port=443):
     """One handshake, one read of published properties. Defensive only."""
     t0 = time.time()
@@ -328,7 +359,8 @@ def scan_host(host, port=443):
     if make_token is not None:
         try:
             pq_flag = any(f.get("value") == "X25519MLKEM768" for f in findings)
-            token = make_token(host, qv_count, pq_flag)
+            token = make_token(host, qv_count, pq_flag,
+                               findings=_compact_findings(findings), kb=KB_VERSION)
         except Exception:
             token = None
     return dict(
