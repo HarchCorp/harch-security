@@ -36,6 +36,15 @@ while IFS= read -r f; do
   grep -q "<loc>https://harchsecurity.tech${p}</loc>\|<loc>https://harchsecurity.tech${p}/</loc>" dist/sitemap.xml || { echo "absente du sitemap : $p"; MISSING=1; }
 done <<< "$EN"
 [ "$MISSING" = "0" ] && echo "sitemap : toutes les pages EN présentes" || FAIL=1
+# Chantier 45 : unicité des <loc> — la classe du bug e63e5f2 (URLs dupliquées)
+# ne doit plus pouvoir repasser la porte.
+SM_TOTAL=$(grep -o "<loc>[^<]*</loc>" dist/sitemap.xml | wc -l)
+SM_DUP=$(grep -o "<loc>[^<]*</loc>" dist/sitemap.xml | sort | uniq -d | wc -l)
+if [ "$SM_DUP" != "0" ]; then
+  echo "sitemap : $SM_DUP URLs dupliquées"; grep -o "<loc>[^<]*</loc>" dist/sitemap.xml | sort | uniq -d | head -5; FAIL=1
+else
+  echo "sitemap : $SM_TOTAL URLs, 0 doublon"
+fi
 # assets critiques
 for a in assets/css/main.css assets/js/main.js assets/og-default.png favicon.svg robots.txt; do
   [ -f "dist/$a" ] || { echo "ASSET MANQUANT : $a"; FAIL=1; }

@@ -1,7 +1,6 @@
 # MASTER ECOSYSTEM STATE — HarchCorp
 
-> Lead-agent coordination file. Last updated: 2026-12-04 (session 1 of the
-> six-repo audit + development program). One state file per repository lives at
+> Lead-agent coordination file. Last updated: 2026-12-05 (session 3 — production bug fixed, release hygiene). One state file per repository lives at
 > that repository's root (see table). This file is the single cross-repo view.
 
 ## What the ecosystem is
@@ -143,6 +142,22 @@ domain root — no founder account needed). Engines reached: Bing, Yandex,
 Seznam, Naver, Yep. Google is NOT part of IndexNow — Search Console remains
 founder-gated. Web search confirms /en/blog, /en/terms, /en/partners are
 already indexed somewhere. Trace: qa/indexnow_submission.json.
+
+### Session 3 — 2026-12-05 (production bug + release hygiene)
+
+Mandate: continue autonomously, screenshot+VLM-audit the live site, execute
+the ranked backlog. Result: one production bug found and fixed, one repo
+fully hardened, engine releases published.
+
+| Repository | Commits | Key changes (evidence in repo state file) | Verification |
+|---|---|---|---|
+| harch-security | Chantier 45 | **Production bug fixed**: CSS reveal rules lost to the `html.js` hide rules on specificity → every `.reveal-stagger` child and `.will-fade` invisible for ALL JS users since the html.js scoping change — the three published fee tiers on `/pqc-assessment` (the money page) were invisible in production. Found by the live screenshot+VLM pass, confirmed in DOM, fixed in `main.css`. e2e gained a reveal-visibility gate + sitemap-uniqueness gate; honesty bands on solutions/industries (hub + detail); dead Wave-1 scripts deleted; dead README constant removed; first structured VLM audit recorded (`qa/vlm_audit_2026-12-05.md`) with design findings routed to the clone-protocol backlog | 302 pages, test_build 11/11 (300 URLs / 0 dup), e2e 104/104, audit_dist clean |
+| harch-crypto-engine | tags + releases | `v0.1.0` (ebd6671) and `v0.2.0` (41c80de) created, GPG-signed, pushed; GitHub releases published for both — roadmap rank 2 closed | 62/62 unit tests + 31/31 selftest re-run green before tagging |
+
+Commit signing continuity: the sandbox was recycled — a new GPG key
+(RSA-4096, `01D60E3549329F4F`) was generated in the new workspace AND
+uploaded to the GitHub account, so commits and tags show **Verified** on
+GitHub again (the previous key `68A077D4…` never was uploaded).
 
 ### Revenue status
 

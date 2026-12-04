@@ -2,7 +2,9 @@
 
 ## Status
 
-Healthy — 300-page deterministic bilingual site + **two live serverless functions**, build/tests/E2E green; **Chantier 35 (2026-12-04): first published fees** — fixed-fee PQC assessment at `/pqc-assessment` (EN/FR); **Chantier 36 (2026-12-04): the ecosystem's first self-service product LIVE in production** — a free Post-Quantum TLS Scan at `/pqc-scan` (EN/FR) backed by `api/scan.py` (Vercel Python function): one handshake, DER-read certificate facts, NIST IR 8547 verdicts, funnel → the paid offer. Last updated 2026-12-05 (Chantier 44).
+Healthy — 302-page deterministic bilingual site + **two live serverless functions**, build/tests/E2E green; **Chantier 45 (2026-12-05): the invisible grids fixed** — every `.reveal-stagger`/`.will-fade` element had been opacity-0 for ALL JS users since the `html.js` scoping change (the three published fee tiers on `/pqc-assessment` were invisible in production — found by the live screenshot+VLM pass, confirmed in the DOM); reveal rules now carry `html.js`; e2e gained a reveal-visibility gate (8 pages × 2 devices) and a sitemap-uniqueness gate (also in test_build.sh); honesty bands extended to solutions/industries; first structured VLM audit of the live site recorded (`qa/vlm_audit_2026-12-05.md`). Last updated 2026-12-05 (Chantier 45).
+
+**Chantier 45 (2026-12-05): the invisible grids fixed + QA hardening + honesty closure.** (1) **Production bug, confirmed in DOM**: the CSS hide rules `html.js .reveal-stagger>*` and `html.js .will-fade` (specificity 0,2,1) outranked the reveal rules `.reveal-stagger.is-in>*` / `.will-fade.is-in` (0,2,0) — since the html.js scoping change, ALL staggered card grids and will-fade elements stayed at opacity 0 for every JS user: the three fee tiers on `/pqc-assessment`, the six-outcome cards and the services cards on the home, sitewide. The JS adds `is-in` correctly; the CSS never applied it. Fixed in `main.css` (reveal rules carry `html.js`; reduced-motion fallback likewise). New e2e gate: on 8 key pages × 2 devices, after the forceReveal timers, every `.reveal-stagger` child and `.will-fade` must be at computed opacity 1 — this check fails on the pre-fix build. (2) Sitemap `<loc>` uniqueness now asserted in `test_build.sh` AND e2e (the `e63e5f2` bug class can no longer pass a gate). (3) Honesty bands extended: solutions hub + the 8 solution pages, industries hub + the 9 industry pages — same markup family as products/services, EN/FR balanced; closes the 2026-12-04 audit finding "solutions/industries without label". (4) The three dead Wave-1 scripts deleted (`audit_bilingual_seo.py`, `visual_sweep.py`, `audit_routes.py`). (5) Dead `README` constant removed from `build_site.py` (~40 lines, never read). (6) Sitemap `lastmod` bumped to 2026-12-05 (meaningful content change; still deterministic). (7) **First structured VLM audit of the live site** (5 full-page screenshots desktop+mobile, z-ai vision, DOM cross-check): confirmed the invisible-grid bug; design findings (hero CTA placement, contrast floor, mobile tap targets, stats framing, CTA unification) routed to the clone-protocol backlog, NOT ad-hoc fixed — see `qa/vlm_audit_2026-12-05.md`. (8) e2e contact-flow flakiness fixed deterministically: the 2.5 s client time-trap now gets an explicit 2.6 s wait (the check previously passed only by incidental machine slowness). Verified: build 302 pages, `test_build.sh` 11/11 + 300 URLs/0 doublon, e2e **104/104**, `audit_dist` clean.
 
 **Chantier 44 (2026-12-05): the contact channel works + outbound email automation built.** Evidence-driven fix: the founder's inbox (checked via the connected Gmail) proves `amine@harchcorp.com` is LIVE — Cloudflare Email Routing forwards it to amineharchelkorane5@gmail.com (the Vercel notification emails arrive that way). The site's published address `contact@harchsecurity.tech` was dead (no MX, Chantier 37). All references (core data, topbar ×2, contact page routing ×4, build metadata, PDF CTA ×2, build UA) now point to `amine@harchcorp.com` — mail from visitors now provably lands in a mailbox that gets read. Also: (a) `api/report.py` gained an outbound email path — when `REPORT_EMAIL_API_KEY` is set, the "email me this report" step ALSO delivers the rendered PDF via a Resend-compatible HTTPS call (pure stdlib, base64 attachment, Bearer auth); storage happens FIRST so a send failure never loses the lead; the API response and the page now say exactly whether the email went out (never fakes a send); `REPORT_EMAIL_FROM` allows switching the verified sender once the domain is verified at the provider. Until the key is set, behavior is unchanged and honest. (b) robots.txt now disallows `/assets/video/` for crawlers — the multi-MB ambient videos were a needless edge-request burn for search bots (mitigation for the Vercel free-tier CDN-request limit that is at 100%, see founder actions). Verified: 52/52 report API tests (15 new: not-configured honest, mock transport 200 → real base64 PDF attached + Bearer + to/subject/filename, transport 500 → lead preserved + manual-reply note + failure logged), build 11/11, scan 44/44, lead 22/22, e2e 102/102.
 
@@ -32,9 +34,9 @@ The bilingual (EN/FR) corporate website of Harch Security (AI-native cybersecuri
 
 ## What works
 
-- Build: `python3 site/src/harch/build_v4.py` — 296 HTML pages (147 EN / 147 FR), ~0.25 s when footage is cached, byte-identical on re-run (verified by checksums).
-- `bash scripts/test_build.sh` — 296 pages, EN/FR parity 147/147, all pages in sitemap, critical assets present, 11/11 URLs served — exit 0.
-- `python3 scripts/e2e_chantier30.py http://127.0.0.1:8088` (against `serve_dev.py`) — 51/51 checks pass.
+- Build: `python3 site/src/harch/build_v4.py` — 302 HTML pages (150 EN / 150 FR), fast when footage is cached, byte-identical on re-run (verified by checksums).
+- `bash scripts/test_build.sh` — 302 pages, EN/FR parity 150/150, all pages in sitemap, sitemap 300 URLs / 0 doublon (chantier 45), critical assets present, 11/11 URLs served — exit 0.
+- `python3 scripts/e2e_chantier30.py http://127.0.0.1:8088` (against `serve_dev.py`) — **104/104** checks pass (chantier 45: +sitemap uniqueness, +reveal visibility, contact time-trap made deterministic).
 - Independent audit (agent script, see "Tests & verification"): 27,446 internal links all resolve; 0 broken; 0 locale-concat hrefs; per-page canonical + hreflang cluster (en/fr/x-default) correct on all 294 content pages; robots.txt + sitemap coherent; EN/FR structural parity (links/imgs/headings/sections) identical on all 147 pairs; single h1 per page; honesty bands on products (31), product domains (7), services (10), hubs, crypto, get-started — balanced 41/41 EN/FR.
 - Design tokens v22: Figtree + IBM Plex Mono via `@import`, fixed 16px scale, `data-scene` on every page, sentence-case headlines — in place.
 
@@ -44,7 +46,18 @@ The bilingual (EN/FR) corporate website of Harch Security (AI-native cybersecuri
 - Subdomains for the crypto ecosystem repos not yet assigned to Vercel projects (founder action; Chantier 34 report, "Limites et suites").
 - Design items deferred to backlog (Chantier 33/34): spacing rhythm, footer balance, hero CTA placement, mobile text density on the crypto page — govern via `docs/clone_protocol_v22.md`, do not redesign ad hoc.
 
-## Work completed this session
+## Work completed this session (2026-12-05 — chantier 45)
+
+All verified by re-running build + test_build.sh + e2e + audit_dist before commit:
+
+1. `main.css` — reveal CSS specificity fix (`html.js` on the reveal rules + reduced-motion fallback): every `.reveal-stagger` child and `.will-fade` visible again; production impact — fee tiers on `/pqc-assessment`, outcome/services cards on the home were invisible for all JS users.
+2. `scripts/e2e_chantier30.py` — +sitemap-uniqueness gate, +reveal-visibility gate (8 pages × 2 devices, after forceReveal), contact time-trap wait made deterministic (2.6 s); 104/104.
+3. `scripts/test_build.sh` — sitemap `<loc>` uniqueness assertion (300 URLs, 0 doublon).
+4. `build_site.py` — honesty bands on solutions hub + 8 solution pages + industries hub + 9 industry pages (EN/FR balanced); dead `README` constant removed; `TODAY` → 2026-12-05.
+5. Deleted `scripts/audit_bilingual_seo.py`, `scripts/visual_sweep.py`, `scripts/audit_routes.py` (dead Wave-1, hardcoded to the removed Next.js dev server).
+6. `qa/vlm_audit_2026-12-05.md` — first structured VLM audit of the live site (method + confirmed bug + capture artifacts + design backlog routed to clone protocol).
+
+## Work completed in previous sessions (chantiers 35–44, 2026-12-04/05)
 
 All verified by re-running build + test_build.sh + 51/51 E2E + independent audit before commit:
 
@@ -56,6 +69,16 @@ All verified by re-running build + test_build.sh + 51/51 E2E + independent audit
 
 ## Tests & verification (commands + results)
 
+Chantier 45 (2026-12-05):
+
+- `python3 site/src/harch/build_v4.py` → exit 0; 302 HTML pages, search index 300 entries, sitemap 300 URLs.
+- `bash scripts/test_build.sh` → exit 0: "build OK (302 pages html)", "parité EN/FR : 150 fichiers", "sitemap : 300 URLs, 0 doublon", "11/11 URLs OK".
+- `python3 scripts/serve_dev.py 8088` + `python3 scripts/e2e_chantier30.py http://127.0.0.1:8088` → exit 0, "104/104 vérifications passées".
+- `python3 scripts/audit_dist.py dist` → "Aucun problème détecté" (302 fichiers HTML).
+- Live-browser proof pre-fix: `/en/pqc-assessment` → three `.tier-card` computed opacity 0 (production); post-fix local: opacity 1,1,1; home outcome + services cards opacity 1.
+
+Previous sessions:
+
 - `python3 site/src/harch/build_v4.py` → exit 0; "HTML pages per locale: 134 — total: 268", "Search index: 294 entries", "v4 build complete: 26 new pages".
 - Determinism: full `dist` checksum tree identical across two consecutive builds (`f665ce9a…`).
 - `bash scripts/test_build.sh` → exit 0: "build OK (296 pages html)", "parité EN/FR : 147 fichiers", "sitemap : toutes les pages EN présentes", "assets et pages critiques OK", "11/11 URLs OK".
@@ -66,24 +89,22 @@ All verified by re-running build + test_build.sh + 51/51 E2E + independent audit
 
 ## Findings not yet fixed (ranked)
 
-1. **Dead Wave-1 audit scripts** — `scripts/audit_bilingual_seo.py`, `scripts/visual_sweep.py`, `scripts/audit_routes.py` are hardcoded to `localhost:3000` (the removed Next.js dev server) and the old v1 URL scheme/domain (`harchsecurity.com`, `/platform/…`); they can never run against this repo. Recommend deletion per Chantier 34 precedent (left in place — repo hygiene call for the lead).
-2. **`scripts/e2e_chantier30.py` does not assert sitemap uniqueness** — the duplicate-sitemap bug shipped through every prior QA gate; adding "no duplicate `<loc>` in sitemap" to the E2E or `test_build.sh` would close the gap (candidate ~10-line check).
-3. **Solutions (8) and industries (9) pages carry no honesty status band** — they describe programs/capabilities; the honesty architecture currently labels at products/services/hub level. Judgment call for the lead (adding bands would mirror fix 2).
-4. **`build_site.py` dead `README` constant** (~40 lines, sandbox-era, never written anywhere) — inert, misleading to readers.
-5. **`sitemap.xml` `lastmod` hardcoded** to `TODAY = "2026-11-29"` — deterministic by design, but goes stale; consider updating on meaningful content changes.
-6. **Google Fonts via CSS `@import`** (render-blocking; `<link rel=preconnect>` + `<link>` would be faster) — design-system change, govern via clone protocol.
-7. **`html{font-size:15px}` at ≤640px** (main.css) deviates from the documented "fixed 16px scale" — likely an intentional v23 mobile measure; align docs or CSS.
-8. **GitHub API access**: no MCP GitHub tools / `gh` CLI in this sandbox; issues/PRs/releases/branches were listed via the git credential helper against the REST API (repo public, 0 open issues, 1 merged PR, 0 releases, branches: `main` + `feature/foundation-r1`). Unauthenticated API is rate-limited (429).
+1. **Design backlog with fresh VLM evidence (2026-12-05, `qa/vlm_audit_2026-12-05.md`)**: hero has no primary CTA (confirmed critical by the audit; "hero CTA placement" backlog since chantiers 33/34); body contrast ≈ 3:1 on dark sections; mobile tap targets < 44px (FR switcher, carousel arrows, domain rows); inventory-style stats; CTA-style unification. All governed by `docs/clone_protocol_v22.md` — measure before changing, no ad-hoc redesign.
+2. **Google Fonts via CSS `@import`** (render-blocking; `<link rel=preconnect>` + `<link>` would be faster) — design-system change, govern via clone protocol.
+3. **`html{font-size:15px}` at ≤640px** (main.css) deviates from the documented "fixed 16px scale" — likely an intentional v23 mobile measure; align docs or CSS.
+4. **Sitemap `lastmod` is a constant** (now 2026-12-05) — deterministic by design; update on meaningful content changes (standing policy, followed this chantier).
+5. **Solutions Explorer filter hides cards via `.sol-card.is-hidden`** (opacity 0 by design) — the e2e reveal gate deliberately checks `.reveal-stagger>*` which never includes filtered state; if the filter ever reuses the reveal classes, the gate needs a scope exception.
 
 ## Blockers & access limitations
 
-- None blocking. Live-site visual QA is out of scope here (the lead screenshots and VLM-analyzes the live site separately; flagged design-level candidates in findings 3, 6, 7 instead of touching them).
-- First-run footage generation needs network to Wikimedia (HTTP 429 backoff handled); cached afterwards in `site/src/harch/assets/.footage-cache/` (gitignored).
+- None blocking. Live-site visual QA (screenshot + VLM + DOM cross-check) is now a routine step — executed this chantier, evidence in `qa/vlm_audit_2026-12-05.md`.
+- First-run footage generation needs network to Wikimedia (HTTP 429 backoff handled; observed ~15 min in a cold sandbox); cached afterwards in `site/src/harch/assets/.footage-cache/` (gitignored).
+- GitHub access works token-authenticated (PAT): API reads/writes, tags, releases verified this session.
 
 ## Exact next steps (ranked)
 
-1. Push `main` (done this session — see Work completed; Vercel auto-deploys; verify the deployment shows `build_v4.py` building and spot-check `/sitemap.xml` (294 entries) and `/en/products/network-security` (status band) on the live site).
-2. Delete the three dead Wave-1 scripts (finding 1) and add a sitemap-uniqueness check to `test_build.sh` (finding 2).
-3. Lead decision: honesty bands on solutions/industries pages (finding 3).
-4. Founder action (unchanged, Chantier 34): create the 3 Vercel projects for the crypto-ecosystem subdomains.
-5. Optional cleanups: dead `README` constant (finding 4), `lastmod` policy (finding 5), font loading (finding 6).
+1. After this push: verify the Vercel deploy live — fee tiers visible on `/en/pqc-assessment` (screenshot + computed opacity), home outcome/services cards visible, e2e reveal gate concept against production.
+2. Design-owner decisions, now with VLM evidence (`qa/vlm_audit_2026-12-05.md`): hero CTA placement, contrast floor, mobile tap targets, CTA unification — measure via clone protocol first.
+3. Founder actions (unchanged): create the 3 Vercel projects (app/lab/docs), set `BLOB_STORE_ID` for durable lead storage, Search Console verification.
+4. Font loading (preconnect + link vs @import) via clone protocol.
+5. Roadmap rank 4: composite PQC classification alignment (engine `risk.py` KB ↔ cryptomap `risk.ts` KB, `classify("ml-kem-768")` diverges) + parity vectors.

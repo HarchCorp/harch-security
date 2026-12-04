@@ -1,7 +1,7 @@
 {
  "base": "http://127.0.0.1:8088",
- "passed": 102,
- "total": 102,
+ "passed": 104,
+ "total": 104,
  "results": [
   {
    "suite": "pages",
@@ -704,9 +704,23 @@
    "detail": "[]"
   },
   {
+   "suite": "sitemap",
+   "device": "shared",
+   "name": "sitemap : 300 <loc>, 0 doublon",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
    "suite": "crawl",
    "device": "shared",
    "name": "65 liens internes de la page branche répondent < 400",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "suite": "reveal",
+   "device": "shared",
+   "name": "chantier 45 : 8 pages — contenu révélé visible (grilles + will-fade)",
    "ok": true,
    "detail": "[]"
   },

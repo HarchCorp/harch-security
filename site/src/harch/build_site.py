@@ -29,7 +29,7 @@ def _default_out():
     return os.path.abspath(os.path.join(BASE, "..", "site"))
 
 OUT = os.environ.get("HARCH_OUT") or _default_out()
-TODAY = "2026-11-29"
+TODAY = "2026-12-05"
 def _ld_jsonld(items):
     """Sérialise une liste d'objets JSON-LD en balises <script>."""
     return "".join('<script type="application/ld+json">%s</script>\n' % json.dumps(o, ensure_ascii=False) for o in items)
@@ -1218,6 +1218,23 @@ def render_solutions_hub(loc):
                 u(loc, "/get-started"), ("Learn more" if loc == "en" else "En savoir plus"),
                 u(loc, "/contact"), ui["buttons"]["contact"],
                 scene="sky", hero_cls="page-hero--center")
+    # Chantier 45 (axe 2) : bandeau de statut honnête sur le hub solutions —
+    # même règle que les hubs produits/services (constat de l'audit 2026-12-04 :
+    # solutions et secteurs étaient les seules familles sans étiquette).
+    if loc == "fr":
+        hub_sol_st = ("Les programmes de solution combinent des capacités du programme d'ingénierie Harch Security. "
+                      "Les engagements sont livrés aujourd'hui par notre équipe sur un périmètre défini par écrit ; "
+                      "les capacités produit intégrées sont spécifiées, pas encore en exploitation commerciale.")
+    else:
+        hub_sol_st = ("Solution programs combine capabilities from the Harch Security engineering program. "
+                      "Engagements are delivered today by our team on a scope defined in writing; the packaged "
+                      "capabilities inside are specified, not yet in commercial operation.")
+    body += ('<section class="section status-band" aria-label="Status"><div class="container">'
+             '<div class="status-in"><span class="status-k">%s</span>'
+             '<div><p class="status-t">%s</p><p class="status-d">%s</p></div></div></section>') % (
+        esc("Statut" if loc == "fr" else "Status"),
+        esc("Engagements à périmètre — forme programme" if loc == "fr" else "Scoped engagements — program shape"),
+        esc(hub_sol_st))
     # v23 (SCR-007) : diagramme isométrique deux couches sous le hero
     body += T.iso_layers(loc)
     body += T.layer_diagram(loc)
@@ -1266,6 +1283,24 @@ def render_solution(loc, s):
     d = s[loc]; ui = C.UI[loc]
     panel_h = ("Capabilities involved" if loc == "en" else "Capacités mobilisées")
     body = hero(loc, "Solutions", d["title"], d["claim"], u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["expert"], film="2278095")
+    # Chantier 45 (axe 2) : bandeau de statut honnête — la solution se livre
+    # aujourd'hui comme engagement à périmètre ; les capacités produit
+    # mobilisées restent en ingénierie (même architecture d'honnêteté que
+    # produits/services, fermeture du constat « solutions sans étiquette »).
+    if loc == "fr":
+        sol_st = ("Ce programme de solution se livre aujourd'hui comme engagement à périmètre défini, "
+                  "par notre équipe, avec livrables écrits. Les capacités produit qu'il mobilise sont "
+                  "spécifiées dans le programme d'ingénierie, pas encore en exploitation commerciale.")
+    else:
+        sol_st = ("This solution program is delivered today as a scoped engagement by our team, with "
+                  "written deliverables. The product capabilities it draws on are specified in the "
+                  "engineering program, not yet in commercial operation.")
+    body += ('<section class="section status-band" aria-label="Status"><div class="container">'
+             '<div class="status-in"><span class="status-k">%s</span>'
+             '<div><p class="status-t">%s</p><p class="status-d">%s</p></div></div></section>') % (
+        esc("Statut" if loc == "fr" else "Status"),
+        esc("Engagement à périmètre — forme programme" if loc == "fr" else "Scoped engagement — program shape"),
+        esc(sol_st))
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
     body += section(ui["sections"]["caps"], cards(d["caps"]))
     body += section(ui["sections"]["uses"], list_block(d["uses"]), cls="alt")
@@ -1284,6 +1319,22 @@ def render_industries_hub(loc):
                 u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/solutions"), ui["buttons"]["see_all_solutions"],
                 art=T.console_art(loc, "Secteurs profilés" if loc == "fr" else "Sectors profiled", ind_rows, live=False), film="4377018",
                 proof=["%d sectors" % len(INDUSTRIES) if loc == "en" else "%d secteurs" % len(INDUSTRIES)])
+    # Chantier 45 (axe 2) : bandeau de statut honnête sur le hub secteurs —
+    # même règle que les autres hubs (constat de l'audit 2026-12-04).
+    if loc == "fr":
+        hub_ind_st = ("Les profils sectoriels adaptent le même programme d'ingénierie à la réalité des menaces "
+                      "et de la réglementation de chaque secteur. Les engagements se font sur périmètres "
+                      "définis, par notre équipe, avec livrables écrits.")
+    else:
+        hub_ind_st = ("Sector profiles shape the same engineering program to each industry's threat and "
+                      "regulatory reality. Engagements are delivered on defined scopes by our team, with "
+                      "written deliverables.")
+    body += ('<section class="section status-band" aria-label="Status"><div class="container">'
+             '<div class="status-in"><span class="status-k">%s</span>'
+             '<div><p class="status-t">%s</p><p class="status-d">%s</p></div></div></section>') % (
+        esc("Statut" if loc == "fr" else "Status"),
+        esc("Profil sectoriel — livraison à périmètre" if loc == "fr" else "Sector profile — scoped delivery"),
+        esc(hub_ind_st))
     lc = [(u(loc, "/industries/" + i["slug"]), i[loc]["title"], i[loc]["claim"]) for i in INDUSTRIES]
     body += section("By industry" if loc == "en" else "Par secteur", link_cards(lc))
     # Sector deep-dive previews — real priorities from the data modules
@@ -1342,6 +1393,23 @@ def render_industry(loc, i):
     d = i[loc]; ui = C.UI[loc]
     clip = "6534500" if i.get("slug") == "energy-utilities" else "4377018"
     body = hero(loc, "Industries" if loc == "en" else "Secteurs", d["title"], d["claim"], u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["expert"], film=clip)
+    # Chantier 45 (axe 2) : bandeau de statut honnête — le profil sectoriel
+    # adapte le programme d'ingénierie ; la livraison reste un engagement à
+    # périmètre par l'équipe (fermeture du constat « secteurs sans étiquette »).
+    if loc == "fr":
+        ind_st = ("Ce profil sectoriel adapte le même programme d'ingénierie à la réalité des menaces et de la "
+                  "réglementation du secteur. Les engagements se font sur périmètres définis, par notre équipe, "
+                  "avec livrables écrits.")
+    else:
+        ind_st = ("This sector profile shapes the same engineering program to the industry's threat and "
+                  "regulatory reality. Engagements are delivered on defined scopes by our team, with "
+                  "written deliverables.")
+    body += ('<section class="section status-band" aria-label="Status"><div class="container">'
+             '<div class="status-in"><span class="status-k">%s</span>'
+             '<div><p class="status-t">%s</p><p class="status-d">%s</p></div></div></section>') % (
+        esc("Statut" if loc == "fr" else "Status"),
+        esc("Profil sectoriel — livraison à périmètre" if loc == "fr" else "Sector profile — scoped delivery"),
+        esc(ind_st))
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
     body += section("Security priorities" if loc == "en" else "Priorités de sécurité", cards(d["priorities"]))
     rel = resolve_related(loc, i["related"])
@@ -2306,40 +2374,8 @@ Disallow: /assets/video/
 Sitemap: https://harchsecurity.tech/sitemap.xml
 """
 
-README = """# Harch Security — harchsecurity.tech
-
-Static bilingual (EN/FR) corporate site for Harch Security, generated from
-structured data (see `docs/architecture.md` for the full information
-architecture and `docs/ia-research-three-leaders.md` for the research that
-informed it).
-
-## Structure
-
-- `index.html` — locale redirect (accept-language aware via `vercel.json`)
-- `en/`, `fr/` — locale trees, full parity, hreflang-linked
-- Sections: products (7 groups / 31 capabilities), solutions (8), industries
-  (9), services (9), resources + glossary (26 terms), partners (3), company,
-  get-started
-- `sitemap.xml` — all URLs with EN/FR alternates
-- `assets/` — shared CSS/JS
-
-## Deployment
-
-Vercel auto-deploys from `main`. `cleanUrls` is enabled; pages are written as
-`<path>.html` and served at `<path>`.
-
-## Regenerating
-
-The generator lives in this repo at `site/src/harch/` and emits the tree
-deterministically from its data modules:
-
-    cd site/src/harch && python3 build_site.py        # rebuilds the whole tree
-    python3 build_dictionary.py                      # regenerates docs/en-fr-dictionary.md
-
-The builder auto-detects the output directory (nearest ancestor containing
-`vercel.json`, i.e. the repo root); override with `HARCH_OUT=<dir>`.
-The `site/` directory is excluded from deployment via `.vercelignore`.
-"""
+# (Chantier 45 : constante README morte supprimée — ~40 lignes jamais lues
+#  par le générateur, héritées de l'ère sandbox ; README vivant à la racine.)
 
 # ---------------------------------------------------------------------------
 def main():

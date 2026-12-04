@@ -20,12 +20,16 @@ Couvre, desktop 1280×800 et mobile 375×667 :
   6. Sitemap : URLs EN/FR de la branche, du service, des articles et des
      6 termes, avec alternates hreflang.
   7. Crawl : tous les liens internes de la page branche répondent < 400.
+  8. Chantier 45 : sitemap sans doublon (<loc> uniques).
+  9. Chantier 45 : contenu révélé visible — grilles .reveal-stagger et
+     .will-fade à opacity 1 après forceReveal (8 pages clés), desktop + mobile.
 
 Usage : python3 scripts/e2e_chantier30.py [base_url]
 Écrit qa/e2e_chantier30.json ; code sortie 1 si échec.
 """
 import json
 import os
+import re
 import sys
 
 from playwright.sync_api import sync_playwright
@@ -239,7 +243,11 @@ def run_suite(browser, device, ctx_opts):
         # serveur rendue, note de confirmation, PAS de mailto automatique.
         try:
             page.goto(BASE + "/en/contact", wait_until="load")
-            page.wait_for_timeout(300)
+            # Chantier 45 : le time-trap client (2,5 s, chantier 37) avale toute
+            # soumission plus rapide — l'e2e doit attendre le délai au lieu de
+            # compter sur la lenteur incidente de la machine (échec vu au
+            # 2026-12-05 sur une exécution rapide : POST jamais émis).
+            page.wait_for_timeout(2600)
             seen = {}
             def handle_lead(route):
                 seen["body"] = route.request.post_data
@@ -514,6 +522,12 @@ def run_suite(browser, device, ctx_opts):
         missing = [u for u in expected if u not in sm]
         record("sitemap", "%d URLs chantier 30 présentes + hreflang" % len(expected),
                not missing, missing)
+        # Chantier 45 : unicité des <loc> — classe du bug e63e5f2 (chaque URL
+        # v4 était émise deux fois) ; le e2e doit la bloquer à jamais.
+        locs = re.findall(r"<loc>([^<]+)</loc>", sm)
+        dupes = sorted({x for x in locs if locs.count(x) > 1})
+        record("sitemap", "sitemap : %d <loc>, 0 doublon" % len(locs),
+               not dupes, dupes[:5])
 
         # ------------------------------------------ 6. crawl liens internes
         page.goto(BASE + "/en/crypto-intelligence", wait_until="load")
@@ -527,6 +541,34 @@ def run_suite(browser, device, ctx_opts):
                 bad.append((h, r.status))
         record("crawl", "%d liens internes de la page branche répondent < 400" % len(hrefs),
                not bad, bad[:4])
+
+        # ------------------------------------------ 7. visibilité du contenu révélé (chantier 45)
+        # Classe du bug de production du 2026-12-05 : les règles CSS de
+        # révélation (.is-in) perdaient en spécificité contre html.js — les
+        # grilles .reveal-stagger et les .will-fade restaient à opacity:0
+        # pour tout utilisateur JS (tarifs de /pqc-assessment invisibles).
+        # Après les minuteurs de forceReveal (1,6 s / 2,4 s) + transition
+        # (0,7 s), tout élément révélé doit être à opacity 1.
+        REVEAL_PAGES = ["/en/", "/fr/", "/en/products", "/en/solutions",
+                        "/en/industries", "/en/services", "/en/pqc-assessment",
+                        "/en/pqc-scan"]
+        bad_reveal = []
+        checked = 0
+        for rp in REVEAL_PAGES:
+            page.goto(BASE + rp, wait_until="load")
+            page.wait_for_timeout(4200)
+            hidden = page.evaluate(
+                """() => { const out = [];
+                   document.querySelectorAll('.reveal-stagger > *').forEach(e => {
+                     if (getComputedStyle(e).opacity !== '1') out.push('stagger:' + (e.textContent || '').trim().slice(0, 30)); });
+                   document.querySelectorAll('.will-fade').forEach(e => {
+                     if (getComputedStyle(e).opacity !== '1') out.push('fade:' + (e.textContent || '').trim().slice(0, 30)); });
+                   return out; }""")
+            checked += 1
+            if hidden:
+                bad_reveal.append((rp, hidden[:3]))
+        record("reveal", "chantier 45 : %d pages — contenu révélé visible (grilles + will-fade)" % checked,
+               not bad_reveal, bad_reveal[:3])
     finally:
         ctx.close()
 
