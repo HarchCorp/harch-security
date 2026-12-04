@@ -96,6 +96,23 @@ invented claims: honesty policy kept.
 - Funnel now: **free scan → verdict → paid offer → contact intake** — the
   classic PLG ladder, live end-to-end.
 
+### Chantier 37 — the money path fixed (2026-12-04)
+
+Root cause found live: `harchsecurity.tech` has NO MX record — every
+mailto-form lead silently died at the last step (the visitor's mail client
+composed to an address that cannot receive). Fixed with `api/lead.py`
+(Vercel Python function): server-side submission, client anti-spam ported
+(time-trap + honeypot, indistinguishable spam responses), per-field
+validation, storage cascade — Vercel Blob once the founder sets
+`BLOB_STORE_ID` (one env var), logged fallback until then. Privacy policy +
+form copy updated for GDPR honesty. Verified live: 22/22 API, 89/89 e2e,
+12/12 production browser test.
+
+Founder actions surfaced (documented in repo state):
+1. Create a Vercel Blob store → set `BLOB_STORE_ID` for durable lead storage.
+2. Add an MX record for harchsecurity.tech to make contact@ receive mail.
+3. Google Search Console verification for the /pqc-scan SEO surface.
+
 ### Revenue status
 
 €0 — no paying customer yet, and nothing fake is claimed anywhere. Fastest
