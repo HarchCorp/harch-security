@@ -69,7 +69,7 @@ def render_pqc_scan(loc):
         '<label class="scan-label" for="scan-host">%s</label>'
         '<div class="scan-row">'
         '<input id="scan-host" name="host" type="text" inputmode="url" autocomplete="off" '
-        'spellcheck="false" placeholder="%s" required pattern="[A-Za-z0-9.-]+[A-Za-z0-9]" '
+        'spellcheck="false" placeholder="%s" required pattern="[A-Za-z0-9.\-]+[A-Za-z0-9]" '
         'title="%s" aria-describedby="scan-note">'
         '<button class="btn btn-primary btn-lg" type="submit" data-scan-btn><span>%s</span></button>'
         '</div>'
