@@ -1,6 +1,6 @@
 # MASTER ECOSYSTEM STATE — HarchCorp
 
-> Lead-agent coordination file. Last updated: 2026-12-05 (session 4 — chantier 46: reproducible engine output + dataset sync CI; chantier 47: sentinel cross-run enrichment + store purity). One state file per repository lives at
+> Lead-agent coordination file. Last updated: 2026-12-05 (session 4 — chantiers 46/47/48: engine reproducibility + dataset sync CI, sentinel cross-run enrichment + store purity + deploy-after-data fix, cryptomap viewport automation). One state file per repository lives at
 > that repository's root (see table). This file is the single cross-repo view.
 
 ## What the ecosystem is
@@ -142,6 +142,24 @@ domain root — no founder account needed). Engines reached: Bing, Yandex,
 Seznam, Naver, Yep. Google is NOT part of IndexNow — Search Console remains
 founder-gated. Web search confirms /en/blog, /en/terms, /en/partners are
 already indexed somewhere. Trace: qa/indexnow_submission.json.
+
+### Chantier 48 — cryptomap viewport automation + chain-edge collision (2026-12-05)
+
+Roadmap rank 8 closed in `e0b784f` + runner fix `6532e97` (CI verified: all
+3 cryptomap jobs green on 6532e97):
+
+- **390px viewport policy machine-enforced**: `scripts/viewport_check.mjs`
+  (`test:viewport` script, Playwright 1.57) loads `/`, `/demo`,
+  `/methodology` at 390×844 against the production build; page-level
+  `scrollWidth > clientWidth` fails the build. All 3 routes PASS at 0px;
+  the detector was negative-tested locally (injected 600px element →
+  210px overflow caught). CI `viewport` job pinned to ubuntu-24.04
+  (ubuntu-latest=26.04 has no playwright 1.57 chromium build — caught and
+  fixed on the first CI run, chromium cached).
+- **ChainDetail edge collision fixed**: chain-step edges grouped per node
+  pair, every edge rendered (identity `from>to>type`, deterministic
+  order) — no evidence silently dropped when the engine emits multiple
+  edge types on one pair (latent; no such pair in the dataset today).
 
 ### Chantier 47 — sentinel cross-run enrichment + store purity (2026-12-05)
 
