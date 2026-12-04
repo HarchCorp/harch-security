@@ -1623,7 +1623,7 @@ def contact_form(loc, d):
         back_b = "Retour"
         step1_l = "Votre contexte"
         step2_l = "Votre message"
-        note = "Votre messagerie s'ouvre avec le message prérempli — rien n'est envoyé depuis cette page."
+        note = "Votre demande est transmise à Harch directement (sans client mail) — une confirmation avec votre référence de suivi s'affiche ici."
         ok_t = "Message prêt"
         ok_d = "Votre messagerie s'ouvre avec le message prérempli. Si rien ne se passe :"
         ok_open = "Ouvrir ma messagerie"; ok_copy = "Copier l'adresse"; copied = "Adresse copiée"
@@ -1651,7 +1651,7 @@ def contact_form(loc, d):
         back_b = "Back"
         step1_l = "Your context"
         step2_l = "Your message"
-        note = "Your mail client opens with the message pre-filled — nothing is sent from this page."
+        note = "Your request is submitted to Harch directly (no mail client needed) — a confirmation with your tracking reference appears here."
         ok_t = "Message ready"
         ok_d = "Your mail client is opening with the message pre-filled. If nothing happens:"
         ok_open = "Open my mail client"; ok_copy = "Copy the address"; copied = "Address copied"
@@ -1675,6 +1675,7 @@ def contact_form(loc, d):
         _lsize, _lwhen, _lref = "Team size", "Timeline", "Reference"
     strings = json.dumps({"mail": mail, "req": e_req, "mailbad": e_mail, "msgshort": e_msg,
                            "copied": copied, "topics": dict(topics),
+                           "sending": ("Envoi…" if loc == "fr" else "Sending…"),
                            "send": send, "next": next_b,
                            "lsize": _lsize, "lwhen": _lwhen, "lref": _lref}, ensure_ascii=False)
     return ('<section class="section" id="contact-form-sec"><div class="container">'
@@ -1731,6 +1732,7 @@ def contact_form(loc, d):
             '<div class="cform-ok" data-form-ok hidden>'
             '<span class="cform-ok-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>'
             '<h3>%s</h3><p>%s</p>'
+            '<p class="cform-srvnote" data-cform-note hidden></p>'
             '<p class="cform-ref"><span class="cform-ref-k">%s</span> <code class="cform-ref-v" data-cform-ref>—</code></p>'
             '<p class="cform-ref-d">%s</p>'
             '<div class="cform-ok-acts">'

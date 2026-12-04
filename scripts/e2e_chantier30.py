@@ -234,6 +234,46 @@ def run_suite(browser, device, ctx_opts):
             ok = lds is not None and any(d.get("@type") == "FAQPage" for d in lds)
             record("scan", "[%s] JSON-LD FAQPage" % loc, ok, err or "ok")
 
+        # ------------------------------------------ 3quinv. formulaire de contact (chantier 37)
+        # flux réel intercepté : deux étapes, POST /api/lead simulé, référence
+        # serveur rendue, note de confirmation, PAS de mailto automatique.
+        try:
+            page.goto(BASE + "/en/contact", wait_until="load")
+            page.wait_for_timeout(300)
+            seen = {}
+            def handle_lead(route):
+                seen["body"] = route.request.post_data
+                route.fulfill(status=200, content_type="application/json",
+                              body=json.dumps({"ok": True, "ref": "HAR-E2ETEST01",
+                                                "storage_mode": "logged", "storage_detail": "function-log",
+                                                "received_at": "2026-12-04T00:00:00Z",
+                                                "note": "Your request is recorded with its tracking reference."}))
+            page.route("**/api/lead**", handle_lead)
+            page.fill("#cf-name", "E2E Person")
+            page.fill("#cf-mail", "e2e@example.com")
+            page.fill("#cf-co", "Example SA")
+            page.select_option("#cf-sec", index=1)
+            page.select_option("#cf-size", "50-249")
+            page.select_option("#cf-when", "month")
+            page.click("[data-cform-submit]")  # step 1 → 2
+            page.wait_for_timeout(200)
+            page.fill("#cf-msg", "We need a PQC exposure assessment of our estate before the 2030 deadline.")
+            page.check("#cf-ok")
+            page.click("[data-cform-submit]")  # submit
+            page.wait_for_timeout(600)
+            body = page.content()
+            record("contact", "soumission POST /api/lead partie", "api/lead" in (seen.get("body") or "") or seen.get("body") is not None, (seen.get("body") or "")[:80])
+            payload = json.loads(seen.get("body") or "{}")
+            record("contact", "payload : champs + consentement + locale", payload.get("name") == "E2E Person" and payload.get("locale") == "en" and payload.get("consent") is True, payload.get("locale"))
+            ok = page.locator("[data-cform-ref]").inner_text().strip() == "HAR-E2ETEST01"
+            record("contact", "référence serveur affichée (HAR-E2ETEST01)", ok, page.locator("[data-cform-ref]").inner_text())
+            ok = page.locator("[data-cform-note]").count() >= 1 and not page.locator("[data-cform-note]").first.is_hidden()
+            record("contact", "note de confirmation serveur affichée", ok, "")
+            ok = "recorded with its tracking reference" in body
+            record("contact", "texte de la note serveur présent", ok, "")
+        finally:
+            page.unroute("**/api/lead**")
+
         # flux réel : saisie + rendu en place contre l'API locale simulée
         # (route /api/scan interceptée → réponse contrôlée, pas de réseau)
         try:

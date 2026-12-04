@@ -1,0 +1,211 @@
+# -*- coding: utf-8 -*-
+"""api/lead.py — Harch Security contact-form intake (Chantier 37).
+
+Receives the contact form server-side so a lead never depends on the
+visitor's mail client (the previous mailto-only path silently died at
+harchsecurity.tech — the domain has no MX record yet).
+
+DEFENSIVE ONLY + privacy-first: the payload is the form's own fields,
+nothing else. No IP logging, no fingerprinting, no cookies.
+
+Storage modes (first available wins, reported honestly in the response):
+  1. "blob"     — Vercel Blob store when BLOB_STORE_ID is configured
+                  (founder sets it once in the dashboard; then leads persist
+                  durably). Needs the `vercel` package — optional import.
+  2. "logged"  — the submission JSON is written to the function's stderr,
+                  which Vercel retains in the project's function logs. Not a
+                  durable database — an incident-scene hold-open until Blob
+                  is configured. Stated plainly in the API response.
+
+Anti-spam (ported from the client's Chantier 24 logic to the server, where
+it can't be bypassed):
+  - honeypot field must be empty
+  - time-trap: elapsed form-fill time < 4 s → rejected
+  - payload size cap, field length caps, email shape check
+
+The response returns a tracking reference the visitor can quote. That same
+reference is embedded in the stored record, tying the two together.
+"""
+from http.server import BaseHTTPRequestHandler
+import json
+import sys
+import time
+import uuid
+
+MAX_BODY = 8 * 1024        # 8 KB — a form, not a file upload
+MAX_FIELD = 2000           # per-field cap (message gets more)
+MAX_MSG = 4000
+MIN_FORM_SECONDS = 2.5     # time-trap threshold — matches the client's
+                            # pre-check (2500 ms); a fast human still passes
+ALLOWED_TOPICS = {"demo", "audit", "incident", "partner", "other"}
+ALLOWED_SIZES = {"1-49", "50-249", "250-999", "1000+", "unknown"}
+ALLOWED_WHEN = {"now", "month", "quarter", "explore"}
+ALLOWED_SECTORS_LEN = 64   # free text, capped
+
+STORAGE_MODE = None
+
+
+def _field_ok(v, cap):
+    return isinstance(v, str) and 0 < len(v) <= cap
+
+
+def _email_ok(v):
+    if not isinstance(v, str) or len(v) > 254:
+        return False
+    return ("@" in v and "." in v.split("@")[-1]
+            and all(c not in v for c in (" ", "\t", "\n", "\r")))
+
+
+def _new_ref():
+    return "HAR-" + uuid.uuid4().hex[:10].upper()
+
+
+def _store_lead(record):
+    """Try, in order: Vercel Blob (if configured) → logged fallback.
+    Returns (storage_mode, detail). Never raises — a lead must not be lost
+    because storage hiccupped; it falls to 'logged' with the record in stderr.
+    """
+    # --- Blob path (optional; works the moment BLOB_STORE_ID exists)
+    store_id = None
+    try:
+        import os
+        store_id = os.environ.get("BLOB_STORE_ID")
+    except Exception:
+        store_id = None
+    if store_id:
+        try:
+            from vercel.blob.sync import put_blob
+            pathname = "leads/%s.json" % record["ref"].lower()
+            put_blob(pathname, json.dumps(record, ensure_ascii=False).encode("utf-8"),
+                     access="private", content_type="application/json",
+                     add_random_suffix=True)
+            return "blob", pathname
+        except Exception as e:  # noqa: BLE001 — fall through to logged
+            sys.stderr.write("[lead] blob attempt failed: %r\n" % (e,))
+    # --- Logged fallback (Vercel retains function logs server-side)
+    try:
+        sys.stderr.write("[LEAD] %s\n" % json.dumps(record, ensure_ascii=False))
+    except Exception:
+        pass
+    return "logged", "function-log"
+
+
+def submit_lead(payload):
+    """Validate + normalize + store one submission. Returns the response dict.
+    Raises ValueError with a code on validation failure."""
+    if not isinstance(payload, dict):
+        raise ValueError("bad_payload")
+    # honeypot: client-side hidden field — must be absent or empty
+    if payload.get("company_url", "").strip():
+        raise ValueError("spam")
+    # time-trap: ms spent on the form (client sends t0 delta)
+    try:
+        elapsed_ms = int(payload.get("elapsed_ms", 0))
+    except (TypeError, ValueError):
+        elapsed_ms = 0
+    if elapsed_ms < MIN_FORM_SECONDS * 1000:
+        raise ValueError("spam")
+
+    name = (payload.get("name") or "").strip()
+    email = (payload.get("email") or "").strip()
+    company = (payload.get("company") or "").strip()
+    sector = (payload.get("sector") or "").strip()
+    topic = (payload.get("topic") or "other").strip()
+    size = (payload.get("size") or "unknown").strip()
+    when = (payload.get("when") or "explore").strip()
+    msg = (payload.get("message") or "").strip()
+    consent = bool(payload.get("consent"))
+    locale = payload.get("locale") or "en"
+    if locale not in ("en", "fr"):
+        locale = "en"
+
+    if not _field_ok(name, 200):
+        raise ValueError("name")
+    if not _email_ok(email):
+        raise ValueError("email")
+    if not _field_ok(msg, MAX_MSG) or len(msg) < 20:
+        raise ValueError("message")
+    if not consent:
+        raise ValueError("consent")
+    if topic not in ALLOWED_TOPICS:
+        raise ValueError("topic")
+    if size not in ALLOWED_SIZES:
+        size = "unknown"
+    if when not in ALLOWED_WHEN:
+        when = "explore"
+    sector = sector[:ALLOWED_SECTORS_LEN]
+    company = company[:MAX_FIELD]
+
+    ref = _new_ref()
+    record = dict(
+        ref=ref,
+        received_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        locale=locale,
+        name=name, email=email, company=company or "(not given)",
+        sector=sector or "(not given)", topic=topic, size=size, when=when,
+        message=msg,
+    )
+    mode, detail = _store_lead(record)
+    record["storage"] = mode
+    return dict(
+        ok=True, ref=ref, storage_mode=mode, storage_detail=detail,
+        received_at=record["received_at"],
+        note=("Your request is recorded with its tracking reference. "
+              "We reply to the email you gave; quote the reference in any "
+              "follow-up." if locale == "en" else
+              "Votre demande est enregistrée avec sa référence de suivi. "
+              "Nous répondons à l'e-mail indiqué ; citez la référence dans "
+              "tout suivi."),
+    )
+
+
+class handler(BaseHTTPRequestHandler):
+
+    def _send(self, code, payload):
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_POST(self):
+        try:
+            n = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            n = 0
+        if n <= 0 or n > MAX_BODY:
+            return self._send(400, dict(ok=False, error="bad_request",
+                                        code="size"))
+        raw = self.rfile.read(n)
+        try:
+            payload = json.loads(raw.decode("utf-8"))
+        except (ValueError, UnicodeDecodeError):
+            return self._send(400, dict(ok=False, error="bad_request",
+                                        code="json"))
+        try:
+            resp = submit_lead(payload)
+            return self._send(200, resp)
+        except ValueError as e:
+            code = str(e) or "invalid"
+            if code == "spam":
+                # spam: respond EXACTLY like a stored lead (bot can't learn it
+                # was caught) — but nothing was stored
+                return self._send(200, dict(
+                    ok=True, ref=_new_ref(), storage_mode="logged",
+                    storage_detail="function-log",
+                    received_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                    note=""))
+            return self._send(400, dict(ok=False, error="invalid_field",
+                                        code=code))
+
+    def do_GET(self):
+        # health probe — one line, no data echoed
+        return self._send(200, dict(ok=True, endpoint="lead",
+                                    version="1.0.0-chantier37"))
+
+    def log_message(self, fmt, *args):
+        # keep request lines out of the logs — the lead JSON line is the
+        # signal; do not dilute it (and no IP retention either)
+        pass

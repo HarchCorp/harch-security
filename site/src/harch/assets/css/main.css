@@ -3181,3 +3181,8 @@ html{overflow-x:clip}
 .scan-kbv{color:var(--txt-d-3);font-size:.75rem;line-height:1.5;margin:.2rem 0 0}
 @media (max-width:639.98px){.scan-table{display:block;overflow-x:auto}
   .scan-table th,.scan-table td{padding:.55rem .7rem}}
+
+/* ---------- Chantier 37 : note serveur du formulaire de contact ---------- */
+.cform-srvnote{margin:.6rem 0 0;padding:.7rem .9rem;border-left:3px solid var(--accent);
+  background:var(--band);border-radius:var(--r-sm);color:var(--txt-d-2);
+  font-size:.9rem;line-height:1.5;max-width:44rem}

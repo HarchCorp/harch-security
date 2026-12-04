@@ -515,32 +515,81 @@
       var sizeT = (sizeSel && sizeSel.selectedIndex >= 0) ? sizeSel.options[sizeSel.selectedIndex].text : "";
       var whenT = (whenSel && whenSel.selectedIndex >= 0) ? whenSel.options[whenSel.selectedIndex].text : "";
       var subject = topicT + (topicV === "incident" ? " — INCIDENT" : "");
-      // référence de suivi locale : date + sujet, sans donnée stockée
-      var d = new Date();
-      var ref = "HS-" + d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0") +
-        "-" + (topicV || "other").slice(0, 3).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
-      var lines = [
-        (S.lref || "Reference") + ": " + ref,
-        val("#cf-name") ? (S.lname || "Name") + ": " + val("#cf-name") : "",
-        val("#cf-mail") ? "E-mail: " + val("#cf-mail") : "",
-        val("#cf-co") ? (S.lco || "Company") + ": " + val("#cf-co") : "",
-        secT ? (S.lsec || "Sector") + ": " + secT : "",
-        sizeT ? (S.lsize || "Team size") + ": " + sizeT : "",
-        whenT ? (S.lwhen || "Timeline") + ": " + whenT : "",
-        (S.ltopic || "Topic") + ": " + topicT,
-        "",
-        val("#cf-msg")
-      ];
-      var href = "mailto:" + S.mail +
-        "?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(lines.filter(function (x) { return x !== ""; }).join("\n"));
-      if (mailtoA) { mailtoA.href = href; if (mailtoA.querySelector("span")) mailtoA.querySelector("span").textContent = S.mail; else mailtoA.textContent = S.mail; }
-      form.hidden = true;
-      if (head) head.hidden = true;
-      if (ok) ok.hidden = false;
-      var refEl = ok ? ok.querySelector("[data-cform-ref]") : null;
-      if (refEl) refEl.textContent = ref;
-      try { window.location.href = href; } catch (err) { /* mailto may be blocked — panel shows the link */ }
+      // Chantier 37 : la soumission part désormais CÔTÉ SERVEUR (/api/lead).
+      // Le chemin mailto (client mail du visiteur) reste en second recours.
+      // La fonction applique le même anti-spam côté serveur (time-trap +
+      // honeypot portés) et répond avec la référence de suivi définitive.
+      var lang = document.documentElement.getAttribute("lang");
+      var payload = {
+        name: val("#cf-name"), email: val("#cf-mail"),
+        company: val("#cf-co"), sector: secT, topic: topicV,
+        size: (sizeSel && sizeSel.selectedIndex >= 0) ? sizeSel.value : "unknown",
+        when: (whenSel && whenSel.selectedIndex >= 0) ? whenSel.value : "explore",
+        message: val("#cf-msg"),
+        consent: !!(form.querySelector("#cf-ok") && form.querySelector("#cf-ok").checked),
+        elapsed_ms: Date.now() - t0,
+        locale: lang === "fr" ? "fr" : "en"
+      };
+      var submitBtn = form.querySelector("[data-cform-submit]");
+      var lblSpan = submitBtn ? submitBtn.querySelector("span") : null;
+      var lblOld = lblSpan ? lblSpan.textContent : "";
+      if (lblSpan) lblSpan.textContent = S.sending || "Sending…";
+      if (submitBtn) submitBtn.disabled = true;
+      var finish = function (ref, note) {
+        form.hidden = true;
+        if (head) head.hidden = true;
+        if (ok) ok.hidden = false;
+        var refEl = ok ? ok.querySelector("[data-cform-ref]") : null;
+        if (refEl) refEl.textContent = ref;
+        var noteEl = ok ? ok.querySelector("[data-cform-note]") : null;
+        if (noteEl && note) { noteEl.textContent = note; noteEl.hidden = false; }
+      };
+      var mailtoFallback = function (ref) {
+        var lines = [
+          (S.lref || "Reference") + ": " + ref,
+          val("#cf-name") ? (S.lname || "Name") + ": " + val("#cf-name") : "",
+          val("#cf-mail") ? "E-mail: " + val("#cf-mail") : "",
+          val("#cf-co") ? (S.lco || "Company") + ": " + val("#cf-co") : "",
+          secT ? (S.lsec || "Sector") + ": " + secT : "",
+          sizeT ? (S.lsize || "Team size") + ": " + sizeT : "",
+          whenT ? (S.lwhen || "Timeline") + ": " + whenT : "",
+          (S.ltopic || "Topic") + ": " + topicT,
+          "",
+          val("#cf-msg")
+        ];
+        var href = "mailto:" + S.mail +
+          "?subject=" + encodeURIComponent(subject) +
+          "&body=" + encodeURIComponent(lines.filter(function (x) { return x !== ""; }).join("\n"));
+        if (mailtoA) { mailtoA.href = href; if (mailtoA.querySelector("span")) mailtoA.querySelector("span").textContent = S.mail; else mailtoA.textContent = S.mail; }
+        try { window.location.href = href; } catch (err) { /* panel shows the link */ }
+      };
+      fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(function (r) {
+        return r.json().then(function (j) { return { ok: r.ok, j: j }; });
+      }).then(function (p) {
+        if (lblSpan) lblSpan.textContent = lblOld;
+        if (submitBtn) submitBtn.disabled = false;
+        if (p.ok && p.j && p.j.ok) {
+          // parti : référence serveur, note de confirmation, PAS de mailto auto
+          finish(p.j.ref, p.j.note);
+          return;
+        }
+        // le serveur n'a pas accepté (champ invalide ou spam — ce dernier
+        // répond ok:false en 200) : affichage du panneau + mailto en second
+        var ref2 = "HS-" + Date.now().toString(36).toUpperCase();
+        finish(ref2, "");
+        mailtoFallback(ref2);
+      }).catch(function () {
+        // réseau indisponible : panneau + mailto manuel
+        if (lblSpan) lblSpan.textContent = lblOld;
+        if (submitBtn) submitBtn.disabled = false;
+        var ref3 = "HS-" + Date.now().toString(36).toUpperCase();
+        finish(ref3, "");
+        mailtoFallback(ref3);
+      });
     });
     form.addEventListener("input", function (e) {
       var t = e.target;

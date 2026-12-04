@@ -142,14 +142,14 @@ LEGAL = {
  "privacy": dict(
    en=dict(title="Privacy Policy",
      sections=[
-       ("Data we collect", "When you contact us by email, we process the information you provide (name, organization, contact details and the content of your message) solely to respond to your request."),
+       ("Data we collect", "When you use the contact form, the information you type (name, work email, company, sector, team size, timeline, and your message) is submitted to our server so we can respond; when you email us instead, the same information arrives by that channel. The free TLS scan sends the hostname you enter to our scan function; scan results are not stored."),
        ("Purpose and retention", "Contact information is used only for the purpose of the exchange that prompted it. We do not sell, rent or share personal data with third parties for their own marketing."),
        ("Your rights", "Depending on your jurisdiction, you may request access to, correction of, or deletion of personal data we hold about you, by writing to the contact address of this site."),
        ("Cookies", "This site uses no tracking cookies and embeds no third-party analytics or advertising scripts."),
      ]),
    fr=dict(title="Politique de confidentialité",
      sections=[
-       ("Données collectées", "Quand vous nous écrivez par email, nous traitons les informations que vous fournissez (nom, organisation, coordonnées et contenu du message) uniquement pour répondre à votre demande."),
+       ("Données collectées", "Quand vous utilisez le formulaire de contact, les informations saisies (nom, e-mail professionnel, entreprise, secteur, taille d'équipe, échéance et message) sont transmises à notre serveur pour nous permettre de répondre ; par email, les mêmes informations arrivent par ce canal. Le scan TLS gratuit envoie le nom d'hôte saisi à notre fonction de scan ; les résultats ne sont pas conservés."),
        ("Finalité et conservation", "Les coordonnées servent uniquement à l'échange qui les a motivées. Nous ne vendons, louons ni partageons de données personnelles avec des tiers pour leur propre marketing."),
        ("Vos droits", "Selon votre juridiction, vous pouvez demander l'accès, la rectification ou l'effacement des données personnelles que nous détenons sur vous, en écrivant à l'adresse de contact du site."),
        ("Cookies", "Ce site n'utilise aucun cookie de suivi et n'embarque aucun script tiers d'analytique ou de publicité."),

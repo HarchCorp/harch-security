@@ -49,6 +49,10 @@
   "functions": {
     "api/scan.py": {
       "excludeFiles": "{dist/**,site/**,qa/**,docs/**,scripts/**,research/**,data/**,node_modules/**}"
+    },
+    "api/lead.py": {
+      "excludeFiles": "{dist/**,site/**,qa/**,docs/**,scripts/**,research/**,data/**,node_modules/**}",
+      "maxDuration": 10
     }
   }
 }

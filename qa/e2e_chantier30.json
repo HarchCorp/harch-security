@@ -1,7 +1,7 @@
 {
- "base": "http://127.0.0.1:8098",
- "passed": 84,
- "total": 84,
+ "base": "http://127.0.0.1:8100",
+ "passed": 89,
+ "total": 89,
  "results": [
   {
    "suite": "pages",
@@ -429,6 +429,41 @@
    "name": "[fr] JSON-LD FAQPage",
    "ok": true,
    "detail": "ok"
+  },
+  {
+   "suite": "contact",
+   "device": "shared",
+   "name": "soumission POST /api/lead partie",
+   "ok": true,
+   "detail": "{\"name\":\"E2E Person\",\"email\":\"e2e@example.com\",\"company\":\"Example SA\",\"sector\":\""
+  },
+  {
+   "suite": "contact",
+   "device": "shared",
+   "name": "payload : champs + consentement + locale",
+   "ok": true,
+   "detail": "en"
+  },
+  {
+   "suite": "contact",
+   "device": "shared",
+   "name": "référence serveur affichée (HAR-E2ETEST01)",
+   "ok": true,
+   "detail": "HAR-E2ETEST01"
+  },
+  {
+   "suite": "contact",
+   "device": "shared",
+   "name": "note de confirmation serveur affichée",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "contact",
+   "device": "shared",
+   "name": "texte de la note serveur présent",
+   "ok": true,
+   "detail": ""
   },
   {
    "suite": "scan",
