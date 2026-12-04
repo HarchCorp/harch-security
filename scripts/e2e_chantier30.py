@@ -40,6 +40,7 @@ MOBILE = {"viewport": {"width": 375, "height": 667}, "is_mobile": True, "has_tou
 PAGES = [
     "/crypto-intelligence",
     "/pqc-assessment",
+    "/pqc-scan",
     "/services/pqc-readiness",
     "/blog", "/blog/nist-ir-8547-what-changes",
     "/blog/cryptographic-inventory-where-rsa-hides",
@@ -204,6 +205,75 @@ def run_suite(browser, device, ctx_opts):
             ok = lds is not None and any(d.get("@type") == "Service" for d in lds)
             record("offer", "[%s] JSON-LD Service" % loc, ok, err or "ok")
 
+        # ------------------------------------------ 3ter. scan TLS gratuit (chantier 36)
+        for loc, t1, form_note, verdict in (
+            ("en", "Post-Quantum TLS Scan", "Results open as JSON", "Quantum-vulnerable public-key cryptography in use"),
+            ("fr", "Scan TLS post-quantique", "Sans JavaScript, le résultat s'ouvre en JSON", "Cryptographie à clé publique vulnérable au quantique en usage"),
+        ):
+            page.goto(BASE + "/" + loc + "/pqc-scan", wait_until="load")
+            page.wait_for_timeout(200)
+            body = page.content()
+            record("scan", "[%s] titre h1 du scan" % loc, t1 in body, "")
+            # formulaire sans-JS : method GET action /api/scan
+            ok = ('action="/api/scan"' in body) and ('method="GET"' in body)
+            record("scan", "[%s] formulaire sans-JS → /api/scan" % loc, ok, "")
+            # JS en place : data-scan-form + fetch du flux
+            ok = ('data-scan-form' in body) and ('fetch("/api/scan?host=' in body)
+            record("scan", "[%s] client JS de rendu en place" % loc, ok, "")
+            # mention sans-JS honnête
+            record("scan", "[%s] mention fallback sans JS" % loc, form_note in body, "")
+            # chaîne défensive + confidentialité
+            ok = ("attempt to break" in body if loc == "en" else "casser" in body)
+            record("scan", "[%s] charte défensive" % loc, ok, "")
+            ok = ("not stored, logged, or retained" in body if loc == "en" else "ni stockés, ni journalisés, ni conservés" in body)
+            record("scan", "[%s] mention confidentialité" % loc, ok, "")
+            # CTA vers l'offre
+            record("scan", "[%s] CTA → /pqc-assessment" % loc,
+                   page.locator('a[href="/%s/pqc-assessment"]' % loc).count() >= 1, "")
+            lds, err = valid_jsonld(page)
+            ok = lds is not None and any(d.get("@type") == "FAQPage" for d in lds)
+            record("scan", "[%s] JSON-LD FAQPage" % loc, ok, err or "ok")
+
+        # flux réel : saisie + rendu en place contre l'API locale simulée
+        # (route /api/scan interceptée → réponse contrôlée, pas de réseau)
+        try:
+            page.goto(BASE + "/en/pqc-scan", wait_until="load")
+            page.route("**/api/scan**", lambda route: route.fulfill(
+                status=200, content_type="application/json",
+                body=json.dumps({
+                    "host": "example.com", "tls_version": "TLSv1.3",
+                    "cipher": "TLS_AES_128_GCM_SHA256", "elapsed_ms": 42,
+                    "findings": [
+                        {"surface": "Certificate signature algorithm", "value": "sha256WithRSAEncryption",
+                         "family": "rsa", "quantum_vulnerable": True, "nist": "deprecated_2030",
+                         "nist_label": "Quantum-vulnerable — deprecated after 2030 (NIST IR 8547)"},
+                        {"surface": "Certificate public key", "value": "rsaEncryption (2048 bits)",
+                         "family": "rsa", "quantum_vulnerable": True, "nist": "deprecated_2030",
+                         "nist_label": "Quantum-vulnerable — deprecated after 2030 (NIST IR 8547)"},
+                    ],
+                    "summary": {"quantum_vulnerable": 2, "already_pqc": 0, "total": 2},
+                    "defensive_note": "One handshake, published properties only.",
+                })))
+            page.fill("#scan-host", "example.com")
+            page.click("[data-scan-btn]")
+            page.wait_for_timeout(400)
+            ok = page.locator(".scan-verdict--qv").count() >= 1 and "Quantum-vulnerable public-key cryptography in use" in page.content()
+            record("scan", "flux JS : saisie → verdict rendu en place", ok, "")
+            ok = page.locator(".scan-table tbody tr").count() == 2
+            record("scan", "flux JS : tableau des constats (2 lignes)", ok, "")
+            # erreur : hôte vide — le navigateur bloque la soumission via
+            # `required` (validation native) ; on teste le chemin JS avec un
+            # hôte mal formé (le motif HTML5 accepte "..a" mais le garde JS le
+            # rejette : double point).
+            page.fill("#scan-host", "a..b")
+            page.evaluate("document.getElementById('scan-host').setCustomValidity('')")
+            page.click("[data-scan-btn]")
+            page.wait_for_timeout(200)
+            ok = page.locator(".scan-verdict--err").count() >= 1
+            record("scan", "flux JS : hôte mal formé → verdict d'erreur", ok, "")
+        finally:
+            page.unroute("**/api/scan**")
+
         # ------------------------------------------ 3. service pqc-readiness
         for loc, inc, exc, pre in (
             ("en", "Cryptographic inventory on the authorized scope",
@@ -269,6 +339,8 @@ def run_suite(browser, device, ctx_opts):
             "https://harchsecurity.tech/fr/crypto-intelligence",
             "https://harchsecurity.tech/en/pqc-assessment",
             "https://harchsecurity.tech/fr/pqc-assessment",
+            "https://harchsecurity.tech/en/pqc-scan",
+            "https://harchsecurity.tech/fr/pqc-scan",
             "https://harchsecurity.tech/en/services/pqc-readiness",
             "https://harchsecurity.tech/fr/services/pqc-readiness",
             "https://harchsecurity.tech/en/blog/nist-ir-8547-what-changes",

@@ -72,3 +72,4 @@ site/src/harch/assets/.footage-cache/
 
 # Harch CryptoMap lab — generated fixtures are never committed
 cryptomap/lab/out/
+core

@@ -39,6 +39,7 @@ import site_data_core as C
 import site_data_sections as SEC
 import site_data_crypto as CR
 import site_data_offers as OFF
+import site_data_scan as SCAN
 
 OUT = build_site.OUT
 W = build_site.W
@@ -46,8 +47,67 @@ BRAND_TAIL = build_site.BRAND_TAIL
 cut = build_site.cut
 
 # ---------------------------------------------------------------------------
-# v4 renderers (pricing, support, compliance, blog)
+# Chantier 36 : scan TLS gratuit — page + UI branchée sur /api/scan.
+# Progressive enhancement : le formulaire POSTe vers l'API (fonctionne sans
+# JS) ; avec JS, résultats rendus en place. Aucune donnée stockée.
 # ---------------------------------------------------------------------------
+def render_pqc_scan(loc):
+    d = SCAN.SCAN_PAGE[loc]; ui = C.UI[loc]
+    if loc == "en":
+        legal_h = "What this scan is — and is not"
+        no_js = "Results open as JSON from the scan API in a JavaScript-free browser."
+    else:
+        legal_h = "Ce que ce scan est — et n'est pas"
+        no_js = "Sans JavaScript, le résultat s'ouvre en JSON depuis l'API de scan."
+    body = hero(loc, d["eyebrow"], d["title"], d["claim"],
+                u(loc, "/pqc-assessment"), ui["buttons"]["learn_more"],
+                u(loc, "/services/pqc-readiness"), ui["buttons"]["contact"])
+    body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
+    # ---- scan form (no-JS fallback: plain POST to the API endpoint)
+    form = (
+        '<form class="scan-form" method="GET" action="/api/scan" data-scan-form>'
+        '<label class="scan-label" for="scan-host">%s</label>'
+        '<div class="scan-row">'
+        '<input id="scan-host" name="host" type="text" inputmode="url" autocomplete="off" '
+        'spellcheck="false" placeholder="%s" required pattern="[A-Za-z0-9.-]+[A-Za-z0-9]" '
+        'title="%s" aria-describedby="scan-note">'
+        '<button class="btn btn-primary btn-lg" type="submit" data-scan-btn><span>%s</span></button>'
+        '</div>'
+        '<p class="scan-note" id="scan-note">%s</p>'
+        '<p class="scan-nojs">%s</p>'
+        '</form>'
+    ) % (esc(d["form_host_label"]), esc(d["form_placeholder"]), esc(d["err_invalid"]),
+         esc(d["form_button"]), esc(d["form_note"]), esc(no_js))
+    body += ('<section class="section reveal" id="scan"><div class="container">'
+             '<div class="scan-wrap">%s'
+             '<div class="scan-results" data-scan-results hidden></div>'
+             '</div></div></section>') % form
+    # ---- what this is / is not (defensive charter, privacy)
+    body += ('<section class="section reveal prose-sec"><div class="container">'
+             '<div class="section-head"><h2>%s</h2></div>'
+             '<div class="prose"><p>%s</p></div></div></section>') % (
+        esc(legal_h), esc(d["legal"]))
+    # ---- CTA toward the paid offer
+    cta = ('<div class="offer-strip"><div><p class="offer-k">%s</p>'
+           '<h3 class="offer-t">%s</h3><p class="offer-d">%s</p></div>'
+           '<a class="btn btn-primary" href="%s"><span>%s</span></a></div>') % (
+        esc(d["eyebrow"]), esc(d["cta_t"]), esc(d["cta_d"]),
+        u(loc, "/pqc-assessment"), esc(d["cta_b"]))
+    body += ('<section class="section reveal"><div class="container">%s</div></section>') % cta
+    # ---- FAQ + JSON-LD
+    body += section(ui["sections"]["faq"], faq(d["faq"]), cls="alt")
+    _ld = [{"@context": "https://schema.org", "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q,
+                            "acceptedAnswer": {"@type": "Answer", "text": a}}
+                           for q, a in d["faq"]]}]
+    # ---- the scan client script, page-scoped (inline, tiny, no dependencies)
+    scan_js = build_site._scan_client_js(loc)
+    return page(loc, "/pqc-scan", d["title"] + BRAND_TAIL[loc],
+                cut(d["claim"] + " " + d["intro"]),
+                body, [("Pricing", "/pricing"), (d["title"], None)],
+                ld=build_site._ld_jsonld(_ld), scene="sahara",
+                extra_script=scan_js)
+
 def render_pricing(loc):
     d = SEC.PRICING[loc]; ui = C.UI[loc]
     eyebrow = "How to engage with us" if loc == "en" else "Comment travailler avec nous"
@@ -138,11 +198,15 @@ def render_pricing(loc):
 def render_pqc_offer(loc):
     d = OFF.PQC_ASSESS[loc]; ui = C.UI[loc]
     eyebrow = d["eyebrow"]
-    # CTA primaire : pré-route le sujet « audit » du formulaire de contact.
+    if loc == "en":
+        scan_cta = "Scan one endpoint free"
+    else:
+        scan_cta = "Scanner un point de terminaison"
+    # CTA primaire : le scan gratuit d'abord (funnel), l'offre en secondaire.
     body = hero(loc, eyebrow, d["title"], d["claim"],
+                u(loc, "/pqc-scan"), scan_cta,
                 u(loc, "/contact") + "?topic=audit",
-                "Book the Baseline tier" if loc == "en" else "Réserver le niveau Baseline",
-                u(loc, "/services/pqc-readiness"), ui["buttons"]["learn_more"])
+                "Book the Baseline tier" if loc == "en" else "Réserver le niveau Baseline")
     # — statut honnête (convention du site : bandeau sous le hero)
     body += ('<section class="section status-band" aria-label="%s">'
              '<div class="container"><div class="status-in">'
@@ -398,6 +462,9 @@ def render_crypto_division(loc):
     d = CR.CRYPTO[loc]; ui = C.UI[loc]
     if loc == "fr":
         cta_review = "Demander une revue de préparation"
+        scan_t = "Scan TLS post-quantique — gratuit"
+        scan_d = ("Un point de terminaison, une poignée de main, un verdict NIST IR 8547 — "
+                  "l'entrée de gamme du funnel : voyez où se situe votre certificat.")
         review_t = "Revue de préparation post-quantique"
         review_d = ("L'engagement à périmètre défini qui transforme le calendrier "
                     "NIST en un plan priorisé pour votre parc.")
@@ -407,6 +474,9 @@ def render_crypto_division(loc):
         review_l = "Lire la note" ; branch_l = "La branche"
     else:
         cta_review = "Start a readiness review"
+        scan_t = "Post-Quantum TLS Scan — free"
+        scan_d = ("One endpoint, one handshake, one NIST IR 8547 verdict — the top of the "
+                  "funnel: see where your certificate stands.")
         review_t = "Post-Quantum Readiness Review"
         review_d = ("The scoped engagement that turns the NIST schedule into a "
                     "prioritized plan for your estate.")
@@ -484,6 +554,7 @@ def render_crypto_division(loc):
     body += section(d["crit_t"], '<ol class="use-list">%s</ol>' % crit_lis, sub=d["crit_s"])
     # — engager la branche
     engage = [
+        (u(loc, "/pqc-scan"), scan_t, scan_d),
         (u(loc, "/services/pqc-readiness"), review_t, review_d),
         (u(loc, "/contact"), ui["buttons"]["contact"], contact_d),
         (u(loc, "/method"), method_t, method_d),
@@ -529,6 +600,9 @@ for loc in ("en", "fr"):
     # Chantier 35 : offre d'évaluation PQC à tarif fixe
     W("%s/pqc-assessment.html" % loc, render_pqc_offer(loc))
     new_entries.append(("/pqc-assessment", "0.9"))
+    # Chantier 36 : scan TLS gratuit (funnel d'entrée)
+    W("%s/pqc-scan.html" % loc, render_pqc_scan(loc))
+    new_entries.append(("/pqc-scan", "1.0"))
 
 # ---------------------------------------------------------------------------
 # v8: site search index — scan built pages, extract title + description

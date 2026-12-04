@@ -1,12 +1,12 @@
 {
- "base": "http://127.0.0.1:8093",
- "passed": 65,
- "total": 65,
+ "base": "http://127.0.0.1:8098",
+ "passed": 84,
+ "total": 84,
  "results": [
   {
    "suite": "pages",
    "device": "desktop",
-   "name": "34 pages × 2 locales : h1, console, 4xx, overflow",
+   "name": "36 pages × 2 locales : h1, console, 4xx, overflow",
    "ok": true,
    "detail": "[]"
   },
@@ -319,6 +319,139 @@
    "detail": "ok"
   },
   {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[en] titre h1 du scan",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[en] formulaire sans-JS → /api/scan",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[en] client JS de rendu en place",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[en] mention fallback sans JS",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[en] charte défensive",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[en] mention confidentialité",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[en] CTA → /pqc-assessment",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[en] JSON-LD FAQPage",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[fr] titre h1 du scan",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[fr] formulaire sans-JS → /api/scan",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[fr] client JS de rendu en place",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[fr] mention fallback sans JS",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[fr] charte défensive",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[fr] mention confidentialité",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[fr] CTA → /pqc-assessment",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[fr] JSON-LD FAQPage",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "flux JS : saisie → verdict rendu en place",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "flux JS : tableau des constats (2 lignes)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "flux JS : hôte mal formé → verdict d'erreur",
+   "ok": true,
+   "detail": ""
+  },
+  {
    "suite": "service",
    "device": "shared",
    "name": "[en] inclus : Cryptographic inventory on the authorize",
@@ -440,21 +573,21 @@
   {
    "suite": "sitemap",
    "device": "shared",
-   "name": "11 URLs chantier 30 présentes + hreflang",
+   "name": "13 URLs chantier 30 présentes + hreflang",
    "ok": true,
    "detail": "[]"
   },
   {
    "suite": "crawl",
    "device": "shared",
-   "name": "64 liens internes de la page branche répondent < 400",
+   "name": "65 liens internes de la page branche répondent < 400",
    "ok": true,
    "detail": "[]"
   },
   {
    "suite": "pages",
    "device": "mobile",
-   "name": "34 pages × 2 locales : h1, console, 4xx, overflow",
+   "name": "36 pages × 2 locales : h1, console, 4xx, overflow",
    "ok": true,
    "detail": "[]"
   }

@@ -89,6 +89,96 @@ def cut(text, n=165):
     return clipped if len(clipped) <= n else clipped[:n].rsplit(" ", 1)[0]
 
 # ---------------------------------------------------------------------------
+# Chantier 36 : client JS du scanneur (page-scoped, zero dependency).
+# Progressive enhancement : le formulaire fonctionne sans JS (GET /api/scan),
+# avec JS les résultats se rendent en place. Aucun stockage.
+# ---------------------------------------------------------------------------
+def _scan_client_js(loc):
+    import json as _json
+    d = __import__("site_data_scan").SCAN_PAGE[loc]
+    strings = dict(
+        running=d["form_running"], err_empty=d["err_empty"], err_invalid=d["err_invalid"],
+        err_network=d["err_network"], err_dns=d["err_dns"], err_timeout=d["err_timeout"],
+        err_refused=d["err_refused"], err_generic=d["err_generic"],
+        res_title=d["res_title"], res_for=d["res_for"], res_at=d["res_at"], res_ms=d["res_ms"],
+        find_title=d["find_title"], th_surface=d["th_surface"], th_value=d["th_value"],
+        th_verdict=d["th_verdict"], note_unknown=d["note_unknown"],
+        vq_k=d["res_verdict_quantum"]["k"], vq_t=d["res_verdict_quantum"]["t"], vq_d=d["res_verdict_quantum"]["d"],
+        vc_k=d["res_verdict_clean"]["k"], vc_t=d["res_verdict_clean"]["t"], vc_d=d["res_verdict_clean"]["d"],
+        ve_k=d["res_verdict_error"]["k"], ve_t=d["res_verdict_error"]["t"],
+    )
+    payload = _json.dumps(strings, ensure_ascii=False)
+    js = """
+(function () {
+  "use strict";
+  var S = %s;
+  var form = document.querySelector("[data-scan-form]");
+  if (!form) return;
+  var input = form.querySelector("#scan-host");
+  var btn = form.querySelector("[data-scan-btn]");
+  var out = document.querySelector("[data-scan-results]");
+  function esc(s) {
+    var d = document.createElement("div"); d.textContent = String(s == null ? "" : s);
+    return d.innerHTML;
+  }
+  function badgeFor(f) {
+    if (f.quantum_vulnerable === true) return '<span class="scan-badge scan-badge--qv">quantum-vulnerable</span>';
+    if (f.quantum_vulnerable === false) return '<span class="scan-badge scan-badge--ok">no migration pressure</span>';
+    return '<span class="scan-badge scan-badge--na">no verdict</span>';
+  }
+  function renderErr(msg) {
+    out.hidden = false;
+    out.innerHTML = '<div class="scan-verdict scan-verdict--err"><span class="scan-vk">' + esc(S.ve_k) + '</span>'
+      + '<h3 class="scan-vt">' + esc(S.ve_t) + '</h3><p class="scan-vd">' + esc(msg) + '</p></div>';
+  }
+  function render(data) {
+    var qv = (data.summary && data.summary.quantum_vulnerable) || 0;
+    var v = qv > 0 ? {k:S.vq_k, t:S.vq_t, d:S.vq_d, cls:"scan-verdict--qv"} : {k:S.vc_k, t:S.vc_t, d:S.vc_d, cls:"scan-verdict--ok"};
+    var rows = (data.findings || []).map(function (f) {
+      var label = f.nist_label || (f.nist_label === null ? S.note_unknown : "");
+      return '<tr><td>' + esc(f.surface) + '</td><td><code>' + esc(f.value) + '</code></td>'
+        + '<td>' + badgeFor(f) + ' <span class="scan-note-txt">' + esc(label) + '</span></td></tr>';
+    }).join("");
+    var meta = '<p class="scan-meta">' + esc(data.host) + ' — ' + esc(data.tls_version || "?") +
+      (data.cipher ? " / " + esc(data.cipher) : "") +
+      (data.elapsed_ms != null ? " — " + data.elapsed_ms + " " + esc(S.res_ms) : "") + '</p>';
+    out.hidden = false;
+    out.innerHTML = '<div class="scan-verdict ' + v.cls + '"><span class="scan-vk">' + esc(v.k) + '</span>'
+      + '<h3 class="scan-vt">' + esc(v.t) + '</h3><p class="scan-vd">' + esc(v.d) + '</p></div>'
+      + meta
+      + '<table class="scan-table"><caption class="scan-tbl-title">' + esc(S.find_title) + '</caption>'
+      + '<thead><tr><th>' + esc(S.th_surface) + '</th><th>' + esc(S.th_value) + '</th><th>' + esc(S.th_verdict) + '</th></tr></thead>'
+      + '<tbody>' + rows + '</tbody></table>'
+      + '<p class="scan-kbv">' + esc(data.defensive_note || "") + '</p>';
+  }
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var host = (input.value || "").trim().toLowerCase();
+    if (!host) { renderErr(S.err_empty); return; }
+    if (!/^[a-z0-9.-]+$/.test(host) || host.indexOf("..") !== -1) { renderErr(S.err_invalid); return; }
+    host = host.replace(/^https?:\\/\\//, "").replace(/\\/$/, "").split(":")[0].split("/")[0];
+    var old = btn.querySelector("span") ? btn.querySelector("span") : btn;
+    var oldT = old.textContent;
+    old.textContent = S.running;
+    btn.disabled = true;
+    fetch("/api/scan?host=" + encodeURIComponent(host), {headers: {Accept: "application/json"}})
+      .then(function (r) { return r.json().then(function (j) { return {ok: r.ok, j: j}; }); })
+      .then(function (p) {
+        old.textContent = oldT; btn.disabled = false;
+        if (!p.ok) {
+          var m = {timeout: S.err_timeout, refused: S.err_refused, dns: S.err_dns,
+                   invalid: S.err_invalid, network: S.err_network}[p.j && p.j.error] || S.err_generic + (p.j && p.j.detail || p.j && p.j.error || "");
+          renderErr(m); return;
+        }
+        render(p.j);
+      })
+      .catch(function () { old.textContent = oldT; btn.disabled = false; renderErr(S.err_network); });
+  });
+})();
+""" % payload
+    return js
+
+# ---------------------------------------------------------------------------
 # Homepage zigzag illustrations (line art, Harch orange)
 ZIGZAG = {
  "fr": [

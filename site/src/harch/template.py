@@ -301,11 +301,11 @@ def _nav(loc, path=""):
     if loc == "fr":
         r1h = "Apprendre"; r1 = [("Ressources", "resources"), ("Glossaire de la cybersécurité", "resources/glossary"), ("Blog", "blog"), ("Intelligence cryptographique", "crypto-intelligence")]
         r2h = "Offres & entreprise"
-        r2 = [("Offres et modèles d'engagement", "pricing"), ("Évaluation PQC — tarifs publiés", "pqc-assessment"), ("Méthode d'intervention", "method"), ("Assistance", "support"), ("Conformité", "compliance"), ("Démarrer", "get-started")]
+        r2 = [("Offres et modèles d'engagement", "pricing"), ("Évaluation PQC — tarifs publiés", "pqc-assessment"), ("Scan TLS gratuit", "pqc-scan"), ("Méthode d'intervention", "method"), ("Assistance", "support"), ("Conformité", "compliance"), ("Démarrer", "get-started")]
     else:
         r1h = "Learn"; r1 = [("Resources", "resources"), ("Cybersecurity glossary", "resources/glossary"), ("Blog", "blog"), ("Cryptographic Intelligence", "crypto-intelligence")]
         r2h = "Plans & company"
-        r2 = [("Pricing and engagement models", "pricing"), ("PQC assessment — published fees", "pqc-assessment"), ("Engagement method", "method"), ("Support", "support"), ("Compliance", "compliance"), ("Get started", "get-started")]
+        r2 = [("Pricing and engagement models", "pricing"), ("PQC assessment — published fees", "pqc-assessment"), ("Free TLS scan", "pqc-scan"), ("Engagement method", "method"), ("Support", "support"), ("Compliance", "compliance"), ("Get started", "get-started")]
     resources_mega = (
         '<div class="mega mega-two"><div class="mega-cols">'
         '<div class="mega-col"><p class="mega-col-h">%s</p><ul>%s</ul></div>'
@@ -1293,6 +1293,7 @@ def _footer(loc, path=""):
         comp_h = "Nous rejoindre"
         col_comp = [("Carrières", "/careers"), ("Offres", "/pricing"),
                     ("Évaluation PQC — tarifs publiés", "/pqc-assessment"),
+                    ("Scan TLS gratuit", "/pqc-scan"),
                     ("Démarrer", "/get-started")]
         loc_h = "Implantations"
         loc_items = ["Maroc", "Global — à distance"]
@@ -1314,6 +1315,7 @@ def _footer(loc, path=""):
         comp_h = "Join us"
         col_comp = [("Careers", "/careers"), ("Pricing", "/pricing"),
                     ("PQC assessment — published fees", "/pqc-assessment"),
+                    ("Free TLS scan", "/pqc-scan"),
                     ("Get started", "/get-started")]
         loc_h = "Locations"
         loc_items = ["Morocco", "Global — remote"]
@@ -1394,7 +1396,7 @@ def scene_for(path, override=None):
                 best, best_len = sc, len(prefix)
     return best
 
-def page(loc, path, title, desc, body, trail, is_home=False, ld=None, scene=None):
+def page(loc, path, title, desc, body, trail, is_home=False, ld=None, scene=None, extra_script=None):
     head = _head(loc, path, title, desc)
     if is_home:
         head = head.replace("</head>", '<script type="application/ld+json">%s</script>\n</head>' % LD_ORG)
@@ -1441,5 +1443,6 @@ def page(loc, path, title, desc, body, trail, is_home=False, ld=None, scene=None
 {_footer(loc, path)}
 {_site_chrome(loc)}
 <script src="/assets/js/main.js" defer></script>
+{('<script>' + extra_script + '</script>') if extra_script else ''}
 </body>
 </html>"""
