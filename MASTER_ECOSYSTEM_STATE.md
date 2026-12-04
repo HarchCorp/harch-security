@@ -135,6 +135,15 @@ estate summary (source=pqc-scan-report-estate). PLG ladder complete:
 single scan → estate scan → verdict → estate report lead → paid assessment
 → contact intake. All live and browser-verified (12/12 in production).
 
+
+### Chantier 42 — IndexNow live (2026-12-04, acquisition)
+
+All 300 URLs submitted to IndexNow (self-serve: public key + key file at
+domain root — no founder account needed). Engines reached: Bing, Yandex,
+Seznam, Naver, Yep. Google is NOT part of IndexNow — Search Console remains
+founder-gated. Web search confirms /en/blog, /en/terms, /en/partners are
+already indexed somewhere. Trace: qa/indexnow_submission.json.
+
 ### Revenue status
 
 €0 — no paying customer yet, and nothing fake is claimed anywhere. Fastest
