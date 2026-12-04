@@ -1,6 +1,6 @@
 # MASTER ECOSYSTEM STATE — HarchCorp
 
-> Lead-agent coordination file. Last updated: 2026-12-05 (session 3 — production bug fixed, release hygiene). One state file per repository lives at
+> Lead-agent coordination file. Last updated: 2026-12-05 (session 4 — chantier 46: reproducible engine output + dataset sync CI on both sides). One state file per repository lives at
 > that repository's root (see table). This file is the single cross-repo view.
 
 ## What the ecosystem is
@@ -142,6 +142,22 @@ domain root — no founder account needed). Engines reached: Bing, Yandex,
 Seznam, Naver, Yep. Google is NOT part of IndexNow — Search Console remains
 founder-gated. Web search confirms /en/blog, /en/terms, /en/partners are
 already indexed somewhere. Trace: qa/indexnow_submission.json.
+
+### Session 4 — 2026-12-05 (chantier 46 — roadmap rank 5: dataset sync machine-enforced)
+
+Mandate: continue autonomously across the ecosystem. Result: the engine's
+output made fully reproducible, released as v0.2.1, and the demo dataset
+provenance is now a CI-checked contract on both repos.
+
+| Repository | Commits | Key changes (evidence in repo state file) | Verification |
+|---|---|---|---|
+| harch-crypto-engine | 77dbad9 + tag `v0.2.1` + release | **Two determinism defects found and fixed** (they made any automated sync check impossible — the export depended on the machine): (1) equal scores kept input order = filesystem walk order — demo ranks 9/11 could swap between machines → canonical tie-break `(score desc, location, id)` in `risk.py`, mirrored in cryptomap's TS port; (2) the inventory array was walk-ordered → `discovery.canonical_order` on `scan()` and the demo export. **`lab/check_sync.py`** (new): fresh export must reproduce cryptomap's committed `data/lab/` modulo declared per-run noise (`generated_at`, `expires`, `spki_sha256`, `spki-sha256` evidence); exit 3 = version-pin mismatch. **CI `dataset-sync` job** (clone cryptomap, export, check; exit 3 = notice). Version bumped to **0.2.1**, CHANGELOG, annotated signed tag, GitHub release published | 86/86 unit tests (+20: tie-break, canonical-order, comparator), selftest 31/31, fresh exports identical across two independent copies (cross-environment determinism), check_sync exit 0 vs the refreshed dataset |
+| harch-cryptomap | 52c0af0 | **Dataset refreshed from engine v0.2.1** (`engine` field pins it); TS `risk.ts` mirrors the canonical tie-break (+2 vectors); **CI `dataset-sync` job**: the pinned version is read from the dataset itself, the engine is cloned at that tag, and the re-export must reproduce `data/lab/` — hand-edits, partial refreshes and pins to unreleased engine versions now fail the build; PROVENANCE.md documents the enforced convention + refresh policy (from released tags, not unreleased main) | 39/39 vitest (37 + 2), `tsc`/`eslint` clean, `bun run build` clean, full CI job simulated locally from a bare tag clone → check_sync exit 0 |
+
+Coordination sequence used (keeps every CI green at every push): engine
+v0.2.1 released first (cryptomap CI keeps passing against v0.2.0 during
+the window; engine dataset-sync exits 3 = notice), then the cryptomap
+refresh pins v0.2.1 — both sides converge in sync.
 
 ### Session 3 — 2026-12-05 (production bug + release hygiene)
 
