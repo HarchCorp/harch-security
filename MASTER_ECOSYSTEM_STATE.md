@@ -11,7 +11,7 @@ repositories, deployed on four surfaces:
 
 | Repository | Role | Deploy surface | Repo state file |
 |---|---|---|---|
-| `harch-security` | Bilingual (EN/FR) corporate site, 298 pages, deterministic pure-Python generator + first commercial offer (/pqc-assessment, published fees) | https://harchsecurity.tech (Vercel, auto-deploy from `main`) | `HARCH_SECURITY_STATE.md` |
+| `harch-security` | Bilingual (EN/FR) corporate site, 300 pages, deterministic pure-Python generator + first commercial offer (/pqc-assessment) + LIVE serverless scanner (/pqc-scan + api/scan.py) | https://harchsecurity.tech (Vercel, auto-deploy from `main`) | `HARCH_SECURITY_STATE.md` |
 | `harch-sentinel` | CTI observatory: 5-source ingestion → provenance gate → committed JSON snapshot → static site | https://harchcorp.github.io/harch-sentinel/ (GitHub Pages) | `HARCH_SENTINEL_STATE.md` |
 | `harch-crypto-engine` | Cryptographic risk engine (discovery, NIST IR 8547 scoring, dependency graph v0.2.0, reporting, CLI) — Python stdlib only | none (pip-style package + CLI; feeds cryptomap) | `CRYPTO_ENGINE_STATE.md` |
 | `harch-cryptomap` | Product application: Next.js 16 + TS risk port, parity-tested | app.harchsecurity.tech (**Vercel project pending**) | `CRYPTOMAP_STATE.md` |
@@ -77,6 +77,24 @@ parallel, then the lead built the ecosystem's **first sellable offer**:
 form, topic preselected) → scoping email → signed fixed scope → assessment
 delivered by engineers. Cryptomap demo → same offer. No backend, no
 invented claims: honesty policy kept.
+
+### Chantier 36 — free TLS scanner, LIVE in production (2026-12-04)
+
+- `api/scan.py` (Vercel Python function, pure stdlib): one TLS handshake →
+  DER-read certificate facts (sig-alg OID, SPKI OID, RSA modulus bits),
+  classified against the vendored engine KB (NIST IR 8547).
+- `/pqc-scan` (EN/FR): no-JS fallback + in-place JS verdict UI, defensive
+  charter, privacy note; funnel → `/pqc-assessment`.
+- Wired into: offer hero (scan = primary CTA), crypto-intelligence hub,
+  mega-menu, footer, sitemap 1.0.
+- Deploy notes: bare `api/` dir was NOT picked up (404 live) — required
+  `vercel.json functions` + `pyproject.toml` (`tool.vercel.entrypoint
+  api/scan.py:handler`). Verified live 200 + real scans of
+  harchsecurity.tech/github.com/google.com.
+- Verified: 39/39 API tests, 84/84 e2e, 11/11 production browser check
+  (`scripts/test_live_scan.py`), mobile 375px zero overflow.
+- Funnel now: **free scan → verdict → paid offer → contact intake** — the
+  classic PLG ladder, live end-to-end.
 
 ### Revenue status
 
