@@ -21,6 +21,18 @@
 > Vercel plugin re-checked: still NO teams connected — the 3 pending projects
 > (app/lab/docs) remain founder-gated. Evidence:
 > `harch-security/qa/chantier51/`.
+>
+> **Chantier 51 suite — VLM sweep of the four money pages + honesty fixes
+> (live)**: contact success panel said "Your mail client is opening" on the
+> server path (false since chantier 37) and its mailto button was a dead
+> `#` link on that path → one panel per path ("Request received" /
+> "Message prepared"), mailto alive everywhere; stale mailto-era privacy
+> copy fixed on contact + method pages (EN/FR: server-side submission
+> described accurately); "at the address below" → explicit address;
+> pricing strip "Each tier: …". Refuted at the DOM: never-dismissing toast
+> (dismissed at rest), missing message field (two-step form), dead estate
+> tab (real mode, 12/12), scan helper contrast (measured 4.51–5.01, AA
+> pass). e2e 106→109. All verified live after deploy.
 
 > **Session 5 (2026-12-05, chantier 50) — WALL METHOD triple validation**: after a
 > sandbox recycle wiped all six local working copies, the environment was rebuilt
