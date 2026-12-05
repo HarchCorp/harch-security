@@ -535,10 +535,33 @@
       var lblOld = lblSpan ? lblSpan.textContent : "";
       if (lblSpan) lblSpan.textContent = S.sending || "Sending…";
       if (submitBtn) submitBtn.disabled = true;
-      var finish = function (ref, note) {
+      // Chantier 51 suite : un panneau de succès PAR chemin, honnête sur chacun —
+      // reçu serveur (titre/texte serveur, bouton mailto réel) ou recours
+      // messagerie (titre/texte du recours, messagerie ouverte par mailtoFallback).
+      var setOkCopy = function (mode) {
+        if (!ok) return;
+        var tEl = ok.querySelector("[data-cform-ok-t]");
+        var dEl = ok.querySelector("[data-cform-ok-d]");
+        if (mode === "fallback") {
+          if (tEl && S.ok_fb_t) tEl.textContent = S.ok_fb_t;
+          if (dEl && S.ok_fb_d) dEl.textContent = S.ok_fb_d;
+        } else {
+          if (tEl && S.ok_srv_t) tEl.textContent = S.ok_srv_t;
+          if (dEl && S.ok_srv_d) dEl.textContent = S.ok_srv_d;
+          // le bouton mailto doit être vivant même sur le chemin serveur
+          if (mailtoA) {
+            mailtoA.href = "mailto:" + S.mail +
+              "?subject=" + encodeURIComponent(subject || "Contact — Harch Security");
+            var mSpan = mailtoA.querySelector("span");
+            if (mSpan && S.ok_mail) mSpan.textContent = S.ok_mail;
+          }
+        }
+      };
+      var finish = function (ref, note, mode) {
         form.hidden = true;
         if (head) head.hidden = true;
         if (ok) ok.hidden = false;
+        setOkCopy(mode || "srv");
         var refEl = ok ? ok.querySelector("[data-cform-ref]") : null;
         if (refEl) refEl.textContent = ref;
         var noteEl = ok ? ok.querySelector("[data-cform-note]") : null;
@@ -573,21 +596,23 @@
         if (lblSpan) lblSpan.textContent = lblOld;
         if (submitBtn) submitBtn.disabled = false;
         if (p.ok && p.j && p.j.ok) {
-          // parti : référence serveur, note de confirmation, PAS de mailto auto
-          finish(p.j.ref, p.j.note);
+          // parti : référence serveur, note de confirmation, PAS de mailto auto —
+          // texte « reçu » + bouton mailto vivant en recours (chantier 51 suite)
+          finish(p.j.ref, p.j.note, "srv");
           return;
         }
         // le serveur n'a pas accepté (champ invalide ou spam — ce dernier
         // répond ok:false en 200) : affichage du panneau + mailto en second
+        // recours — texte honnête du recours (chantier 51 suite)
         var ref2 = "HS-" + Date.now().toString(36).toUpperCase();
-        finish(ref2, "");
+        finish(ref2, "", "fallback");
         mailtoFallback(ref2);
       }).catch(function () {
-        // réseau indisponible : panneau + mailto manuel
+        // réseau indisponible : panneau + mailto manuel — texte du recours
         if (lblSpan) lblSpan.textContent = lblOld;
         if (submitBtn) submitBtn.disabled = false;
         var ref3 = "HS-" + Date.now().toString(36).toUpperCase();
-        finish(ref3, "");
+        finish(ref3, "", "fallback");
         mailtoFallback(ref3);
       });
     });

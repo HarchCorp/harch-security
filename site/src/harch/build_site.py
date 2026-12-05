@@ -1865,7 +1865,7 @@ def render_method(loc):
         au_t = "Authorization rules"
         au_d = "What we may do, when, and under whose approval. The framework a management team can hand to its risk committee."
         co_t = "Confidentiality"
-        co_d = "What we see, what we keep, what we destroy — and what this site stores about you (nothing)."
+        co_d = "What we see, what we keep, what we destroy — and how this site handles yours."
         dl_k = "You receive"
         dl_c = ":"
         ph_n = ["Phase %d" % (i + 1) for i in range(5)]
@@ -1883,7 +1883,7 @@ def render_method(loc):
         au_t = "Règles d'autorisation"
         au_d = "Ce que nous pouvons faire, quand, et sous l'approbation de qui. Le cadre qu'une direction peut remettre à son comité des risques."
         co_t = "Confidentialité"
-        co_d = "Ce que nous voyons, ce que nous gardons, ce que nous détruisons — et ce que ce site stocke sur vous (rien)."
+        co_d = "Ce que nous voyons, ce que nous gardons, ce que nous détruisons — et la façon dont ce site traite les vôtres."
         dl_k = "Vous recevez"
         dl_c = " :"
         ph_n = ["Phase %d" % (i + 1) for i in range(5)]
@@ -1965,7 +1965,10 @@ def render_partner(loc, p):
                 body, [("Partners" if loc == "en" else "Partenaires", "/partners"), (d["title"], None)])
 
 def contact_form(loc, d):
-    """Working contact form: inline validation, mailto compose, success state."""
+    """Working contact form: two-step intake, server-side submission to
+    /api/lead (chantier 37), mailto as explicit second-recourse path.
+    Chantier 51 suite : le panneau de succès dit la vérité sur CHAQUE chemin —
+    reçu serveur (par défaut) ou message préparé via messagerie (recours)."""
     mail = C.SITE["email"]
     ind_titles = [(i["slug"], i[loc]["title"]) for i in INDUSTRIES]
     if loc == "fr":
@@ -1983,9 +1986,16 @@ def contact_form(loc, d):
         step1_l = "Votre contexte"
         step2_l = "Votre message"
         note = "Votre demande est transmise à Harch directement (sans client mail) — une confirmation avec votre référence de suivi s'affiche ici."
-        ok_t = "Message prêt"
-        ok_d = "Votre messagerie s'ouvre avec le message prérempli. Si rien ne se passe :"
-        ok_open = "Ouvrir ma messagerie"; ok_copy = "Copier l'adresse"; copied = "Adresse copiée"
+        # Chantier 51 suite : un panneau de succès par chemin, honnête sur chacun.
+        ok_t = "Demande reçue"
+        ok_d = "Votre demande a rejoint notre file de réponse — un membre de l'équipe répond sous un jour ouvré. Conservez la référence ci-dessous."
+        ok_fb_t = "Message préparé"
+        ok_fb_d = "Votre messagerie s'ouvre avec le message prérempli. Si rien ne se passe :"
+        ok_mail = "Écrire directement"
+        ok_t_fallback = ok_fb_t  # alias lisible côté rendu statique (recours sans JS)
+        ok_d_fallback = ok_fb_d
+        ok_open = ok_mail
+        ok_copy = "Copier l'adresse"; copied = "Adresse copiée"
         e_req = "Champ obligatoire"; e_mail = "Adresse e-mail invalide"; e_msg = "Quelques mots de contexte (20 caractères minimum)"
         ph_name = "Prénom et nom"; ph_mail = "prenom.nom@entreprise.com"; ph_co = "Nom de l'entreprise"; ph_msg = "Votre environnement, vos priorités, votre échéance…"
         # Axe 1 (chantier 24) : qualification + anti-spam + référence de suivi
@@ -2011,9 +2021,16 @@ def contact_form(loc, d):
         step1_l = "Your context"
         step2_l = "Your message"
         note = "Your request is submitted to Harch directly (no mail client needed) — a confirmation with your tracking reference appears here."
-        ok_t = "Message ready"
-        ok_d = "Your mail client is opening with the message pre-filled. If nothing happens:"
-        ok_open = "Open my mail client"; ok_copy = "Copy the address"; copied = "Address copied"
+        # Chantier 51 suite : one success panel per path, honest on each.
+        ok_t = "Request received"
+        ok_d = "Your request reached our response queue — a member of the team replies within one business day. Keep the tracking reference below."
+        ok_fb_t = "Message prepared"
+        ok_fb_d = "Your mail client is opening with the message pre-filled. If nothing happens:"
+        ok_mail = "Email us directly"
+        ok_t_fallback = ok_fb_t  # readable alias for the static (no-JS recourse) render
+        ok_d_fallback = ok_fb_d
+        ok_open = ok_mail
+        ok_copy = "Copy the address"; copied = "Address copied"
         e_req = "This field is required"; e_mail = "Invalid email address"; e_msg = "A few words of context (20 characters minimum)"
         ph_name = "First and last name"; ph_mail = "first.last@company.com"; ph_co = "Company name"; ph_msg = "Your environment, your priorities, your timeline…"
         # Axe 1 (chantier 24) : qualification + anti-spam + référence de suivi
@@ -2036,7 +2053,11 @@ def contact_form(loc, d):
                            "copied": copied, "topics": dict(topics),
                            "sending": ("Envoi…" if loc == "fr" else "Sending…"),
                            "send": send, "next": next_b,
-                           "lsize": _lsize, "lwhen": _lwhen, "lref": _lref}, ensure_ascii=False)
+                           "lsize": _lsize, "lwhen": _lwhen, "lref": _lref,
+                           # chantier 51 suite : textes par chemin de succès
+                           "ok_srv_t": ok_t, "ok_srv_d": ok_d,
+                           "ok_fb_t": ok_fb_t, "ok_fb_d": ok_fb_d,
+                           "ok_mail": ok_mail}, ensure_ascii=False)
     return ('<section class="section" id="contact-form-sec"><div class="container">'
             '<div class="cform-head"><h2>%s</h2><p class="lede">%s</p></div>'
             '<form class="cform" data-contact-form data-step="1" novalidate>'
@@ -2090,12 +2111,12 @@ def contact_form(loc, d):
             '</form>'
             '<div class="cform-ok" data-form-ok hidden>'
             '<span class="cform-ok-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>'
-            '<h3>%s</h3><p>%s</p>'
+            '<h3 data-cform-ok-t>%s</h3><p data-cform-ok-d>%s</p>'
             '<p class="cform-srvnote" data-cform-note hidden></p>'
             '<p class="cform-ref"><span class="cform-ref-k">%s</span> <code class="cform-ref-v" data-cform-ref>—</code></p>'
             '<p class="cform-ref-d">%s</p>'
             '<div class="cform-ok-acts">'
-            '<a class="btn btn-primary" data-mailto href="#">%s</a>'
+            '<a class="btn btn-primary" data-mailto href="mailto:%s">%s</a>'
             '<button type="button" class="btn btn-outline" data-copy>%s</button>'
             '</div></div>'
             '<script type="application/json" data-cform-strings>%s</script>'
@@ -2113,7 +2134,7 @@ def contact_form(loc, d):
         esc(f_msg), esc(ph_msg),
         consent,  # contient un lien HTML vers la politique de confidentialité
         esc(back_b), esc(next_b), esc(note),
-        esc(ok_t), esc(ok_d), esc(ref_t), esc(ref_d), esc(ok_open), esc(ok_copy),
+        esc(ok_t), esc(ok_d), esc(ref_t), esc(ref_d), esc(mail), esc(ok_open), esc(ok_copy),
         strings)
 
 
@@ -2229,7 +2250,7 @@ def _company_body(loc, key):
               ("Réponse sous 1 jour ouvré", "Un membre de l'équipe — pas un robot ni un standard — lit et répond à chaque message entrant, en français ou en anglais."),
               ("Un échange de cadrage, pas un tunnel de vente", "Premier échange de 30 minutes pour comprendre votre environnement et vos priorités. Si nous ne sommes pas le bon fit, nous le disons et orientons ailleurs."),
               ("Incident en cours : immédiat", "Mettez INCIDENT en objet : le message est traité en priorité par la file de réponse, avec rappel immédiat sur les heures ouvrées."),
-              ("Vos données restent yours", "Le formulaire prépare un e-mail depuis votre messagerie : rien n'est stocké ni envoyé depuis cette page. Les échanges restent entre vous et l'équipe."),
+              ("Vos données restent vôtres", "Le formulaire part directement vers notre serveur : ni traceurs, ni tiers, ni IP ni empreinte d'appareil — seulement les champs que vous remplissez, conservés uniquement pour vous répondre, supprimés sur demande. Les échanges restent entre vous et l'équipe."),
             ]
         else:
             nx_k = "After your message"
@@ -2237,7 +2258,7 @@ def _company_body(loc, key):
               ("Reply within 1 business day", "A member of the team — not a bot, not a switchboard — reads and answers every inbound message, in English or French."),
               ("A scoping exchange, not a sales tunnel", "A 30-minute first exchange to understand your environment and priorities. If we are not the right fit, we say so and point you elsewhere."),
               ("Live incident: immediate", "Put INCIDENT in the subject line: the message is prioritized into the response queue, with immediate callback during business hours."),
-              ("Your data stays yours", "The form prepares an e-mail from your own mail client: nothing is stored or sent from this page. Exchanges stay between you and the team."),
+              ("Your data stays yours", "The form submits straight to our server: no trackers, no third parties, no IP or device fingerprint — only the fields you fill in, kept solely to reply to you, deleted on request. Exchanges stay between you and the team."),
             ]
         nx_cards = "".join('<article class="card"><span class="card-ico">%s</span><h3>%s</h3><p>%s</p></article>'
                            % (T.icon("mail" if i == 0 else ("users" if i == 1 else ("alert" if i == 2 else "lock"))), esc(t), esc(dd))

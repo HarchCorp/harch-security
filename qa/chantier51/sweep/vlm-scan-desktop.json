@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit: Post-Quantum TLS Scan page (1440px desktop)\n\n## 1) Scan form visibility & usability\n- **PASS (mostly)**: hostname input, placeholder \"example.com\", and \"Scan this host\" button are all fully visible and interactive-looking.\n- **Defect — tab segmentation**: \"Estate — up to 5 hosts\" tab is shown, but the user cannot tell whether selecting it works or merely scrolls/funnels to a paid tier. If it's a dead toggle on a free-tool page, that's a broken affordance.\n- **Minor**: input and button sit in one row with a large gap; on narrower desktop widths (~1300px) the button will likely wrap or clip — the layout has no responsive breakpoint apparent.\n- **Minor**: helper text \"Results open as JSON from the scan API in a JavaScript-free browser\" is a confusing UX claim (JSON result in a no-JS browser?) — likely a copy bug, and it's rendered in very low-contrast italic gray.\n\n## 2) Invisible content / clipping / layout defects\n- **Low-contrast text throughout**: helper lines under the form (\"Public TLS endpoints only…\", the JSON note) are barely legible against the dark panel — borderline WCAG fail.\n- **Hero gradient over dark background**: the body copy under the H1 (\"Enter a hostname. One handshake per layer…\") sits over a dark gradient with mid-gray text; contrast is weak.\n- **Huge empty void**: ~300–400px of empty black space between the explanatory paragraph and the scan card, and again between the card and section 01. Reads as a rendering gap, not intentional spacing.\n- **\"Learn more\" floating card**: positioned to the right of the intro paragraph, vertically orphaned — unclear what it links to (the anchor target is not visible; the paragraph it should point to is far below).\n- **Paragraph indentation**: body copy blocks (NIST IR 85447 paragraph, \"What this is and is not\") are indented with a large left gutter while headers sit flush-left; this creates awkward ragged alignment and reads as a grid bug.\n- **Footer logo icon** appears as a dashed circular placeholder artifact — looks like a broken/unfinished icon.\n- **FAQ icons** render as bare \"+\" glyphs with no button chrome — acceptable, but no visual indication of current open/closed state.\n- **No visible footer bottom bar / copyright placement issue**: \"HARCH SECURITY 2026 · ALL RIGHTS RESERVED\" is squeezed into the far bottom-right corner with poor balance.\n\n## 3) Privacy / defensive-use messaging\n- **PASS**: present and fairly strong — \"No probing, no testing of implementations… no attempt to break, stress or weaken any cryptographic mechanism\" and \"results are not stored, logged, or retained.\"\n- **Defect**: this messaging lives only in section 01, mid-page. The scan card itself (where consent matters) carries no privacy/reuse note — users entering a hostname see only the port-443 restriction. A short \"authorized to scan / no data retained\" line belongs in the form.\n- **Missing**: no explicit authorization/ownership attestation (\"confirm you own or are authorized to scan this host\") — standard and expected for a scanning tool.\n\n## 4) CTA to paid offer\n- **PASS**: \"See the assessment offer\" banner is clearly visible with white button, between sections 01 and 02. Footer also links \"PQC assessment — published fees\" and \"Get started\".\n- **Defect**: the banner text \"Fixed fees, published.\" is truncated-feeling/copy-broken (\"published\" dangling as a sentence fragment).\n- **Minor**: \"Get started\" (header, yellow) leads where? On a scan page the primary nav CTA competing with the free tool may funnel users away before scanning — placement/priority ambiguity.\n\n## Other defects\n- **Fact-check flag**: \"NIST IR 8547 (final, October 2026)\" — as of my knowledge, NIST IR 8514 transition report is the relevant doc; \"IR 8547\" with a \"final October 2026\" date is unverified/fabricated. Deprecation years (2030/2035) match NIST's published timeline, but the document identifier should be verified — money-adjacent pages citing a wrong standard number is a credibility/legal risk.\n- **Breadcrumb** \"Home → Pricing → Post-Quantum TLS Scan\" is very low contrast on dark background.\n- **Language toggle \"FR\"** is present but visually disconnected; unclear state (current language not indicated).\n- **FAQ column width**: FAQ items occupy only ~55% of page width, leaving a large empty right column — unbalanced layout.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796431313,
+  "id": "2026120508413254eea466352643e7",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026120508413254eea466352643e7",
+  "usage": {
+    "completion_tokens": 991,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 7031,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 8022
+  }
+}

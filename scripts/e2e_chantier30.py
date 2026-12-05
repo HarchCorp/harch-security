@@ -331,6 +331,19 @@ def run_suite(browser, device, ctx_opts):
             record("contact", "note de confirmation serveur affichée", ok, "")
             ok = "recorded with its tracking reference" in body
             record("contact", "texte de la note serveur présent", ok, "")
+            # Chantier 51 suite — honnêteté du panneau de succès PAR chemin :
+            # sur le chemin serveur (succès), le panneau dit « demande reçue »,
+            # PAS « votre messagerie s'ouvre » (faux depuis le chantier 37), et
+            # le bouton mailto est un vrai lien, pas un « # » mort.
+            ok_t_txt = page.locator("[data-cform-ok-t]").inner_text().strip()
+            ok = ok_t_txt == "Request received"
+            record("contact", "panneau succès (serveur) : titre « Request received »", ok, ok_t_txt)
+            ok_d_txt = page.locator("[data-cform-ok-d]").inner_text().strip()
+            ok = "response queue" in ok_d_txt and "mail client" not in ok_d_txt
+            record("contact", "panneau succès (serveur) : texte serveur, pas « mail client »", ok, ok_d_txt[:60])
+            mhref = page.locator("[data-mailto]").first.get_attribute("href") or ""
+            ok = mhref.startswith("mailto:") and "@" in mhref
+            record("contact", "bouton mailto vivant (href mailto:, pas « # »)", ok, mhref[:40])
         finally:
             page.unroute("**/api/lead**")
 

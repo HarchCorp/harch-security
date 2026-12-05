@@ -134,13 +134,13 @@ def render_pricing(loc):
     if loc == "fr":
         _of_k = "Premier tarif publié"
         _of_t = "Évaluation d'exposition post-quantique — trois niveaux à tarif fixe (1 900 / 4 900 / 12 500 € HT)"
-        _of_d = ("Un périmètre défini, un rapport écrit, un tarif publié : la forme d'engagement la plus simple "
+        _of_d = ("Chaque niveau : un périmètre défini, un rapport écrit, un tarif publié — la forme d'engagement la plus simple "
                  "à décider. Voir l'offre complète — périmètres, livrables et modalités.")
         _of_l = "Voir l'offre"
     else:
         _of_k = "First published fee"
         _of_t = "Post-Quantum Exposure Assessment — three fixed-fee tiers (€1,900 / €4,900 / €12,500 ex. VAT)"
-        _of_d = ("One defined scope, one written report, one published fee: the simplest engagement to decide on. "
+        _of_d = ("Each tier: one defined scope, one written report, one published fee — the simplest engagement to decide on. "
                  "See the full offer — scopes, deliverables and terms.")
         _of_l = "See the offer"
     body += ('<section class="section reveal"><div class="container">'

@@ -1,7 +1,7 @@
 {
  "base": "http://127.0.0.1:8088",
- "passed": 106,
- "total": 106,
+ "passed": 109,
+ "total": 109,
  "results": [
   {
    "suite": "pages",
@@ -471,6 +471,27 @@
    "name": "texte de la note serveur présent",
    "ok": true,
    "detail": ""
+  },
+  {
+   "suite": "contact",
+   "device": "shared",
+   "name": "panneau succès (serveur) : titre « Request received »",
+   "ok": true,
+   "detail": "Request received"
+  },
+  {
+   "suite": "contact",
+   "device": "shared",
+   "name": "panneau succès (serveur) : texte serveur, pas « mail client »",
+   "ok": true,
+   "detail": "Your request reached our response queue — a member of the te"
+  },
+  {
+   "suite": "contact",
+   "device": "shared",
+   "name": "bouton mailto vivant (href mailto:, pas « # »)",
+   "ok": true,
+   "detail": "mailto:amine@harchcorp.com?subject=Demo%"
   },
   {
    "suite": "scan",

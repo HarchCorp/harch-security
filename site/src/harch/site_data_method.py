@@ -124,6 +124,6 @@ CONFIDENTIALITY = [
    "Nous signons un NDA mutuel avant tout accès à l'environnement, à notre initiative. Les références d'engagement ne sont publiées qu'avec votre consentement écrit explicite — et aujourd'hui nous n'en publions aucune.")),
  ("contact-data",
   ("Your contact data", "Vos données de contact"),
-  ("Messages sent to us carry your name, e-mail and context. This site stores nothing: the contact form prepares an e-mail from your own mail client, and our replies stay in that thread.",
-   "Les messages que vous nous adressez portent votre nom, votre e-mail et votre contexte. Ce site ne stocke rien : le formulaire de contact prépare un e-mail depuis votre propre messagerie, et nos réponses restent dans ce fil.")),
+  ("Messages sent to us carry your name, e-mail and context. The contact form submits straight to our server — no trackers, no third parties, no device fingerprint; requests are kept only to reply and deleted on request.",
+   "Les messages que vous nous adressez portent votre nom, votre e-mail et votre contexte. Le formulaire de contact part directement vers notre serveur — ni traceurs, ni tiers, ni empreinte d'appareil ; les demandes sont conservées uniquement pour répondre et supprimées sur demande.")),
 ]
