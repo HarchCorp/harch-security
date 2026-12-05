@@ -779,6 +779,15 @@ def render_home(loc):
     # 1 — cinematic hero with floating news card + domain links
     # Chantier 30 : le widget blog met en avant la dernière note — l'analyse
     # du rapport NIST IR 8547 final (27 octobre 2026).
+    # Chantier 51 : le CTA primaire du hero pointe sur le chemin d'argent vivant
+    # (scan gratuit → offre à tarifs publiés), pas sur la démo du programme en
+    # développement. Étiquettes de la famille mesurée de l'offre (build_v4).
+    if loc == "fr":
+        hero_cta_primary = "Scanner un point de terminaison"
+        hero_cta_secondary = "Évaluation PQC — tarifs publiés"
+    else:
+        hero_cta_primary = "Scan one endpoint free"
+        hero_cta_secondary = "PQC assessment — published fees"
     if loc == "fr":
         news = (u(loc, "/blog/nist-ir-8547-what-changes"), "Blog",
                 "NIST IR 8547 est final : ce que disent vraiment les échéances 2030 et 2035")
@@ -786,8 +795,8 @@ def render_home(loc):
         news = (u(loc, "/blog/nist-ir-8547-what-changes"), "Blog",
                 "NIST IR 8547 is final: what the 2030 and 2035 deadlines actually say")
     body = T.hero_home(loc, hero_lines, hero_sub, proof,
-                       u(loc, "/get-started"), ui["buttons"]["demo"],
-                       u(loc, "/products"), ui["buttons"]["explore"],
+                       u(loc, "/pqc-scan"), hero_cta_primary,
+                       u(loc, "/pqc-assessment"), hero_cta_secondary,
                        news)
     # 2 — (v21: ticker et bandeau posture supprimés)
     # 2b — (v21: strip vidéo supprimé)

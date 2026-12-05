@@ -123,6 +123,58 @@ def run_suite(browser, device, ctx_opts):
     finally:
         ctx.close()
 
+    # ------------------------------- 1bis. CTA primaire du hero d'accueil (chantier 51)
+    # Décision design-owner (audit VLM 2026-12-05 : « hero sans CTA primaire »,
+    # confirmé critique) : le CTA du hero d'accueil est visible sur LES DEUX
+    # appareils et porte le chemin d'argent vivant — scan gratuit (PLG) puis
+    # offre à tarifs publiés. Classe du bug corrigé : display:none ≥1050px (v23).
+    ctx, page = new_page(browser, ctx_opts)
+    try:
+        bad_cta = []
+        for loc, scan_lbl, offer_lbl in (
+            ("en", "Scan one endpoint free", "PQC assessment — published fees"),
+            ("fr", "Scanner un point de terminaison", "Évaluation PQC — tarifs publiés"),
+        ):
+            page.goto(BASE + "/" + loc + "/", wait_until="load")
+            page.wait_for_timeout(2600)  # hero-go + hlUp .44s + marge
+            cta = page.evaluate(
+                """() => { const c = document.querySelector('.hero-home .hero-cta');
+                   if (!c) return null;
+                   const cs = getComputedStyle(c);
+                   const btns = [...c.querySelectorAll('.btn')].map(b => {
+                     const r = b.getBoundingClientRect();
+                     return {label: b.textContent.trim(), href: b.getAttribute('href'),
+                             h: Math.round(r.height)};
+                   });
+                   const r = c.getBoundingClientRect();
+                   return {display: cs.display, opacity: cs.opacity,
+                           in_vp: r.top >= 0 && r.top < innerHeight && r.width > 0 && r.height > 0,
+                           buttons: btns}; }""")
+            if not cta or cta["display"] == "none" or float(cta["opacity"]) < 0.99 or not cta["in_vp"]:
+                bad_cta.append((loc, "CTA masqué ou hors écran"))
+                continue
+            if len(cta["buttons"]) != 2:
+                bad_cta.append((loc, "%d boutons" % len(cta["buttons"])))
+                continue
+            p, s = cta["buttons"]
+            if not p["href"].endswith("/pqc-scan"):
+                bad_cta.append((loc, "primaire → %s" % p["href"]))
+            if not s["href"].endswith("/pqc-assessment"):
+                bad_cta.append((loc, "secondaire → %s" % s["href"]))
+            if p["label"] != scan_lbl or s["label"] != offer_lbl:
+                bad_cta.append((loc, "étiquettes %r / %r" % (p["label"], s["label"])))
+            for b in (p, s):
+                # famille mesurée v23 (chantier 51, qa/chantier51/) : boutons
+                # scindés ~81px sur tout le site (heroes internes inclus) ;
+                # mobile : rangées empilées pleine largeur ~65px (motif établi)
+                lo, hi = (70, 90) if device == "desktop" else (55, 90)
+                if not (lo <= b["h"] <= hi):
+                    bad_cta.append((loc, "hauteur %dpx hors [%d,%d]" % (b["h"], lo, hi)))
+        record("hero-cta", "chantier 51 : home ×2 locales — CTA visible (scan + offre à tarifs publiés)",
+               not bad_cta, bad_cta[:3], device)
+    finally:
+        ctx.close()
+
     # ------------------------------------------------- 2. hub branche (desktop)
     if device != "desktop":
         return

@@ -1,12 +1,19 @@
 {
  "base": "http://127.0.0.1:8088",
- "passed": 104,
- "total": 104,
+ "passed": 106,
+ "total": 106,
  "results": [
   {
    "suite": "pages",
    "device": "desktop",
    "name": "36 pages × 2 locales : h1, console, 4xx, overflow",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "suite": "hero-cta",
+   "device": "desktop",
+   "name": "chantier 51 : home ×2 locales — CTA visible (scan + offre à tarifs publiés)",
    "ok": true,
    "detail": "[]"
   },
@@ -728,6 +735,13 @@
    "suite": "pages",
    "device": "mobile",
    "name": "36 pages × 2 locales : h1, console, 4xx, overflow",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "suite": "hero-cta",
+   "device": "mobile",
+   "name": "chantier 51 : home ×2 locales — CTA visible (scan + offre à tarifs publiés)",
    "ok": true,
    "detail": "[]"
   }
