@@ -2017,7 +2017,10 @@ html.no-js .hero-home .hero-proof,html.no-js .page-hero .hero-copy,html.no-js .p
   position:absolute;top:.45rem;right:.45rem;width:1.4rem;height:1.4rem;display:grid;place-items:center;
   color:var(--txt-l-2);border-radius:2px;font-size:0;
 }
-.widget-blog-x::before,.widget-blog-x::after{content:"";position:absolute;width:.85em;height:1.5px;background:currentColor}
+.widget-blog-x::before,.widget-blog-x::after{content:"";position:absolute;width:.85rem;height:1.5px;background:currentColor}
+/* chantier 51 : .85em → .85rem — font-size:0 annulait la largeur des barres
+   du × (0px), le glyphe de fermeture était invisible en production (vu par la
+   passe VLM live du 2026-12-05) ; rem insensible au font-size:0 du parent. */
 .widget-blog-x::before{transform:rotate(45deg)}
 .widget-blog-x::after{transform:rotate(-45deg)}
 .widget-blog-x:hover{color:var(--txt-d)}
