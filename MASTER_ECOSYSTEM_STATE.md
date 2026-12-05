@@ -1,7 +1,26 @@
 # MASTER ECOSYSTEM STATE — HarchCorp
 
-> Lead-agent coordination file. Last updated: 2026-12-05 (session 5 — chantier 50 WALL METHOD; session 4 — chantiers 46/47/48/49: engine reproducibility + dataset sync CI (v0.2.1), sentinel cross-run enrichment + store purity + deploy-after-data fix, cryptomap viewport automation, crv-only JWK classification (engine v0.2.2)). One state file per repository lives at
+> Lead-agent coordination file. Last updated: 2026-12-05 (session 6 — chantier 51: home-hero primary CTA restored on desktop and pointed at the money path + signing-key re-registration after sandbox recycle; session 5 — chantier 50 WALL METHOD; session 4 — chantiers 46/47/48/49: engine reproducibility + dataset sync CI (v0.2.1), sentinel cross-run enrichment + store purity + deploy-after-data fix, cryptomap viewport automation, crv-only JWK classification (engine v0.2.2)). One state file per repository lives at
 > that repository's root (see table). This file is the single cross-repo view.
+
+> **Session 6 (2026-12-05, chantier 51) — conversion: hero CTA + Verified restored.**
+> The sandbox recycled again (GPG lineage broken: the key that signed the remote
+> commits, `01D60E35…`, lived in the recycled workspace) — a NEW signing key
+> (`997B0D74D8170DFF`, Ed25519) was generated and registered on the GitHub
+> account via API (PAT has `admin:gpg_key`); all session-6 commits show
+> **Verified** again (`012c5bb`, `55dba62`). The confirmed-critical design item
+> from the chantier-45 VLM audit was executed as design-owner decision: the
+> v23 rule hiding the home hero CTA on desktop (`display:none` ≥1050px) is
+> lifted; the hero now carries the money path (primary `/pqc-scan` free scan,
+> secondary `/pqc-assessment` published fees, EN+FR); buttons measured 80.8px —
+> identical to the internal-hero family (CTA unification by construction);
+> permanent e2e gate (both devices) + live production guard
+> `scripts/test_live_hero.py` (4/4); two VLM capture artifacts refuted at the
+> DOM; the live VLM pass caught a pre-existing invisible × glyph on the blog
+> widget (`font-size:0` nullified `.85em`) — fixed and verified live.
+> Vercel plugin re-checked: still NO teams connected — the 3 pending projects
+> (app/lab/docs) remain founder-gated. Evidence:
+> `harch-security/qa/chantier51/`.
 
 > **Session 5 (2026-12-05, chantier 50) — WALL METHOD triple validation**: after a
 > sandbox recycle wiped all six local working copies, the environment was rebuilt
