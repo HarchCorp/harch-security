@@ -1,7 +1,30 @@
 # MASTER ECOSYSTEM STATE — HarchCorp
 
-> Lead-agent coordination file. Last updated: 2026-12-05 (session 6 — chantier 51: home-hero primary CTA restored on desktop and pointed at the money path + signing-key re-registration after sandbox recycle; session 5 — chantier 50 WALL METHOD; session 4 — chantiers 46/47/48/49: engine reproducibility + dataset sync CI (v0.2.1), sentinel cross-run enrichment + store purity + deploy-after-data fix, cryptomap viewport automation, crv-only JWK classification (engine v0.2.2)). One state file per repository lives at
+> Lead-agent coordination file. Last updated: 2026-12-06 (session 7 — chantier 53: coordinated engine v0.2.3 release — published public keys + SSH SPKI evidence, roadmap rank 10 closed across engine/cryptomap/docs; sessions 1-6: audits, commercial layer, releases, WALL METHOD, hero CTA). One state file per repository lives at
 > that repository's root (see table). This file is the single cross-repo view.
+
+> **Session 7 (2026-12-06, chantier 53) — rank 10 closed: published public
+> keys + SSH SPKI evidence.** The engine inventories PUBLIC keys on disk
+> (new `public-key` kind: PEM SPKI + OpenSSH `.pub` via a new stdlib
+> `harch_crypto/spki.py`, RFC 4251/4253/5656/8709) and SSH host keys carry
+> their exact size + SPKI SHA-256 from the wire — `serves` edges now work
+> from SSH (finding 5 closed), key_match chains cert → public key → private
+> key are real. Two latent defects fixed on the way: private-key probes
+> mislabelled public PEMs (rsa/ec/dsa read public PEMs too), and the TS
+> port was missing seven KB entries (an md5 asset scored 0 "unknown" in the
+> product while the engine scored it as broken). Contract stays 1.0 —
+> additive, recorded in ADR-E007. Verification: engine 104/104 (every SSH
+> type oracle-checked byte-for-byte vs openssl), selftest 34/34; cryptomap
+> 44/44 + 390px 3/3; docs link check green; dataset refreshed from the
+> released tag (19 assets, 10 chains). Evidence: each repo's state file.
+>
+> **Vercel front (session 6→7)**: docs + lab projects were fixed at repo
+> level (root `vercel.json` with `outputDirectory`) and are LIVE at their
+> .vercel.app URLs (root 200 verified). Remaining founder-gated clicks:
+> cryptomap project creation (builder already verified the build exits 0);
+> sentinel project Root Directory → repo root (chantier 52 diagnosed the
+> `PYTHON_ENTRYPOINT_NOT_FOUND` cause: project imported with
+> Root Directory=pipeline/); subdomain assignments (docs/lab/app/sentinel).
 
 > **Session 6 (2026-12-05, chantier 51) — conversion: hero CTA + Verified restored.**
 > The sandbox recycled again (GPG lineage broken: the key that signed the remote
@@ -58,9 +81,9 @@ repositories, deployed on four surfaces:
 | `harch-security` | Bilingual (EN/FR) corporate site, 300 pages, deterministic pure-Python generator + first commercial offer (/pqc-assessment) + LIVE serverless scanner (/pqc-scan + api/scan.py) | https://harchsecurity.tech (Vercel, auto-deploy from `main`) | `HARCH_SECURITY_STATE.md` |
 | `harch-sentinel` | CTI observatory: 5-source ingestion → provenance gate → committed JSON snapshot → static site | https://harchcorp.github.io/harch-sentinel/ (GitHub Pages) | `HARCH_SENTINEL_STATE.md` |
 | `harch-crypto-engine` | Cryptographic risk engine (discovery, NIST IR 8547 scoring, dependency graph v0.2.0, reporting, CLI) — Python stdlib only | none (pip-style package + CLI; feeds cryptomap) | `CRYPTO_ENGINE_STATE.md` |
-| `harch-cryptomap` | Product application: Next.js 16 + TS risk port, parity-tested | app.harchsecurity.tech (**Vercel project pending**) | `CRYPTOMAP_STATE.md` |
-| `harch-crypto-lab` | Charter-governed mathematical research laboratory (RSA/Shor/PQC notes + protocol experiments) | lab.harchsecurity.tech (**Vercel project pending**) | `CRYPTO_LAB_STATE.md` |
-| `harch-crypto-docs` | Governance: ADR-E001..E006, architecture, methodology, operations runbooks | docs.harchsecurity.tech (**Vercel project pending**) | `CRYPTO_DOCS_STATE.md` |
+| `harch-cryptomap` | Product application: Next.js 16 + TS risk port, parity-tested | app.harchsecurity.tech (**Vercel project NOT yet created** — founder-gated; builder verified the build exits 0) | `CRYPTOMAP_STATE.md` |
+| `harch-crypto-lab` | Charter-governed mathematical research laboratory (RSA/Shor/PQC notes + protocol experiments) | lab.harchsecurity.tech DNS ready — LIVE at https://harch-crypto-lab.vercel.app/ (root vercel.json fix, 2026-12-06); subdomain unassigned (founder) | `CRYPTO_LAB_STATE.md` |
+| `harch-crypto-docs` | Governance: ADR-E001..E007, architecture, methodology, operations runbooks | docs.harchsecurity.tech DNS ready — LIVE at https://harch-crypto-docs.vercel.app/ (root vercel.json fix, 2026-12-06); subdomain unassigned (founder) | `CRYPTO_DOCS_STATE.md` |
 
 Cross-repo contracts and the architecture map: `ECOSYSTEM_ARCHITECTURE.md`.
 Priorities: `ECOSYSTEM_ROADMAP.md`.
@@ -290,6 +313,24 @@ Commit signing continuity: the sandbox was recycled — a new GPG key
 uploaded to the GitHub account, so commits and tags show **Verified** on
 GitHub again (the previous key `68A077D4…` never was uploaded).
 
+### Chantier 53 — published public keys + SSH SPKI evidence (2026-12-06, coordinated engine v0.2.3)
+
+Roadmap rank 10 fully closed across three repos in one coordinated window
+(engine release first, cryptomap dataset refresh second — every CI green at
+every step, chantier-46 pattern):
+
+| Repository | Commits | Key changes | Verification |
+|---|---|---|---|
+| harch-crypto-engine | `3c9c26f` + tag `v0.2.3` + release, `af60123` | New `harch_crypto/spki.py` (stdlib): SSH wire → SPKI DER (RFC 4251/4253/5656/8709) + SPKI DER → properties; `public-key` asset kind collected (PEM SPKI + OpenSSH `.pub`); SSH host keys carry exact size + SPKI fingerprint → `serves` from SSH is real (finding 5 closed); private-key probes require `Private-Key:` (rsa/ec/dsa mislabelled public PEMs — latent defect); case-insensitive KB fallback (`id-ecPublicKey` scored 0 as a bare public key); demo fixtures: 3 public keys; pyproject 0.2.0→0.2.3 (stale-version defect); lab stderr silenced (finding 6) | 104/104 unit (every SSH type cross-checked byte-for-byte vs openssl's own DER conversion), selftest 34/34, dataset 19 assets/39 nodes/43 edges/10 chains, tag+release signed+published |
+| harch-cryptomap | `d1246c7`, `43dd07b`, `5217d35` | **Real TS parity defect fixed**: 7 KB entries the port was missing (`md5`, `dsa`/`ssh-dss`, `x25519`/`x448`/`ed448`, `md5withrsaencryption`) + `_KB_LOWER` mirror; parser accepts `public-key`/`ssh-host-key` (would have been silently dropped — data-loss class); methodology page documents the extended edge semantics; dataset refreshed from the released tag | 44/44 vitest on the refreshed dataset (parity incl. the 3 public-key assets), tsc/eslint/build clean, 390px 3/3 routes 0px |
+| harch-crypto-docs | `fbfe709`, `8b5a3eb` | **ADR-E007**: additive contract extension (schema stays 1.0) with evidence standard and consequences; methodology/dependency-graph.md aligned (v0.2.3, public-key worked example); architecture.md data-flow updated | structure + link checks green (ADR series now E001–E007) |
+
+Product decision taken as design-owner (precedent: chantier 51): published
+public keys are inventoried evidence, not a new product surface. The
+demo dataset ships the full cert → public key → private key chain on real
+SPKI evidence; the deploy Ed25519 public half is classified
+(`ssh-ed25519`, quantum-vulnerable) where it used to be invisible.
+
 ### Revenue status
 
 €0 — no paying customer yet, and nothing fake is claimed anywhere. Fastest
@@ -310,13 +351,18 @@ auto-deploys `main`; offer page verified live after push).
 
 ## Ecosystem-level blockers (none of these are code)
 
-1. **Three Vercel projects pending** (app / lab / docs subdomains): DNS verified
-   2026-12-03; code green on all three. Founder action in the Vercel dashboard
-   (~10 min) — runbook: `harch-crypto-docs/operations/deployment.md`. The
-   connected Vercel plugin exposes no teams/projects, so this cannot be done
-   from the agent workspace.
-2. **Engine has no git tags** despite released 0.1.0/0.2.0; tag + optional 0.2.1
-   bump must be coordinated with cryptomap's parity tests first.
+1. **Vercel dashboard actions remaining (founder-only, ~10 min)**:
+   (a) cryptomap project creation — the repo is import-ready, the builder
+   already verified the build exits 0; (b) sentinel project Root Directory
+   → repo root (chantier 52: it was imported with Root Directory=pipeline/
+   and every build fails there — `PYTHON_ENTRYPOINT_NOT_FOUND`; the repo is
+   dual-preset ready, runbook: `harch-sentinel/DEPLOYMENT.md` +
+   `HARCH_SENTINEL_STATE.md`); (c) assign the verified subdomains (docs /
+   lab / app / sentinel) to their projects — DNS is live and pointing at
+   Vercel, the projects just have to claim the domains. Runbook:
+   `harch-crypto-docs/operations/deployment.md`.
+2. ~~Engine has no git tags~~ **DONE**: v0.1.0/v0.2.0/v0.2.1/v0.2.2/v0.2.3
+   tagged (signed) and released.
 3. **GitHub MCP was not available inside subagent sandboxes** — open
    issues/PRs were checked via authenticated REST where possible (none open on
    any of the six repos at audit time); re-verify before relying on it.
@@ -324,7 +370,10 @@ auto-deploys `main`; offer page verified live after push).
 ## Lead's next-step queue
 
 See `ECOSYSTEM_ROADMAP.md` for the full ranked plan. Top three:
-(1) founder creates the 3 Vercel projects and flips the "pending" labels;
-(2) engine tagging/version coordination + cryptomap parity re-run;
-(3) harch-security follow-ups (delete dead Wave-1 scripts, add sitemap-uniqueness
-check to e2e, decide solutions/industries honesty bands).
+(1) founder Vercel clicks: cryptomap project, sentinel Root Directory,
+subdomain assignments;
+(2) rank 9 remainder — harch-security design decisions (58 touch targets
+between 24–44px, outline hairline on bright video zones, stats framing,
+font loading, 15px mobile root);
+(3) rank 0 — sell the live offer (founder handles inbound `topic=audit`
+mail; lead keeps the SEO/acquisition surfaces current).
