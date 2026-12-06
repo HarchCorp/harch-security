@@ -2511,6 +2511,16 @@ def main():
         W("%s/get-started.html" % loc, render_get_started(loc)); entries.append(("/get-started", "0.9"))
         # Chantier 24 (Axe 2) : page méthodologie
         W("%s/method.html" % loc, render_method(loc)); entries.append(("/method", "0.8"))
+        # Chantier 58 : style guide (référence interne design system) —
+        # HORS sitemap et noindex (la fonction pose les meta robots) ;
+        # le générateur vit dans scripts/gen_styleguide_58.py importé
+        # comme module pour rester une seule source de vérité.
+        import sys as _sys
+        _sg_dir = os.path.join(os.path.dirname(BASE), "..", "..", "scripts")
+        if _sg_dir not in _sys.path:
+            _sys.path.insert(0, os.path.normpath(_sg_dir))
+        import gen_styleguide_58 as SG
+        W("%s/design-system.html" % loc, SG.build_styleguide(loc))
 
     W("index.html", root_redirect())
     W("404.html", render_404())

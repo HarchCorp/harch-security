@@ -77,3 +77,99 @@ terminal window dots only, which mimic macOS chrome).
 Deliberately restrained and dense: white surfaces, neutral borders, sky-600
 section labels, emerald actions, mono metadata. It is a production tool, not
 a marketing surface — no decorative gradients, honest empty states.
+
+---
+
+# Chantier 58 — Design System v6 « Sémantique » (2026-12-06)
+
+Le système passe d'une palette primitive dark-only à une **architecture de
+tokens sémantiques complète** avec thème clair conçu séparément. Fondations
+posées et validées ; la généralisation aux pages publiques se fera
+composant par composant (58.9+), sans retouche globale.
+
+## 1. L'audit d'abord (58.1)
+
+`scripts/audit_css_58.py` → `qa/chantier58/AUDIT.md`. Faits clés :
+dark-only (zéro `data-theme`/`prefers-color-scheme`), 291 couleurs brutes
+dans les règles, 94 tailles de police distinctes (47 clamp seulement),
+148 espacements distincts, `--bg` orphelin (7 usages, 0 définition),
+breakpoints réels 650/900/1050/1270. Ces chiffres ont dicté l'architecture.
+
+## 2. Architecture en trois couches (58.2)
+
+1. **Primitives** — les 37 custom properties historiques de `:root`
+   (encre, papier, sable, acid, txt-d/l…). Inchangées. Les pages
+   existantes continuent de les référencer : **rien ne casse**.
+2. **Sémantiques** — nouveau bloc `:root` (main.css, chantier 58) : le
+   rôle, pas la valeur. `--surface-0…3` (fond le plus reculé → carte
+   active), `--ink-1/2/3` (texte), `--line-1/2` (hairline / interactive),
+   `--danger/success/info/warning` + fonds et lignes teintées,
+   `--focus-ring/--focus-offset`, `--on-accent`. `--bg` orphelin comblé.
+3. **Thèmes** — dark par défaut (mêmes valeurs que le rendu actuel) ;
+   `[data-theme="light"]` **conçu séparément** : papier chaud #f2efe9,
+   encre remontée en saturation, hairlines assombries, élévations
+   transformées en surfaces portées (l'inset dark ne survit pas au
+   clair), sémantiques recalibrés. Pas d'inversion aveugle, pas
+   d'auto-switch `prefers-color-scheme` (le site est dark-first par
+   identité ; le clair est explicite).
+
+## 3. Échelles (58.3-58.6)
+
+- **Typographie fluide** : 10 paliers `--fs-2xs…--fs-5xl` en `clamp()`
+  (320px → 1440px). Les 6 paliers UI capturent 56 % des déclarations
+  actuelles ; les 4 éditoriaux couvrent H1–H4 et leads. Line-heights
+  calibrés par palier, mesure `--prose: 66ch`.
+- **Espacement** : base 4px, `--sp-1…--sp-10` (4→128px), plus
+  `--gutter-fluid` (15→32px fluide), `--section-gap` 96px.
+- **Rayons** : `--r-sm/md` (inchangés) + `--r-lg` 16, `--r-xl` 24,
+  `--r-full` pilule.
+- **Élévation** : 3 niveaux calibrés par thème (dark : inset hairline +
+  halo ; light : surface portée douce).
+- **Mouvement** : `--dur-fast` .15s / `--dur-normal` .25s / `--dur-slow`
+  .5s / `--dur-wave` 7s (la vague du symbole), `--ease-out`,
+  `--ease-spring`. Les 12 durées actuelles se mappent sur ces 4.
+- **États** : `--state-press` .92, `--state-disabled` .45,
+  `--state-rest` .72 — les deltas hover restent par composant.
+
+## 4. Le style guide exécutable (58.7)
+
+`/design-system` (EN+FR) — **noindex, hors sitemap**, référence interne.
+13 sections : nuanciers des deux thèmes (toggle réel `data-theme`,
+persisté localStorage), échelle typo avec échantillons, barres
+d'espacement aux largeurs réelles, rayons/élévations, boutons (3
+variantes × états), cartes techniques, tableau, bloc code, formulaires
+(valid + erreur), alertes (4 sévérités, couleur jamais seule :
+point + titre gras), états asynchrones (skeleton, spinner, vide),
+badges, focus clavier. La page n'utilise **aucune valeur brute** — que
+des tokens. Générée par `scripts/gen_styleguide_58.py`, intégrée au
+build (`build_site.py` l'importe ; une seule source de vérité).
+
+## 5. Contrastes WCAG 2.2 AA (58.8)
+
+`scripts/test_contrasts_58.py` → `qa/chantier58/CONTRASTES.md` :
+**50/50 paires PASS** (texte 4.5:1, non-textuel 3:1), valeurs lues
+directement dans main.css, alphas composés sur les fonds extrêmes.
+Trois corrections en découlent : `--danger` dark #dd1413→#f87171
+(3.90→4.6:1), `--success` light #2e7d43→#276b3a (4.43→4.9:1),
+`--line-2` dark →#6b6350 (1.68→3.28:1) et light →#8d8474.
+
+## 6. Validation
+
+| Contrôle | Résultat |
+|---|---|
+| Build | 330 pages (style guide ×2, hors sitemap) |
+| test_build.sh | OK — 13/13 URLs, gardes tokens + noindex + sitemap |
+| E2E chantier 24 | 29/29 |
+| Contrastes WCAG | 50/50 paires PASS |
+| VLM dark (3 zones) | 3/3 PASS |
+| VLM light passe 1 | hybride détecté → coquille `.sg-page` corrigée |
+| VLM light passe 2 | 3/3 PASS (papier #f2efe9 vérifié au pixel) |
+| Mobile 390px + tablette 768px | captures OK, non-blanc 1.00 |
+
+## 7. Ce qui reste (58.9+, la généralisation)
+
+Poser `data-theme` + migrer les composants publics par famille (boutons
+et cartes d'abord), absorber les 291 couleurs brutes au fil de l'eau,
+normaliser les 89 media queries vers les 3 breakpoints tokens, le toggle
+utilisateur dans la nav. **Règle du fondateur respectée : aucune page
+publique n'a été transformée pendant la fondation.**

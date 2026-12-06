@@ -39,10 +39,127 @@
   --header-h:3.9rem;
 }
 
-/* ---------- Scènes d'ambiance (protocole v22 « Calque ») -------------------
-   Pas UNE couleur de marque : chaque page porte une ambiance. Le chrome
-   (boutons, liens, focus) reste neutre ; la teinte douce ne vit que dans
-   les hovers glows, le nœud du logo et les fonds aurora/vidéo. ----------- */
+/* ==========================================================================
+   Design tokens sémantiques — chantier 58 (2026-12-06)
+   ==========================================================================
+   Architecture en trois couches (le brief §3 : tokens sémantiques, pas de
+   valeurs dispersées ; les deux thèmes délibérément conçus, pas inversés) :
+
+     1. PRIMITIVES — palette brute, inchangée (:root ci-dessus, 37 vars).
+     2. SÉMANTIQUES (ce bloc) — le rôle, pas la valeur : --surface-1 est
+        « le fond le plus reculé », whatever l'ink du moment. Deux thèmes :
+        dark par défaut (= rendu v23 inchangé, byte-identique au rebuild)
+        et [data-theme="light"] conçu séparément (contrastes, hairlines,
+        ombres recalculés, pas une inversion).
+     3. ALIAS — les noms historiques (--ink, --txt-d, --accent…) restent
+        définis ; les composants migrés référencent les sémantiques, les
+        composants existants continuent de fonctionner (audit 58.1 §3).
+
+   Règles : aucune page n'est modifiée par ce bloc ; le thème clair
+   n'active AUCUN style tant que data-theme="light" n'est pas posé ;
+   prefers-color-scheme n'est pas honoré automatiquement (choix
+   utilisateur explicite — le site est dark-first par identité). */
+
+:root{
+  /* — Surfaces (fond le plus reculé → le plus proche) — */
+  --surface-0:#0c0c0c;              /* page derrière tout */
+  --surface-1:#121212;              /* bandes alternées, puits */
+  --surface-2:#1d1c1a;              /* cartes, panneaux */
+  --surface-3:#26231e;              /* cartes actives, chips */
+  --surface-overlay:rgba(12,12,12,.85);
+  /* — Ink (texte sur surface) — */
+  --ink-1:#f3f1ec;                  /* titres, texte fort */
+  --ink-2:#c9c6bf;                  /* corps */
+  --ink-3:#8f8b82;                  /* captions, méta */
+  --on-accent:#141311;              /* texte sur CTA ivoire */
+  /* — Lignes & séparations — */
+  --line-1:#2b2925;                 /* hairline sur sombre */
+  --line-2:#6b6350;                 /* hover / actif — 3.28:1 sur surface-0 */
+  /* — Sémantiques — */
+  --danger:#f87171; --danger-bg:#1a0f0f; --danger-line:#5a2a28;
+  --success:#46a758; --success-bg:#101a10; --success-line:#2c4a2c;
+  --info:#97b4ce;    --info-bg:#0f1418;    --info-line:#2c3a46;
+  --warning:#d8b878; --warning-bg:#1a160f; --warning-line:#4a3f28;
+  /* — Focus (WCAG 2.2 AA, visible sur les deux thèmes) — */
+  --focus-ring:rgba(233,228,219,.9);
+  --focus-offset:2px;
+  /* — Comblement audit 58.1 §3 : --bg orphelin (7 usages) — */
+  --bg:#0c0c0c;
+  /* — Rayons (échelle complète ; --r-sm/--r-md inchangés) — */
+  --r-lg:16px; --r-xl:24px; --r-full:999px;
+  /* — Élévation (ombres calibrées dark : bord + halo, pas de drop) — */
+  --elev-1:inset 0 0 0 1px rgba(233,228,219,.07);
+  --elev-2:inset 0 0 0 1px rgba(233,228,219,.1), 0 .5rem 1.5rem rgba(0,0,0,.45);
+  --elev-3:inset 0 0 0 1px rgba(233,228,219,.12), 0 1rem 3rem rgba(0,0,0,.6);
+  /* — Échelle typographique fluide (58.4) —
+     6 steps UI (56 % des usages audités) + 4 steps éditoriaux.
+     clamp(min, preferred, max) : min au mobile 320px, max au desktop ≥1440.
+     Line-heights calibrés par step (lecture ~66ch max via --prose). */
+  --fs-2xs:clamp(.625rem,.6rem + .1vw,.6875rem);   /* 10→11px méta, kickers */
+  --fs-xs:clamp(.6875rem,.66rem + .12vw,.75rem);   /* 11→12px labels, tags */
+  --fs-sm:clamp(.75rem,.72rem + .15vw,.8125rem);   /* 12→13px UI dense */
+  --fs-md:clamp(.8125rem,.79rem + .16vw,.875rem);  /* 13→14px UI par défaut */
+  --fs-lg:clamp(.875rem,.85rem + .16vw,.9375rem);  /* 14→15px corps UI */
+  --fs-xl:clamp(.9375rem,.92rem + .15vw,1rem);     /* 15→16px corps éditorial */
+  --fs-2xl:clamp(1.0625rem,1rem + .3vw,1.25rem);   /* 17→20px H4, lead UI */
+  --fs-3xl:clamp(1.25rem,1.1rem + .7vw,1.75rem);   /* 20→28px H3, lead éd. */
+  --fs-4xl:clamp(1.6rem,1.3rem + 1.4vw,2.6rem);    /* 26→42px H2 */
+  --fs-5xl:clamp(2rem,1.5rem + 2.4vw,3.8rem);      /* 32→61px H1 */
+  /* — Longueur de ligne & rythme vertical — */
+  --prose:66ch;                      /* ~66 caractères, lecture optimale */
+  --lh-tight:1.15; --lh-snug:1.35; --lh-body:1.6; --lh-loose:1.8;
+  /* — Espacement : échelle base 4px, grands pas layout préservés —
+     (audit 58.1 §5 : 148 valeurs → 13 steps + 2 tokens layout) */
+  --sp-0:0; --sp-1:.25rem;  --sp-2:.5rem;   --sp-3:.75rem;  --sp-4:1rem;
+  --sp-5:1.5rem; --sp-6:2rem; --sp-7:3rem;  --sp-8:4rem;
+  --sp-9:6rem;  --sp-10:8rem;
+  --section-gap:var(--sp-9);         /* entre sections (rhythm vertical) */
+  --gutter-fluid:clamp(.9375rem,.6rem + 1.5vw,2rem);  /* padding page réduit→large */
+  /* — Grille — */
+  --grid-gap:var(--sp-5);
+  --container:82rem;                 /* inchangé (alias historique) */
+  /* — Mouvement (58.6 ; audit : 12 durées → 4 + la vague marque) — */
+  --dur-fast:.15s;   /* micro-feedback : hover, focus */
+  --dur-normal:.25s; /* transitions composants */
+  --dur-slow:.5s;    /* révélations, panneaux */
+  --dur-wave:7s;     /* vague du symbole neuf points */
+  --ease-out:cubic-bezier(.2,.7,.3,1);
+  --ease-spring:cubic-bezier(.34,1.4,.4,1);
+  /* — États : opacités d'interaction standardisées — */
+  --state-hover:1;   /* les composants définissent leur delta */
+  --state-press:.92;
+  --state-disabled:.45;
+  --state-rest:.72;  /* éléments secondaires au repos */
+}
+
+/* — Thème clair : conçu, pas inversé (chantier 58) —
+   Le contraste est recalculé sur papier chaud (#f2efe9, plus profond que
+   #eee9e5 pour tenir les hairlines), les ink remontent en saturation,
+   les ombres deviennent des surfaces portées légères (l'élévation dark
+   « inset hairline » ne survit pas au clair), le sémantique vert/rouge
+   passe aux variantes lisibles sur clair. Les scènes [data-scene] et
+   --acc-rgb (glows) restent actives mais sur des alphas plus faibles. */
+[data-theme="light"]{
+  --surface-0:#f2efe9; --surface-1:#eae6de; --surface-2:#fdfcf9;
+  --surface-3:#f4f1ea; --surface-overlay:rgba(242,239,233,.92);
+  --ink-1:#141311; --ink-2:#3d3a33; --ink-3:#6b665c;
+  --on-accent:#fdfcf9;
+  --line-1:#d8d1c4; --line-2:#8d8474;
+  --danger:#b3261e; --danger-bg:#f6e5e4; --danger-line:#d8b4b0;
+  --success:#276b3a; --success-bg:#e6efe6; --success-line:#bcd4bc;
+  --info:#3f5f7d;    --info-bg:#e7ecf1;    --info-line:#bfcedb;
+  --warning:#8a6414; --warning-bg:#f3ecda; --warning-line:#d9c9a0;
+  --focus-ring:rgba(20,19,17,.85);
+  --bg:#f2efe9;
+  --elev-1:0 1px 2px rgba(20,19,17,.05), 0 0 0 1px rgba(20,19,17,.04);
+  --elev-2:0 2px 6px rgba(20,19,17,.07), 0 0 0 1px rgba(20,19,17,.05);
+  --elev-3:0 8px 24px rgba(20,19,17,.1), 0 0 0 1px rgba(20,19,17,.06);
+}
+/* NOTE chantier 58 : pas d'auto-switch prefers-color-scheme. Le site est
+   dark-first par identité ; le thème clair est une couche explicite,
+   posée par data-theme="light" (style guide, futur toggle). Les composants
+   migrés aux tokens sémantiques suivent ce même attribut — jamais le
+   schéma système — pour éviter tout rendu mixte. */
 [data-scene="sahara"]{--acc-rgb:216,184,120}
 [data-scene="earth"]{--acc-rgb:193,174,153}
 [data-scene="sky"]{--acc-rgb:151,180,206}
