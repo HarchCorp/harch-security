@@ -192,26 +192,26 @@ Couleurs littérales hors blocs de définitions de tokens dans `main.css` (blocs
 | 2860 | `#1d1c1a` | background | `.v23 .blog-card--dark` | /* ---------- 24. v23 pass 14 : compos |  |
 | 2992 | `#000000` | -webkit-mask-image | `.v23 .vision-sec::before` | /* ---------- 28. v23 pass 16 : verdic |  |
 | 2992 | `#000000` | mask-image | `.v23 .vision-sec::before` | /* ---------- 28. v23 pass 16 : verdic |  |
-| 2997 | `rgba(60,56,50,0.55)` | background | `.v23 .blog-card .blog-cat,.v23 .blog-card .blog-date` | /* ---------- 28. v23 pass 16 : verdic |  |
-| 3060 | `rgba(58,54,48,0.60)` | background | `.v23 .blog-card .blog-cat` | /* ---------- 29. v23 pass 17 : verdic |  |
-| 3068 | `rgba(16,15,13,0.82)` | background | `.v23 .mega` | /* ---------- 29. v23 pass 17 : verdic |  |
-| 3096 | `#a2957f` | background-color | `.v23 .page-hero--center .hero-cta .btn-primary::after` | /* ---------- 30. v23 pass 18 : verdic |  |
-| 3182 | `#fdff77` | background | `.mega-all-main:hover` | /* ---------- 31. v23 pass 19 : verdic |  |
-| 3186 | `rgba(30,24,17,0.50)` | background | `.v23 .join-scrim .join-in` | /* ---------- 31. v23 pass 19 : verdic |  |
-| 3225 | `#0b0a09` | background | `.v23 .dcard` | /* ---------- 32. v23 pass 20 : verdic |  |
-| 3255 | `#000000` | -webkit-mask-image | `.v23 .rail` | /* ---------- 33. v23 pass 21 : verdic |  |
-| 3255 | `#000000` | mask-image | `.v23 .rail` | /* ---------- 33. v23 pass 21 : verdic |  |
-| 3274 | `rgba(20,16,12,0.62)` | background | `.v23 .join-scrim .join-in` | /* ---------- 34. v23 pass 22 : verdic |  |
-| 3285 | `rgba(12,10,8,0.32)` | background | `.v23 .hero-home .ambient-veil` | /* ---------- 35. v23 pass 18 : verdic |  |
-| 3285 | `rgba(12,10,8,0.05)` | background | `.v23 .hero-home .ambient-veil` | /* ---------- 35. v23 pass 18 : verdic |  |
-| 3285 | `rgba(12,10,8,0.18)` | background | `.v23 .hero-home .ambient-veil` | /* ---------- 35. v23 pass 18 : verdic |  |
-| 3285 | `rgba(12,10,8,0.50)` | background | `.v23 .hero-home .ambient-veil` | /* ---------- 35. v23 pass 18 : verdic |  |
-| 3287 | `rgba(0,0,0,0.45)` | text-shadow | `.v23 .hero-home .hero-copy h1` | /* ---------- 35. v23 pass 18 : verdic |  |
-| 3306 | `#000000` | -webkit-mask-image | `.v23 .rail` | /* ---------- 35. v23 pass 18 : verdic |  |
-| 3306 | `#000000` | mask-image | `.v23 .rail` | /* ---------- 35. v23 pass 18 : verdic |  |
-| 3318 | `transparent` | background | `.v23 .join-scrim` | /* ---------- 35. v23 pass 18 : verdic |  |
-| 3318 | `rgba(20,16,12,0.55)` | background | `.v23 .join-scrim` | /* ---------- 35. v23 pass 18 : verdic |  |
-| 3318 | `rgba(20,16,12,0.86)` | background | `.v23 .join-scrim` | /* ---------- 35. v23 pass 18 : verdic |  |
-| 3318 | `rgba(18,14,11,0.96)` | background | `.v23 .join-scrim` | /* ---------- 35. v23 pass 18 : verdic |  |
-| 3340 | `#0c0c0c` | background | `.v23 .blog-card--dark .blog-art` | /* ---------- 36. v23 pass 19 : verdic |  |
-| 3436 | `#c8ff4d` | background | `.scope-in li::before` | /* ---------- 43. Chantier 24 (Axe 2)  |  |
+| 2999 | `rgba(60,56,50,0.55)` | background | `.v23 .blog-card .blog-cat,.v23 .blog-card .blog-date` | /* ---------- 28. v23 pass 16 : verdic |  |
+| 3062 | `rgba(58,54,48,0.60)` | background | `.v23 .blog-card .blog-cat` | /* ---------- 29. v23 pass 17 : verdic |  |
+| 3070 | `rgba(16,15,13,0.82)` | background | `.v23 .mega` | /* ---------- 29. v23 pass 17 : verdic |  |
+| 3098 | `#a2957f` | background-color | `.v23 .page-hero--center .hero-cta .btn-primary::after` | /* ---------- 30. v23 pass 18 : verdic |  |
+| 3184 | `#fdff77` | background | `.mega-all-main:hover` | /* ---------- 31. v23 pass 19 : verdic |  |
+| 3188 | `rgba(30,24,17,0.50)` | background | `.v23 .join-scrim .join-in` | /* ---------- 31. v23 pass 19 : verdic |  |
+| 3227 | `#0b0a09` | background | `.v23 .dcard` | /* ---------- 32. v23 pass 20 : verdic |  |
+| 3257 | `#000000` | -webkit-mask-image | `.v23 .rail` | /* ---------- 33. v23 pass 21 : verdic |  |
+| 3257 | `#000000` | mask-image | `.v23 .rail` | /* ---------- 33. v23 pass 21 : verdic |  |
+| 3276 | `rgba(20,16,12,0.62)` | background | `.v23 .join-scrim .join-in` | /* ---------- 34. v23 pass 22 : verdic |  |
+| 3287 | `rgba(12,10,8,0.32)` | background | `.v23 .hero-home .ambient-veil` | /* ---------- 35. v23 pass 18 : verdic |  |
+| 3287 | `rgba(12,10,8,0.05)` | background | `.v23 .hero-home .ambient-veil` | /* ---------- 35. v23 pass 18 : verdic |  |
+| 3287 | `rgba(12,10,8,0.18)` | background | `.v23 .hero-home .ambient-veil` | /* ---------- 35. v23 pass 18 : verdic |  |
+| 3287 | `rgba(12,10,8,0.50)` | background | `.v23 .hero-home .ambient-veil` | /* ---------- 35. v23 pass 18 : verdic |  |
+| 3289 | `rgba(0,0,0,0.45)` | text-shadow | `.v23 .hero-home .hero-copy h1` | /* ---------- 35. v23 pass 18 : verdic |  |
+| 3308 | `#000000` | -webkit-mask-image | `.v23 .rail` | /* ---------- 35. v23 pass 18 : verdic |  |
+| 3308 | `#000000` | mask-image | `.v23 .rail` | /* ---------- 35. v23 pass 18 : verdic |  |
+| 3320 | `transparent` | background | `.v23 .join-scrim` | /* ---------- 35. v23 pass 18 : verdic |  |
+| 3320 | `rgba(20,16,12,0.55)` | background | `.v23 .join-scrim` | /* ---------- 35. v23 pass 18 : verdic |  |
+| 3320 | `rgba(20,16,12,0.86)` | background | `.v23 .join-scrim` | /* ---------- 35. v23 pass 18 : verdic |  |
+| 3320 | `rgba(18,14,11,0.96)` | background | `.v23 .join-scrim` | /* ---------- 35. v23 pass 18 : verdic |  |
+| 3342 | `#0c0c0c` | background | `.v23 .blog-card--dark .blog-art` | /* ---------- 36. v23 pass 19 : verdic |  |
+| 3438 | `#c8ff4d` | background | `.scope-in li::before` | /* ---------- 43. Chantier 24 (Axe 2)  |  |

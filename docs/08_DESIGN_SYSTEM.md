@@ -407,3 +407,64 @@ dès données suffisantes. Dust-phoenix bénéficie du même mécanisme.
 
 Chantier 64 proposé : images (stills ~340 Ko sur la home) — srcset,
 AVIF/WebP + fallback, lazy. Mêmes murs, référence 129.
+
+---
+
+# Chantier 64 — Optimisation des images, usage réel (2026-12-06)
+
+Règles fondateur respectées : jamais de lazy sur une image LCP/hero,
+jamais de conversion raster des SVG/logos. LCP = textuel sur toutes
+les pages mesurées (12 combinaisons page×profil) — confirmé avant
+toute modification.
+
+## Mesures verrouillées avant (qa/chantier64/)
+
+Poids réellement téléchargé (pas le stock) : home 239,6 Ko d'images
+dont 2 vignettes 110×66 servies en 1152×720 (×10) ; blog 433,2 Ko —
+9 cartes portrait 448×793 servies en 1152×720 paysage (×2,6 + crop
+CSS) ; bande décorative vision-sec : 1152×720 (34,4 Ko) pour 1440×250
+affichés. Posters vidéo (premier écran) : intacts. PNG (icons) et SVG
+(logos) : propres, intouchés. og-default.png : meta seulement.
+
+## Variantes générées (scripts/gen_still_variants_64.py)
+
+- thumb 480×300 (vignettes hero, ×4 de marge densité) : 12-17 Ko webp
+- card 640×1134 portrait avec crop cover à la génération (cartes
+  blog, ×1,4 densité) : 17-35 Ko webp
+- band 1440×360 position 35 % (bande vision) : 3,4 Ko webp
+- WebP q82 + fallback JPEG même dimension via <picture> natif et
+  image-set() CSS. Les originaux 1152×720 restent dans le dépôt
+  (référence qualité). Aucun SVG/logo ré-encodé.
+
+## Câblage
+
+Helper `still_picture(name, kind, lazy)` dans template.py :
+vignettes hero (viewport initial → PAS de lazy, règle fondateur),
+cartes blog (lazy conservé — déjà présent), tuile sombre glossaire.
+Bande vision : image-set() webp/jpg dans main.css. Code mort détecté :
+`domain_rail()` (dcards) n'est plus appelé — candidat au chantier 65.
+
+## Qualité (preuve PSNR, proof_images_quality_64.py)
+
+Cartes blog 38,1 dB / 1,33 % au seuil perceptuel ; bande vision
+43,9 dB / 0,22 % ; vignette hero 99 dB (identique). Au-dessus de
+35 dB = indistinguable à l'œil sur ces contenus (sable, dunes, CNC —
+pas de texte intégré dans les stills).
+
+## Résultats (avant → après, desktop ET mobile identiques)
+
+- home : 1 527,2 → 1 423,7 Ko (-103,6 Ko ; images 239,6 → 135,6 Ko)
+- blog : 817,6 → 625,4 Ko (-192,2 Ko, -23 %)
+- autres pages : +0,2 Ko (CSS image-set)
+- LCP stable (148-324 ms), CLS 0 partout, 29/29 e2e, 14/14
+  interactions, 143/143 contraste, 0/292 hybride, inventaire 129.
+
+Note mesures (reprise du 63) : les 303 Ko vus en prod et les
+1 423,7 Ko de la référence locale comptent des choses différentes
+(prod : pas de content-length sur la vidéo streamée) — ne jamais les
+comparer directement.
+
+## Chantier 65 proposé
+
+Nettoyage du code mort (domain_rail/dcards + DOM_IMG), puis cache
+headers des images statiques si le CDN ne les envoie pas déjà.

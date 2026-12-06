@@ -2991,7 +2991,9 @@ body.v23[data-scene="sky"] .page-hero::after{
 /* VISION (SCR-006) : bande visuelle chaude ~250px au-dessus du bloc beige ---- */
 .v23 .vision-sec{min-height:84svh;display:flex;flex-direction:column;justify-content:center}
 .v23 .vision-sec::before{content:"";position:absolute;top:0;left:0;right:0;height:15.6rem;
-  background:url("/assets/video/still-sand-04.jpg") center 35%/cover no-repeat;
+  background:url("/assets/video/still-sand-04-band.jpg") center 35%/cover no-repeat; /* chantier 64 : bande 1440×360 au lieu du 1152×720 complet */
+  background-image:image-set(url("/assets/video/still-sand-04-band.webp") 1x,
+                            url("/assets/video/still-sand-04-band.jpg") 1x);
   filter:brightness(.94) sepia(.35) saturate(.7);
   -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);
   mask-image:linear-gradient(180deg,#000 55%,transparent)}

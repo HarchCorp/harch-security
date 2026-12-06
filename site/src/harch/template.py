@@ -456,6 +456,18 @@ def ambient_video(scene="sahara", sources=None, cls=""):
             ' data-ambient-src="%s" poster="%s"></video>'
             '<div class="ambient-veil"></div></div>') % (esc(cls), esc(first), esc(poster))
 
+def still_picture(name, kind, cls_img="", lazy=True, sizes=None):
+    """Chantier 64 : <picture> pour les stills — variante -thumb (480×300) ou
+    -card (640×1134, crop cover portrait) en WebP avec fallback JPEG de même
+    dimension. L'image originale 1152×720 reste servie aux navigateurs sans
+    WebP ET reste la référence qualitative (aucun octet ré-encodé)."""
+    base = "/assets/video/%s-%s" % (name, kind)
+    lazy_attr = ' loading="lazy" decoding="async"' if lazy else ' decoding="async"'
+    srcset = ' srcset="%s.webp 1x, %s.webp 2x" sizes="%s"' % (base, base, sizes) if sizes else ''
+    return ('<picture><source type="image/webp" srcset="%s.webp">'
+            '<img src="%s.jpg" alt=""%s%s></picture>') % (base, base, lazy_attr, srcset)
+
+
 def aurora():
     orbit = ("<svg class='aurora-orbit' viewBox='0 0 800 800' aria-hidden='true' preserveAspectRatio='xMidYMid meet'>"
              "<g class='orb-spin orb-1'>"
@@ -519,9 +531,9 @@ def hero_home(loc, lines, sub, proof, primary_href, primary_label, secondary_hre
             '<a class="widget-blog-body" href="%s">'
             '<span class="widget-blog-k">%s</span>'
             '<span class="widget-blog-t">%s</span></a>'
-            '<span class="widget-blog-thumb" aria-hidden="true"><img src="/assets/video/still-dunes-01.jpg" alt=""></span>'
+            '<span class="widget-blog-thumb" aria-hidden="true">%s</span>'
             '<button class="widget-blog-x" data-widget-close aria-label="%s" type="button"></button>'
-            '</aside>' % (esc(n_href), esc(n_label), esc(n_title), esc("Close" if loc == "en" else "Fermer")))
+            '</aside>' % (esc(n_href), esc(n_label), esc(n_title), still_picture("still-dunes-01", "thumb", lazy=False), esc("Close" if loc == "en" else "Fermer")))
     out.append('</section>')
     return "".join(out)
 
@@ -812,10 +824,10 @@ def vision_section(loc, statement):
               '<a class="widget-blog-body" href="%s">'
               '<span class="widget-blog-k">%s</span>'
               '<span class="widget-blog-t">%s</span></a>'
-              '<span class="widget-blog-thumb" aria-hidden="true"><img src="/assets/video/still-cnc-02.jpg" alt=""></span>'
+              '<span class="widget-blog-thumb" aria-hidden="true">%s</span>'
               '<button class="widget-blog-x" data-widget-close aria-label="%s" type="button"></button>'
               '</aside>') % (
-        u(loc, "/blog/cryptographic-inventory-where-rsa-hides"), esc(w_label), esc(w_title), esc(w_close))
+        u(loc, "/blog/cryptographic-inventory-where-rsa-hides"), esc(w_label), esc(w_title), still_picture("still-cnc-02", "thumb", lazy=False), esc(w_close))
     return ('<section class="vision-sec reveal"><div class="container">'
             '<p class="eyebrow">%s</p>'
             '<p class="vision-statement">%s</p>%s%s</div></section>') % (
@@ -967,7 +979,7 @@ def domain_rail(loc):
     }
     for i, gslug in enumerate(GROUPS):
         img = DOM_IMG.get(gslug, "/assets/video/still-dunes-01.jpg")
-        art = '<img src="%s" alt="" loading="lazy">' % img
+        art = still_picture(img.rsplit("/", 1)[-1].rsplit(".", 1)[0], "card", lazy=True)
         n = len(prods_by_group.get(gslug, []))
         d = DOM_D.get(gslug, ("", ""))
         cards.append(

@@ -378,17 +378,18 @@ def render_blog_hub(loc):
     def post_card(p):
         cat = POST_CAT.get(p["slug"], "architecture")
         img = BLOG_IMG.get(p["slug"], BLOG_IMG_CAT.get(cat, "/assets/video/still-dunes-01.jpg"))
+        art = T.still_picture(img.rsplit("/", 1)[-1].rsplit(".", 1)[0], "card", lazy=True)
         return (
             '<article class="card blog-card" data-cat="%s" data-q="%s">'
             '<a href="%s" aria-label="%s">'
-            '<span class="blog-art" aria-hidden="true"><img src="%s" alt="" loading="lazy">'
+            '<span class="blog-art" aria-hidden="true">%s'
             '<span class="blog-mark">%s</span>'
             '<span class="blog-meta"><span class="blog-cat blog-cat--%s">%s</span>'
             '<span class="blog-cat blog-cat--co">%s</span></span></span>'
             '<h3>%s</h3>'
             '</a></article>' % (
                 cat, esc((p[loc]["title"] + " " + p[loc]["claim"]).lower()),
-                u(loc, "/blog/" + p["slug"]), esc(p[loc]["title"]), img,
+                u(loc, "/blog/" + p["slug"]), esc(p[loc]["title"]), art,
                 T.logo_svg("blog-mark-logo", dark=False, small=True),
                 cat, esc(cat_labels.get(cat, cat)), esc(tag_company),
                 esc(p[loc]["title"])))
@@ -399,7 +400,7 @@ def render_blog_hub(loc):
     cards.append(
         '<article class="card blog-card blog-card--dark" data-cat="all" data-q="%s">'
         '<a href="%s" aria-label="%s">'
-        '<span class="blog-art--darkbg" aria-hidden="true"><img src="/assets/video/still-cnc-01.jpg" alt="" loading="lazy"></span>'
+        '<span class="blog-art--darkbg" aria-hidden="true">%s</span>'
         '<span class="blog-meta"><span class="blog-cat blog-cat--all">%s</span>'
         '<span class="blog-cat blog-cat--co">%s</span></span>'
         '<h3>%s</h3>'
@@ -407,7 +408,7 @@ def render_blog_hub(loc):
         '<span class="card-more" aria-hidden="true">↘</span>'
         '</a></article>' % (
             esc((C.UI[loc]["footer"]["glossary"] + " reference definitions").lower()),
-            u(loc, "/resources/glossary"), esc(C.UI[loc]["footer"]["glossary"]), esc(cat_labels["all"]), esc(tag_company),
+            u(loc, "/resources/glossary"), esc(C.UI[loc]["footer"]["glossary"]), T.still_picture("still-cnc-01", "card", lazy=True), esc(cat_labels["all"]), esc(tag_company),
             C.UI[loc]["footer"]["glossary"],
             esc("%d reference terms, clearly defined." % len(T.GLOSSARY) if loc == "en"
                 else "%d termes de référence, définis clairement." % len(T.GLOSSARY))))
