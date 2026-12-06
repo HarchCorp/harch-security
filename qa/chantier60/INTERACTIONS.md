@@ -7,7 +7,7 @@ Header solide, mega-menu, drawer mobile, formulaire — computed styles, deux th
 | [dark] header solide au scroll | PASS | bg=rgba(0, 0, 0, 0) |
 | [dark] mega-menu s'ouvre au survol | PASS | bg=rgba(16, 15, 13, 0.82) |
 | [dark] mega lien présent | PASS | color=rgb(201, 198, 191) |
-| [dark] drawer mobile s'ouvre | PASS | bg=rgba(10, 10, 9, 0.98) |
+| [dark] drawer mobile s'ouvre | PASS | bg=rgba(12, 12, 12, 0.98) |
 | [dark] drawer lien visible | PASS | color=rgb(243, 241, 236) |
 | [dark] champ formulaire stylé | PASS | bg=rgb(29, 28, 26) color=rgb(243, 241, 236) |
 | [dark] bouton submit thème-correct | PASS | bg=rgb(243, 241, 236) color=rgb(20, 19, 17) |

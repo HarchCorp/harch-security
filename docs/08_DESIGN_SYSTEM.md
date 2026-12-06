@@ -273,3 +273,54 @@ les primitives — le bloc 60 porte un avertissement en commentaire.
 Le standard devient un **quartet** : diff pixel dark / interactions
 2 thèmes / matrice de contraste / **garde anti-hybride**. Chantier 61 :
 absorber les 97 hex bruts restants, puis les 89 media queries.
+
+---
+
+# Chantier 61 — La dette visuelle, réduite sans uniformiser (2026-12-06)
+
+309 couleurs littérales hors tokens → **127**, dont le résidu est
+100 % légitime (masques, ombres, aurora, nuances v23 mesurées,
+règles light déjà thémées, SVG data-URI). La règle fondateur —
+« ne pas remplacer mécaniquement, préserver la signification » — a
+été appliquée à chaque famille (INVENTAIRE_HEX / FAMILLES /
+MEDIA_QUERIES / RAPPORT dans qa/chantier61/).
+
+## Ce qui a été créé
+
+- **Bases RGB thémées** `--ink-rgb` / `--ivory-rgb` : les 100 voiles
+  translucides de la coquille suivent le thème automatiquement
+  (rgba(var(--ink-rgb),α)). C'est l'architecture des overlays pour
+  tout futur composant translucide.
+- **Tokens métier `--scan-*`** (9) : verdicts du scanneur PQC.
+  Dark = valeurs historiques ; light = sémantiques 58 (AA). La
+  sémantique (vert conforme / orange quantique / rouge erreur) est
+  dans le NOM, pas dans la valeur.
+- **Cellules boutons** `--cell-dark/hover/light`.
+
+## Deux leçons de méthode
+
+1. La preuve pixel protège des deux côtés : elle a intercepté une
+   « amélioration » non demandée (bordure .incident-box) et forcé le
+   rétablissement de la valeur historique exacte.
+2. Un remplacement « même valeur » vers un token thémé peut casser
+   l'autre thème : les nuances d'explorers claires devenaient
+   illisibles sur papier. Toujours vérifier les DEUX thèmes après
+   chaque famille (c'est la garde anti-hybride + la matrice).
+
+## Media queries
+
+89 requêtes cartographiées ; 4 blocs orphelins (640×3, 639.98)
+fusionnés vers le breakpoint DS 649.98 — la fenêtre 641-649 px
+n'est plus hybride (drawer mobile avec font desktop). 5 micro-paliers
+conservés (559.98, 500, 499.98, 1250, 1500) : ajustements mesurés,
+l'uniformisation aurait changé le rendu. Vérifié : 28 combinaisons
+gabarits × résolutions sans débordement, bascules exactes aux
+seuils DS.
+
+## Standard de validation (inchangé + 1)
+
+Diff pixel dark (0 px attendu), interactions 2 thèmes, matrice de
+contraste, garde anti-hybride — plus désormais **l'inventaire
+couleurs rejouable** (scripts/inventaire_hex_61.py) : le résidu 127
+est la référence ; toute nouvelle couleur brute doit passer par une
+famille documentée.

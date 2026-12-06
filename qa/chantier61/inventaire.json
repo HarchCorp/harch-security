@@ -1,0 +1,1487 @@
+{
+ "occurrences": [
+  {
+   "line": 225,
+   "selector": "[data-theme=\"light\"] .header.is-solid",
+   "section": "Fonts & fluid base (reference-exact scaling)",
+   "prop": "background",
+   "raw": "rgba(242,239,233,.86)",
+   "color": "rgba(242,239,233,0.86)",
+   "in_media": false
+  },
+  {
+   "line": 228,
+   "selector": "[data-theme=\"light\"] .header::after",
+   "section": "Fonts & fluid base (reference-exact scaling)",
+   "prop": "background",
+   "raw": "rgba(20,19,17,.16)",
+   "color": "rgba(20,19,17,0.16)",
+   "in_media": false
+  },
+  {
+   "line": 230,
+   "selector": "[data-theme=\"light\"] .nav",
+   "section": "Fonts & fluid base (reference-exact scaling)",
+   "prop": "background",
+   "raw": "rgba(255,255,255,.55)",
+   "color": "rgba(255,255,255,0.55)",
+   "in_media": false
+  },
+  {
+   "line": 230,
+   "selector": "[data-theme=\"light\"] .nav",
+   "section": "Fonts & fluid base (reference-exact scaling)",
+   "prop": "border-color",
+   "raw": "rgba(20,19,17,.09)",
+   "color": "rgba(20,19,17,0.09)",
+   "in_media": false
+  },
+  {
+   "line": 236,
+   "selector": "[data-theme=\"light\"] .mega,[data-theme=\"light\"] .v23 .mega",
+   "section": "Fonts & fluid base (reference-exact scaling)",
+   "prop": "box-shadow",
+   "raw": "rgba(20,19,17,.14)",
+   "color": "rgba(20,19,17,0.14)",
+   "in_media": false
+  },
+  {
+   "line": 241,
+   "selector": "[data-theme=\"light\"] .nav-wrap",
+   "section": "Fonts & fluid base (reference-exact scaling)",
+   "prop": "background",
+   "raw": "rgba(242,239,233,.98)",
+   "color": "rgba(242,239,233,0.98)",
+   "in_media": false
+  },
+  {
+   "line": 243,
+   "selector": "[data-theme=\"light\"] .ambient-veil",
+   "section": "Fonts & fluid base (reference-exact scaling)",
+   "prop": "background",
+   "raw": "rgba(242,239,233,.92)",
+   "color": "rgba(242,239,233,0.92)",
+   "in_media": false
+  },
+  {
+   "line": 243,
+   "selector": "[data-theme=\"light\"] .ambient-veil",
+   "section": "Fonts & fluid base (reference-exact scaling)",
+   "prop": "background",
+   "raw": "rgba(242,239,233,.45)",
+   "color": "rgba(242,239,233,0.45)",
+   "in_media": false
+  },
+  {
+   "line": 243,
+   "selector": "[data-theme=\"light\"] .ambient-veil",
+   "section": "Fonts & fluid base (reference-exact scaling)",
+   "prop": "background",
+   "raw": "rgba(242,239,233,.25)",
+   "color": "rgba(242,239,233,0.25)",
+   "in_media": false
+  },
+  {
+   "line": 243,
+   "selector": "[data-theme=\"light\"] .ambient-veil",
+   "section": "Fonts & fluid base (reference-exact scaling)",
+   "prop": "background",
+   "raw": "rgba(242,239,233,.94)",
+   "color": "rgba(242,239,233,0.94)",
+   "in_media": false
+  },
+  {
+   "line": 248,
+   "selector": "[data-theme=\"light\"] .hero-media::after",
+   "section": "Fonts & fluid base (reference-exact scaling)",
+   "prop": "background",
+   "raw": "rgba(242,239,233,.94)",
+   "color": "rgba(242,239,233,0.94)",
+   "in_media": false
+  },
+  {
+   "line": 248,
+   "selector": "[data-theme=\"light\"] .hero-media::after",
+   "section": "Fonts & fluid base (reference-exact scaling)",
+   "prop": "background",
+   "raw": "rgba(242,239,233,0)",
+   "color": "transparent",
+   "in_media": false
+  },
+  {
+   "line": 248,
+   "selector": "[data-theme=\"light\"] .hero-media::after",
+   "section": "Fonts & fluid base (reference-exact scaling)",
+   "prop": "background",
+   "raw": "rgba(242,239,233,0)",
+   "color": "transparent",
+   "in_media": false
+  },
+  {
+   "line": 248,
+   "selector": "[data-theme=\"light\"] .hero-media::after",
+   "section": "Fonts & fluid base (reference-exact scaling)",
+   "prop": "background",
+   "raw": "rgba(242,239,233,.94)",
+   "color": "rgba(242,239,233,0.94)",
+   "in_media": false
+  },
+  {
+   "line": 258,
+   "selector": "[data-theme=\"light\"] .hero h1,[data-theme=\"light\"] .v23 .hero-home .hero-copy h1",
+   "section": "Fonts & fluid base (reference-exact scaling)",
+   "prop": "text-shadow",
+   "raw": "rgba(242,239,233,.55)",
+   "color": "rgba(242,239,233,0.55)",
+   "in_media": false
+  },
+  {
+   "line": 260,
+   "selector": "[data-theme=\"light\"] .v23 .hero-home .hero-copy h1",
+   "section": "Fonts & fluid base (reference-exact scaling)",
+   "prop": "text-shadow",
+   "raw": "rgba(242,239,233,.6)",
+   "color": "rgba(242,239,233,0.60)",
+   "in_media": false
+  },
+  {
+   "line": 266,
+   "selector": "[data-theme=\"light\"] .v23 .cta-band .btn-dark::after",
+   "section": "Fonts & fluid base (reference-exact scaling)",
+   "prop": "background-color",
+   "raw": "#2a2620",
+   "color": "#2a2620",
+   "in_media": false
+  },
+  {
+   "line": 269,
+   "selector": "[data-theme=\"light\"] .v23 .page-hero .hero-cta .btn-primary::after",
+   "section": "Fonts & fluid base (reference-exact scaling)",
+   "prop": "background-color",
+   "raw": "#2a2620",
+   "color": "#2a2620",
+   "in_media": false
+  },
+  {
+   "line": 271,
+   "selector": "[data-theme=\"light\"] .v23 .page-hero--center .hero-cta .btn-primary::after",
+   "section": "Fonts & fluid base (reference-exact scaling)",
+   "prop": "background-color",
+   "raw": "#2a2620",
+   "color": "#2a2620",
+   "in_media": false
+  },
+  {
+   "line": 281,
+   "selector": "[data-theme=\"light\"] .section--light .text-link:hover",
+   "section": "Fonts & fluid base (reference-exact scaling)",
+   "prop": "color",
+   "raw": "#2a2620",
+   "color": "#2a2620",
+   "in_media": false
+  },
+  {
+   "line": 321,
+   "selector": "[data-theme=\"light\"] .btn-primary::after",
+   "section": "Fonts & fluid base (reference-exact scaling)",
+   "prop": "background-color",
+   "raw": "#2a2620",
+   "color": "#2a2620",
+   "in_media": false
+  },
+  {
+   "line": 322,
+   "selector": "[data-theme=\"light\"] .btn-primary:hover",
+   "section": "Fonts & fluid base (reference-exact scaling)",
+   "prop": "background",
+   "raw": "#2a2620",
+   "color": "#2a2620",
+   "in_media": false
+  },
+  {
+   "line": 324,
+   "selector": "[data-theme=\"light\"] .btn-dark::after",
+   "section": "Fonts & fluid base (reference-exact scaling)",
+   "prop": "background-color",
+   "raw": "#2a2620",
+   "color": "#2a2620",
+   "in_media": false
+  },
+  {
+   "line": 327,
+   "selector": "[data-theme=\"light\"] .btn-light::after",
+   "section": "Fonts & fluid base (reference-exact scaling)",
+   "prop": "background-color",
+   "raw": "#2a2620",
+   "color": "#2a2620",
+   "in_media": false
+  },
+  {
+   "line": 330,
+   "selector": "[data-theme=\"light\"] .btn-outline::after",
+   "section": "Fonts & fluid base (reference-exact scaling)",
+   "prop": "background-color",
+   "raw": "#2a2620",
+   "color": "#2a2620",
+   "in_media": false
+  },
+  {
+   "line": 502,
+   "selector": ".bg-grid::before",
+   "section": "/* ---------- Background grid texture (reference signature) ----",
+   "prop": "-webkit-mask-image",
+   "raw": "#000",
+   "color": "#000000",
+   "in_media": false
+  },
+  {
+   "line": 502,
+   "selector": ".bg-grid::before",
+   "section": "/* ---------- Background grid texture (reference signature) ----",
+   "prop": "-webkit-mask-image",
+   "raw": "#000",
+   "color": "#000000",
+   "in_media": false
+  },
+  {
+   "line": 502,
+   "selector": ".bg-grid::before",
+   "section": "/* ---------- Background grid texture (reference signature) ----",
+   "prop": "mask-image",
+   "raw": "#000",
+   "color": "#000000",
+   "in_media": false
+  },
+  {
+   "line": 502,
+   "selector": ".bg-grid::before",
+   "section": "/* ---------- Background grid texture (reference signature) ----",
+   "prop": "mask-image",
+   "raw": "#000",
+   "color": "#000000",
+   "in_media": false
+  },
+  {
+   "line": 540,
+   "selector": "[data-theme=\"light\"] .home-hero .header .brand:hover .brand-txt",
+   "section": "/* ---------- Header — floating pill nav (reference signature) -",
+   "prop": "color",
+   "raw": "#ffffff",
+   "color": "#ffffff",
+   "in_media": false
+  },
+  {
+   "line": 541,
+   "selector": "[data-theme=\"light\"] .home-hero .header .lang-switch",
+   "section": "/* ---------- Header — floating pill nav (reference signature) -",
+   "prop": "border-color",
+   "raw": "rgba(243,241,236,.35)",
+   "color": "rgba(243,241,236,0.35)",
+   "in_media": false
+  },
+  {
+   "line": 545,
+   "selector": "[data-theme=\"light\"] .home-hero .header .lang-switch:hover",
+   "section": "/* ---------- Header — floating pill nav (reference signature) -",
+   "prop": "color",
+   "raw": "#ffffff",
+   "color": "#ffffff",
+   "in_media": false
+  },
+  {
+   "line": 545,
+   "selector": "[data-theme=\"light\"] .home-hero .header .lang-switch:hover",
+   "section": "/* ---------- Header — floating pill nav (reference signature) -",
+   "prop": "border-color",
+   "raw": "rgba(243,241,236,.6)",
+   "color": "rgba(243,241,236,0.60)",
+   "in_media": false
+  },
+  {
+   "line": 547,
+   "selector": "[data-theme=\"light\"] .home-hero .header .theme-toggle",
+   "section": "/* ---------- Header — floating pill nav (reference signature) -",
+   "prop": "border-color",
+   "raw": "rgba(243,241,236,.35)",
+   "color": "rgba(243,241,236,0.35)",
+   "in_media": false
+  },
+  {
+   "line": 551,
+   "selector": "[data-theme=\"light\"] .header .lang-switch",
+   "section": "/* ---------- Header — floating pill nav (reference signature) -",
+   "prop": "background",
+   "raw": "rgba(255,255,255,.5)",
+   "color": "rgba(255,255,255,0.50)",
+   "in_media": false
+  },
+  {
+   "line": 591,
+   "selector": ".mega",
+   "section": "/* ---------- Header — floating pill nav (reference signature) -",
+   "prop": "box-shadow",
+   "raw": "rgba(0,0,0,.5)",
+   "color": "rgba(0,0,0,0.50)",
+   "in_media": false
+  },
+  {
+   "line": 703,
+   "selector": ".hero-home .ambient-veil::after",
+   "section": "/* ---- Hero vidéo d'ambiance (protocole v22) : large, full-blee",
+   "prop": "-webkit-mask-image",
+   "raw": "#000",
+   "color": "#000000",
+   "in_media": false
+  },
+  {
+   "line": 703,
+   "selector": ".hero-home .ambient-veil::after",
+   "section": "/* ---- Hero vidéo d'ambiance (protocole v22) : large, full-blee",
+   "prop": "-webkit-mask-image",
+   "raw": "#000",
+   "color": "#000000",
+   "in_media": false
+  },
+  {
+   "line": 703,
+   "selector": ".hero-home .ambient-veil::after",
+   "section": "/* ---- Hero vidéo d'ambiance (protocole v22) : large, full-blee",
+   "prop": "mask-image",
+   "raw": "#000",
+   "color": "#000000",
+   "in_media": false
+  },
+  {
+   "line": 703,
+   "selector": ".hero-home .ambient-veil::after",
+   "section": "/* ---- Hero vidéo d'ambiance (protocole v22) : large, full-blee",
+   "prop": "mask-image",
+   "raw": "#000",
+   "color": "#000000",
+   "in_media": false
+  },
+  {
+   "line": 861,
+   "selector": ".rail",
+   "section": "/* ---------- Domain carousel (media cards + cream arrows) -----",
+   "prop": "-webkit-mask-image",
+   "raw": "#000",
+   "color": "#000000",
+   "in_media": false
+  },
+  {
+   "line": 861,
+   "selector": ".rail",
+   "section": "/* ---------- Domain carousel (media cards + cream arrows) -----",
+   "prop": "mask-image",
+   "raw": "#000",
+   "color": "#000000",
+   "in_media": false
+  },
+  {
+   "line": 899,
+   "selector": ".stack-card",
+   "section": "/* ---------- Principles stack — sticky light cards on dark (ref",
+   "prop": "box-shadow",
+   "raw": "rgba(0,0,0,.45)",
+   "color": "rgba(0,0,0,0.45)",
+   "in_media": false
+  },
+  {
+   "line": 940,
+   "selector": ".loop-strip",
+   "section": "/* ---------- Loop strip — numbered panels, line-art (reference:",
+   "prop": "-webkit-mask-image",
+   "raw": "#000",
+   "color": "#000000",
+   "in_media": false
+  },
+  {
+   "line": 940,
+   "selector": ".loop-strip",
+   "section": "/* ---------- Loop strip — numbered panels, line-art (reference:",
+   "prop": "mask-image",
+   "raw": "#000",
+   "color": "#000000",
+   "in_media": false
+  },
+  {
+   "line": 977,
+   "selector": ".sig-panel",
+   "section": "/* ---------- Signature section — 3-col badge | diagram | spec p",
+   "prop": "background",
+   "raw": "rgba(17,16,14,.5)",
+   "color": "rgba(17,16,14,0.50)",
+   "in_media": false
+  },
+  {
+   "line": 1032,
+   "selector": ".section--light .card",
+   "section": "/* ---------- Cards (generic) — chantier 59 : tokens sémantiques",
+   "prop": "box-shadow",
+   "raw": "#c8bfae",
+   "color": "#c8bfae",
+   "in_media": false
+  },
+  {
+   "line": 1034,
+   "selector": ".section--light .card-ico",
+   "section": "/* ---------- Cards (generic) — chantier 59 : tokens sémantiques",
+   "prop": "background",
+   "raw": "rgba(20,19,17,.05)",
+   "color": "rgba(20,19,17,0.05)",
+   "in_media": false
+  },
+  {
+   "line": 1034,
+   "selector": ".section--light .card-ico",
+   "section": "/* ---------- Cards (generic) — chantier 59 : tokens sémantiques",
+   "prop": "box-shadow",
+   "raw": "rgba(20,19,17,.14)",
+   "color": "rgba(20,19,17,0.14)",
+   "in_media": false
+  },
+  {
+   "line": 1060,
+   "selector": ".badge--lav",
+   "section": "/* ---------- Cards (generic) — chantier 59 : tokens sémantiques",
+   "prop": "background",
+   "raw": "rgba(228,222,212,.12)",
+   "color": "rgba(228,222,212,0.12)",
+   "in_media": false
+  },
+  {
+   "line": 1065,
+   "selector": ".eco-st--ok",
+   "section": "/* ---------- Cards (generic) — chantier 59 : tokens sémantiques",
+   "prop": "background",
+   "raw": "rgba(113,134,93,.16)",
+   "color": "rgba(113,134,93,0.16)",
+   "in_media": false
+  },
+  {
+   "line": 1065,
+   "selector": ".eco-st--ok",
+   "section": "/* ---------- Cards (generic) — chantier 59 : tokens sémantiques",
+   "prop": "color",
+   "raw": "#8ba472",
+   "color": "#8ba472",
+   "in_media": false
+  },
+  {
+   "line": 1149,
+   "selector": ".jr-dot",
+   "section": "/* ---------- Services journey ---------- */",
+   "prop": "border",
+   "raw": "#3c3830",
+   "color": "#3c3830",
+   "in_media": false
+  },
+  {
+   "line": 1263,
+   "selector": ".sol-pill--lav",
+   "section": "/* ---------- Explorers (products / glossary / library) --------",
+   "prop": "background",
+   "raw": "rgba(228,222,212,.12)",
+   "color": "rgba(228,222,212,0.12)",
+   "in_media": false
+  },
+  {
+   "line": 1264,
+   "selector": ".sol-pill--olv",
+   "section": "/* ---------- Explorers (products / glossary / library) --------",
+   "prop": "background",
+   "raw": "rgba(113,134,93,.2)",
+   "color": "rgba(113,134,93,0.20)",
+   "in_media": false
+  },
+  {
+   "line": 1264,
+   "selector": ".sol-pill--olv",
+   "section": "/* ---------- Explorers (products / glossary / library) --------",
+   "prop": "color",
+   "raw": "#a9bb96",
+   "color": "#a9bb96",
+   "in_media": false
+  },
+  {
+   "line": 1323,
+   "selector": ".promo-card",
+   "section": "/* ---------- Promo cards (hero bottom) ---------- */",
+   "prop": "background",
+   "raw": "rgba(17,16,14,.72)",
+   "color": "rgba(17,16,14,0.72)",
+   "in_media": false
+  },
+  {
+   "line": 1328,
+   "selector": ".promo-card:hover",
+   "section": "/* ---------- Promo cards (hero bottom) ---------- */",
+   "prop": "background",
+   "raw": "rgba(23,22,19,.85)",
+   "color": "rgba(23,22,19,0.85)",
+   "in_media": false
+  },
+  {
+   "line": 1415,
+   "selector": ".incident-box",
+   "section": "/* ---------- Forms (contact) ---------- */",
+   "prop": "border",
+   "raw": "rgba(221,20,19,.6)",
+   "color": "rgba(221,20,19,0.60)",
+   "in_media": false
+  },
+  {
+   "line": 1432,
+   "selector": ".search-backdrop",
+   "section": "/* ---------- Search overlay ---------- */",
+   "prop": "background",
+   "raw": "rgba(8,8,8,.72)",
+   "color": "rgba(8,8,8,0.72)",
+   "in_media": false
+  },
+  {
+   "line": 1433,
+   "selector": ".search-panel",
+   "section": "/* ---------- Search overlay ---------- */",
+   "prop": "box-shadow",
+   "raw": "rgba(0,0,0,.6)",
+   "color": "rgba(0,0,0,0.60)",
+   "in_media": false
+  },
+  {
+   "line": 1457,
+   "selector": ".to-top",
+   "section": "/* ---------- Progress + to-top ---------- */",
+   "prop": "box-shadow",
+   "raw": "rgba(0,0,0,.4)",
+   "color": "rgba(0,0,0,0.40)",
+   "in_media": false
+  },
+  {
+   "line": 1595,
+   "selector": ".join-scrim",
+   "section": "/* ---------- v10 additions: buttons with bare text, join band, ",
+   "prop": "background",
+   "raw": "rgba(14,13,11,.9)",
+   "color": "rgba(14,13,11,0.90)",
+   "in_media": false
+  },
+  {
+   "line": 1751,
+   "selector": ".cards .card:hover",
+   "section": "/* ---------- card hover system: lift + arrow slide (motion disc",
+   "prop": "box-shadow",
+   "raw": "rgba(0,0,0,.6)",
+   "color": "rgba(0,0,0,0.60)",
+   "in_media": false
+  },
+  {
+   "line": 1753,
+   "selector": ".section--light .cards .card:hover",
+   "section": "/* ---------- card hover system: lift + arrow slide (motion disc",
+   "prop": "box-shadow",
+   "raw": "rgba(20,19,17,.16)",
+   "color": "rgba(20,19,17,0.16)",
+   "in_media": false
+  },
+  {
+   "line": 1753,
+   "selector": ".section--light .cards .card:hover",
+   "section": "/* ---------- card hover system: lift + arrow slide (motion disc",
+   "prop": "box-shadow",
+   "raw": "rgba(64,52,32,.35)",
+   "color": "rgba(64,52,32,0.35)",
+   "in_media": false
+  },
+  {
+   "line": 1847,
+   "selector": ".toast",
+   "section": "/* -- page-hero entrance ---------------------------------------",
+   "prop": "box-shadow",
+   "raw": "rgba(0,0,0,.45)",
+   "color": "rgba(0,0,0,0.45)",
+   "in_media": false
+  },
+  {
+   "line": 1989,
+   "selector": ".lconsole",
+   "section": "/* ---------- footer: social + standards + 5-col grid fix ------",
+   "prop": "box-shadow",
+   "raw": "rgba(0,0,0,.45)",
+   "color": "rgba(0,0,0,0.45)",
+   "in_media": false
+  },
+  {
+   "line": 1997,
+   "selector": ".lc-chrome",
+   "section": "/* ---------- footer: social + standards + 5-col grid fix ------",
+   "prop": "background",
+   "raw": "rgba(243,236,220,.03)",
+   "color": "rgba(243,236,220,0.03)",
+   "in_media": false
+  },
+  {
+   "line": 2055,
+   "selector": ".cta-sla li",
+   "section": "/* ---------- footer: social + standards + 5-col grid fix ------",
+   "prop": "border-top",
+   "raw": "rgba(20,19,17,.16)",
+   "color": "rgba(20,19,17,0.16)",
+   "in_media": false
+  },
+  {
+   "line": 2057,
+   "selector": ".cta-sla span",
+   "section": "/* ---------- footer: social + standards + 5-col grid fix ------",
+   "prop": "color",
+   "raw": "rgba(20,19,17,.72)",
+   "color": "rgba(20,19,17,0.72)",
+   "in_media": false
+  },
+  {
+   "line": 2106,
+   "selector": ".hero-links",
+   "section": "/* ---------- v19 B: engagement journey mini-map ---------------",
+   "prop": "border",
+   "raw": "rgba(243,236,220,.14)",
+   "color": "rgba(243,236,220,0.14)",
+   "in_media": false
+  },
+  {
+   "line": 2106,
+   "selector": ".hero-links",
+   "section": "/* ---------- v19 B: engagement journey mini-map ---------------",
+   "prop": "box-shadow",
+   "raw": "rgba(0,0,0,.35)",
+   "color": "rgba(0,0,0,0.35)",
+   "in_media": false
+  },
+  {
+   "line": 2123,
+   "selector": ".join-role",
+   "section": "/* ---------- v19 B3: join band two-column (kill empty left half",
+   "prop": "border",
+   "raw": "rgba(243,236,220,.22)",
+   "color": "rgba(243,236,220,0.22)",
+   "in_media": false
+  },
+  {
+   "line": 2128,
+   "selector": ".join-ops .chip-mini",
+   "section": "/* ---------- v19 B3: join band two-column (kill empty left half",
+   "prop": "border-color",
+   "raw": "rgba(243,236,220,.3)",
+   "color": "rgba(243,236,220,0.30)",
+   "in_media": false
+  },
+  {
+   "line": 2131,
+   "selector": ".lconsole-hero",
+   "section": "/* ---------- v19 B3: join band two-column (kill empty left half",
+   "prop": "box-shadow",
+   "raw": "rgba(0,0,0,.5)",
+   "color": "rgba(0,0,0,0.50)",
+   "in_media": false
+  },
+  {
+   "line": 2154,
+   "selector": ".aurora .a2",
+   "section": "/* ---------- Aurora field — champ de gradients animé, lent et d",
+   "prop": "background",
+   "raw": "rgba(113,134,93,.26)",
+   "color": "rgba(113,134,93,0.26)",
+   "in_media": false
+  },
+  {
+   "line": 2154,
+   "selector": ".aurora .a2",
+   "section": "/* ---------- Aurora field — champ de gradients animé, lent et d",
+   "prop": "background",
+   "raw": "rgba(113,134,93,0)",
+   "color": "transparent",
+   "in_media": false
+  },
+  {
+   "line": 2157,
+   "selector": ".aurora .a3",
+   "section": "/* ---------- Aurora field — champ de gradients animé, lent et d",
+   "prop": "background",
+   "raw": "rgba(216,184,120,.20)",
+   "color": "rgba(216,184,120,0.20)",
+   "in_media": false
+  },
+  {
+   "line": 2157,
+   "selector": ".aurora .a3",
+   "section": "/* ---------- Aurora field — champ de gradients animé, lent et d",
+   "prop": "background",
+   "raw": "rgba(216,184,120,0)",
+   "color": "transparent",
+   "in_media": false
+  },
+  {
+   "line": 2160,
+   "selector": ".aurora .a4",
+   "section": "/* ---------- Aurora field — champ de gradients animé, lent et d",
+   "prop": "background",
+   "raw": "rgba(122,129,133,.22)",
+   "color": "rgba(122,129,133,0.22)",
+   "in_media": false
+  },
+  {
+   "line": 2160,
+   "selector": ".aurora .a4",
+   "section": "/* ---------- Aurora field — champ de gradients animé, lent et d",
+   "prop": "background",
+   "raw": "rgba(122,129,133,0)",
+   "color": "transparent",
+   "in_media": false
+  },
+  {
+   "line": 2179,
+   "selector": ".aurora-veil::after",
+   "section": "/* ---------- Aurora field — champ de gradients animé, lent et d",
+   "prop": "-webkit-mask-image",
+   "raw": "#000",
+   "color": "#000000",
+   "in_media": false
+  },
+  {
+   "line": 2179,
+   "selector": ".aurora-veil::after",
+   "section": "/* ---------- Aurora field — champ de gradients animé, lent et d",
+   "prop": "-webkit-mask-image",
+   "raw": "#000",
+   "color": "#000000",
+   "in_media": false
+  },
+  {
+   "line": 2179,
+   "selector": ".aurora-veil::after",
+   "section": "/* ---------- Aurora field — champ de gradients animé, lent et d",
+   "prop": "mask-image",
+   "raw": "#000",
+   "color": "#000000",
+   "in_media": false
+  },
+  {
+   "line": 2179,
+   "selector": ".aurora-veil::after",
+   "section": "/* ---------- Aurora field — champ de gradients animé, lent et d",
+   "prop": "mask-image",
+   "raw": "#000",
+   "color": "#000000",
+   "in_media": false
+  },
+  {
+   "line": 2214,
+   "selector": ".prog-step",
+   "section": "/* ---------- Program flow — trois mouvements + boucle fermée --",
+   "prop": "background",
+   "raw": "rgba(18,18,18,.42)",
+   "color": "rgba(18,18,18,0.42)",
+   "in_media": false
+  },
+  {
+   "line": 2233,
+   "selector": ".prog-loop-k::before",
+   "section": "/* ---------- Program flow — trois mouvements + boucle fermée --",
+   "prop": "box-shadow",
+   "raw": "rgba(113,134,93,.18)",
+   "color": "rgba(113,134,93,0.18)",
+   "in_media": false
+  },
+  {
+   "line": 2282,
+   "selector": ".btn-acid:hover",
+   "section": "/* ---------- 2. Boutons split mesurés (label 2.75rem + icône ca",
+   "prop": "background",
+   "raw": "#fcff55cc",
+   "color": "#fcff55cc",
+   "in_media": false
+  },
+  {
+   "line": 2286,
+   "selector": ".btn-beige:hover",
+   "section": "/* ---------- 2. Boutons split mesurés (label 2.75rem + icône ca",
+   "prop": "background",
+   "raw": "#baae9bcc",
+   "color": "#baae9bcc",
+   "in_media": false
+  },
+  {
+   "line": 2345,
+   "selector": ".widget-blog",
+   "section": "/* ---------- 4. Hero home : 3 lignes uppercase centrées (SCR-00",
+   "prop": "box-shadow",
+   "raw": "rgba(0,0,0,.45)",
+   "color": "rgba(0,0,0,0.45)",
+   "in_media": false
+  },
+  {
+   "line": 2363,
+   "selector": "[data-theme=\"light\"] .widget-blog:hover .widget-blog-t",
+   "section": "/* ---------- 4. Hero home : 3 lignes uppercase centrées (SCR-00",
+   "prop": "color",
+   "raw": "#ffffff",
+   "color": "#ffffff",
+   "in_media": false
+  },
+  {
+   "line": 2713,
+   "selector": ".v23 .blog-card .blog-date",
+   "section": "/* ---------- 21. v23 pass 11 : footer 2 rangées, rail centré, b",
+   "prop": "color",
+   "raw": "#dbd6c9cc",
+   "color": "#dbd6c9cc",
+   "in_media": false
+  },
+  {
+   "line": 2721,
+   "selector": ".v23 .cta-band .btn-dark::after",
+   "section": "/* ---------- 21. v23 pass 11 : footer 2 rangées, rail centré, b",
+   "prop": "background-color",
+   "raw": "#171512",
+   "color": "#171512",
+   "in_media": false
+  },
+  {
+   "line": 2790,
+   "selector": ".mega-list li.is-active a",
+   "section": "23. v23 pass 13 : mega liste+panneau, footer 1 rangée, détails -",
+   "prop": "background",
+   "raw": "rgba(186,174,155,.3)",
+   "color": "rgba(186,174,155,0.30)",
+   "in_media": false
+  },
+  {
+   "line": 2812,
+   "selector": ".v23 .cta-band .btn-dark::after",
+   "section": "23. v23 pass 13 : mega liste+panneau, footer 1 rangée, détails -",
+   "prop": "background-color",
+   "raw": "#0e0d0b",
+   "color": "#0e0d0b",
+   "in_media": false
+  },
+  {
+   "line": 2853,
+   "selector": ".v23 .blog-card--dark",
+   "section": "/* ---------- 24. v23 pass 14 : compositions finales -----------",
+   "prop": "background",
+   "raw": "#1d1c1a",
+   "color": "#1d1c1a",
+   "in_media": false
+  },
+  {
+   "line": 2985,
+   "selector": ".v23 .vision-sec::before",
+   "section": "/* ---------- 28. v23 pass 16 : verdicts cmp9 (8 vues) ---------",
+   "prop": "-webkit-mask-image",
+   "raw": "#000",
+   "color": "#000000",
+   "in_media": false
+  },
+  {
+   "line": 2985,
+   "selector": ".v23 .vision-sec::before",
+   "section": "/* ---------- 28. v23 pass 16 : verdicts cmp9 (8 vues) ---------",
+   "prop": "mask-image",
+   "raw": "#000",
+   "color": "#000000",
+   "in_media": false
+  },
+  {
+   "line": 2990,
+   "selector": ".v23 .blog-card .blog-cat,.v23 .blog-card .blog-date",
+   "section": "/* ---------- 28. v23 pass 16 : verdicts cmp9 (8 vues) ---------",
+   "prop": "background",
+   "raw": "rgba(60,56,50,.55)",
+   "color": "rgba(60,56,50,0.55)",
+   "in_media": false
+  },
+  {
+   "line": 3053,
+   "selector": ".v23 .blog-card .blog-cat",
+   "section": "/* ---------- 29. v23 pass 17 : verdicts cmp10 -----------------",
+   "prop": "background",
+   "raw": "rgba(58,54,48,.6)",
+   "color": "rgba(58,54,48,0.60)",
+   "in_media": false
+  },
+  {
+   "line": 3061,
+   "selector": ".v23 .mega",
+   "section": "/* ---------- 29. v23 pass 17 : verdicts cmp10 -----------------",
+   "prop": "background",
+   "raw": "rgba(16,15,13,.82)",
+   "color": "rgba(16,15,13,0.82)",
+   "in_media": false
+  },
+  {
+   "line": 3089,
+   "selector": ".v23 .page-hero--center .hero-cta .btn-primary::after",
+   "section": "/* ---------- 30. v23 pass 18 : verdicts cmp11 -----------------",
+   "prop": "background-color",
+   "raw": "#a2957f",
+   "color": "#a2957f",
+   "in_media": false
+  },
+  {
+   "line": 3175,
+   "selector": ".mega-all-main:hover",
+   "section": "/* ---------- 31. v23 pass 19 : verdicts cmp12 -----------------",
+   "prop": "background",
+   "raw": "#fdff77",
+   "color": "#fdff77",
+   "in_media": false
+  },
+  {
+   "line": 3179,
+   "selector": ".v23 .join-scrim .join-in",
+   "section": "/* ---------- 31. v23 pass 19 : verdicts cmp12 -----------------",
+   "prop": "background",
+   "raw": "rgba(30,24,17,.5)",
+   "color": "rgba(30,24,17,0.50)",
+   "in_media": false
+  },
+  {
+   "line": 3218,
+   "selector": ".v23 .dcard",
+   "section": "/* ---------- 32. v23 pass 20 : verdicts cmp13 -----------------",
+   "prop": "background",
+   "raw": "#0b0a09",
+   "color": "#0b0a09",
+   "in_media": false
+  },
+  {
+   "line": 3248,
+   "selector": ".v23 .rail",
+   "section": "/* ---------- 33. v23 pass 21 : verdicts cmp14 -----------------",
+   "prop": "-webkit-mask-image",
+   "raw": "#000",
+   "color": "#000000",
+   "in_media": false
+  },
+  {
+   "line": 3248,
+   "selector": ".v23 .rail",
+   "section": "/* ---------- 33. v23 pass 21 : verdicts cmp14 -----------------",
+   "prop": "mask-image",
+   "raw": "#000",
+   "color": "#000000",
+   "in_media": false
+  },
+  {
+   "line": 3267,
+   "selector": ".v23 .join-scrim .join-in",
+   "section": "/* ---------- 34. v23 pass 22 : verdicts cmp15 -----------------",
+   "prop": "background",
+   "raw": "rgba(20,16,12,.62)",
+   "color": "rgba(20,16,12,0.62)",
+   "in_media": false
+  },
+  {
+   "line": 3278,
+   "selector": ".v23 .hero-home .ambient-veil",
+   "section": "/* ---------- 35. v23 pass 18 : verdicts cmp17 -----------------",
+   "prop": "background",
+   "raw": "rgba(12,10,8,.32)",
+   "color": "rgba(12,10,8,0.32)",
+   "in_media": false
+  },
+  {
+   "line": 3278,
+   "selector": ".v23 .hero-home .ambient-veil",
+   "section": "/* ---------- 35. v23 pass 18 : verdicts cmp17 -----------------",
+   "prop": "background",
+   "raw": "rgba(12,10,8,.05)",
+   "color": "rgba(12,10,8,0.05)",
+   "in_media": false
+  },
+  {
+   "line": 3278,
+   "selector": ".v23 .hero-home .ambient-veil",
+   "section": "/* ---------- 35. v23 pass 18 : verdicts cmp17 -----------------",
+   "prop": "background",
+   "raw": "rgba(12,10,8,.18)",
+   "color": "rgba(12,10,8,0.18)",
+   "in_media": false
+  },
+  {
+   "line": 3278,
+   "selector": ".v23 .hero-home .ambient-veil",
+   "section": "/* ---------- 35. v23 pass 18 : verdicts cmp17 -----------------",
+   "prop": "background",
+   "raw": "rgba(12,10,8,.5)",
+   "color": "rgba(12,10,8,0.50)",
+   "in_media": false
+  },
+  {
+   "line": 3280,
+   "selector": ".v23 .hero-home .hero-copy h1",
+   "section": "/* ---------- 35. v23 pass 18 : verdicts cmp17 -----------------",
+   "prop": "text-shadow",
+   "raw": "rgba(0,0,0,.45)",
+   "color": "rgba(0,0,0,0.45)",
+   "in_media": false
+  },
+  {
+   "line": 3299,
+   "selector": ".v23 .rail",
+   "section": "/* ---------- 35. v23 pass 18 : verdicts cmp17 -----------------",
+   "prop": "-webkit-mask-image",
+   "raw": "#000",
+   "color": "#000000",
+   "in_media": false
+  },
+  {
+   "line": 3299,
+   "selector": ".v23 .rail",
+   "section": "/* ---------- 35. v23 pass 18 : verdicts cmp17 -----------------",
+   "prop": "mask-image",
+   "raw": "#000",
+   "color": "#000000",
+   "in_media": false
+  },
+  {
+   "line": 3311,
+   "selector": ".v23 .join-scrim",
+   "section": "/* ---------- 35. v23 pass 18 : verdicts cmp17 -----------------",
+   "prop": "background",
+   "raw": "rgba(20,16,12,0)",
+   "color": "transparent",
+   "in_media": false
+  },
+  {
+   "line": 3311,
+   "selector": ".v23 .join-scrim",
+   "section": "/* ---------- 35. v23 pass 18 : verdicts cmp17 -----------------",
+   "prop": "background",
+   "raw": "rgba(20,16,12,.55)",
+   "color": "rgba(20,16,12,0.55)",
+   "in_media": false
+  },
+  {
+   "line": 3311,
+   "selector": ".v23 .join-scrim",
+   "section": "/* ---------- 35. v23 pass 18 : verdicts cmp17 -----------------",
+   "prop": "background",
+   "raw": "rgba(20,16,12,.86)",
+   "color": "rgba(20,16,12,0.86)",
+   "in_media": false
+  },
+  {
+   "line": 3311,
+   "selector": ".v23 .join-scrim",
+   "section": "/* ---------- 35. v23 pass 18 : verdicts cmp17 -----------------",
+   "prop": "background",
+   "raw": "rgba(18,14,11,.96)",
+   "color": "rgba(18,14,11,0.96)",
+   "in_media": false
+  },
+  {
+   "line": 3333,
+   "selector": ".v23 .blog-card--dark .blog-art",
+   "section": "/* ---------- 36. v23 pass 19 : verdicts cmp18 -----------------",
+   "prop": "background",
+   "raw": "#0c0c0c",
+   "color": "#0c0c0c",
+   "in_media": false
+  },
+  {
+   "line": 3431,
+   "selector": ".scope-in li::before",
+   "section": "/* ---------- 43. Chantier 24 (Axe 2) : périmètre inclus/exclus/",
+   "prop": "background",
+   "raw": "#c8ff4d",
+   "color": "#c8ff4d",
+   "in_media": false
+  },
+  {
+   "line": 940,
+   "selector": ".loop-strip",
+   "section": "/* ---------- Loop strip — numbered panels, line-art (reference:",
+   "prop": "-webkit-mask-image",
+   "raw": "#000",
+   "color": "#000000",
+   "in_media": true,
+   "media": "@media (max-width:1049.98px){"
+  },
+  {
+   "line": 940,
+   "selector": ".loop-strip",
+   "section": "/* ---------- Loop strip — numbered panels, line-art (reference:",
+   "prop": "mask-image",
+   "raw": "#000",
+   "color": "#000000",
+   "in_media": true,
+   "media": "@media (max-width:1049.98px){"
+  },
+  {
+   "line": 1751,
+   "selector": ".cards .card:hover",
+   "section": "/* ---------- card hover system: lift + arrow slide (motion disc",
+   "prop": "box-shadow",
+   "raw": "rgba(0,0,0,.6)",
+   "color": "rgba(0,0,0,0.60)",
+   "in_media": true,
+   "media": "@media (hover:hover) and (pointer:fine){"
+  },
+  {
+   "line": 1753,
+   "selector": ".section--light .cards .card:hover",
+   "section": "/* ---------- card hover system: lift + arrow slide (motion disc",
+   "prop": "box-shadow",
+   "raw": "rgba(20,19,17,.16)",
+   "color": "rgba(20,19,17,0.16)",
+   "in_media": true,
+   "media": "@media (hover:hover) and (pointer:fine){"
+  },
+  {
+   "line": 1753,
+   "selector": ".section--light .cards .card:hover",
+   "section": "/* ---------- card hover system: lift + arrow slide (motion disc",
+   "prop": "box-shadow",
+   "raw": "rgba(64,52,32,.35)",
+   "color": "rgba(64,52,32,0.35)",
+   "in_media": true,
+   "media": "@media (hover:hover) and (pointer:fine){"
+  }
+ ],
+ "by_color": {
+  "rgba(242,239,233,0.86)": 1,
+  "rgba(20,19,17,0.16)": 4,
+  "rgba(255,255,255,0.55)": 1,
+  "rgba(20,19,17,0.09)": 1,
+  "rgba(20,19,17,0.14)": 2,
+  "rgba(242,239,233,0.98)": 1,
+  "rgba(242,239,233,0.92)": 1,
+  "rgba(242,239,233,0.45)": 1,
+  "rgba(242,239,233,0.25)": 1,
+  "rgba(242,239,233,0.94)": 3,
+  "transparent": 6,
+  "rgba(242,239,233,0.55)": 1,
+  "rgba(242,239,233,0.60)": 1,
+  "#2a2620": 9,
+  "#000000": 24,
+  "#ffffff": 3,
+  "rgba(243,241,236,0.35)": 2,
+  "rgba(243,241,236,0.60)": 1,
+  "rgba(255,255,255,0.50)": 1,
+  "rgba(0,0,0,0.50)": 2,
+  "rgba(0,0,0,0.45)": 5,
+  "rgba(17,16,14,0.50)": 1,
+  "#c8bfae": 1,
+  "rgba(20,19,17,0.05)": 1,
+  "rgba(228,222,212,0.12)": 2,
+  "rgba(113,134,93,0.16)": 1,
+  "#8ba472": 1,
+  "#3c3830": 1,
+  "rgba(113,134,93,0.20)": 1,
+  "#a9bb96": 1,
+  "rgba(17,16,14,0.72)": 1,
+  "rgba(23,22,19,0.85)": 1,
+  "rgba(221,20,19,0.60)": 1,
+  "rgba(8,8,8,0.72)": 1,
+  "rgba(0,0,0,0.60)": 3,
+  "rgba(0,0,0,0.40)": 1,
+  "rgba(14,13,11,0.90)": 1,
+  "rgba(64,52,32,0.35)": 2,
+  "rgba(243,236,220,0.03)": 1,
+  "rgba(20,19,17,0.72)": 1,
+  "rgba(243,236,220,0.14)": 1,
+  "rgba(0,0,0,0.35)": 1,
+  "rgba(243,236,220,0.22)": 1,
+  "rgba(243,236,220,0.30)": 1,
+  "rgba(113,134,93,0.26)": 1,
+  "rgba(216,184,120,0.20)": 1,
+  "rgba(122,129,133,0.22)": 1,
+  "rgba(18,18,18,0.42)": 1,
+  "rgba(113,134,93,0.18)": 1,
+  "#fcff55cc": 1,
+  "#baae9bcc": 1,
+  "#dbd6c9cc": 1,
+  "#171512": 1,
+  "rgba(186,174,155,0.30)": 1,
+  "#0e0d0b": 1,
+  "#1d1c1a": 1,
+  "rgba(60,56,50,0.55)": 1,
+  "rgba(58,54,48,0.60)": 1,
+  "rgba(16,15,13,0.82)": 1,
+  "#a2957f": 1,
+  "#fdff77": 1,
+  "rgba(30,24,17,0.50)": 1,
+  "#0b0a09": 1,
+  "rgba(20,16,12,0.62)": 1,
+  "rgba(12,10,8,0.32)": 1,
+  "rgba(12,10,8,0.05)": 1,
+  "rgba(12,10,8,0.18)": 1,
+  "rgba(12,10,8,0.50)": 1,
+  "rgba(20,16,12,0.55)": 1,
+  "rgba(20,16,12,0.86)": 1,
+  "rgba(18,14,11,0.96)": 1,
+  "#0c0c0c": 1,
+  "#c8ff4d": 1
+ },
+ "token_defs": {
+  "#0c0c0c": [
+   "--ink",
+   "--surface-0",
+   "--bg"
+  ],
+  "#121212": [
+   "--ink-2",
+   "--surface-1"
+  ],
+  "#1d1c1a": [
+   "--band",
+   "--surface-2"
+  ],
+  "#26231e": [
+   "--band-2",
+   "--surface-3"
+  ],
+  "#eee9e5": [
+   "--paper"
+  ],
+  "#e4ded4": [
+   "--paper-2"
+  ],
+  "#dbd6c9": [
+   "--sand"
+  ],
+  "#baae9b": [
+   "--taupe"
+  ],
+  "#a2957f": [
+   "--taupe-deep"
+  ],
+  "#eff0d9": [
+   "--karakum"
+  ],
+  "#71865d": [
+   "--olive"
+  ],
+  "#8a827b": [
+   "--sahara"
+  ],
+  "#c1ae99": [
+   "--barkhan"
+  ],
+  "#7a8185": [
+   "--gobi"
+  ],
+  "#655c54": [
+   "--gibson"
+  ],
+  "#dd1413": [
+   "--error"
+  ],
+  "#fcff55": [
+   "--acid"
+  ],
+  "#f3f1ec": [
+   "--txt-d",
+   "--accent",
+   "--ink-1"
+  ],
+  "#c9c6bf": [
+   "--txt-d-2",
+   "--ink-2"
+  ],
+  "#8f8b82": [
+   "--txt-d-3",
+   "--ink-3"
+  ],
+  "#141311": [
+   "--txt-l",
+   "--accent-ink",
+   "--on-accent",
+   "--ink-1",
+   "--txt-l",
+   "--accent"
+  ],
+  "#46423c": [
+   "--txt-l-2",
+   "--txt-l-2"
+  ],
+  "#2b2925": [
+   "--hairline",
+   "--line-1"
+  ],
+  "#d8d1c4": [
+   "--hairline-l",
+   "--line-1"
+  ],
+  "#ffffff": [
+   "--white",
+   "--accent-hi"
+  ],
+  "#6b6350": [
+   "--line-2"
+  ],
+  "#f87171": [
+   "--danger"
+  ],
+  "#1a0f0f": [
+   "--danger-bg"
+  ],
+  "#5a2a28": [
+   "--danger-line"
+  ],
+  "#46a758": [
+   "--success"
+  ],
+  "#101a10": [
+   "--success-bg"
+  ],
+  "#2c4a2c": [
+   "--success-line"
+  ],
+  "#97b4ce": [
+   "--info"
+  ],
+  "#0f1418": [
+   "--info-bg"
+  ],
+  "#2c3a46": [
+   "--info-line"
+  ],
+  "#d8b878": [
+   "--warning"
+  ],
+  "#1a160f": [
+   "--warning-bg"
+  ],
+  "#4a3f28": [
+   "--warning-line"
+  ],
+  "#15803d": [
+   "--scan-ok"
+  ],
+  "#166534": [
+   "--scan-ok-strong"
+  ],
+  "#c2410c": [
+   "--scan-qv"
+  ],
+  "#9a3412": [
+   "--scan-qv-strong"
+  ],
+  "#b91c1c": [
+   "--scan-err"
+  ],
+  "#991b1b": [
+   "--scan-err-strong"
+  ],
+  "#fee2e2": [
+   "--scan-err-bg-strong"
+  ],
+  "#dcfce7": [
+   "--scan-ok-pill"
+  ],
+  "#171512": [
+   "--cell-dark"
+  ],
+  "#2a2620": [
+   "--cell-hover",
+   "--accent-hi"
+  ],
+  "#e8e5de": [
+   "--cell-light"
+  ],
+  "#f2efe9": [
+   "--surface-0",
+   "--bg",
+   "--paper"
+  ],
+  "#eae6de": [
+   "--surface-1",
+   "--paper-2"
+  ],
+  "#fdfcf9": [
+   "--surface-2",
+   "--on-accent",
+   "--accent-ink"
+  ],
+  "#f4f1ea": [
+   "--surface-3",
+   "--cta-band-bg"
+  ],
+  "#3d3a33": [
+   "--ink-2",
+   "--barkhan"
+  ],
+  "#6b665c": [
+   "--ink-3",
+   "--taupe-deep"
+  ],
+  "#8d8474": [
+   "--line-2",
+   "--taupe"
+  ],
+  "#b3261e": [
+   "--danger",
+   "--scan-err",
+   "--scan-err-strong"
+  ],
+  "#f6e5e4": [
+   "--danger-bg",
+   "--scan-err-bg"
+  ],
+  "#d8b4b0": [
+   "--danger-line"
+  ],
+  "#276b3a": [
+   "--success",
+   "--scan-ok",
+   "--scan-ok-strong"
+  ],
+  "#e6efe6": [
+   "--success-bg",
+   "--scan-ok-bg",
+   "--scan-ok-pill"
+  ],
+  "#bcd4bc": [
+   "--success-line"
+  ],
+  "#3f5f7d": [
+   "--info"
+  ],
+  "#e7ecf1": [
+   "--info-bg"
+  ],
+  "#bfcedb": [
+   "--info-line"
+  ],
+  "#8a6414": [
+   "--warning",
+   "--scan-qv",
+   "--scan-qv-strong",
+   "--sahara"
+  ],
+  "#f3ecda": [
+   "--warning-bg",
+   "--scan-qv-bg"
+  ],
+  "#d9c9a0": [
+   "--warning-line"
+  ],
+  "#dceade": [
+   "--scan-ok-bg-strong"
+  ],
+  "#ede2c6": [
+   "--scan-qv-bg-strong"
+  ],
+  "#f1d9d7": [
+   "--scan-err-bg-strong"
+  ],
+  "#e0dbd1": [
+   "--sand"
+  ],
+  "#c8bfae": [
+   "--hairline-l"
+  ]
+ }
+}
