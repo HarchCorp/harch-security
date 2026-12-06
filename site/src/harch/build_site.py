@@ -2553,13 +2553,26 @@ def main():
         for fn in os.listdir(src):
             shutil.copyfile(os.path.join(src, fn), os.path.join(dst, fn))
     # v21 — plus de films : footage retiré du repo (zéro vidéo déployée)
-    # favicon from generator assets
+    # favicon + icônes de marque (chantier 57) depuis les assets du générateur
     ogimg = os.path.join(BASE, "assets", "og-default.png")
     if os.path.isfile(ogimg):
         shutil.copyfile(ogimg, os.path.join(OUT, "assets", "og-default.png"))
     fav = os.path.join(BASE, "assets", "favicon.svg")
     if os.path.isfile(fav):
         shutil.copyfile(fav, os.path.join(OUT, "favicon.svg"))
+    # chantier 57 — système d'icônes : PNG racine (favicon fallbacks,
+    # apple-touch), PNG assets (PWA), SVG marque (marks + lockups)
+    for fn in ("favicon-16.png", "favicon-32.png", "apple-touch-icon.png"):
+        src = os.path.join(BASE, "assets", fn.replace("apple-touch-icon.png",
+                                                      "apple-touch-icon-180.png"))
+        if os.path.isfile(src):
+            shutil.copyfile(src, os.path.join(OUT, fn))
+    for fn in ("icon-192.png", "icon-512.png", "mark-dark.svg", "mark-light.svg",
+               "mark-mono.svg", "lockup-dark.svg", "lockup-light.svg",
+               "apple-touch-icon-180-white.png"):
+        src = os.path.join(BASE, "assets", fn)
+        if os.path.isfile(src):
+            shutil.copyfile(src, os.path.join(OUT, "assets", fn))
     seen = {}
     for path, prio in entries:
         if path not in seen:

@@ -45,10 +45,15 @@ if [ "$SM_DUP" != "0" ]; then
 else
   echo "sitemap : $SM_TOTAL URLs, 0 doublon"
 fi
-# assets critiques
-for a in assets/css/main.css assets/js/main.js assets/og-default.png favicon.svg robots.txt; do
+# assets critiques (+ système d'icônes chantier 57)
+for a in assets/css/main.css assets/js/main.js assets/og-default.png favicon.svg robots.txt \
+         favicon-16.png favicon-32.png apple-touch-icon.png \
+         assets/icon-192.png assets/icon-512.png \
+         assets/mark-dark.svg assets/mark-light.svg \
+         assets/lockup-dark.svg assets/lockup-light.svg; do
   [ -f "dist/$a" ] || { echo "ASSET MANQUANT : $a"; FAIL=1; }
 done
+grep -q 'rel="apple-touch-icon"' dist/en/index.html || { echo "HEAD : apple-touch-icon absent"; FAIL=1; }
 [ -f dist/en/method.html ] || { echo "PAGE MANQUANTE : /en/method"; FAIL=1; }
 [ "$FAIL" = "0" ] && echo "assets et pages critiques OK"
 
