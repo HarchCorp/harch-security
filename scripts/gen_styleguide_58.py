@@ -80,6 +80,21 @@ html[data-theme="light"] body.sg-page .topbar{
 html[data-theme="light"] body.sg-page a{color:var(--ink-1)}
 html[data-theme="light"] body.sg-page .breadcrumb{color:var(--ink-3)}
 html[data-theme="light"] body.sg-page .breadcrumb a{color:var(--ink-2)}
+/* header : le CTA acide devient encre-sur-papier en clair (le texte
+   #0c0c0c figé de .btn-acid devient papier via cette surcharge) ;
+   le lang-switch redevient encre sur papier translucide. Défaut vu
+   par le VLM 59 : bouton « Get started » noir-sur-noir. */
+html[data-theme="light"] body.sg-page .header .btn-acid{
+  background:var(--ink-1);color:var(--surface-0)}
+html[data-theme="light"] body.sg-page .header .btn-acid>span{
+  color:var(--surface-0)}
+html[data-theme="light"] body.sg-page .header .btn-acid::after{
+  background-color:#2a2620}
+html[data-theme="light"] body.sg-page .header .btn-acid:hover{
+  background:#2a2620}
+html[data-theme="light"] body.sg-page .lang-switch{
+  background:var(--surface-2);color:var(--ink-2);
+  border-color:var(--line-1)}
 .sg-wrap{max-width:72rem;margin:0 auto;padding:var(--sp-6) var(--gutter-fluid) var(--sp-10)}
 .sg-hero{padding:var(--sp-8) 0 var(--sp-6);border-bottom:1px solid var(--line-1)}
 .sg-eyebrow{font-family:var(--mono);font-size:var(--fs-2xs);letter-spacing:.14em;

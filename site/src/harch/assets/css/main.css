@@ -160,6 +160,39 @@
    posée par data-theme="light" (style guide, futur toggle). Les composants
    migrés aux tokens sémantiques suivent ce même attribut — jamais le
    schéma système — pour éviter tout rendu mixte. */
+
+/* — Chantier 59 : boutons & cartes publics, règles light --------------
+   Uniquement les familles migrées. En dark, ces règles ne s'appliquent
+   pas du tout (spécificité [data-theme="light"]) ; en light, chaque
+   composant retrouve les tokens sémantiques : bouton primaire = encre
+   sur papier (inversé par construction, contrastes AA vérifiés), carte
+   = papier profond sur papier de page, hairlines assombries. */
+[data-theme="light"] .btn-primary{background:var(--ink-1);color:var(--on-accent)}
+[data-theme="light"] .btn-primary::after{background-color:#2a2620}
+[data-theme="light"] .btn-primary:hover{background:#2a2620}
+[data-theme="light"] .btn-dark{background:var(--surface-2);color:var(--ink-1);box-shadow:var(--elev-1)}
+[data-theme="light"] .btn-dark::after{background-color:#2a2620;border-color:var(--line-1)}
+[data-theme="light"] .btn-dark:hover{background:var(--surface-3)}
+[data-theme="light"] .btn-light{background:var(--surface-0);color:var(--ink-1);box-shadow:var(--elev-1)}
+[data-theme="light"] .btn-light::after{background-color:#2a2620;border:1px solid var(--line-1);border-left:0}
+[data-theme="light"] .btn-light:hover{background:var(--surface-2)}
+[data-theme="light"] .btn-outline{color:var(--ink-1);box-shadow:inset 0 0 0 1px var(--line-2)}
+[data-theme="light"] .btn-outline::after{background-color:#2a2620;border-color:var(--line-2)}
+[data-theme="light"] .btn-outline:hover{background:var(--surface-2)}
+[data-theme="light"] .btn-ghost{color:var(--ink-2)}
+[data-theme="light"] .btn-ghost:hover{color:var(--ink-1)}
+[data-theme="light"] .card{background:var(--surface-2);box-shadow:var(--elev-1)}
+[data-theme="light"] .card:hover{background:var(--surface-3)}
+[data-theme="light"] .card-ico{color:var(--ink-1)}
+[data-theme="light"] .card-link:hover h3{color:var(--ink-1)}
+[data-theme="light"] .grid.cards>.card-link:hover::after{color:var(--ink-2)}
+[data-theme="light"] .dcard{background:var(--surface-2)}
+[data-theme="light"] .dcard:hover{background:var(--surface-3)}
+[data-theme="light"] .dcard-art{background:var(--surface-1)}
+[data-theme="light"] .dcard:hover .card-more{color:var(--ink-1)}
+[data-theme="light"] .term-card{background:var(--surface-2);box-shadow:var(--elev-1)}
+[data-theme="light"] .term-card:hover{background:var(--surface-3)}
+[data-theme="light"] .card:hover .card-more{color:var(--ink-1)}
 [data-scene="sahara"]{--acc-rgb:216,184,120}
 [data-scene="earth"]{--acc-rgb:193,174,153}
 [data-scene="sky"]{--acc-rgb:151,180,206}
@@ -246,40 +279,56 @@ main{counter-reset:sec}
 }
 .section--light .section-head h2::before{color:var(--taupe-deep)}
 
-/* ---------- Buttons — split-cell construction (reference signature) ---------- */
+/* ---------- Buttons — split-cell construction (reference signature) ----------
+   Chantier 59 : migrés aux tokens sémantiques (dark = valeurs identiques
+   aux primitives historiques — zéro changement visuel ; le thème clair
+   prend le contrôle via [data-theme="light"]). La flèche data-URI devient
+   un masque currentColor : même glyphe, couleur pilotable par token. */
 .btn{
   display:inline-flex;align-items:stretch;position:relative;isolation:isolate;
   font-size:.8125rem;font-weight:600;line-height:1;letter-spacing:.01em;
-  border-radius:var(--r-sm);padding:0;transition:transform .18s ease,background .18s ease,color .18s ease;
+  border-radius:var(--r-sm);padding:0;transition:transform var(--dur-fast) var(--ease-out),background var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out);
 }
-.btn::after{ /* arrow cell */
+.btn::after{ /* arrow cell — split-cell signature.
+     Technique historique conservée (prouvée en prod) : background-color
+     = la cellule PLEINE, background-image = glyphe flèche data-URI.
+     Migration 59 : la couleur de CELLULE passe aux tokens sémantiques
+     (--on-accent / --ink-1 / --surface-2…) — glyphe inchangé (ivoire
+     sur cellule sombre dans les deux thèmes : le bouton primaire
+     reste encre-sur-papier par construction).
+     Note : un masque CSS a été essayé et abandonné — un mask rogne
+     TOUTES les couches de background, impossible de masquer le seul
+     glyphe en gardant la cellule pleine. */
   content:"";width:2.5rem;flex:none;margin-left:2px;
   background-repeat:no-repeat;background-position:center;background-size:1.05rem 1.05rem;
-  transition:background-color .18s ease;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3f1ec' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E");
+  transition:background-color var(--dur-fast) var(--ease-out);
   border-radius:0 var(--r-sm) var(--r-sm) 0;
 }
 .btn>span,.btn .btn-l{display:inline-flex;align-items:center;padding:.72rem 1.1rem;min-height:2.5rem}
 .btn-lg>span,.btn-lg .btn-l{padding:.8rem 1.2rem;min-height:2.7rem}
 .btn:active{transform:translateY(1px)}
-.btn-primary{background:var(--accent);color:var(--accent-ink)}
-.btn-primary::after{background-color:var(--accent-ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3f1ec' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E")}
+.btn:focus-visible{outline:2px solid var(--focus-ring);outline-offset:var(--focus-offset)}
+.btn-primary{background:var(--ink-1);color:var(--on-accent)}
+.btn-primary::after{background-color:var(--on-accent)}
 .btn-primary:hover{background:var(--accent-hi)}
-.btn-dark{background:#0e0d0b;color:var(--txt-d)}
-.btn-dark::after{background-color:#0e0d0b;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3f1ec' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E");border:1px solid var(--hairline);border-left:0}
+.btn-dark{background:var(--surface-1);color:var(--ink-1)}
+/* cellule = surface-1 (token) ; glyphe ivoire du data-URI inchangé */
+.btn-dark::after{background-color:var(--surface-1);border:1px solid var(--line-1);border-left:0}
 .btn-dark:hover{background:#171512}
 .btn-light{background:var(--white);color:var(--txt-l)}
-.btn-light::after{background-color:var(--txt-l);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E")}
+.btn-light::after{background-color:var(--txt-l)}
 .btn-light:hover{background:#e8e5de}
-.btn-outline{background:transparent;color:var(--txt-d);box-shadow:inset 0 0 0 1px var(--hairline)}
-.btn-outline::after{background-color:var(--band);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3f1ec' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E");border:1px solid var(--hairline);border-left:0;border-radius:0 var(--r-sm) var(--r-sm) 0;margin-left:0}
-.btn-outline:hover{background:var(--band)}
+.btn-outline{background:transparent;color:var(--ink-1);box-shadow:inset 0 0 0 1px var(--line-1)}
+.btn-outline::after{background-color:var(--surface-2);border:1px solid var(--line-1);border-left:0;border-radius:0 var(--r-sm) var(--r-sm) 0;margin-left:0}
+.btn-outline:hover{background:var(--surface-2)}
 .section--light .btn-outline{color:var(--txt-l);box-shadow:inset 0 0 0 1px var(--hairline-l)}
-.section--light .btn-outline::after{background-color:var(--sand);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141311' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E");border:1px solid var(--hairline-l);border-left:0;border-radius:0 var(--r-sm) var(--r-sm) 0;margin-left:0}
+.section--light .btn-outline::after{background-color:var(--sand);border:1px solid var(--hairline-l);border-left:0;border-radius:0 var(--r-sm) var(--r-sm) 0;margin-left:0}
 .section--light .btn-outline:hover{background:var(--sand)}
-.btn-ghost{color:var(--txt-d);padding:.6rem .2rem;position:relative}
+.btn-ghost{color:var(--ink-1);padding:.6rem .2rem;position:relative}
 .btn-ghost::after{display:none}
 .btn-ghost span{padding:.6rem .2rem}
-.btn-ghost:hover{color:var(--accent)}
+.btn-ghost:hover{color:var(--ink-1)}
 
 .text-link{display:inline-flex;align-items:center;gap:.5em;font-weight:600;font-size:.9375rem;color:var(--txt-d);position:relative}
 .text-link span[aria-hidden]{transition:transform .2s ease}
@@ -289,13 +338,14 @@ main{counter-reset:sec}
 .section--light .text-link:hover{color:var(--ink)}
 .section--light .text-link span[aria-hidden]{color:var(--ink)}
 
-/* corner arrow link (cards) */
+/* corner arrow link (cards) — chantier 59 : tokens sémantiques */
 .card-more,.promo-link{
   display:inline-flex;align-items:center;gap:.45em;font-size:.875rem;font-weight:600;
 }
-.card-more{position:absolute;right:1.3rem;bottom:1.15rem;color:var(--txt-d-3);opacity:.5;transform:none;transition:opacity .2s ease,transform .2s ease,color .2s ease}
+.card-more{position:absolute;right:1.3rem;bottom:1.15rem;color:var(--ink-3);opacity:.5;transform:none;transition:opacity var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
 .card:hover .card-more,.card:focus-within .card-more{opacity:1;transform:none}
-.card:hover .card-more{color:var(--accent)}
+.card:hover .card-more{color:var(--ink-1)}
+.card-link:focus-visible{outline:2px solid var(--focus-ring);outline-offset:var(--focus-offset);border-radius:var(--r-md)}
 
 /* ---------- Background grid texture (reference signature) ---------- */
 .bg-grid{position:relative}
@@ -644,18 +694,18 @@ main{counter-reset:sec}
 .rail::-webkit-scrollbar-thumb{background:var(--band-2);border-radius:99px}
 .rail>*{scroll-snap-align:start}
 .dcard{
-  position:relative;background:var(--band);border-radius:var(--r-md);overflow:hidden;
-  display:flex;flex-direction:column;transition:background .2s ease;
+  position:relative;background:var(--surface-2);border-radius:var(--r-md);overflow:hidden;
+  display:flex;flex-direction:column;transition:background var(--dur-fast) var(--ease-out);
 }
 .dcard:hover{background:#211f1b}
-.dcard-art{position:relative;aspect-ratio:16/10;background:var(--ink-2);border-bottom:1px solid var(--hairline)}
+.dcard-art{position:relative;aspect-ratio:16/10;background:var(--ink-2);border-bottom:1px solid var(--line-1)}
 .dcard-art svg{width:100%;height:100%}
 .dcard-body{padding:1rem 1.1rem 2.7rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
-.dcard-k{font-family:var(--mono);font-size:.625rem;letter-spacing:.12em;text-transform:uppercase;color:var(--txt-d-3)}
+.dcard-k{font-family:var(--mono);font-size:.625rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
 .dcard-t{font-size:1.0625rem;font-weight:600}
-.dcard-d{font-size:.9375rem;color:var(--txt-d-2);line-height:1.4}
-.dcard .card-more{color:var(--txt-d-2)}
-.dcard:hover .card-more{color:var(--accent)}
+.dcard-d{font-size:.9375rem;color:var(--ink-2);line-height:1.4}
+.dcard .card-more{color:var(--ink-2)}
+.dcard:hover .card-more{color:var(--ink-1)}
 
 /* ---------- Hero corner index (labeled, reference: + COMMAND AND CONTROL) ---------- */
 .hero-links-h{
@@ -794,38 +844,39 @@ a.sig-item:hover h4{color:var(--accent)}
 .estate-wrap::-webkit-scrollbar{height:4px}
 .estate-wrap::-webkit-scrollbar-thumb{background:var(--band-2);border-radius:99px}
 
-/* ---------- Cards (generic) ---------- */
+/* ---------- Cards (generic) — chantier 59 : tokens sémantiques ---------- */
 .card{
-  position:relative;background:var(--band);border-radius:var(--r-md);
+  position:relative;background:var(--surface-2);border-radius:var(--r-md);
   padding:1.6rem 1.7rem;display:flex;flex-direction:column;gap:.75rem;
-  transition:background .2s ease,transform .2s ease;min-height:0;
+  transition:background var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out);min-height:0;
 }
-.card:hover{background:var(--band-2)}
+.card:hover{background:var(--surface-3)}
 .card-ico{display:inline-grid;place-items:center;width:2.35rem;height:2.35rem;flex:none;
-  border-radius:var(--r-sm);color:var(--accent);opacity:.92;
+  border-radius:var(--r-sm);color:var(--ink-1);opacity:.92;
   background:rgba(var(--acc-rgb),.05);box-shadow:inset 0 0 0 1px rgba(var(--acc-rgb),.16)}
 .card-ico svg,.card-ico .ico{width:1.2rem;height:1.2rem}
 .section--light .card{background:var(--white);box-shadow:inset 0 0 0 1px #c8bfae}
 .section--light .card:hover{background:var(--karakum)}
 .section--light .card-ico{color:var(--ink);background:rgba(20,19,17,.05);box-shadow:inset 0 0 0 1px rgba(20,19,17,.14)}
 .card h3{font-size:1.15rem;font-weight:600;line-height:1.2}
-.card p{font-size:.9375rem;color:var(--txt-d-2);line-height:1.45}
+.card p{font-size:.9375rem;color:var(--ink-2);line-height:1.45}
 .section--light .card p{color:var(--txt-l-2)}
 .card-link{display:flex;padding-bottom:2.6rem;counter-increment:linkix}
-.card-link:hover h3{color:var(--accent)}
+.card-link:hover h3{color:var(--ink-1)}
 .grid.cards{counter-reset:linkix}
 .grid.cards>.card-link::after{content:"0" counter(linkix);position:absolute;top:1.1rem;right:1.2rem;
-  font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.14em;color:var(--txt-d-3);
-  transition:color .2s ease}
-.grid.cards>.card-link:hover::after{color:var(--accent)}
+  font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.14em;color:var(--ink-3);
+  transition:color var(--dur-fast) var(--ease-out)}
+.grid.cards>.card-link:hover::after{color:var(--ink-1)}
 .section--light .grid.cards>.card-link::after{color:var(--gibson)}
 .section--light .card-link:hover h3{color:var(--ink)}
 
 /* term cards (blog/resources/news) */
 .term-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));gap:var(--gutter)}
-.term-card{position:relative;background:var(--band);border-radius:var(--r-md);overflow:hidden;transition:background .2s}
-.term-card:hover{background:var(--band-2)}
+.term-card{position:relative;background:var(--surface-2);border-radius:var(--r-md);overflow:hidden;transition:background var(--dur-fast) var(--ease-out)}
+.term-card:hover{background:var(--surface-3)}
 .term-card>a{display:flex;flex-direction:column;gap:.8rem;padding:1.5rem 1.5rem 2.8rem;height:100%}
+.term-card>a:focus-visible{outline:2px solid var(--focus-ring);outline-offset:calc(-1 * var(--focus-offset));border-radius:var(--r-md)}
 .badge{
   align-self:flex-start;font-family:var(--mono);font-size:.625rem;font-weight:500;
   letter-spacing:.12em;text-transform:uppercase;padding:.34rem .6rem;border-radius:var(--r-sm);

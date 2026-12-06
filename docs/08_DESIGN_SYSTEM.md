@@ -173,3 +173,57 @@ et cartes d'abord), absorber les 291 couleurs brutes au fil de l'eau,
 normaliser les 89 media queries vers les 3 breakpoints tokens, le toggle
 utilisateur dans la nav. **Règle du fondateur respectée : aucune page
 publique n'a été transformée pendant la fondation.**
+
+---
+
+# Chantier 59 — Première migration : boutons & cartes (2026-12-06)
+
+Les fondations 58 deviennent réelles : les premières familles de
+composants publics passent aux tokens sémantiques, avec la règle
+absolue **zéro changement visuel en dark** — prouvée au pixel, pas
+déclarée.
+
+## Périmètre migré
+
+- **Boutons** `.btn` : primary / dark / light / outline / ghost, y
+  compris les 5 surcharges v23 de la cta-band. Technique de la cellule
+  flèche conservée (data-URI, cellule pleine via tokens) — un mask CSS
+  a été essayé puis abandonné : il rogne toutes les couches de
+  background et détruit le split-cell signature.
+- **Cartes** : `.card` / `.card-link` / `.card-ico` / `.card-more`,
+  `.dcard`, `.term-card`, `.badge`. Ajout du focus-visible manquant sur
+  les cartes cliquables (défaut découvert à la cartographie).
+- **Règles light** : posées uniquement sous `[data-theme="light"]`
+  (26 règles). En light, la cellule de flèche devient #2a2620 (encre
+  chaude, glyphe ivoire 13,3:1).
+
+## Les trois preuves (le standard de migration, réutilisable)
+
+1. **Diff pixel avant/après en dark** (`scripts/capture_public_59.py`)
+   — 5 pages représentatives, animations figées, vidéos seekées à un
+   frame déterministe : **strictement identiques**. Toute régression
+   visuelle dark est impossible à livrer.
+2. **Interactions réelles** (`scripts/test_interactions_59.py`) —
+   hover, focus-visible, focus-within, computed styles, deux thèmes :
+   **14/14**.
+3. **Matrice de contraste des combinaisons réelles**
+   (`scripts/test_contrast_matrix_59.py`) — réponse au point de
+   vigilance du fondateur sur les « paires sélectionnées » du 58 :
+   chaque combinaison réellement rendue est extraite du navigateur et
+   testée (37/37), et la combinaison non supportée (public + light,
+   coquille non migrée) est documentée avec sa cause racine.
+
+## Défauts attrapés par les murs (pas par la relecture)
+
+- Flèches de boutons invisibles après la première tentative de
+  migration (mask) — vu par la matrice de contraste, invisible pour le
+  diff pixel (mega-menu fermé).
+- Bouton « Get started » noir-sur-noir du style guide light — vu par
+  le VLM.
+- Faux positifs de diff (frames vidéo) — éliminés par seek déterministe.
+
+## Règle pour les chantiers suivants
+
+Aucune famille ne migre sans le trio : diff pixel dark / interactions
+2 thèmes / matrice de contraste. La coquille (chantier 60) débloquera
+le light sur pages publiques.
