@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# QA Review: Post-Quantum Readiness — Knowledge Center (1440px, dark theme)\n\n## Scores\n\n| Criterion | Score | Notes |\n|---|---|---|\n| Spaciousness | **4/5** | Generous section padding and clear rhythm between numbered sections; some vertical dead zones after card grids (§03, §06) feel slightly too airy relative to dense timeline content. |\n| Layout geometry | **4/5** | 3-column grids in §03/§04/§05/§07/§09 align well. Orphan rows in §03 (single \"Beyond Washington\" card, left column) and §09 (two cards) leave ragged trailing rows — acceptable editorially, but the lone card sits flush-left with empty space right of it. |\n| Editorial quality | **5/5** | Strong numbered section system (01–09 with small superscript indices), credible sourced copy (NIST FIPS 203/204/205, EO 14112, IR 8547, DigiCert stat), consistent intro paragraphs per section, good FAQ. Excellent. |\n| Visual defects | **4/5** | No overlaps or clipped text detected; hero has a large low-contrast empty band between breadcrumb and \"KNOWLEDGE CENTER\" eyebrow. §06 calendar card (\"The post-quantum calendar\") is a single card in full-width row — fine. |\n| Brand cohesion | **5/5** | Premium dark execution: near-black backgrounds with subtle section tint shifts, yellow accent (CTA, arrows), monospace-style numerals, restrained iconography, consistent card language. Very cohesive. |\n\n**Overall: ~4.4/5**\n\n## Layout Defects (with locations)\n\n1. **§03 — orphan card row**: \"Beyond Washington: the post-quantum regulatory landscape\" sits alone in a 3-col grid (second row, leftmost); right two-thirds empty. Consider a 2-col split for the last row.\n2. **§09 — ragged last row**: 5 cards → rows of 3 + 2; bottom-right cell empty. Same consideration as above.\n3. **Hero — dead vertical space**: Large empty gradient area between breadcrumb strip and eyebrow/heading; the two-column hero row (lede left, CTA card right) has the right-hand white card visually heavier than the text block.\n4. **§06 — trailing single card**: Calendar summary card is isolated at ~1/3 width in a full-width row, echoing the orphan pattern.\n5. **Footer — column baseline mismatch**: \"LOCATIONS\" column has only two short items vs. long \"NAVIGATE\"/\"JOIN US\" lists, leaving large empty area bottom-right of footer; LEGALS/COMPANY/STANDARDS second row is unaligned in height.\n\n## VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796527897,
+  "id": "2026120611312351a01601edaa4e07",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026120611312351a01601edaa4e07",
+  "usage": {
+    "completion_tokens": 597,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 8023,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 8620
+  }
+}

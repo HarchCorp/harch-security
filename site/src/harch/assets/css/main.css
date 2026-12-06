@@ -3264,3 +3264,42 @@ html{overflow-x:clip}
   .mega-panel-more{padding-block:.3rem}
   .text-link{padding-block:.2rem}
 }
+
+/* ==========================================================================
+   Chantier 54 (reconstruction) — centre de connaissances post-quantique.
+   Briques mineures réutilisant le système : rail numérique de section,
+   bloc sourcing, blocs commande du tutoriel. Aucune nouvelle couleur —
+   uniquement les variables existantes.
+   ========================================================================== */
+.pqc-head{display:flex;gap:1.1rem;align-items:flex-start;max-width:50rem}
+.pqc-n{font-family:var(--mono);font-size:clamp(1.4rem,2.4vw,2rem);font-weight:600;
+  line-height:1;letter-spacing:.02em;color:var(--taupe-deep);
+  border:1px solid var(--hairline);border-radius:var(--r-sm);
+  padding:.55rem .7rem;flex:0 0 auto;margin-top:.15rem}
+.section--light .pqc-n{color:var(--taupe);border-color:var(--hairline-l)}
+.pqc-head h2{margin:0 0 .35rem}
+.pqc-head .lede{margin:.1rem 0 0}
+@media (max-width:649.98px){.pqc-head{gap:.8rem}.pqc-n{font-size:1.15rem;padding:.45rem .55rem}}
+
+/* — bloc « Built on the published record » sous le hero */
+.pqc-src{padding-top:1.35rem;padding-bottom:1.35rem;border-bottom:1px solid var(--hairline)}
+.pqc-src-in{max-width:46rem;border-left:2px solid var(--taupe-deep);padding:.2rem 0 .2rem 1.1rem}
+.pqc-src-in .pqc-src-k{font-family:var(--mono);font-size:.625rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--txt-d-3);margin:0 0 .45rem}
+.pqc-src-in p{margin:0 0 .55rem;color:var(--txt-d-2);font-size:.9375rem;line-height:1.65}
+.pqc-src-in .text-link{font-size:.875rem}
+@media (max-width:649.98px){.pqc-src-in{border-left-width:1px;padding-left:.75rem}}
+
+/* — blocs commande (tutoriel) */
+.pqc-cmd{margin:.9rem 0;max-width:50rem}
+.pqc-cmd-k{font-family:var(--mono);font-size:.625rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--txt-d-3);margin:0 0 .3rem}
+.pqc-cmd pre{background:var(--ink-2);border:1px solid var(--hairline);border-radius:var(--r-sm);
+  padding:.75rem .9rem;overflow-x:auto;margin:0}
+.pqc-cmd pre code{font-family:var(--mono);font-size:.8125rem;color:var(--txt-d-2);
+  white-space:pre;tab-size:4}
+.section--light .pqc-cmd pre{background:var(--paper-2);border-color:var(--hairline-l)}
+.section--light .pqc-cmd pre code{color:var(--txt-l-2)}
+
+/* — accordéons FAQ du centre (hauteur de ligne aérée) */
+.pqc-sec .faq{max-width:56rem}

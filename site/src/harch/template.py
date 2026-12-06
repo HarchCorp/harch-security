@@ -299,11 +299,11 @@ def _nav(loc, path=""):
 
     # Resources mega
     if loc == "fr":
-        r1h = "Apprendre"; r1 = [("Ressources", "resources"), ("Glossaire de la cybersécurité", "resources/glossary"), ("Blog", "blog"), ("Intelligence cryptographique", "crypto-intelligence")]
+        r1h = "Apprendre"; r1 = [("Ressources", "resources"), ("Glossaire de la cybersécurité", "resources/glossary"), ("Préparation post-quantique — le centre", "pqc"), ("Blog", "blog"), ("Intelligence cryptographique", "crypto-intelligence")]
         r2h = "Offres & entreprise"
         r2 = [("Offres et modèles d'engagement", "pricing"), ("Évaluation PQC — tarifs publiés", "pqc-assessment"), ("Scan TLS gratuit", "pqc-scan"), ("Méthode d'intervention", "method"), ("Assistance", "support"), ("Conformité", "compliance"), ("Démarrer", "get-started")]
     else:
-        r1h = "Learn"; r1 = [("Resources", "resources"), ("Cybersecurity glossary", "resources/glossary"), ("Blog", "blog"), ("Cryptographic Intelligence", "crypto-intelligence")]
+        r1h = "Learn"; r1 = [("Resources", "resources"), ("Cybersecurity glossary", "resources/glossary"), ("Post-quantum readiness — the center", "pqc"), ("Blog", "blog"), ("Cryptographic Intelligence", "crypto-intelligence")]
         r2h = "Plans & company"
         r2 = [("Pricing and engagement models", "pricing"), ("PQC assessment — published fees", "pqc-assessment"), ("Free TLS scan", "pqc-scan"), ("Engagement method", "method"), ("Support", "support"), ("Compliance", "compliance"), ("Get started", "get-started")]
     resources_mega = (
@@ -1289,6 +1289,7 @@ def _footer(loc, path=""):
         nav_h = "Naviguer"
         col_nav = [("Produits", "/products"), ("Solutions", "/solutions"), ("Services", "/services"),
                    ("Méthode", "/method"), ("Intelligence cryptographique", "/crypto-intelligence"),
+                   ("Préparation post-quantique", "/pqc"),
                    ("Ressources", "/resources"), ("Secteurs", "/industries"), ("Partenaires", "/partners")]
         comp_h = "Nous rejoindre"
         col_comp = [("Carrières", "/careers"), ("Offres", "/pricing"),
@@ -1311,6 +1312,7 @@ def _footer(loc, path=""):
         nav_h = "Navigate"
         col_nav = [("Products", "/products"), ("Solutions", "/solutions"), ("Services", "/services"),
                    ("Method", "/method"), ("Cryptographic Intelligence", "/crypto-intelligence"),
+                   ("Post-Quantum Readiness", "/pqc"),
                    ("Resources", "/resources"), ("Industries", "/industries"), ("Partners", "/partners")]
         comp_h = "Join us"
         col_comp = [("Careers", "/careers"), ("Pricing", "/pricing"),
@@ -1378,6 +1380,7 @@ LD_ORG = ('{"@context":"https://schema.org","@type":"Organization","name":"Harch
 _SCENE_BY_PREFIX = [
     ("", "sahara"), ("/products", "earth"), ("/solutions", "sky"),
     ("/crypto-intelligence", "night"), ("/pqc-assessment", "sahara"),
+    ("/pqc", "night"),
     ("/services", "dusk"), ("/industries", "terra"), ("/resources", "night"),
     ("/blog", "night"), ("/partners", "earth"), ("/pricing", "sahara"),
     ("/support", "dusk"), ("/compliance", "earth"), ("/contact", "void"),

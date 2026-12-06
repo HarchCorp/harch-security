@@ -40,6 +40,8 @@ import site_data_sections as SEC
 import site_data_crypto as CR
 import site_data_offers as OFF
 import site_data_scan as SCAN
+import build_pqc  # Chantier 54 (reconstruction) — centre de connaissances PQC
+import build_pqc  # Chantier 54 (reconstruction) — centre de connaissances PQC
 
 OUT = build_site.OUT
 W = build_site.W
@@ -618,6 +620,12 @@ for loc in ("en", "fr"):
     new_entries.append(("/pqc-scan", "1.0"))
 
 # ---------------------------------------------------------------------------
+# Chantier 54 (reconstruction, session 11) : centre de connaissances
+# post-quantique — hub + pages, écrit après les pages v4 de base.
+# ---------------------------------------------------------------------------
+new_entries += build_pqc.build()
+
+# ---------------------------------------------------------------------------
 # v8: site search index — scan built pages, extract title + description
 # ---------------------------------------------------------------------------
 SECTION_LABEL = {
@@ -625,12 +633,12 @@ SECTION_LABEL = {
            "industries": "Secteurs", "resources": "Ressources", "blog": "Blog",
            "partners": "Partenaires", "company": "Entreprise", "home": "Accueil",
            "crypto-intelligence": "Intelligence cryptographique",
-           "pqc-assessment": "Offre"},
+           "pqc-assessment": "Offre", "pqc": "Préparation post-quantique"},
     "en": {"products": "Products", "solutions": "Solutions", "services": "Services",
            "industries": "Industries", "resources": "Resources", "blog": "Blog",
            "partners": "Partners", "company": "Company", "home": "Home",
            "crypto-intelligence": "Cryptographic Intelligence",
-           "pqc-assessment": "Offer"},
+           "pqc-assessment": "Offer", "pqc": "Post-Quantum Readiness"},
 }
 
 def _build_search_index():
