@@ -1043,3 +1043,57 @@ Wordmark unchanged: Harch Security, Figtree 600, `Harch` + lighter `Security`.
 - The tagline registers of §2.4 gain the PQC-first variants: engineered /
   conçue avec rigueur; sourced / sourcée; the published record / le
   registre publié.
+
+## 11 — Chantier 56 addendum: the mark goes « Lattice-Dots H » (2026-12-06)
+
+### 11.1 The decision — the H written in light, not in strokes
+
+Founder direction (session 13): try a Tailscale-style dot-grid mark —
+nine dots, the letter H carried only by which dots are lit. The v56
+« Lattice-Dots H » replaces the v55 stroke-H on the same 3×3 lattice:
+
+- **Nine dots** on the 32-unit viewBox (positions 7/16/25, the same
+  lattice geometry). No strokes, no diamond, no accent node.
+- **Seven dots form the H** — both stems (3 + 3) and the crossbar's
+  center dot — radius 2.8, full currentColor. The letter is written
+  only by light and position: nothing else distinguishes those dots.
+- **Two dots stay faint** — top-center and bottom-center (the two
+  positions the letter does not use), radius 1.7, opacity .3. They keep
+  the lattice readable without competing with the H.
+- **Monochrome everywhere** — every dot is currentColor; the mark works
+  unchanged on ink (ivory dots) and on paper (ink dots). The v55
+  scene-tinted center node (`--sig-node`) is retired: the direction is
+  a calm, minimalist, monochrome H; scene tints continue to live only
+  in hover glows and aurora backgrounds (`--acc-rgb`).
+- **Motion — one calm wave**: the seven H dots breathe in sequence
+  (7 s cycle, .35 s offsets — left stem top→bottom, crossbar center,
+  right stem bottom→top; opacity .82→1, scale 1→1.07). The two faint
+  dots shimmer barely (11 s, opacity .3→.18). Reduced-motion respected
+  (global animation kill already in place). The wave is slow enough to
+  read as breathing, not blinking — verified frame-by-frame (VLM).
+
+### 11.2 Assets regenerated
+
+- `favicon.svg` — ink tile (#0c0c0c, rx 5), seven ivory dots + two
+  faint dots; no accent color at all.
+- `og-default.png` — 1200×630 regenerated (`scripts/gen_og_default.py`):
+  same composition (ink ground, mark left, HARCH SECURITY wordmark, mono
+  tagline « POST-QUANTUM CRYPTOGRAPHY, ENGINEERED END TO END », FIPS
+  203 · 204 · 205 — NIST IR 8547 — free TLS scan, lattice texture
+  right); the acid tagline of v55 becomes ivory (the action-accent no
+  longer lives in the brand surface), the mark is the nine-dot H.
+- In-page `logo_svg()` (template.py) — same geometry, currentColor;
+  used by navbar, vision watermark, join band, footer.
+
+### 11.3 Validation (2026-12-06)
+
+Build 328 pages / sitemap 326 / 0 duplicate; `test_build.sh` 11/11
+URLs; e2e 29/29 (a pre-existing honeypot regression was found and
+fixed during this chantier — the fake-success path was leaking the
+real mailto address into the DOM since the chantier-51 template
+change; the committed e2e expectation « m == '#' » is green again).
+VLM QA five passes, all PASS: mark zoom (H reads, monochrome — the
+gold center dot found in pass 1 was the retired scene tint, fixed),
+light background (ink dots, high contrast), favicon tile, in-context
+nav 1440/390 + footer (sizing, alignment, no layout damage), and the
+three-frame wave check (calm, H legible throughout, no flicker).

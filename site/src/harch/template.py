@@ -85,28 +85,30 @@ import math as _math
 _logo_seq = _it.count(1)
 
 def logo_svg(cls="logo-mark", dark=True, small=False):
-    """« Lattice-H » mark (chantier 55) — the letter H drawn on a lattice of
-    nodes: the geometry that lattice-based cryptography (ML-KEM, ML-DSA)
-    actually computes over. Strokes carry the H; the eight lattice points
-    shimmer slowly; the center node is the only accented element,
-    scene-tinted via CSS (.sig-node uses var(--sig-node)) like before."""
+    """« Lattice-Dots H » mark (chantier 56) — a 3×3 lattice of nine dots
+    where the letter H is drawn only by light: the seven dots forming the
+    two verticals and the crossbar are bright ivory, the two dots outside
+    the letter (top-centre, bottom-centre) stay faint. Tailscale-style
+    dot-grid language applied to the lattice geometry ML-KEM/ML-DSA
+    compute over. The dots breathe in a calm wave via CSS (.sig-*)."""
     next(_logo_seq)
     return (
         '<svg class="%(c)s sig-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">'
-        # lattice — 3×3 grid of points; the ninth (center) is the accent node
-        '<g class="sig-lattice" fill="currentColor">'
-        '<circle cx="7" cy="7" r="0.95"/><circle cx="16" cy="7" r="0.95"/>'
-        '<circle cx="25" cy="7" r="0.95"/><circle cx="7" cy="16" r="0.95"/>'
-        '<circle cx="25" cy="16" r="0.95"/><circle cx="7" cy="25" r="0.95"/>'
-        '<circle cx="16" cy="25" r="0.95"/><circle cx="25" cy="25" r="0.95"/>'
+        # faint lattice — the two dots the letter does not use
+        '<g class="sig-dim" fill="currentColor">'
+        '<circle cx="16" cy="7" r="1.7"/><circle cx="16" cy="25" r="1.7"/>'
         '</g>'
-        # the H — two verticals and the crossbar, rounded, currentColor
-        '<g stroke="currentColor" stroke-width="2.7" stroke-linecap="round">'
-        '<path d="M7 7 V25"/><path d="M25 7 V25"/><path d="M7 16 H25"/>'
+        # the H, written in light — order = the breathing wave:
+        # left stem top→bottom, crossbar, right stem bottom→top
+        '<g class="sig-h" fill="currentColor">'
+        '<circle cx="7" cy="7" r="2.8"/>'
+        '<circle cx="7" cy="16" r="2.8"/>'
+        '<circle cx="7" cy="25" r="2.8"/>'
+        '<circle cx="16" cy="16" r="2.8"/>'
+        '<circle cx="25" cy="25" r="2.8"/>'
+        '<circle cx="25" cy="16" r="2.8"/>'
+        '<circle cx="25" cy="7" r="2.8"/>'
         '</g>'
-        # accent node — center of the lattice, breathes (CSS .sig-node)
-        '<rect class="sig-node" x="14.2" y="14.2" width="3.6" height="3.6"'
-        ' transform="rotate(45 16 16)"/>'
         '</svg>') % {"c": cls}
 
 # ---------------------------------------------------------------------------

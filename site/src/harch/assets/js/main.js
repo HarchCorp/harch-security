@@ -498,8 +498,12 @@
       }
       // Anti-spam passif : honeypot rempli ou soumission quasi instantanée →
       // on fait semblant de réussir (aucune indice pour le robot), rien ne part.
+      // Chantier 56 : le bouton mailto du panneau de succès doit rester mort
+      // sur ce chemin — le template porte l'adresse réelle depuis le chantier
+      // 51, il ne faut pas la livrer au robot dans le DOM du faux succès.
       var hp = form.querySelector("#cf-city");
       if ((hp && hp.value) || (Date.now() - t0) < 2500) {
+        if (mailtoA) mailtoA.setAttribute("href", "#");
         form.hidden = true;
         if (head) head.hidden = true;
         if (ok) ok.hidden = false;

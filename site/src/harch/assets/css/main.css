@@ -27,10 +27,9 @@
   --hairline:#2b2925; --hairline-l:#d8d1c4;
   --white:#fff;
   /* chrome UI neutre : l'« accent » est l'ivoire du texte, pas une couleur.
-     Les scènes teintent hovers glows et nœud logo via --acc-rgb/--sig-node. */
+     Les scènes teintent les hovers glows et fonds aurora via --acc-rgb. */
   --accent:#f3f1ec; --accent-hi:#ffffff; --accent-ink:#141311;
   --acc-rgb:233,228,219;         /* glow neutre par défaut (ivoire) */
-  --sig-node:currentColor;
   /* type */
   --sans:'Figtree',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
   /* shape */
@@ -44,13 +43,13 @@
    Pas UNE couleur de marque : chaque page porte une ambiance. Le chrome
    (boutons, liens, focus) reste neutre ; la teinte douce ne vit que dans
    les hovers glows, le nœud du logo et les fonds aurora/vidéo. ----------- */
-[data-scene="sahara"]{--acc-rgb:216,184,120;--sig-node:#d8b878}
-[data-scene="earth"]{--acc-rgb:193,174,153;--sig-node:#c1ae99}
-[data-scene="sky"]{--acc-rgb:151,180,206;--sig-node:#97b4ce}
-[data-scene="dusk"]{--acc-rgb:186,164,148;--sig-node:#baa494}
-[data-scene="night"]{--acc-rgb:122,129,133;--sig-node:#7a8185}
-[data-scene="terra"]{--acc-rgb:154,124,101;--sig-node:#9a7c65}
-[data-scene="void"]{--acc-rgb:233,228,219;--sig-node:#e9e4db}
+[data-scene="sahara"]{--acc-rgb:216,184,120}
+[data-scene="earth"]{--acc-rgb:193,174,153}
+[data-scene="sky"]{--acc-rgb:151,180,206}
+[data-scene="dusk"]{--acc-rgb:186,164,148}
+[data-scene="night"]{--acc-rgb:122,129,133}
+[data-scene="terra"]{--acc-rgb:154,124,101}
+[data-scene="void"]{--acc-rgb:233,228,219}
 html{font-size:16px}
 @media (max-width:640px){html{font-size:15px}}
 
@@ -1844,25 +1843,29 @@ html.no-js .hero-home .hero-proof,html.no-js .page-hero .hero-copy,html.no-js .p
   -webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);
   mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
 
-/* ---------- Lattice-H — logo animé : le H sur un réseau de points --------- */
-/* Monochrome currentColor ; le nœud central prend la teinte de la scène.   */
+/* ---------- Lattice-Dots H — logo animé : le H écrit en lumière ---------- */
+/* Neuf points ; sept portent le H. Une vague calme descend la tige gauche,  */
+/* traverse la barre, remonte la tige droite. Deux points hors lettre       */
+/* scintillent à peine. currentColor → marche en sombre et en clair.        */
 .sig-mark{display:block}
-.sig-lattice{opacity:.34}
-.sig-lattice circle{transform-box:fill-box;transform-origin:center;
-  animation:sigDot 7.5s ease-in-out infinite}
-.sig-lattice circle:nth-child(2){animation-delay:.9s}
-.sig-lattice circle:nth-child(3){animation-delay:1.8s}
-.sig-lattice circle:nth-child(4){animation-delay:2.7s}
-.sig-lattice circle:nth-child(5){animation-delay:3.6s}
-.sig-lattice circle:nth-child(6){animation-delay:4.5s}
-.sig-lattice circle:nth-child(7){animation-delay:5.4s}
-.sig-lattice circle:nth-child(8){animation-delay:6.3s}
-@keyframes sigDot{0%,100%{opacity:.7}50%{opacity:.22}}
-.sig-node{transform-box:fill-box;transform-origin:center;
-  fill:var(--sig-node,currentColor);
-  animation:sigNode 4.6s ease-in-out infinite}
-@keyframes sigNode{0%,100%{opacity:.85;transform:scale(1)}
-  50%{opacity:1;transform:scale(1.22)}}
+.sig-dim circle{opacity:.3}
+.sig-dim circle:first-child{transform-box:fill-box;transform-origin:center;
+  animation:sigFaint 11s ease-in-out infinite}
+.sig-dim circle:last-child{transform-box:fill-box;transform-origin:center;
+  animation:sigFaint 11s ease-in-out -5.5s infinite}
+@keyframes sigFaint{0%,100%{opacity:.3}50%{opacity:.18}}
+.sig-h circle{transform-box:fill-box;transform-origin:center;
+  animation:sigBreath 7s ease-in-out infinite}
+/* l'onde : tige gauche (haut→bas), barre, tige droite (bas→haut) */
+.sig-h circle:nth-child(1){animation-delay:0s}
+.sig-h circle:nth-child(2){animation-delay:.35s}
+.sig-h circle:nth-child(3){animation-delay:.7s}
+.sig-h circle:nth-child(4){animation-delay:1.05s}
+.sig-h circle:nth-child(5){animation-delay:1.4s}
+.sig-h circle:nth-child(6){animation-delay:1.75s}
+.sig-h circle:nth-child(7){animation-delay:2.1s}
+@keyframes sigBreath{0%,100%{opacity:.82;transform:scale(1)}
+  50%{opacity:1;transform:scale(1.07)}}
 
 /* ---------- Program flow — trois mouvements + boucle fermée ---------------- */
 .prog-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.4rem}
