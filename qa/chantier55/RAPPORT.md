@@ -69,3 +69,22 @@ WEBSITE TRANSFORMATION — Primary focus: Post-Quantum Cryptography (PQC) ».
   vidéo claire — existants, au backlog design (chantiers 33/34).
 - Le méga « Post-Quantum » au-dessus d'un hero très clair : panel translucide
   mesuré du référent ; à réévaluer si le protocole clone l'exige.
+
+## Vérification production (2026-12-06, post-push 504d541)
+
+- Déploiement Vercel observé ~2 min après le push : titre home
+  « Post-quantum cryptography, engineered | Harch Security » en ligne.
+- 10 URLs production vérifiées 200 : /en/, /fr/, /en/pqc, /en/pqc-scan,
+  /en/pqc-assessment, /en/pqc/standards, /favicon.svg (nouveau Lattice-H
+  servi), /assets/og-default.png (régénéré), /sitemap.xml, /robots.txt.
+- DOM production : logo lattice dans la nav, hero POST-QUANTUM, méga
+  Post-Quantum (centre + scan), 6 sections numérotées + « Why the schedule
+  moved », meta description et og:image:alt PQC — tous vérifiés.
+- VLM production (live-home-en-1440, capture 1440) : **PASS** — 4/4/4/4,
+  « No clipped text, no empty grid cells, no broken images ». Trois notes :
+  (1) les deux widgets blog empilés — signature v23 (SCR-004/006),
+  gouvernés par le protocole clone ; (2) « paragraphe tronqué » — faux
+  positif vérifié au DOM (phrase complète : « …backed the call the same
+  day. ») ; (3) répétition scan/tarifs entre hero et section 05 — entonnoir
+  de conversion volontaire (chantier 51).
+- Captures : live/live-home-en-1440.png, live/live-home-en-390.png.
