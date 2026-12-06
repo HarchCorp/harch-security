@@ -324,3 +324,43 @@ contraste, garde anti-hybride — plus désormais **l'inventaire
 couleurs rejouable** (scripts/inventaire_hex_61.py) : le résidu 127
 est la référence ; toute nouvelle couleur brute doit passer par une
 famille documentée.
+
+---
+
+# Chantier 62 — Consolidation responsive & audit typographique (2026-12-06)
+
+L'exigence fondateur « ne pas confondre graisses déclarées et
+téléchargées » a été appliquée par interception réseau réelle.
+
+## Typographie : verdict net
+
+- **Figtree = fonte variable** : 2 fichiers (latin 20 156 o pour les
+  graisses 400-700, latin-ext 10 280 o) ; IBM Plex Mono = 3 fichiers
+  latin. 4-5 woff2 par page, ~65 Ko.
+- **Aucune graisse fantôme** : 400/500/600/700 Figtree et 400/500/600
+  Plex toutes réellement appliquées (croisement computed styles ×
+  réseau). Rien à supprimer.
+- latin-ext téléchargé par anticipation sur EN (10 Ko, CDN partagé) :
+  conservé, complexité > gain.
+- Caractères vérifiés en rendu réel : FR/EN/crypto/scientifique 100 %
+  couverts ; « œ » rendu par Figtree (fonts.check() = faux négatif
+  sur subsets unicode-range, la mesure de largeur fait foi).
+
+## Media queries
+
+89 → 86 blocs : 3 paires adjacentes de même requête fusionnées,
+cascade intacte, pixel 8/8 = 0 px. Les blocs non adjacents restent en
+place (fusion = déplacement = risque cascade pour gain nul).
+
+## Découverte pour le 63
+
+Home = 8,68 Mo dont 8,05 Mo de vidéo (93 %). Les polices sont
+marginales : le levier perf suivant est la vidéo (encodages,
+dimensions servies vs affichées, poster, lazy).
+
+## Nouvelle référence
+
+Inventaire couleurs : **129 occurrences légitimes** (127 du 61 + les
+2 règles light olive de fin 61). Perf avant/après : 0 delta.
+Preuves 62 : pixel 8/8, e2e 29/29, interactions 14/14, matrice
+143/143, garde 0/300.

@@ -412,8 +412,7 @@ p{margin:0}
 .section--light .section-head .lede{color:var(--txt-l-2)}
 .section.alt{background:var(--surface-1)}
 .grid{display:grid;gap:var(--gutter)}
-@media (min-width:1050px){.cards{grid-template-columns:repeat(3,1fr)}}
-@media (min-width:1050px){.term-grid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1050px){.cards{grid-template-columns:repeat(3,1fr)}.term-grid{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:1500px){.term-grid{grid-template-columns:repeat(3,1fr)}}
 .prose{max-width:46rem;font-size:1.0625rem;line-height:1.55;color:var(--txt-d-2);margin-inline:auto}
 .prose p+p{margin-top:1em}
@@ -2346,8 +2345,6 @@ html.no-js .hero-home .hero-proof,html.no-js .page-hero .hero-copy,html.no-js .p
    écart mesuré 32px sous le sous-titre mono. Preuves : qa/chantier51/. */
 @media (min-width:1050px){
   .v23 .hero-home .hero-proof,.v23 .hero-home .hero-links{display:none}
-}
-@media (min-width:1050px){
   .v23 .hero-home .hero-cta{justify-content:center}
 }
 @media (max-width:1049.98px){
@@ -3372,9 +3369,7 @@ html{overflow-x:clip}
 .header-cta .lang-switch:hover{color:var(--txt-d);border-color:rgba(var(--ivory-rgb),.4)}
 @media (max-width:1049.98px){
   .header-cta .lang-switch{display:inline-flex}
-}
-/* mobile : le lang-switch reste visible même si le CTA acide passe au drawer */
-@media (max-width:1049.98px){
+  /* mobile : le lang-switch reste visible même si le CTA acide passe au drawer */
   .header-cta{display:flex;align-items:center;gap:.6rem}
   .header-cta .btn-acid{display:none}   /* le CTA vit dans le drawer mobile */
 }
