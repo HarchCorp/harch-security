@@ -19,15 +19,24 @@ variantes. Le wordmark du lockup est extrait de Figtree (police variable
 Google, axe poids) en chemins SVG par fontTools — lockups autonomes,
 sans dépendance de police.
 
-### 2.2 Les assets produits (13 fichiers)
+### 2.2 Les assets produits — inventaire exact (correction)
 
-- **Racine** : `favicon.svg` (inchangé), `favicon-16.png`, `favicon-32.png`
-  (fallbacks PNG), `apple-touch-icon.png` (180 px, carrelage complet).
+**11 fichiers générés** (le « 13 » de la première version de ce rapport
+était une erreur de comptage incluant favicon.svg, préexistant — voir
+`VERIFICATION.md` §4) :
+
+- **Racine** : `favicon-16.png`, `favicon-32.png` (fallbacks PNG),
+  `apple-touch-icon.png` (180 px, carrelage complet — copie renommée
+  d'`apple-touch-icon-180.png` pour la convention iOS).
 - **Assets** : `icon-192.png`, `icon-512.png` (PWA, zone sûre maskable
   80 %), `apple-touch-icon-180-white.png` (variante claire),
   `mark-dark.svg` / `mark-light.svg` / `mark-mono.svg` (symbole seul),
   `lockup-dark.svg` / `lockup-light.svg` (lockup horizontal avec wordmark
   vectorisé : Harch 600 + Security 400 à .82, cap 12.4/32, gap 11 u).
+
+**12 URL de marque vérifiées en production** (les 11 ci-dessus +
+`favicon.svg` préexistant) : md5 et commandes de re-vérification dans
+`VERIFICATION.md`.
 
 ### 2.3 La règle petite taille
 
@@ -38,7 +47,8 @@ reste lisible dans l'onglet. Documenté §12.2 du doc d'identité.
 ### 2.4 Le câblage
 
 - `_head()` (template.py) : SVG → PNG 32 → PNG 16 → apple-touch 180.
-- `build_site.py` : copie des 13 fichiers vers `dist/`.
+- `build_site.py` : copie les 11 fichiers générés + favicon.svg vers
+  `dist/`.
 - `test_build.sh` : échoue si un fichier manque ou si le lien
   apple-touch est absent du head construit.
 

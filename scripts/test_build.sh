@@ -49,8 +49,9 @@ fi
 for a in assets/css/main.css assets/js/main.js assets/og-default.png favicon.svg robots.txt \
          favicon-16.png favicon-32.png apple-touch-icon.png \
          assets/icon-192.png assets/icon-512.png \
-         assets/mark-dark.svg assets/mark-light.svg \
-         assets/lockup-dark.svg assets/lockup-light.svg; do
+         assets/mark-dark.svg assets/mark-light.svg assets/mark-mono.svg \
+         assets/lockup-dark.svg assets/lockup-light.svg \
+         assets/apple-touch-icon-180-white.png; do
   [ -f "dist/$a" ] || { echo "ASSET MANQUANT : $a"; FAIL=1; }
 done
 grep -q 'rel="apple-touch-icon"' dist/en/index.html || { echo "HEAD : apple-touch-icon absent"; FAIL=1; }

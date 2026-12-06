@@ -1146,6 +1146,8 @@ The 32 px and larger sizes keep the complete nine-dot grid.
 `_head()` now declares the full icon set in order: SVG favicon → PNG 32
 → PNG 16 → apple-touch-icon 180. `build_site.py` copies the root PNGs
 (favicon-16/32, apple-touch-icon.png) and the assets set (PWA icons,
-marks, lockups, white tile). `test_build.sh` fails if any of the 13 icon
-files is missing from `dist/` or the apple-touch link is absent from the
-built head.
+marks, lockups, white tile). `test_build.sh` fails if any of the 12
+brand URLs (11 generated files + favicon.svg) is missing from `dist/`
+or the apple-touch link is absent from the built head. Production
+parity for all 12 URLs is reproducible from `qa/chantier57/VERIFICATION.md`
+(md5 + one-line curl commands).
