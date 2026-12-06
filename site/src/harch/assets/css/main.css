@@ -1844,23 +1844,25 @@ html.no-js .hero-home .hero-proof,html.no-js .page-hero .hero-copy,html.no-js .p
   -webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);
   mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
 
-/* ---------- Signal — logo animé, sans lettres (ondes sonar + nœud) --------- */
-/* Monochrome currentColor ; le nœud prend la teinte de la scène de la page. */
+/* ---------- Lattice-H — logo animé : le H sur un réseau de points --------- */
+/* Monochrome currentColor ; le nœud central prend la teinte de la scène.   */
 .sig-mark{display:block}
-.sig-orbit{transform-box:fill-box;transform-origin:center;
-  animation:sigSpin 36s linear infinite}
-@keyframes sigSpin{to{transform:rotate(360deg)}}
+.sig-lattice{opacity:.34}
+.sig-lattice circle{transform-box:fill-box;transform-origin:center;
+  animation:sigDot 7.5s ease-in-out infinite}
+.sig-lattice circle:nth-child(2){animation-delay:.9s}
+.sig-lattice circle:nth-child(3){animation-delay:1.8s}
+.sig-lattice circle:nth-child(4){animation-delay:2.7s}
+.sig-lattice circle:nth-child(5){animation-delay:3.6s}
+.sig-lattice circle:nth-child(6){animation-delay:4.5s}
+.sig-lattice circle:nth-child(7){animation-delay:5.4s}
+.sig-lattice circle:nth-child(8){animation-delay:6.3s}
+@keyframes sigDot{0%,100%{opacity:.7}50%{opacity:.22}}
 .sig-node{transform-box:fill-box;transform-origin:center;
   fill:var(--sig-node,currentColor);
   animation:sigNode 4.6s ease-in-out infinite}
 @keyframes sigNode{0%,100%{opacity:.85;transform:scale(1)}
   50%{opacity:1;transform:scale(1.22)}}
-.sig-wave{transform-box:fill-box;transform-origin:0 0}
-.sig-w1{animation:sigWave 3.2s ease-out infinite}
-.sig-w2{animation:sigWave 3.2s ease-out .45s infinite}
-.sig-w3{animation:sigWave 3.2s ease-out .9s infinite}
-@keyframes sigWave{0%{opacity:.25}55%{opacity:1}100%{opacity:.25}}
-.brand .sig-orbit{animation-duration:52s}
 
 /* ---------- Program flow — trois mouvements + boucle fermée ---------------- */
 .prog-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.4rem}
@@ -2740,6 +2742,12 @@ body.v23[data-scene="sky"] .page-hero::after{
 
 /* HERO home : titre plus large et plus gras (référence ~2 lignes dominantes) - */
 .v23 .hero-home h1{font-size:clamp(4.6rem,7.2vw,7rem);font-weight:600;letter-spacing:-.02em}
+/* Chantier 55 — mobile : le token mesuré du référent (title-hero 2.5rem
+   ≤ 500 px, docs/design-system-v23-harmattan.md §1.1). Jusqu'ici le min du
+   clamp (4.6rem) faisait déborder les lignes longues (« POST-QUANTUM » =
+   480 px > 390 px mesuré au DOM) ; les anciennes lignes courtes masquaient
+   l'écart entre le CSS et le token documenté. */
+@media (max-width:500px){.v23 .hero-home h1{font-size:2.5rem}}
 
 /* JOIN : panneau sombre droit rétabli, photo nette plein cadre -------------- */
 .v23 .join-scrim{background:none;padding:0}

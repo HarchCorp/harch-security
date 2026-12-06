@@ -85,31 +85,28 @@ import math as _math
 _logo_seq = _it.count(1)
 
 def logo_svg(cls="logo-mark", dark=True, small=False):
-    """« Signal » mark — concentric wave arcs, dashed orbit, living node.
-    Ultra-minimal, letter-free. Monochrome currentColor; the node dot is
-    tinted by the page scene via CSS (.sig-node uses var(--accent))."""
+    """« Lattice-H » mark (chantier 55) — the letter H drawn on a lattice of
+    nodes: the geometry that lattice-based cryptography (ML-KEM, ML-DSA)
+    actually computes over. Strokes carry the H; the eight lattice points
+    shimmer slowly; the center node is the only accented element,
+    scene-tinted via CSS (.sig-node uses var(--sig-node)) like before."""
     next(_logo_seq)
     return (
         '<svg class="%(c)s sig-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">'
-        # dashed orbit — slow rotation (CSS .sig-orbit)
-        '<circle class="sig-orbit" cx="16" cy="16" r="13.2" stroke="currentColor"'
-        ' stroke-opacity=".4" stroke-width="1.1" stroke-dasharray="2.4 5.2"/>'
-        # wave arcs — sonar ping opening up-right, all endpoints on the 45° ray
-        '<g class="sig-wave sig-w1" stroke="currentColor" stroke-width="1.8"'
-        ' stroke-linecap="round" stroke-opacity=".95">'
-        '<path d="M16 16 A 4.6 4.6 0 0 1 19.7 12.3"/></g>'
-        '<g class="sig-wave sig-w2" stroke="currentColor" stroke-width="1.5"'
-        ' stroke-linecap="round" stroke-opacity=".58">'
-        '<path d="M16 16 A 8.6 8.6 0 0 1 22.5 9.5"/></g>'
-        '<g class="sig-wave sig-w3" stroke="currentColor" stroke-width="1.2"'
-        ' stroke-linecap="round" stroke-opacity=".32">'
-        '<path d="M16 16 A 12.6 12.6 0 0 1 25.3 6.7"/></g>'
-        # node — the only warm/colored element, breathes (CSS .sig-node)
-        '<circle class="sig-node" cx="16" cy="16" r="2.1" fill="currentColor"/>'
-        # arrow on the orbit — direction of rotation (CSS .sig-tip)
-        '<path class="sig-tip" d="M13.6 2.9 h4.6 l-1.7 -1.7 m1.7 1.7 l-1.7 1.7"'
-        ' stroke="currentColor" stroke-width="1.3" stroke-linecap="round"'
-        ' stroke-linejoin="round" stroke-opacity=".75" fill="none"/>'
+        # lattice — 3×3 grid of points; the ninth (center) is the accent node
+        '<g class="sig-lattice" fill="currentColor">'
+        '<circle cx="7" cy="7" r="0.95"/><circle cx="16" cy="7" r="0.95"/>'
+        '<circle cx="25" cy="7" r="0.95"/><circle cx="7" cy="16" r="0.95"/>'
+        '<circle cx="25" cy="16" r="0.95"/><circle cx="7" cy="25" r="0.95"/>'
+        '<circle cx="16" cy="25" r="0.95"/><circle cx="25" cy="25" r="0.95"/>'
+        '</g>'
+        # the H — two verticals and the crossbar, rounded, currentColor
+        '<g stroke="currentColor" stroke-width="2.7" stroke-linecap="round">'
+        '<path d="M7 7 V25"/><path d="M25 7 V25"/><path d="M7 16 H25"/>'
+        '</g>'
+        # accent node — center of the lattice, breathes (CSS .sig-node)
+        '<rect class="sig-node" x="14.2" y="14.2" width="3.6" height="3.6"'
+        ' transform="rotate(45 16 16)"/>'
         '</svg>') % {"c": cls}
 
 # ---------------------------------------------------------------------------
@@ -155,7 +152,7 @@ def _head(loc, path, title, desc):
 <meta property="og:image" content="{D}/assets/og-default.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Harch Security — enterprise security, engineered end to end">
+<meta property="og:image:alt" content="Harch Security — post-quantum cryptography, engineered end to end">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="{OG_LOCALE[loc]}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -291,21 +288,18 @@ def _nav(loc, path=""):
         u(loc, "/industries"), esc(ui["buttons"]["see_all_industries"]),
         sol_all)
 
-    # Services mega
-    srv_links = [(s[loc]["title"], s["slug"]) for s in SERVICES]
-    services_mega = '<div class="mega"><div class="mega-cols"><div class="mega-col"><p class="mega-col-h">%s</p><ul>%s<li><a href="%s">%s</a></li></ul></div></div></div>' % (
-        esc(ui["nav"]["services"]), _mega_col(srv_links, loc, "services"),
-        u(loc, "/services"), esc(ui["buttons"]["see_all_services"]))
-
+    # Services mega — chantier 55 : retirée de la barre de navigation (la
+    # branche post-quantique passe en tête) ; les services restent dans le
+    # méga Ressources (colonne « Offres & entreprise ») et dans le pied de page.
     # Resources mega
     if loc == "fr":
         r1h = "Apprendre"; r1 = [("Ressources", "resources"), ("Glossaire de la cybersécurité", "resources/glossary"), ("Préparation post-quantique — le centre", "pqc"), ("Blog", "blog"), ("Intelligence cryptographique", "crypto-intelligence")]
         r2h = "Offres & entreprise"
-        r2 = [("Offres et modèles d'engagement", "pricing"), ("Évaluation PQC — tarifs publiés", "pqc-assessment"), ("Scan TLS gratuit", "pqc-scan"), ("Méthode d'intervention", "method"), ("Assistance", "support"), ("Conformité", "compliance"), ("Démarrer", "get-started")]
+        r2 = [("Services", "services"), ("Offres et modèles d'engagement", "pricing"), ("Évaluation PQC — tarifs publiés", "pqc-assessment"), ("Scan TLS gratuit", "pqc-scan"), ("Méthode d'intervention", "method"), ("Assistance", "support"), ("Conformité", "compliance"), ("Démarrer", "get-started")]
     else:
         r1h = "Learn"; r1 = [("Resources", "resources"), ("Cybersecurity glossary", "resources/glossary"), ("Post-quantum readiness — the center", "pqc"), ("Blog", "blog"), ("Cryptographic Intelligence", "crypto-intelligence")]
         r2h = "Plans & company"
-        r2 = [("Pricing and engagement models", "pricing"), ("PQC assessment — published fees", "pqc-assessment"), ("Free TLS scan", "pqc-scan"), ("Engagement method", "method"), ("Support", "support"), ("Compliance", "compliance"), ("Get started", "get-started")]
+        r2 = [("Services", "services"), ("Pricing and engagement models", "pricing"), ("PQC assessment — published fees", "pqc-assessment"), ("Free TLS scan", "pqc-scan"), ("Engagement method", "method"), ("Support", "support"), ("Compliance", "compliance"), ("Get started", "get-started")]
     resources_mega = (
         '<div class="mega mega-two"><div class="mega-cols">'
         '<div class="mega-col"><p class="mega-col-h">%s</p><ul>%s</ul></div>'
@@ -313,6 +307,33 @@ def _nav(loc, path=""):
         '</div></div>') % (
         esc(r1h), "".join('<li><a href="%s">%s</a></li>' % (u(loc, "/" + p), esc(l)) for l, p in r1),
         esc(r2h), "".join('<li><a href="%s">%s</a></li>' % (u(loc, "/" + p), esc(l)) for l, p in r2))
+
+    # Post-quantum mega — chantier 55 : la branche passe en tête de navigation.
+    # Deux colonnes (Apprendre / Agir) + bande de fermeture vers le centre et
+    # la branche, sur le modèle des autres méga (SCR-003).
+    if loc == "fr":
+        q1h = "Apprendre"
+        q1 = [("Le centre de connaissances", "pqc"), ("Normes NIST — FIPS 203, 204, 205", "pqc/standards"), ("Calendrier de la migration", "pqc/timeline"), ("Les algorithmes, en détail", "pqc/algorithms"), ("Cryptanalyse par IA — ce qui a changé", "pqc/ai"), ("Réglementation et échéances", "pqc/regulatory"), ("Questions fréquentes", "pqc/faq")]
+        q2h = "Agir"
+        q2 = [("Scan TLS gratuit", "pqc-scan"), ("Évaluation PQC — tarifs publiés", "pqc-assessment"), ("Feuille de route de migration", "pqc/roadmap"), ("Laboratoire TLS pas à pas", "pqc/tutorial"), ("Cloud, comparés", "pqc/cloud")]
+        q_all = "Le centre de connaissances"; q_sec = "Intelligence cryptographique"
+    else:
+        q1h = "Learn"
+        q1 = [("The knowledge center", "pqc"), ("NIST standards — FIPS 203, 204, 205", "pqc/standards"), ("The migration timeline", "pqc/timeline"), ("Inside the algorithms", "pqc/algorithms"), ("AI cryptanalysis — what changed", "pqc/ai"), ("Regulation and deadlines", "pqc/regulatory"), ("Frequently asked questions", "pqc/faq")]
+        q2h = "Act"
+        q2 = [("Free TLS scan", "pqc-scan"), ("PQC assessment — published fees", "pqc-assessment"), ("Migration roadmap", "pqc/roadmap"), ("A TLS lab, step by step", "pqc/tutorial"), ("Clouds, compared", "pqc/cloud")]
+        q_all = "The knowledge center"; q_sec = "Cryptographic Intelligence"
+    q_band = ('<div class="mega-all"><a class="mega-all-main" href="%s">%s</a>'
+              '<a href="%s">%s <span aria-hidden="true">↗</span></a></div>') % (
+        u(loc, "/pqc"), esc(q_all), u(loc, "/crypto-intelligence"), esc(q_sec))
+    pqc_mega = (
+        '<div class="mega mega-two"><div class="mega-cols">'
+        '<div class="mega-col"><p class="mega-col-h">%s</p><ul>%s</ul></div>'
+        '<div class="mega-col"><p class="mega-col-h">%s</p><ul>%s</ul></div>'
+        '</div>%s</div>') % (
+        esc(q1h), "".join('<li><a href="%s">%s</a></li>' % (u(loc, "/" + p), esc(l)) for l, p in q1),
+        esc(q2h), "".join('<li><a href="%s">%s</a></li>' % (u(loc, "/" + p), esc(l)) for l, p in q2),
+        q_band)
 
     # Partners mega
     part_links = [(p[loc]["title"], p["slug"]) for p in M.PARTNERS]
@@ -338,8 +359,8 @@ def _nav(loc, path=""):
              (("Support" if loc == "en" else "Assistance"), "support"),
              (f["privacy"], "privacy"), (f["terms"], "terms")])))
 
-    # v23 pass 9 (SCR-004/006) : navbar référence = 4 liens simples.
-    # Partners & Company restent joignables (footer + ressources).
+    # v23 pass 9 (SCR-004/006) : navbar référence = liens simples.
+    # Chantier 55 : Post-quantum en tête — la branche est le sujet du site.
     def item(label, href, mega, current=False, open_rest=False):
         cur = ' is-current' if current else ''
         op = ' open' if open_rest else ''
@@ -351,10 +372,12 @@ def _nav(loc, path=""):
         return p == prefix or p.startswith(prefix + "/")
 
     return ('<nav class="nav" aria-label="Main">' +
+            item(ui["nav"]["post_quantum"], u(loc, "/pqc"), pqc_mega,
+                 current=_cur("/pqc") or path == "/crypto-intelligence",
+                 open_rest=(path == "/pqc")) +
             item(ui["nav"]["products"], u(loc, "/products"), products_mega,
                  current=_cur("/products"), open_rest=(path == "/products")) +
             item(ui["nav"]["solutions"], u(loc, "/solutions"), solutions_mega, current=_cur("/solutions")) +
-            item(ui["nav"]["services"], u(loc, "/services"), services_mega, current=_cur("/services")) +
             item(ui["nav"]["resources"], u(loc, "/resources"), resources_mega, current=_cur("/resources")) +
             '</nav>')
 
@@ -755,15 +778,19 @@ def faq(items):
 # ---------------------------------------------------------------------------
 # Vision statement section (light, centered, watermark — reference signature)
 def vision_section(loc, statement):
+    """Manifeste (clair, centré, filigrane — signature du référent).
+    Chantier 55 : le widget pointe sur la note d'inventaire cryptographique
+    (l'article opérationnel du sujet du site) au lieu de la note Zero Trust
+    générique — la page d'accueil est post-quantique d'abord."""
     if loc == "fr":
         k = "Notre vision"
         w_label = "Blog"
-        w_title = "Zero Trust : cinq phases qui comptent"
+        w_title = "Inventaire cryptographique : où se cache vraiment RSA"
         w_close = "Fermer"
     else:
         k = "Our vision"
         w_label = "Blog"
-        w_title = "Zero Trust: five phases that matter"
+        w_title = "Cryptographic inventory: where RSA actually hides"
         w_close = "Close"
     mark = ('<div class="vision-mark">%s</div>' % logo_svg("vm", dark=False, small=True))
     # v23 pass 9 (SCR-006) : widget blog compact haut-droit sur la section
@@ -774,7 +801,7 @@ def vision_section(loc, statement):
               '<span class="widget-blog-thumb" aria-hidden="true"><img src="/assets/video/still-cnc-02.jpg" alt=""></span>'
               '<button class="widget-blog-x" data-widget-close aria-label="%s" type="button"></button>'
               '</aside>') % (
-        u(loc, "/blog/zero-trust-five-phases"), esc(w_label), esc(w_title), esc(w_close))
+        u(loc, "/blog/cryptographic-inventory-where-rsa-hides"), esc(w_label), esc(w_title), esc(w_close))
     return ('<section class="vision-sec reveal"><div class="container">'
             '<p class="eyebrow">%s</p>'
             '<p class="vision-statement">%s</p>%s%s</div></section>') % (

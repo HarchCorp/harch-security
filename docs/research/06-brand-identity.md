@@ -980,3 +980,66 @@ all subsidiaries, deviation forbidden).**
   `docs/00,02,07,08,10` and ADR-006.
 - The document is bilingual by rule: EN is the reference language; FR
   sections are native French, not translations, per §2.2.
+
+---
+
+## 10 — Chantier 55 addendum: the post-quantum identity layer (2026-12-06)
+
+### 10.1 The decision — PQC-first
+
+The site's center of gravity is now post-quantum cryptography. This is an
+identity decision, not a content decision: the homepage, the navigation and
+the meta identity all lead with the cryptographic transition; the seven-domain
+security program remains, explicitly positioned as the secondary layer
+("Post-quantum is the subject; it is not the whole of security"). The
+homepage hero states the position in three words: POST-QUANTUM SECURITY,
+ENGINEERED — the engineering register of §1.4 (sliders toward "engineered /
+measured"), the honesty rules of §3.4 applied unchanged (every claim still
+sourced, no invented clients, no fabricated track record).
+
+### 10.2 The mark — « Lattice-H » (implemented, replaces « Signal »)
+
+The v22 « Signal » mark (sonar arcs + orbit + node) was abstract and
+interchangeable. The v55 « Lattice-H » mark is ownable and on-subject:
+
+- **The letter H** — for Harch — drawn as two verticals and a crossbar,
+  rounded caps, stroke 2.7 units on a 32-unit viewBox. Legible at 16 px
+  (favicon), strong at 2.3 rem (navbar), watermark-scale on the vision
+  section.
+- **The lattice** — the 3×3 grid of points the H is drawn over: the actual
+  geometry family (lattices, module lattices) that ML-KEM (FIPS 203) and
+  ML-DSA (FIPS 204) compute over. The mark is not a decorated shield or a
+  padlock; it is the mathematics, drawn.
+- **The accent node** — the ninth lattice point, the center of the
+  crossbar, as a rotated square (the harmattan ■ at 45°). Monochrome
+  currentColor everywhere else; the node alone takes the scene tint
+  (`--sig-node`) and the breathing animation, exactly as before.
+- **Motion** — the eight lattice points shimmer in a slow stagger
+  (7.5 s cycle, 0.9 s offsets), the node breathes (4.6 s). No orbit, no
+  sonar gimmick; reduced-motion respected.
+
+Wordmark unchanged: Harch Security, Figtree 600, `Harch` + lighter `Security`.
+
+### 10.3 Assets regenerated
+
+- `favicon.svg` — ink tile (#0c0c0c, rx 5), ivory lattice H, acid node
+  (#fcff55 — the CTA accent, §1 of the v23 rules: acid is reserved for the
+  action layer, and favicon is the brand's action surface).
+- `og-default.png` — 1200×630 regenerated (`scripts/gen_og_default.py`):
+  ink ground, Lattice-H at 9.2 px/unit left, HARCH SECURITY wordmark,
+  acid mono tagline « POST-QUANTUM CRYPTOGRAPHY, ENGINEERED END TO END »,
+  FIPS 203 · 204 · 205 — NIST IR 8547 — free TLS scan line, lattice
+  texture in the right margin.
+- In-page `logo_svg()` (template.py) — same geometry, currentColor +
+  scene-tinted node; used by navbar, vision watermark and join band.
+
+### 10.4 Identity consequences (EN/FR parity maintained)
+
+- Navbar: « Post-Quantum / Post-quantique » is the first item (two-column
+  mega: Learn/Act), ahead of Products; Services moved into the Resources
+  mega (footer unchanged).
+- Home title/meta: « Post-quantum cryptography, engineered | Harch
+  Security » / « Cryptographie post-quantique, conçue avec rigueur | ... ».
+- The tagline registers of §2.4 gain the PQC-first variants: engineered /
+  conçue avec rigueur; sourced / sourcée; the published record / le
+  registre publié.

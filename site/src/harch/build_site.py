@@ -6,6 +6,7 @@ import template as T
 from template import (esc, u, page, hero, section, cards, link_cards, list_block, faq, breadcrumb, icon, GROUP_ICON, stats_band, promo_cards)
 import site_data_core as C
 import site_data_misc as M
+import site_data_pqc as PQCD
 import site_data_solutions as SOL
 import site_data_services as SRV
 import site_data_glossary as GL
@@ -745,121 +746,192 @@ def _zigzag_row(loc, i, data):
             u(loc, link_h), esc(link), also, _ZZ_SVGS[_ZZ_ART[i]])
 
 def render_home(loc):
-    h = M.HOME[loc]; ui = C.UI[loc]
-    n_prods = len(PRODUCTS); n_ind = len(INDUSTRIES)
+    """Chantier 55 — la page d'accueil devient la porte du sujet : la
+    transition post-quantique. Toutes les affirmations proviennent du
+    contenu sourcé du centre de connaissances (site_data_pqc) ; le
+    programme général (7 domaines) reste en position secondaire (rail).
+    Le CTA primaire reste le chemin d'argent vivant (chantier 51) :
+    scan gratuit → offre à tarifs publiés."""
+    Q = PQCD.PQC_HUB[loc]; S = PQCD.PQC_SHARED[loc]
+    # — hero 3 lignes uppercase (v23), sous-titre mono, preuve mesurée
     if loc == "fr":
-        hero_lines = ["Sécurité", "qui se", "|prouve"]
-        hero_sub = ["Un programme mesurable,", "de bout en bout"]
-        ed_s = ("Harch couvre les sept domaines de sécurité — réseau, SASE et Zero Trust, terminaux, opérations, "
-                "cloud, identités et IA — avec des produits, des solutions et des services qui se renforcent.")
-        vision = ("Harch Security conçoit, déploie et opère des programmes de sécurité qui se mesurent : "
-                  "des contrôles explicites, une détection prouvée, une réponse qui tient ses délais — "
-                  "sans jamais promettre ce qui ne se vérifie pas.")
-        bring_t = "Ce que Harch peut faire pour vous"
-        bring_s = "Six résultats concrets, et la trajectoire pour les atteindre."
-        news_t = "Actualités et ressources"
-        news_s = "Notes éducatives et références de l'équipe Harch Security."
-        read = "Lire l'article"
-    else:
-        hero_lines = ["SECURITY", "THAT", "|PROVES"]
-        hero_sub = ["one measurable program,", "end to end"]
-        ed_s = ("Harch covers the seven security domains — network, SASE and Zero Trust, endpoint, operations, "
-                "cloud, identity and AI — with products, solutions and services that reinforce each other.")
-        vision = ("Harch Security designs, deploys and operates security programs that can be measured: "
-                  "explicit controls, proven detection, response that holds its deadlines — never "
-                  "promising what cannot be verified.")
-        bring_t = "What Harch can do for you"
-        bring_s = "Six concrete outcomes, and the path to reach them."
-        news_t = "News and resources"
-        news_s = "Educational notes and references from the Harch Security team."
-        read = "Read the article"
-    proof = ["%d domaines" % 7 if loc == "fr" else "7 domains",
-             "%d+ capacités" % n_prods if loc == "fr" else "%d+ capabilities" % n_prods,
-             "%d secteurs" % n_ind if loc == "fr" else "%d industries" % n_ind]
-    # 1 — cinematic hero with floating news card + domain links
-    # Chantier 30 : le widget blog met en avant la dernière note — l'analyse
-    # du rapport NIST IR 8547 final (27 octobre 2026).
-    # Chantier 51 : le CTA primaire du hero pointe sur le chemin d'argent vivant
-    # (scan gratuit → offre à tarifs publiés), pas sur la démo du programme en
-    # développement. Étiquettes de la famille mesurée de l'offre (build_v4).
-    if loc == "fr":
+        hero_lines = ["SÉCURITÉ", "POST-QUANTIQUE", "|CONÇUE"]
+        hero_sub = ["des normes FIPS 203/204/205 au scan TLS en direct —",
+                    "la migration, conçue de bout en bout"]
+        proof = ["FIPS 203 · 204 · 205 — normatisées",
+                 "scan TLS gratuit — en direct",
+                 "centre de connaissances — 13 pages, EN/FR"]
         hero_cta_primary = "Scanner un point de terminaison"
         hero_cta_secondary = "Évaluation PQC — tarifs publiés"
-    else:
-        hero_cta_primary = "Scan one endpoint free"
-        hero_cta_secondary = "PQC assessment — published fees"
-    if loc == "fr":
+        vision = ("Harch Security est construite autour de la transition que toute "
+                  "l'industrie doit maintenant opérer — de RSA et des courbes elliptiques "
+                  "vers les normes post-quantiques du NIST. Nous publions le centre de "
+                  "connaissances, la méthodologie de migration et les outils qui "
+                  "fonctionnent : chaque affirmation sourcée, aucun client inventé, "
+                  "aucun passé fabriqué. Le programme de sécurité au complet — sept "
+                  "domaines, du réseau à l'IA — reste sur ce site, conçu selon la "
+                  "même exigence de preuve.")
+        wave_t = "Pourquoi le calendrier a bougé"
+        wave_s = ("Juin–décembre 2026 : la migration est passée du sujet de "
+                  "planification à l'obligation datée.")
+        wave_p = ("Trois mouvements dans le registre publié. L'Executive Order 14412 "
+                  "fixe les échéances fédérales : établissement de clé post-quantique "
+                  "fin 2030, signatures fin 2031, migration complète en 2035. NIST IR "
+                  "8547, finalisé le 27 octobre, rend les dates générales : algorithmes "
+                  "vulnérables au quantique dépréciés après 2030, interdits après "
+                  "2035, quelle que soit la taille de clé. Puis, le 2 décembre, la NSA, "
+                  "la CISA et l'ONCD demandent d'accélérer immédiatement — en citant "
+                  "les progrès de l'IA à côté du quantique — et huit grands acteurs "
+                  "technologiques appuient l'appel le même jour.")
+        std_t = "Les normes qui remplacent RSA et l'ECC"
+        act_t = "Passer à l'action"
+        prog_t = "Le reste du programme"
+        prog_s = ("Le post-quantique est le sujet ; il n'est pas toute la sécurité. "
+                  "Les sept domaines couvrent le reste du patrimoine.")
+        prog_p = ("Chaque domaine porte sa propre carte de capacités, et chaque page "
+                  "porte ses étiquettes d'honnêteté : ce qui est implémenté, ce qui "
+                  "est en développement, ce qui est long terme. Le programme se "
+                  "parcourt comme le centre : domaine par domaine, preuve après "
+                  "preuve.")
+        news_t = "Notes et références"
+        news_s = "Les notes éducatives de la branche, du registre au terrain."
+        read = "Lire la note"
+        b1 = "Note"; b2 = "Référence"
+        g_d = "%d termes de référence, définis clairement." % len(GL.GLOSSARY)
+        d1 = "Le rapport NIST final déprécie RSA et ECDSA après 2030 — voici ce que ça change."
+        d2 = "Les certificats sont la fraction visible. Le plan de migration doit trouver le reste."
+        t1 = "NIST IR 8547 est final : ce que disent vraiment les échéances 2030 et 2035"
+        t2 = "Inventaire cryptographique : où se cache vraiment RSA dans l'entreprise moderne"
+        t3 = "Glossaire de la cybersécurité"
+        browse = "Parcourir"
         news = (u(loc, "/blog/nist-ir-8547-what-changes"), "Blog",
                 "NIST IR 8547 est final : ce que disent vraiment les échéances 2030 et 2035")
     else:
+        hero_lines = ["POST-QUANTUM", "SECURITY", "|ENGINEERED"]
+        hero_sub = ["from NIST FIPS 203/204/205 to a live TLS scan —",
+                    "the migration, engineered end to end"]
+        proof = ["FIPS 203 · 204 · 205 — standardized",
+                 "free TLS scan — live on this site",
+                 "knowledge center — 13 pages, EN/FR"]
+        hero_cta_primary = "Scan one endpoint free"
+        hero_cta_secondary = "PQC assessment — published fees"
+        vision = ("Harch Security is built around the transition the whole industry "
+                  "must now make — from RSA and elliptic curves to NIST's "
+                  "post-quantum standards. We publish the knowledge center, the "
+                  "migration methodology and the working tools: every claim "
+                  "sourced, no invented clients, no fabricated track record. The "
+                  "broader security program — seven domains, from network to AI — "
+                  "stays on this site, engineered to the same standard of proof.")
+        wave_t = "Why the schedule moved"
+        wave_s = ("June–December 2026: migration went from a planning topic to a "
+                  "dated obligation.")
+        wave_p = ("Three moves in the published record. Executive Order 14412 set the "
+                  "federal deadlines — post-quantum key establishment by end-2030, "
+                  "signatures by end-2031, full migration by 2035. NIST IR 8547, "
+                  "finalized October 27, made the retirement dates general: "
+                  "quantum-vulnerable algorithms deprecated after 2030, disallowed "
+                  "after 2035, regardless of key size. Then, on December 2, the "
+                  "NSA, CISA and the ONCD told organizations to accelerate "
+                  "immediately — citing advances in AI alongside quantum computing — "
+                  "and eight major technology companies backed the call the same "
+                  "day.")
+        std_t = "The standards that replace RSA and ECC"
+        act_t = "Where to start"
+        prog_t = "The rest of the program"
+        prog_s = ("Post-quantum is the subject; it is not the whole of security. "
+                  "The seven domains cover the rest of the estate.")
+        prog_p = ("Each domain carries its own map of capabilities, and every page "
+                  "carries its honesty labels: what is implemented, what is in "
+                  "development, what is long-term. The program reads like the "
+                  "knowledge center does — domain by domain, proof after proof.")
+        news_t = "Notes and references"
+        news_s = "Educational notes from the branch — from the record to the estate."
+        read = "Read the note"
+        b1 = "Article"; b2 = "Reference"
+        g_d = "%d reference terms, clearly defined." % len(GL.GLOSSARY)
+        d1 = "The final NIST report deprecates RSA and ECC after 2030 — here is what changes."
+        d2 = "Certificates are the visible fraction. The migration plan has to find the rest."
+        t1 = "NIST IR 8547 is final: what the 2030 and 2035 deadlines actually say"
+        t2 = "Cryptographic inventory: where RSA actually hides in a modern enterprise"
+        t3 = "Cybersecurity glossary"
+        browse = "Browse"
         news = (u(loc, "/blog/nist-ir-8547-what-changes"), "Blog",
                 "NIST IR 8547 is final: what the 2030 and 2035 deadlines actually say")
+    # 1 — cinematic hero, CTAs = chemin d'argent vivant (chantier 51)
     body = T.hero_home(loc, hero_lines, hero_sub, proof,
                        u(loc, "/pqc-scan"), hero_cta_primary,
                        u(loc, "/pqc-assessment"), hero_cta_secondary,
                        news)
-    # 2 — (v21: ticker et bandeau posture supprimés)
-    # 2b — (v21: strip vidéo supprimé)
-    # 3 — vision statement (light)
+    # 2 — vision statement (light) — l'identité, PQC d'abord
     body += T.vision_section(loc, vision)
-    # 4 — two-layer diagram + architecture explorer (dark)
-    body += T.layer_diagram(loc)
-    body += _architecture_section(loc)
-    # 4b — (v21: bandeau « Posture IA » supprimé)
-    # 5 — products domain rail
-    body += T.domain_rail(loc)
-    # 6 — editorial stats (light)
-    body += ('<section class="section editorial reveal"><div class="container">'
-             '<div class="section-head head-center"><h2>%s</h2><p class="lede">%s</p></div>'
-             '%s</div></section>') % (
-        esc("The program, in numbers" if loc == "en"
-            else "Le programme, en chiffres"),
-        esc(ed_s), stats_band(loc, bare=True))
-    # 7 — outcomes (light)
-    if loc == "fr":
-        bring = [("Moderniser l'accès à distance", "/solutions/sase-adoption",
-                  "Un accès explicite et vérifié à chaque application interne, au principe du moindre privilège."),
-                 ("Stopper le ransomware", "/solutions/ransomware-defense",
-                  "Casser toute la chaîne d'attaque : accès initial, mouvement latéral, chiffrement massif, extorsion."),
-                 ("Moderniser le SOC", "/solutions/soc-modernization",
-                  "De la file d'alertes à l'ingénierie de détection : un SOC qui accélère chaque trimestre."),
-                 ("Migrer vers le cloud en sécurité", "/solutions/cloud-migration-security",
-                  "Migrer vite sans importer les modèles de risque du sur site."),
-                 ("Sécuriser l'IA générative", "/solutions/secure-ai-adoption",
-                  "Une adoption de l'IA sûre, pour les outils des équipes comme pour les applications publiques."),
-                 ("Sécuriser la main-d'œuvre hybride", "/solutions/hybrid-workforce-security",
-                  "Un modèle de sécurité qui suit l'utilisateur — bureau, domicile ou aéroport.")]
-    else:
-        bring = [("Modernize remote access", "/solutions/sase-adoption",
-                  "Explicit, verified access to every internal application, on a least-privilege basis."),
-                 ("Stop ransomware", "/solutions/ransomware-defense",
-                  "Break the whole attack chain: initial access, lateral movement, mass encryption, extortion."),
-                 ("Modernize the SOC", "/solutions/soc-modernization",
-                  "From alert queue to detection engineering: a SOC that gets faster every quarter."),
-                 ("Migrate to the cloud safely", "/solutions/cloud-migration-security",
-                  "Move fast without importing on-prem risk models into your cloud estate."),
-                 ("Secure generative AI", "/solutions/secure-ai-adoption",
-                  "A safe adoption of AI, for internal tools and public-facing applications alike."),
-                 ("Secure the hybrid workforce", "/solutions/hybrid-workforce-security",
-                  "A security model that follows the user — office, home or airport.")]
-    body += section(bring_t, link_cards([(u(loc, hh), t, d) for t, hh, d in bring]),
-                    cls="section--light", sub=bring_s)
-    # 8 — diagnostic wizard (light)
-    body += _diag_module(loc)
-    # 9 — services (dark)
-    srv = [(u(loc, "/services/" + s["slug"]), s[loc]["title"], s[loc]["claim"]) for s in SERVICES[:6]]
-    body += section(C.UI[loc]["nav"]["services"], link_cards(srv), sub=h["services_intro"])
-    # 10 — news cards (blog)
-    if loc == "fr":
-        b1 = "Article"; b2 = "Référence"
-        g_d = "%d termes de référence, définis clairement." % len(GLOSSARY)
-        d1 = "Le rapport NIST final déprécie RSA et ECDSA après 2030 — voici ce que ça change."
-        d2 = "Préparer, détecter et répondre — la chaîne complète, étape par étape."
-    else:
-        b1 = "Article"; b2 = "Reference"
-        g_d = "%d reference terms, clearly defined." % len(GLOSSARY)
-        d1 = "The final NIST report deprecates RSA and ECC after 2030 — here is what changes."
-        d2 = "Prepare, detect and respond — the full chain, step by step."
+    # — sections numérotées, système du centre de connaissances (pqc-sec)
+    _n = [0]
+    def _num(title, inner, cls="", sub=None):
+        _n[0] += 1
+        sub_html = '<p class="lede">%s</p>' % esc(sub) if sub else ""
+        return ('<section class="section reveal pqc-sec %s"><div class="container">'
+                '<div class="section-head pqc-head"><span class="pqc-n" aria-hidden="true">%02d</span>'
+                '<div><h2>%s</h2>%s</div></div>%s</div></section>') % (
+            cls, _n[0], esc(title), sub_html, inner)
+    def _prose(paras):
+        return '<div class="prose">%s</div>' % "".join('<p>%s</p>' % esc(p) for p in paras)
+    def _pq(slug):
+        return "/pqc" if slug == "hub" else "/pqc/" + slug
+    # convention du site (chantier 54, _sources_section) : 4 cartes → grille
+    # 2×2 complète, 2 cartes → 2 colonnes — jamais de rangée orpheline en 3
+    # colonnes ; 3 cartes → la grille standard de 3.
+    def _link_cards(items):
+        cls = "grid cards cards-2" if len(items) in (2, 4) else "grid cards"
+        cells = []
+        for href, t, d in items:
+            cells.append('<a class="card card-link" href="%s"><span class="card-ico">%s</span>'
+                         '<h3>%s</h3><p>%s</p><span class="card-more" aria-hidden="true">↗</span></a>'
+                         % (esc(href), icon(T.SECTION_ICON[len(cells) % len(T.SECTION_ICON)]),
+                            esc(t), esc(d or "")))
+        return '<div class="%s">%s</div>' % (cls, "".join(cells))
+    # 3 — 01 · pourquoi maintenant : la vague de décembre (contenu sourcé du hub).
+    # Chantier 55 (VLM QA) : la carte « ai » vit déjà dans la section normes
+    # (found_cards) — ici elle ferait doublon ; la page FAQ porte la question
+    # « les résultats d'IA de décembre 2026 ont-ils cassé RSA ? ».
+    inner = _prose([wave_p])
+    inner += list_block(Q["cal_items"])
+    wave_cards = [("timeline", PQCD.PQC_PAGES["timeline"][loc]["title"],
+                   PQCD.PQC_PAGES["timeline"][loc]["claim"]),
+                  ("faq", PQCD.PQC_PAGES["faq"][loc]["title"],
+                   PQCD.PQC_PAGES["faq"][loc]["claim"])]
+    inner += _link_cards([(u(loc, _pq(s)), t, c) for s, t, c in wave_cards])
+    body += _num(wave_t, inner, sub=wave_s)
+    # 4 — 02 · les normes (fondations du hub — cartes sourcées)
+    items = [(u(loc, _pq(slug)), t, d) for slug, t, d in Q["found_cards"]]
+    body += _num(std_t, _link_cards(items), cls="alt", sub=Q["found_s"])
+    # 5 — 03 · la pratique (roadmap, laboratoire, cloud)
+    items = [(u(loc, _pq(slug)), t, d) for slug, t, d in Q["prac_cards"]]
+    body += _num(Q["prac_t"], _link_cards(items), sub=Q["prac_s"])
+    # 6 — 04 · le contexte entreprise (secteurs)
+    items = [(u(loc, _pq(slug)), t, d) for slug, t, d in Q["ent_cards"]]
+    body += _num(Q["ent_t"], _link_cards(items), cls="alt", sub=Q["ent_s"])
+    # 7 — 05 · où commencer : les trois entrées opérationnelles (scan, offre, contact)
+    items = [(u(loc, href), t, d) for href, t, d in S["next_cards"]]
+    body += _num(act_t, _link_cards(items), sub=S["next_s"])
+    # 8 — 06 · le reste du programme (position secondaire assumée)
+    inner = _prose([prog_p])
+    inner += _link_cards([
+        (u(loc, "/products"), "Products — seven domains" if loc == "en" else "Produits — sept domaines",
+         "31+ capabilities, domain by domain, each page carrying its honesty labels."
+         if loc == "en" else
+         "31+ capacités, domaine par domaine, chaque page portant ses étiquettes d'honnêteté."),
+        (u(loc, "/solutions"), "Solutions — eight paths" if loc == "en" else "Solutions — huit trajectoires",
+         "Outcome-first journeys across the estate."
+         if loc == "en" else "Des trajectoires orientées résultat sur l'ensemble du patrimoine."),
+        (u(loc, "/services"), "Services" if loc == "en" else "Services",
+         "Ten engagement models, from assessment to 24/7 response."
+         if loc == "en" else "Dix modèles d'engagement, de l'évaluation à la réponse 24/7."),
+    ])
+    body += _num(prog_t, inner, cls="alt", sub=prog_s)
+    # (chantier 55, VLM QA : le rail produits reste sur le hub /products —
+    # ici il faisait doublon avec la section numérotée et laissait une bande
+    # vide asymétrique ; la présence compacte suffit au positionnement.)
+    # 9 — notes et références : le registre derrière la transition
     news_cards = (
         '<div class="term-grid">'
         '<article class="term-card"><a href="%s"><span class="badge badge--acc">%s</span>'
@@ -873,19 +945,16 @@ def render_home(loc):
         '<span class="promo-link">%s <span aria-hidden="true">↗</span></span></a></article>'
         '</div>') % (
         u(loc, "/blog/nist-ir-8547-what-changes"), esc(b1),
-        esc("NIST IR 8547 est final : ce que disent vraiment les échéances 2030 et 2035" if loc == "fr" else "NIST IR 8547 is final: what the 2030 and 2035 deadlines actually say"),
-        esc(d1), esc("03 Dec 2026" if loc == "en" else "3 déc. 2026"), esc(read),
-        u(loc, "/blog/ransomware-defense-fundamentals"), esc(b1),
-        esc("Défense contre le ransomware : préparer, détecter, répondre" if loc == "fr" else "Ransomware defense: prepare, detect, respond"),
-        esc(d2), esc("27 Oct 2026" if loc == "en" else "27 oct. 2026"), esc(read),
+        esc(t1), esc(d1), esc("03 Dec 2026" if loc == "en" else "3 déc. 2026"), esc(read),
+        u(loc, "/blog/cryptographic-inventory-where-rsa-hides"), esc(b1),
+        esc(t2), esc(d2), esc("03 Dec 2026" if loc == "en" else "3 déc. 2026"), esc(read),
         u(loc, "/resources/glossary"), esc(b2),
-        esc("Glossaire de la cybersécurité" if loc == "fr" else "Cybersecurity glossary"),
-        esc(g_d), esc("Parcourir" if loc == "fr" else "Browse"))
+        esc(t3), esc(g_d), esc(browse))
     body += section(news_t, news_cards, sub=news_s, cls="alt")
-    # 11 — join band
+    # 10 — join band
     body += T.join_band(loc)
-    home_title = ("Harch Security — sécurité d'entreprise, de bout en bout" if loc == "fr"
-                  else "Harch Security — enterprise security, end to end")
+    home_title = ("Cryptographie post-quantique, conçue avec rigueur" if loc == "fr"
+                  else "Post-quantum cryptography, engineered")
     return page(loc, "", home_title, C.UI[loc]["meta_desc_home"], body, [], is_home=True)
 
 def render_products_hub(loc):

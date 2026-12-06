@@ -15,6 +15,7 @@ SITE = {
 UI = {
     "en": {
         "nav": {
+            "post_quantum": "Post-Quantum",
             "products": "Products",
             "solutions": "Solutions",
             "industries": "Industries",
@@ -26,7 +27,7 @@ UI = {
             "incident": "24/7 incident response",
             "under_attack": "Under attack?",
             "get_started": "Get started",
-            "tagline": "Enterprise security — network, cloud, endpoint, identity and AI",
+            "tagline": "Post-quantum cryptography — standards, migration and tools",
         },
         "home": "Home",
         "buttons": {
@@ -85,7 +86,7 @@ UI = {
         },
         "breadcrumb_aria": "Breadcrumb",
         "skip": "Skip to content",
-        "meta_desc_home": "Harch Security — enterprise security across network, cloud, endpoint, identity and AI. Products, solutions and 24/7 incident response services.",
+        "meta_desc_home": "Harch Security — post-quantum cryptography, engineered: the NIST standards explained, a migration methodology that starts with inventory, a free TLS scan and published-fee assessments.",
         "search_placeholder": "Filter products…",
         "filter_all": "All",
         "lang_switch": "Français", "lang_switch_aria": "Switch to French",
@@ -93,6 +94,7 @@ UI = {
     },
     "fr": {
         "nav": {
+            "post_quantum": "Post-quantique",
             "products": "Produits",
             "solutions": "Solutions",
             "industries": "Secteurs",
@@ -104,7 +106,7 @@ UI = {
             "incident": "Réponse aux incidents 24h/24, 7j/7",
             "under_attack": "Sous attaque ?",
             "get_started": "Démarrer",
-            "tagline": "Sécurité d'entreprise — réseau, cloud, terminaux, identités et IA",
+            "tagline": "Cryptographie post-quantique — normes, migration et outils",
         },
         "home": "Accueil",
         "buttons": {
@@ -163,7 +165,7 @@ UI = {
         },
         "breadcrumb_aria": "Fil d'Ariane",
         "skip": "Aller au contenu",
-        "meta_desc_home": "Harch Security — sécurité d'entreprise couvrant réseau, cloud, terminaux, identités et IA. Produits, solutions et services de réponse aux incidents 24h/24.",
+        "meta_desc_home": "Harch Security — cryptographie post-quantique, concrète : les normes NIST expliquées, une méthodologie de migration qui commence par l'inventaire, un scan TLS gratuit et des évaluations à tarifs publiés.",
         "search_placeholder": "Filtrer les produits…",
         "filter_all": "Tous",
         "lang_switch": "English", "lang_switch_aria": "Passer à l'anglais",
