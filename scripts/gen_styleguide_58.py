@@ -30,16 +30,18 @@ from template import esc                                # noqa: E402
 
 SG_TOGGLE_JS = """
 (function(){
+  /* chantier 60 : même clé que le toggle public ('harch-theme') —
+     un seul choix mémorisé pour tout le site ; défaut dark. */
   var root = document.documentElement;
   var btn = document.getElementById('sg-theme-toggle');
   var label = document.getElementById('sg-theme-label');
   function set(t){
     root.setAttribute('data-theme', t);
-    try { localStorage.setItem('sg-theme', t); } catch(e){}
+    try { localStorage.setItem('harch-theme', t); } catch(e){}
     if (label) label.textContent = (t === 'light') ? 'Light' : 'Dark';
   }
   var saved = null;
-  try { saved = localStorage.getItem('sg-theme'); } catch(e){}
+  try { saved = localStorage.getItem('harch-theme'); } catch(e){}
   set(saved === 'light' ? 'light' : 'dark');
   if (btn) btn.addEventListener('click', function(){
     set(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');

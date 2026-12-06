@@ -140,6 +140,13 @@ def _head(loc, path, title, desc):
     return f"""<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* chantier 60 : thème persistant, AVANT le premier rendu (zéro flash).
+     Défaut dark (identité) ; prefers-color-scheme n'est pas honoré
+     automatiquement — choix explicite de l'utilisateur, mémorisé. */
+(function(){{try{{
+  if(localStorage.getItem('harch-theme')==='light')
+    document.documentElement.setAttribute('data-theme','light');
+}}catch(e){{}}}})();</script>
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{cur}">
@@ -402,6 +409,7 @@ def _header(loc, path=""):
     <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><span></span><span></span><span></span></button>
     <div class="nav-wrap" id="mainnav">{_nav(loc, path)}<div class="drawer-cta"><a class="btn btn-acid" href="{u(loc, '/get-started')}"><span>{esc(ui['topbar']['get_started'])}</span></a><a class="btn btn-outline" href="{u(loc, '/contact')}"><span>{esc(ui['buttons']['contact'])}</span></a></div></div>
     <div class="header-cta">
+      <button class="theme-toggle" data-theme-toggle type="button" aria-pressed="false" aria-label="{esc(ui.get('theme_toggle_aria', 'Toggle light theme'))}"><span class="theme-toggle-dot" aria-hidden="true"></span></button>
       <a class="lang-switch" href="{u(other, path)}" lang="{other}" hreflang="{other}" aria-label="{esc(ui['lang_switch_aria'])}">{esc(other_label)}</a>
       <a class="btn btn-acid" href="{u(loc, '/get-started')}"><span>{esc(ui['topbar']['get_started'])}</span></a>
     </div>
@@ -1467,7 +1475,7 @@ def page(loc, path, title, desc, body, trail, is_home=False, ld=None, scene=None
     return f"""<!DOCTYPE html>
 <html lang="{loc}">
 {head}
-<body class="v23{' pg-blog' if path == '/blog' else ''}" data-scene="{sc}">
+<body class="v23{' home-hero' if is_home else ''}{' pg-blog' if path == '/blog' else ''}" data-scene="{sc}">
 <a class="skip" href="#main">{esc(ui['skip'])}</a>
 {_header(loc, path)}
 <main id="main" tabindex="-1">

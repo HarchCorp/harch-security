@@ -161,6 +161,124 @@
    migrés aux tokens sémantiques suivent ce même attribut — jamais le
    schéma système — pour éviter tout rendu mixte. */
 
+/* — Chantier 60 : la coquille publique passe au clair ----------------
+   Stratégie validée par test de concept : les règles de la coquille
+   référencent les PRIMITIVES (--ink, --paper, --txt-d, --hairline,
+   --accent…) ; on remappe ces primitives vers les sémantiques POUR
+   TOUT LE SITE quand data-theme="light" est posé. Les composants déjà
+   migrés (58/59 : boutons, cartes) suivent leurs propres règles light.
+   Les hex bruts résiduels de la coquille (veil vidéo, pill translucide,
+   gradients, cta-band) reçoivent des overrides ciblés ci-dessous.
+   EXIGENCE FONDATEUR 60 : zéro état hybride — la garde anti-hybride
+   (test_theme_hybrid_60.py) échantillonne les fonds calculés de tous
+   les conteneurs dans les deux thèmes. */
+[data-theme="light"]{
+  /* primitives d'ALIAS uniquement (--ink, --band, --paper, --txt-d…).
+     ATTENTION : ne JAMAIS redéfinir ici --ink-1/2/3 ou --surface-* —
+     les sémantiques du bloc 58 ci-dessus ; ce bloc arrive après dans
+     la cascade et les écraserait (défaut attrapé par la matrice 60.8 :
+     --ink-2:var(--surface-1) rendait tout texte --ink-2 illisible). */
+  --ink:var(--surface-0);
+  --band:var(--surface-2); --band-2:var(--surface-3);
+  --paper:#f2efe9; --paper-2:#eae6de; --sand:#e0dbd1;
+  --taupe:#8d8474; --taupe-deep:#6b665c;
+  --txt-d:var(--ink-1); --txt-d-2:var(--ink-2); --txt-d-3:var(--ink-3);
+  --txt-l:#141311; --txt-l-2:#46423c;
+  --hairline:var(--line-1); --hairline-l:#c8bfae;
+  --accent:#141311; --accent-hi:#2a2620; --accent-ink:#fdfcf9;
+  --sahara:#8a6414; --barkhan:#3d3a33;
+  /* la taupe du cta-band devient encre chaude lisible sur papier */
+  --cta-band-bg:#f4f1ea;
+}
+/* — overrides ciblés : hex bruts de la coquille — */
+/* header solide + hairline du bas */
+[data-theme="light"] .header.is-solid{background:rgba(242,239,233,.86)}
+[data-theme="light"] .header::after{
+  background:linear-gradient(90deg,transparent,rgba(20,19,17,.16),transparent)}
+/* pill nav translucide */
+[data-theme="light"] .nav{background:rgba(255,255,255,.55);
+  border-color:rgba(20,19,17,.09)}
+[data-theme="light"] .nav a{color:var(--ink-1)}
+[data-theme="light"] .nav a:hover,.nav-item.is-hover .nav>summary,
+[data-theme="light"] .nav>summary:hover{color:var(--ink-1)}
+/* mega menu : panneau papier */
+[data-theme="light"] .mega,[data-theme="light"] .v23 .mega{background:var(--surface-overlay);
+  border-color:var(--line-1);
+  box-shadow:0 1.5rem 3rem rgba(20,19,17,.14)}
+[data-theme="light"] .mega-cols+.mega-all,[data-theme="light"] .mega-cols+.mega-feat+.mega-all{border-color:var(--line-1)}
+/* drawer mobile */
+[data-theme="light"] .nav-wrap{background:rgba(242,239,233,.98)}
+/* veil vidéo : en light le hero interne reste VIDEO (identité), mais le
+   veil s'adoucit pour laisser la vidéo respirer sous le texte sombre :
+   on inverse le dégradé en voile papier qui protège le texte. */
+[data-theme="light"] .ambient-veil{
+  background:linear-gradient(rgba(242,239,233,.92) 2%,rgba(242,239,233,.45) 34%,rgba(242,239,233,.25) 62%,rgba(242,239,233,.94) 96%)}
+[data-theme="light"] .hero-media::after{
+  background:linear-gradient(rgba(242,239,233,.94) 2%,rgba(242,239,233,0) 40%),
+             linear-gradient(rgba(242,239,233,0) 30%,rgba(242,239,233,.94) 96%)}
+/* grille de précision : traits ivoire → traits encre très fins */
+[data-theme="light"] .hero-home .ambient-veil::after{opacity:.05}
+[data-theme="light"] .hero-home .ambient-veil::after,
+[data-theme="light"] .bg-grid::after{
+  background-image:
+    linear-gradient(#141311 .5px,transparent .5px),
+    linear-gradient(90deg,#141311 .5px,transparent .5px)}
+/* text-shadow du H1 : halo sombre → halo papier */
+[data-theme="light"] .hero h1,[data-theme="light"] .v23 .hero-home .hero-copy h1{color:var(--ink-1);text-shadow:0 2px 40px rgba(242,239,233,.55)}
+[data-theme="light"] .v23 .hero-home .hero-copy h1{text-shadow:0 2px 24px rgba(242,239,233,.6)}
+/* cta-band : bande taupe → papier profond, texte encre */
+[data-theme="light"] .cta-band,[data-theme="light"] .v23 .cta-band{background:#f4f1ea;color:var(--ink-1)}
+[data-theme="light"] .cta-band .eyebrow{color:var(--ink-2)}
+[data-theme="light"] .cta-band .cta-mark{color:var(--ink-1);opacity:.1}
+[data-theme="light"] .v23 .cta-band .btn-dark{background:var(--ink-1);color:var(--surface-0)}
+[data-theme="light"] .v23 .cta-band .btn-dark::after{background-color:#2a2620;border:0}
+/* bouton hero v23 (variante blanche en dark) : en light → encre/papier */
+[data-theme="light"] .v23 .page-hero .hero-cta .btn-primary{background:var(--ink-1);color:var(--on-accent)}
+[data-theme="light"] .v23 .page-hero .hero-cta .btn-primary::after{background-color:#2a2620}
+[data-theme="light"] .v23 .page-hero--center .hero-cta .btn-primary{background:var(--ink-1);color:var(--on-accent)}
+[data-theme="light"] .v23 .page-hero--center .hero-cta .btn-primary::after{background-color:#2a2620}
+[data-theme="light"] .v23 .page-hero--caps h1.t-page{color:var(--ink-1)}
+/* footer : il suit --ink automatiquement (déjà papier) ; hairlines ok */
+/* breadcrumb suit --ink-2 automatiquement */
+/* sections claires .section--light (papier clair du dark) : en light
+   elles deviennent le CONTRASTE inversé — bande encre douce */
+[data-theme="light"] .section--light{background:var(--surface-1);color:var(--ink-1)}
+[data-theme="light"] .section--light .section-head .lede{color:var(--ink-2)}
+[data-theme="light"] .section--light .eyebrow{color:var(--ink-2)}
+[data-theme="light"] .section--light .text-link{color:var(--ink-1)}
+[data-theme="light"] .section--light .text-link:hover{color:#2a2620}
+[data-theme="light"] .section--light .text-link span[aria-hidden]{color:var(--ink-1)}
+[data-theme="light"] .faq-item{border-color:var(--line-1)}
+/* formulaire : champs sombres → champs papier */
+[data-theme="light"] .cform input,[data-theme="light"] .cform textarea,[data-theme="light"] .cform select{
+  background:var(--surface-2);border-color:var(--line-2);color:var(--ink-1)}
+[data-theme="light"] .cform label{color:var(--ink-2)}
+[data-theme="light"] .cform-note,[data-theme="light"] .cform-consent{color:var(--ink-2)}
+[data-theme="light"] .cform-ok{background:var(--success-bg);border-color:var(--success-line)}
+/* aurora hero-home : intensité réduite sur papier */
+[data-theme="light"] .aurora-wrap{opacity:.5}
+/* toast */
+[data-theme="light"] .toast{background:var(--ink-1);color:var(--surface-0)}
+
+/* — Chantier 60 : bouton de thème (header, à côté du lang-switch) —
+   design sobre : pastille mono comme le lang-switch, le point central
+   passe d'ivoire (dark) à encre (light). */
+.theme-toggle{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:2.1rem;height:2.1rem;padding:0;cursor:pointer;flex:none;
+  background:transparent;border:1px solid var(--hairline);
+  border-radius:var(--r-sm);
+  transition:border-color var(--dur-fast) var(--ease-out),background var(--dur-fast) var(--ease-out);
+}
+.theme-toggle-dot{
+  width:.55rem;height:.55rem;border-radius:50%;
+  background:var(--accent);
+  transition:background var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out);
+}
+.theme-toggle:hover{border-color:var(--accent)}
+.theme-toggle:hover .theme-toggle-dot{transform:scale(1.18)}
+
+
 /* — Chantier 59 : boutons & cartes publics, règles light --------------
    Uniquement les familles migrées. En dark, ces règles ne s'appliquent
    pas du tout (spécificité [data-theme="light"]) ; en light, chaque
@@ -259,7 +377,7 @@ p{margin:0}
 .section-head.with-eyebrow h2{margin-top:.9rem}
 .section--light{background:var(--paper);color:var(--txt-l)}
 .section--light .section-head .lede{color:var(--txt-l-2)}
-.section.alt{background:var(--ink-2)}
+.section.alt{background:var(--surface-1)}
 .grid{display:grid;gap:var(--gutter)}
 @media (min-width:1050px){.cards{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:1050px){.term-grid{grid-template-columns:repeat(3,1fr)}}
@@ -383,6 +501,30 @@ main{counter-reset:sec}
   max-width:var(--container);margin-inline:auto;padding-inline:var(--margin);
 }
 .brand{display:inline-flex;align-items:center;gap:.7rem;flex:none;color:var(--txt-d)}
+/* chantier 60 : en light, le brand garde l'ivoire UNIQUEMENT sur la home
+   (header au-dessus de la vidéo sombre). Les pages internes ont un
+   page-hero papier : brand encre (remap par défaut). VLM 60.9b. */
+[data-theme="light"] .home-hero .header .brand{color:#f3f1ec}
+[data-theme="light"] .home-hero .header .brand:hover .brand-txt{color:#ffffff}
+/* idem contrôles (toggle, lang-switch, hamburger) : ivoire sur la vidéo
+   de la home uniquement. */
+[data-theme="light"] .home-hero .header .lang-switch{color:#f3f1ec;
+  border-color:rgba(243,241,236,.35);background:rgba(12,12,12,.4)}
+[data-theme="light"] .home-hero .header .lang-switch:hover{color:#ffffff;
+  border-color:rgba(243,241,236,.6)}
+[data-theme="light"] .home-hero .header .theme-toggle{border-color:rgba(243,241,236,.35)}
+[data-theme="light"] .home-hero .header .theme-toggle-dot{background:#f3f1ec}
+[data-theme="light"] .home-hero .header .theme-toggle.is-light .theme-toggle-dot{background:#d8b878}
+[data-theme="light"] .home-hero .header .nav-toggle span{background:#f3f1ec}
+/* pages internes light : le lang-switch v23 garde un fond translucide
+   sombre — en light il devient papier translucide (texte encre lisible) */
+[data-theme="light"] .header .lang-switch{background:rgba(255,255,255,.5);
+  color:var(--ink-1);border-color:var(--line-1)}
+[data-theme="light"] .header .lang-switch:hover{color:var(--ink-1);
+  border-color:var(--line-2)}
+/* état « light actif » : point safran, indicateur du thème courant —
+   doit gagner sur la règle ivoire (plus haute spécificité) */
+[data-theme="light"] .home-hero .header .theme-toggle.is-light .theme-toggle-dot{background:#d8b878}
 .brand svg{width:2.3rem;height:2.3rem}
 .brand-txt{font-size:.9375rem;font-weight:600;letter-spacing:-.01em;white-space:nowrap;line-height:1.05}
 .brand-txt i{font-style:normal;font-weight:500;opacity:.82}
@@ -698,7 +840,7 @@ main{counter-reset:sec}
   display:flex;flex-direction:column;transition:background var(--dur-fast) var(--ease-out);
 }
 .dcard:hover{background:#211f1b}
-.dcard-art{position:relative;aspect-ratio:16/10;background:var(--ink-2);border-bottom:1px solid var(--line-1)}
+.dcard-art{position:relative;aspect-ratio:16/10;background:var(--surface-1);border-bottom:1px solid var(--line-1)}
 .dcard-art svg{width:100%;height:100%}
 .dcard-body{padding:1rem 1.1rem 2.7rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
 .dcard-k{font-family:var(--mono);font-size:.625rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
@@ -780,7 +922,7 @@ main{counter-reset:sec}
 .loop-head{display:flex;align-items:baseline;gap:.8rem}
 .loop-n{font-family:var(--mono);font-size:.875rem;font-weight:500;color:var(--txt-d-3)}
 .loop-t{font-size:1.375rem;font-weight:600;line-height:1.1;margin:0}
-.loop-art{background:var(--ink-2);border:1px solid var(--hairline);border-radius:var(--r-sm);padding:.6rem}
+.loop-art{background:var(--surface-1);border:1px solid var(--hairline);border-radius:var(--r-sm);padding:.6rem}
 .loop-art svg{width:100%;height:auto}
 .loop-d{font-size:.9375rem;line-height:1.45;color:var(--txt-d-2);margin:0}
 .loop-more{margin-top:1.4rem}
@@ -979,7 +1121,7 @@ a.sig-item:hover h4{color:var(--accent)}
 .jr-name{font-size:.9375rem;font-weight:600}
 .jr-step .jr-name{color:var(--txt-d-2)}
 .jr-step.is-on .jr-name{color:var(--txt-d)}
-.jr-sec{background:var(--ink-2)}
+.jr-sec{background:var(--surface-1)}
 .jr-panels{position:relative}
 .jr-panel{opacity:0;transform:translateY(8px);transition:opacity .3s ease,transform .3s ease;display:flex;flex-direction:column;gap:.9rem}
 .jr-panel.is-on{opacity:1;transform:none}
@@ -1100,7 +1242,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent)}
 .lib-card h3{font-size:1rem;font-weight:600}
 
 /* comparison (group compare) */
-.cmp-sec{background:var(--ink-2)}
+.cmp-sec{background:var(--surface-1)}
 .cmp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:var(--gutter)}
 .cmp-c{background:var(--band);border-radius:var(--r-md);padding:1.4rem;display:flex;flex-direction:column;gap:.9rem}
 .cmp-h{font-family:var(--mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:flex;gap:.5em;align-items:center}
@@ -1204,7 +1346,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent)}
 .lang-switch:hover{color:var(--accent);border-color:var(--accent)}
 
 /* ---------- Breadcrumb ---------- */
-.breadcrumb{background:var(--ink-2);border-bottom:1px solid var(--hairline);margin-top:var(--header-h)}
+.breadcrumb{background:var(--surface-1);border-bottom:1px solid var(--hairline);margin-top:var(--header-h)}
 .breadcrumb ol{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:.85rem 0;font-size:.8125rem;color:var(--txt-d-3)}
 .breadcrumb li+li::before{content:"→";margin-right:.4rem;opacity:.4}
 .breadcrumb a{color:var(--txt-d-3)}
@@ -1257,7 +1399,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent)}
 .search[hidden]{display:none}
 .search-backdrop{position:absolute;inset:0;background:rgba(8,8,8,.72);backdrop-filter:blur(6px)}
 .search-panel{
-  position:relative;width:min(44rem,100%);background:var(--ink-2);
+  position:relative;width:min(44rem,100%);background:var(--surface-1);
   border:1px solid rgba(238,233,229,.1);border-radius:var(--r-md);overflow:hidden;
   box-shadow:0 2rem 5rem rgba(0,0,0,.6);animation:searchIn .18s ease;
 }
@@ -2179,6 +2321,14 @@ html.no-js .hero-home .hero-proof,html.no-js .page-hero .hero-copy,html.no-js .p
   opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .45s ease;
 }
 .hero-go .widget-blog{opacity:1;transform:none;transition-delay:.9s}
+/* chantier 60 : la carte actu du hero vit sur la vidéo (fond sombre par
+   design) — en light elle garde son panneau sombre translucide mais les
+   textes doivent rester ivoire pour être lisibles (remap --txt-d → encre
+   sinon). VLM 60.9b. */
+[data-theme="light"] .widget-blog{color:#f3f1ec}
+[data-theme="light"] .widget-blog-k{color:#c9c6bf}
+[data-theme="light"] .widget-blog-t{color:#f3f1ec}
+[data-theme="light"] .widget-blog:hover .widget-blog-t{color:#ffffff}
 .widget-blog-thumb{width:4.2rem;aspect-ratio:16/10;flex:none;border-radius:2px;overflow:hidden;background:var(--sand)}
 .widget-blog-thumb svg{width:100%;height:100%}
 .widget-blog-body{display:flex;flex-direction:column;gap:.3rem;min-width:0}
@@ -3473,7 +3623,7 @@ html{overflow-x:clip}
 .pqc-cmd{margin:.9rem 0;max-width:50rem}
 .pqc-cmd-k{font-family:var(--mono);font-size:.625rem;letter-spacing:.16em;text-transform:uppercase;
   color:var(--txt-d-3);margin:0 0 .3rem}
-.pqc-cmd pre{background:var(--ink-2);border:1px solid var(--hairline);border-radius:var(--r-sm);
+.pqc-cmd pre{background:var(--surface-1);border:1px solid var(--hairline);border-radius:var(--r-sm);
   padding:.75rem .9rem;overflow-x:auto;margin:0}
 .pqc-cmd pre code{font-family:var(--mono);font-size:.8125rem;color:var(--txt-d-2);
   white-space:pre;tab-size:4}

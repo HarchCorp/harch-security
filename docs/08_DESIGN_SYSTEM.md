@@ -227,3 +227,49 @@ déclarée.
 Aucune famille ne migre sans le trio : diff pixel dark / interactions
 2 thèmes / matrice de contraste. La coquille (chantier 60) débloquera
 le light sur pages publiques.
+
+---
+
+# Chantier 60 — La coquille passe au clair (2026-12-06)
+
+Le thème clair quitte le style guide : **toggle public persistant**
+(inline pré-paint, zéro flash, défaut dark), coquille complète remappée
+sous `[data-theme="light"]`, et l'exigence fondateur « jamais d'état
+hybride » devient un **mur qualité automatisé**.
+
+## Architecture du light public
+
+- **Remap des primitives** (pas des sémantiques) : `--ink→--surface-0`,
+  `--txt-d*→--ink-*`, `--hairline→--line-1`, `--accent→encre`… toutes
+  les règles coquille qui parlent primitives suivent automatiquement.
+- **Overrides ciblés** pour les hex bruts : header solide, pill nav,
+  mega, drawer, veil vidéo (voile papier), grille de précision,
+  cta-band (contres les `.v23`), formulaires, widget-blog, toast.
+- **Le header s'adapte au fond chevauché** : contrôles ivoire sur la
+  vidéo de la home (`.home-hero`), encre sur les page-hero papier.
+- La vidéo d'ambiance reste (identité) ; aurora atténué en light.
+
+## La garde anti-hybride (test_theme_hybrid_60.py)
+
+300 conteneurs × 10 templates × 2 thèmes, fonds calculés remontés à
+l'ancêtre opaque : R1 aucun conteneur clair en dark (bandes ivoires
+volontaires whitelistées), R2 page + conteneurs clairs en light (liste
+blanche identitaire), R3 pas de texte clair sur fond clair.
+**0 hybride.** Ce test accompagne tous les chantiers suivants.
+
+## Régression prod du 58, trouvée et réparée
+
+Le bloc sémantique du 58 (`:root`) redéfinissait `--ink-2` — entrant
+en collision avec la primitive `--ink-2:#121212` : sections alternées,
+breadcrumb, loop-art, pqc-cmd rendaient gris clair en prod dark depuis
+le 58. Les diffs 58/59 ne l'avaient pas vue (les deux états comparés
+portaient le bug). Corrigé au 60 (fonds → `--surface-1`), prouvé par
+computed styles et par le CSS prod d'avant livraison. Leçon : les
+noms de tokens sémantiques ne doivent jamais entrer en collision avec
+les primitives — le bloc 60 porte un avertissement en commentaire.
+
+## Règle pour les chantiers suivants
+
+Le standard devient un **quartet** : diff pixel dark / interactions
+2 thèmes / matrice de contraste / **garde anti-hybride**. Chantier 61 :
+absorber les 97 hex bruts restants, puis les 89 media queries.

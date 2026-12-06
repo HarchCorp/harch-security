@@ -91,6 +91,9 @@ UI = {
         "filter_all": "All",
         "lang_switch": "Français", "lang_switch_aria": "Switch to French",
         "lang_label": "Language",
+        "theme_toggle_aria": "Switch between dark and light theme",
+        "theme_toggle_light": "Switch to light theme",
+        "theme_toggle_dark": "Switch back to dark theme",
     },
     "fr": {
         "nav": {
@@ -170,5 +173,8 @@ UI = {
         "filter_all": "Tous",
         "lang_switch": "English", "lang_switch_aria": "Passer à l'anglais",
         "lang_label": "Langue",
+        "theme_toggle_aria": "Basculer entre thème sombre et clair",
+        "theme_toggle_light": "Passer au thème clair",
+        "theme_toggle_dark": "Revenir au thème sombre",
     },
 }

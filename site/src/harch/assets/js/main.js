@@ -12,6 +12,33 @@
   var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var HOVERABLE = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+  /* ------------------------------------------------- chantier 60 : theme toggle
+     Le pré-paint inline dans <head> a déjà posé data-theme="light" si
+     l'utilisateur l'avait choisi (zéro flash). Ici : synchroniser le
+     bouton (aria-pressed + état visuel) et persister le choix.
+     Défaut dark par identité — jamais de switch automatique système. */
+  var themeBtn = document.querySelector("[data-theme-toggle]");
+  var syncThemeBtn = function () {
+    if (!themeBtn) return;
+    var light = docEl.getAttribute("data-theme") === "light";
+    themeBtn.setAttribute("aria-pressed", light ? "true" : "false");
+    themeBtn.classList.toggle("is-light", light);
+  };
+  if (themeBtn) {
+    syncThemeBtn();
+    themeBtn.addEventListener("click", function () {
+      var light = docEl.getAttribute("data-theme") === "light";
+      if (light) {
+        docEl.removeAttribute("data-theme");
+        try { localStorage.setItem("harch-theme", "dark"); } catch (e) {}
+      } else {
+        docEl.setAttribute("data-theme", "light");
+        try { localStorage.setItem("harch-theme", "light"); } catch (e) {}
+      }
+      syncThemeBtn();
+    });
+  }
+
   /* ---------------------------------------------------------------- header state */
   var header = document.querySelector(".header");
   var lastY = window.scrollY || 0;
