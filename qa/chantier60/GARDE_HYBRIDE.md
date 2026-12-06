@@ -6,8 +6,8 @@ Règles : R1 (dark) aucun grand conteneur clair ; R2 (light) page claire + conte
 
 | Template | Thème | Conteneurs sondés |
 |---|---|---|
-| home | dark | 19 |
-| home | light | 19 |
+| home | dark | 15 |
+| home | light | 15 |
 | services | dark | 13 |
 | services | light | 13 |
 | method | dark | 13 |

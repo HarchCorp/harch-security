@@ -1333,3 +1333,45 @@
     apply();
   });
 })();
+
+/* ================================================================ v17 FILM LAYER (chantier 63)
+   Real footage layer: poster first, video source attached only when the
+   layer enters the viewport; paused when off screen or when the tab is
+   hidden. Reduced motion keeps the poster still. The visual identity is
+   untouched — the video simply starts when the visitor approaches it. */
+(function () {
+  var vids = Array.prototype.slice.call(document.querySelectorAll("video[data-ambient-src]"));
+  if (!vids.length) return;
+  var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var saveData = navigator.connection && navigator.connection.saveData;
+
+  function start(v) {
+    if (v.__started) return;
+    v.__started = true;
+    if (REDUCED || saveData) return;           // poster statique (économie/motion réduit)
+    var s = document.createElement("source");
+    s.setAttribute("src", v.getAttribute("data-ambient-src"));
+    v.appendChild(s);
+    v.load();
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {}); // autoplay policy : poster reste
+  }
+
+  if (!("IntersectionObserver" in window)) {
+    vids.forEach(start);                       // vieux navigateurs : comportement d'avant
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) { start(v); }
+      else if (v.__started && !v.paused) { v.pause(); }  // hors écran : on ne brûle pas de CPU
+    });
+  }, { rootMargin: "0px 0px 25% 0px", threshold: 0.05 });
+  vids.forEach(function (v) {
+    io.observe(v);
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden && v.__started && !v.paused) v.pause();
+    });
+  });
+})();

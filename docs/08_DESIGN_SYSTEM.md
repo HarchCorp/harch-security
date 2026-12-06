@@ -364,3 +364,46 @@ Inventaire couleurs : **129 occurrences légitimes** (127 du 61 + les
 2 règles light olive de fin 61). Perf avant/après : 0 delta.
 Preuves 62 : pixel 8/8, e2e 29/29, interactions 14/14, matrice
 143/143, garde 0/300.
+
+---
+
+# Chantier 63 — Optimisation vidéo sans dégradation (2026-12-06)
+
+Règle fondateur respectée : aucun octet vidéo ré-encodé ou réduit —
+seule la livraison a changé.
+
+## Diagnostic
+
+- 10 vidéos H.264 (3 « real » 720p×12 s : dunes 7 152 Ko, dust-phoenix
+  3 496 Ko, sandstorm 904 Ko ; 7 « ambient » 540p×6 s : 20-48 Ko).
+- `preload="metadata"` ignoré à cause d'`autoplay` : tout était
+  téléchargé au load, y compris real-dunes (7,2 Mo) servi à la home
+  uniquement pour join-band (section recrutement à 81 % de la page) —
+  82 % du poids de la page. Mobile = desktop en poids.
+
+## Mécanisme (protocole v17 enfin implémenté)
+
+`data-ambient-src` + `preload="none"` + poster dans le HTML ;
+IntersectionObserver (marge 25 %) attache la source et joue à
+l'approche ; pause hors écran/onglet caché ; reduced-motion et
+saveData → poster seul ; sans IO → comportement d'avant ; sans JS →
+poster statique.
+
+## Résultats
+
+- Home desktop ET mobile : 8 677 → 1 527 Ko (**-82 %**).
+- Pages à hero visible : inchangées (le hero doit jouer).
+- LCP 148-420 ms, CLS 0, aucun reflow au démarrage vidéo.
+- Preuve d'identité : 7 pages pixel 0 px ; home : diff limité aux
+  zones vidéo (mouvement + GOP non déterministe), preuve
+  déterministe = 1 px / 12,7 M ; e2e 29/29 ; interactions 14/14 ;
+  contraste 143/143 ; hybride 0/292 ; inventaire 129 inchangé.
+
+## Décisions
+
+Pas de ré-encodage (qualité = priorité). Pas de sources multiples par
+breakpoint (complexité > gain après différé). Poster = LCP, lecture
+dès données suffisantes. Dust-phoenix bénéficie du même mécanisme.
+
+Chantier 64 proposé : images (stills ~340 Ko sur la home) — srcset,
+AVIF/WebP + fallback, lazy. Mêmes murs, référence 129.

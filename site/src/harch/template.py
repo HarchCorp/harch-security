@@ -444,16 +444,17 @@ def ambient_video(scene="sahara", sources=None, cls=""):
     `sources` : liste (srcset-like) de (url, media) optionnelle."""
     if sources is None:
         sources = ["/assets/video/ambient-%s.mp4" % scene]
-    srcs = "".join('<source src="%s">' % esc(s) for s, _m in sources) if sources and isinstance(sources[0], (list, tuple)) \
-        else "".join('<source src="%s">' % esc(s) for s in sources)
+    first = sources[0][0] if sources and isinstance(sources[0], (list, tuple)) else sources[0]
     poster = "/assets/video/poster-%s.jpg" % scene  # scene déjà préfixée : poster-real-dunes.jpg etc.
-    src = "/assets/video/%s.mp4" % scene if scene.startswith("real-") else None
-    if src:
-        srcs = '<source src="%s">' % esc(src)
+    if scene.startswith("real-"):
+        first = "/assets/video/%s.mp4" % scene
+    # chantier 63 : pas d'autoplay HTML — la source s'attache à l'entrée dans le
+    # viewport (main.js, protocole v17) : le poster s'affiche d'abord, la vidéo
+    # démarre seule à l'approche. Sans JS : poster statique (identité préservée).
     return ('<div class="ambient-video %s" aria-hidden="true">'
-            '<video muted autoplay loop playsinline preload="metadata"'
-            ' poster="%s">%s</video>'
-            '<div class="ambient-veil"></div></div>') % (esc(cls), esc(poster), srcs)
+            '<video muted loop playsinline preload="none"'
+            ' data-ambient-src="%s" poster="%s"></video>'
+            '<div class="ambient-veil"></div></div>') % (esc(cls), esc(first), esc(poster))
 
 def aurora():
     orbit = ("<svg class='aurora-orbit' viewBox='0 0 800 800' aria-hidden='true' preserveAspectRatio='xMidYMid meet'>"

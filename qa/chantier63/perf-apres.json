@@ -1,0 +1,350 @@
+{
+ "desktop /en/": {
+  "reqs": 14,
+  "bytes": 1563896,
+  "load_ms": 199,
+  "lcp": 280,
+  "cls": 0,
+  "dcl": 118,
+  "videos": [
+   [
+    "real-sandstorm.mp4",
+    924422
+   ]
+  ],
+  "video_dom": {
+   "src": "real-sandstorm.mp4",
+   "displayed": [
+    1440,
+    900
+   ],
+   "intrinsic": [
+    1280,
+    720
+   ],
+   "autoplay": false,
+   "paused": false,
+   "readyState": 4,
+   "poster": "poster-real-sandstorm.jpg"
+  }
+ },
+ "desktop /fr/": {
+  "reqs": 14,
+  "bytes": 1565599,
+  "load_ms": 81,
+  "lcp": 188,
+  "cls": 0,
+  "dcl": 75,
+  "videos": [
+   [
+    "real-sandstorm.mp4",
+    924422
+   ]
+  ],
+  "video_dom": {
+   "src": "real-sandstorm.mp4",
+   "displayed": [
+    1440,
+    900
+   ],
+   "intrinsic": [
+    1280,
+    720
+   ],
+   "autoplay": false,
+   "paused": false,
+   "readyState": 4,
+   "poster": "poster-real-sandstorm.jpg"
+  }
+ },
+ "desktop /en/pqc-scan": {
+  "reqs": 9,
+  "bytes": 437974,
+  "load_ms": 63,
+  "lcp": 144,
+  "cls": 0,
+  "dcl": 58,
+  "videos": [
+   [
+    "ambient-sahara.mp4",
+    46200
+   ]
+  ],
+  "video_dom": {
+   "src": "ambient-sahara.mp4",
+   "displayed": [
+    1440,
+    648
+   ],
+   "intrinsic": [
+    960,
+    540
+   ],
+   "autoplay": false,
+   "paused": false,
+   "readyState": 4,
+   "poster": "poster-sahara.jpg"
+  }
+ },
+ "desktop /en/blog": {
+  "reqs": 18,
+  "bytes": 837174,
+  "load_ms": 74,
+  "lcp": 208,
+  "cls": 0,
+  "dcl": 70,
+  "videos": [
+   [
+    "ambient-night.mp4",
+    25806
+   ]
+  ],
+  "video_dom": {
+   "src": "ambient-night.mp4",
+   "displayed": [
+    1440,
+    222
+   ],
+   "intrinsic": [
+    960,
+    540
+   ],
+   "autoplay": false,
+   "paused": false,
+   "readyState": 4,
+   "poster": "poster-night.jpg"
+  }
+ },
+ "desktop /en/products": {
+  "reqs": 10,
+  "bytes": 7811080,
+  "load_ms": 120,
+  "lcp": 348,
+  "cls": 0,
+  "dcl": 99,
+  "videos": [
+   [
+    "real-dunes.mp4",
+    7322871
+   ]
+  ],
+  "video_dom": {
+   "src": "real-dunes.mp4",
+   "displayed": [
+    1440,
+    648
+   ],
+   "intrinsic": [
+    1280,
+    720
+   ],
+   "autoplay": false,
+   "paused": false,
+   "readyState": 4,
+   "poster": "poster-real-dunes.jpg"
+  }
+ },
+ "desktop /en/pricing": {
+  "reqs": 9,
+  "bytes": 418617,
+  "load_ms": 101,
+  "lcp": 180,
+  "cls": 0,
+  "dcl": 96,
+  "videos": [
+   [
+    "ambient-sahara.mp4",
+    46200
+   ]
+  ],
+  "video_dom": {
+   "src": "ambient-sahara.mp4",
+   "displayed": [
+    1440,
+    648
+   ],
+   "intrinsic": [
+    960,
+    540
+   ],
+   "autoplay": false,
+   "paused": false,
+   "readyState": 4,
+   "poster": "poster-sahara.jpg"
+  }
+ },
+ "mobile /en/": {
+  "reqs": 14,
+  "bytes": 1563896,
+  "load_ms": 393,
+  "lcp": 420,
+  "cls": 0,
+  "dcl": 329,
+  "videos": [
+   [
+    "real-sandstorm.mp4",
+    924422
+   ]
+  ],
+  "video_dom": {
+   "src": "real-sandstorm.mp4",
+   "displayed": [
+    390,
+    844
+   ],
+   "intrinsic": [
+    1280,
+    720
+   ],
+   "autoplay": false,
+   "paused": false,
+   "readyState": 4,
+   "poster": "poster-real-sandstorm.jpg"
+  }
+ },
+ "mobile /fr/": {
+  "reqs": 14,
+  "bytes": 1565599,
+  "load_ms": 83,
+  "lcp": 148,
+  "cls": 0,
+  "dcl": 74,
+  "videos": [
+   [
+    "real-sandstorm.mp4",
+    924422
+   ]
+  ],
+  "video_dom": {
+   "src": "real-sandstorm.mp4",
+   "displayed": [
+    390,
+    844
+   ],
+   "intrinsic": [
+    1280,
+    720
+   ],
+   "autoplay": false,
+   "paused": false,
+   "readyState": 4,
+   "poster": "poster-real-sandstorm.jpg"
+  }
+ },
+ "mobile /en/pqc-scan": {
+  "reqs": 9,
+  "bytes": 437974,
+  "load_ms": 67,
+  "lcp": 156,
+  "cls": 0,
+  "dcl": 63,
+  "videos": [
+   [
+    "ambient-sahara.mp4",
+    46200
+   ]
+  ],
+  "video_dom": {
+   "src": "ambient-sahara.mp4",
+   "displayed": [
+    390,
+    460
+   ],
+   "intrinsic": [
+    960,
+    540
+   ],
+   "autoplay": false,
+   "paused": false,
+   "readyState": 4,
+   "poster": "poster-sahara.jpg"
+  }
+ },
+ "mobile /en/blog": {
+  "reqs": 18,
+  "bytes": 837174,
+  "load_ms": 51,
+  "lcp": 136,
+  "cls": 0,
+  "dcl": 46,
+  "videos": [
+   [
+    "ambient-night.mp4",
+    25806
+   ]
+  ],
+  "video_dom": {
+   "src": "ambient-night.mp4",
+   "displayed": [
+    390,
+    353
+   ],
+   "intrinsic": [
+    960,
+    540
+   ],
+   "autoplay": false,
+   "paused": false,
+   "readyState": 4,
+   "poster": "poster-night.jpg"
+  }
+ },
+ "mobile /en/products": {
+  "reqs": 10,
+  "bytes": 7811080,
+  "load_ms": 79,
+  "lcp": 128,
+  "cls": 0,
+  "dcl": 77,
+  "videos": [
+   [
+    "real-dunes.mp4",
+    7322871
+   ]
+  ],
+  "video_dom": {
+   "src": "real-dunes.mp4",
+   "displayed": [
+    390,
+    145
+   ],
+   "intrinsic": [
+    1280,
+    720
+   ],
+   "autoplay": false,
+   "paused": false,
+   "readyState": 4,
+   "poster": "poster-real-dunes.jpg"
+  }
+ },
+ "mobile /en/pricing": {
+  "reqs": 9,
+  "bytes": 418617,
+  "load_ms": 76,
+  "lcp": 152,
+  "cls": 0,
+  "dcl": 72,
+  "videos": [
+   [
+    "ambient-sahara.mp4",
+    46200
+   ]
+  ],
+  "video_dom": {
+   "src": "ambient-sahara.mp4",
+   "displayed": [
+    390,
+    382
+   ],
+   "intrinsic": [
+    960,
+    540
+   ],
+   "autoplay": false,
+   "paused": false,
+   "readyState": 4,
+   "poster": "poster-sahara.jpg"
+  }
+ }
+}
