@@ -100,7 +100,28 @@ redesign ad hoc, règle fondateur)
 - Vérification locale après-correction : 0 doublon /platform EN+FR,
   7 étiquettes par page (`capture-apres/`).
 
-## 10. Limites restantes (honnêtes)
+## 10. Vérification LIVE après déploiement (commit 6496e1a, push 20:53 UTC)
+
+- Vercel a déployé en ~2 min : à 20:55:39, la production sert la version
+  corrigée (`<b>Today:</b> the engine's collectors…` EN ;
+  `<b>Aujourd'hui :</b> les collecteurs…` FR — entité `&#x27;`).
+- Captures live après-déploiement : `capture-apres/en-platform-live.png`
+  et `fr-platform-live.png` — 0 doublon, 7 étiquettes correctes par page.
+- Garde scan live (`scripts/test_live_scan.py`) : **12/12** — scans réels
+  de harchsecurity.tech + github.com + google.com, chemin d'erreur,
+  PDF téléchargé (%PDF-), mobile 375px. NOTE : le check « algorithme
+  certificat classifié » était BUGGÉ depuis le 74 (il cherchait le jeton
+  brut `deprecated_2030` que l'interface ne rend jamais ; la preuve
+  commitée du 74 montrait déjà ok:false). Corrigé ce chantier : le mur
+  teste désormais le verdict RENDU (« deprecated after 2030 »). Le
+  scanner lui-même était et reste correct.
+- Garde héros live (`scripts/test_live_hero.py`) : **4/4** (EN/FR ×
+  desktop/mobile, CTA visibles, 65px, zéro overflow) — captures
+  chantier51 régénérées sur la production déployée.
+- Badge GitHub du commit 6496e1a : **Verified (valid)** via l'API
+  (clé de session 6EE58C35D4149897, enregistrée sur le compte).
+
+## 11. Limites restantes (honnêtes)
 
 - Les dettes design du §7 restent ouvertes par décision (gouvernées par le
   clone protocol) — elles ne sont pas « corrigées » ici et nous ne

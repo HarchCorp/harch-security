@@ -52,9 +52,15 @@ def main():
         # RSA datait du chantier 36. On vérifie désormais qu'au moins un
         # algorithme de certificat est classifié (family + nist remplis),
         # quel que soit le certificat déployé.
+        # Chantier 75 : le mur testait le JETON BRUT « deprecated_2030 » que
+        # l'interface ne rend jamais — elle rend le libellé humain
+        # (« Quantum-vulnerable — deprecated after 2030 (NIST IR 8547) »).
+        # La preuve commitée du 74 (qa/live_scan.json) montre ce check
+        # ok:false — le mur mesurait autre chose que le produit. Corrigé :
+        # il teste désormais le verdict RENDU, le comportement réel.
         rec("EN : algorithme certificat classifié",
             ("id-ecPublicKey" in body or "rsaEncryption" in body)
-            and "deprecated_2030" in body, "")
+            and "deprecated after 2030" in body, "")
         rec("EN : zéro erreur console", not errors, errors[:2])
 
         # ---- Chantier 43 : PDF en libre-service (clic → téléchargement réel)
