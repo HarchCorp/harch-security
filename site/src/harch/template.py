@@ -11,6 +11,7 @@ no ticker, no console chrome: editorial restraint, market-leader grade.
 
 import html as _html
 import itertools
+import os
 import site_data_core as C
 import site_data_products1 as P1
 import site_data_products2 as P2
@@ -300,9 +301,30 @@ def _nav(loc, path=""):
         u(loc, "/industries"), esc(ui["buttons"]["see_all_industries"]),
         sol_all)
 
-    # Services mega — chantier 55 : retirée de la barre de navigation (la
-    # branche post-quantique passe en tête) ; les services restent dans le
-    # méga Ressources (colonne « Offres & entreprise ») et dans le pied de page.
+    # Services mega — chantier 69 (B2, DIRECTION-68 §4) : Services réintègre le
+    # header en 4e position (l'entrée avait été retirée au 55, laissant /services
+    # orpheline de navigation — bloquant B2 de l'audit 67). Une seule profondeur,
+    # ≤ 6 + 1 liens : les modèles d'engagement réels.
+    if loc == "fr":
+        s1h = "Modèles d'engagement"
+        s1 = [("Les dix modèles, l'objet de chacun", "services"), ("Évaluation PQC — tarifs publiés", "pqc-assessment"), ("Scan TLS gratuit", "pqc-scan"), ("Audit et conformité", "compliance")]
+        s2h = "Travailler avec nous"
+        s2 = [("La méthode d'intervention", "method"), ("Demander un contact", "contact")]
+        s_all = "Tous les services"
+    else:
+        s1h = "Engagement models"
+        s1 = [("The ten models, what each is for", "services"), ("PQC assessment — published fees", "pqc-assessment"), ("Free TLS scan", "pqc-scan"), ("Audit and compliance", "compliance")]
+        s2h = "Working with us"
+        s2 = [("The engagement method", "method"), ("Request a conversation", "contact")]
+        s_all = "All services"
+    services_mega = (
+        '<div class="mega mega-two"><div class="mega-cols">'
+        '<div class="mega-col"><p class="mega-col-h">%s</p><ul>%s</ul></div>'
+        '<div class="mega-col"><p class="mega-col-h">%s</p><ul>%s</ul></div>'
+        '</div><div class="mega-all"><a class="mega-all-main" href="%s">%s</a></div></div>') % (
+        esc(s1h), "".join('<li><a href="%s">%s</a></li>' % (u(loc, "/" + p), esc(l)) for l, p in s1),
+        esc(s2h), "".join('<li><a href="%s">%s</a></li>' % (u(loc, "/" + p), esc(l)) for l, p in s2),
+        u(loc, "/services"), esc(s_all))
     # Resources mega
     if loc == "fr":
         r1h = "Apprendre"; r1 = [("Ressources", "resources"), ("Glossaire de la cybersécurité", "resources/glossary"), ("Préparation post-quantique — le centre", "pqc"), ("Blog", "blog"), ("Intelligence cryptographique", "crypto-intelligence")]
@@ -325,13 +347,13 @@ def _nav(loc, path=""):
     # la branche, sur le modèle des autres méga (SCR-003).
     if loc == "fr":
         q1h = "Apprendre"
-        q1 = [("Le centre de connaissances", "pqc"), ("Normes NIST — FIPS 203, 204, 205", "pqc/standards"), ("Calendrier de la migration", "pqc/timeline"), ("Les algorithmes, en détail", "pqc/algorithms"), ("Cryptanalyse par IA — ce qui a changé", "pqc/ai"), ("Réglementation et échéances", "pqc/regulatory"), ("Questions fréquentes", "pqc/faq")]
+        q1 = [("Normes NIST — FIPS 203, 204, 205", "pqc/standards"), ("Calendrier de la migration", "pqc/timeline"), ("Les algorithmes, en détail", "pqc/algorithms"), ("Cryptanalyse par IA — ce qui a changé", "pqc/ai"), ("Réglementation et échéances", "pqc/regulatory"), ("Questions fréquentes", "pqc/faq")]
         q2h = "Agir"
         q2 = [("Scan TLS gratuit", "pqc-scan"), ("Évaluation PQC — tarifs publiés", "pqc-assessment"), ("Feuille de route de migration", "pqc/roadmap"), ("Laboratoire TLS pas à pas", "pqc/tutorial"), ("Cloud, comparés", "pqc/cloud")]
         q_all = "Le centre de connaissances"; q_sec = "Intelligence cryptographique"
     else:
         q1h = "Learn"
-        q1 = [("The knowledge center", "pqc"), ("NIST standards — FIPS 203, 204, 205", "pqc/standards"), ("The migration timeline", "pqc/timeline"), ("Inside the algorithms", "pqc/algorithms"), ("AI cryptanalysis — what changed", "pqc/ai"), ("Regulation and deadlines", "pqc/regulatory"), ("Frequently asked questions", "pqc/faq")]
+        q1 = [("NIST standards — FIPS 203, 204, 205", "pqc/standards"), ("The migration timeline", "pqc/timeline"), ("Inside the algorithms", "pqc/algorithms"), ("AI cryptanalysis — what changed", "pqc/ai"), ("Regulation and deadlines", "pqc/regulatory"), ("Frequently asked questions", "pqc/faq")]
         q2h = "Act"
         q2 = [("Free TLS scan", "pqc-scan"), ("PQC assessment — published fees", "pqc-assessment"), ("Migration roadmap", "pqc/roadmap"), ("A TLS lab, step by step", "pqc/tutorial"), ("Clouds, compared", "pqc/cloud")]
         q_all = "The knowledge center"; q_sec = "Cryptographic Intelligence"
@@ -390,6 +412,7 @@ def _nav(loc, path=""):
             item(ui["nav"]["products"], u(loc, "/products"), products_mega,
                  current=_cur("/products"), open_rest=(path == "/products")) +
             item(ui["nav"]["solutions"], u(loc, "/solutions"), solutions_mega, current=_cur("/solutions")) +
+            item(ui["nav"]["services"], u(loc, "/services"), services_mega, current=_cur("/services")) +
             item(ui["nav"]["resources"], u(loc, "/resources"), resources_mega, current=_cur("/resources")) +
             '</nav>')
 
@@ -1261,6 +1284,21 @@ def _site_chrome(loc):
 def _footer(loc, path=""):
     ui = C.UI[loc]; f_ = ui["footer"]; s = STRINGS[loc]
     other = "fr" if loc == "en" else "en"
+    # Chantier 69 — barre d'action mobile (DIRECTION-68 §5) : l'action utile
+    # n'est jamais à plus d'un geste. Libellés dans la langue de la page.
+    if loc == "fr":
+        m_scan = "Scan TLS gratuit"; m_contact = "Contact"
+    else:
+        m_scan = "Free TLS scan"; m_contact = "Contact"
+    # Signature C (DIRECTION-68 §3) : l'empreinte du BUNDLE de build — donnée
+    # réelle et vérifiable (chaque page du même build porte la même valeur ;
+    # recalcule : sha256 du main.css servi). Déterministe par construction.
+    global SITE_HASH
+    try:
+        SITE_HASH
+    except NameError:
+        import hashlib as _hl
+        SITE_HASH = _hl.sha256(open(os.path.join(os.path.dirname(__file__), 'assets', 'css', 'main.css'), 'rb').read()).hexdigest()[:16]
     # v23 pass 9 (SCR-002) : footer référence = 6 colonnes ■
     # NAVIGATE / JOIN US / LOCATIONS / LEGALS / PRESS / CERT.
     if loc == "fr":
@@ -1346,7 +1384,12 @@ def _footer(loc, path=""):
   </div>
   <p class="footer-credits">{esc(credits)}</p>
  </div>
-</footer>"""
+ <div class="footer-sig" aria-hidden="true"><span class="footer-sig-h">sha256:{SITE_HASH}</span></div>
+</footer>
+<div class="mobile-actionbar" data-mobile-actionbar>
+ <a class="mobile-actionbar-b mobile-actionbar-primary" href="{u(loc, '/pqc-scan')}"><span>{esc(m_scan)}</span></a>
+ <a class="mobile-actionbar-b mobile-actionbar-secondary" href="{u(loc, '/contact')}"><span>{esc(m_contact)}</span></a>
+</div>"""
 
 # ---------------------------------------------------------------------------
 LD_ORG = ('{"@context":"https://schema.org","@type":"Organization","name":"Harch Security",'

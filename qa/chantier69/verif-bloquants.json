@@ -1,0 +1,44 @@
+{
+ "ts": "2026-12-07T12:02:58",
+ "b3": {
+  "details": {
+   "en": {
+    "nom_accessible": true,
+    "verbe_envoi": false,
+    "sending_non_vide": true,
+    "_sending": "Sending…",
+    "_texte_initial": "Continue",
+    "cible_44px": true,
+    "_dim_390": "204x65",
+    "focus_clavier": true
+   },
+   "fr": {
+    "nom_accessible": true,
+    "verbe_envoi": false,
+    "sending_non_vide": true,
+    "_sending": "Envoi…",
+    "_texte_initial": "Continuer",
+    "cible_44px": true,
+    "_dim_390": "210x65",
+    "focus_clavier": true
+   }
+  },
+  "sous_criteres": [
+   "nom_accessible",
+   "verbe_envoi",
+   "cible_44px",
+   "focus_clavier",
+   "sending_non_vide"
+  ],
+  "en": false,
+  "fr": false,
+  "pass": false
+ },
+ "b4": {
+  "images_vues": 22,
+  "problemes": [],
+  "n_problemes": 0,
+  "pass": true
+ },
+ "pass": false
+}

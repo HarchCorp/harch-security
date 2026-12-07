@@ -1,7 +1,9 @@
 # Design system v24 « Direction » — la typographie et les templates imposés par le chantier 68
 
-> Décembre 2026. Ce document **ne remplace pas** v23 « Harmattan » (référent visuel du site
-> actuel) : il le **bornera progressivement** lors des vagues d'implémentation 69-72+.
+> Décembre 2026. **Mise à jour chantier 69 : §2 et §3 sont IMPLÉMENTÉS sur le site**
+> (murs `verifie_direction_68.py` et `verifie_nav_68.py` PASS 50/50) ; §4 composants
+> et §5 templates restent la cible des vagues 70+. v23 reste le référent des
+> éléments non encore migrés.
 > Source de vérité : `qa/chantier68/DIRECTION-68.md` (spécification contraignante, arbitrage
 > propriétaire A+B fondations / C signature encadrée), les 4 maquettes `qa/chantier68/maquettes/`
 > et leurs captures. v23 reste le système **en production** jusqu'à ce que chaque vague soit
@@ -66,12 +68,17 @@ Kicker hash + divider hash + trame hero **uniquement**, transportant le SHA-256 
 contenu normalisé (vérifiable : `python3 scripts/injecte_hash_68.py verify` → 4/4 conformes).
 Plafonds : ≤ 5 % surface, opacité ≤ 8 % (trame), interdite sur mobile. Zéro hexagone.
 
-## 7. Règles de transition (69 → 72+)
+## 7. Règles de transition — état après le chantier 69
 
-1. v23 reste la source de production ; chaque vague migre une famille complète vers v24
-   avec le triptyque de preuves établi (pixel diff 0 px hors périmètre, interactions,
-   contrastes).
-2. Les scripts `verifie_nav_68.py` et `verifie_direction_68.py` deviennent les murs
-   automatiques des critères d'acceptation (à écrire en 69, avant le code).
-3. Tout écart v24 (taille hors table, 2 acid visibles, hexagone, corps < 15 px) est un
+1. **Fait (69)** : les murs `verifie_direction_68.py` (B1, PASS 50/50) et
+   `verifie_nav_68.py` (B2, PASS 50/50) existent, ont été baselinés avant le code,
+   et bloquent toute vague en régression.
+2. **Fait (69)** : l'échelle §2 est appliquée (un <h3> = taille H3 partout, y compris
+   style-guide) ; les kickers .eyebrow sont passés en méta mono 12px (rôle §2) ;
+   la nav §4 est en place (5 entrées, mega PQC 13 liens, scan en tête) ; la barre
+   d'action mobile et la signature hash du bundle sont livrées.
+3. Chaque vague suivante migre une famille complète (70 : template commercial + B3 ;
+   71 : technique/produit ; 72+ : documentaire + B4) avec le triptyque de preuves
+   établi (murs, e2e 109, contrastes 143, hybride 0).
+4. Tout écart v24 (taille hors table, 2 acid visibles, hexagone, corps < 15 px) est un
    bug bloquant la vague, détecté par audit computed styles.

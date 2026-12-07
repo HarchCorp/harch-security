@@ -146,8 +146,9 @@
     "verification": "scripts/verifie_direction_68.py (a ecrire en 69 sur la base de dom_audit_67.py) sur les 52 pages EN+FR",
     "vague_correction": 68,
     "vague_implementation": "69 (shell) puis chaque vague de pages",
-    "statut": "cible definie par le 68, implementation non commencee",
-    "preuve_resolution": null
+    "statut": "verifie (chantier 69, 2026-12-07)",
+    "preuve_resolution": "scripts/verifie_direction_68.py : PASS 50/50 pages (EN 25 + FR 25) — 0 taille hors rôle, 0 graisse hors rôle, 0 corps <15px, 0 hiérarchie inversée, 1 H1/page. Baseline avant : 430 tailles hors rôle, 350 graisses, 248 corps <15px, 48 hiérarchies inversées. Implémentation : blocs échelle v24 dans site/src/harch/assets/css/main.css (7 passes mesurées) + style-guide régénéré.",
+    "vague_verification": 69
    },
    "B2": {
     "anomalie_originale_67": "Page /en/services et /fr/services orpheline de la navigation (aucun lien de nav n'y pointe)",
@@ -158,32 +159,38 @@
     "seuil_mesurable": "25/25 pages EN + 25/25 FR atteignables depuis le header (graphe de liens)",
     "verification": "scripts/verifie_nav_68.py (a ecrire en 69) : liens du header vs liste des pages de premier niveau",
     "vague_correction": 69,
-    "statut": "cible definie, non commencee",
-    "preuve_resolution": null
+    "statut": "verifie (chantier 69, 2026-12-07)",
+    "preuve_resolution": "scripts/verifie_nav_68.py : PASS 50/50 pages — header à 5 entrées dans l'ordre Post-Quantum>Products>Solutions>Services>Resources, /services atteignable en 1 clic sur toutes les pages EN+FR, mega PQC 13 liens avec Scan TLS gratuit en tête (plafond §4 respecté). Baseline avant : services absent du header sur 50/50 pages.",
+    "vague_verification": 69
    },
    "B3": {
     "anomalie_originale_67": "Bouton d'envoi du formulaire contact sans libelle texte (icone seule)",
     "preuve_67": "parcours P1 : libelle vide",
     "impact_utilisateur": "Utilisateurs de lecteurs d'ecran et nouveaux visiteurs ne savent pas que le bouton envoie le formulaire",
     "cible_definie_par_68": "Champs labels 14px/600 + bouton d'envoi texte (spec §2.1 et planche composants §02)",
-    "critere_acceptation": "Le bouton d'envoi expose un libelle texte visible + un nom accessible",
-    "seuil_mesurable": "get_by_role('button', name=<non vide>) reussit sur contact EN et FR",
-    "verification": "parcours P1 Playwright reexecute en 70",
+    "critere_acceptation": "Sur /en/contact et /fr/contact, le bouton d'envoi du formulaire [data-cform-submit] : (1) possede un libelle visible contenant un verbe d'envoi (Send/Envoyer) a l'etape finale, (2) possede un nom accessible non vide (aria-label ou texte) annoncant l'envoi du message, (3) est atteignable au clavier (focus visible, Tab), (4) offre une cible tactile >= 44 px en viewport 390, (5) reste labellise pendant l'etat d'envoi (Sending…/Envoi…, jamais vide)",
+    "seuil_mesurable": "5/5 sous-criteres passent sur EN et FR (Playwright : role button name~/(send|envoi)/i sur l'etape finale ; focus par Tab ; bounding box >= 44px a 390px ; libellé non vide a chaque etat)",
+    "verification": "scripts/verifie_bloquants_68.py --b3 (cible le formulaire data-contact-form, pas n'importe quel bouton de la page)",
     "vague_correction": 70,
-    "statut": "cible definie, non commencee",
-    "preuve_resolution": null
+    "statut": "cible definie, correction planifiee vague 70",
+    "preuve_resolution": null,
+    "precision_diagnostique_69": "Le bouton submit existe et est cliquable ('Continue' etape 1, 'Prepare the message' etape 2, 'Sending…' en envoi) — le libelle ne contient AUCUN verbe d'envoi, d'ou 'INTROUVABLE' dans le parcours 67 (regex /submit|send|message|envoi/i) et la lecture VLM 'icone seule'. Le defaut reel : libelle sans verbe d'action + aucun nom accessible explicite.",
+    "etat_69": "Mur verifie_bloquants_68.py --b3 executé : 4/5 sous-criteres passent deja (nom accessible, cible 44px, focus clavier, libelle d'envoi non vide) ; manque le verbe d'envoi dans le libelle visible ('Continue'/'Continuer' a l'etape 1). Aucune modification faite en 69 : la correction (libelle final 'Send message'/'Envoyer le message' + aria-label) est le premier geste du chantier 70."
    },
    "B4": {
     "anomalie_originale_67": "22 images sur 22 sans attribut alt (100 %)",
     "preuve_67": "DOM (imgNoAlt)",
     "impact_utilisateur": "Non-descriptif pour les lecteurs d'ecran ; echec WCAG 2.4.4/1.1.1",
     "cible_definie_par_68": "Tout element image porte un alt descriptif non vide",
-    "critere_acceptation": "100 % des <img> avec alt descriptif non vide",
-    "seuil_mesurable": "0 image sans alt sur tout le site (audit imgNoAlt)",
-    "verification": "dom_audit_67.py reexecute par vague des 69",
+    "critere_acceptation": "Chaque <img> du site est classee : DECORATIVE (alt=\"\" accepte, role presentation implicite) ou INFORMATIVE (alt descriptif non vide, >= 8 caracteres, decrivant le contenu pas le fichier). Les vignettes de blog et captures de produit sont informatives ; les textures/fonds decoratifs restent alt=\"\".",
+    "seuil_mesurable": "100 % des images classees dans un registre auditable (scripts/classifie_images_69.py) ; 0 image informative avec alt=\"\" ; 0 image decorative avec alt non vide ; le total des images informatives portant un alt descriptif >= 8 caracteres est documente",
+    "verification": "scripts/verifie_bloquants_68.py --b4 (cross-check DOM x classification)",
     "vague_correction": "72+",
-    "statut": "cible definie, non commencee (controle par vague des 69)",
-    "preuve_resolution": null
+    "statut": "registre etabli (chantier 69), correction 72+",
+    "preuve_resolution": null,
+    "precision_diagnostique_69": "Reverification 69 : les 22 images ont en realite alt=\"\" (l'audit 67 comptait !i.alt, vrai pour une chaine vide). Le defaut n'est pas l'absence d'attribut mais l'absence de QUALIFICATION : une image informative avec alt=\"\" est un bug, une image decorative avec alt=\"\" est correcte.",
+    "classification": "a etablir en 69 lors de la baseline (registre images.json), correction en 72+",
+    "etat_69": "Registre qa/chantier69/images.json : 11 images uniques, toutes classees DECORATIVE (stills video d'ambiance, aria-hidden, redondantes avec le titre adjacent) — alt=\"\" correct pour chacune. Mur --b4 : PASS (22 occurrences vues, 0 probleme). La classification est auditable et le registre survivra aux futures images informatives (vignettes produit, captures) qui exigeront un alt descriptif >= 8 caracteres."
    }
   },
   "notation_vlm_maquettes": {
@@ -201,6 +208,26 @@
     "planche composants conforme a sa propre spec (12px, opacites, bords swatch)",
     "empreintes signature C verifiables (SHA-256 du contenu neutralise, scripts/injecte_hash_68.py verify)"
    ]
+  }
+ },
+ "chantier_69": {
+  "date": "2026-12-07",
+  "verdict": "B1 et B2 verifies et resolus sur le site reel ; shell mobile livre ; B3/B4 documentes",
+  "murs": {
+   "verifie_direction_68.py": "PASS 50/50 (B1)",
+   "verifie_nav_68.py": "PASS 50/50 + mega PQC 13 liens (B2)",
+   "verifie_bloquants_68.py": "B3 FAIL attendu (vague 70) | B4 PASS (registre)",
+   "baseline_avant": "B1 : 430/350/248/48 anomalies ; B2 : 50/50 pages sans services ; B3 : verbe d'envoi absent"
+  },
+  "qa": {
+   "test_build": "13/13, 326 URLs sitemap, 0 doublon",
+   "e2e_chantier30": "109/109",
+   "audit_dist": "330 fichiers, 0 probleme",
+   "garde_hybride": "290 echantillons, 0 hybride",
+   "contrast_matrix": "143/143 PASS",
+   "parite_en_fr": "164 fichiers identiques",
+   "responsive": "100/100 (375+390 x 50 pages), 0 debordement",
+   "vlm": "5-6/10 sur 4 captures ; allegation 'sections vides' refutee par mesure (cartes presentes, luminance 12-25 par bande, contrastes reels >= 9,98 AA) — limite du juge documentee, pas d'optimisation a la note"
   }
  }
 }

@@ -3479,3 +3479,150 @@ html{overflow-x:clip}
 
 /* — accordéons FAQ du centre (hauteur de ligne aérée) */
 .pqc-sec .faq{max-width:56rem}
+
+/* ==========================================================================
+   CHANTIER 69 — ÉCHELLE TYPOGRAPHIQUE v24 (DIRECTION-68 §1.1, mur B1)
+   Une taille, une graisse, une interligne par rôle, sur toutes les pages.
+   Les clamp conservent la fluidité mobile ; les plafonds desktop = v24 :
+   Display 64/68 700 (H1 home uniquement) · H1 44/50 700 · H2 30/36 600
+   H3 20/28 600 · H4 16/22 600. Graisse H1 ≥ H2 ≥ H3 ≥ H4, partout.
+   Corps de lecture ≥ 15px : le 14px reste réservé aux aides/légendes (max 2 l.),
+   le 11-12px aux méta mono — voir interdits ci-dessous.
+   ========================================================================== */
+:root{
+  --fs-display-v24:clamp(2.5rem,4.2vw,4rem);   /* 40→64px */
+  --fs-h1-v24:clamp(2rem,3vw,2.75rem);          /* 32→44px */
+  --fs-h2-v24:clamp(1.5rem,2.1vw,1.875rem);     /* 24→30px */
+  --fs-h3-v24:clamp(1.125rem,1.4vw,1.25rem);    /* 18→20px */
+  --fs-h4-v24:1rem;                             /* 16px fixe */
+}
+/* --- Titres : la taille et la graisse du rôle priment sur tout héritage --- */
+h1{font-size:var(--fs-h1-v24);font-weight:700;line-height:50px;letter-spacing:-.015em}
+h2{font-size:var(--fs-h2-v24);font-weight:600;line-height:36px;letter-spacing:-.01em}
+h3{font-size:var(--fs-h3-v24);font-weight:600;line-height:28px}
+h4{font-size:var(--fs-h4-v24);font-weight:600;line-height:22px}
+.hero-home h1{font-size:var(--fs-display-v24);font-weight:700;line-height:1.08}
+/* neutraliser les anciens calibrages .t-* : le rôle reprend la main */
+.t-hero{font-size:var(--fs-h1-v24);font-weight:700;line-height:1.08}
+.t-page{font-size:var(--fs-h1-v24);font-weight:700;line-height:1.08;letter-spacing:-.015em}
+.t-page-s{font-size:var(--fs-h2-v24);font-weight:600;line-height:1.2}
+.t-h2{font-size:var(--fs-h2-v24);font-weight:600;line-height:1.2}
+.t-h3{font-size:var(--fs-h3-v24);font-weight:600;line-height:1.35}
+.t-h4{font-size:var(--fs-h4-v24);font-weight:600;line-height:1.4}
+.t-lead{font-size:1.0625rem;line-height:1.55}
+/* --- surcharges historiques ramenées dans l'échelle --- */
+.v23 .t-hero,.v23 .hero h1{font-size:var(--fs-h1-v24);font-weight:700;line-height:1.08}
+@media (min-width:1050px){.v23 .t-hero,.v23 .hero h1{font-size:var(--fs-h1-v24);line-height:1.1}}
+.v23 .hero-home h1{font-size:var(--fs-display-v24);font-weight:700;letter-spacing:-.02em}
+.v23 .page-hero h1.t-page{font-size:var(--fs-h1-v24);max-width:22ch}
+.zzz .t-page, .zz-copy h2{font-size:var(--fs-h2-v24);font-weight:600}
+.cta-h2{font-size:var(--fs-h2-v24);font-weight:600;line-height:1.2}
+.card h3,.term-card h3,.sol-card h3,.cta-card h3{font-size:var(--fs-h3-v24)}
+.lib-card h3,.xp-card h3,.promo-card h3,.incident-box h3,.sig-item h4{font-size:var(--fs-h4-v24)}
+.arch-panel h3,.xp-panel-head h3{font-size:var(--fs-h3-v24)}
+.pricing-col h3{font-size:var(--fs-h2-v24)}
+/* --- corps de lecture : jamais sous 15px dans le flux --- */
+.section-head .lede{font-size:clamp(1rem,1.1vw,1.0625rem);line-height:1.55}
+.hero-sub{font-size:clamp(1rem,1.2vw,1.125rem);line-height:1.55}
+.card p,.term-card p{font-size:.9375rem;line-height:1.5}
+.prose p{font-size:1rem;line-height:1.65}
+
+/* CHANTIER 69 — complément v24 : neutraliser les dernières surcharges .v23
+   (graisse 600/500 héritées) et ramener les titres résiduels dans l'échelle. */
+.v23 .t-page{font-size:var(--fs-h1-v24);font-weight:700;line-height:1.08;letter-spacing:-.015em}
+@media (min-width:1050px){.v23 .t-page{font-size:var(--fs-h1-v24);line-height:1.1}}
+.v23 .t-hero{font-weight:700}
+.v23 .t-h2,.v23 .zz-copy h2,.v23 .cta-h2{font-weight:600}
+.v23 .hero h1{font-weight:700}
+.v23 .hero-home h1{font-weight:700}
+.join-h,.v23 .join-band .join-h{font-size:var(--fs-h2-v24);font-weight:600;line-height:1.2;letter-spacing:-.01em}
+/* H3 résiduels à 16px (cartes détails) → taille H3 v24 ; H1 crumbs/eyebrow neutralisés */
+.xp-card h3,.diag-step h3,.sol-card h3{font-size:var(--fs-h3-v24)}
+h3.step-h,h3.xp-h{font-size:var(--fs-h3-v24)}
+/* ancien .t-h4 1rem/500 → 16/600 v24 */
+h4,.t-h4{font-weight:600}
+
+/* CHANTIER 69 — complément v24 (2) : derniers résidus mesurés par le mur B1.
+   stack-t/caps-h2 = titres de section display → rôle H2 ; m-phase/m-deliv/
+   services cards = intitulés → rôle H3/H4 ; page-hero--compact 500 → 700 ;
+   corps 14px des sections de lecture → 15px minimum (aides/légendes exceptées). */
+.stack-t,.v23 .stack-t{font-size:var(--fs-h2-v24);font-weight:600;line-height:1.2}
+.caps-h2{font-size:var(--fs-h2-v24);font-weight:600;line-height:1.2}
+.m-phase-b h3{font-size:var(--fs-h3-v24)}
+.m-deliv h4{font-size:var(--fs-h4-v24)}
+.v23 .page-hero--compact h1.t-page{font-weight:700}
+.v23 .page-hero--center h1.t-page{font-weight:700}
+/* corps de lecture : relever les 14px du flux éditorial à 15px+.
+   Restent autorisés <15px : aides de champs (.help, .ferr), légendes (figcaption,
+   .card-meta, .post-meta), méta mono (.eyebrow, .pqc-n, .diag-step-h, .term-*) */
+.section p,.section .prose p,.section-head .lede,.card p,.term-card p,
+.cform-note,.use-list p,.sol-card p,.xp-card p{font-size:min(max(.9375rem,1rem),1rem)}
+.use-list p,.card p,.term-card p,.sol-card p,.xp-card p{font-size:.9375rem}
+.section p,.section .prose p,.cform-note{font-size:1rem}
+.hero-sub{font-size:clamp(1rem,1.2vw,1.125rem)}
+
+/* CHANTIER 69 — complément v24 (3) : rôles méta. Les kickers éditoriaux passent
+   en méta mono 12px MAJ (rôle prévu §1.1) ; les libellés techniques mono 11px
+   relevés à 12px — plancher des méta. Aides de champs et légendes restent 14px
+   max 2 lignes (corps S), rôle distinct du corps de lecture. */
+.eyebrow,.eyebrow.join-k{font-family:var(--mono);font-size:.75rem;line-height:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.arch-panel-k,.arch-caps-l,.jmap-k,.diag-step-h,.m-phase-k,.pqc-n{font-size:.75rem}
+
+/* CHANTIER 69 — v24 (4) : le kicker méta reste 12px au-delà de 1050px
+   (l'ancienne montée à 14px faisait dériver les kickers vers le corps). */
+@media (min-width:1050px){.v23 .eyebrow,.v23 .label{font-size:.75rem}}
+
+/* CHANTIER 69 — v24 (5) : dernière passe B1. Spécificités restantes ramenées
+   au rôle : .sec-pane h3, .lspec-t, .prog-step h3, cartes services/produits. */
+.sec-pane h3,.sec-pane-main h3{font-size:var(--fs-h3-v24);font-weight:600}
+.lspec-t{font-size:var(--fs-h4-v24);font-weight:600}
+.prog-step h3{font-size:var(--fs-h3-v24)}
+.svc-card h3,.svc-grid h3,.honest h3,.caps-list h3{font-size:var(--fs-h3-v24);font-weight:600}
+.caps-list-col h2,.caps-h3{font-size:var(--fs-h2-v24);font-weight:600}
+
+/* CHANTIER 69 — v24 (6) : alignement final sur le RÔLE (un <h3> = taille H3,
+   quel que soit son habillage de carte ; page style-guide incluse). */
+.lib-card h3,.xp-card h3,.promo-card h3,.incident-box h3{font-size:var(--fs-h3-v24);font-weight:600}
+.term-card h3{font-size:var(--fs-h3-v24);font-weight:600}
+.sg-section>h2{font-size:var(--fs-h2-v24);font-weight:600}
+.sg-card h4{font-size:var(--fs-h4-v24);font-weight:600}
+/* stack-t et lspec-t sont des <h3> : taille H3 (18-22) — pas 30, pas 16 */
+.stack-t,.v23 .stack-t{font-size:var(--fs-h3-v24);font-weight:600;line-height:1.3}
+.lspec-t{font-size:var(--fs-h3-v24)}
+.v23 .page-hero--caps h1.t-page{font-weight:700}
+
+/* CHANTIER 69 — v24 (7) : cartes blog → rôle H3 (taille + graisse 600). */
+.v23 .blog-card h3,.blog-card h3{font-size:var(--fs-h3-v24);font-weight:600;line-height:1.3}
+
+/* CHANTIER 69 — v24 (8) : fin B1. hero-sub home → corps (≥15px, c'est la
+   promesse de la page d'accueil) ; méta mono plancher 12px partout. */
+.v23 .hero-home .hero-sub{font-size:clamp(1rem,1.2vw,1.125rem);line-height:1.55}
+.sg-card-meta{font-size:.75rem}
+
+/* ==========================================================================
+   CHANTIER 69 — Shell mobile (DIRECTION-68 §5) + signature C (§3)
+   Barre d'action basse fixe : l'action utile jamais à plus d'un geste.
+   Visible uniquement < 800px ; le corps garde un dégagement égal à sa hauteur.
+   Signature footer : kicker hash du bundle, méta mono discret, aria-hidden.
+   ========================================================================== */
+.mobile-actionbar{display:none}
+@media (max-width:799.98px){
+  .mobile-actionbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;
+    background:var(--ink);border-top:1px solid var(--hairline);
+    padding-bottom:env(safe-area-inset-bottom,0px)}
+  .mobile-actionbar-b{flex:1;display:flex;align-items:center;justify-content:center;
+    min-height:56px;font-size:.875rem;font-weight:600;text-decoration:none}
+  .mobile-actionbar-b span{pointer-events:none}
+  .mobile-actionbar-primary{background:var(--accent);color:var(--accent-ink)}
+  .mobile-actionbar-secondary{color:var(--txt-d)}
+  body{padding-bottom:57px}
+  /* le burger et la barre ne se marchent pas dessus */
+  .nav-toggle{z-index:80}
+}
+/* signature C du footer : méta mono, opacité discrète, jamais sur mobile */
+.footer-sig{margin-top:.8rem;padding-top:.8rem;border-top:1px solid var(--hairline);
+  text-align:right}
+.footer-sig-h{font-family:var(--mono);font-size:.75rem;line-height:16px;
+  letter-spacing:.08em;color:var(--txt-d-3);opacity:.75}
+[data-theme="light"] .footer-sig{border-top-color:var(--hairline-l)}
+[data-theme="light"] .footer-sig-h{color:var(--txt-l-3)}

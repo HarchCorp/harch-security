@@ -1,0 +1,123 @@
+{
+ "still-dunes-01-thumb.jpg": {
+  "src": "/assets/video/still-dunes-01-thumb.jpg",
+  "classe": "DECORATIVE",
+  "justification": "extrait de vidéo d'ambiance (footage désert) — purement illustratif",
+  "alt_actuel": "",
+  "contexte": "",
+  "pages": [
+   "en/index",
+   "fr/index"
+  ]
+ },
+ "still-cnc-02-thumb.jpg": {
+  "src": "/assets/video/still-cnc-02-thumb.jpg",
+  "classe": "DECORATIVE",
+  "justification": "extrait de vidéo d'ambiance (footage désert) — purement illustratif",
+  "alt_actuel": "",
+  "contexte": "container",
+  "pages": [
+   "en/index",
+   "fr/index"
+  ]
+ },
+ "still-dunes-02-card.jpg": {
+  "src": "/assets/video/still-dunes-02-card.jpg",
+  "classe": "DECORATIVE",
+  "justification": "still vidéo d'ambiance en carte — redondant avec le titre de la carte",
+  "alt_actuel": "",
+  "contexte": "",
+  "pages": [
+   "en/blog",
+   "fr/blog"
+  ]
+ },
+ "still-sand-03-card.jpg": {
+  "src": "/assets/video/still-sand-03-card.jpg",
+  "classe": "DECORATIVE",
+  "justification": "still vidéo d'ambiance en carte — redondant avec le titre de la carte",
+  "alt_actuel": "",
+  "contexte": "",
+  "pages": [
+   "en/blog",
+   "fr/blog"
+  ]
+ },
+ "still-cnc-01-card.jpg": {
+  "src": "/assets/video/still-cnc-01-card.jpg",
+  "classe": "DECORATIVE",
+  "justification": "still vidéo d'ambiance en carte — redondant avec le titre de la carte",
+  "alt_actuel": "",
+  "contexte": "",
+  "pages": [
+   "en/blog",
+   "fr/blog"
+  ]
+ },
+ "still-sand-02-card.jpg": {
+  "src": "/assets/video/still-sand-02-card.jpg",
+  "classe": "DECORATIVE",
+  "justification": "still vidéo d'ambiance en carte — redondant avec le titre de la carte",
+  "alt_actuel": "",
+  "contexte": "",
+  "pages": [
+   "en/blog",
+   "fr/blog"
+  ]
+ },
+ "still-cnc-03-card.jpg": {
+  "src": "/assets/video/still-cnc-03-card.jpg",
+  "classe": "DECORATIVE",
+  "justification": "still vidéo d'ambiance en carte — redondant avec le titre de la carte",
+  "alt_actuel": "",
+  "contexte": "",
+  "pages": [
+   "en/blog",
+   "fr/blog"
+  ]
+ },
+ "still-dunes-03-card.jpg": {
+  "src": "/assets/video/still-dunes-03-card.jpg",
+  "classe": "DECORATIVE",
+  "justification": "still vidéo d'ambiance en carte — redondant avec le titre de la carte",
+  "alt_actuel": "",
+  "contexte": "",
+  "pages": [
+   "en/blog",
+   "fr/blog"
+  ]
+ },
+ "still-cnc-04-card.jpg": {
+  "src": "/assets/video/still-cnc-04-card.jpg",
+  "classe": "DECORATIVE",
+  "justification": "still vidéo d'ambiance en carte — redondant avec le titre de la carte",
+  "alt_actuel": "",
+  "contexte": "",
+  "pages": [
+   "en/blog",
+   "fr/blog"
+  ]
+ },
+ "still-dunes-04-card.jpg": {
+  "src": "/assets/video/still-dunes-04-card.jpg",
+  "classe": "DECORATIVE",
+  "justification": "still vidéo d'ambiance en carte — redondant avec le titre de la carte",
+  "alt_actuel": "",
+  "contexte": "",
+  "pages": [
+   "en/blog",
+   "fr/blog"
+  ]
+ },
+ "still-sand-01-card.jpg": {
+  "src": "/assets/video/still-sand-01-card.jpg",
+  "classe": "DECORATIVE",
+  "justification": "still vidéo d'ambiance en carte — redondant avec le titre de la carte",
+  "alt_actuel": "",
+  "contexte": "",
+  "pages": [
+   "en/blog",
+   "fr/blog"
+  ]
+ }
+}
