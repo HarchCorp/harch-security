@@ -108,6 +108,16 @@ def render_pqc_scan(loc):
            '<a class="btn btn-primary" href="%s"><span>%s</span></a></div>') % (
         esc(d["eyebrow"]), esc(d["cta_t"]), esc(d["cta_d"]),
         u(loc, "/pqc-assessment"), esc(d["cta_b"]))
+    # Chantier 71 : croisement outil ↔ produit — la page outil pointe vers la
+    # page produit (fonctionnement, données, limites de CE scanner).
+    prod_l = "How this scanner works" if loc == "en" else "Comment ce scanner fonctionne"
+    cta += ('<div class="offer-strip offer-strip--sub"><div>'
+            '<p class="offer-d">%s</p></div>'
+            '<a class="btn btn-outline" href="%s"><span>%s</span></a></div>') % (
+        esc("What this tool is, for whom, its data policy and its limits — the product page."
+            if loc == "en" else
+            "Ce qu'est cet outil, pour qui, sa politique de données et ses limites — la page produit."),
+        u(loc, "/products/post-quantum-scanner"), esc(prod_l))
     body += ('<section class="section reveal"><div class="container">%s</div></section>') % cta
     # ---- FAQ + JSON-LD
     body += section(ui["sections"]["faq"], faq(d["faq"]), cls="alt")
@@ -215,13 +225,33 @@ def render_pqc_offer(loc):
     eyebrow = d["eyebrow"]
     if loc == "en":
         scan_cta = "Scan one endpoint free"
+        # Chantier 71 : l'offre vend un RÉSULTAT — le claim le nomme dans le fold.
+        res_t = "The result you leave with"
+        res_s = ("An audit-ready cryptographic inventory of your exposure — every "
+                 "RSA and ECC dependency mapped, scored against the 2030/2035 "
+                 "deadlines, ready to hand to your auditors.")
     else:
         scan_cta = "Scanner un point de terminaison"
+        res_t = "Le résultat dont vous repartez"
+        res_s = ("Un inventaire cryptographique prêt pour l'audit — chaque "
+                 "dépendance RSA et ECC cartographiée, notée contre les échéances "
+                 "2030/2035, prêt à remettre à vos auditeurs.")
     # CTA primaire : le scan gratuit d'abord (funnel), l'offre en secondaire.
     body = hero(loc, eyebrow, d["title"], d["claim"],
                 u(loc, "/pqc-scan"), scan_cta,
                 u(loc, "/contact") + "?topic=audit",
                 "Book the Baseline tier" if loc == "en" else "Réserver le niveau Baseline")
+    # — CHANTIER 71 : le RÉSULTAT dans le premier écran (mur A : vendre un
+    # résultat, pas une technologie) — bandeau immédiatement sous le hero,
+    # AVANT le statut et l'intro.
+    body += ('<section class="section status-band result-band" aria-label="%s">'
+             '<div class="container"><div class="status-in">'
+             '<span class="status-k">%s</span>'
+             '<div><p class="status-t">%s</p><p class="status-d">%s</p></div>'
+             '</div></div></section>') % (
+        esc(res_t if loc == "en" else res_t),
+        esc("Result" if loc == "en" else "Résultat"),
+        esc(res_t), esc(res_s))
     # — statut honnête (convention du site : bandeau sous le hero)
     body += ('<section class="section status-band" aria-label="%s">'
              '<div class="container"><div class="status-in">'
@@ -232,6 +262,83 @@ def render_pqc_offer(loc):
         esc("Status" if loc == "en" else "Statut"),
         esc(d["status_t"]), esc(d["status_d"]))
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
+    # — CHANTIER 71 : la MÉTHODE avant les prix (parcours propre : le lecteur
+    # doit savoir COMMENT avant de voir COMBIEN). Numérotation 01-03.
+    if loc == "en":
+        meth_t = "How the three weeks unfold"
+        meth_items = [
+            "Week 1 — Discovery: authorized scan windows, TLS endpoints, cipher suites, key sizes, certificate chains, and the repositories where keys live.",
+            "Week 2 — Analysis: every finding scored against NIST IR 8547 deprecation and disallowance dates, risk ranked by exposure and by migration effort.",
+            "Week 3 — Restitution: the inventory, the scored findings, the migration sequence — presented to your team, signed report delivered.",
+        ]
+        scope_t = "What is covered — and what is not"
+        scope_in = ("Covered: TLS endpoints and cipher suites, certificate chains and "
+                    "their issuers, key sizes and algorithms, code-signing chains where "
+                    "accessible, and the published regulatory deadlines that apply to each finding.")
+        scope_out = ("Not covered by this offer: on-site remediation and implementation, "
+                     "key management infrastructure changes, embedded firmware extraction "
+                     "beyond what your team provides, and continuous monitoring — those are "
+                     "separate engagements, and we say so rather than upsell mid-course.")
+        deliv_t = "What you receive"
+        deliv_items = [
+            ("Cryptographic inventory", "Every inventoried endpoint, algorithm, key size and certificate — the document your supervisor or auditor asks for first."),
+            ("Scored findings report (signed)", "Each finding scored against the 2030/2035 dates, risk-ranked, with the evidence trail behind every score."),
+            ("Migration sequence", "The ordered plan: what to migrate first, why that order, and what it takes — sequenced by risk reduced per unit of effort."),
+        ]
+        proof_t = "Why you can check every claim"
+        proof_items = [
+            "The knowledge base behind every score is the published NIST IR 8547 — the same one our free scanner uses, so a sample finding is one click away.",
+            "Fees are published on this page and on /pricing — fixed, with the scope in writing before you sign anything.",
+            "No invented clients, no courtesy logos: our track record section says what exists and what does not.",
+        ]
+        start_t = "Start with the evidence"
+        start_d = "Run the free scan on one endpoint, or book the tier that matches your scope — both paths lead to the same standard of proof."
+        start_b1 = "Run the free scan"
+        start_b2 = "Book the Baseline tier"
+    else:
+        meth_t = "Comment se déroulent les trois semaines"
+        meth_items = [
+            "Semaine 1 — Découverte : fenêtres de scan autorisées, points TLS, suites de chiffrement, tailles de clé, chaînes de certificats, et les dépôts où vivent les clés.",
+            "Semaine 2 — Analyse : chaque constat noté contre les dates de dépréciation et d'interdiction de NIST IR 8547, classé par exposition puis par effort de migration.",
+            "Semaine 3 — Restitution : l'inventaire, les constats notés, la séquence de migration — présentés à votre équipe, rapport signé remis.",
+        ]
+        scope_t = "Ce qui est couvert — et ce qui ne l'est pas"
+        scope_in = ("Couvert : points TLS et suites de chiffrement, chaînes de certificats et "
+                    "leurs émetteurs, tailles de clé et algorithmes, chaînes de signature de code "
+                    "accessibles, et les échéances réglementaires publiées qui s'appliquent à chaque constat.")
+        scope_out = ("Non couvert par cette offre : la remédiation et l'implémentation sur site, "
+                     "les changements d'infrastructure de gestion de clés, l'extraction de firmware "
+                     "embarqué au-delà de ce que votre équipe fournit, et la surveillance continue — "
+                     "ce sont des engagements distincts, et nous le disons plutôt que de vendre en cours de route.")
+        deliv_t = "Ce que vous recevez"
+        deliv_items = [
+            ("Inventaire cryptographique", "Chaque point, algorithme, taille de clé et certificat inventorié — le document que votre superviseur ou auditeur demande en premier."),
+            ("Rapport de constats notés (signé)", "Chaque constat noté contre les dates 2030/2035, classé par risque, avec la piste de preuve derrière chaque note."),
+            ("Séquence de migration", "Le plan ordonné : quoi migrer d'abord, pourquoi cet ordre, et ce que cela demande — séquencé par risque réduit par unité d'effort."),
+        ]
+        proof_t = "Pourquoi vérifier chaque affirmation"
+        proof_items = [
+            "La base de connaissance derrière chaque note est le NIST IR 8547 publié — la même que notre scanner gratuit, un constat d'exemple est à un clic.",
+            "Les tarifs sont publiés sur cette page et sur /pricing — fixes, avec le périmètre par écrit avant de signer quoi que ce soit.",
+            "Aucun client inventé, aucun logo de complaisance : notre section passé dit ce qui existe et ce qui n'existe pas.",
+        ]
+        start_t = "Commencer par la preuve"
+        start_d = "Lancez le scan gratuit sur un point de terminaison, ou réservez le niveau qui correspond à votre périmètre — les deux chemins mènent à la même exigence de preuve."
+        start_b1 = "Lancer le scan gratuit"
+        start_b2 = "Réserver le niveau Baseline"
+    body += section(meth_t, list_block(meth_items, numbered=True))
+    # périmètre : couvert / non couvert en deux cartes honnêtes
+    scope_cards = ('<div class="grid cards cards-2">'
+                   '<article class="card"><h3>%s</h3><p>%s</p></article>'
+                   '<article class="card card--muted"><h3>%s</h3><p>%s</p></article>'
+                   '</div>') % (
+        esc("Covered" if loc == "en" else "Couvert"), esc(scope_in),
+        esc("Not covered" if loc == "en" else "Non couvert"), esc(scope_out))
+    body += section(scope_t, scope_cards, cls="alt")
+    # livrables : 3 cartes nommées (ce que le client REÇOIT)
+    deliv_cards = ('<div class="grid cards">%s</div>' % "".join(
+        '<article class="card"><h3>%s</h3><p>%s</p></article>' % (esc(t), esc(x)) for t, x in deliv_items))
+    body += section(deliv_t, deliv_cards)
     # — les trois niveaux à tarif publié : cartes avec prix en avant
     tiers_t = "Published fees — pick a scope" if loc == "en" else "Tarifs publiés — choisissez un périmètre"
     tiers_s = d["vat_note"]
@@ -253,6 +360,8 @@ def render_pqc_offer(loc):
                 esc("Book this tier" if loc == "en" else "Réserver ce niveau")))
     tier_grid = '<div class="grid cards tier-grid">%s</div>' % "".join(tier_cells)
     body += section(tiers_t, tier_grid, sub=tiers_s)
+    # — preuves vérifiables (mur A bloc 6)
+    body += section(proof_t, list_block(proof_items), cls="alt")
     # — note de crédibilité : pourquoi moins cher que les grands cabinets
     body += ('<section class="section reveal prose-sec"><div class="container">'
              '<div class="section-head"><h2>%s</h2></div>'
@@ -265,6 +374,18 @@ def render_pqc_offer(loc):
     body += section(d["benchmarks_t"], list_block(d["benchmarks"]), cls="alt" if loc == "fr" else "")
     # — FAQ + JSON-LD (Service + FAQPage, convention Chantier 24 Axe 5)
     body += section(ui["sections"]["faq"], faq(d["faq"]), cls="alt")
+    # — CHANTIER 71 : conversion finale unique (mur A bloc 7) — un seul
+    # chemin d'argent terminal : le scan (entrée gratuite), l'offre en
+    # secondaire discret.
+    body += ('<section class="section reveal cta-final">'
+             '<div class="container cta-final-in">'
+             '<p class="eyebrow">%s</p>'
+             '<h2 class="cta-final-t">%s</h2>'
+             '<p class="cta-final-d">%s</p>'
+             '<a class="btn btn-primary btn-lg cta-final-b" href="%s"><span>%s</span></a>'
+             '</div></section>') % (
+        esc("Free · 30 seconds · no account" if loc == "en" else "Gratuit · 30 secondes · sans compte"),
+        esc(start_t), esc(start_d), u(loc, "/pqc-scan"), esc(start_b1))
     _ld = [{"@context": "https://schema.org", "@type": "Service",
             "name": d["title"], "description": cut(d["claim"] + " " + d["intro"]),
             "provider": {"@type": "Organization", "name": "Harch Security", "url": "https://harchsecurity.tech/"},
@@ -278,6 +399,183 @@ def render_pqc_offer(loc):
                 cut(d["claim"] + " " + d["intro"]),
                 body, [("Pricing", "/pricing"), (d["title"], None)],
                 ld=build_site._ld_jsonld(_ld))
+
+def render_product_scanner(loc):
+    """Chantier 71 — page PRODUIT pilote : le scanner PQC (l'outil réel du
+    site, api/scan.py). Distincte des pages services (mur B : ≥3 titres
+    propres) et de la home PQC : ici on parle de l'OUTIL — ce qu'il fait,
+    pour qui, comment il marche, quelles données, ses limites, sa démo.
+    Convention d'honnêteté (vigilance 70) : la console de la page est une
+    DÉMONSTRATION REPRÉSENTATIVE du format de rapport — le scan réel se
+    lance sur /pqc-scan, un hôte à la fois, avec autorisation implicite du
+    propriétaire (une seule poignée TLS, aucun probing)."""
+    ui = C.UI[loc]
+    if loc == "en":
+        eyebrow = "Product"
+        title = "Post-Quantum Scanner"
+        claim = ("The free TLS crypto-exposure scanner behind this site: one "
+                 "handshake, every algorithm classified against the NIST IR 8547 "
+                 "deadlines, a report you keep.")
+        cta_try = "Run a real scan"
+        cta_demo = "See the report format"
+        intro = ("The scanner performs one live TLS handshake against a host you "
+                 "name, reads the properties that host already announces — protocol, "
+                 "key exchange, signature, hybrid offer — and classifies each one "
+                 "against the published retirement dates. No probing, no breaking, "
+                 "no account.")
+        feat_t = "What the scanner does"
+        feats = [
+            ("One-handshake TLS scan", "Protocol version, key exchange, signature algorithms, certificate chain and key sizes — everything the handshake announces, inventoried."),
+            ("Classification against NIST IR 8547", "Each algorithm marked quantum-vulnerable, deprecated-after-2030, disallowed-after-2035, or post-quantum — with the date that matters."),
+            ("A report you keep", "Every finding with its evidence: the exact properties seen during the handshake, the rule that classifies them, and the verdict."),
+        ]
+        who_t = "Who it is for"
+        whos = [
+            ("Security engineers", "The fastest first look at a perimeter's post-quantum readiness — before any procurement conversation."),
+            ("CISOs of regulated estates", "The dated, citable finding to bring to a risk committee: this endpoint still offers X25519, disallowed after 2035."),
+            ("Auditors and assessors", "A reproducible, evidence-backed check you can re-run yourself on any endpoint you are authorized to scan."),
+        ]
+        how_t = "How it works"
+        how_items = [
+            "You name one host: the scanner opens a single TLS handshake against port 443 — the same connection a browser would make, nothing more.",
+            "The handshake's announced properties are matched against a vendored knowledge base (harch-crypto-engine v0.2.0, 2026-12-04) built from published NIST IR 8547 dates.",
+            "The verdict is assembled — protocol by protocol, algorithm by algorithm — and returned as a report, with the KB version that produced it.",
+        ]
+        data_t = "What goes in, what comes out, what is kept"
+        data_items = [
+            "In: one hostname, supplied by you. Out: the scan report (JSON or rendered), yours to keep.",
+            "Kept by us: nothing. The scan runs in memory, one host at a time, and the report is not stored — refresh the page and it is gone.",
+            "The scan is defensive by design: it reads what the server already announces. It never attempts to break, stress or weaken any mechanism.",
+        ]
+        lim_t = "What it does not do"
+        lims = [
+            ("One host at a time", "Deliberately: one scan, one hostname. Estate-wide inventory is the paid assessment, not the free tool."),
+            ("External view only", "It sees what the handshake announces. Certificates in code, embedded firmware keys and internal PKI need the assessment's discovery phase."),
+            ("No remediation", "The report tells you what is vulnerable and by when. Migrating it is the follow-up engagement — scope in writing, published fees."),
+        ]
+        demo_t = "See the report format"
+        demo_note = ("Representative demonstration — this console shows the report "
+                     "format with sample data. The real scan runs on the scan page, "
+                     "one endpoint at a time.")
+        demo_cta = "Run a real scan on your endpoint"
+        honesty_t = "Status"
+        honesty_d = ("The public scanner is live and free — this is a working tool, "
+                     "not a mockup. Estate-wide discovery, scoring and migration "
+                     "sequencing are part of the paid assessment.")
+        related_t = "Where this tool fits"
+        related = [
+            (u(loc, "/pqc-scan"), "Run the scan", "The live tool — one host, one handshake, no account."),
+            (u(loc, "/pqc-assessment"), "The assessment", "When one endpoint is not enough: the full estate, scored, in three weeks."),
+            (u(loc, "/pqc"), "Knowledge center", "The published basis behind every classification the scanner makes."),
+        ]
+        meta_d = ("Free TLS post-quantum readiness scanner: one handshake, NIST IR 8547 "
+                  "classification, a report you keep. A Harch Security product.")
+    else:
+        eyebrow = "Produit"
+        title = "Scanner post-quantique"
+        claim = ("Le scanner TLS d'exposition cryptographique gratuit de ce site : "
+                 "une poignée de main, chaque algorithme classé contre les échéances "
+                 "NIST IR 8547, un rapport qui reste à vous.")
+        cta_try = "Lancer un scan réel"
+        cta_demo = "Voir le format de rapport"
+        intro = ("Le scanner ouvre une seule poignée TLS contre un hôte que vous "
+                 "nommez, lit les propriétés que cet hôte annonce déjà — protocole, "
+                 "échange de clé, signature, offre hybride — et classe chacune contre "
+                 "les dates de retrait publiées. Aucun probing, aucune casse, aucun compte.")
+        feat_t = "Ce que le scanner fait"
+        feats = [
+            ("Scan TLS en une poignée", "Version de protocole, échange de clé, algorithmes de signature, chaîne de certificats et tailles de clé — tout ce que la poignée annonce, inventorié."),
+            ("Classification contre NIST IR 8547", "Chaque algorithme marqué vulnérable-au-quantique, déprécié-après-2030, interdit-après-2035 ou post-quantique — avec la date qui compte."),
+            ("Un rapport qui reste à vous", "Chaque constat avec sa preuve : les propriétés exactes vues pendant la poignée, la règle qui les classe, et le verdict."),
+        ]
+        who_t = "À qui il sert"
+        whos = [
+            ("Ingénieurs sécurité", "Le premier regard le plus rapide sur la préparation post-quantique d'un périmètre — avant toute conversation d'achat."),
+            ("RSSI de patrimoines régulés", "Le constat daté et citable à porter en comité des risques : ce point propose encore X25519, interdit après 2035."),
+            ("Auditeurs et évaluateurs", "Un contrôle reproductible et prouvé, que vous pouvez relancer vous-même sur tout point que vous êtes autorisé à scanner."),
+        ]
+        how_t = "Comment il fonctionne"
+        how_items = [
+            "Vous nommez un hôte : le scanner ouvre une seule poignée TLS contre le port 443 — la même connexion qu'un navigateur, rien de plus.",
+            "Les propriétés annoncées par la poignée sont confrontées à une base de connaissance vendored (harch-crypto-engine v0.2.0, 04-12-2026) construite sur les dates publiées de NIST IR 8547.",
+            "Le verdict est assemblé — protocole par protocole, algorithme par algorithme — et rendu en rapport, avec la version de la base qui l'a produit.",
+        ]
+        data_t = "Ce qui entre, ce qui sort, ce qui est gardé"
+        data_items = [
+            "Entre : un nom d'hôte, fourni par vous. Sort : le rapport de scan (JSON ou rendu), à vous.",
+            "Gardé par nous : rien. Le scan tourne en mémoire, un hôte à la fois, et le rapport n'est pas stocké — actualisez la page, il a disparu.",
+            "Le scan est défensif par conception : il lit ce que le serveur annonce déjà. Il ne tente jamais de casser, éprouver ni affaiblir un mécanisme.",
+        ]
+        lim_t = "Ce qu'il ne fait pas"
+        lims = [
+            ("Un hôte à la fois", "Délibérément : un scan, un hôte. L'inventaire de patrimoine complet, c'est l'évaluation payante, pas l'outil gratuit."),
+            ("Vue externe seulement", "Il voit ce que la poignée annonce. Les certificats dans le code, les clés de firmware embarqué et la PKI interne exigent la phase de découverte de l'évaluation."),
+            ("Aucune remédiation", "Le rapport dit ce qui est vulnérable et pour quand. La migration est l'engagement qui suit — périmètre par écrit, tarifs publiés."),
+        ]
+        demo_t = "Voir le format de rapport"
+        demo_note = ("Démonstration représentative — cette console montre le format "
+                     "de rapport avec des données d'exemple. Le scan réel se lance "
+                     "sur la page scan, un point à la fois.")
+        demo_cta = "Lancer un scan réel sur votre point"
+        honesty_t = "Statut"
+        honesty_d = ("Le scanner public est en ligne et gratuit — un outil qui "
+                     "fonctionne, pas une maquette. La découverte de patrimoine, la "
+                     "notation et le séquençage de migration font partie de "
+                     "l'évaluation payante.")
+        related_t = "Où cet outil s'inscrit"
+        related = [
+            (u(loc, "/pqc-scan"), "Lancer le scan", "L'outil en direct — un hôte, une poignée, sans compte."),
+            (u(loc, "/pqc-assessment"), "L'évaluation", "Quand un point ne suffit pas : le patrimoine complet, noté, en trois semaines."),
+            (u(loc, "/pqc"), "Centre de connaissances", "La base publiée derrière chaque classification du scanner."),
+        ]
+        meta_d = ("Scanner TLS de préparation post-quantique gratuit : une poignée, "
+                  "classification NIST IR 8547, un rapport à vous. Un produit Harch Security.")
+    # — hero produit : CTAs = démo (ancre) + scan réel
+    body = hero(loc, eyebrow, title, claim,
+                u(loc, "/pqc-scan"), cta_try,
+                "#report-demo", cta_demo, scene="void")
+    # — console de démonstration (REPRÉSENTATIVE, marquée) : reprend le format
+    # réel du rapport de scan tel que /pqc-scan le rend.
+    demo_console = T.scan_report_demo(loc)
+    body += ('<section class="section" id="report-demo">'
+             '<div class="container"><div class="section-head">'
+             '<h2>%s</h2><p class="lede">%s</p></div>%s'
+             '<div class="demo-cta-row"><a class="btn btn-primary btn-lg" href="%s"><span>%s</span></a></div>'
+             '</div></section>') % (
+        esc(demo_t), esc(demo_note), demo_console, u(loc, "/pqc-scan"), esc(demo_cta))
+    # — 1 fonctionnalités
+    body += section(feat_t, cards(feats))
+    # — 2 utilisateurs
+    body += section(who_t, cards(whos), cls="alt")
+    # — 3 fonctionnement (numéroté)
+    body += section(how_t, list_block(how_items, numbered=True))
+    # — 4 données (la transparence totale : in/out/gardé)
+    body += section(data_t, list_block(data_items), cls="alt")
+    # — 5 limites (cartes honnêtes — étiquettes du programme)
+    body += section(lim_t, cards(lims))
+    # — statut honnête (convention produit)
+    body += ('<section class="section status-band" aria-label="%s">'
+             '<div class="container"><div class="status-in">'
+             '<span class="status-k">%s</span>'
+             '<div><p class="status-t">%s</p><p class="status-d">%s</p></div>'
+             '</div></div></section>') % (
+        esc(honesty_t), esc(honesty_t),
+        esc("A working, live tool" if loc == "en" else "Un outil réel, en ligne"),
+        esc(honesty_d))
+    # — où cet outil s'inscrit (liens internes, distinction offre/outil/savoir)
+    rel_cards = ('<div class="grid cards cards-3">%s</div>' % "".join(
+        '<article class="card"><h3><a href="%s">%s</a></h3><p>%s</p></article>'
+        % (esc(h), esc(t), esc(x)) for h, t, x in related))
+    body += section(related_t, rel_cards, cls="alt")
+    _ld = [{"@context": "https://schema.org", "@type": "SoftwareApplication",
+            "name": title, "applicationCategory": "SecurityApplication",
+            "operatingSystem": "Web", "description": cut(claim),
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+            "publisher": {"@type": "Organization", "name": "Harch Security"}}]
+    return page(loc, "/products/post-quantum-scanner", title + (" — Harch Security" if loc == "en" else " — Harch Security"),
+                meta_d, body, [("Products", "/products"), (title, None)],
+                ld=build_site._ld_jsonld(_ld))
+
 
 def render_support(loc):
     d = SEC.SUPPORT[loc]; ui = C.UI[loc]
@@ -619,6 +917,11 @@ for loc in ("en", "fr"):
     # Chantier 36 : scan TLS gratuit (funnel d'entrée)
     W("%s/pqc-scan.html" % loc, render_pqc_scan(loc))
     new_entries.append(("/pqc-scan", "1.0"))
+    # Chantier 71 : page PRODUIT pilote — le scanner PQC (l'outil réel) avec
+    # console de démonstration ; distincte de la page outil (/pqc-scan) et de
+    # l'offre (/pqc-assessment).
+    W("%s/products/post-quantum-scanner.html" % loc, render_product_scanner(loc))
+    new_entries.append(("/products/post-quantum-scanner", "0.8"))
 
 # ---------------------------------------------------------------------------
 # Chantier 54 (reconstruction, session 11) : centre de connaissances

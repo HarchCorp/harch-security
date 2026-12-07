@@ -253,5 +253,43 @@
    "audit_dist": "0 problème",
    "vlm": "4,5-7/10 selon captures, variabilité confirmée ; allégations « sections vides » (0/50 bandes sombres mesurées), « faute terminalison » (le texte dit « terminaison », correct), « zéro lien cliquable » (34 liens réels) toutes RÉFUTÉES par mesure — défauts réels corrigés : 2 widgets blog superposés, interligne vision serré"
   }
+ },
+ "chantier_71": {
+  "date": "2026-12-07",
+  "verdict": "pages d'offre et produit pilote livrées selon les 4 exigences du fondateur ; la barre « lecture à froid » est devenue un mur mesurable et est franchie 4/4 sur home, offre et produit",
+  "vigilance_70_traitee": "le terminal du hero home et la console produit sont tous deux explicitement marqués « démonstration représentative » (barre du terminal : « representative · demonstration · public scan » ; lede de la console produit) — jamais présentés comme un scan réellement exécuté sur le visiteur",
+  "niveaux_de_preuve": {
+   "simulation": "terminal hero + console produit : DÉMONSTRATIONS marquées, données d'exemple, format fidèle au rapport réel",
+   "scan_reel": "/pqc-scan + api/scan.py : outil réel, une poignée TLS par hôte, KB engine v0.2.0 — le mur prospect P2 valide la réactivité, pas une cible autorisée",
+   "demande_reelle": "le parcours P3 avec serveur mocké valide le MÉCANISME complet jusqu'à la confirmation (référence, panneau) ; une vraie demande suit le même chemin via /api/lead en production",
+   "evaluation_humaine": "la lecture à froid mur C (VLM, questions fermées, recoupement DOM anti-hallucination) est une PROXY automatisée du lecteur froid humain — elle ne remplace pas un test utilisateur réel, à inscrire au brief 72"
+  },
+  "murs": {
+   "verifie_structure_offre_71.py": "PASS — 7/7 blocs (problème/méthode/périmètre/livrables/limites/preuves/conversion) EN+FR, 9 titres propres vs home, résultat vendu dans le fold",
+   "verifie_structure_produit_71.py": "PASS — 6/6 blocs dans l'ordre de lecture (démonstration/fonctionnalités/utilisateurs/fonctionnement/données/limites) EN+FR, 7 titres propres vs services, console rendue, démo marquée représentative",
+   "verifie_lecture_froide_71.py": "PASS — 4/4 questions (que vend/à qui/livrables/comment commencer) sur home, offre ET produit, avec recoupement DOM anti-hallucination",
+   "verifie_coherence_71.py": "PASS 16/16 pages — un chemin d'argent par page, prix cohérents avec /pricing (prix de marché étiquetés), dates 2030/2035 alignées partout, navigation scan→offre→contact ≤ 2 clics"
+  },
+  "causes_racines_trouvees": [
+   "captures pleine page : les .reveal.is-hidden (opacity:0, IntersectionObserver) rendaient les sections invisibles dans les PNG depuis le chantier 69 — le protocole de capture force désormais l'état révélé ; le VLM ne sur-hallucinait pas, il lisait l'état que le protocole lui donnait",
+   "l'échec B3 du 70 venait de la chaîne « Prepare the message » du chantier 51 (corrigé) ; l'échec mur A du 71 (résultat absent du fold) venait de l'absence de bandeau résultat — corrigé par le bandeau « Le résultat dont vous repartez »"
+  ],
+  "pages": {
+   "/pqc-assessment": "refonte : résultat dans le fold, méthode 3 semaines AVANT les prix, périmètre couvert/non-couvert, 3 livrables nommés, preuves vérifiables, conversion finale unique scan",
+   "/products/post-quantum-scanner": "CRÉÉE : le scanner PQC (l'outil réel) en page produit — console de démo représentative, 6 blocs, distincte des services et de la home",
+   "/services": "lede complétée : échéances 2030/2035 citées (cohérence transverse)"
+  },
+  "qa": {
+   "B1": "50/50",
+   "B2": "50/50",
+   "B3": "8/8 parcours",
+   "B4": "PASS",
+   "e2e": "109/109",
+   "hybride": "0/292",
+   "contrastes": "143/143",
+   "responsive": "120/120 (375/390/768/1440 × 15 pages × EN/FR, pages nouvelles incluses)",
+   "parite": "165 fichiers",
+   "audit_dist": "0 problème"
+  }
  }
 }

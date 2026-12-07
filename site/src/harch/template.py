@@ -487,7 +487,9 @@ def hero_terminal(loc):
     réel produit par l'outil. aria-hidden : pure démonstration, le contenu
     équivalent est annoncé par le hero-sub (pas d'info uniquement ici)."""
     if loc == "fr":
-        titres = ("scan", "vérifiable", "sans compte")
+        # Vigilance 70 : la barre annonce une DÉMONSTRATION REPRÉSENTATIVE du
+        # format de rapport — jamais un scan réellement exécuté sur le visiteur.
+        titres = ("démonstration", "représentative", "scan public")
         lignes = [
             ("cmd", "harch scan tls exemple.com"),
             ("ok", "résolu 93.184.216.34 · poignée TLS 89 ms"),
@@ -499,7 +501,8 @@ def hero_terminal(loc):
         ]
         cta = "Scanner votre point de terminaison"
     else:
-        titres = ("scan", "verifiable", "no account")
+        # Vigilance 70: representative demonstration, not a live scan.
+        titres = ("representative", "demonstration", "public scan")
         lignes = [
             ("cmd", "harch scan tls example.com"),
             ("ok", "resolved 93.184.216.34 · TLS handshake 89 ms"),
@@ -528,6 +531,64 @@ def hero_terminal(loc):
             '</div>') % (
         esc(titres[0]), esc(titres[1]), esc(titres[2]),
         "".join(rows), u(loc, "/pqc-scan"), esc(cta))
+
+# ---------------------------------------------------------------------------
+def scan_report_demo(loc):
+    """Chantier 71 — console de démonstration du format de rapport (page
+    produit scanner). Fidèle au rendu réel de /pqc-scan (scan-host + tableau
+    surface/valeur/verdict + badges, build_site badgeFor) avec des données
+    D'EXEMPLE — l'appelant DOIT la présenter comme « démonstration
+    représentative » (vigilance 70 : jamais laisser croire qu'un scan réel
+    vient d'être exécuté)."""
+    if loc == "fr":
+        host_h = "Hôte scanné"
+        th = ("Surface", "Valeur observée", "Verdict")
+        verdict_k = "VERDICT"
+        verdict_t = "Non prêt pour le post-quantique"
+        verdict_d = "Cet exemple montre le format du rapport : chaque constat porte sa surface, la valeur vue pendant la poignée TLS, et le verdict daté."
+        rows = [
+            ("Protocole (transport)", "TLS 1.3", False, ""),
+            ("Groupe d'échange de clé (transport)", "X25519", True, "déprécié après 2030 (NIST IR 8547)"),
+            ("Algorithme de signature", "RSA-2048", True, "déprécié après 2030 (NIST IR 8547)"),
+            ("Groupe d'échange de clé hybride", "X25519MLKEM768", False, "post-quantique (FIPS 203)"),
+            ("Chaîne de certificats — clé feuille", "ECDSA P-256", True, "déprécié après 2030 (NIST IR 8547)"),
+        ]
+        badge_qv = "vulnérable au quantique"
+        badge_ok = "aucune pression de migration"
+    else:
+        host_h = "Scanned host"
+        th = ("Surface", "Observed value", "Verdict")
+        verdict_k = "VERDICT"
+        verdict_t = "Not post-quantum ready"
+        verdict_d = "This example shows the report format: every finding carries its surface, the value seen during the TLS handshake, and the dated verdict."
+        rows = [
+            ("Protocol (transport)", "TLS 1.3", False, ""),
+            ("Key-exchange group (transport)", "X25519", True, "deprecated after 2030 (NIST IR 8547)"),
+            ("Signature algorithm", "RSA-2048", True, "deprecated after 2030 (NIST IR 8547)"),
+            ("Hybrid key-exchange group", "X25519MLKEM768", False, "post-quantum (FIPS 203)"),
+            ("Certificate chain — leaf key", "ECDSA P-256", True, "deprecated after 2030 (NIST IR 8547)"),
+        ]
+        badge_qv = "quantum-vulnerable"
+        badge_ok = "no migration pressure"
+    trs = "".join(
+        '<tr><td>%s</td><td><code>%s</code></td><td>'
+        '<span class="scan-badge scan-badge--%s">%s</span> <span class="scan-note-txt">%s</span>'
+        '</td></tr>' % (
+            esc(surf), esc(val), "qv" if qv else "ok",
+            esc(badge_qv if qv else badge_ok), esc(note))
+        for surf, val, qv, note in rows)
+    return ('<div class="scan-demo">'
+            '<div class="scan-host">'
+            '<h3 class="scan-host-h">%s <code>exemple.com</code>'
+            '<span class="scan-host-qp scan-host-qp--qv">%s</span></h3>'
+            '<table class="scan-table"><thead><tr><th>%s</th><th>%s</th><th>%s</th></tr></thead>'
+            '<tbody>%s</tbody></table>'
+            '<div class="scan-verdict scan-verdict--qv"><span class="scan-vk">%s</span>'
+            '<h3 class="scan-vt">%s</h3><p class="scan-vd">%s</p></div>'
+            '</div></div>') % (
+        esc(host_h), esc(verdict_t), esc(th[0]), esc(th[1]), esc(th[2]), trs,
+        esc(verdict_k), esc(verdict_t), esc(verdict_d))
+
 
 def still_picture(name, kind, cls_img="", lazy=True, sizes=None):
     """Chantier 64 : <picture> pour les stills — variante -thumb (480×300) ou

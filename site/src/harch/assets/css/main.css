@@ -3692,3 +3692,18 @@ h4,.t-h4{font-weight:600}
 .join-roles{display:inline-flex;align-items:center;gap:.4rem;color:var(--txt-d-2);
   font-size:.875rem;text-decoration:none;border-bottom:1px solid var(--hairline);padding-bottom:.15rem}
 .join-roles:hover{color:var(--txt-d)}
+
+/* ===== Chantier 71 — page offre : résultat dans le fold ===== */
+.result-band .status-k{color:var(--accent)}
+.result-band .status-t{font-size:var(--fs-h3-v24)}
+.card--muted{border-style:dashed}
+.card--muted h3{color:var(--txt-d-2)}
+[data-theme="light"] .card--muted h3{color:var(--txt-l-2)}
+
+/* ===== Chantier 71 — console de démonstration produit ===== */
+.scan-demo{border:1px solid var(--hairline);border-radius:12px;overflow:hidden;background:rgba(0,0,0,.25)}
+[data-theme="light"] .scan-demo{background:var(--surface-2);border-color:var(--hairline-l)}
+.scan-demo .scan-host{padding:1.2rem 1.4rem;margin:0}
+.demo-cta-row{display:flex;justify-content:center;margin-top:1.4rem}
+.offer-strip--sub{margin-top:.9rem;padding-top:.9rem;border-top:1px dashed var(--hairline)}
+.offer-strip--sub .offer-d{margin:0}

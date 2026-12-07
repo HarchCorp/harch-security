@@ -1,0 +1,70 @@
+{
+ "ts": "2026-12-07T17:56:08",
+ "pages": {
+  "home": {
+   "reponses": {
+    "q1_vend": "Harch Security vend une offre d'ingénierie de migration post-quantique (scanner TLS gratuit, évaluation PQC à tarifs publiés, et programmes de migration vers les standards NIST FIPS 203/204/205), avec en complément un centre de connaissances et sept domaines de sécurité plus larges.",
+    "q1_correct": true,
+    "q4_commencer": "Scanner gratuitement un endpoint TLS : cliquer sur « Scan one endpoint free » (ou « Run a free scan ») pour vérifier la posture post-quantique d'un endpoint, sans compte, en ~30 secondes.",
+    "q4_correct": true,
+    "q2_a_qui": "Aux organisations qui doivent migrer vers la cryptographie post-quantum : services financiers et régulés, éditeurs de logiciels, fabricants d'équipements industriels, énergie/infrastructure critique et santé.",
+    "q2_correct": true,
+    "q3_livrables": "Trois livrables par engagement : un inventaire crypto complet (protocoles, certificats, firmware, bibliothèques tierces), une migration prouvable avec preuves (inventaires, diffs, vecteurs de test, rapports signés), et un calendrier de migration séquencé aligné sur les échéances 2030/2035.",
+    "q3_correct": true
+   },
+   "scores": {
+    "q1_correct": true,
+    "q2_correct": true,
+    "q3_correct": true,
+    "q4_correct": true
+   },
+   "recoupement_dom": true,
+   "note": "4/4",
+   "pass": true
+  },
+  "offre": {
+   "reponses": {
+    "q1_vend": "Un « Post-Quantum Exposure Assessment » : un audit cryptographique à prix fixe (inventaire des dépendances RSA/ECC et exposition post-quantique, livré en trois semaines selon des tarifs publiés).",
+    "q1_correct": true,
+    "q4_commencer": "Lancer le scan gratuit d'un endpoint (« Scan one endpoint free » / « Run the free scan ») ou réserver l'un des trois forfaits (« Book this tier »).",
+    "q4_correct": true,
+    "q2_a_qui": "Aux organisations (mid-market et grands comptes régulés) qui doivent migrer leur cryptographie face aux échéances NIST IR 8547 — DSI, équipes sécurité, auditeurs/régulateurs — plutôt qu'aux très grandes entreprises servies par les grands cabinets.",
+    "q2_correct": true,
+    "q3_livrables": "Un inventaire cryptographique (endpoints, algorithmes, tailles de clés, certificats), un rapport signé des constats scorés contre les dates 2030/2035 avec preuves, et une séquence de migration priorisée par risque/effort — plus un executive briefing et 90 jours de questions dans le tier Regulated.",
+    "q3_correct": true
+   },
+   "scores": {
+    "q1_correct": true,
+    "q2_correct": true,
+    "q3_correct": true,
+    "q4_correct": true
+   },
+   "recoupement_dom": true,
+   "note": "4/4",
+   "pass": true
+  },
+  "produit": {
+   "reponses": {
+    "q1_vend": "Harch Security propose un scanner TLS gratuit (« Post-Quantum Scanner ») qui analyse un endpoint en un handshake TLS et classifie les algorithmes face aux échéances NIST IR 8547, avec un rapport conservable ; une évaluation post-quantique payante de tout le parc existe aussi.",
+    "q1_correct": true,
+    "q4_commencer": "Cliquer sur « Run a real scan » (ou « Run a real scan on your endpoint ») pour lancer un scan réel de son endpoint ; aucun compte n'est requis.",
+    "q4_correct": true,
+    "q2_a_qui": "Ingénieurs sécurité, RSSI d'estimations réglementées (CISOs of regulated estates) et auditeurs/évaluateurs qui doivent vérifier la préparation post-quantique de leurs endpoints.",
+    "q2_correct": true,
+    "q3_livrables": "Un rapport de scan TLS conservé par le client (JSON ou rendu) : chaque constat avec sa surface, la valeur observée lors du handshake TLS et le verdict daté (quantum-vulnérable, déprécié après 2030, disallowed-after-2035, ou post-quantum) avec la version de la base de connaissances.",
+    "q3_correct": true
+   },
+   "scores": {
+    "q1_correct": true,
+    "q2_correct": true,
+    "q3_correct": true,
+    "q4_correct": true
+   },
+   "recoupement_dom": true,
+   "note": "4/4",
+   "pass": true
+  }
+ },
+ "protocole": "Q1/Q4 sur pleine page + Q2/Q3 sur 2 bandes (2 écrans successifs)",
+ "pass": true
+}

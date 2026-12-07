@@ -1147,6 +1147,32 @@ def render_products_hub(loc):
                   '<ul class="caps-list">%s</ul></div></div></section>') % (
         esc(caps_k), esc(caps_h), caps_rows)
     body += caps_intro
+    # Chantier 71 : la page produit pilote (scanner PQC, outil réel) est
+    # présentée en tête du hub — c'est la seule capacité EN LIGNE aujourd'hui,
+    # elle doit être découvrable ici.
+    if loc == "fr":
+        feat_k = "En ligne maintenant"
+        feat_t = "Scanner post-quantique"
+        feat_d = ("La seule capacité déjà en exploitation : le scanner TLS "
+                  "gratuit de ce site, une poignée de main par hôte, verdict "
+                  "NIST IR 8547. Les trente et une capacités ci-dessous "
+                  "restent en ingénierie, avec leurs étiquettes d'honnêteté.")
+        feat_b = "Voir la page produit"
+    else:
+        feat_k = "Live now"
+        feat_t = "Post-Quantum Scanner"
+        feat_d = ("The one capability already in operation: this site's free "
+                  "TLS scanner, one handshake per host, NIST IR 8547 verdict. "
+                  "The thirty-one capabilities below remain in engineering, "
+                  "each carrying its honesty labels.")
+        feat_b = "See the product page"
+    body += ('<section class="section"><div class="container">'
+             '<div class="offer-strip"><div><p class="offer-k">%s</p>'
+             '<h3 class="offer-t">%s</h3><p class="offer-d">%s</p></div>'
+             '<a class="btn btn-primary" href="%s"><span>%s</span></a></div>'
+             '</div></section>') % (
+        esc(feat_k), esc(feat_t), esc(feat_d),
+        u(loc, "/products/post-quantum-scanner"), esc(feat_b))
 
     # ---- Capability Explorer (rail + domain panels)
     rail = []
@@ -1694,8 +1720,16 @@ def render_services_hub(loc):
         for sl in slugs:
             stage_of[sl] = labels[loc == "en"]
     svc_rows = [(s[loc]["title"], stage_of.get(s["slug"], "")) for s in SERVICES[:7]]
+    # Chantier 71 (mur D) : le hub services cite l'échéance réglementaire PQC
+    # une fois — la même date que partout ailleurs sur le site (cohérence
+    # transverse : le service pqc-readiness vit dans ce catalogue).
+    _svc_claim = ("Professional and managed services that test, operate and respond — "
+                  "including post-quantum readiness against the 2030/2035 deadlines."
+                  if loc == "en" else
+                  "Services professionnels et gérés qui testent, opèrent et répondent — "
+                  "dont la préparation post-quantique contre les échéances 2030/2035.")
     body = hero(loc, "Services", C.UI[loc]["nav"]["services"],
-                "Professional and managed services that test, operate and respond." if loc == "en" else "Services professionnels et gérés qui testent, opèrent et répondent.",
+                _svc_claim,
                 u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/get-started"), ui["topbar"]["get_started"],
                 art=T.console_art(loc, "Services par étape" if loc == "fr" else "Services by stage", svc_rows, live=False), film="1085656",
                 proof=["%d services" % len(SERVICES) if loc == "en" else "%d services" % len(SERVICES),
