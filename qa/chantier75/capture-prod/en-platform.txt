@@ -1,0 +1,195 @@
+SKIP TO CONTENT
+Harch Security
+Post-Quantum
+Platform
+Products
+Solutions
+Services
+Resources
+FR
+Get started
+Home
+Platform
+
+THE PLATFORM
+
+Harch Transformation System
+
+One system for the whole cryptographic transformation: discovery, inventory, risk, migration and governance — built module by module, each labeled with what it actually does today.
+
+See the assessment offer
+
+This page is the honest manifest of our platform program, written for the people who carry a cryptographic migration: CIOs and CISOs of regulated enterprises, security engineers who run the estates, and the auditors who must verify them. Seven modules follow the lifecycle of a real transformation engagement — from the first authorized discovery run to continuous governance. Each module below states what exists today, with verifiable evidence, and what remains to build.
+
+The seven modules
+Harch Discovery
+LIVE NOW
+
+Finds cryptographic assets: certificates, keys, SSH, TLS endpoints — within an explicitly authorized scope only.
+
+Today: Today: the engine's collectors are tested end-to-end on our reference estate (19 assets); the public TLS scanner is live on this site. In engineering: source-code discovery, multi-source adapters.
+
+Harch Inventory
+LIVE NOW
+
+The versioned, evidence-backed inventory — every observation carries its source, method and validation state.
+
+Today: Today: the engine produces inventories with provenance and a business-context register, tested end-to-end. The common data foundation now persists them: versioned, tenant-isolated, evidence-hashed — the platform's stores verified by a loss-free round-trip (19 assets, 43 dependencies) and adversarial isolation tests. In engineering: the client-facing API.
+
+Harch CBOM
+IN ENGINEERING
+
+The Cryptographic Bill of Materials and the dependency graph: what depends on which algorithm, and what a deprecation breaks.
+
+Today: Today: the dependency graph contract is frozen and tested (10 deprecation-impact chains on the reference estate); the CryptoMap application renders it. In engineering: standardized CBOM interoperability.
+
+Harch Risk Intelligence
+LIVE NOW
+
+Transparent scoring against the NIST IR 8547 deadlines — every verdict explainable, every score inspectable.
+
+Today: Today: the risk engine is tested end-to-end (37-entry knowledge base, parity-tested TypeScript port); it powers the scanner and the assessment offer on this site. In engineering: readiness and business-context models.
+
+Harch Migration Architect
+DESIGNED
+
+Target-state design, crypto-agility analysis, migration sequencing and program orchestration.
+
+Today: Today: the architecture and data contracts are defined (this program). Not yet built — no migration tooling exists yet, and we say so.
+
+Harch Governance
+DESIGNED
+
+Continuous posture management: drift detection, exceptions, risk evolution, evidence freshness.
+
+Today: Today: designed. The first continuous capability is the scheduled intelligence ingestion of our research branch; cryptographic posture monitoring is not built yet.
+
+Harch Workspace
+IN ENGINEERING
+
+The client and operator environment: engagements, authorizations, deliverables and approvals — the audit trail of every mission.
+
+Today: Today: the engagement contract (scope, authorization, deliverables) is defined and validated on our reference engagement. The workspace application is being built.
+
+The engagement lifecycle
+01
+
+Engagement and written authorization — scope first, always.
+
+02
+
+Discovery runs within the authorized scope, each source declaring its limits.
+
+03
+
+Evidence preserved; inventory built with provenance on every observation.
+
+04
+
+Risk assessed transparently; business context attached; priorities ranked.
+
+05
+
+Target architecture and roadmap designed; decisions recorded.
+
+06
+
+Migration program executed with approvals and validation evidence.
+
+07
+
+Governance continues — posture, drift, exceptions, risk evolution.
+
+What the platform delivers
+
+The platform serves five service offerings — the engagement lifecycle, not a tool catalog.
+
+PQC Exposure & Discovery
+
+Discover and document your cryptographic exposure within an authorized scope.
+
+PQC Readiness Assessment
+
+Evaluate what your estate means against the 2030/2035 deadlines — scored, ranked, justified.
+
+PQC Migration Architecture
+
+Design the target state and the dependency-aware roadmap. In program.
+
+PQC Migration Program
+
+Execute an authorized migration with controlled work packages and validation evidence. In program.
+
+Cryptographic Posture Management
+
+Keep visibility after the first engagement: drift, exceptions, risk evolution. In program.
+
+How we keep this page honest
+
+Every module label on this page maps to a machine-readable registry entry with its evidence pointers — designed means designed, live means live.
+
+The public scanner and this site's QA suites (109 end-to-end checks) run against the same knowledge base as our engine — a claim you can test in 30 seconds, free, no account.
+
+What we cannot prove yet, we label as such — the five services below the platform carry their real status, not marketing maturity.
+
+PROGRAM
+
+Status of this program
+
+The Transformation System program is in active engineering. The modules labeled live are running and tested today; the others are being built in a public, traceable program. We do not sell what does not exist.
+
+GET IN TOUCH
+
+To discuss capabilities, partnerships, or specific security requirements, please contact our team. All enquiries are handled with the highest level of discretion and priority.
+
+Contact us
+
+Harch Security
+
+NAVIGATE
+
+Products
+Solutions
+Services
+Method
+Cryptographic Intelligence
+Post-Quantum Readiness
+Resources
+Industries
+Partners
+
+JOIN US
+
+Careers
+Pricing
+PQC assessment — published fees
+Free TLS scan
+Get started
+
+LOCATIONS
+
+MOROCCO
+GLOBAL — REMOTE
+
+LEGALS
+
+Privacy Policy
+Terms of Use
+
+COMPANY
+
+Newsroom
+About
+Contact
+Compliance
+
+STANDARDS
+
+NIST CSF 2.0
+ISO/IEC 27001 — ALIGNED PROGRAM
+ANSSI PASSI — MAPPED
+GDPR
+
+HARCH SECURITY 2026 · ALL RIGHTS RESERVED
+
+sha256:5f2268714b054aa9

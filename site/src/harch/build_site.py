@@ -30,7 +30,7 @@ def _default_out():
     return os.path.abspath(os.path.join(BASE, "..", "site"))
 
 OUT = os.environ.get("HARCH_OUT") or _default_out()
-TODAY = "2026-12-06"
+TODAY = "2026-12-08"
 def _ld_jsonld(items):
     """Sérialise une liste d'objets JSON-LD en balises <script>."""
     return "".join('<script type="application/ld+json">%s</script>\n' % json.dumps(o, ensure_ascii=False) for o in items)

@@ -57,8 +57,9 @@ chrome over ink, color lives only in per-page ambient scenes (`data-scene`:
 sahara / earth / sky / dusk / terra / night / void) that tint hover glows,
 the logo node and full-bleed ambient-video heroes (7 generated ffmpeg loops,
 18–45 KB each, poster fallback, reduced-motion aware). Letter-free “Signal”
-logo (sonar waves + dashed orbit + breathing node). Fixed 16px scale,
-sentence-case headlines, Figtree + IBM Plex Mono (■ mono eyebrows),
+logo (sonar waves + dashed orbit + breathing node). Fixed 16px scale
+(15px under 650px, the measured v23 mobile adjustment — see main.css
+`html{font-size:15px}`), sentence-case headlines, Figtree + IBM Plex Mono (■ mono eyebrows),
 split-cell buttons, hairline lists, floating pill nav. All future design
 changes flow through the measured clone protocol (screenshot intake tool +
 quantified QA tolerances). 296 pages, EN/FR 1:1 parity, zero broken links.
