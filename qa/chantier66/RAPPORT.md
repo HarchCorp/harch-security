@@ -72,7 +72,7 @@ interactions, à confirmer en terrain.
 ## 66.2 — Observation du cache en production (lecture seule)
 
 `observe_cache_66.py` : collecte quotidienne planifiée
-(cron 09:00 Casablanca, job 565420) — **aucune règle de cache
+(cron 09:00 Casablanca, job 565426) — **aucune règle de cache
 modifiée pendant l'observation**, conformément à la consigne.
 
 **Snapshot day-0 (2026-12-07, 2 mesures)** :

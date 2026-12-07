@@ -536,7 +536,7 @@ home 86 (LCP 3 375 ms ± 25 ms ×3, LCP = titre hero textuel), pqc-scan
 desktop 99-100. Terrain CrUX indisponible (quota + seuil trafic) —
 constat documenté. Synthétique N=5 : TTFB ~25 ms, CLS mdr confirmé
 (0,082), proxy INP 16-100 ms. Cache : observation quotidienne
-read-only (cron 09:00, job 565420), day-0 = HIT 4/4, 304 5/5, 0×404
+read-only (cron 09:00, job 565426), day-0 = HIT 4/4, 304 5/5, 0×404
 legacy, revisit 14/14 cache navigateur 0 Ko. Aucune règle de cache
 modifiée pendant l'observation. Backlog priorisé par les données :
 products 7 350 Ko (vidéos sans lazy), CLS mdr (ambient), LCP home

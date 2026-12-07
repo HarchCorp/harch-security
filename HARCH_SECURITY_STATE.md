@@ -10,7 +10,7 @@ Healthy — **330-page** deterministic bilingual site + **two live serverless fu
 2. 66.1 LABO (Lighthouse 12.8.2, simulate, Moto G + slow 4G): mobile home 86 (LCP 3375 ms, variance ±25 ms over 3 runs, LCP element = hero title text), pqc-scan 98, products 96 (7350 Ko transferred!), mdr 94 (CLS 0.116 — above 0.1 threshold), blog 98; desktop 99-100. 12 runs JSON in qa/chantier66/lighthouse/.
 3. 66.1 TERRAIN: CrUX unavailable (PSI 429 quota ×3, API needs key, site under sample threshold) — honest finding documented in terrain-constat.txt; real INP to be measured later.
 4. 66.1 SYNTHETIC (Chromium real network, N=5 fresh contexts, mobile emulated): TTFB ~25 ms, LCP 168-552 ms, CLS mdr confirmed 0.082 (real signal), INP proxy 16-100 ms (good range), full data in synthetique.json.
-5. 66.2 cache observation: observe_cache_66.py (read-only) + 2 day-0 snapshots + daily cron 09:00 Casablanca (job 565420). Day-0: CDN HIT 4/4 fingerprinted, 304 5/5 families, 0×404 on 7 legacy URLs, revisit 14/14 from browser cache 0 Ko. NO cache rule touched during observation (founder constraint).
+5. 66.2 cache observation: observe_cache_66.py (read-only) + 2 day-0 snapshots + daily cron 09:00 Casablanca (job 565426). Day-0: CDN HIT 4/4 fingerprinted, 304 5/5 families, 0×404 on 7 legacy URLs, revisit 14/14 from browser cache 0 Ko. NO cache rule touched during observation (founder constraint).
 6. Future arbitrations backed by data (backlog): products 7350 Ko videos without lazy (candidate #1), mdr CLS ambient hero shift (reserve space), home mobile LCP 3.4 s (video weight, decision on field data when CrUX available). Chantier 67 proposal: wait J+7 of cache observation then arbitrate, with items 1-2 as prioritized backlog.
 
 ## Chantier 65 (session 14) — what exactly changed
