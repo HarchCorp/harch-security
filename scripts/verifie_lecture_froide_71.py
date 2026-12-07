@@ -38,6 +38,7 @@ import time
 from playwright.sync_api import sync_playwright
 
 PAGES = [
+    ('en/platform', 'platform', ['platform', 'modules', 'transformation', 'discovery', 'governance']),
     ('en/', 'home', ['post-quantum', 'PQC', 'assessment', 'scan', 'migration']),
     ('en/pqc-assessment', 'offre', ['assessment', 'évaluation', 'inventory', 'inventaire', 'audit']),
     ('en/products/post-quantum-scanner', 'produit', ['scanner', 'scan', 'handshake', 'NIST', 'report']),

@@ -3707,3 +3707,15 @@ h4,.t-h4{font-weight:600}
 .demo-cta-row{display:flex;justify-content:center;margin-top:1.4rem}
 .offer-strip--sub{margin-top:.9rem;padding-top:.9rem;border-top:1px dashed var(--hairline)}
 .offer-strip--sub .offer-d{margin:0}
+
+/* ===== Chantier 73 — page plateforme ===== */
+.platform-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem}
+.platform-badge{flex:none;font-size:var(--fs-micro-v24);letter-spacing:.08em;text-transform:uppercase;
+  padding:.28rem .6rem;border:1px solid var(--hairline);border-radius:999px;white-space:nowrap}
+.platform-badge.badge-live{border-color:var(--accent);color:var(--accent)}
+.platform-badge.badge-dev{border-color:#8a7; color:#9c8}
+.platform-badge.badge-designed{border-color:var(--hairline);color:var(--txt-d-2)}
+[data-theme="light"] .platform-badge.badge-live{color:var(--accent-d)}
+.platform-what{margin-top:.6rem}
+.platform-today{margin-top:.4rem;color:var(--txt-d-2);font-size:var(--fs-small-v24)}
+[data-theme="light"] .platform-today{color:var(--txt-l-2)}

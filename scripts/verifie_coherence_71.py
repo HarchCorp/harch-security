@@ -32,7 +32,7 @@ import time
 
 from playwright.sync_api import sync_playwright
 
-PAGES = ['index', 'pqc-assessment', 'products/post-quantum-scanner', 'services',
+PAGES = ['index', 'platform', 'pqc-assessment', 'products/post-quantum-scanner', 'services',
          'solutions', 'pricing', 'method', 'contact']
 
 

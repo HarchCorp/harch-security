@@ -220,6 +220,228 @@ def render_pricing(loc):
 # Première page avec tarifs publiés (politique : tarifs fixes publiés pour
 # des engagements à périmètre défini, hors TVA, honnêteté sur le statut).
 # ---------------------------------------------------------------------------
+def render_platform(loc):
+    """Chantier 73 — manifeste de la plateforme Harch Transformation System.
+
+    La page publique qui dit CE QUI EST en construction et CE QUI EXISTE
+    aujourd'hui, module par module, avec les vraies maturités (oracle :
+    le registre de transformation TSF, registry/transformation.json).
+    Vérité du fondateur : jamais créer une impression de maturité
+    supérieure à la réalité. Les preuves citées sont vérifiables."""
+    ui = C.UI[loc]
+    if loc == "en":
+        eyebrow = "The platform"
+        title = "Harch Transformation System"
+        claim = ("One system for the whole cryptographic transformation: "
+                 "discovery, inventory, risk, migration and governance — "
+                 "built module by module, each labeled with what it "
+                 "actually does today.")
+        cta_primary = "See the assessment offer"
+        cta_secondary = "Run the free scan"
+        intro = ("This page is the honest manifest of our platform "
+                 "program, written for the people who carry a cryptographic "
+                 "migration: CIOs and CISOs of regulated enterprises, "
+                 "security engineers who run the estates, and the auditors "
+                 "who must verify them. Seven modules follow the lifecycle "
+                 "of a real transformation engagement — from the first "
+                 "authorized discovery run to continuous governance. Each "
+                 "module below states what exists today, with verifiable "
+                 "evidence, and what remains to build.")
+        mod_t = "The seven modules"
+        mods = [
+            ("Harch Discovery", "Live component · in extension",
+             "Finds cryptographic assets: certificates, keys, SSH, TLS endpoints — within an explicitly authorized scope only.",
+             "Today: the engine's collectors are tested end-to-end on our reference estate (19 assets); the public TLS scanner is live on this site. In engineering: source-code discovery, multi-source adapters.",
+             "live"),
+            ("Harch Inventory", "Live component · in extension",
+             "The versioned, evidence-backed inventory — every observation carries its source, method and validation state.",
+             "Today: the engine produces inventories with provenance and a business-context register, tested end-to-end. In engineering: multi-client persistence and versioning.",
+             "live"),
+            ("Harch CBOM", "In engineering",
+             "The Cryptographic Bill of Materials and the dependency graph: what depends on which algorithm, and what a deprecation breaks.",
+             "Today: the dependency graph contract is frozen and tested (10 deprecation-impact chains on the reference estate); the CryptoMap application renders it. In engineering: standardized CBOM interoperability.",
+             "dev"),
+            ("Harch Risk Intelligence", "Live component · in extension",
+             "Transparent scoring against the NIST IR 8547 deadlines — every verdict explainable, every score inspectable.",
+             "Today: the risk engine is tested end-to-end (37-entry knowledge base, parity-tested TypeScript port); it powers the scanner and the assessment offer on this site. In engineering: readiness and business-context models.",
+             "live"),
+            ("Harch Migration Architect", "Designed",
+             "Target-state design, crypto-agility analysis, migration sequencing and program orchestration.",
+             "Today: the architecture and data contracts are defined (this program). Not yet built — no migration tooling exists yet, and we say so.",
+             "designed"),
+            ("Harch Governance", "Designed",
+             "Continuous posture management: drift detection, exceptions, risk evolution, evidence freshness.",
+             "Today: designed. The first continuous capability is the scheduled intelligence ingestion of our research branch; cryptographic posture monitoring is not built yet.",
+             "designed"),
+            ("Harch Workspace", "In engineering",
+             "The client and operator environment: engagements, authorizations, deliverables and approvals — the audit trail of every mission.",
+             "Today: the engagement contract (scope, authorization, deliverables) is defined and validated on our reference engagement. The workspace application is being built.",
+             "dev"),
+        ]
+        proof_t = "How we keep this page honest"
+        proof_items = [
+            "Every module label on this page maps to a machine-readable registry entry with its evidence pointers — designed means designed, live means live.",
+            "The public scanner and this site's QA suites (109 end-to-end checks) run against the same knowledge base as our engine — a claim you can test in 30 seconds, free, no account.",
+            "What we cannot prove yet, we label as such — the five services below the platform carry their real status, not marketing maturity.",
+        ]
+        svc_t = "What the platform delivers"
+        svc_d = "The platform serves five service offerings — the engagement lifecycle, not a tool catalog."
+        services = [
+            ("PQC Exposure & Discovery", "Discover and document your cryptographic exposure within an authorized scope.", "/pqc-assessment"),
+            ("PQC Readiness Assessment", "Evaluate what your estate means against the 2030/2035 deadlines — scored, ranked, justified.", "/pqc-assessment"),
+            ("PQC Migration Architecture", "Design the target state and the dependency-aware roadmap. In program.", "/services"),
+            ("PQC Migration Program", "Execute an authorized migration with controlled work packages and validation evidence. In program.", "/services"),
+            ("Cryptographic Posture Management", "Keep visibility after the first engagement: drift, exceptions, risk evolution. In program.", "/services"),
+        ]
+        eng_t = "The engagement lifecycle"
+        eng_steps = [
+            "Engagement and written authorization — scope first, always.",
+            "Discovery runs within the authorized scope, each source declaring its limits.",
+            "Evidence preserved; inventory built with provenance on every observation.",
+            "Risk assessed transparently; business context attached; priorities ranked.",
+            "Target architecture and roadmap designed; decisions recorded.",
+            "Migration program executed with approvals and validation evidence.",
+            "Governance continues — posture, drift, exceptions, risk evolution.",
+        ]
+        honest_t = "Status of this program"
+        honest_d = ("The Transformation System program is in active "
+                    "engineering. The modules labeled live are running and "
+                    "tested today; the others are being built in a public, "
+                    "traceable program. We do not sell what does not exist.")
+        meta_d = ("The Harch Transformation System: seven modules for "
+                  "cryptographic discovery, inventory, CBOM, risk, migration "
+                  "and governance — each labeled with its real maturity.")
+    else:
+        eyebrow = "La plateforme"
+        title = "Harch Transformation System"
+        claim = ("Un seul système pour toute la transformation "
+                 "cryptographique : découverte, inventaire, risque, "
+                 "migration et gouvernance — construit module par module, "
+                 "chacun étiqueté avec ce qu'il fait réellement aujourd'hui.")
+        cta_primary = "Voir l'offre d'évaluation"
+        cta_secondary = "Lancer le scan gratuit"
+        intro = ("Cette page est le manifeste honnête de notre programme de "
+                 "plateforme, écrite pour celles et ceux qui portent une "
+                 "migration cryptographique : DSI et RSSI d'entreprises "
+                 "régulées, ingénieurs sécurité qui opèrent les patrimoines, "
+                 "et auditeurs qui doivent les vérifier. Sept modules suivent "
+                 "le cycle de vie d'une véritable mission de transformation — "
+                 "de la première découverte autorisée à la gouvernance "
+                 "continue. Chaque module indique ce qui existe aujourd'hui, "
+                 "preuve vérifiable à l'appui, et ce qui reste à construire.")
+        mod_t = "Les sept modules"
+        mods = [
+            ("Harch Discovery", "Composant en ligne · en extension",
+             "Trouve les actifs cryptographiques : certificats, clés, SSH, points TLS — dans un périmètre explicitement autorisé seulement.",
+             "Aujourd'hui : les collecteurs du moteur sont testés de bout en bout sur notre patrimoine de référence (19 actifs) ; le scanner TLS public est en ligne sur ce site. En ingénierie : découverte de code source, adaptateurs multi-sources.",
+             "live"),
+            ("Harch Inventory", "Composant en ligne · en extension",
+             "L'inventaire versionné et prouvé — chaque observation porte sa source, sa méthode et son état de validation.",
+             "Aujourd'hui : le moteur produit des inventaires avec provenance et un registre de contexte métier, testés de bout en bout. En ingénierie : persistance multi-clients et versionnage.",
+             "live"),
+            ("Harch CBOM", "En ingénierie",
+             "La CBOM et le graphe de dépendances : ce qui dépend de quel algorithme, et ce qu'une dépréciation casse.",
+             "Aujourd'hui : le contrat du graphe de dépendances est gelé et testé (10 chaînes d'impact de dépréciation sur le patrimoine de référence) ; l'application CryptoMap le rend visible. En ingénierie : interopérabilité CBOM standardisée.",
+             "dev"),
+            ("Harch Risk Intelligence", "Composant en ligne · en extension",
+             "La notation transparente contre les échéances NIST IR 8547 — chaque verdict explicable, chaque score inspectable.",
+             "Aujourd'hui : le moteur de risque est testé de bout en bout (base de connaissance de 37 entrées, port TypeScript testé en parité) ; il alimente le scanner et l'offre d'évaluation de ce site. En ingénierie : modèles de préparation et de contexte métier.",
+             "live"),
+            ("Harch Migration Architect", "Conçu",
+             "Architecture cible, analyse de crypto-agilité, séquençage de migration et orchestration des programmes.",
+             "Aujourd'hui : l'architecture et les contrats de données sont définis (ce programme). Pas encore construit — aucun outil de migration n'existe à ce jour, et nous le disons.",
+             "designed"),
+            ("Harch Governance", "Conçu",
+             "La gestion continue de la posture : dérive, exceptions, évolution du risque, fraîcheur des preuves.",
+             "Aujourd'hui : conçu. La première capacité continue est l'ingestion planifiée de notre branche de recherche ; la surveillance de posture cryptographique n'est pas construite.",
+             "designed"),
+            ("Harch Workspace", "En ingénierie",
+             "L'environnement client et opérateur : missions, autorisations, livrables et approbations — la piste d'audit de chaque engagement.",
+             "Aujourd'hui : le contrat d'engagement (périmètre, autorisation, livrables) est défini et validé sur notre engagement de référence. L'application workspace est en construction.",
+             "dev"),
+        ]
+        proof_t = "Comment cette page reste honnête"
+        proof_items = [
+            "Chaque étiquette de module renvoie à une entrée de registre lisible par machine avec ses preuves — conçu signifie conçu, en ligne signifie en ligne.",
+            "Le scanner public et les suites QA de ce site (109 vérifications de bout en bout) tournent sur la même base de connaissance que notre moteur — une affirmation testable en 30 secondes, gratuitement, sans compte.",
+            "Ce que nous ne pouvons pas encore prouver est étiqueté comme tel — les cinq services sous la plateforme portent leur statut réel, pas une maturité marketing.",
+        ]
+        svc_t = "Ce que la plateforme délivre"
+        svc_d = "La plateforme sert cinq offres — le cycle de vie de la mission, pas un catalogue d'outils."
+        services = [
+            ("Exposition & découverte PQC", "Découvrir et documenter votre exposition cryptographique dans un périmètre autorisé.", "/pqc-assessment"),
+            ("Évaluation de préparation PQC", "Évaluer ce que votre patrimoine signifie face aux échéances 2030/2035 — noté, classé, justifié.", "/pqc-assessment"),
+            ("Architecture de migration PQC", "Concevoir l'état cible et la feuille de route dépendance-aware. En programme.", "/services"),
+            ("Programme de migration PQC", "Exécuter une migration autorisée avec lots de travail contrôlés et preuves de validation. En programme.", "/services"),
+            ("Gestion de posture cryptographique", "Conserver la visibilité après la première mission : dérive, exceptions, évolution du risque. En programme.", "/services"),
+        ]
+        eng_t = "Le cycle de vie d'une mission"
+        eng_steps = [
+            "Engagement et autorisation écrite — le périmètre d'abord, toujours.",
+            "La découverte s'exécute dans le périmètre autorisé, chaque source déclarant ses limites.",
+            "Preuves conservées ; inventaire construit avec provenance sur chaque observation.",
+            "Risque évalué transparentement ; contexte métier attaché ; priorités classées.",
+            "Architecture cible et feuille de route conçues ; décisions consignées.",
+            "Programme de migration exécuté avec approbations et preuves de validation.",
+            "La gouvernance continue — posture, dérive, exceptions, évolution du risque.",
+        ]
+        honest_t = "Statut de ce programme"
+        honest_d = ("Le programme Transformation System est en ingénierie "
+                    "active. Les modules étiquetés en ligne tournent et sont "
+                    "testés aujourd'hui ; les autres se construisent dans un "
+                    "programme public et traçable. Nous ne vendons pas ce "
+                    "qui n'existe pas.")
+        meta_d = ("Le Harch Transformation System : sept modules pour la "
+                  "découverte, l'inventaire, la CBOM, le risque, la migration "
+                  "et la gouvernance cryptographiques — chacun étiqueté de sa "
+                  "maturité réelle.")
+    # hero
+    body = hero(loc, eyebrow, title, claim,
+                u(loc, "/pqc-assessment"), cta_primary,
+                u(loc, "/pqc-scan"), cta_secondary, scene="void")
+    body += ('<section class="section prose-sec"><div class="container">'
+             '<div class="prose"><p>%s</p></div></div></section>' % esc(intro))
+    # les 7 modules — cartes avec badge de statut
+    badges = {"live": ("Live now" if loc == "en" else "En ligne", "badge-live"),
+              "dev": ("In engineering" if loc == "en" else "En ingénierie", "badge-dev"),
+              "designed": ("Designed" if loc == "en" else "Conçu", "badge-designed")}
+    mod_cards = []
+    for name, status, what, today, st in mods:
+        b = badges[st]
+        mod_cards.append(
+            '<article class="card platform-card">'
+            '<div class="platform-card-head"><h3>%s</h3>'
+            '<span class="platform-badge %s">%s</span></div>'
+            '<p class="platform-what">%s</p>'
+            '<p class="platform-today"><b>%s</b> %s</p>'
+            '</article>' % (esc(name), b[1], esc(b[0]), esc(what),
+                            esc("Today:" if loc == "en" else "Aujourd'hui :"), esc(today)))
+    body += section(mod_t, '<div class="grid cards">%s</div>' % "".join(mod_cards))
+    # cycle de vie de la mission
+    body += section(eng_t, list_block(eng_steps, numbered=True), cls="alt")
+    # les 5 offres
+    svc_cards = "".join(
+        '<article class="card"><h3><a href="%s">%s</a></h3><p>%s</p></article>'
+        % (u(loc, h), esc(t), esc(d)) for t, d, h in services)
+    body += section(svc_t, '<div class="grid cards">%s</div>' % svc_cards, sub=svc_d)
+    # honnêteté
+    body += section(proof_t, list_block(proof_items))
+    body += ('<section class="section status-band" aria-label="%s">'
+             '<div class="container"><div class="status-in">'
+             '<span class="status-k">%s</span>'
+             '<div><p class="status-t">%s</p><p class="status-d">%s</p></div>'
+             '</div></div></section>') % (
+        esc(honest_t), esc("Program" if loc == "en" else "Programme"),
+        esc(honest_t), esc(honest_d))
+    _ld = [{"@context": "https://schema.org", "@type": "WebPage",
+            "name": title, "description": cut(claim),
+            "isPartOf": {"@type": "WebSite",
+                         "name": "Harch Security",
+                         "url": "https://harchsecurity.tech/"}}]
+    return page(loc, "/platform", title + (" — Harch Security" if loc == "en" else " — Harch Security"),
+                meta_d, body, [("Platform", "/platform")],
+                ld=build_site._ld_jsonld(_ld))
+
 def render_pqc_offer(loc):
     d = OFF.PQC_ASSESS[loc]; ui = C.UI[loc]
     eyebrow = d["eyebrow"]
@@ -917,6 +1139,10 @@ for loc in ("en", "fr"):
     # Chantier 36 : scan TLS gratuit (funnel d'entrée)
     W("%s/pqc-scan.html" % loc, render_pqc_scan(loc))
     new_entries.append(("/pqc-scan", "1.0"))
+    # Chantier 73 : manifeste de la plateforme (les 7 modules, maturités
+    # réelles tirées du registre TSF).
+    W("%s/platform.html" % loc, render_platform(loc))
+    new_entries.append(("/platform", "0.8"))
     # Chantier 71 : page PRODUIT pilote — le scanner PQC (l'outil réel) avec
     # console de démonstration ; distincte de la page outil (/pqc-scan) et de
     # l'offre (/pqc-assessment).

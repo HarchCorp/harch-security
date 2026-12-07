@@ -16,6 +16,7 @@ UI = {
     "en": {
         "nav": {
             "post_quantum": "Post-Quantum",
+            "platform": "Platform",
             "products": "Products",
             "solutions": "Solutions",
             "industries": "Industries",
@@ -98,6 +99,7 @@ UI = {
     "fr": {
         "nav": {
             "post_quantum": "Post-quantique",
+            "platform": "Plateforme",
             "products": "Produits",
             "solutions": "Solutions",
             "industries": "Secteurs",

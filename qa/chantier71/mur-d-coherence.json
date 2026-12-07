@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-07T18:06:07",
+ "ts": "2026-12-07T18:44:24",
  "pages": {
   "en/index": {
    "ctas": [
@@ -38,6 +38,42 @@
    "un_chemin_argent": true,
    "prix_coherents": true,
    "livrables_3": true,
+   "dates_coherentes": true,
+   "nav_2_clics": true,
+   "pass": true
+  },
+  "en/platform": {
+   "ctas": [
+    {
+     "txt": "Get started",
+     "href": "/en/get-started"
+    },
+    {
+     "txt": "Get started",
+     "href": "/en/get-started"
+    },
+    {
+     "txt": "See the assessment offer",
+     "href": "/en/pqc-assessment"
+    }
+   ],
+   "prix": [],
+   "dates": {
+    "2030": true,
+    "2035": true
+   },
+   "livrables": {
+    "inventaire": true,
+    "rapport": false,
+    "calendrier": true
+   },
+   "cta_finaux": [
+    "Get started→/en/get-started",
+    "Get started→/en/get-started",
+    "See the assessment offer→/en/pqc-assessment"
+   ],
+   "un_chemin_argent": true,
+   "prix_coherents": true,
    "dates_coherentes": true,
    "nav_2_clics": true,
    "pass": true
@@ -381,6 +417,42 @@
    "un_chemin_argent": true,
    "prix_coherents": true,
    "livrables_3": true,
+   "dates_coherentes": true,
+   "nav_2_clics": true,
+   "pass": true
+  },
+  "fr/platform": {
+   "ctas": [
+    {
+     "txt": "Démarrer",
+     "href": "/fr/get-started"
+    },
+    {
+     "txt": "Démarrer",
+     "href": "/fr/get-started"
+    },
+    {
+     "txt": "Voir l'offre d'évaluation",
+     "href": "/fr/pqc-assessment"
+    }
+   ],
+   "prix": [],
+   "dates": {
+    "2030": true,
+    "2035": true
+   },
+   "livrables": {
+    "inventaire": true,
+    "rapport": false,
+    "calendrier": true
+   },
+   "cta_finaux": [
+    "Démarrer→/fr/get-started",
+    "Démarrer→/fr/get-started",
+    "Voir l'offre d'évaluatio→/fr/pqc-assessment"
+   ],
+   "un_chemin_argent": true,
+   "prix_coherents": true,
    "dates_coherentes": true,
    "nav_2_clics": true,
    "pass": true

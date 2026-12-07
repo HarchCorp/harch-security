@@ -1,10 +1,10 @@
 {
- "ts": "2026-12-07T12:02:19",
+ "ts": "2026-12-07T18:40:50",
  "pages": {
   "en/index": {
    "ok": true,
    "erreurs": [],
-   "titres": 30
+   "titres": 43
   },
   "en/services": {
    "ok": true,
@@ -24,7 +24,7 @@
   "en/products": {
    "ok": true,
    "erreurs": [],
-   "titres": 9
+   "titres": 10
   },
   "en/pricing": {
    "ok": true,
@@ -39,7 +39,7 @@
   "en/pqc-assessment": {
    "ok": true,
    "erreurs": [],
-   "titres": 6
+   "titres": 16
   },
   "en/pqc": {
    "ok": true,
@@ -129,7 +129,7 @@
   "fr/index": {
    "ok": true,
    "erreurs": [],
-   "titres": 30
+   "titres": 43
   },
   "fr/services": {
    "ok": true,
@@ -149,7 +149,7 @@
   "fr/products": {
    "ok": true,
    "erreurs": [],
-   "titres": 9
+   "titres": 10
   },
   "fr/pricing": {
    "ok": true,
@@ -164,7 +164,7 @@
   "fr/pqc-assessment": {
    "ok": true,
    "erreurs": [],
-   "titres": 6
+   "titres": 16
   },
   "fr/pqc": {
    "ok": true,

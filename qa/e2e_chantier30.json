@@ -734,14 +734,14 @@
   {
    "suite": "sitemap",
    "device": "shared",
-   "name": "sitemap : 326 <loc>, 0 doublon",
+   "name": "sitemap : 330 <loc>, 0 doublon",
    "ok": true,
    "detail": "[]"
   },
   {
    "suite": "crawl",
    "device": "shared",
-   "name": "66 liens internes de la page branche répondent < 400",
+   "name": "67 liens internes de la page branche répondent < 400",
    "ok": true,
    "detail": "[]"
   },

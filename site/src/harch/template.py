@@ -405,10 +405,17 @@ def _nav(loc, path=""):
         p = path or ""
         return p == prefix or p.startswith(prefix + "/")
 
+    # Chantier 73 : lien direct vers le manifeste de la plateforme
+    # (page /platform — les 7 modules et leurs maturités réelles).
+    platform_link = ('<details class="nav-item%s" data-nav><summary>'
+                     '<a href="%s">%s</a></summary></details>'
+                     % (' is-current' if _cur("/platform") else '',
+                        u(loc, "/platform"), esc(ui["nav"]["platform"])))
     return ('<nav class="nav" aria-label="Main">' +
             item(ui["nav"]["post_quantum"], u(loc, "/pqc"), pqc_mega,
                  current=_cur("/pqc") or path == "/crypto-intelligence",
                  open_rest=(path == "/pqc")) +
+            platform_link +
             item(ui["nav"]["products"], u(loc, "/products"), products_mega,
                  current=_cur("/products"), open_rest=(path == "/products")) +
             item(ui["nav"]["solutions"], u(loc, "/solutions"), solutions_mega, current=_cur("/solutions")) +
