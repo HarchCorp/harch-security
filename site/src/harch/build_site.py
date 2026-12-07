@@ -875,7 +875,7 @@ def render_home(loc):
                 '<div><h2>%s</h2>%s</div></div>%s</div></section>') % (
             cls, _n[0], esc(title), sub_html, inner)
     def _prose(paras):
-        return '<div class="prose">%s</div>' % "".join('<p>%s</p>' % esc(p) for p in paras)
+        return '<div class="prose prose--flush">%s</div>' % "".join('<p>%s</p>' % esc(p) for p in paras)
     def _pq(slug):
         return "/pqc" if slug == "hub" else "/pqc/" + slug
     # convention du site (chantier 54, _sources_section) : 4 cartes → grille
@@ -956,9 +956,14 @@ def render_home(loc):
     # 6 — 04 · le contexte entreprise (secteurs)
     items = [(u(loc, _pq(slug)), t, d) for slug, t, d in Q["ent_cards"]]
     body += _num(Q["ent_t"], _link_cards(items), cls="alt", sub=Q["ent_s"])
-    # 7 — 05 · où commencer : les trois entrées opérationnelles (scan, offre, contact)
-    items = [(u(loc, href), t, d) for href, t, d in S["next_cards"]]
-    body += _num(act_t, _link_cards(items), sub=S["next_s"])
+    # 7 — 05 · où commencer : les trois entrées opérationnelles (scan, offre,
+    # contact) — RANGÉES liées (chantier 76 : variation de composition sur la
+    # course de grilles monotones 03→09 ; contenu inchangé, v24)
+    next_rows = "".join(
+        '<a class="psvc-row" href="%s"><h3>%s</h3><p>%s</p>'
+        '<span class="row-arrow" aria-hidden="true">↗</span></a>'
+        % (esc(u(loc, href)), esc(t), esc(d)) for href, t, d in S["next_cards"])
+    body += _num(act_t, '<div class="psvc-list">%s</div>' % next_rows, sub=S["next_s"])
     # 7b — CHANTIER 70 (§2.1 commercial) : bénéfices + cas d'usage + différenciation.
     # Ce que le prospect ACHÈTE, montré par la preuve — pas des adjectifs.
     if loc == "fr":
@@ -1011,9 +1016,22 @@ def render_home(loc):
         final_d = ("The scan checks TLS post-quantum readiness the way our engineers "
                    "do — and the report is yours to keep.")
         final_b = "Run a free scan"
-    body += _num(ben_t, _link_cards([(u(loc, "/pqc-assessment"), t, d) for t, d in bens]), sub=ben_s)
+    # les livrables — LISTE À ICÔNES (chantier 76 : la paire de grilles
+    # identiques 06/07 se suivait ; « What you get » = des livrables = des
+    # lignes — v24 « une liste = un tableau à lignes »). Contenu inchangé.
+    ben_rows = "".join('<li><span>%s</span><p><b>%s.</b> %s</p></li>'
+                       % (icon(T.SECTION_ICON[i % len(T.SECTION_ICON)], "ico ico-sm"),
+                          esc(t), esc(d))
+                       for i, (t, d) in enumerate(bens))
+    body += _num(ben_t, '<ol class="use-list">%s</ol>' % ben_rows, sub=ben_s)
     body += _num(use_t, _link_cards([(u(loc, "/industries"), t, d) for t, d in uses]), cls="alt")
-    body += _num(diff_t, _link_cards([(u(loc, "/method"), t, d) for t, d in diffs]))
+    # la différence — RANGÉES (chantier 76 : trois preuves vérifiables = un
+    # tableau à lignes, pas une 4e grille de cartes consécutive)
+    diff_rows = "".join(
+        '<a class="psvc-row" href="%s"><h3>%s</h3><p>%s</p>'
+        '<span class="row-arrow" aria-hidden="true">↗</span></a>'
+        % (esc(u(loc, "/method")), esc(t), esc(d)) for t, d in diffs)
+    body += _num(diff_t, '<div class="psvc-list">%s</div>' % diff_rows)
     # 7c — CTA final : UN SEUL chemin d'argent (scan gratuit), maquette 68.
     final_cta = ('<section class="section reveal cta-final">'
                  '<div class="container cta-final-in">'
@@ -1735,13 +1753,34 @@ def render_services_hub(loc):
                 proof=["%d services" % len(SERVICES) if loc == "en" else "%d services" % len(SERVICES),
                        "5 stages" if loc == "en" else "5 étapes"])
     body += _service_journey(loc)
-    lc = [(u(loc, "/services/" + s["slug"]), s[loc]["title"], s[loc]["claim"]) for s in SERVICES]
-    body += section("Service catalog" if loc == "en" else "Catalogue de services", link_cards(lc))
+    # Chantier 76 : le catalogue — 10 services en RANGÉES (v24 : un catalogue =
+    # des lignes). Ferme l'orphelin de la 10e carte en grille 3 colonnes.
+    lc_rows = "".join(
+        '<a class="psvc-row" href="%s"><h3>%s</h3><p>%s</p>'
+        '<span class="row-arrow" aria-hidden="true">↗</span></a>'
+        % (esc(u(loc, "/services/" + s["slug"])), esc(s[loc]["title"]), esc(s[loc]["claim"]))
+        for s in SERVICES)
+    body += section("Service catalog" if loc == "en" else "Catalogue de services",
+                    '<div class="psvc-list">%s</div>' % lc_rows)
+    # Chantier 76 : le bouton de la boîte incident portait le libellé du topbar
+    # (« Under attack? ») — doublon exact du titre de section, libellé sans
+    # action (retour VLM). Il mène désormais au contact, action promise par le
+    # texte (« contact us — incident mail is triaged first ») ; le service
+    # reste atteignable par la rangée du catalogue ci-dessus.
+    if loc == "en":
+        _ia_h3 = "24/7 incident response"
+        _ia_p = ("If an incident is in progress, contact us — incident mail is "
+                 "triaged first, at any hour.")
+        _ia_b = "Contact us now"
+    else:
+        _ia_h3 = "Réponse aux incidents 24h/24"
+        _ia_p = ("Si un incident est en cours, écrivez-nous — le courrier incident "
+                 "est trié en premier, à toute heure.")
+        _ia_b = "Nous contacter maintenant"
     body += section("Under attack?" if loc == "en" else "Sous attaque ?",
                     '<div class="incident-box"><div><h3>%s</h3><p>%s</p></div><a class="btn btn-primary" href="%s">%s</a></div>' % (
-                      "24/7 incident response" if loc == "en" else "Réponse aux incidents 24h/24",
-                      "If an incident is in progress, contact us — incident mail is triaged first, at any hour." if loc == "en" else "Si un incident est en cours, écrivez-nous — le courrier incident est trié en premier, à toute heure.",
-                      u(loc, "/services/incident-response"), ui["topbar"]["under_attack"]), cls="alt")
+                      esc(_ia_h3), esc(_ia_p),
+                      u(loc, "/contact"), esc(_ia_b)), cls="alt")
     return page(loc, "/services", C.UI[loc]["nav"]["services"] + BRAND_TAIL[loc],
                 "Security services: 24/7 incident response, MDR, penetration testing, red team, tabletop exercises, compromise assessment, SOC assessment, vCISO, awareness training." if loc == "en" else "Services de sécurité : réponse aux incidents 24h/24, MDR, tests d'intrusion, red team, exercices tabletop, évaluation de compromission, évaluation SOC, vCISO, sensibilisation.",
                 body, [("Services", "/services")])

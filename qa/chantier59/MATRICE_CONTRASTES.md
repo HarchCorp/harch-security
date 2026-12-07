@@ -37,9 +37,9 @@ Contextes :
 | public | dark | en/services | .btn-primary · texte | **19.56:1** | 4.5:1 | PASS | fg=[12, 12, 12] bg=[255, 255, 255] |
 | public | dark | en/services | .btn-dark · texte | **17.33:1** | 4.5:1 | PASS | fg=[243, 241, 236] bg=[12, 12, 12] |
 | public | dark | en/services | .btn-outline · texte | **17.33:1** | 4.5:1 | PASS | fg=[243, 241, 236] bg=[12, 12, 12] |
-| public | dark | en/services | .card h3 · texte | **15.09:1** | 4.5:1 | PASS | fg=[243, 241, 236] bg=[29, 28, 26] |
-| public | dark | en/services | .card p · texte | **9.98:1** | 4.5:1 | PASS | fg=[201, 198, 191] bg=[29, 28, 26] |
-| public | dark | en/services | .card-more · texte | **5.01:1** | 4.5:1 | PASS | fg=[143, 139, 130] bg=[29, 28, 26] |
+| public | dark | en/services | .card h3 · texte | — | 4.5:1 | n/a | absent de la page |
+| public | dark | en/services | .card p · texte | — | 4.5:1 | n/a | absent de la page |
+| public | dark | en/services | .card-more · texte | — | 4.5:1 | n/a | absent de la page |
 | public | dark | en/services | .badge · texte | — | 4.5:1 | n/a | absent de la page |
 | public | dark | en/services | .nav a · texte | **17.33:1** | 4.5:1 | PASS | fg=[243, 241, 236] bg=[12, 12, 12] |
 | public | dark | en/services | .nav summary · texte | **17.33:1** | 4.5:1 | PASS | fg=[243, 241, 236] bg=[12, 12, 12] |
@@ -56,8 +56,8 @@ Contextes :
 | public | dark | en/services | .btn-primary · flèche (non-texte) | **19.56:1** | 3.0:1 | PASS | glyphe=[255, 255, 255] cellule=[12, 12, 12] |
 | public | dark | en/services | .btn-dark · flèche (non-texte) | **14.13:1** | 3.0:1 | PASS | glyphe=[238, 233, 229] cellule=[29, 28, 26] |
 | public | dark | en/services | .btn-outline · flèche (non-texte) | **15.09:1** | 3.0:1 | PASS | glyphe=[243, 241, 236] cellule=[29, 28, 26] |
-| public | dark | en/services | .card-ico · glyphe (non-texte) | **15.09:1** | 3.0:1 | PASS | fg=[243, 241, 236] bg=[29, 28, 26] |
-| public | dark | en/services | .card · surface (info, décorative) | **1.00:1** | — | INFO | surface=[29, 28, 26] page=[29, 28, 26] |
+| public | dark | en/services | .card-ico · glyphe (non-texte) | — | 3.0:1 | n/a | absent |
+| public | dark | en/services | .card · surface (info, décorative) | — | — | n/a | absent |
 | public | dark | en/services | .term-card · surface (info, décorative) | — | — | n/a | absent |
 | public | light | en | .btn-primary · texte | **18.10:1** | 4.5:1 | PASS | fg=[253, 252, 249] bg=[20, 19, 17] |
 | public | light | en | .btn-dark · texte | **16.18:1** | 4.5:1 | PASS | fg=[242, 239, 233] bg=[20, 19, 17] |
@@ -87,9 +87,9 @@ Contextes :
 | public | light | en/services | .btn-primary · texte | **18.10:1** | 4.5:1 | PASS | fg=[253, 252, 249] bg=[20, 19, 17] |
 | public | light | en/services | .btn-dark · texte | **16.18:1** | 4.5:1 | PASS | fg=[242, 239, 233] bg=[20, 19, 17] |
 | public | light | en/services | .btn-outline · texte | **16.18:1** | 4.5:1 | PASS | fg=[20, 19, 17] bg=[242, 239, 233] |
-| public | light | en/services | .card h3 · texte | **18.10:1** | 4.5:1 | PASS | fg=[20, 19, 17] bg=[253, 252, 249] |
-| public | light | en/services | .card p · texte | **11.06:1** | 4.5:1 | PASS | fg=[61, 58, 51] bg=[253, 252, 249] |
-| public | light | en/services | .card-more · texte | **5.56:1** | 4.5:1 | PASS | fg=[107, 102, 92] bg=[253, 252, 249] |
+| public | light | en/services | .card h3 · texte | — | 4.5:1 | n/a | absent de la page |
+| public | light | en/services | .card p · texte | — | 4.5:1 | n/a | absent de la page |
+| public | light | en/services | .card-more · texte | — | 4.5:1 | n/a | absent de la page |
 | public | light | en/services | .badge · texte | — | 4.5:1 | n/a | absent de la page |
 | public | light | en/services | .nav a · texte | **16.18:1** | 4.5:1 | PASS | fg=[20, 19, 17] bg=[242, 239, 233] |
 | public | light | en/services | .nav summary · texte | **16.18:1** | 4.5:1 | PASS | fg=[20, 19, 17] bg=[242, 239, 233] |
@@ -106,8 +106,8 @@ Contextes :
 | public | light | en/services | .btn-primary · flèche (non-texte) | **15.04:1** | 3.0:1 | PASS | glyphe=[255, 255, 255] cellule=[42, 38, 32] |
 | public | light | en/services | .btn-dark · flèche (non-texte) | **12.48:1** | 3.0:1 | PASS | glyphe=[238, 233, 229] cellule=[42, 38, 32] |
 | public | light | en/services | .btn-outline · flèche (non-texte) | **13.32:1** | 3.0:1 | PASS | glyphe=[243, 241, 236] cellule=[42, 38, 32] |
-| public | light | en/services | .card-ico · glyphe (non-texte) | **18.10:1** | 3.0:1 | PASS | fg=[20, 19, 17] bg=[253, 252, 249] |
-| public | light | en/services | .card · surface (info, décorative) | **1.00:1** | — | INFO | surface=[253, 252, 249] page=[253, 252, 249] |
+| public | light | en/services | .card-ico · glyphe (non-texte) | — | 3.0:1 | n/a | absent |
+| public | light | en/services | .card · surface (info, décorative) | — | — | n/a | absent |
 | public | light | en/services | .term-card · surface (info, décorative) | — | — | n/a | absent |
 | public | dark | en/contact | .btn-primary · texte | **19.56:1** | 4.5:1 | PASS | fg=[12, 12, 12] bg=[255, 255, 255] |
 | public | dark | en/contact | .btn-dark · texte | **17.33:1** | 4.5:1 | PASS | fg=[243, 241, 236] bg=[12, 12, 12] |
@@ -205,4 +205,4 @@ Contextes :
 | styleguide | light | en/design-system | .term-card · surface (info, décorative) | **1.00:1** | — | INFO | surface=[253, 252, 249] page=[253, 252, 249] |
 | public | light | home | COMBINAISON NON SUPPORTÉE — cause racine | — | — | DOC | body (coquille non migrée, primitives) = rgb(242, 239, 233) ; les composants migrés rendent leurs valeurs light SUR ce fond sombre → contrastes cassés. Valide après migration de la coquille (chantier 60). |
 
-**143/143 combinaisons mesurées PASS. 0 échecs.** Les lignes INFO (surfaces décoratives) et DOC (combinaison non supportée, documentée) ne comptent pas.
+**135/135 combinaisons mesurées PASS. 0 échecs.** Les lignes INFO (surfaces décoratives) et DOC (combinaison non supportée, documentée) ne comptent pas.

@@ -145,7 +145,10 @@ OID_SIG = {
     "1.2.840.10045.4.3.2": "ecdsa-with-SHA256",
     "1.2.840.10045.4.3.3": "ecdsa-with-SHA384",
     "1.2.840.10045.4.3.4": "ecdsa-with-SHA512",
-    "1.2.840.10045.4.3": "ecdsa-with-SHA1",
+    # Chantier 76 : « 1.2.840.10045.4.3 » retiré — l'arc nu id-ecdsa-with-sha2
+    # n'apparaît jamais dans un certificat réel (les certificats portent
+    # 4.3.2/.3.3/.3.4) et il était étiqueté « ecdsa-with-SHA1 » à tort
+    # (SHA1 = 1.2.840.10045.4.1) — étiquette fausse supprimée, rien deviné.
     "1.2.840.10045.4.1": "ecdsa-with-SHA1",
 }
 OID_PK = {

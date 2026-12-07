@@ -946,7 +946,11 @@ def faq(items):
                   '<span class="faq-x" aria-hidden="true"></span></summary>'
                   '<div class="faq-a"><p>%s</p></div></details>'
                   % (esc(q), esc(a)) for q, a in items)
-    return '<div class="faq">%s</div>' % det
+    # Chantier 76 : < 5 questions → colonne unique recentrée (56rem) ; la
+    # grille 2 colonnes ne se justifie que pour des listes longues — 3 items
+    # en 2 colonnes laissaient la seconde quasi vide (retour VLM pricing).
+    cls = "faq faq--single" if len(items) < 5 else "faq"
+    return '<div class="%s">%s</div>' % (cls, det)
 
 # ---------------------------------------------------------------------------
 # Vision statement section (light, centered, watermark — reference signature)

@@ -401,29 +401,54 @@ def render_platform(loc):
                 u(loc, "/pqc-scan"), cta_secondary, scene="void")
     body += ('<section class="section prose-sec"><div class="container">'
              '<div class="prose"><p>%s</p></div></div></section>' % esc(intro))
-    # les 7 modules — cartes avec badge de statut
+    # les 7 modules — RANGÉES (chantier 76 : « une liste de modules = un tableau
+    # à lignes » — v24/direction-68 ; ferme la dette « 7e carte orpheline +
+    # monotonie de grille » du 75 §7). Contenu strictement inchangé.
     badges = {"live": ("Live now" if loc == "en" else "En ligne", "badge-live"),
               "dev": ("In engineering" if loc == "en" else "En ingénierie", "badge-dev"),
               "designed": ("Designed" if loc == "en" else "Conçu", "badge-designed")}
-    mod_cards = []
+    mod_rows = []
     for name, status, what, today, st in mods:
         b = badges[st]
-        mod_cards.append(
-            '<article class="card platform-card">'
-            '<div class="platform-card-head"><h3>%s</h3>'
+        mod_rows.append(
+            '<article class="platform-row">'
+            '<div class="platform-row-head"><h3>%s</h3>'
             '<span class="platform-badge %s">%s</span></div>'
+            '<div class="platform-row-body">'
             '<p class="platform-what">%s</p>'
             '<p class="platform-today"><b>%s</b> %s</p>'
-            '</article>' % (esc(name), b[1], esc(b[0]), esc(what),
-                            esc("Today:" if loc == "en" else "Aujourd'hui :"), esc(today)))
-    body += section(mod_t, '<div class="grid cards">%s</div>' % "".join(mod_cards))
+            '</div></article>' % (esc(name), b[1], esc(b[0]), esc(what),
+                                  esc("Today:" if loc == "en" else "Aujourd'hui :"), esc(today)))
+    body += section(mod_t, '<div class="platform-modules">%s</div>' % "".join(mod_rows))
     # cycle de vie de la mission
     body += section(eng_t, list_block(eng_steps, numbered=True), cls="alt")
-    # les 5 offres
-    svc_cards = "".join(
-        '<article class="card"><h3><a href="%s">%s</a></h3><p>%s</p></article>'
+    # Chantier 76 : CTA intermédiaire — le scan gratuit (l'unique chemin d'argent
+    # du site) au milieu d'une page de ~6 écrans (retour VLM : trou de conversion).
+    if loc == "en":
+        cta_mid_k = "Free · no account"
+        cta_mid_t = "Test the engine on a real endpoint"
+        cta_mid_d = ("The public TLS scanner runs on the same knowledge base as the "
+                     "modules above — one handshake, two layers judged, a report you keep.")
+        cta_mid_b = "Run the free scan"
+    else:
+        cta_mid_k = "Gratuit · sans compte"
+        cta_mid_t = "Testez le moteur sur un point de terminaison réel"
+        cta_mid_d = ("Le scanner TLS public tourne sur la même base de connaissance que "
+                     "les modules ci-dessus — une poignée de main, deux couches évaluées, "
+                     "un rapport qui vous appartient.")
+        cta_mid_b = "Lancer le scan gratuit"
+    body += ('<section class="section reveal"><div class="container">'
+             '<div class="offer-strip"><div><p class="offer-k">%s</p>'
+             '<h3 class="offer-t">%s</h3><p class="offer-d">%s</p></div>'
+             '<a class="btn btn-primary" href="%s"><span>%s</span></a></div></section>') % (
+        esc(cta_mid_k), esc(cta_mid_t), esc(cta_mid_d),
+        u(loc, "/pqc-scan"), esc(cta_mid_b))
+    # les 5 offres — rangées liées (même motif v24 ; une liste = des lignes)
+    svc_rows = "".join(
+        '<a class="psvc-row" href="%s"><h3>%s</h3><p>%s</p>'
+        '<span class="row-arrow" aria-hidden="true">↗</span></a>'
         % (u(loc, h), esc(t), esc(d)) for t, d, h in services)
-    body += section(svc_t, '<div class="grid cards">%s</div>' % svc_cards, sub=svc_d)
+    body += section(svc_t, '<div class="psvc-list">%s</div>' % svc_rows, sub=svc_d)
     # honnêteté
     body += section(proof_t, list_block(proof_items))
     body += ('<section class="section status-band" aria-label="%s">'

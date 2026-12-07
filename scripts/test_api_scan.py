@@ -42,11 +42,17 @@ def test_classifier():
     rec("classify unknown -> None", kb is None, k)
 
 def test_oid_maps():
+    # Chantier 76 : le mur teste désormais le CHEMIN D'EXÉCUTION RÉEL
+    # (_classify — exactement ce que subit le DER d'un vrai certificat),
+    # pas la clé directe KB.get : « ecdsa-with-SHA1 » résout via la famille
+    # « ec » au runtime — verdict correct rendu à l'utilisateur. Même
+    # correction de principe que le mur scan live du 75 (le jeton interne
+    # vs le verdict rendu).
     for oid, name in m.OID_SIG.items():
-        kb = m.KB.get(name.lower())
+        k, kb = m._classify(name)
         rec("OID_SIG %s in KB" % oid, kb is not None, name)
     for oid, name in m.OID_PK.items():
-        kb = m.KB.get(name)
+        k, kb = m._classify(name)
         rec("OID_PK %s in KB" % oid, kb is not None, name)
 
 # --------------------------------------------------------------- 2. DER + live

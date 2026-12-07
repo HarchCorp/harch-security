@@ -10,7 +10,7 @@
    "name": "home→produits (nav)",
    "ok": true,
    "detail": "http://127.0.0.1:8088/en/products",
-   "ms": 1175
+   "ms": 1218
   },
   {
    "suite": "parcours-entree",
@@ -162,7 +162,7 @@
    "name": "home→produits (nav)",
    "ok": true,
    "detail": "http://127.0.0.1:8088/en/products",
-   "ms": 1495
+   "ms": 1656
   },
   {
    "suite": "parcours-entree",
