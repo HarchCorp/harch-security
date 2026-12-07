@@ -27,7 +27,12 @@ def main():
         for dev, w, h in DEVICES:
             for loc, p_lbl, s_lbl in CASES:
                 pg = b.new_context(viewport={"width": w, "height": h}).new_page()
-                pg.goto(f"{BASE}/{loc}/", wait_until="networkidle")
+                # Chantier 76 : « load » + 2600 ms (protocole établi des captures
+                # 67/71/75/76) — « networkidle » ne se pose jamais sur la home
+                # live : les vidéos ambient en boucle émettent des requêtes de
+                # buffer en continu (aucune fenêtre calme de 500 ms). Les
+                # ASSERTIONS du mur sont inchangées.
+                pg.goto(f"{BASE}/{loc}/", wait_until="load", timeout=60000)
                 pg.wait_for_timeout(2600)  # hero-go + hlUp
                 cta = pg.evaluate(
                     """() => { const c = document.querySelector('.hero-home .hero-cta');

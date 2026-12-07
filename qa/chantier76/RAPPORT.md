@@ -99,7 +99,40 @@ fr-offre, fr-platform — 24/24. Contenu inchangé, fidélité prouvée.
   mesurée fermée, mais la barre humaine (3-5 lecteurs réels, brief-72 §1)
   reste à courir hors de l'agent.
 
-## 8. Déploiement et vérification live
+## 8. Déploiement et vérification live (commit 8b841dd, push 22:2x UTC)
 
-(complété après push — commit signé Vitalcheffe, badge Verified via API,
-captures live après-déploiement, murs live : scan 12/12, héros 4/4.)
+- Commit `8b841dd` poussé, badge GitHub **Verified (valid)** via l'API —
+  clé de session 6EE58C35D4149897. Vercel a déployé en ~2,5 min.
+- **Vérification structurelle live** (capture_live_76.py) : la production
+  sert la version 76 — /platform : 7 rangées + 7 badges + 5 rangées
+  services + 1 offer-strip ; /services : 10 rangées catalogue + bouton
+  « Contact us now » ; /pricing : FAQ colonne unique 896 px centrée ;
+  /pqc-assessment : FAQ 2×651 px ; 6 pages, **0 erreur JS, 0 image
+  cassée**, 1 h1 partout. Captures : qa/chantier76/capture-live/.
+- **Mur scan live** : **12/12** — scans réels harchsecurity.tech +
+  github.com + google.com, chemin d'erreur, PDF %PDF-, mobile 375px
+  zéro overflow. Preuve : qa/live_scan.json régénéré sur la production
+  du 76.
+- **Mur héros live** : **4/4** (EN/FR × desktop/mobile, CTA visibles,
+  81 px desktop / 65 px mobile, zéro overflow). NOTE de protocole : la
+  stratégie de chargement du mur passait de « networkidle » (jamais
+  atteignable sur la home : les vidéos ambient en boucle émettent des
+  requêtes de buffer en continu) à « load » + 2600 ms — le protocole
+  établi de TOUTES les captures du repo. Les assertions sont inchangées.
+- **Balayage VLM live** (6 pages de production) : notes 6,5 → 7,5
+  (platform 7,5 ; services 7,5). Le défaut « bouton Under attack
+  cassé » (icône chevauchant le libellé) était RÉEL et racine : les
+  `.btn` sont split-cell (label obligatoirement dans `<span>`, cellule
+  flèche `::after` absolue) — le bouton portait le libellé en texte
+  brut depuis l'origine. Corrigé : `<span>Contact us now</span>`
+  (commits de suivi, batterie repassée : build 13/13, e2e 37/37).
+- Réfutées en live : « pop-up vidéo/newsletter en bas du hero » (rien
+  dans le DOM — artefact de capture aplatie), « icône déborde » (w=230,
+  h=43, aucun overflow une fois le span en place).
+
+## 9. Suivi post-live (commits de fermeture)
+
+- `scripts/test_live_hero.py` : stratégie de chargement alignée sur le
+  protocole des captures (voir §8) — assertions identiques.
+- Bouton incident : libellé encapsulé (`<span>`) — racine du « rendu
+  cassé » vu par le VLM sur TOUTES les passes depuis le 67.

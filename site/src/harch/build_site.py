@@ -1778,7 +1778,7 @@ def render_services_hub(loc):
                  "est trié en premier, à toute heure.")
         _ia_b = "Nous contacter maintenant"
     body += section("Under attack?" if loc == "en" else "Sous attaque ?",
-                    '<div class="incident-box"><div><h3>%s</h3><p>%s</p></div><a class="btn btn-primary" href="%s">%s</a></div>' % (
+                    '<div class="incident-box"><div><h3>%s</h3><p>%s</p></div><a class="btn btn-primary" href="%s"><span>%s</span></a></div>' % (
                       esc(_ia_h3), esc(_ia_p),
                       u(loc, "/contact"), esc(_ia_b)), cls="alt")
     return page(loc, "/services", C.UI[loc]["nav"]["services"] + BRAND_TAIL[loc],
