@@ -172,10 +172,11 @@
     "seuil_mesurable": "5/5 sous-criteres passent sur EN et FR (Playwright : role button name~/(send|envoi)/i sur l'etape finale ; focus par Tab ; bounding box >= 44px a 390px ; libellé non vide a chaque etat)",
     "verification": "scripts/verifie_bloquants_68.py --b3 (cible le formulaire data-contact-form, pas n'importe quel bouton de la page)",
     "vague_correction": 70,
-    "statut": "cible definie, correction planifiee vague 70",
-    "preuve_resolution": null,
+    "statut": "verifie (chantier 70, 2026-12-07)",
+    "preuve_resolution": "DOUBLE mur. (1) verifie_parcours_b3.py : PASS 8/8 parcours réels (EN/FR × serveur mocké/fallback × desktop/mobile) — saisie, validation d'erreur, étape 2, verbe d'envoi visible (« Send the message »/« Envoyer le message », l'ancien libellé « Prepare the message » datait du chantier 51), aria-label explicite, état d'envoi non vide, panneau succès, référence affichée, mailto de recours rempli. (2) verifie_bloquants_68.py --b3 : 5/5 sous-critères EN+FR.",
     "precision_diagnostique_69": "Le bouton submit existe et est cliquable ('Continue' etape 1, 'Prepare the message' etape 2, 'Sending…' en envoi) — le libelle ne contient AUCUN verbe d'envoi, d'ou 'INTROUVABLE' dans le parcours 67 (regex /submit|send|message|envoi/i) et la lecture VLM 'icone seule'. Le defaut reel : libelle sans verbe d'action + aucun nom accessible explicite.",
-    "etat_69": "Mur verifie_bloquants_68.py --b3 executé : 4/5 sous-criteres passent deja (nom accessible, cible 44px, focus clavier, libelle d'envoi non vide) ; manque le verbe d'envoi dans le libelle visible ('Continue'/'Continuer' a l'etape 1). Aucune modification faite en 69 : la correction (libelle final 'Send message'/'Envoyer le message' + aria-label) est le premier geste du chantier 70."
+    "etat_69": "Mur verifie_bloquants_68.py --b3 executé : 4/5 sous-criteres passent deja (nom accessible, cible 44px, focus clavier, libelle d'envoi non vide) ; manque le verbe d'envoi dans le libelle visible ('Continue'/'Continuer' a l'etape 1). Aucune modification faite en 69 : la correction (libelle final 'Send message'/'Envoyer le message' + aria-label) est le premier geste du chantier 70.",
+    "vague_verification": 70
    },
    "B4": {
     "anomalie_originale_67": "22 images sur 22 sans attribut alt (100 %)",
@@ -186,11 +187,12 @@
     "seuil_mesurable": "100 % des images classees dans un registre auditable (scripts/classifie_images_69.py) ; 0 image informative avec alt=\"\" ; 0 image decorative avec alt non vide ; le total des images informatives portant un alt descriptif >= 8 caracteres est documente",
     "verification": "scripts/verifie_bloquants_68.py --b4 (cross-check DOM x classification)",
     "vague_correction": "72+",
-    "statut": "registre etabli (chantier 69), correction 72+",
-    "preuve_resolution": null,
+    "statut": "verifie (chantier 70, 2026-12-07)",
+    "preuve_resolution": "Audit individuel scripts/audit_images_b4.py : les 11 images examinées UNE PAR UNE par VLM avec contexte d'usage (titre adjacent, conteneur aria-hidden). 11/11 confirmées DECORATIVE — stills atmosphériques (découpe plasma, dunes, tempête de sable) sans information distincte du titre ; alt=\"\" correct pour chacune. Registre qa/chantier69/images.json enrichi des preuves VLM par image (contenu, motif). Mur --b4 : PASS (22 occurrences, 0 problème). La classe du registre s'appliquera aux futures images informatives avec alt >= 8 caractères.",
     "precision_diagnostique_69": "Reverification 69 : les 22 images ont en realite alt=\"\" (l'audit 67 comptait !i.alt, vrai pour une chaine vide). Le defaut n'est pas l'absence d'attribut mais l'absence de QUALIFICATION : une image informative avec alt=\"\" est un bug, une image decorative avec alt=\"\" est correcte.",
     "classification": "a etablir en 69 lors de la baseline (registre images.json), correction en 72+",
-    "etat_69": "Registre qa/chantier69/images.json : 11 images uniques, toutes classees DECORATIVE (stills video d'ambiance, aria-hidden, redondantes avec le titre adjacent) — alt=\"\" correct pour chacune. Mur --b4 : PASS (22 occurrences vues, 0 probleme). La classification est auditable et le registre survivra aux futures images informatives (vignettes produit, captures) qui exigeront un alt descriptif >= 8 caracteres."
+    "etat_69": "Registre qa/chantier69/images.json : 11 images uniques, toutes classees DECORATIVE (stills video d'ambiance, aria-hidden, redondantes avec le titre adjacent) — alt=\"\" correct pour chacune. Mur --b4 : PASS (22 occurrences vues, 0 probleme). La classification est auditable et le registre survivra aux futures images informatives (vignettes produit, captures) qui exigeront un alt descriptif >= 8 caracteres.",
+    "vague_verification": 70
    }
   },
   "notation_vlm_maquettes": {
@@ -228,6 +230,28 @@
    "parite_en_fr": "164 fichiers identiques",
    "responsive": "100/100 (375+390 x 50 pages), 0 debordement",
    "vlm": "5-6/10 sur 4 captures ; allegation 'sections vides' refutee par mesure (cartes presentes, luminance 12-25 par bande, contrastes reels >= 9,98 AA) — limite du juge documentee, pas d'optimisation a la note"
+  }
+ },
+ "chantier_70": {
+  "date": "2026-12-07",
+  "verdict": "les 4 bloquants B1-B4 sont résolus et prouvés ; la home devient un template commercial ; le badge GitHub Verified du 69 confirmé (commit.verification → verified:true, le champ était lu au mauvais niveau API)",
+  "murs": {
+   "verifie_parcours_b3.py": "PASS 8/8 (B3 parcours complet jusqu'à confirmation)",
+   "verifie_parcours_prospect.py": "PASS 4/4 (P1 découverte → terminal → scan ; P2 scan réactif ; P3 conversion formulaire → confirmation ; P4 sections commerciales)",
+   "verifie_direction_68.py": "PASS 50/50 (B1 tenu après refonte)",
+   "verifie_nav_68.py": "PASS 50/50 (B2 tenu)",
+   "verifie_bloquants_68.py": "B3 5/5 + B4 PASS"
+  },
+  "template_commercial": "hero 2 colonnes avec terminal de scan dans le fold (preuve technique du premier écran, maquette 68) ; tableau FIPS 3 normes ; timeline 4 jalons (9-10 avant) ; sections bénéfices/cas d'usage/différenciation ; CTA final unique scan ; join-band 1 CTA + lien Carrières discret ; 2e widget blog retiré ; interligne vision 1.18→1.35",
+  "qa": {
+   "test_build": "13/13",
+   "e2e": "109/109",
+   "hybride": "0/292",
+   "contrastes": "143/143 + nouveaux éléments mesurés ≥ 7,32",
+   "responsive": "100/100 (375+390 × 50 pages) + home 768/1440, 0 débordement",
+   "parite_en_fr": "164 fichiers",
+   "audit_dist": "0 problème",
+   "vlm": "4,5-7/10 selon captures, variabilité confirmée ; allégations « sections vides » (0/50 bandes sombres mesurées), « faute terminalison » (le texte dit « terminaison », correct), « zéro lien cliquable » (34 liens réels) toutes RÉFUTÉES par mesure — défauts réels corrigés : 2 widgets blog superposés, interligne vision serré"
   }
  }
 }

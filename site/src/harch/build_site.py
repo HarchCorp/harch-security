@@ -774,15 +774,15 @@ def render_home(loc):
         wave_t = "Pourquoi le calendrier a bougé"
         wave_s = ("Juin–décembre 2026 : la migration est passée du sujet de "
                   "planification à l'obligation datée.")
-        wave_p = ("Trois mouvements dans le registre publié. L'Executive Order 14412 "
-                  "fixe les échéances fédérales : établissement de clé post-quantique "
-                  "fin 2030, signatures fin 2031, migration complète en 2035. NIST IR "
-                  "8547, finalisé le 27 octobre, rend les dates générales : algorithmes "
-                  "vulnérables au quantique dépréciés après 2030, interdits après "
-                  "2035, quelle que soit la taille de clé. Puis, le 2 décembre, la NSA, "
-                  "la CISA et l'ONCD demandent d'accélérer immédiatement — en citant "
-                  "les progrès de l'IA à côté du quantique — et huit grands acteurs "
-                  "technologiques appuient l'appel le même jour.")
+        # chantier 70 : l'ancien bloc de 8 lignes (défaut VLM 69) en 2 paragraphes
+        wave_paras = [
+            ("Juin–décembre 2026 : la migration est passée du sujet de planification "
+             "à l'obligation datée. Trois mouvements dans le registre publié."),
+            ("L'Executive Order 14412 fixe les échéances fédérales, NIST IR 8547 rend "
+             "les dates générales — dépréciation après 2030, interdiction après 2035, "
+             "quelle que soit la taille de clé — et, le 2 décembre, la NSA, la CISA et "
+             "l'ONCD demandent d'accélérer immédiatement, progrès de l'IA compris."),
+        ]
         std_t = "Les normes qui remplacent RSA et l'ECC"
         act_t = "Passer à l'action"
         prog_t = "Le reste du programme"
@@ -825,16 +825,15 @@ def render_home(loc):
         wave_t = "Why the schedule moved"
         wave_s = ("June–December 2026: migration went from a planning topic to a "
                   "dated obligation.")
-        wave_p = ("Three moves in the published record. Executive Order 14412 set the "
-                  "federal deadlines — post-quantum key establishment by end-2030, "
-                  "signatures by end-2031, full migration by 2035. NIST IR 8547, "
-                  "finalized October 27, made the retirement dates general: "
-                  "quantum-vulnerable algorithms deprecated after 2030, disallowed "
-                  "after 2035, regardless of key size. Then, on December 2, the "
-                  "NSA, CISA and the ONCD told organizations to accelerate "
-                  "immediately — citing advances in AI alongside quantum computing — "
-                  "and eight major technology companies backed the call the same "
-                  "day.")
+        # chantier 70 : intro découpée (défaut VLM 69 : mur de texte 8 lignes)
+        wave_paras = [
+            ("June–December 2026: migration went from a planning topic to a dated "
+             "obligation. Three moves in the published record."),
+            ("Executive Order 14412 set the federal deadlines, NIST IR 8547 made the "
+             "retirement dates general — deprecated after 2030, disallowed after 2035, "
+             "regardless of key size — and on December 2 the NSA, CISA and ONCD told "
+             "organizations to accelerate immediately, AI advances included."),
+        ]
         std_t = "The standards that replace RSA and ECC"
         act_t = "Where to start"
         prog_t = "The rest of the program"
@@ -858,10 +857,12 @@ def render_home(loc):
         news = (u(loc, "/blog/nist-ir-8547-what-changes"), "Blog",
                 "NIST IR 8547 is final: what the 2030 and 2035 deadlines actually say")
     # 1 — cinematic hero, CTAs = chemin d'argent vivant (chantier 51)
+    # Chantier 70 (§2.1 commercial) : le hero porte la PREUVE TECHNIQUE dans le
+    # premier écran — panneau terminal du scan réel (maquette 68).
     body = T.hero_home(loc, hero_lines, hero_sub, proof,
                        u(loc, "/pqc-scan"), hero_cta_primary,
                        u(loc, "/pqc-assessment"), hero_cta_secondary,
-                       news)
+                       news, art=T.hero_terminal(loc))
     # 2 — vision statement (light) — l'identité, PQC d'abord
     body += T.vision_section(loc, vision)
     # — sections numérotées, système du centre de connaissances (pqc-sec)
@@ -889,12 +890,57 @@ def render_home(loc):
                          % (esc(href), icon(T.SECTION_ICON[len(cells) % len(T.SECTION_ICON)]),
                             esc(t), esc(d or "")))
         return '<div class="%s">%s</div>' % (cls, "".join(cells))
-    # 3 — 01 · pourquoi maintenant : la vague de décembre (contenu sourcé du hub).
-    # Chantier 55 (VLM QA) : la carte « ai » vit déjà dans la section normes
-    # (found_cards) — ici elle ferait doublon ; la page FAQ porte la question
-    # « les résultats d'IA de décembre 2026 ont-ils cassé RSA ? ».
-    inner = _prose([wave_p])
-    inner += list_block(Q["cal_items"])
+    # 3 — 01 · pourquoi maintenant (chantier 70 : intro découpée + preuve
+    # structurée). L'ancien bloc de 8 lignes d'un tenant (défaut VLM 69) devient
+    # 2 paragraphes courts + le TABLEAU des trois normes — la preuve lisible,
+    # pas le mur de texte. La timeline passe de 9-10 entrées à 4 jalons.
+    inner = _prose(wave_paras)
+    # tableau FIPS — la preuve structurée (maquette 68, bloc 01)
+    if loc == "fr":
+        fips_rows = [
+            ("FIPS 203", "ML-KEM", "échange de clé RSA / ECDH", "final · août 2024"),
+            ("FIPS 204", "ML-DSA", "signatures RSA / ECDSA", "final · août 2024"),
+            ("FIPS 205", "SLH-DSA", "signatures à sécurité fondée", "final · août 2024"),
+        ]
+        fips_note = ("Les trois normes sont finales. La question n'est plus "
+                     "« quel algorithme » — c'est « où sont les vôtres ».")
+        th = ("Norme", "Algorithme", "Remplace", "Statut")
+    else:
+        fips_rows = [
+            ("FIPS 203", "ML-KEM", "RSA / ECDH key exchange", "final · Aug 2024"),
+            ("FIPS 204", "ML-DSA", "RSA / ECDSA signatures", "final · Aug 2024"),
+            ("FIPS 205", "SLH-DSA", "hash-based signatures", "final · Aug 2024"),
+        ]
+        fips_note = ("The three standards are final. The question is no longer "
+                     "which algorithm — it is where yours are.")
+        th = ("Standard", "Algorithm", "Replaces", "Status")
+    fips_tbl = ('<div class="fips-wrap"><table class="fips-tbl">'
+                '<thead><tr><th>%s</th><th>%s</th><th>%s</th><th>%s</th></tr></thead>'
+                '<tbody>%s</tbody></table><p class="fips-note">%s</p></div>') % (
+        esc(th[0]), esc(th[1]), esc(th[2]), esc(th[3]),
+        "".join('<tr><td class="fips-id">%s</td><td class="fips-alg">%s</td><td>%s</td>'
+                '<td class="fips-st">%s</td></tr>' % tuple(esc(x) for x in r) for r in fips_rows),
+        esc(fips_note))
+    inner += fips_tbl
+    # timeline resserrée : 4 jalons lisibles au lieu de 9-10 entrées hétérogènes
+    if loc == "fr":
+        tl = [
+            ("2024", "Normes finales", "FIPS 203/204/205 publiées — la migration a sa base légale technique."),
+            ("2026", "L'obligation datée", "EO 14412, NIST IR 8547, appel NSA/CISA/ONCD : accélérer maintenant."),
+            ("2030", "Dépréciation", "Les algorithmes vulnérables au quantique sont dépréciés, toute taille de clé."),
+            ("2035", "Interdiction", "La cryptographie classique est interdite — la faire tourner devient une constatation d'audit."),
+        ]
+    else:
+        tl = [
+            ("2024", "Standards final", "FIPS 203/204/205 published — the migration has its baseline."),
+            ("2026", "The dated obligation", "EO 14412, NIST IR 8547, NSA/CISA/ONCD call: accelerate now."),
+            ("2030", "Deprecation", "Quantum-vulnerable algorithms deprecated, regardless of key size."),
+            ("2035", "Disallowance", "Classical cryptography disallowed — running it becomes a finding."),
+        ]
+    tl_html = '<div class="tl-home">%s</div>' % "".join(
+        '<div class="tl-j"><span class="tl-year">%s</span><div><p class="tl-what">%s</p><p>%s</p></div></div>'
+        % (esc(y), esc(w), esc(d)) for y, w, d in tl)
+    inner += tl_html
     wave_cards = [("timeline", PQCD.PQC_PAGES["timeline"][loc]["title"],
                    PQCD.PQC_PAGES["timeline"][loc]["claim"]),
                   ("faq", PQCD.PQC_PAGES["faq"][loc]["title"],
@@ -913,6 +959,71 @@ def render_home(loc):
     # 7 — 05 · où commencer : les trois entrées opérationnelles (scan, offre, contact)
     items = [(u(loc, href), t, d) for href, t, d in S["next_cards"]]
     body += _num(act_t, _link_cards(items), sub=S["next_s"])
+    # 7b — CHANTIER 70 (§2.1 commercial) : bénéfices + cas d'usage + différenciation.
+    # Ce que le prospect ACHÈTE, montré par la preuve — pas des adjectifs.
+    if loc == "fr":
+        ben_t = "Ce que vous obtenez"
+        ben_s = "Trois livrables concrets, à chaque engagement."
+        bens = [
+            ("Un inventaire qui trouve tout", "Protocoles, certificats, firmware, bibliothèques tierces : la cartographie complète de votre exposition, pas seulement la fraction visible des certificats."),
+            ("Une migration prouvable", "Chaque étape produit sa preuve : inventaires, diffs, vecteurs de test, rapports signés que vos auditeurs peuvent revérifier."),
+            ("Un calendrier tenable", "Séquencé par risque réduit par unité d'effort, aligné sur les échéances 2030/2035 — pas un plan-catalogue."),
+        ]
+        use_t = "Cas d'usage"
+        uses = [
+            ("Finance et régulé", "L'inventaire crypto exigé par votre superviseur, prêt pour la constatation d'audit — avec la référence réglementaire à l'appui."),
+            ("Éditeur logiciel", "La signature de vos livrables migre vers ML-DSA sans casser vos chaînes de distribution — rollback compris."),
+            ("Équipementier industriel", "Le firmware en production, là où RSA vit dans des appareils que l'on ne peut pas recompiler."),
+        ]
+        diff_t = "La différence, vérifiable"
+        diffs = [
+            ("Preuve plutôt qu'affirmation", "Couverture cartographiée, délai de réponse connu, progression suivie. Nous ne promettons jamais ce qui ne peut pas se vérifier."),
+            ("Tarifs publiés", "L'évaluation PQC a des frais publics, sur cette page même — pas un devis derrière un formulaire."),
+            ("Aucun passé fabriqué", "Pas de clients inventés, pas de logos de complaisance. Chaque affirmation renvoie au registre publié."),
+        ]
+        final_k = "Gratuit · 30 secondes · sans compte"
+        final_t = "Scannez un point de terminaison. Voyez le problème."
+        final_d = ("Le scan vérifie la préparation TLS post-quantique comme nos "
+                   "ingénieurs le font — et le rapport est à vous.")
+        final_b = "Scanner gratuitement"
+    else:
+        ben_t = "What you get"
+        ben_s = "Three concrete deliverables, on every engagement."
+        bens = [
+            ("An inventory that finds everything", "Protocols, certificates, firmware, third-party libraries: the full map of your exposure — not just the visible fraction certificates show."),
+            ("A migration you can prove", "Every step produces evidence: inventories, diffs, test vectors, signed reports your auditors can re-verify."),
+            ("A schedule that holds", "Sequenced by risk reduced per unit of effort, aligned with the 2030/2035 deadlines — not a catalog plan."),
+        ]
+        use_t = "Use cases"
+        uses = [
+            ("Finance and regulated", "The crypto inventory your supervisor expects, audit-ready — with the regulatory reference attached."),
+            ("Software vendor", "Your release signing moves to ML-DSA without breaking distribution chains — rollback included."),
+            ("Industrial equipment maker", "Firmware in production, where RSA lives inside devices you cannot recompile."),
+        ]
+        diff_t = "The difference, verifiable"
+        diffs = [
+            ("Evidence over assertion", "Mapped coverage, known response time, tracked progress. We never promise what cannot be verified."),
+            ("Published fees", "The PQC assessment has public fees, on this very site — not a quote behind a form."),
+            ("No fabricated track record", "No invented clients, no courtesy logos. Every claim points to the published record."),
+        ]
+        final_k = "Free · 30 seconds · no account"
+        final_t = "Scan one endpoint. See the problem."
+        final_d = ("The scan checks TLS post-quantum readiness the way our engineers "
+                   "do — and the report is yours to keep.")
+        final_b = "Run a free scan"
+    body += _num(ben_t, _link_cards([(u(loc, "/pqc-assessment"), t, d) for t, d in bens]), sub=ben_s)
+    body += _num(use_t, _link_cards([(u(loc, "/industries"), t, d) for t, d in uses]), cls="alt")
+    body += _num(diff_t, _link_cards([(u(loc, "/method"), t, d) for t, d in diffs]))
+    # 7c — CTA final : UN SEUL chemin d'argent (scan gratuit), maquette 68.
+    final_cta = ('<section class="section reveal cta-final">'
+                 '<div class="container cta-final-in">'
+                 '<p class="eyebrow">%s</p>'
+                 '<h2 class="cta-final-t">%s</h2>'
+                 '<p class="cta-final-d">%s</p>'
+                 '<a class="btn btn-primary btn-lg cta-final-b" href="%s"><span>%s</span></a>'
+                 '</div></section>') % (
+        esc(final_k), esc(final_t), esc(final_d), u(loc, "/pqc-scan"), esc(final_b))
+    body += final_cta
     # 8 — 06 · le reste du programme (position secondaire assumée)
     inner = _prose([prog_p])
     inner += _link_cards([
@@ -2049,7 +2160,7 @@ def contact_form(loc, d):
         topics = [("demo", "Demande de démo"), ("audit", "Audit et conseil"),
                   ("incident", "Incident en cours"), ("partner", "Partenariat"), ("other", "Autre")]
         consent = "J'accepte que ces informations soient utilisées pour me répondre, conformément à la <a href='/fr/privacy'>politique de confidentialité</a>."
-        send = "Préparer le message"
+        send = "Envoyer le message"
         next_b = "Continuer"
         back_b = "Retour"
         step1_l = "Votre contexte"
@@ -2084,7 +2195,7 @@ def contact_form(loc, d):
         topics = [("demo", "Demo request"), ("audit", "Audit and advisory"),
                   ("incident", "Live incident"), ("partner", "Partnership"), ("other", "Other")]
         consent = "I agree that this information may be used to reply to me, as described in the <a href='/en/privacy'>privacy policy</a>."
-        send = "Prepare the message"
+        send = "Send the message"
         next_b = "Continue"
         back_b = "Back"
         step1_l = "Your context"
@@ -2174,7 +2285,7 @@ def contact_form(loc, d):
             '</div></div>'
             '<div class="cform-foot">'
             '<button type="button" class="btn btn-ghost" data-cform-back hidden><span>%s</span></button>'
-            '<button type="submit" class="btn btn-primary btn-lg" data-cform-submit><span>%s</span></button>'
+            '<button type="submit" class="btn btn-primary btn-lg" data-cform-submit aria-label="%s"><span>%s</span></button>'
             '<p class="cform-note">%s</p>'
             '</div>'
             '</form>'
@@ -2202,7 +2313,11 @@ def contact_form(loc, d):
         esc(hp_label),
         esc(f_msg), esc(ph_msg),
         consent,  # contient un lien HTML vers la politique de confidentialité
-        esc(back_b), esc(next_b), esc(note),
+        esc(back_b),
+        # B3 (chantier 70) : nom accessible explicite — le bouton annonce l'envoi
+        # du message, quel que soit l'état de son libellé visible
+        ("Envoyer le message de contact" if loc == "fr" else "Send the contact message"),
+        esc(next_b), esc(note),
         esc(ok_t), esc(ok_d), esc(ref_t), esc(ref_d), esc(mail), esc(ok_open), esc(ok_copy),
         strings)
 

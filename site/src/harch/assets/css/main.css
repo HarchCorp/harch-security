@@ -2380,7 +2380,7 @@ html.no-js .hero-home .hero-proof,html.no-js .page-hero .hero-copy,html.no-js .p
 .v23 .vision-sec{padding-block:clamp(4.5rem,9vw,8.5rem)}
 .v23 .vision-statement{
   max-width:56rem;font-size:clamp(1.5rem,2.9vw,2.75rem);font-weight:500;
-  line-height:1.18;letter-spacing:-.012em;color:var(--txt-l);
+  line-height:1.35;letter-spacing:-.012em;color:var(--txt-l);
 }
 .v23 .vision-statement:lang(fr){font-size:clamp(1.35rem,2.6vw,2.4rem)}
 .v23 .vision-mark{width:clamp(2.6rem,4vw,3.4rem);margin-top:2.6rem;opacity:.55}
@@ -3626,3 +3626,69 @@ h4,.t-h4{font-weight:600}
   letter-spacing:.08em;color:var(--txt-d-3);opacity:.75}
 [data-theme="light"] .footer-sig{border-top-color:var(--hairline-l)}
 [data-theme="light"] .footer-sig-h{color:var(--txt-l-3)}
+
+/* ==========================================================================
+   CHANTIER 70 — Template commercial home (DIRECTION-68 §2.1, maquette 68)
+   Hero à 2 colonnes avec terminal de preuve · tableau FIPS · timeline 4 jalons
+   · bénéfices/cas d'usage/différenciation · CTA final unique.
+   ========================================================================== */
+/* — hero : grille 2 colonnes dès 900px, terminal à droite — */
+.hero-home .container{display:grid;grid-template-columns:minmax(0,1.15fr);align-items:center;gap:clamp(1.5rem,3vw,3.5rem)}
+@media (min-width:900px){
+  .hero-home .container{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+}
+.hero-art{min-width:0}
+/* — terminal — */
+.hero-term{background:var(--ink);border:1px solid var(--hairline);border-radius:12px;overflow:hidden;
+  box-shadow:0 24px 60px rgba(0,0,0,.45);font-family:var(--mono)}
+.ht-bar{display:flex;align-items:center;gap:.5rem;padding:.55rem .8rem;border-bottom:1px solid var(--hairline);
+  background:rgba(255,255,255,.03)}
+.ht-bar .dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--accent)}
+.ht-t{font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--txt-d-3)}
+.ht-body{padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.45rem}
+.ht-line{margin:0;font-size:.75rem;line-height:1.5;color:var(--txt-d-2);display:flex;gap:.5rem;align-items:baseline}
+.ht-p{color:var(--accent);flex:none}
+.ht-cmd{color:var(--txt-d)}
+.ht-ok .ht-p{color:#5fbf77}
+.ht-k{color:var(--txt-d-3);flex:none;min-width:7.5rem;text-transform:uppercase;letter-spacing:.06em}
+.ht-ko .ht-v{color:#e08585}
+.ht-no .ht-v{color:var(--txt-d-3)}
+.ht-verdict{color:var(--accent);font-weight:600;border-top:1px dashed var(--hairline);padding-top:.55rem;margin-top:.3rem}
+.ht-cta{display:flex;justify-content:space-between;align-items:center;padding:.75rem 1.1rem;
+  border-top:1px solid var(--hairline);color:var(--accent-ink);background:var(--accent);
+  font-size:.8125rem;font-weight:600;text-decoration:none}
+.ht-cta:hover{filter:brightness(1.08)}
+[data-theme="light"] .hero-term{background:var(--paper);border-color:var(--hairline-l);box-shadow:var(--elev-2)}
+[data-theme="light"] .ht-bar{background:rgba(0,0,0,.02)}
+/* — tableau FIPS — */
+.fips-wrap{margin-top:clamp(1.5rem,3vw,2.5rem)}
+.fips-tbl{width:100%;border-collapse:collapse;font-size:.875rem}
+.fips-tbl th{font-family:var(--mono);font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--txt-d-3);text-align:left;padding:.5rem .75rem;border-bottom:1px solid var(--hairline)}
+.fips-tbl td{padding:.65rem .75rem;border-bottom:1px solid var(--hairline);color:var(--txt-d-2);vertical-align:top}
+.fips-id{font-family:var(--mono);color:var(--txt-d);white-space:nowrap}
+.fips-alg{color:var(--accent);font-weight:600;white-space:nowrap}
+.fips-st{font-family:var(--mono);font-size:.75rem;color:var(--txt-d-3);white-space:nowrap}
+.fips-note{margin-top:.8rem;font-size:.9375rem;color:var(--txt-d)}
+[data-theme="light"] .fips-tbl th,[data-theme="light"] .fips-tbl td{border-color:var(--hairline-l)}
+[data-theme="light"] .fips-tbl td{color:var(--txt-l-2)}
+[data-theme="light"] .fips-id,[data-theme="light"] .fips-note{color:var(--ink-1)}
+/* — timeline home 4 jalons — */
+.tl-home{display:grid;grid-template-columns:1fr;gap:1.1rem;margin-top:clamp(1.5rem,3vw,2.5rem)}
+@media (min-width:760px){.tl-home{grid-template-columns:repeat(4,1fr);gap:1rem}}
+.tl-j{border-left:2px solid var(--accent);padding-left:.9rem}
+.tl-year{font-family:var(--mono);font-size:1.25rem;font-weight:600;color:var(--txt-d)}
+.tl-what{margin:.3rem 0 .25rem;font-weight:600;color:var(--txt-d);font-size:.9375rem}
+.tl-j p:last-child{margin:0;font-size:.9375rem;line-height:1.5;color:var(--txt-d-2)}
+[data-theme="light"] .tl-year,[data-theme="light"] .tl-what{color:var(--ink-1)}
+[data-theme="light"] .tl-j p:last-child{color:var(--txt-l-2)}
+/* — CTA final : un seul chemin d'argent — */
+.cta-final{background:var(--ink);border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline)}
+.cta-final-in{max-width:44rem;text-align:center;padding-block:clamp(3rem,6vw,5rem)}
+.cta-final-t{font-size:var(--fs-h2-v24);font-weight:600;line-height:1.2}
+.cta-final-d{margin:.9rem auto 1.6rem;color:var(--txt-d-2);font-size:1rem;max-width:36rem}
+.cta-final .eyebrow{color:var(--accent)}
+/* — join-band : 1 CTA + lien discret — */
+.join-roles{display:inline-flex;align-items:center;gap:.4rem;color:var(--txt-d-2);
+  font-size:.875rem;text-decoration:none;border-bottom:1px solid var(--hairline);padding-bottom:.15rem}
+.join-roles:hover{color:var(--txt-d)}

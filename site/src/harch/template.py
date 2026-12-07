@@ -479,6 +479,56 @@ def ambient_video(scene="sahara", sources=None, cls=""):
             ' data-ambient-src="%s" poster="%s"></video>'
             '<div class="ambient-veil"></div></div>') % (esc(cls), esc(first), esc(poster))
 
+# ---------------------------------------------------------------------------
+def hero_terminal(loc):
+    """Chantier 70 — panneau terminal du hero home (maquette 68, §2.1) :
+    la PREUVE TECHNIQUE dans le premier écran. Simulation honnête du scan
+    (l'outil réel vit sur /pqc-scan) : chaque ligne du rapport est le format
+    réel produit par l'outil. aria-hidden : pure démonstration, le contenu
+    équivalent est annoncé par le hero-sub (pas d'info uniquement ici)."""
+    if loc == "fr":
+        titres = ("scan", "vérifiable", "sans compte")
+        lignes = [
+            ("cmd", "harch scan tls exemple.com"),
+            ("ok", "résolu 93.184.216.34 · poignée TLS 89 ms"),
+            ("dim", "protocole", "TLS 1.3"),
+            ("ko", "échange de clé", "X25519 — vulnérable au quantique"),
+            ("ko", "signature", "RSA-2048 — vulnérable au quantique"),
+            ("no", "hybride", "X25519MLKEM768 — non proposé"),
+            ("verdict", "verdict : à migrer avant 2030 · NIST IR 8547"),
+        ]
+        cta = "Scanner votre point de terminaison"
+    else:
+        titres = ("scan", "verifiable", "no account")
+        lignes = [
+            ("cmd", "harch scan tls example.com"),
+            ("ok", "resolved 93.184.216.34 · TLS handshake 89 ms"),
+            ("dim", "protocol", "TLS 1.3"),
+            ("ko", "key exchange", "X25519 — quantum-vulnerable"),
+            ("ko", "signature", "RSA-2048 — quantum-vulnerable"),
+            ("no", "hybrid", "X25519MLKEM768 — not offered"),
+            ("verdict", "verdict: migrate before 2030 · NIST IR 8547"),
+        ]
+        cta = "Scan your endpoint"
+    rows = []
+    for ln in lignes:
+        if ln[0] == "cmd":
+            rows.append('<p class="ht-line ht-cmd"><span class="ht-p" aria-hidden="true">$</span>%s</p>' % esc(ln[1]))
+        elif ln[0] == "ok":
+            rows.append('<p class="ht-line ht-ok"><span class="ht-p" aria-hidden="true">✓</span>%s</p>' % esc(ln[1]))
+        elif ln[0] == "verdict":
+            rows.append('<p class="ht-line ht-verdict">%s</p>' % esc(ln[1]))
+        else:
+            cls = {"dim": "ht-dim", "ko": "ht-ko", "no": "ht-no"}[ln[0]]
+            rows.append('<p class="ht-line %s"><span class="ht-k">%s</span><span class="ht-v">%s</span></p>' % (cls, esc(ln[1]), esc(ln[2])))
+    return ('<div class="hero-term" aria-hidden="true">'
+            '<div class="ht-bar"><span class="dot"></span><span class="ht-t">%s · %s · %s</span></div>'
+            '<div class="ht-body">%s</div>'
+            '<a class="ht-cta" href="%s"><span>%s</span><span aria-hidden="true">↗</span></a>'
+            '</div>') % (
+        esc(titres[0]), esc(titres[1]), esc(titres[2]),
+        "".join(rows), u(loc, "/pqc-scan"), esc(cta))
+
 def still_picture(name, kind, cls_img="", lazy=True, sizes=None):
     """Chantier 64 : <picture> pour les stills — variante -thumb (480×300) ou
     -card (640×1134, crop cover portrait) en WebP avec fallback JPEG de même
@@ -523,10 +573,12 @@ def aurora():
             '</div>') % orbit
 
 # ---------------------------------------------------------------------------
-def hero_home(loc, lines, sub, proof, primary_href, primary_label, secondary_href, secondary_label, news=None, scene=None):
+def hero_home(loc, lines, sub, proof, primary_href, primary_label, secondary_href, secondary_label, news=None, scene=None, art=None):
     """Homepage hero — v23 « Harmattan » : titre 3 lignes UPPERCASE 5rem lh .7,
     caret clignotant, flèche acide inline (SCR-004), sous-titre mono,
-    widget blog flottant bas-droite, index de domaines."""
+    widget blog flottant bas-droite, index de domaines.
+    Chantier 70 (§2.1) : art = panneau terminal à droite (preuve technique
+    dans le premier écran, maquette 68)."""
     sc = scene or "real-sandstorm"
     out = ['<section class="hero hero-home"><div class="hero-media">%s</div>' % ambient_video(sc)]
     out.append('<div class="container"><div class="hero-copy">')
@@ -544,7 +596,11 @@ def hero_home(loc, lines, sub, proof, primary_href, primary_label, secondary_hre
         esc(primary_href), esc(primary_label), esc(secondary_href), esc(secondary_label)))
     if proof:
         out.append('<ul class="hero-proof">%s</ul>' % "".join('<li>%s</li>' % esc(x) for x in proof))
-    out.append('</div></div>')
+    out.append('</div>')
+    # chantier 70 : panneau terminal à droite (grid hero-home-grid)
+    if art:
+        out.append('<div class="hero-art">%s</div>' % art)
+    out.append('</div>')
     # v23 : CTA/proof/panneau latéral masqués en CSS desktop (référence SCR-004) ;
     # le widget blog flottant reste le seul élément d'interface du hero.
     if news:
@@ -842,19 +898,13 @@ def vision_section(loc, statement):
         w_title = "Cryptographic inventory: where RSA actually hides"
         w_close = "Close"
     mark = ('<div class="vision-mark">%s</div>' % logo_svg("vm", dark=False, small=True))
-    # v23 pass 9 (SCR-006) : widget blog compact haut-droit sur la section
-    widget = ('<aside class="widget-blog widget-blog--mini" data-widget-blog>'
-              '<a class="widget-blog-body" href="%s">'
-              '<span class="widget-blog-k">%s</span>'
-              '<span class="widget-blog-t">%s</span></a>'
-              '<span class="widget-blog-thumb" aria-hidden="true">%s</span>'
-              '<button class="widget-blog-x" data-widget-close aria-label="%s" type="button"></button>'
-              '</aside>') % (
-        u(loc, "/blog/cryptographic-inventory-where-rsa-hides"), esc(w_label), esc(w_title), still_picture("still-cnc-02", "thumb", lazy=False), esc(w_close))
+    # Chantier 70 : le widget blog compact est RETIRÉ de la section vision —
+    # avec celui du hero, la home en affichait deux, effet « pops superposés »
+    # (défaut VLM 70) ; la section rend le statement seul, sobre.
     return ('<section class="vision-sec reveal"><div class="container">'
             '<p class="eyebrow">%s</p>'
-            '<p class="vision-statement">%s</p>%s%s</div></section>') % (
-        esc(k), esc(statement), widget, mark)
+            '<p class="vision-statement">%s</p>%s</div></section>') % (
+        esc(k), esc(statement), mark)
 
 # ---------------------------------------------------------------------------
 # Program flow — diagramme éditorial v21 (fine linéaire, zéro console mock).
@@ -986,11 +1036,12 @@ def join_band(loc):
             '<div class="join-scrim"><div class="container join-in">'
             '<p class="eyebrow join-k">%s</p>'
             '<h2 class="join-h">%s</h2>%s'
-            '<div class="join-cta"><a class="btn btn-light btn-careers" href="%s"><span>%s</span></a>'
-            '<a class="btn btn-light btn-lg" href="%s"><span>%s</span></a></div>'
+            '<div class="join-cta"><a class="btn btn-light btn-lg" href="%s"><span>%s</span></a>'
+            '<a class="join-roles" href="%s"><span>%s</span><span aria-hidden="true">↗</span></a></div>'
             '</div></div></section>') % (
         art, esc(k), esc(st), ('<p class="join-d">%s</p>' % esc(d)) if d else "",
-        u(loc, "/careers"), esc(c1), u(loc, "/get-started"), esc(c2))
+        # chantier 70 : 1 CTA primaire (Nous rejoindre) + lien Carrières discret
+        u(loc, "/get-started"), esc(c2), u(loc, "/careers"), esc(c1))
 
 # ---------------------------------------------------------------------------
 def _cta_band(loc):
