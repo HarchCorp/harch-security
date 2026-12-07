@@ -2,11 +2,11 @@
 
 Couleurs littérales hors blocs de définitions de tokens dans `main.css` (blocs `:root` / `[data-theme]` exclus ; celles déjà référencées via `var()` comptent 0 fois ici).
 
-**129 occurrences, 75 couleurs distinctes, 7 couleurs ayant un token de même valeur.**
+**122 occurrences, 74 couleurs distinctes, 7 couleurs ayant un token de même valeur.**
 
 | Couleur | Occ. | Token de même valeur | Sections concernées |
 |---|---|---|---|
-| `#000000` | 24 | — | /* ---- Hero vidéo d'ambiance (proto; /* ---------- 28. v23 pass 16 : verd; /* ---------- 33. v23 pass 21 : verd |
+| `#000000` | 18 | — | /* ---- Hero vidéo d'ambiance (proto; /* ---------- 28. v23 pass 16 : verd; /* ---------- Aurora field — champ d |
 | `#2a2620` | 9 | --accent-hi, --cell-hover | Fonts & fluid base (reference-exact  |
 | `transparent` | 6 | — | /* ---------- 35. v23 pass 18 : verd; /* ---------- Aurora field — champ d; Fonts & fluid base (reference-exact  |
 | `rgba(0,0,0,0.45)` | 5 | — | /* -- page-hero entrance -----------; /* ---------- 35. v23 pass 18 : verd; /* ---------- 4. Hero home : 3 ligne |
@@ -59,8 +59,8 @@ Couleurs littérales hors blocs de définitions de tokens dans `main.css` (blocs
 | `rgba(113,134,93,0.18)` | 1 | — | /* ---------- Program flow — trois m |
 | `#fcff55cc` | 1 | — | /* ---------- 2. Boutons split mesur |
 | `#baae9bcc` | 1 | — | /* ---------- 2. Boutons split mesur |
-| `#dbd6c9cc` | 1 | — | /* ---------- 21. v23 pass 11 : foot |
-| `#171512` | 1 | --cell-dark | /* ---------- 21. v23 pass 11 : foot |
+| `#dbd6c9cc` | 1 | — | /* ---------- 20. v23 pass 10 : visi |
+| `#171512` | 1 | --cell-dark | /* ---------- 20. v23 pass 10 : visi |
 | `rgba(186,174,155,0.30)` | 1 | — | 23. v23 pass 13 : mega liste+panneau |
 | `#0e0d0b` | 1 | — | 23. v23 pass 13 : mega liste+panneau |
 | `#1d1c1a` | 1 | --band, --surface-2 | /* ---------- 24. v23 pass 14 : comp |
@@ -70,7 +70,6 @@ Couleurs littérales hors blocs de définitions de tokens dans `main.css` (blocs
 | `#a2957f` | 1 | --taupe-deep | /* ---------- 30. v23 pass 18 : verd |
 | `#fdff77` | 1 | — | /* ---------- 31. v23 pass 19 : verd |
 | `rgba(30,24,17,0.50)` | 1 | — | /* ---------- 31. v23 pass 19 : verd |
-| `#0b0a09` | 1 | — | /* ---------- 32. v23 pass 20 : verd |
 | `rgba(20,16,12,0.62)` | 1 | — | /* ---------- 34. v23 pass 22 : verd |
 | `rgba(12,10,8,0.32)` | 1 | — | /* ---------- 35. v23 pass 18 : verd |
 | `rgba(12,10,8,0.05)` | 1 | — | /* ---------- 35. v23 pass 18 : verd |
@@ -106,112 +105,105 @@ Couleurs littérales hors blocs de définitions de tokens dans `main.css` (blocs
 | 269 | `#2a2620` | background-color | `[data-theme="light"] .v23 .page-hero .hero-cta .btn-primar` | Fonts & fluid base (reference-exact sc |  |
 | 271 | `#2a2620` | background-color | `[data-theme="light"] .v23 .page-hero--center .hero-cta .bt` | Fonts & fluid base (reference-exact sc |  |
 | 281 | `#2a2620` | color | `[data-theme="light"] .section--light .text-link:hover` | Fonts & fluid base (reference-exact sc |  |
-| 321 | `#2a2620` | background-color | `[data-theme="light"] .btn-primary::after` | Fonts & fluid base (reference-exact sc |  |
-| 322 | `#2a2620` | background | `[data-theme="light"] .btn-primary:hover` | Fonts & fluid base (reference-exact sc |  |
-| 324 | `#2a2620` | background-color | `[data-theme="light"] .btn-dark::after` | Fonts & fluid base (reference-exact sc |  |
-| 327 | `#2a2620` | background-color | `[data-theme="light"] .btn-light::after` | Fonts & fluid base (reference-exact sc |  |
-| 330 | `#2a2620` | background-color | `[data-theme="light"] .btn-outline::after` | Fonts & fluid base (reference-exact sc |  |
-| 501 | `#000000` | -webkit-mask-image | `.bg-grid::before` | /* ---------- Background grid texture  |  |
-| 501 | `#000000` | -webkit-mask-image | `.bg-grid::before` | /* ---------- Background grid texture  |  |
-| 501 | `#000000` | mask-image | `.bg-grid::before` | /* ---------- Background grid texture  |  |
-| 501 | `#000000` | mask-image | `.bg-grid::before` | /* ---------- Background grid texture  |  |
-| 539 | `#ffffff` | color | `[data-theme="light"] .home-hero .header .brand:hover .bran` | /* ---------- Header — floating pill n |  |
-| 540 | `rgba(243,241,236,0.35)` | border-color | `[data-theme="light"] .home-hero .header .lang-switch` | /* ---------- Header — floating pill n |  |
-| 544 | `#ffffff` | color | `[data-theme="light"] .home-hero .header .lang-switch:hover` | /* ---------- Header — floating pill n |  |
-| 544 | `rgba(243,241,236,0.60)` | border-color | `[data-theme="light"] .home-hero .header .lang-switch:hover` | /* ---------- Header — floating pill n |  |
-| 546 | `rgba(243,241,236,0.35)` | border-color | `[data-theme="light"] .home-hero .header .theme-toggle` | /* ---------- Header — floating pill n |  |
-| 550 | `rgba(255,255,255,0.50)` | background | `[data-theme="light"] .header .lang-switch` | /* ---------- Header — floating pill n |  |
-| 590 | `rgba(0,0,0,0.50)` | box-shadow | `.mega` | /* ---------- Header — floating pill n |  |
-| 702 | `#000000` | -webkit-mask-image | `.hero-home .ambient-veil::after` | /* ---- Hero vidéo d'ambiance (protoco |  |
-| 702 | `#000000` | -webkit-mask-image | `.hero-home .ambient-veil::after` | /* ---- Hero vidéo d'ambiance (protoco |  |
-| 702 | `#000000` | mask-image | `.hero-home .ambient-veil::after` | /* ---- Hero vidéo d'ambiance (protoco |  |
-| 702 | `#000000` | mask-image | `.hero-home .ambient-veil::after` | /* ---- Hero vidéo d'ambiance (protoco |  |
-| 860 | `#000000` | -webkit-mask-image | `.rail` | /* ---------- Domain carousel (media c |  |
-| 860 | `#000000` | mask-image | `.rail` | /* ---------- Domain carousel (media c |  |
-| 898 | `rgba(0,0,0,0.45)` | box-shadow | `.stack-card` | /* ---------- Principles stack — stick |  |
-| 939 | `#000000` | -webkit-mask-image | `.loop-strip` | /* ---------- Loop strip — numbered pa |  |
-| 939 | `#000000` | mask-image | `.loop-strip` | /* ---------- Loop strip — numbered pa |  |
-| 939 | `#000000` | -webkit-mask-image | `.loop-strip` | /* ---------- Loop strip — numbered pa | oui |
-| 939 | `#000000` | mask-image | `.loop-strip` | /* ---------- Loop strip — numbered pa | oui |
-| 976 | `rgba(17,16,14,0.50)` | background | `.sig-panel` | /* ---------- Signature section — 3-co |  |
-| 1031 | `#c8bfae` | box-shadow | `.section--light .card` | /* ---------- Cards (generic) — chanti |  |
-| 1033 | `rgba(20,19,17,0.05)` | background | `.section--light .card-ico` | /* ---------- Cards (generic) — chanti |  |
-| 1033 | `rgba(20,19,17,0.14)` | box-shadow | `.section--light .card-ico` | /* ---------- Cards (generic) — chanti |  |
-| 1059 | `rgba(228,222,212,0.12)` | background | `.badge--lav` | /* ---------- Cards (generic) — chanti |  |
-| 1064 | `rgba(113,134,93,0.16)` | background | `.eco-st--ok` | /* ---------- Cards (generic) — chanti |  |
-| 1064 | `#8ba472` | color | `.eco-st--ok` | /* ---------- Cards (generic) — chanti |  |
-| 1148 | `#3c3830` | border | `.jr-dot` | /* ---------- Services journey ------- |  |
-| 1262 | `rgba(113,134,93,0.22)` | background | `[data-theme="light"] .eco-st--ok,[data-theme="light"] .sol` | /* ---------- Explorers (products / gl |  |
-| 1262 | `#4a5c39` | color | `[data-theme="light"] .eco-st--ok,[data-theme="light"] .sol` | /* ---------- Explorers (products / gl |  |
-| 1272 | `rgba(228,222,212,0.12)` | background | `.sol-pill--lav` | /* ---------- Explorers (products / gl |  |
-| 1273 | `rgba(113,134,93,0.20)` | background | `.sol-pill--olv` | /* ---------- Explorers (products / gl |  |
-| 1273 | `#a9bb96` | color | `.sol-pill--olv` | /* ---------- Explorers (products / gl |  |
-| 1332 | `rgba(17,16,14,0.72)` | background | `.promo-card` | /* ---------- Promo cards (hero bottom |  |
-| 1337 | `rgba(23,22,19,0.85)` | background | `.promo-card:hover` | /* ---------- Promo cards (hero bottom |  |
-| 1424 | `rgba(221,20,19,0.60)` | border | `.incident-box` | /* ---------- Forms (contact) -------- |  |
-| 1441 | `rgba(8,8,8,0.72)` | background | `.search-backdrop` | /* ---------- Search overlay --------- |  |
-| 1442 | `rgba(0,0,0,0.60)` | box-shadow | `.search-panel` | /* ---------- Search overlay --------- |  |
-| 1466 | `rgba(0,0,0,0.40)` | box-shadow | `.to-top` | /* ---------- Progress + to-top ------ |  |
-| 1604 | `rgba(14,13,11,0.90)` | background | `.join-scrim` | /* ---------- v10 additions: buttons w |  |
-| 1760 | `rgba(0,0,0,0.60)` | box-shadow | `.cards .card:hover` | /* ---------- card hover system: lift  |  |
-| 1760 | `rgba(0,0,0,0.60)` | box-shadow | `.cards .card:hover` | /* ---------- card hover system: lift  | oui |
-| 1762 | `rgba(20,19,17,0.16)` | box-shadow | `.section--light .cards .card:hover` | /* ---------- card hover system: lift  |  |
-| 1762 | `rgba(64,52,32,0.35)` | box-shadow | `.section--light .cards .card:hover` | /* ---------- card hover system: lift  |  |
-| 1762 | `rgba(20,19,17,0.16)` | box-shadow | `.section--light .cards .card:hover` | /* ---------- card hover system: lift  | oui |
-| 1762 | `rgba(64,52,32,0.35)` | box-shadow | `.section--light .cards .card:hover` | /* ---------- card hover system: lift  | oui |
-| 1856 | `rgba(0,0,0,0.45)` | box-shadow | `.toast` | /* -- page-hero entrance ------------- |  |
-| 1998 | `rgba(0,0,0,0.45)` | box-shadow | `.lconsole` | /* ---------- footer: social + standar |  |
-| 2006 | `rgba(243,236,220,0.03)` | background | `.lc-chrome` | /* ---------- footer: social + standar |  |
-| 2064 | `rgba(20,19,17,0.16)` | border-top | `.cta-sla li` | /* ---------- footer: social + standar |  |
-| 2066 | `rgba(20,19,17,0.72)` | color | `.cta-sla span` | /* ---------- footer: social + standar |  |
-| 2115 | `rgba(243,236,220,0.14)` | border | `.hero-links` | /* ---------- v19 B: engagement journe |  |
-| 2115 | `rgba(0,0,0,0.35)` | box-shadow | `.hero-links` | /* ---------- v19 B: engagement journe |  |
-| 2132 | `rgba(243,236,220,0.22)` | border | `.join-role` | /* ---------- v19 B3: join band two-co |  |
-| 2137 | `rgba(243,236,220,0.30)` | border-color | `.join-ops .chip-mini` | /* ---------- v19 B3: join band two-co |  |
-| 2140 | `rgba(0,0,0,0.50)` | box-shadow | `.lconsole-hero` | /* ---------- v19 B3: join band two-co |  |
-| 2163 | `rgba(113,134,93,0.26)` | background | `.aurora .a2` | /* ---------- Aurora field — champ de  |  |
-| 2163 | `transparent` | background | `.aurora .a2` | /* ---------- Aurora field — champ de  |  |
-| 2166 | `rgba(216,184,120,0.20)` | background | `.aurora .a3` | /* ---------- Aurora field — champ de  |  |
-| 2166 | `transparent` | background | `.aurora .a3` | /* ---------- Aurora field — champ de  |  |
-| 2169 | `rgba(122,129,133,0.22)` | background | `.aurora .a4` | /* ---------- Aurora field — champ de  |  |
-| 2169 | `transparent` | background | `.aurora .a4` | /* ---------- Aurora field — champ de  |  |
-| 2188 | `#000000` | -webkit-mask-image | `.aurora-veil::after` | /* ---------- Aurora field — champ de  |  |
-| 2188 | `#000000` | -webkit-mask-image | `.aurora-veil::after` | /* ---------- Aurora field — champ de  |  |
-| 2188 | `#000000` | mask-image | `.aurora-veil::after` | /* ---------- Aurora field — champ de  |  |
-| 2188 | `#000000` | mask-image | `.aurora-veil::after` | /* ---------- Aurora field — champ de  |  |
-| 2223 | `rgba(18,18,18,0.42)` | background | `.prog-step` | /* ---------- Program flow — trois mou |  |
-| 2242 | `rgba(113,134,93,0.18)` | box-shadow | `.prog-loop-k::before` | /* ---------- Program flow — trois mou |  |
-| 2291 | `#fcff55cc` | background | `.btn-acid:hover` | /* ---------- 2. Boutons split mesurés |  |
-| 2295 | `#baae9bcc` | background | `.btn-beige:hover` | /* ---------- 2. Boutons split mesurés |  |
-| 2352 | `rgba(0,0,0,0.45)` | box-shadow | `.widget-blog` | /* ---------- 4. Hero home : 3 lignes  |  |
-| 2370 | `#ffffff` | color | `[data-theme="light"] .widget-blog:hover .widget-blog-t` | /* ---------- 4. Hero home : 3 lignes  |  |
-| 2720 | `#dbd6c9cc` | color | `.v23 .blog-card .blog-date` | /* ---------- 21. v23 pass 11 : footer |  |
-| 2728 | `#171512` | background-color | `.v23 .cta-band .btn-dark::after` | /* ---------- 21. v23 pass 11 : footer |  |
-| 2797 | `rgba(186,174,155,0.30)` | background | `.mega-list li.is-active a` | 23. v23 pass 13 : mega liste+panneau,  |  |
-| 2819 | `#0e0d0b` | background-color | `.v23 .cta-band .btn-dark::after` | 23. v23 pass 13 : mega liste+panneau,  |  |
-| 2860 | `#1d1c1a` | background | `.v23 .blog-card--dark` | /* ---------- 24. v23 pass 14 : compos |  |
-| 2992 | `#000000` | -webkit-mask-image | `.v23 .vision-sec::before` | /* ---------- 28. v23 pass 16 : verdic |  |
-| 2992 | `#000000` | mask-image | `.v23 .vision-sec::before` | /* ---------- 28. v23 pass 16 : verdic |  |
-| 2999 | `rgba(60,56,50,0.55)` | background | `.v23 .blog-card .blog-cat,.v23 .blog-card .blog-date` | /* ---------- 28. v23 pass 16 : verdic |  |
-| 3062 | `rgba(58,54,48,0.60)` | background | `.v23 .blog-card .blog-cat` | /* ---------- 29. v23 pass 17 : verdic |  |
-| 3070 | `rgba(16,15,13,0.82)` | background | `.v23 .mega` | /* ---------- 29. v23 pass 17 : verdic |  |
-| 3098 | `#a2957f` | background-color | `.v23 .page-hero--center .hero-cta .btn-primary::after` | /* ---------- 30. v23 pass 18 : verdic |  |
-| 3184 | `#fdff77` | background | `.mega-all-main:hover` | /* ---------- 31. v23 pass 19 : verdic |  |
-| 3188 | `rgba(30,24,17,0.50)` | background | `.v23 .join-scrim .join-in` | /* ---------- 31. v23 pass 19 : verdic |  |
-| 3227 | `#0b0a09` | background | `.v23 .dcard` | /* ---------- 32. v23 pass 20 : verdic |  |
-| 3257 | `#000000` | -webkit-mask-image | `.v23 .rail` | /* ---------- 33. v23 pass 21 : verdic |  |
-| 3257 | `#000000` | mask-image | `.v23 .rail` | /* ---------- 33. v23 pass 21 : verdic |  |
-| 3276 | `rgba(20,16,12,0.62)` | background | `.v23 .join-scrim .join-in` | /* ---------- 34. v23 pass 22 : verdic |  |
-| 3287 | `rgba(12,10,8,0.32)` | background | `.v23 .hero-home .ambient-veil` | /* ---------- 35. v23 pass 18 : verdic |  |
-| 3287 | `rgba(12,10,8,0.05)` | background | `.v23 .hero-home .ambient-veil` | /* ---------- 35. v23 pass 18 : verdic |  |
-| 3287 | `rgba(12,10,8,0.18)` | background | `.v23 .hero-home .ambient-veil` | /* ---------- 35. v23 pass 18 : verdic |  |
-| 3287 | `rgba(12,10,8,0.50)` | background | `.v23 .hero-home .ambient-veil` | /* ---------- 35. v23 pass 18 : verdic |  |
-| 3289 | `rgba(0,0,0,0.45)` | text-shadow | `.v23 .hero-home .hero-copy h1` | /* ---------- 35. v23 pass 18 : verdic |  |
-| 3308 | `#000000` | -webkit-mask-image | `.v23 .rail` | /* ---------- 35. v23 pass 18 : verdic |  |
-| 3308 | `#000000` | mask-image | `.v23 .rail` | /* ---------- 35. v23 pass 18 : verdic |  |
-| 3320 | `transparent` | background | `.v23 .join-scrim` | /* ---------- 35. v23 pass 18 : verdic |  |
-| 3320 | `rgba(20,16,12,0.55)` | background | `.v23 .join-scrim` | /* ---------- 35. v23 pass 18 : verdic |  |
-| 3320 | `rgba(20,16,12,0.86)` | background | `.v23 .join-scrim` | /* ---------- 35. v23 pass 18 : verdic |  |
-| 3320 | `rgba(18,14,11,0.96)` | background | `.v23 .join-scrim` | /* ---------- 35. v23 pass 18 : verdic |  |
-| 3342 | `#0c0c0c` | background | `.v23 .blog-card--dark .blog-art` | /* ---------- 36. v23 pass 19 : verdic |  |
-| 3438 | `#c8ff4d` | background | `.scope-in li::before` | /* ---------- 43. Chantier 24 (Axe 2)  |  |
+| 320 | `#2a2620` | background-color | `[data-theme="light"] .btn-primary::after` | Fonts & fluid base (reference-exact sc |  |
+| 321 | `#2a2620` | background | `[data-theme="light"] .btn-primary:hover` | Fonts & fluid base (reference-exact sc |  |
+| 323 | `#2a2620` | background-color | `[data-theme="light"] .btn-dark::after` | Fonts & fluid base (reference-exact sc |  |
+| 326 | `#2a2620` | background-color | `[data-theme="light"] .btn-light::after` | Fonts & fluid base (reference-exact sc |  |
+| 329 | `#2a2620` | background-color | `[data-theme="light"] .btn-outline::after` | Fonts & fluid base (reference-exact sc |  |
+| 496 | `#000000` | -webkit-mask-image | `.bg-grid::before` | /* ---------- Background grid texture  |  |
+| 496 | `#000000` | -webkit-mask-image | `.bg-grid::before` | /* ---------- Background grid texture  |  |
+| 496 | `#000000` | mask-image | `.bg-grid::before` | /* ---------- Background grid texture  |  |
+| 496 | `#000000` | mask-image | `.bg-grid::before` | /* ---------- Background grid texture  |  |
+| 534 | `#ffffff` | color | `[data-theme="light"] .home-hero .header .brand:hover .bran` | /* ---------- Header — floating pill n |  |
+| 535 | `rgba(243,241,236,0.35)` | border-color | `[data-theme="light"] .home-hero .header .lang-switch` | /* ---------- Header — floating pill n |  |
+| 539 | `#ffffff` | color | `[data-theme="light"] .home-hero .header .lang-switch:hover` | /* ---------- Header — floating pill n |  |
+| 539 | `rgba(243,241,236,0.60)` | border-color | `[data-theme="light"] .home-hero .header .lang-switch:hover` | /* ---------- Header — floating pill n |  |
+| 541 | `rgba(243,241,236,0.35)` | border-color | `[data-theme="light"] .home-hero .header .theme-toggle` | /* ---------- Header — floating pill n |  |
+| 545 | `rgba(255,255,255,0.50)` | background | `[data-theme="light"] .header .lang-switch` | /* ---------- Header — floating pill n |  |
+| 585 | `rgba(0,0,0,0.50)` | box-shadow | `.mega` | /* ---------- Header — floating pill n |  |
+| 697 | `#000000` | -webkit-mask-image | `.hero-home .ambient-veil::after` | /* ---- Hero vidéo d'ambiance (protoco |  |
+| 697 | `#000000` | -webkit-mask-image | `.hero-home .ambient-veil::after` | /* ---- Hero vidéo d'ambiance (protoco |  |
+| 697 | `#000000` | mask-image | `.hero-home .ambient-veil::after` | /* ---- Hero vidéo d'ambiance (protoco |  |
+| 697 | `#000000` | mask-image | `.hero-home .ambient-veil::after` | /* ---- Hero vidéo d'ambiance (protoco |  |
+| 858 | `rgba(0,0,0,0.45)` | box-shadow | `.stack-card` | /* ---------- Principles stack — stick |  |
+| 898 | `#000000` | -webkit-mask-image | `.loop-strip` | /* ---------- Loop strip — numbered pa |  |
+| 898 | `#000000` | mask-image | `.loop-strip` | /* ---------- Loop strip — numbered pa |  |
+| 898 | `#000000` | -webkit-mask-image | `.loop-strip` | /* ---------- Loop strip — numbered pa | oui |
+| 898 | `#000000` | mask-image | `.loop-strip` | /* ---------- Loop strip — numbered pa | oui |
+| 935 | `rgba(17,16,14,0.50)` | background | `.sig-panel` | /* ---------- Signature section — 3-co |  |
+| 989 | `#c8bfae` | box-shadow | `.section--light .card` | /* ---------- Cards (generic) — chanti |  |
+| 991 | `rgba(20,19,17,0.05)` | background | `.section--light .card-ico` | /* ---------- Cards (generic) — chanti |  |
+| 991 | `rgba(20,19,17,0.14)` | box-shadow | `.section--light .card-ico` | /* ---------- Cards (generic) — chanti |  |
+| 1017 | `rgba(228,222,212,0.12)` | background | `.badge--lav` | /* ---------- Cards (generic) — chanti |  |
+| 1022 | `rgba(113,134,93,0.16)` | background | `.eco-st--ok` | /* ---------- Cards (generic) — chanti |  |
+| 1022 | `#8ba472` | color | `.eco-st--ok` | /* ---------- Cards (generic) — chanti |  |
+| 1106 | `#3c3830` | border | `.jr-dot` | /* ---------- Services journey ------- |  |
+| 1220 | `rgba(113,134,93,0.22)` | background | `[data-theme="light"] .eco-st--ok,[data-theme="light"] .sol` | /* ---------- Explorers (products / gl |  |
+| 1220 | `#4a5c39` | color | `[data-theme="light"] .eco-st--ok,[data-theme="light"] .sol` | /* ---------- Explorers (products / gl |  |
+| 1230 | `rgba(228,222,212,0.12)` | background | `.sol-pill--lav` | /* ---------- Explorers (products / gl |  |
+| 1231 | `rgba(113,134,93,0.20)` | background | `.sol-pill--olv` | /* ---------- Explorers (products / gl |  |
+| 1231 | `#a9bb96` | color | `.sol-pill--olv` | /* ---------- Explorers (products / gl |  |
+| 1290 | `rgba(17,16,14,0.72)` | background | `.promo-card` | /* ---------- Promo cards (hero bottom |  |
+| 1295 | `rgba(23,22,19,0.85)` | background | `.promo-card:hover` | /* ---------- Promo cards (hero bottom |  |
+| 1382 | `rgba(221,20,19,0.60)` | border | `.incident-box` | /* ---------- Forms (contact) -------- |  |
+| 1399 | `rgba(8,8,8,0.72)` | background | `.search-backdrop` | /* ---------- Search overlay --------- |  |
+| 1400 | `rgba(0,0,0,0.60)` | box-shadow | `.search-panel` | /* ---------- Search overlay --------- |  |
+| 1424 | `rgba(0,0,0,0.40)` | box-shadow | `.to-top` | /* ---------- Progress + to-top ------ |  |
+| 1560 | `rgba(14,13,11,0.90)` | background | `.join-scrim` | /* ---------- v10 additions: buttons w |  |
+| 1708 | `rgba(0,0,0,0.60)` | box-shadow | `.cards .card:hover` | /* ---------- card hover system: lift  |  |
+| 1708 | `rgba(0,0,0,0.60)` | box-shadow | `.cards .card:hover` | /* ---------- card hover system: lift  | oui |
+| 1710 | `rgba(20,19,17,0.16)` | box-shadow | `.section--light .cards .card:hover` | /* ---------- card hover system: lift  |  |
+| 1710 | `rgba(64,52,32,0.35)` | box-shadow | `.section--light .cards .card:hover` | /* ---------- card hover system: lift  |  |
+| 1710 | `rgba(20,19,17,0.16)` | box-shadow | `.section--light .cards .card:hover` | /* ---------- card hover system: lift  | oui |
+| 1710 | `rgba(64,52,32,0.35)` | box-shadow | `.section--light .cards .card:hover` | /* ---------- card hover system: lift  | oui |
+| 1804 | `rgba(0,0,0,0.45)` | box-shadow | `.toast` | /* -- page-hero entrance ------------- |  |
+| 1943 | `rgba(0,0,0,0.45)` | box-shadow | `.lconsole` | /* ---------- footer: social + standar |  |
+| 1951 | `rgba(243,236,220,0.03)` | background | `.lc-chrome` | /* ---------- footer: social + standar |  |
+| 2008 | `rgba(20,19,17,0.16)` | border-top | `.cta-sla li` | /* ---------- footer: social + standar |  |
+| 2010 | `rgba(20,19,17,0.72)` | color | `.cta-sla span` | /* ---------- footer: social + standar |  |
+| 2059 | `rgba(243,236,220,0.14)` | border | `.hero-links` | /* ---------- v19 B: engagement journe |  |
+| 2059 | `rgba(0,0,0,0.35)` | box-shadow | `.hero-links` | /* ---------- v19 B: engagement journe |  |
+| 2076 | `rgba(243,236,220,0.22)` | border | `.join-role` | /* ---------- v19 B3: join band two-co |  |
+| 2081 | `rgba(243,236,220,0.30)` | border-color | `.join-ops .chip-mini` | /* ---------- v19 B3: join band two-co |  |
+| 2084 | `rgba(0,0,0,0.50)` | box-shadow | `.lconsole-hero` | /* ---------- v19 B3: join band two-co |  |
+| 2107 | `rgba(113,134,93,0.26)` | background | `.aurora .a2` | /* ---------- Aurora field — champ de  |  |
+| 2107 | `transparent` | background | `.aurora .a2` | /* ---------- Aurora field — champ de  |  |
+| 2110 | `rgba(216,184,120,0.20)` | background | `.aurora .a3` | /* ---------- Aurora field — champ de  |  |
+| 2110 | `transparent` | background | `.aurora .a3` | /* ---------- Aurora field — champ de  |  |
+| 2113 | `rgba(122,129,133,0.22)` | background | `.aurora .a4` | /* ---------- Aurora field — champ de  |  |
+| 2113 | `transparent` | background | `.aurora .a4` | /* ---------- Aurora field — champ de  |  |
+| 2132 | `#000000` | -webkit-mask-image | `.aurora-veil::after` | /* ---------- Aurora field — champ de  |  |
+| 2132 | `#000000` | -webkit-mask-image | `.aurora-veil::after` | /* ---------- Aurora field — champ de  |  |
+| 2132 | `#000000` | mask-image | `.aurora-veil::after` | /* ---------- Aurora field — champ de  |  |
+| 2132 | `#000000` | mask-image | `.aurora-veil::after` | /* ---------- Aurora field — champ de  |  |
+| 2167 | `rgba(18,18,18,0.42)` | background | `.prog-step` | /* ---------- Program flow — trois mou |  |
+| 2186 | `rgba(113,134,93,0.18)` | box-shadow | `.prog-loop-k::before` | /* ---------- Program flow — trois mou |  |
+| 2235 | `#fcff55cc` | background | `.btn-acid:hover` | /* ---------- 2. Boutons split mesurés |  |
+| 2239 | `#baae9bcc` | background | `.btn-beige:hover` | /* ---------- 2. Boutons split mesurés |  |
+| 2296 | `rgba(0,0,0,0.45)` | box-shadow | `.widget-blog` | /* ---------- 4. Hero home : 3 lignes  |  |
+| 2314 | `#ffffff` | color | `[data-theme="light"] .widget-blog:hover .widget-blog-t` | /* ---------- 4. Hero home : 3 lignes  |  |
+| 2633 | `#dbd6c9cc` | color | `.v23 .blog-card .blog-date` | /* ---------- 20. v23 pass 10 : vision |  |
+| 2641 | `#171512` | background-color | `.v23 .cta-band .btn-dark::after` | /* ---------- 20. v23 pass 10 : vision |  |
+| 2704 | `rgba(186,174,155,0.30)` | background | `.mega-list li.is-active a` | 23. v23 pass 13 : mega liste+panneau,  |  |
+| 2726 | `#0e0d0b` | background-color | `.v23 .cta-band .btn-dark::after` | 23. v23 pass 13 : mega liste+panneau,  |  |
+| 2756 | `#1d1c1a` | background | `.v23 .blog-card--dark` | /* ---------- 24. v23 pass 14 : compos |  |
+| 2872 | `#000000` | -webkit-mask-image | `.v23 .vision-sec::before` | /* ---------- 28. v23 pass 16 : verdic |  |
+| 2872 | `#000000` | mask-image | `.v23 .vision-sec::before` | /* ---------- 28. v23 pass 16 : verdic |  |
+| 2879 | `rgba(60,56,50,0.55)` | background | `.v23 .blog-card .blog-cat,.v23 .blog-card .blog-date` | /* ---------- 28. v23 pass 16 : verdic |  |
+| 2942 | `rgba(58,54,48,0.60)` | background | `.v23 .blog-card .blog-cat` | /* ---------- 29. v23 pass 17 : verdic |  |
+| 2950 | `rgba(16,15,13,0.82)` | background | `.v23 .mega` | /* ---------- 29. v23 pass 17 : verdic |  |
+| 2971 | `#a2957f` | background-color | `.v23 .page-hero--center .hero-cta .btn-primary::after` | /* ---------- 30. v23 pass 18 : verdic |  |
+| 3049 | `#fdff77` | background | `.mega-all-main:hover` | /* ---------- 31. v23 pass 19 : verdic |  |
+| 3053 | `rgba(30,24,17,0.50)` | background | `.v23 .join-scrim .join-in` | /* ---------- 31. v23 pass 19 : verdic |  |
+| 3123 | `rgba(20,16,12,0.62)` | background | `.v23 .join-scrim .join-in` | /* ---------- 34. v23 pass 22 : verdic |  |
+| 3134 | `rgba(12,10,8,0.32)` | background | `.v23 .hero-home .ambient-veil` | /* ---------- 35. v23 pass 18 : verdic |  |
+| 3134 | `rgba(12,10,8,0.05)` | background | `.v23 .hero-home .ambient-veil` | /* ---------- 35. v23 pass 18 : verdic |  |
+| 3134 | `rgba(12,10,8,0.18)` | background | `.v23 .hero-home .ambient-veil` | /* ---------- 35. v23 pass 18 : verdic |  |
+| 3134 | `rgba(12,10,8,0.50)` | background | `.v23 .hero-home .ambient-veil` | /* ---------- 35. v23 pass 18 : verdic |  |
+| 3136 | `rgba(0,0,0,0.45)` | text-shadow | `.v23 .hero-home .hero-copy h1` | /* ---------- 35. v23 pass 18 : verdic |  |
+| 3155 | `transparent` | background | `.v23 .join-scrim` | /* ---------- 35. v23 pass 18 : verdic |  |
+| 3155 | `rgba(20,16,12,0.55)` | background | `.v23 .join-scrim` | /* ---------- 35. v23 pass 18 : verdic |  |
+| 3155 | `rgba(20,16,12,0.86)` | background | `.v23 .join-scrim` | /* ---------- 35. v23 pass 18 : verdic |  |
+| 3155 | `rgba(18,14,11,0.96)` | background | `.v23 .join-scrim` | /* ---------- 35. v23 pass 18 : verdic |  |
+| 3177 | `#0c0c0c` | background | `.v23 .blog-card--dark .blog-art` | /* ---------- 36. v23 pass 19 : verdic |  |
+| 3257 | `#c8ff4d` | background | `.scope-in li::before` | /* ---------- 43. Chantier 24 (Axe 2)  |  |

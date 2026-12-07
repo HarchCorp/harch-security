@@ -60,7 +60,13 @@ class VercelHandler(SimpleHTTPRequestHandler):
         return t
 
     def end_headers(self):
-        self.send_header("Cache-Control", "no-store")
+        # chantier 65.2 : émuler les headers cache de vercel.json —
+        # /assets/cache/* = fingerprinté → immutable 1 an ; le reste (HTML,
+        # posters, og, favicons : mutables) reste en revalidation.
+        if self.path.startswith("/assets/cache/"):
+            self.send_header("Cache-Control", "public, max-age=31536000, immutable")
+        else:
+            self.send_header("Cache-Control", "public, max-age=0, must-revalidate")
         super().end_headers()
 
 

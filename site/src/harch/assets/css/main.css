@@ -311,7 +311,6 @@
 .theme-toggle:hover{border-color:var(--accent)}
 .theme-toggle:hover .theme-toggle-dot{transform:scale(1.18)}
 
-
 /* — Chantier 59 : boutons & cartes publics, règles light --------------
    Uniquement les familles migrées. En dark, ces règles ne s'appliquent
    pas du tout (spécificité [data-theme="light"]) ; en light, chaque
@@ -337,10 +336,6 @@
 [data-theme="light"] .card-ico{color:var(--ink-1)}
 [data-theme="light"] .card-link:hover h3{color:var(--ink-1)}
 [data-theme="light"] .grid.cards>.card-link:hover::after{color:var(--ink-2)}
-[data-theme="light"] .dcard{background:var(--surface-2)}
-[data-theme="light"] .dcard:hover{background:var(--surface-3)}
-[data-theme="light"] .dcard-art{background:var(--surface-1)}
-[data-theme="light"] .dcard:hover .card-more{color:var(--ink-1)}
 [data-theme="light"] .term-card{background:var(--surface-2);box-shadow:var(--elev-1)}
 [data-theme="light"] .term-card:hover{background:var(--surface-3)}
 [data-theme="light"] .card:hover .card-more{color:var(--ink-1)}
@@ -846,41 +841,6 @@ main{counter-reset:sec}
 .arch-chip:hover{border-color:var(--accent);color:var(--accent);background:rgba(var(--acc-rgb),.05)}
 .btn-arch{margin-top:auto;align-self:flex-start}
 
-/* ---------- Domain carousel (media cards + cream arrows) ---------- */
-.rail-sec{position:relative}
-.rail-head{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;margin-bottom:clamp(1.6rem,2.6vw,2.6rem)}
-.rail-head .section-head{margin-bottom:0}
-.rail-nav{display:flex;gap:.5rem;flex:none;padding-bottom:.4rem}
-.rail-btn{
-  width:3rem;height:3rem;display:grid;place-items:center;background:var(--paper);color:var(--ink);
-  border-radius:var(--r-sm);transition:background .16s,transform .16s;
-}
-.rail-btn:hover{background:var(--accent)}
-.rail-btn:active{transform:scale(.94)}
-.rail-btn svg{width:1.15rem;height:1.15rem}
-.rail{
-  display:grid;grid-auto-flow:column;grid-auto-columns:min(70vw,19.5rem);gap:var(--gutter);
-  overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:.8rem;padding-right:2.5rem;
-  scrollbar-width:thin;scrollbar-color:var(--band) transparent;
-  -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent 99%);mask-image:linear-gradient(90deg,#000 88%,transparent 99%);
-}
-.rail::-webkit-scrollbar{height:4px}
-.rail::-webkit-scrollbar-thumb{background:var(--band-2);border-radius:99px}
-.rail>*{scroll-snap-align:start}
-.dcard{
-  position:relative;background:var(--surface-2);border-radius:var(--r-md);overflow:hidden;
-  display:flex;flex-direction:column;transition:background var(--dur-fast) var(--ease-out);
-}
-.dcard:hover{background:var(--surface-2)}
-.dcard-art{position:relative;aspect-ratio:16/10;background:var(--surface-1);border-bottom:1px solid var(--line-1)}
-.dcard-art svg{width:100%;height:100%}
-.dcard-body{padding:1rem 1.1rem 2.7rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
-.dcard-k{font-family:var(--mono);font-size:.625rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
-.dcard-t{font-size:1.0625rem;font-weight:600}
-.dcard-d{font-size:.9375rem;color:var(--ink-2);line-height:1.4}
-.dcard .card-more{color:var(--ink-2)}
-.dcard:hover .card-more{color:var(--ink-1)}
-
 /* ---------- Hero corner index (labeled, reference: + COMMAND AND CONTROL) ---------- */
 .hero-links-h{
   margin:0 0 .5rem;font-family:var(--mono);font-size:.625rem;font-weight:500;
@@ -907,7 +867,6 @@ main{counter-reset:sec}
 .stack-card:nth-child(2){background:var(--paper-2)}
 .stack-card:nth-child(3){background:var(--paper)}
 .stack-card:nth-child(4){background:var(--karakum)}
-/* trailing room so every card can reach its pinned position (n-1 strips + margin of error) */
 .stack-cards::after{content:"";display:block;height:calc(3*8.1rem + 3rem)}
 .stack-n{
   font-family:var(--mono);font-size:clamp(1.4rem,2.2vw,2rem);font-weight:500;
@@ -1008,7 +967,6 @@ a.sig-item:hover h4{color:var(--accent)}
   .stack-cards::after{height:calc(3*7rem + 3rem)}
   .stack-t{font-size:1.75rem}
 }
-
 
 /* ---------- Estate map — full-bleed isometric org-map (reference) ---------- */
 .estate-sec{position:relative;padding:clamp(2.6rem,5vw,4.5rem) 0}
@@ -1564,7 +1522,6 @@ html.js .will-fade.is-in{opacity:1;transform:none}
   .cform{grid-template-columns:1fr}
   .zz-row{grid-template-columns:1fr}
   .zz-flip .zz-copy{order:0}
-  .rail{grid-auto-columns:82vw}
   .stats-in{grid-template-columns:1fr 1fr}
   .stat{border-left:0;border-top:1px solid var(--hairline-l)}
   .stat:nth-child(-n+2){border-top:0}
@@ -1576,7 +1533,6 @@ html.js .will-fade.is-in{opacity:1;transform:none}
   .hero-home{min-height:auto;padding-bottom:3.4rem}
   .hero-cta .btn{flex:1 1 100%;justify-content:space-between}
   .hero-proof{row-gap:.5rem}
-  .rail-head{flex-direction:column;align-items:flex-start;gap:1rem}
   .diag-out{grid-template-columns:1fr}
   .cta-cards{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr 1fr}
@@ -1673,14 +1629,6 @@ body.has-toc .toc{opacity:1;visibility:visible}
 
 /* mega hover preview rows for products mega */
 .mega li a.is-hot{background:var(--band-2)}
-
-
-/* rail terminal card */
-.dcard--end{background:var(--band)}
-.dcard--end:hover{background:var(--band)}
-.dcard-art--end{background:var(--accent);border-bottom:0}
-.dcard--end .dcard-t,.dcard--end .dcard-d{color:var(--txt-d)}
-.dcard--end:hover .dcard-t{color:var(--accent)}
 
 .section.tight{padding-block:clamp(2.2rem,3.4vw,3.6rem)}
 @media (min-width:1050px){.gl-grid{grid-template-columns:repeat(3,1fr)}.az-grid{grid-template-columns:repeat(3,1fr)}.xp-grid{grid-template-columns:repeat(3,1fr)}}
@@ -1991,9 +1939,6 @@ html.no-js .hero-home .hero-proof,html.no-js .page-hero .hero-copy,html.no-js .p
 }
 @media (max-width:559.98px){.footer-grid{grid-template-columns:1fr}}
 
-/* ======================================================================
-   v19 B — DEAD-ZONE KILLS: console mock, spec rail, CTA commitments
-   ====================================================================== */
 .layer-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(1.4rem,2.6vw,2.6rem);align-items:start}
 .layer-sec .section-head{margin-bottom:clamp(1.4rem,2.4vw,2.4rem)}
 
@@ -2041,7 +1986,6 @@ html.no-js .hero-home .hero-proof,html.no-js .page-hero .hero-copy,html.no-js .p
 .lc-spark svg{display:block;width:100%;height:3.2rem}
 .lc-spark span{display:block;font-family:var(--mono);font-size:.6875rem;color:var(--txt-d-2);margin-top:.55rem;letter-spacing:.05em}
 
-/* spec rail */
 .layer-specs{display:flex;flex-direction:column;gap:.9rem}
 .lspec{
   border:1px solid var(--hairline);border-radius:var(--r-md);background:var(--band);
@@ -2440,16 +2384,7 @@ html.no-js .hero-home .hero-proof,html.no-js .page-hero .hero-copy,html.no-js .p
 }
 .v23 .vision-statement:lang(fr){font-size:clamp(1.35rem,2.6vw,2.4rem)}
 .v23 .vision-mark{width:clamp(2.6rem,4vw,3.4rem);margin-top:2.6rem;opacity:.55}
-
-/* ---------- 9. Carrousel cartes image+texte (SCR-005) ---------------------- */
-.v23 .dcard-art{aspect-ratio:16/10;border-bottom:0}
-.v23 .dcard{border-radius:.25rem}
-.v23 .dcard-body{padding:1.15rem 1.25rem 2.9rem;gap:.55rem}
-.v23 .dcard-t{font-size:1.25rem;font-weight:500;line-height:1.2}
-.v23 .dcard-d{font-size:.9375rem}
-.v23 .rail{grid-auto-columns:min(66vw,23rem)}
-@media (max-width:1049.98px){.v23 .rail{grid-auto-columns:82vw}}
-.v23 .rail-btn{border-radius:.25rem}
+@media (max-width:1049.98px){}
 
 /* ---------- 10. Réduit le chrome : sections resserrées -------------------- */
 .v23 .section{padding-block:clamp(3rem,5vw,5.4rem)}
@@ -2595,18 +2530,8 @@ body.mega-open .header{transform:none}
 .hero-anchors a:hover{background:var(--txt-d);color:var(--ink)}
 .hero-anchor-a{color:var(--acid);font-size:.95em;line-height:1}
 @media (max-width:1049.98px){.hero-anchors{display:none}}
-
-/* Domain rail : vraies photographies, section plein viewport (SCR-005) ------ */
-.v23 .rail-sec{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
-.v23 .dcard-art{position:relative;overflow:hidden;background:var(--ink)}
-.v23 .dcard-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  transition:transform .8s cubic-bezier(.33,1,.68,1);transform:scale(1.01)}
-@media (pointer:fine){.v23 .dcard:hover .dcard-art img{transform:scale(1.05)}}
-.v23 .dcard .card-more{font-size:1.05rem}
-/* flèches du carrousel : révélées au survol (référence : pas de chrome au repos) */
-.v23 .rail-nav{opacity:0;transition:opacity .25s ease;pointer-events:none}
-.v23 .rail-sec:hover .rail-nav,.v23 .rail-nav:focus-within{opacity:1;pointer-events:auto}
-@media (pointer:coarse){.v23 .rail-nav{opacity:1;pointer-events:auto}}
+@media (pointer:fine){}
+@media (pointer:coarse){}
 
 /* Blog : cartes image portrait 350/430, tag haut-gauche, date mono sous l'image */
 .v23 .blog-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,22rem),1fr));gap:clamp(1rem,2vw,1.5rem)}
@@ -2684,8 +2609,6 @@ body.mega-open .header{transform:none}
 /* iso : plus d'air vertical pour les callouts internes */
 .v23 .iso-wrap{padding-top:1rem}
 
-
-/* ---------- 21. v23 pass 11 : footer 2 rangées, rail centré, badges ------- */
 /* Footer référence : grande marque à gauche pleine hauteur, 6 colonnes en
    deux rangées de trois à droite (SCR-002). --------------------------------- */
 .v23 .footer-grid{grid-template-columns:minmax(15rem,24%) minmax(0,1fr);gap:clamp(2rem,4vw,4rem);align-items:stretch;padding-bottom:2.2rem}
@@ -2703,17 +2626,7 @@ body.mega-open .header{transform:none}
 
 /* Products hub : hero sans CTA visible (SCR-003 — vidéo + titre + ancres) --- */
 .v23 .page-hero--caps .hero-cta{display:none}
-
-/* Rail : en-tête centré, titre Title Case, cartes larges image ~1:1 (SCR-005) - */
-.v23 .rail-head{flex-direction:column;align-items:center;gap:1.2rem;text-align:center}
-.v23 .rail-head .section-head{text-align:center;margin-inline:auto;max-width:none}
-.v23 .rail-head .section-head .eyebrow{justify-content:center}
-.v23 .rail-head .lede{display:none}
-.v23 .rail-head .rail-nav{position:absolute;top:0;right:clamp(1rem,2.5vw,2.2rem)}
-.v23 .rail-sec{position:relative}
-.v23 .rail{grid-auto-columns:min(72vw,26rem)}
-.v23 .dcard-art{aspect-ratio:1/1}
-@media (max-width:1049.98px){.v23 .dcard-art{aspect-ratio:16/10}.v23 .rail{grid-auto-columns:82vw}}
+@media (max-width:1049.98px){}
 
 /* Blog : tag avec carré acide, infos compactes (SCR-009 — tags à pastille) --- */
 .v23 .blog-card .blog-cat::before{content:"";width:.55em;height:.55em;background:var(--acid);display:inline-block;margin-right:.55em;vertical-align:baseline}
@@ -2781,12 +2694,6 @@ body.v23[data-scene="sky"] .page-hero::after{
 .hero-anchors a{gap:.45em;padding:.4rem .65rem}
 .hero-anchors .hero-anchor-a{font-size:.9em}
 
-/* Rail : icône dans le titre + lede une ligne (SCR-005) --------------------- */
-.rail-h2{display:inline-flex;align-items:center;gap:.55em;justify-content:center}
-.rail-h2-ico{width:1.05em;height:1.05em;color:var(--accent);flex:none}
-.rail-h2-ico svg{width:100%;height:100%;display:block}
-.v23 .rail-head .lede{display:block;max-width:60ch;margin-inline:auto;margin-top:.8rem}
-
 /* ---------- 23. v23 pass 13 : mega liste+panneau, footer 1 rangée, détails - */
 /* Mega produits (SCR-003) : liste domaines à gauche + panneau descriptif ----- */
 .mega-prod{min-width:52rem;max-width:min(58rem,92vw)}
@@ -2830,18 +2737,7 @@ body.v23[data-scene="sky"] .page-hero::after{
 .v23 .page-hero--compact h1.t-page{grid-column:1}
 .v23 .page-hero--compact .hero-claim{grid-column:1;flex-basis:auto;max-width:56ch}
 .v23 .page-hero--compact .hero-cta{grid-column:2;grid-row:1/4;align-self:center;margin-top:0}
-
-/* Rail : surtitre de carte masqué, en-tête calé à droite, 4 cartes visibles,
-   flèches en bas à droite du viewport (SCR-005) ------------------------------ */
-.v23 .dcard-k{display:none}
-.v23 .rail-head{align-items:flex-end;text-align:right}
-.v23 .rail-head .section-head{text-align:right;margin-left:auto}
-.v23 .rail-head .section-head .eyebrow{display:none}
-.v23 .rail-h2{justify-content:flex-end}
-.v23 .rail-head .lede{margin-left:auto;margin-right:0;max-width:44ch}
 @media (min-width:1050px){
-  .v23 .rail{grid-auto-columns:calc((100% - 5.3125rem)/4)}
-  .v23 .rail-sec .rail-nav{position:absolute;top:auto;bottom:1.6rem;right:var(--margin)}
   .v23 .to-top{right:auto;left:var(--margin)}
 }
 /* Join : carré d'icône blanc intégré au bouton (flèche sombre, SCR-001) ----- */
@@ -2877,9 +2773,6 @@ body.v23[data-scene="sky"] .page-hero::after{
 .v23 .join-scrim{align-self:stretch;width:100%}
 .v23 .join-cta{display:flex;gap:.6rem;flex-wrap:wrap}
 
-/* Rail : flèches visibles au repos (SCR-005) -------------------------------- */
-.v23 .rail-nav{opacity:1;pointer-events:auto}
-
 /* ---------- 25. v23 pass 15 : mobile — débordements corrigés --------------- */
 @media (max-width:1049.98px){
   /* le mega produits devient statique plein Drawer, sans largeur imposée */
@@ -2903,9 +2796,6 @@ body.v23[data-scene="sky"] .page-hero::after{
 @media (max-width:1049.98px){
   .v23 .footer-grid{grid-template-columns:minmax(0,1fr)}
   .v23 .footer-brand{margin-bottom:2rem}
-  .v23 .rail-sec{min-height:0;display:block}
-  .v23 .rail-sec .rail-nav{position:static;margin-top:1.4rem}
-  .v23 .rail-head .rail-nav{position:static}
 }
 
 /* ---------- 28. v23 pass 16 : verdicts cmp9 (8 vues) ----------------------- */
@@ -2943,17 +2833,7 @@ body.v23[data-scene="sky"] .page-hero::after{
 
 /* PRODUCTS-RAIL (SCR-005) : 4 cartes pleines, flèches épaisses, en-tête 1 ligne */
 @media (min-width:1050px){
-  .v23 .rail{grid-auto-columns:calc((100% - 5.25rem)/4);gap:1.75rem}
 }
-.v23 .dcard-body{padding:1.25rem 1.35rem 4.6rem}
-.dcard-more{position:absolute;right:1.35rem;bottom:1.4rem;width:2.5rem;height:2.5rem;
-  color:var(--txt-d);opacity:.85;transform:none;font-size:0}
-.dcard-more svg{width:100%;height:100%;display:block}
-.dcard:hover .dcard-more,.dcard:focus-visible .dcard-more{opacity:1;color:var(--acid)}
-.v23 .rail-head{flex-direction:row;align-items:baseline;justify-content:flex-start;gap:1.6rem;text-align:left}
-.v23 .rail-head .section-head{text-align:left;margin:0;display:flex;align-items:baseline;gap:1.6rem;max-width:none}
-.v23 .rail-h2{justify-content:flex-start}
-.v23 .rail-head .lede{display:inline;margin:0;max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* GET IN TOUCH (SCR-001/002) : 2 colonnes — label gauche, bloc droit -------- */
 .v23 .cta-in{grid-template-columns:minmax(0,.34fr) minmax(0,.66fr);align-items:start;gap:clamp(2rem,4vw,4rem)}
@@ -3079,13 +2959,6 @@ body.v23[data-scene="sky"] .page-hero::after{
 .v23 .page-hero--caps .hero-claim{display:none}
 /* index « 01 » petit en mono (référence) ------------------------------------- */
 .caps-n{font-family:var(--mono);font-size:clamp(1.05rem,1.5vw,1.3rem);font-weight:500;letter-spacing:.04em}
-
-/* RAIL : en-tête CENTRÉ (icône + titre + sous-ligne), pas de to-top --------- */
-.v23 .rail-head{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.6rem}
-.v23 .rail-head .section-head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:.55rem;margin:0 auto;max-width:none}
-.v23 .rail-h2{justify-content:center}
-.v23 .rail-head .lede{display:block;margin:.1rem auto 0;max-width:70ch;white-space:normal;
-  text-align:center;overflow:visible;text-overflow:unset}
 .v23 .to-top{display:none}
 
 /* ---------- 30. v23 pass 18 : verdicts cmp11 -------------------------------- */
@@ -3144,16 +3017,8 @@ body.v23[data-scene="sky"] .page-hero::after{
 .blog-mark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   font-family:var(--mono);font-size:1rem;font-weight:500;letter-spacing:.35em;text-transform:uppercase;
   color:rgba(var(--ivory-rgb),.92);z-index:1;pointer-events:none}
-
-/* RAIL : pas de compteur « 02 », cartes aérées, flèches discrètes au bord --- */
-.v23 .rail-sec .section-head h2::before{display:none;content:none}
 @media (min-width:1050px){
-  .v23 .rail{grid-auto-columns:calc((100% - 7.2rem)/4);gap:2.4rem}
 }
-.v23 .dcard-art{aspect-ratio:1/1.12}
-.v23 .rail-sec .rail-nav{top:50%;bottom:auto;right:var(--margin);transform:translateY(-50%)}
-.v23 .rail-btn{width:2.4rem;height:2.4rem;background:rgba(var(--ink-rgb),.6);
-  border:1px solid rgba(var(--ivory-rgb),.14);color:var(--txt-d);border-radius:.25rem}
 
 /* ---------- 31. v23 pass 19 : verdicts cmp12 -------------------------------- */
 
@@ -3213,19 +3078,8 @@ body.v23[data-scene="sky"] .page-hero::after{
 
 /* ancres de domaine du hero : casse mixte proportionnelle (référence) -------- */
 .hero-anchors a{font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:.875rem;font-weight:500}
-
-/* RAIL : en-tête calé sur la colonne droite, cartes larges coupées,
-   flèches bas-droite, vignettes froides désaturées (référence) ---------------- */
-.v23 .rail-head{flex-direction:row;justify-content:flex-end;align-items:flex-start}
-.v23 .rail-head .section-head{max-width:46%;margin-left:auto;text-align:left;display:block}
-.v23 .rail-h2{justify-content:flex-start}
-.v23 .rail-head .lede{text-align:left;margin:.2rem 0 0;white-space:normal}
 @media (min-width:1050px){
-  .v23 .rail{grid-auto-columns:calc((100% - 6rem)/4.35);gap:2rem}
 }
-.v23 .rail-sec .rail-nav{top:auto;bottom:1.6rem;right:var(--margin);transform:none}
-.v23 .dcard-art img{filter:saturate(.55) brightness(.92) contrast(1.06)}
-.v23 .dcard{background:#0b0a09}
 
 /* BLOG : logo en filigrane (pas de texte), deux tags sans date --------------- */
 .v23 .blog-card .blog-date{display:none}
@@ -3250,14 +3104,7 @@ body.v23[data-scene="sky"] .page-hero::after{
 /* RAIL : cartes pleine largeur (~4 visibles), en-tête aligné à gauche,
    chevrons nus, fondu du bord droit (référence) ------------------------------ */
 @media (min-width:1050px){
-  .v23 .rail{grid-auto-columns:calc((100% - 4.5rem)/4.06);gap:1.5rem}
 }
-.v23 .rail-head{justify-content:flex-start}
-.v23 .rail-head .section-head{max-width:none;margin:0}
-.v23 .rail-btn{background:transparent;border:0}
-.v23 .rail{
-  -webkit-mask-image:linear-gradient(90deg,#000 95%,transparent 100%);
-  mask-image:linear-gradient(90deg,#000 95%,transparent 100%)}
 
 /* ---------- 34. v23 pass 22 : verdicts cmp15 -------------------------------- */
 
@@ -3295,20 +3142,8 @@ body.v23[data-scene="sky"] .page-hero::after{
 .v23 .header-cta .btn-acid::after{width:2rem;min-width:2rem}
 /* nav pill : à peine perceptible (référence = bloc discret semi-transparent) - */
 .v23 .nav{background:rgba(var(--ink-rgb),.32);border-color:rgba(var(--ivory-rgb),.05)}
-
-/* RAIL : en-tête à DROITE (référence : titre + sous-titre dans la colonne de
-   droite), cartes plus larges, masque droit plus long pour couvrir la carte
-   partielle ET son texte (fuite « C », « P »). */
-.v23 .rail-head{justify-content:flex-end;text-align:right}
-.v23 .rail-head .section-head{text-align:right}
-.v23 .rail-head .section-head .eyebrow{justify-content:flex-end}
-.v23 .rail-head .rail-nav{position:static;order:-1;align-self:center}
 @media (min-width:1050px){
-  .v23 .rail{grid-auto-columns:calc((100% - 4.5rem)/3.85);gap:1.5rem}
 }
-.v23 .rail{
-  -webkit-mask-image:linear-gradient(90deg,#000 82%,transparent 99%);
-  mask-image:linear-gradient(90deg,#000 82%,transparent 99%)}
 
 /* CAPABILITIES hero : titre casse MIXTE sur UNE ligne (SCR-003 — le référent
    affiche « Mission Capabilities », pas « MISSION / CAPABILITIES »). */
@@ -3342,21 +3177,8 @@ body.v23[data-scene="sky"] .page-hero::after{
 .v23 .blog-card--dark .blog-art img{filter:brightness(.28) saturate(.6) contrast(1.05)}
 .v23 .blog-card--dark .blog-art{background:#0c0c0c}
 
-/* RAIL : flèches ‹ › en BAS à droite de la section, discrètes sur fond sombre
-   (référence SCR-005 — pas de contrôle au-dessus des cartes). */
-.v23 .rail-sec{position:relative;padding-bottom:4.2rem}
-.v23 .rail-head .rail-nav{position:absolute;order:0;top:auto;right:clamp(1rem,2.5vw,2.2rem);
-  bottom:clamp(1rem,2.5vw,2.2rem);align-self:auto}
-.v23 .rail-btn{background:rgba(var(--ink-rgb),.5);border:1px solid rgba(var(--ivory-rgb),.18)}
-.v23 .rail-btn:hover{background:var(--txt-d);border-color:var(--txt-d)}
-
 /* ---------- 37. v23 pass 19b : garde-fou mobile ----------------------------- */
-/* Le rail (scroll horizontal natif) doit rester contenu ; sur mobile on retire
-   la hauteur pleine page + le padding bas du pass-19 qui poussaient 2 px hors
-   cadre sur /fr/. Filet de sécurité : la page ne défile jamais horizontalement. */
 @media (max-width:1049.98px){
-  .v23 .rail-sec{min-height:0;display:block;padding-bottom:0}
-  .v23 .rail-head .rail-nav{position:static;order:0;bottom:auto;align-self:auto}
 }
 body{overflow-x:clip}
 html{overflow-x:clip}
@@ -3387,7 +3209,6 @@ html{overflow-x:clip}
 .status-d{font-size:.875rem;line-height:1.55;margin:0;color:var(--txt-d-2);max-width:72ch}
 @media (max-width:649.98px){.status-in{flex-direction:column;gap:.55rem}}
 
-
 /* ---------- 40. Chantier 24 (Axe 1) : anti-spam + référence de suivi -------- */
 .hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .cform-ref{display:flex;align-items:center;gap:.6rem;margin:.9rem 0 .2rem}
@@ -3395,7 +3216,6 @@ html{overflow-x:clip}
 .cform-ref-v{font-family:var(--mono);font-size:.9375rem;color:var(--txt-d);background:rgba(var(--ivory-rgb),.06);
   border:1px solid var(--hairline);padding:.25rem .55rem;border-radius:var(--r-sm)}
 .cform-ref-d{font-size:.8125rem;color:var(--txt-d-2);margin:0 0 1rem;max-width:60ch}
-
 
 /* ---------- 41. Chantier 24 (Axe 1) : routes d'intention (page contact) ------ */
 .topic-routes{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem;
@@ -3426,7 +3246,6 @@ html{overflow-x:clip}
 .m-deliv-f{font-size:.8125rem;color:var(--barkhan);margin:0}
 @media (max-width:899.98px){.m-phase{grid-template-columns:1fr;gap:.5rem}
   .m-deliv-grid{grid-template-columns:1fr}}
-
 
 /* ---------- 43. Chantier 24 (Axe 2) : périmètre inclus/exclus/prérequis ------ */
 .scope-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
@@ -3466,13 +3285,7 @@ html{overflow-x:clip}
 .hero-home .hero-sub{text-shadow:0 1px 10px rgba(var(--ink-rgb),.85),0 0 2px rgba(var(--ink-rgb),.7),0 0 24px rgba(var(--ink-rgb),.55)}
 
 /* ---------- 41. Chantier 31 (perfect pass) : correctifs VLM ---------- */
-/* mobile : l'en-tête du rail repasse en colonne à gauche et les flèches
-   descendent sous le titre — plus aucune proximité serrée titre/flèches. */
 @media (max-width:649.98px){
-  .v23 .rail-head{flex-direction:column;align-items:flex-start;text-align:left;gap:.7rem}
-  .v23 .rail-head .section-head{text-align:left;margin-left:0}
-  .v23 .rail-h2{justify-content:flex-start}
-  .v23 .rail-head .rail-nav{position:static;margin-top:.2rem}
 }
 
 /* ---------- 45. Chantier 33 (QA live du site) : SCR-009 amendé + éco ---------
@@ -3634,12 +3447,6 @@ html{overflow-x:clip}
   .text-link{padding-block:.2rem}
 }
 
-/* ==========================================================================
-   Chantier 54 (reconstruction) — centre de connaissances post-quantique.
-   Briques mineures réutilisant le système : rail numérique de section,
-   bloc sourcing, blocs commande du tutoriel. Aucune nouvelle couleur —
-   uniquement les variables existantes.
-   ========================================================================== */
 .pqc-head{display:flex;gap:1.1rem;align-items:flex-start;max-width:50rem}
 .pqc-n{font-family:var(--mono);font-size:clamp(1.4rem,2.4vw,2rem);font-weight:600;
   line-height:1;letter-spacing:.02em;color:var(--taupe-deep);

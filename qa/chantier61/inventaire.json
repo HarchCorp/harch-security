@@ -181,7 +181,7 @@
    "in_media": false
   },
   {
-   "line": 321,
+   "line": 320,
    "selector": "[data-theme=\"light\"] .btn-primary::after",
    "section": "Fonts & fluid base (reference-exact scaling)",
    "prop": "background-color",
@@ -190,7 +190,7 @@
    "in_media": false
   },
   {
-   "line": 322,
+   "line": 321,
    "selector": "[data-theme=\"light\"] .btn-primary:hover",
    "section": "Fonts & fluid base (reference-exact scaling)",
    "prop": "background",
@@ -199,7 +199,7 @@
    "in_media": false
   },
   {
-   "line": 324,
+   "line": 323,
    "selector": "[data-theme=\"light\"] .btn-dark::after",
    "section": "Fonts & fluid base (reference-exact scaling)",
    "prop": "background-color",
@@ -208,7 +208,7 @@
    "in_media": false
   },
   {
-   "line": 327,
+   "line": 326,
    "selector": "[data-theme=\"light\"] .btn-light::after",
    "section": "Fonts & fluid base (reference-exact scaling)",
    "prop": "background-color",
@@ -217,7 +217,7 @@
    "in_media": false
   },
   {
-   "line": 330,
+   "line": 329,
    "selector": "[data-theme=\"light\"] .btn-outline::after",
    "section": "Fonts & fluid base (reference-exact scaling)",
    "prop": "background-color",
@@ -226,7 +226,7 @@
    "in_media": false
   },
   {
-   "line": 501,
+   "line": 496,
    "selector": ".bg-grid::before",
    "section": "/* ---------- Background grid texture (reference signature) ----",
    "prop": "-webkit-mask-image",
@@ -235,7 +235,7 @@
    "in_media": false
   },
   {
-   "line": 501,
+   "line": 496,
    "selector": ".bg-grid::before",
    "section": "/* ---------- Background grid texture (reference signature) ----",
    "prop": "-webkit-mask-image",
@@ -244,7 +244,7 @@
    "in_media": false
   },
   {
-   "line": 501,
+   "line": 496,
    "selector": ".bg-grid::before",
    "section": "/* ---------- Background grid texture (reference signature) ----",
    "prop": "mask-image",
@@ -253,7 +253,7 @@
    "in_media": false
   },
   {
-   "line": 501,
+   "line": 496,
    "selector": ".bg-grid::before",
    "section": "/* ---------- Background grid texture (reference signature) ----",
    "prop": "mask-image",
@@ -262,7 +262,7 @@
    "in_media": false
   },
   {
-   "line": 539,
+   "line": 534,
    "selector": "[data-theme=\"light\"] .home-hero .header .brand:hover .brand-txt",
    "section": "/* ---------- Header — floating pill nav (reference signature) -",
    "prop": "color",
@@ -271,7 +271,7 @@
    "in_media": false
   },
   {
-   "line": 540,
+   "line": 535,
    "selector": "[data-theme=\"light\"] .home-hero .header .lang-switch",
    "section": "/* ---------- Header — floating pill nav (reference signature) -",
    "prop": "border-color",
@@ -280,7 +280,7 @@
    "in_media": false
   },
   {
-   "line": 544,
+   "line": 539,
    "selector": "[data-theme=\"light\"] .home-hero .header .lang-switch:hover",
    "section": "/* ---------- Header — floating pill nav (reference signature) -",
    "prop": "color",
@@ -289,7 +289,7 @@
    "in_media": false
   },
   {
-   "line": 544,
+   "line": 539,
    "selector": "[data-theme=\"light\"] .home-hero .header .lang-switch:hover",
    "section": "/* ---------- Header — floating pill nav (reference signature) -",
    "prop": "border-color",
@@ -298,7 +298,7 @@
    "in_media": false
   },
   {
-   "line": 546,
+   "line": 541,
    "selector": "[data-theme=\"light\"] .home-hero .header .theme-toggle",
    "section": "/* ---------- Header — floating pill nav (reference signature) -",
    "prop": "border-color",
@@ -307,7 +307,7 @@
    "in_media": false
   },
   {
-   "line": 550,
+   "line": 545,
    "selector": "[data-theme=\"light\"] .header .lang-switch",
    "section": "/* ---------- Header — floating pill nav (reference signature) -",
    "prop": "background",
@@ -316,7 +316,7 @@
    "in_media": false
   },
   {
-   "line": 590,
+   "line": 585,
    "selector": ".mega",
    "section": "/* ---------- Header — floating pill nav (reference signature) -",
    "prop": "box-shadow",
@@ -325,7 +325,7 @@
    "in_media": false
   },
   {
-   "line": 702,
+   "line": 697,
    "selector": ".hero-home .ambient-veil::after",
    "section": "/* ---- Hero vidéo d'ambiance (protocole v22) : large, full-blee",
    "prop": "-webkit-mask-image",
@@ -334,7 +334,7 @@
    "in_media": false
   },
   {
-   "line": 702,
+   "line": 697,
    "selector": ".hero-home .ambient-veil::after",
    "section": "/* ---- Hero vidéo d'ambiance (protocole v22) : large, full-blee",
    "prop": "-webkit-mask-image",
@@ -343,7 +343,7 @@
    "in_media": false
   },
   {
-   "line": 702,
+   "line": 697,
    "selector": ".hero-home .ambient-veil::after",
    "section": "/* ---- Hero vidéo d'ambiance (protocole v22) : large, full-blee",
    "prop": "mask-image",
@@ -352,7 +352,7 @@
    "in_media": false
   },
   {
-   "line": 702,
+   "line": 697,
    "selector": ".hero-home .ambient-veil::after",
    "section": "/* ---- Hero vidéo d'ambiance (protocole v22) : large, full-blee",
    "prop": "mask-image",
@@ -361,25 +361,7 @@
    "in_media": false
   },
   {
-   "line": 860,
-   "selector": ".rail",
-   "section": "/* ---------- Domain carousel (media cards + cream arrows) -----",
-   "prop": "-webkit-mask-image",
-   "raw": "#000",
-   "color": "#000000",
-   "in_media": false
-  },
-  {
-   "line": 860,
-   "selector": ".rail",
-   "section": "/* ---------- Domain carousel (media cards + cream arrows) -----",
-   "prop": "mask-image",
-   "raw": "#000",
-   "color": "#000000",
-   "in_media": false
-  },
-  {
-   "line": 898,
+   "line": 858,
    "selector": ".stack-card",
    "section": "/* ---------- Principles stack — sticky light cards on dark (ref",
    "prop": "box-shadow",
@@ -388,7 +370,7 @@
    "in_media": false
   },
   {
-   "line": 939,
+   "line": 898,
    "selector": ".loop-strip",
    "section": "/* ---------- Loop strip — numbered panels, line-art (reference:",
    "prop": "-webkit-mask-image",
@@ -397,7 +379,7 @@
    "in_media": false
   },
   {
-   "line": 939,
+   "line": 898,
    "selector": ".loop-strip",
    "section": "/* ---------- Loop strip — numbered panels, line-art (reference:",
    "prop": "mask-image",
@@ -406,7 +388,7 @@
    "in_media": false
   },
   {
-   "line": 976,
+   "line": 935,
    "selector": ".sig-panel",
    "section": "/* ---------- Signature section — 3-col badge | diagram | spec p",
    "prop": "background",
@@ -415,7 +397,7 @@
    "in_media": false
   },
   {
-   "line": 1031,
+   "line": 989,
    "selector": ".section--light .card",
    "section": "/* ---------- Cards (generic) — chantier 59 : tokens sémantiques",
    "prop": "box-shadow",
@@ -424,7 +406,7 @@
    "in_media": false
   },
   {
-   "line": 1033,
+   "line": 991,
    "selector": ".section--light .card-ico",
    "section": "/* ---------- Cards (generic) — chantier 59 : tokens sémantiques",
    "prop": "background",
@@ -433,7 +415,7 @@
    "in_media": false
   },
   {
-   "line": 1033,
+   "line": 991,
    "selector": ".section--light .card-ico",
    "section": "/* ---------- Cards (generic) — chantier 59 : tokens sémantiques",
    "prop": "box-shadow",
@@ -442,7 +424,7 @@
    "in_media": false
   },
   {
-   "line": 1059,
+   "line": 1017,
    "selector": ".badge--lav",
    "section": "/* ---------- Cards (generic) — chantier 59 : tokens sémantiques",
    "prop": "background",
@@ -451,7 +433,7 @@
    "in_media": false
   },
   {
-   "line": 1064,
+   "line": 1022,
    "selector": ".eco-st--ok",
    "section": "/* ---------- Cards (generic) — chantier 59 : tokens sémantiques",
    "prop": "background",
@@ -460,7 +442,7 @@
    "in_media": false
   },
   {
-   "line": 1064,
+   "line": 1022,
    "selector": ".eco-st--ok",
    "section": "/* ---------- Cards (generic) — chantier 59 : tokens sémantiques",
    "prop": "color",
@@ -469,7 +451,7 @@
    "in_media": false
   },
   {
-   "line": 1148,
+   "line": 1106,
    "selector": ".jr-dot",
    "section": "/* ---------- Services journey ---------- */",
    "prop": "border",
@@ -478,7 +460,7 @@
    "in_media": false
   },
   {
-   "line": 1262,
+   "line": 1220,
    "selector": "[data-theme=\"light\"] .eco-st--ok,[data-theme=\"light\"] .sol-pill--olv",
    "section": "/* ---------- Explorers (products / glossary / library) --------",
    "prop": "background",
@@ -487,7 +469,7 @@
    "in_media": false
   },
   {
-   "line": 1262,
+   "line": 1220,
    "selector": "[data-theme=\"light\"] .eco-st--ok,[data-theme=\"light\"] .sol-pill--olv",
    "section": "/* ---------- Explorers (products / glossary / library) --------",
    "prop": "color",
@@ -496,7 +478,7 @@
    "in_media": false
   },
   {
-   "line": 1272,
+   "line": 1230,
    "selector": ".sol-pill--lav",
    "section": "/* ---------- Explorers (products / glossary / library) --------",
    "prop": "background",
@@ -505,7 +487,7 @@
    "in_media": false
   },
   {
-   "line": 1273,
+   "line": 1231,
    "selector": ".sol-pill--olv",
    "section": "/* ---------- Explorers (products / glossary / library) --------",
    "prop": "background",
@@ -514,7 +496,7 @@
    "in_media": false
   },
   {
-   "line": 1273,
+   "line": 1231,
    "selector": ".sol-pill--olv",
    "section": "/* ---------- Explorers (products / glossary / library) --------",
    "prop": "color",
@@ -523,7 +505,7 @@
    "in_media": false
   },
   {
-   "line": 1332,
+   "line": 1290,
    "selector": ".promo-card",
    "section": "/* ---------- Promo cards (hero bottom) ---------- */",
    "prop": "background",
@@ -532,7 +514,7 @@
    "in_media": false
   },
   {
-   "line": 1337,
+   "line": 1295,
    "selector": ".promo-card:hover",
    "section": "/* ---------- Promo cards (hero bottom) ---------- */",
    "prop": "background",
@@ -541,7 +523,7 @@
    "in_media": false
   },
   {
-   "line": 1424,
+   "line": 1382,
    "selector": ".incident-box",
    "section": "/* ---------- Forms (contact) ---------- */",
    "prop": "border",
@@ -550,7 +532,7 @@
    "in_media": false
   },
   {
-   "line": 1441,
+   "line": 1399,
    "selector": ".search-backdrop",
    "section": "/* ---------- Search overlay ---------- */",
    "prop": "background",
@@ -559,7 +541,7 @@
    "in_media": false
   },
   {
-   "line": 1442,
+   "line": 1400,
    "selector": ".search-panel",
    "section": "/* ---------- Search overlay ---------- */",
    "prop": "box-shadow",
@@ -568,7 +550,7 @@
    "in_media": false
   },
   {
-   "line": 1466,
+   "line": 1424,
    "selector": ".to-top",
    "section": "/* ---------- Progress + to-top ---------- */",
    "prop": "box-shadow",
@@ -577,7 +559,7 @@
    "in_media": false
   },
   {
-   "line": 1604,
+   "line": 1560,
    "selector": ".join-scrim",
    "section": "/* ---------- v10 additions: buttons with bare text, join band, ",
    "prop": "background",
@@ -586,7 +568,7 @@
    "in_media": false
   },
   {
-   "line": 1760,
+   "line": 1708,
    "selector": ".cards .card:hover",
    "section": "/* ---------- card hover system: lift + arrow slide (motion disc",
    "prop": "box-shadow",
@@ -595,7 +577,7 @@
    "in_media": false
   },
   {
-   "line": 1762,
+   "line": 1710,
    "selector": ".section--light .cards .card:hover",
    "section": "/* ---------- card hover system: lift + arrow slide (motion disc",
    "prop": "box-shadow",
@@ -604,7 +586,7 @@
    "in_media": false
   },
   {
-   "line": 1762,
+   "line": 1710,
    "selector": ".section--light .cards .card:hover",
    "section": "/* ---------- card hover system: lift + arrow slide (motion disc",
    "prop": "box-shadow",
@@ -613,7 +595,7 @@
    "in_media": false
   },
   {
-   "line": 1856,
+   "line": 1804,
    "selector": ".toast",
    "section": "/* -- page-hero entrance ---------------------------------------",
    "prop": "box-shadow",
@@ -622,7 +604,7 @@
    "in_media": false
   },
   {
-   "line": 1998,
+   "line": 1943,
    "selector": ".lconsole",
    "section": "/* ---------- footer: social + standards + 5-col grid fix ------",
    "prop": "box-shadow",
@@ -631,7 +613,7 @@
    "in_media": false
   },
   {
-   "line": 2006,
+   "line": 1951,
    "selector": ".lc-chrome",
    "section": "/* ---------- footer: social + standards + 5-col grid fix ------",
    "prop": "background",
@@ -640,7 +622,7 @@
    "in_media": false
   },
   {
-   "line": 2064,
+   "line": 2008,
    "selector": ".cta-sla li",
    "section": "/* ---------- footer: social + standards + 5-col grid fix ------",
    "prop": "border-top",
@@ -649,7 +631,7 @@
    "in_media": false
   },
   {
-   "line": 2066,
+   "line": 2010,
    "selector": ".cta-sla span",
    "section": "/* ---------- footer: social + standards + 5-col grid fix ------",
    "prop": "color",
@@ -658,7 +640,7 @@
    "in_media": false
   },
   {
-   "line": 2115,
+   "line": 2059,
    "selector": ".hero-links",
    "section": "/* ---------- v19 B: engagement journey mini-map ---------------",
    "prop": "border",
@@ -667,7 +649,7 @@
    "in_media": false
   },
   {
-   "line": 2115,
+   "line": 2059,
    "selector": ".hero-links",
    "section": "/* ---------- v19 B: engagement journey mini-map ---------------",
    "prop": "box-shadow",
@@ -676,7 +658,7 @@
    "in_media": false
   },
   {
-   "line": 2132,
+   "line": 2076,
    "selector": ".join-role",
    "section": "/* ---------- v19 B3: join band two-column (kill empty left half",
    "prop": "border",
@@ -685,7 +667,7 @@
    "in_media": false
   },
   {
-   "line": 2137,
+   "line": 2081,
    "selector": ".join-ops .chip-mini",
    "section": "/* ---------- v19 B3: join band two-column (kill empty left half",
    "prop": "border-color",
@@ -694,7 +676,7 @@
    "in_media": false
   },
   {
-   "line": 2140,
+   "line": 2084,
    "selector": ".lconsole-hero",
    "section": "/* ---------- v19 B3: join band two-column (kill empty left half",
    "prop": "box-shadow",
@@ -703,7 +685,7 @@
    "in_media": false
   },
   {
-   "line": 2163,
+   "line": 2107,
    "selector": ".aurora .a2",
    "section": "/* ---------- Aurora field — champ de gradients animé, lent et d",
    "prop": "background",
@@ -712,7 +694,7 @@
    "in_media": false
   },
   {
-   "line": 2163,
+   "line": 2107,
    "selector": ".aurora .a2",
    "section": "/* ---------- Aurora field — champ de gradients animé, lent et d",
    "prop": "background",
@@ -721,7 +703,7 @@
    "in_media": false
   },
   {
-   "line": 2166,
+   "line": 2110,
    "selector": ".aurora .a3",
    "section": "/* ---------- Aurora field — champ de gradients animé, lent et d",
    "prop": "background",
@@ -730,7 +712,7 @@
    "in_media": false
   },
   {
-   "line": 2166,
+   "line": 2110,
    "selector": ".aurora .a3",
    "section": "/* ---------- Aurora field — champ de gradients animé, lent et d",
    "prop": "background",
@@ -739,7 +721,7 @@
    "in_media": false
   },
   {
-   "line": 2169,
+   "line": 2113,
    "selector": ".aurora .a4",
    "section": "/* ---------- Aurora field — champ de gradients animé, lent et d",
    "prop": "background",
@@ -748,7 +730,7 @@
    "in_media": false
   },
   {
-   "line": 2169,
+   "line": 2113,
    "selector": ".aurora .a4",
    "section": "/* ---------- Aurora field — champ de gradients animé, lent et d",
    "prop": "background",
@@ -757,7 +739,7 @@
    "in_media": false
   },
   {
-   "line": 2188,
+   "line": 2132,
    "selector": ".aurora-veil::after",
    "section": "/* ---------- Aurora field — champ de gradients animé, lent et d",
    "prop": "-webkit-mask-image",
@@ -766,7 +748,7 @@
    "in_media": false
   },
   {
-   "line": 2188,
+   "line": 2132,
    "selector": ".aurora-veil::after",
    "section": "/* ---------- Aurora field — champ de gradients animé, lent et d",
    "prop": "-webkit-mask-image",
@@ -775,7 +757,7 @@
    "in_media": false
   },
   {
-   "line": 2188,
+   "line": 2132,
    "selector": ".aurora-veil::after",
    "section": "/* ---------- Aurora field — champ de gradients animé, lent et d",
    "prop": "mask-image",
@@ -784,7 +766,7 @@
    "in_media": false
   },
   {
-   "line": 2188,
+   "line": 2132,
    "selector": ".aurora-veil::after",
    "section": "/* ---------- Aurora field — champ de gradients animé, lent et d",
    "prop": "mask-image",
@@ -793,7 +775,7 @@
    "in_media": false
   },
   {
-   "line": 2223,
+   "line": 2167,
    "selector": ".prog-step",
    "section": "/* ---------- Program flow — trois mouvements + boucle fermée --",
    "prop": "background",
@@ -802,7 +784,7 @@
    "in_media": false
   },
   {
-   "line": 2242,
+   "line": 2186,
    "selector": ".prog-loop-k::before",
    "section": "/* ---------- Program flow — trois mouvements + boucle fermée --",
    "prop": "box-shadow",
@@ -811,7 +793,7 @@
    "in_media": false
   },
   {
-   "line": 2291,
+   "line": 2235,
    "selector": ".btn-acid:hover",
    "section": "/* ---------- 2. Boutons split mesurés (label 2.75rem + icône ca",
    "prop": "background",
@@ -820,7 +802,7 @@
    "in_media": false
   },
   {
-   "line": 2295,
+   "line": 2239,
    "selector": ".btn-beige:hover",
    "section": "/* ---------- 2. Boutons split mesurés (label 2.75rem + icône ca",
    "prop": "background",
@@ -829,7 +811,7 @@
    "in_media": false
   },
   {
-   "line": 2352,
+   "line": 2296,
    "selector": ".widget-blog",
    "section": "/* ---------- 4. Hero home : 3 lignes uppercase centrées (SCR-00",
    "prop": "box-shadow",
@@ -838,7 +820,7 @@
    "in_media": false
   },
   {
-   "line": 2370,
+   "line": 2314,
    "selector": "[data-theme=\"light\"] .widget-blog:hover .widget-blog-t",
    "section": "/* ---------- 4. Hero home : 3 lignes uppercase centrées (SCR-00",
    "prop": "color",
@@ -847,25 +829,25 @@
    "in_media": false
   },
   {
-   "line": 2720,
+   "line": 2633,
    "selector": ".v23 .blog-card .blog-date",
-   "section": "/* ---------- 21. v23 pass 11 : footer 2 rangées, rail centré, b",
+   "section": "/* ---------- 20. v23 pass 10 : vision widget clair, CTA navbar ",
    "prop": "color",
    "raw": "#dbd6c9cc",
    "color": "#dbd6c9cc",
    "in_media": false
   },
   {
-   "line": 2728,
+   "line": 2641,
    "selector": ".v23 .cta-band .btn-dark::after",
-   "section": "/* ---------- 21. v23 pass 11 : footer 2 rangées, rail centré, b",
+   "section": "/* ---------- 20. v23 pass 10 : vision widget clair, CTA navbar ",
    "prop": "background-color",
    "raw": "#171512",
    "color": "#171512",
    "in_media": false
   },
   {
-   "line": 2797,
+   "line": 2704,
    "selector": ".mega-list li.is-active a",
    "section": "23. v23 pass 13 : mega liste+panneau, footer 1 rangée, détails -",
    "prop": "background",
@@ -874,7 +856,7 @@
    "in_media": false
   },
   {
-   "line": 2819,
+   "line": 2726,
    "selector": ".v23 .cta-band .btn-dark::after",
    "section": "23. v23 pass 13 : mega liste+panneau, footer 1 rangée, détails -",
    "prop": "background-color",
@@ -883,7 +865,7 @@
    "in_media": false
   },
   {
-   "line": 2860,
+   "line": 2756,
    "selector": ".v23 .blog-card--dark",
    "section": "/* ---------- 24. v23 pass 14 : compositions finales -----------",
    "prop": "background",
@@ -892,7 +874,7 @@
    "in_media": false
   },
   {
-   "line": 2992,
+   "line": 2872,
    "selector": ".v23 .vision-sec::before",
    "section": "/* ---------- 28. v23 pass 16 : verdicts cmp9 (8 vues) ---------",
    "prop": "-webkit-mask-image",
@@ -901,7 +883,7 @@
    "in_media": false
   },
   {
-   "line": 2992,
+   "line": 2872,
    "selector": ".v23 .vision-sec::before",
    "section": "/* ---------- 28. v23 pass 16 : verdicts cmp9 (8 vues) ---------",
    "prop": "mask-image",
@@ -910,7 +892,7 @@
    "in_media": false
   },
   {
-   "line": 2999,
+   "line": 2879,
    "selector": ".v23 .blog-card .blog-cat,.v23 .blog-card .blog-date",
    "section": "/* ---------- 28. v23 pass 16 : verdicts cmp9 (8 vues) ---------",
    "prop": "background",
@@ -919,7 +901,7 @@
    "in_media": false
   },
   {
-   "line": 3062,
+   "line": 2942,
    "selector": ".v23 .blog-card .blog-cat",
    "section": "/* ---------- 29. v23 pass 17 : verdicts cmp10 -----------------",
    "prop": "background",
@@ -928,7 +910,7 @@
    "in_media": false
   },
   {
-   "line": 3070,
+   "line": 2950,
    "selector": ".v23 .mega",
    "section": "/* ---------- 29. v23 pass 17 : verdicts cmp10 -----------------",
    "prop": "background",
@@ -937,7 +919,7 @@
    "in_media": false
   },
   {
-   "line": 3098,
+   "line": 2971,
    "selector": ".v23 .page-hero--center .hero-cta .btn-primary::after",
    "section": "/* ---------- 30. v23 pass 18 : verdicts cmp11 -----------------",
    "prop": "background-color",
@@ -946,7 +928,7 @@
    "in_media": false
   },
   {
-   "line": 3184,
+   "line": 3049,
    "selector": ".mega-all-main:hover",
    "section": "/* ---------- 31. v23 pass 19 : verdicts cmp12 -----------------",
    "prop": "background",
@@ -955,7 +937,7 @@
    "in_media": false
   },
   {
-   "line": 3188,
+   "line": 3053,
    "selector": ".v23 .join-scrim .join-in",
    "section": "/* ---------- 31. v23 pass 19 : verdicts cmp12 -----------------",
    "prop": "background",
@@ -964,34 +946,7 @@
    "in_media": false
   },
   {
-   "line": 3227,
-   "selector": ".v23 .dcard",
-   "section": "/* ---------- 32. v23 pass 20 : verdicts cmp13 -----------------",
-   "prop": "background",
-   "raw": "#0b0a09",
-   "color": "#0b0a09",
-   "in_media": false
-  },
-  {
-   "line": 3257,
-   "selector": ".v23 .rail",
-   "section": "/* ---------- 33. v23 pass 21 : verdicts cmp14 -----------------",
-   "prop": "-webkit-mask-image",
-   "raw": "#000",
-   "color": "#000000",
-   "in_media": false
-  },
-  {
-   "line": 3257,
-   "selector": ".v23 .rail",
-   "section": "/* ---------- 33. v23 pass 21 : verdicts cmp14 -----------------",
-   "prop": "mask-image",
-   "raw": "#000",
-   "color": "#000000",
-   "in_media": false
-  },
-  {
-   "line": 3276,
+   "line": 3123,
    "selector": ".v23 .join-scrim .join-in",
    "section": "/* ---------- 34. v23 pass 22 : verdicts cmp15 -----------------",
    "prop": "background",
@@ -1000,7 +955,7 @@
    "in_media": false
   },
   {
-   "line": 3287,
+   "line": 3134,
    "selector": ".v23 .hero-home .ambient-veil",
    "section": "/* ---------- 35. v23 pass 18 : verdicts cmp17 -----------------",
    "prop": "background",
@@ -1009,7 +964,7 @@
    "in_media": false
   },
   {
-   "line": 3287,
+   "line": 3134,
    "selector": ".v23 .hero-home .ambient-veil",
    "section": "/* ---------- 35. v23 pass 18 : verdicts cmp17 -----------------",
    "prop": "background",
@@ -1018,7 +973,7 @@
    "in_media": false
   },
   {
-   "line": 3287,
+   "line": 3134,
    "selector": ".v23 .hero-home .ambient-veil",
    "section": "/* ---------- 35. v23 pass 18 : verdicts cmp17 -----------------",
    "prop": "background",
@@ -1027,7 +982,7 @@
    "in_media": false
   },
   {
-   "line": 3287,
+   "line": 3134,
    "selector": ".v23 .hero-home .ambient-veil",
    "section": "/* ---------- 35. v23 pass 18 : verdicts cmp17 -----------------",
    "prop": "background",
@@ -1036,7 +991,7 @@
    "in_media": false
   },
   {
-   "line": 3289,
+   "line": 3136,
    "selector": ".v23 .hero-home .hero-copy h1",
    "section": "/* ---------- 35. v23 pass 18 : verdicts cmp17 -----------------",
    "prop": "text-shadow",
@@ -1045,25 +1000,7 @@
    "in_media": false
   },
   {
-   "line": 3308,
-   "selector": ".v23 .rail",
-   "section": "/* ---------- 35. v23 pass 18 : verdicts cmp17 -----------------",
-   "prop": "-webkit-mask-image",
-   "raw": "#000",
-   "color": "#000000",
-   "in_media": false
-  },
-  {
-   "line": 3308,
-   "selector": ".v23 .rail",
-   "section": "/* ---------- 35. v23 pass 18 : verdicts cmp17 -----------------",
-   "prop": "mask-image",
-   "raw": "#000",
-   "color": "#000000",
-   "in_media": false
-  },
-  {
-   "line": 3320,
+   "line": 3155,
    "selector": ".v23 .join-scrim",
    "section": "/* ---------- 35. v23 pass 18 : verdicts cmp17 -----------------",
    "prop": "background",
@@ -1072,7 +1009,7 @@
    "in_media": false
   },
   {
-   "line": 3320,
+   "line": 3155,
    "selector": ".v23 .join-scrim",
    "section": "/* ---------- 35. v23 pass 18 : verdicts cmp17 -----------------",
    "prop": "background",
@@ -1081,7 +1018,7 @@
    "in_media": false
   },
   {
-   "line": 3320,
+   "line": 3155,
    "selector": ".v23 .join-scrim",
    "section": "/* ---------- 35. v23 pass 18 : verdicts cmp17 -----------------",
    "prop": "background",
@@ -1090,7 +1027,7 @@
    "in_media": false
   },
   {
-   "line": 3320,
+   "line": 3155,
    "selector": ".v23 .join-scrim",
    "section": "/* ---------- 35. v23 pass 18 : verdicts cmp17 -----------------",
    "prop": "background",
@@ -1099,7 +1036,7 @@
    "in_media": false
   },
   {
-   "line": 3342,
+   "line": 3177,
    "selector": ".v23 .blog-card--dark .blog-art",
    "section": "/* ---------- 36. v23 pass 19 : verdicts cmp18 -----------------",
    "prop": "background",
@@ -1108,7 +1045,7 @@
    "in_media": false
   },
   {
-   "line": 3438,
+   "line": 3257,
    "selector": ".scope-in li::before",
    "section": "/* ---------- 43. Chantier 24 (Axe 2) : périmètre inclus/exclus/",
    "prop": "background",
@@ -1117,7 +1054,7 @@
    "in_media": false
   },
   {
-   "line": 939,
+   "line": 898,
    "selector": ".loop-strip",
    "section": "/* ---------- Loop strip — numbered panels, line-art (reference:",
    "prop": "-webkit-mask-image",
@@ -1127,7 +1064,7 @@
    "media": "@media (max-width:1049.98px){"
   },
   {
-   "line": 939,
+   "line": 898,
    "selector": ".loop-strip",
    "section": "/* ---------- Loop strip — numbered panels, line-art (reference:",
    "prop": "mask-image",
@@ -1137,7 +1074,7 @@
    "media": "@media (max-width:1049.98px){"
   },
   {
-   "line": 1760,
+   "line": 1708,
    "selector": ".cards .card:hover",
    "section": "/* ---------- card hover system: lift + arrow slide (motion disc",
    "prop": "box-shadow",
@@ -1147,7 +1084,7 @@
    "media": "@media (hover:hover) and (pointer:fine){"
   },
   {
-   "line": 1762,
+   "line": 1710,
    "selector": ".section--light .cards .card:hover",
    "section": "/* ---------- card hover system: lift + arrow slide (motion disc",
    "prop": "box-shadow",
@@ -1157,7 +1094,7 @@
    "media": "@media (hover:hover) and (pointer:fine){"
   },
   {
-   "line": 1762,
+   "line": 1710,
    "selector": ".section--light .cards .card:hover",
    "section": "/* ---------- card hover system: lift + arrow slide (motion disc",
    "prop": "box-shadow",
@@ -1182,7 +1119,7 @@
   "rgba(242,239,233,0.55)": 1,
   "rgba(242,239,233,0.60)": 1,
   "#2a2620": 9,
-  "#000000": 24,
+  "#000000": 18,
   "#ffffff": 3,
   "rgba(243,241,236,0.35)": 2,
   "rgba(243,241,236,0.60)": 1,
@@ -1232,7 +1169,6 @@
   "#a2957f": 1,
   "#fdff77": 1,
   "rgba(30,24,17,0.50)": 1,
-  "#0b0a09": 1,
   "rgba(20,16,12,0.62)": 1,
   "rgba(12,10,8,0.32)": 1,
   "rgba(12,10,8,0.05)": 1,

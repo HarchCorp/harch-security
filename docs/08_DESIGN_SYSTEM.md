@@ -468,3 +468,58 @@ comparer directement.
 
 Nettoyage du code mort (domain_rail/dcards + DOM_IMG), puis cache
 headers des images statiques si le CDN ne les envoie pas déjà.
+
+---
+
+# Chantier 65 — Code mort & cache de livraison (2026-12-07)
+
+## 65.1 — Suppression de domain_rail (prouvée morte)
+
+Axes d'audit exigés, tous vérifiés : 0 appel direct (grep dépôt
+entier), 0 appel dynamique (aucun getattr/exec/eval ; tous les
+imports T.* énumérés), émetteur data-rail double — domain_rail
+(morte) et loop_strip (VIVANTE, incident-response) → bloc JS
+[rail-nav] CONSERVÉ (gère nav=null), clavier idem. CSS : 122+8 blocs
+morts retirés (dcard/.rail-*, hors xp-rail et loop-*) ; commentaires
+de section orphelins nettoyés. -75 lignes template.py, -11,2 Ko CSS.
+Garanties : pixel-diff 8 pages = 7×0 px + home 0 px hors hero vidéo ;
+inventaire 129→122 occurrences, 75→74 couleurs (#0b0a09 supprimée —
+unique au CSS mort — + 6×#000 dans les règles mortes ; les #000
+vivants intacts). Nouvelle référence : 122/74.
+
+## 65.2 — Cache : diagnostic mesuré puis correctif conforme
+
+Avant (mesuré en prod) : vercel.json sans AUCUNE règle de cache →
+défaut Vercel max-age=0 must-revalidate sur tout (HTML, CSS, JS,
+images, vidéos) ; CDN HIT (~1h45) et 304 fonctionnels ; navigateur :
+6 revalidations par visite, hero 902 Ko re-téléchargé à chaque
+expiration du cache mémoire ; URLs non fingerprintées.
+
+Correctif (règle fondateur : jamais de cache long sur un mutable) :
+- fingerprint_assets_65.py (intégré au buildCommand Vercel) : 93
+  assets → /assets/cache/<nom>-<sha1:10>.<ext>, originaux conservés
+  (aucune URL existante ne casse), 330 HTML réécrits, CSS (url/
+  image-set) et JS (fetch search-index) réécrits ; og:image et
+  favicons racine restent à leur URL mutable (revalidation 304).
+- vercel.json : /assets/cache/(.*) → public, max-age=31536000,
+  immutable ; le reste inchangé (revalidation).
+- serve_dev.py émule ces headers pour les tests locaux.
+
+Preuves : invalidation de bout en bout (modif CSS → hash 572e→a4d6 →
+URL changée, ancienne toujours servie 200) ; re-mesure locale
+fidèle : visite 2 = 15/15 ressources du cache navigateur, 0 Ko
+réseau (avant : 6 revalidations) ; navigation /en/blog = 8 communs
+du cache. HTML must-revalidate → un déploiement reste immédiatement
+visible.
+
+Incident de process (documenté) : le test d'invalidation a utilisé
+git checkout sur main.css, réintroduisant le code mort 65.1 ;
+détecté par l'inventaire (129 ≠ 122 attendu), ré-appliqué, suites
+rejouées à 100 % sur l'état final. Leçon : ne jamais git-checkout
+un fichier modifié hors stash.
+
+## Chantier 66 proposé
+
+Audit Lighthouse/Core Web Vitals complet (mobile 4G) comme base de
+référence perf, et re-mesure 65.2 après quelques jours de trafic
+prod (hit-rate CDN).
