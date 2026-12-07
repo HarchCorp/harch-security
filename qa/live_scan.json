@@ -15,8 +15,8 @@
     "detail": "6"
   },
   {
-    "name": "EN : rsaEncryption trouv\u00e9",
-    "ok": true,
+    "name": "EN : algorithme certificat classifi\u00e9",
+    "ok": false,
     "detail": ""
   },
   {
@@ -27,7 +27,7 @@
   {
     "name": "EN : PDF t\u00e9l\u00e9charg\u00e9 (nom + %PDF-)",
     "ok": true,
-    "detail": "harch-pqc-scan-harchsecurity.tech-20261204.pdf / b'%PDF-1.4'"
+    "detail": "harch-pqc-scan-harchsecurity.tech-20261207.pdf / b'%PDF-1.4'"
   },
   {
     "name": "FR : verdict quantum rendu",

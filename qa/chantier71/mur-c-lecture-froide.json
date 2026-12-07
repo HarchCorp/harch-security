@@ -1,15 +1,15 @@
 {
- "ts": "2026-12-07T18:46:46",
+ "ts": "2026-12-07T19:52:24",
  "pages": {
   "platform": {
    "reponses": {
-    "q1_vend": "Harch Security vend une plateforme et des services d'accompagnement à la migration cryptographique post-quantique (PQC) : découverte des actifs cryptographiques, inventaire, évaluation de risque, architecture et programme de migration.",
+    "q1_vend": "Une plateforme de services de migration cryptographique post-quantique (PQC) : découverte des actifs cryptographiques, inventaire, évaluation des risques et gouvernance pour entreprises régulées.",
     "q1_correct": true,
-    "q4_commencer": "Cliquer sur « Get started » (bouton en haut à droite) ou « Contact us » en bas de page ; un scan TLS gratuit est aussi proposé dans le footer (« Free TLS scan »).",
+    "q4_commencer": "Cliquer sur le bouton jaune \"Get started\" en haut à droite, ou utiliser le scanner TLS gratuit mentionné sur la page ; sinon \"Contact us\" en bas pour discuter avec l'équipe.",
     "q4_correct": true,
-    "q2_a_qui": "Aux CIOs et CSOs d'entreprises régulées, aux ingénieurs sécurité qui gèrent leurs parcs, et aux auditeurs qui doivent les vérifier (migration cryptographique post-quantique).",
+    "q2_a_qui": "aux CIO et CISO d'entreprises régulées, aux ingénieurs sécurité qui gèrent ces parcs, et aux auditeurs qui doivent les vérifier, pour les migrations cryptographiques (post-quantique)",
     "q2_correct": true,
-    "q3_livrables": "Découverte documentée de l'exposition cryptographique (certificats, clés, TLS) dans un périmètre autorisé, inventaire avec provenance, CBOM/graphe de dépendances, scoring de risque expliqué (NIST IR 8547), architecture cible et roadmap de migration, et gestion continue de la posture (dérive, exceptions, évolution des risques) — via cinq offres de service.",
+    "q3_livrables": "cinq offres de service : découverte et documentation de l'exposition cryptographique dans un périmètre autorisé, évaluation de préparation PQC face aux échéances 2030/2035 (scorée, classée, justifiée), architecture de migration et roadmap dépendances, programme de migration autorisée avec lots de travaux contrôlés et preuves de validation, et gestion continue de la posture cryptographique (dérive, exceptions, évolution des risques) — appuyées par des inventaires avec provenance, un CBOM/graphe de dépendances et des scores NIST IR 8547 explicables",
     "q3_correct": true
    },
    "scores": {
@@ -24,13 +24,13 @@
   },
   "home": {
    "reponses": {
-    "q1_vend": "Harch Security vend des services de conseil et d'évaluation (PQC assessment à tarif publié) pour la migration cryptographique post-quantique, avec un scan TLS gratuit comme point d'entrée.",
+    "q1_vend": "Harch Security vend des services d'accompagnement à la migration cryptographique post-quantum (NIST FIPS 203/204/205), incluant un scan TLS gratuit d'endpoints, des PQC exposure assessments à frais publiés, et des engagements de migration (inventaire, roadmap, preuves).",
     "q1_correct": true,
-    "q4_commencer": "Scanner gratuitement un endpoint TLS ('Scan one endpoint free' / 'Run a free scan') ou demander un PQC exposure assessment à tarif publié.",
+    "q4_commencer": "Scanner gratuitement un endpoint TLS via le bouton « Scan one endpoint free » / « Run a free scan » (scan post-quantum en ~30 secondes, sans compte), ou demander un PQC exposure assessment ou contacter l'équipe (« Talk to us »).",
     "q4_correct": true,
-    "q2_a_qui": "Aux grandes organisations des secteurs réglementés — services financiers, énergie et infrastructures critiques, santé — ainsi qu'aux éditeurs de logiciels et fabricants d'équipements industriels devant migrer vers la cryptographie post-quantique.",
+    "q2_a_qui": "Aux secteurs où les données doivent rester confidentielles longtemps : services financiers et régulés, énergie et infrastructures critiques, santé, ainsi que les éditeurs de logiciels et fabricants d'équipements industriels — autrement dit les entreprises qui doivent migrer leur cryptographie vers les standards post-quantum NIST.",
     "q2_correct": true,
-    "q3_livrables": "Trois livrables concrets : un inventaire complet de l'exposition cryptographique (protocoles, certificats, firmware, bibliothèques tierces), une migration prouvable avec preuves à chaque étape (inventaires, diffs, vecteurs de test, rapports signés vérifiables par les auditeurs), et un calendrier séquencé aligné sur les échéances 2030/2035.",
+    "q3_livrables": "Trois livrables concrets annoncés sur chaque mission : un inventaire complet de l'exposition cryptographique (protocoles, certificats, firmwares, bibliothèques tierces), une migration prouvable avec preuves à chaque étape (inventaires, diffs, vecteurs de test, rapports signés revérifiables par les auditeurs), et un calendrier de migration séquencé par risque et aligné sur les échéances 2030/2035.",
     "q3_correct": true
    },
    "scores": {
@@ -45,13 +45,13 @@
   },
   "offre": {
    "reponses": {
-    "q1_vend": "Un Post-Quantum Exposure Assessment : un audit cryptographique à forfait (fixed fee) qui inventorie les dépendances RSA/ECC, les score face aux échéances NIST IR 8547 et livre un rapport prêt pour les audits, en trois semaines (trois tiers : Baseline 1 900 €, Estate 4 900 €, Regulated 12 500 €).",
+    "q1_vend": "Un Post-Quantum Exposure Assessment : un audit cryptographique à prix fixe (inventaire des dépendances RSA/ECC, rapport signé, séquence de migration) livré en trois semaines, en trois paliers tarifés (1 900 € / 4 900 € / 12 500 €).",
     "q1_correct": true,
-    "q4_commencer": "Lancer le scan gratuit d'un endpoint ('Run the free scan' / 'Scan one endpoint, free', sans compte) ou réserver directement un des trois tiers via 'Book this tier'.",
+    "q4_commencer": "Lancer le scan gratuit sur un endpoint ('Scan one endpoint free' / 'Run the free scan', gratuit, 30 secondes, sans compte) ou réserver un palier via 'Book this tier'.",
     "q4_correct": true,
-    "q2_a_qui": "Aux organisations (mid-market/entreprises, incl. estates régulés avec obligations DORA/CNSA/NIST) qui doivent migrer leur cryptographie face aux échéances NIST IR 8547 2030/2035 — mentionné 'your leadership, your auditor or your regulator'.",
+    "q2_a_qui": "Aux organisations (mid-market/estates, y compris régulées) qui doivent migrer leur cryptographie face aux échéances NIST IR 8547 — pas les grandes entreprises visées par les grosses consultances.",
     "q2_correct": true,
-    "q3_livrables": "Un inventaire cryptographique (endpoints, algorithmes, tailles de clés, certificats), un rapport signé des findings scorés contre les dates 2030/2035 avec piste de preuves, et une séquence de migration ordonnancée par risque/effort.",
+    "q3_livrables": "Un inventaire cryptographique complet (endpoints, algorithmes, tailles de clés, certificats), un rapport signé des constats notés/scored contre les échéances 2030/2035 avec preuves, et une séquence de migration priorisée (quoi migrer en premier et pourquoi).",
     "q3_correct": true
    },
    "scores": {
@@ -66,13 +66,13 @@
   },
   "produit": {
    "reponses": {
-    "q1_vend": "Harch Security vend le Post-Quantum Scanner, un scanner TLS gratuit qui classe les algorithmes exposés d'un endpoint face aux échéances NIST IR 8547 avec un rapport conservable, ainsi qu'une évaluation payante de préparation post-quantique à l'échelle du parc.",
+    "q1_vend": "Harch Security vend un scanner TLS gratuit (« Post-Quantum Scanner ») qui classe les algorithmes d'un handshake TLS par rapport aux échéances NIST IR 8547 avec un rapport conservable, ainsi qu'une évaluation post-quantum payante à l'échelle du parc.",
     "q1_correct": true,
     "q4_commencer": "Cliquer sur « Run a real scan » (ou « Run a real scan on your endpoint ») pour lancer un scan sur la page de scan, en fournissant un nom d'hôte.",
     "q4_correct": true,
-    "q2_a_qui": "Aux ingénieurs sécurité, CISO d'environnements réglementés et auditeurs/assesseurs qui veulent vérifier la préparation post-quantique de leurs endpoints TLS.",
+    "q2_a_qui": "Aux ingénieurs sécurité, RSSI de parcs réglementés et auditeurs/évaluateurs qui veulent évaluer la préparation post-quantique d'un périmètre TLS.",
     "q2_correct": true,
-    "q3_livrables": "Un rapport de scan TLS (format JSON ou rendu, à conserver) listant chaque algorithme observé lors du handshake avec sa valeur, sa surface, sa classification (quantum-vulnérable, déprécié après 2030, interdit après 2035, post-quantum) et le verdict final.",
+    "q3_livrables": "Un rapport de scan d'une poignée de main TLS (JSON ou rendu) listant chaque algorithme avec sa surface, la valeur observée, sa classification NIST IR 8547 datée et le verdict — que le client garde (non stocké par l'éditeur).",
     "q3_correct": true
    },
    "scores": {

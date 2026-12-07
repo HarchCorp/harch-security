@@ -20,7 +20,7 @@ import socket
 import ssl
 import time
 
-KB_VERSION = "engine-v0.2.0"
+KB_VERSION = "engine-v0.2.3+tls-ext (generated, sha 9ebf4afacab6)"
 SCAN_TIMEOUT = 8  # seconds, one handshake
 MAX_RESULTS_HOSTS = 1  # one host per scan, deliberately
 
@@ -28,41 +28,59 @@ MAX_RESULTS_HOSTS = 1  # one host per scan, deliberately
 # Vendored knowledge base — published properties only
 # (harch-crypto-engine/harch_crypto/risk.py, engine v0.2.0, 2026-12-04)
 # ---------------------------------------------------------------------------
+# ── Knowledge base (GENERATED — DO NOT EDIT BY HAND) ──────────────
+# Canonical source : harch-crypto-engine/harch_crypto/risk.py
+# Engine source sha256[:12] : 9ebf4afacab6
+# + scanner-local TLS extensions, declared & justified in
+#   harch-tsf/scripts/sync_kb.py (TLS_KB_EXTENSIONS)
+# Regenerate : harch-tsf/scripts/sync_kb.py --apply
+# Drift check : harch-tsf/scripts/sync_kb.py --check (CI-enforced)
 KB = {
-    "rsaEncryption":        dict(family="rsa",     qv=True,  min_ok=2048, nist="deprecated_2030"),
-    "rsa":                  dict(family="rsa",     qv=True,  min_ok=2048, nist="deprecated_2030"),
-    "id-eccPublicKey":      dict(family="ec",      qv=True,  min_ok=256,  nist="deprecated_2030"),
-    "id-ecPublicKey":       dict(family="ec",      qv=True,  min_ok=256,  nist="deprecated_2030"),
-    "ec":                   dict(family="ec",      qv=True,  min_ok=256,  nist="deprecated_2030"),
-    "ecdsa-with-sha256":    dict(family="ec",      qv=True,  min_ok=256,  nist="deprecated_2030"),
-    "ecdsa-with-sha384":    dict(family="ec",      qv=True,  min_ok=384,  nist="deprecated_2030"),
-    "ecdsa-with-sha512":    dict(family="ec",      qv=True,  min_ok=512,  nist="deprecated_2030"),
-    "ed25519":              dict(family="ed25519", qv=True,  min_ok=256,  nist="deprecated_2030"),
-    "ssh-ed25519":          dict(family="ed25519", qv=True,  min_ok=256,  nist="deprecated_2030"),
-    "ssh-rsa":              dict(family="rsa",     qv=True,  min_ok=2048, nist="deprecated_2030"),
-    "dh":                   dict(family="dh",      qv=True,  min_ok=2048, nist="deprecated_2030"),
-    "rs256":                dict(family="rsa",     qv=True,  min_ok=2048, nist="deprecated_2030"),
-    "es256":                dict(family="ec",      qv=True,  min_ok=256,  nist="deprecated_2030"),
-    "sha256withrsaencryption": dict(family="rsa",  qv=True,  min_ok=2048, nist="deprecated_2030"),
-    "sha384withrsaencryption": dict(family="rsa",  qv=True,  min_ok=3072, nist="deprecated_2030"),
-    "sha512withrsaencryption": dict(family="rsa",  qv=True,  min_ok=4096, nist="deprecated_2030"),
-    "sha1withrsaencryption":   dict(family="rsa",  qv=True,  min_ok=2048, nist="deprecated_2030"),
-    "md5withrsaencryption":    dict(family="rsa",  qv=True,  min_ok=2048, nist="deprecated_2030"),
-    "ecdsa-with-sha1":     dict(family="ec",      qv=True,  min_ok=256,  nist="deprecated_2030"),
-    "ml-kem":               dict(family="ml-kem",  qv=False, min_ok=0,    nist="pqc_standard"),
-    "ml-dsa":               dict(family="ml-dsa",  qv=False, min_ok=0,    nist="pqc_standard"),
-    "slh-dsa":              dict(family="slh-dsa", qv=False, min_ok=0,    nist="pqc_standard"),
-    "x25519":               dict(family="x25519",  qv=True,  min_ok=256,  nist="deprecated_2030"),
-    "x448":                 dict(family="x448",   qv=True,  min_ok=448,  nist="deprecated_2030"),
-    "ed448":                 dict(family="ed25519", qv=True, min_ok=448,  nist="deprecated_2030"),
-    "dsa":                   dict(family="dsa",    qv=True,  min_ok=2048, nist="deprecated_2030"),
-    "sha1":                  dict(family="sha1",    qv=False, min_ok=0,    nist="disallowed_2030"),
-    "sha1withrsaencryption": dict(family="rsa",    qv=True,  min_ok=2048, nist="deprecated_2030"),
-    "md5withrsaencryption":  dict(family="rsa",    qv=True,  min_ok=2048, nist="deprecated_2030"),
-    "md5":                   dict(family="md5",    qv=False, min_ok=0,    nist="broken"),
-    "3des":                  dict(family="3des",   qv=False, min_ok=0,    nist="broken"),
-    "tlsaes128gcmsha256":   dict(family="aes-gcm", qv=False, min_ok=128,  nist="ok"),
-    "tlsaes256gcmsha384":   dict(family="aes-gcm", qv=False, min_ok=256,  nist="ok"),
+    "rsaEncryption": dict(family='rsa', qv=True, min_ok=2048, nist='deprecated_2030'),
+    "rsa": dict(family='rsa', qv=True, min_ok=2048, nist='deprecated_2030'),
+    "id-ecPublicKey": dict(family='ec', qv=True, min_ok=256, nist='deprecated_2030'),
+    "ec": dict(family='ec', qv=True, min_ok=256, nist='deprecated_2030'),
+    "ecdsa-with-sha256": dict(family='ec', qv=True, min_ok=256, nist='deprecated_2030'),
+    "ed25519": dict(family='ed25519', qv=True, min_ok=256, nist='deprecated_2030'),
+    "ssh-ed25519": dict(family='ed25519', qv=True, min_ok=256, nist='deprecated_2030'),
+    "ssh-rsa": dict(family='rsa', qv=True, min_ok=2048, nist='deprecated_2030'),
+    "dh": dict(family='dh', qv=True, min_ok=2048, nist='deprecated_2030'),
+    "rs256": dict(family='rsa', qv=True, min_ok=2048, nist='deprecated_2030'),
+    "es256": dict(family='ec', qv=True, min_ok=256, nist='deprecated_2030'),
+    "hs256": dict(family='hmac', qv=False, min_ok=256, nist='ok'),
+    "sha1": dict(family='sha1', qv=False, min_ok=0, nist='disallowed_2030'),
+    "sha256withrsaencryption": dict(family='rsa', qv=True, min_ok=2048, nist='deprecated_2030'),
+    "sha1withrsaencryption": dict(family='rsa', qv=True, min_ok=2048, nist='deprecated_2030'),
+    "md5withrsaencryption": dict(family='rsa', qv=True, min_ok=2048, nist='deprecated_2030'),
+    "md5": dict(family='md5', qv=False, min_ok=0, nist='broken'),
+    "dsa": dict(family='dsa', qv=True, min_ok=2048, nist='deprecated_2030'),
+    "ssh-dss": dict(family='dsa', qv=True, min_ok=2048, nist='deprecated_2030'),
+    "x25519": dict(family='x25519', qv=True, min_ok=256, nist='deprecated_2030'),
+    "x448": dict(family='x448', qv=True, min_ok=448, nist='deprecated_2030'),
+    "ed448": dict(family='ed25519', qv=True, min_ok=448, nist='deprecated_2030'),
+    "p-256": dict(family='ec', qv=True, min_ok=256, nist='deprecated_2030'),
+    "p-384": dict(family='ec', qv=True, min_ok=256, nist='deprecated_2030'),
+    "p-521": dict(family='ec', qv=True, min_ok=256, nist='deprecated_2030'),
+    "secp256r1": dict(family='ec', qv=True, min_ok=256, nist='deprecated_2030'),
+    "prime256v1": dict(family='ec', qv=True, min_ok=256, nist='deprecated_2030'),
+    "secp256k1": dict(family='ec', qv=True, min_ok=256, nist='deprecated_2030'),
+    "secp384r1": dict(family='ec', qv=True, min_ok=256, nist='deprecated_2030'),
+    "secp521r1": dict(family='ec', qv=True, min_ok=256, nist='deprecated_2030'),
+    "sha2": dict(family='sha2', qv=False, min_ok=0, nist='ok'),
+    "sha-256": dict(family='sha2', qv=False, min_ok=0, nist='ok'),
+    "aes": dict(family='aes', qv=False, min_ok=128, nist='ok'),
+    "3des": dict(family='3des', qv=False, min_ok=0, nist='broken'),
+    "ml-kem": dict(family='ml-kem', qv=False, min_ok=0, nist='pqc_standard'),
+    "ml-dsa": dict(family='ml-dsa', qv=False, min_ok=0, nist='pqc_standard'),
+    "slh-dsa": dict(family='slh-dsa', qv=False, min_ok=0, nist='pqc_standard'),
+    # ── scanner-local TLS extensions (declared) ──
+    "tlsaes128gcmsha256": dict(family='aes-gcm', qv=False, min_ok=128, nist='ok'),
+    "tlsaes256gcmsha384": dict(family='aes-gcm', qv=False, min_ok=256, nist='ok'),
+    "ecdsa-with-sha384": dict(family='ec', qv=True, min_ok=384, nist='deprecated_2030'),
+    "ecdsa-with-sha512": dict(family='ec', qv=True, min_ok=512, nist='deprecated_2030'),
+    "sha384withrsaencryption": dict(family='rsa', qv=True, min_ok=3072, nist='deprecated_2030'),
+    "sha512withrsaencryption": dict(family='rsa', qv=True, min_ok=3072, nist='deprecated_2030'),
+    "id-eccPublicKey": dict(family='ec', qv=True, min_ok=256, nist='deprecated_2030'),
 }
 
 NIST_LABELS = {

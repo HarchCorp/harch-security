@@ -48,7 +48,13 @@ def main():
         rec("EN : titre du verdict", "Quantum-vulnerable public-key cryptography in use" in body, "")
         rec("EN : tableau 5-6 constats", 5 <= page.locator(".scan-table tbody tr").count() <= 6,
             page.locator(".scan-table tbody tr").count())
-        rec("EN : rsaEncryption trouvé", "rsaEncryption" in body and "sha256WithRSAEncryption" in body, "")
+        # Chantier 74 : le certificat du site est ECDSA (SHA384) — l'attente
+        # RSA datait du chantier 36. On vérifie désormais qu'au moins un
+        # algorithme de certificat est classifié (family + nist remplis),
+        # quel que soit le certificat déployé.
+        rec("EN : algorithme certificat classifié",
+            ("id-ecPublicKey" in body or "rsaEncryption" in body)
+            and "deprecated_2030" in body, "")
         rec("EN : zéro erreur console", not errors, errors[:2])
 
         # ---- Chantier 43 : PDF en libre-service (clic → téléchargement réel)
