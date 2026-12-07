@@ -541,3 +541,20 @@ legacy, revisit 14/14 cache navigateur 0 Ko. Aucune règle de cache
 modifiée pendant l'observation. Backlog priorisé par les données :
 products 7 350 Ko (vidéos sans lazy), CLS mdr (ambient), LCP home
 mobile. Prochain arbitrage à J+7 sur les snapshots accumulés.
+
+
+---
+
+# Chantier 67 — Audit UX/UI : état des lieux avant refonte (2026-12-07)
+
+Mesure pure (pixel-diff 0, inventaire 122/74 inchangé). DOM : 52 pages —
+échelle typographique fragmentée (H1 4 tailles, H3 4 tailles, corps 12 px ×27,
+H1 600 < H2 700, 4 sauts H1→H3), /services orpheline, submit sans libellé,
+22/22 img sans alt, 3 libellés FR pour un même CTA, 5 CTA au fold home,
+mega-menu PQC 16 liens. Visuel (VLM ×28 captures) : moyenne 6,4/10 — propre
+mais sans signature. Parcours : 6/6 fonctionnels. Direction 68 : rigueur
+mathématique (grille + échelle unique), hiérarchie éditoriale (templates
+typés), texture cryptographique sobre (<5 % opacité) — anti-objectif explicite :
+design IA générique. Plan : 68 direction → 69 shell → 70 pages clés → 71
+produits (7 350 Ko, CLS mdr) → 72+ long tail (alt, dates blog). Rapport :
+qa/chantier67/AUDIT-UX-67.pdf ; anomalies : qa/chantier67/anomalies.json.

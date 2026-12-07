@@ -1,0 +1,128 @@
+{
+ "chantier": 67,
+ "date": "2026-12-07",
+ "source": "audit DOM 52 pages + 28 analyses visuelles + 6 parcours",
+ "bloquant": [
+  {
+   "id": "B1",
+   "theme": "typographie",
+   "anomalie": "Échelle typographique non unifiée : 4 tailles de H1 (89,28/103,68/74,88/48,96 px), 4 tailles de H3, corps 12 px sur 27 pages",
+   "preuve": "DOM",
+   "pages": "toutes",
+   "vague_correction": 68
+  },
+  {
+   "id": "B2",
+   "theme": "navigation",
+   "anomalie": "Page /en/services et /fr/services orpheline de la navigation (aucun lien de nav n'y pointe)",
+   "preuve": "DOM nav",
+   "pages": "/en/services, /fr/services",
+   "vague_correction": 69
+  },
+  {
+   "id": "B3",
+   "theme": "formulaires",
+   "anomalie": "Bouton d'envoi du formulaire contact sans libellé texte (icône seule)",
+   "preuve": "parcours P1 : libellé vide",
+   "pages": "contact EN/FR",
+   "vague_correction": 70
+  },
+  {
+   "id": "B4",
+   "theme": "accessibilité",
+   "anomalie": "22 images sur 22 sans attribut alt (100 %)",
+   "preuve": "DOM",
+   "pages": "toutes",
+   "vague_correction": "72+"
+  }
+ ],
+ "majeur": [
+  {
+   "id": "M1",
+   "anomalie": "Graisses inversées : H1 600 plus léger que H2 700",
+   "vague_correction": 68
+  },
+  {
+   "id": "M2",
+   "anomalie": "4 sauts de hiérarchie H1 vers H3",
+   "vague_correction": 68
+  },
+  {
+   "id": "M3",
+   "anomalie": "Mega-menu PQC : 16 liens, outil gratuit (Free TLS scan) noyé en 5e position",
+   "vague_correction": 69
+  },
+  {
+   "id": "M4",
+   "anomalie": "5 CTA concurrents au premier écran de la home, 2 libellés identiques",
+   "vague_correction": 70
+  },
+  {
+   "id": "M5",
+   "anomalie": "Libellés de champs microscopiques à faible contraste, 1 champ sans étiquette",
+   "vague_correction": 70
+  },
+  {
+   "id": "M6",
+   "anomalie": "Confirmation post-envoi en gris pâle illisible",
+   "vague_correction": 70
+  },
+  {
+   "id": "M7",
+   "anomalie": "Pastille Copied flottante sans contexte",
+   "vague_correction": 70
+  },
+  {
+   "id": "M8",
+   "anomalie": "Corps 12 px et textes d'aide sous le seuil de lisibilité",
+   "vague_correction": 68
+  },
+  {
+   "id": "M9",
+   "anomalie": "3 libellés FR différents pour le CTA contact (Nous contacter/Contactez-nous/Contactez)",
+   "vague_correction": 69
+  },
+  {
+   "id": "M10",
+   "anomalie": "Articles de blog sans date affichée",
+   "vague_correction": "72+"
+  },
+  {
+   "id": "M11",
+   "anomalie": "Produits : 7 350 Ko transférés (vidéos sans lazy) — chantier 66",
+   "vague_correction": 71
+  },
+  {
+   "id": "M12",
+   "anomalie": "CLS services/mdr 0,116 (ambient hero glisse) — chantier 66",
+   "vague_correction": 71
+  }
+ ],
+ "mineur": [
+  {
+   "id": "m1",
+   "anomalie": "H2 à 13 px plus petit que le corps (13 occurrences)",
+   "vague_correction": 68
+  },
+  {
+   "id": "m2",
+   "anomalie": "Chips de tri sans état actif visible (contact mobile)",
+   "vague_correction": 70
+  },
+  {
+   "id": "m3",
+   "anomalie": "Textes FR 15-29 % plus longs que EN, mise en page non recalibrée",
+   "vague_correction": "72+"
+  },
+  {
+   "id": "m4",
+   "anomalie": "31 sections à padding 0/0 et valeurs isolées (374/100, 160/48)",
+   "vague_correction": 68
+  },
+  {
+   "id": "m5",
+   "anomalie": "Footer déséquilibré (colonnes NAVIGATE longues vs LOCATIONS vides)",
+   "vague_correction": 69
+  }
+ ]
+}
