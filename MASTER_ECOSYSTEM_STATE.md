@@ -1,7 +1,9 @@
 # MASTER ECOSYSTEM STATE — HarchCorp
 
-> Lead-agent coordination file. Last updated: 2026-12-06 (session 11 — chantier 54 REBUILT after sandbox-recycle data loss: the post-quantum knowledge center reconstructed from surviving QA captures + the public record, 13 pages × EN/FR, all facts source-verified; sessions 8–10 were destroyed before any push — environment rebuilt, new signing key registered, pushes verified). One state file per repository lives at
+> Lead-agent coordination file. Last updated: 2026-12-08 (session 23 — chantier 75 closed on the founder's live mandate: production VLM sweep, /platform duplication fixed, commits `6496e1a` + `a6f5311` Verified; chantier 76 Discovery Infrastructure prepared in harch-tsf — brief `qa/chantier75/BRIEF-76.md`, commit `68c2efb` Verified; PAT-exposure incident recorded, rotation founder-side). One state file per repository lives at
 > that repository's root (see table). This file is the single cross-repo view.
+
+> **Session 23 (2026-12-08, chantier 75 closed + chantier 76 prepared) — production quality proven, programme renumbered.** The founder's live mandate (« screenshot and VLM analyse the website — continue what already exist ») executed on harch-security: 26 live captures + 47 VLM analyses, mur C (cold reading) 7/7 pages at 4/4 EN+FR, the /platform « Today: Today: » duplicate fixed (14 strings in build_v4.py, EN+FR), objective net 0 broken image / 0 dead internal link (174 tested) / 0 JS error; test_build 13/13 (330 pages), e2e 109/109, KB sync 10/10, hybrid 0/292, contrasts 143/143; commits `6496e1a` + `a6f5311` pushed, GitHub Verified, Vercel deploy verified live; production scanner confirmed on the GENERATED KB (api/scan → engine-v0.2.3+tls-ext). The founder's verdict recorded: reference state = end of chantier 75; the VLM → DOM → fix → production-verify loop generalizes to the other Harch products; the 75 improved the site but did NOT build the agentic infrastructure — that is chantier 76+. **Chantier 76 (Discovery Infrastructure) prepared** in HarchCorp/harch-tsf (`68c2efb`, Verified): transition brief `qa/chantier75/BRIEF-76.md` (adapter contract with explicit limits, ≥3 real adapters on real fixtures, reproducible per-source pipeline, coverage-statement contract, demo 8/8 + registry 21+), blueprint renumbered 76–85 (77 CBOM, 78 Assessment, 79 Migration Architecture, 80 Orchestration, 81 Governance, 82 Workspace, 83 Integration, 84 Website, 85 Enterprise Validation). **SECURITY INCIDENT (2026-12-08)**: the founder's GitHub PAT was pasted in cleartext in the chat — the founder must revoke it immediately, generate a replacement and audit recent use (GitHub → Settings → Developer settings → Personal access tokens; the account security log shows token activity). No API self-revoke exists for classic PATs — this is founder-dashboard-only. Standing rule reconfirmed ecosystem-wide: PATs enter via env var / local file only, never printed, never in prompts, reports or commits (the model of harch-security `scripts/push_v3.sh`).
 
 > **Session 11 (2026-12-06, chantier 54 reconstruction) — recovery after sandbox recycle.** The recycle destroyed all six working copies, the GPG secret keys, `.gitcreds`, and the 10 unpushed signed commits of sessions 8–10 with their bundles — GitHub held the session-7 state (verified). Recovery: repos re-cloned; new GPG key `DC8C1FC376CC4799` registered on the account via API; signed-commit smoke test shows GitHub `verified=True`. The lost strategic asset — the PQC knowledge center (chantier 54, two waves, plus the content-to-product bridge) — was rebuilt this session on harch-security: `/pqc` hub + 12 knowledge pages × EN/FR, every claim re-verified against primary sources (NIST IR 8547 final, EO 14412, OpenSSL 3.5 + FIPS cert #5586, Cloudflare 71%/18%, DigiCert 87%/7%, ECB 2026-11-19, NY DFS 2026-12-03, Schannel GA 2026-07-14); tutorial page bridges to the public OpenSSL path and cites harch-crypto-lab. Validation: build 328 pages, test_build 11/11, e2e 109/109, VLM PASS with DOM cross-check (one capture artifact refuted, one real defect fixed). ~12 referenced pages of the lost original are NOT rebuilt — queued honestly, no fake links. Remaining queue per harch-security state file.
 
@@ -371,11 +373,13 @@ auto-deploys `main`; offer page verified live after push).
 
 ## Lead's next-step queue
 
-See `ECOSYSTEM_ROADMAP.md` for the full ranked plan. Top three:
-(1) founder Vercel clicks: cryptomap project, sentinel Root Directory,
+See `ECOSYSTEM_ROADMAP.md` for the full ranked plan. Top four:
+(1) founder security action — revoke the exposed PAT, generate the
+replacement, audit recent use (session-23 incident note above);
+(2) chantier 76 execution on harch-tsf per `qa/chantier75/BRIEF-76.md`
+(rank 12 — the next grand chantier);
+(3) founder Vercel clicks: cryptomap project, sentinel Root Directory,
 subdomain assignments;
-(2) rank 9 remainder — harch-security design decisions (58 touch targets
-between 24–44px, outline hairline on bright video zones, stats framing,
-font loading, 15px mobile root);
-(3) rank 0 — sell the live offer (founder handles inbound `topic=audit`
-mail; lead keeps the SEO/acquisition surfaces current).
+(4) rank 0 — sell the live offer (founder handles inbound `topic=audit`
+mail; lead keeps the SEO/acquisition surfaces current). Post-75 design
+debts stay logged at rank 13, governed by the clone protocol.
