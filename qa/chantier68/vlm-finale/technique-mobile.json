@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit UX/UI — Harch Security (page Free TLS scan)\n\n**1. PREMIÈRE IMPRESSION**\nPage crédible et experte, avec un accent jaune distinctif sur fond sombre qui signe la marque. Mais la capture semble être une vue mobile sur-colonnée : le contenu est tronqué à droite, ce qui donne une impression de page « cassée ».\n\n**2. HIÉRARCHIE**\nTitre H1 fort, breadcrumb et métadonnées (revision, scope, baseline) bien hiérarchisés — bon signal d'expertise. Faiblesse : la section « What this means for you » et le bloc scanner se battent pour l'attention ; le CTA flottant « Free scan » recouvre la table des matières (item 03 illisible), créant une concurrence frontale avec le H1 et le scanner.\n\n**3. DENSITÉ/ESPACE**\nBonne aération globale, marges généreuses, paragraphes courts. La colonne de droite (zone « reproducing the check » + sommaire) est plus dense et sombre, presque illisible en bas de capture (items 03+ noyés dans le noir).\n\n**4. TYPOGRAPHIE**\nBon contraste de tailles (H1 imposant, mono pour les données techniques — cohérent cybersécurité). Le corps de texte mono uniforme alourdit la lecture sur les longs paragraphes ; et plusieurs titres/numéros (01, 04, 05) sont coupés au bord gauche — défaut de rendu.\n\n**5. COULEUR/AMBIANCE**\nSombre maîtrisé : noir profond, texte clair contrasté, accent jaune unique et efficace. Zone terne : la bande sombre entre le hero et le scanner, et le bloc « hybrid offered / no / not detected » en haut à droite, quasi illisible (gris sur noir).\n\n**6. COMPOSITION**\nStructure à deux colonnes logique mais mal rendue ici : chevauchements évidents (CTA « Free scan » sur le sommaire ; « Contact » flottant à droite), texte tronqué aux bords gauche et droit. Grille du tableau « Reference: group mappings » correcte mais coupée (3e colonne invisible).\n\n**7. CTA**\nBonne stratégie globale : CTA jaune unique, très visible (Scan, Get a PQC assessment). Problème : le bandeau sticky « Free scan / Contact » recouvre du contenu au scroll et le CTA final « Get a PQC assessment » arrive tard, sans relais intermédiaire entre le scanner et le footer.\n\n**8. DÉFAUTS PRÉCIS**\n1. Bandeau sticky « Free scan / Contact » chevauche la table des matières (item 03 masqué).\n2. Titres et numéros de sections tronqués (01, 04, 05 coupés au bord gauche).\n3. Tableaux coupés à droite (colonne verdict/PQC status invisible) — probablement un débordement horizontal non géré.\n4. Bandeau de résultats en haut à droite (hybrid offered / no / not detected) quasi illisible, gris faible sur noir.\n5. Zone morte entre le hero et « What the scan checks » — grand espace vide sans contenu.\n6. Hash sha256 affiché deux fois (hero + footer) sans valeur perçue pour l'utilisateur.\n\n**9. NOTE : 6/10**\nPlus gros levier : corriger les débordements/chevauchements (sticky bar, tableaux tronqués, titres coupés) — la page est solide sur le fond mais le rendu layout donne une impression de bug qui ruine la crédibilité d'un éditeur sécurité.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796639649,
+  "id": "202612071833506ddb65832e9d4754",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612071833506ddb65832e9d4754",
+  "usage": {
+    "completion_tokens": 812,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 7920,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 8732
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) Aucun texte coupé ni débordant ; le paragraphe d'intro tient dans la marge.\n2) Pas de tableau sur cette page.\n3) Deux maquettes visibles et entières (accueil desktop sombre, page FAQ claire), non tronquées.\n4) Aucun tiret ni ponctuation orphelin en début de ligne.\n5) Page correctement remplie, aucun blanc anormal.\n6) VERDICT : OK.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796638413,
+  "id": "20261207181330d8fcf7986f224ae2",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261207181330d8fcf7986f224ae2",
+  "usage": {
+    "completion_tokens": 108,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 612,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 720
+  }
+}

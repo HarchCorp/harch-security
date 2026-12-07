@@ -124,5 +124,83 @@
    "anomalie": "Footer déséquilibré (colonnes NAVIGATE longues vs LOCATIONS vides)",
    "vague_correction": 69
   }
- ]
+ ],
+ "chantier_68": {
+  "date": "2026-12-07",
+  "decision_proprietaire": "A + B fondations obligatoires, C signature secondaire strictement encadree (pas de gimmick, zero hexagone)",
+  "specification": "qa/chantier68/DIRECTION-68.md",
+  "maquettes": [
+   "home.html (commerciale)",
+   "technique.html (technique)",
+   "produit.html (produit)",
+   "composants.html (planche)"
+  ],
+  "bloquants_critere_acceptation": {
+   "B1": {
+    "anomalie_originale_67": "Echelle typographique non unifiee : 4 tailles de H1 (89,28/103,68/74,88/48,96 px), 4 tailles de H3, corps 12 px sur 27 pages",
+    "preuve_67": "DOM (audit dom_audit_67.py)",
+    "impact_utilisateur": "Lecture fatiguee sur mobile et desktop, hierarchie illisible, pages techniques indignes d'une ressource d'ingenierie",
+    "cible_definie_par_68": "Table typographique unique DIRECTION-68.md §1.1 (Display 64/68, H1 44/50, H2 30/36, H3 20/28, H4 16/22, corps 16/26 jamais < 15 px, corps S 14/20, meta mono 12/16, data mono 14/20)",
+    "critere_acceptation": "Toute page livree respecte exactement la table §1.1 ; 0 corps de texte < 15 px",
+    "seuil_mesurable": "100 % des titres et corps conformes ; corpus de tailles calculees = table §1.1 a +/-0 (audit computed styles)",
+    "verification": "scripts/verifie_direction_68.py (a ecrire en 69 sur la base de dom_audit_67.py) sur les 52 pages EN+FR",
+    "vague_correction": 68,
+    "vague_implementation": "69 (shell) puis chaque vague de pages",
+    "statut": "cible definie par le 68, implementation non commencee",
+    "preuve_resolution": null
+   },
+   "B2": {
+    "anomalie_originale_67": "Page /en/services et /fr/services orpheline de la navigation (aucun lien de nav n'y pointe)",
+    "preuve_67": "DOM nav",
+    "impact_utilisateur": "Offre de services invisible depuis le menu : le visiteur ne peut pas decouvrir l'accompagnement professionnel",
+    "cible_definie_par_68": "Header a 5 entrees : Post-Quantum, Products, Solutions, Services, Resources (DIRECTION-68.md §4)",
+    "critere_acceptation": "Services present dans le header EN et FR ; toute page de premier niveau atteignable en 1 clic",
+    "seuil_mesurable": "25/25 pages EN + 25/25 FR atteignables depuis le header (graphe de liens)",
+    "verification": "scripts/verifie_nav_68.py (a ecrire en 69) : liens du header vs liste des pages de premier niveau",
+    "vague_correction": 69,
+    "statut": "cible definie, non commencee",
+    "preuve_resolution": null
+   },
+   "B3": {
+    "anomalie_originale_67": "Bouton d'envoi du formulaire contact sans libelle texte (icone seule)",
+    "preuve_67": "parcours P1 : libelle vide",
+    "impact_utilisateur": "Utilisateurs de lecteurs d'ecran et nouveaux visiteurs ne savent pas que le bouton envoie le formulaire",
+    "cible_definie_par_68": "Champs labels 14px/600 + bouton d'envoi texte (spec §2.1 et planche composants §02)",
+    "critere_acceptation": "Le bouton d'envoi expose un libelle texte visible + un nom accessible",
+    "seuil_mesurable": "get_by_role('button', name=<non vide>) reussit sur contact EN et FR",
+    "verification": "parcours P1 Playwright reexecute en 70",
+    "vague_correction": 70,
+    "statut": "cible definie, non commencee",
+    "preuve_resolution": null
+   },
+   "B4": {
+    "anomalie_originale_67": "22 images sur 22 sans attribut alt (100 %)",
+    "preuve_67": "DOM (imgNoAlt)",
+    "impact_utilisateur": "Non-descriptif pour les lecteurs d'ecran ; echec WCAG 2.4.4/1.1.1",
+    "cible_definie_par_68": "Tout element image porte un alt descriptif non vide",
+    "critere_acceptation": "100 % des <img> avec alt descriptif non vide",
+    "seuil_mesurable": "0 image sans alt sur tout le site (audit imgNoAlt)",
+    "verification": "dom_audit_67.py reexecute par vague des 69",
+    "vague_correction": "72+",
+    "statut": "cible definie, non commencee (controle par vague des 69)",
+    "preuve_resolution": null
+   }
+  },
+  "notation_vlm_maquettes": {
+   "moyenne_finale": 6.8,
+   "baseline_67": 6.4,
+   "passes": "trois passes completes : 6,7 puis 6,6 puis 6,8 (finale)",
+   "limite_du_juge": "Echelle compressee (jamais au-dela de 8), bruit +/-1 par page entre passes sans changement structurel ; deux allegations refutees par mesure geometrique (chevauchement hero produit, tiret couverture rapport). La note VLM est un indicateur de tendance ; les criteres mesurables prevalent.",
+   "corrections_appliquees": [
+    "acid jamais sur fond clair (primaire ink/paper, chiffres olive fonce)",
+    "duplication 2030/2035 remplacee par une timeline unique",
+    "vide du hero produit comble (mini-schema TLS)",
+    "debordement horizontal 290px de la page technique mobile corrige (grid blowout, min-width:0)",
+    "KPI produit empiles en 1 colonne lisible a 390px",
+    "selecteur de langue FR visible, libelles EN/FR des barres d'action harmonises",
+    "planche composants conforme a sa propre spec (12px, opacites, bords swatch)",
+    "empreintes signature C verifiables (SHA-256 du contenu neutralise, scripts/injecte_hash_68.py verify)"
+   ]
+  }
+ }
 }

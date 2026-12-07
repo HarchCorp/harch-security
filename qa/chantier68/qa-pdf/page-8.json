@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) Texte : aucun débordement, mais la ligne 4 du tableau est tronquée en bas (recouvrement sur la légende grisée).\n2) Tableau : colonnes alignées, cellules lisibles ; problème uniquement au niveau de la dernière ligne.\n3) Image : aucune image ; maquette OK.\n4) Aucun tiret ni ponctuation orphelin en début de ligne.\n5) Page bien remplie, pas vide.\n6) VERDICT : DÉFAUT À CORRIGER — dernière ligne du tableau (B4) coupée/chevauchant la légende.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796638423,
+  "id": "20261207181340b92549067f2d4294",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261207181340b92549067f2d4294",
+  "usage": {
+    "completion_tokens": 136,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 612,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 748
+  }
+}

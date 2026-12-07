@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit UX/UI — Harch Security / PQC Scan v1.1\n\n**1. PREMIÈRE IMPRESSION**\nPage outil crédible et technique, ambiance \"terminal\" cohérente avec l'ADN cybersécurité. La promesse (scan TLS gratuit sans compte) est immédiatement lisible en hero.\n\n**2. HIÉRARCHIE**\nNumérotation 01–05 + sommaire latéral : guidage solide. Le hero domine bien, mais la métadonnée \"hash\" sous le H1 attire le regard sans valeur pour l'utilisateur. Les CTA \"Scan\" et \"Get a PQC assessment\" (jaune) écrasent tout le reste — hiérarchie binaire sans échelle intermédiaire.\n\n**3. DENSITÉ/ESPACE**\nBonne respiration globale, colonne de contenu ~640px bien contenue. Murs de texte : §03 (\"Reading the results\", 5 lignes denses) et §05 (\"Limits & FAQ\") manquent de découpage. Grand vide sous le hero avant \"CONTENTS\" (~100px perdus).\n\n**4. TYPOGRAPHIE**\nBonne échelle H1/H2/corps, mono utilisée à bon escient (code, tables). Faiblesse : libellés d'entêtes (PARAMETER, CONTENTS, SHELL_OPTIONS) en mono capitalisé très petit et faible contraste — lisibilité limite. Les statuts \"classical only\" dans les tableaux manquent de code couleur/sémantique visuelle.\n\n**5. COULEUR/AMBIANCE**\nSombre maîtrisé : noir profond, jaune comme unique accent — identité forte et non générique. Zone ternie : l'encadré \"WHAT THIS MEANS FOR YOU\" en jaune-olive désaturé contraste mal (texte jaune sur fond kaki, lisibilité moyenne). Tableaux un peu monotones (zébrage trop subtil).\n\n**6. COMPOSITION**\nGrille 2 colonnes (sommaire sticky / contenu) propre, alignements cohérents. Le bloc \"Get a PQC assessment\" flotte dans un cartouche bordé dont l'alignement avec la colonne de contenu n'est pas clair. Le \"30 s · no account\" en haut à droite du scanner est isolé.\n\n**7. CTA**\n\"Scan\" (jaune) : excellent, dans le flux. \"Get a PQC assessment\" : bien positionné en fin de parcours, mais concurrence directe avec \"Scan\" et \"Get started\" (nav) — trois CTA jaunes sur la page diluent l'urgence. Pas de CTA intermédiaire après les résultats de la table (§03).\n\n**8. DÉFAUTS PRÉCIS**\n1. Encadré \"WHAT THIS MEANS FOR YOU\" : contraste texte/fond insuffisant (jaune sur olive).\n2. Hash technique `a1a2…` sous le H1 : bruit non actionnable en position premium.\n3. Statuts tableaux (\"classical only\", \"not detected\") sans différenciation visuelle — info critique PQC non scannable d'un coup d'œil.\n4. Trois CTA jaunes concurrents (\"Get started\", \"Scan\", \"Get a PQC assessment\") sans hiérarchie primaire/secondaire.\n5. Libellés d'entêtes mono micro-capitales trop peu contrastés (CONTENTS, PARAMETER…).\n6. Colonne sommaire : trop d'espace vide à droite du titre de section 01 (\"What the scan checks\" tronqué visuellement par la marge).\n\n**9. NOTE : 7/10**\n**Levier principal** : introduire une sémantique visuelle des verdicts (badges rouge/orange/vert sur \"classical only\", \"not detected\", \"ready\") — c'est le cœur de la valeur produit et aujourd'hui elle est plate. Accessoirement, déclasser un des trois CTA jaunes.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796637226,
+  "id": "20261207175325425b52d7be934fa2",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261207175325425b52d7be934fa2",
+  "usage": {
+    "completion_tokens": 880,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1769,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2649
+  }
+}

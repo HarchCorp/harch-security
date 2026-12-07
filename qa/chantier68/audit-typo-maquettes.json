@@ -1,0 +1,180 @@
+{
+ "home": {
+  "tailles": [
+   11,
+   12,
+   13,
+   14,
+   16,
+   20,
+   28,
+   30,
+   64
+  ],
+  "sous_13px_non_meta": [
+   [
+    "lang",
+    12,
+    "FR"
+   ],
+   [
+    "",
+    12,
+    "2aebb2fc6af30caff78dc24b"
+   ],
+   [
+    "t",
+    11,
+    "harch scan \u00b7 example"
+   ],
+   [
+    "proof-date",
+    12,
+    "PUBLISHED 13 AUG 2024"
+   ],
+   [
+    "proof-date",
+    12,
+    "NIST IR 8547 \u00b7 DEADLINE"
+   ],
+   [
+    "proof-date",
+    12,
+    "NIST IR 8547 \u00b7 HARD STOP"
+   ]
+  ]
+ },
+ "technique": {
+  "tailles": [
+   11,
+   12,
+   14,
+   16,
+   20,
+   30,
+   44
+  ],
+  "sous_13px_non_meta": [
+   [
+    "lang",
+    12,
+    "FR"
+   ],
+   [
+    "",
+    12,
+    "Revised 07 DEC 2026"
+   ],
+   [
+    "",
+    12,
+    "07 DEC 2026"
+   ],
+   [
+    "",
+    12,
+    "Scope TLS 1.2 / 1.3"
+   ],
+   [
+    "",
+    12,
+    "TLS 1.2 / 1.3"
+   ],
+   [
+    "",
+    12,
+    "Reading 6 min"
+   ]
+  ]
+ },
+ "produit": {
+  "tailles": [
+   11,
+   12,
+   13,
+   14,
+   16,
+   20,
+   24,
+   30,
+   44
+  ],
+  "sous_13px_non_meta": [
+   [
+    "lang",
+    12,
+    "FR"
+   ],
+   [
+    "u",
+    12,
+    "measured, TLS 1.3, 10 Gb"
+   ],
+   [
+    "u",
+    12,
+    "FIPS 203 \u00b7 enabled at in"
+   ],
+   [
+    "u",
+    12,
+    "edge pairs, no forklift"
+   ],
+   [
+    "[object SVGAnimatedStrin",
+    12,
+    "CLIENT"
+   ],
+   [
+    "[object SVGAnimatedStrin",
+    12,
+    "browser \u00b7 api"
+   ]
+  ]
+ },
+ "composants": {
+  "tailles": [
+   11,
+   12,
+   13,
+   14,
+   16,
+   20,
+   30,
+   44,
+   64
+  ],
+  "sous_13px_non_meta": [
+   [
+    "meta",
+    12,
+    "R\u00e9f. DIRECTION-68.md \u00a71."
+   ],
+   [
+    "",
+    12,
+    "Endpoint"
+   ],
+   [
+    "",
+    12,
+    "KEX"
+   ],
+   [
+    "",
+    12,
+    "PQC"
+   ],
+   [
+    "",
+    12,
+    "Deadline"
+   ],
+   [
+    "def",
+    12,
+    "Display\n64/68 \u00b7 700 \u00b7 Fi"
+   ]
+  ]
+ }
+}
