@@ -1,0 +1,230 @@
+{
+ "ts": "2026-12-07T00:57:09",
+ "pages": [
+  {
+   "page": "en/",
+   "n": 5,
+   "ttfb": {
+    "med": 29,
+    "min": 21,
+    "max": 68
+   },
+   "fcp": {
+    "med": 208,
+    "min": 176,
+    "max": 256
+   },
+   "lcp": {
+    "med": 552,
+    "min": 268,
+    "max": 2808
+   },
+   "cls": {
+    "med": 0,
+    "min": 0,
+    "max": 0
+   },
+   "reqs": {
+    "med": 10,
+    "min": 10,
+    "max": 10
+   },
+   "ko": {
+    "med": 1106,
+    "min": 1106,
+    "max": 1106
+   },
+   "css_end_ms": {
+    "med": 74,
+    "min": 66,
+    "max": 121
+   },
+   "inp_proxy": {
+    "med": 80,
+    "min": 64,
+    "max": 96
+   },
+   "lcpEl": "SPAN.hl"
+  },
+  {
+   "page": "en/pqc-scan",
+   "n": 5,
+   "ttfb": {
+    "med": 26,
+    "min": 24,
+    "max": 31
+   },
+   "fcp": {
+    "med": 172,
+    "min": 152,
+    "max": 616
+   },
+   "lcp": {
+    "med": 172,
+    "min": 152,
+    "max": 616
+   },
+   "cls": {
+    "med": 0.082,
+    "min": 0.082,
+    "max": 0.082
+   },
+   "reqs": {
+    "med": 6,
+    "min": 6,
+    "max": 6
+   },
+   "ko": {
+    "med": 120,
+    "min": 120,
+    "max": 120
+   },
+   "css_end_ms": {
+    "med": 68,
+    "min": 57,
+    "max": 182
+   },
+   "inp_proxy": {
+    "med": 24,
+    "min": 24,
+    "max": 32
+   },
+   "lcpEl": "VIDEO."
+  },
+  {
+   "page": "en/products",
+   "n": 4,
+   "ttfb": {
+    "med": 26.0,
+    "min": 24,
+    "max": 27
+   },
+   "fcp": {
+    "med": 218.0,
+    "min": 196,
+    "max": 448
+   },
+   "lcp": {
+    "med": 248.0,
+    "min": 196,
+    "max": 572
+   },
+   "cls": {
+    "med": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "reqs": {
+    "med": 6.0,
+    "min": 6,
+    "max": 6
+   },
+   "ko": {
+    "med": 7284.0,
+    "min": 7284,
+    "max": 7284
+   },
+   "css_end_ms": {
+    "med": 71.0,
+    "min": 54,
+    "max": 86
+   },
+   "inp_proxy": {
+    "med": 100.0,
+    "min": 56,
+    "max": 128
+   },
+   "lcpEl": "VIDEO."
+  },
+  {
+   "page": "en/services/mdr",
+   "n": 5,
+   "ttfb": {
+    "med": 25,
+    "min": 20,
+    "max": 28
+   },
+   "fcp": {
+    "med": 168,
+    "min": 160,
+    "max": 520
+   },
+   "lcp": {
+    "med": 252,
+    "min": 160,
+    "max": 544
+   },
+   "cls": {
+    "med": 0.082,
+    "min": 0.082,
+    "max": 0.082
+   },
+   "reqs": {
+    "med": 6,
+    "min": 6,
+    "max": 6
+   },
+   "ko": {
+    "med": 109,
+    "min": 109,
+    "max": 109
+   },
+   "css_end_ms": {
+    "med": 62,
+    "min": 52,
+    "max": 156
+   },
+   "inp_proxy": {
+    "med": 40,
+    "min": 32,
+    "max": 56
+   },
+   "lcpEl": "VIDEO."
+  },
+  {
+   "page": "en/blog",
+   "n": 5,
+   "ttfb": {
+    "med": 24,
+    "min": 22,
+    "max": 27
+   },
+   "fcp": {
+    "med": 168,
+    "min": 152,
+    "max": 428
+   },
+   "lcp": {
+    "med": 168,
+    "min": 152,
+    "max": 504
+   },
+   "cls": {
+    "med": 0,
+    "min": 0,
+    "max": 0
+   },
+   "reqs": {
+    "med": 15,
+    "min": 15,
+    "max": 15
+   },
+   "ko": {
+    "med": 336,
+    "min": 336,
+    "max": 336
+   },
+   "css_end_ms": {
+    "med": 72,
+    "min": 51,
+    "max": 83
+   },
+   "inp_proxy": {
+    "med": 32,
+    "min": 32,
+    "max": 40
+   },
+   "lcpEl": "VIDEO."
+  }
+ ]
+}

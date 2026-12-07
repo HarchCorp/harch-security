@@ -1,0 +1,10 @@
+constat terrain : documenté
+Chantier 66.1 TERRAIN (2026-12-07)
+- PSI/CrUX : HTTP 429 (quota IP sans clé API) après 3 tentatives espacées.
+- API CrUX : clé requise, non disponible dans ce sandbox.
+- Le site (lancé récemment) est probablement sous le seuil de trafic CrUX
+  (données agrégées sur 28 jours, échantillon minimal requis).
+- Conclusion : le volet TERRAIN ne peut pas être établi aujourd'hui. À
+  re-tester quand une clé PSI/CrUX sera disponible ou que le trafic
+  atteindra le seuil. L'INP réel viendra de là ; en attendant : proxy
+  TBT (labo) + latence d'interaction (synthétique).

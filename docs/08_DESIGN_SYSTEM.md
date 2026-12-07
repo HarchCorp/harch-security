@@ -523,3 +523,21 @@ un fichier modifié hors stash.
 Audit Lighthouse/Core Web Vitals complet (mobile 4G) comme base de
 référence perf, et re-mesure 65.2 après quelques jours de trafic
 prod (hit-rate CDN).
+
+
+---
+
+# Chantier 66 — Baseline performance & observation cache (2026-12-07)
+
+Mesure pure : aucun fichier du site modifié (pixel-diff 8 pages 0 px,
+inventaire 122/74 inchangé). Baseline Lighthouse mobile slow-4G :
+home 86 (LCP 3 375 ms ± 25 ms ×3, LCP = titre hero textuel), pqc-scan
+98, products 96 (7 350 Ko transférés), mdr 94 (CLS 0,116), blog 98 ;
+desktop 99-100. Terrain CrUX indisponible (quota + seuil trafic) —
+constat documenté. Synthétique N=5 : TTFB ~25 ms, CLS mdr confirmé
+(0,082), proxy INP 16-100 ms. Cache : observation quotidienne
+read-only (cron 09:00, job 565420), day-0 = HIT 4/4, 304 5/5, 0×404
+legacy, revisit 14/14 cache navigateur 0 Ko. Aucune règle de cache
+modifiée pendant l'observation. Backlog priorisé par les données :
+products 7 350 Ko (vidéos sans lazy), CLS mdr (ambient), LCP home
+mobile. Prochain arbitrage à J+7 sur les snapshots accumulés.
