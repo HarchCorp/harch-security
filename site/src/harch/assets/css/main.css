@@ -349,7 +349,7 @@
 [data-scene="terra"]{--acc-rgb:154,124,101}
 [data-scene="void"]{--acc-rgb:233,228,219}
 html{font-size:16px}
-@media (max-width:649.98px){html{font-size:15px}}
+@media (max-width:499.98px){html{font-size:15px}}
 
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -578,7 +578,7 @@ main{counter-reset:sec}
 }
 .nav-item>summary>a:hover{background:rgba(var(--ivory-rgb),.09)}
 /* intermediate widths: keep the 6-item pill on one line */
-@media (min-width:1050px) and (max-width:1269.98px){
+@media (min-width:1050px) and (max-width:1499.98px){
   .nav-item>summary>a{padding:.55rem .6rem;font-size:.875rem;gap:.35em}
   .nav{gap:.05rem}
 }
@@ -1535,7 +1535,7 @@ html.js .will-fade.is-in{opacity:1;transform:none}
 @media (min-width:1050px){
   .drawer-cta{display:none}
 }
-@media (max-width:649.98px){
+@media (max-width:499.98px){
   .hero-home{min-height:auto;padding-bottom:3.4rem}
   .hero-cta .btn{flex:1 1 100%;justify-content:space-between}
   .hero-proof{row-gap:.5rem}
@@ -1599,7 +1599,7 @@ body.has-toc .toc{opacity:1;visibility:visible}
 .toc a{font-size:.75rem;color:var(--txt-d-3);padding:.32rem .7rem;border-left:1px solid var(--hairline);transition:color .15s,border-color .15s}
 .toc a:hover{color:var(--txt-d)}
 .toc a.is-on{color:var(--accent);border-color:var(--accent)}
-@media (max-width:1250px){.toc{display:none}}
+@media (max-width:1499.98px){.toc{display:none}}
 .tipbox{position:fixed;z-index:160;pointer-events:none;background:var(--ink-2);border:1px solid var(--hairline);border-radius:var(--r-sm);padding:.5rem .8rem;font-size:.8125rem;color:var(--txt-d-2);opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;max-width:16rem}
 .tipbox.show{opacity:1;transform:none}
 
@@ -1681,14 +1681,11 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
 
 /* hub hero art — stack below the copy on narrow screens (must come after the
    base .page-hero-grid rule to win the cascade at equal specificity) */
-@media (max-width:899.98px){
+@media (max-width:1049.98px){
   .page-hero-grid{grid-template-columns:minmax(0,1fr)}
   .page-hero-art{max-width:34rem;margin:0 auto}
   .hero-proof{gap:.6rem 1.1rem}
 }
-@media (min-width:900px) and (max-width:1049.98px){
-  .page-hero-grid{gap:2rem}
-  .page-hero-art svg{max-width:24rem}
 }
 
 /* ---------- scroll progress bar ---------- */
@@ -1746,7 +1743,7 @@ html.js .reveal-stagger.is-in>*{opacity:1;transform:none}
   letter-spacing:-.01em;display:block;margin-bottom:.4rem}
 .section--targets .lede{color:var(--txt-d-2);max-width:52rem;margin-top:.6rem}
 .cards-3{grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
-@media (min-width:900px){.cards-3{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1050px){.cards-3{grid-template-columns:repeat(3,1fr)}}
 
 /* ================================================================ v18 MICRO-INTERACTION LAYER
    Magnetic CTAs, card tilt + cursor shine, smooth FAQ, hero entrance,
@@ -1881,7 +1878,7 @@ html.no-js .hero-home .hero-proof,html.no-js .page-hero .hero-copy,html.no-js .p
 .est-rec-d{color:var(--txt-d-2);margin:0;font-size:.95rem;line-height:1.5}
 .est-rec-note{color:var(--txt-d-3);font-size:.8rem;margin:.2rem 0 0;border-top:1px solid var(--hairline);padding-top:.8rem}
 .est-rec-cta{display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap;margin-top:.3rem}
-@media (max-width:899.98px){.est{grid-template-columns:1fr}.est-rec{position:static}}
+@media (max-width:1049.98px){.est{grid-template-columns:1fr}.est-rec{position:static}}
 
 /* ---------- v18 widgets: blog filter ---------------------------------- */
 .blog-tools{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:.8rem}
@@ -1909,9 +1906,9 @@ html.no-js .hero-home .hero-proof,html.no-js .page-hero .hero-copy,html.no-js .p
 .sec-pane-stat b{font-family:var(--mono);font-size:1.7rem;font-weight:600;color:var(--accent);line-height:1}
 .sec-pane-stat{color:var(--txt-d-2);font-size:.82rem}
 .sec-pane-side .btn{margin-top:auto}
-@media (max-width:899.98px){.sec-pane{grid-template-columns:1fr}.sec-pane-side{border-left:0;padding-left:0;border-top:1px solid var(--hairline);padding-top:1.1rem;flex-direction:row;flex-wrap:wrap;align-items:center}.sec-pane-side .btn{margin-top:0}}
+@media (max-width:1049.98px){.sec-pane{grid-template-columns:1fr}.sec-pane-side{border-left:0;padding-left:0;border-top:1px solid var(--hairline);padding-top:1.1rem;flex-direction:row;flex-wrap:wrap;align-items:center}.sec-pane-side .btn{margin-top:0}}
 .blog-empty{color:var(--txt-d-2)}
-@media (max-width:649.98px){.blog-tools{flex-direction:column;align-items:stretch}.blog-search input{min-width:0;width:100%}}
+@media (max-width:499.98px){.blog-tools{flex-direction:column;align-items:stretch}.blog-search input{min-width:0;width:100%}}
 @media (prefers-reduced-motion:reduce){
   .sec-pane.is-on,.est-rec-out.pop{animation:none}
 }
@@ -1939,11 +1936,11 @@ html.no-js .hero-home .hero-proof,html.no-js .page-hero .hero-copy,html.no-js .p
   text-transform:uppercase;color:var(--accent);flex:none;
 }
 .footer-std{font-family:var(--mono);font-size:.75rem;color:var(--txt-d-2);letter-spacing:.02em}
-@media (max-width:899.98px){
+@media (max-width:1049.98px){
   .footer-grid{grid-template-columns:1fr 1fr;gap:2rem}
   .footer-brand{grid-column:1/-1}
 }
-@media (max-width:559.98px){.footer-grid{grid-template-columns:1fr}}
+@media (max-width:499.98px){.footer-grid{grid-template-columns:1fr}}
 
 .layer-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(1.4rem,2.6vw,2.6rem);align-items:start}
 .layer-sec .section-head{margin-bottom:clamp(1.4rem,2.4vw,2.4rem)}
@@ -2008,7 +2005,7 @@ html.no-js .hero-home .hero-proof,html.no-js .page-hero .hero-copy,html.no-js .p
   border:1px solid var(--hairline);border-radius:2rem;padding:.22rem .6rem;letter-spacing:.02em;
 }
 .lspec:hover .chip-mini{border-color:rgba(var(--acc-rgb),.3);color:var(--txt-d)}
-@media (max-width:899.98px){.layer-grid{grid-template-columns:1fr}}
+@media (max-width:1049.98px){.layer-grid{grid-template-columns:1fr}}
 
 /* CTA commitments */
 .cta-sla{list-style:none;margin:1.3rem 0 0;padding:0;display:flex;flex-direction:column;gap:.55rem;max-width:26rem}
@@ -2032,8 +2029,8 @@ html.no-js .hero-home .hero-proof,html.no-js .page-hero .hero-copy,html.no-js .p
 .jmap-n{font-family:var(--mono);font-size:.75rem;color:var(--accent);letter-spacing:.1em}
 .jmap-t{font-size:.95rem;font-weight:600;color:var(--txt-d);line-height:1.25}
 .jmap-svc{font-family:var(--mono);font-size:var(--fs-xs);color:var(--txt-d-2);line-height:1.5;letter-spacing:.01em}
-@media (max-width:899.98px){.jmap-grid{grid-template-columns:1fr 1fr}}
-@media (max-width:559.98px){.jmap-grid{grid-template-columns:1fr}}
+@media (max-width:1049.98px){.jmap-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:499.98px){.jmap-grid{grid-template-columns:1fr}}
 
 /* ======================================================================
    v19 B2 — console log rows, diag examples, hero-links presence
@@ -2062,7 +2059,7 @@ html.no-js .hero-home .hero-proof,html.no-js .page-hero .hero-copy,html.no-js .p
 .diag-ex-s{font-family:var(--mono);font-size:var(--fs-xs);color:var(--accent);letter-spacing:.1em;text-transform:uppercase}
 .diag-ex-card b{font-size:.95rem;color:var(--txt-d);font-weight:600}
 .diag-ex-card span:last-child{font-size:.8rem;color:var(--txt-d-2);line-height:1.35}
-@media (max-width:899.98px){.diag-ex-grid{grid-template-columns:1fr}}
+@media (max-width:1049.98px){.diag-ex-grid{grid-template-columns:1fr}}
 
 /* hero-links — stronger presence (was tiny/orphaned) */
 .hero-links{padding:.55rem .9rem .55rem .8rem;gap:.05rem;border:1px solid rgba(243,236,220,.14);box-shadow:0 14px 40px rgba(0,0,0,.35)}
@@ -2087,7 +2084,7 @@ html.no-js .hero-home .hero-proof,html.no-js .page-hero .hero-copy,html.no-js .p
 .join-ops{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.2rem}
 .join-ops .chip-mini{border-color:rgba(243,236,220,.3);color:var(--txt-d)}
 .join-ops .chip-mini:hover{border-color:var(--accent)}
-@media (max-width:899.98px){.join-in{flex-direction:column}}
+@media (max-width:1049.98px){.join-in{flex-direction:column}}
 
 /* ---------- v19 D: hub hero console art (product-UI heroes) ---------- */
 .lconsole-hero{margin-inline:auto;max-width:30rem;box-shadow:0 30px 80px rgba(0,0,0,.5)}
@@ -2099,7 +2096,7 @@ html.no-js .hero-home .hero-proof,html.no-js .page-hero .hero-copy,html.no-js .p
 .lconsole-hero .lc-spark svg{height:2.2rem}
 .lconsole-hero .lc-layer{margin:.7rem 0 .2rem}
 .page-hero-art .lconsole-hero{max-width:none}
-@media (max-width:899.98px){.lconsole-hero{margin-inline:0}}
+@media (max-width:1049.98px){.lconsole-hero{margin-inline:0}}
 
 /* ==========================================================================
    v21 BASALTE — nouveaux composants (aurora, prisme, program flow)
@@ -2131,7 +2128,7 @@ html.no-js .hero-home .hero-proof,html.no-js .page-hero .hero-copy,html.no-js .p
 .aurora-orbit .orb-2{animation:orbSpin 64s linear infinite reverse}
 .aurora-orbit .orb-3{animation:orbSpin 110s linear infinite}
 @keyframes orbSpin{to{transform:rotate(360deg)}}
-@media (max-width:899.98px){.aurora-orbit{right:50%;transform:translate(50%,-50%);opacity:.5}}
+@media (max-width:1049.98px){.aurora-orbit{right:50%;transform:translate(50%,-50%);opacity:.5}}
 .aurora-veil{position:absolute;inset:0;
   background:
     linear-gradient(var(--ink) 2%,rgba(var(--ink-rgb),0) 42%),
@@ -2192,7 +2189,7 @@ html.no-js .hero-home .hero-proof,html.no-js .page-hero .hero-copy,html.no-js .p
 .prog-loop-k{color:var(--olive);display:inline-flex;align-items:center;gap:.5em}
 .prog-loop-k::before{content:"";width:.55em;height:.55em;background:var(--olive);
   border-radius:50%;box-shadow:0 0 0 3px rgba(113,134,93,.18)}
-@media (max-width:899.98px){
+@media (max-width:1049.98px){
   .prog-flow{grid-template-columns:1fr}
   .prog-flow .prog-step:not(:first-child)::before{left:50%;top:-1rem;width:1px;height:1rem;
     background:linear-gradient(180deg,var(--hairline),rgba(var(--acc-rgb),.5))}
@@ -2254,7 +2251,7 @@ html.no-js .hero-home .hero-proof,html.no-js .page-hero .hero-copy,html.no-js .p
 .v23 .search-btn{width:2rem;height:2rem}
 .v23 .nav{background:transparent;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;border-radius:0;gap:.05rem}
 .v23 .nav-item>summary>a{border-radius:.25rem;padding:.5rem .85rem;font-size:.9375rem}
-@media (min-width:1050px) and (max-width:1269.98px){.v23 .nav-item>summary>a{padding:.5rem .55rem;font-size:.875rem}}
+@media (min-width:1050px) and (max-width:1499.98px){.v23 .nav-item>summary>a{padding:.5rem .55rem;font-size:.875rem}}
 .v23 .nav-item.is-current>summary>a,.v23 .nav-item[open]>summary>a{background:var(--white);color:var(--ink)}
 .v23 .header-cta{gap:.65rem}
 .v23 .header-cta .cta-link{font-size:.9375rem}
@@ -2338,7 +2335,7 @@ html.no-js .hero-home .hero-proof,html.no-js .page-hero .hero-copy,html.no-js .p
 .widget-blog-x::after{transform:rotate(-45deg)}
 .widget-blog-x:hover{color:var(--txt-d)}
 .widget-blog[hidden]{display:none}
-@media (max-width:649.98px){.widget-blog{display:none}}
+@media (max-width:499.98px){.widget-blog{display:none}}
 
 /* ---------- 5. Join band : vidéo plein cadre, badge ■, boutons blancs ----- */
 .join-band{position:relative;overflow:clip;min-height:clamp(30rem,60svh,40rem);display:flex;align-items:flex-end}
@@ -2380,7 +2377,7 @@ html.no-js .hero-home .hero-proof,html.no-js .page-hero .hero-copy,html.no-js .p
 .v23 .footer-legal p{font-size:var(--fs-xs);letter-spacing:.04em}
 .v23 .footer-soc-block{margin-left:auto}
 @media (max-width:1049.98px){.v23 .footer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:649.98px){.v23 .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:499.98px){.v23 .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ---------- 8. Vision : manifeste XL centré sur fond papier (SCR-006) ------ */
 .v23 .vision-sec{padding-block:clamp(4.5rem,9vw,8.5rem)}
@@ -2575,7 +2572,7 @@ body.mega-open .header{transform:none}
 .widget-blog--mini{position:absolute;top:1.1rem;right:clamp(1rem,2.5vw,2.2rem);bottom:auto;
   min-width:0;max-width:22rem;opacity:1;transform:none;transition:none}
 .widget-blog--mini .widget-blog-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-@media (max-width:899.98px){.widget-blog--mini{display:none}}
+@media (max-width:1049.98px){.widget-blog--mini{display:none}}
 
 /* Contact us : icône carrée séparée à droite avec ↘, fond contrasté (SCR-002) */
 .v23 .cta-band .btn-dark{flex-direction:row}
@@ -2628,7 +2625,7 @@ body.mega-open .header{transform:none}
   .v23 .footer-grid{grid-template-columns:1fr}
   .footer-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (max-width:649.98px){.footer-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:499.98px){.footer-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Products hub : hero sans CTA visible (SCR-003 — vidéo + titre + ancres) --- */
 .v23 .page-hero--caps .hero-cta{display:none}
@@ -2793,7 +2790,7 @@ body.v23[data-scene="sky"] .page-hero::after{
 /* footer : mots longs mono + pistes rétrécissables, 2 colonnes en mobile ---- */
 .footer-col{min-width:0}
 .v23 .footer-col--txt li{overflow-wrap:anywhere}
-@media (max-width:649.98px){
+@media (max-width:499.98px){
   .footer-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
   .v23 .footer-col--txt li{font-size:var(--fs-2xs)}
 }
@@ -2830,7 +2827,7 @@ body.v23[data-scene="sky"] .page-hero::after{
 .caps-txt{display:flex;align-items:baseline;gap:1.2rem;min-width:0}
 .caps-txt strong{font-size:1.0625rem;font-weight:500;color:var(--txt-d)}
 .caps-txt em{font-family:var(--mono);font-style:normal;font-size:var(--fs-xs);letter-spacing:.06em;text-transform:uppercase;color:var(--txt-d-3);margin-left:auto;white-space:nowrap}
-@media (max-width:899.98px){
+@media (max-width:1049.98px){
   .caps-grid{grid-template-columns:1fr}
   .caps-txt em{margin-left:0}
 }
@@ -3213,7 +3210,7 @@ html{overflow-x:clip}
   white-space:nowrap;margin-top:.15rem}
 .status-t{font-weight:600;font-size:.9375rem;margin:0 0 .15rem;color:var(--txt-d)}
 .status-d{font-size:.875rem;line-height:1.55;margin:0;color:var(--txt-d-2);max-width:72ch}
-@media (max-width:649.98px){.status-in{flex-direction:column;gap:.55rem}}
+@media (max-width:499.98px){.status-in{flex-direction:column;gap:.55rem}}
 
 /* ---------- 40. Chantier 24 (Axe 1) : anti-spam + référence de suivi -------- */
 .hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -3250,7 +3247,7 @@ html{overflow-x:clip}
 .m-deliv h4{font-size:.9375rem;margin:0 0 .5rem}
 .m-deliv p{font-size:.875rem;line-height:1.55;color:var(--txt-d-2);margin:0 0 .55rem}
 .m-deliv-f{font-size:.8125rem;color:var(--barkhan);margin:0}
-@media (max-width:899.98px){.m-phase{grid-template-columns:1fr;gap:.5rem}
+@media (max-width:1049.98px){.m-phase{grid-template-columns:1fr;gap:.5rem}
   .m-deliv-grid{grid-template-columns:1fr}}
 
 /* ---------- 43. Chantier 24 (Axe 2) : périmètre inclus/exclus/prérequis ------ */
@@ -3264,7 +3261,7 @@ html{overflow-x:clip}
 .scope-in li::before{background:var(--acid,#c8ff4d)}
 .scope-out li::before{background:var(--barkhan);transform:rotate(45deg)}
 .scope-pre li::before{border:1px solid var(--txt-d-3);width:.4rem;height:.4rem;background:transparent}
-@media (max-width:899.98px){.scope-grid{grid-template-columns:1fr}}
+@media (max-width:1049.98px){.scope-grid{grid-template-columns:1fr}}
 
 /* ---------- 39. Chantier 30 — branche Cryptographic Intelligence ----------
    1. Numéros mono des six chantiers (hub /crypto-intelligence).
@@ -3291,7 +3288,7 @@ html{overflow-x:clip}
 .hero-home .hero-sub{text-shadow:0 1px 10px rgba(var(--ink-rgb),.85),0 0 2px rgba(var(--ink-rgb),.7),0 0 24px rgba(var(--ink-rgb),.55)}
 
 /* ---------- 41. Chantier 31 (perfect pass) : correctifs VLM ---------- */
-@media (max-width:649.98px){
+@media (max-width:499.98px){
 }
 
 /* ---------- 45. Chantier 33 (QA live du site) : SCR-009 amendé + éco ---------
@@ -3330,7 +3327,7 @@ html{overflow-x:clip}
   line-height:1.45}
 .tier-list li span{color:var(--accent);flex:none}
 .tier-card .btn{margin-top:auto}
-@media (max-width:899.98px){.tier-price{font-size:1.8rem}}
+@media (max-width:1049.98px){.tier-price{font-size:1.8rem}}
 /* Bandeau de mise en avant de l'offre à tarif fixe (page tarifs, chantier 35) */
 .offer-strip{display:flex;align-items:center;gap:1.4rem;justify-content:space-between;
   border:1px solid var(--hairline);border-left:3px solid var(--accent);
@@ -3340,7 +3337,7 @@ html{overflow-x:clip}
 .offer-t{margin:0;font-size:1.15rem;font-weight:600;color:var(--txt-d);line-height:1.3}
 .offer-d{margin:.3rem 0 0;color:var(--txt-d-2);font-size:.9rem;line-height:1.5;max-width:44rem}
 .offer-strip .btn{flex:none}
-@media (max-width:899.98px){.offer-strip{flex-direction:column;align-items:flex-start;gap:.9rem}}
+@media (max-width:1049.98px){.offer-strip{flex-direction:column;align-items:flex-start;gap:.9rem}}
 
 /* ---------- Chantier 36 : scanneur (/pqc-scan) -------------------------- */
 .scan-wrap{display:flex;flex-direction:column;gap:1.2rem;
@@ -3382,7 +3379,7 @@ html{overflow-x:clip}
 .scan-badge--na{color:var(--txt-d-3);background:var(--band-2)}
 .scan-note-txt{display:block;color:var(--txt-d-2);font-size:.8rem;line-height:1.45}
 .scan-kbv{color:var(--txt-d-3);font-size:.75rem;line-height:1.5;margin:.2rem 0 0}
-@media (max-width:649.98px){.scan-table{display:block;overflow-x:auto}
+@media (max-width:499.98px){.scan-table{display:block;overflow-x:auto}
   .scan-table th,.scan-table td{padding:.55rem .7rem}}
 
 /* ---------- Chantier 37 : note serveur du formulaire de contact ---------- */
@@ -3443,7 +3440,7 @@ html{overflow-x:clip}
    nécessaire par margin négative) : aucun changement typographique ni
    visuel, layout inchangé. Les <44px restants (58) restent au backlog
    design (protocole v22) : c'est le minimum AA qui est garanti ici. */
-@media (max-width:649.98px){
+@media (max-width:499.98px){
   .footer-col a{display:inline-block;padding-block:.25rem;margin-block:-.25rem}
   .diag-out-sec-link{display:inline-block;padding-block:.3rem}
   .diag-reset{padding-block:.5rem}
@@ -3461,7 +3458,7 @@ html{overflow-x:clip}
 .section--light .pqc-n{color:var(--taupe);border-color:var(--hairline-l)}
 .pqc-head h2{margin:0 0 .35rem}
 .pqc-head .lede{margin:.1rem 0 0}
-@media (max-width:649.98px){.pqc-head{gap:.8rem}.pqc-n{font-size:1.15rem;padding:.45rem .55rem}}
+@media (max-width:499.98px){.pqc-head{gap:.8rem}.pqc-n{font-size:1.15rem;padding:.45rem .55rem}}
 
 /* — bloc « Built on the published record » sous le hero */
 .pqc-src{padding-top:1.35rem;padding-bottom:1.35rem;border-bottom:1px solid var(--hairline)}
@@ -3470,7 +3467,7 @@ html{overflow-x:clip}
   text-transform:uppercase;color:var(--txt-d-3);margin:0 0 .45rem}
 .pqc-src-in p{margin:0 0 .55rem;color:var(--txt-d-2);font-size:.9375rem;line-height:1.65}
 .pqc-src-in .text-link{font-size:.875rem}
-@media (max-width:649.98px){.pqc-src-in{border-left-width:1px;padding-left:.75rem}}
+@media (max-width:499.98px){.pqc-src-in{border-left-width:1px;padding-left:.75rem}}
 
 /* — blocs commande (tutoriel) */
 .pqc-cmd{margin:.9rem 0;max-width:50rem}
@@ -3612,7 +3609,7 @@ h4,.t-h4{font-weight:600}
    Signature footer : kicker hash du bundle, méta mono discret, aria-hidden.
    ========================================================================== */
 .mobile-actionbar{display:none}
-@media (max-width:799.98px){
+@media (max-width:759.98px){
   .mobile-actionbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;
     background:var(--ink);border-top:1px solid var(--hairline);
     padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -3640,7 +3637,7 @@ h4,.t-h4{font-weight:600}
    ========================================================================== */
 /* — hero : grille 2 colonnes dès 900px, terminal à droite — */
 .hero-home .container{display:grid;grid-template-columns:minmax(0,1.15fr);align-items:center;gap:clamp(1.5rem,3vw,3.5rem)}
-@media (min-width:900px){
+@media (min-width:1050px){
   .hero-home .container{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
 }
 .hero-art{min-width:0}
@@ -3762,3 +3759,383 @@ h4,.t-h4{font-weight:600}
 [data-theme="light"] .psvc-list,[data-theme="light"] .psvc-row{border-color:var(--hairline-l)}
 @media (max-width:1049px){.psvc-row{grid-template-columns:1fr auto;gap:.45rem}
   .psvc-row p{grid-column:1/-1}}
+
+/* ==========================================================================
+   CHANTIER 84 — v25 « Parcours » (implémentation du design system, 2026-12-09)
+   Références contractuelles : docs/design-system-v25-parcours.md (master),
+   docs/design/v25-tokens.css (81 tokens), v25-motion.md, v25-pages.json,
+   v25-modules.md. Breakpoints consolidés en amont : 500 / 760 / 1050 / 1500.
+   Contenu : (1) tokens v25 — (2) Subhero — (3) hero Outil (scan) —
+   (4) widget blog docké — (5) seams dark↔paper — (6) affordances méga —
+   (7) drawer densifié — (8) tap targets ≥ 44 px — (9) registre z-index —
+   (10) motion tokens — (11) modules M1–M4 (plateforme).
+   ========================================================================== */
+
+/* ---------- 1. tokens v25 (fusion v25-tokens.css — les 81, complets) ------ */
+:root{
+  /* typographie — 9 rôles v24 + Subhero v25 (px, miroir exécutable) */
+  --fs-display:64px; --lh-display:68px;
+  --fs-h1:44px; --lh-h1:50px;   --fs-h2:30px; --lh-h2:36px;
+  --fs-h3:20px; --lh-h3:28px;   --fs-h4:16px; --lh-h4:22px;
+  --fs-body:16px; --lh-body:26px; --fs-body-s:14px; --lh-body-s:20px;
+  --fs-meta:12px; --lh-meta:16px; --tracking-meta:.08em;
+  --fs-data:14px; --lh-data:20px;
+  --fs-subhero:18px; --lh-subhero:28px;
+  /* mouvement — v25-motion.md §1 (les durées v25 font foi) */
+  --dur-instant:120ms; --dur-fast:200ms; --dur-std:300ms;
+  --dur-nav:420ms; --dur-reveal:420ms; --dur-slow:600ms;
+  --ease-ui:cubic-bezier(.37,0,.63,1);
+  --ease-nav:cubic-bezier(.65,0,.35,1);
+  --ease-content:cubic-bezier(.22,.61,.36,1);
+  /* navigation (v23 mesurées) */
+  --nav-h:4.5rem; --nav-veil:rgba(12,12,12,.4); --nav-logo-h:1.25rem;
+  /* registre z-index v25 — un seul ordre pour tout le chrome */
+  --z-nav:100; --z-mega:110; --z-drawer:200; --z-toast:300; --z-modal:400;
+}
+
+/* ---------- 2. Subhero (v25 §2, audit §3.3.5) — sous-titres de hero ----- */
+/* le sous-titre hero passe en sans-serif scannable 18/28 ; le mono reste aux
+   labels, valeurs et terminal. Le claim des heroes internes suit (Outil). */
+.hero-sub--subhero{
+  font-family:var(--sans);font-size:var(--fs-subhero);line-height:var(--lh-subhero);
+  font-weight:400;letter-spacing:0;text-transform:none;color:var(--txt-d-2);
+  max-width:44rem;
+}
+.v23 .hero-home .hero-sub--subhero{font-size:var(--fs-subhero);letter-spacing:0;gap:.25em;text-transform:none}
+.hero-claim--subhero{
+  font-family:var(--sans);font-size:var(--fs-subhero);line-height:var(--lh-subhero);
+  font-weight:400;max-width:44rem;
+}
+
+/* ---------- 3. archétype Outil — le formulaire EST le hero (v25 §6) ----- */
+.page-hero--tool .hero-copy{max-width:52rem}
+.page-hero--tool .t-page{margin-bottom:.4rem}
+.hero-tool{width:100%;margin-top:1.6rem;opacity:0;animation:heroLine .7s ease .65s forwards}
+.scan-wrap--hero{
+  background:rgba(var(--ink-rgb),.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(var(--ivory-rgb),.08);border-radius:var(--r-md);
+  padding:1.4rem 1.5rem;max-width:44rem;
+}
+.hero-links--tool{position:static;transform:none;background:none;border:0;padding:0;margin-top:1rem;flex-direction:column;align-items:flex-start;gap:.15rem}
+.hero-links--tool a{font-size:var(--fs-body-s)}
+.hero-links-note{font-family:var(--mono);font-size:var(--fs-meta);letter-spacing:var(--tracking-meta);color:var(--txt-d-3);text-transform:uppercase}
+[data-theme="light"] .scan-wrap--hero{background:rgba(242,239,233,.8);border-color:var(--hairline-l)}
+
+/* ---------- 4. widget blog docké sous le terminal (audit §3.2.2) -------- */
+/* v25 « replié » : une ligne discrète dans le flux de la colonne du terminal —
+   plus de popup absolue qui chevauche (effet « banner ad », risque de clic
+   erroné). L'entrée rejoint la cascade du hero (continuité, pas décor). */
+.hero-art .widget-blog--dock{
+  position:static;min-width:0;max-width:none;
+  display:flex;gap:.9rem;align-items:center;
+  background:rgba(var(--ink-rgb),.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(var(--ivory-rgb),.08);border-radius:var(--r-sm);
+  padding:.65rem .9rem;margin-top:.7rem;width:100%;
+  opacity:0;transform:translateY(8px);
+  transition:opacity var(--dur-reveal) var(--ease-content),transform var(--dur-reveal) var(--ease-content);
+}
+.hero-go .hero-art .widget-blog--dock{opacity:1;transform:none;transition-delay:1.05s}
+.widget-blog--dock .widget-blog-t{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:var(--fs-body-s)}
+.widget-blog--dock .widget-blog-k{flex:none}
+.widget-blog--dock .widget-blog-body{min-width:0;flex:1}
+
+/* ---------- 5. seams — raccords sombre↔clair (v25 §3, audit §2.1.4) ------ */
+/* bande de jonction de 24 px : hairline + numéro de section mono. La
+   collision frontale dark/paper/dark devient un raccord délibéré. */
+.seam{position:relative;height:24px;display:flex;align-items:center;justify-content:space-between;padding-inline:var(--margin)}
+.seam-num{font-family:var(--mono);font-size:var(--fs-meta);font-weight:500;letter-spacing:var(--tracking-meta);text-transform:uppercase}
+.seam-rule{flex:1;height:1px;margin-inline:1.2rem}
+.seam--in{background:var(--ink)}
+.seam--in .seam-num{color:var(--txt-d-3)}
+.seam--in .seam-rule{background:var(--hairline)}
+.seam--out{background:var(--paper)}
+.seam--out .seam-num{color:var(--taupe-deep)}
+.seam--out .seam-rule{background:var(--hairline-l)}
+[data-theme="light"] .seam--in{background:var(--paper)}
+[data-theme="light"] .seam--in .seam-num{color:var(--taupe-deep)}
+[data-theme="light"] .seam--in .seam-rule{background:var(--hairline-l)}
+[data-theme="light"] .seam--out{background:var(--surface-0)}
+[data-theme="light"] .seam--out .seam-num{color:var(--ink-3)}
+[data-theme="light"] .seam--out .seam-rule{background:var(--line-1)}
+
+/* ---------- 6. affordances méga (v25 §5.1c/d, audit §3.2.6) -------------- */
+/* chevron ▾ TOUJOURS visible sur les onglets ouvrables (l'affordance ne se
+   révèle plus au survol) ; rotation 180° à l'ouverture = état lisible. */
+.v23 .nav-item>summary>a .nav-caret{opacity:.55;transition:transform var(--dur-fast) var(--ease-ui)}
+.v23 .nav-item[open]>summary>a .nav-caret{transform:rotate(180deg)}
+.mega{transition:opacity var(--dur-nav) var(--ease-nav),transform var(--dur-nav) var(--ease-nav),visibility var(--dur-nav)}
+.mega-role{
+  font-family:var(--mono);font-size:var(--fs-meta);font-weight:500;
+  letter-spacing:var(--tracking-meta);text-transform:uppercase;color:var(--txt-d-3);
+  margin:0 0 .9rem;padding-bottom:.65rem;border-bottom:1px solid var(--hairline);
+}
+[data-theme="light"] .mega-role{color:var(--ink-3);border-color:var(--hairline-l)}
+/* bande de fermeture : libellé A–Z à gauche, UNE action ↗ à droite — les deux
+   flèches indiscernables (audit §2.2.9) n'existent plus dans le markup. */
+
+/* ---------- 7. drawer mobile densifié (v25 §7, audit §3.2.7) ------------- */
+.nav-sub{display:none}
+@media (max-width:1049.98px){
+  .nav-sub{
+    display:block;font-family:var(--mono);font-size:var(--fs-meta);
+    letter-spacing:.04em;color:var(--txt-d-3);margin-top:.3rem;
+  }
+  .nav-item>summary>a{flex-direction:column;align-items:flex-start;gap:.15rem}
+  /* fermeture X VISIBLE : le burger passe AU-DESSUS du voile du drawer
+     (z-index 80 < 140 le cachait — la cause réelle de l'audit) */
+  .nav-toggle{z-index:210;position:relative}
+  .drawer-links{
+    display:flex;gap:1.8rem;margin-top:1.4rem;padding-top:1.1rem;
+    border-top:1px solid var(--hairline);flex-wrap:wrap;
+  }
+  .drawer-links a{
+    display:inline-flex;align-items:center;min-height:44px;
+    font-family:var(--mono);font-size:var(--fs-meta);letter-spacing:var(--tracking-meta);
+    text-transform:uppercase;color:var(--txt-d-2);text-decoration:none;
+  }
+  .drawer-links a:hover{color:var(--txt-d)}
+  .nav-wrap{transition:opacity var(--dur-nav) var(--ease-nav),visibility var(--dur-nav)}
+  .nav-item>summary>a .nav-caret{opacity:.55}
+}
+
+/* ---------- 8. tap targets ≥ 44 px — zone tactile (v25 §7, bug bloquant) - */
+@media (max-width:759.98px){
+  .nav-item>summary>a{min-height:44px}
+  .mega ul li a{min-height:44px;display:inline-flex;align-items:center}
+  .mega-all a,.mega-panel-more{min-height:44px;display:inline-flex;align-items:center}
+  .footer-col a,.breadcrumb a,.text-link{min-height:44px;display:inline-flex;align-items:center}
+  .faq-item>summary{min-height:44px}
+  .hero-links--tool a{min-height:44px;display:inline-flex;align-items:center}
+  .widget-blog--dock .widget-blog-body{min-height:44px}
+  .widget-blog-x{width:44px;height:44px;right:.25rem}
+  .scan-mode-btn{min-height:44px;min-width:44px}
+  .drawer-links a{min-height:44px}
+  .az-bar .chip{min-height:44px}
+  .xp-tg{min-height:44px;min-width:44px}
+}
+
+/* ---------- 9. registre z-index appliqué (v25-tokens) -------------------- */
+.header{z-index:var(--z-nav)}
+.nav-wrap{z-index:var(--z-drawer)}
+.toast{z-index:var(--z-toast)}
+/* le méga vit dans le contexte de .nav-item (header) — hérite de --z-nav. */
+
+/* ---------- 10. motion — transitions aux tokens (v25-motion §7.3) ------- */
+/* les transitions touchées au 84 citent leurs tokens ; aucune valeur inline. */
+.widget-blog{transition:opacity var(--dur-reveal) var(--ease-content),transform var(--dur-reveal) var(--ease-content)}
+.drawer-links,.nav-sub{transition:color var(--dur-fast) var(--ease-ui)}
+@media (prefers-reduced-motion:reduce){
+  .hero-tool,.hero-art .widget-blog--dock,.seam,.mega,.nav-wrap,
+  .v23 .nav-item>summary>a .nav-caret{
+    transition:none!important;animation:none!important;
+  }
+  .hero-tool{opacity:1}
+  .hero-art .widget-blog--dock{opacity:1;transform:none}
+}
+
+/* ---------- 11. modules M1–M4 (v25-modules.md — implémentation 84) ------- */
+/* Composants autonomes data-module, dégradés sans JS en table data. Chaque
+   module déclare sa source (data-source id artefact + sha256) — vérifiable. */
+.mod{border:1px solid var(--hairline);border-radius:var(--r-md);background:var(--surface-1);margin-top:1.2rem}
+.mod-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap;padding:1.1rem 1.3rem .9rem;border-bottom:1px solid var(--hairline)}
+.mod-k{font-family:var(--mono);font-size:var(--fs-meta);font-weight:500;letter-spacing:var(--tracking-meta);text-transform:uppercase;color:var(--acid);display:inline-flex;align-items:center;gap:.5em}
+.mod-k::before{content:"";width:.55em;height:.55em;background:var(--acid);flex:none}
+.mod-t{font-size:var(--fs-h3);font-weight:600;margin:0}
+.mod-src{margin-left:auto;font-family:var(--mono);font-size:var(--fs-meta);color:var(--txt-d-3);letter-spacing:.04em}
+.mod-src b{color:var(--txt-d-2);font-weight:500}
+.mod-body{padding:1.1rem 1.3rem 1.3rem}
+.mod-note{font-family:var(--mono);font-size:var(--fs-meta);line-height:var(--lh-meta);color:var(--txt-d-3);letter-spacing:.04em;margin:.8rem 0 0}
+[data-theme="light"] .mod{background:var(--surface-2);border-color:var(--hairline-l)}
+[data-theme="light"] .mod-head{border-color:var(--hairline-l)}
+
+/* M1/M2 volets — listes mono + fiches ; transitions 300 ms ease-ui entre volets */
+.mod-cols{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:1.1rem}
+@media (max-width:759.98px){.mod-cols{grid-template-columns:1fr}}
+.mod-list{list-style:none;margin:0;padding:0;max-height:22rem;overflow:auto;border:1px solid var(--hairline);border-radius:var(--r-sm)}
+.mod-list li{border-bottom:1px solid var(--hairline)}
+.mod-list li:last-child{border-bottom:0}
+.mod-list button{
+  display:flex;width:100%;text-align:left;gap:.6rem;align-items:baseline;
+  padding:.6rem .8rem;background:none;border:0;cursor:pointer;
+  font-family:var(--mono);font-size:var(--fs-data);color:var(--txt-d-2);
+  transition:background var(--dur-fast) var(--ease-ui),color var(--dur-fast) var(--ease-ui);
+}
+.mod-list button:hover,.mod-list button:focus-visible{background:var(--surface-3);color:var(--txt-d)}
+.mod-list button[aria-pressed="true"]{background:var(--surface-3);color:var(--txt-d)}
+.mod-list .ml-id{color:var(--txt-d);flex:none}
+.mod-list .ml-kind{color:var(--txt-d-3);margin-left:auto;flex:none;font-size:var(--fs-meta)}
+.mod-fiche{border:1px solid var(--hairline);border-radius:var(--r-sm);padding:.9rem 1rem;min-width:0}
+.mod-fiche h4{margin:.2rem 0 .5rem;font-size:var(--fs-h4)}
+.mod-fiche dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.35rem .9rem;font-family:var(--mono);font-size:var(--fs-meta);line-height:1.5}
+.mod-fiche dt{color:var(--txt-d-3);text-transform:uppercase;letter-spacing:.06em}
+.mod-fiche dd{margin:0;color:var(--txt-d-2);word-break:break-word}
+.mod-fiche .verdict-qv{color:var(--scan-qv)}
+.mod-fiche .verdict-safe{color:var(--scan-ok)}
+/* badges d'état 77–81 (mur 78 rendu visuel) — jamais promus l'un en l'autre */
+.st-conf{display:inline-flex;align-items:center;gap:.45em;font-family:var(--mono);font-size:var(--fs-meta);font-weight:600;color:var(--scan-ok);border:1px solid var(--scan-ok);border-radius:999px;padding:.1rem .55rem}
+.st-potential{display:inline-flex;align-items:center;gap:.45em;font-family:var(--mono);font-size:var(--fs-meta);font-weight:600;color:var(--taupe);border:1px dashed var(--taupe);border-radius:999px;padding:.1rem .55rem}
+.st-inferred{display:inline-flex;align-items:center;gap:.45em;font-family:var(--mono);font-size:var(--fs-meta);font-style:italic;color:var(--sand);border:1px solid var(--sand);border-radius:999px;padding:.1rem .55rem}
+/* angles morts CBOM — panneau de tête (la discipline 78 rendue visible) */
+.mod-blind{background:var(--band-2);border-left:3px solid var(--olive);padding:.8rem 1rem;margin-top:1rem;border-radius:0 var(--r-sm) var(--r-sm) 0}
+.mod-blind-h{font-family:var(--mono);font-size:var(--fs-meta);font-weight:600;letter-spacing:var(--tracking-meta);text-transform:uppercase;color:var(--txt-d-2);margin:0 0 .4rem}
+.mod-blind p{margin:0;font-size:var(--fs-body-s);color:var(--txt-d-2);line-height:1.5}
+[data-theme="light"] .mod-blind{background:var(--surface-3)}
+
+/* M2 — path walker SVG : arêtes par état */
+.mod-svg{width:100%;height:auto;display:block}
+.mod-edge{stroke:var(--taupe);stroke-dasharray:4 4;fill:none;transition:stroke var(--dur-fast) var(--ease-ui)}
+.mod-edge--confirmed{stroke:var(--scan-ok);stroke-dasharray:none}
+.mod-node{fill:var(--surface-3);stroke:var(--hairline);rx:6}
+.mod-node--sel{stroke:var(--accent);stroke-width:2}
+.mod-node-lbl{font-family:var(--mono);font-size:11px;fill:var(--txt-d-2)}
+.mod-rail{border-top:1px solid var(--hairline);margin-top:1rem;padding-top:.9rem}
+.mod-rail ol{margin:0;padding-left:1.2rem;font-family:var(--mono);font-size:var(--fs-meta);line-height:1.7;color:var(--txt-d-2)}
+.mod-rail li{margin:.25rem 0}
+.mod-rail b{color:var(--txt-d);font-weight:500}
+.mod-rail .hop-state{color:var(--taupe)}
+.mod-rail .hop-state--confirmed{color:var(--scan-ok)}
+
+/* M3 — frise d'états verticale : proposed → journal humain → approved → stale */
+.mod-flow{display:flex;flex-direction:column;gap:0;list-style:none;margin:0;padding:0}
+.mod-step{display:grid;grid-template-columns:minmax(0,110px) 1fr;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--hairline);align-items:start}
+.mod-step:last-child{border-bottom:0}
+.mod-step-k{font-family:var(--mono);font-size:var(--fs-meta);letter-spacing:.05em;text-transform:uppercase;color:var(--txt-d-3)}
+.mod-step-b{border-radius:var(--r-sm);border:1px solid var(--hairline);padding:.7rem .9rem;background:var(--surface-2)}
+.mod-step-b p{margin:0;font-size:var(--fs-body-s);color:var(--txt-d-2);line-height:1.55}
+.mod-step-b .who{font-family:var(--mono);font-size:var(--fs-meta);color:var(--txt-d);letter-spacing:.04em}
+.mod-step--approved .mod-step-b{border-color:var(--scan-ok)}
+.mod-step--stale .mod-step-b{border-color:var(--sand);opacity:.85}
+.mod-step--stale .mod-step-b .who{text-decoration:line-through;color:var(--sand)}
+.mod-step--blocked .mod-step-b{border-color:var(--scan-err)}
+.mod-step--human{background:var(--band-2);border-left:3px solid var(--olive);border-radius:0 var(--r-sm) var(--r-sm) 0}
+
+/* M4 — séquenceur : rail horizontal scrollable + connecteurs */
+.mod-rail-seq{display:flex;gap:.5rem;overflow-x:auto;padding:.6rem .2rem 1rem;scroll-snap-type:x proximity}
+.mod-seq-card{
+  flex:none;min-width:9.5rem;scroll-snap-align:start;
+  border:1px solid var(--hairline);border-radius:var(--r-sm);
+  padding:.6rem .75rem;background:var(--surface-2);
+  font-family:var(--mono);font-size:var(--fs-meta);line-height:1.6;
+}
+.mod-seq-card b{display:block;color:var(--accent);font-size:var(--fs-meta);letter-spacing:.08em}
+.mod-seq-card .ok{color:var(--scan-ok)}
+.mod-seq-card .bl{color:var(--scan-err)}
+.mod-seq-card[aria-pressed="true"]{border-color:var(--accent)}
+.mod-seq-fiche{border-top:1px solid var(--hairline);margin-top:.9rem;padding-top:.9rem}
+.mod-seq-fiche dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.3rem .9rem;font-family:var(--mono);font-size:var(--fs-meta);line-height:1.6}
+.mod-seq-fiche dt{color:var(--txt-d-3);text-transform:uppercase;letter-spacing:.06em}
+.mod-seq-fiche dd{margin:0;color:var(--txt-d-2);word-break:break-word}
+
+/* légende modules — vocabulaire contrôlé (mur 78/80/81 rendu lisible) */
+.mod-legend{display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--hairline);font-family:var(--mono);font-size:var(--fs-meta);color:var(--txt-d-3)}
+[data-theme="light"] .mod-list,[data-theme="light"] .mod-fiche,[data-theme="light"] .mod-step-b,
+[data-theme="light"] .mod-seq-card,[data-theme="light"] .mod-rail,[data-theme="light"] .mod-legend{border-color:var(--hairline-l)}
+[data-theme="light"] .mod-list li{border-color:var(--hairline-l)}
+[data-theme="light"] .mod-step{border-color:var(--hairline-l)}
+
+/* chaîne 77→81 + table data (composants des modules, chantier 84) */
+.chain{display:flex;gap:.5rem;flex-wrap:wrap;align-items:stretch;margin-top:.4rem}
+.chain-node{flex:1 1 10rem;border:1px solid var(--hairline);border-radius:var(--r-sm);
+  padding:.7rem .8rem;background:var(--surface-2);display:flex;flex-direction:column;gap:.2rem;min-width:0}
+.chain-n{font-family:var(--mono);font-size:var(--fs-meta);letter-spacing:.08em;color:var(--acid)}
+.chain-node b{font-size:var(--fs-body-s);color:var(--txt-d)}
+.chain-node span:last-child{font-size:var(--fs-meta);line-height:1.45;color:var(--txt-d-3)}
+[data-theme="light"] .chain-node{background:var(--surface-3);border-color:var(--hairline-l)}
+.table-wrap{overflow-x:auto}
+.table-data{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:var(--fs-data)}
+.table-data th{font-family:var(--mono);font-size:var(--fs-meta);letter-spacing:var(--tracking-meta);
+  text-transform:uppercase;color:var(--txt-d-3);text-align:left;padding:.5rem .8rem;border-bottom:1px solid var(--hairline)}
+.table-data td{padding:.45rem .8rem;border-bottom:1px solid var(--hairline);color:var(--txt-d-2);vertical-align:top}
+.table-data td code{color:var(--txt-d)}
+[data-theme="light"] .table-data th,[data-theme="light"] .table-data td{border-color:var(--hairline-l)}
+
+/* M1 fiches pré-rendues (bascule de visibilité — pas de rendu client) */
+.mod-lh{font-family:var(--mono);font-size:var(--fs-meta);letter-spacing:.08em;
+  text-transform:uppercase;color:var(--txt-d-3);margin:0 0 .4rem}
+.mod-fiche-set .mod-lh{margin-top:1rem}
+.mod-fiche-set{border:1px solid var(--hairline);border-radius:var(--r-sm);padding:.9rem 1rem;min-width:0}
+.mod-fiche-set .table-wrap{margin-top:.4rem}
+[data-theme="light"] .mod-fiche-set{border-color:var(--hairline-l)}
+
+/* M2 path rail + SVG états (complément chantier 84) */
+.mod-path{border:1px solid var(--hairline);border-radius:var(--r-sm);margin-bottom:.5rem;background:var(--surface-2)}
+.mod-path.is-on{border-color:var(--accent)}
+.mod-path-k{font-family:var(--mono);font-size:var(--fs-meta);letter-spacing:.08em;text-transform:uppercase;color:var(--txt-d)}
+.mod-path button{display:flex;flex-direction:column;gap:.15rem;width:100%;text-align:left;background:none;border:0;
+  padding:.55rem .75rem;cursor:pointer;font-family:var(--mono);font-size:var(--fs-meta);color:var(--txt-d-2)}
+.mod-path button:hover{color:var(--txt-d)}
+.mod-rail-hops{margin:0;padding:.45rem .75rem .6rem 1.4rem;border-top:1px solid var(--hairline);
+  font-family:var(--mono);font-size:var(--fs-meta);line-height:1.7;color:var(--txt-d-2);word-break:break-word}
+.mod-edge--on{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:none!important}
+.mod-node--src rect{fill:var(--acid)}
+.mod-node--src + text{fill:var(--txt-d)}
+svg.hide-inferred line.mod-edge:not(.mod-edge--confirmed){opacity:.12}
+[data-theme="light"] .mod-path{background:var(--surface-3);border-color:var(--hairline-l)}
+[data-theme="light"] .mod-path.is-on{border-color:var(--ink-1)}
+[data-theme="light"] .mod-rail-hops{border-color:var(--hairline-l)}
+
+/* ---------- v25 correctifs VLM (WALL 2, repasse 1) — chantier 84 --------- */
+/* (a) drawer-links : la rangée secondaire est un composant DRAWER — cachée
+   sur desktop (sans règle de base, elle s'affichait dans la pill v23). */
+.drawer-links{display:none}
+/* (b) la pilule navbar n'est plus l'acide : v25 §1 — l'acide est LA
+   conversion de l'écran (contenu) ; le chrome revient au neutre ivoire avec
+   sa cellule noire + glyphe (signature SCR-004 conservée). Le mur
+   « deux acides visibles = bug » devient réel sur chaque page convertie. */
+.v23 .header .btn-acid{background:var(--ink-1);color:var(--on-accent)}
+.v23 .header .btn-acid::after{background-color:var(--accent-ink);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fcff55' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E")}
+.v23 .header .btn-acid:hover{background:var(--accent-hi)}
+.v23 .header .btn-acid:hover::after{background-color:var(--cell-dark)}
+[data-theme="light"] .v23 .header .btn-acid{background:var(--ink-1)}
+[data-theme="light"] .v23 .header .btn-acid:hover{background:#2a2620}
+/* (c) seam DANS la section vision : posée sur le bord BAS de la bande média
+   v23 (top = --vision-band-h) — la jonction band→papier, la vraie collision. */
+.v23 .vision-sec{--vision-band-h:21rem}
+.vision-sec .seam--in{position:absolute;top:var(--vision-band-h);left:0;right:0;
+  height:24px;background:transparent;z-index:2}
+.vision-sec .seam--in .seam-num{color:var(--taupe-deep)}
+.vision-sec .seam--in .seam-rule{background:var(--taupe-deep);opacity:.55}
+[data-theme="light"] .vision-sec .seam--in .seam-num{color:var(--taupe)}
+[data-theme="light"] .vision-sec .seam--in .seam-rule{background:var(--taupe)}
+/* (d) M1 : la liste d'actifs s'ajuste à son contenu (le témoin porte 2
+   actifs — une fenêtre 22rem laissait un grand vide, défaut VLM). */
+.mod-list{max-height:none;overflow:visible}
+
+/* ---------- v25 correctifs WALL 2 (repasse 1, suite) : tap targets ≥44px -- */
+/* La mesure v25 : 58 éléments < 44px au 375 — bug bloquant du 84. Cette passe
+   couvre les récalcitrants mesurés (skip, brand, ht-cta, join-roles, chips
+   contact, boutons/listes/select des modules). */
+@media (max-width:759.98px){
+  .skip{min-height:44px;display:inline-flex;align-items:center}
+  .brand{min-height:44px;display:inline-flex;align-items:center}
+  .ht-cta{min-height:44px;display:flex;align-items:center}
+  .join-roles{min-height:44px;display:inline-flex;align-items:center}
+  .chip-route{min-height:44px;display:inline-flex;align-items:center}
+  .mod-list button{min-height:44px}
+  .mod-select{min-height:44px}
+  .lang-switch{min-height:44px;display:inline-flex;align-items:center}
+  .theme-toggle{min-height:44px;min-width:44px}
+}
+/* drawer-links : la base display:none arrive APRÈS la media query — la
+   spécificité du sélecteur scoped règle l'ordre de cascade. */
+@media (max-width:1049.98px){
+  .nav-wrap .drawer-links{display:flex}
+}
+
+/* ---------- v25 correctifs contraste AA (WALL 3 — paires nouvelles) ------- */
+/* (a) seam--out : le numéro passe en encre lisible sur papier (taupe-deep
+   était à 2.44:1) — marqueur décoratif, mais lisible reste mieux. */
+.seam--out .seam-num{color:var(--txt-l-2)}
+.seam--out .seam-rule{opacity:.7}
+/* (b) acide JAMAIS posé sur fond clair (v24 interdit + AA) : kicker module
+    et numéro de couche repassent en encre en thème clair, le carré garde
+    l'acide cerclé d'encre (signature visible sur papier). */
+[data-theme="light"] .mod-k{color:var(--ink-3)}
+[data-theme="light"] .mod-k::before{background:var(--acid);box-shadow:0 0 0 1px var(--ink-3)}
+[data-theme="light"] .chain-n{color:var(--ink-3)}
+[data-theme="light"] .mod-path-k{color:var(--ink-3)}
+[data-theme="light"] .mod-seq-card b{color:var(--ink-2)}
+[data-theme="light"] .hop-state--confirmed{color:var(--scan-ok)}
+[data-theme="light"] .hop-state--potential{color:var(--taupe-deep)}
+[data-theme="light"] .hop-state--inferred{color:var(--gibson)}

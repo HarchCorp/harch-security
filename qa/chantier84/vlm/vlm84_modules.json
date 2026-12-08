@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```json\n{\"donnees_visibles\": true, \"meta_source_visible\": true, \"etats_distinguish\": true, \"layout_lisible\": true, \"defauts\": [\"Zone quasi vide dans le volet gauche : la liste d'actifs ne montre qu'un seul item (asset:fedcba987654) suivi d'un grand espace sombre sur ~600px, au lieu d'une liste dense d'actifs mono\", \"Ligne d'entête de fenêtre coupée en haut du capture (bord supérieur tronqué, fragment jaune flottant en haut à droite)\", \"Aucun actif en état 'confirmed' visible dans le capture : seul le badge 'inferred' (pointillé) est observable, la distinction confirmé/inféré ne peut être pleinement vérifiée\", \"Empreinte sha256 complète non affichée dans la fiche (seulement dans le texte witness, tronqué à 'be05fcfc5')\", \"Indentation excessive/erratique des champs de la fiche (id, kind, location...) gaspillant la largeur du volet droit\"]}\n```",
+        "reasoning_content": "Data visible: yes. Meta source: witness text mentions date 2026-12-08, sha256 \"be05fcfc5\" — yes. States distinguished: inferred badge shown; confirmed? Only inferred visible in relation table; but requirement confirmed=green filled vs inferred dashed. Only inferred visible — confirmed not shown. Layout: left pane asset list appears mostly empty (huge dark area below asset:fedcba987654) — but \"Select an asset\" hint. Large empty space. Also top cut elements. Judgment: layout readable but left pane mostly empty — violation (a) \"sans zone vide\". So donnees_visibles true (fiche has data), layout_lisible true? Defects: large empty zone in left list. etats_distinguish: inferred badge styled dashed; confirmed badge not visible in capture — I'd say true partially? Only inferred shown; can't verify confirmed. I'll mark true since inferred badge distinct, but note defect.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796756097,
+  "id": "20261209025447a1f87bdd97894370",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261209025447a1f87bdd97894370",
+  "usage": {
+    "completion_tokens": 445,
+    "completion_tokens_details": {
+      "reasoning_tokens": 200
+    },
+    "prompt_tokens": 2867,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3312
+  }
+}

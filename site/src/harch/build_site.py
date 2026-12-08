@@ -864,7 +864,9 @@ def render_home(loc):
                        u(loc, "/pqc-assessment"), hero_cta_secondary,
                        news, art=T.hero_terminal(loc))
     # 2 — vision statement (light) — l'identité, PQC d'abord
-    body += T.vision_section(loc, vision)
+    # v25 : raccord sombre→clair en bande de jonction 24 px (numéro mono 02 —
+    # le hero est l'écran 1, la vision l'écran 2 du récit home).
+    body += T.vision_section(loc, vision, num="02")
     # — sections numérotées, système du centre de connaissances (pqc-sec)
     _n = [0]
     def _num(title, inner, cls="", sub=None):
@@ -1119,14 +1121,18 @@ def render_products_hub(loc):
         prods_by_group.setdefault(p["group"], []).append(p)
     cap_l = "capabilities" if loc == "en" else "capacités"
     dom_rows = [(GROUPS[g][loc == "fr"], "%d %s" % (len(prods_by_group.get(g, [])), cap_l)) for g in GROUPS]
-    # v23 pass 9 (SCR-003) : ancres de domaines ↘ bas-droite du hero
-    domain_anchor_slugs = list(GROUPS)[:4]
-    domain_anchors = [(GROUPS[g][loc == "fr"], u(loc, "/products/" + g)) for g in domain_anchor_slugs]
+    # v25 (chantier 84, audit §2.2.7/§3.2.8) : plus d'ancres de domaines dans
+    # le hero (duplication mega/raccourcis supprimée — le mega porte
+    # l'exploration par domaine) ; la conversion du hub = le scan GRATUIT
+    # (ACIDE) ; la branche spécialisée ↗ reste l'unique second lien.
+    scan_l = "Free TLS scan" if loc == "en" else "Scan TLS gratuit"
+    branch_l = "The specialized branch" if loc == "en" else "La branche spécialisée"
     body = hero(loc, "", h1_title,
                 "Complete capability coverage across seven security domains." if loc == "en" else "Une couverture complète sur sept domaines de sécurité.",
-                u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["contact"],
+                u(loc, "/pqc-scan"), scan_l,
+                u(loc, "/pqc"), branch_l,
                 scene="real-dunes", hero_cls="page-hero--caps",
-                anchors=domain_anchors)  # v23 pass 16 (SCR-003) : pas d'eyebrow dans le hero — il descend dans la colonne de contenu
+                primary_acid=True)  # v23 pass 16 (SCR-003) : pas d'eyebrow dans le hero — il descend dans la colonne de contenu
     # Axe 2 : note de statut honnête sur le hub aussi — le catalogue décrit le
     # programme en cours d'ingénierie, pas une offre en exploitation.
     if loc == "fr":
@@ -1137,7 +1143,10 @@ def render_products_hub(loc):
         hub_st = ("This catalog describes the Harch Security program as it is being engineered: every domain and "
                   "capability is specified; none is in commercial operation yet. Current engagements run through "
                   "our team on a defined scope, with written deliverables.")
-    body += ('<section class="section status-band" aria-label="Status"><div class="container">'
+    # v25 (audit §2.2.7) : le RÉORDONNEMENT — l'index A–Z passe SOUS le hero
+    # (le premier viewport montre l'index, pas le bandeau STATUS qui ne
+    # domine plus l'écran) ; la bande honnêteté descend sous l'index.
+    status_html = ('<section class="section status-band" aria-label="Status"><div class="container">'
              '<div class="status-in"><span class="status-k">%s</span>'
              '<div><p class="status-t">%s</p><p class="status-d">%s</p></div></div></section>') % (
         esc(("Statut" if loc == "fr" else "Status")),
@@ -1165,6 +1174,8 @@ def render_products_hub(loc):
                   '<ul class="caps-list">%s</ul></div></div></section>') % (
         esc(caps_k), esc(caps_h), caps_rows)
     body += caps_intro
+    # v25 : la bande honnêteté suit l'index (elle ne domine plus le viewport 1)
+    body += status_html
     # Chantier 71 : la page produit pilote (scanner PQC, outil réel) est
     # présentée en tête du hub — c'est la seule capacité EN LIGNE aujourd'hui,
     # elle doit être découvrable ici.
@@ -1446,11 +1457,14 @@ def render_solutions_hub(loc):
           else "Des résultats qui tiennent, sur tout le patrimoine.")
     # v23 pass 9 (SCR-007) : pas de sous-titre — la référence passe du titre
     # au bouton ; le claim vit dans les sections suivantes.
+    # v25 (chantier 84) : conversion du hub = « Request a conversation »
+    # (ACIDE) — les 8 scénarios se parcourent, la conversation engage.
+    conv_l = "Request a conversation" if loc == "en" else "Demander une conversation"
     body = hero(loc, "Solutions", sol_h1,
                 "",
+                u(loc, "/contact"), conv_l,
                 u(loc, "/get-started"), ("Learn more" if loc == "en" else "En savoir plus"),
-                u(loc, "/contact"), ui["buttons"]["contact"],
-                scene="sky", hero_cls="page-hero--center")
+                scene="sky", hero_cls="page-hero--center", primary_acid=True)
     # Chantier 45 (axe 2) : bandeau de statut honnête sur le hub solutions —
     # même règle que les hubs produits/services (constat de l'audit 2026-12-04 :
     # solutions et secteurs étaient les seules familles sans étiquette).
@@ -1547,11 +1561,14 @@ def render_solution(loc, s):
 def render_industries_hub(loc):
     ui = C.UI[loc]
     ind_rows = [(i[loc]["title"], "profiled" if loc == "en" else "profilé") for i in INDUSTRIES[:7]]
+    # v25 : conversion du hub secteurs = le scan gratuit (ACIDE).
+    scan_l = "Free TLS scan" if loc == "en" else "Scan TLS gratuit"
     body = hero(loc, "Industries" if loc == "en" else "Secteurs", C.UI[loc]["nav"]["industries"],
                 "Security shaped by sector: threat profile, regulation and operational reality." if loc == "en" else "Une sécurité façonnée par le secteur : profil de menaces, réglementation et réalité opérationnelle.",
-                u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/solutions"), ui["buttons"]["see_all_solutions"],
+                u(loc, "/pqc-scan"), scan_l, u(loc, "/solutions"), ui["buttons"]["see_all_solutions"],
                 art=T.console_art(loc, "Secteurs profilés" if loc == "fr" else "Sectors profiled", ind_rows, live=False), film="4377018",
-                proof=["%d sectors" % len(INDUSTRIES) if loc == "en" else "%d secteurs" % len(INDUSTRIES)])
+                proof=["%d sectors" % len(INDUSTRIES) if loc == "en" else "%d secteurs" % len(INDUSTRIES)],
+                primary_acid=True)
     # Chantier 45 (axe 2) : bandeau de statut honnête sur le hub secteurs —
     # même règle que les autres hubs (constat de l'audit 2026-12-04).
     if loc == "fr":
@@ -1751,7 +1768,8 @@ def render_services_hub(loc):
                 u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/get-started"), ui["topbar"]["get_started"],
                 art=T.console_art(loc, "Services par étape" if loc == "fr" else "Services by stage", svc_rows, live=False), film="1085656",
                 proof=["%d services" % len(SERVICES) if loc == "en" else "%d services" % len(SERVICES),
-                       "5 stages" if loc == "en" else "5 étapes"])
+                       "5 stages" if loc == "en" else "5 étapes"],
+                primary_acid=True)  # v25 : « Request a conversation » = la conversion (ACIDE)
     body += _service_journey(loc)
     # Chantier 76 : le catalogue — 10 services en RANGÉES (v24 : un catalogue =
     # des lignes). Ferme l'orphelin de la 10e carte en grille 3 colonnes.
@@ -2358,7 +2376,9 @@ def contact_form(loc, d):
             '</div></div>'
             '<div class="cform-foot">'
             '<button type="button" class="btn btn-ghost" data-cform-back hidden><span>%s</span></button>'
-            '<button type="submit" class="btn btn-primary btn-lg" data-cform-submit aria-label="%s"><span>%s</span></button>'
+            # v25 (chantier 84) : « Send » = l'ACIDE unique de la page contact
+            # (la conversion de l'écran — v25-pages.json /en/contact).
+            '<button type="submit" class="btn btn-acid btn-lg" data-cform-submit aria-label="%s"><span>%s</span></button>'
             '<p class="cform-note">%s</p>'
             '</div>'
             '</form>'
@@ -2548,7 +2568,9 @@ def render_get_started(loc):
     d = M.GET_STARTED[loc]; ui = C.UI[loc]
     hrefs = {"demo": u(loc, "/contact"), "scope": u(loc, "/contact"), "incident": u(loc, "/services/incident-response")}
     lc = [(hrefs[c[2]], c[0], c[1]) for c in d["cards"]]
-    body = hero(loc, "Get started" if loc == "en" else "Démarrer", d["title"], d["claim"], u(loc, "/contact"), ui["buttons"]["contact"], film="3141207")
+    # v25 : la porte primaire de get-started = le scan 30 s (ACIDE).
+    scan_l = "Scan one endpoint free" if loc == "en" else "Scanner un point de terminaison"
+    body = hero(loc, "Get started" if loc == "en" else "Démarrer", d["title"], d["claim"], u(loc, "/pqc-scan"), scan_l, u(loc, "/contact"), ui["buttons"]["contact"], film="3141207", primary_acid=True)
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
     body += section("Three ways to move" if loc == "en" else "Trois façons d'avancer", link_cards(lc))
     # Axe 5 : honnêteté de conversion — la démo montre le programme en cours
@@ -2623,7 +2645,10 @@ def render_404():
 <h1 class="t-page-s">Page not found · Page introuvable</h1>
 <p class="tip">The page you requested does not exist. · La page demandée n'existe pas.</p>
 <div class="cta-actions">
-<a class="btn btn-primary" href="/en/"><span>English site</span></a>
+<!-- v25 (chantier 84) : la route de rattrapage = le SCAN (l'instrument, ACIDE) ;
+     home et contact restent disponibles — ton instrument, pas ton catalogue. -->
+<a class="btn btn-acid" href="/en/pqc-scan"><span>Free TLS scan</span></a>
+<a class="btn btn-outline" href="/en/"><span>English site</span></a>
 <a class="btn btn-outline" href="/fr/"><span>Site en français</span></a>
 <a class="btn btn-outline" href="/en/contact"><span>Contact</span></a>
 </div>

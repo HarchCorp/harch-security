@@ -1,0 +1,3 @@
+```json
+{"donnees_visibles": true, "meta_source_visible": true, "etats_distinguish": true, "layout_lisible": true, "defauts": ["Étiquettes du graphe SVG qui se chevauchent (ex. 'sys:legacy.tas…', 'asset:lab:.1024.pem' masqués par d'autres nœuds)", "Aucun état 'inferred' visible avec badge distinctif : tous les chemins affichent 'confirmed' et 0 inferred hops, donc la distinction confirmé/infirmé n'est pas démontrée à l'écran", "Grand espace vide sous le graphe à gauche (zone non exploitée sous le checkbox 'hide inferred')", "Empreinte sha256 tronquée dans la méta source ('b53e05bd57d5…') sans moyen visible de l'étendre"]}
+```

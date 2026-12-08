@@ -269,17 +269,20 @@ def _nav(loc, path=""):
         esc(g0_name), esc(g0_desc), panel_rows,
         u(loc, "/products/" + g0), esc(know))
     all_label = ui["footer"]["all_products"]
-    # Chantier 30 : la branche Cryptographic Intelligence vit à côté du
-    # catalogue — deuxième lien de la bande de fermeture, comme le méga
-    # Solutions associe « toutes les solutions » et « tous les secteurs ».
+    # v25 (master §5.1a, audit §2.2.8) : Post-Quantum = l'entrée CANONIQUE de la
+    # branche Cryptographic Intelligence — le mega Products n'exporte plus
+    # qu'un lien « the specialized branch ↗ » vers la MÊME destination (/pqc),
+    # jamais deux libellés pour la même chose ; plus de double flèche ↗↘
+    # indiscernable (§2.2.9) : le bandeau garde l'A–Z à gauche, UNE action ↗ à
+    # droite (§5.1d).
     if loc == "fr":
-        branch_l = "Intelligence cryptographique"
+        branch_l = "La branche spécialisée"
     else:
-        branch_l = "Cryptographic Intelligence"
+        branch_l = "The specialized branch"
     all_row = ('<div class="mega-all"><a class="mega-all-main" href="%s">%s</a>'
                '<a href="%s">%s <span aria-hidden="true">↗</span></a></div>') % (
         u(loc, "/products"), esc(all_label),
-        u(loc, "/crypto-intelligence"), esc(branch_l))
+        u(loc, "/pqc"), esc(branch_l))
     products_mega = ('<div class="mega mega-prod">'
                      '<div class="mega-split"><ul class="mega-list">%s</ul>%s</div>'
                      '%s</div>') % ("".join(list_items), panel, all_row)
@@ -357,9 +360,12 @@ def _nav(loc, path=""):
         q2h = "Act"
         q2 = [("Free TLS scan", "pqc-scan"), ("PQC assessment — published fees", "pqc-assessment"), ("Migration roadmap", "pqc/roadmap"), ("A TLS lab, step by step", "pqc/tutorial"), ("Clouds, compared", "pqc/cloud")]
         q_all = "The knowledge center"; q_sec = "Cryptographic Intelligence"
-    q_band = ('<div class="mega-all"><a class="mega-all-main" href="%s">%s</a>'
-              '<a href="%s">%s <span aria-hidden="true">↗</span></a></div>') % (
-        u(loc, "/pqc"), esc(q_all), u(loc, "/crypto-intelligence"), esc(q_sec))
+    # v25 (§5.1a/d) : Post-Quantum est l'entrée canonique de la branche — le
+    # bandeau du mega PQC porte l'action UNIQUE du centre (plus de second
+    # lien ↗ vers /crypto-intelligence : deux sémantiques pour la même
+    # entrée, l'incohérence mesurée à l'audit §2.2.8).
+    q_band = ('<div class="mega-all"><a class="mega-all-main" href="%s">%s</a></div>') % (
+        u(loc, "/pqc"), esc(q_all))
     pqc_mega = (
         '<div class="mega mega-two"><div class="mega-cols">'
         '<div class="mega-col"><p class="mega-col-h">%s</p><ul>%s</ul></div>'
@@ -395,11 +401,21 @@ def _nav(loc, path=""):
 
     # v23 pass 9 (SCR-004/006) : navbar référence = liens simples.
     # Chantier 55 : Post-quantum en tête — la branche est le sujet du site.
-    def item(label, href, mega, current=False, open_rest=False):
+    # v25 (chantier 84, master §5.1) : chaque onglet ouvrable porte son rôle
+    # explicite (une ligne en tête du mega) ; le drawer mobile affiche un
+    # sous-indice par entrée (.nav-sub, masqué sur desktop).
+    def item(label, href, mega, current=False, open_rest=False, sub=None, role=None):
         cur = ' is-current' if current else ''
         op = ' open' if open_rest else ''
-        return ('<details class="nav-item%s"%s data-nav><summary><a href="%s">%s%s</a></summary>%s</details>'
-                % (cur, op, esc(href), esc(label), _CARET, mega))
+        sub_html = ('<span class="nav-sub">%s</span>' % esc(sub)) if sub else ''
+        role_html = ('<p class="mega-role">%s</p>' % esc(role)) if role else ''
+        if role_html and mega:
+            if 'mega-cols">' in mega:
+                mega = mega.replace('<div class="mega-cols">', role_html + '<div class="mega-cols">', 1)
+            elif 'mega-split">' in mega:
+                mega = mega.replace('<div class="mega-split">', role_html + '<div class="mega-split">', 1)
+        return ('<details class="nav-item%s"%s data-nav><summary><a href="%s">%s%s%s</a></summary>%s</details>'
+                % (cur, op, esc(href), esc(label), sub_html, _CARET, mega))
 
     def _cur(prefix):
         p = path or ""
@@ -407,20 +423,40 @@ def _nav(loc, path=""):
 
     # Chantier 73 : lien direct vers le manifeste de la plateforme
     # (page /platform — les 7 modules et leurs maturités réelles).
+    # v25 : PAS de caret — lien simple ; l'affordance chevron ▾ reste
+    # réservée aux onglets ouvrables (master §5.1c). Sous-indice drawer.
     platform_link = ('<details class="nav-item%s" data-nav><summary>'
-                     '<a href="%s">%s</a></summary></details>'
+                     '<a href="%s">%s<span class="nav-sub">%s</span></a></summary></details>'
                      % (' is-current' if _cur("/platform") else '',
-                        u(loc, "/platform"), esc(ui["nav"]["platform"])))
+                        u(loc, "/platform"), esc(ui["nav"]["platform"]),
+                        esc("the 77–81 machine" if loc == "en" else "la machine 77–81")))
+    if loc == "fr":
+        _r_pqc = "La branche spécialisée — centre de connaissances, normes, scan gratuit"
+        _r_prods = "Sept domaines de sécurité — en développement, aucun en exploitation commerciale"
+        _r_sol = "Huit scénarios cartographiés sur votre situation"
+        _r_svc = "Évaluer, transformer, opérer — la méthode d'engagement"
+        _r_res = "Glossaire, blog, documentation"
+    else:
+        _r_pqc = "The specialized branch — knowledge center, standards, free scan"
+        _r_prods = "Seven security domains — in development, none in commercial operation"
+        _r_sol = "Eight scenario packages mapped to your situation"
+        _r_svc = "Assess, transform, operate — the engagement method"
+        _r_res = "Glossary, blog, documentation"
     return ('<nav class="nav" aria-label="Main">' +
             item(ui["nav"]["post_quantum"], u(loc, "/pqc"), pqc_mega,
                  current=_cur("/pqc") or path == "/crypto-intelligence",
-                 open_rest=(path == "/pqc")) +
+                 open_rest=(path == "/pqc"),
+                 sub="13 pages — EN/FR", role=_r_pqc) +
             platform_link +
             item(ui["nav"]["products"], u(loc, "/products"), products_mega,
-                 current=_cur("/products"), open_rest=(path == "/products")) +
-            item(ui["nav"]["solutions"], u(loc, "/solutions"), solutions_mega, current=_cur("/solutions")) +
-            item(ui["nav"]["services"], u(loc, "/services"), services_mega, current=_cur("/services")) +
-            item(ui["nav"]["resources"], u(loc, "/resources"), resources_mega, current=_cur("/resources")) +
+                 current=_cur("/products"), open_rest=(path == "/products"),
+                 sub=("7 domains" if loc == "en" else "7 domaines"), role=_r_prods) +
+            item(ui["nav"]["solutions"], u(loc, "/solutions"), solutions_mega, current=_cur("/solutions"),
+                 sub=("8 scenarios + 9 industries" if loc == "en" else "8 scénarios + 9 secteurs"), role=_r_sol) +
+            item(ui["nav"]["services"], u(loc, "/services"), services_mega, current=_cur("/services"),
+                 sub=("10 services" if loc == "en" else "10 services"), role=_r_svc) +
+            item(ui["nav"]["resources"], u(loc, "/resources"), resources_mega, current=_cur("/resources"),
+                 sub=("glossary · blog · docs" if loc == "en" else "glossaire · blog · docs"), role=_r_res) +
             '</nav>')
 
 def _header(loc, path=""):
@@ -430,6 +466,10 @@ def _header(loc, path=""):
     # v23 pass 9 : pill flottante = liens centrés ; à droite, seul le petit
     # split acide (Join us référence → notre « Get started »). Pas de loupe
     # (Ctrl+K reste actif), pas de lien contact redondant.
+    # v25 (chantier 84, master §7) : le drawer est DENSIFIÉ — sous chaque
+    # entrée un sous-indice (.nav-sub), CTA Get started + Contact en bas,
+    # puis liens secondaires (scan gratuit, langue). La fermeture X
+    # reste le burger (aria-expanded), rendu X visible quand ouvert (CSS).
     return f"""<header class="header">
   <div class="header-in">
     <a class="brand" href="{u(loc)}" aria-label="Harch Security">
@@ -437,7 +477,7 @@ def _header(loc, path=""):
       <span class="brand-txt">Harch <i>Security</i></span>
     </a>
     <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><span></span><span></span><span></span></button>
-    <div class="nav-wrap" id="mainnav">{_nav(loc, path)}<div class="drawer-cta"><a class="btn btn-acid" href="{u(loc, '/get-started')}"><span>{esc(ui['topbar']['get_started'])}</span></a><a class="btn btn-outline" href="{u(loc, '/contact')}"><span>{esc(ui['buttons']['contact'])}</span></a></div></div>
+    <div class="nav-wrap" id="mainnav">{_nav(loc, path)}<div class="drawer-cta"><a class="btn btn-acid" href="{u(loc, '/get-started')}"><span>{esc(ui['topbar']['get_started'])}</span></a><a class="btn btn-outline" href="{u(loc, '/contact')}"><span>{esc(ui['buttons']['contact'])}</span></a></div><div class="drawer-links"><a href="{u(loc, '/pqc-scan')}"><span>{esc('Free TLS scan' if loc == 'en' else 'Scan TLS gratuit')}</span></a><a href="{u(other, path)}" lang="{other}" hreflang="{other}"><span>{esc(other_label)}</span></a></div></div>
     <div class="header-cta">
       <button class="theme-toggle" data-theme-toggle type="button" aria-pressed="false" aria-label="{esc(ui.get('theme_toggle_aria', 'Toggle light theme'))}"><span class="theme-toggle-dot" aria-hidden="true"></span></button>
       <a class="lang-switch" href="{u(other, path)}" lang="{other}" hreflang="{other}" aria-label="{esc(ui['lang_switch_aria'])}">{esc(other_label)}</a>
@@ -658,39 +698,51 @@ def hero_home(loc, lines, sub, proof, primary_href, primary_label, secondary_hre
         else:
             out.append('<span class="hl"><i class="caret" aria-hidden="true"></i>%s</span>' % esc(ln))
     out.append('</h1>')
-    out.append('<p class="hero-sub">%s</p>' % "".join('<span>%s</span>' % esc(x) for x in sub))
-    out.append('<div class="hero-cta"><a class="btn btn-primary btn-lg" href="%s"><span>%s</span></a>'
+    # v25 Subhero (audit §3.3.5) : le sous-titre passe en sans-serif scannable
+    # (18/28 Figtree) — le mono reste aux labels/valeurs/terminal.
+    out.append('<p class="hero-sub hero-sub--subhero">%s</p>' % "".join('<span>%s</span>' % esc(x) for x in sub))
+    # v25 (audit §3.2.1) : hiérarchie du hero — le CTA primaire passe ACIDE
+    # (LA conversion de l'écran, unique en contenu) ; le secondaire reste
+    # outline ivoire. Le blanc ne concurrence plus le terminal.
+    out.append('<div class="hero-cta"><a class="btn btn-acid btn-lg" href="%s"><span>%s</span></a>'
                '<a class="btn btn-outline btn-lg" href="%s"><span>%s</span></a></div>' % (
         esc(primary_href), esc(primary_label), esc(secondary_href), esc(secondary_label)))
     if proof:
         out.append('<ul class="hero-proof">%s</ul>' % "".join('<li>%s</li>' % esc(x) for x in proof))
     out.append('</div>')
     # chantier 70 : panneau terminal à droite (grid hero-home-grid)
-    if art:
-        out.append('<div class="hero-art">%s</div>' % art)
-    out.append('</div>')
-    # v23 : CTA/proof/panneau latéral masqués en CSS desktop (référence SCR-004) ;
-    # le widget blog flottant reste le seul élément d'interface du hero.
+    # v25 (audit §3.2.2) : le widget blog vit SOUS le terminal, dans le flux
+    # de la colonne — il ne chevauche plus le terminal, ni ne le concurrence
+    # (« replié » : une ligne, pas une popup « banner ad »).
+    widget = ''
     if news:
         n_href, n_label, n_title = news
-        out.append(
-            '<aside class="widget-blog" data-widget-blog>'
+        widget = (
+            '<aside class="widget-blog widget-blog--dock" data-widget-blog>'
             '<a class="widget-blog-body" href="%s">'
             '<span class="widget-blog-k">%s</span>'
             '<span class="widget-blog-t">%s</span></a>'
-            '<span class="widget-blog-thumb" aria-hidden="true">%s</span>'
             '<button class="widget-blog-x" data-widget-close aria-label="%s" type="button"></button>'
-            '</aside>' % (esc(n_href), esc(n_label), esc(n_title), still_picture("still-dunes-01", "thumb", lazy=False), esc("Close" if loc == "en" else "Fermer")))
+            '</aside>' % (esc(n_href), esc(n_label), esc(n_title),
+                          esc("Close" if loc == "en" else "Fermer")))
+    if art:
+        out.append('<div class="hero-art">%s%s</div>' % (art, widget))
+    out.append('</div>')
+    # v23 : CTA/proof/panneau latéral masqués en CSS desktop (référence SCR-004) ;
+    # le widget blog docké sous le terminal reste le seul élément latéral.
     out.append('</section>')
     return "".join(out)
 
 # ---------------------------------------------------------------------------
 # Inner-page hero
 def hero(loc, eyebrow, title, claim, primary_href, primary_label,
-         secondary_href=None, secondary_label=None, promo=None, proof=None, art=None, film=None, scene=None, hero_cls="", anchors=None):
+         secondary_href=None, secondary_label=None, promo=None, proof=None, art=None, film=None, scene=None, hero_cls="", anchors=None, primary_acid=False):
     """v22 « Calque » — hero des pages internes : vidéo d'ambiance de la scène
     de la page (film param ignoré, conservé pour compat).
-    v23 pass 9 — anchors : liens d'ancrage ↘ bas-droite (SCR-003)."""
+    v23 pass 9 — anchors : liens d'ancrage ↘ bas-droite (SCR-003).
+    v25 (chantier 84, master §4) : primary_acid — le CTA primaire des pages
+    de CONVERSION passe acide (LA conversion de l'écran, unique en contenu) ;
+    les pages de lecture restent ivoire (le blanc ne cherche pas la conversion)."""
     grid = '<div class="page-hero-grid">' if art else ''
     close = '</div>' if art else ''
     bg = ambient_video(scene or "void", cls="ambient-video--page")
@@ -700,7 +752,8 @@ def hero(loc, eyebrow, title, claim, primary_href, primary_label,
     out.append('<h1 class="t-page">%s</h1>' % _h1(title))
     if claim:
         out.append('<p class="hero-claim">%s</p>' % esc(claim))
-    out.append('<div class="hero-cta"><a class="btn btn-primary btn-lg" href="%s"><span>%s</span></a>' % (esc(primary_href), esc(primary_label)))
+    _p = "btn-acid" if primary_acid else "btn-primary"
+    out.append('<div class="hero-cta"><a class="btn %s btn-lg" href="%s"><span>%s</span></a>' % (_p, esc(primary_href), esc(primary_label)))
     if secondary_href:
         out.append('<a class="btn btn-outline btn-lg" href="%s"><span>%s</span></a>' % (esc(secondary_href), esc(secondary_label)))
     out.append('</div>')
@@ -716,6 +769,31 @@ def hero(loc, eyebrow, title, claim, primary_href, primary_label,
     if art:
         out.append('<div class="page-hero-art">%s</div>' % art)
     out.append('%s</div></section>' % close)
+    return "".join(out)
+
+# ---------------------------------------------------------------------------
+# v25 « Parcours » (chantier 84) — archétype Outil : le formulaire EST le hero.
+# Audit-83 §3.2.4 : le tunnel commence au viewport 1 — le bouton d'exécution
+# est l'ACIDE unique de l'écran ; l'ancien CTA « Learn more » primaire devient
+# lien tertiaire SOUS le formulaire.
+def hero_tool(loc, eyebrow, title, claim, tool_html, secondary_href=None,
+              secondary_label=None, secondary_note=None, scene=None):
+    bg = ambient_video(scene or "void", cls="ambient-video--page")
+    out = ['<section class="page-hero page-hero--tool bg-grid">'
+           '<div class="page-hero-bg" aria-hidden="true">%s</div>'
+           '<div class="container"><div class="hero-copy">' % bg]
+    if eyebrow:
+        out.append('<p class="eyebrow">%s</p>' % esc(eyebrow))
+    out.append('<h1 class="t-page">%s</h1>' % _h1(title))
+    if claim:
+        out.append('<p class="hero-claim hero-claim--subhero">%s</p>' % esc(claim))
+    out.append('<div class="hero-tool">%s</div>' % tool_html)
+    if secondary_href:
+        out.append('<div class="hero-links hero-links--tool">'
+                   '<a href="%s">%s<span class="hero-anchor-a" aria-hidden="true">↘</span></a>%s</div>'
+                   % (esc(secondary_href), esc(secondary_label),
+                      ('<span class="hero-links-note">%s</span>' % esc(secondary_note)) if secondary_note else ""))
+    out.append('</div></div></section>')
     return "".join(out)
 
 # ---------------------------------------------------------------------------
@@ -954,7 +1032,7 @@ def faq(items):
 
 # ---------------------------------------------------------------------------
 # Vision statement section (light, centered, watermark — reference signature)
-def vision_section(loc, statement):
+def vision_section(loc, statement, num=None):
     """Manifeste (clair, centré, filigrane — signature du référent).
     Chantier 55 : le widget pointe sur la note d'inventaire cryptographique
     (l'article opérationnel du sujet du site) au lieu de la note Zero Trust
@@ -973,10 +1051,19 @@ def vision_section(loc, statement):
     # Chantier 70 : le widget blog compact est RETIRÉ de la section vision —
     # avec celui du hero, la home en affichait deux, effet « pops superposés »
     # (défaut VLM 70) ; la section rend le statement seul, sobre.
-    return ('<section class="vision-sec reveal"><div class="container">'
+    # v25 (chantier 84, master §3 — audit §2.1.4) : le raccord sombre→clair
+    # devient une BANDE DE JONCTION délibérée de 24 px (hairline + numéro de
+    # section mono) posée sur le bord BAS de la bande média v23 — la vraie
+    # collision frontale constatée était la coupe franche bande→papier.
+    # La seam vit DANS la section (absolute, top = hauteur de bande) ; la
+    # seam de sortie marque le retour papier→encre.
+    seam_in = ('<div class="seam seam--in" aria-hidden="true">'
+               '<span class="seam-num">%s</span><span class="seam-rule"></span></div>' % esc(num or "01"))
+    seam_out = '<div class="seam seam--out" aria-hidden="true"><span class="seam-rule"></span><span class="seam-num">%s</span></div>' % esc(num or "01")
+    return ('<section class="vision-sec reveal">%s<div class="container">'
             '<p class="eyebrow">%s</p>'
-            '<p class="vision-statement">%s</p>%s</div></section>') % (
-        esc(k), esc(statement), mark)
+            '<p class="vision-statement">%s</p>%s</div></section>' % (
+        seam_in, esc(k), esc(statement), mark) + seam_out)
 
 # ---------------------------------------------------------------------------
 # Program flow — diagramme éditorial v21 (fine linéaire, zéro console mock).

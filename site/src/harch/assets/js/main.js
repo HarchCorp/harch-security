@@ -1375,3 +1375,169 @@
     });
   });
 })();
+
+/* =========================================================================
+   CHANTIER 84 — modules M1/M2 de /platform (v25-modules.md)
+   Contrat : lecture SEULE des octets figés à la build (fiches pré-rendues
+   pour M1 — l'interaction bascule la visibilité ; JSON inline compact pour
+   M2 — le SVG est une PRÉSENTATION des chemins enregistrés, pas une
+   simulation). Zéro appel réseau, zéro écriture.
+   ========================================================================= */
+(function () {
+  "use strict";
+
+  /* ---------- M1 — CBOM Explorer : bascule de fiches pré-rendues --------- */
+  var m1 = document.querySelector('[data-module="m1"]');
+  if (m1) {
+    var list = m1.querySelector("[data-m1-list]");
+    if (list) {
+      list.addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-m1-asset]");
+        if (!btn) return;
+        var idx = btn.getAttribute("data-m1-asset");
+        list.querySelectorAll("button[data-m1-asset]").forEach(function (b) {
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        });
+        m1.querySelectorAll("[data-m1-set]").forEach(function (s) {
+          s.hidden = s.getAttribute("data-m1-set") !== idx;
+        });
+      });
+    }
+  }
+
+  /* ---------- M2 — Dependency Path Walker : SVG de chemins enregistrés -- */
+  var m2 = document.querySelector('[data-module="m2"]');
+  if (m2) {
+    var src = null;
+    try { src = JSON.parse(document.getElementById("m2-data").textContent); }
+    catch (err) { src = null; }
+    if (!src) return;
+    var NS = "http://www.w3.org/2000/svg";
+    var sel = m2.querySelector("[data-m2-select]");
+    var svg = m2.querySelector("[data-m2-svg]");
+    var rail = m2.querySelector("[data-m2-rail]");
+    var hideInf = m2.querySelector("[data-m2-hide-inferred]");
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // tables de jetons (détokenisation : les mêmes octets de l'artefact)
+    var N = src.nodes, ST = src.states, EV = src.evs, SRC = src.srcs, P = src.paths;
+
+    function el(tag, attrs) {
+      var n = document.createElementNS(NS, tag);
+      for (var k in attrs) { n.setAttribute(k, attrs[k]); }
+      return n;
+    }
+    function shorten(id) {
+      id = String(id || "");
+      return id.length > 14 ? id.slice(0, 8) + "…" + id.slice(-4) : id;
+    }
+    // chemins d'une source (index de jeton de source)
+    function pathsOf(si) {
+      return P.filter(function (p) { return p[0] === si; });
+    }
+    // nœuds = source + tous les atteints ; niveaux = index de saut
+    function draw(si, activePath) {
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      var ps = pathsOf(si);
+      if (!ps.length) return;
+      var levels = {}, nodes = {}, edges = [];
+      function nodeAt(idx, lvl) {
+        var id = N[idx];
+        if (!nodes[id]) { nodes[id] = { id: id, lvl: lvl }; }
+        else if (lvl < nodes[id].lvl) { nodes[id].lvl = lvl; }
+        levels[nodes[id].lvl] = true;
+      }
+      nodeAt(si, 0);
+      ps.forEach(function (p) {
+        var hops = p[4] || [];
+        hops.forEach(function (h, i) {
+          nodeAt(h[0], i + 1); nodeAt(h[3], i + 2);
+          edges.push({ from: h[0], to: h[3], rel: h[1], state: ST[h[2]], ev: EV[h[4]],
+                       on: p === activePath });
+        });
+      });
+      var lvls = Object.keys(levels).map(Number).sort(function (a, b) { return a - b; });
+      var W = 640, colW = Math.min(150, (W - 40) / Math.max(lvls.length, 1));
+      var perLvl = {};
+      Object.keys(nodes).forEach(function (k) {
+        var n = nodes[k]; perLvl[n.lvl] = (perLvl[n.lvl] || 0) + 1;
+      });
+      var yIdx = {};
+      var H = 240, pad = 18;
+      Object.keys(nodes).forEach(function (k) {
+        var n = nodes[k];
+        var x = 30 + lvls.indexOf(n.lvl) * colW;
+        var rows = Math.min(perLvl[n.lvl] || 1, 8);
+        var rowH = (H - 2 * pad) / Math.max(rows, 1);
+        yIdx[n.lvl] = (yIdx[n.lvl] === undefined ? 0 : yIdx[n.lvl] + 1);
+        var row = yIdx[n.lvl] % rows;
+        n.x = x; n.y = pad + row * rowH + rowH / 2;
+      });
+      // arêtes d'abord (dessous)
+      edges.forEach(function (e) {
+        var a = nodes[N[e.from]], b = nodes[N[e.to]];
+        if (!a || !b) return;
+        var line = el("line", {
+          x1: a.x + 8, y1: a.y, x2: b.x - 8, y2: b.y,
+          class: "mod-edge" + (e.state === "confirmed" ? " mod-edge--confirmed" : "")
+                 + (e.on ? " mod-edge--on" : "")
+        });
+        line.setAttribute("data-rel", e.rel);
+        svg.appendChild(line);
+      });
+      // nœuds
+      Object.keys(nodes).forEach(function (k) {
+        var n = nodes[k];
+        var g = el("g", {});
+        var r = el("rect", { x: n.x - 8, y: n.y - 9, width: 8, height: 18,
+                             rx: 3, class: "mod-node" + (n.id === N[si] ? " mod-node--src" : "") });
+        var t = el("text", { x: n.x + 6, y: n.y + 4, class: "mod-node-lbl" });
+        t.textContent = shorten(n.id);
+        g.appendChild(r); g.appendChild(t);
+        svg.appendChild(g);
+      });
+    }
+    // rail : liste des chemins (boutons) + hops du chemin actif
+    function renderRail(si) {
+      var ps = pathsOf(si);
+      var html = [];
+      ps.forEach(function (p, i) {
+        var hops = p[4] || [];
+        var hopsHtml = hops.map(function (h) {
+          return '<li><span class="hop-state hop-state--' + ST[h[2]] + '">' + ST[h[2]] + '</span> '
+               + '<b>' + h[1] + '</b> ' + N[h[0]] + ' → ' + N[h[3]]
+               + (EV[h[4]] ? ' <span style="opacity:.65">· ' + EV[h[4]] + '</span>' : '') + '</li>';
+        }).join("");
+        html.push(
+          '<div class="mod-path" data-m2-path="' + i + '">'
+          + '<button type="button" data-m2-pick="' + i + '">'
+          + '<span class="mod-path-k">path ' + (i + 1) + '</span>'
+          + '<span>depth ' + p[2] + ' · ' + ST[p[1]] + ' · inferred hops ' + p[3] + '</span></button>'
+          + '<ol class="mod-rail-hops"' + (i === 0 ? "" : " hidden") + '>' + hopsHtml + '</ol>'
+          + '</div>');
+      });
+      rail.innerHTML = html.join("");
+      rail.querySelectorAll("[data-m2-pick]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var i = +b.getAttribute("data-m2-pick");
+          rail.querySelectorAll(".mod-path").forEach(function (d, j) {
+            d.querySelector(".mod-rail-hops").hidden = j !== i;
+            d.classList.toggle("is-on", j === i);
+          });
+          draw(si, ps[i]);
+        });
+      });
+    }
+    function onChange() {
+      var si = SRC[+sel.value];
+      draw(si, pathsOf(si)[0]);
+      renderRail(si);
+    }
+    sel.addEventListener("change", onChange);
+    onChange();
+    if (hideInf) {
+      hideInf.addEventListener("change", function () {
+        svg.classList.toggle("hide-inferred", hideInf.checked);
+      });
+    }
+  }
+})();

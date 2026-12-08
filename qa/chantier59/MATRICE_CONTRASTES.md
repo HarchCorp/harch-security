@@ -34,7 +34,7 @@ Contextes :
 | public | dark | en | .card-ico · glyphe (non-texte) | **15.09:1** | 3.0:1 | PASS | fg=[243, 241, 236] bg=[29, 28, 26] |
 | public | dark | en | .card · surface (info, décorative) | **1.00:1** | — | INFO | surface=[29, 28, 26] page=[29, 28, 26] |
 | public | dark | en | .term-card · surface (info, décorative) | **1.00:1** | — | INFO | surface=[29, 28, 26] page=[29, 28, 26] |
-| public | dark | en/services | .btn-primary · texte | **19.56:1** | 4.5:1 | PASS | fg=[12, 12, 12] bg=[255, 255, 255] |
+| public | dark | en/services | .btn-primary · texte | **16.45:1** | 4.5:1 | PASS | fg=[20, 19, 17] bg=[243, 241, 236] |
 | public | dark | en/services | .btn-dark · texte | **17.33:1** | 4.5:1 | PASS | fg=[243, 241, 236] bg=[12, 12, 12] |
 | public | dark | en/services | .btn-outline · texte | **17.33:1** | 4.5:1 | PASS | fg=[243, 241, 236] bg=[12, 12, 12] |
 | public | dark | en/services | .card h3 · texte | — | 4.5:1 | n/a | absent de la page |
@@ -53,7 +53,7 @@ Contextes :
 | public | dark | en/services | .lang-switch · texte | **11.47:1** | 4.5:1 | PASS | fg=[201, 198, 191] bg=[12, 12, 12] |
 | public | dark | en/services | .section-head h2 · texte | **16.60:1** | 4.5:1 | PASS | fg=[243, 241, 236] bg=[18, 18, 18] |
 | public | dark | en/services | .section-head .lede · texte | — | 4.5:1 | n/a | absent de la page |
-| public | dark | en/services | .btn-primary · flèche (non-texte) | **19.56:1** | 3.0:1 | PASS | glyphe=[255, 255, 255] cellule=[12, 12, 12] |
+| public | dark | en/services | .btn-primary · flèche (non-texte) | **16.45:1** | 3.0:1 | PASS | glyphe=[243, 241, 236] cellule=[20, 19, 17] |
 | public | dark | en/services | .btn-dark · flèche (non-texte) | **14.13:1** | 3.0:1 | PASS | glyphe=[238, 233, 229] cellule=[29, 28, 26] |
 | public | dark | en/services | .btn-outline · flèche (non-texte) | **15.09:1** | 3.0:1 | PASS | glyphe=[243, 241, 236] cellule=[29, 28, 26] |
 | public | dark | en/services | .card-ico · glyphe (non-texte) | — | 3.0:1 | n/a | absent |
@@ -103,7 +103,7 @@ Contextes :
 | public | light | en/services | .lang-switch · texte | **17.33:1** | 4.5:1 | PASS | fg=[20, 19, 17] bg=[242, 239, 233] |
 | public | light | en/services | .section-head h2 · texte | **14.92:1** | 4.5:1 | PASS | fg=[20, 19, 17] bg=[234, 230, 222] |
 | public | light | en/services | .section-head .lede · texte | — | 4.5:1 | n/a | absent de la page |
-| public | light | en/services | .btn-primary · flèche (non-texte) | **15.04:1** | 3.0:1 | PASS | glyphe=[255, 255, 255] cellule=[42, 38, 32] |
+| public | light | en/services | .btn-primary · flèche (non-texte) | **13.32:1** | 3.0:1 | PASS | glyphe=[243, 241, 236] cellule=[42, 38, 32] |
 | public | light | en/services | .btn-dark · flèche (non-texte) | **12.48:1** | 3.0:1 | PASS | glyphe=[238, 233, 229] cellule=[42, 38, 32] |
 | public | light | en/services | .btn-outline · flèche (non-texte) | **13.32:1** | 3.0:1 | PASS | glyphe=[243, 241, 236] cellule=[42, 38, 32] |
 | public | light | en/services | .card-ico · glyphe (non-texte) | — | 3.0:1 | n/a | absent |

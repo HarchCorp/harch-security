@@ -159,7 +159,8 @@ def render_pqc_hub(loc):
     d = PQC.PQC_HUB[loc]; s = PQC.PQC_SHARED[loc]
     body = hero(loc, d["eyebrow"], d["title"], d["claim"],
                 u(loc, "/pqc-scan"), s["scan_cta"],
-                u(loc, "/pqc-assessment"), s["scan_cta_2"], scene="night")
+                u(loc, "/pqc-assessment"), s["scan_cta_2"], scene="night",
+                primary_acid=True)  # v25 : la conversion du hub = le scan (ACIDE)
     cnt = _Counter()
     body += _num_section(cnt, d["what_t"], _prose([d["what_p"]]))
     body += _num_section(cnt, d["why_t"], _prose([d["why_p1"], d["why_p2"], d["why_p3"]]), cls="alt")

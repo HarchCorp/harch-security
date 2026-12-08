@@ -34,14 +34,16 @@ build_site.main()
 
 # Re-import what we need for the v4 additions
 import template as T
-from template import esc, u, page, hero, section, cards, list_block, faq, link_cards
+from template import esc, u, page, hero, hero_tool, section, cards, list_block, faq, link_cards
 import site_data_core as C
 import site_data_sections as SEC
 import site_data_crypto as CR
 import site_data_offers as OFF
 import site_data_scan as SCAN
 import build_pqc  # Chantier 54 (reconstruction) — centre de connaissances PQC
+import build_modules as MODULES  # Chantier 84 — modules M1–M4 (v25-modules.md)
 import build_pqc  # Chantier 54 (reconstruction) — centre de connaissances PQC
+import build_modules as MODULES  # Chantier 84 — modules M1–M4 (v25-modules.md)
 
 OUT = build_site.OUT
 W = build_site.W
@@ -61,13 +63,12 @@ def render_pqc_scan(loc):
     else:
         legal_h = "Ce que ce scan est — et n'est pas"
         no_js = "Sans JavaScript, le résultat s'ouvre en JSON depuis l'API de scan."
-    body = hero(loc, d["eyebrow"], d["title"], d["claim"],
-                u(loc, "/pqc-assessment"), ui["buttons"]["learn_more"],
-                u(loc, "/services/pqc-readiness"), ui["buttons"]["contact"])
-    body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
     # ---- scan form (no-JS fallback: plain POST to the API endpoint)
     # Chantier 41 : mode « parc » — jusqu'à 5 hôtes scannés séquentiellement
     # côté client, synthèse agrégée + export CSV + rapport de parc.
+    # Chantier 84 (v25 Outil, audit §3.2.4) : le formulaire remonte DANS le
+    # hero — le tunnel commence au viewport 1 ; « Scan » = ACIDE primaire,
+    # « Learn more » devient lien tertiaire sous le formulaire.
     form = (
         '<form class="scan-form" method="GET" action="/api/scan" data-scan-form>'
         '<div class="scan-mode" role="group">'
@@ -77,9 +78,9 @@ def render_pqc_scan(loc):
         '<label class="scan-label" for="scan-host">%s</label>'
         '<div class="scan-row">'
         '<input id="scan-host" name="host" type="text" inputmode="url" autocomplete="off" '
-        'spellcheck="false" placeholder="%s" required pattern="[A-Za-z0-9.\-]+[A-Za-z0-9]" '
+        'spellcheck="false" placeholder="%s" required pattern="[A-Za-z0-9.-]+[A-Za-z0-9]" '
         'title="%s" aria-describedby="scan-note">'
-        '<button class="btn btn-primary btn-lg" type="submit" data-scan-btn><span>%s</span></button>'
+        '<button class="btn btn-acid btn-lg" type="submit" data-scan-btn><span>%s</span></button>'
         '</div>'
         '<label class="scan-label" for="scan-hosts" data-scan-label-multi hidden>%s</label>'
         '<textarea class="scan-area" id="scan-hosts" data-scan-hosts hidden rows="5" '
@@ -93,10 +94,14 @@ def render_pqc_scan(loc):
          esc(d["form_button"]),
          esc(d["estate_label"]), esc(d["estate_ph"]),
          esc(d["form_note"]), esc(no_js))
-    body += ('<section class="section reveal" id="scan"><div class="container">'
-             '<div class="scan-wrap">%s'
-             '<div class="scan-results" data-scan-results hidden></div>'
-             '</div></div></section>') % form
+    # v25 Outil : le formulaire vit DANS le hero (viewport 1), les résultats
+    # s'affichent sous lui — l'ancienne section #scan séparée disparaît.
+    tool = ('<div class="scan-wrap scan-wrap--hero">%s'
+            '<div class="scan-results" data-scan-results hidden></div></div>') % form
+    body = hero_tool(loc, d["eyebrow"], d["title"], d["claim"], tool,
+                     u(loc, "/pqc-assessment"), ui["buttons"]["learn_more"],
+                     scene="sahara")
+    body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
     # ---- what this is / is not (defensive charter, privacy)
     body += ('<section class="section reveal prose-sec"><div class="container">'
              '<div class="section-head"><h2>%s</h2></div>'
@@ -137,9 +142,13 @@ def render_pricing(loc):
     d = SEC.PRICING[loc]; ui = C.UI[loc]
     eyebrow = "How to engage with us" if loc == "en" else "Comment travailler avec nous"
     models_title = "Engagement models" if loc == "en" else "Modèles d'engagement"
+    # v25 (chantier 84) : la conversion des tarifs = Book the Baseline tier
+    # (ACIDE) — l'offre payante, pas la démo.
+    book_b = "Book the Baseline tier" if loc == "en" else "Réserver le niveau Baseline"
     body = hero(loc, eyebrow, d["title"], d["claim"],
+                u(loc, "/contact") + "?topic=audit", book_b,
                 u(loc, "/get-started"), ui["buttons"]["demo"],
-                u(loc, "/contact"), ui["buttons"]["contact"], film="1085656")
+                film="1085656", primary_acid=True)
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
     # Chantier 35 : premier tarif publié — l'évaluation PQC à tarif fixe,
     # mise en avant depuis la page tarifs (les deux langues).
@@ -398,7 +407,8 @@ def render_platform(loc):
     # hero
     body = hero(loc, eyebrow, title, claim,
                 u(loc, "/pqc-assessment"), cta_primary,
-                u(loc, "/pqc-scan"), cta_secondary, scene="void")
+                u(loc, "/pqc-scan"), cta_secondary, scene="void",
+                primary_acid=True)  # v25 : la vitrine plateforme convertit vers l'assessment (ACIDE)
     body += ('<section class="section prose-sec"><div class="container">'
              '<div class="prose"><p>%s</p></div></div></section>' % esc(intro))
     # les 7 modules — RANGÉES (chantier 76 : « une liste de modules = un tableau
@@ -420,6 +430,21 @@ def render_platform(loc):
             '</div></article>' % (esc(name), b[1], esc(b[0]), esc(what),
                                   esc("Today:" if loc == "en" else "Aujourd'hui :"), esc(today)))
     body += section(mod_t, '<div class="platform-modules">%s</div>' % "".join(mod_rows))
+    # — v25 (chantier 84) : la chaîne stratifiée 77→81 + les modules M1–M4
+    # ancrés sur les ARTEFACTS RÉELS harch-tsf figés à la build (empreintes
+    # sha256 vérifiées par build_modules.load — un écart d'octet refuse le
+    # build). M1/M2 interactifs (P1), M3/M4 préversions statiques (P2).
+    chain_t = ("The stratified chain — 77 to 81" if loc == "en"
+               else "La chaîne stratifiée — 77 à 81")
+    modules_t = ("The modules — walk the real artifacts" if loc == "en"
+                 else "Les modules — parcourir les artefacts réels")
+    specs_t = ("The lab dataset — dated, sourced" if loc == "en"
+               else "Le dataset de laboratoire — daté, sourcé")
+    body += section(chain_t, MODULES.render_chain(loc), cls="alt")
+    body += section(modules_t,
+                    MODULES.render_m1(loc) + MODULES.render_m2(loc)
+                    + MODULES.render_m3(loc) + MODULES.render_m4(loc))
+    body += section(specs_t, MODULES.render_specs(loc), cls="alt")
     # cycle de vie de la mission
     body += section(eng_t, list_block(eng_steps, numbered=True), cls="alt")
     # Chantier 76 : CTA intermédiaire — le scan gratuit (l'unique chemin d'argent
@@ -483,11 +508,17 @@ def render_pqc_offer(loc):
         res_s = ("Un inventaire cryptographique prêt pour l'audit — chaque "
                  "dépendance RSA et ECC cartographiée, notée contre les échéances "
                  "2030/2035, prêt à remettre à vos auditeurs.")
-    # CTA primaire : le scan gratuit d'abord (funnel), l'offre en secondaire.
+    # v25 (chantier 84, audit §3.2.3) : hiérarchie inversée SUR CETTE PAGE —
+    # l'offre est payante : « Book the Baseline tier » (→ contact?topic=audit)
+    # devient le CTA ACIDE primaire du hero ; le scan gratuit passe secondaire
+    # (outline) ; une ancre ↘ « View the three tiers » pointe la table des
+    # niveaux. Le tunnel payant a enfin son entrée au viewport 1.
+    book_cta = "Book the Baseline tier" if loc == "en" else "Réserver le niveau Baseline"
+    tiers_lbl = "View the three tiers" if loc == "en" else "Voir les trois niveaux"
     body = hero(loc, eyebrow, d["title"], d["claim"],
+                u(loc, "/contact") + "?topic=audit", book_cta,
                 u(loc, "/pqc-scan"), scan_cta,
-                u(loc, "/contact") + "?topic=audit",
-                "Book the Baseline tier" if loc == "en" else "Réserver le niveau Baseline")
+                anchors=[(tiers_lbl, "#tiers")], primary_acid=True)
     # — CHANTIER 71 : le RÉSULTAT dans le premier écran (mur A : vendre un
     # résultat, pas une technologie) — bandeau immédiatement sous le hero,
     # AVANT le statut et l'intro.
@@ -606,7 +637,9 @@ def render_pqc_offer(loc):
                 u(loc, "/contact") + "?topic=audit",
                 esc("Book this tier" if loc == "en" else "Réserver ce niveau")))
     tier_grid = '<div class="grid cards tier-grid">%s</div>' % "".join(tier_cells)
-    body += section(tiers_t, tier_grid, sub=tiers_s)
+    # v25 : id="tiers" — l'ancre ↘ du hero (« View the three tiers ») vise
+    # CETTE table (audit §2.3.11 : « pas d'ancre vers les tiers »).
+    body += section(tiers_t, tier_grid, sub=tiers_s, idattr="tiers")
     # — preuves vérifiables (mur A bloc 6)
     body += section(proof_t, list_block(proof_items), cls="alt")
     # — note de crédibilité : pourquoi moins cher que les grands cabinets
