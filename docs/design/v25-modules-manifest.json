@@ -1,0 +1,24 @@
+{
+ "version": "v25-parcours",
+ "chantier": 83,
+ "generated": "2026-12-09",
+ "purpose": "manifeste des artefacts réels harch-tsf consommables par les modules M1-M4 (v25-modules.md). Le chantier 84 exporte ces fichiers dans data/ du site AVEC ces empreintes ; tout écart d'octet = artefact différent, à re-manifester.",
+ "artifacts": {
+  "examples/cbom__reference.json": {
+   "sha256": "1b45293d96885d6097e0e3a956a87254abddfaaf959eec71fc85a209e29e9272",
+   "bytes": 4419
+  },
+  "examples/migration__reference.json": {
+   "sha256": "b53e05bd57d52bbe1f551420c91270c254f8373c66332a5e20e745d3dbc87aff",
+   "bytes": 275087
+  },
+  "examples/orchestration__reference.json": {
+   "sha256": "7436d47f40dda3f7e811125f75d96a5108078b47735d8f8c4e26c7aed2de0e25",
+   "bytes": 65127
+  },
+  "examples/assessment__reference.json": {
+   "sha256": "e8bbcf4f75a094eb3b3bb0a98891eaebae5a063ccf2b0f768e2d5d75c1f151ed",
+   "bytes": 69313
+  }
+ }
+}

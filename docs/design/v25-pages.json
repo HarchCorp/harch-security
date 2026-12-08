@@ -1,0 +1,388 @@
+{
+ "meta": {
+  "version": "v25-parcours",
+  "chantier": 83,
+  "generated": "2026-12-09",
+  "archetypes": [
+   "commercial",
+   "technique",
+   "produit",
+   "documentaire",
+   "hub",
+   "offre",
+   "outil",
+   "contact",
+   "miroir"
+  ],
+  "rules": [
+   "une seule action ACIDE par écran (deux acides visibles = bug)",
+   "chaque page : fonction + identité + parcours (fondateur, mur 83)",
+   "aucun faux client/résultat/partenaire/KPI — chiffres toujours datés et sourcés",
+   "modules interactifs = données réelles harch-tsf uniquement",
+   "bande d'honnêteté = composant de première classe, jamais un cautère",
+   "parité EN/FR et déterminisme du build : murs reconduits"
+  ],
+  "pages_count": 23,
+  "inheritance": "les ~306 pages restantes héritent de l'archétype + sections standards de leur famille (produit/technique/hub) — à spécifier au cas par cas au 84 par extension du présent fichier"
+ },
+ "pages": [
+  {
+   "route": "/en/ (index)",
+   "title": "Home",
+   "archetype": "commercial",
+   "function": "Faire comprendre en <10 s : qui (équipe sécurité/CTO), quoi (migration post-quantique outillée), preuve (scan réel 30 s).",
+   "identity": "Le signal du désert : terminal de scan sur hero vidéo, chiffres NIST, une seule action acide.",
+   "journey": "curieux → scan gratuit → offre ; responsable → assessment ; veille → knowledge center",
+   "sections": [
+    "hero (H1 Display 3 lignes + Subhero + terminal scan + CTA acide « Scan one endpoint free » — widget blog replié)",
+    "vision (paper, raccord numéroté)",
+    "why-the-schedule-moved (3 dates sourcées)",
+    "standards (FIPS 203/204/205 — badges classes NIST IR 8547)",
+    "getting-ready (pratique)",
+    "enterprise-context",
+    "where-to-start (CTA scan)",
+    "what-you-get (livrables assessment)",
+    "use-cases (2, pas grille)",
+    "the-difference-verifiable (empreinte SHA-256 du contenu)",
+    "free-scan-30s (outil intégré)",
+    "rest-of-the-program (roadmap honnête)",
+    "notes-references (méta mono)",
+    "join-the-mission (CTA final contact)"
+   ],
+   "primary_cta": "Scan one endpoint free → /en/pqc-scan (ACIDE, unique)",
+   "proof": "terminal scan RECORDED RUN réel + hash SHA-256 vérifiable de la page",
+   "fixes_from_audit": "hiérarchie hero (CTA acide domine), widget blog ne chevauche plus le terminal, sous-titre hero → Subhero sans"
+  },
+  {
+   "route": "/en/pqc",
+   "title": "Post-Quantum hub (knowledge center)",
+   "archetype": "hub",
+   "function": "Autorité : 12 pages de connaissance sourcées + le scan + l'offre — l'entrée canonique de la branche Cryptographic Intelligence.",
+   "identity": "Méga PQC 13 liens déjà livré (chantier 69) ; hero typé documentaire.",
+   "journey": "veille → standards/timeline/algorithms → scan → offre",
+   "sections": [
+    "hero + index des 12 entrées (2 colonnes thèmes, pas grille uniforme)",
+    "bande honnêteté « knowledge center — sources primaires uniquement »",
+    "13 liens : standards, timeline, algorithms, ai, regulatory, faq, scan, roadmap, tls-lab, clouds, knowledge-center",
+    "CTA final scan"
+   ],
+   "primary_cta": "Free TLS scan (ACIDE)",
+   "proof": "chaque entrée = page technique sourcée (NIST/ECB/NY DFS — vérifiées chantier 54)",
+   "fixes_from_audit": "densifier le premier viewport (index sous le hero, l'entrée était trop vide)"
+  },
+  {
+   "route": "/en/pqc/standards",
+   "title": "NIST standards",
+   "archetype": "technique",
+   "function": "Expliquer FIPS 203/204/205 et ce qu'ils remplacent — la référence.",
+   "identity": "En-tête documentaire : kicker, méta mono datée, empreinte, sommaire sticky.",
+   "journey": "comprendre les classes d'algorithmes → timeline → scan",
+   "sections": [
+    "en-tête documentaire",
+    "ML-KEM/ML-DSA/SLH-DSA (table data : usage, rucksack vs ours)",
+    "RSA/ECC exposés (badges error, PUBLIÉ — jamais « vulnérable »)",
+    "liens inter-pages",
+    "références"
+   ],
+   "primary_cta": "Voir la timeline (tertiaire) — la page est lecture, pas conversion",
+   "proof": "citations NIST IR 8547 datées, empreinte de page"
+  },
+  {
+   "route": "/en/pqc/timeline",
+   "title": "The migration timeline",
+   "archetype": "technique",
+   "function": "2030/2035 : pourquoi ces dates, qui les impose, ce qu'elles changent.",
+   "identity": "Frise verticale documentaire (dates mono, événements sourcés).",
+   "journey": "urgence quantifiée → enterprise-context → scan",
+   "sections": [
+    "frise 2024→2035 (NIST/ECB/NY DFS sourcés)",
+    "ce que 2030/2035 signifient (dépréciation/interdiction)",
+    "où commencer",
+    "références"
+   ],
+   "primary_cta": "Scan (secondaire, en fin de page)",
+   "proof": "sources primaires citées avec dates"
+  },
+  {
+   "route": "/en/pqc-scan",
+   "title": "Free TLS Scan (OUTIL)",
+   "archetype": "outil",
+   "function": "30 secondes, sans compte : verdict PQC réel sur UN endpoint — la preuve par l'exécution.",
+   "identity": "Un instrument : formulaire dans le hero, méthode après, charte défensive.",
+   "journey": "input → verdict (algorithmes, échéances) → offre assessment",
+   "sections": [
+    "hero AVEC formulaire (input hostname + bouton Scan ACIDE) + « FREE SCAN — NO SIGNUP »",
+    "comment ça marche (1 handshake, 3 lectures DER)",
+    "ce que le verdict dit (classes NIST IR 8547 — badges)",
+    "charte défensive (no-store, no logs, un seul handshake)",
+    "limite honnête (endpoint unique ≠ estate)",
+    "CTA offre payante"
+   ],
+   "primary_cta": "Scan (ACIDE, dans le hero — remonte depuis 1312px)",
+   "proof": "exécution RÉELLE api/scan.py (LIVE), KB version affichée",
+   "fixes_from_audit": "formulaire remonté dans le hero ; « Learn more » devient secondaire"
+  },
+  {
+   "route": "/en/pqc-assessment",
+   "title": "PQC Exposure Assessment (OFFRE)",
+   "archetype": "offre",
+   "function": "Vendre l'évaluation à prix publié : périmètre, livrables, délai, défense.",
+   "identity": "Offer sheet : tiers comparables en table data, tout daté/sourcé.",
+   "journey": "comprendre → choisir un tier → book (contact?topic=audit)",
+   "sections": [
+    "hero offre (FIXED-FEE, « delivered in three weeks ») + CTA primaire « View the three tiers / Book the Baseline tier » (ACIDE — le scan gratuit devient secondaire SUR CETTE PAGE)",
+    "tiers Baseline €1,900 / Estate €4,900 / Regulated €12,500 (table data : périmètre, livrables, durée)",
+    "méthode (3 semaines, étapes)",
+    "market benchmark (daté)",
+    "bande honnêteté (scoped engagement, no client track record)",
+    "FAQ offre",
+    "CTA final book + garanties (fee credited 60 j)"
+   ],
+   "primary_cta": "Book the Baseline tier → /en/contact?topic=audit (ACIDE)",
+   "proof": "prix publiés, périmètre borné, benchmark sourcé même jour",
+   "fixes_from_audit": "le CTA hero ne part plus vers le scanner gratuit ; ancre vers les tiers"
+  },
+  {
+   "route": "/en/platform",
+   "title": "Harch Transformation System",
+   "archetype": "produit",
+   "function": "Raconter la plateforme 77–81 honnêtement : discovery→CBOM→assessment→migration→orchestration, avec les modules interactifs réels.",
+   "identity": "Page produit documentaire : schéma SVG de la chaîne stratifiée, chiffres du dataset lab DATÉS, modules = preuves.",
+   "journey": "comprendre la machine → voir un CBOM réel → un chemin de dépendance → l'approbation gouvernée → offre assessment",
+   "sections": [
+    "hero produit (3 bénéfices mesurables mono)",
+    "la chaîne 77→81 (schéma SVG stratifié : chaque couche = lien vers sa section-module)",
+    "M1 CBOM explorer (module interactif — données réelles)",
+    "M2 dependency path walker (module)",
+    "M3 governed approval flow (module)",
+    "M4 migration sequencer (module)",
+    "tableau specs (dataset lab : 87 assets, 37 packages, 173 paths — DATÉS)",
+    "bande honnêteté « laboratory dataset — recorded runs »",
+    "déploiement 4 étapes (assessment → tiers → migration → operate)",
+    "CTA assessment"
+   ],
+   "primary_cta": "Start with an assessment → /en/pqc-assessment (ACIDE)",
+   "proof": "modules exécutés sur les exemples témoins harch-tsf réels + empreinte dataset",
+   "new": "vitrine des modules (85 les enrichit, les concepts : v25-modules.md)"
+  },
+  {
+   "route": "/en/products",
+   "title": "Products hub",
+   "archetype": "hub",
+   "function": "Catalogue des 7 domaines — en développement, honnêtement.",
+   "identity": "Index A–Z structuré par domaine (le mega ne fait pas la page à lui seul).",
+   "journey": "explorer les domaines → un domaine → capa → assessment",
+   "sections": [
+    "hero + bande honnêteté « in development »",
+    "index A–Z (7 domaines × capacités, 2 colonnes thèmes)",
+    "la branche Cryptographic Intelligence ↗ (Post-Quantum = destination canonique)",
+    "CTA scan"
+   ],
+   "primary_cta": "Free scan (ACIDE)",
+   "fixes_from_audit": "index A–Z ajouté ; duplication raccourcis/mega supprimée"
+  },
+  {
+   "route": "/en/products/{domain}",
+   "title": "7 domaines produits",
+   "archetype": "produit",
+   "function": "Chaque domaine : 3 bénéfices mesurables, specs, état réel (in development).",
+   "identity": "Template produit v24 : grille de cartes proscrite.",
+   "journey": "domaine → capacités → assessment",
+   "sections": [
+    "hero domaine",
+    "capacités (table data N capacités)",
+    "bénéfices",
+    "bande honnêteté",
+    "CTA assessment"
+   ],
+   "primary_cta": "Voir l'assessment (ACIDE en fin de page)"
+  },
+  {
+   "route": "/en/solutions",
+   "title": "Solutions hub",
+   "archetype": "hub",
+   "function": "8 scénarios par situation + 9 industries.",
+   "identity": "Panel « by stage » + stepper (structure la plus différenciée — GARDÉE de l'audit).",
+   "journey": "situation → scénario → services → contact",
+   "sections": [
+    "hero",
+    "solutions by scenario (8)",
+    "industries index (9)",
+    "stepper méthode",
+    "CTA conversation"
+   ],
+   "primary_cta": "Request a conversation (ACIDE)"
+  },
+  {
+   "route": "/en/services",
+   "title": "Services hub",
+   "archetype": "hub",
+   "function": "10 services d'engagement : assess / transform / operate.",
+   "identity": "Panels par étage + stepper « how the services fit together » (audit : le meilleur hub).",
+   "journey": "stage → service → méthode → contact",
+   "sections": [
+    "hero",
+    "services by stage (10, tags Assess/Operate/Drill)",
+    "stepper 5 étapes",
+    "method (engagement)",
+    "CTA conversation"
+   ],
+   "primary_cta": "Request a conversation (ACIDE)"
+  },
+  {
+   "route": "/en/services/pqc-readiness",
+   "title": "PQC readiness service",
+   "archetype": "offre",
+   "function": "Le service d'accompagnement PQC — pont vers l'offre assessment.",
+   "journey": "readiness → assessment tiers → book",
+   "sections": [
+    "hero service",
+    "périmètre (table)",
+    "méthode",
+    "bande honnêteté",
+    "CTA book"
+   ],
+   "primary_cta": "Book the assessment (ACIDE)"
+  },
+  {
+   "route": "/en/industries",
+   "title": "Industries hub",
+   "archetype": "hub",
+   "function": "9 industries : qui a quoi contrainte PQC.",
+   "journey": "industrie → régulation → timeline",
+   "sections": [
+    "hero",
+    "index 9 industries",
+    "régulations par secteur (sourcées)",
+    "CTA scan"
+   ],
+   "primary_cta": "Free scan (ACIDE)"
+  },
+  {
+   "route": "/en/company",
+   "title": "Company / about",
+   "archetype": "documentaire",
+   "function": "Qui construit Harch, avec quelle méthode d'honnêteté — l'anti-vaporware assumé.",
+   "identity": "Manifeste : la méthode (pas de client inventé, pas de track record fabriqué), daté.",
+   "journey": "crédibilité → méthode → contact",
+   "sections": [
+    "manifeste (68ch)",
+    "la méthode d'honnêteté (les bandes expliquées)",
+    "l'écosystème GitHub public",
+    "CTA conversation"
+   ],
+   "primary_cta": "Contact us (ACIDE, fin de page uniquement — documentaire : zéro CTA avant)"
+  },
+  {
+   "route": "/en/contact",
+   "title": "Contact + intake",
+   "archetype": "contact",
+   "function": "Qualifier la demande par topic (audit/readiness/conversation) — pas un formulaire vague.",
+   "identity": "Intake : topic pré-sélectionné par l'origine du clic (topic=audit), champs mono, attente honnête.",
+   "journey": "topic → confirmation → (route humaine, pas de promesse de délai non tenable)",
+   "sections": [
+    "intake form (topic select, message)",
+    "email direct + PGP key (public)",
+    "routes alternatives (scan, offre)",
+    "charte données"
+   ],
+   "primary_cta": "Send (ACIDE, unique)"
+  },
+  {
+   "route": "/en/get-started",
+   "title": "Get started",
+   "archetype": "contact",
+   "function": "Trois portes : scan (30 s) / assessment (publié) / conversation.",
+   "sections": [
+    "3 routes hiérarchisées",
+    "CTA scan",
+    "CTA book",
+    "contact"
+   ],
+   "primary_cta": "Scan (ACIDE)"
+  },
+  {
+   "route": "/en/pricing",
+   "title": "Pricing",
+   "archetype": "offre",
+   "function": "L'offre payante unique (assessment) + la gratuité du scan — pas de grille tarifaire fictive multi-produits.",
+   "sections": [
+    "offre assessment strip",
+    "le scan gratuit",
+    "modèle d'engagement",
+    "bande honnêteté"
+   ],
+   "primary_cta": "Book the Baseline tier (ACIDE)"
+  },
+  {
+   "route": "/en/resources",
+   "title": "Resources hub",
+   "archetype": "hub",
+   "function": "Glossaire 50 termes, blog, documentation.",
+   "sections": [
+    "hero",
+    "glossary index",
+    "blog grid (2 grandes tuiles + sombre)",
+    "docs"
+   ],
+   "primary_cta": "Blog (tertiaire — hub lecture)"
+  },
+  {
+   "route": "/en/blog",
+   "title": "Blog",
+   "archetype": "documentaire",
+   "function": "Analyses datées, sourcées — pas du contenu marketing.",
+   "sections": [
+    "grid 2+1 (v23)",
+    "tags ■ acide",
+    "date mono sous image",
+    "filtres"
+   ],
+   "primary_cta": "aucun avant la fin (documentaire)"
+  },
+  {
+   "route": "/en/glossary",
+   "title": "Glossary",
+   "archetype": "technique",
+   "function": "50 termes crypto/post-quantique définis précisément.",
+   "sections": [
+    "index alphabétique",
+    "définitions 68ch",
+    "liens croisés"
+   ],
+   "primary_cta": "scan (fin)"
+  },
+  {
+   "route": "/en/design-system",
+   "title": "Style guide (page)",
+   "archetype": "technique",
+   "function": "Le contrat visuel public : tokens, composants, états — la preuve de rigueur.",
+   "sections": [
+    "tokens (table)",
+    "composants avec états",
+    "thème toggle",
+    "matrice contraste"
+   ],
+   "primary_cta": "aucun (contrat visuel)"
+  },
+  {
+   "route": "404",
+   "title": "Erreur 404",
+   "archetype": "technique",
+   "function": "Rattraper : scan, home, PQC — ton instrument.",
+   "sections": [
+    "code mono",
+    "3 routes",
+    "CTA scan"
+   ],
+   "primary_cta": "Scan (ACIDE)"
+  },
+  {
+   "route": "/fr/*",
+   "title": "Miroir FR (toutes pages)",
+   "archetype": "miroir",
+   "function": "Parité EN/FR complète — mur 330 pages / 0 doublon.",
+   "primary_cta": "identique, libellé FR"
+  }
+ ]
+}
