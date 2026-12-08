@@ -20,7 +20,7 @@ Règles : R1 (dark) aucun grand conteneur clair ; R2 (light) page claire + conte
 | products | light | 13 |
 | contact | dark | 17 |
 | contact | light | 17 |
-| get-started | dark | 14 |
+| get-started | dark | 15 |
 | get-started | light | 15 |
 | pricing | dark | 16 |
 | pricing | light | 16 |
