@@ -1,0 +1,19 @@
+{
+ "version": "v25-parcours",
+ "chantier": 85,
+ "generated": "2026-12-09",
+ "purpose": "manifeste des artefacts réels harch-tsf ajoutés au chantier 85 (Interactive Product Experience). Le module M3 consomme ecnull_case.json — extraction DÉTERMINISTE (ré-exécutable, octets identiques) du cas fondateur ec-null depuis les versions enregistrées du store du chantier 81 (qa/chantier81/demo-orchestration.db). Tout écart d'octet = artefact différent : le build refuse.",
+ "extraction": {
+  "script": "scripts/extract_ecnull_case_85.py",
+  "source": "qa/chantier81/demo-orchestration.db (harch-tsf, commit 8ca1c30)",
+  "note": "lecture seule ; champs cités verbatim ; aucune valeur fabriquée"
+ },
+ "artifacts": {
+  "ecnull_case.json": {
+   "path": "site/src/harch/data/ecnull_case.json",
+   "sha256": "48136231ab9faf07c3863d88b4eeba107e16f759313d16fd6578cd3e3482f007",
+   "bytes": 10766,
+   "content": "6 étapes enregistrées du package gp_75a56a99e5 (source algo:ec-null) à travers les versions du store 1/5/6/7/8/9 de orc_796ace4e81 : proposed → requires-human-decision → approved (ready) → drift (stale, blocked, b-approval-stale) → demande neuve → ré-approbation (valid, blocked pour raisons enregistrées restantes). Journal de décision verbatim (auteurs founder/Vitalcheffe/orchestration-1.0.0, motifs, empreintes 1802cdee64c1407f → c561c41d22149440, périmètre 2→13 actifs) + chaîne de réévaluation réelle (cbom_a3e78fcd2e, asm_3ee7e2f8c2, mig_6082ea82ba)."
+  }
+ }
+}

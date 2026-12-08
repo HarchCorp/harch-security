@@ -4019,7 +4019,7 @@ h4,.t-h4{font-weight:600}
 }
 .mod-seq-card b{display:block;color:var(--accent);font-size:var(--fs-meta);letter-spacing:.08em}
 .mod-seq-card .ok{color:var(--scan-ok)}
-.mod-seq-card .bl{color:var(--scan-err)}
+.mod-seq-card .bl{color:var(--danger)}
 .mod-seq-card[aria-pressed="true"]{border-color:var(--accent)}
 .mod-seq-fiche{border-top:1px solid var(--hairline);margin-top:.9rem;padding-top:.9rem}
 .mod-seq-fiche dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.3rem .9rem;font-family:var(--mono);font-size:var(--fs-meta);line-height:1.6}
@@ -4139,3 +4139,213 @@ svg.hide-inferred line.mod-edge:not(.mod-edge--confirmed){opacity:.12}
 [data-theme="light"] .hop-state--confirmed{color:var(--scan-ok)}
 [data-theme="light"] .hop-state--potential{color:var(--taupe-deep)}
 [data-theme="light"] .hop-state--inferred{color:var(--gibson)}
+
+/* ==========================================================================
+   CHANTIER 85 — Interactive Product Experience (2026-12-09)
+   Références : v25-modules.md (enrichissement 85) + v25-modules-85-manifest.json
+   + les cinq garanties du fondateur (état réel, provenance, reproductible et
+   réinitialisable, compréhensible sans expertise, mobile + desktop).
+   Composants : (1) intros plain-language (2) M1 dataset 87 actifs (filtre
+   classes + recherche) (3) M3 replay 6 étapes (4) M4 fiches + filtre (5) M2
+   panneau de preuve. Tokens v25 : dur-fast 200 ms ease-ui pour les états
+   interactifs — aucune nouvelle keyframe décorative (v25-motion §2).
+   ========================================================================= */
+
+/* ---------- 1. intro plain-language des modules (garantie 4) ------------ */
+.mod-intro{font-family:var(--sans);font-size:var(--fs-body-s);line-height:1.6;
+  color:var(--txt-d-2);margin:0 0 .9rem;max-width:60rem}
+
+/* ---------- 2. M1 — dataset lab 87 actifs : filtres + table ------------- */
+.m1-ds{margin-top:1.1rem;border-top:1px dashed var(--hairline);padding-top:1rem}
+.m1-filters{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.4rem 0 .6rem}
+.m1-chip{display:inline-flex;align-items:center;gap:.45em;min-height:44px;
+  font-family:var(--mono);font-size:var(--fs-meta);color:var(--txt-d-2);
+  background:var(--surface-2);border:1px solid var(--hairline);border-radius:var(--r-full);
+  padding:.3rem .8rem;cursor:pointer;
+  transition:background var(--dur-fast) var(--ease-ui),color var(--dur-fast) var(--ease-ui),
+             border-color var(--dur-fast) var(--ease-ui)}
+.m1-chip b{font-weight:600;color:var(--txt-d-3)}
+.m1-chip:hover,.m1-chip:focus-visible{background:var(--surface-3);color:var(--txt-d)}
+.m1-chip[aria-pressed="true"]{background:var(--surface-3);color:var(--txt-d);
+  border-color:var(--taupe)}
+.m1-chip[aria-pressed="true"] b{color:var(--txt-d-2)}
+.m1-q{font-family:var(--mono);font-size:var(--fs-data);color:var(--txt-d);
+  background:var(--surface-2);border:1px solid var(--hairline);border-radius:var(--r-sm);
+  padding:.5rem .7rem;min-height:44px;min-width:13rem;flex:1 1 13rem;max-width:22rem}
+.m1-q::placeholder{color:var(--txt-d-3)}
+.m1-count{font-family:var(--mono);font-size:var(--fs-meta);color:var(--txt-d-3);
+  letter-spacing:.04em;margin:.2rem 0 .5rem}
+.m1-table td{white-space:normal}
+.m1-table td code{word-break:break-all}
+.m1-basis{color:var(--txt-d-3)}
+.m1-cls{display:inline-flex;align-items:center;gap:.45em;font-family:var(--mono);
+  font-size:var(--fs-meta);white-space:nowrap}
+.m1-dot{width:.55em;height:.55em;border-radius:50%;flex:none;background:var(--taupe)}
+.m1-dot--quantum-exposed{background:var(--scan-qv)}
+.m1-dot--quantum-safe{background:var(--scan-ok)}
+.m1-dot--quantum-resistant-present{background:var(--olive)}
+.m1-dot--legacy-deprecated{background:var(--warning)}
+.m1-dot--not-assessable{background:var(--taupe)}
+.m1-dot--unclassified{background:var(--txt-d-3)}
+[data-theme="light"] .m1-chip{background:var(--surface-3)}
+[data-theme="light"] .m1-chip[aria-pressed="true"]{background:var(--sand)}
+[data-theme="light"] .m1-q{background:var(--surface-3)}
+
+/* ---------- 3. M3 — Governed Approval Flow : replay 6 étapes ------------ */
+.m3-nav{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:0 0 1rem}
+.m3-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  font-family:var(--mono);font-size:var(--fs-meta);color:var(--txt-d-2);
+  background:var(--surface-2);border:1px solid var(--hairline);border-radius:var(--r-sm);
+  padding:.4rem .9rem;cursor:pointer;
+  transition:background var(--dur-fast) var(--ease-ui),color var(--dur-fast) var(--ease-ui)}
+.m3-btn:hover:not([disabled]),.m3-btn:focus-visible{background:var(--surface-3);color:var(--txt-d)}
+.m3-btn[disabled]{opacity:.4;cursor:default}
+.m3-btn--reset{border-style:dashed}
+.m3-dots{display:flex;gap:.35rem;list-style:none;margin:0;padding:0}
+.m3-dot{display:inline-flex;align-items:center;justify-content:center;width:2.2rem;
+  min-height:44px;font-family:var(--mono);font-size:var(--fs-meta);color:var(--txt-d-3);
+  background:var(--surface-2);border:1px solid var(--hairline);border-radius:var(--r-sm);
+  cursor:pointer;
+  transition:background var(--dur-fast) var(--ease-ui),color var(--dur-fast) var(--ease-ui),
+             border-color var(--dur-fast) var(--ease-ui)}
+.m3-dot:hover,.m3-dot:focus-visible{color:var(--txt-d);background:var(--surface-3)}
+.m3-dot.is-on{color:var(--txt-d);font-weight:600;background:var(--surface-3);
+  border-color:var(--txt-d-2);box-shadow:inset 0 -2px 0 var(--taupe)}
+.m3-count{font-family:var(--mono);font-size:var(--fs-meta);color:var(--txt-d-3);
+  letter-spacing:.04em;margin-left:auto}
+.m3-stage{border:1px solid var(--hairline);border-radius:var(--r-sm);
+  background:var(--surface-2);padding:1rem 1.1rem}
+.m3-stage-h{display:flex;flex-wrap:wrap;gap:.4rem .8rem;justify-content:space-between;
+  align-items:baseline}
+.m3-stage-k{font-family:var(--mono);font-size:var(--fs-meta);font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--txt-d-2)}
+.m3-ver{font-family:var(--mono);font-size:var(--fs-meta);color:var(--txt-d-3)}
+.m3-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+  gap:1rem;margin-top:.9rem}
+@media (max-width:759.98px){.m3-grid{grid-template-columns:1fr}}
+.m3-state{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.4rem .9rem;
+  font-family:var(--mono);font-size:var(--fs-meta);line-height:1.6}
+.m3-state dt{color:var(--txt-d-3);text-transform:uppercase;letter-spacing:.06em}
+.m3-state dd{margin:0;color:var(--txt-d-2)}
+.m3-fp{color:var(--txt-d);white-space:nowrap}
+/* badges d'état — la couleur porte la sémantique enregistrée, jamais promue */
+.m3-b{display:inline-flex;align-items:center;font-family:var(--mono);font-size:var(--fs-meta);
+  font-weight:600;border-radius:999px;padding:.1rem .55rem;border:1px solid var(--taupe);
+  color:var(--txt-d-2)}
+.m3-b--proposed{border-style:dashed;color:var(--taupe)}
+.m3-b--human{border-color:var(--txt-d-2);color:var(--txt-d)}
+.m3-b--approved{border-color:var(--scan-ok);color:var(--scan-ok)}
+.m3-b--valid{border-color:var(--taupe);color:var(--txt-d-2)}
+.m3-b--stale{border-color:var(--sand);color:var(--sand);text-decoration:line-through}
+.m3-b--pending{border-style:dashed;color:var(--taupe)}
+.m3-b--ready{border-color:var(--scan-ok);color:var(--scan-ok)}
+.m3-b--blocked{border-color:var(--danger);color:var(--danger)}
+.m3-scope-h{font-family:var(--mono);font-size:var(--fs-meta);letter-spacing:.06em;
+  text-transform:uppercase;color:var(--txt-d-3);margin:0 0 .4rem}
+.m3-scope-note{color:var(--sand);font-weight:400}
+.m3-scope-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
+.m3-scope-list li{font-family:var(--mono);font-size:var(--fs-meta);color:var(--txt-d-2);
+  background:var(--surface-3);border:1px solid var(--hairline);border-radius:var(--r-sm);
+  padding:.15rem .5rem;word-break:break-all}
+.m3-scope-list .m3-scope-add{border-color:var(--sand);color:var(--sand);border-style:dashed}
+.m3-log-h{font-family:var(--mono);font-size:var(--fs-meta);font-weight:600;
+  letter-spacing:var(--tracking-meta);text-transform:uppercase;color:var(--txt-d-2);
+  margin:1rem 0 .5rem}
+.m3-log-empty{font-family:var(--mono);font-size:var(--fs-meta);color:var(--txt-d-3);
+  margin:.2rem 0}
+.m3-log-e{border-left:2px solid var(--hairline);padding:.15rem 0 .15rem .8rem;margin:.5rem 0}
+.m3-log-e .m3-log-who{display:block;font-family:var(--mono);font-size:var(--fs-meta);
+  color:var(--txt-d-3);margin:.15rem 0}
+.m3-log-m{margin:0 0 .2rem;font-family:var(--sans);font-size:var(--fs-body-s);
+  line-height:1.5;color:var(--txt-d-2)}
+.m3-log-fp{font-family:var(--mono);font-size:var(--fs-meta);color:var(--sand);word-break:break-all}
+.m3-blk-h{font-family:var(--mono);font-size:var(--fs-meta);font-weight:600;
+  letter-spacing:var(--tracking-meta);text-transform:uppercase;color:var(--danger);margin:1rem 0 .4rem}
+.m3-blk-list{list-style:none;margin:0;padding:0}
+.m3-blk-list li{font-family:var(--mono);font-size:var(--fs-meta);color:var(--txt-d-2);
+  padding:.3rem 0;border-bottom:1px dashed var(--hairline);line-height:1.55}
+.m3-blk-list b{color:var(--danger);font-weight:600}
+.m3-cap{margin:.9rem 0 0;padding-top:.8rem;border-top:1px dashed var(--hairline);
+  font-family:var(--sans);font-size:var(--fs-body-s);line-height:1.6;color:var(--txt-d-2)}
+[data-theme="light"] .m3-stage{background:var(--surface-3)}
+[data-theme="light"] .m3-b--approved,[data-theme="light"] .m3-b--ready{color:var(--scan-ok)}
+[data-theme="light"] .m3-b--blocked{color:var(--danger)}
+[data-theme="light"] .m3-b--stale{color:var(--gibson)}
+[data-theme="light"] .m3-scope-list .m3-scope-add{color:var(--gibson)}
+[data-theme="light"] .m3-log-fp{color:var(--gibson)}
+[data-theme="light"] .m3-blk-list b{color:var(--danger)}
+[data-theme="light"] .m3-dot.is-on{border-color:var(--gibson)}
+
+/* ---------- 4. M4 — Migration Sequencer : fiches + filtre --------------- */
+.m4-controls{display:flex;flex-wrap:wrap;gap:.5rem;margin:.2rem 0 .9rem}
+.m4-chip{display:inline-flex;align-items:center;gap:.45em;min-height:44px;
+  font-family:var(--mono);font-size:var(--fs-meta);color:var(--txt-d-2);
+  background:var(--surface-2);border:1px solid var(--hairline);border-radius:var(--r-full);
+  padding:.3rem .8rem;cursor:pointer;
+  transition:background var(--dur-fast) var(--ease-ui),color var(--dur-fast) var(--ease-ui),
+             border-color var(--dur-fast) var(--ease-ui)}
+.m4-chip b{font-weight:600;color:var(--txt-d-3)}
+.m4-chip:hover,.m4-chip:focus-visible{background:var(--surface-3);color:var(--txt-d)}
+.m4-chip[aria-pressed="true"]{background:var(--surface-3);color:var(--txt-d);
+  border-color:var(--taupe)}
+.m4-chip[aria-pressed="true"] b{color:var(--txt-d-2)}
+.mod-seq-list{list-style:none;margin:0;padding:0;display:flex;gap:.5rem;
+  overflow-x:auto;scroll-snap-type:x proximity}
+/* cartes du rail = BOUTONS (tap target 44 px) — reset complet du look bouton */
+.mod-rail-seq .mod-seq-card{display:inline-flex;flex-direction:column;gap:.15rem;
+  text-align:left;cursor:pointer;appearance:none;-webkit-appearance:none;
+  transition:background var(--dur-fast) var(--ease-ui),border-color var(--dur-fast) var(--ease-ui)}
+.mod-rail-seq .mod-seq-card:hover,.mod-rail-seq .mod-seq-card:focus-visible{background:var(--surface-3)}
+.mod-rail-seq .mod-seq-card[aria-pressed="true"]{background:var(--surface-3);border-color:var(--taupe)}
+.mod-seq-card .sc-id{color:var(--txt-d-2);word-break:break-all}
+.m4-sheet{margin-top:1rem}
+.m4-sheet-p{border:1px solid var(--hairline);border-radius:var(--r-sm);
+  background:var(--surface-2);padding:1rem 1.1rem}
+.m4-sheet-p h4{margin:0 0 .6rem;font-size:var(--fs-h4);font-family:var(--mono);
+  color:var(--txt-d);word-break:break-all}
+.m4-sheet-p dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.35rem .9rem;
+  font-family:var(--mono);font-size:var(--fs-meta);line-height:1.6}
+.m4-sheet-p dt{color:var(--txt-d-3);text-transform:uppercase;letter-spacing:.06em}
+.m4-sheet-p dd{margin:0;color:var(--txt-d-2);word-break:break-word}
+.m4-blk-h{font-family:var(--mono);font-size:var(--fs-meta);font-weight:600;
+  letter-spacing:var(--tracking-meta);text-transform:uppercase;color:var(--danger);
+  margin:1rem 0 .4rem}
+.m4-blk-list{list-style:none;margin:0;padding:0}
+.m4-blk-list li{padding:.35rem 0;border-bottom:1px dashed var(--hairline);
+  font-family:var(--mono);font-size:var(--fs-meta);line-height:1.55;color:var(--txt-d-2)}
+.m4-blk-list b{color:var(--danger);font-weight:600}
+.m4-blk-d{display:block;color:var(--txt-d-2)}
+.m4-blk-b{display:block;color:var(--txt-d-3)}
+[data-theme="light"] .m4-sheet-p{background:var(--surface-3)}
+[data-theme="light"] .m4-blk-list b{color:var(--danger)}
+
+/* ---------- 5. M2 — panneau de preuve d'arête ---------------------------- */
+.m2-proof{border:1px solid var(--hairline);border-radius:var(--r-sm);
+  background:var(--surface-2);padding:.8rem 1rem;margin-top:.6rem}
+.m2-proof[hidden]{display:none}
+.m2-proof-t{font-family:var(--mono);font-size:var(--fs-meta);font-weight:600;
+  letter-spacing:var(--tracking-meta);text-transform:uppercase;color:var(--txt-d-2);margin:0 0 .5rem}
+.m2-proof dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.3rem .9rem;
+  font-family:var(--mono);font-size:var(--fs-meta);line-height:1.6}
+.m2-proof dt{color:var(--txt-d-3);text-transform:uppercase;letter-spacing:.06em}
+.m2-proof dd{margin:0;color:var(--txt-d-2);word-break:break-all}
+.mod-svg.is-live .mod-edge{cursor:pointer}
+.mod-svg.is-live .mod-edge--on{stroke-width:2.5}
+.mod-svg.is-live g[data-n]{cursor:pointer}
+.mod-rail-hops button{min-height:44px;width:100%;text-align:left;
+  background:none;border:0;color:inherit;font:inherit;padding:.3rem .2rem;cursor:pointer;
+  transition:background var(--dur-fast) var(--ease-ui)}
+.mod-rail-hops button:hover,.mod-rail-hops button:focus-visible{background:var(--surface-3)}
+[data-theme="light"] .m2-proof{background:var(--surface-3)}
+
+/* ---------- 6. mobilité : le rail M4 et la nav M3 restent exploitables -- */
+@media (max-width:499.98px){
+  .m3-count{margin-left:0;flex-basis:100%}
+  .mod-rail-seq .mod-seq-card{min-width:8.5rem}
+}
+
+/* ---------- 7. mouvement réduit : composants 85 ------------------------- */
+@media (prefers-reduced-motion:reduce){
+  .m1-chip,.m3-btn,.m3-dot,.m4-chip,.mod-rail-seq .mod-seq-card,
+  .mod-rail-hops button{transition:none}
+}

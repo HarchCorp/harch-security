@@ -1417,9 +1417,35 @@
     var svg = m2.querySelector("[data-m2-svg]");
     var rail = m2.querySelector("[data-m2-rail]");
     var hideInf = m2.querySelector("[data-m2-hide-inferred]");
+    var proof = m2.querySelector("[data-m2-proof]");
+    var edgePool = [];
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // tables de jetons (détokenisation : les mêmes octets de l'artefact)
     var N = src.nodes, ST = src.states, EV = src.evs, SRC = src.srcs, P = src.paths;
+    svg.classList.add("is-live");
+
+    /* chantier 85 — panneau de preuve : l'arête cliquée cite son id de
+       relation, ses extrémités, son état et son evidence (le saut
+       enregistré). Aucune donnée fabriquée : tout vient des jetons. */
+    function fillProof(e) {
+      if (!proof || !e) return;
+      proof.hidden = false;
+      proof.innerHTML =
+        '<p class="m2-proof-t">' + proof.getAttribute("data-l-t") + '</p>' +
+        '<dl><dt>' + proof.getAttribute("data-l-rel") + '</dt><dd><b>' + e.rel + '</b></dd>' +
+        '<dt>' + proof.getAttribute("data-l-ep") + '</dt><dd>' + e.from + ' → ' + e.to + '</dd>' +
+        '<dt>' + proof.getAttribute("data-l-st") + '</dt><dd><span class="hop-state hop-state--' + e.state + '">' + e.state + '</span></dd>' +
+        '<dt>' + proof.getAttribute("data-l-ev") + '</dt><dd>' + (e.ev || '—') + '</dd></dl>';
+    }
+    function highlightLine(idx) {
+      svg.querySelectorAll("line").forEach(function (l) {
+        l.classList.toggle("mod-edge--on", l.getAttribute("data-e") === String(idx));
+      });
+    }
+    function showProofByPool(idx) {
+      fillProof(edgePool[idx]);
+      highlightLine(idx);
+    }
 
     function el(tag, attrs) {
       var n = document.createElementNS(NS, tag);
@@ -1437,6 +1463,7 @@
     // nœuds = source + tous les atteints ; niveaux = index de saut
     function draw(si, activePath) {
       while (svg.firstChild) svg.removeChild(svg.firstChild);
+      edgePool.length = 0;
       var ps = pathsOf(si);
       if (!ps.length) return;
       var levels = {}, nodes = {}, edges = [];
@@ -1472,7 +1499,7 @@
         var row = yIdx[n.lvl] % rows;
         n.x = x; n.y = pad + row * rowH + rowH / 2;
       });
-      // arêtes d'abord (dessous)
+      // arêtes d'abord (dessous) — chaque ligne porte l'index de sa preuve
       edges.forEach(function (e) {
         var a = nodes[N[e.from]], b = nodes[N[e.to]];
         if (!a || !b) return;
@@ -1482,12 +1509,14 @@
                  + (e.on ? " mod-edge--on" : "")
         });
         line.setAttribute("data-rel", e.rel);
+        line.setAttribute("data-e", String(edgePool.length));
+        edgePool.push({ rel: e.rel, from: N[e.from], to: N[e.to], state: e.state, ev: e.ev });
         svg.appendChild(line);
       });
       // nœuds
       Object.keys(nodes).forEach(function (k) {
         var n = nodes[k];
-        var g = el("g", {});
+        var g = el("g", { "data-n": n.id });
         var r = el("rect", { x: n.x - 8, y: n.y - 9, width: 8, height: 18,
                              rx: 3, class: "mod-node" + (n.id === N[si] ? " mod-node--src" : "") });
         var t = el("text", { x: n.x + 6, y: n.y + 4, class: "mod-node-lbl" });
@@ -1497,15 +1526,18 @@
       });
     }
     // rail : liste des chemins (boutons) + hops du chemin actif
+    // chantier 85 — chaque saut est un BOUTON : clic → preuve de l'arête
+    // (relation id, extrémités, état, evidence) dans le panneau dédié.
     function renderRail(si) {
       var ps = pathsOf(si);
       var html = [];
       ps.forEach(function (p, i) {
         var hops = p[4] || [];
         var hopsHtml = hops.map(function (h) {
-          return '<li><span class="hop-state hop-state--' + ST[h[2]] + '">' + ST[h[2]] + '</span> '
+          return '<li><button type="button" data-m2-hop="' + h[1] + '|' + N[h[0]] + '|' + N[h[3]] + '">'
+               + '<span class="hop-state hop-state--' + ST[h[2]] + '">' + ST[h[2]] + '</span> '
                + '<b>' + h[1] + '</b> ' + N[h[0]] + ' → ' + N[h[3]]
-               + (EV[h[4]] ? ' <span style="opacity:.65">· ' + EV[h[4]] + '</span>' : '') + '</li>';
+               + (EV[h[4]] ? ' <span style="opacity:.65">· ' + EV[h[4]] + '</span>' : '') + '</button></li>';
         }).join("");
         html.push(
           '<div class="mod-path" data-m2-path="' + i + '">'
@@ -1527,6 +1559,41 @@
         });
       });
     }
+
+    /* chantier 85 — clic d'ARÊTE sur la carte → preuve ; clic de NŒUD source
+       → relance du parcours depuis lui (les nœuds non-sources sont refusés
+       avec le message enregistré — jamais de simulation). */
+    svg.addEventListener("click", function (ev) {
+      var t = ev.target;
+      if (t && t.getAttribute && t.getAttribute("data-e") !== null && t.tagName === "line") {
+        showProofByPool(+t.getAttribute("data-e"));
+        return;
+      }
+      var g = t && t.closest && t.closest("g[data-n]");
+      if (g) {
+        var id = g.getAttribute("data-n");
+        var tok = N.indexOf(id);
+        var pos = SRC.indexOf(tok);
+        if (tok >= 0 && pos >= 0) {
+          sel.value = String(pos);
+          onChange();
+        } else if (proof) {
+          proof.hidden = false;
+          proof.innerHTML = '<p class="m2-proof-t">' + proof.getAttribute("data-l-nosrc") + '</p>';
+        }
+      }
+    });
+    /* chantier 85 — clic d'un saut du rail → preuve de l'arête
+       correspondante (délégation UNIQUE, hors renderRail). */
+    rail.addEventListener("click", function (ev) {
+      var btn = ev.target.closest("button[data-m2-hop]");
+      if (!btn) return;
+      var parts = btn.getAttribute("data-m2-hop").split("|");
+      for (var k = 0; k < edgePool.length; k++) {
+        if (edgePool[k].rel === parts[0] && edgePool[k].from === parts[1]
+            && edgePool[k].to === parts[2]) { showProofByPool(k); return; }
+      }
+    });
     function onChange() {
       var si = SRC[+sel.value];
       draw(si, pathsOf(si)[0]);
@@ -1539,5 +1606,160 @@
         svg.classList.toggle("hide-inferred", hideInf.checked);
       });
     }
+  }
+})();
+
+/* ==========================================================================
+   CHANTIER 85 — Interactive Product Experience (v25-modules, enrichissement)
+   M3 : replay du cas fondateur ec-null (6 étapes réelles pré-rendues, reset).
+   M4 : fiches de packages pré-rendues + filtre readiness.
+   M1 : dataset lab 87 actifs — filtre par classe + recherche.
+   Règle : les interactions modifient l'état affiché de la démonstration en
+   basculant des panneaux PRÉ-RENDUS par la build — zéro rendu client, zéro
+   donnée fabriquée, dégradation sans JS = contenu équivalent visible.
+   ========================================================================= */
+(function () {
+  "use strict";
+
+  /* ---------- M3 — Governed Approval Flow : replay pas à pas ---------- */
+  var m3 = document.querySelector('[data-module="m3"]');
+  if (m3) {
+    var stages = m3.querySelectorAll("[data-m3-stage]");
+    if (stages.length) {
+      var dots = m3.querySelectorAll("[data-m3-dot]");
+      var count = m3.querySelector("[data-m3-count]");
+      var prev = m3.querySelector("[data-m3-prev]");
+      var next = m3.querySelector("[data-m3-next]");
+      var reset = m3.querySelector("[data-m3-reset]");
+      var pat = count ? (count.getAttribute("data-pattern") || "") : "";
+      var i = 0;
+
+      function show(n) {
+        i = Math.max(0, Math.min(stages.length - 1, n));
+        stages.forEach(function (s, j) { s.hidden = j !== i; });
+        dots.forEach(function (d, j) {
+          d.setAttribute("aria-pressed", j === i ? "true" : "false");
+          d.classList.toggle("is-on", j === i);
+        });
+        if (count) count.textContent = pat.replace("%d", String(i + 1));
+        if (prev) prev.disabled = i === 0;
+        if (next) next.disabled = i === stages.length - 1;
+      }
+
+      if (prev) prev.addEventListener("click", function () { show(i - 1); });
+      if (next) next.addEventListener("click", function () { show(i + 1); });
+      if (reset) reset.addEventListener("click", function () { show(0); });
+      dots.forEach(function (d) {
+        d.addEventListener("click", function () { show(+d.getAttribute("data-m3-dot")); });
+      });
+      show(0);
+    }
+  }
+})();
+
+(function () {
+  "use strict";
+
+  /* ---------- M4 — Migration Sequencer : fiche + filtre readiness ----- */
+  var m4 = document.querySelector('[data-module="m4"]');
+  if (m4) {
+    var cards = m4.querySelectorAll("[data-m4-card]");
+    var sheets = m4.querySelectorAll("[data-m4-sheet-for]");
+    var chips = m4.querySelectorAll("[data-m4-filter]");
+    var cur = null;
+
+    function selectCard(btn) {
+      var gp = btn.getAttribute("data-m4-card");
+      cards.forEach(function (c) {
+        c.setAttribute("aria-pressed", c === btn ? "true" : "false");
+      });
+      sheets.forEach(function (s) {
+        s.hidden = s.getAttribute("data-m4-sheet-for") !== gp;
+      });
+      cur = gp;
+    }
+
+    function applyFilter(f) {
+      chips.forEach(function (c) {
+        c.setAttribute("aria-pressed", c.getAttribute("data-m4-filter") === f
+                       ? "true" : "false");
+      });
+      cards.forEach(function (c) {
+        c.hidden = f !== "all" && c.getAttribute("data-m4-cls") !== f;
+      });
+      var curBtn = null;
+      cards.forEach(function (c) {
+        if (c.getAttribute("data-m4-card") === cur && !c.hidden) curBtn = c;
+      });
+      if (!curBtn) {
+        for (var j = 0; j < cards.length; j++) {
+          if (!cards[j].hidden) { curBtn = cards[j]; break; }
+        }
+      }
+      if (curBtn) selectCard(curBtn);
+    }
+
+    cards.forEach(function (c) {
+      c.addEventListener("click", function () { selectCard(c); });
+    });
+    chips.forEach(function (c) {
+      c.addEventListener("click", function () {
+        applyFilter(c.getAttribute("data-m4-filter"));
+      });
+    });
+    if (cards.length) selectCard(cards[0]);
+  }
+})();
+
+(function () {
+  "use strict";
+
+  /* ---------- M1 — CBOM Explorer : dataset lab (filtre + recherche) ----- */
+  var m1 = document.querySelector('[data-module="m1"]');
+  if (m1) {
+    var ds = m1.querySelector(".m1-ds");
+    if (!ds) return;
+    var rows = m1.querySelectorAll("[data-m1-row]");
+    var chips = m1.querySelectorAll("[data-m1-cls]");
+    var input = m1.querySelector("[data-m1-q]");
+    var countEl = m1.querySelector("[data-m1-count]");
+    if (!rows.length || !countEl) return;
+    var word = countEl.getAttribute("data-word") || "";
+    var n = countEl.getAttribute("data-n") || String(rows.length);
+    var cls = "all";
+    var needle = "";
+
+    function apply() {
+      var v = 0;
+      rows.forEach(function (r) {
+        var ok = (cls === "all" || r.getAttribute("data-cls") === cls) &&
+                 (!needle || (r.getAttribute("data-q") || "").indexOf(needle) !== -1);
+        r.hidden = !ok;
+        if (ok) v++;
+      });
+      /* le compteur porte SON contexte : lignes visibles / total, puis
+         classe active et recherche — jamais un chiffre nu ambigu (VLM 85). */
+      countEl.textContent = v + " / " + n + " " + word
+        + (cls !== "all" ? " · " + cls : "")
+        + (needle ? " · « " + needle + " »" : "");
+      chips.forEach(function (c) {
+        c.setAttribute("aria-pressed", c.getAttribute("data-m1-cls") === cls
+                       ? "true" : "false");
+      });
+    }
+
+    chips.forEach(function (c) {
+      c.addEventListener("click", function () {
+        cls = c.getAttribute("data-m1-cls");
+        apply();
+      });
+    });
+    if (input) {
+      input.addEventListener("input", function () {
+        needle = input.value.toLowerCase().trim();
+        apply();
+      });
+    }
+    apply();
   }
 })();

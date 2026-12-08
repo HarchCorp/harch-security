@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```json\n{\n  \"verdict\": \"pass\",\n  \"defauts\": [\n    {\n      \"id\": \"sha-tronque\",\n      \"gravite\": \"mineur\",\n      \"quoi\": \"Le sha256 de provenance est tronqué (e8bbcf4f75a0…) sans moyen visible de copier/voir la valeur complète, ce qui affaiblit la vérifiabilité de la méta de provenance.\",\n      \"ou\": \"Ligne de méta « assessment asm_b1101ea347 · 2026-12-08 · sha256 e8bbcf4f75a0… » au-dessus des chips de filtre\"\n    }\n  ],\n  \"points_forts\": [\n    \"Chips de filtre par classe d'exposition complètes avec compteurs cohérents (28+14+2+5+34+4 = 87) et chip active (quantum-exposed) clairement désignée visuellement.\",\n    \"Champ de recherche rempli (« rsa ») et compteur de lignes synchronisé (16 / 87 rows · quantum-exposed · « rsa »), sous-ensemble cohérent des 28 quantum-exposed.\",\n    \"Table structurée avec les cinq colonnes exigées (ID, KIND, ALGORITHM·FAMILY, EXPOSURE CLASS, BASIS) et colonne BASIS explicitant la raison de chaque classe.\",\n    \"Méta de provenance visible (assessment, date, sha256) placée à proximité immédiate des filtres.\",\n    \"Aucun débordement : les contenus longs de la colonne BASIS et les identifiants tiennent dans leurs cellules, la table reste dans le conteneur central.\",\n    \"Dots colorés sur les chips et la colonne exposure class facilitent le scanning par classe.\"\n  ]\n}\n```",
+        "reasoning_content": "Check counters: quantum-exposed chip says 28, but search \"rsa\" yields \"16 / 87 rows\" — requirement says subset of 28? Requirement: compteur de lignes mis à jour (sous-ensemble de 28). 16/87 shown, but chip quantum-exposed is active with 28. Hmm, 16 < 28, so it's a subset of 28 — plausible. But sha256 truncated \"e8bbcf4f75a0…\" — provenance visible but truncated; acceptable? Might flag minor. Requirement chips include \"quantum-resistant-present 2\" — not in listed classes (quantum-exposed, quantum-safe, legacy-deprecated, not-assessable, unclassified) — extra chip fine. Counters sum: 28+14+2+5+34+4=87 ✓. Active chip quantum-exposed outlined. No overflow. Verdict pass with minor on truncated sha256? Provenance visible — sha256 truncated, could be minor. I'll pass with one minor.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796764459,
+  "id": "2026120905140890e5b6a4f52d4390",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026120905140890e5b6a4f52d4390",
+  "usage": {
+    "completion_tokens": 616,
+    "completion_tokens_details": {
+      "reasoning_tokens": 218
+    },
+    "prompt_tokens": 2883,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3499
+  }
+}

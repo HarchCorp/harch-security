@@ -27,6 +27,10 @@ PINS = {
     "migration__reference.json": ("b53e05bd57d52bbe1f551420c91270c254f8373c66332a5e20e745d3dbc87aff", 275087),
     "orchestration__reference.json": ("7436d47f40dda3f7e811125f75d96a5108078b47735d8f8c4e26c7aed2de0e25", 65127),
     "assessment__reference.json": ("e8bbcf4f75a094eb3b3bb0a98891eaebae5a063ccf2b0f768e2d5d75c1f151ed", 69313),
+    # Chantier 85 — cas fondateur ec-null : extraction DÉTERMINISTE du store
+    # réel du chantier 81 (scripts/extract_ecnull_case_85.py, manifeste
+    # docs/design/v25-modules-85-manifest.json). Ré-exécution = octets identiques.
+    "ecnull_case.json": ("48136231ab9faf07c3863d88b4eeba107e16f759313d16fd6578cd3e3482f007", 10766),
 }
 
 _CACHE = {}
@@ -103,6 +107,7 @@ def module_frame(loc, mid, kicker, title, body_html, src_html, note,
 # ---------------------------------------------------------------------------
 def render_m1(loc):
     art, digest = load("cbom__reference.json")
+    asm, asm_digest = load("assessment__reference.json")
     q = art.get("quality", {}).get("counts", {})
     if loc == "en":
         kicker, title = "M1 — CBOM Explorer", "Walk a real cryptographic bill of materials"
@@ -127,6 +132,34 @@ def render_m1(loc):
                   "source types": "source types", "usage": "usage"}
         hint = "Select an asset — the record and its relations follow."
         blind_k = "Blind spots"
+        # chantier 85 — dataset lab (87 entrées d'exposition réelles)
+        intro_t = ("What you are looking at: a CBOM — the inventory of every "
+                   "cryptographic asset a system uses, the map an attacker would love "
+                   "to have. First the recorded example witness (2 assets, its "
+                   "relations and its blind spots), then the %d-asset laboratory "
+                   "dataset behind the layer, filterable by exposure class.")
+        ds_h_t = "The lab dataset behind the layer — %d assets by exposure class"
+        ds_intro = ("Every row below is a recorded asset of the laboratory dataset. "
+                    "The exposure class answers one question — what would break this "
+                    "asset — and the basis column cites why the class was assigned. "
+                    "Filter by class, or search an id.")
+        ds_all, ds_filter = "all", "filter by exposure class"
+        ds_search = "search an id — e.g. rsa"
+        ds_word = "rows"
+        cls_legend = ("classes — quantum-exposed: breaks against a quantum adversary · "
+                      "quantum-safe: resistant · legacy-deprecated: weak today, "
+                      "independently of quantum · not-assessable: no algorithm "
+                      "observed, nothing claimed · quantum-resistant-present: a "
+                      "resistant primitive already present · unclassified: recorded, "
+                      "not classified yet")
+        ds_cols = ("id", "kind", "algorithm · family", "exposure class",
+                   "basis (why this class)")
+        unknown_h_t = "What the assessment layer does NOT see — %d recorded unknowns"
+        unknown_d = ("The same discipline, carried by the dataset: the assessment "
+                     "itself ships what it cannot see. An honest layer declares its "
+                     "unknowns — these are recorded in the artifact.")
+        ds_src_t = ("assessment %s · 2026-12-08 · sha256 %s… · every row carries "
+                    "its recorded basis")
     else:
         kicker, title = "M1 — Explorateur CBOM", "Parcourir un véritable CBOM"
         list_h = "Actifs (%d)" % q.get("assets", len(art["assets"]))
@@ -150,6 +183,35 @@ def render_m1(loc):
                   "source types": "types de source", "usage": "usage"}
         hint = "Sélectionnez un actif — la fiche et ses relations suivent."
         blind_k = "Angles morts"
+        # chantier 85 — dataset lab (87 entrées d'exposition réelles)
+        intro_t = ("Ce que vous regardez : un CBOM — l'inventaire des actifs "
+                   "cryptographiques qu'un système utilise, la carte qu'un attaquant "
+                   "adorerait avoir. D'abord l'exemple témoin enregistré (2 actifs, ses "
+                   "relations et ses angles morts), puis le dataset de laboratoire de "
+                   "%d actifs derrière la couche, filtrable par classe d'exposition.")
+        ds_h_t = "Le dataset de laboratoire derrière la couche — %d actifs par classe d'exposition"
+        ds_intro = ("Chaque ligne ci-dessous est un actif enregistré du dataset de "
+                    "laboratoire. La classe d'exposition répond à une seule question — "
+                    "qu'est-ce qui casserait cet actif — et la colonne base cite "
+                    "pourquoi la classe a été assignée. Filtrez par classe, ou cherchez "
+                    "un id.")
+        ds_all, ds_filter = "tous", "filtrer par classe d'exposition"
+        ds_search = "chercher un id — ex. rsa"
+        ds_word = "lignes"
+        cls_legend = ("classes — quantum-exposed : cassé face à un adversaire quantique · "
+                      "quantum-safe : résistant · legacy-deprecated : faible dès "
+                      "aujourd'hui, indépendamment du quantique · not-assessable : "
+                      "aucun algorithme observé, rien d'affirmé · "
+                      "quantum-resistant-present : une primitive résistante déjà "
+                      "présente · unclassified : enregistré, pas encore classé")
+        ds_cols = ("id", "nature", "algorithme · famille", "classe d'exposition",
+                   "base (pourquoi)")
+        unknown_h_t = "Ce que la couche assessment ne voit PAS — %d inconnus enregistrés"
+        unknown_d = ("La même discipline, portée par le dataset : l'assessment livre "
+                     "lui-même ce qu'il ne voit pas. Une couche honnête déclare ses "
+                     "inconnus — ils sont enregistrés dans l'artefact.")
+        ds_src_t = ("assessment %s · 2026-12-08 · sha256 %s… · chaque ligne porte "
+                    "sa base enregistrée")
 
     def asset_li(a, i):
         return ('<li><button type="button" data-m1-asset="%d" aria-pressed="%s">'
@@ -181,8 +243,69 @@ def render_m1(loc):
              'font-size:var(--fs-body-s);color:var(--txt-d-2)">%s</p></div>'
              % (esc(blind_k), len(art.get("blind_spots", [])), blind_items, esc(blind_d)))
 
-    body = ('<div class="mod-cols"><div>%s</div><div>%s</div></div>%s'
-            % (lst, fiche, blind))
+    # chantier 85 — dataset lab : les 87 entrées d'exposition RÉELLES de
+    # l'assessment figé (chaque ligne porte sa base enregistrée — provenance
+    # par donnée). Filtre par classe + recherche ; dégradation sans JS = la
+    # table complète, équivalente en contenu.
+    entries = asm["exposure"]["entries"]
+    classes = asm["exposure"]["classes"]
+    n_all = len(entries)
+    all_chip = ('<button type="button" class="m1-chip" data-m1-cls="all" '
+                'aria-pressed="true">%s <b>%d</b></button>' % (esc(ds_all), n_all))
+    cls_chips = "".join(
+        '<button type="button" class="m1-chip" data-m1-cls="%s" aria-pressed="false">'
+        '<span class="m1-dot m1-dot--%s"></span>%s <b>%d</b></button>'
+        % (esc(c), esc(c), esc(c), classes[c]) for c in classes)
+    rows = []
+    for e in entries:
+        alg = e.get("algorithm") or "—"
+        fam = e.get("family") or ""
+        af = ("%s · %s" % (alg, fam)) if fam else alg
+        qtxt = " ".join([e.get("asset_id", ""), e.get("kind", ""), alg, fam,
+                         e.get("exposure_class", "")]).lower()
+        rows.append(
+            '<tr data-m1-row data-cls="%s" data-q="%s">'
+            '<td><code>%s</code></td><td>%s</td><td>%s</td>'
+            '<td><span class="m1-cls"><span class="m1-dot m1-dot--%s"></span>%s</span></td>'
+            '<td class="m1-basis">%s</td></tr>'
+            % (esc(e["exposure_class"]), esc(qtxt), esc(e["asset_id"]),
+               esc(e.get("kind", "")), esc(af), esc(e["exposure_class"]),
+               esc(e["exposure_class"]), esc(e.get("basis", ""))))
+    dataset = (
+        '<div class="m1-ds"><p class="mod-lh">%s</p>'
+        '<p class="mod-intro">%s</p>'
+        # provenance EN TÊTE du bloc (VLM 85 : au-dessus du fold, garantie 2)
+        '<p class="mod-note">%s</p>'
+        '<div class="m1-filters" role="group" aria-label="%s">%s%s'
+        '<input type="search" class="m1-q" data-m1-q placeholder="%s" aria-label="%s">'
+        '</div>'
+        '<p class="m1-count" data-m1-count data-n="%d" data-word="%s">%d / %d %s</p>'
+        '<div class="table-wrap"><table class="table-data m1-table">'
+        '<thead><tr><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th></tr></thead>'
+        '<tbody>%s</tbody></table></div>'
+        '<p class="mod-note">%s</p></div>'
+        % (esc(ds_h_t % n_all), esc(ds_intro),
+           esc(ds_src_t % (asm.get("id", "—"), asm_digest[:12])),
+           esc(ds_filter), all_chip, cls_chips,
+           esc(ds_search), esc(ds_search), n_all, esc(ds_word),
+           n_all, n_all, esc(ds_word),
+           esc(ds_cols[0]), esc(ds_cols[1]), esc(ds_cols[2]), esc(ds_cols[3]),
+           esc(ds_cols[4]), "".join(rows),
+           esc(cls_legend)))
+
+    # angles morts du DATASET (unknown_exposure — enregistré dans l'artefact)
+    unknowns = asm["exposure"].get("unknown_exposure", [])
+    unk_items = "".join('<li><b>%s</b><span> — %s</span></li>'
+                        % (esc(u.get("origin", "")), esc(u.get("detail", "")))
+                        for u in unknowns)
+    unknown = ('<div class="mod-blind"><p class="mod-blind-h">%s</p><ul class="use-list" '
+               'style="margin:0;padding:0;list-style:none">%s</ul><p style="margin:.5rem 0 0;'
+               'font-size:var(--fs-body-s);color:var(--txt-d-2)">%s</p></div>'
+               % (esc(unknown_h_t % len(unknowns)), unk_items, esc(unknown_d)))
+
+    body = ('<p class="mod-intro">%s</p>'
+            '<div class="mod-cols"><div>%s</div><div>%s</div></div>%s%s%s'
+            % (esc(intro_t % n_all), lst, fiche, blind, dataset, unknown))
     hint_p = '<p class="mod-note" style="margin-top:.6rem">%s</p>' % esc(hint)
     return module_frame(loc, "m1", kicker, title, body + hint_p,
                         _src_meta(art, digest, loc), note)
@@ -280,6 +403,17 @@ def render_m2(loc):
                 "impacted pairs. Foundations, nothing run."
                 % prop.get("blast_radius", "?"))
         empty = "Select a source to draw its paths."
+        # chantier 85 — preuve au clic d'arête + intro plain-language
+        intro = ("What you are looking at: when one exposed algorithm is used by "
+                 "other assets, its exposure spreads along dependencies. Pick a "
+                 "source, pick a path — every hop is a recorded relation with an id, "
+                 "a state and a proof. Click an edge of the map to read its proof; "
+                 "click a source node to restart the walk from it.")
+        proof_hint = ("Edge proof — click an edge to read its relation id, endpoints, "
+                      "state and evidence: the proof carried by the recorded hop.")
+        p_l = {"t": "edge proof", "rel": "relation", "ep": "endpoints",
+               "st": "state", "ev": "evidence", "nosrc": ("this node is not an "
+               "exposed source — the walker starts from exposed sources only")}
     else:
         kicker, title = "M2 — Marcheur de chemins de dépendance", "Suivre l'exposition par chemins explicites"
         sel_h = "Source exposée (%d sources)" % len(srcs)
@@ -291,6 +425,19 @@ def render_m2(loc):
                 "paires impactées. Fondations, rien n'est exécuté."
                 % prop.get("blast_radius", "?"))
         empty = "Sélectionnez une source pour tracer ses chemins."
+        # chantier 85 — preuve au clic d'arête + intro plain-language
+        intro = ("Ce que vous regardez : quand un algorithme exposé est utilisé par "
+                 "d'autres actifs, son exposition se propage le long des dépendances. "
+                 "Choisissez une source puis un chemin — chaque saut est une relation "
+                 "enregistrée avec un id, un état et une preuve. Cliquez une arête de "
+                 "la carte pour lire sa preuve ; cliquez un nœud source pour relancer "
+                 "le parcours depuis lui.")
+        proof_hint = ("Preuve d'arête — cliquez une arête pour lire son id de relation, "
+                      "ses extrémités, son état et son evidence : la preuve portée par "
+                      "le saut enregistré.")
+        p_l = {"t": "preuve d'arête", "rel": "relation", "ep": "extrémités",
+               "st": "état", "ev": "evidence", "nosrc": ("ce nœud n'est pas une "
+               "source exposée — le marcheur part des sources exposées uniquement")}
 
     opts = "".join('<option value="%d"%s>%s</option>' % (i, " selected" if i == 0 else "",
                                                          esc(s)) for i, s in enumerate(srcs))
@@ -308,8 +455,16 @@ def render_m2(loc):
               '<input type="checkbox" data-m2-hide-inferred> %s</label>'
               % esc("hide inferred (never removed)" if loc == "en" else "masquer inférés (jamais supprimés)"))
     legend_p = '<p class="mod-note">%s</p>' % esc(legend)
-    body = ('<div class="mod-cols"><div>%s%s%s</div><div>%s%s</div></div>'
-            % (sel, svg_h, toggle, rail, legend_p))
+    # chantier 85 — panneau de preuve (rempli par l'agent au clic d'arête)
+    proof = ('<div class="m2-proof" data-m2-proof hidden data-l-t="%s"'
+             ' data-l-rel="%s" data-l-ep="%s" data-l-st="%s" data-l-ev="%s"'
+             ' data-l-nosrc="%s"></div>'
+             '<p class="mod-note">%s</p>'
+             % (esc(p_l["t"]), esc(p_l["rel"]), esc(p_l["ep"]), esc(p_l["st"]),
+                esc(p_l["ev"]), esc(p_l["nosrc"]), esc(proof_hint)))
+    body = ('<p class="mod-intro">%s</p>'
+            '<div class="mod-cols"><div>%s%s%s%s</div><div>%s%s</div></div>'
+            % (esc(intro), sel, svg_h, proof, toggle, rail, legend_p))
 
     # données compactes figées — compression par tables de jetons (nœuds,
     # états, preuves) : les OCTETS de l'artefact restent la source ; cette
@@ -348,132 +503,395 @@ def render_m2(loc):
 
 
 # ---------------------------------------------------------------------------
-# M3 — Governed Approval Flow (couche 81, P2 préversion statique)
+# M3 — Governed Approval Flow (couche 81 — chantier 85 : interactif)
 # ---------------------------------------------------------------------------
+# Le cas fondateur ec-null REJOUÉ pas à pas : six étapes RÉELLES (versions du
+# store 1/5/6/7/8/9 de orc_796ace4e81, extraites vers ecnull_case.json).
+# Tout est pré-rendu par la build et basculé par l'agent — zéro dérive entre
+# la dégradation sans JS (les six étapes empilées) et l'interactif ; zéro
+# simulation : chaque badge, entrée de journal, empreinte et raison de
+# blocage vient de l'artefact figé. Reset = retour à l'étape 1.
+# ---------------------------------------------------------------------------
+_M3_KIND_CLS = {
+    "decision-requested": "st-potential",
+    "decision-settled": "st-conf",
+    "scope-drift": "st-inferred",
+}
+
+
+def _m3_badge(val):
+    cls = {
+        "proposed": "m3-b--proposed", "requires-human-decision": "m3-b--human",
+        "approved": "m3-b--approved", "valid": "m3-b--valid",
+        "stale": "m3-b--stale", "pending-approval": "m3-b--pending",
+        "ready": "m3-b--ready", "blocked": "m3-b--blocked",
+    }.get(val, "m3-b--plain")
+    return '<span class="m3-b %s">%s</span>' % (cls, esc(val))
+
+
 def render_m3(loc):
-    art, digest = load("orchestration__reference.json")
+    case, digest = load("ecnull_case.json")
+    stages = case["stages"]
     if loc == "en":
         kicker, title = "M3 — Governed Approval Flow", "Approval is a human, governed decision"
-        note = ("Orchestration layer — 37 governed packages, readiness recomputed from "
-                "preconditions (15 blocked / 22 pending-approval / 0 ready). The founder "
-                "case replayed below was executed for real in chantier 81.")
-        steps = [
-            ("01 · proposed → approved",
-             "Package gp_108e3fd1ec passes from proposed to approved by a HUMAN decision — "
-             "author Vitalcheffe, date, motive and scope reference recorded in the decision "
-             "log. The engine settling its own proposal: REFUSED. A settlement without a "
-             "motive: REFUSED. Approval is not execution — 4 versions in store.",
-             "mod-step--human"),
-            ("02 · the dependency then changes — drift",
-             "ec-null was approved (ready, scope fingerprint 1802cdee…) — then a service is "
-             "discovered using ec-null: a new confirmed relation, a new CBOM "
-             "(cbom_a3e78fcd2e), a new assessment, a new migration. The re-evaluation "
-             "DETECTS THE DRIFT (scope 2→13 assets, fingerprint 1802cdee → c561c41d): the "
-             "initial approval is marked stale — it no longer suffices. Readiness falls "
-             "back to blocked.",
-             "mod-step--stale mod-step--blocked"),
-            ("03 · re-approval = a new human passage",
-             "Staleness is never repaired automatically: a new request, a new settlement by "
-             "Vitalcheffe against the NEW fingerprint c561c41d…, a new decision log entry. "
-             "Readiness recomputed: blocked until then.",
-             "mod-step--approved"),
+        intro = ("What you are looking at: one migration package — the one that retires "
+                 "algo:ec-null — walked through its recorded life. The engine proposes "
+                 "and detects; only a human approves. Replay the six recorded stages: "
+                 "every badge, log entry and fingerprint below is real, read-only.")
+        step_k = ["01 · proposed — nothing settled",
+                  "02 · a human decision is requested",
+                  "03 · approved by a human",
+                  "04 · the dependency changes — drift",
+                  "05 · re-approval requested",
+                  "06 · re-approved against the new scope"]
+        captions = [
+            "The starting point. The engine proposes the package that would retire "
+            "algo:ec-null — and nothing is settled: the engine never approves its own "
+            "proposal. Note the scope fingerprint 1802cdee… — every approval will be "
+            "bound to this exact footprint of two assets.",
+            "A human is asked to decide. The request itself is recorded — who asked, "
+            "when, why. A settlement without a motive would be refused by the engine's "
+            "gates; the engine settling its own proposal would be refused.",
+            "The approval. Vitalcheffe — a human — settles the request; author, date, "
+            "motive and scope reference are written to the decision log. Readiness "
+            "becomes ready. This approval is bound to fingerprint 1802cdee… (2 assets) "
+            "and to nothing else — it is a decision, never an execution.",
+            "The dependency changes: a service is discovered using ec-null — a new "
+            "confirmed relation, a new CBOM (cbom_a3e78fcd2e), a new assessment, a new "
+            "migration (mig_6082ea82ba). The recomputed footprint no longer matches "
+            "(1802cdee… → c561c41d…, 2 → 13 assets). The drift is detected: the old "
+            "approval no longer suffices, it is marked stale, and readiness falls back "
+            "to blocked. Nothing was repaired silently — the engine surfaced it.",
+            "Re-approval is a fresh human passage: a new request is logged — “the scope "
+            "drifted — a fresh decision is required”. Staleness is never repaired "
+            "automatically: no code path can turn stale back to valid by itself.",
+            "The re-approval — by Vitalcheffe, against the NEW fingerprint c561c41d…, "
+            "motive recorded. The decision log now carries the whole story: request, "
+            "approval, drift, new request, re-approval. The stale reason is gone; "
+            "readiness is recomputed and stays blocked — for other recorded reasons "
+            "(dependents not assessable, upstream unresolved). Approval is a decision; "
+            "it is never execution.",
         ]
-        wall = ("The engine never settles its own proposal. The author of every decision is "
-                "human and displayed. No execution vocabulary appears.")
-        labels = {"who": "decision log — author Vitalcheffe · scope fingerprint bounded",
-                  "stale": "approved → stale", "blocked": "readiness → blocked"}
+        prev_l, next_l, reset_l = "← previous", "next →", "reset"
+        count_pat, ver_l = "stage %d/6", "store version %d of 9"
+        lab = {"gov": "governance", "val": "decision validity", "rdy": "readiness",
+               "fp": "scope fingerprint", "scope": "confirmed scope",
+               "assets": "assets", "by": "by", "log": "decision log — %d entries",
+               "log_empty": "empty — the engine never settles its own proposal",
+               "blk": "blocking reasons (%d)", "dec": "decision: %s"}
+        note = ("Founder case of chantier 81, replayed step by step from the recorded "
+                "store versions 1, 5, 6, 7, 8 and 9 of orc_796ace4e81 (laboratory, "
+                "2026-12-08) — read-only, resettable, reproducible. Orchestration layer: "
+                "37 governed packages, readiness recomputed from preconditions.")
+        src_l = "founder case · store versions 1–9"
+        date_l = "2026-12-08"
+        added_l = "drifted in"
     else:
         kicker, title = "M3 — Flux d'approbation gouverné", "L'approbation est une décision humaine gouvernée"
-        note = ("Couche orchestration — 37 packages gouvernés, disponibilité recomptée depuis "
-                "les préconditions (15 bloqués / 22 en attente / 0 prêt). Le cas fondateur "
-                "rejoué ci-dessous a été réellement exécuté au chantier 81.")
-        steps = [
-            ("01 · proposed → approved",
-             "Le package gp_108e3fd1ec passe de proposed à approved par une décision "
-             "HUMAINE — auteur Vitalcheffe, date, motif et référence de périmètre consignés "
-             "au journal de décision. Le moteur qui règle sa propre proposition : REFUSÉ. Le "
-             "règlement sans motif : REFUSÉ. Une approbation n'est pas une exécution — 4 "
-             "versions en store.",
-             "mod-step--human"),
-            ("02 · la dépendance change ensuite — la dérive",
-             "ec-null était approuvé (« ready », empreinte de périmètre 1802cdee…) — puis un "
-             "service est découvert utilisant ec-null : nouvelle relation confirmée, nouveau "
-             "CBOM (cbom_a3e78fcd2e), nouvel assessment, nouvelle migration. La réévaluation "
-             "DÉTECTE LA DÉRIVE (périmètre 2→13 actifs, empreinte 1802cdee → c561c41d) : "
-             "l'approbation initiale est marquée stale — elle ne suffit plus. La "
-             "disponibilité retombe à bloqué.",
-             "mod-step--stale mod-step--blocked"),
-            ("03 · la ré-approbation = un passage humain neuf",
-             "La péremption ne se répare jamais automatiquement : nouvelle demande, nouveau "
-             "règlement par Vitalcheffe contre la NOUVELLE empreinte c561c41d…, nouvelle "
-             "entrée au journal. Disponibilité recomptée : bloquée jusque-là.",
-             "mod-step--approved"),
+        intro = ("Ce que vous regardez : un package de migration — celui qui retirerait "
+                 "algo:ec-null — suivi tout au long de sa vie enregistrée. Le moteur "
+                 "propose et détecte ; seul un humain approuve. Rejouez les six étapes "
+                 "enregistrées : chaque badge, entrée de journal et empreinte ci-dessous "
+                 "est réel, en lecture seule.")
+        step_k = ["01 · proposé — rien de réglé",
+                  "02 · une décision humaine est demandée",
+                  "03 · approuvé par un humain",
+                  "04 · la dépendance change — dérive",
+                  "05 · ré-approbation demandée",
+                  "06 · ré-approuvé contre le nouveau périmètre"]
+        captions = [
+            "Le point de départ. Le moteur propose le package qui retirerait "
+            "algo:ec-null — et rien n'est réglé : le moteur n'approuve jamais sa propre "
+            "proposition. Notez l'empreinte de périmètre 1802cdee… — toute approbation "
+            "sera bornée à cette empreinte exacte de deux actifs.",
+            "Un humain est invité à décider. La demande elle-même est consignée — qui a "
+            "demandé, quand, pourquoi. Un règlement sans motif serait refusé par les "
+            "murs du moteur ; le moteur qui règle sa propre proposition serait refusé.",
+            "L'approbation. Vitalcheffe — un humain — règle la demande ; auteur, date, "
+            "motif et référence de périmètre sont écrits au journal. La disponibilité "
+            "passe à ready. Cette approbation est bornée à l'empreinte 1802cdee… "
+            "(2 actifs) et à rien d'autre — c'est une décision, jamais une exécution.",
+            "La dépendance change : un service est découvert utilisant ec-null — nouvelle "
+            "relation confirmée, nouveau CBOM (cbom_a3e78fcd2e), nouvel assessment, "
+            "nouvelle migration (mig_6082ea82ba). L'empreinte recomptée ne correspond "
+            "plus (1802cdee… → c561c41d…, 2 → 13 actifs). La dérive est détectée : "
+            "l'ancienne approbation ne suffit plus, elle est marquée stale, et la "
+            "disponibilité retombe à bloqué. Rien n'a été réparé en silence — le moteur "
+            "l'a remonté.",
+            "La ré-approbation est un passage humain neuf : une nouvelle demande est "
+            "consignée — « the scope drifted — a fresh decision is required ». La "
+            "péremption ne se répare jamais automatiquement : aucun chemin de code ne "
+            "peut seul replacer stale en valid.",
+            "La ré-approbation — par Vitalcheffe, contre la NOUVELLE empreinte "
+            "c561c41d…, motif consigné. Le journal porte désormais toute l'histoire : "
+            "demande, approbation, dérive, nouvelle demande, ré-approbation. Le motif "
+            "stale est parti ; la disponibilité est recomptée et reste bloquée — pour "
+            "d'autres raisons enregistrées (dépendants non évaluables, amont non réglé). "
+            "L'approbation est une décision ; ce n'est jamais une exécution.",
         ]
-        wall = ("Le moteur ne règle jamais sa propre proposition. L'auteur de chaque décision "
-                "est humain et affiché. Aucun vocabulaire d'exécution n'apparaît.")
-        labels = {"who": "journal de décision — auteur Vitalcheffe · borné à l'empreinte de périmètre",
-                  "stale": "approved → stale", "blocked": "disponibilité → bloquée"}
+        prev_l, next_l, reset_l = "← précédente", "suivante →", "reset"
+        count_pat, ver_l = "étape %d/6", "version du store %d/9"
+        lab = {"gov": "gouvernance", "val": "validité de décision", "rdy": "disponibilité",
+               "fp": "empreinte de périmètre", "scope": "périmètre confirmé",
+               "assets": "actifs", "by": "par", "log": "journal de décision — %d entrées",
+               "log_empty": "vide — le moteur ne règle jamais sa propre proposition",
+               "blk": "raisons de blocage (%d)", "dec": "décision : %s"}
+        note = ("Cas fondateur du chantier 81, rejoué pas à pas depuis les versions du "
+                "store 1, 5, 6, 7, 8 et 9 de orc_796ace4e81 (laboratoire, 2026-12-08) "
+                "— lecture seule, réinitialisable, reproductible. Couche orchestration : "
+                "37 packages gouvernés, disponibilité recomptée depuis les préconditions.")
+        src_l = "cas fondateur · versions du store 1–9"
+        date_l = "2026-12-08"
+        added_l = "entré en dérive"
 
-    lis = "".join(
-        '<li class="mod-step %s"><span class="mod-step-k">%s</span>'
-        '<div class="mod-step-b"><p>%s</p></div></li>'
-        % (cls, esc(k), esc(d)) for k, d, cls in steps)
-    flow = ('<ol class="mod-flow">%s</ol>' % lis)
-    legend = ('<p class="mod-note">%s</p>' % esc(wall))
-    body = flow + legend
-    return module_frame(loc, "m3", kicker, title, body,
-                        _src_meta(art, digest, loc), note)
+    # périmètre initial (étape 1) — sert à marquer les actifs AJOUTÉS par la dérive
+    base_scope = set(stages[0]["package"]["scope_confirmed"])
+
+    secs = []
+    for i, st in enumerate(stages):
+        p = st["package"]
+        scope_now = p["scope_confirmed"]
+        chips = "".join(
+            '<li class="%s">%s</li>' % ("m3-scope-add" if a not in base_scope else "", esc(a))
+            for a in scope_now)
+        state_dl = "".join(
+            "<dt>%s</dt><dd>%s</dd>" % (esc(lab[k]), v) for k, v in (
+                ("gov", _m3_badge(p["governance_status"])),
+                ("val", _m3_badge(p["decision_validity"])),
+                ("rdy", _m3_badge(p["readiness"])),
+                ("fp", '<code class="m3-fp">%s</code>' % esc(p["scope_fingerprint"])),
+                ("scope", "%d %s" % (len(scope_now), esc(lab["assets"]))),
+            ))
+        dl = p.get("decision_log", [])
+        log_html = '<p class="m3-log-empty">%s</p>' % esc(lab["log_empty"]) if not dl else ""
+        if dl:
+            entries = []
+            for e in dl:
+                kcls = _M3_KIND_CLS.get(e.get("kind", ""), "st-inferred")
+                fp = e.get("scope_ref", "")
+                nfp = e.get("new_scope_ref", "")
+                dec = (" · " + esc(lab["dec"] % esc(e.get("decision", "")))) if e.get("decision") else ""
+                fps = ('<span class="m3-log-fp">%s</span>' % esc(fp)) if fp else ""
+                if nfp:
+                    fps = ('<span class="m3-log-fp">%s → %s</span>' % (esc(fp), esc(nfp)))
+                entries.append(
+                    '<div class="m3-log-e"><span class="%s">%s</span>'
+                    '<span class="m3-log-who">%s %s · %s%s</span>'
+                    '<p class="m3-log-m">%s</p>%s</div>'
+                    % (kcls, esc(e.get("kind", "")), esc(lab["by"]), esc(e.get("by", "")),
+                       esc((e.get("at", ""))[:19].replace("T", " ")), dec,
+                       esc(e.get("motive", "")), fps))
+            log_html = "".join(entries)
+        log_block = ('<p class="m3-log-h">%s</p><div class="m3-log">%s</div>'
+                     % (esc(lab["log"] % len(dl)), log_html))
+        blks = p.get("blocking_reasons", []) or []
+        blk_block = ""
+        if blks:
+            lis = "".join('<li><b>%s</b><span> — %s</span></li>'
+                          % (esc(b.get("code", "")), esc(b.get("basis", ""))) for b in blks)
+            blk_block = ('<div class="m3-blk"><p class="m3-blk-h">%s</p>'
+                         '<ul class="m3-blk-list">%s</ul></div>'
+                         % (esc(lab["blk"] % len(blks)), lis))
+        scope_hint = (" <span class=\"m3-scope-note\">%s</span>" % esc(added_l)) if i >= 3 else ""
+        secs.append(
+            '<section class="m3-stage" data-m3-stage="%d"%s>'
+            '<header class="m3-stage-h"><span class="m3-stage-k">%s</span>'
+            '<span class="m3-ver">%s</span></header>'
+            '<div class="m3-grid"><dl class="m3-state">%s</dl>'
+            '<div class="m3-scope"><p class="m3-scope-h">scope_confirmed (%d)%s</p>'
+            '<ul class="m3-scope-list">%s</ul></div></div>'
+            '%s%s<p class="m3-cap">%s</p></section>'
+            % (i, "" if i == 0 else " hidden", esc(step_k[i]),
+               esc(ver_l % st["store_version"]), state_dl, len(scope_now), scope_hint,
+               chips, log_block, blk_block, esc(captions[i])))
+
+    dots = "".join('<li><button type="button" class="m3-dot%s" data-m3-dot="%d"'
+                    ' aria-pressed="%s">%d</button></li>'
+                    % (" is-on" if i == 0 else "", i, "true" if i == 0 else "false", i + 1)
+                    for i in range(len(stages)))
+    nav = ('<div class="m3-nav" data-m3-nav role="group" aria-label="stages">'
+           '<button type="button" class="m3-btn" data-m3-prev>%s</button>'
+           '<ol class="m3-dots">%s</ol>'
+           '<button type="button" class="m3-btn" data-m3-next>%s</button>'
+           '<span class="m3-count" data-m3-count data-pattern="%s">%s</span>'
+           '<button type="button" class="m3-btn m3-btn--reset" data-m3-reset>%s</button>'
+           '</div>'
+           % (esc(prev_l), dots, esc(next_l), esc(count_pat),
+              esc(count_pat.replace("%d", "1")), esc(reset_l)))
+    wall = ("The engine never settles its own proposal. The author of every decision is "
+            "human and displayed. No execution vocabulary appears." if loc == "en" else
+            "Le moteur ne règle jamais sa propre proposition. L'auteur de chaque décision "
+            "est humain et affiché. Aucun vocabulaire d'exécution n'apparaît.")
+    intro_p = '<p class="mod-intro">%s</p>' % esc(intro)
+    wall_p = '<p class="mod-note">%s</p>' % esc(wall)
+    src_html = ('<span class="mod-src">%s <b>%s</b> · %s · <span title="%s">sha256 %s…</span></span>'
+                % (esc(src_l), esc(case["orchestration_id"]), esc(date_l),
+                   esc(digest), esc(digest[:12])))
+    body = intro_p + nav + "".join(secs) + wall_p
+    return module_frame(loc, "m3", kicker, title, body, src_html, note)
 
 
 # ---------------------------------------------------------------------------
-# M4 — Migration Sequencer (couche 81, P2 préversion statique)
+# M4 — Migration Sequencer (couche 81 — chantier 85 : interactif)
+# ---------------------------------------------------------------------------
+# 37 cartes-boutons dans le rail ; chaque package porte sa FICHE pré-rendue
+# (readiness, raisons de blocage avec base, facteurs de priorité, dépendances,
+# périmètre confirmé + empreinte) — bascule de visibilité par l'agent, comme
+# M1 : zéro dérive entre la dégradation sans JS et l'interactif. Filtre
+# readiness (all / blocked / pending-approval). Toujours : un ordre, jamais
+# un calendrier — pas de dates, pas de ressources, pas de contraintes d'org.
 # ---------------------------------------------------------------------------
 def render_m4(loc):
     art, digest = load("orchestration__reference.json")
     prog = art["program"]
     order = prog["schedule"]["order"]
     edges = prog["schedule"]["edges"]
+    cycles = prog["schedule"]["cycles"]
+    preconds = prog["preconditions"]
     pkgs = {p["id"]: p for p in prog["packages"]}
+    n_blocked = sum(1 for p in pkgs.values() if p["readiness"] == "blocked")
+    n_pending = sum(1 for p in pkgs.values() if p["readiness"] == "pending-approval")
+    order_by_gp = {e["gp_id"]: e for e in order}
     if loc == "en":
         kicker, title = "M4 — Migration Sequencer", "An order, never a calendar"
-        legend = ("An order, never a calendar — no dates, no resources, no org constraints. "
-                  "37 deterministic positions on 8 hard edges; 2 coordination groups "
-                  "declared (5 members, never silently broken).")
-        note = ("Orchestration layer — the sequence respects every hard dependency edge; "
-                "hover state below is the static 84 preversion, the side sheet arrives "
-                "with chantier 85.")
-        blocked_l = "blocked"
-        pend_l = "pending-approval"
-        pos_l = "position"
+        intro = ("What you are looking at: the migration program of the lab dataset — "
+                 "37 packages, each retiring one exposed cryptographic primitive. The "
+                 "order is computed from recorded dependency edges only. Click a "
+                 "package for its recorded sheet; filter by readiness.")
+        legend = ("An order, never a calendar — no dates, no resources, no org "
+                  "constraints. 37 deterministic positions on 8 hard edges; 2 "
+                  "coordination groups declared (5 members, never silently broken).")
+        note = ("Orchestration layer — the sequence respects every hard dependency "
+                "edge. Readiness is recomputed from six preconditions: "
+                + ", ".join(p["code"] for p in preconds) + ".")
+        blocked_l, pend_l, pos_l = "blocked", "pending", "position"
+        all_l = "all"
+        lab = {"rdy": "readiness", "gov": "governance", "pri": "priority (computed)",
+               "factors": "factors", "dep": "depends on",
+               "coord": "coordination group", "scope": "confirmed scope",
+               "assets": "assets", "fp": "scope fingerprint", "wp": "work package",
+               "scn": "scenario", "blk": "blocking reasons (%d)",
+               "none": "none recorded", "constraints": "activated constraints"}
+        filter_l = "filter"
+        f_all = "all"
     else:
         kicker, title = "M4 — Séquenceur de migration", "Un ordre, jamais un calendrier"
-        legend = ("Un ordre, jamais un calendrier — pas de dates, pas de ressources, pas de "
-                  "contraintes d'organisation. 37 positions déterministes sur 8 arêtes "
-                  "dures ; 2 groupes de coordination déclarés (5 membres, jamais cassés "
-                  "en silence).")
+        intro = ("Ce que vous regardez : le programme de migration du dataset de "
+                 "laboratoire — 37 packages, chacun retirant une primitive "
+                 "cryptographique exposée. L'ordre est calculé depuis les arêtes de "
+                 "dépendance enregistrées uniquement. Cliquez un package pour sa fiche "
+                 "enregistrée ; filtrez par disponibilité.")
+        legend = ("Un ordre, jamais un calendrier — pas de dates, pas de ressources, "
+                  "pas de contraintes d'organisation. 37 positions déterministes sur 8 "
+                  "arêtes dures ; 2 groupes de coordination déclarés (5 membres, "
+                  "jamais cassés en silence).")
         note = ("Couche orchestration — la séquence respecte chaque arête de dépendance "
-                "dure ; l'état ci-dessous est la préversion statique du 84, la fiche "
-                "latérale arrive avec le chantier 85.")
-        blocked_l = "bloqué"
-        pend_l = "en attente"
-        pos_l = "position"
+                "dure. La disponibilité est recomptée depuis six préconditions : "
+                + ", ".join(p["code"] for p in preconds) + ".")
+        blocked_l, pend_l, pos_l = "bloqué", "en attente", "position"
+        all_l = "tous"
+        lab = {"rdy": "disponibilité", "gov": "gouvernance", "pri": "priorité (calculée)",
+               "factors": "facteurs", "dep": "dépend de",
+               "coord": "groupe de coordination", "scope": "périmètre confirmé",
+               "assets": "actifs", "fp": "empreinte de périmètre", "wp": "lot de travail",
+               "scn": "scénario", "blk": "raisons de blocage (%d)",
+               "none": "aucune enregistrée", "constraints": "contraintes activées"}
+        filter_l = "filtre"
+        f_all = "tous"
 
+    # cartes du rail — boutons (tap target 44 px) portant la classe readiness
     cards = []
-    # order = liste de positions {position, gp_id, depends_on, cycle_group}
     for entry in order:
         gp = entry.get("gp_id", "")
         pos = entry.get("position", 0)
         p = pkgs.get(gp, {})
         r = p.get("readiness", "")
         cls = "ok" if r == "ready" else ("bl" if r == "blocked" else "")
-        cards.append('<div class="mod-seq-card" data-m4-card="%s"><b>%02d</b>%s<span class="%s">%s</span></div>'
-                     % (esc(gp), pos, esc(gp), cls, esc(blocked_l if r == "blocked" else pend_l)))
-    rail = ('<div class="mod-rail-seq" tabindex="0" aria-label="sequence">%s</div>' % "".join(cards))
-    edges_p = ('<p class="mod-note">%s: %s</p>'
+        st_l = blocked_l if r == "blocked" else pend_l
+        cards.append(
+            '<li><button type="button" class="mod-seq-card" data-m4-card="%s" '
+            'data-m4-cls="%s" aria-pressed="false"><b>%02d</b><span class="sc-id">%s'
+            '</span><span class="%s">%s</span></button></li>'
+            % (esc(gp), esc(r), pos, esc(gp), cls, esc(st_l)))
+    rail = ('<div class="mod-rail-seq" tabindex="0" aria-label="sequence">'
+            '<ol class="mod-seq-list">%s</ol></div>' % "".join(cards))
+
+    # fiches pré-rendues — UNE par package, la première visible
+    sheets = []
+    for i, entry in enumerate(order):
+        gp = entry.get("gp_id", "")
+        p = pkgs.get(gp, {})
+        pos = entry.get("position", 0)
+        blks = p.get("blocking_reasons", []) or []
+        blk_html = ""
+        if blks:
+            lis = "".join(
+                '<li><b>%s</b><span class="m4-blk-d"> — %s</span>'
+                '<span class="m4-blk-b">base: %s</span></li>'
+                % (esc(b.get("code", "")), esc(b.get("detail", "")), esc(b.get("basis", "")))
+                for b in blks)
+            blk_html = ('<p class="m4-blk-h">%s</p><ul class="m4-blk-list">%s</ul>'
+                        % (esc(lab["blk"] % len(blks)), lis))
+        else:
+            blk_html = '<p class="m4-blk-h">%s</p>' % esc(lab["none"])
+        pri = p.get("priority_basis", {})
+        factors = ", ".join(pri.get("justification", [])) or "—"
+        deps = ", ".join(entry.get("depends_on", [])) or "—"
+        coord = entry.get("cycle_group")
+        coord_v = (str(coord) if coord else "—")
+        scope_conf = p.get("scope_confirmed", []) or []
+        scope_v = "%d %s" % (len(scope_conf), lab["assets"])
+        sheets.append(
+            '<section class="m4-sheet-p" data-m4-sheet-for="%s"%s>'
+            '<h4>%s · %s %02d</h4>'
+            '<dl><dt>%s</dt><dd>%s</dd>'
+            '<dt>%s</dt><dd>%s</dd>'
+            '<dt>%s</dt><dd>%d · %s: %s</dd>'
+            '<dt>%s</dt><dd>%s</dd>'
+            '<dt>%s</dt><dd>%s</dd>'
+            '<dt>%s</dt><dd>%s</dd>'
+            '<dt>%s</dt><dd>%s</dd>'
+            '<dt>%s</dt><dd><code>%s</code></dd>'
+            '<dt>%s</dt><dd><code>%s</code></dd></dl>'
+            '%s</section>'
+            % (esc(gp), "" if i == 0 else " hidden",
+               esc(gp), esc(pos_l), pos,
+               esc(lab["rdy"]), _m3_badge(p.get("readiness", "")),
+               esc(lab["gov"]), esc(p.get("governance_status", "")),
+               esc(lab["pri"]), pri.get("score", 0), esc(lab["factors"]), esc(factors),
+               esc(lab["dep"]), esc(deps),
+               esc(lab["coord"]), esc(coord_v),
+               esc(lab["scope"]), esc(scope_v),
+               esc(lab["fp"]), '<code class="m3-fp">%s</code>' % esc(p.get("scope_fingerprint", "")),
+               esc(lab["wp"]), esc(p.get("migration_wp_id", "—")),
+               esc(lab["scn"]), esc(p.get("scenario_id", "—")),
+               blk_html))
+
+    controls = ('<div class="m4-controls" role="group" aria-label="%s">'
+                '<button type="button" class="m4-chip" data-m4-filter="all" '
+                'aria-pressed="true">%s <b>37</b></button>'
+                '<button type="button" class="m4-chip" data-m4-filter="blocked" '
+                'aria-pressed="false">%s <b>%d</b></button>'
+                '<button type="button" class="m4-chip" data-m4-filter="pending-approval" '
+                'aria-pressed="false">%s <b>%d</b></button></div>'
+                % (esc(filter_l), esc(f_all), esc(blocked_l), n_blocked,
+                   esc(pend_l), n_pending))
+
+    edges_items = "; ".join("%s → %s" % (e.get("from_gp", ""), e.get("to_gp", ""))
+                             for e in edges[:8])
+    cycle_members = sorted(set(
+        gp for c in cycles for e in c.get("edges", [])
+        for gp in (e.get("from_gp"), e.get("to_gp")) if gp))
+    cycles_note = ("%d coordination groups · %d members"
+                   % (len(cycles), len(cycle_members)) if loc == "en" else
+                   "%d groupes de coordination · %d membres"
+                   % (len(cycles), len(cycle_members)))
+    edges_p = ('<p class="mod-note">%s: %s · %s</p>'
                % (esc("hard edges" if loc == "en" else "arêtes dures"),
-                  esc("; ".join("%s → %s" % (e.get("from_gp", ""), e.get("to_gp", ""))
-                                for e in edges[:8]))))
-    body = rail + edges_p + ('<p class="mod-note">%s</p>' % esc(legend))
+                  esc(edges_items), esc(cycles_note)))
+    body = ('<p class="mod-intro">%s</p>%s%s<div class="m4-sheet" data-m4-sheet>%s</div>'
+            '%s<p class="mod-note">%s</p>'
+            % (esc(intro), controls, rail, "".join(sheets), edges_p, esc(legend)))
     return module_frame(loc, "m4", kicker, title, body,
                         _src_meta(art, digest, loc), note)
 
