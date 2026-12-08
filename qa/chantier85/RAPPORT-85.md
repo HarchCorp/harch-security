@@ -159,3 +159,16 @@ interactions, 41/41 DOM, 27/27 contrastes, 117 api, 10 kb, build 334/0
 doublon). Prochaine étape de la feuille de route : **86 — Application
 Frontend** (la véritable plateforme client), validation terrain en
 parallèle.
+
+## 7. Clôture terrain — le site DÉPLOYÉ vérifié (commit 251aca2)
+
+Le push a déclenché le déploiement Vercel ; production vérifiée sur
+harchsecurity.tech : **18/18 faits live EN+FR** (`live/live_facts.json` :
+6 étapes M3 + nav complète + empreintes réelles + pin ecnull 48136231ab9f…
++ 87 lignes dataset + 7 chips + 37 cartes/fiches + panneau de preuve M2 +
+bande honnêteté + 5 pins sha256) ; **3 captures du déployé**
+(`live/` : M3 dérive desktop, M1 filtré desktop, M3 dérive mobile) ;
+**overflow mobile 0 px en production** ; **VLM live : pass, zéro défaut**
+(badges cohérents, empreinte intacte, les 11 actifs dérivés distingués,
+journal à la sémantique correcte — l'entrée scope-drift signée PAR CONCEPTION
+par le moteur qui détecte mais ne règle jamais).
