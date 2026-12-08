@@ -97,6 +97,15 @@ pré-84 sur le même serveur, `qa/chantier84/lighthouse/`) : home mobile 69 vs
 71 pré-84 (bruit de run, +15 KB), home desktop 99, scan mobile 84, platform
 mobile 81 — aucune régression réelle ; le déploiement Vercel (gzip/CDN)
 retrouve les conditions de la baseline 66.
+**Vérification réelle du site déployé** (commit 6cb66d8, GitHub Verified,
+déclenché au push) : production serve le v25 — home (CTA acide unique,
+Subhero, widget docké, seam), /pqc-scan (formulaire dans le hero, bouton
+Scan acide), /platform (4 modules + données épinglées + « recorded run »)
+vérifiés dans le HTML live ; captures du déployé dans `qa/chantier84/live/`
+(home desktop + mobile, scan hero + mobile, platform M2 — mobile overflow
+0 px en production) ; VLM sur le hero live : acide unique ✓, hiérarchie
+claire ✓, widget docké sans chevauchement ✓.
+
 
 ## 3. Décisions clés consignées
 
