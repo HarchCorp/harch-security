@@ -1,0 +1,170 @@
+/* ==========================================================================
+   DIRECTION A — « LEDGER » — Prototype A : Corporate Experience.
+   Le journal technique. Papier ivoire chaud, encre presque noire, un seul
+   accent oxyde (rouille du désert Harch — pas d'acide), filets d'imprimerie,
+   masthead éditorial, index pleine largeur, sections numérotées, colophon.
+   Typo : Fraunces (display) · Archivo (corps) · IBM Plex Mono (méta).
+   Contraste cible vérifié au build : titres ≥14:1, corps ≥9:1, méta ≥4.5:1.
+   ========================================================================== */
+
+:root {
+  /* — encres & papier — */
+  --surface-0: #F6F2E9;            /* papier ivoire, invariant */
+  --surface-1: #EFEBDF;             /* bande imprimée */
+  --surface-2: #E9E4D6;             /* bloc citations */
+  --ink-1: #1C1913;                 /* encre primaire (titres) */
+  --ink-2: #433E33;                 /* encre corps */
+  --ink-3: #6B6557;                 /* encre méta (micro-caps) */
+  --line: rgba(28, 25, 19, .16);    /* filet fin */
+  --line-strong: rgba(28, 25, 19, .42);
+  --accent: #963A1E;                /* oxyde — marqueurs, états actifs */
+  --on-accent: #F6F2E9;
+  --sel-bg: #963A1E; --sel-ink: #F6F2E9;
+  --focus: #963A1E;
+  --adv-bg: #EFE9DC; --adv-k: #963A1E;
+  --st-ok: #2E6B34; --st-warn: #963A1E; --st-bad: #963A1E;
+  /* — fontes (auto-hébergées, variables) — */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Archivo", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  /* — géométrie — */
+  --container: 82rem; --gutter: 1.25rem; --header-h: 4.1rem;
+  --display-ls: -0.015em; --brand-ls: .02em; --brand-size: 17px;
+  --nav-size: 52px; --h2-size: 26px; --idx-size: 21px;
+  --ftr-gap: 4.5rem;
+}
+@media (max-width: 720px) {
+  :root { --nav-size: 34px; --h2-size: 23px; --idx-size: 18px; --brand-size: 15px; --display-ls: -0.01em; }
+}
+
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 400 500; font-display: swap;
+  src: url("../fonts/Fraunces-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 400 500; font-display: swap;
+  src: url("../fonts/Fraunces-400-latin-ext.woff2") format("woff2"); unicode-range: U+0100-024F; }
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 400 500; font-display: swap;
+  src: url("../fonts/Archivo-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 400 500; font-display: swap;
+  src: url("../fonts/Archivo-400-latin-ext.woff2") format("woff2"); unicode-range: U+0100-024F; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400 500; font-display: swap;
+  src: url("../fonts/PlexMono-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400 500; font-display: swap;
+  src: url("../fonts/PlexMono-400-latin-ext.woff2") format("woff2"); unicode-range: U+0100-024F; }
+
+/* ---------- Hero « une » du journal — l'éditorial au-dessus du pli ---------- */
+.hero { padding: 4.2rem 0 3.6rem; border-bottom: 1px solid var(--line-strong); }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 8.2fr) minmax(0, 3.8fr); gap: 3rem; align-items: end; }
+.hero__k { margin: 0 0 1.3rem; }
+.hero__k .rule { display: inline-block; width: 2.2rem; height: 1px; background: var(--accent); vertical-align: middle; margin: 0 .7rem 3px 0; }
+.hero__title { font-family: var(--font-display); font-weight: 400; font-size: clamp(52px, 7.4vw, 96px); line-height: .99; letter-spacing: -0.025em; color: var(--ink-1); margin: 0; max-width: 14ch; }
+.hero__title .accent { color: var(--accent); }
+.hero__stand { font-size: 17px; line-height: 1.55; color: var(--ink-2); max-width: 58ch; margin: 1.8rem 0 0; }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 1rem 1.4rem; margin-top: 2.2rem; align-items: center; }
+.hero__meta { border-left: 1px solid var(--line-strong); padding-left: 1.6rem; padding-right: 1rem; }
+.hero__meta dl { margin: 0; display: grid; grid-template-columns: auto; gap: 1.3rem; }
+.hero__meta .big { margin-top: .3rem; }
+.hero__meta dt { font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin-bottom: .2rem; }
+.hero__meta dd { margin: .25rem 0 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); max-width: 30ch; }
+.hero__meta .big { font-family: var(--font-display); font-size: 34px; letter-spacing: -0.02em; color: var(--ink-1); line-height: 1.05; }
+.hero__meta .big em { font-style: normal; color: var(--accent); }
+@media (max-width: 980px) {
+  .hero { padding: 3rem 0 2.6rem; }
+  .hero__grid { grid-template-columns: 1fr; gap: 2.2rem; }
+  .hero__meta { border-left: 0; border-top: 1px solid var(--line-strong); padding: 1.4rem 0 0; }
+}
+
+/* ---------- La chaîne — bande filet 5 phases ---------- */
+.chain { border-bottom: 1px solid var(--line-strong); }
+.chain__in { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.chain__st { border-right: 1px solid var(--line); padding: 1.3rem 1.15rem 1.15rem; }
+.chain__st:last-child { border-right: 0; }
+.chain__n { font-family: var(--font-mono); font-size: 10px; color: var(--accent); letter-spacing: .12em; }
+.chain__t { font-family: var(--font-display); font-size: 19px; letter-spacing: -0.01em; color: var(--ink-1); margin: .3rem 0 .35rem; }
+.chain__m { font-size: 11.5px; color: var(--ink-3); line-height: 1.45; }
+.chain__mod { font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; color: var(--ink-3); margin-top: .55rem; text-transform: uppercase; }
+@media (max-width: 980px) { .chain__in { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 620px) { .chain__in { grid-template-columns: repeat(2, 1fr); } .chain__st { border-bottom: 1px solid var(--line); } }
+
+/* ---------- Numéros — bande des faits réels ---------- */
+.facts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-bottom: 1px solid var(--line-strong); margin-bottom: .8rem; }
+.facts__c { padding: 1.6rem 1rem 1.9rem; border-right: 1px solid var(--line); display: flex; flex-direction: column; }
+.facts__c:last-child { border-right: 0; }
+.facts__v { font-family: var(--font-display); font-size: 40px; line-height: 1; letter-spacing: -0.02em; color: var(--ink-1); }
+.facts__v em { font-style: normal; color: var(--accent); }
+.facts__k { font-family: var(--font-mono); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; color: var(--ink-3); margin-top: .6rem; line-height: 1.65; }
+@media (max-width: 980px) { .facts { grid-template-columns: repeat(3, 1fr); } .facts__c { border-bottom: 1px solid var(--line); } }
+@media (max-width: 620px) { .facts { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- Section éditoriale 7/5 ---------- */
+.split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3.4rem; padding: 3.2rem 0; }
+.split__aside { font-size: 13.5px; color: var(--ink-3); line-height: 1.6; }
+.split__aside .kicker { margin-bottom: .6rem; display: block; }
+.split__aside p { margin: 0 0 .9rem; }
+@media (max-width: 980px) { .split { grid-template-columns: 1fr; gap: 1.6rem; padding: 2.4rem 0; } }
+
+/* ---------- Sommaires de section (numéros 01/02/03...) ---------- */
+.sect { padding: 3.4rem 0 3.8rem; }
+.sect__head { display: flex; align-items: baseline; gap: 1.2rem; justify-content: space-between; margin-bottom: 1.8rem; }
+.sect__no { font-family: var(--font-mono); font-size: 11px; color: var(--accent); letter-spacing: .1em; }
+.sect__t { font-family: var(--font-display); font-weight: 400; font-size: 30px; letter-spacing: -0.015em; color: var(--ink-1); margin: 0; line-height: 1.08; }
+.sect__more { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.sect__intro { font-size: 15px; color: var(--ink-2); max-width: 62ch; margin: -.6rem 0 1.8rem; line-height: 1.55; }
+
+/* ---------- Note de marge / colophon ---------- */
+.note { border-left: 2px solid var(--accent); padding: .2rem 0 .2rem 1.1rem; font-size: 13px; color: var(--ink-2); line-height: 1.55; max-width: 64ch; }
+
+/* ---------- Bande finale ---------- */
+.closer { border-top: 1px solid var(--line-strong); padding: 3.6rem 0; }
+.closer__in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem; align-items: end; }
+.closer__t { font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 4.6vw, 54px); line-height: 1.04; letter-spacing: -0.02em; margin: 0; max-width: 18ch; }
+.closer__t em { font-style: italic; color: var(--accent); }
+.closer__aside { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+@media (max-width: 980px) { .closer__in { grid-template-columns: 1fr; gap: 1.6rem; } }
+
+/* ---------- Page hub standard (platform/solutions/…) ---------- */
+.page-hd { padding: 3.6rem 0 2.6rem; border-bottom: 1px solid var(--line-strong); }
+.page-hd__k { margin: 0 0 1rem; }
+.page-hd__t { font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, 6vw, 76px); line-height: 1.02; letter-spacing: -0.022em; margin: 0; }
+.page-hd__s { font-size: 16.5px; color: var(--ink-2); max-width: 60ch; margin: 1.4rem 0 0; line-height: 1.55; }
+.page-hd__meta { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; margin-top: 1.6rem; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.page-hd__meta .dot::before { content: "·"; color: var(--accent); margin-right: 1.6rem; }
+
+/* corps éditorial */
+.prose { max-width: 66ch; font-size: 16px; line-height: 1.58; color: var(--ink-2); }
+.prose p { margin: 0 0 1.05em; }
+.prose p:first-of-type::first-letter { font-family: var(--font-display); font-size: 3.1em; line-height: .82; float: left; padding: .08em .12em 0 0; color: var(--ink-1); }
+.prose h3 { font-family: var(--font-display); font-weight: 400; font-size: 24px; letter-spacing: -0.01em; color: var(--ink-1); margin: 1.8em 0 .5em; }
+
+/* accordéons d'index (solutions/industries/services) */
+.idx__body .acts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin: .2rem 0 .8rem; }
+.idx__body .act { border-top: 1px solid var(--line-strong); padding-top: .6rem; }
+.idx__body .act b { display: block; font-family: var(--font-mono); font-size: 10px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: .35rem; }
+.idx__body .act span { font-size: 13px; color: var(--ink-2); line-height: 1.5; display: block; }
+.idx__body .steps { border-left: 1px solid var(--line-strong); margin: .2rem 0 .6rem; }
+.idx__body .step { display: grid; grid-template-columns: 2.2rem 9rem minmax(0, 1fr); gap: .8rem; padding: .5rem 0 .5rem 1rem; font-size: 13px; color: var(--ink-2); border-bottom: 1px solid var(--line); }
+.idx__body .step:last-child { border-bottom: 0; }
+.idx__body .step .no { font-family: var(--font-mono); font-size: 10px; color: var(--accent); }
+.idx__body .step .st { color: var(--ink-1); }
+@media (max-width: 860px) { .idx__body .acts { grid-template-columns: 1fr; } }
+
+/* masthead responsive */
+@media (min-width: 1180px) { .hdr__meta { display: inline; } }
+
+/* Chantier 91A — la chaîne (figure) respire */
+.fig--chain { border: 1px solid var(--line); background: var(--surface-1); }
+@media (max-width: 620px) {
+  .advisory__in { gap: .5rem; }
+  .advisory__k { display: none; }
+}
+
+/* Chantier 91A — le territoire : 3 colonnes compactes de listes nommées */
+.territory { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.6rem; }
+.terr__k { font-family: var(--font-mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 .8rem; }
+.terr__k b { color: var(--accent); font-weight: 400; margin-left: .4rem; }
+.terr a { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; font-size: 15.5px; color: var(--ink-1); padding: .38rem 0; border-bottom: 1px solid var(--line); }
+.terr a:hover { color: var(--accent); }
+.terr a .arr { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); }
+.terr__all { display: inline-block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); border-bottom: 1px solid var(--line-strong); padding: .5rem 0 0; margin-top: .6rem; }
+.terr__all:hover { color: var(--accent); border-color: var(--accent); }
+@media (max-width: 900px) { .territory { grid-template-columns: 1fr; gap: 1.8rem; } }
+
+@media (max-width: 620px) { .hero__k .rule { display: none; } }
