@@ -1279,13 +1279,17 @@ def render_products_hub(loc):
     # l'exploration par domaine) ; la conversion du hub = le scan GRATUIT
     # (ACIDE) ; la branche spécialisée ↗ reste l'unique second lien.
     scan_l = "Free TLS scan" if loc == "en" else "Scan TLS gratuit"
-    branch_l = "The specialized branch" if loc == "en" else "La branche spécialisée"
-    body = hero(loc, "", h1_title,
+    branch_l = "Enter the specialized branch" if loc == "en" else "Entrer dans la branche spécialisée"
+    # Chantier 91 phase 3 : l'eyebrow remonte dans le hero — le hub produits
+    # était le seul de la famille sans kicker (le VLM baseline lisait un
+    # titre orphelin « no eyebrow, no kicker, no subline »).
+    prod_eye = "Products" if loc == "en" else "Produits"
+    body = hero(loc, prod_eye, h1_title,
                 "Complete capability coverage across seven security domains." if loc == "en" else "Une couverture complète sur sept domaines de sécurité.",
                 u(loc, "/pqc-scan"), scan_l,
                 u(loc, "/pqc"), branch_l,
                 scene="real-dunes", hero_cls="page-hero--caps",
-                primary_acid=True)  # v23 pass 16 (SCR-003) : pas d'eyebrow dans le hero — il descend dans la colonne de contenu
+                primary_acid=True)
     # CHANTIER 87 — la chaîne TSF en miniature : les 7 domaines se lisent
     # SUR la chaîne cryptographique (le point d'entrée du récit), et la
     # branche spécialisée est le segment qui porte le scan. Positionnement
@@ -1716,14 +1720,21 @@ def render_solutions_hub(loc):
           else "Des résultats qui tiennent, sur tout le patrimoine.")
     # v23 pass 9 (SCR-007) : pas de sous-titre — la référence passe du titre
     # au bouton ; le claim vit dans les sections suivantes.
+    # Chantier 91 phase 3 : le hub solutions rejoint la famille f91 — le
+    # hero porte eyebrow → H1 → claim → paire CTA comme ses pairs (le VLM
+    # lisait « a stub compared to platform/products/pqc »).
+    sol_claim = ("Eight outcome programs, assembled from real capabilities — "
+                 "each labeled with what is delivered today.") if loc == "en" else (
+        "Huit programmes de résultat, assemblés de capacités réelles — "
+        "chacun étiqueté avec ce qui est livré aujourd'hui.")
     # v25 (chantier 84) : conversion du hub = « Request a conversation »
     # (ACIDE) — les 8 scénarios se parcourent, la conversation engage.
     conv_l = "Request a conversation" if loc == "en" else "Demander une conversation"
     body = hero(loc, "Solutions", sol_h1,
-                "",
+                sol_claim,
                 u(loc, "/contact"), conv_l,
                 u(loc, "/get-started"), ("Learn more" if loc == "en" else "En savoir plus"),
-                scene="sky", hero_cls="page-hero--center", primary_acid=True)
+                scene="sky", primary_acid=True)
     # Chantier 45 (axe 2) : bandeau de statut honnête sur le hub solutions —
     # même règle que les hubs produits/services (constat de l'audit 2026-12-04 :
     # solutions et secteurs étaient les seules familles sans étiquette).

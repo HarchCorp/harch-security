@@ -5477,6 +5477,137 @@ body.has-advisory .stack-card{top:calc(var(--hdr-h,4rem) + var(--adv-h,2.6rem) +
    reste (registre mono du panneau). */
 .f91 .hero-art .btn::after{display:none}
 
+/* ---------- 91.11 PHASE 3 — les héros internes reconstruits : UN AXE ------
+   Mesures DOM de la baseline (page_hero_geometry.json) : le hero-copy v23
+   (display:flex; align-items:flex-end; justify-content:space-between)
+   fabrique TROIS bords gauches par écran — eyebrow 43 / h1 784 / CTA
+   1028–1134 sur platform, pqc, resources, get-started, pricing, contact ;
+   h1 indenté à 176 sur industries, services ; les variantes --caps /
+   --center / --compact fracturent la famille (le hub produits cache même
+   ses CTA : « 0 interaction » mesuré). La boucle VLM le confirme :
+   « five different left edges in one viewport ».
+   f91 : TOUS les héros internes rejoignent la discipline du rail gauche
+   mesurée sur le héros home (phase 2) — eyebrow, h1, claim, paire CTA
+   sur l'axe 43 du header ; contenu posé en HAUT du hero (plus de chargement
+   bas-vitrine) ; la paire CTA classique pleine largeur (solide/contour,
+   flèche PLATE currentColor) s'applique aussi aux pages internes.
+   La hauteur tombe au contenu (min-height:0) : le hero n'est plus une
+   vitrine 72svh à fond perdu — la vidéo d'ambiance reste, sur ~44rem de
+   large, derrière le rail. */
+
+/* 91.11.1 — l'axe unique : hero-copy redevient un flux en bloc.
+   Le bas du hero respire (VLM : « the CTA truncates at the fold ») :
+   padding-bottom étoffé pour que la paire CTA vive entière à l'écran. */
+.f91 .page-hero{min-height:0;padding-top:calc(var(--hdr-h,4rem) + var(--adv-h,0px) + clamp(1.8rem,3.4vw,3rem));padding-bottom:clamp(2.6rem,5vw,4.2rem);display:block}
+.f91 .page-hero .container{width:100%;display:block}
+.f91 .page-hero .hero-copy{display:block;max-width:44rem;text-align:left}
+.f91 .page-hero .hero-copy>h1{flex:none;max-width:24ch;margin:0}
+.f91 .page-hero .hero-claim{flex-basis:auto;max-width:44rem;margin-top:1.1rem}
+.f91 .page-hero .hero-cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.9rem;justify-content:flex-start}
+/* 91.11.2 — l'eyebrow : micro-caps mono SANS le carré décoratif v23
+   (le ■ était l'un des « generic SaaS tells » du VLM baseline) */
+.f91 .page-hero .eyebrow::before{display:none}
+.f91 .page-hero .eyebrow{margin:0 0 1rem;font-family:var(--mono);font-size:var(--fs-2xs);font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+/* 91.11.3 — le h1 : display Space Grotesk 500, ls −2 % (doctrine 90-B,
+   jamais 600+) ; la cascade --caps (7.2rem uppercase 700) est neutralisée */
+.f91 .page-hero h1.t-page{font-family:var(--display);font-weight:500;font-size:clamp(2.1rem,3.2vw,3rem);line-height:1.06;letter-spacing:-.02em;text-transform:none;color:var(--ink-1);max-width:24ch}
+/* 91.11.4 — la paire CTA unifiée : solide ivoire / contour, flèche PLATE
+   currentColor par mask (même glyphe/écart/taille que le héros home) ;
+   le hub produits récupère ses deux CTA (display:none v23 neutralisé) */
+/* défaut PRÉEXISTANT majeur remonté par la boucle VLM (6.5/10 à cause de
+   lui) : la règle v23 2411 cache le bouton CONTOUR sur tous les héros
+   internes — la paire était amputée d'un membre partout ; f91 la restaure */
+.f91 .page-hero .hero-cta .btn-outline{display:inline-flex}
+.f91 .page-hero .hero-cta .btn::after{
+  content:"";flex:none;width:.95rem;height:.95rem;margin-left:.6em;align-self:center;
+  background:currentColor;border:0;border-radius:0;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E") center/contain no-repeat;
+  transition:transform var(--dur-fast) var(--ease-out);
+}
+.f91 .page-hero .hero-cta .btn:hover::after{transform:translate(2px,-2px)}
+.f91 .page-hero .hero-cta .btn-primary,
+.f91 .page-hero .hero-cta .btn-acid{background:var(--acid);color:#141311;border-radius:var(--r-sm)}
+.f91 .page-hero .hero-cta .btn-primary:hover,
+.f91 .page-hero .hero-cta .btn-acid:hover{background:var(--acid);color:#141311}
+.f91 .page-hero .hero-cta .btn-outline{background:transparent;color:var(--ink-1);box-shadow:inset 0 0 0 1px var(--line-2);border-radius:var(--r-sm)}
+.f91 .page-hero .hero-cta .btn-outline::after{background:currentColor}
+.f91 .page-hero .hero-cta .btn-outline:hover{background:rgba(var(--ivory-rgb),.07)}
+.f91 .page-hero .hero-cta .btn{font-family:var(--sans);font-weight:500;font-size:var(--fs-md);letter-spacing:0}
+.f91 .page-hero .hero-cta .btn>span,
+.f91 .page-hero .hero-cta .btn .btn-l{min-height:2.75rem;padding:.85rem 1.2rem}
+/* 91.11.5 — la vidéo d'ambiance : elle reste le fond du rail, cadrée sur
+   la colonne de contenu (plus de 72svh de fond perdu) */
+.f91 .page-hero-bg .ambient-video{opacity:.5}
+.f91 .page-hero-bg::after{background:linear-gradient(90deg,rgba(var(--ink-rgb),.72),rgba(var(--ink-rgb),.38) 52%,rgba(var(--ink-rgb),.66))}
+/* 91.11.6 — le fil : un hairline 1px sépare le hero du contenu qui suit
+   (référence : filet unique séparateur, 90-B) */
+.f91 .page-hero{border-bottom:1px solid var(--line-1)}
+/* 91.11.7 — variantes historiques neutralisées : TOUTES les pages internes
+   partagent LA même famille de héros (le VLM baseline comptait trois
+   compositions différentes pour trois familles) */
+.f91 .page-hero--caps h1.t-page{font-size:clamp(2.1rem,3.2vw,3rem);text-transform:none;letter-spacing:-.02em;max-width:24ch;color:var(--ink-1)}
+.f91 .page-hero--caps .hero-claim{display:block}
+.f91 .page-hero--caps .hero-cta{display:flex}
+.f91 .page-hero--caps .page-hero-bg video{filter:none}
+.f91 .page-hero--center .container{display:block}
+.f91 .page-hero--center .hero-copy{display:block;max-width:44rem;align-items:flex-start;text-align:left;margin:0}
+.f91 .page-hero--center h1.t-page{font-size:clamp(2.1rem,3.2vw,3rem);line-height:1.06;max-width:24ch}
+.f91 .page-hero--center .hero-proof{display:flex}
+.f91 .page-hero--center .hero-cta{justify-content:flex-start;margin-top:1.7rem}
+.f91 .page-hero--center .eyebrow{justify-content:flex-start;text-align:left;margin:0 0 1rem}
+.f91 .page-hero--center{padding-top:calc(var(--hdr-h,4rem) + var(--adv-h,0px) + clamp(1.8rem,3.4vw,3rem));align-items:flex-start;min-height:0}
+.f91 .page-hero--compact h1.t-page{font-size:clamp(1.9rem,2.6vw,2.5rem);font-weight:500;max-width:30ch;letter-spacing:-.02em}
+.f91 .page-hero--compact .hero-copy{display:block}
+.f91 .page-hero--compact .hero-claim{grid-column:1;flex-basis:auto;max-width:56ch;font-size:1rem}
+/* 91.11.8 — hero-tool (pqc-scan) : même axe gauche, le formulaire reste
+   l'instrument (le tunnel commence au viewport 1 — conservé) */
+.f91 .page-hero--tool .hero-copy{display:block;max-width:52rem;text-align:left}
+.f91 .page-hero--tool .t-page{margin-bottom:.6rem}
+/* 91.11.9 — la paire hero-proof (mono, sans points séparateurs décoratifs) */
+.f91 .page-hero .hero-proof{margin:1.6rem 0 0;font-family:var(--mono);font-size:var(--fs-2xs);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);display:flex;gap:1.2rem;flex-wrap:wrap}
+.f91 .page-hero .hero-proof li+li::before{content:"";margin:0;width:1px;height:.9em;background:var(--line-2);display:inline-block;vertical-align:middle;margin-right:1.2rem}
+/* 91.11.10 — breadcrumb : le hero porte déjà eyebrow+h1 ; quand le fil
+   d'Ariane est un seul cran, il répétait le h1 (VLM baseline : « four ways
+   of saying you are here »). Le CSS ne peut pas savoir — le builder ne
+   l'émet plus (voir build_site/_page). Ici : harmonie du fil visible. */
+.f91 .breadcrumb{background:var(--surface-0);border-bottom:1px solid var(--line-1)}
+.f91 .breadcrumb li+li::before{content:"—";margin-right:.4rem;color:var(--line-2)}
+.f91 .breadcrumb a:hover{color:var(--ink-1)}
+/* 91.11.11 — ancres ↘ (pqc-assessment) : lignes mono sur le rail, plus de
+   pilules translucides flottantes (3e langage de carte du VLM baseline) */
+.f91 .hero-anchors{position:static;display:flex;flex-direction:row;flex-wrap:wrap;gap:.2rem 1.4rem;right:auto;bottom:auto;margin-top:1.2rem;z-index:auto;backdrop-filter:none;-webkit-backdrop-filter:none}
+.f91 .hero-anchors a{display:inline-flex;align-items:center;gap:.5em;font-family:var(--mono);font-size:var(--fs-2xs);font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);background:none;padding:.3rem 0;border-radius:0;transition:color var(--dur-fast) var(--ease-out)}
+.f91 .hero-anchors a:hover{background:none;color:var(--ink-1)}
+.f91 .hero-anchors a:hover .hero-anchor-a{color:var(--acid)}
+.f91 .hero-anchor-a{color:var(--ink-3);font-size:1em;line-height:1}
+@media (max-width:1049.98px){.f91 .hero-anchors{display:flex}}
+/* 91.11.12 — page-hero-grid (pages avec art) : l'art suit le rail, il ne
+   le concurrence plus */
+.f91 .page-hero .page-hero-grid{display:grid;grid-template-columns:minmax(0,44rem) minmax(0,1fr);gap:clamp(1.5rem,3vw,3rem);align-items:start}
+.f91 .page-hero .page-hero-art{max-width:32rem;margin-inline:auto}
+@media (max-width:1049.98px){
+  .f91 .page-hero .page-hero-grid{grid-template-columns:minmax(0,1fr)}
+  .f91 .page-hero .page-hero-art{max-width:34rem;margin:1.4rem auto 0}
+}
+/* 91.11.13 — light : le hero interne est PAPIER en light (v23), les
+   boutons suivent les encres du papier ; l'acide reste réservé au sombre
+   (l'olive #3d3a1a documenté 91.10 tient le rôle signal) */
+[data-theme="light"] .f91 .page-hero .hero-cta .btn-primary,
+[data-theme="light"] .f91 .page-hero .hero-cta .btn-acid{background:var(--ink-1);color:var(--on-accent)}
+[data-theme="light"] .f91 .page-hero .hero-cta .btn-primary:hover,
+[data-theme="light"] .f91 .page-hero .hero-cta .btn-acid:hover{background:#2a2620;color:var(--on-accent)}
+[data-theme="light"] .f91 .page-hero .hero-cta .btn-outline{color:var(--ink-1);box-shadow:inset 0 0 0 1px var(--line-2)}
+[data-theme="light"] .f91 .page-hero .hero-cta .btn-outline:hover{background:rgba(12,12,12,.04)}
+[data-theme="light"] .f91 .page-hero .hero-cta .btn-outline::after{background:currentColor}
+[data-theme="light"] .f91 .page-hero{border-bottom-color:var(--line-1)}
+[data-theme="light"] .f91 .page-hero .eyebrow{color:var(--ink-3)}
+[data-theme="light"] .f91 .page-hero .hero-anchors a{color:var(--ink-2)}
+[data-theme="light"] .f91 .page-hero .hero-anchors a:hover{color:var(--ink-1)}
+[data-theme="light"] .f91 .page-hero .hero-anchor-a{color:var(--ink-3)}
+[data-theme="light"] .f91 .page-hero .hero-proof{color:var(--ink-3)}
+[data-theme="light"] .f91 .page-hero .hero-claim{color:var(--ink-2)}
+
 /* ---------- 91.9 print : le chrome se retire ---------- */
 @media print{
   .f91 .hdr,.f91 .advisory,.f91 .nav-ov,.f91 .mobile-actionbar,.f91 .to-top{display:none!important}

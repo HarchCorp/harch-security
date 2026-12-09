@@ -690,6 +690,12 @@ def _nav_overlay(loc, path=""):
 # ---------------------------------------------------------------------------
 def breadcrumb(loc, trail):
     ui = C.UI[loc]
+    # Chantier 91 phase 3 : quand le fil ne fait QU'UN cran (Home → Titre),
+    # il répète le h1 du hero sous le header — le VLM baseline comptait
+    # « four ways of saying you are here ». Le JSON-LD reste émis (page()) ;
+    # le fil visible ne garde que les pages réellement traversées.
+    if len(trail) <= 1:
+        return ""
     items = ['<li><a href="%s">%s</a></li>' % (u(loc), esc(ui["home"]))]
     for i, (label, href) in enumerate(trail):
         cls = ' aria-current="page"' if i == len(trail) - 1 else ""

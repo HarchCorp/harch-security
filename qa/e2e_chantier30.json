@@ -748,7 +748,7 @@
   {
    "suite": "crawl",
    "device": "shared",
-   "name": "67 liens internes de la page branche répondent < 400",
+   "name": "78 liens internes de la page branche répondent < 400",
    "ok": true,
    "detail": "[]"
   },

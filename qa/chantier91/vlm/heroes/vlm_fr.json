@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**A — Mobile 390px solutions hero: 7/10**\n- Single column: ✅ verified, clean left axis throughout.\n- CTA pair: primary \"Scan TLS gratuit\" full-width, secondary \"Entrer dans la branche spécialisée\" below — wraps cleanly, no clipping, arrows align right. Good.\n- Eyebrow \"PRODUITS\": legible mono, correct contrast on dark bg. ✅\n- H1 \"Capacités de mission\" fits, claim wraps to 2 lines, no orphan issues. ✅\n- Deductions: bottom duplicate bar (\"Scan TLS gratuit / Démarrer\") + tag strip reads as competing CTA zones on one viewport — three actions visible simultaneously dilutes the pair. Tag chips \"Gouvernance / SM / Instance / Migration / Transformation\" sit tight against the divider; risky at 360px. \"01\" pagination marker floats without context.\n\n**B — FR hub hero 1440px: NOT VERIFIABLE**\nOnly one screenshot was provided (A). The 1440px French products hub image is missing, so family consistency (left axis, CTA pair, rhythm vs. English) and FR copy overflow in buttons cannot be assessed. Please re-upload B. No score given — guessing would defeat the verification.\n\nResubmit B and I'll complete the audit.",
+        "reasoning_content": "Two screenshots, one is A mobile 390px, the other B... Actually only one image shown? The prompt says two screenshots but one image. The image appears to be mobile 390px French hero. I only see one screenshot (A). I should note B missing? The instructions: treat as one screen? Only one image provided — I can only verify A; mention B cannot be verified. But maybe I should score what I see. Score A, note B missing image.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796852853,
+  "id": "202612100547249dc02bf072554acc",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612100547249dc02bf072554acc",
+  "usage": {
+    "completion_tokens": 382,
+    "completion_tokens_details": {
+      "reasoning_tokens": 101
+    },
+    "prompt_tokens": 238,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 620
+  }
+}
