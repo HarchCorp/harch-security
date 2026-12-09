@@ -11,6 +11,8 @@ import site_data_solutions as SOL
 import site_data_services as SRV
 import site_data_glossary as GL
 import site_data_method as METHOD
+import viz88 as V88          # chantier 88 — instruments visuels des familles
+import site_data_f88 as F88  # chantier 88 — actes/chaînes/phases des familles
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 
@@ -1524,6 +1526,25 @@ def render_group_hub(loc, gslug):
         esc(("Statut" if loc == "fr" else "Status")),
         esc(("En développement" if loc == "fr" else "In development")),
         esc(grp_st))
+    # CHANTIER 88 (WALL 3) — la bande d'identité du domaine : la position sur
+    # la chaîne cryptographique + les compteurs réels du catalogue. Le domaine
+    # se lit comme la datasheet de ses capacités.
+    import viz87 as VZG
+    if loc == "fr":
+        gid_k = "Position sur la chaîne cryptographique"
+    else:
+        gid_k = "Position on the cryptographic chain"
+    gid = ('<div class="f88-sheet-id v26-r">'
+           '<div><p class="f88-sheet-meta-k">%s</p>'
+           '<div class="v26-figure__media">%s</div></div>'
+           '<div class="f88-sheet-meta">'
+           '<span class="v26-truth v26-truth--implemented">%s</span>'
+           '<span class="v26-truth">%s</span>'
+           '</div></div>') % (
+        esc(gid_k), VZG.chain_diagram(loc, "mini"),
+        esc("En développement" if loc == "fr" else "In development"),
+        esc("%d capacités" % len(prods) if loc == "fr" else "%d capabilities" % len(prods)))
+    body += ('<section class="section" style="padding-top:0"><div class="container">%s</div></section>' % gid)
     body += _signature_for_group(loc, gslug)
     lc = [(u(loc, "/products/" + p["slug"]), p[loc]["title"], p[loc]["claim"]) for p in prods]
     body += section(ui["sections"]["in_this_group"], link_cards(lc))
@@ -1538,9 +1559,13 @@ def render_group_hub(loc, gslug):
 
 def render_product(loc, p):
     gname = GROUPS[p["group"]][0 if loc == "en" else 1]
+    gslug = p["group"]
     d = p[loc]; ui = C.UI[loc]
     _n = len([q for q in PRODUCTS if q["group"] == p["group"]])
-    body = hero(loc, gname, d["title"], d["claim"], u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["expert"], film="3129671",
+    # CHANTIER 88 — la conversion de la datasheet est qualifiée par la
+    # capacité elle-même (topic démo/audit selon la criticité du domaine).
+    _topic = "audit" if gslug in ("identity-security", "cloud-security") else "demo"
+    body = hero(loc, gname, d["title"], d["claim"], u(loc, "/contact") + "?topic=" + _topic, ui["buttons"]["demo"], u(loc, "/pqc-scan"), ("Free TLS scan" if loc == "en" else "Scan TLS gratuit"), film="3129671",
                 art=T.domain_art(loc, p["group"], _n))
     # Axe 2 (crédibilité) : bandeau de statut honnête — statut réel du programme,
     # pas de promesse de service en exploitation. Même mention sur les 31 pages.
@@ -1550,28 +1575,97 @@ def render_product(loc, p):
         st_d = ("Cette capacité fait partie du programme Harch Security, en phase d'ingénierie : "
                 "l'architecture et les livrables sont définis, l'offre n'est pas encore en exploitation commerciale. "
                 "Les premiers engagements se font sur périmètre défini, par notre équipe, avec un pilot évaluable.")
+        cap_k = ui["sections"]["caps"]
+        cap_sub = "Chaque capacité exposée en datasheet — sélectionnez pour déplier."
+        cmp_k = "Comparateur du domaine"
+        cmp_sub = ("Les capacités du domaine %s, triables et paginées — colonne par colonne." % gname)
+        dep_k = "Carte de dépendances"
+        dep_sub = "Les solutions qui mobilisent cette capacité, et ses sœurs du domaine — nœuds cliquables."
+        id_k = "Position sur la chaîne cryptographique"
     else:
         st_k = "Status"
         st_t = "In development"
         st_d = ("This capability is part of the Harch Security program, currently in engineering: "
                 "architecture and deliverables are defined; the offering is not yet in commercial operation. "
                 "First engagements run on a defined scope, delivered by our team, with an evaluable pilot.")
+        cap_k = ui["sections"]["caps"]
+        cap_sub = "Each capability exposed as a datasheet — select to unfold."
+        cmp_k = "Domain comparator"
+        cmp_sub = ("The capabilities of the %s domain, sortable and paginated — column by column." % gname)
+        dep_k = "Dependency map"
+        dep_sub = "The solutions that mobilize this capability, and its domain siblings — clickable nodes."
+        id_k = "Position on the cryptographic chain"
     body += ('<section class="section status-band" aria-label="%s">'
              '<div class="container"><div class="status-in">'
              '<span class="status-k">%s</span>'
              '<div><p class="status-t">%s</p><p class="status-d">%s</p></div>'
              '</div></div></section>') % (esc(st_k), esc(st_k), esc(st_t), esc(st_d))
+    # CHANTIER 88 (WALL 3) — la bande d'identité : où cette capacité vit
+    # (domaine, rang dans le domaine, chaîne TSF en miniature).
+    import viz87 as VZ
+    sheet_id = ('<div class="f88-sheet-id v26-r">'
+                '<div><p class="f88-sheet-meta-k">%s</p>'
+                '<div class="v26-figure__media">%s</div></div>'
+                '<div class="f88-sheet-meta">'
+                '<span class="v26-truth v26-truth--implemented">%s</span>'
+                '<span class="v26-truth">%s · %d</span>'
+                '<span class="v26-truth">%s</span>'
+                '</div></div>') % (
+        esc(id_k), VZ.chain_diagram(loc, "mini"),
+        esc(st_t), esc(gname), _n,
+        esc(("%d capabilities" if loc == "en" else "%d capacités") % len(d["caps"])))
+    body += ('<section class="section" style="padding-top:0"><div class="container">%s</div></section>' % sheet_id)
     body += section(None if False else "", '<div class="prose"><p>%s</p></div>' % esc(d["intro"]), cls="prose-sec")
-    body += section(ui["sections"]["caps"], cards(d["caps"]))
+    # CHANTIER 88 — les capacités deviennent un datasheet dépliable.
+    caps_items = "".join(
+        '<details class="f88-acc">'
+        '<summary>%s</summary>'
+        '<div class="f88-acc-body"><p>%s</p></div></details>'
+        % (esc(t), esc(x)) for t, x in d["caps"])
+    body += section(cap_k, caps_items, sub=cap_sub)
     body += section(ui["sections"]["uses"], list_block(d["uses"]), cls="alt")
-    sib = [q for q in PRODUCTS if q["group"] == p["group"] and q["slug"] != p["slug"]][:3]
-    rel = [(u(loc, "/products/" + q["slug"]), q[loc]["title"], q[loc]["claim"]) for q in sib]
-    if rel:
-        body += section(ui["sections"]["related_products"], link_cards(rel))
+    # CHANTIER 88 — le comparateur du domaine : TableExplorer v26 (tri +
+    # pagination) sur les capacités sœurs — données réelles du catalogue.
+    sib_all = [q for q in PRODUCTS if q["group"] == p["group"]]
+    if len(sib_all) > 1:
+        if loc == "fr":
+            th = ("Capacité", "Domaine", "Résumé", "Capacités", "Mises en œuvre")
+            cur_l = "cette page"
+        else:
+            th = ("Capability", "Domain", "Summary", "Capabilities", "Use cases")
+            cur_l = "this page"
+        trs = ""
+        for q in sib_all:
+            qd = q[loc]
+            is_cur = q["slug"] == p["slug"]
+            nm = ('<a href="%s">%s</a>' % (u(loc, "/products/" + q["slug"]), esc(qd["title"]))) if not is_cur else (
+                '<b>%s</b> <i class="v26-fp-hex">%s</i>' % (esc(qd["title"]), esc(cur_l)))
+            trs += ('<tr><td>%s</td><td>%s</td><td>%s</td>'
+                    '<td data-v="%d">%d</td><td data-v="%d">%d</td></tr>') % (
+                nm, esc(gname), esc(cut(qd["claim"], 90)),
+                len(qd["caps"]), len(qd["caps"]), len(qd["uses"]), len(qd["uses"]))
+        tbl = ('<div class="v26-table-wrap" data-v26-table data-v26-page="8">'
+               '<table class="v26-table v26-table--stack">'
+               '<thead><tr><th>%s</th><th>%s</th><th>%s</th>'
+               '<th data-v26-sort>%s<span class="v26-sort" aria-hidden="true"></span></th>'
+               '<th data-v26-sort>%s<span class="v26-sort" aria-hidden="true"></span></th></tr></thead>'
+               '<tbody>%s</tbody></table>'
+               '<div class="v26-pager" role="navigation" aria-label="%s"></div></div>') % (
+            esc(th[0]), esc(th[1]), esc(th[2]), esc(th[3]), esc(th[4]), trs,
+            esc("domain comparator pages" if loc == "en" else "pages du comparateur"))
+        body += section(cmp_k, tbl, sub=cmp_sub)
     sols = solutions_using(loc, p["slug"])
-    if sols:
-        body += section(ui["sections"]["related_solutions"], link_cards([(u(loc, h), t, "") for t, h in sols]), cls="alt")
-    body += section(ui["sections"]["faq"], faq(d["faq"]))
+    sib = [q for q in PRODUCTS if q["group"] == p["group"] and q["slug"] != p["slug"]][:4]
+    if sols or sib:
+        left = [(t, h) for t, h in sols][:4]
+        right = [(q[loc]["title"], u(loc, "/products/" + q["slug"])) for q in sib]
+        dep = V88.dep_map(loc, d["title"], left, right)
+        body += section(dep_k, '<figure class="v26-figure">%s</figure>' % dep,
+                        cls="alt", sub=dep_sub)
+    if sib:
+        rel = [(u(loc, "/products/" + q["slug"]), q[loc]["title"], q[loc]["claim"]) for q in sib[:3]]
+        body += section(ui["sections"]["related_products"], link_cards(rel))
+    body += section(ui["sections"]["faq"], faq(d["faq"]), cls="alt")
     # Chantier 24 (Axe 5) : FAQPage JSON-LD sur les pages produit à FAQ
     _ld = [{"@context": "https://schema.org", "@type": "FAQPage",
             "mainEntity": [{"@type": "Question", "name": q,
@@ -1669,6 +1763,61 @@ def render_solutions_hub(loc):
     sol_inner = ('<div class="chips sol-pills" role="group" aria-label="%s">%s</div>'
                  '<div class="grid cards sol-grid" data-sol-grid>%s</div>') % (
         esc(by_need), "".join(pills), "".join(cards))
+    # CHANTIER 88 (WALL 3) — le sélecteur de besoin : deux questions, une
+    # recommandation DÉTERMINISTE de solutions (matrice de poids publiée
+    # dans le HTML — pattern v26, recomptable par le visiteur). Les poids
+    # dérivent des familles de résultats réelles (SOLUTION_FAMILIES).
+    import json as _json
+    if loc == "fr":
+        wz_t = "Deux questions, deux solutions recommandées"
+        wz_s = "la recommandation est une matrice publiée — recomptez-la vous-même"
+        wz_q1 = "Qu'est-ce qui presse en premier ?"
+        wz_q2 = "Votre terrain principal ?"
+        wz_o1 = [("Accès et travail à distance", "zero-trust-transformation:2,hybrid-workforce-security:2,sase-adoption:1"),
+                 ("Incidents et rançongiciel", "ransomware-defense:3,soc-modernization:2"),
+                 ("Nouvelles charges (cloud, IA, OT)", "cloud-migration-security:2,secure-ai-adoption:2,ot-industrial-security:2"),
+                 ("Rien ne presse, je structure", "zero-trust-transformation:1,soc-modernization:1")]
+        wz_o2 = [("Bureaux et collaborateurs", "hybrid-workforce-security:2,sase-adoption:2,zero-trust-transformation:1"),
+                ("Parc cloud et données", "cloud-migration-security:3,secure-ai-adoption:1"),
+                ("Production et industriel", "ot-industrial-security:3"),
+                ("Opérations de sécurité", "soc-modernization:3,ransomware-defense:1")]
+        wz_h = "Vos solutions recommandées, recomptées :"
+        wz_n = "chaque réponse ajoute ses poids affichés dans le HTML de la page — le classement est exactement ce recompte."
+    else:
+        wz_t = "Two questions, two recommended solutions"
+        wz_s = "the recommendation is a published matrix — recount it yourself"
+        wz_q1 = "What presses first?"
+        wz_q2 = "Your primary ground?"
+        wz_o1 = [("Access and remote work", "zero-trust-transformation:2,hybrid-workforce-security:2,sase-adoption:1"),
+                 ("Incidents and ransomware", "ransomware-defense:3,soc-modernization:2"),
+                 ("New workloads (cloud, AI, OT)", "cloud-migration-security:2,secure-ai-adoption:2,ot-industrial-security:2"),
+                 ("Nothing urgent — structuring", "zero-trust-transformation:1,soc-modernization:1")]
+        wz_o2 = [("Offices and workforce", "hybrid-workforce-security:2,sase-adoption:2,zero-trust-transformation:1"),
+                ("Cloud estate and data", "cloud-migration-security:3,secure-ai-adoption:1"),
+                ("Production and industrial", "ot-industrial-security:3"),
+                ("Security operations", "soc-modernization:3,ransomware-defense:1")]
+        wz_h = "Your recommended solutions, recounted:"
+        wz_n = "every answer adds the weights displayed in the page's HTML — the ranking is exactly that recount."
+    _sol_links = {s["slug"]: u(loc, "/solutions/" + s["slug"]) for s in SOLUTIONS}
+    def _wz_step(q, opts):
+        return ('<div class="v26-wizard__step"><p class="v26-wizard__q">%s</p>'
+                '<div class="v26-wizard__opts">%s</div></div>') % (
+            esc(q),
+            "".join('<button type="button" class="v26-opt" data-w="%s" '
+                    'aria-pressed="false"><span class="v26-opt__box" aria-hidden="true">'
+                    '</span><span>%s</span></button>' % (esc(w), esc(a))
+                    for a, w in opts))
+    _wz_steps = _wz_step(wz_q1, wz_o1) + _wz_step(wz_q2, wz_o2)
+    _wz_dots = "".join('<button type="button" class="v26-wizard__dot"></button>' for _ in (0, 1))
+    body += ('<section class="section v26-r"><div class="container">'
+             '<div class="section-head"><h2>%s</h2><p class="lede">%s</p></div>'
+             '<div class="v26-wizard" data-v26-wizard data-v26-links="%s">'
+             '<div class="v26-wizard__rail">%s</div>%s'
+             '<p class="v26-wizard__res" data-v26-res data-v26-h="%s"></p>'
+             '<p class="mod-note">%s</p>'
+             '</div></div></section>') % (
+        esc(wz_t), esc(wz_s), esc(_json.dumps(_sol_links)), _wz_dots, _wz_steps,
+        esc(wz_h), esc(wz_n))
     body += section(exp_t, sol_inner, cls="tight", sub=exp_s)
     ind = [(u(loc, "/industries/" + i["slug"]), i[loc]["title"], i[loc]["claim"]) for i in INDUSTRIES]
     body += section(C.UI[loc]["nav"]["industries"], link_cards(ind), cls="alt")
@@ -1691,7 +1840,11 @@ def spec_panel_list(items, title):
 def render_solution(loc, s):
     d = s[loc]; ui = C.UI[loc]
     panel_h = ("Capabilities involved" if loc == "en" else "Capacités mobilisées")
-    body = hero(loc, "Solutions", d["title"], d["claim"], u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["expert"], film="2278095")
+    # CHANTIER 88 — le sélecteur de contexte qualifie la conversion :
+    # chaque page de solution pré-remplit le sujet du contact.
+    _topic = "audit" if s["slug"] in ("ransomware-defense", "soc-modernization",
+                                      "zero-trust-transformation") else "demo"
+    body = hero(loc, "Solutions", d["title"], d["claim"], u(loc, "/contact") + "?topic=" + _topic, ui["buttons"]["demo"], u(loc, "/get-started"), ui["buttons"]["expert"], film="2278095")
     # Chantier 45 (axe 2) : bandeau de statut honnête — la solution se livre
     # aujourd'hui comme engagement à périmètre ; les capacités produit
     # mobilisées restent en ingénierie (même architecture d'honnêteté que
@@ -1700,22 +1853,47 @@ def render_solution(loc, s):
         sol_st = ("Ce programme de solution se livre aujourd'hui comme engagement à périmètre défini, "
                   "par notre équipe, avec livrables écrits. Les capacités produit qu'il mobilise sont "
                   "spécifiées dans le programme d'ingénierie, pas encore en exploitation commerciale.")
+        mech_k = "Le mécanisme"
+        mech_sub = "Trois actes : la situation, le mécanisme, la mise en œuvre"
+        act_hint = "Cliquez un acte ou utilisez les flèches du clavier."
     else:
         sol_st = ("This solution program is delivered today as a scoped engagement by our team, with "
                   "written deliverables. The product capabilities it draws on are specified in the "
                   "engineering program, not yet in commercial operation.")
+        mech_k = "The mechanism"
+        mech_sub = "Three acts: the situation, the mechanism, the deployment"
+        act_hint = "Click an act or use the arrow keys."
     body += ('<section class="section status-band" aria-label="Status"><div class="container">'
              '<div class="status-in"><span class="status-k">%s</span>'
              '<div><p class="status-t">%s</p><p class="status-d">%s</p></div></div></section>') % (
         esc("Statut" if loc == "fr" else "Status"),
         esc("Engagement à périmètre — forme programme" if loc == "fr" else "Scoped engagement — program shape"),
         esc(sol_st))
-    body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
-    body += section(ui["sections"]["caps"], cards(d["caps"]))
-    body += section(ui["sections"]["uses"], list_block(d["uses"]), cls="alt")
+    # CHANTIER 88 (WALL 3) — la solution se lit comme un mécanisme en trois
+    # actes (situation → mécanisme → mise en œuvre), navigable au clavier :
+    # fin de la page-prose 84/85. Le corps de chaque acte vient des données
+    # du programme (site_data_f88.SOLUTION_ACTS).
+    acts = F88.SOLUTION_ACTS.get(s["slug"], {}).get(loc)
+    if acts:
+        body += section(mech_k, V88.mechanism_flow(loc, acts),
+                        cls="tight", sub=mech_sub + " — " + act_hint)
+    else:
+        body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
+    # CHANTIER 88 — les capacités deviennent un datasheet dépliable : chaque
+    # capacité expose son fonctionnement en accordéon accessible
+    # (<details> natif — première dépliée).
+    caps_items = "".join(
+        '<details class="f88-acc">'
+        '<summary>%s</summary>'
+        '<div class="f88-acc-body"><p>%s</p></div></details>'
+        % (esc(t), esc(x)) for t, x in d["caps"])
+    body += section(ui["sections"]["caps"], caps_items, cls="alt",
+                    sub=("How each capability contributes to the program." if loc == "en"
+                         else "Comment chaque capacité contribue au programme."))
+    body += section(ui["sections"]["uses"], list_block(d["uses"]))
     rel = resolve_related(loc, s["related"])
     if rel:
-        body += section(ui["sections"]["related_products"], spec_panel_list(rel, panel_h))
+        body += section(ui["sections"]["related_products"], spec_panel_list(rel, panel_h), cls="alt")
     body += section(ui["sections"]["faq"], faq(d["faq"]))
     return page(loc, "/solutions/" + s["slug"], d["title"] + BRAND_TAIL[loc], cut(d["claim"] + " " + d["intro"]),
                 body, [("Solutions", "/solutions"), (d["title"], None)])
@@ -1748,7 +1926,52 @@ def render_industries_hub(loc):
         esc("Profil sectoriel — livraison à périmètre" if loc == "fr" else "Sector profile — scoped delivery"),
         esc(hub_ind_st))
     lc = [(u(loc, "/industries/" + i["slug"]), i[loc]["title"], i[loc]["claim"]) for i in INDUSTRIES]
-    body += section("By industry" if loc == "en" else "Par secteur", link_cards(lc))
+    # CHANTIER 88 (WALL 3) — le trieur d'exigences : trois axes (pression
+    # réglementaire / criticité opérationnelle / volume de menaces) qui
+    # RÉORDONNENT les neuf secteurs. La matrice de poids est PUBLIÉE dans
+    # le HTML (pattern v26 : la règle est visible et vérifiable) et
+    # étiquetée orientation éditoriale — pas une mesure.
+    _RANK_W = {   # (reg, crit, vol) — évaluation éditoriale publique
+        "financial-services": (3, 3, 3), "healthcare": (3, 3, 3),
+        "public-sector": (3, 3, 2), "retail-ecommerce": (2, 2, 3),
+        "manufacturing": (2, 3, 2), "energy-utilities": (3, 3, 2),
+        "education": (2, 2, 2), "transportation-logistics": (2, 3, 2),
+        "small-medium-business": (1, 2, 2),
+    }
+    if loc == "fr":
+        rk_k = "Trieur d'exigences"
+        rk_s = ("Sélectionnez un axe : les secteurs se réordonnent. La matrice "
+                "de poids est publiée ci-dessous — orientation éditoriale, pas une mesure.")
+        ax_reg, ax_crit, ax_vol = ("Pression réglementaire", "Criticité opérationnelle", "Volume de menaces")
+        rk_note = "Poids publiés (réglementaire / criticité / volume) :"
+    else:
+        rk_k = "Requirement ranker"
+        rk_s = ("Pick an axis: the sectors reorder. The weight matrix is "
+                "published below — editorial orientation, not a measurement.")
+        ax_reg, ax_crit, ax_vol = ("Regulatory pressure", "Operational criticality", "Threat volume")
+        rk_note = "Published weights (regulatory / criticality / volume):"
+    rk_ctrls = ('<div class="chips" data-f88-rank role="group" aria-label="%s">'
+                 '<button type="button" class="chip is-on" data-f88-rank-btn="reg" aria-pressed="true">%s</button>'
+                 '<button type="button" class="chip" data-f88-rank-btn="crit" aria-pressed="false">%s</button>'
+                 '<button type="button" class="chip" data-f88-rank-btn="vol" aria-pressed="false">%s</button>'
+                 '</div><p class="f88-rank-live" data-f88-rank-live data-f88-label="%s"></p>'
+                 '<p class="v26-figure__cap">%s %s</p>') % (
+        esc(rk_k), esc(ax_reg), esc(ax_crit), esc(ax_vol),
+        esc("ranked by" if loc == "en" else "trié par"), esc(rk_note),
+        esc(" · ".join("%s %d/%d/%d" % (i[loc]["title"], *_RANK_W[i["slug"]]) for i in INDUSTRIES)))
+    rk_cards = "".join(
+        '<a class="card sol-card f88-rank-card" data-f88-item data-w-reg="%d" data-w-crit="%d" data-w-vol="%d" href="%s">'
+        '<span class="sol-fam">%d · %d · %d</span>'
+        '<h3>%s</h3><p>%s</p>'
+        '<span class="card-more" aria-hidden="true">→</span></a>' % (
+            _RANK_W[i["slug"]][0], _RANK_W[i["slug"]][1], _RANK_W[i["slug"]][2],
+            u(loc, "/industries/" + i["slug"]),
+            _RANK_W[i["slug"]][0], _RANK_W[i["slug"]][1], _RANK_W[i["slug"]][2],
+            esc(i[loc]["title"]), esc(i[loc]["claim"]))
+        for i in INDUSTRIES)
+    rk_grid = rk_ctrls + ('<div class="grid cards" data-f88-rank-grid>%s</div>' % rk_cards)
+    body += section(rk_k, rk_grid, sub=rk_s)
+    body += section("By industry" if loc == "en" else "Par secteur", link_cards(lc), cls="alt")
     # Sector deep-dive previews — real priorities from the data modules
     FEAT_IND = ["financial-services", "healthcare", "public-sector", "manufacturing", "retail-ecommerce", "energy-utilities"]
     if loc == "fr":
@@ -1804,7 +2027,9 @@ def render_industries_hub(loc):
 def render_industry(loc, i):
     d = i[loc]; ui = C.UI[loc]
     clip = "6534500" if i.get("slug") == "energy-utilities" else "4377018"
-    body = hero(loc, "Industries" if loc == "en" else "Secteurs", d["title"], d["claim"], u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/contact"), ui["buttons"]["expert"], film=clip)
+    # CHANTIER 88 — la conversion est qualifiée par la menace du secteur.
+    _topic = "incident" if i["slug"] == "small-medium-business" else "audit"
+    body = hero(loc, "Industries" if loc == "en" else "Secteurs", d["title"], d["claim"], u(loc, "/contact") + "?topic=" + _topic, ui["buttons"]["demo"], u(loc, "/pqc-scan"), ("Free TLS scan" if loc == "en" else "Scan TLS gratuit"), film=clip)
     # Chantier 45 (axe 2) : bandeau de statut honnête — le profil sectoriel
     # adapte le programme d'ingénierie ; la livraison reste un engagement à
     # périmètre par l'équipe (fermeture du constat « secteurs sans étiquette »).
@@ -1812,10 +2037,18 @@ def render_industry(loc, i):
         ind_st = ("Ce profil sectoriel adapte le même programme d'ingénierie à la réalité des menaces et de la "
                   "réglementation du secteur. Les engagements se font sur périmètres définis, par notre équipe, "
                   "avec livrables écrits.")
+        threat_k = "La chaîne de menace du secteur"
+        threat_sub = "Cinq étapes cliquables — chaque étape cite la priorité documentée qui la garde."
+        prio_k = "Priorités de sécurité"
+        prio_sub = "Le contrôle attendu, développé — sélectionnez pour déplier."
     else:
         ind_st = ("This sector profile shapes the same engineering program to the industry's threat and "
                   "regulatory reality. Engagements are delivered on defined scopes by our team, with "
                   "written deliverables.")
+        threat_k = "The sector's threat chain"
+        threat_sub = "Five clickable stages — each cites the documented priority that guards it."
+        prio_k = "Security priorities"
+        prio_sub = "The expected control, expanded — select to unfold."
     body += ('<section class="section status-band" aria-label="Status"><div class="container">'
              '<div class="status-in"><span class="status-k">%s</span>'
              '<div><p class="status-t">%s</p><p class="status-d">%s</p></div></div></section>') % (
@@ -1823,10 +2056,39 @@ def render_industry(loc, i):
         esc("Profil sectoriel — livraison à périmètre" if loc == "fr" else "Sector profile — scoped delivery"),
         esc(ind_st))
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
-    body += section("Security priorities" if loc == "en" else "Priorités de sécurité", cards(d["priorities"]))
+    # CHANTIER 88 (WALL 3) — la chaîne d'attaque sectorielle : cinq étapes
+    # cliquables (entrée → point d'appui → mouvement latéral → couche
+    # cryptographique → impact), chaque étape citant la priorité
+    # DOCUMENTÉE du secteur (INDUSTRY_CTRL_MAP). Menaces publiques du
+    # secteur, aucun client, aucun cas inventé.
+    chain = F88.INDUSTRY_CHAINS.get(i["slug"], {}).get(loc)
+    if chain:
+        keys = ["entry", "foothold", "lateral", "crypto", "impact"]
+        ctrl_map = F88.INDUSTRY_CTRL_MAP.get(i["slug"], {})
+        prios = d["priorities"]
+        stages = []
+        for ki, (label, sub, body_html) in enumerate(chain):
+            key = keys[ki]
+            controls = []
+            idx = ctrl_map.get(key)
+            if idx is not None and 0 <= idx < len(prios):
+                t, x = prios[idx]
+                controls.append('<span title="%s">%s</span>' % (esc(x), esc(t)))
+            stages.append((key, label, sub, body_html, controls))
+        body += section(threat_k, V88.attack_chain(loc, stages),
+                        cls="tight", sub=threat_sub)
+    # CHANTIER 88 — les priorités deviennent la matrice des contrôles
+    # attendus : accordéon <details>, première dépliée.
+    prio_items = "".join(
+        '<details class="f88-acc">'
+        '<summary>%s</summary>'
+        '<div class="f88-acc-body"><p>%s</p></div></details>'
+        % (esc(t), esc(x)) for t, x in d["priorities"])
+    body += section(prio_k, prio_items, cls="alt", sub=prio_sub)
     rel = resolve_related(loc, i["related"])
-    body += section(ui["sections"]["related_products"], link_cards(rel), cls="alt")
-    body += section(ui["sections"]["faq"], faq(d["faq"]))
+    if rel:
+        body += section(ui["sections"]["related_products"], link_cards(rel))
+    body += section(ui["sections"]["faq"], faq(d["faq"]), cls="alt")
     return page(loc, "/industries/" + i["slug"], d["title"] + BRAND_TAIL[loc], cut(d["claim"] + " " + d["intro"]),
                 body, [("Industries" if loc == "en" else "Secteurs", "/industries"), (d["title"], None)])
 
@@ -1994,6 +2256,22 @@ def render_service(loc, s):
         esc("Régime cible — engagements sur périmètre" if loc == "fr" else "Target regime — scoped engagements"),
         esc(sv_st))
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
+    # CHANTIER 88 (WALL 3) — le canvas de l'engagement : ce qui entre, ce qui
+    # se passe, ce qui sort. Trois colonnes réelles (prérequis/rules, étapes
+    # du process, livrables) ; la colonne centrale est un stepper navigable
+    # (phases découpées du champ process réel — site_data_f88).
+    phases = F88.SERVICE_PHASES.get(s["slug"], {}).get(loc)
+    pre = [x for x in d.get("rules", {}).get("prerequisites", [])][:6]
+    post = [t for t, _x in d.get("deliver", [])][:6]
+    if phases:
+        if loc == "fr":
+            cv_k = "Le canvas de l'engagement"
+            cv_s = "L'engagement comme une interface : prérequis à gauche, déroulé au centre, livrables à droite."
+        else:
+            cv_k = "The engagement canvas"
+            cv_s = "The engagement as an interface: prerequisites left, the run center, deliverables right."
+        body += section(cv_k, V88.service_canvas(loc, pre, phases, post),
+                        cls="tight", sub=cv_s)
     # Chantier 35 : renvoi vers l'offre à tarif fixe depuis la page du service
     # PQC — même méthodologie, périmètre pré-établi, tarif publié.
     if s["slug"] == "pqc-readiness":
@@ -2445,6 +2723,7 @@ def contact_form(loc, d):
         back_b = "Retour"
         step1_l = "Votre contexte"
         step2_l = "Votre message"
+        step3_l = "Récapitulatif avant envoi"
         note = "Votre demande est transmise à Harch directement (sans client mail) — une confirmation avec votre référence de suivi s'affiche ici."
         # Chantier 51 suite : un panneau de succès par chemin, honnête sur chacun.
         ok_t = "Demande reçue"
@@ -2480,6 +2759,7 @@ def contact_form(loc, d):
         back_b = "Back"
         step1_l = "Your context"
         step2_l = "Your message"
+        step3_l = "Review before sending"
         note = "Your request is submitted to Harch directly (no mail client needed) — a confirmation with your tracking reference appears here."
         # Chantier 51 suite : one success panel per path, honest on each.
         ok_t = "Request received"
@@ -2509,10 +2789,22 @@ def contact_form(loc, d):
         _lsize, _lwhen, _lref = "Taille d'équipe", "Échéance", "Référence"
     else:
         _lsize, _lwhen, _lref = "Team size", "Timeline", "Reference"
+    # CHANTIER 88 — libellés du récapitulatif + étiquettes de champs
+    if loc == "fr":
+        _rev = "Relire avant d'envoyer"; _rcl = "Vous êtes sur le point d'envoyer :"
+        _lname = "Nom"; _lmail = "E-mail"; _lco = "Entreprise"; _lsec = "Secteur"
+        _ltopic = "Sujet"; _lmsg = "Message"
+    else:
+        _rev = "Review before sending"; _rcl = "You are about to send:"
+        _lname = "Name"; _lmail = "Email"; _lco = "Company"; _lsec = "Sector"
+        _ltopic = "Topic"; _lmsg = "Message"
     strings = json.dumps({"mail": mail, "req": e_req, "mailbad": e_mail, "msgshort": e_msg,
                            "copied": copied, "topics": dict(topics),
                            "sending": ("Envoi…" if loc == "fr" else "Sending…"),
-                           "send": send, "next": next_b,
+                           "send": send, "next": next_b, "review": _rev,
+                           "recap_h": _rcl,
+                           "lname": _lname, "lmail": _lmail, "lco": _lco, "lsec": _lsec,
+                           "ltopic": _ltopic, "lmsg": _lmsg,
                            "lsize": _lsize, "lwhen": _lwhen, "lref": _lref,
                            # chantier 51 suite : textes par chemin de succès
                            "ok_srv_t": ok_t, "ok_srv_d": ok_d,
@@ -2523,7 +2815,8 @@ def contact_form(loc, d):
             '<form class="cform" data-contact-form data-step="1" novalidate>'
             '<ol class="cform-progress" data-cform-progress>'
             '<li class="is-on"><b>1.</b><span>%s</span><i></i></li>'
-            '<li><b>2.</b><span>%s</span><i></i></li></ol>'
+            '<li><b>2.</b><span>%s</span><i></i></li>'
+            '<li><b>3.</b><span>%s</span><i></i></li></ol>'
             '<div class="cform-step" data-step="1">'
             '<div class="cform-grid">'
             '<div class="field"><label for="cf-name">%s <b aria-hidden="true">*</b></label>'
@@ -2563,6 +2856,11 @@ def contact_form(loc, d):
             '<label for="cf-ok">%s <b aria-hidden="true">*</b></label>'
             '<p class="ferr" data-err></p></div>'
             '</div></div>'
+            # CHANTIER 88 — la 3e étape : le récapitulatif avant l'envoi
+            # (l'engagement se conclut comme il se déroule : relu, par écrit).
+            '<div class="cform-step" data-step="3" hidden>'
+            '<div class="cform-recap" data-cform-recap tabindex="0" aria-live="polite"></div>'
+            '</div>'
             '<div class="cform-foot">'
             '<button type="button" class="btn btn-ghost" data-cform-back hidden><span>%s</span></button>'
             # v25 (chantier 84) : « Send » = l'ACIDE unique de la page contact
@@ -2584,7 +2882,7 @@ def contact_form(loc, d):
             '<script type="application/json" data-cform-strings>%s</script>'
             '</div></section>') % (
         esc(h), esc(lead),
-        esc(step1_l), esc(step2_l),
+        esc(step1_l), esc(step2_l), esc(step3_l),
         esc(f_name), esc(ph_name),
         esc(f_mail), esc(ph_mail),
         esc(f_co), esc(ph_co),
@@ -2652,6 +2950,42 @@ def _company_body(loc, key):
                   "security programs do not lose fidelity in translation."),
                 ]
             body += T.principles_stack(loc, stack, kick)
+            # CHANTIER 88 (WALL 3) — la timeline des chantiers : comment le
+            # programme est devenu ce qu'il est, étape vérifiable par étape
+            # (faits du dépôt : dates et livrables réels des commits signés).
+            if loc == "fr":
+                tl_k = "Comment le programme s'est construit"
+                tl_s = "Chaque étape est un chantier clos — commit signé, batteries vertes, production vérifiée."
+                tl = [
+                    ("77", "Discovery Infrastructure", "Déc. 2026", "La base factuelle du programme naît : inventaire, dépendances, preuves d'exécution."),
+                    ("78", "Intelligence cryptographique", "Déc. 2026", "Le CBOM : 87 actifs répertoriés, relations prouvées, angles morts hérités nommés."),
+                    ("79", "Assessment", "Déc. 2026", "L'exposition évaluée par classes — l'instrument devient mesurable."),
+                    ("80", "Migration multi-sauts", "Déc. 2026", "41 paires, 173 chemins explicites : l'ordre d'exécution démontré."),
+                    ("81", "Orchestration gouvernée", "Déc. 2026", "Approbations humaines traçables, dérive détectée, ré-approbation rejouée."),
+                    ("82", "Gouvernance & intégrité continue", "Déc. 2026", "Sept portes obligatoires, batterie rejouable de bout en bout."),
+                    ("83–84", "Design v25 puis site en production", "Déc. 2026", "Le design system « Parcours » puis le site public reconstruit et servi."),
+                    ("85", "Modules interactifs", "Déc. 2026", "M1–M4 : les artefacts épinglés deviennent manipulables sur le site."),
+                    ("86", "Application frontend", "Déc. 2026", "L'interface opérationnelle du laboratoire, sur le moteur réel."),
+                    ("87", "Reconstruction totale", "Déc. 2026", "La couche v26 : terminal vivant, faits vérifiables, dossier /proof."),
+                    ("88", "Reconstruction complète des familles", "Déc. 2026", "La direction devient omniprésente : chaque famille reçoit ses instruments."),
+                ]
+            else:
+                tl_k = "How the program was built"
+                tl_s = "Every step is a closed chantier — signed commit, green batteries, verified production."
+                tl = [
+                    ("77", "Discovery Infrastructure", "Dec 2026", "The program's factual base is born: inventory, dependencies, execution proof."),
+                    ("78", "Cryptographic intelligence", "Dec 2026", "The CBOM: 87 assets inventoried, relations proven, inherited blind spots named."),
+                    ("79", "Assessment", "Dec 2026", "Exposure evaluated by classes — the instrument becomes measurable."),
+                    ("80", "Multi-hop migration", "Dec 2026", "41 pairs, 173 explicit paths: the execution order demonstrated."),
+                    ("81", "Governed orchestration", "Dec 2026", "Traceable human approvals, drift detected, re-approval replayed."),
+                    ("82", "Governance & continuous integrity", "Dec 2026", "Seven mandatory gates, an end-to-end replayable battery."),
+                    ("83–84", "Design v25, then the site live", "Dec 2026", "The « Parcours » design system, then the public site rebuilt and served."),
+                    ("85", "Interactive modules", "Dec 2026", "M1–M4: the pinned artifacts become manipulable on the site."),
+                    ("86", "Application frontend", "Dec 2026", "The lab's operational interface, on the real engine."),
+                    ("87", "Total reconstruction", "Dec 2026", "The v26 layer: living terminal, verifiable facts, the /proof dossier."),
+                    ("88", "Complete family reconstruction", "Dec 2026", "The direction becomes everywhere: every family receives its instruments."),
+                ]
+            body += section(tl_k, V88.chron_timeline(loc, tl), cls="alt", sub=tl_s)
         else:
             body += section("Principles" if loc == "en" else "Principes", cards(d["values"]), cls="alt")
     if "points" in d:

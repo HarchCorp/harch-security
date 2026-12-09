@@ -500,11 +500,40 @@
       var submit = form.querySelector("[data-cform-submit]");
       if (submit) {
         var lbl = submit.querySelector("span");
-        var txt = n === 1 ? (S.next || "Continue") : (S.send || "Send");
+        /* CHANTIER 88 — 3e étape récapitulatif avant l'envoi réel */
+        var txt = n === 1 ? (S.next || "Continue") :
+                  (n === 2 ? (S.review || "Review") : (S.send || "Send"));
         if (lbl) lbl.textContent = txt; else submit.textContent = txt;
       }
+      if (n === 3) fillRecap();
     }
-    if (back) back.addEventListener("click", function () { showStep(1); });
+    function fillRecap() {
+      var rc = form.querySelector("[data-cform-recap]");
+      if (!rc) return;
+      function val(id) { var el = form.querySelector(id); return el ? (el.value || "—") : "—"; }
+      function sel(id) {
+        var el = form.querySelector(id);
+        if (!el || el.selectedIndex < 0) return "—";
+        return el.options[el.selectedIndex].text || "—";
+      }
+      var secSel = form.querySelector("#cf-sec");
+      var secT = (secSel && secSel.selectedIndex > 0) ? secSel.options[secSel.selectedIndex].text : "—";
+      var rows = [
+        [S.lname || "Name", val("#cf-name")],
+        [S.lmail || "Email", val("#cf-mail")],
+        [S.lco || "Company", val("#cf-co")],
+        [S.lsec || "Sector", secT],
+        [S.lsize || "Team size", sel("#cf-size")],
+        [S.lwhen || "Timeline", sel("#cf-when")],
+        [S.ltopic || "Topic", sel("#cf-top")],
+        [S.lmsg || "Message", val("#cf-msg")]
+      ];
+      rc.innerHTML = "<h3>" + (S.recap_h || "You are about to send:") + "</h3><dl>" +
+        rows.map(function (r) {
+          return "<dt>" + r[0] + "</dt><dd>" + String(r[1]).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") + "</dd>";
+        }).join("") + "</dl>";
+    }
+    if (back) back.addEventListener("click", function () { showStep(cur > 1 ? cur - 1 : 1); });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (cur === 1) {
@@ -518,9 +547,15 @@
         if (m) m.focus();
         return;
       }
-      if (!valid(2)) {
-        var fb2 = form.querySelector('.cform-step[data-step="2"] .is-bad textarea, .cform-step[data-step="2"] .is-bad input');
-        if (fb2) fb2.focus();
+      if (cur === 2) {
+        if (!valid(2)) {
+          var fb2 = form.querySelector('.cform-step[data-step="2"] .is-bad textarea, .cform-step[data-step="2"] .is-bad input');
+          if (fb2) fb2.focus();
+          return;
+        }
+        showStep(3);
+        var rc = form.querySelector("[data-cform-recap]");
+        if (rc) rc.focus();
         return;
       }
       // Anti-spam passif : honeypot rempli ou soumission quasi instantanée →
@@ -2194,5 +2229,192 @@ function esc87(s) {
         }
       }
     });
+  });
+})();
+
+/* ================================================================ CHANTIER 88
+   « Complete Experience Reconstruction » — couche des familles.
+   Même contrat que 87 : état réel, clavier, ARIA, responsive,
+   prefers-reduced-motion, zéro shell décoratif. Les primitives
+   alimentent les chaînes de menace sectorielles, les mécanismes de
+   solution, les canvas de service, la lecture instrumentée, les
+   trieurs d'exigences et la recherche instantanée. */
+
+/* ---------- 88.A StepFlow (chaînes, mécanismes, canvas, process) --------
+   Un conteneur [data-f88-flow] porte des nœuds [data-f88-step] (cliquables,
+   role=tab) et des panneaux [data-f88-panel]. prev/next + compteur.
+   Dégradation no-JS : premier panneau visible, reste caché — le contenu
+   complet reste lisible dans le flux du document (panneaux empilés). */
+(function () {
+  document.querySelectorAll("[data-f88-flow]").forEach(function (root) {
+    var nodes = Array.prototype.slice.call(root.querySelectorAll("[data-f88-step]"));
+    var panels = Array.prototype.slice.call(root.querySelectorAll("[data-f88-panel]"));
+    if (!nodes.length || !panels.length) return;
+    var prev = root.querySelector("[data-f88-prev]");
+    var next = root.querySelector("[data-f88-next]");
+    var pos = root.querySelector("[data-f88-pos]");
+    var cur = 0;
+    function show(i) {
+      cur = (i + nodes.length) % nodes.length;
+      nodes.forEach(function (n, ni) {
+        var on = ni === cur;
+        n.classList.toggle("is-on", on);
+        n.setAttribute("aria-selected", on ? "true" : "false");
+        n.setAttribute("tabindex", on ? "0" : "-1");
+      });
+      panels.forEach(function (p, pi) {
+        p.hidden = pi !== cur;
+        p.classList.toggle("is-on", pi === cur);
+      });
+      if (pos) pos.textContent = (cur + 1) + " / " + nodes.length;
+      if (prev) prev.disabled = cur === 0;
+      if (next) next.disabled = cur === nodes.length - 1;
+    }
+    nodes.forEach(function (n, ni) {
+      n.addEventListener("click", function () { show(ni); });
+      n.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          show(cur + (e.key === "ArrowRight" ? 1 : -1));
+        } else if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault(); show(ni);
+        }
+      });
+    });
+    if (prev) prev.addEventListener("click", function () { show(cur - 1); });
+    if (next) next.addEventListener("click", function () { show(cur + 1); });
+    show(0);
+  });
+})();
+
+/* ---------- 88.B TOCScrollSpy + rail de lecture (articles de blog) --------
+   [data-f88-toc] : nav sticky. Les liens ciblent des ancres h2/h3 ;
+   IntersectionObserver maintient le lien actif + une barre de progression
+   de lecture (transform scaleX, GPU-friendly). no-JS : TOC = liens
+   statiques classiques. */
+(function () {
+  var toc = document.querySelector("[data-f88-toc]");
+  if (!toc) return;
+  var links = Array.prototype.slice.call(toc.querySelectorAll("a"));
+  var bar = document.querySelector("[data-f88-progress]");
+  var secs = links.map(function (l) {
+    return document.querySelector(l.getAttribute("href")) || null;
+  }).filter(Boolean);
+  if (!secs.length) return;
+  function setActive(id) {
+    links.forEach(function (l) {
+      var on = l.getAttribute("href") === "#" + id;
+      l.classList.toggle("is-cur", on);
+      if (on) l.setAttribute("aria-current", "true");
+      else l.removeAttribute("aria-current");
+    });
+  }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) setActive(en.target.id);
+      });
+    }, { rootMargin: "-15% 0px -70% 0px", threshold: 0 });
+    secs.forEach(function (s) { io.observe(s); });
+  }
+  if (bar) {
+    var fill = bar.querySelector("i") || bar;
+    var upd = function () {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      var p = max > 0 ? Math.min(1, h.scrollTop / max) : 0;
+      fill.style.transform = "scaleX(" + p + ")";
+    };
+    window.addEventListener("scroll", upd, { passive: true });
+    upd();
+  }
+})();
+
+/* ---------- 88.C RankChips (hub industries : trier par exigence) ---------
+   [data-f88-rank] : chips à poids publié (data-f88-w sur chaque carte =
+   matrice JSON embarquée, v26-wizard pattern : la règle est publique).
+   Le clic réordonne le DOM (order = document, aria-live annonce). */
+(function () {
+  var ctrl = document.querySelector("[data-f88-rank]");
+  if (!ctrl) return;
+  var grid = document.querySelector("[data-f88-rank-grid]");
+  if (!grid) return;
+  var cards = Array.prototype.slice.call(grid.children);
+  var live = document.querySelector("[data-f88-rank-live]");
+  function by(dim) {
+    return cards.slice().sort(function (a, b) {
+      var wa = parseFloat(a.getAttribute("data-w-" + dim) || "0");
+      var wb = parseFloat(b.getAttribute("data-w-" + dim) || "0");
+      return wb - wa;   // poids haut = exigence forte d'abord
+    });
+  }
+  ctrl.querySelectorAll("[data-f88-rank-btn]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var dim = b.getAttribute("data-f88-rank-btn");
+      ctrl.querySelectorAll("[data-f88-rank-btn]").forEach(function (x) {
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      by(dim).forEach(function (c) { grid.appendChild(c); });
+      if (live) {
+        live.textContent = (live.getAttribute("data-f88-label") || "") + " " +
+          (b.textContent || dim).toLowerCase();
+      }
+    });
+  });
+})();
+
+/* ---------- 88.D InstantSearch (glossaire & collections) ------------------
+   [data-f88-search] : input → filtre [data-f88-item] sur data-q
+   (texte normalisé au build). Compteur + état vide + reset. no-JS :
+   liste alphabétique complète intacte. */
+(function () {
+  var input = document.querySelector("[data-f88-search]");
+  if (!input) return;
+  var scope = document.querySelector(input.getAttribute("data-f88-search") || "") || document;
+  var items = Array.prototype.slice.call(scope.querySelectorAll("[data-f88-item]"));
+  var count = document.querySelector("[data-f88-count]");
+  var empty = document.querySelector("[data-f88-empty]");
+  var reset = document.querySelector("[data-f88-reset]");
+  function apply() {
+    var q = input.value.toLowerCase().trim();
+    var n = 0;
+    items.forEach(function (it) {
+      var hay = (it.getAttribute("data-q") || it.textContent).toLowerCase();
+      var hit = !q || hay.indexOf(q) >= 0;
+      it.hidden = !hit;
+      if (hit) n++;
+    });
+    if (count) count.textContent = (count.getAttribute("data-f88-label") || "{n}") + " " + n;
+    if (empty) empty.hidden = n !== 0;
+  }
+  input.addEventListener("input", apply);
+  if (reset) reset.addEventListener("click", function () { input.value = ""; apply(); input.focus(); });
+  apply();
+})();
+
+/* ---------- 88.E ChronReveal (about : la timeline s'allume au scroll) ---- */
+(function () {
+  var root = document.querySelector("[data-f88-chron]");
+  if (!root) return;
+  var steps = root.querySelectorAll(".f88-chron-step");
+  if (!steps.length || !("IntersectionObserver" in window)) {
+    steps.forEach(function (s) { s.classList.add("is-in"); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
+    });
+  }, { rootMargin: "0px 0px -10% 0px", threshold: 0.15 });
+  steps.forEach(function (s) { io.observe(s); });
+})();
+
+/* ---------- 88.F Accordéon capacités (datasheets produit) ----------------
+   <details class="f88-acc"> natifs — aucun JS nécessaire ; ce bloc ne
+   pose que l'état ouvert du premier (le cap le plus important se lit
+   déplié), le reste est l'accessibilité native de l'élément. */
+(function () {
+  document.querySelectorAll("details.f88-acc").forEach(function (d, i) {
+    if (i === 0) d.open = true;
   });
 })();

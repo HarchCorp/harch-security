@@ -1,7 +1,7 @@
 {
  "base": "http://127.0.0.1:8088",
- "passed": 109,
- "total": 109,
+ "passed": 110,
+ "total": 110,
  "results": [
   {
    "suite": "pages",
@@ -436,6 +436,13 @@
    "name": "[fr] JSON-LD FAQPage",
    "ok": true,
    "detail": "ok"
+  },
+  {
+   "suite": "contact",
+   "device": "shared",
+   "name": "3e étape : récapitulatif affiché avec les valeurs",
+   "ok": true,
+   "detail": "You are about to send:\nNAME\nE2E Person\nEMAIL\ne2e@example.com"
   },
   {
    "suite": "contact",

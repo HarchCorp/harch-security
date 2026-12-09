@@ -64,9 +64,9 @@ class _Counter:
         return self.n
 
 
-def _num_section(cnt, title, inner, cls="", sub=None, sources=False):
+def _num_section(cnt, title, inner, cls="", sub=None, sources=False, anchor=None):
     """Section numérotée (01-0n) — le rail gauche du centre de connaissances."""
-    sid = ' id="sources"' if sources else ""
+    sid = (' id="sources"' if sources else "") if not anchor else ' id="%s"' % anchor
     sub_html = '<p class="lede">%s</p>' % esc(sub) if sub else ""
     return ('<section class="section reveal pqc-sec %s"%s><div class="container">'
             '<div class="section-head pqc-head"><span class="pqc-n" aria-hidden="true">%02d</span>'
@@ -253,6 +253,51 @@ def render_pqc_hub(loc):
     cnt = _Counter()
     body += _num_section(cnt, d["what_t"], _prose([d["what_p"]]))
     body += _num_section(cnt, d["why_t"], _prose([d["why_p1"], d["why_p2"], d["why_p3"]]), cls="alt")
+    # CHANTIER 88 (WALL 3) — la carte du territoire : les 12 sous-pages en
+    # 4 quadrants (Comprendre / Démontrer / Planifier / Verticaliser) avec
+    # compteurs — chaque sous-page reste listée une fois, classée par son
+    # propos réel. Les anciennes 3 rangées de cartes deviennent quadrants.
+    _QUADS = [
+        ("understand", ("Comprendre", "Understand"),
+         ("Les bases : normes, notions, questions ouvertes.", "The foundations: standards, notions, open questions."),
+         ["standards", "faq"]),
+        ("demonstrate", ("Démontrer", "Demonstrate"),
+         ("Les instruments explorables : paramètres, jalons, gestes.", "The explorable instruments: parameters, milestones, gestures."),
+         ["algorithms", "timeline", "tutorial"]),
+        ("plan", ("Planifier", "Plan"),
+         ("L'ordre d'exécution et les exigences réglementaires.", "The execution order and the regulatory requirements."),
+         ["roadmap", "regulatory"]),
+        ("vertical", ("Verticaliser", "Verticalize"),
+         ("Le sujet décliné par secteur.", "The subject by sector."),
+         ["finserv", "healthcare", "cloud", "energy", "ai"]),
+    ]
+    if loc == "fr":
+        q_t = "La carte du territoire"
+        q_s = "Quatre quadrants, douze sous-pages — cliquez pour entrer par le propos qui vous concerne."
+        q_count = "%d pages"
+    else:
+        q_t = "The territory map"
+        q_s = "Four quadrants, twelve sub-pages — click to enter by the angle that concerns you."
+        q_count = "%d pages"
+    q_cells = []
+    for _qk, (q_fr, q_en), (d_fr, d_en), slugs in _QUADS:
+        q_lab = q_fr if loc == "fr" else q_en
+        q_desc = d_fr if loc == "fr" else d_en
+        lis = "".join(
+            '<li><a href="%s">%s <i>%s</i></a></li>' % (
+                u(loc, pqc_path(sg)), esc(PQC_TITLES[sg][loc]),
+                esc(PQC_DESCS[sg][loc][:60]))
+            for sg in slugs if sg in PQC_TITLES)
+        q_cells.append(
+            '<div class="f88-quad v26-r">'
+            '<p class="f88-quad-k">%s · %s</p><h3 class="f88-quad-h">%s</h3>'
+            '<p class="f88-quad-d">%s</p>'
+            '<ul class="f88-quad-list">%s</ul></div>' % (
+                esc(q_lab), esc(q_count % len(slugs)), esc(q_lab),
+                esc(q_desc), lis))
+    body += _num_section(cnt, q_t,
+                          '<div class="f88-quad-grid">%s</div>' % "".join(q_cells),
+                          sub=q_s)
     for t, sub, cs in [(d["found_t"], d["found_s"], d["found_cards"]),
                        (d["prac_t"], d["prac_s"], d["prac_cards"]),
                        (d["ent_t"], d["ent_s"], d["ent_cards"])]:
@@ -286,6 +331,19 @@ def render_pqc_page(loc, slug):
     cnt = _Counter()
     # — sections numérotées de contenu (s1_t..s4_t), l'ordre est la clé
     nums = sorted(int(k[1:-2]) for k in d.keys() if k.startswith("s") and k.endswith("_t"))
+    # CHANTIER 88 (WALL 3) — le sommaire interactif : chaque section reçoit
+    # une ancre et une navigation la lit (scrollspy 88.B). no-JS : liens
+    # statiques classiques — le contenu reste intégralement lisible.
+    if nums:
+        if loc == "fr":
+            toc_k = "Dans cette page"
+        else:
+            toc_k = "In this page"
+        toc_lis = "".join('<li><a href="#pqs%d">%s</a></li>'
+                          % (n, esc(d["s%d_t" % n])) for n in nums)
+        body += ('<nav class="f88-toc f88-toc--inline" data-f88-toc aria-label="%s">'
+                 '<p class="f88-toc-k">%s</p><ol>%s</ol></nav>') % (
+            esc(toc_k), esc(toc_k), toc_lis)
     for n in nums:
         t = d["s%d_t" % n]
         paras = [d[k] for k in ("s%d_p" % n, "s%d_p2" % n) if k in d]
@@ -307,7 +365,9 @@ def render_pqc_page(loc, slug):
         # = la séquence) : le calendrier devient une figure scrollable.
         if slug == "timeline" and n == 2:
             inner += _timeline_viz(loc)
-        body += _num_section(cnt, t, inner, cls="alt" if n % 2 == 0 else "")
+        # CHANTIER 88 — l'ancre de section pour le sommaire interactif
+        body += _num_section(cnt, t, inner, cls="alt" if n % 2 == 0 else "",
+                             anchor="pqs%d" % n)
     # — page FAQ : la liste complète des questions/réponses
     if "faq" in d:
         body += _num_section(cnt, s["faq_h"], faq(d["faq"]))

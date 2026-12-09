@@ -1092,27 +1092,98 @@ def render_blog_hub(loc):
     return page(loc, "/blog", h["title"] + BRAND_TAIL[loc], desc,
                 body, [])  # v23 pass 10 : pas de fil d'Ariane (SCR-009)
 
+def _f88_glossary_link(text, loc):
+    """CHANTIER 88 — le texte de l'article reçoit ses liens de glossaire :
+    première occurrence de chaque terme défini (déterministe, une seule
+    fois par terme, jamais à l'intérieur d'un mot). Les deux lexiques sont
+    essayés (les articles FR emploient souvent l'anglicisme — « ransomware »
+    plutôt que « rançongiciel »), le lien renvoie toujours vers l'entrée
+    de la langue courante."""
+    import re as _re
+    out = text
+    for g in T.GLOSSARY:
+        target = u(loc, "/resources/glossary/" + g["slug"])
+        if target in out:
+            continue
+        for term in (g[loc]["term"], g["en"]["term"]):
+            if len(term) < 4:
+                continue
+            pat = _re.compile(r"\b%s\b" % _re.escape(term), _re.IGNORECASE)
+            m = pat.search(out)
+            if m:
+                out = (out[:m.start()] +
+                       '<a class="f88-term" href="%s">%s</a>' % (target, m.group(0)) +
+                       out[m.end():])
+                break
+    return out
+
+
 def render_blog_post(loc, p):
     ui = C.UI[loc]; d = p[loc]
+    import build_site as BS
     date_label = ("29 November 2026" if loc == "en" else "29 novembre 2026") + " — Harch Security"
     words = len((d["intro"] + " " + " ".join(x for _, x in d["sections"]) + " " + d["close"]).split())
     mins = max(2, int(round(words / 200.0)))
     read_l = ("%d min de lecture" if loc == "fr" else "%d min read") % mins
+    if loc == "fr":
+        toc_k = "Dans cet article"
+        prev_l = "Article précédent"
+        next_l = "Article suivant"
+        rel_k = "À lire aussi"
+    else:
+        toc_k = "In this article"
+        prev_l = "Previous article"
+        next_l = "Next article"
+        rel_k = "Related"
     body = hero(loc, "Blog" if loc == "en" else "Blog", d["title"], d["claim"],
                 u(loc, "/blog"), ui["buttons"]["view_all"], film="2278095")
     body += ('<section class="post-meta-sec"><div class="container">'
              '<p class="post-meta"><span>%s</span><i class="post-meta-dot" aria-hidden="true"></i>'
              '<span class="post-meta-read">%s</span></p></div></section>') % (
         esc(date_label), esc(read_l))
-    inner = ['<p>%s</p>' % esc(d["intro"])]
-    for t, x in d["sections"]:
-        inner.append('<h2>%s</h2><p>%s</p>' % (esc(t), esc(x)))
-    inner.append('<p>%s</p>' % esc(d["close"]))
-    body += '<section class="section prose-sec"><div class="container"><div class="prose">%s</div></div></section>' % "".join(inner)
+    # CHANTIER 88 (WALL 3) — l'article devient un instrument de lecture :
+    # sommaire sticky (scrollspy), rail de progression, sections avec
+    # ancres, termes du glossaire liés à leur définition. no-JS : TOC =
+    # liens statiques, texte intégral inchangé.
+    inner = ['<p>%s</p>' % _f88_glossary_link(esc(d["intro"]), loc)]
+    toc = []
+    for si, (t, x) in enumerate(d["sections"], 1):
+        sid = "s%d" % si
+        inner.append('<h2 id="%s">%s</h2><p>%s</p>' % (
+            sid, esc(t), _f88_glossary_link(esc(x), loc)))
+        toc.append('<li><a href="#%s">%s</a></li>' % (sid, esc(t)))
+    inner.append('<p>%s</p>' % _f88_glossary_link(esc(d["close"]), loc))
+    toc_html = ('<nav class="f88-toc" data-f88-toc aria-label="%s">'
+                '<p class="f88-toc-k">%s</p><ol>%s</ol></nav>') % (
+        esc(toc_k), esc(toc_k), "".join(toc))
+    progress = ('<div class="f88-progress" data-f88-progress aria-hidden="true">'
+                '<i></i></div>')
+    postgrid = ('<div class="f88-postgrid">%s<div class="prose f88-postbody">%s</div></div>'
+                % (toc_html, "".join(inner)))
+    body += '<section class="section prose-sec"><div class="container">%s</div></section>' % postgrid
+    # CHANTIER 88 — navigation d'article déterministe : ordre = l'ordre réel
+    # de publication des articles (le même ordre que le hub).
+    posts = list(SEC.POSTS)
+    idx = next((i for i, q in enumerate(posts) if q["slug"] == p["slug"]), None)
+    nav = []
+    if idx is not None:
+        if idx > 0:
+            q = posts[idx - 1]
+            nav.append('<a class="btn btn-outline" href="%s"><span>%s</span></a>'
+                       % (u(loc, "/blog/" + q["slug"]), esc(q[loc]["title"])))
+        if idx < len(posts) - 1:
+            q = posts[idx + 1]
+            nav.append('<a class="btn btn-outline" href="%s"><span>%s</span></a>'
+                       % (u(loc, "/blog/" + q["slug"]), esc(q[loc]["title"])))
+    if nav:
+        body += section(prev_l + " / " + next_l,
+                        '<div class="grid cards nav-cards">%s</div>' % "".join(nav), cls="tight")
     rel = []
     for path, t_en, t_fr, d_en, d_fr in SEC.POST_RELATED[p["slug"]]:
         rel.append((u(loc, path), t_en if loc == "en" else t_fr, d_en if loc == "en" else d_fr))
-    body += section("Related" if loc == "en" else "À lire aussi", link_cards(rel), cls="alt")
+    body += section(rel_k, link_cards(rel), cls="alt")
+    # le rail de progression vit en haut du viewport (position fixed)
+    body += progress
     return page(loc, "/blog/" + p["slug"], d["title"] + BRAND_TAIL[loc],
                 cut(d["claim"] + " " + d["intro"]),
                 body, [("Blog", "/blog"), (d["title"], None)])

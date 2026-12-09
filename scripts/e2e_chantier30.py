@@ -319,7 +319,14 @@ def run_suite(browser, device, ctx_opts):
             page.wait_for_timeout(200)
             page.fill("#cf-msg", "We need a PQC exposure assessment of our estate before the 2030 deadline.")
             page.check("#cf-ok")
-            page.click("[data-cform-submit]")  # submit
+            page.click("[data-cform-submit]")  # step 2 → 3 (chantier 88 : récapitulatif)
+            page.wait_for_timeout(200)
+            # CHANTIER 88 : la 3e étape relit AVANT d'envoyer — le récap
+            # affiche les valeurs saisies, l'envoi réel se confirme ici.
+            rec = page.locator("[data-cform-recap]")
+            record("contact", "3e étape : récapitulatif affiché avec les valeurs",
+                   rec.count() == 1 and "E2E Person" in rec.inner_text(), rec.inner_text()[:60])
+            page.click("[data-cform-submit]")  # step 3 → envoi réel
             page.wait_for_timeout(600)
             body = page.content()
             record("contact", "soumission POST /api/lead partie", "api/lead" in (seen.get("body") or "") or seen.get("body") is not None, (seen.get("body") or "")[:80])

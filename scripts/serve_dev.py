@@ -6,10 +6,15 @@
   - cleanUrls: true  → /en/contact sert dist/en/contact.html (le FICHIER
     prime sur le RÉPERTOIRE homonyme, comme Vercel)
   - 404 → dist/404.html
-  - charset UTF-8 pour html/css/js.
+  - charset UTF-8 pour html/css/js
+  - gzip sur les types textuels (chantier 88 : la production Vercel sert
+    gzip — un labo sans compression fausserait tout Lighthouse mobile)
+  - headers cache de vercel.json (chantier 65.2 : /assets/cache/* =
+    fingerprinté → immutable 1 an ; le reste en revalidation).
 
 Usage : python3 scripts/serve_dev.py [port]  (défaut 8088, sert dist/)
 """
+import gzip
 import os
 import sys
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -48,9 +53,29 @@ class VercelHandler(SimpleHTTPRequestHandler):
             idx = os.path.join(target, "index.html")
             if os.path.isfile(idx):
                 self.path = self.path.rstrip("/") + "/index.html"
+                target = self.resolve(self.path)
             else:
                 self.send_error(404, "File not found")
                 return
+        ctype = self.guess_type(target)
+        if os.path.isfile(target) and (
+                "text/" in ctype or "javascript" in ctype or "json" in ctype):
+            # CHANTIER 88 : la production Vercel sert gzip — les octets
+            # transmis, pas les octets sur disque, sont ce que le
+            # throttling Lighthouse facture.
+            try:
+                with open(target, "rb") as f:
+                    body = f.read()
+                enc = gzip.compress(body, 6)
+                self.send_response(200)
+                self.send_header("Content-Type", ctype)
+                self.send_header("Content-Encoding", "gzip")
+                self.send_header("Content-Length", str(len(enc)))
+                self.end_headers()
+                self.wfile.write(enc)
+            except BrokenPipeError:
+                pass
+            return
         super().do_GET()
 
     def guess_type(self, path):
@@ -73,7 +98,7 @@ class VercelHandler(SimpleHTTPRequestHandler):
 def main():
     os.chdir(ROOT)
     srv = ThreadingHTTPServer(("127.0.0.1", PORT), VercelHandler)
-    print("serve_dev: http://127.0.0.1:%d -> %s (cleanUrls ON)" % (PORT, ROOT))
+    print("serve_dev: http://127.0.0.1:%d -> %s (cleanUrls ON, gzip ON)" % (PORT, ROOT))
     srv.serve_forever()
 
 

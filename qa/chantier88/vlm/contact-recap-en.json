@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**QA Review — Contact Form Step 3: Review Summary (dt/dd recap)**\n\n**Defects**\n\nNo functional or alignment defects found. Minor observations only:\n1. Top of recap list (first row, NAME) sits close to the top edge of the visible viewport — the preceding section title/heading may have scrolled off; cannot verify from this crop, not a rendering defect.\n2. The empty COMPANY and SECTOR values render as em-dashes (—) — this is a deliberate, correct convention for \"not provided,\" not a defect.\n\n**Strengths**\n- All dt labels (NAME, EMAIL, COMPANY, SECTOR, TEAM SIZE, TIMELINE, TOPIC, MESSAGE) render in a consistent monospaced, uppercase, muted style — clear semantic distinction from values.\n- All values are left-aligned at a consistent x-position (~172px) across all eight rows; clean two-column grid alignment.\n- Row spacing is uniform and vertically rhythmic; no clipped or truncated values.\n- Every field entered in prior steps is represented in the recap (name, email, team size, timeline, topic, message) — no dropped fields.\n- Panel is visually contained (subtle border/background), clearly separating the review block from the Back / \"Send the message\" actions.\n- Helpful affordance below: explanatory note about direct submission and tracking reference.\n\n**Verdict: PASS**",
+        "reasoning_content": "Looks clean. Values aligned, em-dash for empty. One top row \"NAME / Capture Person\" partially at edge of screenshot—likely truncated above but visible. PASS.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796821739,
+  "id": "20261209210850b93ab3bc58f94c34",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261209210850b93ab3bc58f94c34",
+  "usage": {
+    "completion_tokens": 320,
+    "completion_tokens_details": {
+      "reasoning_tokens": 36
+    },
+    "prompt_tokens": 1409,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1729
+  }
+}

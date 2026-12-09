@@ -4697,3 +4697,258 @@ html.js .v26-bar-anim.is-in .viz-bar{animation:v26grow var(--dur-slow) var(--eas
 [data-theme="light"] .v26-table th[aria-sort] .v26-sort{color:#6a6800}
 .viz-link{stroke-width:2}
 .viz-arrow{fill:var(--ink-3)}
+
+/* ==========================================================================
+   CHANTIER 88 — couche des familles « Complete Experience Reconstruction »
+   (2026-12-09). Les familles solutions / industries / services / blog /
+   produits reçoivent leurs compositions propres et leurs instruments.
+   Classes préfixées f88- (zéro collision v21–26). Thème light redéfini.
+   Mobile : recomposition systématique. Reduced-motion : tout statique.
+   ========================================================================== */
+
+/* ---------- 88.1 StepFlow : chaînes, mécanismes, canvas ---------- */
+.f88-chain-track{list-style:none;display:flex;gap:0;margin:0 0 1.4rem;
+  padding:0;counter-reset:f88step}
+.f88-node{position:relative;flex:1 1 0;min-width:0;padding:.7rem .85rem .8rem;
+  border:1px solid var(--line-1);border-radius:var(--r-sm);
+  background:var(--surface-1);cursor:pointer;
+  transition:border-color var(--dur-fast) var(--ease-ui),
+             background var(--dur-fast) var(--ease-ui)}
+.f88-node+.f88-node{margin-inline-start:-1px}
+.f88-node::after{content:"";position:absolute;inset-inline-end:-10px;top:50%;
+  width:13px;height:13px;border-top:2.5px solid var(--ink-2);
+  border-inline-end:2.5px solid var(--ink-2);transform:translateY(-50%) rotate(45deg);
+  z-index:2;background:transparent}
+.f88-node+.f88-node{margin-inline-start:-2px}
+.f88-node:hover::after,.f88-node.is-on+.f88-node::after{border-color:var(--ink-1)}
+.f88-node:last-child::after{display:none}
+.f88-node:hover{border-color:var(--line-2);background:var(--surface-2)}
+.f88-node:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.f88-node-num{display:block;font-family:var(--mono);font-size:.66rem;
+  letter-spacing:.16em;color:var(--ink-3)}
+.f88-node-lbl{display:block;font-weight:600;font-size:.92rem;color:var(--ink-2);
+  margin:.15rem 0 .1rem}
+.f88-node-sub{display:block;font-size:.76rem;color:var(--ink-3);line-height:1.4}
+.f88-node.is-on{background:var(--surface-3);border-color:var(--ink-2)}
+.f88-node.is-on .f88-node-num{color:var(--ink-2)}
+.f88-node.is-on .f88-node-lbl{color:var(--ink-1)}
+.f88-node.is-on .f88-node-sub{color:var(--ink-2)}
+.f88-node--act .f88-node-num{font-size:.8rem}
+.f88-chain-tail{flex:0 0 0;display:none}
+.f88-chain-panels{min-height:9.5rem}
+.f88-panel{border:1px solid var(--line-1);border-inline-start:2px solid var(--line-2);
+  background:var(--surface-1);padding:1.25rem 1.4rem 1.35rem;
+  border-radius:0 var(--r-sm) var(--r-sm) 0)}
+.f88-panel.is-on{border-inline-start-color:rgba(var(--acc-rgb,233,228,219),.55)}
+.f88-panel-k{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-3);margin:0 0 .35rem}
+.f88-panel-h{margin:0 0 .6rem;font-size:1.12rem;font-weight:600;color:var(--ink-1)}
+.f88-panel-sub{margin:0 0 .3rem;color:var(--ink-3);font-size:.88rem}
+.f88-panel-body{color:var(--ink-2);font-size:.95rem;line-height:1.65;max-width:70ch}
+.f88-panel-body p{margin:0 0 .6rem}
+.f88-panel-body p:last-child{margin-bottom:0}
+.f88-ctrl-k{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-3);margin:.9rem 0 .35rem}
+.f88-chain-ctrls{list-style:none;display:flex;flex-wrap:wrap;gap:.45rem;
+  margin:0;padding:0}
+.f88-chain-ctrls li{font-family:var(--mono);font-size:.72rem;color:var(--ink-2);
+  border:1px solid var(--line-2);border-radius:var(--r-full);
+  padding:.26rem .65rem;background:var(--surface-2)}
+.f88-flow-nav{display:flex;align-items:center;gap:.8rem;margin-top:1rem}
+.f88-flow-nav button{background:var(--surface-2);border:1px solid var(--line-2);
+  color:var(--ink-1);font-family:var(--mono);font-size:.78rem;
+  padding:.45rem .8rem;border-radius:var(--r-full);cursor:pointer}
+.f88-flow-nav button:hover:not(:disabled){border-color:var(--ink-2)}
+.f88-flow-nav button:disabled{opacity:.4;cursor:default}
+.f88-flow-nav button:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.f88-flow-pos{font-family:var(--mono);font-size:.75rem;color:var(--ink-3)}
+@media(max-width:860px){
+  .f88-chain-track{flex-direction:column}
+  .f88-node{flex:0 0 auto}
+  .f88-node+.f88-node{margin-inline-start:0;margin-top:-1px}
+  .f88-node::after{inset-inline-end:auto;inset-block-end:-8px;top:auto;
+    inset-inline-start:calc(50% - 6px);width:12px;height:12px;
+    border-top:none;border-inline-end:none;
+    border-inline-start:1.5px solid var(--line-2);border-block-end:1.5px solid var(--line-2);
+    transform:translateX(-50%) rotate(45deg)}
+  .f88-node:last-child::after{display:none}
+  .f88-chain-tail{display:none}
+}
+
+/* ---------- 88.2 canvas de service (interface de l'engagement) ---------- */
+.f88-canvas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,1fr);
+  gap:0;border:1px solid var(--line-1);border-radius:var(--r-md);overflow:hidden;
+  background:var(--surface-1)}
+.f88-canvas-col{padding:1.4rem 1.3rem 1.5rem;min-width:0}
+.f88-canvas-col+.f88-canvas-col{border-inline-start:1px solid var(--line-1)}
+.f88-canvas-run{background:var(--surface-2)}
+.f88-canvas-k{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;
+  color:var(--ink-3);margin:0 0 .4rem}
+.f88-canvas-t{margin:0 0 .8rem;font-size:.98rem;font-weight:600;color:var(--ink-1);
+  line-height:1.35}
+.f88-canvas-list{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.f88-canvas-list li{font-size:.86rem;color:var(--ink-2);line-height:1.5;
+  padding:.4rem .6rem;border:1px solid var(--line-1);border-radius:var(--r-sm);
+  background:var(--surface-2)}
+.f88-canvas-run .f88-canvas-list li{background:var(--surface-1)}
+.f88-canvas-steps{list-style:none;margin:0 0 .8rem;padding:0;display:grid;gap:.45rem}
+.f88-canvas-steps .f88-node{cursor:pointer}
+.f88-canvas-steps .f88-node::after{display:none}
+.f88-canvas-steps .f88-node+.f88-node{margin-inline-start:0;margin-top:0}
+.f88-canvas .f88-chain-panels{min-height:7rem}
+.f88-canvas .f88-panel{border-inline-start-width:2px;padding:1rem 1.1rem}
+@media(max-width:900px){
+  .f88-canvas{grid-template-columns:1fr}
+  .f88-canvas-col+.f88-canvas-col{border-inline-start:none;border-top:1px solid var(--line-1)}
+}
+
+/* ---------- 88.3 dataviz depmap (viz88.py) ---------- */
+.viz--depmap .viz-depmap-lbl{font-size:11.5px;fill:var(--ink-2);text-anchor:middle}
+.viz--depmap .viz-depmap-clbl{font-size:13px;fill:var(--ink-1);text-anchor:middle;
+  font-weight:600}
+.viz--depmap .viz-depmap-csub{font-size:9.5px;fill:var(--ink-3);text-anchor:middle}
+.viz--depmap .viz-depmap-l rect,.viz--depmap .viz-depmap-r rect{fill:var(--surface-2);
+  stroke:var(--line-2);stroke-width:1}
+.viz--depmap .viz-depmap-center rect{fill:var(--surface-3);stroke:var(--ink-2);
+  stroke-width:1.2}
+.viz--depmap .viz-depmap-node:hover rect{stroke:var(--ink-2)}
+.viz--depmap a{cursor:pointer}
+.viz--depmap a:focus-visible rect{outline:2px solid var(--focus-ring)}
+
+/* ---------- 88.4 chron timeline (about) ---------- */
+.f88-chron{list-style:none;margin:0;padding:0;display:grid;gap:0;position:relative}
+.f88-chron::before{content:"";position:absolute;inset-inline-start:2.05rem;
+  top:1rem;bottom:1rem;width:1px;background:var(--line-1)}
+.f88-chron-step{position:relative;padding:0 0 1.9rem 5.4rem;min-height:2.4rem}
+.f88-chron-step:last-child{padding-bottom:.4rem}
+.f88-chron-num{position:absolute;inset-inline-start:0;top:0;width:4.1rem;
+  height:4.1rem;display:grid;place-items:center;font-family:var(--mono);
+  font-size:1rem;border:1px solid var(--line-1);border-radius:var(--r-full);
+  background:var(--surface-1);color:var(--ink-3);z-index:1}
+.f88-chron-step.is-in .f88-chron-num{border-color:var(--ink-2);color:var(--ink-1);
+  background:var(--surface-3)}
+.f88-chron-h{margin:0 0 .25rem;font-size:1.05rem;font-weight:600;color:var(--ink-1)}
+.f88-chron-sub{margin:0 0 .3rem;font-size:.92rem;color:var(--ink-2);max-width:62ch}
+.f88-chron-note{margin:0;font-family:var(--mono);font-size:.74rem;color:var(--ink-3);
+  max-width:70ch}
+.f88-chron-step{opacity:.55;transition:opacity var(--dur-med) var(--ease-out)}
+.f88-chron-step.is-in{opacity:1}
+
+/* ---------- 88.5 TOC de lecture + rail de progression (blog) ---------- */
+.f88-postgrid{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);
+  gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+.f88-toc{position:sticky;top:5.6rem;max-height:calc(100vh - 8rem);
+  overflow-y:auto;padding:.9rem 1rem 1rem;border:1px solid var(--line-1);
+  border-radius:var(--r-sm);background:var(--surface-1)}
+.f88-toc-k{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink-3);margin:0 0 .5rem}
+.f88-toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+.f88-toc a{display:block;padding:.3rem .5rem;font-size:.82rem;color:var(--ink-3);
+  text-decoration:none;border-inline-start:2px solid transparent;
+  border-radius:0 var(--r-sm) var(--r-sm) 0;line-height:1.4}
+.f88-toc a:hover{color:var(--ink-1);background:var(--surface-2)}
+.f88-toc a.is-cur{color:var(--ink-1);border-inline-start-color:var(--ink-2);
+  background:var(--surface-2)}
+.f88-toc a:focus-visible{outline:2px solid var(--focus-ring);outline-offset:-2px}
+.f88-progress{position:fixed;inset-block-start:0;inset-inline:0;height:2px;
+  background:transparent;z-index:60;pointer-events:none}
+.f88-progress i{display:block;height:100%;width:100%;
+  background:var(--acid);transform:scaleX(0);transform-origin:0 50%}
+[data-theme="light"] .f88-progress i{background:#8a8700}
+.f88-postmeta{display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:center;
+  font-family:var(--mono);font-size:.74rem;color:var(--ink-3);margin:0 0 1.2rem}
+@media(max-width:980px){
+  .f88-postgrid{grid-template-columns:1fr}
+  .f88-toc{position:static;max-height:none;margin-bottom:1.4rem}
+}
+
+/* ---------- 88.6 datasheet produit ---------- */
+.f88-sheet-id{display:grid;grid-template-columns:minmax(0,1fr) auto;
+  gap:1.2rem;align-items:center;border:1px solid var(--line-1);
+  border-radius:var(--r-md);background:var(--surface-1);
+  padding:1.2rem 1.4rem;margin-bottom:1.6rem}
+.f88-sheet-id .v26-chain-mini{max-width:34rem}
+.f88-sheet-meta{display:flex;flex-direction:column;gap:.4rem;align-items:flex-end}
+@media(max-width:860px){
+  .f88-sheet-id{grid-template-columns:1fr}
+  .f88-sheet-meta{align-items:flex-start}
+}
+.f88-acc{border:1px solid var(--line-1);border-radius:var(--r-sm);
+  background:var(--surface-1);margin:0 0 .55rem}
+.f88-acc summary{list-style:none;display:flex;align-items:baseline;gap:.7rem;
+  padding:.85rem 1.1rem;cursor:pointer;font-weight:600;color:var(--ink-1);
+  font-size:.98rem}
+.f88-acc summary::-webkit-details-marker{display:none}
+.f88-acc summary::before{content:"+";font-family:var(--mono);color:var(--ink-3);
+  width:1.1rem;flex:none}
+.f88-acc[open] summary::before{content:"–"}
+.f88-acc summary:hover{background:var(--surface-2)}
+.f88-acc summary:focus-visible{outline:2px solid var(--focus-ring);outline-offset:-2px}
+.f88-acc-body{padding:.2rem 1.1rem 1.1rem;color:var(--ink-2);
+  font-size:.93rem;line-height:1.6;max-width:72ch}
+.f88-acc-k{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:.3rem}
+
+/* ---------- 88.7 trieur d'exigences (hub industries) ---------- */
+.f88-rank-live{font-family:var(--mono);font-size:.72rem;color:var(--ink-3);margin:.5rem 0 0}
+[data-f88-rank-grid]{transition:none}
+
+/* ---------- 88.8 termes liés (blog → glossaire) ---------- */
+.f88-term{text-decoration:underline dotted var(--line-2);
+  text-decoration-thickness:1px;text-underline-offset:.2em}
+.f88-term:hover{color:var(--ink-1);text-decoration-color:var(--ink-2)}
+
+/* ---------- 88.9 quadrants (hub PQC) ---------- */
+.f88-quad-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:1.1rem}
+.f88-quad{border:1px solid var(--line-1);border-radius:var(--r-md);
+  background:var(--surface-1);padding:1.3rem 1.4rem 1.4rem;min-width:0}
+.f88-quad-k{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink-3);margin:0 0 .3rem}
+.f88-quad-h{margin:0 0 .35rem;font-size:1.15rem;font-weight:600;color:var(--ink-1)}
+.f88-quad-d{margin:0 0 .8rem;color:var(--ink-3);font-size:.88rem;line-height:1.5;
+  max-width:52ch}
+.f88-quad-list{list-style:none;margin:0;padding:0;display:grid;gap:.3rem}
+.f88-quad-list a{display:flex;justify-content:space-between;gap:.8rem;
+  padding:.42rem .6rem;border:1px solid var(--line-1);border-radius:var(--r-sm);
+  font-size:.88rem;color:var(--ink-2);text-decoration:none}
+.f88-quad-list a:hover{border-color:var(--ink-2);color:var(--ink-1);
+  background:var(--surface-2)}
+.f88-quad-list a i{font-family:var(--mono);font-style:normal;font-size:.7rem;
+  color:var(--ink-3);flex:none;padding-top:.15rem}
+@media(max-width:860px){.f88-quad-grid{grid-template-columns:1fr}}
+
+/* ---------- 88.10 reduced-motion : tout statique ---------- */
+@media(prefers-reduced-motion:reduce){
+  .f88-node,.f88-panel,.f88-chron-step,.f88-toc a{transition:none!important}
+  .f88-progress i{transform:none!important}
+  .f88-chron-step{opacity:1!important}
+}
+
+/* ---------- 88.11 récapitulatif contact (3e étape) ---------- */
+.cform-recap{outline:none;border:1px solid var(--line-1);border-radius:var(--r-sm);
+  background:var(--surface-1);padding:1.15rem 1.3rem}
+.cform-recap:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.cform-recap h3{margin:0 0 .6rem;font-size:.98rem;color:var(--ink-1)}
+.cform-recap dl{margin:0;display:grid;grid-template-columns:minmax(6rem,auto) 1fr;
+  gap:.3rem .9rem;font-size:.9rem}
+.cform-recap dt{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);padding-top:.12rem}
+.cform-recap dd{margin:0;color:var(--ink-2);line-height:1.5;overflow-wrap:anywhere}
+@media(max-width:640px){.cform-recap dl{grid-template-columns:1fr;gap:.1rem}
+  .cform-recap dd{margin-bottom:.5rem}}
+
+/* ---------- 88.12 cibles tactiles des nouveaux contrôles (≥ 44 px) ------- */
+@media(max-width:760px){
+  .f88-flow-nav button{min-height:44px;min-width:44px}
+  [data-f88-rank-btn].chip{min-height:44px;padding-block:.55rem}
+  .f88-quad-list a{min-height:44px;align-items:center}
+  .f88-canvas-steps .f88-node{min-height:44px}
+  .f88-toc a{padding-block:.45rem}
+}
+
+/* ---------- 88.13 sommaire inline (sous-pages PQC — non sticky) --------- */
+.f88-toc--inline{position:static;max-height:none;margin:0 0 1.6rem;
+  border:1px solid var(--line-1);border-radius:var(--r-sm);
+  background:var(--surface-2)}
+@media(max-width:980px){.f88-toc{position:static;max-height:none}}
