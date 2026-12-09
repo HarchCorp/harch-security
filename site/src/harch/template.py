@@ -445,11 +445,10 @@ def _nav(loc, path=""):
     return ('<nav class="nav" aria-label="Main">' +
             item(ui["nav"]["post_quantum"], u(loc, "/pqc"), pqc_mega,
                  current=_cur("/pqc") or path == "/crypto-intelligence",
-                 open_rest=(path == "/pqc"),
                  sub="13 pages — EN/FR", role=_r_pqc) +
             platform_link +
             item(ui["nav"]["products"], u(loc, "/products"), products_mega,
-                 current=_cur("/products"), open_rest=(path == "/products"),
+                 current=_cur("/products"),
                  sub=("7 domains" if loc == "en" else "7 domaines"), role=_r_prods) +
             item(ui["nav"]["solutions"], u(loc, "/solutions"), solutions_mega, current=_cur("/solutions"),
                  sub=("8 scenarios + 9 industries" if loc == "en" else "8 scénarios + 9 secteurs"), role=_r_sol) +

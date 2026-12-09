@@ -1,0 +1,26 @@
+# QA Review: "Le mécanisme" — French Mechanism Flow, Act II
+
+## Defects Found
+
+**1. Minor — Title mismatch between active tab and panel heading**
+- **Location:** Act II tab vs. panel body (y≈387 vs. y≈487)
+- Tab II reads **"Le mécanisme"**, but the panel heading reads **"Le mécanis**me**"** with a trailing bold/italic styling artifact on the final "me" — the heading appears to be partially styled ("Le mécanis" in regular weight, "me" in bold). This looks like a markup/tag-closing error (e.g., an unclosed or mis-nested `<strong>` or `<em>` element). Compare with Tab III ("Le déploiement") and Tab I ("La situation"), which render cleanly.
+
+**2. Minor — Inconsistent arrow indicator treatment**
+- **Location:** Tabs II and III (y≈387)
+- Tab II shows the "›" active indicator before the title, and Tab III also shows a "›" — but Tab III is *not* the active tab (Tab II has the highlighted background and "2 / 3" pager confirms Act II active). The indicator on Tab III should only appear on hover/active, so this is either a duplicate indicator bug or an unintended persistent style.
+
+**3. Cosmetic — Bottom edge of viewport shows a cut-off white element**
+- **Location:** Footer area, left edge (x≈0–100, y≈797)
+- A white block is clipped at the very bottom of the capture. If this is a fixed element (cookie banner, CTA), verify it isn't overlapping the pager controls on smaller viewports. Cannot fully confirm at this crop, but flagging for live re-check.
+
+## Strengths
+- **French typography renders correctly throughout:** diacritics are intact everywhere — "Le mécanisme," "œuvre" (with proper œ ligature), "l'état du parc aujourd'hui," "ça," "n'cassaire"… correction: "nécessaire," "chaîne," "rançongiciel," "durcissement," "détectée"/"détection," "chiffrement," "récupération," "restauration." No mojibake, no encoding artifacts (no Ã©-style corruption).
+- **Accented characters in uppercase/roman-numeral labels ("I", "II", "III") render cleanly** with proper letter-spacing.
+- **State coherence:** tab II visually active (highlighted border + background), pager reads "2 / 3", panel content matches Act II subject matter — good state sync.
+- **Accordion panel spacing and line-height are comfortable**; dark theme contrast is adequate for body copy.
+- Em-dash usage ("—— Cliquez un acte") is typographically correct for French editorial style.
+
+## Verdict: **PASS** (conditional)
+
+The page is functionally correct: French labels render flawlessly, the Act II tab is properly active, and the panel content syncs. Defects #1 (partial bold artifact in the panel heading) and #2 (stray indicator on Tab III) are cosmetic markup issues, not functional failures — recommend fixing in the next patch, but they do not block release.

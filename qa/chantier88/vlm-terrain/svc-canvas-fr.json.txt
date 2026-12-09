@@ -1,0 +1,26 @@
+# QA Review — harchsecurity.tech (FR, Engagement Canvas, Step 3)
+
+## Defects / Issues
+
+1. **Minor — Footer line (bottom):** `Comment cette prestation se déroule` — "se déroule" refers to "prestation" (feminine singular), grammatically correct, but the phrase ends with `→` truncated at viewport edge; the link text is cut off at the left by the dark overlay band at top-left of the frame (partially obscured element visible above the intro sentence, top-left corner, y≈0–30).
+2. **Minor — Column 3 spacing:** "Livraibles écrits" list ends at y≈360 while the middle column extends to ~695; right column has significant trailing whitespace. Not a bug, but the vertical rhythm is asymmetric.
+3. **Nit — Terminology:** "évaluation de confinement" (step 01) — more idiomatic French would be "évaluation du confinement". Readable, not wrong enough to block.
+4. **Nit — Typography:** Footer uses straight apostrophe in `d'engagement` while body text uses typographic apostrophes (`l'engagement`, `d'exploitation`). Inconsistent glyph usage.
+
+## Verified Correct
+
+- French labels: "CE QUI ENTRE / CE QUI SE PASSE / CE QUI SORT" — correct, consistent letter-spaced styling.
+- Accents render correctly throughout: décideur, Éradication, écrites, étape, étapes, Évaluation, écrite.
+- Column layout: 3-column grid aligned, headers baseline-aligned, cards evenly padded.
+- Step 3 state: step 03 "Remédiation hôte par hôte" is highlighted (border), detail panel below shows title + description, pager reads "3 / 4" with functional-looking prev/next controls.
+
+## Strengths
+
+- Clean, consistent dark-theme design system with clear active-state affordance.
+- Monospace section headers vs. sans body copy gives good hierarchy.
+- Grammatically sound French copy; no encoding artifacts (no "Ã©" mojibake).
+- Accessible contrast on card text; numeric step markers (01–04) aid orientation.
+
+## Verdict
+
+**PASS** — no functional or rendering defects; only minor polish nits (truncated link text at viewport edge, apostrophe inconsistency).

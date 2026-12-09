@@ -1,0 +1,94 @@
+{
+ "sol_mech_tabs": [
+  {
+   "text": "IThe situationWhat the estate ",
+   "x": 38,
+   "w": 402,
+   "y": 341,
+   "h": 88,
+   "aria": "false"
+  },
+  {
+   "text": "IIThe mechanismHow the program",
+   "x": 439,
+   "w": 402,
+   "y": 341,
+   "h": 88,
+   "aria": "true"
+  },
+  {
+   "text": "IIIThe deploymentHow it lands",
+   "x": 839,
+   "w": 402,
+   "y": 341,
+   "h": 88,
+   "aria": "false"
+  }
+ ],
+ "sol_mech_tab_text": [
+  "\"IThe situationWhat the estate looks like today\"",
+  "\"IIThe mechanismHow the program works\"",
+  "\"IIIThe deploymentHow it lands\""
+ ],
+ "wizard_opt_count": 8,
+ "wizard_after_click": {
+  "opt_states": [
+   {
+    "selected": "false",
+    "checked_box": null
+   },
+   {
+    "selected": "true",
+    "checked_box": null
+   },
+   {
+    "selected": "false",
+    "checked_box": null
+   },
+   {
+    "selected": "false",
+    "checked_box": null
+   },
+   {
+    "selected": "false",
+    "checked_box": null
+   },
+   {
+    "selected": "false",
+    "checked_box": null
+   },
+   {
+    "selected": "false",
+    "checked_box": null
+   },
+   {
+    "selected": "false",
+    "checked_box": null
+   }
+  ],
+  "data_attrs": [
+   {
+    "weights": "zero-trust-transformation:2,hybrid-workforce-security:2,sase-adoption:1",
+    "data_state": null,
+    "outer": "<button type=\"button\" class=\"v26-opt\" data-w=\"zero-trust-transformation:2,hybrid-workforce-security:2,sase-adoption:1\" aria-pressed=\"false\"><span class=\"v26-opt__box\" aria-hidden=\"true\"></span><span>A"
+   },
+   {
+    "weights": "ransomware-defense:3,soc-modernization:2",
+    "data_state": null,
+    "outer": "<button type=\"button\" class=\"v26-opt\" data-w=\"ransomware-defense:3,soc-modernization:2\" aria-pressed=\"true\"><span class=\"v26-opt__box\" aria-hidden=\"true\"></span><span>Incidents and ransomware</span></"
+   },
+   {
+    "weights": "cloud-migration-security:2,secure-ai-adoption:2,ot-industrial-security:2",
+    "data_state": null,
+    "outer": "<button type=\"button\" class=\"v26-opt\" data-w=\"cloud-migration-security:2,secure-ai-adoption:2,ot-industrial-security:2\" aria-pressed=\"false\"><span class=\"v26-opt__box\" aria-hidden=\"true\"></span><span>"
+   },
+   {
+    "weights": "zero-trust-transformation:1,soc-modernization:1",
+    "data_state": null,
+    "outer": "<button type=\"button\" class=\"v26-opt\" data-w=\"zero-trust-transformation:1,soc-modernization:1\" aria-pressed=\"false\"><span class=\"v26-opt__box\" aria-hidden=\"true\"></span><span>Nothing urgent — structur"
+   }
+  ],
+  "weights_published_in_html": 8
+ },
+ "ind_cards_opacity": []
+}

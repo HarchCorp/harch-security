@@ -1,0 +1,17 @@
+## QA Review — harchsecurity.tech (blog article, sticky TOC)
+
+### Defects
+1. **Minor — Active-state ambiguity (TOC, left panel, ~y=216):** The highlighted TOC item is "Respond" while the viewport top still shows the tail of "Prepare" content and the "Detect" section. This is a borderline scroll-spy threshold call ("Respond" heading is visible, so it's defensible), but reviewers should confirm the scroll-spy activates on heading-enter rather than heading-exit for tighter accuracy. Cosmetic; not blocking.
+2. **Minor — TOC item contrast (left panel, "Prepare"/"Detect" at y≈155–185):** Inactive items are fairly low-contrast dark gray on dark background; acceptable for de-emphasis but worth verifying AA for interactive elements.
+
+No layout breaks, overflow, misalignment, or duplicate highlighting found.
+
+### Strengths
+- **TOC alignment:** Left rail box is cleanly aligned to the reading column; consistent padding and spacing between the three items.
+- **Single current state:** Exactly one item ("Respond") is highlighted — left accent bar + subtle background fill — no double-highlighting or missing state.
+- **Reading rail visible:** The accent bar on the active item is clearly visible, and the TOC appears properly sticky while the article body scrolls.
+- **Article typography:** Clear heading hierarchy ("Detect", "Respond"), consistent line-height and measure; body text is comfortably readable.
+- **Footer/pagination transition:** "01 / Previous article / Next article" block is cleanly separated with adequate whitespace.
+
+### Verdict
+**PASS** — only minor, non-blocking scroll-spy threshold and contrast notes.

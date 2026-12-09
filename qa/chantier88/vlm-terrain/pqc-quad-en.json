@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# QA Review — PQC Hub Territory Map (harchsecurity.tech)\n\n## Defects\n\n**D1 — CRITICAL: Nav dropdown overlaying quadrant content**\n- **Location:** Top-left, Understand/Plan quadrant region (≈ x 0–660, y 0–400)\n- An open navigation dropdown (\"Understand: the specialized branch\" with links \"NIST standards\", \"The migration timeline\", \"Inside the algorithms\", \"AI cryptanalysis\", \"Regulation and deadlines\", \"FAQ\", \"THE KNOWLEDGE CENTER ↘\") is rendered **on top of** the Understand quadrant. The quadrant's own body text (\"The foundations: standards, notions, open questions…\") is legible only as bleed-through behind the dropdown.\n\n**D2 — CRITICAL: Text-on-text overlap in Understand quadrant**\n- **Location:** ≈ y 100–320, left column\n- Double-rendered ghost text collides with dropdown items: \"NIST standards\" over \"— FIPS 203, 204, 205\", \"post-quantum … explained\", \"quantum … what changed\", \"questions this center … asked\". Two layers of content occupy the same coordinates.\n\n**D3 — MAJOR: ACT quadrant overlapping the Understand quadrant**\n- **Location:** ≈ x 350–660, y 60–400\n- The \"■ ACT\" quadrant header and its list (Free TLS scan, PQC assessment, Migration roadmap, A TLS lab step by step, Clouds, compared) are drawn overlapping the Understand panel's right edge. The two quadrant cards are not separated; \"■ ACT\" itself is clipped/colliding with \"▶ LEARN\" breadcrumb text at y ≈ 85.\n\n**D4 — MAJOR: Description text truncated/clipped on the right column**\n- **Location:** Demonstrate quadrant rows (y ≈ 120–510) and Plan/Verticalize rows\n- Row descriptions run past the card boundary and are cut mid-word: \"are no longer names in a paper →\", \"regulatory letters, v\", \"OpenSSL 3.5 made a hybrid pos\", \"sequences by ex\", \"the densest web\". No wrapping or ellipsis; content is clipped at the viewport/card edge.\n\n**D5 — MINOR: Broken heading rendering**\n- **Location:** ≈ y 85, \"■ ACT\" — a stray glyph (\"■\") prefixes the heading and it collides with the overlapping \"LEARN\" label, suggesting a mis-positioned marker/breadcrumb element.\n\n**D6 — MINOR: Breadcrumb/marker collision**\n- **Location:** Top-left, \"THE SPECIALIZED BRANCH ↘\" line collides with the dropdown's own top edge (text struck through by the dropdown border at y ≈ 20).\n\n## Strengths\n- The **bottom two quadrants (Plan · 2 PAGES, Verticalize · 5 PAGES)** render cleanly: correct 2×2 grid, aligned two-column rows (title left, description right), consistent spacing, counts match listed items.\n- Right-column Demonstrate rows maintain consistent left-title/right-description alignment despite truncation.\n- Typography hierarchy (label caps → heading → subtitle → list) is consistent across all four quadrants.\n\n## Verdict: **FAIL**\n\nBlocking issues D1–D3: an open nav dropdown overlays quadrant content, and two quadrants plus ghosted text occupy the same coordinates. The layout collapses in the top half of the viewport. Fix dropdown stacking/z-index, quadrant card containment, and description truncation before re-review.",
+        "reasoning_content": "Clear defects: nav dropdown overlaying Understand quadrant, text overlapping (\"NIST standards\" over \"— FIPS...\" ghost text), ACT quadrant overlapping Understand quadrant, ACT heading malformed (\"■ ACT\" with ▶ Learn overlapping), truncated descriptions on right, count mismatch? Understand says \"3 PAGES\"? Understand text overlapped. Also \"DEMONSTRATE · 3 PAGES\" but shows... fine. Plan/Verticalize look ok but left column truncated text.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796824624,
+  "id": "202612092156461c6c10241cc14c92",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612092156461c6c10241cc14c92",
+  "usage": {
+    "completion_tokens": 835,
+    "completion_tokens_details": {
+      "reasoning_tokens": 95
+    },
+    "prompt_tokens": 1423,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2258
+  }
+}

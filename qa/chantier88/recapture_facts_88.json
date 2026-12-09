@@ -1,0 +1,48 @@
+{
+ "pqc_menu_open_after_esc": false,
+ "about_tl_selector": "no-tl-selector",
+ "ind_cards_opacity": [
+  {
+   "t": "3 · 3 · 3Financial S",
+   "op": "1"
+  },
+  {
+   "t": "3 · 3 · 3HealthcareU",
+   "op": "1"
+  },
+  {
+   "t": "2 · 2 · 3Retail & E-",
+   "op": "1"
+  },
+  {
+   "t": "3 · 3 · 2Public Sect",
+   "op": "1"
+  },
+  {
+   "t": "2 · 3 · 2Manufacturi",
+   "op": "1"
+  },
+  {
+   "t": "3 · 3 · 2Energy & Ut",
+   "op": "1"
+  },
+  {
+   "t": "2 · 2 · 2EducationOp",
+   "op": "1"
+  },
+  {
+   "t": "2 · 3 · 2Transportat",
+   "op": "1"
+  },
+  {
+   "t": "1 · 2 · 2Small & Med",
+   "op": "1"
+  }
+ ],
+ "wizard_selected_box": {
+  "present": true,
+  "after_content": "\"\"",
+  "after_bg": "rgb(252, 255, 85)",
+  "label": "Incidents and ransomware"
+ }
+}

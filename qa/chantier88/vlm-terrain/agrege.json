@@ -1,0 +1,82 @@
+[
+ {
+  "slug": "about-tl-en",
+  "verdict": "FAIL",
+  "chars": 1814
+ },
+ {
+  "slug": "blog-toc-en",
+  "verdict": "PASS",
+  "chars": 1627
+ },
+ {
+  "slug": "contact-recap-en",
+  "verdict": "PASS",
+  "chars": 1968
+ },
+ {
+  "slug": "home-en",
+  "verdict": "PASS",
+  "chars": 1291
+ },
+ {
+  "slug": "home-fr",
+  "verdict": "PASS",
+  "chars": 2543
+ },
+ {
+  "slug": "ind-chain-en",
+  "verdict": "PASS",
+  "chars": 2706
+ },
+ {
+  "slug": "ind-chain-fr",
+  "verdict": "PASS",
+  "chars": 2283
+ },
+ {
+  "slug": "ind-rank-en",
+  "verdict": "FAIL",
+  "chars": 2003
+ },
+ {
+  "slug": "pqc-quad-en",
+  "verdict": "FAIL",
+  "chars": 2130
+ },
+ {
+  "slug": "prod-sheet-en",
+  "verdict": "PASS",
+  "chars": 2162
+ },
+ {
+  "slug": "prod-sheet-fr",
+  "verdict": "FAIL",
+  "chars": 2843
+ },
+ {
+  "slug": "sol-mech-en",
+  "verdict": "FAIL",
+  "chars": 1753
+ },
+ {
+  "slug": "sol-mech-fr",
+  "verdict": "PASS",
+  "chars": 2737
+ },
+ {
+  "slug": "sol-wizard-en",
+  "verdict": "FAIL",
+  "chars": 2095
+ },
+ {
+  "slug": "svc-canvas-en",
+  "verdict": "PASS",
+  "chars": 2114
+ },
+ {
+  "slug": "svc-canvas-fr",
+  "verdict": "PASS",
+  "chars": 2017
+ }
+]

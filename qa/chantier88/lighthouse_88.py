@@ -20,9 +20,9 @@ import os
 import subprocess
 import sys
 
-BASE = 'http://127.0.0.1:8088'
-OUT = 'qa/chantier88/lighthouse'
-SUMMARY = 'qa/chantier88/lighthouse-summary.json'
+BASE = os.environ.get('LH_BASE', 'http://127.0.0.1:8088')
+OUT = os.environ.get('LH_OUT', 'qa/chantier88/lighthouse')
+SUMMARY = os.environ.get('LH_SUMMARY', 'qa/chantier88/lighthouse-summary.json')
 CHROME = os.path.expanduser('~/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome')
 
 PAGES = ['en/', 'en/pqc-scan', 'en/products', 'en/services/mdr', 'en/blog']
@@ -84,11 +84,11 @@ def main():
     for p in PAGES:
         for preset in ('mobile', 'desktop'):
             tag = ('en' if p.endswith('/') else p.replace('/', '-')) + '-' + preset
-            row = run(BASE + '/' + p if not p.startswith('en/') is None else BASE + '/' + p, preset, tag)
+            row = run(BASE + '/' + p, preset, tag)
             if row:
                 rows.append(row)
     for i, (p, preset) in enumerate(EXTRA_VARIANCE, 1):
-        row = run(BASE + '/', preset, 'en-mobile-var%d' % i)
+        row = run(BASE + '/' + p, preset, 'en-mobile-var%d' % i)
         if row:
             rows.append(row)
     with open(SUMMARY, 'w', encoding='utf-8') as f:
