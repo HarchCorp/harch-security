@@ -1728,24 +1728,49 @@
     var n = countEl.getAttribute("data-n") || String(rows.length);
     var cls = "all";
     var needle = "";
+    /* CHANTIER 87 — pagination virtuelle (20/page) : les 87 lignes se
+       lisent en pages ; le pager est régénéré à chaque filtre. */
+    var page = 0, PER = 20;
+    var pager = m1.querySelector("[data-m1-pager]");
 
     function apply() {
       var v = 0;
+      var match = [];
       rows.forEach(function (r) {
         var ok = (cls === "all" || r.getAttribute("data-cls") === cls) &&
                  (!needle || (r.getAttribute("data-q") || "").indexOf(needle) !== -1);
-        r.hidden = !ok;
-        if (ok) v++;
+        if (ok) { match.push(r); v++; }
+        else { r.hidden = true; }
+      });
+      var pages = Math.max(1, Math.ceil(v / PER));
+      if (page >= pages) page = pages - 1;
+      match.forEach(function (r, i) {
+        r.hidden = !(i >= page * PER && i < (page + 1) * PER);
       });
       /* le compteur porte SON contexte : lignes visibles / total, puis
          classe active et recherche — jamais un chiffre nu ambigu (VLM 85). */
       countEl.textContent = v + " / " + n + " " + word
         + (cls !== "all" ? " · " + cls : "")
-        + (needle ? " · « " + needle + " »" : "");
+        + (needle ? " · « " + needle + " »" : "")
+        + (pages > 1 ? " · " + (page + 1) + "/" + pages : "");
       chips.forEach(function (c) {
         c.setAttribute("aria-pressed", c.getAttribute("data-m1-cls") === cls
                        ? "true" : "false");
       });
+      if (pager) {
+        pager.textContent = "";
+        for (var p = 0; p < pages; p++) {
+          (function (p) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.textContent = p + 1;
+            b.setAttribute("aria-current", p === page ? "true" : "false");
+            b.setAttribute("aria-label", "page " + (p + 1));
+            b.addEventListener("click", function () { page = p; apply(); });
+            pager.appendChild(b);
+          })(p);
+        }
+      }
     }
 
     chips.forEach(function (c) {
@@ -1762,4 +1787,412 @@
     }
     apply();
   }
+})();
+
+/* ================================================================ CHANTIER 87
+   v26 « Salle des instruments » — primitives d'interaction.
+   Contrat commun (INTERACTION-ARCHITECTURE.md) : état réel, clavier, ARIA,
+   responsive, prefers-reduced-motion, zéro shell décoratif. */
+
+/* ---------- 87.A reveal v26 (sections + figures) ---------- */
+(function () {
+  var els = document.querySelectorAll(".v26-r");
+  if (!els.length || !("IntersectionObserver" in window)) {
+    els.forEach(function (el) { el.classList.add("is-in"); });
+    return;
+  }
+  document.documentElement.classList.add("viz-on");
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
+    });
+  }, { rootMargin: "0px 0px -12% 0px", threshold: 0.05 });
+  els.forEach(function (el) { io.observe(el); });
+})();
+
+/* ---------- 87.B TerminalPlayer (home — le scan devient vivant) ----------
+   Machine : idle → typing (hostname) → lookup → handshake → verdict.
+   Le verdict est le RÉSULTAT ENREGISTRÉ du dataset épinglé (lab) : le
+   terminal n'invente rien, il rejoue une exécution enregistrée et le dit. */
+(function () {
+  var root = document.querySelector("[data-v26-term]");
+  if (!root) return;
+  var body = root.querySelector(".v26-term__body");
+  var replay = root.querySelector("[data-v26-replay]");
+  var lines = JSON.parse((body && body.getAttribute("data-v26-lines")) || "[]");
+  var typing = JSON.parse((body && body.getAttribute("data-v26-typing")) || "[]");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var timers = [], running = false;
+
+  function clear() { while (timers.length) clearTimeout(timers.pop()); }
+  function renderLine(l) {
+    var d = document.createElement("span");
+    d.className = "v26-term__l v26-term__l--" + (l.c || "");
+    d.textContent = l.t;
+    body.appendChild(d);
+    return d;
+  }
+  function caretAt(el) {
+    var c = document.createElement("i");
+    c.className = "v26-term__caret";
+    c.setAttribute("aria-hidden", "true");
+    el.appendChild(c);
+    return c;
+  }
+  function scroll() { body.scrollTop = body.scrollHeight; }
+  function play() {
+    clear(); body.textContent = ""; running = true;
+    if (reduced) {
+      typing.concat(lines).forEach(function (l) { renderLine(l); });
+      running = false;
+      root.setAttribute("data-v26-state", "done");
+      return;
+    }
+    var t = 0;
+    /* phase 1 : frappe du hostname, caractère par caractère */
+    var intro = typing[0] || { t: "harch scan --host", c: "in" };
+    var holder = renderLine({ t: "", c: "in" });
+    var caret = caretAt(holder);
+    var txt = intro.t;
+    for (var i = 0; i < txt.length; i++) {
+      (function (i) {
+        timers.push(setTimeout(function () {
+          holder.insertBefore(document.createTextNode(txt[i]), caret);
+          scroll();
+        }, t));
+        t += 62;
+      })(i);
+    }
+    /* phase 2 : les lignes enregistrées */
+    var first = true;
+    lines.forEach(function (l) {
+      timers.push(setTimeout(function () {
+        if (first) { caret.remove(); first = false; }
+        renderLine(l); scroll();
+      }, t));
+      t += 260;
+    });
+    timers.push(setTimeout(function () {
+      running = false;
+      root.setAttribute("data-v26-state", "done");
+    }, t + 150));
+  }
+  if (replay) {
+    replay.addEventListener("click", function () { if (!running) play(); });
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting && root.getAttribute("data-v26-state") !== "done" && !running) {
+        play(); io.disconnect();
+      }
+    });
+  }, { threshold: 0.35 });
+  io.observe(root);
+  root.setAttribute("data-v26-state", "idle");
+})();
+
+/* ---------- 87.C ScrollChron (récit chaîne — l'étape active s'allume) --- */
+(function () {
+  var steps = document.querySelectorAll(".v26-chron-step");
+  if (!steps.length) return;
+  function upd() {
+    steps.forEach(function (s) {
+      var r = s.getBoundingClientRect();
+      var on = r.top < window.innerHeight * 0.72 && r.bottom > 80;
+      s.classList.toggle("is-active", on);
+    });
+  }
+  window.addEventListener("scroll", upd, { passive: true });
+  window.addEventListener("resize", upd);
+  upd();
+})();
+
+/* ---------- 87.D StepWizard (dots + panneaux + résultat) ---------- */
+(function () {
+  document.querySelectorAll("[data-v26-wizard]").forEach(function (root) {
+    var steps = Array.prototype.slice.call(root.querySelectorAll(".v26-wizard__step"));
+    var dots = Array.prototype.slice.call(root.querySelectorAll(".v26-wizard__dot"));
+    var prev = root.querySelector("[data-v26-prev]");
+    var next = root.querySelector("[data-v26-next]");
+    var res = root.querySelector(".v26-wizard__res");
+    var i = 0;
+    function show(n) {
+      i = Math.max(0, Math.min(steps.length - 1, n));
+      steps.forEach(function (s, k) { s.classList.toggle("is-on", k === i); });
+      dots.forEach(function (d, k) { d.setAttribute("aria-current", k === i ? "true" : "false"); d.classList.toggle("is-on", k === i); });
+      if (prev) prev.disabled = i === 0;
+      if (next) next.hidden = i === steps.length - 1;
+    }
+    dots.forEach(function (d, k) {
+      d.addEventListener("click", function () { show(k); });
+      d.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") show(k + 1);
+        if (e.key === "ArrowLeft") show(k - 1);
+      });
+    });
+    if (prev) prev.addEventListener("click", function () { show(i - 1); });
+    /* les options cochent et font avancer */
+    root.querySelectorAll(".v26-opt").forEach(function (o) {
+      o.addEventListener("click", function () {
+        var g = o.closest(".v26-wizard__step");
+        g.querySelectorAll(".v26-opt").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+        o.setAttribute("aria-pressed", "true");
+        if (res) {
+          var rec = (root.getAttribute("data-v26-recs") || "");
+          try { var map = JSON.parse(rec); } catch (e) { map = {}; }
+          Object.keys(map).forEach(function (k) {
+            if (o.getAttribute("data-k") === k) {
+              res.innerHTML = map[k];
+            }
+          });
+        }
+        /* 87 — matrice déterministe : chaque option porte des poids
+           (data-w="dest:poids,...") ; le résultat recompte tout. */
+        var W = {};
+        root.querySelectorAll('.v26-opt[aria-pressed="true"]').forEach(function (sel) {
+          (sel.getAttribute("data-w") || "").split(",").forEach(function (pair) {
+            var kv = pair.split(":");
+            if (kv[0]) W[kv[0]] = (W[kv[0]] || 0) + (parseFloat(kv[1]) || 1);
+          });
+        });
+        var dests = Object.keys(W).sort(function (a, b) { return W[b] - W[a]; });
+        var out = root.querySelector("[data-v26-res]");
+        if (out && dests.length) {
+          var links = root.getAttribute("data-v26-links") || "{}";
+          try { links = JSON.parse(links); } catch (e) { links = {}; }
+          var hdr = out.getAttribute("data-v26-h") || "";
+          out.innerHTML = "<strong>" + esc87(hdr) + "</strong> " +
+            dests.slice(0, 2).map(function (d) {
+              return '<a class="v26-match__chip" href="' + (links[d] || "#") + '">' +
+                esc87(d) + " · " + W[d] + "</a>";
+            }).join(" ");
+        }
+        setTimeout(function () { show(steps.indexOf(g) + 1); }, 160);
+      });
+    });
+    show(0);
+  });
+})();
+
+function esc87(s) {
+  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+/* ---------- 87.E TableExplorer (tri + pagination virtuelle) ---------- */
+(function () {
+  document.querySelectorAll("[data-v26-table]").forEach(function (root) {
+    var table = root.querySelector("table");
+    if (!table) return;
+    var tbody = table.querySelector("tbody");
+    var rows = Array.prototype.slice.call(tbody.querySelectorAll("tr"));
+    var PAGE = parseInt(root.getAttribute("data-v26-page") || "20", 10);
+    var page = 0, sortCol = -1, sortDir = 1;
+    var pager = root.querySelector(".v26-pager");
+    var counter = root.querySelector("[data-v26-count]");
+    function render() {
+      rows.forEach(function (r) { r.hidden = false; });
+      var shown = rows.slice(page * PAGE, page * PAGE + PAGE);
+      rows.forEach(function (r) { if (shown.indexOf(r) === -1) r.hidden = true; });
+      if (pager) {
+        var np = Math.ceil(rows.length / PAGE);
+        pager.textContent = "";
+        for (var p = 0; p < np; p++) {
+          (function (p) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.textContent = p + 1;
+            b.setAttribute("aria-current", p === page ? "true" : "false");
+            b.setAttribute("aria-label", "page " + (p + 1));
+            b.addEventListener("click", function () { page = p; render(); });
+            pager.appendChild(b);
+          })(p);
+        }
+      }
+      if (counter) {
+        counter.textContent = counter.getAttribute("data-v26-count")
+          .replace("{a}", page * PAGE + 1).replace("{b}", Math.min(rows.length, (page + 1) * PAGE))
+          .replace("{n}", rows.length);
+      }
+    }
+    Array.prototype.forEach.call(table.querySelectorAll("th"), function (th, ci) {
+      if (!th.hasAttribute("data-v26-sort")) return;
+      th.setAttribute("tabindex", "0");
+      th.setAttribute("role", "button");
+      function apply() {
+        sortDir = (sortCol === ci) ? -sortDir : 1;
+        sortCol = ci;
+        var val = function (tr) {
+          var td = tr.children[ci];
+          return (td.getAttribute("data-v") || td.textContent || "").trim();
+        };
+        var num = function (tr) {
+          var t = val(tr).replace(/[^\d.\-]/g, "");
+          return t === "" || isNaN(parseFloat(t)) ? -Infinity : parseFloat(t);
+        };
+        var allnum = rows.every(function (tr) { return !isNaN(parseFloat(val(tr).replace(/[^\d.\-]/g, ""))) || val(tr) === ""; });
+        rows.sort(function (a, b) {
+          if (allnum) { return (num(a) - num(b)) * sortDir; }
+          var x = val(a).toLowerCase(), y = val(b).toLowerCase();
+          return x < y ? -sortDir : x > y ? sortDir : 0;
+        });
+        /* le tri doit RÉORDONNER le DOM, pas seulement le tableau */
+        rows.forEach(function (r) { tbody.appendChild(r); });
+        page = 0;
+        render();
+        table.querySelectorAll("th").forEach(function (t) { t.removeAttribute("aria-sort"); t.querySelector(".v26-sort") && (t.querySelector(".v26-sort").textContent = ""); });
+        th.setAttribute("aria-sort", sortDir === 1 ? "ascending" : "descending");
+        var s = th.querySelector(".v26-sort"); if (s) s.textContent = sortDir === 1 ? "↑" : "↓";
+      }
+      th.addEventListener("click", apply);
+      th.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); apply(); }
+      });
+    });
+    render();
+  });
+})();
+
+/* ---------- 87.F DistBars (cliquer une classe de la figure filtre la
+   table liée — la dataviz est un instrument, pas une image) ---------- */
+(function () {
+  document.querySelectorAll("[data-v26-dist-link]").forEach(function (pair) {
+    var viz = document.querySelector(pair.getAttribute("data-v26-dist-link"));
+    var target = document.querySelector(pair.getAttribute("data-v26-dist-target"));
+    if (!viz || !target) return;
+    viz.querySelectorAll(".viz-row").forEach(function (row) {
+      var k = row.getAttribute("data-viz-filter");
+      function fire() {
+        var chip = target.querySelector('[data-m1-cls="' + k + '"]') ||
+                   target.querySelector('[data-chip="' + k + '"]');
+        if (chip) { chip.click(); }
+        viz.querySelectorAll(".viz-row").forEach(function (r2) { r2.classList.toggle("is-on", r2 === row); });
+      }
+      row.addEventListener("click", fire);
+      row.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fire(); }
+      });
+    });
+  });
+})();
+
+/* ---------- 87.G EvidenceDrawer (preuve latérale) ---------- */
+(function () {
+  var drawer = document.querySelector("[data-v26-drawer]");
+  if (!drawer) return;
+  var veil = drawer.nextElementSibling && drawer.nextElementSibling.classList.contains("v26-drawer__veil")
+    ? drawer.nextElementSibling : null;
+  var lastFocus = null;
+  function open(html, title) {
+    lastFocus = document.activeElement;
+    drawer.querySelector("[data-v26-drawer-body]").innerHTML = html;
+    var t = drawer.querySelector("[data-v26-drawer-title]");
+    if (t && title) t.textContent = title;
+    drawer.classList.add("is-open");
+    if (veil) veil.classList.add("is-open");
+    drawer.setAttribute("aria-hidden", "false");
+    var x = drawer.querySelector(".v26-drawer__x");
+    if (x) x.focus();
+  }
+  function close() {
+    drawer.classList.remove("is-open");
+    if (veil) veil.classList.remove("is-open");
+    drawer.setAttribute("aria-hidden", "true");
+    if (lastFocus) lastFocus.focus();
+  }
+  document.querySelectorAll("[data-v26-evidence]").forEach(function (el) {
+    el.classList.add("v26-hit");
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+    function fire(e) {
+      if (e) e.preventDefault();
+      open(el.getAttribute("data-v26-body") || "", el.getAttribute("data-v26-title") || "");
+    }
+    el.addEventListener("click", fire);
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fire(); }
+    });
+  });
+  var x = drawer.querySelector(".v26-drawer__x");
+  if (x) x.addEventListener("click", close);
+  if (veil) veil.addEventListener("click", close);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && drawer.classList.contains("is-open")) close();
+  });
+  drawer.setAttribute("aria-hidden", "true");
+})();
+
+/* ---------- 87.H VerdictTeach (le verdict s'explique) ---------- */
+(function () {
+  document.querySelectorAll(".v26-verdict").forEach(function (v) {
+    var head = v.querySelector(".v26-verdict__head");
+    if (!head) return;
+    var tgl = v.querySelector(".v26-verdict__tgl");
+    function fire() {
+      var open = v.classList.toggle("is-open");
+      if (tgl) tgl.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    head.addEventListener("click", fire);
+    head.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fire(); }
+    });
+  });
+})();
+
+/* ---------- 87.I CopyChip (copier un fait, feedback « copied ») -------- */
+(function () {
+  document.querySelectorAll("[data-v26-copy]").forEach(function (el) {
+    el.classList.add("v26-hit");
+    el.setAttribute("tabindex", "0");
+    function fire(e) {
+      e.preventDefault();
+      var txt = el.getAttribute("data-v26-copy") || el.textContent;
+      var done = function () {
+        var old = el.getAttribute("data-v26-l");
+        el.textContent = el.getAttribute("data-v26-copied") || "copied ✓";
+        setTimeout(function () { el.textContent = old; }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done, done);
+      } else { done(); }
+    }
+    el.addEventListener("click", fire);
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fire(); }
+    });
+    if (!el.getAttribute("data-v26-l")) el.setAttribute("data-v26-l", el.textContent);
+  });
+})();
+
+/* ---------- 87.J NeedSelector (matrice : les non-correspondants
+   s'éteignent, les recommandations montent) ---------- */
+(function () {
+  document.querySelectorAll("[data-v26-need]").forEach(function (ctrl) {
+    var k = ctrl.getAttribute("data-v26-need");
+    ctrl.addEventListener("click", function () {
+      var map = {};
+      try { map = JSON.parse(ctrl.closest("[data-v26-needs]").getAttribute("data-v26-needs") || "{}"); } catch (e) {}
+      var want = ctrl.getAttribute("aria-pressed") !== "true";
+      ctrl.setAttribute("aria-pressed", want ? "true" : "false");
+      var on = [];
+      document.querySelectorAll('[data-v26-need="' + k + '"]').forEach(function (c2) {
+        if (c2 !== ctrl) c2.setAttribute("aria-pressed", "false");
+      });
+      document.querySelectorAll("[data-v26-tags]").forEach(function (card) {
+        var tags = (card.getAttribute("data-v26-tags") || "").split(",");
+        var hit = !document.querySelector('[data-v26-need][aria-pressed="true"]') ||
+          tags.indexOf(k) >= 0;
+        card.classList.toggle("is-drop", !hit);
+        if (hit) on.push(card);
+      });
+      var res = document.querySelector("[data-v26-need-res]");
+      if (res) {
+        if (!document.querySelector('[data-v26-need][aria-pressed="true"]')) {
+          res.textContent = res.getAttribute("data-v26-all") || "";
+        } else {
+          res.textContent = (res.getAttribute("data-v26-some") || "{n}") + on.length;
+        }
+      }
+    });
+  });
 })();

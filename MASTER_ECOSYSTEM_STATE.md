@@ -395,6 +395,38 @@ auto-deploys `main`; offer page verified live after push).
    issues/PRs were checked via authenticated REST where possible (none open on
    any of the six repos at audit time); re-verify before relying on it.
 
+## Session 35 — 2026-12-09 (chantier 87 — Total Website Reconstruction, harch-security)
+
+Founder mandate: radical reconstruction, not polish — every substantial
+page an interactive experience; OSINT on identifiable judges/panels only
+from public professional sources (none identifiable → official public
+criteria researched instead: Black Hat Startup Spotlight 2026 criteria +
+Cybersecurity Awards 6 weighted criteria, both quoted in
+docs/CHANTIER-87/EVALUATION-INTELLIGENCE.md with fact/hypothesis
+separation; customer-impact mapped as an ASSUMED blind spot, never
+fabricated). Delivered on harch-security: the v26 « Salle des
+instruments » layer (docs/CHANTIER-87/, 11 documents; viz87.py
+deterministic SVG dataviz from the sha256-pinned artifacts; v26 CSS+JS
+interaction layers; living home terminal, pinned fact band, scrolled TSF
+chain narrative, instrument hall M1–M5 with lab/live badges,
+laboratory-in-figures with a CLICKABLE exposure figure that drives the
+M1 filter, NEW /proof page EN/FR — the evaluator's dossier with the 5
+pinned sha256 copyable, replayable battery commands, honest boundaries;
+scan verdict pedagogy + what-the-scan-does-not-see → M1; sortable
+algorithms parameter explorer; timeline SVG figure; M1 virtual
+pagination 87→5 pages; get-started 4-question funnel with a PUBLISHED
+deterministic weight matrix; method replayable-batteries ledger;
+products chain mini). Batteries: build 334/parity 167/167/sitemap 332
+0-dup/13/13; e2e_chantier30 109/109 (zero regression); e2e interactions
+85 → 96/96 on the 87 pagination contract; VLM 2 correction loops (5 real
+defects root-fixed, 2 allegations refuted by DOM facts and logged); DOM
+facts 54 loads: 0 overflow, 0 console error. Production: push → Vercel
+auto-deploy → live verification on harchsecurity.tech (see
+docs/CHANTIER-87/RAPPORT-87.md §terrain). The 87 plan's remaining
+families (solutions/industries/services selectors, product datasheets,
+blog TOCs, contact multi-step, lighthouse vs 66 conditions) stay the
+ranked next chantiers.
+
 ## Lead's next-step queue
 
 See `ECOSYSTEM_ROADMAP.md` for the full ranked plan. Top four:

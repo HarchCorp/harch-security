@@ -144,6 +144,95 @@ def _also_section(loc, cnt):
     return _num_section(cnt, s["also_t"], link_cards(rel[:5]), cls="alt")
 
 
+# CHANTIER 87 — exploreur de paramètres (page algorithms) : la table des
+# tailles énoncées par le contenu SOURCÉ de la page, rendue triable et
+# explorable (TableExplorer main.js 87.E). Chaque chiffre ci-dessous est
+# cité verbatim par s2_p/s2_p2 (aucune valeur ajoutée par le générateur).
+def _param_explorer(loc):
+    if loc == "fr":
+        cap = ("Exploreur de paramètres — tailles énoncées par le contenu sourcé "
+               "de cette page · tri par colonne · sources en pied de page")
+        th = ("mécanisme", "norme", "objet", "octets")
+        cls_f = "classe"
+        fam = {"kem": "établissement de clé", "dsa": "signature",
+               "hyb": "hybride TLS", "ref": "référence classique"}
+        note = ("les réglages 512/768/1024 (ML-KEM) et 44/65/87 (ML-DSA) existent "
+                "dans les normes ; seules les tailles énoncées sur cette page "
+                "sont affichées — cliquez les en-têtes pour trier.")
+    else:
+        cap = ("Parameter explorer — sizes as stated by this page's sourced "
+               "content · sort by column · sources at the foot of the page")
+        th = ("mechanism", "standard", "object", "bytes")
+        cls_f = "class"
+        fam = {"kem": "key establishment", "dsa": "signature",
+               "hyb": "TLS hybrid", "ref": "classical reference"}
+        note = ("the 512/768/1024 (ML-KEM) and 44/65/87 (ML-DSA) settings exist in "
+                "the standards; only the sizes stated on this page are shown — "
+                "click the headers to sort.")
+    # (mécanisme, norme, objet, octets, classe) — chiffres cités par s2_p/s2_p2
+    rows = [
+        ("ML-KEM-768", "FIPS 203", "encapsulation key", 1184, "kem"),
+        ("ML-KEM-768", "FIPS 203", "ciphertext", 1088, "kem"),
+        ("ML-DSA-65", "FIPS 204", "public key", 1952, "dsa"),
+        ("ML-DSA-65", "FIPS 204", "signature ≈", 3309, "dsa"),
+        ("SLH-DSA-128s", "FIPS 205", "signature", 7856, "dsa"),
+        ("X25519MLKEM768", "TLS 1.3 hybrid", "key-exchange message ≈", 1200, "hyb"),
+        ("SecP384r1MLKEM1024", "TLS 1.3 hybrid", "key-exchange message ≈", 1700, "hyb"),
+        ("X25519", "classical", "public key", 32, "ref"),
+        ("Ed25519", "classical", "signature ≈", 64, "ref"),
+        ("ECDSA P-256", "classical", "signature ≈", 70, "ref"),
+    ]
+    trs = "".join(
+        '<tr><td>%s</td><td data-v="%s">%s</td><td>%s</td>'
+        '<td data-v="%d">%s</td></tr>' % (
+            esc(m), esc(std), esc(std), esc(obj), n, "{:,}".format(n))
+        for m, std, obj, n, _c in rows)
+    return ('<div class="v26-table-wrap" data-v26-table data-v26-page="10">'
+            '<table class="v26-table v26-table--stack">'
+            '<thead><tr><th>%s</th><th data-v26-sort>%s<span class="v26-sort" '
+            'aria-hidden="true"></span></th><th>%s</th>'
+            '<th data-v26-sort data-v-sort="num">%s<span class="v26-sort" '
+            'aria-hidden="true"></span></th></tr></thead>'
+            '<tbody>%s</tbody></table>'
+            '<div class="v26-pager" role="navigation" aria-label="%s"></div>'
+            '<p class="v26-figure__cap">%s</p></div>') % (
+        esc(th[0]), esc(th[1]), esc(th[2]), esc(th[3]), trs,
+        esc("parameter explorer pages"), esc(cap + " — " + note))
+
+
+# CHANTIER 87 — la timeline des jalons en figure (page timeline) : les
+# dates énoncées par le contenu sourcé de la page, en rail scrollable.
+def _timeline_viz(loc):
+    import viz87 as VZ
+    if loc == "fr":
+        events = [
+            ("2024", "Août 2024", "FIPS 203/204/205 finales", "NIST"),
+            ("2026", "Juin 2026", "EO 14412 — dates fédérales", "Maison-Blanche"),
+            ("2026", "Oct. 2026", "NIST IR 8547 final", "NIST"),
+            ("2026", "Déc. 2026", "Avis NSA + appel à accélérer", "NSA / CISA / ONCD"),
+            ("2027", "Jan. 2027", "CNSA 2.0 — nouveaux achats NSS", "NSA"),
+            ("2030", "2030", "Dépréciation des algorithmes vulnérables", "NIST IR 8547"),
+            ("2031", "2031", "Signatures fédérales (EO 14412)", "Maison-Blanche"),
+            ("2035", "2035", "Interdiction — migration complète", "NIST IR 8547"),
+        ]
+        cap = "jalons publiés cités par cette page — sources liées en pied de page"
+    else:
+        events = [
+            ("2024", "Aug 2024", "FIPS 203/204/205 final", "NIST"),
+            ("2026", "Jun 2026", "EO 14412 — federal dates", "White House"),
+            ("2026", "Oct 2026", "NIST IR 8547 final", "NIST"),
+            ("2026", "Dec 2026", "NSA advisory + accelerate call", "NSA / CISA / ONCD"),
+            ("2027", "Jan 2027", "CNSA 2.0 — new NSS acquisitions", "NSA"),
+            ("2030", "2030", "Quantum-vulnerable deprecated", "NIST IR 8547"),
+            ("2031", "2031", "Federal signatures (EO 14412)", "White House"),
+            ("2035", "2035", "Disallowance — full migration", "NIST IR 8547"),
+        ]
+        cap = "published milestones as cited by this page — sources linked at the foot"
+    svg = VZ.standards_timeline(loc, events)
+    return ('<div class="v26-figure__media v26-r" style="overflow-x:auto">%s</div>'
+            '<p class="v26-figure__cap"><span>%s</span></p>') % (svg, esc(cap))
+
+
 def _lab_section(loc, d):
     if "lab_note" not in d:
         return ""
@@ -208,6 +297,16 @@ def render_pqc_page(loc, slug):
                 inner += _cmd_block(None, d["s%d_cmd" % n])
             for label, cmd in d.get("s%d_cmds" % n, []):
                 inner += _cmd_block(label, cmd)
+        # CHANTIER 87 — l'exploreur de paramètres (page algorithms, section 2
+        # = les tailles réelles) : la table devient triable/explorable —
+        # chaque ligne porte la taille énoncée par le contenu sourcé de la
+        # page elle-même (aucun chiffre inventé).
+        if slug == "algorithms" and n == 2:
+            inner += _param_explorer(loc)
+        # CHANTIER 87 — la timeline SVG des jalons (page timeline, section 2
+        # = la séquence) : le calendrier devient une figure scrollable.
+        if slug == "timeline" and n == 2:
+            inner += _timeline_viz(loc)
         body += _num_section(cnt, t, inner, cls="alt" if n % 2 == 0 else "")
     # — page FAQ : la liste complète des questions/réponses
     if "faq" in d:

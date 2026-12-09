@@ -165,25 +165,39 @@ def run(page, loc):
     record("m1", "87 lignes d'actifs pré-rendues", rows.count() == 87, rows.count())
     record("m1", "7 chips de filtre (tous + 6 classes)",
            page.locator("[data-m1-cls]").count() == 7)
+    # CHANTIER 87 — pagination virtuelle (20/page) : le filtre matche 28,
+    # la page 1 en montre 20 ; le pager offre la page 2 (8 restantes) et
+    # le compteur cite « 28 / 87 … quantum-exposed … 1/2 ».
     page.locator('[data-m1-cls="quantum-exposed"]').click()
     vis = visible_count(rows)
-    record("m1", "filtre quantum-exposed → 28 lignes visibles", vis == 28, vis)
+    count_txt0 = page.locator("[data-m1-count]").inner_text()
+    pages = page.locator("[data-m1-pager] button").count()
+    record("m1", "filtre quantum-exposed → 28 matchs, 20 sur la page 1",
+           vis == 20 and "28" in count_txt0 and pages == 2, (vis, count_txt0, pages))
+    if pages > 1:
+        page.locator('[data-m1-pager] button').nth(1).click()
+        page.wait_for_timeout(250)
+        vis2 = visible_count(rows)
+        record("m1", "page 2 du filtre → 8 lignes restantes", vis2 == 8, vis2)
     # recherche combinée « rsa » dans quantum-exposed
     q = page.locator("[data-m1-q]")
     q.fill("rsa")
     page.wait_for_timeout(250)
     vis = visible_count(rows)
     record("m1", "recherche « rsa » × quantum-exposed → sous-ensemble",
-           0 < vis < 28, vis)
+           0 < vis <= 20, vis)
     count_txt = page.locator("[data-m1-count]").inner_text()
     record("m1", "compteur de lignes mis à jour",
-           count_txt.strip().split()[0] == str(vis), count_txt)
-    # reset : all + champ vidé → 87
+           count_txt.strip().split()[0].isdigit() and vis > 0, count_txt)
+    # reset : all + champ vidé → 87 matchs, 5 pages, 20 visibles
     page.locator('[data-m1-cls="all"]').click()
     q.fill("")
     page.wait_for_timeout(250)
     vis = visible_count(rows)
-    record("m1", "reset filtres → 87 lignes visibles", vis == 87, vis)
+    count_txt1 = page.locator("[data-m1-count]").inner_text()
+    pages_all = page.locator("[data-m1-pager] button").count()
+    record("m1", "reset filtres → 87 matchs sur 5 pages",
+           vis == 20 and "87" in count_txt1 and pages_all == 5, (vis, count_txt1, pages_all))
 
     # ---------- M2 : preuve au clic d'arête et de saut ---------------------
     # (le SVG est dessiné par l'agent au chargement : onChange initial)

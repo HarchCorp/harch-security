@@ -857,16 +857,123 @@ def render_home(loc):
         news = (u(loc, "/blog/nist-ir-8547-what-changes"), "Blog",
                 "NIST IR 8547 is final: what the 2030 and 2035 deadlines actually say")
     # 1 — cinematic hero, CTAs = chemin d'argent vivant (chantier 51)
-    # Chantier 70 (§2.1 commercial) : le hero porte la PREUVE TECHNIQUE dans le
-    # premier écran — panneau terminal du scan réel (maquette 68).
+    # CHANTIER 87 : le terminal devient VIVANT (machine à états, frappe,
+    # replay) — la preuve technique du premier écran est un instrument.
     body = T.hero_home(loc, hero_lines, hero_sub, proof,
                        u(loc, "/pqc-scan"), hero_cta_primary,
                        u(loc, "/pqc-assessment"), hero_cta_secondary,
-                       news, art=T.hero_terminal(loc))
+                       news, art=T.terminal_v26(loc))
+    # CHANTIER 87 — bande de faits vérifiables : les compteurs VRAIS des
+    # artefacts épinglés (viz87.facts_band_data — aucun chiffre non dérivé).
+    import viz87 as VZ
+    fb = VZ.facts_band_data()
+    if loc == "fr":
+        facts_l = [("actifs", "enregistrés"), ("impacts", "de dépendance"),
+                   ("chemins", "multi-sauts"), ("contraintes", "observées"),
+                   ("packages", "de migration"), ("relations", "cartographiées")]
+        facts_t = "La matière première, comptée sur le registre épinglé"
+        facts_s = "chaque chiffre est lu depuis les artefacts sha256-épinglés — cliquable dans /proof"
+    else:
+        facts_l = [("assets", "recorded"), ("dependency", "impacts"),
+                   ("paths", "multi-hop"), ("constraints", "observed"),
+                   ("packages", "migration"), ("relations", "mapped")]
+        facts_t = "The raw material, counted off the pinned record"
+        facts_s = "every number is read from the sha256-pinned artifacts — clickable in /proof"
+    vals = [fb["assets"], fb["impacts"], fb["paths"], fb["constraints"],
+            fb["packages"], fb["relations"]]
+    facts_html = ('<section class="v26-band v26-band--tight v26-r">'
+                  '<div class="container">'
+                  '<div class="section-head pqc-head"><div><h2>%s</h2>'
+                  '<p class="lede">%s</p></div></div>'
+                  '<a class="v26-facts" href="%s">%s</a></div></section>') % (
+        esc(facts_t), esc(facts_s), u(loc, "/proof"),
+        "".join('<span class="v26-facts__cell"><span class="v26-facts__n">%s</span>'
+                 '<span class="v26-facts__l">%s · %s</span>'
+                 '<span class="v26-facts__src">%s</span></span>' % (
+                     n, esc(l[0]), esc(l[1]), "lab · assessment-1.0.0" if loc == "en" else "lab · assessment-1.0.0")
+                 for n, l in zip(vals, facts_l)))
+    body += facts_html
     # 2 — vision statement (light) — l'identité, PQC d'abord
     # v25 : raccord sombre→clair en bande de jonction 24 px (numéro mono 02 —
     # le hero est l'écran 1, la vision l'écran 2 du récit home).
     body += T.vision_section(loc, vision, num="02")
+    # CHANTIER 87 — 02b · LE RÉCIT CHAÎNÉ : la chaîne cryptographique TSF
+    # devient un récit scrollé (v26-chron) ; chaque étape porte UN fait VRAI
+    # épinglé. C'est la narration que les concurrents n'ont pas : eux n'ont
+    # pas de chaîne réelle à montrer.
+    chain_steps = VZ.chain_diagram(loc, "full")
+    _chain_facts = {
+        "discovery": ("scans · adapters · inventaires", "discovery-1.0.0"),
+        "cbom": ("%d actifs · %d relations" % (fb["assets"], fb["relations"]), "cbom-1.0.0"),
+        "assessment": ("%d impacts · %d chemins" % (fb["impacts"], fb["paths"]), "assessment-1.0.0"),
+        "migration": ("%d contraintes · %d packages" % (fb["constraints"], fb["packages"]), "migration-1.0.0"),
+        "orchestration": ("gouvernance · dérive · ré-approbation" if loc == "fr"
+                          else "governance · drift · re-approval", "orchestration-1.0.0"),
+    }
+    if loc == "fr":
+        chain_t = "La chaîne, de bout en bout"
+        chain_s = "ce que chaque couche produit — et ce que la suivante hérite"
+    else:
+        chain_t = "The chain, end to end"
+        chain_s = "what each layer produces — and the next one inherits"
+    steps_html = []
+    for i, (sid, title, desc) in enumerate(chain_steps):
+        fact, engine = _chain_facts[sid]
+        steps_html.append(
+            '<div class="v26-chron-step"><span class="v26-chron-step__n" aria-hidden="true">%d</span>'
+            '<h3 class="v26-chron-step__t">%s</h3>'
+            '<p class="v26-chron-step__d">%s</p>'
+            '<div class="v26-chron-step__proof"><a class="v26-truth v26-truth--lab">lab</a> '
+            '<code class="v26-fp-hex">%s</code></div></div>' % (
+                i + 1, esc(title), esc(desc), esc(fact + " · " + engine)))
+    chain_html = ('<section class="v26-band v26-r" id="chain"><div class="container">'
+                  '<div class="section-head pqc-head"><div><h2>%s</h2>'
+                  '<p class="lede">%s</p></div></div>'
+                  '<div class="v26-chron">%s</div>'
+                  '</div></section>') % (esc(chain_t), esc(chain_s), "".join(steps_html))
+    body += chain_html
+    # CHANTIER 87 — 02c · LA SALLE DES INSTRUMENTS : les cinq modules réels,
+    # chacun un panneau v26 avec sa vérité (lab/live) et son entrée.
+    if loc == "fr":
+        hall_t = "La salle des instruments"
+        hall_s = "cinq modules, chacun relié à des données enregistrées — aucun n'est une maquette"
+        mods = [
+            ("M1", "Explorateur CBOM", "87 actifs réels, classes d'exposition, provenance par donnée.", "/platform", "lab"),
+            ("M2", "Marcheur de chemins", "173 chemins de dépendance, preuve par arête et par saut.", "/platform", "lab"),
+            ("M3", "Flux d'approbation", "le cas fondateur rejoué : approbation, dérive, ré-approbation.", "/platform", "lab"),
+            ("M4", "Séquenceur de migration", "37 packages, bloqueurs cités, ordre d'exécution.", "/platform", "lab"),
+            ("M5", "Scan TLS en direct", "une poignée TLS réelle contre le calendrier NIST — ici, maintenant.", "/pqc-scan", "live"),
+        ]
+        enter = "Entrer"
+        chain_k = "la chaîne :"
+    else:
+        hall_t = "The instrument hall"
+        hall_s = "five modules, each wired to recorded data — none is a mockup"
+        mods = [
+            ("M1", "CBOM Explorer", "87 real assets, exposure classes, per-datum provenance.", "/platform", "lab"),
+            ("M2", "Path Walker", "173 dependency paths, edge-level and hop-level proof.", "/platform", "lab"),
+            ("M3", "Approval Flow", "the founder case replayed: approval, drift, re-approval.", "/platform", "lab"),
+            ("M4", "Migration Sequencer", "37 packages, cited blockers, execution order.", "/platform", "lab"),
+            ("M5", "Live TLS scanner", "one real TLS handshake against the NIST schedule — here, now.", "/pqc-scan", "live"),
+        ]
+        enter = "Enter"
+        chain_k = "the chain:"
+    chain_mini = VZ.chain_diagram(loc, "mini")
+    hall_cards = "".join(
+        '<div class="v26-panel v26-r"><span class="v26-panel__k">%s</span>'
+        '<span class="v26-truth v26-truth--%s">%s</span>'
+        '<h3 class="v26-panel__t">%s</h3><p>%s</p>'
+        '<a class="card-more" href="%s">%s <span aria-hidden="true">↗</span></a></div>' % (
+            mid, truth, truth, esc(t), esc(d), u(loc, href), esc(enter))
+        for mid, t, d, href, truth in mods)
+    hall_html = ('<section class="v26-band v26-r" id="instruments"><div class="container">'
+                 '<div class="section-head pqc-head"><div><h2>%s</h2>'
+                 '<p class="lede">%s</p></div></div>'
+                 '<p class="eyebrow">%s</p><div class="v26-figure__media">%s</div>'
+                 '<div class="v26-strip v26-r">%s</div>'
+                 '</div></section>') % (
+        esc(hall_t), esc(hall_s), esc(chain_k), chain_mini, hall_cards)
+    body += hall_html
     # — sections numérotées, système du centre de connaissances (pqc-sec)
     _n = [0]
     def _num(title, inner, cls="", sub=None):
@@ -958,6 +1065,50 @@ def render_home(loc):
     # 6 — 04 · le contexte entreprise (secteurs)
     items = [(u(loc, _pq(slug)), t, d) for slug, t, d in Q["ent_cards"]]
     body += _num(Q["ent_t"], _link_cards(items), cls="alt", sub=Q["ent_s"])
+    # CHANTIER 87 — 04b · LE LABORATOIRE EN FIGURES : la dataviz des vraies
+    # distributions (viz87.py). Les trois figures sont cliquables vers les
+    # instruments qui portent ces données (DistBars lie la première à M1).
+    exp_svg, exp_counts, exp_total = VZ.exposure_distribution(loc)
+    rdy_svg, n_bl, n_pd, n_pk = VZ.readiness_bars(loc)
+    dep_svg, n_hops, n_paths = VZ.dependency_mini(loc)
+    if loc == "fr":
+        lab_t = "Le laboratoire, en figures"
+        lab_s = ("les distributions réelles du dataset de référence — pas une "
+                 "illustration : chaque figure est calculée depuis l'artefact épinglé au build")
+        f1_c = "Distribution d'exposition — %d actifs du dataset lab" % exp_total
+        f2_c = "Disponibilité des %d packages de migration" % n_pk
+        f3_c = "Un chemin enregistré (%d sauts) parmi %d" % (n_hops, n_paths)
+        src_all = "source : artefacts lab sha256-épinglés · re-généré à chaque build"
+        go = "explorer dans la salle des instruments ↗"
+    else:
+        lab_t = "The laboratory, in figures"
+        lab_s = ("the real distributions of the reference dataset — not an "
+                 "illustration: every figure is computed from the artifact pinned at build")
+        f1_c = "Exposure distribution — %d assets of the lab dataset" % exp_total
+        f2_c = "Readiness of the %d migration packages" % n_pk
+        f3_c = "One recorded path (%d hops) among %d" % (n_hops, n_paths)
+        src_all = "source: sha256-pinned lab artifacts · re-generated at every build"
+        go = "explore in the instrument hall ↗"
+    lab_html = ('<section class="v26-band v26-r" id="figures"><div class="container">'
+                '<div class="section-head pqc-head"><div><h2>%s</h2>'
+                '<p class="lede">%s</p></div></div>'
+                '<div class="v26-grid-2">'
+                '<figure class="v26-figure"><div class="v26-figure__media v26-bar-anim" '
+                'data-v26-dist-link="[data-module=m1]" data-v26-dist-target="[data-module=m1]">'
+                '%s</div><figcaption class="v26-figure__cap"><span>%s</span>'
+                '<span>%s</span></figcaption></figure>'
+                '<figure class="v26-figure"><div class="v26-figure__media">%s</div>'
+                '<figcaption class="v26-figure__cap"><span>%s</span><span>%s</span></figcaption></figure>'
+                '</div>'
+                '<figure class="v26-figure"><div class="v26-figure__media">%s%s</div>'
+                '<figcaption class="v26-figure__cap"><span>%s</span><span>%s</span></figcaption></figure>'
+                '<a class="card-more" href="%s">%s</a>'
+                '</div></section>') % (
+        esc(lab_t), esc(lab_s), exp_svg, esc(f1_c), esc(src_all),
+        rdy_svg, esc(f2_c), esc(src_all),
+        VZ.dep_arrow_defs(), dep_svg, esc(f3_c), esc(src_all),
+        u(loc, "/platform"), esc(go))
+    body += lab_html
     # 7 — 05 · où commencer : les trois entrées opérationnelles (scan, offre,
     # contact) — RANGÉES liées (chantier 76 : variation de composition sur la
     # course de grilles monotones 03→09 ; contenu inchangé, v24)
@@ -1133,6 +1284,17 @@ def render_products_hub(loc):
                 u(loc, "/pqc"), branch_l,
                 scene="real-dunes", hero_cls="page-hero--caps",
                 primary_acid=True)  # v23 pass 16 (SCR-003) : pas d'eyebrow dans le hero — il descend dans la colonne de contenu
+    # CHANTIER 87 — la chaîne TSF en miniature : les 7 domaines se lisent
+    # SUR la chaîne cryptographique (le point d'entrée du récit), et la
+    # branche spécialisée est le segment qui porte le scan. Positionnement
+    # visuel, pas décoratif : où chaque domaine intervient.
+    import viz87 as _VZ_P
+    chain_k = ("the cryptographic chain every domain serves:" if loc == "en"
+               else "la chaîne cryptographique que chaque domaine sert :")
+    body += ('<section class="section v26-r"><div class="container">'
+             '<p class="eyebrow">%s</p>'
+             '<div class="v26-figure__media">%s</div></div></section>') % (
+        esc(chain_k), _VZ_P.chain_diagram(loc, "mini"))
     # Axe 2 : note de statut honnête sur le hub aussi — le catalogue décrit le
     # programme en cours d'ingénierie, pas une offre en exploitation.
     if loc == "fr":
@@ -1935,7 +2097,7 @@ def render_service(loc, s):
         rt_cards = "".join('<article class="card rt-card"><span class="rt-num">%s</span><h3>%s</h3><p>%s</p></article>'
                            % (esc(n), esc(t), esc(d)) for n, t, d in rt)
         body += ('<section class="section section--targets"><div class="container">'
-                 '<div class="section-head"><p class="eyebrow">%s</p><h2 class="t-sec">%s</h2>'
+                 '<div class="section-head"><p class="eyebrow">%s</p><h2>%s</h2>'
                  '<p class="lede">%s</p></div>'
                  '<div class="grid cards cards-3">%s</div></div></section>') % (
             esc(rt_k), esc(rt_t), esc(rt_note), rt_cards)
@@ -2192,6 +2354,33 @@ def render_method(loc):
         '<article class="card"><h3>%s</h3><p>%s</p></article>' % (esc(t[L]), esc(d[L]))
         for _k, t, d in METHOD.AUTH_RULES)
     body += section(au_t, '<div class="grid cards">%s</div>' % au_html, sub=au_d)
+    # CHANTIER 87 — le registre de preuve SUR la page méthode : les batteries
+    # rejouables (commandes réelles, résultats réels) + la porte /proof. La
+    # crédibilité devient cliquable, pas déclarée.
+    if loc == "fr":
+        pr_t = "Vérifiez, ne croyez pas"
+        pr_s = "les batteries sont rejouables — commandes et résultats, ici"
+        rows = [
+            ("python3 site/src/harch/build_v4.py", "le site régénère — 330 pages EN/FR, zéro CMS"),
+            ("bash scripts/test_build.sh", "parité statique, sitemap, 13/13 URLs"),
+            ("python3 scripts/e2e_chantier30.py", "109 vérifications E2E sur le site servi"),
+        ]
+        pr_b = "Ouvrir le dossier de preuve"
+    else:
+        pr_t = "Verify, don't take our word"
+        pr_s = "the batteries replay — commands and results, right here"
+        rows = [
+            ("python3 site/src/harch/build_v4.py", "the site regenerates — 330 pages EN/FR, zero CMS"),
+            ("bash scripts/test_build.sh", "static parity, sitemap, 13/13 URLs"),
+            ("python3 scripts/e2e_chantier30.py", "109 E2E checks on the served site"),
+        ]
+        pr_b = "Open the proof dossier"
+    pr_tbl = ('<table class="v26-ledger"><tbody>%s</tbody></table>') % "".join(
+        '<tr><td><code>%s</code></td><td>%s</td></tr>' % (esc(c), esc(d)) for c, d in rows)
+    pr_html = ('%s<a class="btn btn-primary" href="%s"><span>%s</span>'
+               '<span aria-hidden="true">↗</span></a>') % (
+        pr_tbl, u(loc, "/proof"), esc(pr_b))
+    body += section(pr_t, pr_html, sub=pr_s, cls="alt")
 
     # --- confidentialité
     co_html = "".join(
@@ -2572,6 +2761,85 @@ def render_get_started(loc):
     scan_l = "Scan one endpoint free" if loc == "en" else "Scanner un point de terminaison"
     body = hero(loc, "Get started" if loc == "en" else "Démarrer", d["title"], d["claim"], u(loc, "/pqc-scan"), scan_l, u(loc, "/contact"), ui["buttons"]["contact"], film="3141207", primary_acid=True)
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
+    # CHANTIER 87 — l'entonoir interactif : quatre questions, une
+    # recommandation DÉTERMINISTE (matrice de poids publiée dans la page :
+    # chaque réponse porte ses poids, le résultat les recompte — aucun
+    # algorithme caché, aucun profilage, tout se lit dans le HTML).
+    if loc == "fr":
+        fun_t = "Quatre questions, votre point d'entrée"
+        fun_s = "la recommandation est une matrice publiée — recomptez-la vous-même"
+        qs = [
+            ("Où en êtes-vous ?",
+             [("La régulateur ou le calendrier presse", "assessment:2,method:1"),
+              ("J'anticipe la transition", "method:2,platform:1"),
+              ("Incident en cours", "incident:3")]),
+            ("Que savez-vous de votre patrimoine ?",
+             [("Rien d'inventoré", "assessment:2,platform:1"),
+              ("Une liste partielle de certificats", "assessment:1,method:1"),
+              ("Un inventaire complet", "method:2,contact:1")]),
+            ("Quel périmètre, aujourd'hui ?",
+             [("Un point à tester vite", "scan:2,assessment:1"),
+              ("Un système ou une application", "assessment:2"),
+              ("Toute l'organisation", "assessment:1,contact:1,method:1")]),
+            ("Ce que vous voulez faire d'abord ?",
+             [("Voir de mes yeux", "scan:2,platform:1"),
+              ("Comprendre la méthode", "method:2"),
+              ("Parler à l'équipe", "contact:3")]),
+        ]
+        res_h = "Votre point d'entrée recompté :"
+        note = ("chaque réponse ajoute ses poids affichés dans le HTML de la page — "
+                "le classement ci-dessus est exactement ce recompte, vous pouvez le vérifier.")
+    else:
+        fun_t = "Four questions, your entry point"
+        fun_s = "the recommendation is a published matrix — recount it yourself"
+        qs = [
+            ("Where are you starting from?",
+             [("A regulator or the calendar is pushing", "assessment:2,method:1"),
+              ("I am ahead of the transition", "method:2,platform:1"),
+              ("Live incident", "incident:3")]),
+            ("What do you know about your estate?",
+             [("Nothing inventoried", "assessment:2,platform:1"),
+              ("A partial list of certificates", "assessment:1,method:1"),
+              ("A complete inventory", "method:2,contact:1")]),
+            ("What scope, today?",
+             [("One endpoint to test fast", "scan:2,assessment:1"),
+              ("One system or application", "assessment:2"),
+              ("The whole organization", "assessment:1,contact:1,method:1")]),
+            ("What do you want to do first?",
+             [("See it with my own eyes", "scan:2,platform:1"),
+              ("Understand the method", "method:2"),
+              ("Talk to the team", "contact:3")]),
+        ]
+        res_h = "Your entry point, recounted:"
+        note = ("every answer adds the weights displayed in the page's HTML — the "
+                "ranking above is exactly that recount; you can verify it.")
+    dest_links = {
+        "scan": u(loc, "/pqc-scan"), "assessment": u(loc, "/pqc-assessment"),
+        "method": u(loc, "/method"), "platform": u(loc, "/platform"),
+        "contact": u(loc, "/contact"),
+        "incident": u(loc, "/services/incident-response"),
+    }
+    import json as _json
+    def _step(q, opts):
+        return ('<div class="v26-wizard__step"><p class="v26-wizard__q">%s</p>'
+                '<div class="v26-wizard__opts">%s</div></div>') % (
+            esc(q),
+            "".join('<button type="button" class="v26-opt" data-w="%s" '
+                    'aria-pressed="false"><span class="v26-opt__box" aria-hidden="true">'
+                    '</span><span>%s</span></button>' % (esc(w), esc(a))
+                    for a, w in opts))
+    steps_html = "".join(_step(q, opts) for q, opts in qs)
+    dots = "".join('<button type="button" class="v26-wizard__dot" aria-current="true"></button>'
+                   for _ in qs)
+    body += ('<section class="section v26-r"><div class="container">'
+             '<div class="section-head"><h2>%s</h2><p class="lede">%s</p></div>'
+             '<div class="v26-wizard" data-v26-wizard data-v26-links="%s">'
+             '<div class="v26-wizard__rail">%s</div>%s'
+             '<p class="v26-wizard__res" data-v26-res data-v26-h="%s"></p>'
+             '<p class="mod-note">%s</p>'
+             '</div></div></section>') % (
+        esc(fun_t), esc(fun_s), esc(_json.dumps(dest_links)), dots, steps_html,
+        esc(res_h), esc(note))
     body += section("Three ways to move" if loc == "en" else "Trois façons d'avancer", link_cards(lc))
     # Axe 5 : honnêteté de conversion — la démo montre le programme en cours
     # d'ingénierie (architecture, livrables), pas un service en exploitation.

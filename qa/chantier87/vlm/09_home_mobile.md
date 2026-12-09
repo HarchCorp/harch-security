@@ -1,0 +1,3 @@
+```json
+{"verdict":"pass","defauts":[{"id":1,"gravite":"mineur","quoi":"Premier CTA jaune sans bordure contrastée sur fond clair du bandeau, léger risque de confusion avec la zone sticky","ou":"CTA 'Scan one endpoint free', ~y=390"},{"id":2,"gravite":"mineur","quoi":"Second CTA à bordure fine, contraste du contour faible sur fond nuageux clair","ou":"CTA 'PQC assessment', ~y=475"}],"points_forts":["Titre sur 3 lignes avec débordement contrôlé, aucune coupure hors viewport","Deux CTA empilés pleine largeur, hauteur visuelle ≥ 48px, largement tapables","Terminal placé sous le texte et CTA, sans chevauchement, largeur complète respectée","Hiérarchie claire : titre > sous-titre > CTA > méta > terminal","Contraste texte/fond suffisant pour le contenu principal"]}
+```

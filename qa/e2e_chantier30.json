@@ -734,7 +734,7 @@
   {
    "suite": "sitemap",
    "device": "shared",
-   "name": "sitemap : 330 <loc>, 0 doublon",
+   "name": "sitemap : 332 <loc>, 0 doublon",
    "ok": true,
    "detail": "[]"
   },

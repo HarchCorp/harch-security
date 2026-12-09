@@ -1,6 +1,6 @@
 {
  "base": "http://127.0.0.1:8088",
- "passed": 94,
+ "passed": 96,
  "failed": 0,
  "results": [
   {
@@ -203,9 +203,15 @@
   },
   {
    "module": "m1",
-   "check": "filtre quantum-exposed → 28 lignes visibles",
+   "check": "filtre quantum-exposed → 28 matchs, 20 sur la page 1",
    "ok": true,
-   "detail": "28"
+   "detail": "(20, '28 / 87 rows · quantum-exposed · 1/2', 2)"
+  },
+  {
+   "module": "m1",
+   "check": "page 2 du filtre → 8 lignes restantes",
+   "ok": true,
+   "detail": "8"
   },
   {
    "module": "m1",
@@ -221,9 +227,9 @@
   },
   {
    "module": "m1",
-   "check": "reset filtres → 87 lignes visibles",
+   "check": "reset filtres → 87 matchs sur 5 pages",
    "ok": true,
-   "detail": "87"
+   "detail": "(20, '87 / 87 rows · 1/5', 5)"
   },
   {
    "module": "m2",
@@ -485,9 +491,15 @@
   },
   {
    "module": "m1",
-   "check": "filtre quantum-exposed → 28 lignes visibles",
+   "check": "filtre quantum-exposed → 28 matchs, 20 sur la page 1",
    "ok": true,
-   "detail": "28"
+   "detail": "(20, '28 / 87 rows · quantum-exposed · 1/2', 2)"
+  },
+  {
+   "module": "m1",
+   "check": "page 2 du filtre → 8 lignes restantes",
+   "ok": true,
+   "detail": "8"
   },
   {
    "module": "m1",
@@ -503,9 +515,9 @@
   },
   {
    "module": "m1",
-   "check": "reset filtres → 87 lignes visibles",
+   "check": "reset filtres → 87 matchs sur 5 pages",
    "ok": true,
-   "detail": "87"
+   "detail": "(20, '87 / 87 rows · 1/5', 5)"
   },
   {
    "module": "m2",

@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```json\n{\"verdict\":\"fail\",\"defauts\":[{\"id\":1,\"gravite\":\"majeur\",\"quoi\":\"Aucune flèche ni indicateur visuel sur l'en-tête de colonne active (BYTES) : le tri décroissant est réel dans les données mais l'état actif du tri n'est pas visible\",\"ou\":\"En-tête BYTES du tableau de paramètres\"},{\"id\":2,\"gravite\":\"mineur\",\"quoi\":\"Les en-têtes ne suggèrent pas visuellement qu'ils sont cliquables (pas d'icône de tri neutre, curseur ou soulignement)\",\"ou\":\"Ligne d'en-têtes MECHANISM / STANDARD / OBJECT / BYTES\"},{\"id\":3,\"gravite\":\"mineur\",\"quoi\":\"L'indication « sort by column » et « click the headers to sort » n'apparaît qu'en légende sous le tableau, après la liste — découverte tardive de l'affordance\",\"ou\":\"Légende sous le tableau\"}],\"points_forts\":[\"Tri décroissant par octets correct et immédiatement lisible : SLH-DSA 7,856 en tête jusqu'à X25519 32\",\"Valeurs formatées avec séparateurs de milliers (7,856 / 3,309 / 1,088), lisibles et alignées à droite\",\"Colonnes larges et rows espacées : aucun débordement ni troncature détecté\",\"Alignement cohérent : libellés à gauche, valeurs numériques à droite\",\"Nombre d'entrées (badge 1 / 0 2) et légende explicative présente sous le tableau\"]}\n```",
+        "reasoning_content": "Sort correct, but no visible arrow on the active header (BYTES) — fails (b). Also no arrow indicator anywhere.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796777071,
+  "id": "20261209084422bb8bcd2e4efe41c1",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261209084422bb8bcd2e4efe41c1",
+  "usage": {
+    "completion_tokens": 385,
+    "completion_tokens_details": {
+      "reasoning_tokens": 26
+    },
+    "prompt_tokens": 2821,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3206
+  }
+}

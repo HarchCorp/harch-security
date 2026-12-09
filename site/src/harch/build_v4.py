@@ -34,7 +34,8 @@ build_site.main()
 
 # Re-import what we need for the v4 additions
 import template as T
-from template import esc, u, page, hero, hero_tool, section, cards, list_block, faq, link_cards
+from template import (esc, u, page, hero, hero_tool, section, cards,
+                      list_block, faq, link_cards, icon)
 import site_data_core as C
 import site_data_sections as SEC
 import site_data_crypto as CR
@@ -101,6 +102,76 @@ def render_pqc_scan(loc):
     body = hero_tool(loc, d["eyebrow"], d["title"], d["claim"], tool,
                      u(loc, "/pqc-assessment"), ui["buttons"]["learn_more"],
                      scene="sahara")
+    # CHANTIER 87 — pédagogie des verdicts : chaque badge du rapport
+    # s'explique DANS la page (v26-verdict, dépliable), et le scan dit ce
+    # qu'il ne voit pas → les instruments M1/M5 comblent. Conversion par
+    # la confiance, pas par la peur.
+    if loc == "fr":
+        ped_t = "Lire un verdict"
+        ped_s = "les trois badges du rapport, expliqués — cliquez"
+        verdicts = [
+            ("quantum-vulnerable",
+             "La couche annoncée utilise un mécanisme à clé publique que NIST IR 8547 déprécie après 2030 et interdit après 2035. « Harvest now, decrypt later » s'applique à chaque poignée enregistrée depuis aujourd'hui — la fuite serait rétroactive.",
+             "scan-badge scan-badge--qv"),
+            ("no migration pressure",
+             "Pour CETTE couche du point scanné, aucun mécanisme vulnérable au quantique identifié. Une surface, pas un patrimoine : le code, les clés SSH, les services internes et la chaîne de certification restent à inventorier.",
+             "scan-badge scan-badge--ok"),
+            ("no verdict",
+             "Aucun algorithme observé sur cette couche — le scan ne devine pas : aucune classification n'est émise au lieu d'une affirmation approximative.",
+             "scan-badge scan-badge--na"),
+        ]
+        unseen_t = "Ce que ce scan ne voit pas"
+        unseen_d = ("Une poignée TLS n'est qu'une surface. Le code embarqué, les clés SSH, "
+                    "les services internes, les dépendances tierces, le firmware — "
+                    "l'inventaire complet vit dans le CBOM. L'explorateur M1 en montre un, "
+                    "sur les données réelles du laboratoire.")
+        unseen_b = "Ouvrir l'explorateur CBOM"
+        teach_l = "Comprendre les verdicts avant de scanner"
+    else:
+        ped_t = "Reading a verdict"
+        ped_s = "the three report badges, explained — click to open"
+        verdicts = [
+            ("quantum-vulnerable",
+             "The announced layer uses a public-key mechanism that NIST IR 8547 deprecates after 2030 and disallows after 2035. Harvest-now-decrypt-later applies to every recorded handshake from today — the leak would be retroactive.",
+             "scan-badge scan-badge--qv"),
+            ("no migration pressure",
+             "For THIS layer of the scanned endpoint, no quantum-vulnerable mechanism identified. One surface, not an estate: code, SSH keys, internal services and the CA chain still need inventorying.",
+             "scan-badge scan-badge--ok"),
+            ("no verdict",
+             "No algorithm observed on this layer — the scan does not guess: no classification is issued rather than an approximate claim.",
+             "scan-badge scan-badge--na"),
+        ]
+        unseen_t = "What this scan does not see"
+        unseen_d = ("A TLS handshake is one surface. Embedded code, SSH keys, internal "
+                    "services, third-party dependencies, firmware — the full inventory "
+                    "lives in the CBOM. The M1 explorer shows one, on the real "
+                    "laboratory data.")
+        unseen_b = "Open the CBOM explorer"
+        teach_l = "Understand the verdicts before you scan"
+    ped_html = ('<section class="section reveal v26-r"><div class="container">'
+                '<div class="section-head"><h2>%s</h2><p class="lede">%s</p></div>'
+                '<div class="grid cards">%s</div></div></section>') % (
+        esc(ped_t), esc(ped_s),
+        "".join('<div class="v26-verdict"><div class="v26-verdict__head">'
+                '<span class="%s">%s</span>'
+                '<p class="v26-verdict__q">%s</p>'
+                '<button class="v26-verdict__tgl" type="button" aria-expanded="false" '
+                'aria-label="%s"></button></div>'
+                '<div class="v26-verdict__body">%s</div></div>' % (
+                    badge, esc(badge_l),
+                    esc(("Why this classification?" if loc == "en"
+                         else "Pourquoi cette classification ?")),
+                    esc(badge_l if loc == "en" else badge_l),
+                    esc(desc))
+                for badge_l, desc, badge in verdicts))
+    body += ped_html
+    # — l'honnêteté comme conversion : ce que le scan NE voit pas → M1
+    unseen_html = ('<section class="section reveal alt"><div class="container">'
+                   '<div class="v26-aside"><h3>%s</h3><p>%s</p>'
+                   '<a class="btn btn-outline btn-sm" href="%s"><span>%s</span></a>'
+                   '</div></div></section>') % (
+        esc(unseen_t), esc(unseen_d), u(loc, "/platform"), esc(unseen_b))
+    body += unseen_html
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
     # ---- what this is / is not (defensive charter, privacy)
     body += ('<section class="section reveal prose-sec"><div class="container">'
@@ -1177,6 +1248,143 @@ def render_crypto_division(loc):
                 d["meta_desc"], body, [(d["title"], None)], ld=build_site._ld_jsonld(_ld))
 
 # ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
+# CHANTIER 87 — /proof : le dossier public de preuve. Page conçue pour
+# l'évaluateur : tout ce qui est vérifiable, avec empreinte, sans compte ni
+# appel commercial. Rien d'inventé : chaque ligne cite sa source.
+# ---------------------------------------------------------------------------
+import build_modules as _BM  # PINS réelles (sha256 vérifiés à CHAQUE build)
+import viz87 as _VZ
+
+
+def render_proof(loc):
+    if loc == "fr":
+        eyebrow = "Dossier de preuve"
+        title = "Ce qui est vérifiable — et comment le vérifier"
+        claim = ("Le site ne demande pas d'être cru : il demande d'être contrôlé. "
+                 "Artefacts épinglés, empreintes, commandes de batterie, frontières "
+                 "honnêtes — l'évaluateur autonome n'a besoin de personne.")
+        sec1_t = "Les cinq artefacts épinglés"
+        sec1_s = ("chaque module M1–M4 du site rend depuis ces enregistrements réels du "
+                  "laboratoire ; un octet qui bouge = build refusé")
+        sec2_t = "Le scan réel, en production"
+        sec3_t = "Les batteries, rejouables"
+        sec4_t = "Les frontières (ce que ce site n'est pas)"
+        pin_hdr = ("artefact", "sha256 (vérifié à chaque build)", "octets", "contenu enregistré")
+        pins_desc = {
+            "cbom__reference.json": "CBOM du dataset lab : actifs, relations, angles morts, sources.",
+            "migration__reference.json": "173 chemins multi-sauts, 69 contraintes, 37 scénarios — l'analyse de migration complète.",
+            "orchestration__reference.json": "37 packages de migration, préconditions, vérifications, plan d'exécution.",
+            "assessment__reference.json": "Évaluation du dataset lab : 87 actifs classés par exposition, impacts.",
+            "ecnull_case.json": "Le cas fondateur ec-null : 6 étapes enregistrées du store réel, dérive d'empreinte comprise.",
+        }
+        live_rows = [
+            ("Le scan TLS", "une vraie poignée TLS par scan, exécutée côté serveur — aucun résultat pré-écrit", "/pqc-scan"),
+            ("Les modules M1–M4", "rendus depuis les artefacts épinglés ci-dessus, vérifiables ligne à ligne sur /platform", "/platform"),
+            ("Cette page elle-même", "régénérée à chaque build depuis les mêmes données — les compteurs se réconcilient", "#pinned"),
+        ]
+        bat_rows = [
+            ("python3 site/src/harch/build_v4.py", "le site entier se régénère — 330 pages, EN/FR, zéro CMS"),
+            ("bash scripts/test_build.sh", "intégrité statique : parité, sitemap, 13/13 URLs"),
+            ("python3 scripts/e2e_chantier30.py", "109 vérifications E2E sur le site servi"),
+            ("python3 -m pytest tests/ -q", "la batterie du moteur (harch-tsf) — 18/18 à la clôture 86"),
+        ]
+        boundary_items = [
+            "Aucun client, aucune certification, aucun partenariat inventé — le statut de chaque capacité est étiqueté sur sa page.",
+            "Le laboratoire n'est pas un environnement client : les modules portent la mention lab et la provenance de chaque donnée.",
+            "La plateforme applicative (chantier 86) vit sur un dépôt séparé avec ses propres batteries ; aucune revendication de production n'y est faite.",
+            "Les nombres de cette page se recalculent depuis les artefacts : ils peuvent bouger entre builds — c'est le comportement attendu d'un registre vivant.",
+        ]
+        copy_lbl = "copier"
+        copied = "copié ✓"
+        back = "Retour aux instruments"
+    else:
+        eyebrow = "Proof dossier"
+        title = "What is verifiable — and how to verify it"
+        claim = ("The site does not ask to be believed: it asks to be checked. Pinned "
+                 "artifacts, fingerprints, replayable batteries, honest boundaries — "
+                 "an independent evaluator needs nobody's call.")
+        sec1_t = "The five pinned artifacts"
+        sec1_s = ("every M1–M4 module on this site renders from these real laboratory "
+                  "recordings; one byte that drifts = the build refuses")
+        sec2_t = "The live scan, in production"
+        sec3_t = "The batteries, replayable"
+        sec4_t = "The boundaries (what this site is not)"
+        pin_hdr = ("artifact", "sha256 (verified at every build)", "bytes", "recorded content")
+        pins_desc = {
+            "cbom__reference.json": "The lab dataset CBOM: assets, relations, blind spots, sources.",
+            "migration__reference.json": "173 multi-hop paths, 69 constraints, 37 scenarios — the full migration analysis.",
+            "orchestration__reference.json": "37 migration packages, preconditions, verifications, execution plan.",
+            "assessment__reference.json": "The lab dataset assessment: 87 assets classed by exposure, impacts.",
+            "ecnull_case.json": "The ec-null founder case: 6 recorded store stages, fingerprint drift included.",
+        }
+        live_rows = [
+            ("The TLS scan", "one real TLS handshake per scan, executed server-side — no pre-written result", "/pqc-scan"),
+            ("The M1–M4 modules", "rendered from the pinned artifacts above, verifiable line by line on /platform", "/platform"),
+            ("This page itself", "regenerated at every build from the same data — the counters reconcile", "#pinned"),
+        ]
+        bat_rows = [
+            ("python3 site/src/harch/build_v4.py", "the entire site regenerates — 330 pages, EN/FR, zero CMS"),
+            ("bash scripts/test_build.sh", "static integrity: parity, sitemap, 13/13 URLs"),
+            ("python3 scripts/e2e_chantier30.py", "109 E2E checks on the served site"),
+            ("python3 -m pytest tests/ -q", "the engine battery (harch-tsf) — 18/18 at the 86 closure"),
+        ]
+        boundary_items = [
+            "No client, certification or partnership is invented — every capability's status is labeled on its own page.",
+            "The laboratory is not a customer environment: modules carry the lab label and per-datum provenance.",
+            "The application platform (chantier 86) lives in a separate repository with its own batteries; no production claim is made there.",
+            "The numbers on this page recompute from the artifacts: they may move between builds — that is what a living register does.",
+        ]
+        copy_lbl = "copy"
+        copied = "copied ✓"
+        back = "Back to the instruments"
+
+    fb = _VZ.facts_band_data()
+    # — le ledger des artefacts épinglés (sha256 réels, lus depuis build_modules)
+    pin_rows = []
+    for name, (sha, nbytes) in sorted(_BM.PINS.items()):
+        pin_rows.append(
+            '<tr><td><code>%s</code></td>'
+            '<td><span data-v26-copy="%s" data-v26-copied="%s">%s</span></td>'
+            '<td data-v="%d">%s</td><td>%s</td></tr>' % (
+                esc(name), esc(sha), esc(copied), esc(sha[:16] + "…" + sha[-8:]),
+                nbytes, "{:,}".format(nbytes), esc(pins_desc.get(name, ""))))
+    pins_tbl = ('<table class="v26-ledger" id="pinned"><thead><tr><th>%s</th><th>%s</th>'
+                '<th>%s</th><th>%s</th></tr></thead><tbody>%s</tbody></table>') % (
+        esc(pin_hdr[0]), esc(pin_hdr[1]), esc(pin_hdr[2]), esc(pin_hdr[3]),
+        "".join(pin_rows))
+    # — les faits comptés (mêmes compteurs que la home — réconciliation)
+    _flabels = ["assets", "impacts", "paths", "constraints", "packages", "relations"]
+    facts_cells = "".join(
+        '<span class="v26-facts__cell"><span class="v26-facts__n">%s</span>'
+        '<span class="v26-facts__l">%s</span></span>' % (n, esc(l))
+        for n, l in zip([fb["assets"], fb["impacts"], fb["paths"], fb["constraints"],
+                         fb["packages"], fb["relations"]], _flabels))
+    live_html = '<div class="psvc-list">%s</div>' % "".join(
+        '<a class="psvc-row" href="%s"><h3>%s</h3><p>%s</p>'
+        '<span class="row-arrow" aria-hidden="true">↗</span></a>'
+        % (esc(u(loc, href)), esc(t), esc(d)) for t, d, href in live_rows)
+    bat_html = ('<table class="v26-ledger"><tbody>%s</tbody></table>') % "".join(
+        '<tr><td><code>%s</code></td><td>%s</td></tr>' % (esc(c), esc(d)) for c, d in bat_rows)
+    bound_html = '<ul class="use-list">%s</ul>' % "".join(
+        '<li><span>%s</span><p>%s</p></li>' % (
+            icon(T.SECTION_ICON[i % len(T.SECTION_ICON)], "ico ico-sm"), esc(x))
+        for i, x in enumerate(boundary_items))
+
+    body = hero(loc, eyebrow, title, claim, u(loc, "/pqc-scan"),
+                "Scan one endpoint" if loc == "en" else "Scanner un point",
+                secondary_href=u(loc, "/platform"),
+                secondary_label="Open the modules" if loc == "en" else "Ouvrir les modules",
+                primary_acid=True)
+    body += section(sec1_t, pins_tbl + '<a class="v26-facts v26-hit" style="margin-top:1rem">%s</a>'
+                    % facts_cells, sub=sec1_s, cls="alt")
+    body += section(sec2_t, live_html, cls="")
+    body += section(sec3_t, bat_html, cls="alt")
+    body += section(sec4_t, bound_html)
+    return page(loc, "/proof", title, claim[:155], body,
+                [("Proof dossier" if loc == "en" else "Dossier de preuve", "/proof")])
+
+
 # Build v4 pages
 # ---------------------------------------------------------------------------
 new_entries = []
@@ -1206,6 +1414,9 @@ for loc in ("en", "fr"):
     # l'offre (/pqc-assessment).
     W("%s/products/post-quantum-scanner.html" % loc, render_product_scanner(loc))
     new_entries.append(("/products/post-quantum-scanner", "0.8"))
+    # CHANTIER 87 — le dossier public de preuve (évaluateur autonome)
+    W("%s/proof.html" % loc, render_proof(loc))
+    new_entries.append(("/proof", "0.9"))
 
 # ---------------------------------------------------------------------------
 # Chantier 54 (reconstruction, session 11) : centre de connaissances

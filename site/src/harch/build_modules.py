@@ -283,6 +283,7 @@ def render_m1(loc):
         '<div class="table-wrap"><table class="table-data m1-table">'
         '<thead><tr><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th></tr></thead>'
         '<tbody>%s</tbody></table></div>'
+        '<div class="v26-pager" data-m1-pager role="navigation" aria-label="dataset pages"></div>'
         '<p class="mod-note">%s</p></div>'
         % (esc(ds_h_t % n_all), esc(ds_intro),
            esc(ds_src_t % (asm.get("id", "—"), asm_digest[:12])),

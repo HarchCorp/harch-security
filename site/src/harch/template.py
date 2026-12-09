@@ -580,6 +580,57 @@ def hero_terminal(loc):
         "".join(rows), u(loc, "/pqc-scan"), esc(cta))
 
 # ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
+# CHANTIER 87 — le terminal du hero devient VIVANT (TerminalPlayer, main.js
+# 87.B) : machine à états idle → frappe → lignes enregistrées → verdict.
+# Honnêteté inchangée (70) : c'est une DÉMONSTRATION REPRÉSENTATIVE du
+# format de rapport réel, affichée comme telle — l'outil réel vit sur
+# /pqc-scan. Le replay est explicite ; prefers-reduced-motion rend tout
+# immédiatement.
+def terminal_v26(loc):
+    if loc == "fr":
+        titre_bar = ("démonstration", "représentative", "scan public")
+        typing = [{"t": "harch scan tls exemple.com", "c": "in"}]
+        lignes = [
+            {"t": "résolu 93.184.216.34 · poignée TLS 89 ms", "c": "ok"},
+            {"t": "protocole        TLS 1.3", "c": "dim"},
+            {"t": "échange de clé   X25519 — vulnérable au quantique", "c": "warn"},
+            {"t": "signature        RSA-2048 — vulnérable au quantique", "c": "warn"},
+            {"t": "hybride          X25519MLKEM768 — non proposé", "c": "dim"},
+            {"t": "verdict : à migrer avant 2030 · NIST IR 8547", "c": "in"},
+        ]
+        replay = "rejouer"
+        note = "exécution enregistrée · format du rapport réel — l'outil réel est derrière le bouton"
+        cta = "Scanner votre point de terminaison"
+    else:
+        titre_bar = ("representative", "demonstration", "public scan")
+        typing = [{"t": "harch scan tls example.com", "c": "in"}]
+        lignes = [
+            {"t": "resolved 93.184.216.34 · TLS handshake 89 ms", "c": "ok"},
+            {"t": "protocol         TLS 1.3", "c": "dim"},
+            {"t": "key exchange     X25519 — quantum-vulnerable", "c": "warn"},
+            {"t": "signature        RSA-2048 — quantum-vulnerable", "c": "warn"},
+            {"t": "hybrid           X25519MLKEM768 — not offered", "c": "dim"},
+            {"t": "verdict: migrate before 2030 · NIST IR 8547", "c": "in"},
+        ]
+        replay = "replay"
+        note = "recorded run · real report format — the real tool sits behind the button"
+        cta = "Scan your endpoint"
+    import json as _json
+    return ('<div class="v26-term" data-v26-term aria-label="%s">'
+            '<div class="v26-term__bar"><span class="v26-term__dots" aria-hidden="true">'
+            '<i></i><i></i><i></i></span><b>%s · %s · %s</b></div>'
+            '<div class="v26-term__body" data-v26-lines="%s" data-v26-typing="%s"></div>'
+            '<div class="v26-term__foot">'
+            '<button class="v26-term__replay" data-v26-replay type="button">%s ↻</button>'
+            '<span>%s</span>'
+            '<a class="btn btn-acid btn-sm" href="%s"><span>%s</span><span aria-hidden="true">↗</span></a>'
+            '</div></div>') % (
+        esc("%s %s %s" % titre_bar), esc(titre_bar[0]), esc(titre_bar[1]), esc(titre_bar[2]),
+        esc(_json.dumps(lignes, ensure_ascii=False)), esc(_json.dumps(typing, ensure_ascii=False)),
+        esc(replay), esc(note), u(loc, "/pqc-scan"), esc(cta))
+
+
 def scan_report_demo(loc):
     """Chantier 71 — console de démonstration du format de rapport (page
     produit scanner). Fidèle au rendu réel de /pqc-scan (scan-host + tableau
