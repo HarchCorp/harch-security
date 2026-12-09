@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Yes — this is a full-screen navigation overlay (mobile menu) on a dark (near-black) background.\n\n**Header:**\n- Logo: \"Harch Security\" with a dotted-grid icon, left side\n- \"CLOSE ✕\" button, right side — clearly tappable\n\n**Menu body:**\n- \"NAVIGATION\" label with a small lime/yellow accent square, monospace uppercase styling\n- Eight numbered menu items (01–08): Post-quantum, Platform, Products, Solutions, Industries, Services, Learn, Company\n- Each row has a subtle divider line; the large (~24–28px) link text is white and easily readable, with generous row height (~48px) making targets comfortably tappable\n\n**Footer:**\n- \"PRIVACY POLICY\" and \"TERMS OF USE\" pinned at the bottom in small monospace caps\n\n**Layout assessment:** No obvious defects. Spacing is consistent, dividers align, numbers (small monospace, dimmed) sit neatly left of each label. The only minor notes: the lower half of the screen is empty space (acceptable, just sparse), and a hover/active state can't be verified from a static screenshot. Overall a clean, well-structured full-screen menu.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796850059,
+  "id": "2026121005005487edfc4952964728",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026121005005487edfc4952964728",
+  "usage": {
+    "completion_tokens": 261,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 480,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 741
+  }
+}

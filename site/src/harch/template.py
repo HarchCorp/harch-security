@@ -169,9 +169,8 @@ def _head(loc, path, title, desc):
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="preload" href="/assets/fonts/Archivo-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/SpaceGrotesk-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#0c0c0c">
 <link rel="stylesheet" href="/assets/css/main.css">
 </head>"""
@@ -458,32 +457,235 @@ def _nav(loc, path=""):
                  sub=("glossary · blog · docs" if loc == "en" else "glossaire · blog · docs"), role=_r_res) +
             '</nav>')
 
+# ---------------------------------------------------------------------------
+# CHANTIER 91 — A5 : bandeau advisory détachable. Le canal « push » unique,
+# réservé à ce qui compte : l'échéance réglementaire réelle (contenu sourcé
+# du centre PQC). Fermable, mémorisé (localStorage).
+def _advisory(loc):
+    if loc == "fr":
+        k = "Conseil"
+        t = ("IR 8547 du NIST final — RSA et ECC dépréciées après 2030, "
+             "interdites après 2035")
+        a = "lire les normes"
+        x = "Fermer le conseil"
+    else:
+        k = "Advisory"
+        t = ("NIST IR 8547 final — RSA and ECC deprecated after 2030, "
+             "disallowed after 2035")
+        a = "read the standards"
+        x = "Dismiss advisory"
+    return f"""<aside class="advisory" data-advisory>
+ <div class="advisory-in container">
+  <span class="advisory-k">{esc(k)}</span>
+  <p class="advisory-t"><a href="{u(loc, '/pqc/standards')}">{esc(t)} <span class="advisory-a">{esc(a)} ↗</span></a></p>
+  <button class="advisory-x" data-advisory-close type="button" aria-label="{esc(x)}" title="{esc(x)}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+ </div>
+</aside>"""
+
+# ---------------------------------------------------------------------------
+# CHANTIER 91 — A1 : header au repos = marque + 3 contrôles (Get started,
+# Search, Menu). Le menu à onglets disparaît : le contenu commence au-dessus
+# de la ligne de flottaison. La navigation globale vit dans l'overlay « The
+# Chain » (A2). Langue et thème restent des outils de première classe.
 def _header(loc, path=""):
     ui = C.UI[loc]
     other = "fr" if loc == "en" else "en"
     other_label = "FR" if other == "fr" else "EN"
-    # v23 pass 9 : pill flottante = liens centrés ; à droite, seul le petit
-    # split acide (Join us référence → notre « Get started »). Pas de loupe
-    # (Ctrl+K reste actif), pas de lien contact redondant.
-    # v25 (chantier 84, master §7) : le drawer est DENSIFIÉ — sous chaque
-    # entrée un sous-indice (.nav-sub), CTA Get started + Contact en bas,
-    # puis liens secondaires (scan gratuit, langue). La fermeture X
-    # reste le burger (aria-expanded), rendu X visible quand ouvert (CSS).
-    return f"""<header class="header">
-  <div class="header-in">
-    <a class="brand" href="{u(loc)}" aria-label="Harch Security">
-      {logo_svg(dark=True, small=True)}
-      <span class="brand-txt">Harch <i>Security</i></span>
-    </a>
-    <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><span></span><span></span><span></span></button>
-    <div class="nav-wrap" id="mainnav">{_nav(loc, path)}<div class="drawer-cta"><a class="btn btn-acid" href="{u(loc, '/get-started')}"><span>{esc(ui['topbar']['get_started'])}</span></a><a class="btn btn-outline" href="{u(loc, '/contact')}"><span>{esc(ui['buttons']['contact'])}</span></a></div><div class="drawer-links"><a href="{u(loc, '/pqc-scan')}"><span>{esc('Free TLS scan' if loc == 'en' else 'Scan TLS gratuit')}</span></a><a href="{u(other, path)}" lang="{other}" hreflang="{other}"><span>{esc(other_label)}</span></a></div></div>
-    <div class="header-cta">
-      <button class="theme-toggle" data-theme-toggle type="button" aria-pressed="false" aria-label="{esc(ui.get('theme_toggle_aria', 'Toggle light theme'))}"><span class="theme-toggle-dot" aria-hidden="true"></span></button>
-      <a class="lang-switch" href="{u(other, path)}" lang="{other}" hreflang="{other}" aria-label="{esc(ui['lang_switch_aria'])}">{esc(other_label)}</a>
-      <a class="btn btn-acid" href="{u(loc, '/get-started')}"><span>{esc(ui['topbar']['get_started'])}</span></a>
-    </div>
+    if loc == "fr":
+        search_l = "Recherche"; menu_l = "Menu"
+        meta = "cryptographie post-quantique, conçue de bout en bout"
+    else:
+        search_l = "Search"; menu_l = "Menu"
+        meta = "post-quantum cryptography, engineered end to end"
+    return f"""<header class="hdr">
+ <div class="hdr-in container">
+  <a class="hdr-brand" href="{u(loc)}" aria-label="Harch Security — {esc(ui['home'])}">
+    {logo_svg(dark=True, small=True)}
+    <span class="hdr-brand-txt">Harch <em>Security</em><span class="hdr-meta">{esc(meta)}</span></span>
+  </a>
+  <div class="hdr-ctl">
+   <a class="hdr-lang lang-switch" href="{u(other, path)}" lang="{other}" hreflang="{other}" aria-label="{esc(ui['lang_switch_aria'])}">{esc(other_label)}</a>
+   <button class="theme-toggle" data-theme-toggle type="button" aria-pressed="false" aria-label="{esc(ui.get('theme_toggle_aria', 'Toggle light theme'))}"><span class="theme-toggle-dot" aria-hidden="true"></span></button>
+   <button class="hdr-btn" data-search-open type="button">{esc(search_l)}</button>
+   <a class="hdr-btn hdr-btn--solid" href="{u(loc, '/get-started')}"><span>{esc(ui['topbar']['get_started'])}</span></a>
+   <button class="hdr-btn hdr-btn--menu" data-open-nav aria-expanded="false" aria-controls="navov" type="button">{esc(menu_l)}<span class="menu-g" aria-hidden="true"><i></i><i></i></span></button>
   </div>
+ </div>
 </header>"""
+
+# ---------------------------------------------------------------------------
+# CHANTIER 91 — A2 : l'overlay « The Chain ». La navigation globale devient
+# un moment éditorial plein écran : 3 colonnes (items échelle display avec
+# sous-listes ↳ / preuve vivante du registre / quick links) + bandeau de
+# gouvernance. Toutes les entrées pointent vers des pages construites —
+# données réelles du dépôt (GROUPS/SOLUTIONS/INDUSTRIES/SERVICES, ancres
+# M1–M4, compteurs /proof). ESC ferme, focus géré au clavier (main.js).
+def _nav_overlay(loc, path=""):
+    ui = C.UI[loc]; f_ = ui["footer"]
+    other = "fr" if loc == "en" else "en"
+    other_label = "FR" if other == "fr" else "EN"
+    L = loc == "fr"
+
+    def _cur(prefix):
+        p = path or ""
+        return p == prefix or p.startswith(prefix + "/")
+
+    def _sub_li(label, href):
+        return '<li><a href="%s"><span class="n" aria-hidden="true">↳</span>%s</a></li>' % (
+            esc(u(loc, href)), esc(label))
+
+    def _item(n, t, href, sub_items, cur=False):
+        cur_a = ' aria-current="true"' if cur else ""
+        subs = ""
+        if sub_items:
+            subs = '<ul class="nav-ov-sub">%s</ul>' % "".join(
+                _sub_li(st, h) for st, h in sub_items)
+        return (
+            '<li class="nav-ov-it%s">'
+            '<a class="nav-ov-a" href="%s"%s>'
+            '<span class="nav-ov-n" aria-hidden="true">%s</span>'
+            '<span class="nav-ov-t">%s</span></a>%s</li>'
+        ) % (" is-cur" if cur else "", esc(u(loc, href)), cur_a, n, esc(t), subs)
+
+    # — sous-listes : données réelles du dépôt —
+    pqc_sub = [("The knowledge center", "Le centre de connaissances"),
+               ("Standards — FIPS 203/204/205", "Normes — FIPS 203/204/205"),
+               ("The migration timeline", "Le calendrier de la migration"),
+               ("Inside the algorithms", "Les algorithmes, en détail"),
+               ("AI cryptanalysis", "Cryptanalyse par IA"),
+               ("Regulation and deadlines", "Réglementation et échéances"),
+               ("Migration roadmap", "Feuille de route de migration"),
+               ("A TLS lab, step by step", "Laboratoire TLS pas à pas"),
+               ("Clouds, compared", "Clouds, comparés"),
+               ("FAQ", "FAQ")]
+    pqc_sub = [(v[1 if L else 0], "/pqc" if i == 0 else "/pqc/" + s)
+               for i, (v, s) in enumerate(zip(pqc_sub,
+                 ("", "standards", "timeline", "algorithms", "ai", "regulatory",
+                  "roadmap", "tutorial", "cloud", "faq")))]
+    plat_sub = [(v[1 if L else 0], h) for v, h in (
+        (("The transformation system", "Le système de transformation"), "/platform"),
+        (("M1 — CBOM Explorer", "M1 — Explorateur CBOM"), "/platform#m1"),
+        (("M2 — Dependency Path Walker", "M2 — Marcheur de chemins"), "/platform#m2"),
+        (("M3 — Governed Approval Flow", "M3 — Flux d'approbation gouverné"), "/platform#m3"),
+        (("M4 — Migration Sequencer", "M4 — Séquenceur de migration"), "/platform#m4"),
+        (("M5 — Live TLS Scanner", "M5 — Scanneur TLS en direct"), "/pqc-scan"),
+        (("Proof registry /proof", "Registre d'empreintes /proof"), "/proof"))]
+    prod_sub = [((("All products" if not L else "Tous les produits"), "/products"))] + [
+        (g[0 if not L else 1], "/products/" + slug) for slug, g in GROUPS.items()]
+    sol_sub = [((("All solutions" if not L else "Toutes les solutions"), "/solutions"))] + [
+        (s[loc]["title"], "/solutions/" + s["slug"]) for s in SOLUTIONS]
+    ind_sub = [((("All industries" if not L else "Tous les secteurs"), "/industries"))] + [
+        (i[loc]["title"], "/industries/" + i["slug"]) for i in INDUSTRIES]
+    svc_sub = [((("All services" if not L else "Tous les services"), "/services"))] + [
+        (s[loc]["title"], "/services/" + s["slug"]) for s in SERVICES]
+    learn_sub = [(v[1 if L else 0], h) for v, h in (
+        (("Glossary — %d terms" % len(GLOSSARY), "Glossaire — %d termes" % len(GLOSSARY)), "/resources/glossary"),
+        (("Blog", "Blog"), "/blog"),
+        (("Resources", "Ressources"), "/resources"),
+        (("Cryptographic Intelligence", "Intelligence cryptographique"), "/crypto-intelligence"),
+        (("The engagement method", "La méthode d'intervention"), "/method"))]
+    comp_sub = [(v[1 if L else 0], h) for v, h in (
+        (("About", "À propos"), "/about"),
+        (("Proof registry", "Registre d'empreintes"), "/proof"),
+        (("Pricing", "Tarifs"), "/pricing"),
+        (("Partners", "Partenaires"), "/partners"),
+        (("Newsroom", "Salle de presse"), "/newsroom"),
+        (("Careers", "Carrières"), "/careers"),
+        (("Contact", "Contact"), "/contact"),
+        (("Get started", "Démarrer"), "/get-started"))]
+
+    t_pqc = "Post-quantum" if not L else "Post-quantique"
+    t_plat = "Platform" if not L else "Plateforme"
+    t_learn = "Learn" if not L else "Apprendre"
+    t_comp = "Company" if not L else "Entreprise"
+
+    items = (
+        _item("01", t_pqc, "/pqc", pqc_sub, _cur("/pqc") or path == "/crypto-intelligence" or path == "/pqc-assessment" or path == "/pqc-scan") +
+        _item("02", t_plat, "/platform", plat_sub, _cur("/platform")) +
+        _item("03", ui["nav"]["products"], "/products", prod_sub, _cur("/products")) +
+        _item("04", ui["nav"]["solutions"], "/solutions", sol_sub, _cur("/solutions")) +
+        _item("05", ui["nav"]["industries"], "/industries", ind_sub, _cur("/industries")) +
+        _item("06", ui["nav"]["services"], "/services", svc_sub, _cur("/services")) +
+        _item("07", t_learn, "/resources", learn_sub, _cur("/resources") or path == "/blog" or path == "/method") +
+        _item("08", t_comp, "/about", comp_sub, _cur("/about") or _cur("/partners") or _cur("/newsroom") or _cur("/careers") or path == "/contact" or path == "/get-started"))
+
+    # — preuve vivante : compteurs réels des artefacts épinglés (viz87) —
+    proof_html = ""
+    try:
+        import viz87 as VZ
+        fb = VZ.facts_band_data()
+        if L:
+            pf_k = "Preuve — registre en direct"
+            pf_rows = [("actifs", fb["assets"]), ("relations", fb["relations"]),
+                       ("impacts", fb["impacts"]), ("chemins", fb["paths"]),
+                       ("contraintes", fb["constraints"]), ("packages", fb["packages"])]
+            pf_v = "Vérifier chaque artefact"
+            pf_scan = "Lancer le scan TLS gratuit"
+            pf_src = "comptés sur les artefacts sha256 épinglés"
+        else:
+            pf_k = "Proof — live register"
+            pf_rows = [("assets", fb["assets"]), ("relations", fb["relations"]),
+                       ("impacts", fb["impacts"]), ("paths", fb["paths"]),
+                       ("constraints", fb["constraints"]), ("packages", fb["packages"])]
+            pf_v = "Verify every artifact"
+            pf_scan = "Run the free TLS scan"
+            pf_src = "counted off the sha256-pinned artifacts"
+        dl = "".join('<div class="nav-ov-proof-n"><b>%s</b><span>%s</span></div>' % (n, l)
+                     for l, n in pf_rows)
+        proof_html = (
+            '<p class="nav-ov-k">%s</p>'
+            '<div class="nav-ov-proof-box">%s'
+            '<p class="nav-ov-proof-src">%s</p>'
+            '<a class="nav-ov-proof-cta" href="%s">%s ↗</a>'
+            '<a class="nav-ov-proof-cta nav-ov-proof-cta--scan" href="%s">%s ↗</a>'
+            '</div>') % (esc(pf_k), dl, esc(pf_src),
+                         esc(u(loc, "/proof")), esc(pf_v),
+                         esc(u(loc, "/pqc-scan")), esc(pf_scan))
+    except Exception:
+        proof_html = ""
+
+    # — quick links —
+    if L:
+        ql_k = "Liens rapides"
+        ql = [("Méthode", "/method"), ("Preuve", "/proof"), ("Tarifs", "/pricing"),
+              ("Glossaire", "/resources/glossary"), ("Blog", "/blog"),
+              ("Scan TLS gratuit", "/pqc-scan"), ("Contact", "/contact")]
+        gov_tag = "Harch Security — cryptographie post-quantique, conçue de bout en bout"
+        close_l = "Fermer"
+    else:
+        ql_k = "Quick links"
+        ql = [("Method", "/method"), ("Proof", "/proof"), ("Pricing", "/pricing"),
+              ("Glossary", "/resources/glossary"), ("Blog", "/blog"),
+              ("Free TLS scan", "/pqc-scan"), ("Contact", "/contact")]
+        gov_tag = "Harch Security — post-quantum cryptography, engineered end to end"
+        close_l = "Close"
+
+    return f"""<div class="nav-ov" id="navov" role="dialog" aria-modal="true" aria-label="Menu — The Chain" aria-hidden="true">
+ <div class="nav-ov-bar">
+  <div class="nav-ov-in container">
+   <span class="nav-ov-brand">{logo_svg(dark=True, small=True)}<span class="nav-ov-brand-t">Harch <em>Security</em></span></span>
+   <button class="nav-ov-close" data-close-nav type="button">{esc(close_l)}<span aria-hidden="true">×</span></button>
+  </div>
+ </div>
+ <div class="nav-ov-grid container">
+  <div class="nav-ov-main">
+   <p class="nav-ov-k">{'Navigation' if not L else 'Navigation'}</p>
+   <ul class="nav-ov-items">{items}</ul>
+  </div>
+  <div class="nav-ov-proof">{proof_html}</div>
+  <div class="nav-ov-quick">
+   <p class="nav-ov-k">{esc(ql_k)}</p>
+   <ul class="nav-ov-ql">{''.join('<li><a href="%s">%s</a></li>' % (esc(u(loc, h)), esc(t)) for t, h in ql)}<li><a class="lang-switch" href="{u(other, path)}" lang="{other}" hreflang="{other}">{esc(other_label)} — {'Français' if other == 'fr' else 'English'}</a></li></ul>
+  </div>
+ </div>
+ <div class="nav-ov-gov">
+  <div class="nav-ov-gov-in container">
+   <span>{esc(gov_tag)}</span>
+   <a href="{u(loc, '/privacy')}">{esc(f_['privacy'])}</a>
+   <a href="{u(loc, '/terms')}">{esc(f_['terms'])}</a>
+  </div>
+ </div>
+</div>"""
 
 # ---------------------------------------------------------------------------
 def breadcrumb(loc, trail):
@@ -1544,69 +1746,75 @@ def _site_chrome(loc):
 def _footer(loc, path=""):
     ui = C.UI[loc]; f_ = ui["footer"]; s = STRINGS[loc]
     other = "fr" if loc == "en" else "en"
-    # Chantier 69 — barre d'action mobile (DIRECTION-68 §5) : l'action utile
-    # n'est jamais à plus d'un geste. Libellés dans la langue de la page.
+    # CHANTIER 91 — A4 : le footer devient la CARTE RÉELLE du site (référence
+    # Palantir ~71 liens / 4 colonnes). Chaque entrée pointe vers une page
+    # construite — l'intégrité est vérifiée par test_build.sh. La barre
+    # d'actions mobile (A6, chantier 69) et la signature sha256 du build sont
+    # conservées : le site se prouve en continu.
     if loc == "fr":
-        m_scan = "Scan TLS gratuit"; m_contact = "Contact"
-    else:
-        m_scan = "Free TLS scan"; m_contact = "Contact"
-    # Signature C (DIRECTION-68 §3) : l'empreinte du BUNDLE de build — donnée
-    # réelle et vérifiable (chaque page du même build porte la même valeur ;
-    # recalcule : sha256 du main.css servi). Déterministe par construction.
-    global SITE_HASH
-    try:
-        SITE_HASH
-    except NameError:
-        import hashlib as _hl
-        SITE_HASH = _hl.sha256(open(os.path.join(os.path.dirname(__file__), 'assets', 'css', 'main.css'), 'rb').read()).hexdigest()[:16]
-    # v23 pass 9 (SCR-002) : footer référence = 6 colonnes ■
-    # NAVIGATE / JOIN US / LOCATIONS / LEGALS / PRESS / CERT.
-    if loc == "fr":
-        nav_h = "Naviguer"
-        col_nav = [("Produits", "/products"), ("Solutions", "/solutions"), ("Services", "/services"),
-                   ("Méthode", "/method"), ("Intelligence cryptographique", "/crypto-intelligence"),
-                   ("Préparation post-quantique", "/pqc"),
-                   ("Ressources", "/resources"), ("Secteurs", "/industries"), ("Partenaires", "/partners")]
-        comp_h = "Nous rejoindre"
-        col_comp = [("Carrières", "/careers"), ("Offres", "/pricing"),
-                    ("Évaluation PQC — tarifs publiés", "/pqc-assessment"),
-                    ("Scan TLS gratuit", "/pqc-scan"),
-                    ("Démarrer", "/get-started")]
-        loc_h = "Implantations"
-        loc_items = ["Maroc", "Global — à distance"]
-        leg_h = "Informations légales"
-        col_leg = [(f_["privacy"], "/privacy"), (f_["terms"], "/terms")]
-        support_h = "Entreprise"
-        col_support = [("Salle de presse", "/newsroom"), ("À propos", "/about"), ("Contact", "/contact"), ("Conformité", "/compliance")]
-        cert_h = "Normes"
-        cert_items = ["NIST CSF 2.0", "ISO/IEC 27001 — démarche alignée", "ANSSI PASSI — référentiel", "RGPD"]
+        m_scan = "Scan TLS gratuit"
         tag = "Sécurité d'entreprise — de bout en bout."
         legal = "HARCH SECURITY 2026 · TOUS DROITS RÉSERVÉS"
         credits = "IMAGES ET VIDÉOS : PHOENIX DUSTSTORM — CC BY 3.0 · IMPERIAL SAND DUNES — DOMAINE PUBLIC · CNC PLASMA — CC0"
         follow = "Suivre"
+        c1_h = "Post-quantique"
+        c1 = [("Le centre de connaissances", "/pqc"), ("Normes — FIPS 203/204/205", "/pqc/standards"),
+              ("Le calendrier de la migration", "/pqc/timeline"), ("Les algorithmes, en détail", "/pqc/algorithms"),
+              ("Cryptanalyse par IA", "/pqc/ai"), ("Réglementation et échéances", "/pqc/regulatory"),
+              ("Feuille de route de migration", "/pqc/roadmap"), ("Laboratoire TLS pas à pas", "/pqc/tutorial"),
+              ("Clouds, comparés", "/pqc/cloud"), ("Questions fréquentes", "/pqc/faq"),
+              ("Évaluation PQC — tarifs publiés", "/pqc-assessment"), ("Scan TLS gratuit", "/pqc-scan")]
+        c2_h = "Plateforme & produits"
+        c2 = [("Le système de transformation", "/platform"),
+              ("M1 — Explorateur CBOM", "/platform#m1"), ("M2 — Marcheur de chemins", "/platform#m2"),
+              ("M3 — Flux d'approbation", "/platform#m3"), ("M4 — Séquenceur de migration", "/platform#m4"),
+              ("M5 — Scanneur TLS en direct", "/pqc-scan"), ("Registre d'empreintes /proof", "/proof")] + [
+             (g[1], "/products/" + slug) for slug, g in GROUPS.items()]
+        c3_h = "Solutions"
+        c3 = [("Toutes les solutions", "/solutions")] + [(x[loc]["title"], "/solutions/" + x["slug"]) for x in SOLUTIONS]
+        c4_h = "Secteurs"
+        c4 = [("Tous les secteurs", "/industries")] + [(x[loc]["title"], "/industries/" + x["slug"]) for x in INDUSTRIES]
+        c5_h = "Services"
+        c5 = [("Tous les services", "/services")] + [(x[loc]["title"], "/services/" + x["slug"]) for x in SERVICES] + [
+             ("Assistance", "/support"), ("Conformité", "/compliance")]
+        c6_h = "Entreprise & savoir"
+        c6 = [("À propos", "/about"), ("La méthode d'intervention", "/method"), ("Preuve — /proof", "/proof"),
+              ("Tarifs", "/pricing"), ("Partenaires", "/partners"), ("Salle de presse", "/newsroom"),
+              ("Carrières", "/careers"), ("Contact", "/contact"), ("Démarrer", "/get-started"),
+              ("Glossaire — %d termes" % len(GLOSSARY), "/resources/glossary"), ("Blog", "/blog"),
+              ("Ressources", "/resources"), ("Intelligence cryptographique", "/crypto-intelligence")]
     else:
-        nav_h = "Navigate"
-        col_nav = [("Products", "/products"), ("Solutions", "/solutions"), ("Services", "/services"),
-                   ("Method", "/method"), ("Cryptographic Intelligence", "/crypto-intelligence"),
-                   ("Post-Quantum Readiness", "/pqc"),
-                   ("Resources", "/resources"), ("Industries", "/industries"), ("Partners", "/partners")]
-        comp_h = "Join us"
-        col_comp = [("Careers", "/careers"), ("Pricing", "/pricing"),
-                    ("PQC assessment — published fees", "/pqc-assessment"),
-                    ("Free TLS scan", "/pqc-scan"),
-                    ("Get started", "/get-started")]
-        loc_h = "Locations"
-        loc_items = ["Morocco", "Global — remote"]
-        leg_h = "Legals"
-        col_leg = [(f_["privacy"], "/privacy"), (f_["terms"], "/terms")]
-        support_h = "Company"
-        col_support = [("Newsroom", "/newsroom"), ("About", "/about"), ("Contact", "/contact"), ("Compliance", "/compliance")]
-        cert_h = "Standards"
-        cert_items = ["NIST CSF 2.0", "ISO/IEC 27001 — aligned program", "ANSSI PASSI — mapped", "GDPR"]
+        m_scan = "Free TLS scan"
         tag = "Enterprise security — end to end."
         legal = "HARCH SECURITY 2026 · ALL RIGHTS RESERVED"
         credits = "FOOTAGE & STILLS: PHOENIX DUSTSTORM — CC BY 3.0 · IMPERIAL SAND DUNES — PUBLIC DOMAIN · CNC PLASMA — CC0"
         follow = "Follow"
+        c1_h = "Post-quantum"
+        c1 = [("The knowledge center", "/pqc"), ("Standards — FIPS 203/204/205", "/pqc/standards"),
+              ("The migration timeline", "/pqc/timeline"), ("Inside the algorithms", "/pqc/algorithms"),
+              ("AI cryptanalysis", "/pqc/ai"), ("Regulation and deadlines", "/pqc/regulatory"),
+              ("Migration roadmap", "/pqc/roadmap"), ("A TLS lab, step by step", "/pqc/tutorial"),
+              ("Clouds, compared", "/pqc/cloud"), ("FAQ", "/pqc/faq"),
+              ("PQC assessment — published fees", "/pqc-assessment"), ("Free TLS scan", "/pqc-scan")]
+        c2_h = "Platform & products"
+        c2 = [("The transformation system", "/platform"),
+              ("M1 — CBOM Explorer", "/platform#m1"), ("M2 — Dependency Path Walker", "/platform#m2"),
+              ("M3 — Governed Approval Flow", "/platform#m3"), ("M4 — Migration Sequencer", "/platform#m4"),
+              ("M5 — Live TLS Scanner", "/pqc-scan"), ("Proof registry /proof", "/proof")] + [
+             (g[0], "/products/" + slug) for slug, g in GROUPS.items()]
+        c3_h = "Solutions"
+        c3 = [("All solutions", "/solutions")] + [(x[loc]["title"], "/solutions/" + x["slug"]) for x in SOLUTIONS]
+        c4_h = "Industries"
+        c4 = [("All industries", "/industries")] + [(x[loc]["title"], "/industries/" + x["slug"]) for x in INDUSTRIES]
+        c5_h = "Services"
+        c5 = [("All services", "/services")] + [(x[loc]["title"], "/services/" + x["slug"]) for x in SERVICES] + [
+             ("Support", "/support"), ("Compliance", "/compliance")]
+        c6_h = "Company & learn"
+        c6 = [("About", "/about"), ("The engagement method", "/method"), ("Proof — /proof", "/proof"),
+              ("Pricing", "/pricing"), ("Partners", "/partners"), ("Newsroom", "/newsroom"),
+              ("Careers", "/careers"), ("Contact", "/contact"), ("Get started", "/get-started"),
+              ("Glossary — %d terms" % len(GLOSSARY), "/resources/glossary"), ("Blog", "/blog"),
+              ("Resources", "/resources"), ("Cryptographic Intelligence", "/crypto-intelligence")]
     def soc(net, label, d):
         return ('<a class="footer-soc" href="https://%s.com/harchsecurity" target="_blank" rel="noopener" aria-label="%s">'
                 '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">%s</svg></a>' % (net, label, d))
@@ -1618,20 +1826,26 @@ def _footer(loc, path=""):
     def col(title, links):
         return '<div class="footer-col"><p class="footer-h">%s</p><ul>%s</ul></div>' % (
             esc(title), "".join('<li><a href="%s">%s</a></li>' % (u(loc, h), esc(t)) for t, h in links))
-    def col_txt(title, items):
-        return ('<div class="footer-col footer-col--txt"><p class="footer-h">%s</p><ul>%s</ul></div>' % (
-            esc(title), "".join('<li>%s</li>' % esc(x) for x in items)))
-    return f"""<footer class="footer">
+    # Signature C : l'empreinte du BUNDLE de build — donnée réelle et
+    # vérifiable (sha256 du main.css servi), déterministe par construction.
+    global SITE_HASH
+    try:
+        SITE_HASH
+    except NameError:
+        import hashlib as _hl
+        SITE_HASH = _hl.sha256(open(os.path.join(os.path.dirname(__file__), 'assets', 'css', 'main.css'), 'rb').read()).hexdigest()[:16]
+    gs = esc(ui['topbar']['get_started'])
+    return f"""<footer class="footer footer--map">
  <div class="container">
   <div class="footer-grid">
    <div class="footer-brand">{logo_svg(dark=True)}<p class="footer-brand-name">Harch <span>Security</span></p><p class="footer-tag">{esc(tag)}</p><p class="footer-mail"><a href="mailto:{esc(s['topbar_email'])}">{esc(s['topbar_email'])}</a></p><div class="footer-soc-block">{soc_row}</div></div>
-   <div class="footer-cols">
-   {col(nav_h, col_nav)}
-   {col(comp_h, col_comp)}
-   {col_txt(loc_h, loc_items)}
-   {col(leg_h, col_leg)}
-   {col(support_h, col_support)}
-   {col_txt(cert_h, cert_items)}
+   <div class="footer-cols footer-cols--map">
+   {col(c1_h, c1)}
+   {col(c2_h, c2)}
+   {col(c3_h, c3)}
+   {col(c4_h, c4)}
+   {col(c5_h, c5)}
+   {col(c6_h, c6)}
    </div>
   </div>
   <div class="footer-legal">
@@ -1648,8 +1862,14 @@ def _footer(loc, path=""):
 </footer>
 <div class="mobile-actionbar" data-mobile-actionbar>
  <a class="mobile-actionbar-b mobile-actionbar-primary" href="{u(loc, '/pqc-scan')}"><span>{esc(m_scan)}</span></a>
- <a class="mobile-actionbar-b mobile-actionbar-secondary" href="{u(loc, '/contact')}"><span>{esc(m_contact)}</span></a>
+ <a class="mobile-actionbar-b mobile-actionbar-secondary" href="{u(loc, '/get-started')}"><span>{gs}</span></a>
 </div>"""
+
+
+
+
+
+
 
 # ---------------------------------------------------------------------------
 LD_ORG = ('{"@context":"https://schema.org","@type":"Organization","name":"Harch Security",'
@@ -1716,9 +1936,11 @@ def page(loc, path, title, desc, body, trail, is_home=False, ld=None, scene=None
     return f"""<!DOCTYPE html>
 <html lang="{loc}">
 {head}
-<body class="v23{' home-hero' if is_home else ''}{' pg-blog' if path == '/blog' else ''}" data-scene="{sc}">
+<body class="v23 f88 f91{' home-hero' if is_home else ''}{' pg-blog' if path == '/blog' else ''}" data-scene="{sc}">
 <a class="skip" href="#main">{esc(ui['skip'])}</a>
+{_advisory(loc)}
 {_header(loc, path)}
+{_nav_overlay(loc, path)}
 <main id="main" tabindex="-1">
 {breadcrumb(loc, trail) if trail else ''}
 {body}

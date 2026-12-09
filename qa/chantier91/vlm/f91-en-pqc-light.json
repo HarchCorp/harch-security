@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Light Theme Review — Harch Security\n\n## Verdict: ❌ Multiple contrast failures, mostly in the advisory band and CTA\n\n---\n\n## 1) Top advisory band + header\n\n| Item | Status | Notes |\n|---|---|---|\n| Advisory body text (\"NIST IR 8547 final — RSA and ECC…\") | ✅ Pass | Dark gray on cream, legible |\n| \"ADVISORY\" label | ❌ **Fail** | Pale yellow-green text on cream — almost invisible |\n| \"Read the standards →\" link | ❌ **Fail** | Same pale yellow on light band; unreadable, and it's the actionable link |\n| Close (×) button | ✅ Pass | Dark on light |\n| Logo + brand name | ✅ Pass | Dark dots/text on paper background |\n| Tagline (\"POST-QUANTUM CRYPTOGRAPHY…\") | ✅ Pass | Light but acceptable weight/color |\n| FR / SEARCH / MENU | ✅ Pass | Dark on cream |\n| GET STARTED button | ⚠️ Marginal | Light gray button on cream band; low contrast between button and background — border is faint, affordance weak |\n| Theme toggle (dot) | ✅ Pass | Visible dark dot |\n\n## 2) Other contrast failures (outside the header)\n\n- **❌ CTA banner** (bottom right): light/white text \"Scan a TLS endpoint — free\" on a bright lime/chartreuse background — **fails WCAG contrast** (~1.6:1). The arrow square inside it is nearly invisible too.\n- **❌ Pagination \"01\"** (bottom right, next to the \"01\" chip): yellow-green numeral on near-white background — barely visible.\n- ⚠️ \"01\" chip (bottom left) is okay but low-emphasis.\n\n## 3) Overall light theme quality\n\n**Good:**\n- Hero title, breadcrumb, body paragraph, and \"KNOWLEDGE CENTER\" label all have strong dark-on-light contrast.\n- Consistent paper/cream palette, clean typography, generous spacing.\n\n**Defect list (summary):**\n1. Advisory band: \"ADVISORY\" label — illegible pale yellow on cream.\n2. Advisory band: \"Read the standards →\" link — illegible; CTA is invisible.\n3. Hero CTA banner: white-on-lime text fails contrast; arrow icon invisible.\n4. Pagination \"01\": pale yellow on white, invisible.\n5. GET STARTED button: insufficient distinction from background (border/contrast).\n\n**Recommendation:** use a dark ink or deep olive color for yellow-accent text on light backgrounds (reserve the lime only for large solid surfaces with dark text on it), and darken the CTA banner text to near-black.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796850122,
+  "id": "2026121005015203ba5c287688436a",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026121005015203ba5c287688436a",
+  "usage": {
+    "completion_tokens": 580,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1951,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2531
+  }
+}

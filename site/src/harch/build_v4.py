@@ -1434,7 +1434,11 @@ def render_proof(loc):
     live_html = '<div class="psvc-list">%s</div>' % "".join(
         '<a class="psvc-row" href="%s"><h3>%s</h3><p>%s</p>'
         '<span class="row-arrow" aria-hidden="true">↗</span></a>'
-        % (esc(u(loc, href)), esc(t), esc(d)) for t, d, href in live_rows)
+        # f91 fix : « Cette page elle-même » doit pointer vers l'ancre
+        # #pinned DE la page /proof — pas vers l'accueil. Une ancre seule
+        # ne doit pas passer par u() (défaut trouvé par le vérificateur
+        # d'intégrité : /en#pinned était mort).
+        % (esc(href if href.startswith("#") else u(loc, href)), esc(t), esc(d)) for t, d, href in live_rows)
     bat_html = ('<table class="v26-ledger"><tbody>%s</tbody></table>') % "".join(
         '<tr><td><code>%s</code></td><td>%s</td></tr>' % (esc(c), esc(d)) for c, d in bat_rows)
     bound_html = '<ul class="use-list">%s</ul>' % "".join(

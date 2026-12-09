@@ -1657,7 +1657,10 @@ def render_product(loc, p):
     sols = solutions_using(loc, p["slug"])
     sib = [q for q in PRODUCTS if q["group"] == p["group"] and q["slug"] != p["slug"]][:4]
     if sols or sib:
-        left = [(t, h) for t, h in sols][:4]
+        # f91 fix : solutions_using() rend des chemins sans préfixe de
+        # locale — le lien SVG doit passer par u() comme la colonne droite
+        # (défaut trouvé par le vérificateur d'intégrité des liens).
+        left = [(t, u(loc, h)) for t, h in sols][:4]
         right = [(q[loc]["title"], u(loc, "/products/" + q["slug"])) for q in sib]
         dep = V88.dep_map(loc, d["title"], left, right)
         body += section(dep_k, '<figure class="v26-figure">%s</figure>' % dep,
@@ -3369,7 +3372,7 @@ def main():
     # configuration de production.
     # static assets from the generator's own assets/ (shipped with the repo)
     import shutil
-    for sub in ("css", "js", "video"):
+    for sub in ("css", "js", "video", "fonts"):
         src = os.path.join(BASE, "assets", sub)
         dst = os.path.join(OUT, "assets", sub)
         if not os.path.isdir(src):

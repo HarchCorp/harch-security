@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "## Verdict: NOT Palantir-grade. Multiple blocking defects.\n\n### 1. Header / Overlay status\n- **The new minimal header is NOT rendering.** Below the advisory band (~y=45) there is only a floating fragment of monospace text — \"POST-QUANTUM CRYPTOGRAPHY, ENGINEERED END TO END\" at top-left (~x=140, y=48) — sitting directly on the photo with no bar, no brand mark, no FR/theme/Search/\"Get started\"/Menu controls visible anywhere. Either the header collapsed to zero height, or it's rendering transparent and its controls are missing entirely. This is a blocker: primary navigation is unreachable.\n- The advisory band itself renders acceptably: \"ADVISORY\" in yellow-green micro-caps letter-spaced, message in white mono, \"read the standards ↗\" link, ✕ close at far right (~x=1383). Bar height ~44px, baseline alignment fine. Contrast of white-on-near-black is good; the yellow label on dark is fine.\n\n### 2. Overlap / clipping / layout defects\n- **Hero text ghosting/double-exposure**: \"POST-QUANTUM SECURITY ENGINEERED\" has a visible offset echo/shadow behind every glyph (see fringing under \"POST-QUANTUM\", \"SECURITY\"). Looks like a duplicated text layer or bad text-shadow — sloppy, immediately noticeable.\n- **Orphaned eyebrow**: the \"POST-QUANTUM CRYPTOGRAPHY, ENGINEERED END TO END\" micro-caps line is stranded at the top of the viewport, far from its headline — its parent container clearly lost its header offset. Defect at (140, 45–55).\n- **Subheadline alignment broken**: \"from NIST FIPS 203/204/205 to a live TLS scan — / the migration, engineered end to end\" is centered while the headline is centered but the arrow-line \"↘ ENGINEERED\" is left-flush — three different alignment systems in one block. Pick one.\n- **Arrow glyph mismatch**: \"↘ ENGINEERED\" arrow is oversized and baseline-shifted (sits low vs. cap height).\n- **\"Scan one endpoint free\" button (~245–597, 605–684)**: the dark arrow square inside is right-shifted, leaving asymmetric padding (~35px left of text vs. large dead zone); label not centered in remaining space.\n- **\"PQC assessment — published fees\" button (~204–640, 700–775)**: low-contrast ghost outline, its dark arrow chip **clips over the button's right edge** and the whole control looks semi-transparent/broken — possibly mid-animation, but as-rendered it's a defect.\n- **Terminal card (right, 842–1396, 308–690)**: mostly empty black body with a single line \"harch scan tl\" floating at top — reads as unfinished/broken content. \"replay ↺\" pill and the caption line crowd the footer; the two CTA rows (\"Scan one endpoint free\" and the card's \"Scan your endpoint\") are near-duplicates stacked in the same viewport — redundant hierarchy.\n- Headline \"ENGINEERED\" nearly touches card's left edge column grid; left column width (text block ends ~x=640, card starts 842) leaves a dead gutter.\n\n### 3. Typography\n- Display font: condensed grotesque, all-caps, tight tracking — conceptually right for the Palantir benchmark, but the **double-shadow rendering destroys its crispness**. Palantir type is razor-clean; this looks like a bad WebGL/canvas text pass.\n- Micro-caps labels (ADVISORY, eyebrow, terminal chrome \"representative · demonstration · public scan\") are good: mono, letter-spaced ~0.15em, correct scale.\n- Subheadline gray on busy sky photo is marginal contrast (~3:1) — will fail WCAG on lighter frames.\n\n### 4. Overall\nConcept (mono labels, terminal motif, chartreuse accent, full-bleed photo) is credible Palantir-adjacent. Execution is not: missing header = blocker; ghosted type and the broken second CTA are shippable defects; terminal card is 80% empty. Fix header render, kill the text shadow, rebuild the two CTAs, populate the terminal.",
+        "reasoning_content": "The screenshot shows the advisory band but NOT the header — it's missing/cut off. Also text ghosting/double exposure artifacts on hero text, button issues.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796849869,
+  "id": "2026121004573060b8cde50e7a41c4",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026121004573060b8cde50e7a41c4",
+  "usage": {
+    "completion_tokens": 959,
+    "completion_tokens_details": {
+      "reasoning_tokens": 34
+    },
+    "prompt_tokens": 2066,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3025
+  }
+}
