@@ -58,3 +58,39 @@ bash scripts/capture_91.sh                         # 19 captures (états interac
 ```
 
 Preuves : `qa/chantier91/` (captures baseline 6 + f91 19 + dom_facts.json + 15 VLM consolidées) · scripts : `capture_91.sh`, `dom_facts_91.sh` (repo) + `apply_f91_css.py`, `f91_css.py`, `check_f91_links.py` (sandbox, source de la couche CSS injectée par marqueur idempotent `==[f91]==` dans main.css).
+
+---
+
+# PHASE 2 — la composition du héros home (même session)
+
+## Ce qui a été livré
+
+Le bloc héros passe de « trois systèmes d'alignement dans un écran » à **un seul axe gauche éditorial** (référence : VLM « Palantir never mixes alignment axes within one block — left-aligned stack would match the header ») :
+
+| Élément | Avant (v23) | Après (f91) |
+|---|---|---|
+| Titre 3 lignes | cascade décorative (marges nth-1 3vw / nth-3 1.6vw) + bloc centré (text-align:center v23) | **un rail gauche unique** — les 3 boîtes .hl mesurées à x=43 (DOM), la flèche acide inline reste la seule signature (SCR-004) |
+| Sous-titre 2 lignes | align-items:center (v23) — ligne 2 flottante à x=96 | **align-items:flex-start** — [43,43] (DOM) |
+| Paire CTA | centrée (justify-content:center v23), texte du bouton acide en ivoire (défaut light préexistant), cellule flèche hétérogène | **rail gauche** [43,43] (DOM), flèches PLATES currentColor identiques (mask), primaire acide à texte encre (#141311, AA), secondaire contour à texte ivoire — dans les DEUX thèmes |
+| Bouton du terminal | DEUX flèches (↗ inline v26 + cellule ::after v23) | une seule (la cellule se retire dans le terminal, le ↗ mono reste) |
+
+## Défauts réels trouvés et corrigés (3 boucles VLM + mesure DOM)
+
+| # | Défaut | Preuve | Correction |
+|---|---|---|---|
+| 7 | Le bloc entier était centré par v23 (text-align:center + align-items:center + justify-content:center) malgré margin-left:0 — mesure DOM : lignes à x=[213,303,247] | getComputedStyle + getBoundingClientRect | overrides f91 : text-align/align-items/justify-content → flex-start partout |
+| 8 | Sous-titre ligne 2 indentée (x=96 vs 43) — v23 .hero-sub{align-items:center} | DOM | .f91 .hero-home .hero-sub{align-items:flex-start} → [43,43] |
+| 9 | Paire CTA centrée (x=240/196) — v23 .hero-home .hero-cta{justify-content:center} (ligne 2295) | DOM | .f91 .hero-home .hero-cta{justify-content:flex-start} → [43,43] |
+| 10 | **Light préexistant** : bouton acide en texte IVOIRE sur lime (2:1) et outline en texte ENCRE sur la vidéo sombre — le héros home reste sombre dans les deux thèmes, mais le remap light des alias s'appliquait quand même | getComputedStyle (rgb(242,239,233) sur acide) | couleurs explicites par thème : acide = #141311 toujours ; outline = #f3f1ec en light — vérifié rgb(20,19,17)/rgb(243,241,236) |
+| 11 | **Bouton terminal à double flèche** (préexistant depuis 87 : le ↗ inline + la cellule ::after) | VLM crop + DOM | .f91 .hero-art .btn::after{display:none} |
+
+Leçon de méthode consignée : les positions x rapportées par VLM sont souvent approximatives (3 fausses alertes réfutées par getBoundingClientRect : « CTA orphelin à 240 » était 43 après correction, « hauteurs 78 vs 66px » étaient 81/81, « ligne 1 à x=67 » avait son seul enfant à x=43) — chaque allégation VLM est tranchée par mesure DOM, les vrais défauts sont corrigés, les fausses alertes sont refusées avec preuve.
+
+## Verdict final VLM (héros)
+
+- **« One left rail? ✅ » / « CTA pair coherent? ✅ » / « Terminal button single arrow? ✅ »**
+- **Score global : 8.5–9/10** — « The dark hero with photographic background + heavy left-weighted typography is very Palantir » ; « The terminal panel showing a live scan is excellent — credible, specific, memorable » ; « Advisory ticker bar is a strong, authentic detail »
+
+## Batteries re-passées après la phase 2
+
+build 336 · faits DOM 16/16 (0 console, 0 overflow) · liens internes 0 mort · test_build 13/13 · FR vérifié (capture fr-home-hero-final) · mobile vérifié (m-home-hero-final, rail maintenu à 390px)

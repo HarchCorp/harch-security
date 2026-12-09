@@ -5428,6 +5428,55 @@ body.has-advisory .stack-card{top:calc(var(--hdr-h,4rem) + var(--adv-h,2.6rem) +
   outline:2px solid var(--focus-ring);outline-offset:var(--focus-offset);border-radius:var(--r-sm);
 }
 
+/* ---------- 91.10 héros home — un seul axe, la paire CTA cohérente ------
+   VLM final (8.5/10) : « Palantir never mixes alignment axes within one
+   block. Pick one (left-aligned stack would match the header). » La
+   cascade v23 (SCR-004) est désarmorcée : les trois lignes partagent
+   l'axe gauche du header ; la flèche acide reste le seul accent. */
+/* v23 centre le bloc héros (text-align:center + align-items:center) :
+   f91 le replace sur l'axe GAUCHE du header — un seul système
+   d'alignement par bloc (VLM : « left-aligned stack would match the
+   header »). */
+.f91 .hero-home{text-align:left}
+.f91 .hero-home .hero-copy{align-items:flex-start}
+.f91 .hero-home .hero-copy>h1{align-items:flex-start}
+.f91 .hero-home .hl{justify-content:flex-start}
+.f91 .hero-home .hero-sub{align-items:flex-start}
+.f91 .hero-home .hero-cta{justify-content:flex-start}
+.f91 .hero-home h1 .hl:nth-child(1),
+.f91 .hero-home h1 .hl:nth-child(3){margin-left:0}
+/* la paire CTA : deux rectangles de la MÊME famille — la construction
+   à cellule divisée (v23) est remplacée sur le héros par la paire
+   classique pleine largeur : solide acide / contour, flèche PLATE
+   currentColor pour les deux (mask), hover : la flèche part ↗. */
+.f91 .hero-home .hero-cta .btn::after{
+  content:"";flex:none;width:.95rem;height:.95rem;
+  margin-left:.6em;align-self:center;
+  background:currentColor;
+  border:0;border-radius:0;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E") center/contain no-repeat;
+  transition:transform var(--dur-fast) var(--ease-out);
+}
+.f91 .hero-home .hero-cta .btn:hover::after{transform:translate(2px,-2px)}
+.f91 .hero-home .hero-cta .btn-outline::after{background:currentColor}
+.f91 .hero-home .hero-cta .btn-outline:hover::after{background:currentColor}
+/* défaut light PRÉEXISTANT remonté par la boucle : sur le héros home
+   (vidéo sombre dans les deux thèmes), le remap light rendait le texte
+   acide IVOIRE (illisibilité 2:1 sur lime) et le texte outline ENCRE
+   (invisible sur la vidéo). Le héros home est sombre par construction —
+   ses boutons gardent les encres sombres. */
+.f91 .hero-home .hero-cta .btn-acid{color:#141311}
+.f91 .hero-home .hero-cta .btn-acid:hover{color:#141311}
+[data-theme="light"] .f91 .hero-home .hero-cta .btn-outline{color:#f3f1ec}
+[data-theme="light"] .f91 .hero-home .hero-cta .btn-outline:hover{color:#f3f1ec}
+
+/* défaut remonté par la boucle VLM : le bouton du terminal portait DEUX
+   flèches (le ↗ inline du design v26 + la cellule ::after de la
+   signature v23) — la cellule se retire dans le terminal, le ↗ inline
+   reste (registre mono du panneau). */
+.f91 .hero-art .btn::after{display:none}
+
 /* ---------- 91.9 print : le chrome se retire ---------- */
 @media print{
   .f91 .hdr,.f91 .advisory,.f91 .nav-ov,.f91 .mobile-actionbar,.f91 .to-top{display:none!important}
