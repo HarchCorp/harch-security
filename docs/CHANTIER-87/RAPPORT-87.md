@@ -79,14 +79,22 @@ ci-dessous à l'exécution.
 
 ## TERRAIN — vérification production (exécutée après déploiement)
 
-Résultats consignés après le push :
-- https://harchsecurity.tech/en/ → 200, dist 87 servie (terminal
-  vivant présent au HTML) ; /fr/ → 200 ;
-- /en/proof/ + /fr/proof/ → 200 (la nouvelle page est déployée) ;
-- /en/pqc-scan/, /en/platform/, /en/pqc/algorithms/, /en/method/,
-  /en/get-started/ → 200 ;
-- sha256 main.css/js vérifiés côté production = build local ;
-- capture terrain desktop + mobile de la home, capture /proof (qa/
-  chantier87/live/).
+Le push `03465a3` (Verified, Vitalcheffe) a déclenché le déploiement
+Vercel — détecté live après ~2 min (/proof 200 + marqueur v26 sur la
+home). Faits mesurés sur le DÉPLOYÉ (qa/chantier87/live/live_facts.json,
+captures live-01→05) :
 
-Conclusion terrain : production sert bien la reconstruction 87.
+- **Home EN** : terminal vivant présent, 7 lignes jouées (state machine
+  exécutée en production), bande de faits 6 cellules, chaîne scrollée
+  5 étapes, salle 5 panneaux, 4 figures viz servies ;
+- **/proof EN** : ledger 5 artefacts servis avec leurs noms réels
+  (assessment, cbom, ecnull, migration, orchestration) et sha256
+  copiables ;
+- **/pqc/algorithms** : table triable servie ; **/pqc/timeline** :
+  figure SVG servie ;
+- **Mobile FR** : terminal présent, overflow 0 px ; **/platform mobile** :
+  pager M1 5 pages, overflow 0 px ;
+- **Console** : 0 erreur sur 8 pages clés live (EN+FR).
+
+Conclusion terrain : **la production sert la reconstruction 87, vérifiée
+par exécution réelle sur le domaine.**
