@@ -116,11 +116,26 @@ relue, par écrit, avant l'envoi.
   fourni (protocole inchangé : auto-deploy Vercel, vérification live
   des faits clés EN+FR).
 
-## 5. Le terrain (production)
+## 5. Le terrain (production) — état consigné à la clôture du chantier
 
-Consigné ci-dessous à l'exécution après push :
-URLs clés 200 EN+FR ; familles reconstruites servies (chaînes, canvas,
-datasheets, quadrants visibles dans le HTML servi) ; consoles propres ;
-la comparaison Lighthouse production 66 ↔ 88 rejouée en conditions
-identiques (même binaire, mêmes presets, même base — résultat consigné
-dans qa/chantier88/lighthouse-summary-terrain.json).
+**Commit scellé localement** : `34723c4` (enfant direct de `38fa68e`,
+clôture 87). L'environnement d'exécution ne détient PAS le credential
+GitHub du fondateur (token non disponible dans cette session) : le push
+et le déploiement restent à conduire dès le token fourni.
+
+**Production mesurée à la clôture (elle sert la reconstruction 87)** :
+URLs clés 200 EN+FR (/, /fr/, /en/solutions/ransomware-defense,
+/fr/industries/healthcare, /en/proof — toutes 200) ; la couche f88 y
+est absente (0 occurrence — attendu : 88 non encore déployé).
+
+**Checklist terrain post-push (à exécuter telles quelles)** :
+1. `git push origin main` → auto-déploy Vercel ;
+2. re-vérifier les URLs clés 200 EN+FR **et** la présence des marqueurs
+   f88 dans le HTML servi (chaîne `f88-chain-track` sur un secteur,
+   `f88-mech` sur une solution, `f88-canvas` sur un service, la table
+   `data-v26-table` sur une capacité, `f88-quad` sur /pqc) ;
+3. `python3 qa/chantier88/lighthouse_88.py` avec
+   `BASE=https://harchsecurity.tech` — la comparaison officielle
+   66 ↔ 88 en conditions identiques, résultat consigné dans
+   `qa/chantier88/lighthouse-summary-terrain.json` ;
+4. captures terrain EN+FR + console 0 erreur sur 8 pages clés.
