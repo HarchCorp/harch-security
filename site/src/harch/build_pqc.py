@@ -286,7 +286,7 @@ def render_pqc_hub(loc):
         lis = "".join(
             '<li><a href="%s">%s <i>%s</i></a></li>' % (
                 u(loc, pqc_path(sg)), esc(PQC_TITLES[sg][loc]),
-                esc(PQC_DESCS[sg][loc][:60]))
+                esc(_cut(PQC_DESCS[sg][loc], 60)))
             for sg in slugs if sg in PQC_TITLES)
         q_cells.append(
             '<div class="f88-quad v26-r">'
