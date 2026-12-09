@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```json\n{\n  \"famille\": \"page institutionnelle / About (manifeste de mission)\",\n  \"composition\": \"asymétrique à deux voies en tête : titre géant aligné à gauche (~60% largeur) et phrase de mission en colonne droite (~30%), puis grande image héro pleine largeur débordant sous le pli ; densité faible, beaucoup d'espace blanc\",\n  \"sections\": [\n    {\n      \"titre\": \"Bandeau d'annonce\",\n      \"role\": \"notification / actualité\",\n      \"contenu\": \"bandeau noir pleine largeur : 'Read CEO Alex Karp's Letter to Shareholders' avec lien souligné et bouton de fermeture (×)\"\n    },\n    {\n      \"titre\": \"Navigation\",\n      \"role\": \"en-tête\",\n      \"contenu\": \"logo Palantir à gauche ; à droite bouton 'Get Started' encadré, icône recherche et icône menu hamburger dans des cadres séparés\"\n    },\n    {\n      \"titre\": \"Why We're Here\",\n      \"role\": \"titre héro + énoncé de mission\",\n      \"contenu\": \"titre display très grand ; à droite en plus petit : 'We believe in augmenting human intelligence, not replacing it.'\"\n    },\n    {\n      \"titre\": \"Image héro\",\n      \"role\": \"ancrage visuel / ambiance\",\n      \"contenu\": \"photographie atmosphérique vue au-dessus des nuages avec ciel dégradé sombre et léger rendu de réseau de lignes/points (motif graphique) superposé\"\n    }\n  ],\n  \"couleurs\": {\n    \"palette_observable\": [\n      \"#0a0a0a (estimé, bandeau)\",\n      \"#ffffff (estimé, fond)\",\n      \"#1a1a1a (estimé, texte)\",\n      \"#3a4a5c (estimé, ciel image)\",\n      \"#8a8a72 (estimé, voile beige image)\"\n    ],\n    \"fond\": \"blanc pur\",\n    \"accent\": \"aucune couleur d'accent — noir sur blanc uniquement\",\n    \"remarque\": \"palette quasi monochrome ; la couleur vient exclusivement de la photographie\"\n  },\n  \"typographie\": {\n    \"style\": \"sans-serif grotesque moderne, titres avec terminaisons légèrement arrondies/customisées\",\n    \"hierarchie\": \"contraste extrême : titre héro ~120px contre ~28px pour la mission, corps minimal\",\n    \"remarque\": \"la hiérarchie repose sur la taille et le blanc, pas sur le gras ni la couleur\"\n  },\n  \"media\": {\n    \"types\": \"photographie cinématographique pleine largeur, superposition de motif géométrique (réseau de nœuds)\",\n    \"traitement\": \"image immersive, cadrage panoramique, voile coloré désaturé, débordement sous le pli\"\n  },\n  \"interactif\": {\n    \"elements\": \"bandeau deffermable, lien souligné, bouton 'Get Started', icônes recherche et menu, bouton fermeture ×\",\n    \"etats\": \"états non observables sur capture statique ; soulignement du lien comme seul indicateur visible\"\n  },\n  \"distinctifs\": [\n    \"titre display monumental 'Why We're Here' comme signature typographique\",\n    \"absence totale de couleur d'accent : noir/blun + photo\",\n    \"énoncé de mission en colonne droite opposée au titre (tension asymétrique)\",\n    \"photographie évocatrice plutôt que captures produit ou photos d'équipe\",\n    \"motif discret de réseau/nœuds superposé à la photo\",\n    \"navigation minimaliste avec boutons à simple contour\"\n  ],\n  \"adaptation_harch\": \"Transposable à un site cybersécurité post-quantique : hero typographique monumental avec un énoncé de positionnement d'un seul tenant (ex. 'La cryptographie d'aujourd'hui ne survivra pas à demain') en colonne opposée ; palette monochrome noir/blanc sans accent, la couleur venant d'un visuel d'ambiance (visualisation de chiffrement, particules quantiques) plutôt que de clips produit ; grande image immersive pleine largeur sous le titre ; bandeau d'annonce défermable pour publication technique/rapport ; boutons à simple contour sans remplissage ; densité faible et blanc généreux pour signaler la crédibilité et la sobriété scientifique ; motif géométrique discret (réseaux, treillis) comme langage visuel reconnaissable\"\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796828135,
+  "id": "20261209225514071c11e9091d4aaf",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261209225514071c11e9091d4aaf",
+  "usage": {
+    "completion_tokens": 1025,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2095,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3120
+  }
+}

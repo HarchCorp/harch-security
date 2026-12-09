@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```json\n{\n  \"famille\": \"page index / hub d'offres produits (offres par industrie et cas d'usage)\",\n  \"composition\": \"Structure asymétrique à deux zones : en-tête éditorial avec très grand titre 'Offerings' à gauche et paragraphe d'introduction en colonne alignée à droite (~tiers droit). En dessous, liste verticale d'offres en lignes pleine largeur séparées par de fines règles horizontales. Chaque ligne suit une grille 3 colonnes : titre de l'offre à gauche (~40%), description courte au centre (~30%), lien 'Learn More' + flèche à droite (~25%). Densité faible, beaucoup d'espace négatif, rythme éditorial plutôt que grille de cartes.\",\n  \"sections\": [\n    {\n      \"titre\": \"Bandeau d'annonce\",\n      \"role\": \"notification éditoriale temporaire\",\n      \"contenu\": \"'Read CEO Alex Karp's Letter to Shareholders' avec lien souligné et bouton de fermeture (×) à droite\"\n    },\n    {\n      \"titre\": \"Navigation principale\",\n      \"role\": \"identité et actions globales\",\n      \"contenu\": \"Logo Palantir à gauche ; à droite bouton 'Get Started' encadré, icône recherche et icône menu (hamburger)\"\n    },\n    {\n      \"titre\": \"En-tête de page\",\n      \"role\": \"titre + proposition de valeur\",\n      \"contenu\": \"Très grand titre 'Offerings' à gauche ; paragraphe descriptif (plateformes pour secteurs public, privé et non-profit) en grande taille aligné en haut à droite\"\n    },\n    {\n      \"titre\": \"Liste des offres (industrie)\",\n      \"role\": \"index navigable des offres par secteur / cas d'usage\",\n      \"contenu\": \"Lignes répétées : '↳ Anti-Money Laundering' + description ('Transaction monitoring and threat intelligence to combat financial crime.') + 'Learn More →' ; ligne suivante visible ('Operationalize your customer data for an insights-driven bank of the future.') — pattern industrie defense, financial services, energy… attendu sous forme de lignes similaires\"\n    }\n  ],\n  \"couleurs\": {\n    \"palette_observable\": [\n      \"#1A1C1E (estimation, fond principal très sombre)\",\n      \"#FFFFFF (estimation, texte principal)\",\n      \"#B0B4B8 (estimation, texte secondaire / liens Learn More)\",\n      \"#F2F2F2 (estimation, règles horizontales)\"\n    ],\n    \"fond\": \"noir charbon légèrement désaturé (#1A1C1E estimé)\",\n    \"accent\": \"pas de couleur d'accent chromatique ; contraste blanc/noir seul, accent fonctionnel via soulignés et flèches\",\n    \"remarque\": \"monochrome strict, sobriété extrême, aucune couleur de marque visible\"\n  },\n  \"typographie\": {\n    \"style\": \"sans-serif grotesque moderne (proche Founders Grotesk / Neue Haas), terminaisons légèrement arrondies\",\n    \"hierarchie\": \"contrastée par la taille : titre h1 très display (~90px), intro en grande taille (~32px), titres d'offres moyens (~32px), descriptions et liens en petit (~16-18px) ; graisse régulière, peu de variations de weight\",\n    \"remarque\": \"le préfixe '↳' (flèche coudée) devant les titres d'offres crée un système typographique distinctif de liste\"\n  },\n  \"media\": {\n    \"types\": \"aucune image visible ; uniquement texte, icônes (loupe, hamburger, ×, flèches →) et règles horizontales\",\n    \"traitement\": \"iconographie minimale en trait fin monochrome, alignée aux lignes de texte\"\n  },\n  \"interactif\": {\n    \"elements\": \"liens 'Learn More' avec flèche, lien souligné dans le bandeau, bouton 'Get Started' outline, icônes recherche/menu, fermeture du bandeau\",\n    \"etats\": \"états non observables sur capture statique ; les liens grisés et soulignés suggèrent hover avec soulignement ou déplacement de flèche probable\"\n  },\n  \"distinctifs\": [\n    \"pattern de liste éditoriale en lignes pleine largeur avec règles fines, au lieu de cartes\",\n    \"préfixe '↳' systématique devant chaque offre\",\n    \"titre display géant à gauche + texte d'intro déporté en haut à droite (asymétrie maîtrisée)\",\n    \"monochrome total, zéro couleur d'accent\",\n    \"lien 'Learn More' systématiquement accompagné d'une flèche → alignée à droite de la ligne\",\n    \"grille de ligne cohérente : titre / description / action sur trois colonnes fixes\"\n  ],\n  \"adaptation_harch\": \"Transposable directement : index des offres Harch (post-quantique par industrie : defense, finance, énergie, télécoms) en lignes pleine largeur à règles fines plutôt qu'en cartes, avec grille fixe titre / description d'une phrase / 'En savoir plus →'. Adopter le fond sombre monochrome avec un seul accent discret pour signaler la cryptographie quantique, la typographie grotesque à hiérarchie par la taille, le préfixe distinctif en tête de chaque offre (variante du '↳', ex. glyph de clé ou qubit), et l'asymétrie du header (titre display géant + pitch déporté à droite). Ce pattern dense en blanc, sobre et éditorial convient à un positionnement technique B2B haut de gamme en cybersécurité.\"\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796827977,
+  "id": "20261209225232fa16845ae80344a7",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261209225232fa16845ae80344a7",
+  "usage": {
+    "completion_tokens": 1287,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2105,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3392
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```json\n{\n  \"famille\": \"Navigation mobile ouverte (menu plein écran / overlay)\",\n  \"composition\": \"Colonne unique verticale pleine largeur, densité faible et aérée ; logo en haut à gauche, liste de liens hiérarchisée par indentation (sous-liens avec flèches ↳), séparateurs horizontaux fins délimitant des zones (Navigation / Latest News), barre d'actions flottante en bas\",\n  \"sections\": [\n    {\n      \"titre\": \"En-tête\",\n      \"role\": \"Identification de marque\",\n      \"contenu\": \"Logo Palantir (icône + wordmark) en haut à gauche sur fond sombre\"\n    },\n    {\n      \"titre\": \"Label NAVIGATION\",\n      \"role\": \"Séparation sémantique / eyebrow label\",\n      \"contenu\": \"Micro-label en capitales espacées au-dessus de la liste de liens\"\n    },\n    {\n      \"titre\": \"Liens principaux et sous-liens\",\n      \"role\": \"Arborescence du site\",\n      \"contenu\": \"Sovereign AI ; sous-liens indentés avec glyphe ↳ : AIP, Foundry, Gotham, Ontology, Apollo ; puis Offerrings (Offerrings), Impact Studies, Documentation ; liens secondaires plus atténués : Careers, Newsroom, Palantir Explained (ce dernier très faible, possiblement en cours d'apparition)\"\n    },\n    {\n      \"titre\": \"Latest News\",\n      \"role\": \"Bloc d'actualités en pied de menu\",\n      \"contenu\": \"Label LATEST NEWS + lien NEWSROOM ↗ souligné, aperçu d'article 'THE TIMES, JUNE 9, 2026' partiellement visible\"\n    },\n    {\n      \"titre\": \"Barre d'actions flottante\",\n      \"role\": \"Actions globales persistantes\",\n      \"contenu\": \"Deux boutons carrés en bas à gauche (icône X / fermeture, icône loupe / recherche) et bouton 'Get Started' en bas à droite\"\n    }\n  ],\n  \"couleurs\": {\n    \"palette_observable\": [\n      \"#1a1d1f (estimé) fond sombre\",\n      \"#0f1112 (estimé) fond profond\",\n      \"#ffffff (estimé) texte principal\",\n      \"#8a8f94 (estimé) texte secondaire atténué\",\n      \"#3a3d40 (estimé) séparateurs / texte très faible\"\n    ],\n    \"fond\": \"Gris anthracite très sombre, quasi noir, uniforme (#1a1d1f estimé)\",\n    \"accent\": \"Blanc pur pour les liens actifs ; pas de couleur d'accent chromatique visible\",\n    \"remarque\": \"Palette strictement monochrome ; la hiérarchie repose uniquement sur l'opacité/luminance du texte et non sur la couleur\"\n  },\n  \"typographie\": {\n    \"style\": \"Sans-serif géométrique/humaniste moderne, graisse régulière, interlettrage légèrement large sur les labels\",\n    \"hierarchie\": \"3 niveaux visibles : micro-labels en capitales petites et espacées, liens principaux en grande taille (~20-24px estimé), sous-liens indentés de même taille mais avec glyphe ↳, liens secondaires en opacité réduite\",\n    \"remarque\": \"La taille des liens de navigation est inhabituellement grande pour un menu mobile, évoquant un style éditorial ; la dégressivité d'opacité (blanc → gris → gris très faible) suggère des états ou une animation d'entrée\"\n  },\n  \"media\": {\n    \"types\": \"Logo vectoriel, glyphes typographiques (↳, ↗), icônes de boutons (croix, loupe), amorce d'image/photo en bas coupée par le viewport\",\n    \"traitement\": \"Aucune image décorative dans le menu lui-même ; médias réservés au bloc d'actualités sous le pli\"\n  },\n  \"interactif\": {\n    \"elements\": \"Bouton de fermeture (X), bouton recherche, bouton CTA 'Get Started', lien externe NEWSROOM ↗, liste de liens cliquables\",\n    \"etats\": \"Gradation d'opacité des liens (actif/atténué/en cours de révélation), soulignement du lien externe, boutons à bordure fine sur fond sombre\"\n  },\n  \"distinctifs\": [\n    \"Sous-liens marqués par un glyphe ↳ au lieu d'un retrait seul ou d'un chevron\",\n    \"Hiérarchie exprimée par la luminance (opacité) plutôt que par la couleur ou la graisse\",\n    \"Micro-labels en capitales espacées (NAVIGATION, LATEST NEWS) comme rythme visuel\",\n    \"Barre d'actions flottante en bas : fermeture + recherche à gauche, CTA à droite, surmontant le contenu\",\n    \"Bloc d'actualités intégrée directement dans le menu avec citation de source presse\",\n    \"Menu occupant tout l'écran, esthétique éditorial/sombre très sobre, sans ombres ni rayons de boutons marqués\"\n  ],\n  \"adaptation_harch\": \"Transposable directement : menu mobile plein écran sur fond anthracite monochrome avec arborescence (solutions/plateformes en liens principaux, modules en sous-liens ↳), micro-labels en capitales pour rythmer (PRODUITS, RESSOURCES), hiérarchie par opacité plutôt que couleur (cohérent avec une identité sobriété/confiance), bloc 'dernières publications/recherches' en pied de menu avec lien externe ↗, barre flottante persistante associant recherche et CTA unique ('Demander une démo'). Convient à un site cybersécurité post-quantique : sobriété, densité faible, lisibilité forte, aucune couleur d'accent distrayante.\"\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796828383,
+  "id": "20261209225920fe71ec06ecd84d04",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261209225920fe71ec06ecd84d04",
+  "usage": {
+    "completion_tokens": 1346,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 660,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2006
+  }
+}

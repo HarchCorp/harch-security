@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```json\n{\n  \"famille\": \"page use-case / solution produit B2B (landing de cas d'usage)\",\n  \"composition\": \"mise en page asymétrique sur une grande colonne de gauche (~50%) pour le texte, capture produit grande à droite ; énorme titre pleine largeur en haut, densité faible à moyenne, beaucoup d'espace blanc, bandeau noir en tête pleine largeur\",\n  \"sections\": [\n    {\n      \"titre\": \"Bandeau annonce\",\n      \"role\": \"annonce corporate / callout\",\n      \"contenu\": \"'Read CEO Alex Karp's Letter to Shareholders' avec lien souligné et croix de fermeture\"\n    },\n    {\n      \"titre\": \"Header\",\n      \"role\": \"navigation et conversion\",\n      \"contenu\": \"logo Palantir à gauche, à droite bouton 'Get Started' encadré, icône recherche et menu hamburger dans des boîtes carrées séparées\"\n    },\n    {\n      \"titre\": \"Héros typographique\",\n      \"role\": \"titre de la page\",\n      \"contenu\": \"titre géant 'AIP for Asset Maintenance Scheduling' sur deux lignes, sans image, poids normal\"\n    },\n    {\n      \"titre\": \"Introduction\",\n      \"role\": \"résumé de valeur\",\n      \"contenu\": \"grand paragraphe de synthèse en corps important (lead) expliquant le bénéfice métier\"\n    },\n    {\n      \"titre\": \"Description + capture produit\",\n      \"role\": \"démonstration du cas d'usage\",\n      \"contenu\": \"colonne texte : paragraphe détaillé (client Jacobs, planificateurs, ordres de travail) puis liste 'Key Features' avec puces flèche (↳) et termes en gras ; colonne droite : capture d'interface de scheduling avec planning Gantt\"\n    }\n  ],\n  \"couleurs\": {\n    \"palette_observable\": [\n      \"#111111 (estimé)\",\n      \"#FFFFFF (estimé)\",\n      \"#2563EB (estimé, bleu UI produit)\",\n      \"#F59E0B (estimé, orange UI produit)\",\n      \"#16A34A (estimé, vert statut)\"\n    ],\n    \"fond\": \"blanc pur dominante, bandeau noir en tête\",\n    \"accent\": \"quasi aucun accent dans le chrome de la page ; la couleur vient exclusivement de la capture produit (bleus, orange, vert)\",\n    \"remarque\": \"palette volontairement monochrome côté marketing, la colorisation est déléguée aux captures d'application\"\n  },\n  \"typographie\": {\n    \"style\": \"sans-serif neo-grotesque (type Inter/Helvetica), graisse regular voire light pour le titre géant\",\n    \"hierarchie\": \"contrastée : titre énorme (~90px) > lead (~28px) > corps (~15px) ; hiérarchie interne par gras (termes clés) et puces ↳\",\n    \"remarque\": \"le titre n'est pas en bold : le contraste vient de la taille, pas de la graisse — signature typique du style éditorial minimal\"\n  },\n  \"media\": {\n    \"types\": \"capture d'écran produit haute résolution (interface de scheduling Gantt), aucun visuel stock ou illustration\",\n    \"traitement\": \"capture posée à plat sans ombre marquée ni cadre décoratif, fidèle à l'UI réelle (barres bleues/orange, timeline)\"\n  },\n  \"interactif\": {\n    \"elements\": \"lien textuel souligné, bouton 'Get Started', icônes recherche et menu, croix de fermeture du bandeau\",\n    \"etats\": \"états non observables sur capture statique ; le bouton principal est un outline (non rempli)\"\n  },\n  \"distinctifs\": [\n    \"titre géant en graisse regular occupant toute la largeur\",\n    \"design quasi monochrome où seule la capture produit porte la couleur\",\n    \"puces '↳' comme marqueur de liste de fonctionnalités\",\n    \"boutons CTA en outline plutôt que remplis\",\n    \"boute à deux colonnes asymétriques texte/capture\",\n    \"bandeau noir d'annonce corporate en tête\"\n  ],\n  \"adaptation_harch\": \"transposable : titre H1 très grand en graisse light pleine largeur, palette noir/blanc avec couleur réservée aux captures de l'interface Harch (dashboards post-quantique), captures produit réelles sans traitement décoratif, lead descriptif en gros corps, liste de fonctionnalités avec marqueurs ↳ et termes en gras, CTA outline sobre, bandeau noir d'annonce (rapport, threat intel) en tête — évoque rigueur, sérieux et confiance technique adaptés à la cybersécurité\"\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796828310,
+  "id": "2026120922580069fc5c702d394fa8",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026120922580069fc5c702d394fa8",
+  "usage": {
+    "completion_tokens": 1062,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2098,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3160
+  }
+}

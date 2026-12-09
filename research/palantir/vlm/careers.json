@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```json\n{\n  \"famille\": \"page carrières / recrutement (landing careers)\",\n  \"composition\": \"Agencement vertical, une seule colonne, très aéré. Barre d'annonce noire pleine largeur en haut, puis header avec logo + fil d'Ariane à gauche et CTA 'Get Started' + icônes recherche/menu à droite. Sous-header avec navigation secondaire en ligne (4 liens). Corps dominé par un titre héro typographique géant occupant presque tout l'espace, débordant sur les bords gauche et droit (texte tronqué 'PROBLEMS'), suggérant un bandeau défilant horizontal. Densité très faible, espace blanc généreux, asymétrie par débordement plutôt que par grille.\",\n  \"sections\": [\n    {\n      \"titre\": \"Barre d'annonce\",\n      \"role\": \"bannière promotionnelle / éditoriale\",\n      \"contenu\": \"Fond noir, lien souligné 'Read CEO Alex Karp's Letter to Shareholders', croix de fermeture à droite\"\n    },\n    {\n      \"titre\": \"Header principal\",\n      \"role\": \"identité et navigation globale\",\n      \"contenu\": \"Logo Palantir + fil d'Ariane '/ Careers' à gauche ; bouton 'Get Started' bordé, icône recherche et icône menu hamburger à droite\"\n    },\n    {\n      \"titre\": \"Navigation secondaire\",\n      \"role\": \"ancres internes de la page carrières\",\n      \"contenu\": \"Liens texte : Open Positions, Getting Hired, Students and Early Talent, Life at Palantir\"\n    },\n    {\n      \"titre\": \"Héro typographique\",\n      \"role\": \"accroche de marque / statement de recrutement\",\n      \"contenu\": \"Phrase monumentale en capitales 'NEED THE WORLD'S SMARTEST PEOPLE.' avec dégradé de gris vers la fin de ligne et flèche →, suivie d'un mot 'PROBLEMS' en gris très clair débordant hors écran (effet de scroll horizontal ou de teasing)\"\n    }\n  ],\n  \"couleurs\": {\n    \"palette_observable\": [\n      \"#000000 (estimé, barre d'annonce et titre)\",\n      \"#FFFFFF (estimé, fond principal)\",\n      \"#111111 (estimé, header/icônes)\",\n      \"#6B6B6B (estimé, texte secondaire / flèche)\",\n      \"#E8E8E8 (estimé, mot 'PROBLEMS' en très clair)\"\n    ],\n    \"fond\": \"blanc pur (#FFFFFF estimé), bandeau noir en tête\",\n    \"accent\": \"aucune couleur d'accent chromatique : le contraste noir/blanc et le gris jouent le rôle d'accent\",\n    \"remarque\": \"Monochrome strict, la hiérarchie est créée par les niveaux de gris et la taille, pas par la couleur\"\n  },\n  \"typographie\": {\n    \"style\": \"sans-serif grotesque neutre, proche Helvetica/Neue Haas, graisse bold pour le titre, regular pour la navigation\",\n    \"hierarchie\": \"extrême : titre héro géant (~150-200px) en capitales vs liens de nav compacts (~15px) ; le saut d'échelle est le principal dispositif hiérarchique\",\n    \"remarque\": \"La typo EST le design : pas d'illustration, la phrase en capitales avec dégradé d'opacité et flèche sert de visuel\"\n  },\n  \"media\": {\n    \"types\": \"aucune image, aucune photo, aucun pictogramme décoratif ; uniquement du texte, une flèche (→) et des icônes UI (loupe, hamburger)\",\n    \"traitement\": \"la ligne de titre est traitée comme une œuvre graphique : troncature volontaire, dégradé d'opacité (noir → gris clair), débordement hors cadre\"\n  },\n  \"interactif\": {\n    \"elements\": \"lien souligné dans la barre d'annonce, fil d'Ariane cliquable, 4 liens de nav secondaire, bouton 'Get Started' bordé, icônes recherche et menu, croix de fermeture\",\n    \"etats\": \"soulignement pour le lien actif/éditorial ; bouton CTA en style outline (fond blanc, bordure fine noire) ; pas d'états visibles de survol capturés\"\n  },\n  \"distinctifs\": [\n    \"Titre-monument : la typographie à très grande échelle remplace tout visuel\",\n    \"Débordement/troncature volontaire du texte hors du viewport (mot 'PROBLEMS' coupé)\",\n    \"Dégradé d'opacité sur la fin du titre + flèche indiquant un mouvement horizontal\",\n    \"Monochromatisme total, zéro couleur d'accent\",\n    \"Énorme respiration blanche, densité minimale\",\n    \"Barre d'annonce noire pleine largeur avec lien éditorial\",\n    \"CTA outline minimaliste plutôt que bouton plein\"\n  ],\n  \"adaptation_harch\": \"Transposable : assumé un design typographique monochrome noir/blanc avec un héro de type statement ('We secure the post-quantum era.') en capitales géantes, débordant légèrement du cadre avec dégradé d'opacité pour suggérer la profondeur ; une barre d'annonce noire pour contenu éditorial (livre blanc, note de recherche) ; navigation secondaire par ancres textuelles sobres (Technology, Threats, Platform, Careers) ; CTA en outline fin plutôt que bouton coloré ; aucune image décorative — la rigueur typographique et le blanc communiquent l'expertise technique, cohérent avec un positionnement cybersécurité post-quantique haut de gamme. Conserver l'absence de couleur d'accent ou introduire un unique accent froid discret pour différencier.\"\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796828114,
+  "id": "20261209225450de05274625654fce",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261209225450de05274625654fce",
+  "usage": {
+    "completion_tokens": 1334,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2093,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3427
+  }
+}

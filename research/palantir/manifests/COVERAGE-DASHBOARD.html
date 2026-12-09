@@ -1,0 +1,60 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<title>Coverage dashboard — Reconnaissance Palantir (Chantier 90)</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0c0c0c;color:#f3f1ec;margin:0;padding:28px}
+h1{font-size:26px;font-weight:400;letter-spacing:-.5px}
+h2{font-size:14px;font-weight:400;letter-spacing:2px;text-transform:uppercase;color:#8f8b82;margin-top:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.kpi{border:1px solid rgba(243,241,236,.14);padding:14px}
+.kpi .n{font-size:30px;font-weight:400;letter-spacing:-1px}
+.kpi .l{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#8f8b82;margin-top:4px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{border-bottom:1px solid rgba(243,241,236,.14);padding:7px 10px;text-align:left}
+a{color:#fcff55;text-decoration:underline}
+.lim{color:#c9c6bf;font-size:13px;line-height:1.5}
+</style></head><body>
+<h1>Coverage dashboard — Reconnaissance palantir.com (Chantier 90)</h1>
+<p class="lim">Compteurs réels mesurés sur le dépôt (fichiers existants), pas de statistiques décoratives.</p>
+
+<h2>Couverture</h2>
+<div class="grid">
+<div class="kpi"><div class="n">624</div><div class="l">URLs découvertes (sitemap)</div></div>
+<div class="kpi"><div class="n">21</div><div class="l">familles classées</div></div>
+<div class="kpi"><div class="n">38</div><div class="l">pages capturées + analysées</div></div>
+<div class="kpi"><div class="n">104</div><div class="l">captures totales (96 Palantir + 8 Harch courant)</div></div>
+<div class="kpi"><div class="n">0</div><div class="l">pages inaccessibles</div></div>
+</div>
+
+<h2>Captures Palantir par viewport</h2>
+<div class="grid">
+<div class="kpi"><div class="n">39</div><div class="l">desktop 1440×1000</div></div>
+<div class="kpi"><div class="n">20</div><div class="l">mobile 390×844</div></div>
+<div class="kpi"><div class="n">10</div><div class="l">tablet 768×1024</div></div>
+<div class="kpi"><div class="n">12</div><div class="l">pleines pages</div></div>
+<div class="kpi"><div class="n">15</div><div class="l">états d'interaction</div></div>
+</div>
+
+<h2>Analyses &amp; mesures</h2>
+<div class="grid">
+<div class="kpi"><div class="n">24</div><div class="l">analyses VLM</div></div>
+<div class="kpi"><div class="n">38</div><div class="l">jeux de faits DOM</div></div>
+<div class="kpi"><div class="n">16</div><div class="l">pages à tokens CSS mesurés</div></div>
+<div class="kpi"><div class="n">3</div><div class="l">sous-agents spécialisés</div></div>
+<div class="kpi"><div class="n">20</div><div class="l">livrables écrits</div></div>
+</div>
+
+<h2>Accès rapides</h2>
+<table>
+<tr><td><a href="../sitemap/CONTACT-SHEET.html">Contact sheet (96 captures navigables)</a></td><td>index visuel par catégorie</td></tr>
+<tr><td><a href="PALANTIR-SCREENSHOT-MANIFEST.csv">Manifest des captures (PS-001→PS-096)</a></td><td>métadonnées par capture</td></tr>
+<tr><td><a href="../inventory/PALANTIR-PAGE-INVENTORY.csv">Inventaire des 624 pages</a></td><td>37 lignes enrichies DOM</td></tr>
+<tr><td><a href="../analysis/VISUAL-COMPARISON-BOARDS.html">Planches comparatives Palantir ↔ Harch</a></td><td>7 paires côte à côte</td></tr>
+<tr><td><a href="../analysis/HARCH-DESIGN-TRANSLATION-MATRIX.md">Matrice de traduction Harch</a></td><td>24 patterns priorisés</td></tr>
+<tr><td><a href="../../../docs/CHANTIER-90/CHANTIER-90-FINAL-REPORT.md">Rapport final Chantier 90</a></td><td>gate décision + phase suivante</td></tr>
+</table>
+
+<h2>Limites déclarées</h2>
+<p class="lim">
+624 URLs découvertes, 38 capturées individuellement (échantillon représentatif des 21 familles — méthodologie dans le sitemap) · partnerships (29) et events (11) non capturés · /docs hors sitemap (entrée explorée uniquement) · 2 interactions non reproduites (Next carrousel, dropdown thèmes docs) consignées au manifest · tablet sans analyse VLM dédiée · timings motion non mesurables en capture statique (propositions Harch étiquetées) · hex VLM = estimations, tokens computed styles = mesurés.
+</p>
+</body></html>

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```json\n{\n  \"famille\": \"page produit / hero immersif pleine page (plateforme AIP - Artificial Intelligence Platform)\",\n  \"composition\": \"Pleine page, une seule vue (viewport unique, sans scroll visible). Photographie plein écran d'un laptop présentant l'interface produit, occupant ~70% de l'espace. Logo typographique massif 'AIP' en bas à gauche chevauchant la photo. Colonne étroite de métadonnées alignée à droite en bas (3-4 blocs de texte à gauche de fines barres verticales). Densité faible, centrage sur une seule image héroïque.\",\n  \"sections\": [\n    {\n      \"titre\": \"Barre de navigation\",\n      \"role\": \"en-tête fixe\",\n      \"contenu\": \"Logo Palantir à gauche ; à droite bouton 'Get Started' encadré, icône recherche, icône menu hamburger\"\n    },\n    {\n      \"titre\": \"Hero visuel produit\",\n      \"role\": \"démonstration immersive du produit\",\n      \"contenu\": \"Photographie cinématique d'un laptop (Surface) affichant l'interface AIP : carte des États-Unis, panneau latéral gauche, alertes ('NEW ALERT', 'AIP gathering context...'), métriques en haut (56AM, 83.217, alertes en orange, 22/15 éléments)\"\n    },\n    {\n      \"titre\": \"Logotype AIP géant\",\n      \"role\": \"identité / mémorisation du nom de plateforme\",\n      \"contenu\": \"Lettres AIP en pictogrammes stylisés très grands, blanches, avec un glyphe 'A' personnalisé (géométrie carrée)\", \n    },\n    {\n      \"titre\": \"Colonne de métadonnées\",\n      \"role\": \"contexte et instructions\",\n      \"contenu\": \"EXPLORE / OUR ARTIFICIAL INTELLIGENCE PLATFORM ; TIME: 3 MINS SCROLL TO EXPLORE ; INTEGRATE AI INTO OPERATIONAL DECISION MAKING ; COPYRIGHT ©2024 PALANTIR TECHNOLOGIES INC. — texte en petites capitales, aligné à droite avec fines règles verticales\"\n    }\n  ],\n  \"couleurs\": {\n    \"palette_observable\": [\"#0a0a0f (estimé)\", \"#14141c (estimé)\", \"#2a2a35 (estimé)\", \"#e8e8e8 (estimé)\", \"#c98a4b (estimé)\", \"#7a5c8a (estimé)\"],\n    \"fond\": \"noir/violet très sombre, photo en basse lumière avec halo violet diffus\",\n    \"accent\": \"orange/ambre des alertes dans l'UI produit ; violet lavande d'ambiance dans la photo\",\n    \"remarque\": \"quasi-monochrome ; l'accentuation vient du contenu de la capture produit, pas du chrome du site\"\n  },\n  \"typographie\": {\n    \"style\": \"sans-serif géométrique, grotesque neutre\",\n    \"hierarchie\": \"contraste extrême : logotype AIP gigantesque vs micro-texte en capitales avec letter-spacing large pour les métadonnées\",\n    \"remarque\": \"usage de capitales et de petites tailles pour créer du rythme sans variation de graisse forte\"\n  },\n  \"media\": {\n    \"types\": \"photographie cinématique haute qualité (laptop en situation), capture d'interface produit réelle\",\n    \"traitement\": \"photo sombre, gradation violet/noir, profondeur de champ, intégration de la photo en plein écran derrière le contenu\"\n  },\n  \"interactif\": {\n    \"elements\": \"bouton 'Get Started', icônes recherche et menu, indication 'scroll to explore' suggérant une expérience scroll-narrative\",\n    \"etats\": \"états non observables sur la capture ; le bouton Get Started apparaît en style outline (bordure fine)\"\n  },\n  \"distinctifs\": [\n    \"logo AIP surdimensionné chevauchant la photo, trait signature\",\n    \"expérience 'scrollytelling' annoncée (3 mins to explore)\",\n    \"métadonnées latérales verticales avec règles fines, esthétique technique/blueprint\",\n    \"photo cinématique du produit plutôt que mockup plat ou screenshot isolé\",\n    \"interface produit elle-même très dense (carte, alertes, métriques) contrastant avec la sobriété du chrome\"\n  ],\n  \"adaptation_harch\": \"Transposable : hero plein écran sombre avec visuel produit en situation réelle (dashboard cybersécurité sur écran), logo/nom de plateforme en typographie monumentale, colonne de métadonnées techniques en petites capitales à droite (temps d'exploration, promesse, copyright), palette monochrome noir/violet avec accent orange réservé aux alertes de sécurité, esthétique 'salle de contrôle' cohérente avec le post-quantique. Le pattern scrollytelling peut guider une démo pas-à-pas de détection de menaces quantiques.\"\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796827903,
+  "id": "20261209225120992db6c7f0384a5f",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261209225120992db6c7f0384a5f",
+  "usage": {
+    "completion_tokens": 1146,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2097,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3243
+  }
+}
