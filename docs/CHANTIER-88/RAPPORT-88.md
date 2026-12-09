@@ -100,9 +100,9 @@ relue, par écrit, avant l'envoi.
 - **Lighthouse production-à-production** : la baseline 66 a mesuré la
   production Vercel ; le labo local 88 (gzip, presets identiques)
   donne 73-97 mobile mais n'est PAS une comparaison officielle —
-  jamais réclamée comme telle. La comparaison équitable s'exécute au
-  mur 5 après le push (script prêt : `qa/chantier88/lighthouse_88.py`
-  sur la base production).
+  jamais réclamée comme telle. La comparaison équitable est exécutée
+  au mur 5 (section 5) : `qa/chantier88/lighthouse_88.py` sur la base
+  production, résultat consigné.
 - **Pages long-tail conservées** : partners 4, newsroom, careers,
   pricing (estimateur interactif 84 déjà en place), support,
   compliance, resources hub — validation 84/85 non re-validées
@@ -110,32 +110,76 @@ relue, par écrit, avant l'envoi.
   complétion. Aucune famille de premier parcours n'est laissée :
   les 6 familles du mandat + PQC + glossary + about + contact sont
   reconstruites.
-- Le push production dépend du credential GitHub (token du fondateur
-  requis — l'environnement d'exécution n'en dispose pas) : commit
-  local scellé, push et vérification terrain à conduire dès le token
-  fourni (protocole inchangé : auto-deploy Vercel, vérification live
-  des faits clés EN+FR).
+- Le push production a été conduit dès le token fondateur fourni
+  (section 5) : commits poussés, auto-déploy Vercel vérifié, checklist
+  terrain exécutée intégralement — y compris la comparaison Lighthouse
+  officielle production-à-production 66 ↔ 88 et deux défauts réels
+  trouvés par la boucle VLM terrain et corrigés à la racine.
 
-## 5. Le terrain (production) — état consigné à la clôture du chantier
+## 5. Le terrain (production) — exécuté et consigné
 
-**Commit scellé localement** : `34723c4` (enfant direct de `38fa68e`,
-clôture 87). L'environnement d'exécution ne détient PAS le credential
-GitHub du fondateur (token non disponible dans cette session) : le push
-et le déploiement restent à conduire dès le token fourni.
+**Commit poussé** : `34723c4` + clôture `5c50449` (push `38fa68e..5c50449`),
+auto-déploy Vercel vérifié (servi le 2026-12-09 13:30 UTC). La checklist
+post-push exécutée telle quelle :
 
-**Production mesurée à la clôture (elle sert la reconstruction 87)** :
-URLs clés 200 EN+FR (/, /fr/, /en/solutions/ransomware-defense,
-/fr/industries/healthcare, /en/proof — toutes 200) ; la couche f88 y
-est absente (0 occurrence — attendu : 88 non encore déployé).
+1. **Marqueurs f88 servis en production** : `f88-chain-track` ×1 sur
+   /en/industries/healthcare et /fr/ ×1, `f88-mech` ×2 sur
+   /en/solutions/ransomware-defense, `f88-canvas` ×16 sur
+   /en/services/incident-response, `data-v26-table` ×1 sur
+   /en/products/edr, `f88-quad` ×21 sur /en/pqc — URLs clés 200 EN+FR.
+2. **Lighthouse officiel production-à-production** (66 ↔ 88, protocol
+   identique : binaire 12.8.2, presets perf/desktop, 5 pages ×2 + variance
+   home ×2 — `qa/chantier88/lighthouse-summary-terrain.json`) : home mobile
+   **81** (var 82/81) vs 86 au 66, pqc-scan **95** vs 98, products **89**
+   vs 96, services **91** vs 94, blog **96** vs 98 ; desktop **99-100**
+   partout. Consigné honnêtement : la couche instrumentale 88 pèse en
+   mobile (TBT 138 ms home, 221 ms products ; CLS 0.115 services inchangé
+   depuis 66) — régression mobile 5-9 points sur les pages familles,
+   desktop tenu. Le bug du script de variance qui mesurait la redirection
+   `/` est corrigé (BASE/OUT/SUMMARY surchargeables par env).
+3. **Captures terrain** : 32 captures EN+FR (desktop + mobile) des familles
+   reconstruites — 0 erreur console, 0 requête échouée, 1054 marqueurs
+   f88 servis dans le DOM chargé (`qa/chantier88/terrain/`).
 
-**Checklist terrain post-push (à exécuter telles quelles)** :
-1. `git push origin main` → auto-déploy Vercel ;
-2. re-vérifier les URLs clés 200 EN+FR **et** la présence des marqueurs
-   f88 dans le HTML servi (chaîne `f88-chain-track` sur un secteur,
-   `f88-mech` sur une solution, `f88-canvas` sur un service, la table
-   `data-v26-table` sur une capacité, `f88-quad` sur /pqc) ;
-3. `python3 qa/chantier88/lighthouse_88.py` avec
-   `BASE=https://harchsecurity.tech` — la comparaison officielle
-   66 ↔ 88 en conditions identiques, résultat consigné dans
-   `qa/chantier88/lighthouse-summary-terrain.json` ;
-4. captures terrain EN+FR + console 0 erreur sur 8 pages clés.
+### La boucle VLM terrain : deux défauts réels trouvés, corrigés à la racine
+
+16 pages instrumentées × viewport, protocole 85/87 (allégations vérifiées
+au DOM avant correction). 10/16 PASS d'emblée ; 6 FAIL instruits :
+
+- **DÉFAUT RÉEL 1 — la mega-menu ouverte au chargement** (/pqc + /products
+  ×2 locales) : l'attribut `open` hardcoded dans le HTML servi
+  (`open_rest=(path==…)` — vestige esthétique v23 Harmattan, contredit par
+  la direction v26) couvrait le hero et les quadrants à l'arrivée.
+  Corrigé à la source (`template.py`, commit `28db519`) ; `is-current`
+  (pilule blanche) reste comme balisage de position. Vérifié : 0
+  `details[open]` sur les 4 pages en production, VLM PASS (« no dropdown
+  panel or overlay is visible »).
+- **DÉFAUT RÉEL 2 — descriptions de la carte du territoire coupées au
+  milieu d'un mot** (« and a pro », « answered from th ») : la ligne 289
+  de `build_pqc.py` tranchait `[:60]` brut, contournant le helper `_cut`
+  qui existe pour ça. Corrigé (commit `8c4cfd0`) : coupure à la frontière
+  de mot + ellipse, ×2 locales. Vérifié en production : VLM PASS item par
+  item (« All visible descriptions truncate at word boundaries — no
+  mid-word truncation detected », 12 items constatés, compteurs exacts).
+- **4 allégations réfutées au DOM** (classes d'artefacts déjà documentées
+  au labo) : espacement des actes mesuré ÉGAL (402 px/onglet, bords
+  affleurants — le « vide de 25 px » était une illusion), chevrons
+  inexistants dans les libellés (hallucination OCR), carte 3 du trieur à
+  opacité 1.0 après stabilisation (capture pendant le stagger
+  reveal-stagger .16 s), état sélectionné du wizard rendu (fill acide
+  rgb(252,255,85) confirmé — l'affichage séquentiel des questions est le
+  comportement correct, documenté au labo 88).
+
+**Zéro régression des correctifs** (batteries relancées sur le dist
+reconstruit) : e2e chantier 30 **110/110**, interactions 85 **96/96**,
+interactions 88 **63/63**, DOM facts **60/60** ; le parcours contact
+3 étapes vérifié pas à pas (recap → mailto composé avec référence
+HS-MXG77UHM + panneau succès visible). Les 3 échecs du vieux script
+`e2e_critical_paths.py` (chantier 24) sont la syntaxe cassée du script
+lui-même (`aref=`, `:not(idden])`), pas le site.
+
+**Santé finale en production** : 18/18 pages 200 EN+FR, 0 erreur console,
+0 requête 4xx/5xx. Les pages long-tail conservées (partners, newsroom,
+careers, pricing, support, compliance, resources hub) restent « retained »
+comme consigné — aucune famille de premier parcours ne reste à
+l'ancienne génération.
