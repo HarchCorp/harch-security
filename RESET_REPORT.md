@@ -72,7 +72,7 @@ The 336-page generated output itself never lived in the repository (`dist/` is g
 ## 6. Verification results
 
 - Reset is a normal commit on top of `ec3f07ec`; Git history intact; no force-push; no history rewrite.
-- Recovery checkpoints pushed before deletion: `archive/pre-reset-2026-12-11`, `archive/chantier91-state-02651a8`, tag `reset-recovery-2026-12-11` (remote `ls-remote` evidence recorded in §8).
+- Recovery checkpoints pushed before deletion: `archive/pre-reset-2026-12-11`, `archive/chantier91-state-02651a8`, tag `reset-recovery-2026-12-11` — all three confirmed present on the remote by `ls-remote` after the operation (§8).
 - Post-reset tree: `site/`, `prototypes/`, `qa/` gone; obsolete generation pipeline removed; preserved trees present: `api/` (3), `content/` (14), `data/` (7), `docs/` (55), `brand/` (25), `research/` (234), `scripts/` (5), root configs and state docs. No obsolete build process remains in the repository.
 - Preserved product systems verified functional after the reset: **api/lead 22/22, api/scan 43/43, api/report 52/52 — 117/117 tests pass.**
 - Databases and schemas: none tracked in this repository (the platform's Prisma schema lives on `feature/foundation-r1`, untouched); `data/` preserved unchanged.
@@ -91,9 +91,16 @@ The 336-page generated output itself never lived in the repository (`dist/` is g
 
 ## 8. Final Git commit and synchronization status
 
-- Reset commit: `RESET: retire the legacy website implementation` (see `git log` — this commit, on top of `ec3f07ec`).
-- Pushed refs: `main` (reset commit), `archive/pre-reset-2026-12-11`, `archive/chantier91-state-02651a8`, tag `reset-recovery-2026-12-11`.
-- Post-push remote verification and the live-site check are recorded in the follow-up commit `chore(qa — reset): post-reset verification record`, which completes this section with the final SHA and `ls-remote` evidence.
+- **Reset commit: `7336ecd`** — "RESET: retire the legacy website implementation", parent `ec3f07ec`, pushed as a fast-forward (`ec3f07e..7336ecd` — no force-push, no history rewrite). Authored `Vitalcheffe <amineharchelkorane5@gmail.com>` with a `Signed-off-by` trailer (cryptographic GPG signing unavailable — §7.2).
+- **Remote refs verified by `ls-remote` after the push:**
+  - `refs/heads/main` → `7336ecd` (reset state live on the default branch)
+  - `refs/heads/archive/pre-reset-2026-12-11` → `ec3f07ec`
+  - `refs/heads/archive/chantier91-state-02651a8` → `02651a8ef1c9fc7c7c0a58ca7589187401e92eaa`
+  - `refs/tags/reset-recovery-2026-12-11` → `ec3f07ec` (annotated tag object `6812d08`)
+  - `refs/heads/feature/foundation-r1` → `b73354a1` (untouched, unchanged)
+- **Live production check after the reset:** `harchsecurity.tech` → HTTP 302 (locale negotiation redirect, unchanged behaviour) and `harchsecurity.tech/en/` → HTTP 200 — the existing deployment still serves; nothing was deployed and nothing was removed from production.
+- Working tree clean after the reset commit; `main` synchronized with origin.
+- This verification addendum is committed as `chore(qa — reset): post-reset verification record`, the final commit of the operation.
 
 ---
 
