@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. Majeure — Échelle des cartes : dans la référence, les cartes occupent presque toute la largeur du viewport (4 visibles, très grandes, forte présence d'image) ; dans l'implémentation, les cartes sont nettement plus petites (5 visibles), réduisant l'impact visuel global de la section.\n2. Moyenne — Position et alignement de l'en-tête : la référence place le titre « Multi-Domain By Design » et son sous-titre alignés à gauche du bloc de contenu (au-dessus du rail, calé sur la grille) ; l'implémentation le centre horizontalement avec une puce/icône à gauche du titre, modifiant la composition de la zone supérieure.\n3. Faible — Chrome de navigation : la référence montre les contrôles de pagination sous forme de simples chevrons sans fond apparent en bas à droite ; l'implémentation utilise deux boutons carrés à bordure visible, légèrement plus proéminents, et la carte tronquée à droite n'y a pas le même effet de fondu.\n\nFIDÉLITÉ: 74%",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796229660,
+  "id": "20261203004054b92337c5b3594b17",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261203004054b92337c5b3594b17",
+  "usage": {
+    "completion_tokens": 245,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 5550,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5795
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```json\n{\n  \"verdict\": \"pass\",\n  \"defauts\": [\n    {\n      \"id\": \"D1\",\n      \"gravite\": \"mineur\",\n      \"quoi\": \"Titre de section tronqué en haut de page («...its — the world refuses»), le contexte d'intro de la capture est illisible\",\n      \"ou\": \"Bandeau au-dessus du tableau, côté gauche\"\n    },\n    {\n      \"id\": \"D2\",\n      \"gravite\": \"mineur\",\n      \"quoi\": \"En-tête de navigation chevauché par un bloc «Get started» flottant, gêne la lecture de la barre de menu\",\n      \"ou\": \"Barre de navigation, en haut à droite\"\n    },\n    {\n      \"id\": \"D3\",\n      \"gravite\": \"mineur\",\n      \"quoi\": \"Compteur «2 RELATIONS» peu contextualisé : aucune description du tableau ne mentionne explicitement 2 relations, la réconciliation est moins immédiate que pour les autres compteurs\",\n      \"ou\": \"Bande de compteurs, 6e bloc\"\n    }\n  ],\n  \"points_forts\": [\n    \"Tableau strictement régulier : 5 lignes, 4 colonnes alignées (artifact, sha256, bytes, recorded content), aucune cellule vide, alignement vertical impeccable\",\n    \"Les sha256 tronqués (ex. e8bbcf4f75a094eb...c1f151ed) sont rendus en monospace, reconnaissance immédiate du format d'empreinte\",\n    \"Identité « dossier de preuve » immédiate : hashes vérifiés à chaque build, tailles en octets, descriptions de contenu factuelles — la sémantique de registre est explicite\",\n    \"Bande de 6 compteurs (87 assets, 18 impacts, 173 paths, 69 constraints, 37 packages, 2 relations) cohérente avec les descriptions du tableau : 87 assets et 173 multi-hop paths se réconcilient directement avec la ligne migration_reference.json\",\n    \"Hiérarchie typographique claire : labels d'en-tête en petites capitales espacées, données en monospace, contraste suffisant sur fond sombre\",\n    \"Séparation visuelle nette entre le registre, les compteurs et la section suivante («The live scan, in production»)\"\n  ]\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796777062,
+  "id": "2026120908441366bcc25b79a44f1a",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026120908441366bcc25b79a44f1a",
+  "usage": {
+    "completion_tokens": 532,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2829,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3361
+  }
+}

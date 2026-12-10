@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. Écart majeur : l'implémentation ajoute une numérotation d'index (« 02 ») et un espacement autour du titre de section absents de la référence ; le libellé « Multi-Domain by Design » conserve aussi la casse mixte alors que la référence utilise « By Design » en capitales sur chaque mot. Composition d'ensemble proche, mais le chrome du titre diffère.\n2. Écart moyenne : les contrôles de navigation sont positionnés différemment — deux boutons rectangulaires clairs (« ‹ › ») détachés en bas à droite dans l'implémentation, alors que la référence montre des flèches discrètes de carrousel en bordure droite de la page ; l'emplacement et le style de ce chrome ne correspondent pas.\n3. Écart faible : les cartes sont légèrement plus resserrées et plus larges dans l'implémentation (4 cartes quasi équerrées, moins d'aération horizontale), et la zone d'image des cartes est un peu moins haute, ce qui modifie légèrement le rythme vertical par rapport à la référence.\n\nFIDÉLITÉ: 82%",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796228679,
+  "id": "2026120300243349a8b51b19b641bc",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026120300243349a8b51b19b641bc",
+  "usage": {
+    "completion_tokens": 256,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 5550,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5806
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **Barre de navigation :** la référence a une nav claire (fond sombre translucide sur hero brun) avec moins d'items et un bouton « Join us » jaune à droite ; notre implémentation affiche une nav noire avec 6 menus déroulants, un bouton « Contact us » et un CTA jaune — composition et densité différentes. **(moyen)**\n2. **Hero manquant :** la référence montre une grande section hero sombre/brune au-dessus de la section « OUR VISION » ; notre page passe directement de la nav au fond beige clair. **(fort)**\n3. **Section suivante :** la référence se termine par un bandeau noir fin en bas de page ; notre implémentation révèle une grande section « The program » avec numéro « 01 » et débuts de cartes, non présente dans le cadre de référence. **(moyen)**\n4. **Logo décoratif sous le texte :** dans la référence il s'agit d'une spirale grise discrète centrée ; dans notre version c'est une flèche/éclair de teinte orangée, différente en forme et couleur. **(faible)**\n\nFIDÉLITÉ: 78%",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796204249,
+  "id": "20261202173721cc72111956bc47e1",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261202173721cc72111956bc47e1",
+  "usage": {
+    "completion_tokens": 276,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 5353,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5629
+  }
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "name": "[en] note honn\u00eate (soumission serveur)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "[en] POST /api/lead parti (payload captur\u00e9)",
+    "ok": true,
+    "detail": "{\"name\":\"Live Test\",\"email\":\"livetest@example.com\",\"company\""
+  },
+  {
+    "name": "[en] payload conforme (locale + consentement)",
+    "ok": true,
+    "detail": "en"
+  },
+  {
+    "name": "[en] r\u00e9f\u00e9rence serveur affich\u00e9e",
+    "ok": true,
+    "detail": "HAR-LIVETEST01"
+  },
+  {
+    "name": "[en] note de confirmation affich\u00e9e",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "[en] z\u00e9ro erreur console",
+    "ok": true,
+    "detail": "[]"
+  },
+  {
+    "name": "[fr] note honn\u00eate (soumission serveur)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "[fr] POST /api/lead parti (payload captur\u00e9)",
+    "ok": true,
+    "detail": "{\"name\":\"Live Test\",\"email\":\"livetest@example.com\",\"company\""
+  },
+  {
+    "name": "[fr] payload conforme (locale + consentement)",
+    "ok": true,
+    "detail": "fr"
+  },
+  {
+    "name": "[fr] r\u00e9f\u00e9rence serveur affich\u00e9e",
+    "ok": true,
+    "detail": "HAR-LIVETEST01"
+  },
+  {
+    "name": "[fr] note de confirmation affich\u00e9e",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "[fr] z\u00e9ro erreur console",
+    "ok": true,
+    "detail": "[]"
+  }
+]

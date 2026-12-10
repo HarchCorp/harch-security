@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Audit of the hero render (1440px desktop):\n\n**1) Two-button CTA row — YES, present.**\n- A filled ivory/white button reading \"Scan one endpoint free\" with a small dark square icon (down-right arrow) inside on the right.\n- A second button reading \"PQC assessment — published fees\" with the same dark square arrow icon, rendered as a subtle outline/dark-tinted button over the background.\n- Both sit side-by-side in a single row below the title (\"| SECURITY THAT ↘ PROVES\") and the subtitle (\"ONE MEASURABLE PROGRAM, END TO END\").\n\n**2) Both fully visible, single-line, uncut — YES.**\n- The ivory button: text fits comfortably on one line, no wrapping, no truncation, entire button within the viewport with clear padding.\n- The PQC button: text \"PQC assessment — published fees\" also renders on one line, no clipping. It extends toward the right but stays fully within the 1440px frame.\n- Neither button is cut at any edge.\n\n**3) Collisions — NONE.**\n- Nav: buttons start well below the subtitle (~y 600 vs nav at ~y 0–75); no overlap.\n- Title/subtitle: clear vertical gap between the subtitle (~y 558) and the CTA row (~y 600); nothing touching.\n- Floating blog card (\"BLOG — NIST IR 8547 is final…\"): positioned bottom-right (~y 765–865), below and to the right of the CTA row — no overlap. There is a small empty dark square in the card's top-right corner that looks like an unloaded/placeholder close or action button — minor cosmetic flaw, not a collision.\n\n**4) Overall composition — CLEAN AND PROFESSIONAL, with two minor notes.**\n- Strong, coherent layout: nav, oversized headline with accent glyphs (white bar, yellow arrow), mono-style subtitle, CTA pair, atmospheric dark background — appropriate for a commercial security vendor.\n- Hierarchy and contrast are good; CTAs are legible against the photo.\n- Minor imperfections: (a) the empty dark square in the blog card's corner as noted; (b) the outline PQC button has low border contrast against the busy photo background — a subtle border/backdrop tweak would improve definition. Neither blocks approval.\n\n**Verdict: PASS on all four points.**",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796430857,
+  "id": "2026120508340688fa1476f5f248cf",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026120508340688fa1476f5f248cf",
+  "usage": {
+    "completion_tokens": 506,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1845,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2351
+  }
+}

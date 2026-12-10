@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```json\n{\n  \"famille\": \"Page campagne marketing (landing thématique / entrée de menu top-level)\",\n  \"composition\": \"Plein écran vertical : bandeau annonce noir en haut, barre de navigation flottante translucide superposée, hero dominé par une grande illustration 3D isométrique centrée occupant ~70% de la hauteur, puis section titre sur fond sombre en bas. Densité faible, asymétrie centrée autour de l'objet 3D, typographie très large en pied de hero.\",\n  \"sections\": [\n    {\n      \"titre\": \"Bandeau annonce\",\n      \"role\": \"Notification / CTA éditorial\",\n      \"contenu\": \"« Read CEO Alex Karp's Letter to Shareholders » avec lien souligné et bouton de fermeture (×)\"\n    },\n    {\n      \"titre\": \"Barre de navigation\",\n      \"role\": \"Navigation principale\",\n      \"contenu\": \"Logo Palantir à gauche, bouton « Get Started » encadré, icônes recherche et menu hamburger à droite ; fond semi-transparent sur l'illustration\"\n    },\n    {\n      \"titre\": \"Hero visuel\",\n      \"role\": \"Accroche narrative par l'image\",\n      \"contenu\": \"Tour/dalle isométrique 3D à étages avec halo violet, texte en perspective sur les faces « PROTECT YOUR » / « SOVEREIGNTY », réseau de lignes de circuit et nœuds lumineux diffusés sur fond noir\"\n    },\n    {\n      \"titre\": \"Bloc titre\",\n      \"role\": \"Titre de campagne et sous-titre\",\n      \"contenu\": \"« Sovereign AI » en très grand corps blanc, sous-titre « Own The Intelligence Your... » en gris clair, coupé au fold (suggère un défilement)\"\n    }\n  ],\n  \"couleurs\": {\n    \"palette_observable\": [\n      \"#0A0A0C (estimé)\",\n      \"#141416 (estimé)\",\n      \"#8B7FD4 (estimé)\",\n      \"#6B5FC0 (estimé)\",\n      \"#E8E8EA (estimé)\",\n      \"#9A9AA0 (estimé)\",\n      \"#3A2F6B (estimé)\"\n    ],\n    \"fond\": \"Noir quasi pur avec léger vignettage\",\n    \"accent\": \"Violet/lavender lumineux (halo, arêtes 3D, texte en perspective)\",\n    \"remarque\": \"Palette bicolor stricte noir + violet, le blanc réservé au texte ; le violet joue à la fois rôle d'accent lumineux et de teinte de marque\"\n  },\n  \"typographie\": {\n    \"style\": \"Sans-serif géométrique/neutre moderne\",\n    \"hierarchie\": \"Titre h1 extra-larges (~120px+) avec sous-titre gris nettement plus petit ; micro-texte capitalisé en perspective sur le visuel 3D\",\n    \"remarque\": \"Contraste d'échelle extrême : le titre occupe presque toute la largeur, très peu de niveaux intermédiaires visibles\"\n  },\n  \"media\": {\n    \"types\": \"Illustration 3D isométrique rendue (scène hero), lignes vectorielles de circuit en arrière-plan\",\n    \"traitement\": \"Rendu sombre cinématographique, éclairage émissif violet, texte intégré en projection 3D sur les faces de l'objet, effet de glow et de profondeur de champ\"\n  },\n  \"interactif\": {\n    \"elements\": \"Lien texte souligné, bouton de fermeture, bouton « Get Started » outline, icônes recherche et hamburger\",\n    \"etats\": \"Non observables dans la capture (états hover/focus non visibles)\"\n  },\n  \"distinctifs\": [\n    \"Texte du slogan intégré en 3D dans l'illustration plutôt qu'en HTML\",\n    \"Navigation flottante translucide par-dessus le visuel\",\n    \"Bandeau annonce démissible en tête\",\n    \"Immersif full-bleed : aucun contenu cartésian classique au fold\",\n    \"Motif de « circuit board » comme texture d'arrière-plan cohérente avec le thème\",\n    \"Glow violet central servant de point focal unique\"\n  ],\n  \"adaptation_harch\": \"Transposable : hero immersif sombre avec scène 3D/cryptographique centrale où le slogan est gravé dans l'objet 3D ; palette noir + accent unique (remplacer le violet par un accent post-quantique type cyan/électrique) ; titre h1 extra-large en pied de hero ; grille de circuit/brain de clés en texture de fond ; barre de nav flottante translucide ; bandeau annonce pour communiqués (rapports de recherche, certifications). La faible densité et le focal unique conviennent à un positionnement technique premium B2B cybersécurité.\"\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796827855,
+  "id": "202612092250349bf47350626648d6",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612092250349bf47350626648d6",
+  "usage": {
+    "completion_tokens": 1114,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2102,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3216
+  }
+}

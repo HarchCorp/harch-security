@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **Carte blog en bas à droite** — dans l'image 2 elle contient une miniature image à gauche et un bouton de fermeture (×) ; absents dans l'image 1. Sévérité : moyenne.\n2. **Barre de navigation** — l'image 2 a un fond sombre/boîte derrière les liens de menu centrés, et le bouton \"Join us\" est petit sans grand bloc jaune pleine hauteur ; l'image 1 a un grand bouton jaune \"Request a demo\" avec une flèche et une barre noire pleine largeur. Sévérité : moyenne.\n3. **Logo** — icône ronde spiralée dans l'image 2 vs icône boussole différente dans l'image 1. Sévérité : faible.\n\nFIDÉLITÉ: 88%",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796207075,
+  "id": "20261202182427759c5c0e1ad0483c",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261202182427759c5c0e1ad0483c",
+  "usage": {
+    "completion_tokens": 188,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 5324,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5512
+  }
+}

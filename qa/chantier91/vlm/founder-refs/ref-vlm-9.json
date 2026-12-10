@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "- **Layout**: Full-screen mega-menu overlay on dark (near-black) background, three equal columns divided by thin horizontal rules.\n- **Column 1 — Navigation**: Eyebrow label \"NAVIGATION\" in small uppercase letterspaced type; large serif/sans product links (Sovereign AI, Offerings, Impact Studies, Documentation) with indented child links prefixed by elbow connector glyphs (⌐ AIP, Foundry, Gotham, Ontology, Apollo) — a tree/hierarchy convention.\n- **Column 2 — News**: Eyebrow \"LATEST NEWS\" with \"NEWSROOM →\" link; two cards, each with small source+date metadata (\"THE TIMES, JUNE 5, 2026\"), image thumbnail, bold headline, body excerpt, and underlined text-link CTA (\"Read Here\", \"Watch Here\"). Footer link \"VIEW ALL IMPACT STUDIES →\".\n- **Column 3 — Offerings**: Eyebrow \"OFFERINGS\" with \"VIEW ALL OFFERINGS →\"; short paragraph, underlined CTA \"Learn more about AIP\"; footer links About Palantir / Blog.\n- **Header**: Left logotype with icon; right-aligned outlined \"Get Started\" button (rectangular, no radius), plus a boxed close \"X\" button indicating the menu is an open state overlay.\n- **Typography**: Strong hierarchy — small uppercase eyebrow labels, large light-weight display links (~32–40px), small body copy; sans-serif throughout.\n- **Color**: Monochrome discipline — dark background, white/gray text, no accent colors except imagery (photos/video stills).\n- **Spacing**: Generous whitespace, hairline rule separators, consistent left alignment, no cards/borders/shadows — content grouped by rules and proximity.\n- **Interactive patterns**: Text links underlined rather than buttons; arrow-suffixed links (→, ⌐) for external/secondary actions; single outlined CTA button.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796853926,
+  "id": "2026121006051775f5cf5ad4424c99",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026121006051775f5cf5ad4424c99",
+  "usage": {
+    "completion_tokens": 404,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 659,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1063
+  }
+}

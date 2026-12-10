@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```json\n{\n  \"verdict\": \"fail\",\n  \"defauts\": [\n    {\n      \"id\": 1,\n      \"gravite\": \"bloquant\",\n      \"quoi\": \"La bande de 6 chiffres clés (87, 18, 173, 69, 37, 54) avec labels est absente de la capture ; seul le rail 1-5 est visible\",\n      \"ou\": \"Haut de page / section statistiques attendue avant 'The chain, end to end'\"\n    },\n    {\n      \"id\": 2,\n      \"gravite\": \"majeur\",\n      \"quoi\": \"L'étape 5 (Orchestration) est coupée en bas de viewport : titre et description tronqués, badge LAB illisible, aucun espacement sous la dernière étape\",\n      \"ou\": \"Bas du rail, étape 5\"\n    },\n    {\n      \"id\": 3,\n      \"gravite\": \"mineur\",\n      \"quoi\": \"Cohérence visuelle des numéros encerclés : les cercles 3, 4, 5 sont plus sombres/estompés que 1 et 2 (états 'inactifs' moins lisibles)\",\n      \"ou\": \"Rail vertical, cercles 3 à 5\"\n    },\n    {\n      \"id\": 4,\n      \"gravite\": \"mineur\",\n      \"quoi\": \"Zone morte importante : la section 'The chain' n'occupe que la moitié gauche, grand vide à droite sans contenu d'équilibre\",\n      \"ou\": \"Droite de la section 'The chain, end to end'\"\n    },\n    {\n      \"id\": 5,\n      \"gravite\": \"mineur\",\n      \"quoi\": \"Élément graphique inachevé/flou en haut de page (bandes grises et pastille blanche floue), artéfacts de transition de scroll\",\n      \"ou\": \"Bandeau supérieur, au-dessus de 'same standard of proof.'\"\n    }\n  ],\n  \"points_forts\": [\n    \"Alignement vertical impeccable du rail : numéros encerclés, titres et descriptions calés sur une même colonne\",\n    \"Chaque étape combine clairement titre + description + métadonnées monospace (compteurs, version), ce qui renforce la lisibilité\",\n    \"Bonne hiérarchie typographique : titre de section, sous-titre explicatif, puis titres d'étapes bien différenciés\",\n    \"Contraste suffisant du texte principal sur fond sombre, aucun chevauchement détecté entre les étapes 1 à 4\",\n    \"Progression visuelle cohérente (cerclage/mise en avant des étapes actives) qui guide la lecture de haut en bas\"\n  ]\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796777017,
+  "id": "202612090843269f874d25a8e64e40",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612090843269f874d25a8e64e40",
+  "usage": {
+    "completion_tokens": 619,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2860,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3479
+  }
+}

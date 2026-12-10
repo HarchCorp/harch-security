@@ -1385,21 +1385,37 @@ def render_products_hub(loc):
         caps_k = "Mission capabilities"
         caps_h = xp_s
         caps_noun = "capabilities"
-    caps_rows = "".join(
-        '<li><a class="caps-row" href="%s">'
-        '<span class="caps-idx" aria-hidden="true">/%d.%d</span>' % (
-            u(loc, "/products/" + g), 0, list(GROUPS).index(g) + 1) +
-        '<span class="caps-txt"><strong>%s</strong><em>%d %s</em></span>' % (
-            esc(GROUPS[g][loc == "fr"]), len(prods_by_group.get(g, [])), caps_noun) +
-        '<span class="caps-arrow" aria-hidden="true">' + icon(GROUP_ICON[g], "ico ico-sm") + '</span>'
-        '</a></li>'
+    # CHANTIER 104 (captures 4/5/6 du fondateur) : les sept domaines
+    # quittent la liste compacte caps-intro et deviennent des RANGÉES
+    # BANDÉES pleine largeur — texte court à gauche, NOM GÉANT à droite
+    # (clamp jusqu'à ~9rem), index /0.x mono, alternance papier/papier-2,
+    # filigrane glyphe derrière. Toute la bande est cliquable vers SA page.
+    grp_txt = {}
+    for g in GROUPS:
+        prods = prods_by_group.get(g, [])
+        n = len(prods)
+        if loc == "fr":
+            grp_txt[g] = ("%d capacités — spécifiées, en ingénierie." % n)
+        else:
+            grp_txt[g] = ("%d capabilities — specified, in engineering." % n)
+    bands = "".join(
+        '<a class="pband" href="%s">'
+        '<span class="pband-mark" aria-hidden="true">%s</span>'
+        '<div class="pband-a container">'
+        '<div class="pband-txt"><p class="eyebrow">/0.%d — %s</p><p>%s</p></div>'
+        '<span class="pband-name">%s<span class="pband-n" aria-hidden="true">/0.%d</span></span>'
+        '</div></a>'
+        % (u(loc, "/products/" + g),
+           esc(GROUPS[g][loc == "fr"][0].upper() if loc == "en" else GROUPS[g][0][0].upper()),
+           list(GROUPS).index(g) + 1, esc(GROUPS[g][loc == "fr"]),
+           esc(grp_txt[g]), esc(GROUPS[g][loc == "fr"]),
+           list(GROUPS).index(g) + 1)
         for g in GROUPS)
-    caps_intro = ('<section class="section caps-intro"><div class="container caps-grid">'
-                  '<div class="caps-n-col"><span class="caps-n">01</span></div>'
-                  '<div class="caps-list-col"><p class="eyebrow">%s</p><h2 class="caps-h2">%s</h2>'
-                  '<ul class="caps-list">%s</ul></div></div></section>') % (
-        esc(caps_k), esc(caps_h), caps_rows)
-    body += caps_intro
+    caps_bands = ('<section class="section section--flush caps-bands" aria-label="%s">'
+                  '<div class="container caps-bands-head">'
+                  '<p class="eyebrow">%s</p><h2 class="caps-h2">%s</h2></div>%s</section>') % (
+        esc(caps_k), esc(caps_k), esc(caps_h), bands)
+    body += caps_bands
     # v25 : la bande honnêteté suit l'index (elle ne domine plus le viewport 1)
     body += status_html
     # Chantier 71 : la page produit pilote (scanner PQC, outil réel) est

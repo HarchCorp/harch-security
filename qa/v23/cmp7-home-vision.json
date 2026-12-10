@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **Bannière/section sombre au-dessus et en dessous de la section vision** — la référence a une bande vidéo sombre en haut (avec barre de navigation intégrant \"Join us\" et fenêtre de news) et une transition sombre en bas ; notre version présente une nav noire différente et une section suivante avec cartes. Sévérité : moyenne.\n2. **Éléments de navigation** — la référence a moins d'entrées (Mission Capabilities, Autonomy, Company, Blog) avec bouton \"Join us\" ; notre version a un menu déroulant plus riche, recherche, \"Contact us\" et bouton jaune différent. Sévérité : moyenne.\n3. **Absence de fenêtre de notification/news en haut à droite** dans notre version. Sévérité : faible.\n\nFIDÉLITÉ: 78%",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796205227,
+  "id": "202612021753415e62e6ef06da469b",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612021753415e62e6ef06da469b",
+  "usage": {
+    "completion_tokens": 192,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 5328,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5520
+  }
+}

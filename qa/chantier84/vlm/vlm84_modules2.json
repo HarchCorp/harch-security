@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```json\n{\"donnees_visibles\": true, \"meta_source_visible\": true, \"etats_distinguish\": true, \"layout_lisible\": true, \"defauts\": [\"Étiquettes du graphe SVG qui se chevauchent (ex. 'sys:legacy.tas…', 'asset:lab:.1024.pem' masqués par d'autres nœuds)\", \"Aucun état 'inferred' visible avec badge distinctif : tous les chemins affichent 'confirmed' et 0 inferred hops, donc la distinction confirmé/infirmé n'est pas démontrée à l'écran\", \"Grand espace vide sous le graphe à gauche (zone non exploitée sous le checkbox 'hide inferred')\", \"Empreinte sha256 tronquée dans la méta source ('b53e05bd57d5…') sans moyen visible de l'étendre\"]}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796756102,
+  "id": "202612090254574378541fa7b445a7",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612090254574378541fa7b445a7",
+  "usage": {
+    "completion_tokens": 190,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2867,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3057
+  }
+}

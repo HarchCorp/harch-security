@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planche composants — Direction 68 · Harch Security</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0c0c0c; --ink-2:#121212; --band:#1d1c1a; --band-2:#26231e;
+  --paper:#eee9e5; --paper-2:#e4ded4; --sand:#dbd6c9; --taupe:#baae9b;
+  --olive:#71865d; --error:#dd1413; --acid:#fcff55;
+  --txt:#f3f1ec; --txt-2:#c9c6bf; --txt-3:#8f8b82;
+  --hairline:#2b2925; --accent-ink:#141311;
+  --sans:'Figtree',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --r-sm:4px; --r-md:8px;
+  --sp1:4px; --sp2:8px; --sp3:16px; --sp4:24px; --sp5:40px; --sp6:64px; --sp7:96px; --sp8:120px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--ink);color:var(--txt);font-family:var(--sans);font-size:16px;line-height:26px;-webkit-font-smoothing:antialiased}
+.container{max-width:82rem;margin:0 auto;padding:0 var(--sp4)}
+.kicker{font-family:var(--mono);font-size:12px;line-height:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--txt-3)}
+
+header.doc{padding:var(--sp7) 0 var(--sp6);border-bottom:1px solid var(--hairline)}
+header.doc h1{font-size:44px;line-height:50px;font-weight:700;letter-spacing:-.015em;margin:var(--sp3) 0 var(--sp3)}
+header.doc .meta{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--txt-3)}
+
+section.plate{padding:var(--sp6) 0;border-bottom:1px solid var(--hairline)}
+section.plate > .container > .kicker{color:var(--olive);margin-bottom:var(--sp2);display:block}
+section.plate h2{font-size:30px;line-height:36px;font-weight:600;margin-bottom:var(--sp5)}
+
+/* rangée de démonstration */
+.row{display:flex;flex-wrap:wrap;gap:var(--sp4);align-items:center;margin-bottom:var(--sp3)}
+.sample{border:1px dashed var(--hairline);border-radius:var(--r-md);padding:var(--sp4);margin-bottom:var(--sp4)}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--txt-3);margin:var(--sp3) 0 var(--sp2)}
+
+/* ===== boutons ===== */
+.btn-acid{display:inline-flex;align-items:center;gap:var(--sp2);background:var(--acid);color:var(--accent-ink);border-radius:var(--r-sm);padding:14px var(--sp5);font-size:16px;font-weight:700;text-decoration:none}
+.btn-acid.sm{padding:10px var(--sp4);font-size:14px}
+.btn-outline{display:inline-flex;align-items:center;gap:var(--sp2);border:1px solid var(--taupe);border-radius:var(--r-sm);padding:13px var(--sp5);font-size:16px;font-weight:600;text-decoration:none;color:var(--txt)}
+.btn-outline.sm{padding:9px var(--sp4);font-size:14px}
+.link-arrow{font-size:14px;font-weight:600;color:var(--txt-2);text-decoration:none;border-bottom:1px solid var(--taupe);padding-bottom:2px}
+.rule{background:var(--band-2);border-left:3px solid var(--acid);border-radius:0 var(--r-md) var(--r-md) 0;padding:var(--sp2) var(--sp4);font-size:14px;color:var(--txt-2)}
+
+/* ===== champ formulaire (correction M5) ===== */
+.field{max-width:420px}
+.field label{display:block;font-size:14px;font-weight:600;margin-bottom:var(--sp1)}
+.field .help{font-size:14px;line-height:20px;color:var(--txt-2);margin-bottom:var(--sp2)}
+.field input{width:100%;background:var(--ink-2);border:1px solid var(--hairline);border-radius:var(--r-sm);color:var(--txt);font-family:var(--mono);font-size:14px;padding:12px var(--sp3)}
+.field input:focus{outline:2px solid var(--acid);outline-offset:-1px;border-color:transparent}
+.field .msg-ok{font-family:var(--mono);font-size:13px;color:var(--olive);margin-top:var(--sp1)}
+.field.error input{border-color:var(--error)}
+.field .msg-ko{font-family:var(--mono);font-size:13px;color:var(--error);margin-top:var(--sp1)}
+
+/* ===== badges & statuts ===== */
+.badge{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.06em;padding:3px var(--sp2);border:1px solid var(--hairline);border-radius:999px;color:var(--txt-2)}
+.badge.pq{border-color:var(--olive);color:var(--olive)}
+.badge.err{border-color:var(--error);color:var(--error)}
+.badge.info{border-color:var(--taupe);color:var(--taupe)}
+
+/* ===== table data ===== */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--hairline);border-radius:var(--r-md)}
+table.data{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:14px;min-width:520px}
+table.data th{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--txt-3);text-align:left;padding:var(--sp3) var(--sp4);border-bottom:1px solid var(--hairline);background:var(--band)}
+table.data td{padding:var(--sp3) var(--sp4);border-bottom:1px solid var(--hairline);color:var(--txt-2)}
+table.data tr:last-child td{border-bottom:none}
+table.data tr:nth-child(even) td{background:color-mix(in srgb,var(--sand) 4%,transparent)}
+.ok{color:var(--olive)} .ko{color:var(--error)}
+
+/* ===== divider hash (signature C) ===== */
+.hashline{display:flex;align-items:center;gap:var(--sp3);margin:var(--sp4) 0}
+.hashline .l{flex:1;height:1px;background:var(--hairline)}
+.hashline .h{font-family:var(--mono);font-size:12px;color:var(--txt-2);opacity:.85;letter-spacing:.08em}
+
+/* ===== spécimen typo (la table §1.1 rendue) ===== */
+.spec-row{display:grid;grid-template-columns:220px 1fr;gap:var(--sp4);padding:var(--sp3) 0;border-bottom:1px solid var(--hairline);align-items:baseline}
+.spec-row:last-child{border-bottom:none}
+.spec-row .def{font-family:var(--mono);font-size:12px;line-height:18px;color:var(--txt-3);white-space:pre-line}
+.t-display{font-size:64px;line-height:68px;font-weight:700;letter-spacing:-.015em}
+.t-h1{font-size:44px;line-height:50px;font-weight:700;letter-spacing:-.015em}
+.t-h2{font-size:30px;line-height:36px;font-weight:600;letter-spacing:-.01em}
+.t-h3{font-size:20px;line-height:28px;font-weight:600}
+.t-h4{font-size:16px;line-height:22px;font-weight:600}
+.t-body{font-size:16px;line-height:26px;color:var(--txt-2)}
+.t-small{font-size:14px;line-height:20px;color:var(--txt-2)}
+.t-meta{font-family:var(--mono);font-size:12px;line-height:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--txt-3)}
+.t-data{font-family:var(--mono);font-size:14px;line-height:20px;color:var(--txt-2)}
+.t-data em{font-style:normal;color:var(--acid)}
+
+/* ===== nuancier ===== */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:var(--sp3)}
+.sw{border:1px solid var(--taupe);border-radius:var(--r-sm);overflow:hidden}
+.sw .c{height:56px}
+.sw .d{padding:var(--sp2) var(--sp3);font-family:var(--mono);font-size:11px;line-height:16px;color:var(--txt-2)}
+.sw .d span{display:block;color:var(--txt-3)}
+
+footer.sig{padding:var(--sp5) 0}
+footer.sig .container{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--txt-3);letter-spacing:.08em}
+@media (max-width:800px){
+  section.plate{padding:var(--sp5) 0}
+  section.plate + section.plate{border-top:1px solid var(--hairline)}
+  .spec-row{grid-template-columns:1fr;gap:var(--sp1)}
+  .t-display{font-size:36px;line-height:42px}
+  .t-h1{font-size:36px;line-height:42px}
+  .t-h2{font-size:24px;line-height:30px}
+}
+</style>
+</head>
+<body>
+
+<header class="doc">
+  <div class="container">
+    <span class="kicker" style="color:var(--olive)">Direction 68 / Planche composants / v1.0</span>
+    <h1>La planche composants de la refonte</h1>
+    <div class="meta">Réf. DIRECTION-68.md §1.1 · 07 DEC 2026 · thème sombre</div>
+  </div>
+</header>
+
+<!-- 1. BOUTONS -->
+<section class="plate">
+  <div class="container">
+    <span class="kicker">01 / Actions</span>
+    <h2>Une action primaire par écran</h2>
+    <div class="sample">
+      <div class="row">
+        <a class="btn-acid" href="#">Run a free TLS scan</a>
+        <a class="btn-outline" href="#">Talk to an engineer</a>
+        <a class="link-arrow" href="#">See the method →</a>
+      </div>
+      <div class="label">primaire (acid · 16px/700) · secondaire (outline · 16px/600) · tertiaire (texte + trait)</div>
+      <div class="row">
+        <a class="btn-acid sm" href="#">Scan</a>
+        <a class="btn-outline sm" href="#">Read the doc</a>
+        <span class="rule">Règle : le bouton acid est unique sur l'écran visible. Deux acid visibles = bug.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. FORMULAIRE -->
+<section class="plate">
+  <div class="container">
+    <span class="kicker">02 / Formulaires</span>
+    <h2>Champs lisibles, états explicites</h2>
+    <div class="sample">
+      <div class="row" style="align-items:flex-start">
+        <div class="field">
+          <label for="wk">Work email</label>
+          <div class="help">We reply within one business day.</div>
+          <input id="wk" type="email" value="first.last@company.com">
+          <div class="msg-ok">✓ domain TLS checked — hybrid detected</div>
+        </div>
+        <div class="field error">
+          <label for="hd">Hostname</label>
+          <div class="help">The endpoint our scanner will reach.</div>
+          <input id="hd" type="text" value="htp://typo.example">
+          <div class="msg-ko">✗ scheme invalide — https:// attendu</div>
+        </div>
+      </div>
+      <div class="label">libellé 14px/600 + aide 14px + champ mono 14px · états ok/erreur en mono 13px (corrections M5/M6 : plus de libellés microscopiques, confirmations lisibles)</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. TABLE DATA -->
+<section class="plate">
+  <div class="container">
+    <span class="kicker">03 / Données</span>
+    <h2>La preuve en tableaux, pas en cartes</h2>
+    <div class="tbl-wrap">
+      <table class="data">
+        <thead><tr><th>Endpoint</th><th>KEX</th><th>PQC</th><th>Deadline</th></tr></thead>
+        <tbody>
+          <tr><td>api.example.com</td><td>X25519MLKEM768</td><td class="ok">hybrid ✓</td><td>2030 · ready</td></tr>
+          <tr><td>vpn.example.com</td><td>RSA-2048</td><td class="ko">classical ✗</td><td>2030 · at risk</td></tr>
+          <tr><td>mail.example.com</td><td>X25519</td><td class="ko">no hybrid</td><td>2030 · at risk</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="label" style="margin-top:var(--sp3)">en-têtes mono 12px MAJ · valeurs 14px · zébrage sand 4 % · hairline — pattern unique pour toutes les données du site</div>
+  </div>
+</section>
+
+<!-- 4. BADGES -->
+<section class="plate">
+  <div class="container">
+    <span class="kicker">04 / Statuts</span>
+    <h2>Trois statuts, jamais plus</h2>
+    <div class="sample">
+      <div class="row">
+        <span class="badge pq">pq ready</span>
+        <span class="badge err">at risk</span>
+        <span class="badge info">classical</span>
+      </div>
+      <div class="label">olive = conforme · error = non conforme · taupe = information · neutre = non applicable</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. SPÉCIMEN TYPO -->
+<section class="plate">
+  <div class="container">
+    <span class="kicker">05 / Typographie</span>
+    <h2>Une taille par rôle, partout</h2>
+    <div class="sample">
+      <div class="spec-row"><div class="def">Display
+64/68 · 700 · Figtree
+H1 home (1 par site)</div><div class="t-display">Post-quantum</div></div>
+      <div class="spec-row"><div class="def">H1
+44/50 · 700</div><div class="t-h1">Titre de page</div></div>
+      <div class="spec-row"><div class="def">H2
+30/36 · 600</div><div class="t-h2">Ouverture de section</div></div>
+      <div class="spec-row"><div class="def">H3
+20/28 · 600</div><div class="t-h3">Sous-section</div></div>
+      <div class="spec-row"><div class="def">H4
+16/22 · 600</div><div class="t-h4">Intitulé de composant</div></div>
+      <div class="spec-row"><div class="def">Corps
+16/26 · 400 — jamais sous 15px</div><div class="t-body">Texte courant de lecture, deux lignes suffisent à juger la mesure et l'interligne.</div></div>
+      <div class="spec-row"><div class="def">Corps S
+14/20 · 400 (max 2 lignes)</div><div class="t-small">Aides de champs et légendes courtes.</div></div>
+      <div class="spec-row"><div class="def">Méta mono
+12/16 · 500 · MAJ · tracking .08em</div><div class="t-meta">Doc / PQC-Scan / v2.1 · 07 dec 2026</div></div>
+      <div class="spec-row"><div class="def">Data mono
+14/20 · 400 · acid = surlignage (1 max)</div><div class="t-data">kex X25519MLKEM768 · verdict <em>migrate before 2030</em></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. SIGNATURE C -->
+<section class="plate">
+  <div class="container">
+    <span class="kicker">06 / Signature cryptographique</span>
+    <h2>Des données, pas un motif</h2>
+    <div class="sample">
+      <div class="hashline"><div class="l"></div><div class="h">a1803ac0db40918b</div></div>
+      <div class="label">divider hash — 8 à 16 hex de l'empreinte réelle de la section · 12px · opacité 40 %</div>
+      <p class="t-data" style="opacity:.85;color:var(--txt-2)">sha256:a1803ac0db40918b… — kicker hash d'en-tête documentaire, opacité 40 %, jamais sur mobile</p>
+      <div class="label">plafonds (spec §3) : ≤ 5 % de surface, opacité ≤ 8 % pour la trame de fond · 0 hexagone · 0 motif abstrait</div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. NUANCIER -->
+<section class="plate">
+  <div class="container">
+    <span class="kicker">07 / Couleurs</span>
+    <h2>La palette existante, des rôles stricts</h2>
+    <div class="swatches">
+      <div class="sw"><div class="c" style="background:#0c0c0c"></div><div class="d">ink<span>#0c0c0c · fond sombre</span></div></div>
+      <div class="sw"><div class="c" style="background:#121212"></div><div class="d">ink-2<span>#121212 · code, surfaces</span></div></div>
+      <div class="sw"><div class="c" style="background:#1d1c1a"></div><div class="d">band<span>#1d1c1a · bandes, th</span></div></div>
+      <div class="sw"><div class="c" style="background:#26231e"></div><div class="d">band-2<span>#26231e · encadrés</span></div></div>
+      <div class="sw"><div class="c" style="background:#dbd6c9"></div><div class="d">sand<span>#dbd6c9 · zébrage 4 %</span></div></div>
+      <div class="sw"><div class="c" style="background:#baae9b"></div><div class="d">taupe<span>#baae9b · bordures actives</span></div></div>
+      <div class="sw"><div class="c" style="background:#71865d"></div><div class="d">olive<span>#71865d · conforme</span></div></div>
+      <div class="sw"><div class="c" style="background:#dd1413"></div><div class="d">error<span>#dd1413 · non conforme</span></div></div>
+      <div class="sw"><div class="c" style="background:#fcff55"></div><div class="d">acid<span>#fcff55 · action primaire · 1 max</span></div></div>
+    </div>
+    <div class="label" style="margin-top:var(--sp3)">identité chromatique conservée du site actuel — le 68 change la composition, pas la palette</div>
+  </div>
+</section>
+
+<footer class="sig">
+  <div class="container">
+    <span>HARCH SECURITY · DIRECTION 68 · a1803ac0db40918b</span>
+    <span>07 DEC 2026</span>
+  </div>
+</footer>
+</body>
+</html>

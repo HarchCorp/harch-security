@@ -1,0 +1,41 @@
+[
+ {
+  "page": "en-home",
+  "arrow_paper": {
+   "img": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000",
+   "cell": "rgb(246, 244, 239)",
+   "hasImg": true
+  },
+  "arrow_dark": {
+   "img": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000",
+   "cell": "rgb(21, 20, 18)",
+   "hasImg": true
+  }
+ },
+ {
+  "page": "en-contact",
+  "arrow_paper": {
+   "img": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000",
+   "cell": "rgb(246, 244, 239)",
+   "hasImg": true
+  },
+  "arrow_dark": {
+   "img": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000",
+   "cell": "rgb(21, 20, 18)",
+   "hasImg": true
+  }
+ },
+ {
+  "page": "en-design-system",
+  "arrow_paper": {
+   "img": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000",
+   "cell": "rgb(21, 20, 18)",
+   "hasImg": true
+  },
+  "arrow_dark": {
+   "img": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000",
+   "cell": "rgb(246, 244, 239)",
+   "hasImg": true
+  }
+ }
+]

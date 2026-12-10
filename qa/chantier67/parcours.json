@@ -1,0 +1,248 @@
+[
+ {
+  "parcours": "P1 prospect→contact (desktop)",
+  "etapes": [
+   {
+    "ctas": [
+     {
+      "txt": "Get started",
+      "href": "/en/get-started",
+      "auDessusDuFold": true
+     },
+     {
+      "txt": "Contact us",
+      "href": "/en/contact",
+      "auDessusDuFold": true
+     },
+     {
+      "txt": "Get started",
+      "href": "/en/get-started",
+      "auDessusDuFold": true
+     },
+     {
+      "txt": "Scan one endpoint free",
+      "href": "/en/pqc-scan",
+      "auDessusDuFold": true
+     },
+     {
+      "txt": "PQC assessment — published fee",
+      "href": "/en/pqc-assessment",
+      "auDessusDuFold": true
+     },
+     {
+      "txt": "Careers",
+      "href": "/en/careers",
+      "auDessusDuFold": false
+     },
+     {
+      "txt": "Join us",
+      "href": "/en/get-started",
+      "auDessusDuFold": false
+     },
+     {
+      "txt": "Contact us",
+      "href": "/en/contact",
+      "auDessusDuFold": false
+     }
+    ],
+    "nb": 8,
+    "ok": true,
+    "etape": "home EN : CTAs visibles au fold"
+   },
+   {
+    "url": "http://127.0.0.1:8088/en/solutions",
+    "h1": "Outcomes that hold, across the whole estate.",
+    "cartes": 45,
+    "ok": true,
+    "etape": "navigation → Services"
+   },
+   {
+    "cta": {
+     "txt": "Get started",
+     "top": 0
+    },
+    "ok": true,
+    "etape": "page pqc-scan : CTA principal"
+   },
+   {
+    "formulaire": {
+     "champs": 11,
+     "requis": 4,
+     "libSubmit": "INTROUVABLE",
+     "labels": 1
+    },
+    "ok": true,
+    "etape": "page contact : formulaire"
+   }
+  ],
+  "frictions": []
+ },
+ {
+  "parcours": "P2 lecteur blog (desktop)",
+  "etapes": [
+   {
+    "liensArticles": 9,
+    "ok": true,
+    "etape": "index blog : articles listés"
+   },
+   {
+    "article": "/en/blog/nist-ir-8547-what-changes",
+    "h1": "NIST IR 8547 is final: what the 2030 and 2035 deadlines actu",
+    "date": false,
+    "tdm": true,
+    "ctaFin": [
+     "View all",
+     "Contact us"
+    ],
+    "retourBlog": true,
+    "ok": true,
+    "etape": "premier article : structure éditoriale"
+   }
+  ],
+  "frictions": []
+ },
+ {
+  "parcours": "P3 bascule EN→FR (desktop)",
+  "etapes": [
+   {
+    "selecteurs": [
+     {
+      "txt": "FR",
+      "href": "/fr/pqc-scan"
+     },
+     {
+      "txt": "Français",
+      "href": "/fr/pqc-scan"
+     }
+    ],
+    "urlApres": "http://127.0.0.1:8088/fr/pqc-scan",
+    "ok": true,
+    "etape": "pqc-scan EN → FR"
+   }
+  ],
+  "frictions": []
+ },
+ {
+  "parcours": "P1 prospect→contact (mobile)",
+  "etapes": [
+   {
+    "ctas": [
+     {
+      "txt": "Get started",
+      "href": "/en/get-started",
+      "auDessusDuFold": true
+     },
+     {
+      "txt": "Contact us",
+      "href": "/en/contact",
+      "auDessusDuFold": true
+     },
+     {
+      "txt": "Get started",
+      "href": "/en/get-started",
+      "auDessusDuFold": true
+     },
+     {
+      "txt": "Scan one endpoint free",
+      "href": "/en/pqc-scan",
+      "auDessusDuFold": true
+     },
+     {
+      "txt": "PQC assessment — published fee",
+      "href": "/en/pqc-assessment",
+      "auDessusDuFold": true
+     },
+     {
+      "txt": "Careers",
+      "href": "/en/careers",
+      "auDessusDuFold": false
+     },
+     {
+      "txt": "Join us",
+      "href": "/en/get-started",
+      "auDessusDuFold": false
+     },
+     {
+      "txt": "Contact us",
+      "href": "/en/contact",
+      "auDessusDuFold": false
+     }
+    ],
+    "nb": 8,
+    "ok": true,
+    "etape": "home EN : CTAs visibles au fold"
+   },
+   {
+    "url": "http://127.0.0.1:8088/en/solutions",
+    "h1": "Outcomes that hold, across the whole estate.",
+    "cartes": 45,
+    "ok": true,
+    "etape": "navigation → Services"
+   },
+   {
+    "cta": {
+     "txt": "Get started",
+     "top": 271
+    },
+    "ok": true,
+    "etape": "page pqc-scan : CTA principal"
+   },
+   {
+    "formulaire": {
+     "champs": 11,
+     "requis": 4,
+     "libSubmit": "INTROUVABLE",
+     "labels": 1
+    },
+    "ok": true,
+    "etape": "page contact : formulaire"
+   }
+  ],
+  "frictions": []
+ },
+ {
+  "parcours": "P2 lecteur blog (mobile)",
+  "etapes": [
+   {
+    "liensArticles": 9,
+    "ok": true,
+    "etape": "index blog : articles listés"
+   },
+   {
+    "article": "/en/blog/nist-ir-8547-what-changes",
+    "h1": "NIST IR 8547 is final: what the 2030 and 2035 deadlines actu",
+    "date": false,
+    "tdm": true,
+    "ctaFin": [
+     "View all",
+     "Contact us"
+    ],
+    "retourBlog": true,
+    "ok": true,
+    "etape": "premier article : structure éditoriale"
+   }
+  ],
+  "frictions": []
+ },
+ {
+  "parcours": "P3 bascule EN→FR (mobile)",
+  "etapes": [
+   {
+    "selecteurs": [
+     {
+      "txt": "FR",
+      "href": "/fr/pqc-scan"
+     },
+     {
+      "txt": "Français",
+      "href": "/fr/pqc-scan"
+     }
+    ],
+    "urlApres": "http://127.0.0.1:8088/fr/pqc-scan",
+    "ok": true,
+    "etape": "pqc-scan EN → FR"
+   }
+  ],
+  "frictions": []
+ }
+]

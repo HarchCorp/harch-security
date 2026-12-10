@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Visual QA Report — Harch Security vs palantir.com benchmark\n\n## 1) Header visibility\n**YES — fully visible.** Header renders below the advisory band (y≈42–115): logo dot-grid + \"Harch Security\" wordmark + subtitle \"POST-QUANTUM CRYPTOGRAPHY, ENGINEERED END TO END\" on the left; all 5 controls present right: FR (985,78), theme dot (1027,78), SEARCH (1091,78), GET STARTED button (1195,78), MENU + hamburger (1310,78). Nothing hidden.\n\n## 2) Overlaps / clipping / misalignment\nNo hard overlaps or clipping detected. Minor issues:\n\n- **Defect 1 — HEAD-SUB-001** (~142,97): subtitle slightly wide/loose tracking; acceptable but letter-spacing marginally heavier than Palantir-style wordmark discipline.\n- **Defect 2 — HERO-CARD-001** (~841,308–690): terminal card body has large empty dead space between \"harch scan t1\" (y≈369) and the footer row (y≈528) — the demo animation appears idle/stalled; Palantir demos are continuously animated. Fix: keep type-out running.\n- **Defect 3 — HERO-BTN-001** (~245–596, 603–685): \"Scan one endpoint free\" — text sits off-center (left-weighted, arrow icon right), inconsistent with the right card's CTA where text is centered. Minor internal alignment inconsistency.\n- **Defect 4 — PQC-ROW-001** (~200–566, 702–775): \"PQC assessment\" row's left edge aligns to button's left edge but container width differs from the yellow button above (245 vs 200 left edge) — left edges misaligned by ~45px.\n- **Defect 5 — HERO-H1-002** (~240–592, 300–472): mixed line alignment (line 1 flush-left, line 2 centered, line 3 indented with arrow) — intentional stagger, but line 2's centering is not optically centered relative to line 3; ~10px optical drift.\n\n## 3) Advisory band quality\n**Good.** Full-width black band (0–42), \"ADVISORY\" in acid-yellow label, headline in white, \"read the standards ↘\" link in yellow with arrow, close × at (1383,21). Contrast, spacing, and dismiss affordance all correct. No wrap/clipping.\n\n## 4) Overall craft vs Palantir\n**~8.3/10.** Strong: fixed header discipline, monospace micro-labels, acid-yellow accent system, cinematic dark hero with legible overlay gradient, terminal demo panel matches Palantir's \"product-forward hero\" pattern. Gaps vs Palantir: static/stalled demo animation, minor CTA alignment inconsistency, and the PQC row's edge misalignment — all small but the kind of pixel discipline Palantir never misses.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796849977,
+  "id": "20261210045924937b767ff3864408",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261210045924937b767ff3864408",
+  "usage": {
+    "completion_tokens": 658,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2024,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2682
+  }
+}

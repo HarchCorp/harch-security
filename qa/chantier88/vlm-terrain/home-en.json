@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**Defects:**\n\n1. **Hero title centering** — \"POST-QUANTUM SECURITY\" appears center-aligned but \"ENGINEERED\" is left-aligned with the arrow glyph, creating inconsistent alignment within one heading block (minor, possibly intentional styling).\n2. **Language toggle** — the \"FR\" chip appears as a low-contrast gray pill next to the theme toggle; its state/affordance is unclear (cosmetic).\n3. **Blog toast overlap risk** — the BLOG notification sits flush against the terminal panel's bottom edge; at slightly narrower widths this could overlap the \"Scan your endpoint\" CTA. No actual overlap at this width.\n\nNo broken glyphs, no mojibake — all Unicode (arrows ↘ ↵, em dashes, ⌐-style bullets, \"·\" separators) renders correctly.\n\n**Strengths:**\n- Hero title is large, high-contrast white on darkened background — fully readable.\n- Terminal panel is cleanly rendered: monospaced output, color-coded verdicts (green OK / red quantum-vulnerable), no text overlap or clipping.\n- Facts/terminal content is legible with clear column alignment (key exchange, signature, hybrid rows).\n- Strong, consistent CTA treatment (yellow buttons with dark icon chips).\n- Layout is intact at this width: nav, hero, terminal, and toast all fit without collision.\n\n**Verdict: PASS** (with minor cosmetic notes only)",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796824123,
+  "id": "2026120921483695afff0a9052414a",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026120921483695afff0a9052414a",
+  "usage": {
+    "completion_tokens": 302,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1426,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1728
+  }
+}

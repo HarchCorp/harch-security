@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**Audit de fidélité visuelle — Harch Security vs harmattan.ai (vue autonomy)**\n\n**Similarité globale :** La reproduction est très fidèle. Fond noir avec motif diamant subtil, badge mono centré (« SOLUTIONS » / « AUTONOMY »), titre sans-serif blanc sur deux lignes, bouton beige « Learn more » avec icône, illustration isométrique wireframe à deux dalles avec étiquettes connexion (une violette, une jaune), navigation identique en structure (logo à gauche, quatre liens centrés, CTA jaune à droite). Composition, échelle et casse typographique respectées ; palette (noir, blanc, jaune vif, beige, violet clair) et imagerie quasi identiques.\n\n**Écarts résiduels :**\n\n1. **Moyenne** — Position et géométrie des connecteurs d'étiquettes : dans la référence, la ligne violette relie l'étiquette au sommet gauche de la dalle supérieure avec un connecteur oblique, et le connecteur jaune est diagonal ; dans l'implémentation, les connecteurs sont en angle droit (orthogonal) et le point d'ancrage violet est différent, ce qui modifie la lecture du diagramme.\n\n2. **Faible** — Bouton CTA « Get started » : nettement plus large et plus haut que le « Join us » de la référence (padding horizontal important, ~260px de large vs ~120px), et le logo/headline en état hover ou actif semble légèrement différent (icône de flèche similaire mais densité du bouton différente).\n\n3. **Faible** — Teinte du fond : le fond de l'implémentation est légèrement plus chaud/brun très sombre avec un motif diamant un peu plus visible que le noir neutre de la référence ; contraste du motif de texture marginalement supérieur.\n\n**FIDÉLITÉ: 92%**",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796240046,
+  "id": "20261203033327a6d35cbb5dd042e3",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261203033327a6d35cbb5dd042e3",
+  "usage": {
+    "completion_tokens": 431,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 5434,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5865
+  }
+}

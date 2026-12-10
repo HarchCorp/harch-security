@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **Majeure** — Filigrane central : l'implémentation appose un texte « HARCH SECURITY » espacé, centré sur chaque vignette, là où la référence intègre des logos de partenaires (Harmattan AI, DGA, Barzan) traités comme éléments d'image ; le rendu en surimpression typographique mono n'existe pas dans la référence.\n\n2. **Moyenne** — Badges de catégories : la référence affiche deux tags par carte sans date ; l'implémentation ajoute systématiquement un second badge de date à droite de chaque tag, ce qui densifie le coin supérieur gauche des vignettes par rapport au modèle.\n\n3. **Faible** — Imagerie de la troisième carte : la référence termine la rangée par une image très sombre (objet noir sur fond noir), rompant la luminosité ; l'implémentation propose une image industrieuse claire et saturée (soudure), homogène avec les deux autres vignettes.\n\nFIDÉLITÉ: 88%",
+        "reasoning_content": "Compare. Deviations: watermark \"HARCH SECURITY\" centered on images vs logos in reference (partnership logos vs single watermark) — content-ish but visual element; tags have dates in impl vs none; watermark letter-spaced mono text. Also center watermark absent in reference (reference has logos). Card 3 in reference dark/black image vs bright imagery. Dates badges missing in reference. Read more button arrow style. Similarity ~90%.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796229236,
+  "id": "2026120300334848679423369b45cd",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026120300334848679423369b45cd",
+  "usage": {
+    "completion_tokens": 324,
+    "completion_tokens_details": {
+      "reasoning_tokens": 88
+    },
+    "prompt_tokens": 5434,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5758
+  }
+}

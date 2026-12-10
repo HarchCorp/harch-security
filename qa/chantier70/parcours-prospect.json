@@ -1,0 +1,122 @@
+{
+ "ts": "2026-12-07T17:02:59",
+ "parcours": {
+  "en-desktop": {
+   "P1": {
+    "terminal_fold": true,
+    "terminal_cta_present": true,
+    "atterrit_scan": true,
+    "champ_scan_fold": false,
+    "scroll_h": 0
+   },
+   "P2": {
+    "champ_present": true,
+    "reaction": null
+   },
+   "P3": {
+    "etape2": true,
+    "confirmation": true,
+    "reference": true
+   },
+   "P4": {
+    "sections": {
+     "benefices": true,
+     "cas_usage": true,
+     "differenciation": true
+    },
+    "cta_final": true,
+    "fips_3_lignes": true,
+    "timeline_4": true
+   },
+   "pass": true
+  },
+  "fr-desktop": {
+   "P1": {
+    "terminal_fold": true,
+    "terminal_cta_present": true,
+    "atterrit_scan": true,
+    "champ_scan_fold": false,
+    "scroll_h": 0
+   },
+   "P2": {
+    "champ_present": true,
+    "reaction": null
+   },
+   "P3": {
+    "etape2": true,
+    "confirmation": true,
+    "reference": true
+   },
+   "P4": {
+    "sections": {
+     "benefices": true,
+     "cas_usage": true,
+     "differenciation": true
+    },
+    "cta_final": true,
+    "fips_3_lignes": true,
+    "timeline_4": true
+   },
+   "pass": true
+  },
+  "en-mobile": {
+   "P1": {
+    "terminal_fold": true,
+    "terminal_cta_present": true,
+    "atterrit_scan": true,
+    "champ_scan_fold": false,
+    "scroll_h": 0
+   },
+   "P2": {
+    "champ_present": true,
+    "reaction": null
+   },
+   "P3": {
+    "etape2": true,
+    "confirmation": true,
+    "reference": true
+   },
+   "P4": {
+    "sections": {
+     "benefices": true,
+     "cas_usage": true,
+     "differenciation": true
+    },
+    "cta_final": true,
+    "fips_3_lignes": true,
+    "timeline_4": true
+   },
+   "pass": true
+  },
+  "fr-mobile": {
+   "P1": {
+    "terminal_fold": true,
+    "terminal_cta_present": true,
+    "atterrit_scan": true,
+    "champ_scan_fold": false,
+    "scroll_h": 0
+   },
+   "P2": {
+    "champ_present": true,
+    "reaction": null
+   },
+   "P3": {
+    "etape2": true,
+    "confirmation": true,
+    "reference": true
+   },
+   "P4": {
+    "sections": {
+     "benefices": true,
+     "cas_usage": true,
+     "differenciation": true
+    },
+    "cta_final": true,
+    "fips_3_lignes": true,
+    "timeline_4": true
+   },
+   "pass": true
+  }
+ },
+ "pass": true
+}

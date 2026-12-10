@@ -1,0 +1,211 @@
+{
+ "passed": 41,
+ "total": 41,
+ "facts": [
+  {
+   "fact": "en : modules M1–M4 présents (data-source)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "en : 5 empreintes sha256 affichées (4 modules + dataset M1)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "en : M3 — 6 étapes pré-rendues, 1 visible, 5 hidden",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "en : M3 — nav complète (prev/next/reset/dots/count)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "en : M3 — empreintes réelles 1802cdee… → c561c41d…",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "en : M3 — journal verbatim : 5 entrées à l'étape 6",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "en : M3 — péremption : b-approval-stale cité avec base",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "en : M4 — 37 cartes-boutons + 37 fiches pré-rendues",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "en : M4 — filtres readiness (all/blocked/pending)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "en : M4 — légende « un ordre, jamais un calendrier »",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "en : M4 — 6 préconditions citées dans la note",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "en : M1 — 87 lignes data-m1-row avec data-cls + data-q",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "en : M1 — 7 chips (tous + 6 classes réelles du dataset)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "en : M1 — recherche data-m1-q + compteur data-m1-count",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "en : M1 — provenance par ligne : colonne basis remplie",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "en : M1 — 27 inconnus enregistrés (unknown_exposure) + 2 angles morts témoin",
+   "ok": true,
+   "detail": "29"
+  },
+  {
+   "fact": "en : M2 — panneau de preuve data-m2-proof + labels localisés",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "en : les 4 modules portent une intro plain-language",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "en : mur — aucun vocabulaire de production dans les modules",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "fact": "en : bande honnêteté « recorded run » / « run enregistré »",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "fr : modules M1–M4 présents (data-source)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "fr : 5 empreintes sha256 affichées (4 modules + dataset M1)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "fr : M3 — 6 étapes pré-rendues, 1 visible, 5 hidden",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "fr : M3 — nav complète (prev/next/reset/dots/count)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "fr : M3 — empreintes réelles 1802cdee… → c561c41d…",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "fr : M3 — journal verbatim : 5 entrées à l'étape 6",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "fr : M3 — péremption : b-approval-stale cité avec base",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "fr : M4 — 37 cartes-boutons + 37 fiches pré-rendues",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "fr : M4 — filtres readiness (all/blocked/pending)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "fr : M4 — légende « un ordre, jamais un calendrier »",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "fr : M4 — 6 préconditions citées dans la note",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "fr : M1 — 87 lignes data-m1-row avec data-cls + data-q",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "fr : M1 — 7 chips (tous + 6 classes réelles du dataset)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "fr : M1 — recherche data-m1-q + compteur data-m1-count",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "fr : M1 — provenance par ligne : colonne basis remplie",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "fr : M1 — 27 inconnus enregistrés (unknown_exposure) + 2 angles morts témoin",
+   "ok": true,
+   "detail": "29"
+  },
+  {
+   "fact": "fr : M2 — panneau de preuve data-m2-proof + labels localisés",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "fr : les 4 modules portent une intro plain-language",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "fr : mur — aucun vocabulaire de production dans les modules",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "fact": "fr : bande honnêteté « recorded run » / « run enregistré »",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "parité EN/FR : mêmes compteurs d'artefacts (6/37/37/87/7)",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

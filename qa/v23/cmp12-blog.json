@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. Cartouches de métadonnées sur les cartes : la référence affiche deux badges de catégorie par carte et aucun badge de date ; l'implémentation affiche un badge de catégorie + un badge de date visible sur chaque carte. Écart de composants. Sévérité : moyenne.\n\n2. Filigrane des images : la référence superpose un logo complet (icône + wordmark) centré, l'implémentation superpose un wordmark en lettres capitales espacées (« HARCH SECURITY »), plus discret et de style différent. Sévérité : moyenne.\n\n3. Bouton « Read more » : fond blanc pleine largeur avec flèche diagonale dans l'implémentation, versus bouton plus compact avec flèche encadrée séparée dans la référence ; proportions et traitement de la flèche diffèrent légèrement. Sévérité : faible.\n\nComposition générale, palette sombre, typographie (libellé « BLOG » avec puce carrée, titre sentence case), grille trois colonnes et chrome global sont par ailleurs conformes.\n\nFIDÉLITÉ: 92%",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796229000,
+  "id": "202612030029559c6d2ab18b4e4552",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612030029559c6d2ab18b4e4552",
+  "usage": {
+    "completion_tokens": 242,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 5434,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5676
+  }
+}

@@ -1,0 +1,188 @@
+{
+ "ts": "2026-12-07T20:27:01",
+ "base": "https://harchsecurity.tech",
+ "pages": [
+  {
+   "name": "en-home",
+   "path": "en/",
+   "title": "Post-quantum cryptography, engineered | Harch Security",
+   "url": "https://harchsecurity.tech/en/",
+   "console_errors": []
+  },
+  {
+   "name": "en-offre",
+   "path": "en/pqc-assessment",
+   "title": "Post-Quantum Exposure Assessment | Harch Security",
+   "url": "https://harchsecurity.tech/en/pqc-assessment",
+   "console_errors": []
+  },
+  {
+   "name": "en-produit",
+   "path": "en/products/post-quantum-scanner",
+   "title": "Post-Quantum Scanner — Harch Security | Harch Security",
+   "url": "https://harchsecurity.tech/en/products/post-quantum-scanner",
+   "console_errors": []
+  },
+  {
+   "name": "en-scan",
+   "path": "en/pqc-scan",
+   "title": "Post-Quantum TLS Scan | Harch Security",
+   "url": "https://harchsecurity.tech/en/pqc-scan",
+   "console_errors": []
+  },
+  {
+   "name": "en-platform",
+   "path": "en/platform",
+   "title": "Harch Transformation System — Harch Security | Harch Security",
+   "url": "https://harchsecurity.tech/en/platform",
+   "console_errors": []
+  },
+  {
+   "name": "en-contact",
+   "path": "en/contact",
+   "title": "Contact | Harch Security",
+   "url": "https://harchsecurity.tech/en/contact",
+   "console_errors": []
+  },
+  {
+   "name": "en-services",
+   "path": "en/services",
+   "title": "Services | Harch Security",
+   "url": "https://harchsecurity.tech/en/services",
+   "console_errors": []
+  },
+  {
+   "name": "en-method",
+   "path": "en/method",
+   "title": "Method — how engagements run | Harch Security",
+   "url": "https://harchsecurity.tech/en/method",
+   "console_errors": []
+  },
+  {
+   "name": "en-pricing",
+   "path": "en/pricing",
+   "title": "Plans & pricing | Harch Security",
+   "url": "https://harchsecurity.tech/en/pricing",
+   "console_errors": []
+  },
+  {
+   "name": "en-products",
+   "path": "en/products",
+   "title": "Products | Harch Security",
+   "url": "https://harchsecurity.tech/en/products",
+   "console_errors": []
+  },
+  {
+   "name": "en-solutions",
+   "path": "en/solutions",
+   "title": "Solutions | Harch Security",
+   "url": "https://harchsecurity.tech/en/solutions",
+   "console_errors": []
+  },
+  {
+   "name": "fr-home",
+   "path": "fr/",
+   "title": "Cryptographie post-quantique, conçue avec rigueur | Harch Security",
+   "url": "https://harchsecurity.tech/fr/",
+   "console_errors": []
+  },
+  {
+   "name": "fr-offre",
+   "path": "fr/pqc-assessment",
+   "title": "Évaluation d'exposition post-quantique | Harch Security",
+   "url": "https://harchsecurity.tech/fr/pqc-assessment",
+   "console_errors": []
+  },
+  {
+   "name": "fr-produit",
+   "path": "fr/products/post-quantum-scanner",
+   "title": "Scanner post-quantique — Harch Security | Harch Security",
+   "url": "https://harchsecurity.tech/fr/products/post-quantum-scanner",
+   "console_errors": []
+  },
+  {
+   "name": "fr-platform",
+   "path": "fr/platform",
+   "title": "Harch Transformation System — Harch Security | Harch Security",
+   "url": "https://harchsecurity.tech/fr/platform",
+   "console_errors": []
+  },
+  {
+   "name": "fr-contact",
+   "path": "fr/contact",
+   "title": "Contact | Harch Security",
+   "url": "https://harchsecurity.tech/fr/contact",
+   "console_errors": []
+  },
+  {
+   "name": "en-home-m",
+   "path": "en/",
+   "title": "Post-quantum cryptography, engineered | Harch Security",
+   "url": "https://harchsecurity.tech/en/",
+   "console_errors": []
+  },
+  {
+   "name": "en-offre-m",
+   "path": "en/pqc-assessment",
+   "title": "Post-Quantum Exposure Assessment | Harch Security",
+   "url": "https://harchsecurity.tech/en/pqc-assessment",
+   "console_errors": []
+  },
+  {
+   "name": "en-produit-m",
+   "path": "en/products/post-quantum-scanner",
+   "title": "Post-Quantum Scanner — Harch Security | Harch Security",
+   "url": "https://harchsecurity.tech/en/products/post-quantum-scanner",
+   "console_errors": []
+  },
+  {
+   "name": "en-scan-m",
+   "path": "en/pqc-scan",
+   "title": "Post-Quantum TLS Scan | Harch Security",
+   "url": "https://harchsecurity.tech/en/pqc-scan",
+   "console_errors": []
+  },
+  {
+   "name": "en-contact-m",
+   "path": "en/contact",
+   "title": "Contact | Harch Security",
+   "url": "https://harchsecurity.tech/en/contact",
+   "console_errors": []
+  },
+  {
+   "name": "en-platform-m",
+   "path": "en/platform",
+   "title": "Harch Transformation System — Harch Security | Harch Security",
+   "url": "https://harchsecurity.tech/en/platform",
+   "console_errors": []
+  },
+  {
+   "name": "en-contact-light",
+   "path": "en/contact",
+   "title": "Contact | Harch Security",
+   "url": "https://harchsecurity.tech/en/contact",
+   "console_errors": []
+  },
+  {
+   "name": "en-scan-light",
+   "path": "en/pqc-scan",
+   "title": "Post-Quantum TLS Scan | Harch Security",
+   "url": "https://harchsecurity.tech/en/pqc-scan",
+   "console_errors": []
+  },
+  {
+   "name": "en-products-light",
+   "path": "en/products",
+   "title": "Products | Harch Security",
+   "url": "https://harchsecurity.tech/en/products",
+   "console_errors": []
+  },
+  {
+   "name": "en-pricing-light",
+   "path": "en/pricing",
+   "title": "Plans & pricing | Harch Security",
+   "url": "https://harchsecurity.tech/en/pricing",
+   "console_errors": []
+  }
+ ]
+}

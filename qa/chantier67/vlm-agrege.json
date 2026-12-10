@@ -1,0 +1,98 @@
+{
+ "notes": {
+  "en-contact-dark": 6,
+  "en-contact-light": 6,
+  "en-contact-mobile-dark": 6,
+  "en-contact-mobile-light": 6,
+  "en-index-dark": 6,
+  "en-index-mobile-dark": 6,
+  "en-index-mobile-light": 6,
+  "en-method-dark": 6,
+  "en-pqc-scan-dark": 7,
+  "en-pqc-scan-light": 6,
+  "en-pqc-scan-mobile-dark": 6,
+  "en-pqc-scan-mobile-light": 6,
+  "en-pricing-dark": 7,
+  "en-pricing-light": 6,
+  "en-products-dark": 7,
+  "en-products-light": 6,
+  "en-services-dark": 7,
+  "en-services-mobile-dark": 6,
+  "en-services-mobile-light": 6,
+  "en-solutions-dark": 7,
+  "fr-contact-dark": 6,
+  "fr-index-dark": 7,
+  "fr-method-dark": 7,
+  "fr-pqc-scan-dark": 7,
+  "fr-pricing-dark": 7,
+  "fr-products-dark": 7,
+  "fr-services-dark": 6,
+  "fr-solutions-dark": 6
+ },
+ "defauts": [
+  [
+   "en-contact-dark",
+   "Pastille \"• Copied\" flottante sans contexte visible (copier quoi ?)."
+  ],
+  [
+   "en-contact-dark",
+   "Hero ~40% de la page sans contenu actionnable ni image nette."
+  ],
+  [
+   "en-contact-dark",
+   "Labels de formulaire microscopiques, contraste insuffisant (accessibilité)."
+  ],
+  [
+   "en-contact-dark",
+   "Quatre CTA concurrents, dont deux intitulés identiques \"Contact us\"."
+  ],
+  [
+   "en-contact-dark",
+   "Mention post-submit en tout petit texte gris, quasi illisible (\"Your request is submitted…\")."
+  ],
+  [
+   "en-contact-dark",
+   "Tags \"COMMERCIAL ENQUIRY / LIVE INCIDENT…\" : affordance de bouton ambiguë (cliquables ou légende ?)."
+  ],
+  [
+   "en-contact-dark",
+   "NOTE : 6,5/10"
+  ],
+  [
+   "en-contact-dark",
+   "Levier principal** : clarifier le parcours d'action — un seul CTA dominant jaune (\"Continue\"), suppression/réduction du hero vide au profit d'un contenu utile (coordonnée"
+  ],
+  [
+   "en-contact-mobile-dark",
+   "Badge \"Copied\" flottant superposé entre deux cartes Channels — élément d'état mal positionné."
+  ],
+  [
+   "en-contact-mobile-dark",
+   "Double email \"amine@harchcorp.com\" identique pour General et Security incident : seule différence le tag INCIDENT dans le sujet — risque d'erreur utilisateur élevé (dédie"
+  ],
+  [
+   "en-contact-mobile-dark",
+   "Bloc beige : rupture chromatique brutale, texte long justifié, dernier tiers de colonne droite saturé."
+  ],
+  [
+   "en-contact-mobile-dark",
+   "Champ \"Work email\" tronqué (\"first.last@company.«\") — placeholder coupé."
+  ],
+  [
+   "en-contact-mobile-dark",
+   "Chips de tri sans grille régulière ni retour visuel d'état actif apparent."
+  ],
+  [
+   "en-contact-mobile-dark",
+   "Numéros \"1. / 2. YOUR CONTEXT / YOUR MESSAGE\" suivis de lignes, sans contenu visible ni lien d'ancre clair."
+  ],
+  [
+   "en-contact-mobile-dark",
+   "NOTE : 6,5/10"
+  ],
+  [
+   "en-contact-mobile-dark",
+   "Plus gros levier : clarifier le parcours d'action unique — dédier un canal incident distinct, activer visuellement les chips de tri (préremplissage du formulaire), et fus"
+  ]
+ ]
+}

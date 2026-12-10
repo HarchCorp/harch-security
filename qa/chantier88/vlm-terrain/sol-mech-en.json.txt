@@ -1,0 +1,20 @@
+# QA Review — Three-Act Mechanism Flow (Act II Active)
+
+## Defects
+
+1. **Tab III cramped/clipped against Tab II** — Location: tab row, right of the active Tab II box (~x=840). Tab III's left border sits nearly flush against Tab II's right edge, while the gap between Tab I and Tab II is visibly wider (~25px). Tab III's roman numeral and caret render tight against the boundary, suggesting a width or margin inconsistency causing slight crowding/clip on that segment.
+
+2. **Inconsistent caret indicators on inactive tabs** — Location: tabs II and III. Both the active Tab II and inactive Tab III display a `>` caret prefix. Tab I has none. If the caret denotes the active state, it should appear on Tab II only; if it denotes hover/focus, it's rendering on an inactive tab. Either way the affordance is ambiguous.
+
+No overflow, text truncation, or content-panel overlap detected. Accordion/panel styling (left rule, heading, body copy) is consistent.
+
+## Strengths
+
+- Clear active-state treatment on Tab II: raised background, bright border, caret, and bolded label all reinforce selection.
+- Panel content ("The mechanism") correctly matches the active tab — no state desync.
+- Pagination controls (2 / 3, prev/next arrows) are properly disabled-styled and aligned; keyboard hint ("Click an act or use the arrow keys") is a good accessibility affordance.
+- Dark theme contrast is legible across labels, descriptions, and body copy; section numbering ("01") and hierarchy are clean.
+
+## Verdict
+
+**FAIL (minor)** — two cosmetic defects in the tab row: Tab III spacing/clip inconsistency and an ambiguous caret on an inactive tab. Neither blocks content access, but both are visible in the primary interaction control and should be fixed before sign-off.

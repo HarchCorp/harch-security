@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit UX/UI — Scan TLS post-quantique (Harch Security)\n\n**1. Première impression**\nPage sombre crédible et spécialisée, avec un hero fort (« Scan TLS post-quantique ») et une promesse claire de scan gratuit. L'ambianceencryptée/terminal est cohérente avec le positionnement cybersécurité.\n\n**2. Hiérarchie**\nLe guidage est correct : hero → formulaire de scan → explications → FAQ → contact. Faiblesse : le paragraphe long (NIST IR 8547) et le bloc « Ce que ce scan est » ont un poids visuel quasi identique, créant deux zones monolithiques qui ralentissent la lecture.\n\n**3. Densité / espace**\nGlobalement bien aérée, mais deux murs de texte denses en petits interlignages (paragraphe NIST ~8 lignes ; bloc « 01 » ~8 lignes). Grande zone vide entre le hero et le paragraphe NIST, et entre le formulaire et la section 01 — espace mort non exploité.\n\n**4. Typographie**\nTitre hero très lisible et fort contraste de taille. Mais les paragraphes en corps réduit sur fond noir manquent de contraste (gris moyen) ; les micro-labels en petites capitales monospace (NB D'HÔTES, SCAN GRATUIT) sont élégants mais parfois sous la limite de lisibilité.\n\n**5. Couleur / ambiance**\nThème sombre maîtrisé : noir profond, blanc cassé, accent jaune cohérent (CTA header + logo). La section contact en beige clair casse volontairement — contraste réussi. Point faible : le dégradé flou du hero (vert/rose/orange) est un peu générique et dilue l'identité « sécurité quantique ».\n\n**6. Composition**\nGrille asymétrique cohérente (contenu décalé à droite pour le texte courant). L'alignement gauche du hero vs le paragraphe NIST indenté crée un léger déséquilibre ; le bloc « En savoir plus » flotte isolé à droite du hero sans lien visuel avec le texte.\n\n**7. CTA**\n« Scanner cet hôte » (blanc) est le CTA principal et fonctionne. Concurrence : « En savoir plus » (hero), « Voir l'offre d'évaluation », « Démarrer » (jaune, header) et « Contactez-nous » — 5 CTA de poids proche ; le jaune du header capte l'attention avant le CTA principal. Le champ input est bien mis en avant.\n\n**8. Défauts précis**\n1. Mur de texte NIST IR 8547 (~8 lignes, non structuré) — à découper en 2-3 points.\n2. CTA multiples concurrents (jaune header vs blanc formulaire vs blanc hero).\n3. Grand espace vide sous le hero avant le paragraphe, non structuré.\n4. « En savoir plus » flottant à droite du hero sans ancrage visuel ni lien clair.\n5. Texte d'aide du formulaire (ports 443, noms internationaux) en gris trop faible.\n6. Bandeau « TEST PARC » vs « SITE UNIQUE » : les deux pills ont un poids similaire, l'état actif est peu différencié.\n\n**9. Note : 7/10**\nPlus gros levier : **réduire la concurrence des CTA et restructurer les deux murs de texte** (le paragraphe NIST en liste scannable) — cela renforcerait le tunnel vers « Scanner cet hôte », seul convertisseur réel de la page.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796608154,
+  "id": "20261207094856d81d4cb049694f2e",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261207094856d81d4cb049694f2e",
+  "usage": {
+    "completion_tokens": 815,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1868,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2683
+  }
+}

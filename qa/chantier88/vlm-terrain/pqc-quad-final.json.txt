@@ -1,0 +1,25 @@
+## QA Review: harchsecurity.tech — Territory Map
+
+### Defects
+
+1. **Description text truncated at right edge — all quadrants**
+   - Location: every list item description column
+   - Evidence: "…and a pro" (Understand, "The NIST post-quantum standards"), "…answered from th" (Understand, FAQ item), "…regulatory letters, v" (Demonstrate, "post-quantum calendar"), "…hybrid pos" (Demonstrate, TLS lab), "…sequences by ex" (Plan, migration roadmap), "…the densest web" (Verticalize, PGC readiness). Descriptions are clipped mid-word mid-sentence — either overflow hidden without ellipsis or column overflow. Content completeness failure.
+
+2. **Suspected nav dropdown overlay artifact — top right edge**
+   - Location: top of viewport, ~x=1010, y=0 (white sliver overlapping the Demonstrate quadrant's header area)
+   - Evidence: a foreign white element intrudes into the dark canvas at the very top boundary, suggesting an open/partially rendered dropdown or tooltip overlapping quadrant content. Violates "no overlay" requirement.
+
+3. **Severe title-column wrapping / misaligned list columns**
+   - Location: all list items (e.g., "Inside the standardized algorithms: parameters, sizes and the validation reality" wraps to 7 lines in a narrow ~130px column while the description column starts far right)
+   - Titles and descriptions sit in rigid columns with a large gap; multi-line titles cause ragged vertical alignment between the two columns. Readability/alignment defect, though counts ("2 PAGES", "3 PAGES", etc.) themselves are present and consistent.
+
+### Strengths
+- 2×2 quadrant grid is correctly rendered (Understand/Demonstrate top row, Plan/Verticalize bottom row) with consistent gutters.
+- Counts are accurate and consistent with visible items where fully rendered (Understand: 2 shown / "2 PAGES"; Demonstrate: 3 shown / "3 PAGES").
+- Consistent typographic hierarchy: eyebrow label + count, quadrant title, subtitle, item cards.
+- Dark theme contrast for headers/labels is adequate.
+
+### Verdict: **FAIL**
+
+Blocking: systemic mid-word description truncation across all four quadrants (content integrity), plus the apparent dropdown/overlay artifact at the top-right viewport edge. Fix the description column overflow (allow wrapping or ellipsis with full text accessible), remove the overlay, and widen/balance the title column before re-review.

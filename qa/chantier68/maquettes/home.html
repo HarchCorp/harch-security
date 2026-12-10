@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harch Security — Post-quantum security, engineered</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0c0c0c; --ink-2:#121212; --band:#1d1c1a; --band-2:#26231e;
+  --paper:#eee9e5; --paper-2:#e4ded4; --sand:#dbd6c9; --taupe:#baae9b;
+  --olive:#71865d; --error:#dd1413; --acid:#fcff55;
+  --txt:#f3f1ec; --txt-2:#c9c6bf; --txt-3:#8f8b82;
+  --hairline:#2b2925; --accent-ink:#141311;
+  --sans:'Figtree',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --r-sm:4px; --r-md:8px;
+  --sp1:4px; --sp2:8px; --sp3:16px; --sp4:24px; --sp5:40px; --sp6:64px; --sp7:96px; --sp8:120px;
+}
+[data-theme="light"]{
+  --ink:#eee9e5; --ink-2:#e4ded4; --band:#e4ded4; --band-2:#dbd6c9;
+  --txt:#141311; --txt-2:#46423c; --txt-3:#6b655c;
+  --hairline:#d8d1c4;
+}
+/* Règle contraste (spec §1.3) : l'acid n'est jamais posé sur fond clair.
+   En light, le primaire devient ink/paper et les chiffres accent olive foncé. */
+[data-theme="light"] .btn-acid{background:#141311;color:#eee9e5}
+[data-theme="light"] .proof-num em{color:#4d5e3e}
+[data-theme="light"] .term-body .hl{color:#4d5e3e}
+[data-theme="light"] .cur{background:#4d5e3e}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--txt);font-family:var(--sans);font-size:16px;line-height:26px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.container{max-width:82rem;margin:0 auto;padding:0 var(--sp4)}
+.mono{font-family:var(--mono)}
+.kicker{font-family:var(--mono);font-size:12px;line-height:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--txt-3)}
+
+/* ===== header ===== */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--ink) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--hairline)}
+.hd{display:flex;align-items:center;gap:var(--sp5);height:62px}
+.logo{font-family:var(--mono);font-weight:600;font-size:14px;letter-spacing:.12em;text-decoration:none;white-space:nowrap}
+.logo b{color:var(--acid)}
+nav.main{display:flex;gap:var(--sp4);font-size:14px;font-weight:500}
+nav.main a{text-decoration:none;color:var(--txt-2);padding:var(--sp2) 0}
+nav.main a:hover{color:var(--txt)}
+.hd-right{margin-left:auto;display:flex;align-items:center;gap:var(--sp3)}
+.lang{font-family:var(--mono);font-size:12px;color:var(--txt-2);text-decoration:none;border:1px solid var(--hairline);border-radius:var(--r-sm);padding:6px 10px}
+.lang:hover{border-color:var(--taupe);color:var(--txt)}
+.btn-outline{display:inline-flex;align-items:center;gap:var(--sp2);border:1px solid var(--hairline);border-radius:var(--r-sm);padding:10px var(--sp4);font-size:14px;font-weight:600;text-decoration:none;color:var(--txt);background:transparent}
+.btn-outline:hover{border-color:var(--taupe)}
+.burger{display:none;background:none;border:1px solid var(--hairline);border-radius:var(--r-sm);color:var(--txt);width:44px;height:44px;font-family:var(--mono);font-size:16px}
+
+/* ===== hero 7/5 ===== */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--hairline)}
+.hero-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--sp4);padding:var(--sp8) 0 var(--sp7)}
+.hero-left{grid-column:1/8;display:flex;flex-direction:column;justify-content:center}
+.hero-left .kicker{color:var(--olive);margin-bottom:var(--sp4)}
+h1.display{font-size:64px;line-height:68px;font-weight:700;letter-spacing:-.015em;margin-bottom:var(--sp4)}
+.hero-sub{font-size:20px;line-height:28px;color:var(--txt-2);max-width:56ch;margin-bottom:var(--sp5)}
+.cta-row{display:flex;align-items:center;gap:var(--sp4);flex-wrap:wrap}
+.btn-acid{display:inline-flex;align-items:center;gap:var(--sp2);background:var(--acid);color:var(--accent-ink);border-radius:var(--r-sm);padding:14px var(--sp5);font-size:16px;font-weight:700;text-decoration:none}
+.btn-acid:hover{filter:brightness(1.05)}
+.link-arrow{font-size:14px;font-weight:600;color:var(--txt-2);text-decoration:none;border-bottom:1px solid var(--taupe);padding-bottom:2px}
+.link-arrow:hover{color:var(--txt);border-color:var(--txt)}
+.hero-right{grid-column:8/13;display:flex;align-items:center}
+/* terminal — preuve interactive */
+.term{width:100%;background:var(--ink-2);border:1px solid var(--hairline);border-radius:var(--r-md);overflow:hidden;box-shadow:0 var(--sp4) var(--sp6) rgba(0,0,0,.35)}
+.term-bar{display:flex;align-items:center;gap:var(--sp2);padding:var(--sp3) var(--sp4);border-bottom:1px solid var(--hairline)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--hairline)}
+.term-bar .t{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--txt-3);letter-spacing:.08em}
+.term-body{padding:var(--sp4);font-family:var(--mono);font-size:13px;line-height:21px;color:var(--txt-2)}
+.term-body .p{color:var(--sand)}
+.term-body .ok{color:var(--olive)}
+.term-body .ko{color:var(--error)}
+.term-body .hl{color:var(--acid)}
+.term-body .dim{color:var(--txt-3)}
+.term-in{display:flex;gap:var(--sp2);margin-top:var(--sp3);padding-top:var(--sp3);border-top:1px solid var(--hairline)}
+.term-in .cur{display:inline-block;width:8px;height:15px;background:var(--acid);animation:blink 1.1s steps(1) infinite;vertical-align:-2px}
+[data-theme="light"] .term-in .cur{background:#4d5e3e}
+@keyframes blink{50%{opacity:0}}
+/* trame hash (signature C, plafond 8%) */
+.trame{position:absolute;top:0;right:0;bottom:0;width:64px;display:flex;justify-content:center;overflow:hidden;pointer-events:none}
+.trame span{writing-mode:vertical-rl;font-family:var(--mono);font-size:12px;line-height:16px;letter-spacing:.3em;color:var(--txt);opacity:.07;white-space:nowrap}
+
+/* ===== bande preuve ===== */
+.proof{border-bottom:1px solid var(--hairline);background:var(--band)}
+.proof-grid{display:grid;grid-template-columns:repeat(3,1fr);padding:var(--sp5) 0}
+.proof-cell{padding:0 var(--sp5)}
+.proof-cell + .proof-cell{border-left:1px solid var(--hairline)}
+.proof-cell:first-child{padding-left:0}
+.proof-num{font-family:var(--mono);font-size:28px;line-height:36px;font-weight:600;color:var(--txt)}
+.proof-num em{font-style:normal;color:var(--acid)}
+.proof-lbl{font-size:14px;line-height:20px;color:var(--txt-2);margin-top:var(--sp1)}
+.proof-date{font-family:var(--mono);font-size:12px;color:var(--txt-2);margin-top:var(--sp2);letter-spacing:.08em}
+
+/* ===== sections ===== */
+section.block{padding:var(--sp7) 0;border-bottom:1px solid var(--hairline)}
+.sec-head{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--sp4);margin-bottom:var(--sp6)}
+.sec-head .no{grid-column:1/3;font-family:var(--mono);font-size:12px;color:var(--txt-3);letter-spacing:.08em;padding-top:10px}
+.sec-head h2{grid-column:3/11;font-size:30px;line-height:36px;font-weight:600;letter-spacing:-.01em}
+.sec-head p{grid-column:3/9;font-size:16px;color:var(--txt-2);margin-top:var(--sp3)}
+.sec-body{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--sp4)}
+.sec-body .lead{grid-column:1/6;font-size:16px;color:var(--txt-2)}
+.sec-body .lead strong{color:var(--txt);font-weight:600}
+/* table data — preuve, pas cartes */
+.tbl-wrap{grid-column:6/13;overflow-x:auto;border:1px solid var(--hairline);border-radius:var(--r-md)}
+table.data{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:14px;line-height:20px}
+table.data th{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--txt-3);text-align:left;padding:var(--sp3) var(--sp4);border-bottom:1px solid var(--hairline);background:var(--band)}
+table.data td{padding:var(--sp3) var(--sp4);border-bottom:1px solid var(--hairline);color:var(--txt-2)}
+table.data tr:last-child td{border-bottom:none}
+table.data tr:nth-child(even) td{background:color-mix(in srgb,var(--sand) 4%,transparent)}
+table.data .final{color:var(--olive)}
+table.data td.fips{color:var(--txt)}
+/* timeline réglementaire — un seul récit, pas de cartes dupliquées */
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp4);margin-top:var(--sp6);position:relative}
+.timeline::before{content:"";position:absolute;top:7px;left:0;right:0;height:1px;background:var(--hairline)}
+.tl-j{position:relative;padding-top:var(--sp4)}
+.tl-j::before{content:"";position:absolute;top:0;left:0;width:15px;height:15px;border-radius:50%;background:var(--ink);border:2px solid var(--taupe)}
+.tl-j.done::before{background:var(--olive);border-color:var(--olive)}
+.tl-j.ko::before{border-color:var(--error)}
+.tl-year{font-family:var(--mono);font-size:28px;line-height:34px;font-weight:600}
+.tl-j.ko .tl-year{color:var(--error)}
+.tl-what{font-size:14px;line-height:20px;color:var(--txt-2);margin-top:var(--sp2);max-width:30ch}
+.tl-what strong{display:block;color:var(--txt);font-weight:600;font-size:16px;line-height:22px}
+/* divider hash (signature C) */
+.hashline{display:flex;align-items:center;gap:var(--sp3);margin:var(--sp6) 0 0}
+.hashline .l{flex:1;height:1px;background:var(--hairline)}
+.hashline .h{font-family:var(--mono);font-size:11px;color:var(--txt-3);opacity:.7;letter-spacing:.08em}
+
+/* ===== CTA final ===== */
+.cta-final{padding:var(--sp8) 0;text-align:center}
+.cta-final h2{font-size:30px;line-height:36px;font-weight:600;margin:var(--sp3) 0 var(--sp4)}
+.cta-final .kicker{color:var(--olive)}
+.cta-final p{color:var(--txt-2);max-width:52ch;margin:0 auto var(--sp5)}
+
+/* ===== footer ===== */
+footer{border-top:1px solid var(--hairline);background:var(--band)}
+.ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:var(--sp5);padding:var(--sp6) 0 var(--sp5)}
+.ft h4{font-size:16px;font-weight:600;margin-bottom:var(--sp3)}
+.ft a{display:block;font-size:14px;color:var(--txt-2);text-decoration:none;padding:var(--sp1) 0}
+.ft a:hover{color:var(--txt)}
+.ft .sig{grid-column:1/-1;border-top:1px solid var(--hairline);padding-top:var(--sp3);display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--txt-3);letter-spacing:.08em}
+
+/* ===== mobile ===== */
+.bottombar{display:none}
+@media (max-width:800px){
+  nav.main,.lang,.btn-outline{display:none}
+  .burger{display:inline-flex;align-items:center;justify-content:center}
+  .hd{gap:var(--sp3)}
+  .hero-grid{grid-template-columns:1fr;padding:var(--sp6) 0 var(--sp6)}
+  .hero-left,.hero-right{grid-column:1/-1}
+  h1.display{font-size:36px;line-height:42px}
+  .hero-sub{font-size:16px;line-height:24px}
+  .trame{display:none}
+  .proof-grid{grid-template-columns:1fr;padding:var(--sp5) 0}
+  .proof-cell{padding:var(--sp3) 0}
+  .proof-cell + .proof-cell{border-left:none;border-top:1px solid var(--hairline)}
+  .proof-cell:first-child{padding-left:0}
+  .proof-num{font-size:22px;line-height:28px}
+  .sec-head .no{grid-column:1/-1;margin-bottom:var(--sp2)}
+  .sec-head h2{grid-column:1/-1;font-size:24px;line-height:30px}
+  .sec-head p{grid-column:1/-1}
+  .sec-body .lead{grid-column:1/-1}
+  .tbl-wrap{grid-column:1/-1}
+  .timeline{grid-template-columns:1fr;gap:var(--sp4)}
+  .timeline::before{top:0;bottom:0;left:7px;right:auto;width:1px;height:auto}
+  .ft{grid-template-columns:1fr 1fr}
+  .ft .sig{grid-column:1/-1;flex-direction:column;gap:var(--sp2)}
+  section.block{padding:var(--sp6) 0}
+  /* barre d'action mobile (spec §5) */
+  .bottombar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:60;background:var(--ink);border-top:1px solid var(--hairline)}
+  .bottombar a{flex:1;display:flex;align-items:center;justify-content:center;height:56px;font-size:14px;font-weight:600;text-decoration:none}
+  .bottombar .b-scan{background:var(--acid);color:var(--accent-ink)}
+  .bottombar .b-contact{color:var(--txt)}
+  body{padding-bottom:56px}
+}
+:focus-visible{outline:2px solid var(--acid);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <div class="container hd">
+    <a class="logo" href="#">HARCH<b>/</b>SECURITY</a>
+    <nav class="main" aria-label="Primary">
+      <a href="#">Post-Quantum</a><a href="#">Products</a><a href="#">Solutions</a><a href="#">Services</a><a href="#">Resources</a>
+    </nav>
+    <div class="hd-right">
+      <a class="lang" href="#">FR</a>
+      <a class="btn-outline" href="#">Get started</a>
+      <button class="burger" aria-label="Menu">≡</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO 7/5 — une action primaire, une preuve réelle -->
+<section class="hero">
+  <div class="trame" aria-hidden="true"><span>4839c03c4d9e4010b44e50548a6f498890bbee034e23c679b7d394c8f7188658</span></div>
+  <div class="container hero-grid">
+    <div class="hero-left">
+      <p class="kicker">Post-quantum cryptography · Engineering</p>
+      <h1 class="display">Post-quantum security, engineered for the 2030 deadline</h1>
+      <p class="hero-sub">We find where quantum-vulnerable cryptography hides in your infrastructure, then we migrate it — TLS, PKI, code signing, embedded — to NIST standards, with evidence at every step.</p>
+      <div class="cta-row">
+        <a class="btn-acid" href="#">Run a free TLS scan</a>
+        <a class="link-arrow" href="#">Talk to an engineer →</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="term" role="img" aria-label="Example output of the Harch TLS scan tool">
+        <div class="term-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="t">harch scan · example</span></div>
+        <div class="term-body">
+<span class="dim">$</span> <span class="p">harch scan tls example.com</span><br>
+<span class="ok">✓</span> resolved 93.184.216.34 · TLS handshake 89 ms<br>
+&nbsp;&nbsp;protocol&nbsp;&nbsp;&nbsp;<span class="p">TLS 1.3</span><br>
+&nbsp;&nbsp;kex&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="p">X25519</span> <span class="ko">quantum-vulnerable</span><br>
+&nbsp;&nbsp;signature&nbsp;&nbsp;<span class="p">RSA-2048</span> <span class="ko">quantum-vulnerable</span><br>
+&nbsp;&nbsp;hybrid&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ko">X25519MLKEM768 not offered</span><br>
+<span class="ko">✗</span> post-quantum readiness <span class="ko">NOT DETECTED</span><br>
+<span class="hl">→</span> verdict: <span class="hl">migrate before 2030</span> · NIST IR 8547
+          <div class="term-in"><span class="dim">$</span><span class="cur"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BANDE PREUVE — chiffres datés, réels -->
+<div class="proof">
+  <div class="container proof-grid">
+    <div class="proof-cell">
+      <div class="proof-num">FIPS <em>203</em></div>
+      <div class="proof-lbl">ML-KEM standardized. The migration has a legal technical baseline.</div>
+      <div class="proof-date">PUBLISHED 13 AUG 2024</div>
+    </div>
+    <div class="proof-cell">
+      <div class="proof-num"><em>2030</em></div>
+      <div class="proof-lbl">Quantum-vulnerable algorithms deprecated for US federal systems.</div>
+      <div class="proof-date">NIST IR 8547 · DEADLINE</div>
+    </div>
+    <div class="proof-cell">
+      <div class="proof-num"><em>2035</em></div>
+      <div class="proof-lbl">Quantum-vulnerable cryptography disallowed outright.</div>
+      <div class="proof-date">NIST IR 8547 · HARD STOP</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 01 — une promesse, une preuve tabulaire -->
+<section class="block">
+  <div class="container">
+    <div class="sec-head">
+      <div class="no">01 / MIGRATION</div>
+      <h2>Every algorithm you rely on, inventoried and migrated</h2>
+      <p>Cryptography hides in more places than TLS. We map the full surface — protocols, certificates, firmware, third-party libraries — then migrate each item to the standard built for it.</p>
+    </div>
+    <div class="sec-body">
+      <div class="lead">
+        <p><strong>No checkbox compliance.</strong> Each migration step produces evidence: inventories, diffs, test vectors, signed reports your auditors can re-verify.</p>
+        <p style="margin-top:16px">The three NIST standards below are final. The question is no longer <em>which</em> algorithm — it is <em>where yours are</em>.</p>
+      </div>
+      <div class="tbl-wrap">
+        <table class="data">
+          <thead><tr><th>Standard</th><th>Algorithm</th><th>Replaces</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td class="fips">FIPS 203</td><td>ML-KEM</td><td>RSA / ECDH key exchange</td><td class="final">final · aug 2024</td></tr>
+            <tr><td class="fips">FIPS 204</td><td>ML-DSA</td><td>RSA / ECDSA signatures</td><td class="final">final · aug 2024</td></tr>
+            <tr><td class="fips">FIPS 205</td><td>SLH-DSA</td><td>hash-based fallback</td><td class="final">final · aug 2024</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 02 — échéances réglementaires réelles -->
+<section class="block">
+  <div class="container">
+    <div class="sec-head">
+      <div class="no">02 / REGULATION</div>
+      <h2>Two dates your cryptography must survive</h2>
+      <p>NIST IR 8547 sets the clock for every operator touching US federal data — and it is becoming the reference timeline well beyond the US.</p>
+    </div>
+    <div class="timeline" role="img" aria-label="Timeline: standards finalized August 2024, deprecation 2030, disallowance 2035">
+      <div class="tl-j done">
+        <div class="tl-year">2024</div>
+        <div class="tl-what"><strong>Standards final</strong>FIPS 203/204/205 published — the migration has its baseline.</div>
+      </div>
+      <div class="tl-j">
+        <div class="tl-year">2030</div>
+        <div class="tl-what"><strong>Deprecation</strong>Quantum-vulnerable algorithms deprecated for federal systems.</div>
+      </div>
+      <div class="tl-j ko">
+        <div class="tl-year">2035</div>
+        <div class="tl-what"><strong>Disallowance</strong>Classical cryptography disallowed. Running it becomes a finding.</div>
+      </div>
+    </div>
+    <div class="hashline" aria-hidden="true"><div class="l"></div><div class="h">eef23955c2dce17c</div></div>
+  </div>
+</section>
+
+<!-- CTA FINAL — un seul bouton acid -->
+<section class="cta-final">
+  <div class="container">
+    <p class="kicker">Free · 30 seconds · no account</p>
+    <h2>Scan one endpoint. See the problem.</h2>
+    <p>The scan checks TLS post-quantum readiness the way our engineers do — and the report is yours to keep.</p>
+    <a class="btn-acid" href="#">Run a free TLS scan</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="ft">
+      <div><h4>Company</h4><a href="#">About</a><a href="#">Method</a><a href="#">Careers</a><a href="#">Newsroom</a></div>
+      <div><h4>Post-Quantum</h4><a href="#">Knowledge center</a><a href="#">Free TLS scan</a><a href="#">PQC assessment</a></div>
+      <div><h4>Products</h4><a href="#">Network security</a><a href="#">Identity</a><a href="#">Cloud security</a></div>
+      <div><h4>Contact</h4><a href="#">Contact us</a><a href="#">Responsible disclosure</a><a href="#">Support</a></div>
+      <div class="sig"><span>HARCH SECURITY · eef23955c2dce17c</span><span>© 2026</span></div>
+    </div>
+  </div>
+</footer>
+
+<!-- barre d'action mobile (spec §5) -->
+<div class="bottombar">
+  <a class="b-scan" href="#">Free scan</a>
+  <a class="b-contact" href="#">Contact</a>
+</div>
+</body>
+</html>

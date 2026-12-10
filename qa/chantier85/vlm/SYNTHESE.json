@@ -1,0 +1,137 @@
+{
+ "m3_drift": {
+  "verdict": "pass",
+  "defauts": [
+   {
+    "id": "D1",
+    "gravite": "mineur",
+    "quoi": "La distinction visuelle entre les 2 actifs d'origine et les 11 actifs entrés en dérive repose uniquement sur un style de bordure (trait plein vs pointillé) sans légende explicite dans le panneau SCOPE_CONFIRMED ; un lecteur non cryptographe peut la manquer, même si l'entrée 'scope-drift' du journal et le paragraphe final compensent en listant les actifs ajoutés.",
+    "ou": "Panneau SCOPE_CONFIRMED (13) DRIFTED IN, colonne de droite, haut de page"
+   },
+   {
+    "id": "D2",
+    "gravite": "mineur",
+    "quoi": "Les trois badges (approved / stale / blocked) ne portent pas d'infobulle ni de micro-texte expliquant leur signification ; l'explication existe mais est déportée en bas de page, imposant un aller-retour visuel.",
+    "ou": "Colonne de gauche, bloc GOVERNANCE / DECISION VALIDITY / READINESS"
+   }
+  ],
+  "points_forts": [
+   "Les trois exigences d'état sont saturées et non ambiguës : badge vert 'approved', badge barré/sable 'stale', badge rouge 'blocked', séparés et lisibles.",
+   "Empreinte de périmètre en monospace (c561c41d22149440) visible, compteur '13 assets', et la dérive 1802cdee64c1407f → c561c41d22149440 et 2 → 13 est explicitée dans le journal et la légende.",
+   "Journal de décision conforme : 3 entrées, 'scope-drift' signée par le moteur (orchestration-1.0.0) et 'decision-settled' signée par l'humain Vitalcheffe, avec hashes de périmètre avant/après.",
+   "Navigation complète et cohérente : previous/next, 6 points d'étapes avec l'étape 4 active, reset, et indicateur 'stage 4/6' + 'store version 7 of 9'.",
+   "Excellente vulgarisation pour non-cryptographe : le paragraphe final explique la dérive en langage clair (empreinte qui ne correspond plus, approbation périmée, rien réparé silencieusement) et la bannière précise que le moteur ne signe jamais ses propres propositions.",
+   "Section BLOCKING REASONS (3) ajoutant une couche de traçabilité alignée avec l'état blocked."
+  ]
+ },
+ "m4_sheet": {
+  "verdict": "pass",
+  "defauts": [
+   {
+    "id": 1,
+    "gravite": "mineur",
+    "quoi": "Continuité du rail rompue : les positions 04 à 10 sont absentes entre les cartes 03 et 11, sans indice visuel (ellipsis, compteur « +7 ») signalant la troncature",
+    "ou": "Rail horizontal de packages"
+   },
+   {
+    "id": 2,
+    "gravite": "mineur",
+    "quoi": "Dernière carte (17, gp_e047…) tronquée au bord droit de la capture sans affordance de scroll visible (flèche, scrollbar ou fondu de bord)",
+    "ou": "Extrémité droite du rail"
+   },
+   {
+    "id": 3,
+    "gravite": "mineur",
+    "quoi": "Contraste faible des libellés d'étiquettes (READINESS, GOVERNANCE, etc.) en gris sombre sur fond noir, proche du seuil de lisibilité WCAG",
+    "ou": "Colonne d'étiquettes de la fiche package"
+   }
+  ],
+  "points_forts": [
+   "La fiche couvre toutes les exigences : identifiant du package (gp_fbeab49964), position (01), readiness (blocked, badge visible), deux raisons de blocage (b-not-assessable-dependents, b-upstream-unresolved) chacune avec sa base explicite (scenario scn_79c7f8b631 ; schedule hard edges), facteurs de priorité détaillés (f-exposure-class, f-key-size-below-published-minimum, f-confirmed-dependency-breadth), périmètre (confirmed scope : 14 assets) et empreinte (scope fingerprint e7c958c6cf5c1826)",
+   "Filtres all 37 / blocked 15 / pending 22 visibles avec compteurs, état actif (blocked) clairement distingué par contour",
+   "Aucune date de calendrier : le contrat « An order, never a calendar — no dates, no resources » est affirmé et respecté dans toutes les données affichées",
+   "Hiérarchie typographique efficace : fiche dominante avec titre en gras, sections (BLOCKING REINGS en rouge), bases en retrait grisé ; rail compact et scannable avec statut blocked en rouge cohérent",
+   "Sélection syncronisée entre rail et fiche : la carte 01 sélectionnée correspond à la fiche affichée",
+   "Chaîne de dépendances (hard edges) restituée en clair sous la fiche, renforçant l'auditabilité de l'ordre"
+  ]
+ },
+ "m1_filtered": {
+  "verdict": "pass",
+  "defauts": [
+   {
+    "id": "sha-tronque",
+    "gravite": "mineur",
+    "quoi": "Le sha256 de provenance est tronqué (e8bbcf4f75a0…) sans moyen visible de copier/voir la valeur complète, ce qui affaiblit la vérifiabilité de la méta de provenance.",
+    "ou": "Ligne de méta « assessment asm_b1101ea347 · 2026-12-08 · sha256 e8bbcf4f75a0… » au-dessus des chips de filtre"
+   }
+  ],
+  "points_forts": [
+   "Chips de filtre par classe d'exposition complètes avec compteurs cohérents (28+14+2+5+34+4 = 87) et chip active (quantum-exposed) clairement désignée visuellement.",
+   "Champ de recherche rempli (« rsa ») et compteur de lignes synchronisé (16 / 87 rows · quantum-exposed · « rsa »), sous-ensemble cohérent des 28 quantum-exposed.",
+   "Table structurée avec les cinq colonnes exigées (ID, KIND, ALGORITHM·FAMILY, EXPOSURE CLASS, BASIS) et colonne BASIS explicitant la raison de chaque classe.",
+   "Méta de provenance visible (assessment, date, sha256) placée à proximité immédiate des filtres.",
+   "Aucun débordement : les contenus longs de la colonne BASIS et les identifiants tiennent dans leurs cellules, la table reste dans le conteneur central.",
+   "Dots colorés sur les chips et la colonne exposure class facilitent le scanning par classe."
+  ]
+ },
+ "m3_mobile": {
+  "verdict": "fail",
+  "defauts": [
+   {
+    "id": "D1",
+    "gravite": "bloquant",
+    "quoi": "Le dernier chip de périmètre (asset:lab://certs/portal_rsa2048.pem) est coupé verticalement et recouvert par la barre fixe 'Free TLS scan / Contact' — contenu du journal/périmètre inaccessible sans être masqué",
+    "ou": "Bas de la carte DRIFTED IN, dernière chip, sous la barre fixe blanche/noire"
+   },
+   {
+    "id": "D2",
+    "gravite": "mineur",
+    "quoi": "Le bouton de navigation 'next →' est tronqué en haut de la capture (moitié supérieure hors cadre), sa zone tapable complète n'est pas garantie visible",
+    "ou": "En haut de la capture, bouton 'next →' au-dessus de 'stage 4/6'"
+   },
+   {
+    "id": "D3",
+    "gravite": "mineur",
+    "quoi": "La ligne de statut VALIDITY n'affiche aucun badge/valeur visible à côté (colonne de droite vide), rompant l'alignement des autres statuts (approved/stale/blocked)",
+    "ou": "Bloc d'en-tête, ligne 'VALIDITY'"
+   }
+  ],
+  "points_forts": [
+   "Les chips d'actifs longs s'enroulent proprement sur plusieurs lignes sans débordement horizontal",
+   "Les badges d'état (approved, stale, blocked) restent lisibles avec un bon contraste sur fond sombre",
+   "Les boutons reset et navigation ont des hauteurs généreuses (~70px+) sans chevauchement entre eux",
+   "Typographie du journal de décision (labels GOTO/DECISION, valeurs fingerprint) lisible en monospace sur petit écran"
+  ]
+ },
+ "m3_mobile_nav": {
+  "verdict": "fail",
+  "defauts": [
+   {
+    "id": "D1",
+    "gravite": "bloquant",
+    "quoi": "État désactivé de « previous » non lisible : le bouton présente le même fond, la même opacité et le même contraste que « next » (actif). Aucun attribut visuel (grisage, opacité réduite, bordure pointillée, curseur not-allowed) ne permet de distinguer un état inactif d'un état actif — ambiguity directe avec l'exigence (b) qui veut un disabled clairement identifiable au stade 4 atteint par saut.",
+    "ou": "Barre de navigation d'étapes du module M3 — bouton « ← previous », en haut du groupe de contrôles"
+   },
+   {
+    "id": "D2",
+    "gravite": "mineur",
+    "quoi": "Incohérence logique d'état : le compteur affiche « stage 4/6 » (étape intermédiaire) mais « previous » est rendu désactivé alors que la navigation arrière devrait être possible depuis l'étape 4 ; si le désactivé résulte d'un saut direct, la règle métier n'est pas signalée à l'utilisateur (aucune aide, tooltip ou libellé explicatif).",
+    "ou": "Groupe previous/pastilles/compteur « stage 4/6 »"
+   },
+   {
+    "id": "D3",
+    "gravite": "mineur",
+    "quoi": "Densité verticale faible : les contrôles (previous, pastilles 1–6, next, compteur, reset) sont empilés sur cinq lignes distinctes avec de larges espacements, ce qui allonge le parcours visuel sur mobile et fragilise la perception de la ligne d'étapes comme un bloc unique.",
+    "ou": "Zone de navigation sous le paragraphe « What you are looking at »"
+   }
+  ],
+  "points_forts": [
+   "Pastilles 1–6 : zones tactiles ≥ 44 px, espacement régulier, aucun chevauchement entre pastilles ni avec les boutons adjacentss",
+   "Pastille active (4) nettement différenciée : fond plus clair, bordure contrastée et chiffre en gras vs pastilles inactives sombres (exigence c)",
+   "Compteur « stage 4/6 » cohérent avec la pastille active, aligné à gauche avec la même marge que le reste du bloc",
+   "Alignement vertical homogène sur la marge gauche du module, densité de texte lisible (interlignage confortable)",
+   "Aucun chevauchement de la barre fixe supérieure sur la vue du module : le contenu coupé en haut appartient au module précédent, le bloc M3 est intégralement visible",
+   "Contraste global texte/fond élevé (thème sombre, texte clair) conforme aux ratios WCAG AA pour la lecture"
+  ]
+ }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **Majeure** — Position verticale du titre hero : centré/grand « Mission capabilities » chez Harch, aligné à gauche et plus haut chez harmattan ; la page hero est plus courte (l'implémentation affiche un bandeau image plus haut, la référence commence la section 01 dès ~600px).\n2. **Moyenne** — Structure de la section 01 : la référence inclut un séparateur horizontal et une liste de points (« A Modular System Architecture », icônes incluses) sous le paragraphe, absents de l'implémentation qui s'arrête au paragraphe.\n3. **Faible** — Méga-menu : dans la référence le panneau de droite contient les noms de produits en bas du bloc (Gobi, Kalahari) et un bouton « View all ↘ » jaune plein ; l'implémentation utilise « ALL PRODUCTS (A–Z) ↘ » en lien texte et les items en pile simple avec écart typographique (police mono).\n\nFIDÉLITÉ: 82%",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796243859,
+  "id": "202612030437320b91aa62a7fb48f2",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612030437320b91aa62a7fb48f2",
+  "usage": {
+    "completion_tokens": 240,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 5434,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5674
+  }
+}

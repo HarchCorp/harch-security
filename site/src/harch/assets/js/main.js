@@ -2611,3 +2611,43 @@ function esc87(s) {
     });
   });
 })();
+
+/* ---------- 104.A HeroCin — capture 1 : plein écran vidéo + pause -------
+   Le hero home est un écran de cinéma : vidéo de fond, pause explicite.
+   reduced-motion : la vidéo n'est pas lancée (poster statique) — le
+   bouton pause reste et bascule en reprenant l'état réel du média.
+   no-js : rien — la vidéo ne part pas sans JS (autoplay géré ici). */
+(function () {
+  var vids = document.querySelectorAll("video[data-ambient]");
+  if (!vids.length) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var play = function (v) {
+    if (reduce.matches) { v.pause(); v.removeAttribute("autoplay"); return; }
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { /* autoplay refusé : poster */ });
+  };
+  Array.prototype.forEach.call(vids, function (v) {
+    /* autoplay réel seulement ici — l'attribut HTML n'est PAS posé,
+       reduced-motion et no-js voient le poster. */
+    play(v);
+  });
+  var btn = document.querySelector("[data-amb-pause]");
+  if (!btn) return;
+  var v0 = vids[0];
+  var setIcon = function (paused) {
+    btn.setAttribute("aria-pressed", paused ? "true" : "false");
+    btn.innerHTML = paused
+      ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+  };
+  setIcon(v0.paused);
+  btn.addEventListener("click", function () {
+    if (v0.paused) { var p = v0.play(); if (p && p.catch) p.catch(function(){}); }
+    else { v0.pause(); }
+  });
+  v0.addEventListener("play", function () { setIcon(false); });
+  v0.addEventListener("pause", function () { setIcon(true); });
+  reduce.addEventListener && reduce.addEventListener("change", function () {
+    if (reduce.matches) { vids.pause ? null : null; Array.prototype.forEach.call(vids, function (v) { v.pause(); }); }
+  });
+})();

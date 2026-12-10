@@ -1,0 +1,295 @@
+{
+ "chantier": 67,
+ "date": "2026-12-07",
+ "source": "audit DOM 52 pages + 28 analyses visuelles + 6 parcours",
+ "bloquant": [
+  {
+   "id": "B1",
+   "theme": "typographie",
+   "anomalie": "Échelle typographique non unifiée : 4 tailles de H1 (89,28/103,68/74,88/48,96 px), 4 tailles de H3, corps 12 px sur 27 pages",
+   "preuve": "DOM",
+   "pages": "toutes",
+   "vague_correction": 68
+  },
+  {
+   "id": "B2",
+   "theme": "navigation",
+   "anomalie": "Page /en/services et /fr/services orpheline de la navigation (aucun lien de nav n'y pointe)",
+   "preuve": "DOM nav",
+   "pages": "/en/services, /fr/services",
+   "vague_correction": 69
+  },
+  {
+   "id": "B3",
+   "theme": "formulaires",
+   "anomalie": "Bouton d'envoi du formulaire contact sans libellé texte (icône seule)",
+   "preuve": "parcours P1 : libellé vide",
+   "pages": "contact EN/FR",
+   "vague_correction": 70
+  },
+  {
+   "id": "B4",
+   "theme": "accessibilité",
+   "anomalie": "22 images sur 22 sans attribut alt (100 %)",
+   "preuve": "DOM",
+   "pages": "toutes",
+   "vague_correction": "72+"
+  }
+ ],
+ "majeur": [
+  {
+   "id": "M1",
+   "anomalie": "Graisses inversées : H1 600 plus léger que H2 700",
+   "vague_correction": 68
+  },
+  {
+   "id": "M2",
+   "anomalie": "4 sauts de hiérarchie H1 vers H3",
+   "vague_correction": 68
+  },
+  {
+   "id": "M3",
+   "anomalie": "Mega-menu PQC : 16 liens, outil gratuit (Free TLS scan) noyé en 5e position",
+   "vague_correction": 69
+  },
+  {
+   "id": "M4",
+   "anomalie": "5 CTA concurrents au premier écran de la home, 2 libellés identiques",
+   "vague_correction": 70
+  },
+  {
+   "id": "M5",
+   "anomalie": "Libellés de champs microscopiques à faible contraste, 1 champ sans étiquette",
+   "vague_correction": 70
+  },
+  {
+   "id": "M6",
+   "anomalie": "Confirmation post-envoi en gris pâle illisible",
+   "vague_correction": 70
+  },
+  {
+   "id": "M7",
+   "anomalie": "Pastille Copied flottante sans contexte",
+   "vague_correction": 70
+  },
+  {
+   "id": "M8",
+   "anomalie": "Corps 12 px et textes d'aide sous le seuil de lisibilité",
+   "vague_correction": 68
+  },
+  {
+   "id": "M9",
+   "anomalie": "3 libellés FR différents pour le CTA contact (Nous contacter/Contactez-nous/Contactez)",
+   "vague_correction": 69
+  },
+  {
+   "id": "M10",
+   "anomalie": "Articles de blog sans date affichée",
+   "vague_correction": "72+"
+  },
+  {
+   "id": "M11",
+   "anomalie": "Produits : 7 350 Ko transférés (vidéos sans lazy) — chantier 66",
+   "vague_correction": 71
+  },
+  {
+   "id": "M12",
+   "anomalie": "CLS services/mdr 0,116 (ambient hero glisse) — chantier 66",
+   "vague_correction": 71
+  }
+ ],
+ "mineur": [
+  {
+   "id": "m1",
+   "anomalie": "H2 à 13 px plus petit que le corps (13 occurrences)",
+   "vague_correction": 68
+  },
+  {
+   "id": "m2",
+   "anomalie": "Chips de tri sans état actif visible (contact mobile)",
+   "vague_correction": 70
+  },
+  {
+   "id": "m3",
+   "anomalie": "Textes FR 15-29 % plus longs que EN, mise en page non recalibrée",
+   "vague_correction": "72+"
+  },
+  {
+   "id": "m4",
+   "anomalie": "31 sections à padding 0/0 et valeurs isolées (374/100, 160/48)",
+   "vague_correction": 68
+  },
+  {
+   "id": "m5",
+   "anomalie": "Footer déséquilibré (colonnes NAVIGATE longues vs LOCATIONS vides)",
+   "vague_correction": 69
+  }
+ ],
+ "chantier_68": {
+  "date": "2026-12-07",
+  "decision_proprietaire": "A + B fondations obligatoires, C signature secondaire strictement encadree (pas de gimmick, zero hexagone)",
+  "specification": "qa/chantier68/DIRECTION-68.md",
+  "maquettes": [
+   "home.html (commerciale)",
+   "technique.html (technique)",
+   "produit.html (produit)",
+   "composants.html (planche)"
+  ],
+  "bloquants_critere_acceptation": {
+   "B1": {
+    "anomalie_originale_67": "Echelle typographique non unifiee : 4 tailles de H1 (89,28/103,68/74,88/48,96 px), 4 tailles de H3, corps 12 px sur 27 pages",
+    "preuve_67": "DOM (audit dom_audit_67.py)",
+    "impact_utilisateur": "Lecture fatiguee sur mobile et desktop, hierarchie illisible, pages techniques indignes d'une ressource d'ingenierie",
+    "cible_definie_par_68": "Table typographique unique DIRECTION-68.md §1.1 (Display 64/68, H1 44/50, H2 30/36, H3 20/28, H4 16/22, corps 16/26 jamais < 15 px, corps S 14/20, meta mono 12/16, data mono 14/20)",
+    "critere_acceptation": "Toute page livree respecte exactement la table §1.1 ; 0 corps de texte < 15 px",
+    "seuil_mesurable": "100 % des titres et corps conformes ; corpus de tailles calculees = table §1.1 a +/-0 (audit computed styles)",
+    "verification": "scripts/verifie_direction_68.py (a ecrire en 69 sur la base de dom_audit_67.py) sur les 52 pages EN+FR",
+    "vague_correction": 68,
+    "vague_implementation": "69 (shell) puis chaque vague de pages",
+    "statut": "verifie (chantier 69, 2026-12-07)",
+    "preuve_resolution": "scripts/verifie_direction_68.py : PASS 50/50 pages (EN 25 + FR 25) — 0 taille hors rôle, 0 graisse hors rôle, 0 corps <15px, 0 hiérarchie inversée, 1 H1/page. Baseline avant : 430 tailles hors rôle, 350 graisses, 248 corps <15px, 48 hiérarchies inversées. Implémentation : blocs échelle v24 dans site/src/harch/assets/css/main.css (7 passes mesurées) + style-guide régénéré.",
+    "vague_verification": 69
+   },
+   "B2": {
+    "anomalie_originale_67": "Page /en/services et /fr/services orpheline de la navigation (aucun lien de nav n'y pointe)",
+    "preuve_67": "DOM nav",
+    "impact_utilisateur": "Offre de services invisible depuis le menu : le visiteur ne peut pas decouvrir l'accompagnement professionnel",
+    "cible_definie_par_68": "Header a 5 entrees : Post-Quantum, Products, Solutions, Services, Resources (DIRECTION-68.md §4)",
+    "critere_acceptation": "Services present dans le header EN et FR ; toute page de premier niveau atteignable en 1 clic",
+    "seuil_mesurable": "25/25 pages EN + 25/25 FR atteignables depuis le header (graphe de liens)",
+    "verification": "scripts/verifie_nav_68.py (a ecrire en 69) : liens du header vs liste des pages de premier niveau",
+    "vague_correction": 69,
+    "statut": "verifie (chantier 69, 2026-12-07)",
+    "preuve_resolution": "scripts/verifie_nav_68.py : PASS 50/50 pages — header à 5 entrées dans l'ordre Post-Quantum>Products>Solutions>Services>Resources, /services atteignable en 1 clic sur toutes les pages EN+FR, mega PQC 13 liens avec Scan TLS gratuit en tête (plafond §4 respecté). Baseline avant : services absent du header sur 50/50 pages.",
+    "vague_verification": 69
+   },
+   "B3": {
+    "anomalie_originale_67": "Bouton d'envoi du formulaire contact sans libelle texte (icone seule)",
+    "preuve_67": "parcours P1 : libelle vide",
+    "impact_utilisateur": "Utilisateurs de lecteurs d'ecran et nouveaux visiteurs ne savent pas que le bouton envoie le formulaire",
+    "cible_definie_par_68": "Champs labels 14px/600 + bouton d'envoi texte (spec §2.1 et planche composants §02)",
+    "critere_acceptation": "Sur /en/contact et /fr/contact, le bouton d'envoi du formulaire [data-cform-submit] : (1) possede un libelle visible contenant un verbe d'envoi (Send/Envoyer) a l'etape finale, (2) possede un nom accessible non vide (aria-label ou texte) annoncant l'envoi du message, (3) est atteignable au clavier (focus visible, Tab), (4) offre une cible tactile >= 44 px en viewport 390, (5) reste labellise pendant l'etat d'envoi (Sending…/Envoi…, jamais vide)",
+    "seuil_mesurable": "5/5 sous-criteres passent sur EN et FR (Playwright : role button name~/(send|envoi)/i sur l'etape finale ; focus par Tab ; bounding box >= 44px a 390px ; libellé non vide a chaque etat)",
+    "verification": "scripts/verifie_bloquants_68.py --b3 (cible le formulaire data-contact-form, pas n'importe quel bouton de la page)",
+    "vague_correction": 70,
+    "statut": "verifie (chantier 70, 2026-12-07)",
+    "preuve_resolution": "DOUBLE mur. (1) verifie_parcours_b3.py : PASS 8/8 parcours réels (EN/FR × serveur mocké/fallback × desktop/mobile) — saisie, validation d'erreur, étape 2, verbe d'envoi visible (« Send the message »/« Envoyer le message », l'ancien libellé « Prepare the message » datait du chantier 51), aria-label explicite, état d'envoi non vide, panneau succès, référence affichée, mailto de recours rempli. (2) verifie_bloquants_68.py --b3 : 5/5 sous-critères EN+FR.",
+    "precision_diagnostique_69": "Le bouton submit existe et est cliquable ('Continue' etape 1, 'Prepare the message' etape 2, 'Sending…' en envoi) — le libelle ne contient AUCUN verbe d'envoi, d'ou 'INTROUVABLE' dans le parcours 67 (regex /submit|send|message|envoi/i) et la lecture VLM 'icone seule'. Le defaut reel : libelle sans verbe d'action + aucun nom accessible explicite.",
+    "etat_69": "Mur verifie_bloquants_68.py --b3 executé : 4/5 sous-criteres passent deja (nom accessible, cible 44px, focus clavier, libelle d'envoi non vide) ; manque le verbe d'envoi dans le libelle visible ('Continue'/'Continuer' a l'etape 1). Aucune modification faite en 69 : la correction (libelle final 'Send message'/'Envoyer le message' + aria-label) est le premier geste du chantier 70.",
+    "vague_verification": 70
+   },
+   "B4": {
+    "anomalie_originale_67": "22 images sur 22 sans attribut alt (100 %)",
+    "preuve_67": "DOM (imgNoAlt)",
+    "impact_utilisateur": "Non-descriptif pour les lecteurs d'ecran ; echec WCAG 2.4.4/1.1.1",
+    "cible_definie_par_68": "Tout element image porte un alt descriptif non vide",
+    "critere_acceptation": "Chaque <img> du site est classee : DECORATIVE (alt=\"\" accepte, role presentation implicite) ou INFORMATIVE (alt descriptif non vide, >= 8 caracteres, decrivant le contenu pas le fichier). Les vignettes de blog et captures de produit sont informatives ; les textures/fonds decoratifs restent alt=\"\".",
+    "seuil_mesurable": "100 % des images classees dans un registre auditable (scripts/classifie_images_69.py) ; 0 image informative avec alt=\"\" ; 0 image decorative avec alt non vide ; le total des images informatives portant un alt descriptif >= 8 caracteres est documente",
+    "verification": "scripts/verifie_bloquants_68.py --b4 (cross-check DOM x classification)",
+    "vague_correction": "72+",
+    "statut": "verifie (chantier 70, 2026-12-07)",
+    "preuve_resolution": "Audit individuel scripts/audit_images_b4.py : les 11 images examinées UNE PAR UNE par VLM avec contexte d'usage (titre adjacent, conteneur aria-hidden). 11/11 confirmées DECORATIVE — stills atmosphériques (découpe plasma, dunes, tempête de sable) sans information distincte du titre ; alt=\"\" correct pour chacune. Registre qa/chantier69/images.json enrichi des preuves VLM par image (contenu, motif). Mur --b4 : PASS (22 occurrences, 0 problème). La classe du registre s'appliquera aux futures images informatives avec alt >= 8 caractères.",
+    "precision_diagnostique_69": "Reverification 69 : les 22 images ont en realite alt=\"\" (l'audit 67 comptait !i.alt, vrai pour une chaine vide). Le defaut n'est pas l'absence d'attribut mais l'absence de QUALIFICATION : une image informative avec alt=\"\" est un bug, une image decorative avec alt=\"\" est correcte.",
+    "classification": "a etablir en 69 lors de la baseline (registre images.json), correction en 72+",
+    "etat_69": "Registre qa/chantier69/images.json : 11 images uniques, toutes classees DECORATIVE (stills video d'ambiance, aria-hidden, redondantes avec le titre adjacent) — alt=\"\" correct pour chacune. Mur --b4 : PASS (22 occurrences vues, 0 probleme). La classification est auditable et le registre survivra aux futures images informatives (vignettes produit, captures) qui exigeront un alt descriptif >= 8 caracteres.",
+    "vague_verification": 70
+   }
+  },
+  "notation_vlm_maquettes": {
+   "moyenne_finale": 6.8,
+   "baseline_67": 6.4,
+   "passes": "trois passes completes : 6,7 puis 6,6 puis 6,8 (finale)",
+   "limite_du_juge": "Echelle compressee (jamais au-dela de 8), bruit +/-1 par page entre passes sans changement structurel ; deux allegations refutees par mesure geometrique (chevauchement hero produit, tiret couverture rapport). La note VLM est un indicateur de tendance ; les criteres mesurables prevalent.",
+   "corrections_appliquees": [
+    "acid jamais sur fond clair (primaire ink/paper, chiffres olive fonce)",
+    "duplication 2030/2035 remplacee par une timeline unique",
+    "vide du hero produit comble (mini-schema TLS)",
+    "debordement horizontal 290px de la page technique mobile corrige (grid blowout, min-width:0)",
+    "KPI produit empiles en 1 colonne lisible a 390px",
+    "selecteur de langue FR visible, libelles EN/FR des barres d'action harmonises",
+    "planche composants conforme a sa propre spec (12px, opacites, bords swatch)",
+    "empreintes signature C verifiables (SHA-256 du contenu neutralise, scripts/injecte_hash_68.py verify)"
+   ]
+  }
+ },
+ "chantier_69": {
+  "date": "2026-12-07",
+  "verdict": "B1 et B2 verifies et resolus sur le site reel ; shell mobile livre ; B3/B4 documentes",
+  "murs": {
+   "verifie_direction_68.py": "PASS 50/50 (B1)",
+   "verifie_nav_68.py": "PASS 50/50 + mega PQC 13 liens (B2)",
+   "verifie_bloquants_68.py": "B3 FAIL attendu (vague 70) | B4 PASS (registre)",
+   "baseline_avant": "B1 : 430/350/248/48 anomalies ; B2 : 50/50 pages sans services ; B3 : verbe d'envoi absent"
+  },
+  "qa": {
+   "test_build": "13/13, 326 URLs sitemap, 0 doublon",
+   "e2e_chantier30": "109/109",
+   "audit_dist": "330 fichiers, 0 probleme",
+   "garde_hybride": "290 echantillons, 0 hybride",
+   "contrast_matrix": "143/143 PASS",
+   "parite_en_fr": "164 fichiers identiques",
+   "responsive": "100/100 (375+390 x 50 pages), 0 debordement",
+   "vlm": "5-6/10 sur 4 captures ; allegation 'sections vides' refutee par mesure (cartes presentes, luminance 12-25 par bande, contrastes reels >= 9,98 AA) — limite du juge documentee, pas d'optimisation a la note"
+  }
+ },
+ "chantier_70": {
+  "date": "2026-12-07",
+  "verdict": "les 4 bloquants B1-B4 sont résolus et prouvés ; la home devient un template commercial ; le badge GitHub Verified du 69 confirmé (commit.verification → verified:true, le champ était lu au mauvais niveau API)",
+  "murs": {
+   "verifie_parcours_b3.py": "PASS 8/8 (B3 parcours complet jusqu'à confirmation)",
+   "verifie_parcours_prospect.py": "PASS 4/4 (P1 découverte → terminal → scan ; P2 scan réactif ; P3 conversion formulaire → confirmation ; P4 sections commerciales)",
+   "verifie_direction_68.py": "PASS 50/50 (B1 tenu après refonte)",
+   "verifie_nav_68.py": "PASS 50/50 (B2 tenu)",
+   "verifie_bloquants_68.py": "B3 5/5 + B4 PASS"
+  },
+  "template_commercial": "hero 2 colonnes avec terminal de scan dans le fold (preuve technique du premier écran, maquette 68) ; tableau FIPS 3 normes ; timeline 4 jalons (9-10 avant) ; sections bénéfices/cas d'usage/différenciation ; CTA final unique scan ; join-band 1 CTA + lien Carrières discret ; 2e widget blog retiré ; interligne vision 1.18→1.35",
+  "qa": {
+   "test_build": "13/13",
+   "e2e": "109/109",
+   "hybride": "0/292",
+   "contrastes": "143/143 + nouveaux éléments mesurés ≥ 7,32",
+   "responsive": "100/100 (375+390 × 50 pages) + home 768/1440, 0 débordement",
+   "parite_en_fr": "164 fichiers",
+   "audit_dist": "0 problème",
+   "vlm": "4,5-7/10 selon captures, variabilité confirmée ; allégations « sections vides » (0/50 bandes sombres mesurées), « faute terminalison » (le texte dit « terminaison », correct), « zéro lien cliquable » (34 liens réels) toutes RÉFUTÉES par mesure — défauts réels corrigés : 2 widgets blog superposés, interligne vision serré"
+  }
+ },
+ "chantier_71": {
+  "date": "2026-12-07",
+  "verdict": "pages d'offre et produit pilote livrées selon les 4 exigences du fondateur ; la barre « lecture à froid » est devenue un mur mesurable et est franchie 4/4 sur home, offre et produit",
+  "vigilance_70_traitee": "le terminal du hero home et la console produit sont tous deux explicitement marqués « démonstration représentative » (barre du terminal : « representative · demonstration · public scan » ; lede de la console produit) — jamais présentés comme un scan réellement exécuté sur le visiteur",
+  "niveaux_de_preuve": {
+   "simulation": "terminal hero + console produit : DÉMONSTRATIONS marquées, données d'exemple, format fidèle au rapport réel",
+   "scan_reel": "/pqc-scan + api/scan.py : outil réel, une poignée TLS par hôte, KB engine v0.2.0 — le mur prospect P2 valide la réactivité, pas une cible autorisée",
+   "demande_reelle": "le parcours P3 avec serveur mocké valide le MÉCANISME complet jusqu'à la confirmation (référence, panneau) ; une vraie demande suit le même chemin via /api/lead en production",
+   "evaluation_humaine": "la lecture à froid mur C (VLM, questions fermées, recoupement DOM anti-hallucination) est une PROXY automatisée du lecteur froid humain — elle ne remplace pas un test utilisateur réel, à inscrire au brief 72"
+  },
+  "murs": {
+   "verifie_structure_offre_71.py": "PASS — 7/7 blocs (problème/méthode/périmètre/livrables/limites/preuves/conversion) EN+FR, 9 titres propres vs home, résultat vendu dans le fold",
+   "verifie_structure_produit_71.py": "PASS — 6/6 blocs dans l'ordre de lecture (démonstration/fonctionnalités/utilisateurs/fonctionnement/données/limites) EN+FR, 7 titres propres vs services, console rendue, démo marquée représentative",
+   "verifie_lecture_froide_71.py": "PASS — 4/4 questions (que vend/à qui/livrables/comment commencer) sur home, offre ET produit, avec recoupement DOM anti-hallucination",
+   "verifie_coherence_71.py": "PASS 16/16 pages — un chemin d'argent par page, prix cohérents avec /pricing (prix de marché étiquetés), dates 2030/2035 alignées partout, navigation scan→offre→contact ≤ 2 clics"
+  },
+  "causes_racines_trouvees": [
+   "captures pleine page : les .reveal.is-hidden (opacity:0, IntersectionObserver) rendaient les sections invisibles dans les PNG depuis le chantier 69 — le protocole de capture force désormais l'état révélé ; le VLM ne sur-hallucinait pas, il lisait l'état que le protocole lui donnait",
+   "l'échec B3 du 70 venait de la chaîne « Prepare the message » du chantier 51 (corrigé) ; l'échec mur A du 71 (résultat absent du fold) venait de l'absence de bandeau résultat — corrigé par le bandeau « Le résultat dont vous repartez »"
+  ],
+  "pages": {
+   "/pqc-assessment": "refonte : résultat dans le fold, méthode 3 semaines AVANT les prix, périmètre couvert/non-couvert, 3 livrables nommés, preuves vérifiables, conversion finale unique scan",
+   "/products/post-quantum-scanner": "CRÉÉE : le scanner PQC (l'outil réel) en page produit — console de démo représentative, 6 blocs, distincte des services et de la home",
+   "/services": "lede complétée : échéances 2030/2035 citées (cohérence transverse)"
+  },
+  "qa": {
+   "B1": "50/50",
+   "B2": "50/50",
+   "B3": "8/8 parcours",
+   "B4": "PASS",
+   "e2e": "109/109",
+   "hybride": "0/292",
+   "contrastes": "143/143",
+   "responsive": "120/120 (375/390/768/1440 × 15 pages × EN/FR, pages nouvelles incluses)",
+   "parite": "165 fichiers",
+   "audit_dist": "0 problème"
+  }
+ }
+}

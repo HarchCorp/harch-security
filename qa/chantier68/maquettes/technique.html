@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PQC Scan — Free TLS post-quantum readiness check · Harch Security</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0c0c0c; --ink-2:#121212; --band:#1d1c1a; --band-2:#26231e;
+  --paper:#eee9e5; --paper-2:#e4ded4; --sand:#dbd6c9; --taupe:#baae9b;
+  --olive:#71865d; --error:#dd1413; --acid:#fcff55;
+  --txt:#f3f1ec; --txt-2:#c9c6bf; --txt-3:#8f8b82;
+  --hairline:#2b2925; --accent-ink:#141311;
+  --sans:'Figtree',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --r-sm:4px; --r-md:8px;
+  --sp1:4px; --sp2:8px; --sp3:16px; --sp4:24px; --sp5:40px; --sp6:64px; --sp7:96px; --sp8:120px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--ink);color:var(--txt);font-family:var(--sans);font-size:16px;line-height:26px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.container{max-width:82rem;margin:0 auto;padding:0 var(--sp4)}
+.mono{font-family:var(--mono)}
+.kicker{font-family:var(--mono);font-size:12px;line-height:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--txt-3)}
+
+/* header identique à home (shell 69) */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--ink) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--hairline)}
+.hd{display:flex;align-items:center;gap:var(--sp5);height:62px}
+.logo{font-family:var(--mono);font-weight:600;font-size:14px;letter-spacing:.12em;text-decoration:none;white-space:nowrap}
+.logo b{color:var(--acid)}
+nav.main{display:flex;gap:var(--sp4);font-size:14px;font-weight:500}
+nav.main a{text-decoration:none;color:var(--txt-2);padding:var(--sp2) 0}
+nav.main a:hover{color:var(--txt)}
+nav.main a[aria-current]{color:var(--txt);border-bottom:2px solid var(--acid)}
+.hd-right{margin-left:auto;display:flex;align-items:center;gap:var(--sp3)}
+.lang{font-family:var(--mono);font-size:12px;color:var(--txt-2);text-decoration:none;border:1px solid var(--hairline);border-radius:var(--r-sm);padding:6px 10px}
+.lang:hover{border-color:var(--taupe);color:var(--txt)}
+.btn-outline{display:inline-flex;align-items:center;gap:var(--sp2);border:1px solid var(--hairline);border-radius:var(--r-sm);padding:10px var(--sp4);font-size:14px;font-weight:600;text-decoration:none;color:var(--txt)}
+.burger{display:none;background:none;border:1px solid var(--hairline);border-radius:var(--r-sm);color:var(--txt);width:44px;height:44px;font-family:var(--mono)}
+
+/* ===== en-tête documentaire ===== */
+.doc-head{border-bottom:1px solid var(--hairline);padding:var(--sp7) 0 var(--sp6)}
+.doc-head h1{font-size:44px;line-height:50px;font-weight:700;letter-spacing:-.015em;max-width:22ch;margin:var(--sp3) 0 var(--sp4)}
+.doc-meta{display:flex;flex-wrap:wrap;gap:var(--sp3) var(--sp5);font-family:var(--mono);font-size:12px;line-height:16px;letter-spacing:.08em;color:var(--txt-3);text-transform:uppercase}
+.doc-meta span b{color:var(--txt-2);font-weight:500}
+.doc-hash{margin-top:var(--sp3);font-family:var(--mono);font-size:12px;color:var(--txt-2);opacity:.85;letter-spacing:.04em}
+
+/* ===== corps 2 colonnes : sommaire + lecture ===== */
+.doc-body{display:grid;grid-template-columns:280px 1fr;gap:var(--sp8);padding:var(--sp6) 0 var(--sp7)}
+nav.toc{position:sticky;top:94px;align-self:start}
+nav.toc .kicker{margin-bottom:var(--sp3);display:block}
+nav.toc a{display:flex;gap:var(--sp3);padding:var(--sp2) 0;font-size:14px;line-height:20px;color:var(--txt-3);text-decoration:none;border-left:2px solid var(--hairline);padding-left:var(--sp3)}
+nav.toc a .n{font-family:var(--mono);font-size:12px;padding-top:2px}
+nav.toc a:hover{color:var(--txt-2)}
+nav.toc a.active{color:var(--txt);border-left-color:var(--acid)}
+article.read{max-width:68ch;min-width:0;overflow-wrap:break-word}
+article.read h2{font-size:30px;line-height:36px;font-weight:600;letter-spacing:-.01em;margin:var(--sp6) 0 var(--sp3);display:flex;gap:var(--sp3);align-items:baseline}
+article.read h2 .n{font-family:var(--mono);font-size:14px;color:var(--txt-3);font-weight:500}
+article.read h2:first-child{margin-top:0}
+article.read h3{font-size:20px;line-height:28px;font-weight:600;margin:var(--sp5) 0 var(--sp2)}
+article.read p{color:var(--txt-2);margin-bottom:var(--sp3)}
+article.read p strong{color:var(--txt);font-weight:600}
+article.read ul{margin:0 0 var(--sp3) var(--sp4);color:var(--txt-2)}
+article.read li{margin-bottom:var(--sp2)}
+
+/* table data (spec §2.2) */
+.tbl-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--hairline);border-radius:var(--r-md);margin:var(--sp3) 0 var(--sp4)}
+table.data{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:14px;line-height:20px;min-width:560px}
+table.data th{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--txt-3);text-align:left;padding:var(--sp3) var(--sp4);border-bottom:1px solid var(--hairline);background:var(--band);white-space:nowrap}
+table.data td{padding:var(--sp3) var(--sp4);border-bottom:1px solid var(--hairline);color:var(--txt-2);white-space:nowrap}
+table.data tr:last-child td{border-bottom:none}
+table.data tr:nth-child(even) td{background:color-mix(in srgb,var(--sand) 4%,transparent)}
+.ok{color:var(--olive)} .ko{color:var(--error)} .hl{color:var(--acid)}
+
+/* bloc code */
+.codeblock{background:var(--ink-2);border:1px solid var(--hairline);border-radius:var(--r-md);margin:var(--sp3) 0 var(--sp4);overflow:hidden}
+.codeblock .tab{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--txt-3);padding:var(--sp2) var(--sp4);border-right:1px solid var(--hairline);border-bottom:1px solid var(--hairline)}
+.codeblock pre{padding:var(--sp4);font-family:var(--mono);font-size:14px;line-height:22px;color:var(--txt-2);overflow-x:auto;max-width:100%}
+.codeblock .c{color:var(--txt-3)} .codeblock .p{color:var(--sand)}
+
+/* encadré « ce que ça change » (spec §2.2) */
+.changes{background:var(--band-2);border-left:3px solid var(--olive);border-radius:0 var(--r-md) var(--r-md) 0;padding:var(--sp4) var(--sp5);margin:var(--sp4) 0}
+.changes .kicker{color:var(--olive);margin-bottom:var(--sp2)}
+.changes p{color:var(--txt-2);margin:0}
+
+/* scanner — la preuve interactive du template technique */
+.scanner{border:1px solid var(--hairline);border-radius:var(--r-md);background:var(--ink-2);margin:var(--sp3) 0 var(--sp4);overflow:hidden}
+.scanner .bar{display:flex;align-items:center;gap:var(--sp2);padding:var(--sp3) var(--sp4);border-bottom:1px solid var(--hairline)}
+.scanner .bar .t{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--txt-3);letter-spacing:.08em}
+.scanner .in{display:flex;gap:var(--sp2);padding:var(--sp4)}
+.scanner input{flex:1;background:var(--ink);border:1px solid var(--hairline);border-radius:var(--r-sm);color:var(--txt);font-family:var(--mono);font-size:14px;padding:12px var(--sp3)}
+.scanner input:focus{outline:2px solid var(--acid);outline-offset:-1px}
+.scanner .go{background:var(--acid);color:var(--accent-ink);border:none;border-radius:var(--r-sm);font-family:var(--sans);font-size:14px;font-weight:700;padding:12px var(--sp5);cursor:pointer}
+
+/* CTA documentaire sobre */
+.doc-cta{display:flex;align-items:center;justify-content:space-between;gap:var(--sp4);border:1px solid var(--hairline);border-radius:var(--r-md);padding:var(--sp4) var(--sp5);margin-top:var(--sp6)}
+.doc-cta p{font-size:14px;color:var(--txt-2);margin:0}
+.btn-acid{display:inline-flex;align-items:center;gap:var(--sp2);background:var(--acid);color:var(--accent-ink);border-radius:var(--r-sm);padding:14px var(--sp5);font-size:16px;font-weight:700;text-decoration:none;white-space:nowrap}
+
+footer{border-top:1px solid var(--hairline);background:var(--band)}
+.ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:var(--sp5);padding:var(--sp6) 0 var(--sp5)}
+.ft h4{font-size:16px;font-weight:600;margin-bottom:var(--sp3)}
+.ft a{display:block;font-size:14px;color:var(--txt-2);text-decoration:none;padding:var(--sp1) 0}
+.ft .sig{grid-column:1/-1;border-top:1px solid var(--hairline);padding-top:var(--sp3);display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--txt-3);letter-spacing:.08em}
+
+.bottombar{display:none}
+@media (max-width:900px){
+  nav.main,.lang{display:none}
+  .burger{display:inline-flex;align-items:center;justify-content:center}
+  .doc-body{grid-template-columns:1fr;gap:var(--sp5)}
+  nav.toc{position:static;border:1px solid var(--hairline);border-radius:var(--r-md);padding:var(--sp4)}
+  article.read h2{font-size:24px;line-height:30px}
+  .doc-head h1{font-size:36px;line-height:42px}
+  .doc-cta{flex-direction:column;align-items:flex-start}
+  .ft{grid-template-columns:1fr 1fr}
+  .ft .sig{grid-column:1/-1;flex-direction:column;gap:var(--sp2)}
+  .bottombar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:60;background:var(--ink);border-top:1px solid var(--hairline)}
+  .bottombar a{flex:1;display:flex;align-items:center;justify-content:center;height:56px;font-size:14px;font-weight:600;text-decoration:none}
+  .bottombar .b-scan{background:var(--acid);color:var(--accent-ink)}
+  .bottombar .b-contact{color:var(--txt)}
+  body{padding-bottom:56px}
+}
+:focus-visible{outline:2px solid var(--acid);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <div class="container hd">
+    <a class="logo" href="#">HARCH<b>/</b>SECURITY</a>
+    <nav class="main" aria-label="Primary">
+      <a href="#" aria-current="page">Post-Quantum</a><a href="#">Products</a><a href="#">Solutions</a><a href="#">Services</a><a href="#">Resources</a>
+    </nav>
+    <div class="hd-right">
+      <a class="lang" href="#">FR</a>
+      <a class="btn-outline" href="#">Get started</a>
+      <button class="burger" aria-label="Menu">≡</button>
+    </div>
+  </div>
+</header>
+
+<!-- EN-TÊTE DOCUMENTAIRE : méta mono (spec §2.2) -->
+<div class="doc-head">
+  <div class="container">
+    <p class="kicker" style="color:var(--olive)">Doc / PQC-Scan / v2.1</p>
+    <h1>Free TLS scan: check any endpoint for post-quantum readiness</h1>
+    <div class="doc-meta">
+      <span>Revised <b>07 DEC 2026</b></span>
+      <span>Scope <b>TLS 1.2 / 1.3</b></span>
+      <span>Reading <b>6 min</b></span>
+      <span>Baseline <b>NIST IR 8547</b></span>
+    </div>
+    <p class="doc-hash">sha256:8185fafa974fb906</p>
+  </div>
+</div>
+
+<div class="container doc-body">
+  <!-- SOMMAIRE LATÉRAL STICKY -->
+  <nav class="toc" aria-label="Contents">
+    <span class="kicker">Contents</span>
+    <a href="#" class="active"><span class="n">01</span>What the scan checks</a>
+    <a href="#"><span class="n">02</span>Run the scan</a>
+    <a href="#"><span class="n">03</span>Reading the results</a>
+    <a href="#"><span class="n">04</span>Reference: group mappings</a>
+    <a href="#"><span class="n">05</span>Limits &amp; FAQ</a>
+  </nav>
+
+  <!-- COLONNE DE LECTURE 68ch -->
+  <article class="read">
+    <h2><span class="n">01</span>What the scan checks</h2>
+    <p>The scan performs a TLS handshake against the endpoint you provide and inspects the <strong>negotiated parameters</strong>: key-exchange group, signature algorithm, certificate chain, and protocol version. Post-quantum readiness is not a badge — it is the concrete presence of hybrid key exchange in the handshake your server actually negotiates today.</p>
+    <p>Three things are checked, in order:</p>
+    <ul>
+      <li><strong>Hybrid KEX offered</strong> — X25519MLKEM768 or X25519Kyber768 in the supported_groups extension;</li>
+      <li><strong>Certificate and signature posture</strong> — RSA/ECDSA key sizes and where ML-DSA would apply at chain build;</li>
+      <li><strong>Protocol floor</strong> — TLS 1.2 with classical-only groups, which cannot carry hybrid exchange.</li>
+    </ul>
+
+    <h2><span class="n">02</span>Run the scan</h2>
+    <div class="scanner">
+      <div class="bar"><span class="kicker" style="margin:0">scanner · live</span><span class="t">30 s · no account</span></div>
+      <div class="in">
+        <input type="text" value="example.com" aria-label="Hostname to scan">
+        <button class="go">Scan</button>
+      </div>
+    </div>
+    <p>One hostname, one click. The full report — handshake transcript included — is yours to keep, no account required. We store nothing beyond a 30-day cache of scan verdicts.</p>
+
+    <h2><span class="n">03</span>Reading the results</h2>
+    <p>Each line of the report maps one handshake parameter to its post-quantum status. The verdicts are deliberately conservative: <strong>«not detected»</strong> means exactly that — the parameter was absent from the handshake we observed, from the network vantage point of the scan.</p>
+    <div class="tbl-wrap">
+      <table class="data">
+        <thead><tr><th>Parameter</th><th>Observed</th><th>PQC status</th><th>Fix target</th></tr></thead>
+        <tbody>
+          <tr><td>protocol</td><td>TLS 1.3</td><td class="ok">ready</td><td>—</td></tr>
+          <tr><td>kex group</td><td>X25519</td><td class="ko">classical only</td><td>X25519MLKEM768</td></tr>
+          <tr><td>signature</td><td>RSA-2048</td><td class="ko">classical only</td><td>ML-DSA (FIPS 204)</td></tr>
+          <tr><td>hybrid offered</td><td>no</td><td class="ko">not detected</td><td>enable in TLS stack</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Reproducing the check yourself</h3>
+    <p>The scan uses standard tooling — you can verify any verdict from your own network:</p>
+    <div class="codeblock">
+      <span class="tab">shell · openssl 3.5+</span>
+      <pre><span class="c"># list the groups your server actually offers</span>
+<span class="p">$</span> openssl s_client -connect example.com:443 -groups X25519MLKEM768 -brief
+<span class="c"># «SSL_connect: Connected» with the hybrid group ⇒ PQC-ready KEX</span>
+<span class="c"># handshake failure ⇒ server does not offer hybrid exchange</span></pre>
+    </div>
+    <div class="changes">
+      <p class="kicker">What this means for you</p>
+      <p>If the hybrid column reads «not detected», your endpoint is protected by cryptography a large quantum computer breaks. Fixing it is a configuration change, not a redesign — most TLS stacks ship the hybrid group today, disabled by default.</p>
+    </div>
+
+    <h2><span class="n">04</span>Reference: group mappings</h2>
+    <p>The mapping between observed parameters and NIST standards, as used by every verdict in the report:</p>
+    <div class="tbl-wrap">
+      <table class="data">
+        <thead><tr><th>Observed</th><th>Standard</th><th>Transition</th><th>Deadline</th></tr></thead>
+        <tbody>
+          <tr><td>RSA / ECDH kex</td><td>FIPS 203 · ML-KEM</td><td>hybrid X25519MLKEM768</td><td>2030</td></tr>
+          <tr><td>RSA / ECDSA sig</td><td>FIPS 204 · ML-DSA</td><td>composite chains</td><td>2030</td></tr>
+          <tr><td>long-lived root</td><td>FIPS 205 · SLH-DSA</td><td>hash-based root</td><td>2035</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2><span class="n">05</span>Limits &amp; FAQ</h2>
+    <p>The scan observes TLS only. Code signing, PKI internals, firmware, and embedded secrets need the <strong>PQC assessment</strong> — an inventory-driven engagement, not a network probe. The scan's verdict «not detected» is vantage-point dependent: a middlebox can strip hybrid groups, which is itself a finding worth knowing.</p>
+
+    <div class="doc-cta">
+      <p><strong>Need the full inventory?</strong> The assessment maps every algorithm across your estate — TLS, PKI, code signing, embedded.</p>
+      <a class="btn-acid" href="#">Get a PQC assessment</a>
+    </div>
+  </article>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="ft">
+      <div><h4>Company</h4><a href="#">About</a><a href="#">Method</a><a href="#">Careers</a><a href="#">Newsroom</a></div>
+      <div><h4>Post-Quantum</h4><a href="#">Knowledge center</a><a href="#">Free TLS scan</a><a href="#">PQC assessment</a></div>
+      <div><h4>Products</h4><a href="#">Network security</a><a href="#">Identity</a><a href="#">Cloud security</a></div>
+      <div><h4>Contact</h4><a href="#">Contact us</a><a href="#">Responsible disclosure</a><a href="#">Support</a></div>
+      <div class="sig"><span>HARCH SECURITY · 8185fafa974fb906</span><span>© 2026</span></div>
+    </div>
+  </div>
+</footer>
+
+<div class="bottombar">
+  <a class="b-scan" href="#">Free scan</a>
+  <a class="b-contact" href="#">Contact</a>
+</div>
+</body>
+</html>

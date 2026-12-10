@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "dependencies": {
+    "docx": "^9.16.1",
+    "image-size": "^2.2.0"
+  }
+}

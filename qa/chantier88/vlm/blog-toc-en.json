@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**Defects:** None found for the specified checks.\n- Minor observation (non-blocking): the top edge of the screenshot shows clipped text, but this appears to be a viewport crop rather than a layout bug. Also, \"Previous article / Next article\" spans full width below the sticky sidebar's column, which is normal document flow.\n\n**Strengths:**\n- **Alignment:** The \"In this article\" TOC box is cleanly left-aligned in its own column, with consistent internal padding (title, then Prepare / Detect / Respond items evenly spaced). No overlap with the article body.\n- **Current-state highlighting:** Exactly one link (\"Respond\") is highlighted — darker background + left accent bar — and it correctly matches the \"Respond\" section currently in view on the right. Correct scroll-spy behavior.\n- **Content sync:** TOC entries (Prepare, Detect, Respond) map 1:1 to the article headings, and \"Respond\" heading is at the top of the viewport, confirming accurate tracking.\n- Visual hierarchy of non-active items (dimmed Prepare/Detect vs. bright Respond) provides clear affordance.\n\n**Verdict: PASS**",
+        "reasoning_content": "TOC aligned, \"Respond\" highlighted, matches current section \"Respond\" in view. Pass. Note clipped text at top (viewport crop, likely fine).",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796821679,
+  "id": "202612092107535a846f08b6fc4cdc",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612092107535a846f08b6fc4cdc",
+  "usage": {
+    "completion_tokens": 268,
+    "completion_tokens_details": {
+      "reasoning_tokens": 33
+    },
+    "prompt_tokens": 1407,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1675
+  }
+}

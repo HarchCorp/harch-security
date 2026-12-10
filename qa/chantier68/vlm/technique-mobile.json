@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit UX/UI — Harch Security · Page \"Free TLS scan\"\n\n**1. Première impression**\nPage produit/documentation crédible et technique, ambiance \"terminal\" cohérente avec le positionnement cybersécurité. La mise en page en deux colonnes (sommaire + contenu) est claire, mais l'entrée de page est froide et le hero occupe beaucoup de vide.\n\n**2. Hiérarchie**\nBon guidage : breadcrumb mono → H1 → métadonnées → sommaire → sections numérotées 01–05. La numérotation et le sommaire actif (barre jaune sur \"01\") fonctionnent bien. Point faible : le bloc \"What this means for you\" (encart brun) et le CTA jaune \"Get a PQC assessment\" attirent l'œil plus que le H1 — concurrence hiérarchique.\n\n**3. Densité / espace**\nColonne gauche aérée, voire creuse entre le hero et le sommaire (grand blanc ~y 580–650). Colonne droite dense : paragraphes longs sans sous-titres intermédiaires (section 01, FAQ). Les tableaux respirent correctement.\n\n**4. Typographie**\nBelle association sans/mono, contrastes de tailles nets (H1 fort, headings de section lisibles). Texte courant un peu petit en colonne droite ; labels de tableaux (OBSERVED, DEADLINE) en mono très faiblement contrastés.\n\n**5. Couleur / ambiance**\nSombre maîtrisé : fond quasi noir, jaune acide réservé aux CTA — bon rappel de marque. Zones ternes : l'encart \"What this means for you\" au fond brun verdâtre discordant, et les zones de code gris foncé sur noir peu contrastées.\n\n**6. Composition**\nGrille deux colonnes propre, tableaux alignés. Anomalie majeure : les barres \"Scan gratuit / Contact\" en pleine largeur coupent la colonne gauche comme un fragment d'un autre composant ; le footer est décalé à droite (bloc flottant ne s'étendant pas sur toute la largeur) et la ligne \"Report:\" déborde hors de la colonne de contenu.\n\n**7. CTA**\n\"Get a PQC assessment\" (jaune) très visible — mais \"Scan gratuit\" et le bouton \"Scan\" du formulaire sont autant jaunes, diluant la priorité. Le CTA primaire réel (lancer le scan) arrive tard dans la page, noyé dans la section 02.\n\n**8. Défauts précis**\n1. Bande \"Scan gratuit / Contact\" pleine largeur incohérente, type nav flottante coupant la grille (y ≈ 1530).\n2. Footer en bloc flottant aligné droite, non pleine largeur, vide à gauche (y ≈ 1780–2060).\n3. Texte \"…used by every verdict in the report:\" débordant de la colonne de texte (y ≈ 680).\n4. Encart brun \"What this means for you\" : couleur de fond hors palette, rupture d'ambiance (y ≈ 350–530).\n5. Labels d'en-têtes de tableaux quasi illisibles (contraste trop faible).\n6. Mélange de langue : \"Scan gratuit\" en FR dans une page EN.\n\n**9. Note : 6,5/10**\nPlus gros levier : **réparer la couche de composition** — pleine largeur du footer, suppression de la bande flottante \"Scan gratuit/Contact\", containment du texte débordant — puis unifier la palette (encart brun) et hiérarchiser les jaunes (un seul CTA primaire par viewport).",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796637246,
+  "id": "202612071753467fc0594841e4459a",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612071753467fc0594841e4459a",
+  "usage": {
+    "completion_tokens": 823,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 4197,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5020
+  }
+}

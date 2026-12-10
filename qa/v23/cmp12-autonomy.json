@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**Audit de fidélité visuelle — Harch Security vs harmattan.ai (vue « autonomy »)**\n\nLa reproduction est globalement fidèle : fond noir avec motif losange subtil, badge eyebrow en petites capitales monospace avec carré, titre centré sur deux lignes en même graisse/échelle, bouton « Learn more » beige/tan avec icône flèche dans un carré foncé, schéma isométrique de deux plates-formes en filaire blanc avec connecteurs et étiquettes violet (« Mission Orchestration ») et jaune (« Platform Autonomy »), chrome de navigation identique (logo gauche, liens centrés, CTA jaune vif avec icône flèche à droite). Les écarts résiduels :\n\n1. **Écart de composition du diagramme central — moyenne.** Dans la référence, les deux plates-formes isométriques sont proches et empilées en une pile compacte, avec connecteurs coudés (lignes à angle droit avec points d'ancrage carrés) partant des étiquettes. Dans l'implémentation, les deux plates-formes sont fortement espacées verticalement et les connecteurs sont des lignes diagonales simples avec des poignées en losange, ce qui modifie la silhouette générale du schéma.\n\n2. **Écart sur le bouton « Learn more » — moyenne.** La référence présente un bouton compact (texte + petit carré icône accolé à droite, proche du titre). L'implémentation montre un bouton nettement plus large et plus haut, avec un grand carré d'icône à gauche du texte, et un espacement vertical plus important entre le titre et le bouton, ce qui décale le rythme vertical de la section héro.\n\n3. **Écart de position de l'étiquette « Platform Autonomy » — faible.** Dans la référence, l'étiquette jaune est connectée au coin inférieur droit de la plaque du bas via un connecteur coudé horizontal ; dans l'implémentation, elle est posée plus bas, décalée vers la droite et sans le même cheminement de ligne, la rendant visuellement plus détachée du schéma.\n\nFIDÉLITÉ: 82%",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796228977,
+  "id": "20261203002926cf0252cba22e45d8",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261203002926cf0252cba22e45d8",
+  "usage": {
+    "completion_tokens": 496,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 5434,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5930
+  }
+}

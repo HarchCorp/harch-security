@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **Menu de navigation** — La référence affiche un mega-menu déroulant ouvert au survol (liste VSHORAD, panneau descriptif, bouton « View all » jaune) superposé au hero, avec un onglet actif blanc en forme de pilule ; notre implémentation n'a pas de menu déroulant ni de pilule active (sévérité : majeure).\n\n2. **Liens rapides du hero** — La référence présente une rangée de liens en bas à droite du hero (« Persistent ISR ↘ », « Deep Strike ↘ », etc.) ; absente de notre version, remplacée par une carte « Domain map » plus grande (sévérité : moyenne).\n\n3. **Fil d'Ariane** — Notre version inclut une barre « Home → Products » sous la navbar, inexistante dans la référence (sévérité : mineure).\n\nFIDÉLITÉ: 78%",
+        "reasoning_content": "Compare layouts. Differences: reference hero has a large open mega-menu overlay (VSHORAD list + description panel) on hero; ours has a \"Domain map\" card instead — but that's content. Visual discrepancies: reference nav has pill-shaped white active item and centered nav with dropdown menu open; ours has breadcrumb bar \"Home → Products\" absent in ref; hero title position/size; ref has bottom-right capability links row (Persistent ISR, Deep Strike...). Our CTA button white with arrow, ref yellow \"Join us\".\n\nMax 3 in French.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796205028,
+  "id": "202612021750153b359bab7f4d435e",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612021750153b359bab7f4d435e",
+  "usage": {
+    "completion_tokens": 327,
+    "completion_tokens_details": {
+      "reasoning_tokens": 116
+    },
+    "prompt_tokens": 5335,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5662
+  }
+}

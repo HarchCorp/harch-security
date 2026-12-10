@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**QA Review — harchsecurity.tech PQC hub page (desktop capture, 1280×801)**\n\n## Defects\nNone blocking. One minor observation:\n\n1. **Location: Header nav, leftmost item (~x=270–390, y=22–58)** — The \"Post-Quantum\" nav item is rendered in an active/open state (white pill background, chevron), suggesting a dropdown may be triggered. However, **no dropdown panel or overlay is visible** — no content is occluded. This is an active-state style rather than an open menu, so it does not violate the \"no open dropdown\" criterion. Flagging as informational only.\n\n## Strengths\n- **Navigation**: All nav items (Platform, Products, Solutions, Services, Resources) render cleanly with no dropdown menus open and no flyout content overlapping the breadcrumb or hero.\n- **Hero clarity**: Title \"Post-quantum readiness\" is large, high-contrast, and unobstructed at top-right of hero. Eyebrow label \"KNOWLEDGE CENTER\" is legible.\n- **CTA prominence**: \"Scan a TLS endpoint — free\" button is a bright yellow block with strong contrast against the dark background, clearly clickable, with an arrow affordance. Secondary header CTA \"Get started\" is also distinct.\n- **Layout flow**: Breadcrumb (Home → Post-quantum readiness) sits cleanly below the header; hero section occupies its own vertical band; page indicator (\"01\") at bottom-left signals the quadrant/section content begins below the fold with no encroachment into the hero.\n- **No text-on-text overlap**: Descriptive paragraph (left) and title/CTA (right) are horizontally separated; all text elements have clear spacing.\n- **Visual hierarchy**: Dark hero with subtle gradient glow gives focus to the title and CTA.\n\n## Verdict\n**PASS** ✅\n\nThe page is clean: no open dropdown overlays, hero title and primary CTA are clear and unobstructed, quadrant content starts below the hero region, and there is no text-on-text overlap. The active nav pill is a styling state, not a defect.",
+        "reasoning_content": "Check: nav \"Post-Quantum\" appears open (white pill) but no dropdown overlay visible. Hero title, CTA fine. No overlap. Report.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796825039,
+  "id": "20261209220348844cfe2f2d8e43b5",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261209220348844cfe2f2d8e43b5",
+  "usage": {
+    "completion_tokens": 486,
+    "completion_tokens_details": {
+      "reasoning_tokens": 34
+    },
+    "prompt_tokens": 1414,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1900
+  }
+}

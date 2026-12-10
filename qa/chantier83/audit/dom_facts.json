@@ -1,0 +1,921 @@
+{
+ "nav_entries": [
+  "Post-Quantum",
+  "The migration timeline",
+  "Inside the algorithms",
+  "Regulation and deadlines",
+  "Frequently asked questions",
+  "Free TLS scan",
+  "Migration roadmap",
+  "A TLS lab, step by step",
+  "Clouds, compared",
+  "The knowledge center",
+  "Cryptographic Intelligence ↗",
+  "Platform",
+  "Products",
+  "Network Security5",
+  "SASE & Zero Trust6",
+  "Endpoint & XDR3",
+  "Security Operations5",
+  "Cloud Security5",
+  "Identity Security4",
+  "AI Security3",
+  "DDoS Protection",
+  "Know more↘",
+  "All products (A–Z)",
+  "Cryptographic Intelligence ↗",
+  "Solutions",
+  "Zero Trust Transformation",
+  "SASE Adoption",
+  "SOC Modernization",
+  "Secure Cloud Migration",
+  "Ransomware Defense",
+  "Hybrid Workforce Security",
+  "OT & Industrial Security",
+  "Secure AI Adoption",
+  "Financial Services",
+  "Healthcare",
+  "Public Sector",
+  "Retail & E-Commerce",
+  "Manufacturing",
+  "Energy & Utilities",
+  "Education",
+  "Transportation & Logistics",
+  "Small & Medium Business",
+  "See all industries",
+  "All solutions",
+  "All industries",
+  "Services",
+  "Free TLS scan",
+  "Audit and compliance",
+  "The engagement method",
+  "Request a conversation",
+  "All services",
+  "Resources",
+  "Resources",
+  "Cybersecurity glossary",
+  "Blog",
+  "Cryptographic Intelligence",
+  "Services",
+  "Pricing and engagement models",
+  "Free TLS scan",
+  "Engagement method",
+  "Support",
+  "Compliance",
+  "Get started"
+ ],
+ "nav_top": [
+  {
+   "t": "Post-Quantum",
+   "mega": true
+  },
+  {
+   "t": "Platform",
+   "mega": false
+  },
+  {
+   "t": "Products",
+   "mega": true
+  },
+  {
+   "t": "Solutions",
+   "mega": true
+  },
+  {
+   "t": "Services",
+   "mega": true
+  },
+  {
+   "t": "Resources",
+   "mega": true
+  }
+ ],
+ "hero_ctas": [
+  {
+   "text": "Skip to content",
+   "href": "#main",
+   "cls": "skip"
+  },
+  {
+   "text": "Harch Security",
+   "href": "/en/",
+   "cls": "brand"
+  },
+  {
+   "text": "Post-Quantum",
+   "href": "/en/pqc",
+   "cls": ""
+  },
+  {
+   "text": "NIST standards — FIPS 203, 204, 205",
+   "href": "/en/pqc/standards",
+   "cls": ""
+  },
+  {
+   "text": "The migration timeline",
+   "href": "/en/pqc/timeline",
+   "cls": ""
+  },
+  {
+   "text": "Inside the algorithms",
+   "href": "/en/pqc/algorithms",
+   "cls": ""
+  },
+  {
+   "text": "AI cryptanalysis — what changed",
+   "href": "/en/pqc/ai",
+   "cls": ""
+  },
+  {
+   "text": "Regulation and deadlines",
+   "href": "/en/pqc/regulatory",
+   "cls": ""
+  },
+  {
+   "text": "Frequently asked questions",
+   "href": "/en/pqc/faq",
+   "cls": ""
+  },
+  {
+   "text": "Free TLS scan",
+   "href": "/en/pqc-scan",
+   "cls": ""
+  },
+  {
+   "text": "PQC assessment — published fees",
+   "href": "/en/pqc-assessment",
+   "cls": ""
+  },
+  {
+   "text": "Migration roadmap",
+   "href": "/en/pqc/roadmap",
+   "cls": ""
+  },
+  {
+   "text": "A TLS lab, step by step",
+   "href": "/en/pqc/tutorial",
+   "cls": ""
+  },
+  {
+   "text": "Clouds, compared",
+   "href": "/en/pqc/cloud",
+   "cls": ""
+  },
+  {
+   "text": "The knowledge center",
+   "href": "/en/pqc",
+   "cls": "mega-all-main"
+  },
+  {
+   "text": "Cryptographic Intelligence ↗",
+   "href": "/en/crypto-intelligence",
+   "cls": ""
+  },
+  {
+   "text": "Platform",
+   "href": "/en/platform",
+   "cls": ""
+  },
+  {
+   "text": "Products",
+   "href": "/en/products",
+   "cls": ""
+  },
+  {
+   "text": "Network Security5",
+   "href": "/en/products/network-security",
+   "cls": ""
+  },
+  {
+   "text": "SASE & Zero Trust6",
+   "href": "/en/products/sase-zero-trust",
+   "cls": ""
+  },
+  {
+   "text": "Endpoint & XDR3",
+   "href": "/en/products/endpoint-xdr",
+   "cls": ""
+  },
+  {
+   "text": "Security Operations5",
+   "href": "/en/products/security-operations",
+   "cls": ""
+  },
+  {
+   "text": "Cloud Security5",
+   "href": "/en/products/cloud-security",
+   "cls": ""
+  },
+  {
+   "text": "Identity Security4",
+   "href": "/en/products/identity-security",
+   "cls": ""
+  },
+  {
+   "text": "AI Security3",
+   "href": "/en/products/ai-security",
+   "cls": ""
+  },
+  {
+   "text": "Next-Generation Firewall (NGFW)",
+   "href": "/en/products/ngfw",
+   "cls": ""
+  },
+  {
+   "text": "Web Application Firewall (WAF)",
+   "href": "/en/products/waf",
+   "cls": ""
+  },
+  {
+   "text": "DDoS Protection",
+   "href": "/en/products/ddos-protection",
+   "cls": ""
+  },
+  {
+   "text": "Know more↘",
+   "href": "/en/products/network-security",
+   "cls": "mega-panel-more"
+  },
+  {
+   "text": "All products (A–Z)",
+   "href": "/en/products",
+   "cls": "mega-all-main"
+  },
+  {
+   "text": "Cryptographic Intelligence ↗",
+   "href": "/en/crypto-intelligence",
+   "cls": ""
+  },
+  {
+   "text": "Solutions",
+   "href": "/en/solutions",
+   "cls": ""
+  },
+  {
+   "text": "Zero Trust Transformation",
+   "href": "/en/solutions/zero-trust-transformation",
+   "cls": ""
+  },
+  {
+   "text": "SASE Adoption",
+   "href": "/en/solutions/sase-adoption",
+   "cls": ""
+  },
+  {
+   "text": "SOC Modernization",
+   "href": "/en/solutions/soc-modernization",
+   "cls": ""
+  },
+  {
+   "text": "Secure Cloud Migration",
+   "href": "/en/solutions/cloud-migration-security",
+   "cls": ""
+  },
+  {
+   "text": "Ransomware Defense",
+   "href": "/en/solutions/ransomware-defense",
+   "cls": ""
+  },
+  {
+   "text": "Hybrid Workforce Security",
+   "href": "/en/solutions/hybrid-workforce-security",
+   "cls": ""
+  },
+  {
+   "text": "OT & Industrial Security",
+   "href": "/en/solutions/ot-industrial-security",
+   "cls": ""
+  },
+  {
+   "text": "Secure AI Adoption",
+   "href": "/en/solutions/secure-ai-adoption",
+   "cls": ""
+  },
+  {
+   "text": "Financial Services",
+   "href": "/en/industries/financial-services",
+   "cls": ""
+  },
+  {
+   "text": "Healthcare",
+   "href": "/en/industries/healthcare",
+   "cls": ""
+  },
+  {
+   "text": "Public Sector",
+   "href": "/en/industries/public-sector",
+   "cls": ""
+  },
+  {
+   "text": "Retail & E-Commerce",
+   "href": "/en/industries/retail-ecommerce",
+   "cls": ""
+  },
+  {
+   "text": "Manufacturing",
+   "href": "/en/industries/manufacturing",
+   "cls": ""
+  },
+  {
+   "text": "Energy & Utilities",
+   "href": "/en/industries/energy-utilities",
+   "cls": ""
+  },
+  {
+   "text": "Education",
+   "href": "/en/industries/education",
+   "cls": ""
+  },
+  {
+   "text": "Transportation & Logistics",
+   "href": "/en/industries/transportation-logistics",
+   "cls": ""
+  },
+  {
+   "text": "Small & Medium Business",
+   "href": "/en/industries/small-medium-business",
+   "cls": ""
+  },
+  {
+   "text": "See all industries",
+   "href": "/en/industries",
+   "cls": ""
+  },
+  {
+   "text": "All solutions",
+   "href": "/en/solutions",
+   "cls": "mega-all-main"
+  },
+  {
+   "text": "All industries",
+   "href": "/en/industries",
+   "cls": ""
+  },
+  {
+   "text": "Services",
+   "href": "/en/services",
+   "cls": ""
+  },
+  {
+   "text": "The ten models, what each is for",
+   "href": "/en/services",
+   "cls": ""
+  },
+  {
+   "text": "PQC assessment — published fees",
+   "href": "/en/pqc-assessment",
+   "cls": ""
+  },
+  {
+   "text": "Free TLS scan",
+   "href": "/en/pqc-scan",
+   "cls": ""
+  },
+  {
+   "text": "Audit and compliance",
+   "href": "/en/compliance",
+   "cls": ""
+  },
+  {
+   "text": "The engagement method",
+   "href": "/en/method",
+   "cls": ""
+  },
+  {
+   "text": "Request a conversation",
+   "href": "/en/contact",
+   "cls": ""
+  },
+  {
+   "text": "All services",
+   "href": "/en/services",
+   "cls": "mega-all-main"
+  },
+  {
+   "text": "Resources",
+   "href": "/en/resources",
+   "cls": ""
+  },
+  {
+   "text": "Resources",
+   "href": "/en/resources",
+   "cls": ""
+  },
+  {
+   "text": "Cybersecurity glossary",
+   "href": "/en/resources/glossary",
+   "cls": ""
+  },
+  {
+   "text": "Post-quantum readiness — the center",
+   "href": "/en/pqc",
+   "cls": ""
+  },
+  {
+   "text": "Blog",
+   "href": "/en/blog",
+   "cls": ""
+  },
+  {
+   "text": "Cryptographic Intelligence",
+   "href": "/en/crypto-intelligence",
+   "cls": ""
+  },
+  {
+   "text": "Services",
+   "href": "/en/services",
+   "cls": ""
+  },
+  {
+   "text": "Pricing and engagement models",
+   "href": "/en/pricing",
+   "cls": ""
+  },
+  {
+   "text": "PQC assessment — published fees",
+   "href": "/en/pqc-assessment",
+   "cls": ""
+  },
+  {
+   "text": "Free TLS scan",
+   "href": "/en/pqc-scan",
+   "cls": ""
+  },
+  {
+   "text": "Engagement method",
+   "href": "/en/method",
+   "cls": ""
+  },
+  {
+   "text": "Support",
+   "href": "/en/support",
+   "cls": ""
+  },
+  {
+   "text": "Compliance",
+   "href": "/en/compliance",
+   "cls": ""
+  },
+  {
+   "text": "Get started",
+   "href": "/en/get-started",
+   "cls": ""
+  },
+  {
+   "text": "Get started",
+   "href": "/en/get-started",
+   "cls": "btn btn-acid"
+  },
+  {
+   "text": "Contact us",
+   "href": "/en/contact",
+   "cls": "btn btn-outline"
+  },
+  {
+   "text": "FR",
+   "href": "/fr/",
+   "cls": "lang-switch"
+  },
+  {
+   "text": "Get started",
+   "href": "/en/get-started",
+   "cls": "btn btn-acid"
+  },
+  {
+   "text": "Scan one endpoint free",
+   "href": "/en/pqc-scan",
+   "cls": "btn btn-primary btn-lg"
+  },
+  {
+   "text": "PQC assessment — published fees",
+   "href": "/en/pqc-assessment",
+   "cls": "btn btn-outline btn-lg"
+  },
+  {
+   "text": "Scan your endpoint↗",
+   "href": "/en/pqc-scan",
+   "cls": "ht-cta"
+  },
+  {
+   "text": "BlogNIST IR 8547 is final: what the 2030 and 2035 ",
+   "href": "/en/blog/nist-ir-8547-what-changes",
+   "cls": "widget-blog-body"
+  },
+  {
+   "text": "The post-quantum calendar: every date that matters",
+   "href": "/en/pqc/timeline",
+   "cls": "card card-link"
+  },
+  {
+   "text": "Post-quantum cryptography: frequently asked questi",
+   "href": "/en/pqc/faq",
+   "cls": "card card-link"
+  },
+  {
+   "text": "The NIST post-quantum standards, explainedThree fi",
+   "href": "/en/pqc/standards",
+   "cls": "card card-link"
+  },
+  {
+   "text": "AI-assisted cryptanalysis and the quantum threat a",
+   "href": "/en/pqc/ai",
+   "cls": "card card-link"
+  },
+  {
+   "text": "Inside the standardized algorithmsML-KEM, ML-DSA a",
+   "href": "/en/pqc/algorithms",
+   "cls": "card card-link"
+  },
+  {
+   "text": "Beyond Washington: the post-quantum regulatory lan",
+   "href": "/en/pqc/regulatory",
+   "cls": "card card-link"
+  },
+  {
+   "text": "How to build a realistic post-quantum migration ro",
+   "href": "/en/pqc/roadmap",
+   "cls": "card card-link"
+  },
+  {
+   "text": "A post-quantum TLS lab you can run this weekNot a ",
+   "href": "/en/pqc/tutorial",
+   "cls": "card card-link"
+  },
+  {
+   "text": "Cloud post-quantum implementations, comparedFive v",
+   "href": "/en/pqc/cloud",
+   "cls": "card card-link"
+  },
+  {
+   "text": "PQC readiness for financial servicesThe sector wit",
+   "href": "/en/pqc/finserv",
+   "cls": "card card-link"
+  },
+  {
+   "text": "Energy and critical infrastructureSubstations, pip",
+   "href": "/en/pqc/energy",
+   "cls": "card card-link"
+  },
+  {
+   "text": "Post-quantum readiness in healthcarePatient data m",
+   "href": "/en/pqc/healthcare",
+   "cls": "card card-link"
+  },
+  {
+   "text": "Scan a TLS endpointFree, one handshake, certificat",
+   "href": "/en/pqc-scan",
+   "cls": "psvc-row"
+  },
+  {
+   "text": "PQC exposure assessmentPublished fixed fees, defin",
+   "href": "/en/pqc-assessment",
+   "cls": "psvc-row"
+  },
+  {
+   "text": "Talk to usDescribe your estate and priorities — we",
+   "href": "/en/contact",
+   "cls": "psvc-row"
+  },
+  {
+   "text": "Finance and regulatedThe crypto inventory your sup",
+   "href": "/en/industries",
+   "cls": "card card-link"
+  },
+  {
+   "text": "Software vendorYour release signing moves to ML-DS",
+   "href": "/en/industries",
+   "cls": "card card-link"
+  },
+  {
+   "text": "Industrial equipment makerFirmware in production, ",
+   "href": "/en/industries",
+   "cls": "card card-link"
+  },
+  {
+   "text": "Evidence over assertionMapped coverage, known resp",
+   "href": "/en/method",
+   "cls": "psvc-row"
+  },
+  {
+   "text": "Published feesThe PQC assessment has public fees, ",
+   "href": "/en/method",
+   "cls": "psvc-row"
+  },
+  {
+   "text": "No fabricated track recordNo invented clients, no ",
+   "href": "/en/method",
+   "cls": "psvc-row"
+  },
+  {
+   "text": "Run a free scan",
+   "href": "/en/pqc-scan",
+   "cls": "btn btn-primary btn-lg cta-final-b"
+  },
+  {
+   "text": "Products — seven domains31+ capabilities, domain b",
+   "href": "/en/products",
+   "cls": "card card-link"
+  },
+  {
+   "text": "Solutions — eight pathsOutcome-first journeys acro",
+   "href": "/en/solutions",
+   "cls": "card card-link"
+  },
+  {
+   "text": "ServicesTen engagement models, from assessment to ",
+   "href": "/en/services",
+   "cls": "card card-link"
+  },
+  {
+   "text": "ArticleNIST IR 8547 is final: what the 2030 and 20",
+   "href": "/en/blog/nist-ir-8547-what-changes",
+   "cls": ""
+  },
+  {
+   "text": "ArticleCryptographic inventory: where RSA actually",
+   "href": "/en/blog/cryptographic-inventory-where-rsa-hides",
+   "cls": ""
+  },
+  {
+   "text": "ReferenceCybersecurity glossary50 reference terms,",
+   "href": "/en/resources/glossary",
+   "cls": ""
+  },
+  {
+   "text": "Join us",
+   "href": "/en/get-started",
+   "cls": "btn btn-light btn-lg"
+  },
+  {
+   "text": "Careers↗",
+   "href": "/en/careers",
+   "cls": "join-roles"
+  },
+  {
+   "text": "Contact us",
+   "href": "/en/contact",
+   "cls": "btn btn-dark btn-lg"
+  },
+  {
+   "text": "amine@harchcorp.com",
+   "href": "mailto:amine@harchcorp.com",
+   "cls": ""
+  },
+  {
+   "text": "",
+   "href": "https://linkedin.com/harchsecurity",
+   "cls": "footer-soc"
+  },
+  {
+   "text": "",
+   "href": "https://x.com/harchsecurity",
+   "cls": "footer-soc"
+  },
+  {
+   "text": "",
+   "href": "https://github.com/harchsecurity",
+   "cls": "footer-soc"
+  },
+  {
+   "text": "Products",
+   "href": "/en/products",
+   "cls": ""
+  },
+  {
+   "text": "Solutions",
+   "href": "/en/solutions",
+   "cls": ""
+  },
+  {
+   "text": "Services",
+   "href": "/en/services",
+   "cls": ""
+  },
+  {
+   "text": "Method",
+   "href": "/en/method",
+   "cls": ""
+  },
+  {
+   "text": "Cryptographic Intelligence",
+   "href": "/en/crypto-intelligence",
+   "cls": ""
+  },
+  {
+   "text": "Post-Quantum Readiness",
+   "href": "/en/pqc",
+   "cls": ""
+  },
+  {
+   "text": "Resources",
+   "href": "/en/resources",
+   "cls": ""
+  },
+  {
+   "text": "Industries",
+   "href": "/en/industries",
+   "cls": ""
+  },
+  {
+   "text": "Partners",
+   "href": "/en/partners",
+   "cls": ""
+  },
+  {
+   "text": "Careers",
+   "href": "/en/careers",
+   "cls": ""
+  },
+  {
+   "text": "Pricing",
+   "href": "/en/pricing",
+   "cls": ""
+  },
+  {
+   "text": "PQC assessment — published fees",
+   "href": "/en/pqc-assessment",
+   "cls": ""
+  },
+  {
+   "text": "Free TLS scan",
+   "href": "/en/pqc-scan",
+   "cls": ""
+  },
+  {
+   "text": "Get started",
+   "href": "/en/get-started",
+   "cls": ""
+  },
+  {
+   "text": "Privacy Policy",
+   "href": "/en/privacy",
+   "cls": ""
+  },
+  {
+   "text": "Terms of Use",
+   "href": "/en/terms",
+   "cls": ""
+  },
+  {
+   "text": "Newsroom",
+   "href": "/en/newsroom",
+   "cls": ""
+  },
+  {
+   "text": "About",
+   "href": "/en/about",
+   "cls": ""
+  },
+  {
+   "text": "Contact",
+   "href": "/en/contact",
+   "cls": ""
+  },
+  {
+   "text": "Compliance",
+   "href": "/en/compliance",
+   "cls": ""
+  },
+  {
+   "text": "Privacy Policy",
+   "href": "/en/privacy",
+   "cls": ""
+  },
+  {
+   "text": "Terms of Use",
+   "href": "/en/terms",
+   "cls": ""
+  },
+  {
+   "text": "Français",
+   "href": "/fr/",
+   "cls": "lang-switch"
+  },
+  {
+   "text": "Free TLS scan",
+   "href": "/en/pqc-scan",
+   "cls": "mobile-actionbar-b mobile-actionbar-primary"
+  },
+  {
+   "text": "Contact",
+   "href": "/en/contact",
+   "cls": "mobile-actionbar-b mobile-actionbar-secondary"
+  }
+ ],
+ "footer_cols": {
+  "col_count": 7,
+  "cols": [
+   "?",
+   "?",
+   "?",
+   "?",
+   "?",
+   "?",
+   "?"
+  ],
+  "links": 27,
+  "email_visible": true,
+  "legal": "Legal"
+ },
+ "fonts_used": [
+  "\"Times New Roman\"",
+  "Figtree",
+  "\"IBM Plex Mono\""
+ ],
+ "theme_default": "(none)",
+ "title_h1": "POST-QUANTUMSECURITY ENGINEERED",
+ "scan_hero_ctas": [
+  {
+   "text": "Learn more",
+   "href": "/en/pqc-assessment"
+  },
+  {
+   "text": "Contact us",
+   "href": "/en/services/pqc-readiness"
+  },
+  {
+   "text": "See the assessment offer",
+   "href": "/en/pqc-assessment"
+  },
+  {
+   "text": "How this scanner works",
+   "href": "/en/products/post-quantum-scanner"
+  }
+ ],
+ "scan_form_pos": {
+  "form_in_hero": false,
+  "form_top_px": 1312.59375
+ },
+ "assess_hero_anchor": [
+  {
+   "t": "Scan one endpoint free",
+   "href": "/en/pqc-scan"
+  },
+  {
+   "t": "Book the Baseline tier",
+   "href": "/en/contact?topic=audit"
+  }
+ ],
+ "tiers": [
+  "grid cards tier-grid reveal-stagger",
+  "card tier-card",
+  "tier-name"
+ ],
+ "css_root_token_count": 37,
+ "tokens": {
+  "ink": "#0c0c0c",
+  "ink-2": "#121212",
+  "band": "#1d1c1a",
+  "band-2": "#26231e",
+  "paper": "#eee9e5",
+  "paper-2": "#e4ded4",
+  "sand": "#dbd6c9",
+  "taupe": "#baae9b",
+  "taupe-deep": "#a2957f",
+  "olive": "#71865d",
+  "acid": "#fcff55",
+  "txt-d": "#f3f1ec",
+  "txt-d-2": "#c9c6bf",
+  "txt-d-3": "#8f8b82",
+  "txt-l": "#141311",
+  "txt-l-2": "#46423c",
+  "hairline": "#2b2925",
+  "hairline-l": "#d8d1c4",
+  "accent": "#f3f1ec",
+  "accent-hi": "#ffffff",
+  "accent-ink": "#141311",
+  "container": "82rem"
+ },
+ "css_path": "/home/z/my-project/harch-security/site/src/harch/assets/css/main.css",
+ "css_size_kb": 229.7,
+ "font_imports": [
+  "@import here was a duplicate and chained a\n   render-blocking request after this stylesheet. */\n\n:root{\n  /* palette — base neutre. AUCUNE couleur de marque globale (protocole v22) :\n     la couleur vient des scènes [data-scene] et des médias, pas du chrome UI. */\n  --ink:#0c0c0c;"
+ ],
+ "breakpoints": [
+  500,
+  760,
+  900,
+  1049,
+  1050,
+  1250,
+  1500
+ ],
+ "transitions_declared": 93,
+ "animations_declared": 14,
+ "keyframes_names": [
+  "heroLine",
+  "caretBlink",
+  "searchIn",
+  "diagIn",
+  "hlUp",
+  "secIn",
+  "pulseDot",
+  "auroraDrift1",
+  "auroraDrift2",
+  "auroraDrift3",
+  "auroraDrift4",
+  "orbSpin",
+  "sigFaint",
+  "sigBreath"
+ ]
+}

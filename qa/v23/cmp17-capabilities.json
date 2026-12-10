@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Analyse de fidélité visuelle — Harch Security vs harmattan.ai (vue « capabilities »).\n\nPoints conformes : structure générale fidèle — nav centrale en pill avec onglet actif sur fond blanc, logo à gauche, bouton CTA jaune à droite avec flèche diagonale ; méga-menu déroulant deux colonnes avec item actif en jaune, panneau descriptif et liens « Know more ↘ » ; hero photo de terrain avec dégradé sombre, titre géant à gauche, rangée de liens de domaines avec flèches ↘ à droite en bas du hero ; section 01 avec label monospace « ■ MISSION CAPABILITIES », grande phrase en deux lignes, séparateurs horizontaux et items avec icônes. Palette noir/jaune/blanc respectée, numérotation « 01 », monospace pour les labels.\n\nÉcarts résiduels :\n\n1. **Majeure** — Titre hero en majuscules sur deux lignes (« MISSION / CAPABILITIES ») dans l'implémentation, contre une casse mixte sur une seule ligne (« Mission Capabilities ») plus grande relativement à la hauteur du hero dans la référence. L'échelle et la composition du bloc titre s'en trouvent sensiblement modifiées.\n\n2. **Moyenne** — Dans le méga-menu, la référence affiche une liste d'items avec chevron « › » sur l'item actif, un bloc descriptif à droite comportant en bas une rangée de noms de produits (Gobi, Gobi Tempest, Kalahari) et un bouton « View all ↘ » jaune plein sous la liste ; l'implémentation remplace cela par un lien texte « ALL PRODUCTS (A–Z) ↘ » et omet la rangée de produits dans le panneau.\n\n3. **Faible** — Hero visuellement plus court et photo d'ambiance différente (désert/équipe au sol vs montagne/véhicule au crépuscule) ; le titre empiète différemment sur l'image, et le « 01 » de la section suivante est plus réduit/décalé que dans la référence.\n\nFIDÉLITÉ: 82%",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796230249,
+  "id": "20261203005023dd48c5c33fe445a2",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261203005023dd48c5c33fe445a2",
+  "usage": {
+    "completion_tokens": 492,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 5434,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5926
+  }
+}

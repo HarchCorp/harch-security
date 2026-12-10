@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) Texte : aucune coupure ni débordement visible, marges respectées.\n2) Tableau : 3 colonnes bien alignées, largeur de « Pages » un peu étroite mais lisible (« pricing » et « product/* » sur deux lignes, acceptable).\n3) Aucune image/maquette sur la page — RAS.\n4) Légende du tableau orpheline entre le tableau et le titre 4 ; pas de tiret ni ponctuation en début de ligne.\n5) Page bien remplie, pas vide.\n6) VERDICT : OK.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796638409,
+  "id": "2026120718132627923bc0d301419d",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026120718132627923bc0d301419d",
+  "usage": {
+    "completion_tokens": 129,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 612,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 741
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Analyse de fidélité visuelle — Harch Security vs harmattan.ai (vue « capabilities »)\n\nComposition générale : structure globalement respectée — barre de navigation centrale en pilule avec item actif en fond blanc, logo à gauche, bouton CTA jaune à droite, mégapanneau déroulant, grand titre serif-like en bas de hero, image de fond désaturée, section « 01 / ■ LABEL / grand paragraphe » en dessous. Palette noir/jaune/blanc fidèle. La section basse est très proche (numéro, label monospace avec carré jaune, titre large sur deux lignes).\n\nÉcarts résiduels :\n\n1. Majeure — Position et taille du titre hero : chez Harch le titre « Mission capabilities » est centré-gauche et plus gros, très haut en capitales Title Case ; chez la référence il est aligné au bord gauche extrême, partiellement tronqué derrière le panneau, avec une casse « Mission Capabilities » et une police decoupe légèrement différente. L'alignement extrême-gauche au ras du bord n'est pas reproduit.\n\n2. Majeure — Traitement du mégapanneau : chez la référence le panneau contient un bloc descriptif distinct à droite (fond gris foncé, description + « Know more » jaune + liste de produits en bas) clairement séparé de la colonne de liens ; chez Harch les deux zones existent mais le panneau descriptif est plus sombre, moins contrasté, sans bloc produits en bas, et le lien « View all » jaune en pilule avec flèche n'est pas reproduit (remplacé par un lien texte « ALL PRODUCTS (A–Z) »).\n\n3. Moyenne — Liens rapides du hero : chez la référence ils sont placés à droite sur la même ligne de base que le titre, en blanc avec flèches ↘ ; chez Harch ils existent mais leur alignement vertical est plus haut (ligne du titre) et leur style légèrement plus petit/gris. Écart secondaire d'alignement de baseline.\n\nFIDÉLITÉ: 84%",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796240250,
+  "id": "2026120303371981597c5edc2942a5",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026120303371981597c5edc2942a5",
+  "usage": {
+    "completion_tokens": 470,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 5434,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5904
+  }
+}

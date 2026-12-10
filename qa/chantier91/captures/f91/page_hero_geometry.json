@@ -1,0 +1,795 @@
+{
+ "/en/": {
+  "crumb": null,
+  "hero": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1000
+  },
+  "cont": {
+   "x": 0,
+   "y": 295,
+   "w": 1440,
+   "h": 482
+  },
+  "copy": {
+   "x": 43,
+   "y": 295,
+   "w": 754,
+   "h": 482
+  },
+  "eye": null,
+  "eyeFs": null,
+  "eyeLs": null,
+  "h1": {
+   "x": 43,
+   "y": 295,
+   "w": 414,
+   "h": 180
+  },
+  "h1Fs": "53.28px",
+  "h1Ff": "\"Space Grotesk\", Archivo, system-ui, sans-serif",
+  "h1W": "500",
+  "claim": {
+   "x": 43,
+   "y": 510,
+   "w": 396,
+   "h": 60
+  },
+  "claimFs": "18px",
+  "cta": {
+   "x": 43,
+   "y": 604,
+   "w": 754,
+   "h": 174
+  },
+  "btn1": {
+   "x": 43,
+   "y": 604,
+   "w": 360,
+   "h": 81
+  },
+  "btn2": {
+   "x": 43,
+   "y": 697,
+   "w": 449,
+   "h": 81
+  },
+  "btn1Bg": "rgb(216, 243, 74)",
+  "btn2Bg": "rgba(0, 0, 0, 0)",
+  "proof": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0
+  },
+  "anchors": null,
+  "heroBg": "rgb(12, 12, 12)",
+  "scene": "sahara"
+ },
+ "/en/platform": {
+  "crumb": null,
+  "hero": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 512
+  },
+  "cont": {
+   "x": 0,
+   "y": 153,
+   "w": 1440,
+   "h": 291
+  },
+  "copy": {
+   "x": 43,
+   "y": 153,
+   "w": 704,
+   "h": 291
+  },
+  "eye": {
+   "x": 43,
+   "y": 162,
+   "w": 98,
+   "h": 10
+  },
+  "eyeFs": "11px",
+  "eyeLs": "1.54px",
+  "h1": {
+   "x": 43,
+   "y": 188,
+   "w": 704,
+   "h": 49
+  },
+  "h1Fs": "46.08px",
+  "h1Ff": "\"Space Grotesk\", Archivo, system-ui, sans-serif",
+  "h1W": "500",
+  "claim": {
+   "x": 43,
+   "y": 255,
+   "w": 704,
+   "h": 82
+  },
+  "claimFs": "19.44px",
+  "cta": {
+   "x": 43,
+   "y": 363,
+   "w": 704,
+   "h": 81
+  },
+  "btn1": {
+   "x": 43,
+   "y": 363,
+   "w": 372,
+   "h": 81
+  },
+  "btn2": {
+   "x": 426,
+   "y": 363,
+   "w": 315,
+   "h": 81
+  },
+  "btn1Bg": "rgb(216, 243, 74)",
+  "btn2Bg": "rgba(0, 0, 0, 0)",
+  "proof": null,
+  "anchors": null,
+  "heroBg": "rgb(12, 12, 12)",
+  "scene": "sahara"
+ },
+ "/en/pqc": {
+  "crumb": null,
+  "hero": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 604
+  },
+  "cont": {
+   "x": 0,
+   "y": 153,
+   "w": 1440,
+   "h": 383
+  },
+  "copy": {
+   "x": 43,
+   "y": 153,
+   "w": 704,
+   "h": 383
+  },
+  "eye": {
+   "x": 43,
+   "y": 162,
+   "w": 130,
+   "h": 10
+  },
+  "eyeFs": "11px",
+  "eyeLs": "1.54px",
+  "h1": {
+   "x": 43,
+   "y": 188,
+   "w": 704,
+   "h": 49
+  },
+  "h1Fs": "46.08px",
+  "h1Ff": "\"Space Grotesk\", Archivo, system-ui, sans-serif",
+  "h1W": "500",
+  "claim": {
+   "x": 43,
+   "y": 255,
+   "w": 704,
+   "h": 82
+  },
+  "claimFs": "19.44px",
+  "cta": {
+   "x": 43,
+   "y": 366,
+   "w": 704,
+   "h": 173
+  },
+  "btn1": {
+   "x": 43,
+   "y": 366,
+   "w": 389,
+   "h": 81
+  },
+  "btn2": {
+   "x": 43,
+   "y": 458,
+   "w": 443,
+   "h": 81
+  },
+  "btn1Bg": "rgb(216, 243, 74)",
+  "btn2Bg": "rgba(0, 0, 0, 0)",
+  "proof": null,
+  "anchors": null,
+  "heroBg": "rgb(12, 12, 12)",
+  "scene": "night"
+ },
+ "/en/products": {
+  "crumb": null,
+  "hero": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 458
+  },
+  "cont": {
+   "x": 0,
+   "y": 153,
+   "w": 1440,
+   "h": 236
+  },
+  "copy": {
+   "x": 43,
+   "y": 153,
+   "w": 704,
+   "h": 236
+  },
+  "eye": {
+   "x": 43,
+   "y": 162,
+   "w": 65,
+   "h": 10
+  },
+  "eyeFs": "11px",
+  "eyeLs": "1.54px",
+  "h1": {
+   "x": 43,
+   "y": 188,
+   "w": 704,
+   "h": 49
+  },
+  "h1Fs": "46.08px",
+  "h1Ff": "\"Space Grotesk\", Archivo, system-ui, sans-serif",
+  "h1W": "500",
+  "claim": {
+   "x": 43,
+   "y": 255,
+   "w": 704,
+   "h": 27
+  },
+  "claimFs": "19.44px",
+  "cta": {
+   "x": 43,
+   "y": 310,
+   "w": 704,
+   "h": 81
+  },
+  "btn1": {
+   "x": 43,
+   "y": 310,
+   "w": 294,
+   "h": 81
+  },
+  "btn2": {
+   "x": 348,
+   "y": 310,
+   "w": 356,
+   "h": 81
+  },
+  "btn1Bg": "rgb(216, 243, 74)",
+  "btn2Bg": "rgba(0, 0, 0, 0)",
+  "proof": null,
+  "anchors": null,
+  "heroBg": "rgb(12, 12, 12)",
+  "scene": "earth"
+ },
+ "/en/solutions": {
+  "crumb": null,
+  "hero": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 462
+  },
+  "cont": {
+   "x": 0,
+   "y": 153,
+   "w": 1440,
+   "h": 241
+  },
+  "copy": {
+   "x": 43,
+   "y": 153,
+   "w": 704,
+   "h": 241
+  },
+  "eye": {
+   "x": 43,
+   "y": 162,
+   "w": 73,
+   "h": 10
+  },
+  "eyeFs": "11px",
+  "eyeLs": "1.54px",
+  "h1": {
+   "x": 43,
+   "y": 188,
+   "w": 704,
+   "h": 98
+  },
+  "h1Fs": "46.08px",
+  "h1Ff": "\"Space Grotesk\", Archivo, system-ui, sans-serif",
+  "h1W": "500",
+  "claim": null,
+  "claimFs": null,
+  "cta": {
+   "x": 43,
+   "y": 313,
+   "w": 704,
+   "h": 81
+  },
+  "btn1": {
+   "x": 43,
+   "y": 313,
+   "w": 360,
+   "h": 81
+  },
+  "btn2": {
+   "x": 414,
+   "y": 313,
+   "w": 272,
+   "h": 81
+  },
+  "btn1Bg": "rgb(216, 243, 74)",
+  "btn2Bg": "rgba(0, 0, 0, 0)",
+  "proof": null,
+  "anchors": null,
+  "heroBg": "rgb(12, 12, 12)",
+  "scene": "sky"
+ },
+ "/en/industries": {
+  "crumb": null,
+  "hero": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 602
+  },
+  "cont": {
+   "x": 0,
+   "y": 153,
+   "w": 1440,
+   "h": 381
+  },
+  "copy": {
+   "x": 43,
+   "y": 153,
+   "w": 704,
+   "h": 279
+  },
+  "eye": {
+   "x": 43,
+   "y": 162,
+   "w": 81,
+   "h": 10
+  },
+  "eyeFs": "11px",
+  "eyeLs": "1.54px",
+  "h1": {
+   "x": 43,
+   "y": 188,
+   "w": 704,
+   "h": 49
+  },
+  "h1Fs": "46.08px",
+  "h1Ff": "\"Space Grotesk\", Archivo, system-ui, sans-serif",
+  "h1W": "500",
+  "claim": {
+   "x": 43,
+   "y": 255,
+   "w": 704,
+   "h": 27
+  },
+  "claimFs": "19.44px",
+  "cta": {
+   "x": 43,
+   "y": 309,
+   "w": 704,
+   "h": 81
+  },
+  "btn1": {
+   "x": 43,
+   "y": 309,
+   "w": 294,
+   "h": 81
+  },
+  "btn2": {
+   "x": 348,
+   "y": 309,
+   "w": 308,
+   "h": 81
+  },
+  "btn1Bg": "rgb(216, 243, 74)",
+  "btn2Bg": "rgba(0, 0, 0, 0)",
+  "proof": {
+   "x": 43,
+   "y": 415,
+   "w": 704,
+   "h": 17
+  },
+  "anchors": null,
+  "heroBg": "rgb(12, 12, 12)",
+  "scene": "terra"
+ },
+ "/en/services": {
+  "crumb": null,
+  "hero": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 602
+  },
+  "cont": {
+   "x": 0,
+   "y": 153,
+   "w": 1440,
+   "h": 381
+  },
+  "copy": {
+   "x": 43,
+   "y": 153,
+   "w": 704,
+   "h": 306
+  },
+  "eye": {
+   "x": 43,
+   "y": 162,
+   "w": 65,
+   "h": 10
+  },
+  "eyeFs": "11px",
+  "eyeLs": "1.54px",
+  "h1": {
+   "x": 43,
+   "y": 188,
+   "w": 704,
+   "h": 49
+  },
+  "h1Fs": "46.08px",
+  "h1Ff": "\"Space Grotesk\", Archivo, system-ui, sans-serif",
+  "h1W": "500",
+  "claim": {
+   "x": 43,
+   "y": 255,
+   "w": 704,
+   "h": 54
+  },
+  "claimFs": "19.44px",
+  "cta": {
+   "x": 43,
+   "y": 338,
+   "w": 704,
+   "h": 81
+  },
+  "btn1": {
+   "x": 43,
+   "y": 338,
+   "w": 268,
+   "h": 81
+  },
+  "btn2": {
+   "x": 322,
+   "y": 338,
+   "w": 270,
+   "h": 81
+  },
+  "btn1Bg": "rgb(216, 243, 74)",
+  "btn2Bg": "rgba(0, 0, 0, 0)",
+  "proof": {
+   "x": 43,
+   "y": 447,
+   "w": 704,
+   "h": 17
+  },
+  "anchors": null,
+  "heroBg": "rgb(12, 12, 12)",
+  "scene": "dusk"
+ },
+ "/en/resources": {
+  "crumb": null,
+  "hero": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 458
+  },
+  "cont": {
+   "x": 0,
+   "y": 153,
+   "w": 1440,
+   "h": 236
+  },
+  "copy": {
+   "x": 43,
+   "y": 153,
+   "w": 704,
+   "h": 236
+  },
+  "eye": {
+   "x": 43,
+   "y": 162,
+   "w": 73,
+   "h": 10
+  },
+  "eyeFs": "11px",
+  "eyeLs": "1.54px",
+  "h1": {
+   "x": 43,
+   "y": 188,
+   "w": 704,
+   "h": 49
+  },
+  "h1Fs": "46.08px",
+  "h1Ff": "\"Space Grotesk\", Archivo, system-ui, sans-serif",
+  "h1W": "500",
+  "claim": {
+   "x": 43,
+   "y": 255,
+   "w": 704,
+   "h": 27
+  },
+  "claimFs": "19.44px",
+  "cta": {
+   "x": 43,
+   "y": 309,
+   "w": 704,
+   "h": 81
+  },
+  "btn1": {
+   "x": 43,
+   "y": 309,
+   "w": 356,
+   "h": 81
+  },
+  "btn2": {
+   "x": 410,
+   "y": 309,
+   "w": 268,
+   "h": 81
+  },
+  "btn1Bg": "rgb(216, 243, 74)",
+  "btn2Bg": "rgba(0, 0, 0, 0)",
+  "proof": null,
+  "anchors": null,
+  "heroBg": "rgb(12, 12, 12)",
+  "scene": "night"
+ },
+ "/en/get-started": {
+  "crumb": null,
+  "hero": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 458
+  },
+  "cont": {
+   "x": 0,
+   "y": 153,
+   "w": 1440,
+   "h": 236
+  },
+  "copy": {
+   "x": 43,
+   "y": 153,
+   "w": 704,
+   "h": 236
+  },
+  "eye": {
+   "x": 43,
+   "y": 162,
+   "w": 90,
+   "h": 10
+  },
+  "eyeFs": "11px",
+  "eyeLs": "1.54px",
+  "h1": {
+   "x": 43,
+   "y": 188,
+   "w": 704,
+   "h": 49
+  },
+  "h1Fs": "46.08px",
+  "h1Ff": "\"Space Grotesk\", Archivo, system-ui, sans-serif",
+  "h1W": "500",
+  "claim": {
+   "x": 43,
+   "y": 255,
+   "w": 704,
+   "h": 27
+  },
+  "claimFs": "19.44px",
+  "cta": {
+   "x": 43,
+   "y": 309,
+   "w": 704,
+   "h": 81
+  },
+  "btn1": {
+   "x": 43,
+   "y": 309,
+   "w": 356,
+   "h": 81
+  },
+  "btn2": {
+   "x": 410,
+   "y": 309,
+   "w": 268,
+   "h": 81
+  },
+  "btn1Bg": "rgb(216, 243, 74)",
+  "btn2Bg": "rgba(0, 0, 0, 0)",
+  "proof": null,
+  "anchors": null,
+  "heroBg": "rgb(12, 12, 12)",
+  "scene": "void"
+ },
+ "/en/pricing": {
+  "crumb": null,
+  "hero": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 458
+  },
+  "cont": {
+   "x": 0,
+   "y": 153,
+   "w": 1440,
+   "h": 236
+  },
+  "copy": {
+   "x": 43,
+   "y": 153,
+   "w": 704,
+   "h": 236
+  },
+  "eye": {
+   "x": 43,
+   "y": 162,
+   "w": 171,
+   "h": 10
+  },
+  "eyeFs": "11px",
+  "eyeLs": "1.54px",
+  "h1": {
+   "x": 43,
+   "y": 188,
+   "w": 704,
+   "h": 49
+  },
+  "h1Fs": "46.08px",
+  "h1Ff": "\"Space Grotesk\", Archivo, system-ui, sans-serif",
+  "h1W": "500",
+  "claim": {
+   "x": 43,
+   "y": 255,
+   "w": 704,
+   "h": 27
+  },
+  "claimFs": "19.44px",
+  "cta": {
+   "x": 43,
+   "y": 309,
+   "w": 704,
+   "h": 81
+  },
+  "btn1": {
+   "x": 43,
+   "y": 309,
+   "w": 347,
+   "h": 81
+  },
+  "btn2": {
+   "x": 401,
+   "y": 309,
+   "w": 307,
+   "h": 81
+  },
+  "btn1Bg": "rgb(216, 243, 74)",
+  "btn2Bg": "rgba(0, 0, 0, 0)",
+  "proof": null,
+  "anchors": null,
+  "heroBg": "rgb(12, 12, 12)",
+  "scene": "sahara"
+ },
+ "/en/company/about": {
+  "crumb": null,
+  "hero": null,
+  "cont": null,
+  "copy": null,
+  "eye": null,
+  "eyeFs": null,
+  "eyeLs": null,
+  "h1": null,
+  "h1Fs": null,
+  "h1Ff": null,
+  "h1W": null,
+  "claim": null,
+  "claimFs": null,
+  "cta": null,
+  "btn1": null,
+  "btn2": null,
+  "btn1Bg": null,
+  "btn2Bg": null,
+  "proof": null,
+  "anchors": null,
+  "heroBg": null,
+  "scene": null
+ },
+ "/en/contact": {
+  "crumb": {
+   "x": 0,
+   "y": 110,
+   "w": 1440,
+   "h": 48
+  },
+  "hero": {
+   "x": 0,
+   "y": 158,
+   "w": 1440,
+   "h": 485
+  },
+  "cont": {
+   "x": 0,
+   "y": 311,
+   "w": 1440,
+   "h": 264
+  },
+  "copy": {
+   "x": 43,
+   "y": 311,
+   "w": 704,
+   "h": 264
+  },
+  "eye": {
+   "x": 43,
+   "y": 320,
+   "w": 57,
+   "h": 10
+  },
+  "eyeFs": "11px",
+  "eyeLs": "1.54px",
+  "h1": {
+   "x": 43,
+   "y": 346,
+   "w": 704,
+   "h": 49
+  },
+  "h1Fs": "46.08px",
+  "h1Ff": "\"Space Grotesk\", Archivo, system-ui, sans-serif",
+  "h1W": "500",
+  "claim": {
+   "x": 43,
+   "y": 412,
+   "w": 704,
+   "h": 54
+  },
+  "claimFs": "19.44px",
+  "cta": {
+   "x": 43,
+   "y": 494,
+   "w": 704,
+   "h": 81
+  },
+  "btn1": {
+   "x": 43,
+   "y": 494,
+   "w": 268,
+   "h": 81
+  },
+  "btn2": {
+   "x": 322,
+   "y": 494,
+   "w": 270,
+   "h": 81
+  },
+  "btn1Bg": "rgb(216, 243, 74)",
+  "btn2Bg": "rgba(0, 0, 0, 0)",
+  "proof": null,
+  "anchors": null,
+  "heroBg": "rgb(12, 12, 12)",
+  "scene": "void"
+ }
+}

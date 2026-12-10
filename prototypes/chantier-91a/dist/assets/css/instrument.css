@@ -1,0 +1,186 @@
+/* ==========================================================================
+   DIRECTION B — « INSTRUMENT » — Prototype B : Product Experience.
+   La salle des instruments. Nuit profonde bleutée (pas de noir cyber
+   générique), encre crème chaude, laiton réservé aux repères de modules,
+   états sémantiques (ok/warn/bad) uniquement dans les verdicts de données.
+   Zéro gradient, zéro glow : le filet 1px et la tessiture de la donnée.
+   Typo : Space Grotesk (display+corps) · IBM Plex Mono (lecture de données).
+   ========================================================================== */
+
+:root {
+  --surface-0: #0B0E15;             /* nuit instrumentale, invariante */
+  --surface-1: #0E121A;             /* panneaux */
+  --surface-2: #121826;              /* cellules actives */
+  --ink-1: #EAE5D7;                 /* crème — titres */
+  --ink-2: #ADA799;                 /* corps */
+  --ink-3: #85806F;                 /* méta mono — 4.89:1 vérifié */
+  --line: rgba(234, 229, 215, .13);
+  --line-strong: rgba(234, 229, 215, .34);
+  --accent: #C29A55;                /* laiton — repères modules, états actifs */
+  --on-accent: #0B0E15;
+  --sel-bg: #C29A55; --sel-ink: #0B0E15;
+  --focus: #C29A55;
+  --adv-bg: #0E121A; --adv-k: #C29A55;
+  --st-ok: #7FB37A; --st-warn: #D4A24E; --st-bad: #D2695A;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --container: 84rem; --gutter: 1.1rem; --header-h: 3.7rem;
+  --display-ls: -0.02em; --brand-ls: .04em; --brand-size: 14.5px;
+  --nav-size: 46px; --h2-size: 22px; --idx-size: 18px;
+  --ftr-gap: 4rem;
+}
+@media (max-width: 720px) {
+  :root { --nav-size: 32px; --h2-size: 20px; --idx-size: 16px; --display-ls: -0.012em; }
+}
+
+@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 400 500; font-display: swap;
+  src: url("../fonts/SpaceGrotesk-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 400 500; font-display: swap;
+  src: url("../fonts/SpaceGrotesk-400-latin-ext.woff2") format("woff2"); unicode-range: U+0100-024F; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400 500; font-display: swap;
+  src: url("../fonts/PlexMono-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400 500; font-display: swap;
+  src: url("../fonts/PlexMono-400-latin-ext.woff2") format("woff2"); unicode-range: U+0100-024F; }
+
+body { font-size: 15px; line-height: 1.5; }
+
+/* ---------- Télémétrie — la bande de lecture des artefacts réels ---------- */
+.telem { border-bottom: 1px solid var(--line); background: var(--surface-1); font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .06em; }
+.telem__in { max-width: var(--container); margin: 0 auto; padding: .42rem var(--gutter); display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; color: var(--ink-3); overflow: hidden; white-space: nowrap; }
+.telem__b { display: inline-flex; gap: .45rem; align-items: baseline; }
+.telem__b b { color: var(--ink-2); font-weight: 400; }
+.telem__b .tick { color: var(--accent); }
+.telem__ok { color: var(--st-ok); }
+
+/* ---------- Hero console ---------- */
+.hero { padding: 3.6rem 0 3.2rem; border-bottom: 1px solid var(--line-strong); }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 7.6fr) minmax(0, 4.4fr); gap: 3rem; align-items: stretch; }
+.hero__k { margin: 0 0 1.1rem; }
+.hero__title { font-family: var(--font-display); font-weight: 400; font-size: clamp(42px, 5.8vw, 72px); line-height: 1.03; letter-spacing: -0.025em; margin: 0; color: var(--ink-1); max-width: 17ch; }
+.hero__title .accent { color: var(--accent); }
+.hero__sub { font-size: 15.5px; color: var(--ink-2); max-width: 54ch; margin: 1.4rem 0 0; line-height: 1.55; }
+.hero__cta { display: flex; flex-wrap: wrap; gap: .9rem 1.2rem; margin-top: 1.9rem; }
+.hero__panel { border: 1px solid var(--line); background: var(--surface-1); display: flex; flex-direction: column; }
+.hero__panel-hd { border-bottom: 1px solid var(--line); padding: .7rem 1rem; font-family: var(--font-mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); display: flex; justify-content: space-between; }
+.hero__panel-hd .live { color: var(--accent); }
+.hero__panel-bd { padding: 1rem 1rem 1.1rem; display: flex; flex-direction: column; gap: .75rem; }
+.hero__panel-bd .row { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-2); border-bottom: 1px dashed var(--line); padding-bottom: .55rem; }
+.hero__panel-bd .row b { color: var(--ink-1); font-weight: 400; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 980px) { .hero__grid { grid-template-columns: 1fr; } }
+
+/* ---------- Rail modules (nav produit) ---------- */
+.modrail { position: sticky; top: calc(var(--header-h) + 1px); z-index: 40; background: var(--surface-0); border-bottom: 1px solid var(--line-strong); }
+.modrail__in { max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); display: flex; gap: 0; overflow-x: auto; }
+.modrail__a { display: flex; align-items: center; gap: .6rem; padding: .8rem 1.05rem; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; color: var(--ink-3); border-right: 1px solid var(--line); white-space: nowrap; }
+.modrail__a .n { color: var(--ink-2); }
+.modrail__a:hover { color: var(--ink-1); }
+.modrail__a[aria-current="page"] { color: var(--ink-1); box-shadow: inset 0 -2px 0 var(--accent); }
+.modrail__hint { margin-left: auto; display: flex; align-items: center; padding-left: 1.2rem; font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; color: var(--ink-3); white-space: nowrap; }
+.modrail__hint kbd { border: 1px solid var(--line-strong); padding: .1rem .34rem; margin: 0 .12rem; font-size: 9.5px; color: var(--ink-2); }
+@media (max-width: 1240px) { .modrail__hint { display: none; } }
+
+/* ---------- Grille modules (overview) ---------- */
+.mods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); border-left: 1px solid var(--line); }
+.mod { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1.5rem 1.4rem 1.3rem; display: flex; flex-direction: column; gap: .55rem; min-height: 15rem; background: var(--surface-0); position: relative; }
+.mod:hover { background: var(--surface-1); }
+.mod__badge { font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em; color: var(--accent); }
+.mod__badge::before { content: ""; display: inline-block; width: 7px; height: 7px; background: var(--accent); margin-right: .5rem; vertical-align: 0; }
+.mod__t { font-family: var(--font-display); font-weight: 400; font-size: 21px; letter-spacing: -0.012em; color: var(--ink-1); margin: 0; }
+.mod__m { font-size: 13.5px; color: var(--ink-2); line-height: 1.5; flex: 1; }
+.mod__d { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3); border-top: 1px solid var(--line); padding-top: .7rem; letter-spacing: .04em; }
+.mod__d .st { color: var(--ink-2); }
+@media (max-width: 980px) { .mods { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px) { .mods { grid-template-columns: 1fr; } }
+
+/* ---------- Panneaux instrument (pages modules) ---------- */
+.lab { border: 1px solid var(--line); background: var(--surface-1); }
+.lab__hd { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 1.4rem; align-items: baseline; padding: .75rem 1.05rem; border-bottom: 1px solid var(--line); }
+.lab__k { font-family: var(--font-mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.lab__k::before { content: ""; display: inline-block; width: 7px; height: 7px; background: var(--accent); margin-right: .5rem; }
+.lab__src { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3); }
+.lab__src b { color: var(--ink-2); font-weight: 400; }
+.lab__bd { padding: 1.05rem; }
+.lab__note { padding: .7rem 1.05rem; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink-3); line-height: 1.55; }
+
+/* filtres d'exposition (M1) */
+.chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+.chip { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .06em; padding: .38rem .6rem; border: 1px solid var(--line-strong); color: var(--ink-2); }
+.chip b { font-weight: 400; color: var(--ink-1); margin-left: .35rem; }
+.chip[aria-pressed="true"] { border-color: var(--accent); color: var(--ink-1); background: rgba(194,154,85,.26); box-shadow: inset 0 0 0 1px var(--accent); }
+.chip:hover { color: var(--ink-1); border-color: var(--accent); }
+
+/* table instrument */
+.grid2 { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 1.1rem; align-items: start; }
+@media (max-width: 1080px) { .grid2 { grid-template-columns: 1fr; } }
+.rec { border: 1px solid var(--line); background: var(--surface-1); }
+.rec__hd { padding: .7rem 1rem; border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); display: flex; justify-content: space-between; }
+.rec__bd { padding: .9rem 1rem; display: grid; gap: .5rem; }
+.rec__r { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: .8rem; font-size: 13px; }
+.rec__r dt { font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); padding-top: .2rem; }
+.rec__r dd { margin: 0; color: var(--ink-2); line-height: 1.45; }
+.rec__r dd b { color: var(--ink-1); font-weight: 400; }
+
+/* readout (bordures de données) */
+.readout { font-family: var(--font-mono); font-size: 11.5px; line-height: 1.7; color: var(--ink-2); }
+.readout .k { color: var(--ink-3); display: inline-block; min-width: 10ch; }
+.readout .v { color: var(--ink-1); }
+.readout .v.warn { color: var(--st-warn); } .readout .v.ok { color: var(--st-ok); } .readout .v.bad { color: var(--st-bad); }
+
+/* bandeau verdict */
+.verdict { border: 1px solid var(--line-strong); border-left: 3px solid var(--st-warn); background: var(--surface-1); padding: 1rem 1.1rem; }
+.verdict--ok { border-left-color: var(--st-ok); }
+.verdict--bad { border-left-color: var(--st-bad); }
+.verdict__k { font-family: var(--font-mono); font-size: 10px; letter-spacing: .18em; color: var(--ink-3); text-transform: uppercase; }
+.verdict__t { font-family: var(--font-display); font-size: 17px; color: var(--ink-1); margin: .35rem 0 .5rem; letter-spacing: -0.01em; }
+.verdict__d { font-size: 13px; color: var(--ink-2); line-height: 1.55; }
+
+/* sections produit */
+.sect { padding: 3rem 0; }
+.sect__head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+.page-hd { padding: 3.2rem 0 2.4rem; border-bottom: 1px solid var(--line-strong); }
+.page-hd__k { margin: 0 0 1rem; }
+.page-hd__t { font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, 5.4vw, 68px); line-height: 1.02; letter-spacing: -0.025em; margin: 0; color: var(--ink-1); }
+.page-hd__s { font-size: 15.5px; color: var(--ink-2); max-width: 56ch; margin: 1.3rem 0 0; line-height: 1.55; }
+.page-hd__meta { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin-top: 1.4rem; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+
+/* diagramme chaîne SVG */
+.fig { border: 1px solid var(--line); background: var(--surface-1); }
+.fig__cap { border-top: 1px solid var(--line); padding: .65rem 1rem; font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3); letter-spacing: .06em; display: flex; justify-content: space-between; gap: 1rem; }
+.fig__cap b { color: var(--ink-2); font-weight: 400; }
+
+/* Chantier 91A — retouche VLM : classe d'exposition jamais coupée, basis respire */
+
+#m1table td:last-child { color: var(--ink-3); }
+#m1table { table-layout: fixed; }
+#m1table td { line-height: 1.5; }
+.rec { position: sticky; top: calc(var(--header-h) + 4.4rem); }
+.rec.is-live .rec__bd { border-left: 1px solid var(--accent); }
+#m1table tbody tr.is-sel td { background: var(--surface-2); color: var(--ink-1); border-bottom-color: var(--accent); }
+
+/* Chantier 91A — retouche VLM : le panneau d'engagement porte les 5 épingles */
+.hero__panel-bd .pins { border-top: 1px solid var(--line); margin-top: auto; padding-top: .8rem; }
+.hero__panel-bd .pins .row { border-bottom: 0; padding-bottom: .3rem; font-size: 10px; }
+/* rail mobile : troncature intentionnelle (fondu droit) */
+.modrail__in { scroll-snap-type: x proximity; }
+.modrail__a { scroll-snap-align: start; }
+@media (max-width: 620px) {
+  .modrail__in { mask-image: linear-gradient(to right, #000 88%, transparent); -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); }
+  .advisory__t a { white-space: normal; }
+}
+
+/* Chantier 91A — retouche VLM r3 : colonnes M1 maîtrisées (basis respire) */
+#m1table th:nth-child(1), #m1table td:nth-child(1) { width: 15%; }
+#m1table th:nth-child(2), #m1table td:nth-child(2) { width: 8%; }
+#m1table th:nth-child(3), #m1table td:nth-child(3) { width: 11%; }
+#m1table th:nth-child(4), #m1table td:nth-child(4) { width: 9%; }
+#m1table th:nth-child(5), #m1table td:nth-child(5) { width: 17%; word-break: keep-all; }
+#m1table th:nth-child(6), #m1table td:nth-child(6) { width: 40%; }
+#m2table { table-layout: fixed; }
+#m2table th:nth-child(1), #m2table td:nth-child(1) { width: 22%; }
+#m2table td:nth-child(5) { width: 34%; }
+#m2table td:nth-child(2), #m2table td:nth-child(3) { width: 8%; }
+.hero { padding: 3.2rem 0 2.6rem; }
+.sect { padding: 2.6rem 0; }
+
+#m2table { table-layout: fixed; }

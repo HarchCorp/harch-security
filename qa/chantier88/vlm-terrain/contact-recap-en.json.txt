@@ -1,0 +1,32 @@
+# QA Review: Contact Form Step 3 — Review Summary
+
+## Scope
+Verification of the recap list ("You are about to send:") on the live capture of harchsecurity.tech, step 3 of the multi-step contact flow. Focus: label/value alignment, no clipped text.
+
+## Defects
+
+**None found.**
+
+## Detailed Observations
+
+**Recap list (x:59–1244 panel, y:60–335):**
+- Labels (NAME, EMAIL, COMPANY, SECTOR, TEAM SIZE, TIMELINE, TOPIC, MESSAGE) are left-aligned at x≈59 in a consistent monospace style; values left-aligned at x≈171 in a regular weight. Vertical rhythm is even (~25px per row) — alignment is clean.
+- All 8 rows fit within the panel; the longest value ("We need a PQC exposure assessment before the 2030 deadline.") ends at x≈615, well inside the right border (x≈1244). No text clipping or truncation observed.
+- Empty fields (COMPANY, SECTOR) are represented with an em dash "—", which is intentional and readable.
+
+**Minor (non-blocking) notes:**
+- The stepper at top: the "3. REVIEW BEFORE SENDING" label's connecting line is cut by the viewport/overlay edge (white bar at x≈1035–1255). This belongs to the progress bar, not the recap list — out of scope for the core check.
+- Bottom edge of the capture clips the "Contact us" button block; footer content, not the recap.
+
+## Strengths
+- Strong typographic hierarchy: dimmed monospace labels vs. bright values make scan-and-verify effortless.
+- Generous line spacing and consistent column gutter (~112px) — excellent readability.
+- Clear empty-field convention (em dash) avoids confusing blanks.
+- CTA affordance is strong: prominent lime "Send the message" button with Back link separated left, reducing accidental submission.
+- Helpful reassurance copy below the buttons explaining submission behavior and tracking reference.
+
+## Verdict
+
+**PASS** ✅
+
+The recap list renders with correct label/value alignment, consistent spacing, and no clipped text within the review panel. No defects affecting the audited component.

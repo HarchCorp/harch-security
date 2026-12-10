@@ -1,0 +1,22 @@
+## QA Review — Threat Chain, Stage 4/5 (French locale)
+
+### Defects / Issues
+
+1. **Mixed-language chip content** — Location: control chip under "CONTRÔLES ATTENDUS À CETTE ÉTAPE" (bottom-left panel). The chip reads "Containment du parc hérité" — the headword "Containment" is English while the rest of the UI is French. Expected a fully localized term (e.g., "Confinement du parc hérité"). Minor, but it breaks locale consistency on a live production capture.
+2. **Edge chevron overlapping content** — Location: right edge, mid-height. The carousel arrow ">" is rendered on top of the "05 Impact" card's label area, visually colliding with the card text. Cosmetic/overlap defect.
+3. **Truncated header at viewport top** — Location: top of capture. Header/banner content and nav buttons are clipped mid-element (a "B" white block and two buttons are partially cut). Possibly just capture cropping, but flagging for verification that the sticky header renders fully at scroll position 0.
+
+### Checks Confirmed
+- French labels render correctly: "La chaîne de menace du secteur", "Cinq étapes cliquables — chaque étape cite la priorité documentée qui la garde", "ÉTAPE 04 / 05", "Cryptographique", "CONTRÔLES ATTENDUS À CETTE ÉTAPE" — all legible, correct accents (É, Ô, è).
+- Stage 4 active state: "04 Cryptographique" card highlighted (lighter background + border), detail panel synced ("ÉTAPE 04 / 05 — Cryptographique"). Consistent.
+- Control chips: visible under the panel heading — one chip present ("Containment du parc hérité") with pill styling. Present and readable, though sparse (single chip).
+- Five-stage tab strip intact: Entrée / Point d'appui / Latéral / Cryptographique / Impact, with chevron affordances on stages 02–05 and per-stage subtitles.
+- Counter and prev/next controls ("4 / 5" with arrows) render at bottom.
+
+### Strengths
+- Clean typographic hierarchy; mono-spaced labels for "01", "ÉTAPE 04 / 05" give good technical framing.
+- Active-stage state is unambiguous (card highlight + panel sync).
+- Accented French characters render without encoding artifacts.
+
+### Verdict
+**PASS** — with the three minor defects noted (mixed-language chip, chevron overlap, clipped header) recommended for a follow-up fix pass. No blocking functional or localization failure.

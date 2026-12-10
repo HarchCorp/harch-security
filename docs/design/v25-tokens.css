@@ -1,0 +1,78 @@
+/* v25-tokens.css — design system v25 « Parcours » (chantier 83, conception).
+ * Fichier de référence POUR LE CHANTIER 84 : à fusionner dans
+ * site/src/harch/assets/css/main.css (:root) lors de l'implémentation.
+ * Valeurs = continuation mesurée de v23/v24 (audit-83 dom_facts.json).
+ * Discipline : acid = UNE conversion par écran ; zéro nouvelle couleur. */
+
+:root {
+  /* — palette (v23 confirmée, inchangée) — */
+  --ink: #0c0c0c;          /* fond principal dark */
+  --ink-2: #121212;        /* surface +0.5 */
+  --band: #1d1c1a;         /* surface +1 : terminal, cartes sombres */
+  --band-2: #26231e;      /* surface +2 : encadrés, bandes honnêteté */
+  --paper: #eee9e5;       /* sections claires */
+  --paper-2: #e4ded4;     /* surfaces claires imbriquées */
+  --sand: #dbd6c9;        /* zébrage tables, séparateurs clairs */
+  --taupe: #baae9b;       /* outline secondaire, badge info */
+  --taupe-deep: #a2957f;  /* texte tertiaire clair, icônes */
+  --olive: #71865d;       /* conforme / ok */
+  --acid: #fcff55;        /* LA conversion (1 par écran) */
+  --error: #dd1413;       /* non conforme / quantum-vulnerable */
+  --txt-d: #f3f1ec;  --txt-d-2: #c9c6bf;  --txt-d-3: #8f8b82;
+  --txt-l: #141311;  --txt-l-2: #46423c;
+  --hairline: #2b2925;  --hairline-l: #d8d1c4;
+  --accent: #f3f1ec;  --accent-hi: #ffffff;  --accent-ink: #141311;
+
+  /* — typographie (v24 9 rôles, entérinée) — */
+  --font-sans: "Figtree", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --fs-display: 64px;  --lh-display: 68px;      /* 700 — H1 home, unique */
+  --fs-h1: 44px;       --lh-h1: 50px;            /* 700 */
+  --fs-h2: 30px;       --lh-h2: 36px;            /* 600 */
+  --fs-h3: 20px;       --lh-h3: 28px;            /* 600 */
+  --fs-h4: 16px;       --lh-h4: 22px;            /* 600 */
+  --fs-body: 16px;     --lh-body: 26px;          /* 400 — jamais < 15px */
+  --fs-body-s: 14px;   --lh-body-s: 20px;
+  --fs-meta: 12px;     --lh-meta: 16px;          /* mono 500 MAJ tracking .08em */
+  --fs-data: 14px;     --lh-data: 20px;          /* mono 400 */
+  --fs-subhero: 18px;  --lh-subhero: 28px;       /* v25 : sous-titres hero (sans) */
+  --tracking-meta: 0.08em;
+  --weights: 400, 500, 600, 700;                /* 800 réservé Display */
+
+  /* — grille & espacement (v24, échelle fermée) — */
+  --container: 82rem;       /* 12 col, gouttière 24/16, marge 1.5rem */
+  --measure: 68ch;
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 16px;  --sp-4: 24px;
+  --sp-5: 40px; --sp-6: 64px; --sp-7: 96px; --sp-8: 120px;
+  --section-pad-d: 96px;     /* desktop 96/96 */
+  --section-pad-m: 64px;     /* mobile 64/64 */
+  --radius-s: 4px;  --radius-m: 8px;  --radius-btn: 0.25rem;
+  --gutter-d: 24px;  --gutter-m: 16px;  --margin: 1.5rem;
+
+  /* — mouvement (v25 formalisé — voir v25-motion.md) — */
+  --dur-instant: 120ms;  --dur-fast: 200ms;  --dur-std: 300ms;
+  --dur-nav: 420ms;     --dur-reveal: 420ms;  --dur-slow: 600ms;
+  --ease-ui: cubic-bezier(.37, 0, .63, 1);      /* boutons/états */
+  --ease-nav: cubic-bezier(.65, 0, .35, 1);     /* nav/mega */
+  --ease-content: cubic-bezier(.22, .61, .36, 1); /* reveals de contenu */
+
+  /* — navigation (v23 mesuré, confirmé) — */
+  --nav-h: 4.5rem;           /* hide-on-scroll translateY(-4.5rem) */
+  --nav-veil: rgba(12, 12, 12, .4);  /* pilule translucide blur 40px */
+  --nav-logo-h: 1.25rem;
+
+  /* — breakpoints (v25 : 4 cibles ; 900/1250 supprimés au 84) — */
+  /* 500 / 760 / 1050 / 1500 px — voir master §7 */
+
+  /* — z-index (v25 : registre unique, introduit au 84) — */
+  --z-nav: 100;  --z-mega: 110;  --z-drawer: 200;  --z-toast: 300;  --z-modal: 400;
+}
+
+/* thème clair : remap SÉMANTIQUE uniquement — jamais les primitives
+   (leçon 60 ; mur « jamais une page hybride » reconduit). */
+[data-theme="light"] {
+  --ink: #eee9e5;  --band: #e4ded4;  --band-2: #dbd6c9;
+  --paper: #0c0c0c; --paper-2: #1d1c1a;
+  /* txt/hairline/accent remappés par main.css existant — le 84 vérifie la
+     matrice de contraste 143/143 après fusion. */
+}

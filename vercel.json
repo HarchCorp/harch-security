@@ -1,0 +1,79 @@
+{
+  "cleanUrls": true,
+  "buildCommand": "python3 -m pip install --user imageio-ffmpeg || python3 -m pip install --break-system-packages imageio-ffmpeg || true; python3 site/src/harch/build_v4.py; python3 scripts/fingerprint_assets_65.py",
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": ".*fr.*"
+        }
+      ],
+      "destination": "/fr/",
+      "statusCode": 302
+    },
+    {
+      "source": "/",
+      "destination": "/en/",
+      "statusCode": 302
+    },
+    {
+      "source": "/en",
+      "destination": "/en/",
+      "statusCode": 308
+    },
+    {
+      "source": "/fr",
+      "destination": "/fr/",
+      "statusCode": 308
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/cache/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ],
+  "functions": {
+    "api/scan.py": {
+      "excludeFiles": "{dist/**,site/**,qa/**,docs/**,scripts/**,research/**,data/**,node_modules/**}"
+    },
+    "api/lead.py": {
+      "excludeFiles": "{dist/**,site/**,qa/**,docs/**,scripts/**,research/**,data/**,node_modules/**}",
+      "maxDuration": 10
+    },
+    "api/report.py": {
+      "excludeFiles": "{dist/**,site/**,qa/**,docs/**,scripts/**,research/**,data/**,node_modules/**}",
+      "maxDuration": 10
+    }
+  }
+}

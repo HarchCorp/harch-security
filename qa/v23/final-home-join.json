@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **Vidéo hero floue** — Image 1 : scène soudure floue/fausse ; Image 2 : vidéo nette d'un ouvrier. Sévérité : moyenne.\n2. **Bouton \"Contact us\" manquant** — Image 2 : section GET IN TOUCH avec bouton \"Contact us\" noir ; absent en Image 1. Sévérité : majeure.\n3. **Position du bloc héro** — Image 1 : \"JOIN THE MISSION\" et titre centrés verticalement au milieu ; Image 2 : label en haut et titre en bas à droite du panneau. Sévérité : mineure.\n\nFIDÉLITÉ: 82%",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796207086,
+  "id": "202612021824402b85873f1082475c",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612021824402b85873f1082475c",
+  "usage": {
+    "completion_tokens": 157,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 5324,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5481
+  }
+}

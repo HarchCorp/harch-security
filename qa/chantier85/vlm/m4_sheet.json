@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```json\n{\n  \"verdict\": \"pass\",\n  \"defauts\": [\n    {\n      \"id\": 1,\n      \"gravite\": \"mineur\",\n      \"quoi\": \"Continuité du rail rompue : les positions 04 à 10 sont absentes entre les cartes 03 et 11, sans indice visuel (ellipsis, compteur « +7 ») signalant la troncature\",\n      \"ou\": \"Rail horizontal de packages\"\n    },\n    {\n      \"id\": 2,\n      \"gravite\": \"mineur\",\n      \"quoi\": \"Dernière carte (17, gp_e047…) tronquée au bord droit de la capture sans affordance de scroll visible (flèche, scrollbar ou fondu de bord)\",\n      \"ou\": \"Extrémité droite du rail\"\n    },\n    {\n      \"id\": 3,\n      \"gravite\": \"mineur\",\n      \"quoi\": \"Contraste faible des libellés d'étiquettes (READINESS, GOVERNANCE, etc.) en gris sombre sur fond noir, proche du seuil de lisibilité WCAG\",\n      \"ou\": \"Colonne d'étiquettes de la fiche package\"\n    }\n  ],\n  \"points_forts\": [\n    \"La fiche couvre toutes les exigences : identifiant du package (gp_fbeab49964), position (01), readiness (blocked, badge visible), deux raisons de blocage (b-not-assessable-dependents, b-upstream-unresolved) chacune avec sa base explicite (scenario scn_79c7f8b631 ; schedule hard edges), facteurs de priorité détaillés (f-exposure-class, f-key-size-below-published-minimum, f-confirmed-dependency-breadth), périmètre (confirmed scope : 14 assets) et empreinte (scope fingerprint e7c958c6cf5c1826)\",\n    \"Filtres all 37 / blocked 15 / pending 22 visibles avec compteurs, état actif (blocked) clairement distingué par contour\",\n    \"Aucune date de calendrier : le contrat « An order, never a calendar — no dates, no resources » est affirmé et respecté dans toutes les données affichées\",\n    \"Hiérarchie typographique efficace : fiche dominante avec titre en gras, sections (BLOCKING REINGS en rouge), bases en retrait grisé ; rail compact et scannable avec statut blocked en rouge cohérent\",\n    \"Sélection syncronisée entre rail et fiche : la carte 01 sélectionnée correspond à la fiche affichée\",\n    \"Chaîne de dépendances (hard edges) restituée en clair sous la fiche, renforçant l'auditabilité de l'ordre\"\n  ]\n}\n```",
+        "reasoning_content": "Check requirements: fiche cites package, position, readiness, blocking reasons with bases, priority factors, scope (confirmed scope 14 assets), fingerprint (scope fingerprint). Filters all 37/blocked 15/pending 22 visible. No calendar dates. Hierarchy clear. Some issues: last package card truncated (17 gp_e047 cut off). Rail gap between 03 and 11 (missing 04-10?) — packages 04–10 not visible, odd gap in rail. Priority value \"60 · factors:\" — yes factors listed. Verdict: pass with minor defects.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796764224,
+  "id": "202612090510123244655809574ae9",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612090510123244655809574ae9",
+  "usage": {
+    "completion_tokens": 730,
+    "completion_tokens_details": {
+      "reasoning_tokens": 121
+    },
+    "prompt_tokens": 2872,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3602
+  }
+}

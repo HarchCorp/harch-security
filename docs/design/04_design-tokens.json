@@ -1,0 +1,263 @@
+{
+  "$name": "HARCH Security — Geometry Tokens (Phase 0, workstream 4)",
+  "$version": "1.0.0",
+  "$description": "Machine-readable geometry tokens: grid, spacing, scale, layout. Values are IDENTICAL to 04_design-geometry-system.md and 04_tokens.css.",
+  "meta": {
+    "unit": "px",
+    "baseUnit": 4,
+    "rhythmUnit": 8,
+    "namingPrefix": "--h-",
+    "cssCustomPropertyLimitation": "breakpoint values are reference-only; media queries must hardcode px (custom properties are invalid in media conditions)",
+    "outOfScopeWorkstreams": ["color system", "font families / typography pairing", "logo and brand marks", "imagery and art direction", "motion principles (only duration values are reserved here)", "content and IA", "iconography design (only fixed icon boxes are pinned)"],
+    "verifiedReferenceUrls": [
+      "https://m2.material.io/design/layout/spacing.html",
+      "https://m2.material.io/design/layout/responsive-layout-grid.html",
+      "https://getbootstrap.com/docs/5.3/layout/breakpoints/",
+      "https://getbootstrap.com/docs/5.3/layout/grid/",
+      "https://www.w3.org/TR/css-grid-1/",
+      "https://practicaltypography.com/line-length.html",
+      "https://developer.mozilla.org/en-US/docs/Web/CSS/clamp",
+      "https://css-tricks.com/simplified-fluid-typography/",
+      "https://utopia.fyi/",
+      "https://tailwindcss.com/docs/customizing-spacing",
+      "https://www.w3.org/TR/WCAG22/#target-size",
+      "https://developer.apple.com/design/human-interface-guidelines/"
+    ]
+  },
+  "breakpoints": {
+    "mobile": { "min": 0, "max": 767.98, "mediaQuery": "(max-width: 767.98px)", "columns": 4 },
+    "tablet": { "min": 768, "max": 1199.98, "mediaQuery": "(min-width: 768px) and (max-width: 1199.98px)", "columns": 8 },
+    "desktop": { "min": 1200, "max": 1439.98, "mediaQuery": "(min-width: 1200px) and (max-width: 1439.98px)", "columns": 16 },
+    "wide": { "min": 1440, "mediaQuery": "(min-width: 1440px)", "columns": 16, "frozen": true }
+  },
+  "grid": {
+    "mobile": {
+      "columns": 4, "gutter": 16, "outerMargin": 20,
+      "columnWidth": { "formula": "(vw - 88) / 4", "at320": 58, "at375": 71.75, "at375Note": "estimate; fluid" },
+      "region": { "formula": "vw - 40" }
+    },
+    "tablet": {
+      "columns": 8, "gutter": 24, "outerMargin": 40,
+      "columnWidth": { "formula": "(vw - 248) / 8", "at768": 65, "at1024": 97, "at1199": 118.88, "at1199Note": "estimate; fluid" },
+      "region": { "formula": "vw - 80" }
+    },
+    "desktop": {
+      "columns": 16, "gutter": 32, "outerMargin": 96,
+      "columnWidth": { "formula": "(vw - 672) / 16", "at1200": 33, "at1439": 47.94, "at1439Note": "estimate; fluid" },
+      "region": { "formula": "min(vw - 192, 1248)" }
+    },
+    "wide": {
+      "columns": 16, "gutter": 32, "outerMargin": { "formula": "max(96, (vw - 1248) / 2)", "at1920": 336 },
+      "columnWidth": 48,
+      "region": 1248,
+      "freezeRule": "at vw >= 1440 geometry is frozen; surplus viewport becomes symmetric outer whitespace; nothing grows past 1440",
+      "layoutMax": 1440
+    },
+    "spanWidthsAt48x32": { "span2": 128, "span3": 208, "span4": 288, "span5": 368, "span6": 448, "span7": 528, "span8": 608, "span10": 768, "span12": 928, "span13": 1008, "span16": 1248 },
+    "implementation": {
+      "hPage": { "maxWidth": 1440, "paddingInline": { "mobile": 20, "tablet": 40, "desktop": 96 } },
+      "hGrid": { "template": "repeat(N, minmax(0,1fr))", "columnGap": { "mobile": 16, "tablet": 24, "desktop": 32 } },
+      "verification": "1248px container with repeat(16, minmax(0,1fr)) and 32px gap yields exactly 48px columns"
+    }
+  },
+  "spacing": {
+    "baseUnit": 4,
+    "rhythmUnit": 8,
+    "scalePx": [4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96, 128, 160, 192],
+    "scale": {
+      "space-4": 4, "space-8": 8, "space-12": 12, "space-16": 16, "space-24": 24,
+      "space-32": 32, "space-40": 40, "space-48": 48, "space-64": 64, "space-80": 80,
+      "space-96": 96, "space-128": 128, "space-160": 160, "space-192": 192
+    },
+    "usageTiers": {
+      "intra": [4, 8],
+      "intra-lg": [12, 16],
+      "component": [24, 32],
+      "block": [40, 48],
+      "section": [64, 80, 96],
+      "macro": [128, 160, 192]
+    },
+    "semanticAliases": {
+      "gap-intra": 8, "gap-intra-lg": 16, "gap-component": 32, "gap-block": 48,
+      "pad-card-sm": 32, "pad-card-lg": 48,
+      "section-y": 64, "section-y-emphasis": 96, "macro": 192
+    },
+    "responsiveCompression": {
+      "gutter": { "mobile": 16, "tablet": 24, "desktop": 32 },
+      "outerMargin": { "mobile": 20, "tablet": 40, "desktop": 96 },
+      "componentGap": { "mobile": 16, "tablet": 24, "desktop": 32 },
+      "cardPadding": { "mobile": [16, 24], "tablet": [24], "desktop": [32, 48] },
+      "stackedBlockSeparation": { "mobile": 24, "tablet": 32, "desktop": 48 },
+      "sectionPaddingBlock": { "mobile": 32, "tablet": 48, "desktop": 64 },
+      "sectionPaddingBlockEmphasis": { "mobile": 64, "tablet": 80, "desktop": 96 }
+    },
+    "rules": [
+      "every margin/padding/gap resolves to a ladder token; no free-form values",
+      "4px and 12px allowed only inside a component border; between components values are >= 16px and multiples of 8",
+      "inter-section rhythm = 128 desktop / 96 tablet / 64 mobile, built from section padding only"
+    ]
+  },
+  "layoutWidths": {
+    "prose": { "measureCh": { "min": 65, "default": 70, "max": 75 }, "pxGuard": 640, "pxGuardNote": "guard recalibrated once typography workstream lands; ch stays authoritative" },
+    "feature": { "width": 1008, "ratioOf1440": 0.7, "gridMapping": "span 13 = cols 2-14", "leadingTrailingWhitespaceColumns": [1, 2] },
+    "data": { "width": 1248, "gridMapping": "full grid region = cols 1-16", "ratioOf1440": 0.8667 },
+    "gridRegion": 1248,
+    "layoutMax": 1440,
+    "fullBleed": "100vw",
+    "fullBleedAllowlist": ["hero media panel", "evidence/stat band", "CTA band", "footer", "section divider washes"]
+  },
+  "composition": {
+    "balancePrinciple": "2/4/8",
+    "trioMassRatio": { "primary": 8, "secondary": 4, "tertiary": 2, "percentages": [57, 29, 14], "canonicalSpans": { "primary": "cols 9-16", "secondary": "cols 4-7", "tertiary": "cols 1-2", "voids": [3, 8] } },
+    "pairSplit": { "ratio": "7:9", "percent": [44, 56], "canonical": "text cols 1-7 (528px) + visual cols 9-16 (608px)" },
+    "doublingRule": "hierarchy steps are x2 or /2, never x1.5",
+    "whitespaceEscalation": { "primary": 64, "secondary": 32, "tertiary": 16, "note": "clear space around primary is 2x secondary, 4x tertiary" },
+    "scaleFeel70": {
+      "mechanism": "layout width and whitespace distribution only",
+      "contentRatioAt1440": 0.7,
+      "minWhitespaceAt1440": 0.3,
+      "banned": ["transform: scale()", "zoom", "scale() keyframes on compositions", "fixed 1920px stages scaled down"]
+    },
+    "negativeSpace": [
+      "at 1440 any composed section reserves >= 30% of viewport as clear whitespace (full-bleed and data tier exempt)",
+      "minimum clearance: primary 64px, secondary 32px, tertiary 16px (desktop)",
+      "whitespace is never filled with ornament, extra copy, or decoration",
+      "vertical whitespace between sections never < 64 desktop / 48 tablet / 32 mobile",
+      "intra-component whitespace never exceeds component-to-component whitespace"
+    ],
+    "tolerance": "measured mass ratios within plus/minus 10% of target"
+  },
+  "sections": {
+    "interSectionRhythm": { "mobile": 64, "tablet": 96, "desktop": 128 },
+    "interSectionRhythmEmphasis": { "mobile": 128, "tablet": 160, "desktop": 192 },
+    "headerBlock": { "eyebrowToH2": 16, "h2ToLede": 24, "ledeToContent": 48 },
+    "hero": {
+      "minHeight": "clamp(560px, 78vh, 896px)",
+      "regions": {
+        "eyebrow": "cols 1-4 (288px)",
+        "h1": "cols 1-10 max (768px), wraps to cols 1-7 if over 2 lines",
+        "sub": "cols 1-8 (608px), prose clamp 70ch",
+        "ctaGroup": "cols 1-5 (368px)",
+        "metaStrip": "cols 6-8",
+        "visual": "cols 9-16 (608px), full-bleed variant to right viewport edge (624px at 1440)",
+        "void": "col 8 = 48px + 2x32px gutters = 112px"
+      },
+      "vertical": { "padTop": 96, "eyebrowToH1": 32, "h1ToSub": 24, "subToCta": 48, "padBottom": 96 }
+    },
+    "ctaBand": {
+      "inner": "cols 3-14 (928px)", "headline": "cols 3-10 (608px)", "actions": "cols 11-14 (288px)",
+      "paddingBlock": { "mobile": 64, "tablet": 80, "desktop": 96 }, "microcopyGap": 16
+    },
+    "footer": {
+      "brand": "cols 1-5 (368px)", "void": [6, 16], "linkGroups": ["cols 7-9", "cols 10-12", "cols 13-15"],
+      "fourGroupVariant": { "linkGroups": ["cols 6-8", "cols 9-11", "cols 12-14"], "contact": "cols 14-16" },
+      "topPadding": { "mobile": 64, "tablet": 96, "desktop": 160 },
+      "legal": { "divider": "1px across cols 1-16", "paddingBlock": 32, "legal": "cols 1-8", "aux": "cols 9-16" }
+    }
+  },
+  "typeScale": {
+    "familyAgnostic": true,
+    "interpolation": { "minViewport": 375, "maxViewport": 1440, "model": "linear interpolation via clamp(min, preferred, max)" },
+    "steps": {
+      "display-xl": { "class": ".h-type-display-xl", "minPx": 56, "maxPx": 96, "clamp": "clamp(3.5rem, 2.62rem + 3.76vw, 6rem)", "lineHeight": 1.04, "tracking": "-0.015em", "role": "hero H1 only" },
+      "display": { "class": ".h-type-display", "minPx": 48, "maxPx": 72, "clamp": "clamp(3rem, 2.47rem + 2.25vw, 4.5rem)", "lineHeight": 1.08, "tracking": "-0.015em", "role": "page H1, primary stat" },
+      "h1": { "class": ".h-type-h1", "minPx": 40, "maxPx": 56, "clamp": "clamp(2.5rem, 2.15rem + 1.5vw, 3.5rem)", "lineHeight": 1.12, "tracking": "-0.01em", "role": "section H1s" },
+      "h2": { "class": ".h-type-h2", "minPx": 32, "maxPx": 40, "clamp": "clamp(2rem, 1.82rem + 0.75vw, 2.5rem)", "lineHeight": 1.2, "tracking": "-0.01em", "role": "section headers" },
+      "h3": { "class": ".h-type-h3", "minPx": 24, "maxPx": 32, "clamp": "clamp(1.5rem, 1.32rem + 0.75vw, 2rem)", "lineHeight": 1.25, "tracking": "-0.01em", "role": "sub-sections, stat secondary" },
+      "h4": { "class": ".h-type-h4", "minPx": 20, "maxPx": 24, "clamp": "clamp(1.25rem, 1.16rem + 0.38vw, 1.5rem)", "lineHeight": 1.3, "tracking": "0em", "role": "card titles, stat tertiary labels" },
+      "lead": { "class": ".h-type-lead", "minPx": 20, "maxPx": 20, "clamp": "1.25rem", "lineHeight": 1.5, "tracking": "0em", "role": "intros, sub-heroes" },
+      "body": { "class": ".h-type-body", "minPx": 16, "maxPx": 16, "clamp": "1rem", "lineHeight": 1.6, "tracking": "0em", "role": "body prose" },
+      "small": { "class": ".h-type-small", "minPx": 14, "maxPx": 14, "clamp": "0.875rem", "lineHeight": 1.5, "tracking": "0em", "role": "dense UI, table cells" },
+      "meta": { "class": ".h-type-meta", "minPx": 12, "maxPx": 12, "clamp": "0.75rem", "lineHeight": 1.4, "tracking": "0.08em", "role": "eyebrows, captions, labels (caps)" }
+    },
+    "computedChecks": { "display-xl": { "at375": 56, "at768": 70.76, "at1440": 96 }, "h1": { "at375": 40, "at768": 45.9, "at1440": 56 } },
+    "rules": [
+      "clamps interpolate 375 to 1440 only; no mid-anchors",
+      "line-heights are binding vertical rhythm",
+      "tracking tokens are provisional em values; optical re-tuning belongs to the typography workstream",
+      "headings never exceed 2 lines at clamp max; if longer, drop one scale step",
+      "nothing renders below 12px at any viewport (hard floor)"
+    ]
+  },
+  "radii": {
+    "unitNote": "all radii are multiples of 4",
+    "values": { "radius-xs": 4, "radius-sm": 8, "radius-md": 12, "radius-lg": 16, "radius-xl": 24, "radius-full": "9999px" },
+    "usage": { "radius-xs": "inputs, tags, badges", "radius-sm": "buttons, chips", "radius-md": "cards, media", "radius-lg": "panels, modals, dashboard frames", "radius-xl": "feature panels, large media", "radius-full": "pills, avatars" },
+    "rule": "radii never exceed 24px (full excepted); radii never scale with viewport"
+  },
+  "zIndex": {
+    "content": 0, "raised": 10, "sticky-local": 20, "sticky-header": 30, "dropdown": 40,
+    "drawer": 50, "backdrop": 60, "modal": 70, "toast": 80, "tooltip": 90,
+    "skip": 100, "qa-overlay": 9990,
+    "rule": "only token values are legal; no situational z-index numbers"
+  },
+  "motion": {
+    "status": "RESERVED for the later motion workstream — geometry consumes none of these",
+    "durations": { "instant": 150, "fast": 250, "base": 400, "slow": 600 },
+    "note": "easing curves and choreography are defined by the motion workstream"
+  },
+  "rowsAndTargets": {
+    "tableRow": 48, "specRow": 64, "mobileRowMin": 56,
+    "touchTargetMin": 44,
+    "touchTargetBasis": ["Apple HIG 44pt", "WCAG 2.2 SC 2.5.8 floor 24x24 (HARCH enforces the stricter 44px figure)"]
+  },
+  "containers": {
+    "prose": 640, "feature": 1008, "data": 1248, "gridRegion": 1248, "layoutMax": 1440,
+    "utilities": [".h-container-prose", ".h-container-feature", ".h-container-data", ".h-page", ".h-grid"]
+  },
+  "patterns": {
+    "hero": { "text": "cols 1-7", "void": "col 8", "visual": "cols 9-16", "cta": "cols 1-5", "trust": "cols 6-8" },
+    "featureTrioStandard": { "cards": ["cols 2-5", "cols 7-10", "cols 12-15"], "voids": [6, 11], "marginCols": [1, 16] },
+    "featureTrioFeatured": { "primary": "cols 1-8", "secondary": "cols 9-12", "tertiary": "cols 13-16" },
+    "splitStorytelling": { "variantA": { "visual": "cols 1-7", "text": "cols 9-16" }, "variantB": { "text": "cols 1-8", "visual": "cols 10-16" }, "cadence": "ABAB" },
+    "dashboardPreview": { "heading": "cols 1-6", "syntheticBadge": "cols 14-16", "panel": "cols 1-16 (1248px)", "caption": "cols 1-4", "panelMinHeight": 480, "mobilePanelMinWidth": 640, "dataPolicy": "synthetic data only, labeled in-component" },
+    "statBand": { "tertiary": "cols 1-2", "secondary": "cols 4-7", "primary": "cols 9-16", "voids": [3, 8], "type": { "primary": "display 72", "secondary": "h2 40", "tertiary": "h3 32" } },
+    "comparisonTable": { "region": "cols 1-16", "headerRow": 48, "bodyRow": 64, "denseRow": 48, "cellPadding": { "block": 16, "inline": 24 }, "mobile": "horizontal scroll, sticky first column, min row 56" },
+    "ctaBand": { "inner": "cols 3-14", "headline": "cols 3-10", "actions": "cols 11-14" },
+    "footer": { "brand": "cols 1-5", "linkGroups": ["cols 7-9", "cols 10-12", "cols 13-15"], "legal": "cols 1-8 / cols 9-16" }
+  },
+  "responsiveCollapse": {
+    "spanMap": [
+      { "desktop": 16, "tablet": 8, "mobile": 4 },
+      { "desktop": 13, "tablet": 8, "mobile": 4 },
+      { "desktop": 10, "tablet": 6, "mobile": 4 },
+      { "desktop": "9/8/7 (7:9 splits)", "tablet": "8 then stack", "mobile": "4 stacked" },
+      { "desktop": "5/4", "tablet": "4 (2x2 grid)", "mobile": "4 stacked" },
+      { "desktop": "3/2", "tablet": 2, "mobile": 2 }
+    ],
+    "rules": [
+      "collapse only at 768/1200 boundaries; no intermediate breakpoints; container queries allowed for components, never for page grid",
+      "7:9 pairs stack (visual first) rather than collapsing to 4:4",
+      "stacked blocks separate by 48 desktop / 32 tablet / 24 mobile"
+    ]
+  },
+  "neverScales": [
+    "1px hairlines and dividers, always on grid lines",
+    "2px focus rings and 2px offsets",
+    "radii (token set only)",
+    "icon boxes (16/20/24px fixed)",
+    "structural edges on grid lines (col 1 / col 16 region edges)",
+    "z-index values (token scale only)",
+    "type floor 12px",
+    "touch targets >= 44x44px",
+    "transform: scale() on compositions — banned"
+  ],
+  "qa": {
+    "overlay": {
+      "zIndex": 9990,
+      "pointerEvents": "none",
+      "classes": ["h-qa-grid"],
+      "toggle": "keyboard key G toggles h-qa-grid on <html>; alternative: data-h-qa=\"grid\"",
+      "variables": {
+        "mobile": { "col": 72, "colNote": "estimate at 375", "gutter": 16, "outer": 20 },
+        "tablet": { "col": 97, "colNote": "estimate at 1024", "gutter": 24, "outer": 40 },
+        "desktop": { "col": 48, "gutter": 32, "outer": 96 }
+      },
+      "regionBox": "width: min(100% - 2*outer, 1248px), centered",
+      "alignmentTolerance": "1px",
+      "auditWidths": [320, 375, 430, 768, 1024, 1199, 1200, 1439, 1440, 1920]
+    },
+    "checklistCount": 18,
+    "grepGates": ["rg \"transform:\\s*scale|zoom:\" src/ must return zero composition hits", "z-index values must match token references only"]
+  }
+}

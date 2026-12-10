@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **Largeur et disposition des cartes** — la carte centrale de l'implémentation est visiblement plus large que les deux autres (asymétrie), alors que la référence présente trois colonnes d'égale largeur ; sévérité : **majeure**.\n\n2. **Style et cadrage des badges de catégorie** — dans l'implémentation les badges reposent en haut à gauche avec pastille carrée jaune et fond gris clair, la référence utilise des badges aux fonds gris translucides mais avec un traitement visuellement différent ; sévérité : **faible**.\n\n3. **Traitement des images** — la référence impose des images franches et contrastées (visuels marqués, rendu sombre net sur la carte 3), l'implémentation présente une troisième carte très sombre et un voile général plus terne ; sévérité : **moyenne**.\n\nFIDÉLITÉ: 86%",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796243877,
+  "id": "202612030437529c2c31ec9e724970",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612030437529c2c31ec9e724970",
+  "usage": {
+    "completion_tokens": 211,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 5434,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5645
+  }
+}

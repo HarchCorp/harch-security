@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**Layout structure**\n- Single-page vertical scroll; full-width hero statement followed by a content section.\n- Fixed-width content container with generous left/right margins; hero text nearly fills container width.\n- Sticky top navigation bar in a slightly off-white/light gray band, separated from page body by subtle contrast.\n\n**Navigation**\n- Left: wordmark + small geometric logo mark.\n- Right: bordered rectangular \"Get Started\" CTA button (sharp corners, thin stroke, no fill), followed by a search icon button and a hamburger menu button grouped in one bordered container.\n- No visible inline nav links — navigation is collapsed into icon triggers, implying a full-screen or overlay menu.\n\n**Typographic hierarchy**\n- Hero: very large sans-serif headline spanning three lines, tight leading, near-black ink on white.\n- Inline emphasis via color: \"AI-driven\" rendered in gray within the black headline — accent by tone, not weight or font change.\n- Section label (\"Our Software\") in a medium size, regular weight — low-contrast hierarchy between levels.\n- Small supporting paragraph in reduced size/weight (\"Automate operations, from the factory floor to the front lines\") — three short lines, sentence-style line breaks.\n\n**Interactive components visible**\n- No carousels, tabs, or accordions in frame. A large product logotype (\"ATD\" / AIP-style mark) sits at bottom-right, and a faint geometric icon appears bottom-left — consistent with a product showcase grid or link row beginning below the fold.\n- Browser chrome/video timestamp at bottom suggests the screenshot is from a video capture of the page.\n\n**Color discipline**\n- Essentially monochrome: white background, near-black text, one mid-gray accent word, thin black strokes. No brand color visible in frame.\n\n**Spacing/composition**\n- Large whitespace band between hero and next section; asymmetric composition (small text block left, oversized graphic mark right) in the lower section.\n- Alignment is strictly left-edge based; ragged asymmetric balance rather than centered composition.\n\n**Distinctive design system details**\n- Sharp (zero-radius) corners on buttons and icon containers; hairline 1px borders.\n- Icon-only utility actions (search, menu) treated as first-class nav elements.\n- Typographic scale contrast does the hierarchy work instead of dividers, boxes, or color blocks.\n- Oversized typographic/graphic logotype used as a visual anchor for product sections.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796853862,
+  "id": "202612100604127b1a89d841254ff4",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612100604127b1a89d841254ff4",
+  "usage": {
+    "completion_tokens": 492,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 673,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1165
+  }
+}

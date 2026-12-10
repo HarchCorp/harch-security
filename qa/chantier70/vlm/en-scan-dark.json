@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit UX/UI — Post-Quantum TLS Scan (Harch Security)\n\n## 1. Première impression\nPage sombre premium, ambiance « lab de cryptographie » cohérente avec le positionnement post-quantique. Le hero est toutefois envahi par un gradient décoratif flou qui retarde l'identification de l'outil — le visiteur cherche l'input avant de le trouver.\n\n## 2. Hiérarchie\nLe titre H1 est fort mais décalé à droite, ce qui casse la lecture Z/F attendue ; le bloc formulaire (vraie fonctionnalité) arrive très bas après un long paragraphe NIST dense. La bande CTA « assessment » et la FAQ suivent une logique claire 01/02, bien rythmée.\n\n## 3. Densité / espace\nTrès aéré, parfois excessivement : ~1000px de gradient vide avant le premier contenu utile, et un gap noir important entre le formulaire et la section 01. Les paragraphes longs sont étroits (~65–75 caractères/ligne), densité de texte correcte ailleurs.\n\n## 4. Typographie\nBonne association serif display (titres) / sans (corps) / mono (labels breadcrumb, eyebrow tags) — le mono renforce la crédibilité technique. Le label du champ « HOSTNAME TO SCAN » est petit et gris faible ; le paragraphe NIST gris moyen sur noir est limite pour le contraste.\n\n## 5. Couleur / ambiance\nNoir profond + jaune chartreuse (accent) : identité forte et différenciante. Le gradient arc-en-ciel du hero est la seule rupture — il dilue la sobriété « cyber » et n'apporte aucune information. La section contact beige clair crée un contraste inversé bien venu en fin de page.\n\n## 6. Composition\nGrille cohérente, alignements sur marges régulières, footer bien structuré en 3 colonnes + 3 colonnes secondaires. Anomalies : H1 aligné à droite contre texte à gauche (alignements opposés sur la même ligne), bloc « What this is and is not » en colonne centrale décalée sans repère, FAQ limitée à ~55% de largeur avec grand vide à droite.\n\n## 7. CTA\nHiérarchie claire : « Get started » (jaune, header) → « Scan this host » (blanc, action primaire in-page) → « See the assessment offer » → « Contact us ». Bon. Mais « Learn more » (gris clair, hero) flotte sans ancrage fonctionnel et concurrence faiblement le vrai CTA ; le champ scan attendrait un focus ring plus visible.\n\n## 8. Défauts précis\n1. **~1000px de vide décoratif** entre le breadcrumb et le titre H1 — le contenu utile commence trop bas, risque d'échec du test de 5 secondes.\n2. **H1 aligné à droite** (« Post-Quantum TLS Scan ») : rupture d'alignement avec tout le reste de la page, scansion perturbée.\n3. **Contraste insuffisant** des textes gris sur noir (paragraphe NIST, hints du formulaire) — risque WCAG AA.\n4. **Formulaire primaire enterre** : l'input de scan n'apparaît qu'après 2 écrans de lecture sur un outil dont c'est la fonction unique.\n5. **FAQ asymétrique** : accordion confiné à gauche, colonne droite vide — déséquilibre non exploité.\n6. **Bouton « Learn more »** sans cible évidente ni icône distincte du CTA principal.\n\n## 9. Note : 7/10\n**Plus gros levier** : remonter le bloc de scan (formulaire) dans ou juste sous le hero, en supprimant une grande partie du gradient d'intro — l'outil doit être actionnable en premier écran ; le contenu NIST peut descendre sous le formulaire.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796663403,
+  "id": "202612080109444da68e2ebb0142cb",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612080109444da68e2ebb0142cb",
+  "usage": {
+    "completion_tokens": 885,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 7303,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 8188
+  }
+}

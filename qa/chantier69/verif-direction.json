@@ -1,0 +1,273 @@
+{
+ "ts": "2026-12-07T19:49:45",
+ "pages": {
+  "en/index": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 43
+  },
+  "en/services": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 15
+  },
+  "en/solutions": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 28
+  },
+  "en/method": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 34
+  },
+  "en/products": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 10
+  },
+  "en/pricing": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 11
+  },
+  "en/pqc-scan": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 4
+  },
+  "en/pqc-assessment": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 16
+  },
+  "en/pqc": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 29
+  },
+  "en/about": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 8
+  },
+  "en/contact": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 9
+  },
+  "en/get-started": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 5
+  },
+  "en/industries": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 13
+  },
+  "en/partners": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 5
+  },
+  "en/resources": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 68
+  },
+  "en/blog": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 10
+  },
+  "en/newsroom": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 14
+  },
+  "en/careers": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 6
+  },
+  "en/compliance": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 9
+  },
+  "en/crypto-intelligence": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 31
+  },
+  "en/design-system": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 33
+  },
+  "en/privacy": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 5
+  },
+  "en/support": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 8
+  },
+  "en/terms": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 5
+  },
+  "en/responsible-disclosure": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 5
+  },
+  "fr/index": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 43
+  },
+  "fr/services": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 15
+  },
+  "fr/solutions": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 28
+  },
+  "fr/method": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 34
+  },
+  "fr/products": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 10
+  },
+  "fr/pricing": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 11
+  },
+  "fr/pqc-scan": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 4
+  },
+  "fr/pqc-assessment": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 16
+  },
+  "fr/pqc": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 29
+  },
+  "fr/about": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 8
+  },
+  "fr/contact": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 9
+  },
+  "fr/get-started": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 5
+  },
+  "fr/industries": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 13
+  },
+  "fr/partners": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 5
+  },
+  "fr/resources": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 68
+  },
+  "fr/blog": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 10
+  },
+  "fr/newsroom": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 14
+  },
+  "fr/careers": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 6
+  },
+  "fr/compliance": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 9
+  },
+  "fr/crypto-intelligence": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 31
+  },
+  "fr/design-system": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 33
+  },
+  "fr/privacy": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 5
+  },
+  "fr/support": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 8
+  },
+  "fr/terms": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 5
+  },
+  "fr/responsible-disclosure": {
+   "ok": true,
+   "erreurs": [],
+   "titres": 5
+  }
+ },
+ "total": {
+  "pages": 50,
+  "pages_conformes": 50,
+  "erreurs": {
+   "h1_multiple": 0,
+   "taille_hors_role": 0,
+   "graisse_hors_role": 0,
+   "corps_sous_15": 0,
+   "hierarchie_inversee": 0
+  },
+  "exemples": {
+   "h1_multiple": [],
+   "taille_hors_role": [],
+   "graisse_hors_role": [],
+   "corps_sous_15": [],
+   "hierarchie_inversee": []
+  }
+ }
+}

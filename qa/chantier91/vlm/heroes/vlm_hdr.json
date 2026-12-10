@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Subtext is complete: \"POST-QUANTUM CRYPTOGRAPHY, ENGINEERED END TO END\" — ends with \"END\", not truncated mid-word, no ellipsis. It does not overlap the logo mark; text sits to the right of the dot grid.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796854218,
+  "id": "20261210061016a14bd3c3e80d4f71",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261210061016a14bd3c3e80d4f71",
+  "usage": {
+    "completion_tokens": 58,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 214,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 272
+  }
+}

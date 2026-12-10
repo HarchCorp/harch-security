@@ -1,0 +1,778 @@
+{
+ "base": "http://127.0.0.1:8088",
+ "passed": 110,
+ "total": 110,
+ "results": [
+  {
+   "suite": "pages",
+   "device": "desktop",
+   "name": "36 pages × 2 locales : h1, console, 4xx, overflow",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "suite": "hero-cta",
+   "device": "desktop",
+   "name": "chantier 51 : home ×2 locales — CTA visible (scan + offre à tarifs publiés)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[en] bandeau statut honnête",
+   "ok": true,
+   "detail": "In development — specialized branch"
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[en] six chantiers numérotés 01-06",
+   "ok": true,
+   "detail": "['01', '02', '03', '04', '05', '06']"
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[en] axe 01 : Cryptographic Asset Discovery",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[en] badge concept Harch CryptoMap",
+   "ok": true,
+   "detail": "Concept — in development, laboratory prototype"
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[en] timeline contient 2024",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[en] timeline contient 2030",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[en] timeline contient 2035",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[en] timeline contient 8547",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[en] charte séparation recherche/commerce",
+   "ok": true,
+   "detail": "never presented as operational attack capabilities"
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[en] mention « prototype de laboratoire »",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[en] intégrité : aucun claim de cassage",
+   "ok": true,
+   "detail": "We do not attempt to break"
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[en] sept critères de réussite numérotés",
+   "ok": true,
+   "detail": "['01', '02', '03', '04', '05', '06', '07']"
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[en] FAQ ≥ 6 questions",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[en] alternates hreflang",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[en] JSON-LD FAQPage valide",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[fr] bandeau statut honnête",
+   "ok": true,
+   "detail": "En développement — branche de spécialisation"
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[fr] six chantiers numérotés 01-06",
+   "ok": true,
+   "detail": "['01', '02', '03', '04', '05', '06']"
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[fr] axe 01 : Découverte des actifs cryptographi",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[fr] badge concept Harch CryptoMap",
+   "ok": true,
+   "detail": "Concept — en développement, prototype de laboratoire"
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[fr] timeline contient 2024",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[fr] timeline contient 2030",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[fr] timeline contient 2035",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[fr] timeline contient 8547",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[fr] charte séparation recherche/commerce",
+   "ok": true,
+   "detail": "capacités d'attaque opérationnelles"
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[fr] mention « prototype de laboratoire »",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[fr] intégrité : aucun claim de cassage",
+   "ok": true,
+   "detail": "Nous ne tentons pas de casser"
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[fr] sept critères de réussite numérotés",
+   "ok": true,
+   "detail": "['01', '02', '03', '04', '05', '06', '07']"
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[fr] FAQ ≥ 6 questions",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[fr] alternates hreflang",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "hub",
+   "device": "shared",
+   "name": "[fr] JSON-LD FAQPage valide",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "suite": "offer",
+   "device": "shared",
+   "name": "[en] titre h1 de l'offre",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "offer",
+   "device": "shared",
+   "name": "[en] trois niveaux : Baseline présent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "offer",
+   "device": "shared",
+   "name": "[en] tarif publié €1,900",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "offer",
+   "device": "shared",
+   "name": "[en] bandeau statut",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "offer",
+   "device": "shared",
+   "name": "[en] intégrité défensive",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "offer",
+   "device": "shared",
+   "name": "[en] CTA → /contact?topic=audit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "offer",
+   "device": "shared",
+   "name": "[en] JSON-LD Service",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "suite": "offer",
+   "device": "shared",
+   "name": "[fr] titre h1 de l'offre",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "offer",
+   "device": "shared",
+   "name": "[fr] trois niveaux : Baseline présent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "offer",
+   "device": "shared",
+   "name": "[fr] tarif publié 1 900 €",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "offer",
+   "device": "shared",
+   "name": "[fr] bandeau statut",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "offer",
+   "device": "shared",
+   "name": "[fr] intégrité défensive",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "offer",
+   "device": "shared",
+   "name": "[fr] CTA → /contact?topic=audit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "offer",
+   "device": "shared",
+   "name": "[fr] JSON-LD Service",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[en] titre h1 du scan",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[en] formulaire sans-JS → /api/scan",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[en] client JS de rendu en place",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[en] mention fallback sans JS",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[en] charte défensive",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[en] mention confidentialité",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[en] CTA → /pqc-assessment",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[en] JSON-LD FAQPage",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[fr] titre h1 du scan",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[fr] formulaire sans-JS → /api/scan",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[fr] client JS de rendu en place",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[fr] mention fallback sans JS",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[fr] charte défensive",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[fr] mention confidentialité",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[fr] CTA → /pqc-assessment",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[fr] JSON-LD FAQPage",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "suite": "contact",
+   "device": "shared",
+   "name": "3e étape : récapitulatif affiché avec les valeurs",
+   "ok": true,
+   "detail": "You are about to send:\nNAME\nE2E Person\nEMAIL\ne2e@example.com"
+  },
+  {
+   "suite": "contact",
+   "device": "shared",
+   "name": "soumission POST /api/lead partie",
+   "ok": true,
+   "detail": "{\"name\":\"E2E Person\",\"email\":\"e2e@example.com\",\"company\":\"Example SA\",\"sector\":\""
+  },
+  {
+   "suite": "contact",
+   "device": "shared",
+   "name": "payload : champs + consentement + locale",
+   "ok": true,
+   "detail": "en"
+  },
+  {
+   "suite": "contact",
+   "device": "shared",
+   "name": "référence serveur affichée (HAR-E2ETEST01)",
+   "ok": true,
+   "detail": "HAR-E2ETEST01"
+  },
+  {
+   "suite": "contact",
+   "device": "shared",
+   "name": "note de confirmation serveur affichée",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "contact",
+   "device": "shared",
+   "name": "texte de la note serveur présent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "contact",
+   "device": "shared",
+   "name": "panneau succès (serveur) : titre « Request received »",
+   "ok": true,
+   "detail": "Request received"
+  },
+  {
+   "suite": "contact",
+   "device": "shared",
+   "name": "panneau succès (serveur) : texte serveur, pas « mail client »",
+   "ok": true,
+   "detail": "Your request reached our response queue — a member of the te"
+  },
+  {
+   "suite": "contact",
+   "device": "shared",
+   "name": "bouton mailto vivant (href mailto:, pas « # »)",
+   "ok": true,
+   "detail": "mailto:amine@harchcorp.com?subject=Demo%"
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "flux JS : saisie → verdict rendu en place",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "flux JS : tableau des constats (3 lignes, dont couche KEX)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "étape rapport visible après scan",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "rapport : référence affichée (HAR-RPTTEST01)",
+   "ok": true,
+   "detail": "Report request recorded. HAR-RPTTEST01"
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "rapport simple : le jeton du scan est envoyé (fix 43)",
+   "ok": true,
+   "detail": "eyJhbGciOiJub25lIn0.deadbeef"
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "rapport simple : porte-jeton présent dans le DOM",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "rapport simple : locale envoyée avec la demande",
+   "ok": true,
+   "detail": "en"
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "PDF : bouton de téléchargement présent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "PDF : requête format=pdf avec le jeton du scan",
+   "ok": true,
+   "detail": "{'format': 'pdf', 'locale': 'en', 'token': 'eyJhbGciOiJub25lIn0.deadbeef'}"
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[en] bascule mode parc : textarea visible, input masqué",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[en] parc : 2 blocs hôtes (dédoublonné)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[en] parc : synthèse agrégée (1/2 vulnérable)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[en] parc : bouton export CSV présent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[en] parc : rapport porte le lot de jetons (2)",
+   "ok": true,
+   "detail": "['tokA.sig', 'tokB.sig']"
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "[en] parc : référence HAR-ESTTEST01 affichée",
+   "ok": true,
+   "detail": "Estate report request recorded. HAR-ESTTEST01"
+  },
+  {
+   "suite": "scan",
+   "device": "shared",
+   "name": "flux JS : hôte mal formé → verdict d'erreur",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "service",
+   "device": "shared",
+   "name": "[en] inclus : Cryptographic inventory on the authorize",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "service",
+   "device": "shared",
+   "name": "[en] exclus défensif",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "service",
+   "device": "shared",
+   "name": "[en] prérequis : A written authorization",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "service",
+   "device": "shared",
+   "name": "[en] JSON-LD Service",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "suite": "service",
+   "device": "shared",
+   "name": "[fr] inclus : Inventaire cryptographique sur le périmè",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "service",
+   "device": "shared",
+   "name": "[fr] exclus défensif",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "service",
+   "device": "shared",
+   "name": "[fr] prérequis : Une autorisation écrite",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "service",
+   "device": "shared",
+   "name": "[fr] JSON-LD Service",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "suite": "maillage",
+   "device": "shared",
+   "name": "méga-menu produits → branche (EN)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "maillage",
+   "device": "shared",
+   "name": "méga-menu produits → branche (FR)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "maillage",
+   "device": "shared",
+   "name": "footer → branche (EN)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "maillage",
+   "device": "shared",
+   "name": "hub services → revue PQC (10e prestation)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "maillage",
+   "device": "shared",
+   "name": "hub services FR → revue PQC",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "maillage",
+   "device": "shared",
+   "name": "home → article NIST IR 8547",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "maillage",
+   "device": "shared",
+   "name": "home : compteur glossaire dynamique (50 termes)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "maillage",
+   "device": "shared",
+   "name": "hub blog : 2 nouveaux articles",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "maillage",
+   "device": "shared",
+   "name": "glossaire FR : 50 termes, famille Cryptographie",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "suite": "sitemap",
+   "device": "shared",
+   "name": "13 URLs chantier 30 présentes + hreflang",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "suite": "sitemap",
+   "device": "shared",
+   "name": "sitemap : 332 <loc>, 0 doublon",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "suite": "crawl",
+   "device": "shared",
+   "name": "78 liens internes de la page branche répondent < 400",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "suite": "reveal",
+   "device": "shared",
+   "name": "chantier 45 : 8 pages — contenu révélé visible (grilles + will-fade)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "suite": "pages",
+   "device": "mobile",
+   "name": "36 pages × 2 locales : h1, console, 4xx, overflow",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "suite": "hero-cta",
+   "device": "mobile",
+   "name": "chantier 51 : home ×2 locales — CTA visible (scan + offre à tarifs publiés)",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "console_issues": []
+}

@@ -1,0 +1,15 @@
+{
+ "notes": {
+  "composants-mobile": 7,
+  "composants-dark": 7,
+  "technique-mobile": 6,
+  "home-mobile": 7,
+  "technique-dark": 7,
+  "produit-dark": 7,
+  "home-dark": 7,
+  "home-light": 7,
+  "produit-mobile": 6
+ },
+ "moyenne": 6.777777777777778,
+ "variabilite_documentee": "trois passes complètes : 6,7 → 6,6 → celle-ci ; oscillation ±1 par page sans changement structurel ; échelle jamais au-delà de 8 ; deux allégations réfutées par mesure géométrique"
+}

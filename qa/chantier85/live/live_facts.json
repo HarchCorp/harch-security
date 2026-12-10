@@ -1,0 +1,96 @@
+{
+ "passed": 18,
+ "total": 18,
+ "facts": [
+  {
+   "fact": "en live : 6 étapes M3 pré-rendues",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "en live : nav M3 (prev/next/dots/reset/count)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "en live : empreintes réelles 1802cdee… → c561c41d…",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "en live : pin ecnull sha256 48136231ab9f…",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "en live : 87 lignes dataset M1 + 7 chips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "en live : 37 cartes M4 + 37 fiches + filtres",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "en live : panneau de preuve M2 + labels",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "en live : bande honnêteté « recorded run »",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "en live : 5 pins sha256 affichées",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "fr live : 6 étapes M3 pré-rendues",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "fr live : nav M3 (prev/next/dots/reset/count)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "fr live : empreintes réelles 1802cdee… → c561c41d…",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "fr live : pin ecnull sha256 48136231ab9f…",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "fr live : 87 lignes dataset M1 + 7 chips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "fr live : 37 cartes M4 + 37 fiches + filtres",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "fr live : panneau de preuve M2 + labels",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "fr live : bande honnêteté « recorded run »",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "fact": "fr live : 5 pins sha256 affichées",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

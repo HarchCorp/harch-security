@@ -1,0 +1,107 @@
+{
+ "ts": "2026-12-07T22:40:09",
+ "pages": [
+  {
+   "name": "en-home",
+   "path": "en/",
+   "console_errors": [],
+   "comps": {
+    "rows": 0,
+    "badges": 0,
+    "psvc": 6,
+    "faq_cols": "",
+    "faq_single": false,
+    "btn_contact": false,
+    "modules": 0,
+    "offer_strip": 0,
+    "h1": 1,
+    "broken_imgs": 0
+   }
+  },
+  {
+   "name": "en-platform",
+   "path": "en/platform",
+   "console_errors": [],
+   "comps": {
+    "rows": 7,
+    "badges": 7,
+    "psvc": 5,
+    "faq_cols": "",
+    "faq_single": false,
+    "btn_contact": false,
+    "modules": 1,
+    "offer_strip": 1,
+    "h1": 1,
+    "broken_imgs": 0
+   }
+  },
+  {
+   "name": "en-services",
+   "path": "en/services",
+   "console_errors": [],
+   "comps": {
+    "rows": 0,
+    "badges": 0,
+    "psvc": 10,
+    "faq_cols": "",
+    "faq_single": false,
+    "btn_contact": true,
+    "modules": 0,
+    "offer_strip": 0,
+    "h1": 1,
+    "broken_imgs": 0
+   }
+  },
+  {
+   "name": "en-offre",
+   "path": "en/pqc-assessment",
+   "console_errors": [],
+   "comps": {
+    "rows": 0,
+    "badges": 0,
+    "psvc": 0,
+    "faq_cols": "651.219px 651.219px",
+    "faq_single": false,
+    "btn_contact": false,
+    "modules": 0,
+    "offer_strip": 0,
+    "h1": 1,
+    "broken_imgs": 0
+   }
+  },
+  {
+   "name": "en-pricing",
+   "path": "en/pricing",
+   "console_errors": [],
+   "comps": {
+    "rows": 0,
+    "badges": 0,
+    "psvc": 0,
+    "faq_cols": "896px",
+    "faq_single": true,
+    "btn_contact": false,
+    "modules": 0,
+    "offer_strip": 1,
+    "h1": 1,
+    "broken_imgs": 0
+   }
+  },
+  {
+   "name": "fr-platform",
+   "path": "fr/platform",
+   "console_errors": [],
+   "comps": {
+    "rows": 7,
+    "badges": 7,
+    "psvc": 5,
+    "faq_cols": "",
+    "faq_single": false,
+    "btn_contact": false,
+    "modules": 1,
+    "offer_strip": 1,
+    "h1": 1,
+    "broken_imgs": 0
+   }
+  }
+ ]
+}
