@@ -1,0 +1,52 @@
+[
+ {
+  "name": "EN single: next block present",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "EN single: href carries host+qv",
+  "ok": true,
+  "detail": "/en/pqc-assessment?from=scan&hosts=harchsecurity.tech&qv=2"
+ },
+ {
+  "name": "EN single: FR/EN copy correct",
+  "ok": true,
+  "detail": "This endpoint is one surface. The estate is the risk."
+ },
+ {
+  "name": "EN: click-through lands on assessment with params",
+  "ok": true,
+  "detail": "http://127.0.0.1:8088/en/pqc-assessment?from=scan&hosts=harchsecurity.tech&qv=2"
+ },
+ {
+  "name": "EN estate: hosts csv carried",
+  "ok": true,
+  "detail": "/en/pqc-assessment?from=scan&hosts=harchsecurity.tech%2Cvercel.com%2Cgithub.com&qv=3&hosts_total=3"
+ },
+ {
+  "name": "FR single: href → /fr/pqc-assessment",
+  "ok": true,
+  "detail": "/fr/pqc-assessment?from=scan&hosts=harchsecurity.tech&qv=2"
+ },
+ {
+  "name": "FR copy: « Le risque, c'est le parc »",
+  "ok": true,
+  "detail": "Ce point de terminaison n'est qu'une surface. Le risque, c'est le parc."
+ },
+ {
+  "name": "mobile 390: sw==cw (no overflow)",
+  "ok": true,
+  "detail": "[390, 390, True]"
+ },
+ {
+  "name": "mobile 390: sw==cw after result (next block fits)",
+  "ok": true,
+  "detail": "[390, 390, True]"
+ },
+ {
+  "name": "0 console error across the run",
+  "ok": true,
+  "detail": ""
+ }
+]
