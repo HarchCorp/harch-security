@@ -74,3 +74,4 @@ site/src/harch/assets/.footage-cache/
 cryptomap/lab/out/
 core
 .gnupg/
+.footage-cache/
