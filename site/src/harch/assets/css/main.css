@@ -1858,14 +1858,16 @@ html.no-js .reveal{opacity:1;transform:none}
 .sig-slide[hidden]{display:none}
 .c93-more{padding-block:clamp(2.8rem,5vw,4.5rem)}
 .c93-more-in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);
-  gap:clamp(1.5rem,3vw,3rem);align-items:center}
+  gap:clamp(1.5rem,3vw,3rem);align-items:stretch}
+/* chantier 105 — capture 7 : photo et carte forment deux colonnes affleurantes
+   (haut ET bas alignés, mesure référence ~560px), contenu centré dans la carte */
 .c93-more-ph{position:relative;border:1px solid var(--hairline);
   overflow:hidden;min-height:clamp(20rem,38vw,30rem);background:var(--paper-3)}
 .c93-more-ph picture,.c93-more-ph img{position:absolute;inset:0;
   width:100%;height:100%;object-fit:cover;display:block}
 .c93-more-card{background:var(--paper);border:1px solid var(--hairline);
   padding:clamp(1.6rem,3.4vw,2.8rem);display:flex;flex-direction:column;
-  gap:1.05rem}
+  justify-content:center;gap:1.05rem}
 .c93-more-t{margin:0;font-family:var(--display);font-weight:600;
   font-size:clamp(1.7rem,2.6vw,2.3rem);line-height:1.14;letter-spacing:-.015em}
 .c93-more-s{margin:0;color:var(--ink-2);font-size:1rem;line-height:1.6;
@@ -1956,8 +1958,14 @@ html.no-js .reveal{opacity:1;transform:none}
   gap:2.2rem 1.6rem;align-content:start}
 .footer-legal-links{display:flex;gap:1.4rem;flex-wrap:wrap}
 .footer-credits{font-family:var(--mono);font-size:var(--fs-2xs);
-  text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3)}
-.footer-sig{margin-top:.8rem}
+  text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);
+  margin-top:.9rem}/* chantier 105 — la ligne credits respirait collée
+  aux liens légaux (mesure : 0px) ; .9rem de sève */
+.footer-sig{margin-top:.8rem;max-width:var(--container);margin-inline:auto;
+  padding:0 var(--gutter) 1.5rem}
+/* chantier 105 — la signature sha256 vit sur la grille du container (même
+   marge que footer-credits, mesure x=124 sur 1600) et respire en bas
+   (1.5rem de sol au lieu de ~4px) */
 .footer-sig-h{font-family:var(--mono);font-size:.625rem;
   text-transform:uppercase;letter-spacing:.12em;color:var(--ink-3)}
 

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Footer bottom strip QA:\n\n1) **Left alignment** — Yes. The `SHA256:...` line's left edge matches the FOOTAGE & STILLS line and other footer content (same ~125px margin). Consistent.\n\n2) **Breathing room** — Yes. There's a small but visible gap (~15–20px) between the SHA256 line and the page bottom edge. It reads as intentional rather than flush, though slightly tight compared to spacing elsewhere in the footer.\n\n3) **Other defects** — Minor spacing issue: the gap between \"Terms of Use / Français\" row and the FOOTAGE & STILLS caption is very tight (~5px), making the caption feel attached to the legal links rather than the SHA line. Also, \"Français\" sits directly beside \"Terms of Use\" with minimal separation compared to the wider gap between Privacy Policy and Terms of Use — inconsistent link spacing. Otherwise the strip is clean: no overlap, no clipping, proper contrast for the small gray text.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796937210,
+  "id": "202612110513250d47974feb2a4f30",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612110513250d47974feb2a4f30",
+  "usage": {
+    "completion_tokens": 208,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2008,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2216
+  }
+}
