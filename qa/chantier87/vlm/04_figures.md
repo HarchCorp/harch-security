@@ -1,3 +1,0 @@
-```json
-{"verdict":"pass","defauts":[],"points_forts":["Longueurs des barres différenciées et proportionnelles aux compteurs (28/34 longues, 4/2 très courtes, 14 médium)","Labels et compteurs lisibles en police mono (ex. « Quantum-exposed 28 · 32% »)","Code couleur cohérent avec la gravité : rouge pour Quantum-exposed, gris pour Not assessable, blanc/vert pour Quantum-safe","Barre de readiness claire : segment rouge « 15 blocked » vs segment beige « 22 pending », total 37 annoncé dans le titre","Captions sources visibles sous chaque figure (« source: sha256-pinned lab artifacts · re-generated at every build »)","Légende mono sous les deux figures (« Exposure distribution — 87 assets… » et « Readiness of the 37 migration packages »)"]}
-```
