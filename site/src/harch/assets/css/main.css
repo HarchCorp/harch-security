@@ -470,9 +470,15 @@ table{border-collapse:collapse;width:100%}
 }
 .theme-toggle:hover{color:var(--ink-1);border-color:var(--hairline-2)}
 .theme-toggle-ico{display:none}
+/* chantier 106 : le sélecteur « :not([data-theme=dark]) » SANS préfixe html
+   matchait <body> (sans data-theme) — la lune restait display:none dans les
+   DEUX thèmes : en thème sombre le bouton était VIDE (allégation VLM répétée
+   « carré vide à côté de FR », confirmée par mesure : les deux icônes
+   display:none). Préfixe rétabli + règle d'affichage de la lune en sombre. */
 html[data-theme="dark"] .theme-toggle-sun,
-:not([data-theme="dark"]) .theme-toggle-moon{display:none}
+html:not([data-theme="dark"]) .theme-toggle-moon{display:none}
 html:not([data-theme="dark"]) .theme-toggle-sun{display:block}
+html[data-theme="dark"] .theme-toggle-moon{display:block}
 
 /* bandeau advisory — pleine largeur, encre, lien acide (référent capture 1) */
 .advisory{
@@ -2475,37 +2481,44 @@ html.no-js .reveal{opacity:1;transform:none}
   object-fit:cover;display:block}
 .hero-scrim{
   position:absolute;inset:0;z-index:1;
+  /* chantier 106 : milieu renforcé (.3→.45) et pied (.68→.74) — le
+     sous-titre mesurait 2.94:1 sur le ciel clair de la footage, sous le
+     minimum 4.5:1 (allégation VLM confirmée par mesure pixels) */
   background:linear-gradient(180deg,
-    rgba(20,19,17,.5) 0%,rgba(20,19,17,.3) 46%,rgba(20,19,17,.68) 100%);
+    rgba(20,19,17,.52) 0%,rgba(20,19,17,.45) 46%,rgba(20,19,17,.74) 100%);
 }
 .hero-cin-in{position:relative;z-index:2;width:100%}
-.hero-copy--cin{max-width:64rem;color:var(--paper)}
+/* chantier 106 : la crème est FIGÉE (pas var(--paper)) — la footage est
+   identique dans les deux thèmes, et var(--paper) s'inversait en thème
+   sombre (#151412) : h1 et CTA secondaire devenaient noirs sur la vidéo
+   (allégation VLM confirmée par mesure). */
+.hero-copy--cin{max-width:64rem;color:#f6f4ef}
 /* capture 1 : headline light-weight, blanc, sentence-style — le rotor
    chantier 93 garde son mécanisme, l'habit passe au clair */
 .hero--cin h1,.hero--cin .t-hero{
-  color:var(--paper);font-weight:500;
+  color:#f6f4ef;font-weight:500;
   letter-spacing:-.02em;line-height:.98;
 }
-.hero--cin .hl{color:var(--paper)}
-.hero--cin .caret{background:var(--paper)}
-.hero--cin .hl-arrow{color:var(--paper)}
-.hero--cin .hero-sub--subhero{color:rgba(246,244,239,.82)}
+.hero--cin .hl{color:#f6f4ef}
+.hero--cin .caret{background:#f6f4ef}
+.hero--cin .hl-arrow{color:#f6f4ef}
+.hero--cin .hero-sub--subhero{color:rgba(246,244,239,1)}
 .hero--cin .hero-proof{color:rgba(246,244,239,.72)}
 .hero--cin .hero-proof li+li::before{color:rgba(246,244,239,.5)}
 /* CTA : le primaire acide reste LA conversion ; le secondaire passe
    outline clair (papier) — capture 1 : chrome discret sur média */
-.hero--cin .btn-outline{border-color:rgba(246,244,239,.55);color:var(--paper)}
-.hero--cin .btn-outline:hover{border-color:var(--paper);background:rgba(246,244,239,.08)}
+.hero--cin .btn-outline{border-color:rgba(246,244,239,.55);color:#f6f4ef}
+.hero--cin .btn-outline:hover{border-color:#f6f4ef;background:rgba(246,244,239,.08)}
 /* scroll cue : cercle hairline clair, bas-centre (capture 1) */
 .hero-scroll{
   position:absolute;left:50%;transform:translateX(-50%);
   bottom:1.4rem;z-index:3;width:2.7rem;height:2.7rem;
   display:flex;align-items:center;justify-content:center;
   border:1px solid rgba(246,244,239,.5);border-radius:var(--r-full);
-  color:var(--paper);text-decoration:none;
+  color:#f6f4ef;text-decoration:none;
   transition:border-color var(--dur-fast) var(--ease-out),
              color var(--dur-fast) var(--ease-out)}
-.hero-scroll:hover{border-color:var(--paper)}
+.hero-scroll:hover{border-color:#f6f4ef}
 .hero-scroll-ico{width:1.1rem;height:1.1rem;display:block}
 .hero-scroll-ico svg{width:100%;height:100%;display:block;
   animation:heroScroll 2.2s var(--ease-in-out) infinite}
@@ -2516,7 +2529,7 @@ html.no-js .reveal{opacity:1;transform:none}
   width:2.7rem;height:2.7rem;border-radius:var(--r-full);
   display:flex;align-items:center;justify-content:center;
   background:rgba(20,19,17,.35);border:1px solid rgba(246,244,239,.4);
-  color:var(--paper);cursor:pointer;
+  color:#f6f4ef;cursor:pointer;
   transition:background var(--dur-fast) var(--ease-out)}
 .hero-pause:hover{background:rgba(20,19,17,.6)}
 .hero-pause svg{width:1.05rem;height:1.05rem;display:block}
@@ -2634,3 +2647,13 @@ html.no-js .reveal{opacity:1;transform:none}
   .hero-pause{width:2.3rem;height:2.3rem;right:1rem;bottom:1rem}
   .hero-scroll{display:none}
 }
+
+/* ---------------------------------------------------------------------------
+   chantier 106 (reprise post-reset) — correctif racine [hidden] : toute règle
+   display:XXX (ex. .scan-area{display:grid}) écrase le display:none UA de
+   l'attribut hidden. Trois fuites mesurées sur le build : le textarea
+   « parc » (.scan-area) restait visible sous l'onglet SINGLE HOST (allégation
+   VLM confirmée), .scan-results et .to-top fuyaient le même défaut.
+   [hidden] gagne toujours — garde standard des resets modernes.
+   --------------------------------------------------------------------------- */
+[hidden]{display:none!important}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```json\n{\n \"sub_lisible\": \"oui — le sous-titre 'from NIST FIPS 203/204/205 to a live TLS scan — the migration, engineered end to end' est maintenant nettement lisible, opaque et contrasté sur toute sa largeur, y compris sur la zone de ciel clair à droite\",\n \"scrim\": \"judicieux — le renforcement du scrim assombrit uniformément la zone basse du hero sans écraser la footage ; le dégradé reste naturel, ni banding ni effet de voile, et les zones de ciel clair derrière le texte sont suffisamment atténuées\",\n \"defauts_restants\": [\n  \"la zone droite du sous-titre (fin de ligne 1 'TLS scan —') repose sur un ciel encore légèrement plus clair : contraste correct mais marge moindre qu'à gauche, à surveiller si la footage change (vidéo)\",\n  \"les méta-lignes monospace en bas ('FIPS 203 · 204 · 205...', 'KNOWLEDGE CENTER — 13 PAGES') sont en gris moyen et plus faiblement contrastées que le sous-titre, acceptable pour du tertiaire mais limite en WCAG AA small text\",\n  \"le titre 'ENGINEERED' et la flèche noire ✱ restent très contrastés, aucun défaut\"\n ]\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796948458,
+  "id": "2026121108205137633bcecd65485a",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026121108205137633bcecd65485a",
+  "usage": {
+    "completion_tokens": 298,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2076,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2374
+  }
+}

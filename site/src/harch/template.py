@@ -734,7 +734,16 @@ def ambient_video(scene="sahara", sources=None, cls=""):
     poster reste visible. Le <video> est aria-hidden : décoration pure,
     le contenu équivalent vit dans le hero-copy."""
     poster = "/assets/video/poster-%s.jpg" % scene
-    mp4 = "/assets/video/ambient-%s.mp4" % scene
+    # Chantier 106 (reprise) : les scènes réelles v23 (real-sandstorm,
+    # real-dunes, real-dust-phoenix) vivent dans real-<scene>.mp4 — sorties
+    # des JOBS de fetch_footage.py. Le préfixe « ambient- » systématique
+    # produisait /assets/video/ambient-real-*.mp4 → 404 réel sur le live
+    # (confirmé par curl sur harchsecurity.tech) : le hero retombait sur le
+    # poster statique. On résout le nom réel du fichier par scène.
+    if scene.startswith("real-"):
+        mp4 = "/assets/video/%s.mp4" % scene
+    else:
+        mp4 = "/assets/video/ambient-%s.mp4" % scene
     return ('<video class="ambient-video %s" data-ambient muted loop playsinline '
             'preload="metadata" poster="%s" aria-hidden="true">'
             '<source src="%s" type="video/mp4">'
@@ -1038,8 +1047,12 @@ def hero(loc, eyebrow, title, claim, primary_href, primary_label,
     les pages de lecture restent ivoire (le blanc ne cherche pas la conversion)."""
     grid = '<div class="page-hero-grid">' if art else ''
     close = '</div>' if art else ''
-    bg = ambient_video(scene or "void", cls="ambient-video--page")
-    out = ['<section class="page-hero bg-grid %s"><div class="page-hero-bg" aria-hidden="true">%s</div><div class="container">%s<div class="hero-copy">' % (hero_cls, bg, grid)]
+    # chantier 106 : on n'émet PLUS la vidéo d'ambiance des pages internes —
+    # .ambient-video--page est display:none depuis un chantier antérieur
+    # (CSS), donc l'élément était mort MAIS autoplayait et téléchargeait le
+    # mp4 (~3.5 Mo) sur chaque page interne sans jamais s'afficher.
+    # Le calque .page-hero-bg reste (calque vide, triage 100).
+    out = ['<section class="page-hero bg-grid %s"><div class="page-hero-bg" aria-hidden="true"></div><div class="container">%s<div class="hero-copy">' % (hero_cls, grid)]
     if eyebrow:
         out.append('<p class="eyebrow">%s</p>' % esc(eyebrow))
     out.append('<h1 class="t-page">%s</h1>' % _h1(title))
@@ -1071,10 +1084,11 @@ def hero(loc, eyebrow, title, claim, primary_href, primary_label,
 # lien tertiaire SOUS le formulaire.
 def hero_tool(loc, eyebrow, title, claim, tool_html, secondary_href=None,
               secondary_label=None, secondary_note=None, scene=None):
-    bg = ambient_video(scene or "void", cls="ambient-video--page")
+    # chantier 106 : vidéo d'ambiance non émise (cf. hero() — élément mort
+    # display:none qui téléchargeait le mp4 pour rien).
     out = ['<section class="page-hero page-hero--tool bg-grid">'
-           '<div class="page-hero-bg" aria-hidden="true">%s</div>'
-           '<div class="container"><div class="hero-copy">' % bg]
+           '<div class="page-hero-bg" aria-hidden="true"></div>'
+           '<div class="container"><div class="hero-copy">']
     if eyebrow:
         out.append('<p class="eyebrow">%s</p>' % esc(eyebrow))
     out.append('<h1 class="t-page">%s</h1>' % _h1(title))

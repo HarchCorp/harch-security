@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```json\n{\"sub_lisible\": \"non\", \"defauts_restants\": [\"Champ de saisie 'Évaluation PQC — tarifs publics' quasi illisible : contraste texte/fond très faible sur photo d'arrière-plan\", \"Lien 'lire les notes' de la bannière supérieure : contraste jaune/crème trop faible\"]}\n```",
+        "reasoning_content": "Defects: \"Évaluation PQC — tarifs publics\" low contrast (barely readable), maybe contrast of hero text on background. Banner link \"lire les notes\" low contrast. Input field barely visible.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796948467,
+  "id": "20261211082103f92107c15c1b4379",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261211082103f92107c15c1b4379",
+  "usage": {
+    "completion_tokens": 128,
+    "completion_tokens_details": {
+      "reasoning_tokens": 46
+    },
+    "prompt_tokens": 1980,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2108
+  }
+}

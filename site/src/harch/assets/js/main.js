@@ -982,7 +982,13 @@
       requestAnimationFrame(function () {
         var h = docEl.scrollHeight - window.innerHeight;
         if (bar) bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + "%";
-        if (top) top.hidden = !(window.scrollY > 640);
+        if (top) {
+          /* chantier 106 : le bouton était mort — le CSS ne l'affiche que via
+             .is-on (opacité), jamais togglé ; hidden seul ne suffit pas. */
+          var showTop = window.scrollY > 640;
+          top.hidden = !showTop;
+          top.classList.toggle("is-on", showTop);
+        }
         ticking = false;
       });
     }
