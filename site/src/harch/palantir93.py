@@ -156,7 +156,7 @@ def build_more(loc):
         b = "LEARN MORE"
     art = ('<picture class="c93-photo"><source type="image/webp" '
            'srcset="/assets/video/still-sand-02-card.webp">'
-           '<img src="/assets/video/still-sand-02-card.jpg" alt="" '
+           '<img src="/assets/video/still-sand-02.jpg" alt="" '
            'loading="lazy" decoding="async"></picture>')
     # triage 93 (mesure : photo x=0 w=873 sur 1440 — la grille c93-more
     # vivait HORS .container, contrairement à toutes les sections du site) :

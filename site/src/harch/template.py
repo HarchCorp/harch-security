@@ -928,10 +928,11 @@ def still_picture(name, kind, cls_img="", lazy=True, sizes=None):
     dimension. L'image originale 1152×720 reste servie aux navigateurs sans
     WebP ET reste la référence qualitative (aucun octet ré-encodé)."""
     base = "/assets/video/%s-%s" % (name, kind)
+    base_jpg = "/assets/video/%s" % name  # 108 : le fallback JPEG pointe sur le still d'origine
     lazy_attr = ' loading="lazy" decoding="async"' if lazy else ' decoding="async"'
     srcset = ' srcset="%s.webp 1x, %s.webp 2x" sizes="%s"' % (base, base, sizes) if sizes else ''
     return ('<picture><source type="image/webp" srcset="%s.webp">'
-            '<img src="%s.jpg" alt=""%s%s></picture>') % (base, base, lazy_attr, srcset)
+            '<img src="%s.jpg" alt=""%s%s></picture>') % (base, base_jpg, lazy_attr, srcset)
 
 
 def aurora():
@@ -1019,7 +1020,7 @@ def hero_home(loc, lines, sub, proof, primary_href, primary_label, secondary_hre
     # plein — capture 1 : le hero est un écran ; le terminal vit dans
     # l'écran suivant, dans .hero-rest.
     out.append('</div>')  # /hero-cin-in
-    out.append('<a class="hero-scroll" data-hero-scroll href="#facts"><span class="hero-scroll-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a>')
+    out.append('<a class="hero-scroll" data-hero-scroll href="#figures"><span class="hero-scroll-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a>')
     out.append('<button class="hero-pause" type="button" data-amb-pause aria-pressed="false" aria-label="%s"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>'
                % ("Pause the background video" if loc == "en" else "Mettre en pause la vidéo de fond"))
     out.append('</section>')
@@ -1807,6 +1808,7 @@ def _site_chrome(loc):
         sch_hint = "Entrée — ouvrir · ↑↓ — naviguer · Échap — fermer"
         sch_none = "Aucun résultat"
         sch_open = "Ouvrir la recherche"
+        sch_close = "Fermer la recherche"
     else:
         top_lab = "Back to top"
         sch_lab = "Search"
@@ -1814,6 +1816,7 @@ def _site_chrome(loc):
         sch_hint = "Enter — open · ↑↓ — navigate · Esc — close"
         sch_none = "No results"
         sch_open = "Open search"
+        sch_close = "Close search"
     return f"""<div class="progress" aria-hidden="true"><i data-progress></i></div>
 <button class="to-top" data-to-top aria-label="{esc(top_lab)}" title="{esc(top_lab)}" hidden>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V6M6 12l6-6 6 6"/></svg>
@@ -1824,7 +1827,7 @@ def _site_chrome(loc):
     <div class="search-row">
       <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
       <input class="search-input" type="search" data-search-input placeholder="{esc(sch_ph)}" autocomplete="off" spellcheck="false" aria-label="{esc(sch_lab)}">
-      <button class="search-x" data-search-close aria-label="{esc(sch_open)}" title="Esc">
+      <button class="search-x" data-search-close aria-label="{esc(sch_close)}" title="Esc">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
@@ -1913,9 +1916,10 @@ def _footer(loc, path=""):
     # dépôt (LinkedIn, X, GitHub — pas de STORE du référent). aria-label et
     # rel="noopener" conservés.
     def soc(net, label, d):
-        return ('<a class="footer-soc" href="https://%s.com/harchsecurity" target="_blank" rel="noopener" aria-label="%s">'
+        href = "https://github.com/HarchCorp" if net == "github" else "https://%s.com/harchsecurity" % net
+        return ('<a class="footer-soc" href="%s" target="_blank" rel="noopener" aria-label="%s">'
                 '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">%s</svg>'
-                '<span class="footer-soc-l">%s</span></a>' % (net, label, d, esc(label.upper())))
+                '<span class="footer-soc-l">%s</span></a>' % (href, label, d, esc(label.upper())))
     soc_row = ("<p class=\"footer-h\">%s</p><div class=\"footer-social\">%s%s%s</div>" % (
         esc(follow),
         soc("linkedin", "LinkedIn", '<path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.31h4.52V23H.24zM8.34 8.31h4.33v2h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.51v-7.13c0-1.7-.03-3.88-2.37-3.88-2.37 0-2.73 1.85-2.73 3.76V23H8.34z"/>'),

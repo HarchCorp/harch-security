@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**1. CHROME**\nIdentiques en structure : bandeau advisory en tête, header verre (logo, FR, GET STARTED, tuiles loupe|menu), hairline sous le header. Le footer n'est pas visible sur cette capture (vue au-dessus du pli) — non évaluable, mais rien d'incohéant sur la partie visible.\n\n**2. GRAMMAIRE**\nConforme : chips mono avec pastille verte, titre display massif, CTA rectangulaire vert acide + bouton secondaire contour, cartes rectangulaires fines, hairlines, fond crème / encre noire. Langage visuel respecté.\n\n**3. PAGE — anomalies**\n- **Bandeau advisory** : le lien « read the standards ↗ » est un lien mono vert brut collé au texte de l'annonce sans séparation ni espace visuel suffisant — il se fond dans la phrase au lieu d'être une chip/CTA distincte. Dégrade la lisibilité du lien.\n- **Section « THE CHAIN EVERY DOMAIN SERVES »** : la carte 5 « Orchestration » est **tronquée** (« Orchestrati… ») — texte coupé dans la carte. Anomalie concrète.\n- **Même section** : la carte 1 « Discovery » a son label décalé hors centre (aligné à droite/bas contre le chevron), alors que les cartes 2–5 ont le label centré — **alignement rompu** dans la rangée de cartes.\n- **Même section** : les chevrons ▷ entre cartes touchent/collent les bords des cartes 3–4 (carte 3 « Assessment » le chevron chevauche presque la bordure) — espacement irrégulier, mineur mais visible.\n- Colonne droite (liste 01–05) : conforme, pas de problème.\n\n**4. MOBILE**\nNon applicable — capture desktop (~1600px).\n\n**5. NOTE : 7/10**\nSystème bien respecté dans l'ensemble ; la troncature de la carte 5 et le désalignement du label de la carte 1 dans la chaîne de domaines sont les défauts réels qui coûtent des points.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990002,
+  "id": "2026121119531191620315a1744655",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026121119531191620315a1744655",
+  "usage": {
+    "completion_tokens": 483,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2287,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2770
+  }
+}

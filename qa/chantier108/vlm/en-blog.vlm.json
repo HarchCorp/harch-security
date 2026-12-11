@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit UX/UI — Capture « en-blog » (index blog)\n\n## 1. CHROME\n\n**Header** : structure conforme au système commun — bandeau noir « ADVISORY » en tête (mono, accent vert sur le label et le lien « read the standards ↗ », croix de fermeture à droite), puis barre verre avec logo à pastille 9 points « Harch Security », tuile « FR » encadrée, astérisque/soleil, bouton rectangulaire noir « GET STARTED », et les deux tuiles loupe|menu à droite. Aucun écart de structure détecté.\n\n**Footer** : non visible dans la capture (la page est coupée avant le pied de page) — non évaluable sur cette base. Aucun écart constatable.\n\n## 2. GRAMMAIRE\n\n- **Titre display** « Discover our company news & tech feed. » : typo display lourde, encre presque noire sur fond papier crème, aligné à gauche avec la même gouttière que le reste → conforme.\n- **Boutons** : « Read more » rectangulaire encre + flèche ↗ externe en tuile séparée ; « Contact us » variante contour avec flèche sur pastille grise → même langage que les CTA du site. Conforme (voir anomalie en §3 pour « Contact us »).\n- **Chips/catégories** : étiquettes rectangulaires mono encre (« ARCHITECTURE », « COMPANY », « OPERATIONS », « ALL ») posées en haut-gauche des images → cohérent avec le système d'étiquettes du site.\n- **Hairlines** : filet horizontal séparant le bloc titre/CTA de la grille de cartes → conforme.\n- **Cartes** : grille 3 colonnes, images pleine largeur, pas de bordures superflues → conforme.\n\n## 3. PAGE — anomalies concrètes localisées\n\n1. **Bouton « Contact us » (bloc CTA sous le titre)** : la flèche ↗ est posée sur une **pastille grise débordant à droite du bouton contour**, formant un appendice visuel qui rompt le rectangle propre du système de boutons (le « Read more » à gauche présente la même flèche mais sans pastille, créant une **incohérence entre les deux boutons jumeaux** du même groupe). Dégradé mais mineur.\n2. **Carte 2 (colonne centrale, grille articles)** : l'image (ciel orange/brume sur ville) est **quasi uniforme en haut** — les chips « OPERATIONS » / « COMPANY » encre sur fond orangé restent lisibles, mais la carte offre une zone d'image sans aucun contenu identifiable ; ce n'est pas une carte cassée, à ne pas compter comme défaut bloquant.\n3. **Recadrage bas de page** : les trois cartes sont coupées avant leur titre/date (limite de capture, pas anomalie de page).\n\nHors point 1 : **AUCUN** chevauchement, texte tronqué, colonne vide, lien brut ou bloc non stylé.\n\n## 4. MOBILE\n\nCapture en desktop (~1600px), non applicable.\n\n## 5. NOTE\n\n**9/10** — chrome et grammaire conformes ; seul l'appendice gris de la flèche sur « Contact us », incohérent avec son bouton jumeau « Read more », entame une conformité sinon exemplaire.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990116,
+  "id": "20261211195501ab7936af9d104a70",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261211195501ab7936af9d104a70",
+  "usage": {
+    "completion_tokens": 770,
+    "completion_tokens_details": {
+      "reasoning_tokens": 769
+    },
+    "prompt_tokens": 2284,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3054
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "## Audit UX/UI — Page « en-privacy »\n\n### 1. CHROME\n**Conforme.** Le header reprend la structure attendue : logo dot-grid « Harch Security », tuile FR, tuile astérisque/thème, CTA « GET STARTED » (encre, rectangle), tuiles loupe | menu. La barre d'annonce noire (ADVISORY, mono vert acide, croix de fermeture à droite) est cohérente avec le système. Footer non visible sur cette capture — non évaluable (pas d'anomalie constatée).\n\n### 2. GRAMMAIRE\n- **Conforme** : eyebrow « ■ LEGAL » en mono avec puce verte acide, titre display très lourd, bouton « Contact us » rectangulaire encre avec flèche ↘ externe, hairline séparant le hero, fond papier crème, encre presque noire, accent vert réservé (annonce + puce). Langage visuel respecté.\n- **Réserve** : le CTA « Contact us » utilise l'encre plutôt que le vert acide — acceptable si le système réserve le vert aux CTA primaires du header ; pas signalé comme défaut.\n\n### 3. ANOMALIES CONCRÈTES\n1. **Section « Data we collect » → « Purpose and retention »** : le titre H2 « Purpose and retention » **colle directement** au dernier paragraphe de la section précédente, sans espacement vertical (le texte « …are not stored. » touche presque le titre). Rupture de rythme éditorial, lecture confuse — on ne sait pas si la phrase appartient à la section précédente ou introduit la nouvelle.\n2. **Section « Your rights »** : même défaut — le paragraphe « Contact information is used only… » se termine et le H2 « Your rights » arrive immédiatement, sans marge. Trois titres successifs (« Purpose and retention », « Your rights », « Cookies ») sont tous anormalement serrés par rapport au grand blanc du haut de page.\n3. **Hiérarchie rompue** : l'interlignage des H2 (« Purpose and retention », « Your rights », « Cookies ») paraît plus grand que leur marge haute — les titres semblent « flotter » à l'intérieur du bloc de texte précédent. Dégradation réelle de la scannabilité d'une page légale, qui se lit précisément en scannant les sections.\n\nLe reste est propre : pas de chevauchement, pas de troncature, pas de colonne vide, pas de lien brut, contraste OK.\n\n### 4. MOBILE\nCapture non fournie en 390px — non évaluable.\n\n### 5. NOTE : **7 / 10**\nSystème globalement respecté (chrome, hero, typo, couleurs), mais le défaut d'espacement systématique entre sections du corps légal — trois occurrences — dégrade réellement la lecture d'une page de politique de confidentialité, dont l'usage principal est le balayage par section.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990681,
+  "id": "2026121120042637cc90991cdf4dff",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026121120042637cc90991cdf4dff",
+  "usage": {
+    "completion_tokens": 682,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2284,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2966
+  }
+}

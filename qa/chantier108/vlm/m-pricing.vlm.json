@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit UX/UI — Capture « m-pricing » (390px)\n\n## 1. CHROME\n**Header : conforme à une réserve près.** Structure conforme au système (logo Harch Security, bouton langage FR, tuile loupe/toggle, tuile sombre GET STARTED, tuile menu ≡). **Mais la bande d'annonce NIST IR 8547 en haut chevauche visuellement le logo** : le texte ticker passe *derrière/sous* « read the standards guide → » partiellement tronqué par le header, et l'aire de fermeture (×) est très proche du bord. Sur les autres pages la bannière est probablement correcte — ici la zone est compressée : le libellé du lien de la bannière est coupé.\n\n**Footer : NON VISIBLE** dans la capture (la page se termine sur la barre d'action « FREE TLS SCAN / GET STARTED »). Impossible de valider la conformité — en l'état, seul le pré-footer est visible, lui-même conforme (pilule CTA verte + tuile sombre).\n\n## 2. GRAMMAIRE\n**Globalement conforme :**\n- Boutons rectangulaires avec carré d'icône flèche (↘) accolé : identique au système (vert acide = CTA primaire, encre = secondaire de fait ici).\n- Chip/label section « ▪ HOW TO ENGAGE WITH US » en mono avec puce carrée verte : conforme.\n- Titre display « Plans & pricing » : conforme (poids, crénage).\n- Hairline au-dessus du bloc explicatif : conforme.\n- Typo mono pour la barre d'action basse : conforme.\n\n## 3. PAGE — Anomalies localisées\n1. **Bande d'annonce (haut de page)** : le lien « read the standards guide → » est **tronqué/masqué** par le bas de la bannière — chevauchement bannière/header.\n2. **Section boutons hero** : les deux boutons CTA (« Book the Baseline tier » / « Request a demo ») sont **alignés à gauche avec largeurs différentes et non empilés en pleine largeur cohérente** — acceptable, mais le bouton secondaire « Request a demo » paraît légèrement plus étroit que le primaire, rompant l'alignement vertical des bords droits. Défaut mineur d'alignement de grille.\n3. **Section corps** : le bloc de paragraphe explicatif est correct, mais un **espace vertical important (~60px) au-dessus de la hairline** crée une zone quasi vide entre les boutons et le trait — respiration excessive, non bloquante.\n\nHors cela : **AUCUN** chevauchement, texte tronqué, colonne vide, carte cassée, lien brut ou bloc gris.\n\n## 4. MOBILE (390px)\n- Lisibilité sans zoom : **OK** (corps ~17-18px, contrastes encre/crème excellents).\n- Le ticker bannière est en défilement : acceptable, mais le lien tronqué (point 3.1) nuit à l'usage mobile.\n- Rien d'autre de rogné ; CTA tactiles ≥ hauteur confortable.\n\n## 5. NOTE : **7,5/10**\n\nDéductions : lien de bannière tronqué/chevauché (−1), footer non vérifiable dans la capture (−0,5), léger désalignement des CTA et respiration irrégulière (−1). Le langage visuel reste fidèle au système commun.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990110,
+  "id": "20261211195453fd378d19987541d2",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261211195453fd378d19987541d2",
+  "usage": {
+    "completion_tokens": 809,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 806,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1615
+  }
+}

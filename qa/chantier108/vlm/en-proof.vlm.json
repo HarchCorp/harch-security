@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**1. CHROME**\n- Header : conforme — bandeau d'annonce noir en haut (avec chip verte « ADVISORY », lien mono « read the standards ↗ », croix de fermeture), puis barre logo + « FR » souligné + astérisque + « GET STARTED » noir + tuiles loupe|menu. Structure identique aux autres pages. Pas de défaut.\n- Footer : non visible sur la capture — non évaluable.\n\n**2. GRAMMAIRE**\n- Eyebrow mono avec puce verte (« ▪ PROOF DOSSIER ») : conforme.\n- Titre display encre presque noire, interlignage serré : conforme.\n- Deux CTA rectangulaires : primaire vert acide + bouton secondaire à fond papier avec segment flèche séparé (↘) — langage cohérent avec le système.\n- Tableau mono avec en-têtes uppercase espacés et hairline horizontale : conforme au registre « preuve / sha256 ».\n- Chip de code en fond légèrement grisé (`assessment__reference.json`) : conforme.\n- Aucune rupture de langage visuel.\n\n**3. PAGE**\n- Section « The five pinned artifacts » : le paragraphe descriptif commence par une minuscule (« every M1–M4 module… ») alors que tous les autres textes du site respectent la majuscule initiale. C'est une anomalie de rédaction, pas de structure — à signaler car visible sur un texte de niveau section.\n- Sinon : **AUCUN** — pas de chevauchement, pas de texte tronqué, pas de colonne vide, pas de carte cassée, pas d'élément orphelin, contraste conforme (encre sur papier crème, bandeau noir/vert lisible).\n\n**4. MOBILE**\nNon applicable — la capture n'est pas à 390 px.\n\n**5. NOTE : 9/10**\nDéduction : majuscule manquante en début du descriptif de section « The five pinned artifacts ». Chrome, grammaire visuelle et contenu sont sinon pleinement conformes au système commun.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990476,
+  "id": "2026121120010768a3c6f1ab9842ff",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026121120010768a3c6f1ab9842ff",
+  "usage": {
+    "completion_tokens": 472,
+    "completion_tokens_details": {
+      "reasoning_tokens": 471
+    },
+    "prompt_tokens": 2284,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2756
+  }
+}

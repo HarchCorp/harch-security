@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**1. CHROME**\n- Header : conforme en structure à la grille du site (logo à gauche, tuiles loupe + menu à droite, CTA « GET STARTED » en bloc noir, sélecteur FR souligné, astérisque décoratif, hairline inférieure). ✓\n- Footer : non visible sur cette capture — évaluation impossible. Aucun écart de structure constatable sur la partie visible. ✓\n\n**2. GRAMMAIRE**\n- Bandeau « ADVISORY » noir en mono avec lien vert acide : conforme.\n- Eyebrow « ■ RESOURCES » en mono avec puce verte : conforme.\n- Titre display massif « Cybersecurity glossary » : conforme.\n- Boutons « Request a demo » (noir, flèche ↘) et « Resources » (contour + segment flèche) : même langage rectangulaire que le système. ✓\n- Chips lettres (· A B C … Z) et chips familles avec compteurs en mono (ALL 50, ACCESS 3…) : cohérentes avec le style pilules/boutons rectangulaires. ✓\n- Champ de recherche en mono (« Search a term… ») avec hairline : conforme. ✓\n\n**3. ANOMALIES CONCRÈTES**\n- **Bas de page, dernier bloc visible** : la ligne hairline horizontale au-dessus du contenu suivie d'un début de carte/forme arrondie (« pill » sombre à peine entamée, ~150px du bord gauche) est coupée par le bord inférieur de la capture. Impossible de confirmer une carte cassée — mais l'élément apparaît isolé et non contextualisé à cet endroit, juste sous la rangée de chips familles. À vérifier sur capture complète.\n- Sinon : AUCUN chevauchement, aucun texte tronqué, aucune colonne vide, aucun lien brut ni contraste illisible sur la zone visible.\n\n**4. MOBILE**\nNon applicable — capture desktop (~1600px).\n\n**5. NOTE : 9/10**\nLe seul point en suspens est le début d'élément coupé en bas de page dont la fonction (résultat de recherche ? filtre actif ?) n'est pas lisible sans contexte — si c'est un état normal de la page, conformité pleine (10/10).",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990157,
+  "id": "202612111955466f26c82c0c1546e2",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612111955466f26c82c0c1546e2",
+  "usage": {
+    "completion_tokens": 508,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2290,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2798
+  }
+}

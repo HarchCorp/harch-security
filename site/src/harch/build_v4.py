@@ -590,7 +590,7 @@ def render_platform(loc):
             "isPartOf": {"@type": "WebSite",
                          "name": "Harch Security",
                          "url": "https://harchsecurity.tech/"}}]
-    return page(loc, "/platform", title + (" — Harch Security" if loc == "en" else " — Harch Security"),
+    return page(loc, "/platform", title,
                 meta_d, body, [("Platform", "/platform")],
                 ld=build_site._ld_jsonld(_ld))
 
@@ -954,7 +954,7 @@ def render_product_scanner(loc):
             "operatingSystem": "Web", "description": cut(claim),
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
             "publisher": {"@type": "Organization", "name": "Harch Security"}}]
-    return page(loc, "/products/post-quantum-scanner", title + (" — Harch Security" if loc == "en" else " — Harch Security"),
+    return page(loc, "/products/post-quantum-scanner", title,
                 meta_d, body, [("Products", "/products"), (title, None)],
                 ld=build_site._ld_jsonld(_ld))
 

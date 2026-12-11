@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. CHROME : Bandeau d'annonce + header conformes (logo, Get started noir, tuiles loupe/menu, FR). Footer non visible sur la capture — non évaluable.\n\n2. GRAMMAIRE : Conforme. Eyebrow mono avec puce verte acide, titre display massif, CTA rectangulaire noir avec flèche, bouton secondaire encadré, hairlines horizontales séparant les sections, fond papier crème, encre presque noire. Rien d'hétérodoxe.\n\n3. PAGE :\n- **Zone morte sous le paragraphe intro** (section après la hairline, vers y≈460–850) : très grand vide vertical sous le paragraphe avant le titre « Frameworks », déséquilibré (la colonne de droite de l'intro est vide, mais cela peut être un choix éditorial — le vrai défaut est l'excès d'espacement, ~200px+, entre le paragraphe et le titre suivant).\n- Sinon **AUCUN** : pas de chevauchement, troncature, carte cassée, lien brut ou problème de contraste.\n\n4. MOBILE : non applicable (capture desktop ~1600px).\n\n5. NOTE : **8.5/10**. Système respecté ; seule réserve la respiration excessive entre le paragraphe d'intro et « Frameworks », qui crée un vide anormal sans contenu compensatoire.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990562,
+  "id": "202612112002357547c0128f484ee3",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612112002357547c0128f484ee3",
+  "usage": {
+    "completion_tokens": 320,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2281,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2601
+  }
+}

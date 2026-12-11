@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit UX/UI — « m-platform » (390px)\n\n## 1. CHROME\n- **Header** : conforme en structure — logo matriciel « Harch Security », tuile FR, tuile loupe (✳), CTA noir « GET STARTED », tuile menu ( hamburger). Identique aux autres pages. ✓\n- **Footer** : non visible sur cette capture (coupée avant le bas de page). Non évaluable — pas d'écart constatable, mais à vérifier sur capture pleine page.\n- **Bandeau d'annonce** (NIST IR 8547) : présent avec bouton de fermeture, cohérent avec le système.\n\n## 2. GRAMMAIRE\n- **Boutons** : rectangulaires, CTA vert acide « See the assessment offer » avec flèche ↘ — conforme.\n- **Chip/sur-titre** : « ▪ THE PLATFORM » en mono avec puce verte — conforme.\n- **Titre display** : « Harch Transformation System » en display — conforme.\n- **Hairlines** : filets horizontaux séparant les blocs — conformes.\n- **Bouton secondaire** « Run the free scan » : bordure fine, flèche dans tuile grise — conforme.\n- **Barre d'action fixe basse** : « FREE TLS SCAN » (vert acide, mono) + « GET STARTED » — langage cohérent.\n\n## 3. ANOMALIES CONCRÈTES\n- **Bandeau d'annonce / header** : le texte du bandeau « read the standards » est **coupé/chevauché par le bord inférieur du bandeau** — le lien vert est tronqué verticalement à moitié masqué par le header. Défaut réel de chevauchement/rognage.\n- **Bas de page** : le paragraphe « This page is the honest manifest… » est **rogné par la barre d'action fixe** (« CIOs and CISOs of » coupé) — le contenu passe sous la barre collante. Anomalie réelle si l'espacement bas de page est insuffisant (padding-bottom manquant sous la barre fixe).\n\n## 4. MOBILE (390px)\n- Lisibilité globale bonne sans zoom : titres et corps de texte bien dimensionnés.\n- Les deux points ci-dessus (lien du bandeau tronqué, texte rogné sous la barre fixe) sont précisément des défauts de rognage mobile.\n\n## 5. NOTE : **7,5/10**\nSystème visuel parfaitement respecté ; deux défauts de rognage/chevauchement (bandeau, passage sous la barre fixe) empêchent une note pleine. Footer non vérifiable sur cette capture.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990082,
+  "id": "20261211195428d0de3276a19c4cb5",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261211195428d0de3276a19c4cb5",
+  "usage": {
+    "completion_tokens": 623,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 804,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1427
+  }
+}

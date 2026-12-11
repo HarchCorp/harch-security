@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**1. CHROME**\n- Header : structure conforme (logo, FR, bouton étoile, GET STARTED en noir, tuiles loupe + menu). Identique au système commun. ✅\n- Footer : non visible sur la capture — impossible d'auditer sa conformité (bandeau de copyright visible seulement, sans signature ni pilules). Non conclusif.\n\n**2. GRAMMAIRE**\n- Bandeau advisory : fond noir, label mono vert acide « ADVISORY », lien mono souligné — conforme au langage du site. ✅\n- Eyebrow « COMPANY » en mono avec puce verte : conforme. ✅\n- Titre display « Newsroom » : conforme. ✅\n- Boutons rectangulaires avec flèche ↘ séparée en compartiment (« Contact us » sombre = CTA secondaire, « Get started » contour) : conforme. ✅\n- Cartes « Details » : hairline, icône outline, titre display, texte sans — conforme. ✅\n- Point mineur mais réel : le CTA principal du hero est « Contact us » en sombre, alors que le système réserve l'accent vert acide au CTA — ici aucun CTA vert, et « Get started » (CTA standard du site) est relégué en bouton secondaire contour. Ce n'est pas une anomalie bloquante mais une hiérarchie CTA inhabituelle.\n\n**3. ANOMALIES CONCRÈTES**\n- **Hero, zone CTA** : « Contact us » inclut la flèche ↘ dans un petit compartiment à droite du bloc sombre, non fusionné — légère rupture d'alignement vertical entre les deux boutons (le compartiment flèche de « Contact us » est plus petit que celui de « Get started » et les deux blocs ne sont pas alignés sur la même grille de largeur). Défaut mineur d'alignement, visible.\n- **Section « Details »** : les trois cartes ne sont pas égales en remplissage — la carte « Press contact » a un texte plus court, mais les hauteurs semblent harmonisées. Pas de défaut réel.\n- Sinon : **AUCUN** chevauchement, texte tronqué, colonne vide, lien brut ou contraste illisible sur la portion visible.\n\n**4. MOBILE**\nNon applicable — capture desktop (~1600px).\n\n**5. NOTE : 8.5/10**\nPage très conforme au système ; déductions pour la hiérarchie CTA inhabituelle (pas de vert acide, « Get started » en secondaire) et le léger défaut d'alignement des compartiments flèches dans le hero. Footer non auditable (hors capture).",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990555,
+  "id": "2026121120022140fe132d88724a7e",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026121120022140fe132d88724a7e",
+  "usage": {
+    "completion_tokens": 594,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2282,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2876
+  }
+}

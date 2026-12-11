@@ -1,0 +1,1596 @@
+{
+ "structure_diff": [
+  {
+   "page": "resources/glossary.html",
+   "diff": {
+    "button": [
+     42,
+     40
+    ]
+   }
+  }
+ ],
+ "links_diff": [
+  {
+   "page": "support.html",
+   "en_only": [
+    "fr/support"
+   ],
+   "fr_only": [
+    "en/support"
+   ]
+  },
+  {
+   "page": "services.html",
+   "en_only": [
+    "fr/services"
+   ],
+   "fr_only": [
+    "en/services"
+   ]
+  },
+  {
+   "page": "privacy.html",
+   "en_only": [
+    "fr/privacy"
+   ],
+   "fr_only": [
+    "en/privacy"
+   ]
+  },
+  {
+   "page": "compliance.html",
+   "en_only": [
+    "fr/compliance"
+   ],
+   "fr_only": [
+    "en/compliance"
+   ]
+  },
+  {
+   "page": "crypto-intelligence.html",
+   "en_only": [
+    "fr/crypto-intelligence"
+   ],
+   "fr_only": [
+    "en/crypto-intelligence"
+   ]
+  },
+  {
+   "page": "about.html",
+   "en_only": [
+    "fr/about"
+   ],
+   "fr_only": [
+    "en/about"
+   ]
+  },
+  {
+   "page": "contact.html",
+   "en_only": [
+    "fr/contact"
+   ],
+   "fr_only": [
+    "en/contact"
+   ]
+  },
+  {
+   "page": "newsroom.html",
+   "en_only": [
+    "fr/newsroom"
+   ],
+   "fr_only": [
+    "en/newsroom"
+   ]
+  },
+  {
+   "page": "resources.html",
+   "en_only": [
+    "fr/resources"
+   ],
+   "fr_only": [
+    "en/resources"
+   ]
+  },
+  {
+   "page": "partners.html",
+   "en_only": [
+    "fr/partners"
+   ],
+   "fr_only": [
+    "en/partners"
+   ]
+  },
+  {
+   "page": "pqc.html",
+   "en_only": [
+    "fr/pqc"
+   ],
+   "fr_only": [
+    "en/pqc"
+   ]
+  },
+  {
+   "page": "industries.html",
+   "en_only": [
+    "fr/industries"
+   ],
+   "fr_only": [
+    "en/industries"
+   ]
+  },
+  {
+   "page": "platform.html",
+   "en_only": [
+    "fr/platform"
+   ],
+   "fr_only": [
+    "en/platform"
+   ]
+  },
+  {
+   "page": "blog.html",
+   "en_only": [
+    "fr/blog"
+   ],
+   "fr_only": [
+    "en/blog"
+   ]
+  },
+  {
+   "page": "careers.html",
+   "en_only": [
+    "fr/careers"
+   ],
+   "fr_only": [
+    "en/careers"
+   ]
+  },
+  {
+   "page": "responsible-disclosure.html",
+   "en_only": [
+    "fr/responsible-disclosure"
+   ],
+   "fr_only": [
+    "en/responsible-disclosure"
+   ]
+  },
+  {
+   "page": "pricing.html",
+   "en_only": [
+    "fr/pricing"
+   ],
+   "fr_only": [
+    "en/pricing"
+   ]
+  },
+  {
+   "page": "products.html",
+   "en_only": [
+    "fr/products"
+   ],
+   "fr_only": [
+    "en/products"
+   ]
+  },
+  {
+   "page": "solutions.html",
+   "en_only": [
+    "fr/solutions"
+   ],
+   "fr_only": [
+    "en/solutions"
+   ]
+  },
+  {
+   "page": "pqc-scan.html",
+   "en_only": [
+    "fr/pqc-scan"
+   ],
+   "fr_only": [
+    "en/pqc-scan"
+   ]
+  },
+  {
+   "page": "proof.html",
+   "en_only": [
+    "fr/proof"
+   ],
+   "fr_only": [
+    "en/proof"
+   ]
+  },
+  {
+   "page": "design-system.html",
+   "en_only": [
+    "fr/design-system"
+   ],
+   "fr_only": [
+    "en/design-system"
+   ]
+  },
+  {
+   "page": "index.html",
+   "en_only": [
+    "fr"
+   ],
+   "fr_only": [
+    "en"
+   ]
+  },
+  {
+   "page": "get-started.html",
+   "en_only": [
+    "fr/get-started"
+   ],
+   "fr_only": [
+    "en/get-started"
+   ]
+  },
+  {
+   "page": "pqc-assessment.html",
+   "en_only": [
+    "fr/pqc-assessment"
+   ],
+   "fr_only": [
+    "en/pqc-assessment"
+   ]
+  },
+  {
+   "page": "method.html",
+   "en_only": [
+    "fr/method"
+   ],
+   "fr_only": [
+    "en/method"
+   ]
+  },
+  {
+   "page": "terms.html",
+   "en_only": [
+    "fr/terms"
+   ],
+   "fr_only": [
+    "en/terms"
+   ]
+  },
+  {
+   "page": "products/xdr.html",
+   "en_only": [
+    "fr/products/xdr"
+   ],
+   "fr_only": [
+    "en/products/xdr"
+   ]
+  },
+  {
+   "page": "products/cwpp.html",
+   "en_only": [
+    "fr/products/cwpp"
+   ],
+   "fr_only": [
+    "en/products/cwpp"
+   ]
+  },
+  {
+   "page": "products/soar.html",
+   "en_only": [
+    "fr/products/soar"
+   ],
+   "fr_only": [
+    "en/products/soar"
+   ]
+  },
+  {
+   "page": "products/cloud-security.html",
+   "en_only": [
+    "fr/products/cloud-security"
+   ],
+   "fr_only": [
+    "en/products/cloud-security"
+   ]
+  },
+  {
+   "page": "products/epp.html",
+   "en_only": [
+    "fr/products/epp"
+   ],
+   "fr_only": [
+    "en/products/epp"
+   ]
+  },
+  {
+   "page": "products/api-security.html",
+   "en_only": [
+    "fr/products/api-security"
+   ],
+   "fr_only": [
+    "en/products/api-security"
+   ]
+  },
+  {
+   "page": "products/sase-zero-trust.html",
+   "en_only": [
+    "fr/products/sase-zero-trust"
+   ],
+   "fr_only": [
+    "en/products/sase-zero-trust"
+   ]
+  },
+  {
+   "page": "products/network-security.html",
+   "en_only": [
+    "fr/products/network-security"
+   ],
+   "fr_only": [
+    "en/products/network-security"
+   ]
+  },
+  {
+   "page": "products/cnapp.html",
+   "en_only": [
+    "fr/products/cnapp"
+   ],
+   "fr_only": [
+    "en/products/cnapp"
+   ]
+  },
+  {
+   "page": "products/ai-security.html",
+   "en_only": [
+    "fr/products/ai-security"
+   ],
+   "fr_only": [
+    "en/products/ai-security"
+   ]
+  },
+  {
+   "page": "products/sase.html",
+   "en_only": [
+    "fr/products/sase"
+   ],
+   "fr_only": [
+    "en/products/sase"
+   ]
+  },
+  {
+   "page": "products/ztna.html",
+   "en_only": [
+    "fr/products/ztna"
+   ],
+   "fr_only": [
+    "en/products/ztna"
+   ]
+  },
+  {
+   "page": "products/identity-security.html",
+   "en_only": [
+    "fr/products/identity-security"
+   ],
+   "fr_only": [
+    "en/products/identity-security"
+   ]
+  },
+  {
+   "page": "products/pam.html",
+   "en_only": [
+    "fr/products/pam"
+   ],
+   "fr_only": [
+    "en/products/pam"
+   ]
+  },
+  {
+   "page": "products/sd-wan.html",
+   "en_only": [
+    "fr/products/sd-wan"
+   ],
+   "fr_only": [
+    "en/products/sd-wan"
+   ]
+  },
+  {
+   "page": "products/ai-gateway.html",
+   "en_only": [
+    "fr/products/ai-gateway"
+   ],
+   "fr_only": [
+    "en/products/ai-gateway"
+   ]
+  },
+  {
+   "page": "products/ai-spm.html",
+   "en_only": [
+    "fr/products/ai-spm"
+   ],
+   "fr_only": [
+    "en/products/ai-spm"
+   ]
+  },
+  {
+   "page": "products/casb.html",
+   "en_only": [
+    "fr/products/casb"
+   ],
+   "fr_only": [
+    "en/products/casb"
+   ]
+  },
+  {
+   "page": "products/dns-protection.html",
+   "en_only": [
+    "fr/products/dns-protection"
+   ],
+   "fr_only": [
+    "en/products/dns-protection"
+   ]
+  },
+  {
+   "page": "products/secrets-management.html",
+   "en_only": [
+    "fr/products/secrets-management"
+   ],
+   "fr_only": [
+    "en/products/secrets-management"
+   ]
+  },
+  {
+   "page": "products/siem.html",
+   "en_only": [
+    "fr/products/siem"
+   ],
+   "fr_only": [
+    "en/products/siem"
+   ]
+  },
+  {
+   "page": "products/security-operations.html",
+   "en_only": [
+    "fr/products/security-operations"
+   ],
+   "fr_only": [
+    "en/products/security-operations"
+   ]
+  },
+  {
+   "page": "products/email-security.html",
+   "en_only": [
+    "fr/products/email-security"
+   ],
+   "fr_only": [
+    "en/products/email-security"
+   ]
+  },
+  {
+   "page": "products/post-quantum-scanner.html",
+   "en_only": [
+    "fr/products/post-quantum-scanner"
+   ],
+   "fr_only": [
+    "en/products/post-quantum-scanner"
+   ]
+  },
+  {
+   "page": "products/ciem.html",
+   "en_only": [
+    "fr/products/ciem"
+   ],
+   "fr_only": [
+    "en/products/ciem"
+   ]
+  },
+  {
+   "page": "products/iam.html",
+   "en_only": [
+    "fr/products/iam"
+   ],
+   "fr_only": [
+    "en/products/iam"
+   ]
+  },
+  {
+   "page": "products/ai-runtime-security.html",
+   "en_only": [
+    "fr/products/ai-runtime-security"
+   ],
+   "fr_only": [
+    "en/products/ai-runtime-security"
+   ]
+  },
+  {
+   "page": "products/ddos-protection.html",
+   "en_only": [
+    "fr/products/ddos-protection"
+   ],
+   "fr_only": [
+    "en/products/ddos-protection"
+   ]
+  },
+  {
+   "page": "products/dlp.html",
+   "en_only": [
+    "fr/products/dlp"
+   ],
+   "fr_only": [
+    "en/products/dlp"
+   ]
+  },
+  {
+   "page": "products/waf.html",
+   "en_only": [
+    "fr/products/waf"
+   ],
+   "fr_only": [
+    "en/products/waf"
+   ]
+  },
+  {
+   "page": "products/threat-intelligence.html",
+   "en_only": [
+    "fr/products/threat-intelligence"
+   ],
+   "fr_only": [
+    "en/products/threat-intelligence"
+   ]
+  },
+  {
+   "page": "products/cspm.html",
+   "en_only": [
+    "fr/products/cspm"
+   ],
+   "fr_only": [
+    "en/products/cspm"
+   ]
+  },
+  {
+   "page": "products/endpoint-xdr.html",
+   "en_only": [
+    "fr/products/endpoint-xdr"
+   ],
+   "fr_only": [
+    "en/products/endpoint-xdr"
+   ]
+  },
+  {
+   "page": "products/vulnerability-management.html",
+   "en_only": [
+    "fr/products/vulnerability-management"
+   ],
+   "fr_only": [
+    "en/products/vulnerability-management"
+   ]
+  },
+  {
+   "page": "products/ngfw.html",
+   "en_only": [
+    "fr/products/ngfw"
+   ],
+   "fr_only": [
+    "en/products/ngfw"
+   ]
+  },
+  {
+   "page": "products/attack-surface-management.html",
+   "en_only": [
+    "fr/products/attack-surface-management"
+   ],
+   "fr_only": [
+    "en/products/attack-surface-management"
+   ]
+  },
+  {
+   "page": "products/itdr.html",
+   "en_only": [
+    "fr/products/itdr"
+   ],
+   "fr_only": [
+    "en/products/itdr"
+   ]
+  },
+  {
+   "page": "products/kubernetes-container-security.html",
+   "en_only": [
+    "fr/products/kubernetes-container-security"
+   ],
+   "fr_only": [
+    "en/products/kubernetes-container-security"
+   ]
+  },
+  {
+   "page": "products/edr.html",
+   "en_only": [
+    "fr/products/edr"
+   ],
+   "fr_only": [
+    "en/products/edr"
+   ]
+  },
+  {
+   "page": "pqc/regulatory.html",
+   "en_only": [
+    "fr/pqc/regulatory"
+   ],
+   "fr_only": [
+    "en/pqc/regulatory"
+   ]
+  },
+  {
+   "page": "pqc/roadmap.html",
+   "en_only": [
+    "fr/pqc/roadmap"
+   ],
+   "fr_only": [
+    "en/pqc/roadmap"
+   ]
+  },
+  {
+   "page": "pqc/algorithms.html",
+   "en_only": [
+    "fr/pqc/algorithms"
+   ],
+   "fr_only": [
+    "en/pqc/algorithms"
+   ]
+  },
+  {
+   "page": "pqc/ai.html",
+   "en_only": [
+    "fr/pqc/ai"
+   ],
+   "fr_only": [
+    "en/pqc/ai"
+   ]
+  },
+  {
+   "page": "pqc/tutorial.html",
+   "en_only": [
+    "fr/pqc/tutorial"
+   ],
+   "fr_only": [
+    "en/pqc/tutorial"
+   ]
+  },
+  {
+   "page": "pqc/cloud.html",
+   "en_only": [
+    "fr/pqc/cloud"
+   ],
+   "fr_only": [
+    "en/pqc/cloud"
+   ]
+  },
+  {
+   "page": "pqc/faq.html",
+   "en_only": [
+    "fr/pqc/faq"
+   ],
+   "fr_only": [
+    "en/pqc/faq"
+   ]
+  },
+  {
+   "page": "pqc/finserv.html",
+   "en_only": [
+    "fr/pqc/finserv"
+   ],
+   "fr_only": [
+    "en/pqc/finserv"
+   ]
+  },
+  {
+   "page": "pqc/standards.html",
+   "en_only": [
+    "fr/pqc/standards"
+   ],
+   "fr_only": [
+    "en/pqc/standards"
+   ]
+  },
+  {
+   "page": "pqc/timeline.html",
+   "en_only": [
+    "fr/pqc/timeline"
+   ],
+   "fr_only": [
+    "en/pqc/timeline"
+   ]
+  },
+  {
+   "page": "pqc/energy.html",
+   "en_only": [
+    "fr/pqc/energy"
+   ],
+   "fr_only": [
+    "en/pqc/energy"
+   ]
+  },
+  {
+   "page": "pqc/healthcare.html",
+   "en_only": [
+    "fr/pqc/healthcare"
+   ],
+   "fr_only": [
+    "en/pqc/healthcare"
+   ]
+  },
+  {
+   "page": "industries/manufacturing.html",
+   "en_only": [
+    "fr/industries/manufacturing"
+   ],
+   "fr_only": [
+    "en/industries/manufacturing"
+   ]
+  },
+  {
+   "page": "industries/small-medium-business.html",
+   "en_only": [
+    "fr/industries/small-medium-business"
+   ],
+   "fr_only": [
+    "en/industries/small-medium-business"
+   ]
+  },
+  {
+   "page": "industries/financial-services.html",
+   "en_only": [
+    "fr/industries/financial-services"
+   ],
+   "fr_only": [
+    "en/industries/financial-services"
+   ]
+  },
+  {
+   "page": "industries/energy-utilities.html",
+   "en_only": [
+    "fr/industries/energy-utilities"
+   ],
+   "fr_only": [
+    "en/industries/energy-utilities"
+   ]
+  },
+  {
+   "page": "industries/education.html",
+   "en_only": [
+    "fr/industries/education"
+   ],
+   "fr_only": [
+    "en/industries/education"
+   ]
+  },
+  {
+   "page": "industries/transportation-logistics.html",
+   "en_only": [
+    "fr/industries/transportation-logistics"
+   ],
+   "fr_only": [
+    "en/industries/transportation-logistics"
+   ]
+  },
+  {
+   "page": "industries/retail-ecommerce.html",
+   "en_only": [
+    "fr/industries/retail-ecommerce"
+   ],
+   "fr_only": [
+    "en/industries/retail-ecommerce"
+   ]
+  },
+  {
+   "page": "industries/public-sector.html",
+   "en_only": [
+    "fr/industries/public-sector"
+   ],
+   "fr_only": [
+    "en/industries/public-sector"
+   ]
+  },
+  {
+   "page": "industries/healthcare.html",
+   "en_only": [
+    "fr/industries/healthcare"
+   ],
+   "fr_only": [
+    "en/industries/healthcare"
+   ]
+  },
+  {
+   "page": "partners/resellers-distributors.html",
+   "en_only": [
+    "fr/partners/resellers-distributors"
+   ],
+   "fr_only": [
+    "en/partners/resellers-distributors"
+   ]
+  },
+  {
+   "page": "partners/technology-alliances.html",
+   "en_only": [
+    "fr/partners/technology-alliances"
+   ],
+   "fr_only": [
+    "en/partners/technology-alliances"
+   ]
+  },
+  {
+   "page": "partners/mssp.html",
+   "en_only": [
+    "fr/partners/mssp"
+   ],
+   "fr_only": [
+    "en/partners/mssp"
+   ]
+  },
+  {
+   "page": "resources/glossary.html",
+   "en_only": [
+    "fr/resources/glossary"
+   ],
+   "fr_only": [
+    "en/resources/glossary"
+   ]
+  },
+  {
+   "page": "resources/glossary/post-quantum-cryptography.html",
+   "en_only": [
+    "fr/resources/glossary/post-quantum-cryptography"
+   ],
+   "fr_only": [
+    "en/resources/glossary/post-quantum-cryptography"
+   ]
+  },
+  {
+   "page": "resources/glossary/xdr.html",
+   "en_only": [
+    "fr/resources/glossary/xdr"
+   ],
+   "fr_only": [
+    "en/resources/glossary/xdr"
+   ]
+  },
+  {
+   "page": "resources/glossary/sse.html",
+   "en_only": [
+    "fr/resources/glossary/sse"
+   ],
+   "fr_only": [
+    "en/resources/glossary/sse"
+   ]
+  },
+  {
+   "page": "resources/glossary/owasp-top-10.html",
+   "en_only": [
+    "fr/resources/glossary/owasp-top-10"
+   ],
+   "fr_only": [
+    "en/resources/glossary/owasp-top-10"
+   ]
+  },
+  {
+   "page": "resources/glossary/nist-ir-8547.html",
+   "en_only": [
+    "fr/resources/glossary/nist-ir-8547"
+   ],
+   "fr_only": [
+    "en/resources/glossary/nist-ir-8547"
+   ]
+  },
+  {
+   "page": "resources/glossary/cwpp.html",
+   "en_only": [
+    "fr/resources/glossary/cwpp"
+   ],
+   "fr_only": [
+    "en/resources/glossary/cwpp"
+   ]
+  },
+  {
+   "page": "resources/glossary/mfa.html",
+   "en_only": [
+    "fr/resources/glossary/mfa"
+   ],
+   "fr_only": [
+    "en/resources/glossary/mfa"
+   ]
+  },
+  {
+   "page": "resources/glossary/soar.html",
+   "en_only": [
+    "fr/resources/glossary/soar"
+   ],
+   "fr_only": [
+    "en/resources/glossary/soar"
+   ]
+  },
+  {
+   "page": "resources/glossary/epp.html",
+   "en_only": [
+    "fr/resources/glossary/epp"
+   ],
+   "fr_only": [
+    "en/resources/glossary/epp"
+   ]
+  },
+  {
+   "page": "resources/glossary/harvest-now-decrypt-later.html",
+   "en_only": [
+    "fr/resources/glossary/harvest-now-decrypt-later"
+   ],
+   "fr_only": [
+    "en/resources/glossary/harvest-now-decrypt-later"
+   ]
+  },
+  {
+   "page": "resources/glossary/cnapp.html",
+   "en_only": [
+    "fr/resources/glossary/cnapp"
+   ],
+   "fr_only": [
+    "en/resources/glossary/cnapp"
+   ]
+  },
+  {
+   "page": "resources/glossary/apt.html",
+   "en_only": [
+    "fr/resources/glossary/apt"
+   ],
+   "fr_only": [
+    "en/resources/glossary/apt"
+   ]
+  },
+  {
+   "page": "resources/glossary/ml-kem.html",
+   "en_only": [
+    "fr/resources/glossary/ml-kem"
+   ],
+   "fr_only": [
+    "en/resources/glossary/ml-kem"
+   ]
+  },
+  {
+   "page": "resources/glossary/sase.html",
+   "en_only": [
+    "fr/resources/glossary/sase"
+   ],
+   "fr_only": [
+    "en/resources/glossary/sase"
+   ]
+  },
+  {
+   "page": "resources/glossary/ztna.html",
+   "en_only": [
+    "fr/resources/glossary/ztna"
+   ],
+   "fr_only": [
+    "en/resources/glossary/ztna"
+   ]
+  },
+  {
+   "page": "resources/glossary/mitre-attck.html",
+   "en_only": [
+    "fr/resources/glossary/mitre-attck"
+   ],
+   "fr_only": [
+    "en/resources/glossary/mitre-attck"
+   ]
+  },
+  {
+   "page": "resources/glossary/supply-chain-attack.html",
+   "en_only": [
+    "fr/resources/glossary/supply-chain-attack"
+   ],
+   "fr_only": [
+    "en/resources/glossary/supply-chain-attack"
+   ]
+  },
+  {
+   "page": "resources/glossary/sso.html",
+   "en_only": [
+    "fr/resources/glossary/sso"
+   ],
+   "fr_only": [
+    "en/resources/glossary/sso"
+   ]
+  },
+  {
+   "page": "resources/glossary/pam.html",
+   "en_only": [
+    "fr/resources/glossary/pam"
+   ],
+   "fr_only": [
+    "en/resources/glossary/pam"
+   ]
+  },
+  {
+   "page": "resources/glossary/cbom.html",
+   "en_only": [
+    "fr/resources/glossary/cbom"
+   ],
+   "fr_only": [
+    "en/resources/glossary/cbom"
+   ]
+  },
+  {
+   "page": "resources/glossary/bec.html",
+   "en_only": [
+    "fr/resources/glossary/bec"
+   ],
+   "fr_only": [
+    "en/resources/glossary/bec"
+   ]
+  },
+  {
+   "page": "resources/glossary/sd-wan.html",
+   "en_only": [
+    "fr/resources/glossary/sd-wan"
+   ],
+   "fr_only": [
+    "en/resources/glossary/sd-wan"
+   ]
+  },
+  {
+   "page": "resources/glossary/cryptographic-agility.html",
+   "en_only": [
+    "fr/resources/glossary/cryptographic-agility"
+   ],
+   "fr_only": [
+    "en/resources/glossary/cryptographic-agility"
+   ]
+  },
+  {
+   "page": "resources/glossary/credential-stuffing.html",
+   "en_only": [
+    "fr/resources/glossary/credential-stuffing"
+   ],
+   "fr_only": [
+    "en/resources/glossary/credential-stuffing"
+   ]
+  },
+  {
+   "page": "resources/glossary/mdr.html",
+   "en_only": [
+    "fr/resources/glossary/mdr"
+   ],
+   "fr_only": [
+    "en/resources/glossary/mdr"
+   ]
+  },
+  {
+   "page": "resources/glossary/casb.html",
+   "en_only": [
+    "fr/resources/glossary/casb"
+   ],
+   "fr_only": [
+    "en/resources/glossary/casb"
+   ]
+  },
+  {
+   "page": "resources/glossary/zero-trust.html",
+   "en_only": [
+    "fr/resources/glossary/zero-trust"
+   ],
+   "fr_only": [
+    "en/resources/glossary/zero-trust"
+   ]
+  },
+  {
+   "page": "resources/glossary/phishing.html",
+   "en_only": [
+    "fr/resources/glossary/phishing"
+   ],
+   "fr_only": [
+    "en/resources/glossary/phishing"
+   ]
+  },
+  {
+   "page": "resources/glossary/fwaas.html",
+   "en_only": [
+    "fr/resources/glossary/fwaas"
+   ],
+   "fr_only": [
+    "en/resources/glossary/fwaas"
+   ]
+  },
+  {
+   "page": "resources/glossary/swg.html",
+   "en_only": [
+    "fr/resources/glossary/swg"
+   ],
+   "fr_only": [
+    "en/resources/glossary/swg"
+   ]
+  },
+  {
+   "page": "resources/glossary/sql-injection.html",
+   "en_only": [
+    "fr/resources/glossary/sql-injection"
+   ],
+   "fr_only": [
+    "en/resources/glossary/sql-injection"
+   ]
+  },
+  {
+   "page": "resources/glossary/siem.html",
+   "en_only": [
+    "fr/resources/glossary/siem"
+   ],
+   "fr_only": [
+    "en/resources/glossary/siem"
+   ]
+  },
+  {
+   "page": "resources/glossary/ciem.html",
+   "en_only": [
+    "fr/resources/glossary/ciem"
+   ],
+   "fr_only": [
+    "en/resources/glossary/ciem"
+   ]
+  },
+  {
+   "page": "resources/glossary/iam.html",
+   "en_only": [
+    "fr/resources/glossary/iam"
+   ],
+   "fr_only": [
+    "en/resources/glossary/iam"
+   ]
+  },
+  {
+   "page": "resources/glossary/zero-day.html",
+   "en_only": [
+    "fr/resources/glossary/zero-day"
+   ],
+   "fr_only": [
+    "en/resources/glossary/zero-day"
+   ]
+  },
+  {
+   "page": "resources/glossary/botnet.html",
+   "en_only": [
+    "fr/resources/glossary/botnet"
+   ],
+   "fr_only": [
+    "en/resources/glossary/botnet"
+   ]
+  },
+  {
+   "page": "resources/glossary/ddos.html",
+   "en_only": [
+    "fr/resources/glossary/ddos"
+   ],
+   "fr_only": [
+    "en/resources/glossary/ddos"
+   ]
+  },
+  {
+   "page": "resources/glossary/dlp.html",
+   "en_only": [
+    "fr/resources/glossary/dlp"
+   ],
+   "fr_only": [
+    "en/resources/glossary/dlp"
+   ]
+  },
+  {
+   "page": "resources/glossary/mssp.html",
+   "en_only": [
+    "fr/resources/glossary/mssp"
+   ],
+   "fr_only": [
+    "en/resources/glossary/mssp"
+   ]
+  },
+  {
+   "page": "resources/glossary/waf.html",
+   "en_only": [
+    "fr/resources/glossary/waf"
+   ],
+   "fr_only": [
+    "en/resources/glossary/waf"
+   ]
+  },
+  {
+   "page": "resources/glossary/threat-intelligence.html",
+   "en_only": [
+    "fr/resources/glossary/threat-intelligence"
+   ],
+   "fr_only": [
+    "en/resources/glossary/threat-intelligence"
+   ]
+  },
+  {
+   "page": "resources/glossary/ids-ips.html",
+   "en_only": [
+    "fr/resources/glossary/ids-ips"
+   ],
+   "fr_only": [
+    "en/resources/glossary/ids-ips"
+   ]
+  },
+  {
+   "page": "resources/glossary/cspm.html",
+   "en_only": [
+    "fr/resources/glossary/cspm"
+   ],
+   "fr_only": [
+    "en/resources/glossary/cspm"
+   ]
+  },
+  {
+   "page": "resources/glossary/ransomware.html",
+   "en_only": [
+    "fr/resources/glossary/ransomware"
+   ],
+   "fr_only": [
+    "en/resources/glossary/ransomware"
+   ]
+  },
+  {
+   "page": "resources/glossary/ngfw.html",
+   "en_only": [
+    "fr/resources/glossary/ngfw"
+   ],
+   "fr_only": [
+    "en/resources/glossary/ngfw"
+   ]
+  },
+  {
+   "page": "resources/glossary/soc.html",
+   "en_only": [
+    "fr/resources/glossary/soc"
+   ],
+   "fr_only": [
+    "en/resources/glossary/soc"
+   ]
+  },
+  {
+   "page": "resources/glossary/itdr.html",
+   "en_only": [
+    "fr/resources/glossary/itdr"
+   ],
+   "fr_only": [
+    "en/resources/glossary/itdr"
+   ]
+  },
+  {
+   "page": "resources/glossary/vpn.html",
+   "en_only": [
+    "fr/resources/glossary/vpn"
+   ],
+   "fr_only": [
+    "en/resources/glossary/vpn"
+   ]
+  },
+  {
+   "page": "resources/glossary/attack-surface.html",
+   "en_only": [
+    "fr/resources/glossary/attack-surface"
+   ],
+   "fr_only": [
+    "en/resources/glossary/attack-surface"
+   ]
+  },
+  {
+   "page": "resources/glossary/edr.html",
+   "en_only": [
+    "fr/resources/glossary/edr"
+   ],
+   "fr_only": [
+    "en/resources/glossary/edr"
+   ]
+  },
+  {
+   "page": "services/security-awareness-training.html",
+   "en_only": [
+    "fr/services/security-awareness-training"
+   ],
+   "fr_only": [
+    "en/services/security-awareness-training"
+   ]
+  },
+  {
+   "page": "services/virtual-ciso.html",
+   "en_only": [
+    "fr/services/virtual-ciso"
+   ],
+   "fr_only": [
+    "en/services/virtual-ciso"
+   ]
+  },
+  {
+   "page": "services/tabletop-exercises.html",
+   "en_only": [
+    "fr/services/tabletop-exercises"
+   ],
+   "fr_only": [
+    "en/services/tabletop-exercises"
+   ]
+  },
+  {
+   "page": "services/red-team.html",
+   "en_only": [
+    "fr/services/red-team"
+   ],
+   "fr_only": [
+    "en/services/red-team"
+   ]
+  },
+  {
+   "page": "services/compromise-assessment.html",
+   "en_only": [
+    "fr/services/compromise-assessment"
+   ],
+   "fr_only": [
+    "en/services/compromise-assessment"
+   ]
+  },
+  {
+   "page": "services/incident-response.html",
+   "en_only": [
+    "fr/services/incident-response"
+   ],
+   "fr_only": [
+    "en/services/incident-response"
+   ]
+  },
+  {
+   "page": "services/mdr.html",
+   "en_only": [
+    "fr/services/mdr"
+   ],
+   "fr_only": [
+    "en/services/mdr"
+   ]
+  },
+  {
+   "page": "services/pqc-readiness.html",
+   "en_only": [
+    "fr/services/pqc-readiness"
+   ],
+   "fr_only": [
+    "en/services/pqc-readiness"
+   ]
+  },
+  {
+   "page": "services/penetration-testing.html",
+   "en_only": [
+    "fr/services/penetration-testing"
+   ],
+   "fr_only": [
+    "en/services/penetration-testing"
+   ]
+  },
+  {
+   "page": "services/soc-assessment.html",
+   "en_only": [
+    "fr/services/soc-assessment"
+   ],
+   "fr_only": [
+    "en/services/soc-assessment"
+   ]
+  },
+  {
+   "page": "solutions/cloud-migration-security.html",
+   "en_only": [
+    "fr/solutions/cloud-migration-security"
+   ],
+   "fr_only": [
+    "en/solutions/cloud-migration-security"
+   ]
+  },
+  {
+   "page": "solutions/secure-ai-adoption.html",
+   "en_only": [
+    "fr/solutions/secure-ai-adoption"
+   ],
+   "fr_only": [
+    "en/solutions/secure-ai-adoption"
+   ]
+  },
+  {
+   "page": "solutions/ot-industrial-security.html",
+   "en_only": [
+    "fr/solutions/ot-industrial-security"
+   ],
+   "fr_only": [
+    "en/solutions/ot-industrial-security"
+   ]
+  },
+  {
+   "page": "solutions/sase-adoption.html",
+   "en_only": [
+    "fr/solutions/sase-adoption"
+   ],
+   "fr_only": [
+    "en/solutions/sase-adoption"
+   ]
+  },
+  {
+   "page": "solutions/zero-trust-transformation.html",
+   "en_only": [
+    "fr/solutions/zero-trust-transformation"
+   ],
+   "fr_only": [
+    "en/solutions/zero-trust-transformation"
+   ]
+  },
+  {
+   "page": "solutions/hybrid-workforce-security.html",
+   "en_only": [
+    "fr/solutions/hybrid-workforce-security"
+   ],
+   "fr_only": [
+    "en/solutions/hybrid-workforce-security"
+   ]
+  },
+  {
+   "page": "solutions/ransomware-defense.html",
+   "en_only": [
+    "fr/solutions/ransomware-defense"
+   ],
+   "fr_only": [
+    "en/solutions/ransomware-defense"
+   ]
+  },
+  {
+   "page": "solutions/soc-modernization.html",
+   "en_only": [
+    "fr/solutions/soc-modernization"
+   ],
+   "fr_only": [
+    "en/solutions/soc-modernization"
+   ]
+  },
+  {
+   "page": "blog/zero-trust-five-phases.html",
+   "en_only": [
+    "fr/blog/zero-trust-five-phases"
+   ],
+   "fr_only": [
+    "en/blog/zero-trust-five-phases"
+   ]
+  },
+  {
+   "page": "blog/nist-ir-8547-what-changes.html",
+   "en_only": [
+    "fr/blog/nist-ir-8547-what-changes"
+   ],
+   "fr_only": [
+    "en/blog/nist-ir-8547-what-changes"
+   ]
+  },
+  {
+   "page": "blog/ransomware-defense-fundamentals.html",
+   "en_only": [
+    "fr/blog/ransomware-defense-fundamentals"
+   ],
+   "fr_only": [
+    "en/blog/ransomware-defense-fundamentals"
+   ]
+  },
+  {
+   "page": "blog/morocco-09-08-personal-data-security.html",
+   "en_only": [
+    "fr/blog/morocco-09-08-personal-data-security"
+   ],
+   "fr_only": [
+    "en/blog/morocco-09-08-personal-data-security"
+   ]
+  },
+  {
+   "page": "blog/law-05-20-vital-operator-proof.html",
+   "en_only": [
+    "fr/blog/law-05-20-vital-operator-proof"
+   ],
+   "fr_only": [
+    "en/blog/law-05-20-vital-operator-proof"
+   ]
+  },
+  {
+   "page": "blog/morocco-outsourcing-article-12-controls.html",
+   "en_only": [
+    "fr/blog/morocco-outsourcing-article-12-controls"
+   ],
+   "fr_only": [
+    "en/blog/morocco-outsourcing-article-12-controls"
+   ]
+  },
+  {
+   "page": "blog/cryptographic-inventory-where-rsa-hides.html",
+   "en_only": [
+    "fr/blog/cryptographic-inventory-where-rsa-hides"
+   ],
+   "fr_only": [
+    "en/blog/cryptographic-inventory-where-rsa-hides"
+   ]
+  },
+  {
+   "page": "blog/passi-how-to-verify-a-security-provider.html",
+   "en_only": [
+    "fr/blog/passi-how-to-verify-a-security-provider"
+   ],
+   "fr_only": [
+    "en/blog/passi-how-to-verify-a-security-provider"
+   ]
+  }
+ ],
+ "imgs_diff": [],
+ "en_leak_fr": [
+  {
+   "page": "pqc.html",
+   "words": {
+    "the": 1
+   },
+   "ctx": {
+    "the": "re 2026, la NSA, la CISA et l'Office of the National Cyber Director américain ont d"
+   }
+  },
+  {
+   "page": "platform.html",
+   "words": {
+    "the": 94,
+    "not": 74,
+    "are": 21,
+    "with": 3,
+    "which": 2,
+    "and": 10,
+    "their": 2,
+    "from": 11,
+    "this": 8,
+    "what": 2,
+    "when": 2,
+    "through": 3,
+    "after": 1,
+    "before": 5
+   },
+   "ctx": {
+    "the": " — No taint/data-flow analysis: whether the key generated reaches a long-term store",
+    "not": " generated reaches a long-term store is not determined here. derivation-name-based ",
+    "are": "-name-based — import↔manifest relations are joined by NAME equality. La discipline "
+   }
+  },
+  {
+   "page": "products/epp.html",
+   "words": {
+    "the": 1
+   },
+   "ctx": {
+    "the": "exploitation et des binaires Living-off-the-Land avant exécution. Blocage du compor"
+   }
+  },
+  {
+   "page": "pqc/ai.html",
+   "words": {
+    "the": 1
+   },
+   "ctx": {
+    "the": "njointement avec la CISA et l'Office of the National Cyber Director — a déclaré que"
+   }
+  }
+ ],
+ "desc_not_translated": [],
+ "missing_fr": [],
+ "stats": {
+  "pairs": 167,
+  "leak_pages": 4,
+  "worst_leaks": [
+   [
+    "platform.html",
+    238
+   ],
+   [
+    "pqc.html",
+    1
+   ],
+   [
+    "products/epp.html",
+    1
+   ],
+   [
+    "pqc/ai.html",
+    1
+   ]
+  ]
+ }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit UX/UI — Capture « en-home-mid » (Harch Security)\n\n## 1. CHROME\n\n**Header — CONFORME avec réserve.** Structure identique : logo à tuiles + « Harch Security », FR toggle, astérisque, « GET STARTED » (bouton noir rectangulaire, mono), tuiles loupe | menu à droite. **Défaut localisé :** la rangée de compteurs en haut (87 · 18 · 173 · 69 · 37 · 2) est **rognée verticalement** — les chiffres sont coupés à mi-hauteur par le bord supérieur de la capture/du conteneur. Si cette bande fait partie du header partagé, elle est tronquée dans son propre conteneur : c'est un défaut de structure.\n\n**Footer — NON VISIBLE** dans la capture (absent, pas cassé). Je ne peux pas valider la conformité footer ; absence ≠ anomalie de structure de page, mais la vérification est impossible sur cette capture.\n\n## 2. GRAMMAIRE\n\n- **Boutons** : « GET STARTED », « SEE THE RECORD ↗ », flèches ‹ › — rectangulaires, mono, cohérents. ✓\n- **Chips** : « All / Post-quantum / Platform / Method » — pilules subtiles bord fin, cohérentes avec le langage du site. ✓\n- **Titres** : « The signal » en display, sous-titre en sans — conforme. ✓\n- **Carte hero** : overlay sombre avec label mono (« NIST IR 8547 IS FINAL »), titre display blanc, date mono « 03 Dec 2026 », flèche — langage cohérent. ✓\n- **Accent vert acide** : réservé à la puce active « All » (soulignement). ✓\n- **Hairlines** : séparateur sous le header visible, conforme. ✓\n\n## 3. ANOMALIES CONCRÈTES LOCALISÉES\n\n1. **Section compteurs (haut du header)** : chiffres **tronqués verticalement** (87, 18, 173, 69, 37, 2 coupés à mi-hauteur). Défaut réel de lisibilité/rendu, pas cosmétique.\n2. **Section « The signal » — carte secondaire de droite** (« WHERE RSA… ») : **texte tronqué à droite** (« Cryptograp… / fraction is r… », et le card est coupé par le bord du viewport sans marge). C'est cohérent avec un carrousel peek, mais la coupe du texte en plein mot, à mi-ligne, dégrade la lecture — à valider selon l'implémentation du carrousel.\n\nRien d'autre : pas de lien brut, pas de bloc gris non stylé, pas de colonne vide, pas de chevauchement.\n\n## 4. MOBILE\n\nCapture en desktop (≈1600px), pas en 390px. Non applicable.\n\n## 5. NOTE\n\n**7/10** — grammaire visuelle parfaitement conforme et cohérente ; déduction pour la troncature des chiffres du header (défaut de rendu réel sur un élément chrome partagé) et la coupe du texte de la carte secondaire du carrousel.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796989991,
+  "id": "202612111952562edf2b31ccd54bd6",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612111952562edf2b31ccd54bd6",
+  "usage": {
+    "completion_tokens": 736,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2292,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3028
+  }
+}

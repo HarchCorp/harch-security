@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "## Audit — capture « en-pricing-mid »\n\n**1. CHROME**\nHeader : structure globalement conforme (logo tuile, GET STARTED noir, tuile loupe, tuile menu, toggle FR). MAIS il est en position flottante au-dessus du contenu et **masque partiellement un bloc de la page** (le titre « Engagement estimator » et une barre grise floue passent derrière/entre les tuiles du logo) — c'est un défaut de superposition, pas une variation de structure. Footer : non visible sur cette capture — non évaluable.\n\n**2. GRAMMAIRE**\nChips rectangulaires à coins arrondis avec état actif en encre pleine : conforme. Cartes à hairline fine : conforme. CTA noir « TALK THROUGH THE RIGHT MODEL » avec flèche ↘ dans une tuile : conforme au langage du site. Le label mono « Direction Managed + retainer » et le texte mono descriptif : conformes. Aucune couleur d'accent verte utilisée ici alors que le CTA primaire existe — cohérent avec un état intermédiaire.\n\n**3. ANOMALIES CONCRÈTES**\n- **Chevauchement majeur en haut de page** : le header flottant recouvre le titre de section « Engagement estimator » et une bande grise floue (élément blurred non identifiable) dépasse derrière/entre le logo et les tuiles du header. Lecture dégradée du titre de section.\n- **Section « Direction » (bas de la carte estimator)** : le lien **« Reset »** est un lien texte souligné brut, plaqué sous le bouton « TALK THROUGH THE RIGHT MODEL », chevauchant une hairline horizontale — élément non stylé et alignement rompu dans cette rangée.\n- **Grande zone vide** (~200px) entre la carte estimator et le titre « Engagement models » : rupture de rythme vertical non justifiée.\n- Trois cartes « Engagement models » visibles seulement par leurs icônes (bouclier, cadenas, œil) coupées par le bord bas — probablement simple effet de crop de capture, à vérifier.\n\n**4. MOBILE**\nCapture desktop — non applicable.\n\n**5. NOTE : 6,5/10**\nSystème visuel respecté, mais le chevauchement header/contenu en haut de page et le lien « Reset » orphelin non stylé sont de vrais défauts d'usage et de conformité.",
+        "reasoning_content": "Header overlaps a hairline/bloc behind it — top shows \"Engagement estimator\" title overlapping the header zone; a grey blurred bar behind logo area. Header appears floating over content with a blurred element at top-left (grey strip behind logo). That's an anomaly: header verre over a text block, blur visible, title \"Engagement estimator\" partially hidden behind header.\n\nAlso Reset link underlined raw under TALK THROUGH button, misaligned with hairline. Blank large vertical space between estimator and \"Engagement models\". Language toggle FR is raw-ish. Direction row alignment: Reset sits oddly with a hairline. Also header glass over content — content scrolls under, fine, but the title clipped.\n\nAnswer factually.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990503,
+  "id": "202612112001288b2b6776704744df",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612112001288b2b6776704744df",
+  "usage": {
+    "completion_tokens": 694,
+    "completion_tokens_details": {
+      "reasoning_tokens": 146
+    },
+    "prompt_tokens": 2284,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2978
+  }
+}

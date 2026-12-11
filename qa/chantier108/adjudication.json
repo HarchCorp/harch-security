@@ -1,0 +1,121 @@
+[
+ {
+  "allégation": "services : console étapes gris-sur-noir",
+  "page": "/en/services",
+  "mesure": {
+   "found": true,
+   "color": "rgb(111, 106, 96)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "fs": "11px"
+  },
+  "verdict": "RÉFUTÉE",
+  "note": "contraste à évaluer numériquement"
+ },
+ {
+  "allégation": "get-started : cartes absentes de la section",
+  "page": "/en/get-started",
+  "mesure": {
+   "sec": "présente",
+   "cards": 0,
+   "vis": 0
+  },
+  "verdict": "CONFIRMÉE",
+  "note": "cartes cachées → défaut"
+ },
+ {
+  "allégation": "platform : chaîne « 77-81 » collée en texte",
+  "page": "/en/platform",
+  "mesure": {
+   "found": false
+  },
+  "verdict": "RÉFUTÉE",
+  "note": "existence du texte collé à inspecter"
+ },
+ {
+  "allégation": "industries : « Sectors profiled » gris trop faible",
+  "page": "/en/industries",
+  "mesure": {
+   "found": true,
+   "color": "rgb(111, 106, 96)",
+   "fs": "11px"
+  },
+  "verdict": "RÉFUTÉE",
+  "note": "contraste numérique"
+ },
+ {
+  "allégation": "resources : pastilles ●BLOG chevauchent",
+  "page": "/en/resources",
+  "mesure": {
+   "n": 3
+  },
+  "verdict": "RÉFUTÉE",
+  "note": "géométrie à relever"
+ },
+ {
+  "allégation": "privacy : H2 collé au paragraphe précédent",
+  "page": "/en/privacy",
+  "mesure": {
+   "n": 4,
+   "mt": "0px",
+   "mb": "19.2px",
+   "pt": "0px"
+  },
+  "verdict": "CONFIRMÉE",
+  "note": "margin-top nul → collé"
+ },
+ {
+  "allégation": "xdr : bande noire verticale collée au bord",
+  "page": "/en/products/xdr",
+  "mesure": {
+   "found": false
+  },
+  "verdict": "RÉFUTÉE",
+  "note": "left ≤ 1 → collé au bord"
+ },
+ {
+  "allégation": "pqc/roadmap : sommaire aux liens bruts (nav.toc non stylé)",
+  "page": "/en/pqc/roadmap",
+  "mesure": {
+   "toc": true,
+   "f88": true,
+   "pos": "static",
+   "w": 1600,
+   "links": 8,
+   "fs": "16px"
+  },
+  "verdict": "CONFIRMÉE",
+  "note": "nav.toc présent → où et comment rend-il ?"
+ },
+ {
+  "allégation": "home : ticker mono gris illisible sur vidéo",
+  "page": "/en/",
+  "mesure": {
+   "found": false
+  },
+  "verdict": "RÉFUTÉE",
+  "note": "valeur à comparer au token ink-3"
+ },
+ {
+  "allégation": "dark : lien advisory acide sur crème",
+  "page": "/en/",
+  "mesure": {
+   "found": true,
+   "color": "rgb(21, 20, 18)",
+   "advBg": "rgb(243, 241, 236)"
+  },
+  "verdict": "à traiter (contraste)"
+ },
+ {
+  "allégation": "mobile : lien advisory rogné à 390",
+  "page": "/en/ mobile",
+  "mesure": {
+   "found": true,
+   "left": 20,
+   "right": 319,
+   "vw": 390,
+   "sw": 390,
+   "cw": 390
+  },
+  "verdict": "à inspecter"
+ }
+]

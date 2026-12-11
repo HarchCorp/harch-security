@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "## Audit — Capture « en-product-xdr-mid » (page produit XDR, milieu)\n\n**1. CHROME**\n- **Header** : structure identique au système commun (logo Harch Security à gauche, tuile FR, tuile soleil, CTA « GET STARTED » noir encre, tuiles loupe | menu à droite). Conforme.\n- **Footer** : **NON VISIBLE dans la capture**. Impossible de valider colonnes + pilules LINKEDIN/X/GITHUB + signature. C'est soit une capture tronquée, soit un footer absent — dans les deux cas, non vérifiable (défaut de preuve, pas nécessairement de structure).\n\n**2. GRAMMAIRE**\n- Accordéon « Key capabilities » : cartes rectangulaires à hairlines fines, titres en sans medium, indicateurs +/− alignés à droite, fond papier crème, encre presque noire — **cohérent** avec le langage du site.\n- CTA « GET STARTED » : noir encre, lettres espacées (mono), rectangulaire — conforme (l'accent vert acide n'apparaît pas ici, mais il est « réservé au CTA », son absence n'est pas un défaut).\n- Bouton « back to top » (flèche ↑) en bas à droite : petit rectangle hairline, cohérent.\n- Chip « FR » : conforme au pattern de tuile.\n\n**3. ANOMALIES CONCRÈTES**\n1. **Chevauchement majeur — section hero (haut de page)** : le paragraphe d'introduction du XDR (« XDR extends detection and response across security layers. Instead of separate alerts per tool, it… ») est **recouvert par le header collant**. La première ligne de texte passe DERRIÈRE la barre verre et est **illisible/tronquée**. Le titre H1 du hero est totalement masqué (on n'en voit que le paragraphe). C'est l'anomalie la plus grave : perte du titre de la page.\n2. **Grande zone vide — entre le paragraphe hero et « Key capabilities »** (≈230 px de blanc, de y≈190 à y≈360) : trou de respiration anormal, probablement un module non rendu ou un espacement hérité du contenu masqué sous le header.\n3. **Footer absent** en bas de page — la capture se termine sur le bouton ↑ sans signature/pilules. Si le footer existe réellement plus bas, ce point tombe ; sinon, c'est un défaut structurel.\n\nPas de texte tronqué ailleurs, pas de colonne vide, pas de carte cassée, pas de lien brut, contraste OK (encre sur crème, hairlines visibles).\n\n**4. MOBILE**\nCapture non fournie en 390 px — non évaluable.\n\n**5. NOTE : 6/10**\nLe cœur de page (accordéon, typo, hairlines, CTA) est parfaitement conforme au système, mais le **chevauchement header/hero qui masque le titre** et le trou vertical anormal sont des défauts bloquants de lecture, et le footer n'est pas vérifiable.",
+        "reasoning_content": "Header overlaps hero text — text cut off under header. No footer visible in capture. Anomalies: hero paragraph truncated/overlapped by sticky header, footer absent.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990041,
+  "id": "202612111953468c4235f217454173",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612111953468c4235f217454173",
+  "usage": {
+    "completion_tokens": 736,
+    "completion_tokens_details": {
+      "reasoning_tokens": 36
+    },
+    "prompt_tokens": 2287,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3023
+  }
+}

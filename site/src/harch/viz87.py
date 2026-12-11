@@ -77,8 +77,10 @@ def exposure_distribution(loc):
         bw = max(6.0, bar_max * n / maxn)
         pct = 100.0 * n / total
         out.append(
-            '<g class="viz-row viz-hit" data-viz-filter="%s" tabindex="0" '
-            'role="button" aria-label="%s: %d">' % (_esc(k), _esc(label), n))
+            '<g class="viz-row viz-hit" data-viz-filter="%s">' % _esc(k))
+        # 108 — role="button"/tabindex retirés : aucune page ne couple ces
+        # rangées à une cible interactive (DistBars) ; des boutons inertes
+        # focalisables au clavier et annoncés comme boutons étaient un mensonge d'accessibilité.
         out.append('<rect x="0" y="%d" width="%d" height="%d" fill="transparent"/>' % (y, W - 10, ROW_H - 6))
         out.append('<text class="viz-lbl" x="0" y="%d">%s</text>' % (y + 17, _esc(label)))
         out.append('<rect class="viz-bar %s" x="218" y="%d" width="%.1f" height="14" rx="1"/>'

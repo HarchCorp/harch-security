@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**1. CHROME**\n- Header : structure conforme (logo Harch Security, FR, tuile loupe, CTA « GET STARTED » encre sur fond noir, tuile menu hamburger). Cohérent avec les autres pages.\n- Footer : non visible sur la capture (non vérifiable), donc aucun écart constatable.\n- **Anomalie détectée** : la bande d'annonce en haut (« NIST IR 8547 final — RSA and ECC deprecated after 2030... ») masque partiellement le texte « read the standards » qui est tronqué par le header en dessous. C'est un défaut de superposition/hauteur de banner, pas du header lui-même.\n\n**2. GRAMMAIRE**\n- Chip « ● BLOG » : conforme (pastille verte acide + label mono en capitales espacées).\n- Titre H1 display : conforme.\n- Bouton « View all » rectangulaire encre + flèche diagonale mono : conforme.\n- Fil d'Ariane/hairline au-dessus du titre : conforme (prefixe mono « / »).\n- Méta (date — auteur · temps de lecture) en mono : conforme.\n- Double CTA bas (FREE TLS SCAN vert acide / GET STARTED encre) : conforme au système.\n\n**3. PAGE — anomalies localisées**\n- **Banner (haut, ~0–50px)** : le lien « read the standards » est tronqué/masqué par la limite inférieure de la bande. Défaut réel de rognage.\n- **Barre de progression/ligne fine sous le header** : hairline active visible, conforme.\n- Par ailleurs : **AUCUN** autre chevauchement, colonne vide, carte cassée, lien brut ou contraste illisible.\n\n**4. MOBILE (390px)**\n- Titre, chapô, méta et boutons lisibles sans zoom.\n- Seul rognage : le lien dans la banner (voir §3). Le reste n'est pas rogné.\n\n**5. NOTE : 8/10**\nSystème parfaitement respecté partout ; la seule dégradation réelle est le texte tronqué dans la bande d'annonce en haut.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990056,
+  "id": "20261211195405a4a92d1251954afc",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261211195405a4a92d1251954afc",
+  "usage": {
+    "completion_tokens": 483,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 805,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1288
+  }
+}

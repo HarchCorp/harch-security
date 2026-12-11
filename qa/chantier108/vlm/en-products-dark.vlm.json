@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "## Audit — « en-products-dark » (Produits, thème sombre)\n\n### 1. CHROME\n**Header** : structure conforme et identique au système commun — logo tuile de points + wordmark, `FR` souligné, toggle thème, `GET STARTED` en mono, tuiles loupe|menu en boutons rectangulaires bordés. Bandeau d'annonce en crème surmontant le header : cohérent avec le pattern « ADVISORY » du site.\n**Footer** : **non visible dans la capture** (le viewport s'arrête avant). Impossibilité de vérifier les colonnes, les pilules LINKEDIN/X/GITHUB et la signature → écart non imputable à la page, mais constat factuel : footer absent du rendu capturé.\n\n### 2. GRAMMAIRE\nConforme dans l'ensemble :\n- CTA vert acide réservé au bouton primaire (« Free TLS scan ») ✔\n- Bouton secondaire rectangulaire bordé (« Enter the specialized branch ») ✔\n- Eyebrow mono avec puce carrée verte (« ■ PRODUCTS », « ■ THE CHAIN… ») ✔\n- Titre display massif crème ✔, hairlines de séparation ✔, liste numérotée mono (01–05) avec flèches → ✔\n\n**Écarts de grammaire** :\n- Le lien « read the standards » du bandeau est en vert acide **sur fond crème** : le vert acide est réservé au CTA sur fond sombre ; sur crème, le contraste vert/crème est faible et il sort de la règle d'usage de l'accent. Dégradant pour la lecture du bandeau.\n- Les connecteurs ▷ entre tuiles de chaîne touchent/collent le texte des tuiles 3 (« Assessment▷ ») — rupture de respiration, non conforme au padding des cartes du système.\n\n### 3. ANOMALIES CONCRÈTES\n1. **Section « THE CHAIN EVERY DOMAIN SERVES: », tuile 5** : le texte **« Orchestration » est tronqué** (« Orchestrat… ») par le bord droit de la carte. Troncature avérée → défaut.\n2. **Même section, tuiles 3 et 4** : chevauchement visuel des connecteurs ▷ avec le texte des tuiles (« Assessment▷ », « Migration▷ ») — la flèche touche le dernier caractère → défaut.\n3. **Bandeau advisory** : lien « read the standards » vert acide sur fond crème, contraste insuffisant → défaut de lisibilité.\n4. **Footer** : absent du rendu capturé (voir §1) — non vérifiable.\n\n### 4. MOBILE\nNon applicable : la capture n'est pas à 390 px (viewport desktop ~1600 px).\n\n### 5. NOTE : **6,5 / 10**\nChrome et grammaire générale fidèles, mais : texte tronqué dans une carte du flux principal, connecteurs collés aux tuiles, lien à contraste insuffisant dans le bandeau, et footer non vérifiable — des défauts fonctionnels réels, pas cosmétiques.",
+        "reasoning_content": "Note issues: header/footer not visible in capture (footer absent — cut off). But mention structure: header identical. Issues: \"Orchestration\" tronqué dans les tuiles de chaîne; le lien \"read the standards\" dans le bandeau advisory en vert sur crème, contraste faible? Texte souligné vert acide sur fond clair — lisibilité limite. Chevron flèche verte isolé à côté du bouton \"Free TLS scan\" — orphelin? It's the arrow accent, likely part of style. The ▷ connectors touching cards (\"Assessment▷\" collé). Hairline under hero fine.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990140,
+  "id": "20261211195523bcbe8ffb540f41c3",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261211195523bcbe8ffb540f41c3",
+  "usage": {
+    "completion_tokens": 834,
+    "completion_tokens_details": {
+      "reasoning_tokens": 132
+    },
+    "prompt_tokens": 2285,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3119
+  }
+}

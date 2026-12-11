@@ -1,0 +1,145 @@
+@@@ en-home | NOTE=7.5
+1. **Ticker mono bas de hero** : texte gris sur fond vidéo sombre — **contraste insuffisant**, ligne illisible (« FIPS 203 · 204 · 205 — STANDARDIZED… »). Dégradation réelle de lecture.
+2. **Dernière ligne du ticker** (« KNOWLEDGE CENTER — 13 PAGES, EN/FR ») apparaît **rognée/dégradée en lisibilité** au bord du fondu — même cause contraste.
+3. **Bandeau : « ADVISOIRY »** — coquille, il manque le T (« ADVISORY »). Défaut factuel de texte, pas cosmétique.
+4. Flèche noire du H1 sur zone d'image sombre : contraste limite mais lisible — non pénalisé.
+@@@ en-home-mid | NOTE=7
+1. **Section compteurs (haut du header)** : chiffres **tronqués verticalement** (87, 18, 173, 69, 37, 2 coupés à mi-hauteur). Défaut réel de lisibilité/rendu, pas cosmétique.
+2. **Section « The signal » — carte secondaire de droite** (« WHERE RSA… ») : **texte tronqué à droite** (« Cryptograp… / fraction is r… », et le card est coupé par le bord du viewport sans marge). C'est cohérent avec un carrousel peek, mais la coupe du texte en plein mot, à mi-ligne, dégrade la lecture — à valider selon l'implémentation du carrousel.
+
+Rien d'autre : pas de lien brut, pas de bloc gris non stylé, pas de colonne vide, pas de chevauchement.
+@@@ en-products | NOTE=7
+(§3 non trouvé)
+@@@ en-products-mid | NOTE=5
+(§3 non trouvé)
+@@@ en-product-xdr | NOTE=7
+Trois anomalies concrètes :
+
+1. **Sous l'illustration hero (droite, ~y=497)** : légende en mono quasi illisible — texte à très faible contraste sur fond crème, apparaissant tronqué/effacé ("...PERTISE" à peine perceptible). Défaut de contraste + troncature réels.
+2. **Bord gauche, section STATUS (~y=580–750)** : bande verticale noire collée au bord de la fenêtre — élément orphelin/non stylé ou marge absente, casse l'alignement de la page.
+3. **Chaîne cryptographique, carte 5 (~y=780–850)** : libellé "Orchestrat…" tronqué par le bord droit du bloc ; les chevrons ▷ entre cartes débordent légèrement des cartes 3 et 4 (chevron collé au texte "Assessment"/"Migration"). Coupure de contenu réelle.
+@@@ en-product-xdr-mid | NOTE=6
+Pas de texte tronqué ailleurs, pas de colonne vide, pas de carte cassée, pas de lien brut, contraste OK (encre sur crème, hairlines visibles).
+
+**4. MOBILE**
+Capture non fournie en 390 px — non évaluable.
+
+**5. NOTE : 6/10**
+Le cœur de page (accordéon, typo, hairlines, CTA) est parfaitement conforme au système, mais le **chevauchement header/hero qui masque le titre** et le trou vertical anormal sont des défauts bloquants de lecture, et le footer n'est pas vérifiable.
+@@@ en-solutions | NOTE=8
+- **Section STATUS (bandeau « Scoped engagements — program shape »)** : la carte traverse **toute la largeur du viewport avec un débordement sur les bords gauche et droit** — le bloc dépasse visiblement le conteneur de la page (bord gauche à x≈0, alors que tout le contenu est aligné sur la marge ~124px). La hairline haute et basse s'étend au-delà du cadre de contenu habituel. **Défaut d'alignement réel** : rupture du gabarit de page sur une carte pleine largeur sans justification visuelle claire.
+- **Zone sous le bloc STATUS** : grande **zone vide non structurée** en bas de page (~150px+ de crème nue sans hairline de fermeture ni footer visible). Orpheline, mais pouvant être un espace d'attente avant le footer hors capture — à confirmer.
+
+Le « hub solutions + assistant 2 questions » annoncé n'apparaît pas dans le viewport capturé ; aucune carte de solution ni assistant n'est évaluable ici.
+@@@ en-services | NOTE=5
+1. **Panneau « Services by stage » (hero, colonne droite)** : les items de service sont en **gris très sombre sur fond noir** (ex. « Incident Response », « Penetration Testing », « SOC Assessment ») — **contraste illisible / quasi invisible**. C'est l'anomalie majeure de la page : les liens de service ne sont ni lisibles ni cliquables de manière perceptible.
+2. **Panneau « Services by stage »** : le premier item (« Incident Response ») apparaît **sans hairline supérieure et décalé au-dessus de son label « OPERATE »**, rompant le rythme label/item/hairline des autres groupes — alignement rompu / item orphelin en tête de liste.
+3. **Métrique hero** : « 10 SERVICES · 5 STAGES » en gris très clair sur fond crème — **contraste faible**, difficilement lisible.
+4. **Panneau sombre coupé** : la liste se termine par « ASSESS » + hairline sans contenu visible en dessous (probable troncature au pli de la capture — à vérifier, mais le groupement final semble incomplet à l'écran).
+@@@ en-services-mid | NOTE=6
+(§3 non trouvé)
+@@@ en-industries | NOTE=6.5
+1. **Panneau droit « Sectors profiled » (colonne noire) — lisibilité dégradée** : les noms de secteurs (Financial Services, Healthcare, Public Sector, etc.) sont rendus dans un **gris très faible sur fond noir** (contraste nettement insuffisant), et le label « PROFILED » en gris moyen. À l'inverse, les hairlines blanches sont plein contraste. C'est le défaut le plus concret de la page : la liste — élément fonctionnel principal du panneau — est difficilement lisible.
+2. **Panneau droit tronqué en bas** : le dernier item « Education » + sa hairline touchent le bord inférieur du bloc noir, sans padding de fermeture — la carte semble coupée.
+3. **Énorme zone vide en haut à gauche** : la colonne gauche du hero est vide sur toute la hauteur du panneau droit ; le titre « Industries » n'arrive qu'à mi-hauteur, créant un déséquilibre vertical manifeste (alignement de baseline rompu entre les deux colonnes).
+4. **« Sectors profiled »** : le libellé est décalé vers la droite et désaligné par rapport aux items en dessous (alignement à gauche rompu dans le panneau).
+@@@ en-blog | NOTE=9
+1. **Bouton « Contact us » (bloc CTA sous le titre)** : la flèche ↗ est posée sur une **pastille grise débordant à droite du bouton contour**, formant un appendice visuel qui rompt le rectangle propre du système de boutons (le « Read more » à gauche présente la même flèche mais sans pastille, créant une **incohérence entre les deux boutons jumeaux** du même groupe). Dégradé mais mineur.
+2. **Carte 2 (colonne centrale, grille articles)** : l'image (ciel orange/brume sur ville) est **quasi uniforme en haut** — les chips « OPERATIONS » / « COMPANY » encre sur fond orangé restent lisibles, mais la carte offre une zone d'image sans aucun contenu identifiable ; ce n'est pas une carte cassée, à ne pas compter comme défaut bloquant.
+3. **Recadrage bas de page** : les trois cartes sont coupées avant leur titre/date (limite de capture, pas anomalie de page).
+
+Hors point 1 : **AUCUN** chevauchement, texte tronqué, colonne vide, lien brut ou bloc non stylé.
+@@@ en-blog-article | NOTE=6.5
+1. **Élément fantôme dans le header** : traînée grise floue derrière/à droite du logo « Harch Security » (bande horizontale gris clair vers x≈150–720) — ressemble à un élément mal rendu, une image floue ou un résidu de skeleton. Défaut visible.
+2. **Contraste du sommaire** : « 1. What the report is / 2. What changed from the draft » en gris clair sur crème — faible, en limite de lisibilité, surtout pour des liens de navigation (attendus interactifs).
+3. **Colonne article très étroite** : le texte « On October 27, 2026, NIST published… » est confiné dans une colonne ~270px alors que l'espace à droite est vide — colonne droite vide/déséquilibrée par rapport à la grille habituelle (à confirmer si une sidebar est prévue plus bas, mais en l'état : gros blanc inutilisé).
+4. **Espace mort sous « View all »** : grand vide entre le CTA et la méta datée (~150px) — la zone semble inachevée, comme si un élément manquait (image de couverture ?).
+@@@ en-blog-article-mid | NOTE=6
+1. **Header (zone centrale du bandeau)** : texte de l'article visible/transparent à travers le header, avec un **bloc grisé flou non stylé** derrière « GET STARTED » — chevauchement contenu/header qui dégrade réellement la lecture de la première ligne du paragraphe.
+2. **Colonne droite** : la moitié droite de la page est entièrement vide sur toute la hauteur — si le gabarit article du site prévoit une colonne latérale (sommaire, meta, CTA), elle est **absente/vides** ; si le gabarit est mono-colonne centré, la colonne de texte est calée à gauche au lieu d'être centrée → alignement rompu par rapport au reste du système.
+@@@ en-glossary | NOTE=9
+(§3 non trouvé)
+@@@ en-resources | NOTE=6.5
+(§3 non trouvé)
+@@@ en-platform | NOTE=9
+1. **Grande zone vide sous la hairline (~section intro modules)** : entre la hairline de fermeture du hero et le paragraphe « manifeste », il y a ~90–120 px de vide, puis un très important blanc en bas de capture (~100 px sous le paragraphe). L'espacement au-dessus du paragraphe semble excessif et déséquilibré par rapport au rythme vertical du reste du site — mais cela peut être un interlignage volontaire de la section manifeste. Degré de certitude moyen.
+2. **Aucun** chevauchement, texte tronqué, carte cassée, lien brut, bloc gris ou problème de contraste. Les modules m1/m2 ne sont pas visibles dans la capture (hors du viewport), donc non auditables.
+
+Hormis le point 1 (marginal) : **AUCUN**.
+@@@ en-platform-mid | NOTE=6
+**4. MOBILE** — non applicable (capture desktop).
+
+**5. NOTE : 6/10**
+Chrome et grammaire typographique globalement conformes, mais le chevauchement du header sur le titre héro et la liste « stratified chain » rendue en texte brut collé (composant cassé) dégradent réellement la lecture et l'usage.
+@@@ en-method | NOTE=8
+(§3 non trouvé)
+@@@ en-method-mid | NOTE=6.5
+(§3 non trouvé)
+@@@ en-proof | NOTE=9
+(§3 non trouvé)
+@@@ en-pricing | NOTE=8
+(§3 non trouvé)
+@@@ en-pricing-mid | NOTE=6.5
+(§3 non trouvé)
+@@@ en-contact | NOTE=9
+(§3 non trouvé)
+@@@ en-about | NOTE=6.5
+1. **Section « What we do » (bandeau sous la hairline)** : rupture de rythme vertical — le titre « What we do » apparaît après un très grand espace vide, puis « How we work » et « Language and reach » s'enchaînent sans respiration : l'espacement entre le paragraphe de « What we do » et le titre « How we work » est quasi nul (les titres collent au paragraphe précédent). L'alignement vertical des titres de cette colonne est rompu / espacement incohérent — likely a grid/stacking bug.
+2. **Colonne droite vide** : toute la moitié droite du bloc « What we do » / « How we work » / « Language and reach » est vide sur ~1000px. Si le système prévoit une grille 2 colonnes (contenu + cartes/liens), la colonne droite est **manquante ou vide** → colonne vide = défaut.
+3. **Hiérarchie ambiguë** : « How we work » et « Language and reach » ont le même poids que « What we do » mais semblent s'empiler comme des sous-sections — risqué pour la lecture, à confirmer selon le pattern commun.
+
+Sinon : pas de chevauchement, pas de texte tronqué, pas de lien brut ni de bloc gris non stylé, contraste encre/crème bon.
+@@@ en-careers | NOTE=9
+- **Hero, zone CTA** : l'écart entre « Contact us » et « Get started » est atypique — « Contact us » (noir) comporte une flèche ↘ qui flotte à l'extérieur du bloc noir, sur le fond, comme un segment séparé ; « Get started » a sa flèche dans une tuile grise accolée. Ce traitement asymétrique (flèche détachée vs tuile accolée) rompt l'alignement du groupe de boutons — anomalie d'alignement réelle, localisée : **section Hero, ligne de CTA**.
+- **Section Details** : la capture coupe les trois cartes en bas de texte ; la 3e carte (« Disciplines ») semble plus courte mais cela reste vérifiable seulement hors capture — non signalé comme défaut.
+
+Rien d'autre : pas de chevauchement, pas de texte tronqué lisible, pas de colonne vide, pas de lien brut, pas de contraste illisible.
+@@@ en-newsroom | NOTE=8.5
+(§3 non trouvé)
+@@@ en-compliance | NOTE=8.5
+- **Zone morte sous le paragraphe intro** (section après la hairline, vers y≈460–850) : très grand vide vertical sous le paragraphe avant le titre « Frameworks », déséquilibré (la colonne de droite de l'intro est vide, mais cela peut être un choix éditorial — le vrai défaut est l'excès d'espacement, ~200px+, entre le paragraphe et le titre suivant).
+- Sinon **AUCUN** : pas de chevauchement, troncature, carte cassée, lien brut ou problème de contraste.
+@@@ en-crypto-intelligence | NOTE=9
+- **Bloc STATUS** : une barre verticale noire épaisse court sur toute la hauteur du bloc le long du bord **gauche de la page** (x=0), détachée du contenu du bloc qui démarre à la marge normale. Elle ressemble à un bord de carte dont la carte est collée au viewport sans padding — élément ambigu, probable défaut de structure (bordure orpheline hors marge).
+- **Contenu tronqué en bas de capture** : le paragraphe « The transition has dates now » est coupé en pleine phrase (« RSA, ECDSA, EdDSA and (EC)DH, at any key size, … is deprecated after 2030 and disallowed ») — c'est un artefact de capture, non un défaut de page.
+
+Hors ces deux points : AUCUN autre défaut (pas de chevauchement, pas de colonne vide, pas de lien brut, contraste lisible partout).
+@@@ en-pqc | NOTE=9
+(§3 non trouvé)
+@@@ en-pqc-roadmap | NOTE=8
+- **Section « IN THIS PAGE »** : le bloc sommaire n'est **pas stylé** — c'est une liste de liens bruts (soulignement natif, numérotation texte « 1. / 2. / 3. »), aligné sur le bord gauche extrême de la page, **hors de la gouttière de contenu** utilisée par tout le reste de la page (le titre, les boutons et la section sources sont alignés bien plus à droite). Le label « IN THIS PAGE » est lui-même collé au bord gauche, rompant l'alignement global. Défaut d'alignement + élément non stylé.
+- C'est la seule anomalie réelle détectée sur la portion visible ; le reste (hero, boutons, bloc sources) est propre, sans chevauchement ni troncature.
+@@@ en-pqc-scan | NOTE=9
+**Deux problèmes réels de rédaction/format, un de lisibilité de fin de page :**
+
+1. **Section hero — input + bouton** : le bouton « Scan this host » vert acide porte un texte en **encre noire sur fond vert acide** : contraste correct, conforme au CTA du système — non signalé.
+
+2. **Section « Reading a verdict »** : la phrase **« the three report badges, explained — click to open »** est **tronquée par le bord inférieur de la capture** (le texte est coupé à mi-hauteur des jambages). Si c'est un effet de coupe de capture uniquement, ce n'est pas un défaut de page ; mais tel que rendu, ce texte apparaît **coupé sans marge** — à vérifier, car s'il s'agit d'un vrai débordement/collage au bord de section, c'est un défaut d'espacement réel sous le titre de section.
+
+3. **Grande zone vide entre la hairline (~y=735) et « Reading a verdict »** : espace de ~100px de fond nu. Un blanc de respiration après une hairline est normal dans ce système ; la valeur reste dans l'ordre de grandeur du système — **non signalé comme anomalie**.
+
+Autre point factuel : le label « HOSTNAME TO SCAN » et le placeholder « example.com » sont en encre grise sur crème — lisibles. Le texte d'aide mono gris en dessous est petit mais lisible.
+
+**Bilan** : une seule anomalie à confirmer — la coupe du texte sous « Reading a verdict » (troncature ou espacement insuffisant). Tout le reste : **AUCUN** autre défaut de ch
+@@@ en-pqc-assessment | NOTE=8
+1. **Section « RESULT » — colonne gauche vide / déséquilibre de grille** : le bloc RESULT est indenté fortement vers la droite (~colonne 2), tandis que la section STATUS juste en dessous démarre à la marge gauche standard. Sur une même page, deux sections de même nature (label mono + titre + paragraphe) avec deux alignements verticaux différents = **alignement rompu** entre les deux sections. L'espace vide à gauche de RESULT n'est occupé par rien.
+2. **Sous le titre « Post-Quantum Exposure Assessment »** : on devine un affleurement gris derrière/au-dessus du CTA secondaire (léger rectangle plus sombre juste au-dessus de « Scan one endpoint free » et dans la zone à droite du logo header). Si c'est un artefact, à vérifier ; si c'est une carte entamée, elle est coupée et non stylée. **Faible certitude** — à contrôler au code.
+3. **Bas de capture** : le paragraphe de la section STATUS est coupé au ras (ligne tronquée visuellement) — artefact de capture probable, non imputable à la page sans la suite.
+
+Hors ces points : pas de texte tronqué réel, pas de lien brut, pas de contraste illisible (encre noire sur papier crème, CTA vert avec texte noir = lisible).
+@@@ en-get-started | NOTE=7
+(§3 non trouvé)
+@@@ en-partners | NOTE=8
+(§3 non trouvé)
+@@@ en-support | NOTE=8
+(§3 non trouvé)
+@@@ en-privacy | NOTE=7
+1. **Section « Data we collect » → « Purpose and retention »** : le titre H2 « Purpose and retention » **colle directement** au dernier paragraphe de la section précédente, sans espacement vertical (le texte « …are not stored. » touche presque le titre). Rupture de rythme éditorial, lecture confuse — on ne sait pas si la phrase appartient à la section précédente ou introduit la nouvelle.
+2. **Section « Your rights »** : même défaut — le paragraphe « Contact information is used only… » se termine et le H2 « Your rights » arrive immédiatement, sans marge. Trois titres successifs (« Purpose and retention », « Your rights », « Cookies ») sont tous anormalement serrés par rapport au grand blanc du haut de page.
+3. **Hiérarchie rompue** : l'interlignage des H2 (« Purpose and retention », « Your rights », « Cookies ») paraît plus grand que leur marge haute — les titres semblent « flotter » à l'intérieur du bloc de texte précédent. Dégradation réelle de la scannabilité d'une page légale, qui se lit précisément en scannant les sections.
+
+Le reste est propre : pas de chevauchement, pas de troncature, pas de colonne vide, pas de lien brut, contraste OK.
+@@@ en-terms | NOTE=7
+- **Section « Content »** : rupture d'alignement entre les titres H2 et leurs paragraphes. « Use », « Trademarks » et « Liability » sont plaqués immédiatement sous le paragraphe précédent, sans marge respiration et **sans hiérarchie claire** — le titre « Use » arrive collé au texte de « Content », ce qui casse le rythme éditorial. Sur « Trademarks » et « Liability », les titres semblent presque chevaucher/coller la ligne de texte au-dessus (espacement inter-bloc quasi nul). Défaut de lisibilité réel.
+- **Bas de capture** : dernière ligne du paragraphe « Liability » (« responsibility and should be validated against your own environment ») est **rognée/tronquée** par le bord — indique un scroll court ou un espace de fin insuffisant (à confirmer sur page complète).
+- **Hero** : grand vide à droite du bouton « Contact us » (colonne droite vide) — acceptable si grille éditoriale, non signalé comme défaut.

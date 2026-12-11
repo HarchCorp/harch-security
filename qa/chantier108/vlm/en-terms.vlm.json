@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit UX/UI — Capture « en-terms »\n\n## 1. CHROME\n- **Header** : structure conforme — bandeau annonce noir (ADVISORY + lien mono vert acide + croix), logo pavé + « Harch Security », bouton « GET STARTED » rectangulaire encre, tuiles loupe|menu. Identique au système commun. ✔\n- **Footer** : NON visible sur la capture (elle s'arrête avant). Je ne peux donc pas valider sa conformité — ceci est une limite de la capture, pas un défaut prouvé.\n\n## 2. GRAMMAIRE\n- Eyebrow « ■ LEGAL » en mono avec puce accent : conforme.\n- Titre display « Terms of Use » : conforme.\n- Bouton « Contact us ↘ » rectangulaire encre avec flèche : conforme au langage du site.\n- Hairline séparatrice plein-chiffré entre hero et contenu : conforme.\n- Titres de section (« Content », « Use », « Trademarks », « Liability ») en display : cohérents.\n\n## 3. ANOMALIES CONCRÈTES\n- **Section « Content »** : rupture d'alignement entre les titres H2 et leurs paragraphes. « Use », « Trademarks » et « Liability » sont plaqués immédiatement sous le paragraphe précédent, sans marge respiration et **sans hiérarchie claire** — le titre « Use » arrive collé au texte de « Content », ce qui casse le rythme éditorial. Sur « Trademarks » et « Liability », les titres semblent presque chevaucher/coller la ligne de texte au-dessus (espacement inter-bloc quasi nul). Défaut de lisibilité réel.\n- **Bas de capture** : dernière ligne du paragraphe « Liability » (« responsibility and should be validated against your own environment ») est **rognée/tronquée** par le bord — indique un scroll court ou un espace de fin insuffisant (à confirmer sur page complète).\n- **Hero** : grand vide à droite du bouton « Contact us » (colonne droite vide) — acceptable si grille éditoriale, non signalé comme défaut.\n\n## 4. MOBILE\nNon applicable — capture desktop (~1600px).\n\n## 5. NOTE : **7/10**\nChrome et grammaire globalement conformes, mais la compression verticale des titres H2 contre les paragraphes précédents dégrade réellement la lisibilité de la page légale.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990695,
+  "id": "2026121120044154f9dd8e2fa34599",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026121120044154f9dd8e2fa34599",
+  "usage": {
+    "completion_tokens": 553,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2283,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2836
+  }
+}

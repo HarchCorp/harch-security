@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit — en-blog-article (héro article blog)\n\n## 1. CHROME\n**Header : conforme en structure** — logo mots-typo + tuiles loupe|menu à droite, CTA « GET STARTED » rectangle noir, sélecteur FR souligné, hairline sous le header. Bandeau annonce noir en surcouche : cohérent avec le système (mono, accent vert sur « ADVISORY », lien vert souligné), présent uniquement sur cette page mais c'est un module contextuel, pas un écart de structure.\n**Footer : NON VISIBLE** sur la capture — impossible de confirmer l'identité structurelle (colonnes, pilules LINKEDIN/X/GITHUB, signature). À vérifier sur capture pleine page.\n\n## 2. GRAMMAIRE\n- Chip « ■ BLOG » : mono, hairline, accent vert sur le carré — conforme.\n- Titre display massif sur papier crème — conforme au système.\n- Boutons rectangulaires (« GET STARTED », « View all » + flèche) — conforme.\n- Méta en mono (« 29 November 2026 — Harch Security · 2 min read ») centrée sous hairline — conforme.\n- Sommaire « IN THIS ARTICLE » avec hairline verticale gauche — conforme.\n\n**Un point de grammaire discutable** : le bouton « View all » est gris foncé (≈ anthracite moyen), pas noir/encre comme les autres CTA du système. Si les boutons primaire du site sont encre presque noire, celui-ci est légèrement dévié — mais pas au point de casser la lecture.\n\n## 3. PAGE — anomalies concrètes\n1. **Élément fantôme dans le header** : traînée grise floue derrière/à droite du logo « Harch Security » (bande horizontale gris clair vers x≈150–720) — ressemble à un élément mal rendu, une image floue ou un résidu de skeleton. Défaut visible.\n2. **Contraste du sommaire** : « 1. What the report is / 2. What changed from the draft » en gris clair sur crème — faible, en limite de lisibilité, surtout pour des liens de navigation (attendus interactifs).\n3. **Colonne article très étroite** : le texte « On October 27, 2026, NIST published… » est confiné dans une colonne ~270px alors que l'espace à droite est vide — colonne droite vide/déséquilibrée par rapport à la grille habituelle (à confirmer si une sidebar est prévue plus bas, mais en l'état : gros blanc inutilisé).\n4. **Espace mort sous « View all »** : grand vide entre le CTA et la méta datée (~150px) — la zone semble inachevée, comme si un élément manquait (image de couverture ?).\n\n## 4. MOBILE\nNon applicable — capture desktop.\n\n## 5. NOTE : **6,5 / 10**\nLe langage visuel est respecté (chip, display, mono, hairlines, boutons), mais le header porte un artefact gris visible, le bouton « View all » dévie du noir système, le contraste des liens du sommaire est faible, et la composition laisse une colonne article trop étroite avec un vide suspect au-dessus de la méta.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990132,
+  "id": "20261211195516a037f9e0cebd4efc",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261211195516a037f9e0cebd4efc",
+  "usage": {
+    "completion_tokens": 751,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2284,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3035
+  }
+}

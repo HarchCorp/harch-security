@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit UX/UI — Capture « en-platform »\n\n## 1. CHROME\n\n**Header : CONFORME.** Bandeau avis noir en tête (label mono vert `ADVISORY` + lien « read the standards ↗ » + croix de fermeture), puis barre verre : logo dots + « Harch Security », à droite `FR` (avec soulignement activé), icône astérisque, CTA noir « GET STARTED », tuiles loupe | menu. Structure identique au système commun.\n\n**Footer : NON VISIBLE** dans la capture (la page est coupée avant). Impossible d'auditer sa conformité — absent, pas divergent.\n\n## 2. GRAMMAIRE\n\n- **Titre display** « Harch Transformation System » : même graisse/tracking que les autres pages ✔\n- **Kicker mono** « THE PLATFORM » avec puce carrée vert acide ✔ (accent bien réservé)\n- **Boutons rectangulaires** avec segment flèche détaché : « See the assessment offer » (fond vert acide + segment noir) et « Run the free scan » (fond papier + segment beige) ✔\n- **Hairlines** de séparation horizontales pleine largeur ✔\n- **Corps en sans-serif** à colonne mesurée ✔\nAucun élément hors-langage détecté.\n\n## 3. ANOMALIES CONCRÈTES\n\n1. **Grande zone vide sous la hairline (~section intro modules)** : entre la hairline de fermeture du hero et le paragraphe « manifeste », il y a ~90–120 px de vide, puis un très important blanc en bas de capture (~100 px sous le paragraphe). L'espacement au-dessus du paragraphe semble excessif et déséquilibré par rapport au rythme vertical du reste du site — mais cela peut être un interlignage volontaire de la section manifeste. Degré de certitude moyen.\n2. **Aucun** chevauchement, texte tronqué, carte cassée, lien brut, bloc gris ou problème de contraste. Les modules m1/m2 ne sont pas visibles dans la capture (hors du viewport), donc non auditables.\n\nHormis le point 1 (marginal) : **AUCUN**.\n\n## 4. MOBILE\n\nCapture non fournie en 390 px — non applicable.\n\n## 5. NOTE\n\n**9/10** — chrome conforme, grammaire visuelle impeccable, aucun défaut bloquant ; seule réserve : vertical rhythm de la section manifeste à vérifier, et footer/modules non auditables sur cette capture (non décomptés comme défauts).",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990426,
+  "id": "202612112000126b6630bfad6346fb",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612112000126b6630bfad6346fb",
+  "usage": {
+    "completion_tokens": 591,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2285,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2876
+  }
+}

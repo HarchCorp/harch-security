@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**1. CHROME**\n- Header : conforme. Bandeau advisory noir en tête, logo à gauche (grille de points + « Harch » bold / « Security » light), à droite FR souligné, astérisque, CTA noir « GET STARTED » (mono, lettres espacées), tuiles loupe et menu — structure identique au système commun.\n- Footer : NON VISIBLE dans la capture (le bas de page est coupé). Impossible de confirmer la conformité des colonnes et des pilules LINKEDIN/X/GITHUB sur cette capture.\n\n**2. GRAMMAIRE**\n- Conforme : chip « ■ KNOWLEDGE CENTER » en mono vert acide + hairline, titre display très bold encre presque noire, paragraphe sans, boutons rectangulaires (CTA vert acide + tuile flèche sombre ; bouton secondaire contour + tuile flèche grise), numérotation « 01 » en mono, hairlines de séparation, fond papier crème. Langage visuel cohérent avec le reste du site.\n- Le vert acide est réservé au CTA principal (« Scan a TLS endpoint — free ») et à la chip — usage correct.\n\n**3. PAGE — anomalies concrètes**\n- **Section 01 (« An engineering reference… »)** : titre centré alors que le corps de texte est aligné à gauche — rupture d'alignement locale, mais lisible ; à signaler si les autres pages centrent ce niveau de titre, sinon conforme.\n- Bas de capture : titre suivant tronqué (« What this ledger contains… ») — artefact de recadrage de la capture, pas un défaut de la page.\n- Sinon : **AUCUN** défaut réel (pas de chevauchement, texte tronqué, carte cassée, lien brut ni contraste illisible).\n\n**4. MOBILE**\n- Non applicable : capture en largeur desktop (~1600px), pas 390px.\n\n**5. NOTE : 9/10**\nDéduction pour le footer non vérifiable sur cette capture et l'alignement centré du titre de section 01 à confirmer contre le système commun. Aucun défaut dégradant la lecture ou l'usage.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990585,
+  "id": "20261211200254ef6a3f23e46a4ceb",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261211200254ef6a3f23e46a4ceb",
+  "usage": {
+    "completion_tokens": 485,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2281,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2766
+  }
+}

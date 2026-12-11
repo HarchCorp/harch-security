@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit UX/UI — Capture « en-home »\n\n## 1. CHROME\nConforme en structure :\n- **Bandeau d'annonce** (ADVISOIRY → voir §3) en mono, accent vert sur le label, lien « read the standards ↗ », croix de fermeture — système attendu.\n- **Header** : logo Harch Security, switch langue « FR » souligné, bouton secondaire, « GET STARTED » en bloc encre, tuiles loupe | menu séparées par hairline — identique aux autres pages.\n- **Footer** : hors capture, non évaluable.\n\n## 2. GRAMMAIRE\nGlobalement conforme :\n- Boutons rectangulaires : CTA vert acide « Scan one endpoint free » (accent réservé au CTA ✅) + bouton bordé « PQC assessment — published fees » avec tuile flèche — cohérent.\n- Typos : display pour le H1, sans pour le sous-texte, mono pour le ticker — système respecté.\n- Micro-écarts non pénalisants : la flèche du CTA vert est détachée dans une tuile sombre séparée (au lieu d'être dans le bouton), légère rupture vs. le bouton blanc voisin dont la tuile flèche est intégrée. Incohérence de construction entre les deux boutons jumeaux, sans blocage d'usage.\n\n## 3. PAGE — anomalies localisées\n1. **Ticker mono bas de hero** : texte gris sur fond vidéo sombre — **contraste insuffisant**, ligne illisible (« FIPS 203 · 204 · 205 — STANDARDIZED… »). Dégradation réelle de lecture.\n2. **Dernière ligne du ticker** (« KNOWLEDGE CENTER — 13 PAGES, EN/FR ») apparaît **rognée/dégradée en lisibilité** au bord du fondu — même cause contraste.\n3. **Bandeau : « ADVISOIRY »** — coquille, il manque le T (« ADVISORY »). Défaut factuel de texte, pas cosmétique.\n4. Flèche noire du H1 sur zone d'image sombre : contraste limite mais lisible — non pénalisé.\n\n## 4. MOBILE\nNon applicable — capture desktop, pas 390px.\n\n## 5. NOTE : **7,5/10**\nStructure et grammaire du système respectées ; pénalités : contraste illisible du ticker (2 défauts), coquille « ADVISOIRY », incohérence de construction entre les deux boutons jumeaux.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796989975,
+  "id": "2026121119524358632104f7d54a7e",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026121119524358632104f7d54a7e",
+  "usage": {
+    "completion_tokens": 572,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2290,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2862
+  }
+}

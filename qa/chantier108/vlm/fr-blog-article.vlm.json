@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**1. CHROME** — Conforme : bandeau annonce noir en tête, header verre avec logo, tuiles loupe|menu, bouton DÉMARRER et switch EN/FR identiques aux autres pages. Le footer n'est pas visible sur cette capture (page coupée), donc non vérifiable — pas d'écart constaté sur la partie visible.\n\n**2. GRAMMAIRE** — Conforme : chip « ▪ BLOG » en mono avec puce verte, titre display très lourd, bouton rectangulaire encre (« Tout voir ») avec flèche ↘, hairline séparatrice avant les métadonnées, date en mono. Rien hors système.\n\n**3. PAGE** — Anomalies concrètes :\n- **Colonne « DANS CET ARTICLE »** : le sommaire est tronqué à l'entrée 2 (« Ce qui a changé par rapport au brouillon » coupée en bas de capture — acceptable si simple crop, mais à vérifier).\n- **Bloc de texte article** : la colonne de lecture semble étroite et coupée à droite (texte « post- » hyphené au bord) — probablement crop de capture, mais la largeur de colonne (~280px) paraît très étroite pour un corps d'article ; à confirmer sur capture pleine page.\n- La ligne « Tout voir ↘ » sous le chapô d'un **article** est une anomalie sémantique : ce CTA « Tout voir » (retour à la liste du blog) est le CTA d'une page index, pas d'un article — il est ici orphelin de contexte et sa cible est ambiguë.\nHors cela : AUCUN chevauchement, texte illisible ou élément non stylé.\n\n**4. MOBILE** — Non applicable (capture desktop, pas 390px).\n\n**5. NOTE : 8/10** — Chrome et grammaire parfaitement conformes ; points déduits pour le CTA « Tout voir » hors contexte et la largeur de colonne de lecture à confirmer.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990001,
+  "id": "202612111953122c278d84452040d5",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612111953122c278d84452040d5",
+  "usage": {
+    "completion_tokens": 452,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2280,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2732
+  }
+}

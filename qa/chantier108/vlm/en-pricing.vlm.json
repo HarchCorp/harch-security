@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**1. CHROME — Conforme.**\n- Bandeau advisory noir en haut (libellé vert mono + lien mono « read the standards ↗ » + croix) : structure classique du site.\n- Header : logo grille + « Harch Security », commutateur FR souligné, astérisque, bouton noir « GET STARTED », tuiles loupe|menu séparées par hairline : identique aux autres pages.\n- Footer : non visible sur la capture — non évaluable sur cette vue, mais rien d'anormal dans la partie visible.\n\n**2. GRAMMAIRE — Conforme.**\n- Eyebrow mono avec puce carrée verte (« HOW TO ENGAGE WITH US »), titre display massif, hairlines pleine largeur séparant les sections, boutons rectangulaires à carreau flèche (CTA vert acide + secondaire contour), bloc « FIRST PUBLISHED FEE » en mono avec filet vertical vert à gauche : tout respecte le langage commun.\n\n**3. ANOMALIES :**\n\n- **Section « Introduction » (paragraphe sous la 2ᵉ hairline)** : le texte est confiné à une colonne étroite (~50 % de largeur) alors que la section suivante occupe toute la largeur du cadre — déséquilibre de composition avec un important vide à droite, mais c'est un choix éditorial plausible, pas un défaut bloquant. À surveiller, non pénalisé.\n- **Vide vertical excessif** entre la hairline (~y 458) et le paragraphe (~y 560), puis entre le paragraphe et le bloc « FIRST PUBLISHED FEE » (~200 px de blanc). Sur une page « pricing », l'estimateur annoncé semble absent de la capture — si la page est tronquée, non évaluable ; si le blanc est réel, c'est un défaut de densité.\n- **Bouton « Book the Baseline tier »** : le texte est légèrement serré contre le bord gauche du bloc vert ; l'icône ↗ en carreau noir adjacent est correcte. Mineur.\n\nRien de tronqué, aucun chevauchement, aucun lien brut, aucun contraste illisible.\n\n**4. MOBILE :** capture non fournie à 390 px — non évaluable.\n\n**5. NOTE : 8/10.**\nSystème strictement respecté ; la perte vient du vide vertical important et de la colonne de texte étroite qui créent une impression de page à moitié remplie entre le hero et le bloc de tarifs.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990488,
+  "id": "20261211200116e1b24afbe5da43f9",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261211200116e1b24afbe5da43f9",
+  "usage": {
+    "completion_tokens": 568,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2285,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2853
+  }
+}

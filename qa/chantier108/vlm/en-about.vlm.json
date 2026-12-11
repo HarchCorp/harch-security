@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit « en-about » — Harch Security\n\n## 1. CHROME\nHeader : conforme à la structure décrite (logo dots + wordmark, tuile FR, astérisque, CTA noir « GET STARTED », tuiles loupe | menu sur fond verre). ✅\nFooter : **non visible sur la capture** (le fold s'arrête sur « Language and reach »). Impossible à auditer — à vérifier sur capture pleine page.\n\n## 2. GRAMMAIRE\n- Eyebrow mono avec puce verte « ■ COMPANY » ✅ conforme au système.\n- Titre display très lourd, corps sans ✅.\n- Bandeau supérieur mono noir avec lien vert acide « read the standards ↗ » ✅ cohérent.\n- Boutons rectangulaires « Contact us » / « Get started » avec flèches ↘ ✅.\n- Hairlines de séparation de sections présentes ✅.\n- Global : langage visuel homogène.\n\n## 3. PAGE — anomalies localisées\n1. **Section « What we do » (bandeau sous la hairline)** : rupture de rythme vertical — le titre « What we do » apparaît après un très grand espace vide, puis « How we work » et « Language and reach » s'enchaînent sans respiration : l'espacement entre le paragraphe de « What we do » et le titre « How we work » est quasi nul (les titres collent au paragraphe précédent). L'alignement vertical des titres de cette colonne est rompu / espacement incohérent — likely a grid/stacking bug.\n2. **Colonne droite vide** : toute la moitié droite du bloc « What we do » / « How we work » / « Language and reach » est vide sur ~1000px. Si le système prévoit une grille 2 colonnes (contenu + cartes/liens), la colonne droite est **manquante ou vide** → colonne vide = défaut.\n3. **Hiérarchie ambiguë** : « How we work » et « Language and reach » ont le même poids que « What we do » mais semblent s'empiler comme des sous-sections — risqué pour la lecture, à confirmer selon le pattern commun.\n\nSinon : pas de chevauchement, pas de texte tronqué, pas de lien brut ni de bloc gris non stylé, contraste encre/crème bon.\n\n## 4. MOBILE\nNon applicable (capture desktop ~1600px).\n\n## 5. NOTE\n**6,5/10** — chrome et grammaire conformes, mais la section centrale présente une colonne droite vide et un espacement vertical rompu entre les titres, ce qui dégrade réellement la structure de lecture. Footer non vérifiable.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990527,
+  "id": "202612112001550cda37d1b01a444b",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612112001550cda37d1b01a444b",
+  "usage": {
+    "completion_tokens": 615,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2279,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2894
+  }
+}

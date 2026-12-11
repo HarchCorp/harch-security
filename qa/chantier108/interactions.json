@@ -1,0 +1,363 @@
+{
+ "results": [
+  {
+   "system": "theme",
+   "page": "/en/support",
+   "name": "bascule sombre",
+   "ok": true,
+   "detail": "light → dark"
+  },
+  {
+   "system": "theme",
+   "page": "/en/support",
+   "name": "retour clair",
+   "ok": true,
+   "detail": "light"
+  },
+  {
+   "system": "theme",
+   "page": "/en/support",
+   "name": "persistance rechargement",
+   "ok": true,
+   "detail": "dark"
+  },
+  {
+   "system": "advisory",
+   "page": "/en/support",
+   "name": "fermeture",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "system": "advisory",
+   "page": "/en/support",
+   "name": "reste fermée après rechargement",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "system": "nav",
+   "page": "/en/support",
+   "name": "ouverture overlay",
+   "ok": true,
+   "detail": "{'open': True, 'hidden': 'false', 'exp': 'true'}"
+  },
+  {
+   "system": "nav",
+   "page": "/en/support",
+   "name": "Échap referme",
+   "ok": true,
+   "detail": "{'open': False, 'hidden': 'true'}"
+  },
+  {
+   "system": "nav",
+   "page": "/en/support",
+   "name": "lien navigue",
+   "ok": true,
+   "detail": "/en/pqc → http://127.0.0.1:8088/en/pqc"
+  },
+  {
+   "system": "search",
+   "page": "/en/support",
+   "name": "ouverture + focus (≤2 s)",
+   "ok": true,
+   "detail": "{'hidden': False, 'focused': True, 'ae': 'INPUT.search-input'}"
+  },
+  {
+   "system": "search",
+   "page": "/en/support",
+   "name": "résultats pour « quantum »",
+   "ok": true,
+   "detail": "12"
+  },
+  {
+   "system": "search",
+   "page": "/en/support",
+   "name": "Échap referme",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "system": "to-top",
+   "page": "/en/support",
+   "name": "apparaît au scroll",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "system": "to-top",
+   "page": "/en/support",
+   "name": "remonte en haut",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "system": "rotor",
+   "page": "/en",
+   "name": "le mot cycle (hero visible)",
+   "ok": true,
+   "detail": "'security' → 'published'"
+  },
+  {
+   "system": "carrousel",
+   "page": "/en",
+   "name": "flèche suivante avance",
+   "ok": true,
+   "detail": "0 → 1123"
+  },
+  {
+   "system": "carrousel",
+   "page": "/en",
+   "name": "flèche précédente revient",
+   "ok": true,
+   "detail": "1123 → 0"
+  },
+  {
+   "system": "carrousel",
+   "page": "/en",
+   "name": "chip filtre (pqc)",
+   "ok": true,
+   "detail": "{'pressed': 'true', 'matching': 2, 'hiddenOthers': 1, 'total': 3}"
+  },
+  {
+   "system": "amb-pause",
+   "page": "/en",
+   "name": "bouton pause fonctionne",
+   "ok": true,
+   "detail": "playing=True paused=True"
+  },
+  {
+   "system": "viz-filter",
+   "page": "/en",
+   "name": "rangées non interactives (correctif 108)",
+   "ok": true,
+   "detail": "{'role': None, 'tabindex': None}"
+  },
+  {
+   "system": "widget-blog",
+   "page": "/en",
+   "name": "fermeture du dock",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "system": "reveal",
+   "page": "/en",
+   "name": "révélation au scroll",
+   "ok": true,
+   "detail": "{'rv': True, 'live': 1, 'past': 1}"
+  },
+  {
+   "system": "sw-index",
+   "page": "/en",
+   "name": "rangées activées à l'arrivée",
+   "ok": true,
+   "detail": "5"
+  },
+  {
+   "system": "console",
+   "page": "/en",
+   "name": "zéro erreur console",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "system": "m1",
+   "page": "platform",
+   "name": "recherche filtre les rangées",
+   "ok": true,
+   "detail": "'87 / 87 rows · 1/5' → '23 / 87 rows · « rsa » · 1/2'"
+  },
+  {
+   "system": "m1",
+   "page": "platform",
+   "name": "pagination change les rangées",
+   "ok": true,
+   "detail": "'algo:ec-256' → 'sys:lab-root-of-trust'"
+  },
+  {
+   "system": "m2",
+   "page": "platform",
+   "name": "arête cliquée → preuve",
+   "ok": true,
+   "detail": "{'hidden': False, 'txt': 'edge proofrelationdep:93e6993b9b01endpointsasset:lab://certs'}"
+  },
+  {
+   "system": "m2",
+   "page": "platform",
+   "name": "chemin sélectionné",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "system": "m2",
+   "page": "platform",
+   "name": "case inférés",
+   "ok": true,
+   "detail": "{'checked': True}"
+  },
+  {
+   "system": "m3",
+   "page": "platform",
+   "name": "étape suivante",
+   "ok": true,
+   "detail": "stage 2/6"
+  },
+  {
+   "system": "m4",
+   "page": "platform",
+   "name": "filtre readiness",
+   "ok": true,
+   "detail": "{'pressed': 'true', 'cards': 37}"
+  },
+  {
+   "system": "cform",
+   "page": "contact",
+   "name": "validation soumission vide",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "system": "cform",
+   "page": "contact",
+   "name": "soumission /api/lead (mock) → confirmation",
+   "ok": true,
+   "detail": "Request receivedYour request reached our response queue — a member of the team replies within one business day. Keep the tracking reference below.Tracking reference —Keep this reference and quote it in your exchanges with us: it ties your request to its context, with no account and no stored data.Em"
+  },
+  {
+   "system": "cform",
+   "page": "/fr/contact",
+   "name": "validation en français",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "system": "est",
+   "page": "pricing",
+   "name": "l'estimateur rend un montant",
+   "ok": true,
+   "detail": "Managed + retainerA continuous base (managed service) plus a pre-agreed crisis capacity (retainer) — the combination mos"
+  },
+  {
+   "system": "gl",
+   "page": "glossary",
+   "name": "recherche filtre",
+   "ok": true,
+   "detail": "50 terms shown → 6 terms shown"
+  },
+  {
+   "system": "gl",
+   "page": "glossary",
+   "name": "filtre lettre",
+   "ok": true,
+   "detail": "8 terms shown"
+  },
+  {
+   "system": "gl",
+   "page": "glossary",
+   "name": "filtre catégorie",
+   "ok": true,
+   "detail": "0 terms shown"
+  },
+  {
+   "system": "blog",
+   "page": "blog",
+   "name": "recherche filtre",
+   "ok": true,
+   "detail": "9 articles → 3 / 9 articles"
+  },
+  {
+   "system": "blog",
+   "page": "blog",
+   "name": "catégorie filtre",
+   "ok": true,
+   "detail": "9 / 9 articles"
+  },
+  {
+   "system": "lib",
+   "page": "resources",
+   "name": "recherche filtre",
+   "ok": true,
+   "detail": "53 resources shown → 1 resources shown"
+  },
+  {
+   "system": "sol-filter",
+   "page": "solutions",
+   "name": "filtre masque les cartes",
+   "ok": true,
+   "detail": "8 → 3 {'on': 'access'}"
+  },
+  {
+   "system": "v26-wizard",
+   "page": "solutions",
+   "name": "option → recommandation",
+   "ok": true,
+   "detail": "Your recommended solutions, recounted: zero-trust-transformation · 2 hybrid-workforce-security · 2"
+  },
+  {
+   "system": "jr",
+   "page": "services",
+   "name": "étape jr cliquable",
+   "ok": true,
+   "detail": "{'on': True}"
+  },
+  {
+   "system": "sec-chips",
+   "page": "industries",
+   "name": "onglet switch",
+   "ok": true,
+   "detail": "{'panes': 9, 'vis': 1}"
+  },
+  {
+   "system": "xp",
+   "page": "products",
+   "name": "bascule de vue",
+   "ok": true,
+   "detail": "{'view': 'az', 'sel': 'true'}"
+  },
+  {
+   "system": "v26-copy",
+   "page": "proof",
+   "name": "copie → état copié",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "system": "carrousel",
+   "page": "/en mobile",
+   "name": "flèches cachées en mobile",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "system": "carrousel",
+   "page": "/en mobile",
+   "name": "piste balayable au doigt",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "system": "nav",
+   "page": "/en mobile",
+   "name": "menu ouvre en mobile",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "system": "mobile",
+   "page": "/en",
+   "name": "aucun débordement 390",
+   "ok": true,
+   "detail": "[390, 390]"
+  },
+  {
+   "system": "langue",
+   "page": "method",
+   "name": "switch EN→FR conserve la page",
+   "ok": true,
+   "detail": "http://127.0.0.1:8088/fr/method"
+  }
+ ],
+ "ok": 51,
+ "total": 51
+}

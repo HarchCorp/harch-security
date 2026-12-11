@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit UX/UI — Capture « en-pqc-assessment »\n\n## 1. CHROME\n\n**Header : conforme à la structure commune.** Bandeau advisory noir en tête (label vert acide + lien mono + croix de fermeture), puis barre verre : logo dot-matrix + « Harch Security », à droite toggle FR (encadré, souligné), icône accessibilité, bouton rectangulaire noir « GET STARTED », et le duo de tuiles loupe | menu. Structure identique aux autres pages.\n\n**Footer : NON VISIBLE** sur la capture (le bas de page n'est pas inclus). Je ne peux donc pas attester sa conformité — c'est une limite de la capture, pas un défaut démontré de la page.\n\n## 2. GRAMMAIRE\n\n- **Chip/eyebrow** « FIXED-FEE ASSESSMENT » : mono, lettres espacées, puce carrée verte acide → conforme au langage du site.\n- **Titre display** « Post-Quantum Exposure Assessment » : graisse display du système, échelle correcte.\n- **CTA primaire** vert acide rectangulaire avec bloc flèche → conforme (accent réservé au CTA respecté).\n- **CTA secondaire** fond papier + bloc flèche → conforme.\n- **Lien mono souligné** « View the three tiers ↘ » → conforme au style mono du site.\n- **Hairlines** séparant les sections RESULT / STATUS → présentes et cohérentes.\n- **Labels mono** « RESULT », « STATUS » → conformes.\n\nLe langage visuel est homogène. Pas de corps étranger détecté.\n\n## 3. ANOMALIES CONCRÈTES LOCALISÉES\n\n1. **Section « RESULT » — colonne gauche vide / déséquilibre de grille** : le bloc RESULT est indenté fortement vers la droite (~colonne 2), tandis que la section STATUS juste en dessous démarre à la marge gauche standard. Sur une même page, deux sections de même nature (label mono + titre + paragraphe) avec deux alignements verticaux différents = **alignement rompu** entre les deux sections. L'espace vide à gauche de RESULT n'est occupé par rien.\n2. **Sous le titre « Post-Quantum Exposure Assessment »** : on devine un affleurement gris derrière/au-dessus du CTA secondaire (léger rectangle plus sombre juste au-dessus de « Scan one endpoint free » et dans la zone à droite du logo header). Si c'est un artefact, à vérifier ; si c'est une carte entamée, elle est coupée et non stylée. **Faible certitude** — à contrôler au code.\n3. **Bas de capture** : le paragraphe de la section STATUS est coupé au ras (ligne tronquée visuellement) — artefact de capture probable, non imputable à la page sans la suite.\n\nHors ces points : pas de texte tronqué réel, pas de lien brut, pas de contraste illisible (encre noire sur papier crème, CTA vert avec texte noir = lisible).\n\n## 4. MOBILE\n\nCapture en desktop (~1600px), pas en 390px → **non applicable**.\n\n## 5. NOTE\n\n**8/10.**\n\nDéductions : le décalage d'alignement RESULT vs STATUS (défaut de grille réel sur une page par ailleurs très conforme) ; incertitude sur l'affleurement gris près des CTA ; footer non vérifiable sur cette capture.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990632,
+  "id": "20261211200336845b37e6513a4934",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261211200336845b37e6513a4934",
+  "usage": {
+    "completion_tokens": 783,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2284,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3067
+  }
+}

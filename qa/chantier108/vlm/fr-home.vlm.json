@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**1. CHROME — Conforme.**\n- Bandeau conseil (label mono « CONSEIL » + lien mono vert + croix de fermeture) : structure standard.\n- Header : logo (grille de points + « Harch Security »), bascule EN soulignée, icône thème, CTA noir « DÉMARRER », tuiles loupe|menu — identique au système commun.\n- Footer non visible sur cette capture (hero plein écran) — je ne peux donc pas le valider ici, mais rien d'incohérent n'est détecté dans le chrome visible.\n\n**2. GRAMMAIRE — Conforme.**\n- CTA vert acide rectangulaire « Scanner un point de terminal » avec flèche ↘ : bien réservé à l'action primaire.\n- CTA secondaire en contour + bloc flèche grise : même grammaire rectangulaire que le reste du site.\n- Ligne mono décorative en bas du hero (« FIPS 203… / SCAN TLS GRATUIT… / CENTRE DE CONNAISSANCES — 13 PAGES ») : typographie mono cohérente avec le système.\n- Titre display en bas de casse géant : cohérent avec la typo display du système.\n\n**3. PAGE — Anomalies localisées :**\n\n- **Hero, bas de section (~y 810–860) : lisibilité dégradée.** Les lignes mono décoratives sur fond photo (zone ville/brume claire) ont un contraste très faible — « FIPS 203 · 204 · 205 — NORMALISÉES → SCAN TLS GRATUIT → PRÉ-CRYPTÉ » devient à peine lisible. Défaut réel de lecture, pas cosmétique.\n- **Hero, ligne « des normes FIPS… » (~y 640) : le texte blanc court sur une zone photo très contrastée (bâtiments clairs à droite) ; la partie droite de la ligne est moins lisible que la gauche.** Mineur mais réel.\n- Bouton flèche ↘ du CTA « Évaluation PQC » : la flèche est sur pastille grise légèrement détachée — cohérent avec le pattern décrit, non signalé comme défaut.\n\nSinon : **AUCUN** chevauchement, texte tronqué, colonne vide, carte cassée ou lien brut.\n\n**4. MOBILE — Non applicable** (capture desktop, pas 390px).\n\n**5. NOTE : 8/10.**\nSystème respecté sur le chrome et la grammaire visuelle ; déduction pour le contraste insuffisant des lignes mono et du sous-titre sur la photo (défaut de lecture réel en bas de hero), et footer non vérifiable sur cette capture.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796989977,
+  "id": "202612111952442a9618bf13b14dac",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612111952442a9618bf13b14dac",
+  "usage": {
+    "completion_tokens": 605,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2279,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2884
+  }
+}

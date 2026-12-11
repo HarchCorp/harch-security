@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit UX/UI — page Careers (Harch Security)\n\n## 1. CHROME\n- **Bandeau d'annonce** (ADVIZORY, mono, lien vert acide, croix de fermeture) : structure cohérente avec le système.\n- **Header** : logo « Harch Security » (grille de points + wordmark), tuile **FR** soulignée, astérisque/soleil, bouton noir rectangulaire **GET STARTED**, tuiles loupe et menu — identiques en structure aux autres pages. ✔\n- **Footer** : non visible sur cette capture (hors viewport) — non évaluable, mais rien n'indique un écart.\n\n**Verdict : conforme, aucun écart de structure.**\n\n## 2. GRAMMAIRE VISUELLE\n- Eyebrow « ▪ COMPANY » en mono espacé avec puce verte acide : conforme.\n- H1 « Careers » en display massif : conforme.\n- Boutons rectangulaires (Contact us / Get started) avec flèche ↘ : conforme au langage CTA du site.\n- Accent vert acide réservé au CTA et au lien du bandeau : conforme.\n- Hairlines de séparation de sections (ligne au-dessus de « Details ») : conforme.\n- Cartes bordées, fond papier, icônes fines en ligne : conforme.\n- Typo sans pour le corps, mono pour les labels : conforme.\n\n**Verdict : grammaire respectée.**\n\n## 3. ANOMALIES CONCRÈTES\n- **Hero, zone CTA** : l'écart entre « Contact us » et « Get started » est atypique — « Contact us » (noir) comporte une flèche ↘ qui flotte à l'extérieur du bloc noir, sur le fond, comme un segment séparé ; « Get started » a sa flèche dans une tuile grise accolée. Ce traitement asymétrique (flèche détachée vs tuile accolée) rompt l'alignement du groupe de boutons — anomalie d'alignement réelle, localisée : **section Hero, ligne de CTA**.\n- **Section Details** : la capture coupe les trois cartes en bas de texte ; la 3e carte (« Disciplines ») semble plus courte mais cela reste vérifiable seulement hors capture — non signalé comme défaut.\n\nRien d'autre : pas de chevauchement, pas de texte tronqué lisible, pas de colonne vide, pas de lien brut, pas de contraste illisible.\n\n## 4. MOBILE (390px)\nCapture non fournie en 390px — non évaluable.\n\n## 5. NOTE\n**9/10** — système parfaitement respecté ; seule retenue : la flèche détachée du bouton « Contact us » au hero, qui désaligne le groupe CTA par rapport au motif « bouton + tuile flèche » utilisé ailleurs (Get started).",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990541,
+  "id": "20261211200208554d28436bbb425a",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261211200208554d28436bbb425a",
+  "usage": {
+    "completion_tokens": 647,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2281,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2928
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit UX/UI — Capture « fr-contact » (Harch Security)\n\n## 1. CHROME\n**Header : conforme à la structure système.** Bandeau conseil noir en tête (label mono vert acide « CONSEIL », lien souligné pointillé « lire les normes ↗ », croix de fermeture), puis header clair : logo pointillés + « Harch Security », à droite bascule « EN » souligné, icône thème, CTA noir rectangulaire « DÉMARRER », tuiles loupe|menu accolées. Structure identique au reste du site. ✅\n\n**Footer : NON VISIBLE sur la capture** (coupée avant le bas de page). Impossible de certifier la conformité (colonnes + pilules LINKEDIN/X/GITHUB + signature). Constat factuel : absence de preuve, pas de défaut démontré.\n\n## 2. GRAMMAIRE\n- Boutons rectangulaires sans radius : « Nous contacter » (encre pleine) et « Démarrer » (contour) — cohérents. ✅\n- Chip/kicker « ■ ENTREPRISE » en mono avec puce verte acide — conforme au système. ✅\n- Typo display pour « Contact » et « Canaux », sans pour le corps — conforme. ✅\n- Hairlines : filet horizontal entre hero et section Canaux, bordures fines des cartes — conformes. ✅\n- Cartes à icône contour (bouclier, cadenas) + titre gras + corps gris — langage visuel du système. ✅\n- Le lien mono souligné « lire les normes » du bandeau — conforme.\n- **Nuance** : le bandeau conseil utilise le vert acide sur noir, usage cohérent (non-CTA informatif), pas de dérive.\n\n## 3. ANOMALIES CONCRÈTES LOCALISÉES\n- **Section « Canaux » (bas de capture)** : la **troisième carte est tronquée par le bord bas de la capture** (« ALLER DIRECTEMENT AU BON ENDROIT » visible coupé à mi-hauteur). Sur la capture seule c'est un artefact de recadrage, mais **aucune marge de sécurité ne permet de valider** la carte — signalé comme non vérifiable, pas comme défaut prouvé.\n- **Section hero, rangée de boutons** : le bouton « Démarrer » (contour) et sa tuile flèche « ↘ » adjacente présentent une **séparation grise visible entre les deux segments** (jointure plus claire entre le bouton et sa tuile), là où « Nous contacter ↘ » est parfaitement continu. Micro-incohérence d'assemblage des tuiles flèche — légère, mais localisée et réelle.\n- Sinon : pas de chevauchement, pas de texte tronqué dans les cartes visibles, pas de colonne vide, pas de lien brut non stylé, pas de contraste illisible (texte gris sur crème reste lisible).\n\n## 4. MOBILE\nNon applicable — la capture n'est pas en 390px (viewport desktop large).\n\n## 5. NOTE /10\n\n**8,5 / 10**\n\n- Header et grammaire visuelle : conformes au système.\n- Déduction : jointure grise anormale entre le bouton « Démarrer » et sa tuile flèche (−0,5) ; footer non vérifiable sur cette capture (−0,5 de certitude d'audit) ; carte basse tronquée non vérifiable (non pénalisée, artefact de recadrage).",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990017,
+  "id": "202612111953211eaedfd36c824b5f",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612111953211eaedfd36c824b5f",
+  "usage": {
+    "completion_tokens": 804,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2279,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3083
+  }
+}

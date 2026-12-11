@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit UX/UI — Capture « en-solutions »\n\n## 1. CHROME\n- **Header** : conforme à la structure du site — bandeau advisory noir en haut (label vert acide + lien mono souligné), logo à gauche, à droite : sélecteur FR, astérisque décoratif, CTA « GET STARTED » noir rectangulaire, tuiles loupe|menu jumelées. Aucun écart.\n- **Footer** : **NON VISIBLE** sur la capture. Impossible d'en attester la conformité ; ce n'est pas un défaut constaté, mais l'absence de preuve est notée.\n\n## 2. GRAMMAIRE\n- Eyebrow vert acide + label mono (« SOLUTIONS ») : conforme.\n- Titre display quasi noir sur papier crème : conforme.\n- CTA principal vert acide rectangulaire avec bloc flèche joint : conforme au système.\n- CTA secondaire « Learn more » outline + bloc flèche : conforme (poussée réutilisée sur les deux boutons).\n- Hairlines pleine largeur délimitant la section STATUS : conformes.\n- Cartes/blocs : langage visuel cohérent. **Rien à signaler.**\n\n## 3. ANOMALIES CONCRÈTES\n\n- **Section STATUS (bandeau « Scoped engagements — program shape »)** : la carte traverse **toute la largeur du viewport avec un débordement sur les bords gauche et droit** — le bloc dépasse visiblement le conteneur de la page (bord gauche à x≈0, alors que tout le contenu est aligné sur la marge ~124px). La hairline haute et basse s'étend au-delà du cadre de contenu habituel. **Défaut d'alignement réel** : rupture du gabarit de page sur une carte pleine largeur sans justification visuelle claire.\n- **Zone sous le bloc STATUS** : grande **zone vide non structurée** en bas de page (~150px+ de crème nue sans hairline de fermeture ni footer visible). Orpheline, mais pouvant être un espace d'attente avant le footer hors capture — à confirmer.\n\nLe « hub solutions + assistant 2 questions » annoncé n'apparaît pas dans le viewport capturé ; aucune carte de solution ni assistant n'est évaluable ici.\n\n## 4. MOBILE\nCapture non mobile (viewport desktop ~1600px) — non applicable.\n\n## 5. NOTE\n**8/10** — header et grammaire typographique irréprochables ; le débordement pleine largeur non aligné du bloc STATUS et l'absence de footer vérifiable coûtent des points.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990054,
+  "id": "202612111954016d12e83f3ed3444c",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612111954016d12e83f3ed3444c",
+  "usage": {
+    "completion_tokens": 589,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2285,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2874
+  }
+}

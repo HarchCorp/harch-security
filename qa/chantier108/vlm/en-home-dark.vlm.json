@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**Audit — Capture « en-home-dark »**\n\n**1. CHROME**\n- Header : conforme au système commun — logo (tuile de points + « Harch Security »), CTA « GET STARTED », tuiles loupe | menu, toggle thème, sélecteur FR. Structure identique aux autres pages. ✓\n- Footer : NON VISIBLE dans la capture. Impossible d'auditer ; aucune anomalie constatée, mais non vérifiable.\n\n**2. GRAMMAIRE**\n- Bandeau d'annonce : fond crème, label « ADVISORY » en vert acide (mono), lien mono souligné — conforme.\n- CTA « GET STARTED » : rectangle encre, typo mono espacée — conforme.\n- Hero : titre display très large, soulignement flèche « ↘ » — conforme au langage du site.\n- CTA primaires : rectangles nets, accent vert acide réservé au CTA principal (« Scan one endpoint free »), CTA secondaire bordé — conforme.\n- Ligne mono en bas (FIPS 203 · 204 · 205…) — conforme au système typographique.\n- Aucune rupture de grammaire détectée.\n\n**3. PAGE — anomalies concrètes**\n- **Contraste dégradé sur le bandeau d'annonce** : le lien « read the standards ↗ » en vert acide sur fond crème est très faiblement contrasté (vert clair sur crème) — lecture difficile. Section : bandeau en haut de page.\n- **Chevauchement / lisibilité** : la ligne « from NIST FIPS 203/204/205 to a live TLS scan — » passe sur la zone claire du ciel ; le texte crème perd du contraste localement (fin de ligne « scan — » sur nuage clair). Degré : modéré, mais réel.\n- Les éléments en bas (bouton « ↓ » rond et bouton pause rond, coupés au bord inférieur) : coupés par le cadre de la capture — non considérés comme défaut si le scroll révèle la suite.\n\nSinon : **AUCUN** autre défaut (pas de colonne vide, carte cassée, texte tronqué ou lien brut).\n\n**4. MOBILE**\nNon applicable : capture desktop, pas 390px.\n\n**5. NOTE : 8/10**\nSystème strictement respecté ; pertes pour le contraste faible du lien du bandeau et le sous-texte du hero sur fond clair.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990122,
+  "id": "20261211195511f02c8fc1b1d94111",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261211195511f02c8fc1b1d94111",
+  "usage": {
+    "completion_tokens": 539,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2284,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2823
+  }
+}

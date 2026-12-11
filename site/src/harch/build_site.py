@@ -1922,7 +1922,10 @@ def render_solutions_hub(loc):
                     '</span><span>%s</span></button>' % (esc(w), esc(a))
                     for a, w in opts))
     _wz_steps = _wz_step(wz_q1, wz_o1) + _wz_step(wz_q2, wz_o2)
-    _wz_dots = "".join('<button type="button" class="v26-wizard__dot"></button>' for _ in (0, 1))
+    # 108 — les dots portaient ni texte ni nom accessible (boutons vides)
+    _wz_step_w = "Step %d of %d" if loc == "en" else "Étape %d sur %d"
+    _wz_dots = "".join('<button type="button" class="v26-wizard__dot" aria-label="%s"></button>'
+                       % (_wz_step_w % (i + 1, 2)) for i in (0, 1))
     body += ('<section class="section v26-r"><div class="container">'
              '<div class="section-head"><h2>%s</h2><p class="lede">%s</p></div>'
              '<div class="v26-wizard" data-v26-wizard data-v26-links="%s">'
@@ -3277,8 +3280,10 @@ def render_get_started(loc):
                     '</span><span>%s</span></button>' % (esc(w), esc(a))
                     for a, w in opts))
     steps_html = "".join(_step(q, opts) for q, opts in qs)
-    dots = "".join('<button type="button" class="v26-wizard__dot" aria-current="true"></button>'
-                   for _ in qs)
+    # 108 — nom accessible sur les dots (boutons vides sinon)
+    dot_w = "Step %d of %d" if loc == "en" else "Étape %d sur %d"
+    dots = "".join('<button type="button" class="v26-wizard__dot" aria-current="true" aria-label="%s"></button>'
+                    % (dot_w % (i + 1, len(qs))) for i, _ in enumerate(qs))
     body += ('<section class="section v26-r"><div class="container">'
              '<div class="section-head"><h2>%s</h2><p class="lede">%s</p></div>'
              '<div class="v26-wizard" data-v26-wizard data-v26-links="%s">'

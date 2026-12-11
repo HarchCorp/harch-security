@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit — en-product-xdr\n\n## 1. CHROME\n**Conforme.** Header : bannière noire d'annonce (chips verte \"ADVISORY\" + lien mono + croix), logo grille + \"Harch Security\", à droite FR souligné, astérisque, CTA noir \"GET STARTED\", tuiles loupe|menu — structure identique aux autres pages. Footer non visible dans la capture (au-delà du fold) → non évaluable, aucune anomalie détectable.\n\n## 2. GRAMMAIRE\n**Globalement conforme** : eyebrow mono avec puce verte (■ ENDPOINT & XDR), titre display massif sur deux lignes, boutons rectangulaires (CTA sombre + secondaire hairline avec flèche ↘), hairlines horizontales séparant les sections, cartes numérotées en mono, liste accordéon 01/02 → cohérent avec le système.\n\n## 3. PAGE — anomalies\nTrois anomalies concrètes :\n\n1. **Sous l'illustration hero (droite, ~y=497)** : légende en mono quasi illisible — texte à très faible contraste sur fond crème, apparaissant tronqué/effacé (\"...PERTISE\" à peine perceptible). Défaut de contraste + troncature réels.\n2. **Bord gauche, section STATUS (~y=580–750)** : bande verticale noire collée au bord de la fenêtre — élément orphelin/non stylé ou marge absente, casse l'alignement de la page.\n3. **Chaîne cryptographique, carte 5 (~y=780–850)** : libellé \"Orchestrat…\" tronqué par le bord droit du bloc ; les chevrons ▷ entre cartes débordent légèrement des cartes 3 et 4 (chevron collé au texte \"Assessment\"/\"Migration\"). Coupure de contenu réelle.\n\n## 4. MOBILE\nNon applicable — capture desktop, pas 390px.\n\n## 5. NOTE : **7/10**\nSystème bien respecté, mais la légende hero illisible, la bande noire orpheline au bord gauche et la carte 5 tronquée sont des défauts de finition qui dégradent réellement lecture/usage.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990026,
+  "id": "20261211195335f3bd82def3214eb4",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261211195335f3bd82def3214eb4",
+  "usage": {
+    "completion_tokens": 516,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2287,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2803
+  }
+}

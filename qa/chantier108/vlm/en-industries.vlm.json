@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit UX/UI — Capture « en-industries » (onglets Industries)\n\n## 1. CHROME\n**Bandeau d'annonce** : structure identique au système (chip accent vert « ADVISORY », texte mono, lien souligné « read the standards ↗ », croix de fermeture à droite) — conforme.\n**Header** : identique en structure aux autres pages — logo « Harch Security » avec grille de points, tuile FR soulignée, icône astérisque, CTA noir « GET STARTED », tuiles loupe | menu. Conforme.\n**Footer** : la capture ne montre que le début d'un bloc « STATUS / Sector profile — scoped delivery » — impossible de valider la structure complète des colonnes et pilules, mais ce bloc STATUS est cohérent avec le système (label mono + hairline).\n\n## 2. GRAMMAIRE\n- Typo display pour le H1 « Industries » : conforme.\n- Chip de section « ■ INDUSTRIES » (carré accent + label mono) : conforme.\n- Boutons rectangulaires à deux segments (libellé + flèche), CTA vert acide + secondaire clair : conformes au langage des CTA.\n- Hairlines fines et labels mono (« PROFILED », « 9 SECTORS », « STATUS ») : conformes.\n- Fond crème, encre presque noire, accent vert réservé au CTA : respecté.\n\n## 3. ANOMALIES CONCRÈTES\n1. **Panneau droit « Sectors profiled » (colonne noire) — lisibilité dégradée** : les noms de secteurs (Financial Services, Healthcare, Public Sector, etc.) sont rendus dans un **gris très faible sur fond noir** (contraste nettement insuffisant), et le label « PROFILED » en gris moyen. À l'inverse, les hairlines blanches sont plein contraste. C'est le défaut le plus concret de la page : la liste — élément fonctionnel principal du panneau — est difficilement lisible.\n2. **Panneau droit tronqué en bas** : le dernier item « Education » + sa hairline touchent le bord inférieur du bloc noir, sans padding de fermeture — la carte semble coupée.\n3. **Énorme zone vide en haut à gauche** : la colonne gauche du hero est vide sur toute la hauteur du panneau droit ; le titre « Industries » n'arrive qu'à mi-hauteur, créant un déséquilibre vertical manifeste (alignement de baseline rompu entre les deux colonnes).\n4. **« Sectors profiled »** : le libellé est décalé vers la droite et désaligné par rapport aux items en dessous (alignement à gauche rompu dans le panneau).\n\n## 4. MOBILE\nNon applicable — capture desktop (~1600px).\n\n## 5. NOTE : **6,5/10**\nLe chrome et la grammaire générale sont conformes, mais le panneau « Sectors profiled » cumule des défauts réels de lisibilité (contraste), de troncature et d'alignement, plus un déséquilibre majeur du hero — autant d'écarts qui dégradent concrètement la lecture.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990101,
+  "id": "20261211195446f9872ffd11b34408",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261211195446f9872ffd11b34408",
+  "usage": {
+    "completion_tokens": 716,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2286,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3002
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**1. CHROME**\nHeader : conforme — bandeau advisory noir (ADVISORY verte mono + lien mono souligné + croix), logo grille + « Harch Security », FR souligné, astérisque, CTA noir « GET STARTED » mono, tuiles loupe|menu séparées par hairline. Structure identique aux autres pages.\nFooter : non visible dans la capture — ne peut être audité (aucun écart constatable sur la portion visible).\n\n**2. GRAMMAIRE**\nConforme : eyebrow « ■ PARTNERS » (puce verte + mono), titre display massif « Partners », hairlines horizontales séparant les sections, cartes rectangulaires bordées fines avec icône ligne / titre / texte / lien flèche + règle inférieure, CTA rectangulaire noir, bouton secondaire contour + tuile flèche accolée. Accent vert réservé (advisory, eyebrow). Cohérent avec le système.\n\n**3. ANOMALIES CONCRÈTES**\n- **Section Hero, boutons « Become a partner » / « Explore products »** : les flèches « ↘ » flottent à l'extérieur et à distance des deux boutons (entre les deux, et à droite du second dans une tuile grise décalée). Alignement rompu : le second bouton « Explore products » a sa tuile flèche légèrement plus haute/décalée que le bouton lui-même (la tuile dépasse au-dessus et en dessous). Défaut d'assemblage visible.\n- **Section « Partner programs », bas des 3 cartes** : le lien est un simple glyphe « ↗ » nu posé sur une hairline, sans libellé — le lien paraît orphelin/incomplet (libellé absent alors que le patron du site attend un texte + flèche). C'est le seul point frontalier entre défaut et choix de style : la flèche seule sur une ligne vide ressemble à un élément non fini.\n\nRien d'autre : pas de chevauchement, pas de troncature, pas de colonne vide, pas de bloc brut non stylé, contraste encre/crème largement lisible.\n\n**4. MOBILE**\nCapture desktop (~1600px) — non applicable.\n\n**5. NOTE : 8/10**\nSystème bien respecté ; déduction pour l'assemblage bâclé des flèches des boutons hero et pour les liens de cartes qui paraissent inachevés (flèche nue sans libellé).",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990655,
+  "id": "202612112004026b3c65a4f26a4d3e",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612112004026b3c65a4f26a4d3e",
+  "usage": {
+    "completion_tokens": 556,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2281,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2837
+  }
+}

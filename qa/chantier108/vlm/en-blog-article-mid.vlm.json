@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit — « en-blog-article-mid »\n\n## 1. CHROME\n**Défauts détectés :**\n- Le header est en position « flottante/recouvrante » anormale : le contenu de l'article **passe SOUS le header et reste visible derrière lui** (texte «…most quantum-development…» et bloc grisé visible entre le logo et le bouton GET STARTED). Sur les autres pages du site, le header verre masque proprement le contenu qui défile. Ici le fond du header ne voile pas assez le texte → chevauchement illisible.\n- Structure des contrôles (FR, theme, GET STARTED, loupe, menu) conforme au système. Footer non visible sur ce crop — non évaluable.\n\n## 2. GRAMMAIRE\n- Titres de section (« What changed from the draft », « The dates that bind first ») : typo display conforme.\n- Corps de texte : sans, interlignage et largeur de colonne cohérents avec le gabarit article.\n- Bouton GET STARTED : noir rectangulaire, lettres espacées — conforme (l'accent vert acide n'est pas requis ici, pas de CTA primaire de page).\n- Hairline verticale gauche et bouton « ↑ » retour-haut en bas droite : conformes au langage du site.\n- **Rien à signaler** sur les composants eux-mêmes.\n\n## 3. ANOMALIES CONCRÈTES\n1. **Header (zone centrale du bandeau)** : texte de l'article visible/transparent à travers le header, avec un **bloc grisé flou non stylé** derrière « GET STARTED » — chevauchement contenu/header qui dégrade réellement la lecture de la première ligne du paragraphe.\n2. **Colonne droite** : la moitié droite de la page est entièrement vide sur toute la hauteur — si le gabarit article du site prévoit une colonne latérale (sommaire, meta, CTA), elle est **absente/vides** ; si le gabarit est mono-colonne centré, la colonne de texte est calée à gauche au lieu d'être centrée → alignement rompu par rapport au reste du système.\n\n## 4. MOBILE\nCapture non mobile (viewport large) — non applicable.\n\n## 5. NOTE\n**6/10** — grammaire typographique et composants conformes, mais le défaut de voile du header (texte traversant + bloc gris) et la colonne droite vide/désaxée rompent l'usage et la grille communes.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990146,
+  "id": "20261211195533f49a27ec67254d97",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261211195533f49a27ec67254d97",
+  "usage": {
+    "completion_tokens": 575,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2286,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2861
+  }
+}

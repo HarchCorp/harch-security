@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit UX/UI — Capture « en-pqc-roadmap »\n\n## 1. CHROME\n\n**Header** : identique en structure aux autres pages du système — bandeau ADVISORY noir en tête, logo Harch Security à gauche (grille de points + wordmark), à droite le toggle FR souligné, l'astérisque ✳, le bouton noir « GET STARTED » en mono, puis les deux tuiles loupe | menu en carrés bordés. Conforme.\n\n**Footer** : non visible sur cette capture (coupe avant le bas de page) — non évaluable, mais aucune anomalie détectable sur la portion rendue.\n\n## 2. GRAMMAIRE\n\nConforme au langage du site :\n- Eyebrow mono avec puce carrée verte acide (■ POST-QUANTUM KNOWLEDGE) — cohérent.\n- Titre display noir massif, encre quasi noire sur papier crème — conforme.\n- Boutons rectangulaires : primaire encre (« Scan a TLS endpoint — free ») + secondaire bordé avec tuile flèche gris clair accolée — même pattern que les autres pages.\n- Hairlines horizontales séparant les sections — conformes.\n- Section « BUILT ON THE PUBLISHED RECORD. » en mono avec lien souligné « Sources » — cohérent avec le style mono des libellés.\n\nAucun élément hors langage.\n\n## 3. PAGE — anomalies concrètes localisées\n\n- **Section « IN THIS PAGE »** : le bloc sommaire n'est **pas stylé** — c'est une liste de liens bruts (soulignement natif, numérotation texte « 1. / 2. / 3. »), aligné sur le bord gauche extrême de la page, **hors de la gouttière de contenu** utilisée par tout le reste de la page (le titre, les boutons et la section sources sont alignés bien plus à droite). Le label « IN THIS PAGE » est lui-même collé au bord gauche, rompant l'alignement global. Défaut d'alignement + élément non stylé.\n- C'est la seule anomalie réelle détectée sur la portion visible ; le reste (hero, boutons, bloc sources) est propre, sans chevauchement ni troncature.\n\n## 4. MOBILE\n\nNon applicable — la capture n'est pas en 390px (viewport desktop large, ~1600px).\n\n## 5. NOTE : **8/10**\n\nPénalité unique : le sommaire « IN THIS PAGE » non stylé et désaligné (hors gouttière), qui casse l'alignement de page et le langage visuel des composants — tout le reste est strictement conforme au système commun.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990597,
+  "id": "202612112003052fa2636e4eb54120",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612112003052fa2636e4eb54120",
+  "usage": {
+    "completion_tokens": 610,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2289,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2899
+  }
+}

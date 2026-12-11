@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit UX/UI — « Cryptographic Intelligence »\n\n## 1. CHROME\n- **Header** : conforme — bandeau d'annonce noir (label `ADVISORY` vert acide en mono, lien `read the standards ↗`, croix de fermeture), puis barre verre avec logo, `FR`, astérisque décoratif, CTA noir `GET STARTED`, tuiles loupe et menu. Structure identique au système commun.\n- **Footer** : non visible dans la capture — non évaluable.\n\n## 2. GRAMMAIRE\nConforme : eyebrow en mono avec puce carrée verte (`■ SPECIALIZED BRANCH`), titre display très lourd, paragraphe sans, boutons rectangulaires noirs/bordés avec flèche décroitive `↘` dans une tuile séparée (langage cohérent avec le reste du site), hairlines horizontales pleines. Le fond est ici légèrement grisé plutôt que crème franc, mais dans la tolérance du système.\n\n## 3. ANOMALIES CONCRÈTES\n- **Bloc STATUS** : une barre verticale noire épaisse court sur toute la hauteur du bloc le long du bord **gauche de la page** (x=0), détachée du contenu du bloc qui démarre à la marge normale. Elle ressemble à un bord de carte dont la carte est collée au viewport sans padding — élément ambigu, probable défaut de structure (bordure orpheline hors marge).\n- **Contenu tronqué en bas de capture** : le paragraphe « The transition has dates now » est coupé en pleine phrase (« RSA, ECDSA, EdDSA and (EC)DH, at any key size, … is deprecated after 2030 and disallowed ») — c'est un artefact de capture, non un défaut de page.\n\nHors ces deux points : AUCUN autre défaut (pas de chevauchement, pas de colonne vide, pas de lien brut, contraste lisible partout).\n\n## 4. MOBILE\nNon applicable — capture desktop (~1600px).\n\n## 5. NOTE : **9/10**\nDéduction unique : la barre verticale noire orpheline au bord gauche du bloc STATUS, qui rompt la logique de marge/hairline du système.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990574,
+  "id": "2026121120024223ed870130c9430e",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026121120024223ed870130c9430e",
+  "usage": {
+    "completion_tokens": 510,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2284,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2794
+  }
+}

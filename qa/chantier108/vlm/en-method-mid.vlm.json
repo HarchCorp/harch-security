@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "## Audit — « en-method-mid »\n\n**1. CHROME**\nHeader : structure conforme (logo tuile + wordmark « Harch Security », FR, astérisque, GET STARTED, tuiles loupe|menu). Footer : non visible dans la capture (coupé), non évaluable — pas de défaut constatable sur ce qui est montré.\n\n**2. GRAMMAIRE**\nConforme : cartes à hairline fine sur fond crème, labels mono (« PHASE 4 », « You receive: »), titres display, CTA noir rectangulaire. Le langage visuel est cohérent avec le système.\n\n**3. ANOMALIES CONCRÈTES**\n- **Chevauchement header / carte Phase 3** : la carte « PHASE 3 » passe SOUS le header collé. Le contenu de la carte (visiblement son titre, ex. « Reporting ») est masqué derrière le bandeau verre — on voit le texte « reported on the agreed cadence… » commencer immédiatement sous le header, la zone de titre de la carte étant occultée. C'est le défaut principal de la capture.\n- **Titre « What you receive, per type of work » et son paragraphe en gris clair** sur fond crème : contraste nettement insuffisant pour un élément titre (lecture dégradée). Si c'est un effet de fade au scroll, il reste bloqué à un état peu lisible sur la capture.\n\n*(Le paragraphe coupé « what a contract buys, line by line. » en bas est un artefact de rognage de la capture, pas un défaut de page.)*\n\n**4. MOBILE** — Non applicable (capture desktop ~1600px).\n\n**5. NOTE : 6,5/10**\nSystème visuel respecté, mais le chevauchement header/carte Phase 3 masque du contenu réel (défaut fonctionnel) et le contraste du bloc de titre du bas est insuffisant.",
+        "reasoning_content": "Issue: header sticky overlaps phase 3 card — \"PHASE 3\" label card content passes under header; the header has backdrop blur but phase 3 title \"Reporting\" likely hidden behind header. Phase 3 card top is cut/overlapped by header. Also heading \"What you receive, per type of work\" appears grayish/low contrast? It's gray — possibly scroll fade, but text appears gray rather than ink. The intro paragraph truncated at bottom is just crop of capture, not anomaly.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990467,
+  "id": "20261211200055ecf9c644949945dc",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261211200055ecf9c644949945dc",
+  "usage": {
+    "completion_tokens": 543,
+    "completion_tokens_details": {
+      "reasoning_tokens": 106
+    },
+    "prompt_tokens": 2284,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2827
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit — m-glossary (390px)\n\n## 1. CHROME\n**Header** : structure conforme — bandeau annonce noir, logo matriciel + wordmark bicolore, sélecteur FR, tuile loupe, CTA \"GET STARTED\" noir (accent réserves), tuile menu. ✅\n**Footer** : NON VISIBLE sur la capture (la vue s'arrête sur le sticky bar). Non vérifiable → non pénalisé, mais le sticky bottom bar (FREE TLS SCAN / GET STARTED) est cohérent avec le système CTA.\n\n## 2. GRAMMAIRE\n- Eyebrow \"■ RESOURCES\" avec puce verte accent : conforme.\n- Titre display, sous-titre sans, micro-texte mono : conforme.\n- Boutons rectangulaires sombres + flèche ↘ : conforme au langage CTA.\n- Hairlines de séparation visibles : conformes.\n\n## 3. ANOMALIES CONCRÈTES\n1. **Titre du bandeau annonce** : la ligne 2 (\"read the standards →\") est **tronquée/rognée** par le bord du header verre — chevauchement bandeau/header. (Haut de page)\n2. **CTA secondaire \"Resources ↘\"** : la moitié droite du bouton (zone flèche) est sur fond **gris plat non stylé**, distinct du reste — apparaît comme un bloc gris plaqué, rompant le style des boutons. (Hero, sous \"Request a demo\")\n3. **Bandeau annonce** : lien non souligné/reconnaissable → risque d'élément quasi brut, mais lisible → mineur.\n\n## 4. MOBILE 390\n- Lisibilité OK sans zoom ; tailles suffisantes.\n- Titre et paragraphe : rien de rogné.\n- Le seul rognage = ligne 2 du bandeau annonce (déjà compté).\n- Sticky bottom bar ne masque pas de contenu critique à cette hauteur.\n\n## 5. NOTE : **7,5/10**\nSystème globalement respecté ; pénalités pour le rognage du bandeau par le header et le bloc gris sur le bouton \"Resources\".",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990093,
+  "id": "20261211195442419c581b3eae4147",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261211195442419c581b3eae4147",
+  "usage": {
+    "completion_tokens": 489,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 807,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1296
+  }
+}

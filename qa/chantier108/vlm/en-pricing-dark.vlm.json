@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**1. CHROME — Structure**\n- Header : conforme au système commun (logo Harch Security à gauche, FR, toggle thème, GET STARTED, tuiles loupe|menu à droite, bandeau advisory au-dessus). Aucun écart de structure.\n- Footer : **non visible sur cette capture** (la page est coupée avant le bas de page) — non évaluable.\n\n**2. GRAMMAIRE — Langage visuel**\n- Kicker mono avec carré vert acide : conforme.\n- Titre display « Plans & pricing » : conforme.\n- Boutons rectangulaires avec flèche externe : conforme ; accent vert acide réservé au CTA « Book the Baseline tier » : conforme.\n- Hairlines de séparation horizontales : présentes, conformes.\n- Chips/titres mono en petites capitales espacées (FIRST PUBLISHED FEE, HOW TO ENGAGE WITH US) : conformes.\n- Bloc « First published fee » avec barre verticale verte : cohérent avec le système (composant type callout).\n\n**3. ANOMALIES CONCRÈTES**\n- **Bloc « how we publish » (section intro, sous la hairline)** : grand vide sous le paragraphe — le paragraphe occupe ~50 % de largeur à gauche et la section réserve un espace vertical très important (~200px) avant le bloc « FIRST PUBLISHED FEE ». Réservé vraisemblablement à une colonne/visuel absent. Ce n'est pas un chevauchement ni du texte tronqué, mais c'est l'anomalie la plus notable : **colonne droite vide / espace mort excessif** dans la section d'intro.\n- Sinon : **AUCUN** — pas de chevauchement, pas de texte tronqué, pas de carte cassée, pas de lien brut ni de bloc non stylé. Contraste correct (texte crème sur fond sombre, liens advisory vert acide lisibles).\n- Remarque mineure non pénalisante : le lien « read the standards » dans le bandeau advisory est en vert acide sur bandeau sombre, légèrement moins contrasté que le texte principal, mais reste lisible.\n\n**4. MOBILE**\n- Non applicable : capture desktop (~1600px), pas de vue 390px fournie.\n\n**5. NOTE /10 : 8/10**\nDéduction unique : espace mort anormal / colonne vide dans la section intro sous la hairline. Tout le reste (chrome, grammaire visuelle, typographie, hiérarchie, contraste) est conforme au système commun.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990153,
+  "id": "20261211195540c8d283eada344435",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261211195540c8d283eada344435",
+  "usage": {
+    "completion_tokens": 576,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2286,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2862
+  }
+}

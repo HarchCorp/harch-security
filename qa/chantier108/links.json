@@ -1,0 +1,225 @@
+{
+ "pages": 335,
+ "broken_internal": [],
+ "anchor_missing": [],
+ "hreflang_issues": [
+  {
+   "page": "/404",
+   "why": "hreflang en manquant"
+  },
+  {
+   "page": "/404",
+   "why": "hreflang fr manquant"
+  }
+ ],
+ "canonical_issues": [
+  {
+   "page": "/404",
+   "canonical": "",
+   "expected": "https://harchsecurity.tech/404"
+  }
+ ],
+ "sitemap_issues": [],
+ "external_status": [
+  {
+   "url": "https://blog.cloudflare.com/",
+   "status": 200,
+   "note": "text/html",
+   "bytes": 256
+  },
+  {
+   "url": "https://cloud.google.com/security/resources/post-quantum-cryptography",
+   "status": 200,
+   "note": "text/html; charset=utf-8",
+   "bytes": 256
+  },
+  {
+   "url": "https://csrc.nist.gov/pubs/fips/203/final",
+   "status": 200,
+   "note": "text/html; charset=utf-8",
+   "bytes": 256
+  },
+  {
+   "url": "https://csrc.nist.gov/pubs/fips/204/final",
+   "status": 200,
+   "note": "text/html; charset=utf-8",
+   "bytes": 256
+  },
+  {
+   "url": "https://csrc.nist.gov/pubs/fips/205/final",
+   "status": 200,
+   "note": "text/html; charset=utf-8",
+   "bytes": 256
+  },
+  {
+   "url": "https://csrc.nist.gov/pubs/ir/8547/final",
+   "status": 200,
+   "note": "text/html; charset=utf-8",
+   "bytes": 256
+  },
+  {
+   "url": "https://cyber.gouv.fr/",
+   "status": 200,
+   "note": "text/html",
+   "bytes": 212
+  },
+  {
+   "url": "https://digital-strategy.ec.europa.eu/",
+   "status": 200,
+   "note": "text/html; charset=utf-8",
+   "bytes": 256
+  },
+  {
+   "url": "https://docs.aws.amazon.com/kms/",
+   "status": 200,
+   "note": "text/html",
+   "bytes": 256
+  },
+  {
+   "url": "https://docs.openssl.org/3.5/",
+   "status": 200,
+   "note": "text/html; charset=utf-8",
+   "bytes": 256
+  },
+  {
+   "url": "https://docs.openssl.org/3.5/man1/openssl-genpkey/",
+   "status": 200,
+   "note": "text/html; charset=utf-8",
+   "bytes": 256
+  },
+  {
+   "url": "https://github.com/HarchCorp",
+   "status": 200,
+   "note": "text/html; charset=utf-8",
+   "bytes": 256
+  },
+  {
+   "url": "https://github.com/HarchCorp/harch-crypto-docs",
+   "status": 200,
+   "note": "text/html; charset=utf-8",
+   "bytes": 256
+  },
+  {
+   "url": "https://github.com/HarchCorp/harch-crypto-engine",
+   "status": 200,
+   "note": "text/html; charset=utf-8",
+   "bytes": 256
+  },
+  {
+   "url": "https://github.com/HarchCorp/harch-crypto-lab",
+   "status": 200,
+   "note": "text/html; charset=utf-8",
+   "bytes": 256
+  },
+  {
+   "url": "https://github.com/HarchCorp/harch-cryptomap",
+   "status": 200,
+   "note": "text/html; charset=utf-8",
+   "bytes": 256
+  },
+  {
+   "url": "https://learn.microsoft.com/",
+   "status": 200,
+   "note": "text/html",
+   "bytes": 256
+  },
+  {
+   "url": "https://linkedin.com/harchsecurity",
+   "status": 200,
+   "note": "text/html; charset=utf-8",
+   "bytes": 256
+  },
+  {
+   "url": "https://openai.com/",
+   "status": 200,
+   "note": "text/html; charset=utf-8",
+   "bytes": 256
+  },
+  {
+   "url": "https://openquantumsafe.org/",
+   "status": 200,
+   "note": "text/html",
+   "bytes": 256
+  },
+  {
+   "url": "https://www.bankingsupervision.europa.eu/",
+   "status": 200,
+   "note": "text/html; charset=UTF-8",
+   "bytes": 256
+  },
+  {
+   "url": "https://www.bsi.bund.de/",
+   "status": 200,
+   "note": "text/html;charset=utf-8",
+   "bytes": 256
+  },
+  {
+   "url": "https://www.cisa.gov/",
+   "status": 403,
+   "note": "",
+   "bytes": 0
+  },
+  {
+   "url": "https://www.dfs.ny.gov/",
+   "status": 403,
+   "note": "",
+   "bytes": 0
+  },
+  {
+   "url": "https://www.digicert.com/",
+   "status": 200,
+   "note": "text/html",
+   "bytes": 256
+  },
+  {
+   "url": "https://www.federalregister.gov/executive-order/14412",
+   "status": 200,
+   "note": "text/html; charset=utf-8",
+   "bytes": 256
+  },
+  {
+   "url": "https://www.hhs.gov/",
+   "status": 403,
+   "note": "",
+   "bytes": 0
+  },
+  {
+   "url": "https://www.ncsc.gov.uk/",
+   "status": 200,
+   "note": "text/html; charset=utf-8",
+   "bytes": 256
+  },
+  {
+   "url": "https://www.ncsc.gov.uk/news/",
+   "status": 200,
+   "note": "text/html; charset=utf-8",
+   "bytes": 256
+  },
+  {
+   "url": "https://www.nsa.gov/",
+   "status": 403,
+   "note": "",
+   "bytes": 0
+  },
+  {
+   "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation",
+   "status": 403,
+   "note": "",
+   "bytes": 0
+  },
+  {
+   "url": "https://x.com/harchsecurity",
+   "status": 404,
+   "note": "",
+   "bytes": 0
+  }
+ ],
+ "asset_missing": [],
+ "empty_links": [],
+ "stats": {
+  "sitemap_urls": 332,
+  "internal_links_total": 25638,
+  "external_unique": 32,
+  "pages_with_out_links": 335
+ }
+}

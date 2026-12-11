@@ -1,0 +1,271 @@
+{
+ "chargements": 996,
+ "pages_uniques": 332,
+ "issues": {
+  "console_pages": [],
+  "pageerror_pages": [],
+  "resp4xx_pages": [],
+  "failed_pages": [],
+  "overflow": {},
+  "load_errors": []
+ },
+ "timing_ms": {
+  "load": {
+   "n": 996,
+   "min": 47,
+   "p50": 169,
+   "p90": 1062,
+   "max": 1475
+  },
+  "wall": {
+   "n": 996,
+   "min": 352,
+   "p50": 478,
+   "p90": 1365,
+   "max": 1834
+  }
+ },
+ "top10_lents": [
+  [
+   1475,
+   "/fr/products/siem",
+   "desktop"
+  ],
+  [
+   1451,
+   "/fr/resources/glossary/xdr",
+   "desktop"
+  ],
+  [
+   1447,
+   "/en/products/dns-protection",
+   "desktop"
+  ],
+  [
+   1422,
+   "/fr/products/itdr",
+   "desktop"
+  ],
+  [
+   1415,
+   "/fr/method",
+   "mobile"
+  ],
+  [
+   1404,
+   "/en/resources/glossary/ciem",
+   "desktop"
+  ],
+  [
+   1391,
+   "/en/products/ztna",
+   "desktop"
+  ],
+  [
+   1339,
+   "/fr/resources",
+   "desktop"
+  ],
+  [
+   1337,
+   "/fr/get-started",
+   "desktop"
+  ],
+  [
+   1335,
+   "/fr/resources/glossary/ids-ips",
+   "mobile"
+  ]
+ ],
+ "top10_lourds": [
+  [
+   1344335,
+   "/fr",
+   "tablet",
+   {
+    "doc": 19992,
+    "css": 153497,
+    "js": 30374,
+    "img": 157894,
+    "font": 57856,
+    "media": 924722,
+    "other": 0
+   }
+  ],
+  [
+   1322319,
+   "/fr",
+   "mobile",
+   {
+    "doc": 19992,
+    "css": 153497,
+    "js": 30374,
+    "img": 135878,
+    "font": 57856,
+    "media": 924722,
+    "other": 0
+   }
+  ],
+  [
+   1322319,
+   "/fr",
+   "desktop",
+   {
+    "doc": 19992,
+    "css": 153497,
+    "js": 30374,
+    "img": 135878,
+    "font": 57856,
+    "media": 924722,
+    "other": 0
+   }
+  ],
+  [
+   1310418,
+   "/en",
+   "tablet",
+   {
+    "doc": 18983,
+    "css": 120589,
+    "js": 30374,
+    "img": 157894,
+    "font": 57856,
+    "media": 924722,
+    "other": 0
+   }
+  ],
+  [
+   1310418,
+   "/en",
+   "mobile",
+   {
+    "doc": 18983,
+    "css": 120589,
+    "js": 30374,
+    "img": 157894,
+    "font": 57856,
+    "media": 924722,
+    "other": 0
+   }
+  ],
+  [
+   1288402,
+   "/en",
+   "desktop",
+   {
+    "doc": 18983,
+    "css": 120589,
+    "js": 30374,
+    "img": 135878,
+    "font": 57856,
+    "media": 924722,
+    "other": 0
+   }
+  ],
+  [
+   282822,
+   "/fr/blog",
+   "desktop",
+   {
+    "doc": 8703,
+    "css": 34081,
+    "js": 30374,
+    "img": 209064,
+    "font": 600,
+    "media": 0,
+    "other": 0
+   }
+  ],
+  [
+   282045,
+   "/en/blog",
+   "desktop",
+   {
+    "doc": 8226,
+    "css": 33781,
+    "js": 30374,
+    "img": 209064,
+    "font": 600,
+    "media": 0,
+    "other": 0
+   }
+  ],
+  [
+   261106,
+   "/fr/blog",
+   "tablet",
+   {
+    "doc": 8703,
+    "css": 34081,
+    "js": 30374,
+    "img": 187348,
+    "font": 600,
+    "media": 0,
+    "other": 0
+   }
+  ],
+  [
+   260329,
+   "/en/blog",
+   "tablet",
+   {
+    "doc": 8226,
+    "css": 33781,
+    "js": 30374,
+    "img": 187348,
+    "font": 600,
+    "media": 0,
+    "other": 0
+   }
+  ]
+ ],
+ "nodes_stats": {
+  "n": 996,
+  "min": 674,
+  "p50": 826,
+  "p90": 965,
+  "max": 4247
+ },
+ "top10_nodes": [
+  [
+   4247,
+   "/fr/platform"
+  ],
+  [
+   4247,
+   "/fr/platform"
+  ],
+  [
+   4247,
+   "/fr/platform"
+  ],
+  [
+   4247,
+   "/en/platform"
+  ],
+  [
+   4247,
+   "/en/platform"
+  ],
+  [
+   4247,
+   "/en/platform"
+  ],
+  [
+   1567,
+   "/fr"
+  ],
+  [
+   1567,
+   "/fr"
+  ],
+  [
+   1567,
+   "/fr"
+  ],
+  [
+   1567,
+   "/en"
+  ]
+ ]
+}

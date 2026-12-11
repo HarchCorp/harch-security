@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit UX/UI — Capture « en-pqc-scan »\n\n## 1. CHROME\n- **Header** : structure identique au système commun — logo à gauche, tuile loupe + tuile menu à droite, bouton « GET STARTED » en encre pleine (rectangulaire, mono). Conforme. ✓\n- **Footer** : non visible sur cette capture (la page est coupée avant le bas) — non vérifiable. Aucun écart détectable sur ce qui est visible.\n- La bannière d'annonce noire (ADVISORY) est un élément conditionnel cohérent avec ce type de site.\n\n## 2. GRAMMAIRE\nConformité globale au langage visuel :\n- Eyebrow mono avec puce verte acide (« FREE SCAN — NO SIGNUP ») ✓\n- Titre display très lourd, encre presque noire ✓\n- Chips/boutons rectangulaires (« SINGLE HOST » actif en encre, « ESTATE » en contour) ✓\n- CTA vert acide réservé au bouton d'action principal ✓\n- Labels et notes en mono, hairlines de séparation de sections ✓\n- Fond papier crème ✓\n\nRien de hors-système à signaler.\n\n## 3. ANOMALIES CONCRÈTES\n\n**Deux problèmes réels de rédaction/format, un de lisibilité de fin de page :**\n\n1. **Section hero — input + bouton** : le bouton « Scan this host » vert acide porte un texte en **encre noire sur fond vert acide** : contraste correct, conforme au CTA du système — non signalé.\n\n2. **Section « Reading a verdict »** : la phrase **« the three report badges, explained — click to open »** est **tronquée par le bord inférieur de la capture** (le texte est coupé à mi-hauteur des jambages). Si c'est un effet de coupe de capture uniquement, ce n'est pas un défaut de page ; mais tel que rendu, ce texte apparaît **coupé sans marge** — à vérifier, car s'il s'agit d'un vrai débordement/collage au bord de section, c'est un défaut d'espacement réel sous le titre de section.\n\n3. **Grande zone vide entre la hairline (~y=735) et « Reading a verdict »** : espace de ~100px de fond nu. Un blanc de respiration après une hairline est normal dans ce système ; la valeur reste dans l'ordre de grandeur du système — **non signalé comme anomalie**.\n\nAutre point factuel : le label « HOSTNAME TO SCAN » et le placeholder « example.com » sont en encre grise sur crème — lisibles. Le texte d'aide mono gris en dessous est petit mais lisible.\n\n**Bilan** : une seule anomalie à confirmer — la coupe du texte sous « Reading a verdict » (troncature ou espacement insuffisant). Tout le reste : **AUCUN** autre défaut de chevauchement, colonne vide, carte cassée, lien brut ou contraste illisible.\n\n## 4. MOBILE\nCapture non fournie en 390px — non évaluable.\n\n## 5. NOTE : **9/10**\nDéduction unique : la troncature/collage du texte d'introduction de la section « Reading a verdict » au bord visible, qui soit indique un défaut d'espacement, soit rend l'audit incomplet sur cette zone. Structure, grammaire visuelle et CTA sont pleinement conformes au système commun.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796990616,
+  "id": "202612112003172a2b9ecd5efe41ab",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612112003172a2b9ecd5efe41ab",
+  "usage": {
+    "completion_tokens": 786,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2283,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3069
+  }
+}

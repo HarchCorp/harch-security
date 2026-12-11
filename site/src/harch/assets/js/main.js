@@ -281,18 +281,34 @@
         })
         .catch(function () { INDEX = []; cb(); });
     }
+    /* Chantier 108 — correctif : le CSS affiche .search-panel/.search-backdrop
+       via .is-open (display:block) ; le JS ne posait que l'attribut hidden du
+       racine → panneau jamais visible, page verrouillée (body overflow),
+       Échap mort (focus hors du dialogue). On pose/retire la classe partout,
+       et Échap fonctionne au niveau document tant que le panneau est ouvert. */
     function open() {
       lastFocus = document.activeElement;
       root.hidden = false;
+      var panel = root.querySelector(".search-panel");
+      var backdrop = root.querySelector(".search-backdrop");
+      if (panel) panel.classList.add("is-open");
+      if (backdrop) backdrop.classList.add("is-open");
       document.body.style.overflow = "hidden";
       load(function () { input.focus(); render(input.value); });
     }
     function close() {
       root.hidden = true;
+      var panel = root.querySelector(".search-panel");
+      var backdrop = root.querySelector(".search-backdrop");
+      if (panel) panel.classList.remove("is-open");
+      if (backdrop) backdrop.classList.remove("is-open");
       document.body.style.overflow = "";
       idx = -1;
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !root.hidden) { e.preventDefault(); close(); }
+    });
     function score(q, it) {
       var t = it.t.toLowerCase(), d = (it.d || "").toLowerCase();
       if (t.indexOf(q) === 0) return 0;

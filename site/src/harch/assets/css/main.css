@@ -2946,3 +2946,41 @@ body.c107 .vision-sec .eyebrow{margin-bottom:2.2rem}
 @media (max-width:599px){
   .hdr-tile[data-search-open]{display:none}
 }
+
+/* ===== 108 (chantier) — correctifs de l'évaluation globale =====
+   Règles d'état perdues par la lignée CSS + styles du sommaire flottant. */
+
+/* 108.1 — filtre solutions : la classe .is-hidden posée par le JS n'avait
+   plus aucune règle — les 8 cartes restaient toutes affichées. */
+.sol-card.is-hidden{opacity:0;transform:scale(.97);pointer-events:none;
+  position:absolute;visibility:hidden}
+
+/* 108.2 — arêtes du graphe m2 (plateforme) : règles perdues — les 79
+   lignes rendaient stroke:none (graphe sans arêtes), ni curseur, ni
+   surbrillance de l'arête prouvée. Tokens courants. */
+.mod-edge{stroke:var(--hairline-2);stroke-dasharray:4 4;fill:none;
+  transition:stroke var(--dur-fast) var(--ease-out)}
+.mod-edge--confirmed{stroke:var(--ink-2);stroke-dasharray:none}
+.mod-edge--on{stroke:var(--acid);stroke-width:2.5;stroke-dasharray:none!important}
+.mod-svg.is-live .mod-edge{cursor:pointer}
+svg.hide-inferred line.mod-edge:not(.mod-edge--confirmed){opacity:.12}
+
+/* 108.3 — sommaire flottant des pages détail : le JS pose nav.toc (spy de
+   sections) mais aucun style n'existait — il s'affichait brut, statique,
+   pleine largeur, APRÈS le footer. Rail fixe discret, masqué sous 1280px. */
+.toc{position:fixed;top:50%;right:1.25rem;transform:translateY(-50%);
+  z-index:60;display:flex;flex-direction:column;gap:.3rem;max-width:11rem;
+  margin:0;padding:.6rem .75rem;background:var(--paper);
+  border:1px solid var(--hairline);font-family:var(--mono);
+  font-size:var(--fs-2xs);color:var(--ink-3);line-height:1.35;
+  opacity:0;visibility:hidden;transition:opacity var(--dur-normal) var(--ease-out)}
+.toc.has-toc{opacity:1;visibility:visible}
+.toc .toc-h{margin:0 0 .3rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-2)}
+.toc a{display:block;padding:.1rem 0 .1rem .45rem;text-decoration:none;
+  color:var(--ink-3);border-left:1px solid var(--hairline)}
+.toc a.is-on{color:var(--ink-1);border-left-color:var(--ink-1)}
+@media (max-width:1280px){.toc{display:none}}
+@media (prefers-reduced-motion:reduce){
+  .toc{transition:none}
+}
