@@ -785,8 +785,8 @@ def render_home(loc):
     # (reduced-motion : statique). Les mots restent le lexique mesuré du
     # hero v23 — aucun mot nouveau n'est introduit.
     if loc == "fr":
-        hero_lines = ["SÉCURITÉ", "POST-QUANTIQUE", "|CONÇUE"]
-        hero_rotor = ["POST-QUANTIQUE", "VÉRIFIABLE", "PUBLIÉE"]
+        hero_lines = ["Sécurité", "post-quantique,", "conçue|"]
+        hero_rotor = ["post-quantique", "vérifiable", "publiée"]
         hero_sub = ["des normes FIPS 203/204/205 au scan TLS en direct —",
                     "la migration, conçue de bout en bout"]
         proof = ["FIPS 203 · 204 · 205 — normatisées",
@@ -838,8 +838,8 @@ def render_home(loc):
         news = (u(loc, "/blog/nist-ir-8547-what-changes"), "Blog",
                 "NIST IR 8547 est final : ce que disent vraiment les échéances 2030 et 2035")
     else:
-        hero_lines = ["POST-QUANTUM", "SECURITY", "|ENGINEERED"]
-        hero_rotor = ["SECURITY", "VERIFIABLE", "PUBLISHED"]
+        hero_lines = ["Post-quantum", "security,", "engineered|"]
+        hero_rotor = ["security", "verifiable", "published"]
         hero_sub = ["from NIST FIPS 203/204/205 to a live TLS scan —",
                     "the migration, engineered end to end"]
         proof = ["FIPS 203 · 204 · 205 — standardized",
@@ -932,8 +932,15 @@ def render_home(loc):
     # carrousel à étiquettes-filtres, slides edge-peeking, contenu réel
     # (notes publiées + compteurs du registre). Insert immédiatement après
     # la bande de faits : 2e écran = le flux, comme la home du référent.
+    # CHANTIER 107 (captures 0042/0043/0045/0046 — directives 1/8/12) : le
+    # carrousel passe au pass 107 — flèches ‹ › rectangulaires, première
+    # slide plein cadre à carte-titre ancrée, titre en fondu ligne par
+    # ligne, frange d'aperçu, slides inactives estompées. Mêmes données
+    # réelles (palantir93.signal_data — aucune duplication, aucune
+    # fabrication).
     import palantir93 as P93
-    body += P93.signal_carousel(loc)
+    import palantir107 as P107
+    body += P107.signal_carousel(loc)
     # 2 — vision statement (light) — l'identité, PQC d'abord
     # v25 : raccord sombre→clair en bande de jonction 24 px (numéro mono 02 —
     # le hero est l'écran 1, la vision l'écran 2 du récit home).
@@ -946,6 +953,11 @@ def render_home(loc):
     body += T.vision_section(loc, vision, num="02", emph=vision_emph)
     body += P93.build_more(loc)
     body += P93.record_cards(loc)
+    # CHANTIER 107 (capture 0048 — directive 11) — « Our software » : index
+    # monumental /0.1 /0.2 … des VRAIES familles produits (GROUPS, même
+    # numérotation que le hub /products), inséré après les cartes du
+    # registre, avant la bande chaîne — l'ordre du référent (0047→0048).
+    body += P107.software_index(loc)
     # CHANTIER 87 — 02b · LE RÉCIT CHAÎNÉ : la chaîne cryptographique TSF
     # devient un récit scrollé (v26-chron) ; chaque étape porte UN fait VRAI
     # épinglé. C'est la narration que les concurrents n'ont pas : eux n'ont
@@ -1007,7 +1019,11 @@ def render_home(loc):
         ]
         enter = "Enter"
         chain_k = "the chain:"
-    chain_mini = VZ.chain_diagram(loc, "mini")
+    # CHANTIER 107 (capture 0044 — directive 3) : la salle des instruments
+    # troque son diagramme plat pour la SCÈNE ISOMÉTRIQUE des 5 couches
+    # réelles (pyramide 3D, champ de cubes, pilules-connecteurs à icônes,
+    # anneaux --acid pulsés) — repli liste index verticale sur mobile.
+    chain_mini = P107.iso_scene(loc)
     hall_cards = "".join(
         '<div class="v26-panel v26-r"><span class="v26-panel__k">%s</span>'
         '<span class="v26-truth v26-truth--%s">%s</span>'

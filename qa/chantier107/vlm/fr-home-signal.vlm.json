@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit UX/UI — « fr-home-signal » (Harch Security)\n\n**1. PREMIÈRE IMPRESSION**\nStructure éditoriale sobre et crédible, ambiance Palantir bien tenue (fond crème, monospace, discipline). Mais la slide active est visuellement tronquée par ses propres flèches — défaut immédiatement visible.\n\n**2. HIÉRARCHIE**\nOui : titre « Le signal » → sous-titre → filtres → carrousel, lecture verticale claire. La carte-titre domine bien la slide. Point faible : la flèche ↗ flotte isolée sous le titre, elle ne « ferme » pas visuellement le bloc.\n\n**3. DENSITÉ/ESPACE**\nBon équilibre global : header respiré, slide plein-cadre maîtrisée. La frange droite de la slide suivante est trop étroite (~100px) pour être lisible — elle occupe de l'espace sans livrer d'information complète (« Inventaire d… visible n'est… » coupé).\n\n**4. TYPOGRAPHIE**\nCohérente : serif display pour le titre slide, mono pour eyebrows/dates, sans pour l'UI. Le titre « Ce que les échéances 2030 et 2035 disent vraiment » casse mal (« vraiment » débute une ligne orpheline et chevauche la zone de la flèche gauche). Sous-titre « trois mouvements… » en sentence-case minuscule : choix éditorial acceptable mais contraste de graisse trop faible.\n\n**5. COULEUR/AMBIANCE**\nCrème + noir + accent lime sur le filtre actif « Tout » : propre et conforme au référent. La carte-titre translucide grise sur image sableuse manque de contraste (texte blanc sur zone claire du bas). Eyebrow jaune de la slide droite ok.\n\n**6. COMPOSITION**\nAlignements gauche cohérents (titre, filtres, slide). Frange droite cassée par le débordement non cadré. Les deux flèches ‹ › sont verticalement centrées mais la ‹ gauche chevauche le texte de la carte — élément flottant parasite.\n\n**7. CTA**\n« VOIR LE REGISTRE › » outline rectangle, bien aligné à droite des filtres : correct. Le ↗ de la carte-titre est le CTA implicite mais sa visibilité est faible (blanc sur zone claire). Aucune concurrence CTA excessive dans la zone — bon point.\n\n**8. DÉFAUTS PRÉCIS**\n- Slide active (carte-titre, haut-gauche) : la 4e ligne « vraiment » passe **sous la flèche ‹ translucide** qui chevauche le texte — collision texte/contrôle inacceptable.\n- Carte-titre : le ↗ est détaché du titre (ligne vide entre lui et « vraiment »), ancrage visuel incohérent.\n- Carte-titre : contraste insuffisant du texte blanc sur la partie claire de l'image (bas de carte).\n- Frange droite : slide suivante coupée en pleine phrase (« Inventaire d… », « visible n'est… ») — troncature horizontale mi-mot, non conforme à un système « estompé » propre ; l'estompage attendu n'est pas visible, la slide apparaît seulement rognée.\n- Header : le bouton langue « EN » (souligné) juxtaposé à l'astérisque ✳ sans séparation ni affordance claire — rôle ambigu.\n- Bandeau supérieur : les liens de registre coupés en haut de capture créent une entrée de section amputée (risque de saut visuel au scroll).\n- Bouton retour-haut ↗ (bas-droite) chevauche la frange de la slide droite — deux éléments flottants superposés.\n- Filtres : le pill actif « Tout » (noir + accent lime) est une forme différente (pilule) des autres pilules grises — ok, mais l'accent lime est le seul du viewport sans écho ailleurs.\n\n**9. NOTE : 6,5/10**\n**Le plus gros levier :** corriger la collision flèche ‹ / texte de la carte-titre (recadrer le titre, réduire la zone texte ou déplacer le contrôle hors de la carte) **et** appliquer un vrai traitement estompé/opacité + masque dégradé à la frange droite pour qu'elle lise comme une intention, pas comme un rognage accidentel. Ces deux corrections ramèneraient la zone au standard Palantir visé.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796951912,
+  "id": "20261211091809759746abf1364335",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261211091809759746abf1364335",
+  "usage": {
+    "completion_tokens": 1024,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2334,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3358
+  }
+}

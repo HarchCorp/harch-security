@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit UX/UI — Harch Security, home-top (post Palantir-107)\n\n**1. PREMIÈRE IMPRESSION**\nImpact immédiat fort : le H1 géant sur vidéo d'ambiance assombrie impose une présence crédible et premium. Le vernis réglementaire (NIST FIPS 203/204/205) en baseline ancre le discours technique — registre maîtrisé.\n\n**2. HIÉRARCHIE**\nOui, le regard est guidé : advisory → header → H1 → sous-texte → CTAs → ticker méta. La flèche diagonale noire après « engineered » ajoute une dynamique de lecture correcte. Seule friction : le H1 « security , » avec virgule isolée crée un micro-scandale visuel sur la ligne 2.\n\n**3. DENSITÉ/ESPACE**\nBon équilibre global : hero aéré, méta-information compactée en ticker monospace façon Palantir — discipliné. La zone header est un peu dense à droite (FR, soleil, loupe, GET STARTED, menu = 5 éléments sur ~230px) sans être illisible.\n\n**4. TYPOGRAPHIE**\nH1 en graisse fine sentence-case : lisible, moderne, contraste bien tenu sur le fond assombri. Le monospace des tickers (advisory + méta) est cohérent avec le référent Palantir. Point noir : interlettrage/tracking irrégulier dans le ticker méta (espaces autour des tirets et points médians incohérents : « 203 · 204 · 205 — » vs « — FREE »).\n\n**5. COULEUR/AMBIANCE**\nL'accent lime vert (Harch) est bien réservé aux éléments actifs : lien « read the standards », CTA « Scan one endpoint free », icônes flèches. La vidéo sépia/brumeuse apporte chaleur et sérieux. Zone ternes : aucune réelle — le bas du ticker méta sur la partie la plus sombre de l'image reste pourtant à surveiller pour le contraste.\n\n**6. COMPOSITION**\nAlignements gauche solides (H1, sous-texte, CTAs, ticker sur la même colonne). Deux anomalies : la flèche du CTA lime est détachée hors du bouton (flotte entre les deux CTA, rupture de bloc), et le second CTA est un bloc composite noir/blanc dont la séparation bouton/flèche-carré crée une double bordure bancale.\n\n**7. CTA**\nLes deux CTAs sont visibles et hiérarchisés (primaire lime / secondaire neutre). Concurrence modérée : le GET STARTED du header est visuellement dominé — c'est voulu, acceptable. Faiblesse : la flèche externe du CTA primaire semble cliquable mais détachée, ambiguïté de zone tactile.\n\n**8. DÉFAUTS PRÉCIS**\n- **CTA primaire (hero)** : flèche lime ↘ flottante hors du bouton « Scan one endpoint free » — élément cassé, devrait être inclus dans le bloc ou supprimée.\n- **CTA secondaire (hero)** : le carré flèche blanc à droite du bloc noir crée une couture visuelle (double cadre, micro-gap) — bloc composite mal fusionné.\n- **Ticker méta (bas)** : ponctuation/espacement irrégulier ; le point médian orphelin en tête de la ligne 2 (« · KNOWLEDGE CENTER ») rompt le rythme de séparation.\n- **Advisory (bandeau haut)** : croix de fermeture très discrète et excentrée à l'extrême droite — affordance dismissible faible.\n- **Header droite** : la loupe et le menu en tuiles carrées collées présentent une frontière à peine perceptible (contraste bord/bord faible sur fond clair).\n- **H1 ligne 2** : espace avant la virgule (« security , ») — erreur de micro-typographie.\n- **Bas d'écran** : le chevron circulaire (scroll) et le bouton pause coupés à la limite du viewport — vérifier la réserve d'espace au-dessus du fold.\n\n**9. NOTE : 8,5/10**\n**Plus gros levier** : fusionner proprement les blocs CTA du hero — intégrer les flèches dans les boutons (paddings cohérents, suppression de la flèche lime flottante et du carré disjoint). C'est le seul endroit où la « discipline Palantir » visibly lâche, sur l'élément le plus critique de la page : la conversion.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796951731,
+  "id": "2026121109150774b773df832b4979",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026121109150774b773df832b4979",
+  "usage": {
+    "completion_tokens": 1037,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2313,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3350
+  }
+}

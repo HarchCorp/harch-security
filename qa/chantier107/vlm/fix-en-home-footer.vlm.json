@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**(1) Ce que je vois** — Un pied de page multi-colonnes (liens Industries/Services/Company, email, pilules sociales) mais recouvert dans sa moitié supérieure par une barre de navigation flottante qui chevauche le contenu.\n\n**(2) DÉFAUTS PRÉCIS**\n- **Chevauchement majeur header/contenu** : la barre de navigation (logo « Harch Security », FR, GET STARTED, recherche, menu) flotte par-dessus le footer et masque les titres de colonnes « Migration roadmap / Proof registry /proof / Hybrid Workforce Security » — zone x≈425–1330, y≈0–140.\n- **Résidus visuels flous** : trois blocs gris fantômes/ghosted derrière la barre de nav (x≈430–580, x≈785–935, x≈1150–1300, y≈75–140) — artefacts de rendu ou éléments masqués mal fondus.\n- **Signature sha256 absente** : aucune ligne de signature/hachage visible dans le bas de page (coupe au bas de l'image, mais rien entre les pilules sociales et la limite) — critère demandé non vérifiable = non conforme.\n- **Colonnes 1 et 2 sans en-tête visible** : « INDUSTRIES » et « SERVICES » commencent à y≈394, laissant un grand vide au-dessus (y≈150–390) déséquilibré par rapport à la colonne 4 dont le contenu démarre plus haut.\n- **Déséquilibre vertical colonne 4** : « Hybrid Workforce Security » (masqué) puis trou vide jusqu'à « COMPANY & LEARN » — la colonne se termine à « Resources » y≈873 alors que « Support » (col. 3) descend à y≈873 : hauteurs de colonnes à peine désalignées, acceptable mais non calé au pixel.\n- **Espace mort colonne 1** : trou de ~350 px entre « Enterprise security — end to end. » et l'email, puis autre trou avant FOLLOW — rythme vertical incohérent.\n\nPoints conformes : pilules stadium LINKEDIN/X/GITHUB correctes (forme capsule, icône + label mono, espacements réguliers) ; alignement des trois en-têtes de colonnes INDUSTRIES/SERVICES/COMPANY & LEARN parfait sur la même baseline.\n\n**(3) Note : 5/10** — le chevauchement header/footer et la signature sha256 absente sont rédhibitoires pour un référentiel « 100 % ».",
+        "reasoning_content": "Anomalies visibles : chevauchement nav header avec les colonnes du footer (Migration roadmap, Proof registry, Hybrid Workforce Security et blobs gris flous chevauchent l'entête ; GET STARTED/FR chevauchent la colonne 4 — le header recouvre le footer). La signature sha256 n'est pas visible (couper en bas ? pas visible). Colonnes de liens : pas de titres en haut des deux premières colonnes visibles (couvert par header). Pilules OK mais colonne 4 finit plus haut (alignement haut cassé ? En fait \"COMPANY & LEARN\" aligné avec INDUSTRIES/SERVICES à y~394 — OK).\n\nDéfauts : header sticky chevauchant le contenu du footer ; éléments flous/ghost derrière ; signature sha256 absente (non vérifiable/coupée) ; colonnes 1-2 sans en-tête visible (masqués).",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796952308,
+  "id": "2026121109245064e2369e89464ac3",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026121109245064e2369e89464ac3",
+  "usage": {
+    "completion_tokens": 787,
+    "completion_tokens_details": {
+      "reasoning_tokens": 205
+    },
+    "prompt_tokens": 2060,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2847
+  }
+}

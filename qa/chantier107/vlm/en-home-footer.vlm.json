@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit UX/UI — « en-home-footer » (zone post-pass 107)\n\n**Note préalable factuelle :** la capture ne montre PAS le footer final attendu. Elle montre un **mega-menu overlay ouvert** recouvrant la page : colonnes POST-QUANTUM / PLATFORM & PRODUCTS / SOLUTIONS / INDUSTRIES / SERVICES / COMPANY & LEARN. Les éléments demandés — (a) pilules stadium LINKEDIN/X/GITHUB, (c) signature sha256, (d) écart credits/légal — **ne sont pas visibles**. Impossible de valider le pass 107 sur ces points.\n\n---\n\n**1. PREMIÈRE IMPRESSION**\nGrille dense et disciplinée, très fidèle au référent Palantir : monochrome, mono-labels uppercase, espacement régulier. Mais la bande noire tronquée en haut et la barre de header flottante superposée cassent immédiatement la propreté.\n\n**2. HIÉRARCHIE**\nOui dans les colonnes (kickers mono → liens), mais la colonne 1 est incohérente : logo pill, puis « Harch Security » bold, tagline, email — trois niveaux non reliés, le regard décroche.\n\n**3. DENSITÉ/ESPACE**\nColonnes 2–4 bien remplies ; SOLUTIONS se termine à mi-hauteur (vide sous « Secure AI Adoption ») ; grand blanc au-dessus de « INDUSTRIES ». Colonne 1 trop aérée vs colonnes de liens.\n\n**4. TYPOGRAPHIE**\nLisible et cohérente : mono uppercase pour les kickers, sans-serif pour les liens, tailles harmonisées. Le soulignement du mail est le seul lien souligné — rupture de style.\n\n**5. COULEUR/AMBIANCE**\nAmbiance sobre conforme. Aucun accent de couleur n'apparaît dans cette zone — pas même un hover ou un accent sur le CTA visible — zone fonctionnellement terne.\n\n**6. COMPOSITION**\nAlignements des 4 colonnes sur la grille : **OK** (kickers calés sur la même baseline). Défauts : bande noire tronquée en haut (crop cassé), header flottant superposé au menu, bouton back-to-top flottant en bas-droite chevauche la zone, logo pill seul en haut-gauche semble un élément orphelin.\n\n**7. CTA**\n« GET STARTED » (header) reste visible et dominant, pas de concurrence — mais dans un mega-menu, l'absence de CTA contextuel (ex. « Free TLS scan » mis en avant) est un manque.\n\n**8. DÉFAUTS PRÉCIS**\n- **Header (haut de page)** : bande noire tronquée ~40px, crop visuel cassé.\n- **Header** : la barre flottante (logo, FR, GET STARTED) superpose le mega-menu au lieu d'être intégrée au panneau.\n- **Colonne 1, haut** : pill logo 3×3 orpheline, dupliquée visuellement avec « Harch Security » en texte plus bas.\n- **Colonne 1** : email souligné — seul lien souligné de la page, incohérence.\n- **Colonne SOLUTIONS** : vide sous « Secure AI Adoption » (~200px), déséquilibre avec PLATFORM & PRODUCTS (15 liens vs 9).\n- **Bas de capture** : rangée INDUSTRIES/SERVICES/COMPANY coupée net (« Public Sect… », « Manag… » tronqués) — pas de fondu ni de fin de panneau.\n- **Colonne 3, bas** : « Probability Tool » tronqué dans la capture (à vérifier côté build).\n- **Éléments (a), (c), (d)** : non vérifiables — absents de la capture.\n\n**9. NOTE : 6/10**\n**Levier principal :** corriger la superposition header/mega-menu et la bande noire tronquée, puis rééquilibrer la colonne 1 et le vide de SOLUTIONS — et livrer une capture complète incluant pilules sociales, sha256 et rangée légale pour valider le pass 107.",
+        "reasoning_content": "The screenshot shows a mega-menu open, not the footer with social pills/sha256 — those aren't visible. Note that honestly. Provide audit.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796951849,
+  "id": "20261211091710a4c45f9f3c0049a9",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261211091710a4c45f9f3c0049a9",
+  "usage": {
+    "completion_tokens": 961,
+    "completion_tokens_details": {
+      "reasoning_tokens": 31
+    },
+    "prompt_tokens": 2285,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3246
+  }
+}

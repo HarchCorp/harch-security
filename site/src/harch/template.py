@@ -497,6 +497,11 @@ def _header(loc, path=""):
     else:
         search_l = "Search"; menu_l = "Menu"
         meta = "post-quantum cryptography, engineered end to end"
+    # CHANTIER 107 (captures 0041/0043/0045/0050 — directive 6) : les boutons
+    # texte Search/Menu deviennent deux TUILES CARRÉES collées bord à bord
+    # (2.35rem, radius 0, une seule bordure partagée — la tuile droite n'a
+    # pas de bordure gauche) — le marqueur d'identité du référent. Le label
+    # texte passe en aria-label, les glyphes loupe/hamburger sont inline.
     return f"""<header class="hdr">
  <div class="hdr-in container">
   <a class="hdr-brand" href="{u(loc)}" aria-label="Harch Security — {esc(ui['home'])}">
@@ -506,9 +511,11 @@ def _header(loc, path=""):
   <div class="hdr-ctl">
    <a class="hdr-lang lang-switch" href="{u(other, path)}" lang="{other}" hreflang="{other}" aria-label="{esc(ui['lang_switch_aria'])}">{esc(other_label)}</a>
    <button class="theme-toggle" data-theme-toggle type="button" aria-pressed="false" aria-label="{esc(ui.get('theme_toggle_aria', 'Toggle light theme'))}" title="{esc(ui.get('theme_toggle_aria', 'Toggle light theme'))}"><svg class="theme-toggle-ico theme-toggle-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M19.1 4.9l-1.9 1.9M6.8 17.2l-1.9 1.9"/></svg><svg class="theme-toggle-ico theme-toggle-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.2A8.3 8.3 0 0 1 9.8 3.8a8.3 8.3 0 1 0 10.4 10.4z"/></svg></button>
-   <button class="hdr-btn" data-search-open type="button">{esc(search_l)}</button>
    <a class="hdr-btn hdr-btn--solid" href="{u(loc, '/get-started')}"><span>{esc(ui['topbar']['get_started'])}</span></a>
-   <button class="hdr-btn hdr-btn--menu" data-open-nav aria-expanded="false" aria-controls="navov" type="button">{esc(menu_l)}<span class="menu-g" aria-hidden="true"><i></i><i></i></span></button>
+   <div class="hdr-tiles">
+   <button class="hdr-tile" data-search-open type="button" aria-label="{esc(search_l)}" title="{esc(search_l)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 20 20"/></svg></button>
+   <button class="hdr-tile hdr-tile--menu" data-open-nav aria-expanded="false" aria-controls="navov" type="button" aria-label="{esc(menu_l)}" title="{esc(menu_l)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+   </div>
   </div>
  </div>
 </header>"""
@@ -983,12 +990,16 @@ def hero_home(loc, lines, sub, proof, primary_href, primary_label, secondary_hre
         if "|" in ln:
             left, right = ln.split("|", 1)
             out.append('<span class="hl"><i class="caret" aria-hidden="true"></i>%s <span class="hl-arrow" aria-hidden="true"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M0.235174 0.234252C0.547824 -0.0774933 1.05498 -0.0770466 1.36701 0.235229L9.20367 8.09053C9.64441 8.53232 10.3992 8.22018 10.3992 7.59615V2.83093C10.3992 2.38922 10.7574 2.03131 11.199 2.03113C11.6408 2.03115 11.9988 2.38912 11.9988 2.83093V11.2999C11.9988 11.6865 11.6854 11.9999 11.2988 11.9999H2.8299C2.38823 11.9997 2.0301 11.6408 2.0301 11.1991C2.03035 10.7576 2.38839 10.3995 2.8299 10.3993H7.55796C8.18117 10.3993 8.49368 9.64616 8.05355 9.20493L0.234197 1.36609C-0.0774526 1.05331 -0.0773738 0.546188 0.235174 0.234252Z"/></svg></span>%s</span>' % (esc(left), esc(right)))
-        elif rotor and ln == rotor[0] and len(lines) > 1 and ln == lines[1]:
+        elif rotor and ln.startswith(rotor[0]) and len(lines) > 1 and ln == lines[1]:
             # chantier 93 : la ligne rotative porte data-hero-rotor — la 2e
             # ligne du H1, mot courant en premier état (sans-JS = statique).
+            # chantier 107 (sentence-case) : la ligne peut porter une
+            # ponctuation de fin (virgule du registre « security, ») — elle
+            # vit HORS du span cyclable .hl-txt pour survivre aux échanges.
             import json as _rj
-            out.append('<span class="hl hl--rotor" data-hero-rotor="%s"><i class="caret" aria-hidden="true"></i>%s</span>'
-                       % (esc(_rj.dumps(rotor, ensure_ascii=False)), esc(ln)))
+            _suffix = esc(ln[len(rotor[0]):])
+            out.append('<span class="hl hl--rotor" data-hero-rotor="%s"><i class="caret" aria-hidden="true"></i><span class="hl-txt">%s</span>%s</span>'
+                       % (esc(_rj.dumps(rotor, ensure_ascii=False)), esc(rotor[0]), _suffix))
         else:
             out.append('<span class="hl"><i class="caret" aria-hidden="true"></i>%s</span>' % esc(ln))
     out.append('</h1>')
@@ -1370,10 +1381,23 @@ def vision_section(loc, statement, num=None, emph=None):
     seam_in = ('<div class="seam seam--in" aria-hidden="true">'
                '<span class="seam-num">%s</span><span class="seam-rule"></span></div>' % esc(num or "01"))
     seam_out = '<div class="seam seam--out" aria-hidden="true"><span class="seam-rule"></span><span class="seam-num">%s</span></div>' % esc(num or "01")
-    st_html = esc(statement)
-    if emph and emph in statement:
-        # pattern capture 3 : l'emphase pâle au cœur du statement
-        st_html = esc(statement).replace(esc(emph), '<em class="vision-emph">%s</em>' % esc(emph), 1)
+    # CHANTIER 107 (captures 0044/0046 — directive 2) : le statement est
+    # découpé en lignes sémantiques .rv-ln (une par phrase) pour la
+    # révélation ligne par ligne au scroll — la ligne courante passe à
+    # l'encre pleine, les traversées restent pâles. L'emphase pâle existante
+    # (pattern 3 du 93) reste DANS sa ligne. Sans JS / reduced-motion : le
+    # statement rend comme avant (encre 2) — aucun contenu perdu.
+    import re as _re
+    _lines = [x for x in _re.split(r"(?<=[.!?])\s+", statement.strip()) if x]
+    if len(_lines) < 2:
+        _lines = [statement.strip()]
+    _parts = []
+    for _ln in _lines:
+        _h = esc(_ln)
+        if emph and emph in _ln:
+            _h = _h.replace(esc(emph), '<em class="vision-emph">%s</em>' % esc(emph), 1)
+        _parts.append('<span class="rv-ln">%s</span>' % _h)
+    st_html = "".join(_parts)
     return ('<section class="vision-sec reveal">%s<div class="container">'
             '<p class="eyebrow">%s</p>'
             '<p class="vision-statement">%s</p>%s</div></section>' % (
@@ -1883,9 +1907,15 @@ def _footer(loc, path=""):
               ("Careers", "/careers"), ("Contact", "/contact"), ("Get started", "/get-started"),
               ("Glossary — %d terms" % len(GLOSSARY), "/resources/glossary"), ("Blog", "/blog"),
               ("Resources", "/resources"), ("Cryptographic Intelligence", "/crypto-intelligence")]
+    # CHANTIER 107 (capture 0050 — directive 5) : les icônes inline 16 px
+    # deviennent des PILULES « stadium » empilées, libellée uppercase en
+    # préfixe d'icône — UNIQUEMENT les réseaux réellement présents dans le
+    # dépôt (LinkedIn, X, GitHub — pas de STORE du référent). aria-label et
+    # rel="noopener" conservés.
     def soc(net, label, d):
         return ('<a class="footer-soc" href="https://%s.com/harchsecurity" target="_blank" rel="noopener" aria-label="%s">'
-                '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">%s</svg></a>' % (net, label, d))
+                '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">%s</svg>'
+                '<span class="footer-soc-l">%s</span></a>' % (net, label, d, esc(label.upper())))
     soc_row = ("<p class=\"footer-h\">%s</p><div class=\"footer-social\">%s%s%s</div>" % (
         esc(follow),
         soc("linkedin", "LinkedIn", '<path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.31h4.52V23H.24zM8.34 8.31h4.33v2h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.51v-7.13c0-1.7-.03-3.88-2.37-3.88-2.37 0-2.73 1.85-2.73 3.76V23H8.34z"/>'),
@@ -2000,7 +2030,7 @@ def page(loc, path, title, desc, body, trail, is_home=False, ld=None, scene=None
     return f"""<!DOCTYPE html>
 <html lang="{loc}">
 {head}
-<body class="v23 f88 f91 c93{' home-hero' if is_home else ''}{' pg-blog' if path == '/blog' else ''}">
+<body class="v23 f88 f91 c93 c107{' home-hero' if is_home else ''}{' pg-blog' if path == '/blog' else ''}">
 <a class="skip" href="#main">{esc(ui['skip'])}</a>
 {_advisory(loc)}
 {_header(loc, path)}

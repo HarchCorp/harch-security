@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit UX/UI — Harch Security, home top (thème sombre)\n\n**1. PREMIÈRE IMPRESSION**\nImpact fort et maîtrisé : le H1 monolithique sur vidéo d'ambiance évoque immédiatement un acteur sérieux, registre Palantir assumé. L'ensemble inspire la confiance technique, mais quelques détails de finition entament le « 100 % ».\n\n**2. HIÉRARCHIE**\nOui, le guidage est clair : bandeau advisory → header → H1 → sous-titre → CTA → ticker métadonnées. Le regard suit l'axe vertical gauche sans ambiguïté ; le rotor de mot central et la flèche ↘ structurent le bloc titre.\n\n**3. DENSITÉ / ESPACE**\nBon équilibre : généreux sans être vide, la zone haute (entre header et H1) est un peu « morte » (~150 px d'air) mais acceptable pour une hero vidéo. Le pied de hero (ticker 2 lignes) est correctement calibré.\n\n**4. TYPOGRAPHIE**\nH1 sentence-case graisse fine : cohérent avec le référent, excellente lisibilité sur la vidéo (contraste soutenu par la vidéo sombre). Mono pour advisory/ticker/GET STARTED : cohérence technique bien tenue. Bémol : la virgule du H1 semble en retrait léger (crénage), et le sous-titre en lowercase « from NIST… » démarre bizarrement après un H1 en sentence-case.\n\n**5. COULEUR / AMBIANCE**\nAmbiance chaude sépia cohérente, accent chartreuse (#c8f542 env.) bien placé : pill « ADVISORY », CTA primaire. Le sous-titre gris clair sur zone de ciel claire (droite) flirte avec un contraste limite. Le bandeau advisory sur fond papier clair casse légèrement l'unité sombre mais assume le thème bimode.\n\n**6. COMPOSITION**\nAlignement gauche strict et régulier du bloc hero, rythme vertical propre. Les tuiles loupe|menu sont bien collées mais leur groupement visuel avec GET STARTED manque d'une règle partagée (séparateur). La barre de pause et le chevron bas en bord basse sont discrets — ok.\n\n**7. CTA**\nPrimaire chartreuse imbattable ; secondaire « PQC assessment » en ghost lisible. Concurrence faible et saine. Petit défaut : le secondaire a deux sous-éléments (label + chevron dans un rectangle) dont l'affordance cliquable n'est pas évidente (les deux moités semblent être des zones séparées).\n\n**8. DÉFAUTS PRÉCIS**\n- Bandeau advisory : « ADVISORY » et lien « read the standards ↗ » en jaune/chartreuse sur fond clair → contraste insuffisant (WCAG probablement < 4.5:1), lien presque illisible.\n- Bandeau advisory : bouton ✕ trop petit (< 24×24 px cible) et peu contrasté.\n- Header : les tuiles icônes (lune, loupe) n'ont pas le même fond que GET STARTED — trois traitements de surface différents côte à côte (tuile sombre, tuile sombre, bouton bordé, tuile menu) → rythme cassé à droite.\n- Header : bouton FR souligné — l'indicateur de langue active est ambigu (souligné = lien ou actif ?).\n- Hero : la virgule après « security » semble détachée (crénage/ligature vidéo, vérifier).\n- Hero, ticker bas : ligne 2 « · KNOWLEDGE CENTER… » commence par un séparateur « · » orphelin en tête de ligne — césure du séparateur mal gérée.\n- Hero : sous-titre « from NIST FIPS 203/204/205 to a live TLS scan — » : la barre de coupe en fin de ligne 1 tombe mal (fin de ligne sur tiret, typographie faible).\n- CTA secondaire : chevron dans un bloc adjacent distinct → rendu visuel « deux boutons collés ».\n\n**9. NOTE : 8/10**\n**Le plus gros levier :** corriger le contraste et la finition des micro-éléments (bandeau advisory jaune-sur-clair, séparateur orphelin du ticker, unité visuelle des tuiles header) — ce sont ces détails, et non la structure, qui séparent la page du « parfait 100 % ».",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796951936,
+  "id": "202612110918327e9befff46ee4137",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612110918327e9befff46ee4137",
+  "usage": {
+    "completion_tokens": 1014,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2349,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3363
+  }
+}

@@ -1,0 +1,60 @@
+{
+ "console_errors": [],
+ "checks": {
+  "en_desktop": {
+   "sigArrows": 2,
+   "arrowVisible": true,
+   "bleedW": 1432,
+   "trackW": 1560,
+   "sigSection": true,
+   "hasSigJs": true,
+   "hdrBackdrop": "blur(14px) saturate(1.1)",
+   "hdrBg": "color(srgb 0.964706 0.956863 0.937255 / 0.78)",
+   "swRows": 7,
+   "swIdx0": "/0.1",
+   "pills": 3,
+   "pillLabels": [
+    "LINKEDIN",
+    "X",
+    "GITHUB"
+   ],
+   "isoSvg": true,
+   "rvLines": 3,
+   "bodyClass": "v23 f88 f91 c93 c107 home-hero has-advisory",
+   "heroH1": "Post-quantumsecurity,engineered"
+  },
+  "carousel_next": {
+   "scrollLeft": 1123,
+   "activeCat": "pqc",
+   "offCount": 2
+  },
+  "vision_reveal": {
+   "hasRv": true,
+   "live": 1,
+   "past": 1,
+   "liveColor": "rgb(26, 24, 21)"
+  },
+  "swInView": 5,
+  "fr_desktop": {
+   "sigArrows": 2,
+   "swRows": 7,
+   "swFirst": "/0.1",
+   "heroH1": "Sécuritépost-quantique,conçue",
+   "rvLines": 3,
+   "isoSvg": true
+  },
+  "en_mobile": {
+   "sw": 390,
+   "cw": 390,
+   "arrowsHidden": true,
+   "isoHidden": true,
+   "chainM": 5
+  },
+  "mobile_sw_cw_steps": {
+   "steps": 34,
+   "violations": []
+  }
+ },
+ "console_errors_fr": [],
+ "console_errors_mobile": []
+}

@@ -2657,3 +2657,292 @@ html.no-js .reveal{opacity:1;transform:none}
    [hidden] gagne toujours — garde standard des resets modernes.
    --------------------------------------------------------------------------- */
 [hidden]{display:none!important}
+
+/* ===== 107 (chantier) — copies des 10 nouvelles captures ===== */
+/* --------------------------------------------------------------------------
+   A. DIRECTIVE 4 (captures 0042/0043/0045/0050) — header « verre flottant » :
+   translucide + backdrop-blur, le contenu défile estompé dessous ; repli
+   opaque @supports pour les navigateurs sans backdrop-filter.
+   -------------------------------------------------------------------------- */
+.hdr{
+  background:color-mix(in srgb, var(--paper) 78%, transparent);
+  backdrop-filter:blur(14px) saturate(1.1);
+  -webkit-backdrop-filter:blur(14px) saturate(1.1);
+  border-bottom:1px solid color-mix(in srgb, var(--hairline) 50%, transparent);
+}
+@supports not (backdrop-filter: blur(1px)){
+  .hdr{background:var(--paper);border-bottom-color:var(--hairline)}
+}
+/* --------------------------------------------------------------------------
+   B. DIRECTIVE 6 (toutes captures) — tuiles carrées loupe/menu collées
+   bord à bord (2.35rem, radius 0, bordure partagée). Get Started reste
+   plein encre sur papier ; en thème sombre il s'inverse (papier/encre)
+   comme le référent sur ses heroes sombres.
+   -------------------------------------------------------------------------- */
+.hdr-tile{
+  width:2.35rem;height:2.35rem;display:grid;place-items:center;
+  padding:0;min-height:0;background:none;
+  border:1px solid var(--hairline-2);border-radius:0;
+  color:var(--ink-2);cursor:pointer;
+  transition:color var(--dur-fast) var(--ease-out),
+             border-color var(--dur-fast) var(--ease-out);
+}
+/* QA 107 : la paire loupe|menu vit dans son propre conteneur sans gap —
+   bordure partagée bord à bord (référent, toutes les captures). */
+.hdr-tiles{display:flex}
+.hdr-tiles .hdr-tile{flex:0 0 auto}
+.hdr-tile--menu{border-inline-start:none}
+.hdr-tile:hover{color:var(--ink-1);border-color:var(--ink-1)}
+.hdr-tile svg{display:block}
+html[data-theme="dark"] .hdr-btn--solid{
+  background:var(--paper);color:var(--ink-1);border-color:var(--paper)}
+html[data-theme="dark"] .hdr-btn--solid:hover{background:var(--paper-2)}
+
+/* --------------------------------------------------------------------------
+   C. DIRECTIVES 1/8/12 (captures 0042/0043/0045/0046) — « The signal »
+   pass 107 : flèches ‹ › rectangulaires translucides, slide plein cadre à
+   carte-titre ancrée haut-gauche (eyebrow gris pâle, titre sentence-case
+   400, ↗ à la taille du texte), fondu ligne par ligne, frange d'aperçu,
+   slides inactives estompées, chips sentence-case gris pâle (active =
+   encre pleine), SEE rectangulaire outline, rayon 5–8 px sur la carte.
+   -------------------------------------------------------------------------- */
+.c107-signal .sig-tag{
+  font-family:var(--sans);font-weight:400;text-transform:none;
+  letter-spacing:0;color:var(--ink-3);
+}
+.c107-signal .sig-tag:hover{color:var(--ink-2)}
+/* chip « en vue » (sync scroll, JS 107.A) : état visuel distinct de
+   l'état pressé du filtre (aria-pressed inchangé — honnêteté AT). */
+.c107-signal .sig-tag.is-view{
+  color:var(--ink-1);background:var(--paper-3);border-color:var(--hairline-2)}
+.c107-signal .sig-see{
+  display:inline-flex;align-items:center;gap:.45em;
+  border:1px solid var(--ink-2);border-radius:0;
+  padding:.55rem 1.1rem;margin-top:.35rem;
+  color:var(--ink-1);
+}
+.c107-signal .sig-see:hover{background:var(--ink-1);color:var(--paper)}
+.sig-wrap{position:relative}
+.c107-signal .sig-track{
+  padding-inline-end:8vw;
+  scroll-padding-inline-end:8vw;
+}
+.sig-arrow{
+  /* QA 107 — VLM + mesure : la carte plein-cadre descendait sous le centre
+     (h=319 sur slide 544) et chevauchait la flèche ‹ (1728 px²). Les captures
+     0043/0046 montrent les flèches légèrement SOUS le centre optique : 60 %. */
+  position:absolute;top:60%;transform:translateY(-50%);
+  width:3rem;height:3rem;display:grid;place-items:center;
+  border-radius:0;background:rgba(26,24,21,.72);
+  border:1px solid rgba(255,255,255,.14);color:var(--paper);
+  cursor:pointer;z-index:5;
+  transition:background var(--dur-fast) var(--ease-out);
+}
+.sig-arrow:hover{background:rgba(26,24,21,.92)}
+.sig-arrow[data-sig-prev]{inset-inline-start:.5rem}
+.sig-arrow[data-sig-next]{inset-inline-end:.5rem}
+/* slide plein cadre (première) — carte-titre ancrée haut-gauche */
+.c107-signal .sig-slide--bleed{
+  flex:0 0 100%;border:none;min-height:clamp(22rem,44vw,34rem);
+  background:var(--ink-1);
+}
+.c107-signal .sig-slide--bleed .sig-slide-media img{
+  object-position:center 40%;
+}
+/* QA 107 — carte compactée (h mesurée 319 → ~230) : titre plus serré,
+   padding réduit — la carte s'arrête au-dessus des flèches à 60 %. */
+.c107-signal .sig-slide--bleed .sig-slide-card{
+  position:absolute;inset-block-start:1.25rem;inset-inline-start:1.25rem;
+  max-width:36rem;background:rgba(26,24,21,.62);
+  padding:1rem 1.25rem 1.1rem;border-radius:6px;
+}
+.c107-signal .sig-slide--bleed .sig-slide-k{color:rgba(255,255,255,.45)}
+.c107-signal .sig-slide--bleed .sig-slide-t{
+  font-family:var(--display);font-weight:400;
+  font-size:clamp(1.5rem,3.2vw,2.4rem);line-height:1.16;
+  letter-spacing:-.01em;color:var(--paper);
+}
+.c107-signal .sig-slide--bleed .sig-slide-a{
+  color:inherit;margin-inline-start:.25em;
+}
+/* QA 107 — LEARN MORE : le bouton pleine-largeur (w=560, texte à gauche)
+   se lisait comme un bloc noir vide à côté du libellé (VLM). Le référent
+   0049 montre des boutons compacts : largeur auto. */
+body.c107 .c93-more-card a.btn{
+  align-self:flex-start;display:inline-flex;align-items:center;
+  text-align:center;
+}
+/* rayon 5–8 px (capture 0045) — override ciblé, le bloc 93 reste en place */
+.c107-signal .sig-slide-card{border-radius:6px}
+/* fondu ligne par ligne (capture 0046) — piloté JS à l'arrivée de la slide ;
+   sans JS les lignes restent opaques (aucune perte). */
+.c107-signal.has-sig-js .sig-ln{opacity:.4;transition:opacity .6s var(--ease-out)}
+.c107-signal.has-sig-js .sig-slide.is-active .sig-ln{opacity:1}
+.c107-signal.has-sig-js .sig-slide.is-active .sig-ln:nth-child(2){transition-delay:.18s}
+.c107-signal.has-sig-js .sig-slide.is-active .sig-ln:nth-child(3){transition-delay:.36s}
+/* slides inactives estompées (capture 0045) — état ajouté par JS */
+.c107-signal.has-sig-js .sig-slide{transition:opacity .4s var(--ease-out)}
+.c107-signal.has-sig-js .sig-slide.is-off{opacity:.55}
+.c107-signal .sig-slide--bleed .sig-ln{display:block}
+@media (prefers-reduced-motion:reduce){
+  .c107-signal.has-sig-js .sig-ln{opacity:1;transition:none}
+  .c107-signal.has-sig-js .sig-slide{transition:none}
+}
+@media (max-width:980px){
+  .sig-arrow{display:none}
+  .c107-signal .sig-track{padding-inline-end:0}
+}
+
+/* --------------------------------------------------------------------------
+   D. DIRECTIVE 2 (captures 0044/0046) — révélation typographique ligne par
+   ligne au scroll (vision statement) : la ligne courante passe à l'encre
+   pleine, les traversées restent pâles. L'état pâle n'est posé que sous
+   .has-rv (classe JS) — sans JS / reduced-motion le statement rend en
+   encre 2 comme avant.
+   -------------------------------------------------------------------------- */
+.vision-sec.has-rv .rv-ln{
+  color:var(--ink-3);transition:color .45s var(--ease-out)}
+.vision-sec.has-rv .rv-ln.is-live{color:var(--ink-1)}
+.vision-sec.has-rv .rv-ln.is-past{color:var(--ink-3)}
+.vision-sec.has-rv .rv-ln .vision-emph{color:var(--ink-3)}
+/* --------------------------------------------------------------------------
+   E. DIRECTIVE 7 (capture 0047) — la vision statement passe à l'échelle
+   héros : écran typographique plein viewport (~88vh), corps géant
+   sentence-case graisse 400, interlignage ample, emphase pâle conservée.
+   -------------------------------------------------------------------------- */
+body.c107 .vision-sec{
+  min-height:88vh;display:grid;align-content:center;
+  padding-block:clamp(4rem,9vw,7rem);
+}
+body.c107 .vision-statement{
+  max-width:64rem;font-size:clamp(3.2rem,5.5vw,4.5rem);
+  font-weight:400;line-height:1.15;letter-spacing:-.015em;
+  color:var(--ink-1);
+}
+body.c107 .rv-ln{display:block}
+body.c107 .vision-sec .eyebrow{margin-bottom:2.2rem}
+@media (max-width:899px){
+  body.c107 .vision-statement{font-size:clamp(2rem,7.5vw,3rem);
+    line-height:1.2}
+  body.c107 .vision-sec{min-height:72vh}
+}
+
+/* --------------------------------------------------------------------------
+   F. DIRECTIVE 3 (capture 0044) — scène isométrique de la chaîne réelle :
+   pyramide 5 étages (faces --ink-*), champ de cubes en quinconce (tops
+   --paper-3, flancs --ink-3), grille iso --hairline, pilules-connecteurs
+   stadium à icônes monolines, anneaux --acid pulsés (2.4 s — coupés en
+   reduced-motion), labels --mono. Repli ≤639.98 px : liste index verticale.
+   -------------------------------------------------------------------------- */
+.c107-iso-wrap{border:1px solid var(--hairline);background:var(--paper);
+  padding:clamp(.8rem,2vw,1.4rem)}
+.c107-iso{width:100%;height:auto;display:block}
+.c107-iso-grid path{stroke:var(--hairline);stroke-width:1;fill:none}
+.c107-iso-t{fill:var(--ink-3);stroke:var(--ink-1);stroke-width:.6}
+.c107-iso-l{fill:var(--ink-2);stroke:var(--ink-1);stroke-width:.6}
+.c107-iso-r{fill:var(--ink-1);stroke:var(--ink-1);stroke-width:.6}
+.c107-iso-ct{fill:var(--paper-3);stroke:var(--hairline-2);stroke-width:.6}
+.c107-iso-cl{fill:var(--ink-3);fill-opacity:.45;stroke:var(--hairline-2);stroke-width:.6}
+.c107-iso-cr{fill:var(--ink-3);fill-opacity:.7;stroke:var(--hairline-2);stroke-width:.6}
+.c107-pill rect{fill:var(--paper);stroke:var(--hairline-2);stroke-width:1}
+.c107-pill text{font-family:var(--mono);font-size:8.5px;fill:var(--ink-2)}
+.c107-pill-ico{color:var(--ink-2)}
+.c107-pill-ico svg{display:block}
+.c107-lbl{font-family:var(--mono);font-size:9px;fill:var(--ink-1)}
+.c107-lbl--s{fill:var(--ink-3);font-size:8px}
+.c107-leader{stroke:var(--hairline-2);stroke-width:1;fill:none}
+.c107-ring{fill:none;stroke:var(--acid);stroke-width:1.5;
+  animation:c107Pulse 2.4s ease-in-out infinite}
+.c107-ring--b{animation-delay:.6s}
+@keyframes c107Pulse{0%,100%{opacity:.5}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .c107-ring{animation:none;opacity:.6}
+}
+@media (max-width:639.98px){
+  .c107-iso-wrap{display:none}
+}
+
+/* --------------------------------------------------------------------------
+   G. DIRECTIVE 11 (capture 0048) — « Our software » : index monumental
+   /0.1 /0.2 … des familles réelles. Hairline pleine largeur entre rangées,
+   nom géant display graisse 400, index gris pâle aligné à droite (calé
+   sur le haut du titre) qui s'assombrit au survol ET à l'arrivée (IO),
+   tagline une ligne --fs-sm lh 1.35.
+   -------------------------------------------------------------------------- */
+.c107-sw{padding-block:clamp(2.8rem,5vw,4.5rem)}
+.c107-sw .eyebrow{margin-bottom:1.6rem}
+.c107-sw-row{
+  position:relative;display:block;padding-block:clamp(1.3rem,3vw,2.1rem);
+  border-top:1px solid var(--hairline);text-decoration:none;color:inherit;
+}
+.c107-sw-row:last-child{border-bottom:1px solid var(--hairline)}
+.c107-sw-i{
+  position:absolute;top:clamp(1.3rem,3vw,2.1rem);right:0;
+  font-family:var(--mono);font-size:var(--fs-2xs);letter-spacing:.06em;
+  color:var(--ink-3);transition:color var(--dur-fast) var(--ease-out);
+}
+.c107-sw-row:hover .c107-sw-i,
+.c107-sw-row.is-in .c107-sw-i{color:var(--ink-1)}
+.c107-sw-n{
+  display:block;font-family:var(--display);font-weight:400;
+  font-size:clamp(2.6rem,5.5vw,4rem);line-height:1.05;
+  letter-spacing:-.02em;color:var(--ink-1);
+  transition:color var(--dur-fast) var(--ease-out);
+}
+.c107-sw-row:hover .c107-sw-n{color:var(--ink-2)}
+.c107-sw-t{
+  display:block;margin-top:.55rem;font-size:var(--fs-sm);
+  line-height:1.35;color:var(--ink-2);max-width:44rem;
+}
+@media (max-width:599px){
+  .c107-sw-i{top:clamp(1.3rem,3vw,2.1rem)}
+  .c107-sw-n{font-size:clamp(1.9rem,9vw,2.6rem)}
+}
+
+/* --------------------------------------------------------------------------
+   H. DIRECTIVE 9 (capture 0049) — split 50/50 vrai, cartes même hauteur
+   pleine hauteur, bande page gris clair (--paper-2) autour des cartes,
+   contenu de carte centré (déjà 105), LEARN MORE conservé.
+   -------------------------------------------------------------------------- */
+.c93-more{background:var(--paper-2)}
+.c93-more-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.c93-more .c93-more-card{background:var(--paper)}
+.c93-more .c93-more-ph{min-height:clamp(20rem,44vw,34rem)}
+
+/* --------------------------------------------------------------------------
+   I. DIRECTIVE 10 (capture 0041) — H1 hero sentence-case graisse 400,
+   interlignage 1.02, letter-spacing resserré — registre typographique du
+   référent. Les couleurs crème restent FIGÉES (chantier 106).
+   -------------------------------------------------------------------------- */
+.hero--cin h1{
+  text-transform:none;font-weight:400;
+  letter-spacing:-.025em;line-height:1.02;
+}
+.hero--cin h1 .hl{gap:.14em}
+
+/* --------------------------------------------------------------------------
+   J. DIRECTIVE 5 (capture 0050) — pilules sociales « stadium » empilées
+   dans le footer : icône en préfixe + libellé uppercase --mono, rayon
+   complet, inversion encre au survol. Réseaux réels uniquement.
+   -------------------------------------------------------------------------- */
+.footer-soc-block .footer-social{
+  display:flex;flex-direction:column;gap:.75rem;
+  align-items:stretch;max-width:13rem;margin-top:1.1rem;
+}
+.footer-soc{
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:.6rem;min-height:2.4rem;padding-inline:1.25rem;
+  border:1px solid var(--hairline-2);border-radius:var(--r-full);
+  font-family:var(--mono);font-size:var(--fs-2xs);letter-spacing:.08em;
+  text-transform:uppercase;color:var(--ink-2);text-decoration:none;
+  white-space:nowrap;width:max-content;
+  transition:background var(--dur-fast) var(--ease-out),
+             color var(--dur-fast) var(--ease-out),
+             border-color var(--dur-fast) var(--ease-out);
+}
+.footer-soc svg{flex:none}
+.footer-soc:hover{
+  background:var(--ink-1);color:var(--paper);border-color:var(--ink-1)}
+@media (max-width:599px){
+  .hdr-tile[data-search-open]{display:none}
+}

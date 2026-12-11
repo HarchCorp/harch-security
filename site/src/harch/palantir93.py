@@ -41,51 +41,68 @@ import viz87 as VZ
 
 
 # ---------------------------------------------------------------------------
+# Chantier 107 — les données RÉELLES du carrousel (notes publiées +
+# compteurs du registre) sont extraites du markup pour que le pass 107
+# (palantir107.signal_carousel — flèches ‹ ›, slide plein cadre, fondu
+# ligne par ligne) construise sur les MÊMES entrées sans duplication.
+# Aucune donnée n'est fabriquée : slides = notes réelles + compteurs réels.
+# ---------------------------------------------------------------------------
+def signal_data(loc):
+    fb = VZ.facts_band_data()
+    if loc == "fr":
+        d = {
+            "k": "Le signal",
+            "s": ("trois mouvements publiés cette semaine — filtrés par branche, "
+                  "comme le registre"),
+            "tags": [("all", "Tout"), ("pqc", "Post-quantique"),
+                     ("platform", "Plateforme"), ("method", "Méthode")],
+            "see": "VOIR LE REGISTRE",
+            "slides": [
+                ("pqc", "NIST IR 8547 EST FINAL",
+                 "Ce que les échéances 2030 et 2035 disent vraiment",
+                 "03 déc. 2026", "/blog/nist-ir-8547-what-changes"),
+                ("pqc", "OÙ SE CACHE RSA",
+                 "Inventaire cryptographique : la fraction visible n'est pas le problème",
+                 "03 déc. 2026", "/blog/cryptographic-inventory-where-rsa-hides"),
+                ("platform", "LE REGISTRE, EN DIRECT",
+                 "%d actifs · %d chemins · %d packages — comptés sur les artefacts épinglés"
+                 % (fb["assets"], fb["paths"], fb["packages"]),
+                 "rebuild %s" % _build_tag(), "/proof"),
+            ],
+        }
+    else:
+        d = {
+            "k": "The signal",
+            "s": ("three published moves this week — filtered by branch, the way "
+                  "the register does"),
+            "tags": [("all", "All"), ("pqc", "Post-quantum"),
+                     ("platform", "Platform"), ("method", "Method")],
+            "see": "SEE THE RECORD",
+            "slides": [
+                ("pqc", "NIST IR 8547 IS FINAL",
+                 "What the 2030 and 2035 deadlines actually say",
+                 "03 Dec 2026", "/blog/nist-ir-8547-what-changes"),
+                ("pqc", "WHERE RSA HIDES",
+                 "Cryptographic inventory: the visible fraction is not the problem",
+                 "03 Dec 2026", "/blog/cryptographic-inventory-where-rsa-hides"),
+                ("platform", "THE REGISTER, LIVE",
+                 "%d assets · %d paths · %d packages — counted off the pinned artifacts"
+                 % (fb["assets"], fb["paths"], fb["packages"]),
+                 "rebuild %s" % _build_tag(), "/proof"),
+            ],
+        }
+    return d
+
+
+# ---------------------------------------------------------------------------
 # Pattern 2 (copie de la capture 2) — « The signal » : carrousel à
 # étiquettes-filtres. Les étiquettes sont les VRAIES branches du site ; les
 # slides sont les VRAIES entrées d'argent et de preuve. Edge-peeking : la
 # slide suivante dépasse sur le bord droit (CSS), comme le référent.
 # ---------------------------------------------------------------------------
 def signal_carousel(loc):
-    fb = VZ.facts_band_data()
-    if loc == "fr":
-        k = "Le signal"
-        s = ("trois mouvements publiés cette semaine — filtrés par branche, "
-             "comme le registre")
-        tags = [("all", "Tout"), ("pqc", "Post-quantique"),
-                ("platform", "Plateforme"), ("method", "Méthode")]
-        see = "VOIR LE REGISTRE"
-        slides = [
-            ("pqc", "NIST IR 8547 EST FINAL",
-             "Ce que les échéances 2030 et 2035 disent vraiment",
-             "03 déc. 2026", "/blog/nist-ir-8547-what-changes"),
-            ("pqc", "OÙ SE CACHE RSA",
-             "Inventaire cryptographique : la fraction visible n'est pas le problème",
-             "03 déc. 2026", "/blog/cryptographic-inventory-where-rsa-hides"),
-            ("platform", "LE REGISTRE, EN DIRECT",
-             "%d actifs · %d chemins · %d packages — comptés sur les artefacts épinglés"
-             % (fb["assets"], fb["paths"], fb["packages"]),
-             "rebuild %s" % _build_tag(), "/proof"),
-        ]
-    else:
-        k = "The signal"
-        s = ("three published moves this week — filtered by branch, the way "
-             "the register does")
-        tags = [("all", "All"), ("pqc", "Post-quantum"),
-                ("platform", "Platform"), ("method", "Method")]
-        see = "SEE THE RECORD"
-        slides = [
-            ("pqc", "NIST IR 8547 IS FINAL",
-             "What the 2030 and 2035 deadlines actually say",
-             "03 Dec 2026", "/blog/nist-ir-8547-what-changes"),
-            ("pqc", "WHERE RSA HIDES",
-             "Cryptographic inventory: the visible fraction is not the problem",
-             "03 Dec 2026", "/blog/cryptographic-inventory-where-rsa-hides"),
-            ("platform", "THE REGISTER, LIVE",
-             "%d assets · %d paths · %d packages — counted off the pinned artifacts"
-             % (fb["assets"], fb["paths"], fb["packages"]),
-             "rebuild %s" % _build_tag(), "/proof"),
-        ]
+    d = signal_data(loc)
+    k, s, tags, see, slides = d["k"], d["s"], d["tags"], d["see"], d["slides"]
     chips = "".join(
         '<button type="button" class="sig-tag%s" data-sig-tag="%s" '
         'aria-pressed="%s">%s</button>'

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# SPÉCIFICATION DE PATTERN — basée sur la capture palantir.com (2360×1640, tablette, menu/footer ouvert)\n\n## 1) LAYOUT\n\n- **Bandeau système iOS** (0–115 px) : noir plein-bleed, horloge \"15:17 Samedi 2 mai\" à gauche, wifi/batterie à droite. Pilule \"palantir.com\" centrée en overlay. Hors spécification site.\n- **Header sticky** (~115–290 px) : barre plein-bleed translucide blanche (verre dépoli — le contenu du footer passe dessous, flouté et estompé). Contenu :\n  - Logo à gauche : monogramme + wordmark \"Palantir\", x ≈ 60 px, hauteur ~40 px, noir.\n  - À droite : bouton rectangulaire \"Get Started\" (bordure 1 px noir, fond blanc, texte noir), puis deux boutons carrés accolés (recherche 🔍, hamburger ≡), chacun ~90×90 px, séparés par une fine bordure.\n- **Corps = footer mega-menu ouvert** (115–1640 px), fond blanc, plein-bleed, organisé en **5 colonnes** sur grille régulière :\n  - Col 1 (x ≈ 60–390 px) : boutons sociaux empilés (X, LINKEDIN, GITHUB, STORE).\n  - Col 2 (x ≈ 825–1140) : liste industries/produits (Energy → Utilities).\n  - Col 3 (x ≈ 1240–1470) : clients/cas d'usage (NHS → World Food Programme).\n  - Col 4 (x ≈ 1620–1850) : plateformes (Pipeline Builder, Streaming, Titanium, Warp Speed…).\n  - Col 5 (x ≈ 1970–2300) : légal/ressources (Cookies, Palantir Explained, Privacy Statement, Terms of Use).\n- Marges extérieures ~60 px ; gouttières ~100–130 px entre colonnes ; aucune carte ni bordure de colonne — listes brutes alignées à gauche.\n- Pas de hero/carrousel/liste numérotée /0.1 /0.2 visibles dans cette capture (menu ouvert masque le hero).\n\n## 2) TYPOGRAPHIE\n\n- Famille : sans-serif grotesque proche Founders Grotesk / Neue Haas.\n- **Wordmark logo** : ~36 px, medium (500–600), casse mixte.\n- **Liens de colonnes** : ~34–36 px, regular (400), casse mixte (Title Case), interlignage ~1.5–1.6 (line-height ≈ 52 px sur items simples, items multi-lignes wrap à ~510 px de large pour col 2).\n- **Boutons sociaux** : ~28–30 px, uppercase (LINKEDIN, GITHUB, STORE), regular.\n- **Get Started** : ~32 px, regular/médium, Title Case.\n- **Emphase pâle** : les liens situés sous l'overlay du header sticky apparaissent gris très clair (~#C7C7C7) — effet de superposition, pas un style d'emphase natif. Sur fond sombre (bandeau système), texte blanc.\n\n## 3) COULEURS\n\n| Élément | Hex estimé |\n|---|---|\n| Fond page | #FFFFFF |\n| Texte liens/logo | #1A1A1A–#000000 |\n| Bandeau système | #000000 |\n| Liens sous overlay (estompés) | #C9C9C9 |\n| Bordures boutons | #1A1A1A (1 px) |\n| Fond header translucide | rgba(255,255,255,~0.85) + blur |\n| Accent | aucun — palette strictement monochrome noir/blanc |\n\n## 4) COMPOSANTS (géométrie exacte)\n\n- **Bouton \"Get Started\"** : rectangle ~340×90 px, coins NON arrondis (radius 0), fond blanc, bordure 1 px noir, texte centré noir. État : fond blanc plein sur header translucide.\n- **Boutons header (recherche / hamburger)** : deux carrés ~90×90 px accolés, chacun bordé 1 px noir, radius 0, icônes linéaires fines (~2 px stroke) centrées.\n- **Étiquettes sociales** (col 1) : pilules ~330×90 px (X, LINKEDIN), radius **entièrement arrondi** (stadium, ~45 px) ; GITHUB ~330×90, STORE ~330×90 également stadium. Bordure 1 px gris moyen (#9A9A9A), fond blanc, texte centré. Espacement vertical ~40 px entre pilules.\n- **Listes de colonnes** : items texte nu (aucune boîte), padding vertical ≈ 8 px, wrap gauche.\n- **Flèches de carrousel** : non visibles (menu ouvert).\n- **Onglets du haut** : non visibles ; le header lui-même joue le rôle de barre sticky avec 3 zones cliquables à droite.\n- **Liste numérotée /0.1 /0.2** : non visible dans cette zone de capture.\n- **Footer** : c'est le contenu principal ici — 5 colonnes de listes sans séparateurs, sans titres visibles (titres masqués par le header).\n- **Icônes sociales** : représentées par pilules textuelles (X, LINKEDIN, GITHUB, STORE), pas d'icônes vectorielles.\n\n## 5) MÉDIA\n\nAucune photo/illustration visible dans cette capture (menu overlay recouvre le hero). Le seul média graphique est le **logo Palantir** : monogramme géométrique (~40×40 px, cercle stylisé avec élément supérieur) suivi du wordmark, noir sur blanc.\n\n## 6) COMPORTEMENT INFÉRABLE\n\n- **Header sticky** : reste fixe en haut pendant le scroll du footer ; effet glassmorphism (backdrop-blur + fond semi-opaque) rendant le contenu défilant estompé derrière.\n- **Get Started** : bouton primaire — inférable état hover : inversion (fond noir, texte blanc) cohérente avec le monochromatisme.\n- **Pilules sociales** : hover probable — remplissage noir/bordure noire.\n- **Liens de colonnes** : hover probable — passage à gris (#9A9A9A) ou soulignement ; ce sont des liens de navigation dense (sitemap complet).\n- **Boutons recherche/hamburger** : hamburger déplie le mega-menu affiché ; recherche ouvre un champ plein-écran.\n- Scrollbar verticale visible à droite (~6 px, gris clair) → page longue, footer étendu sur plusieurs écrans.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796949907,
+  "id": "202612110844384ab91526598e4512",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612110844384ab91526598e4512",
+  "usage": {
+    "completion_tokens": 1559,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 5335,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 6894
+  }
+}

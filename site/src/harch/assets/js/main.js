@@ -2657,3 +2657,145 @@ function esc87(s) {
     if (reduce.matches) { vids.pause ? null : null; Array.prototype.forEach.call(vids, function (v) { v.pause(); }); }
   });
 })();
+
+/* ===== 107 (chantier) — copies des 10 nouvelles captures ===== */
+
+/* ---------- 107.A SigNav (captures 0043/0045/0046 — directive 1) --------
+   Le carrousel du 93 gagne les mécaniques du référent : flèches ‹ ›
+   (track.scrollBy ± une slide, smooth — auto en reduced-motion),
+   estompage des slides inactives (.is-off), slide active (.is-active,
+   fondu .sig-ln), et sync VISUELLE de la chip depuis scrollLeft
+   (.is-view — aria-pressed du filtre inchangé : l'état pressé reste
+   celui du filtre, l'état « en vue » n'est qu'une indication visuelle).
+   Sans-JS : rien ne change (chips + swipe scroll-snap du 93). */
+(function () {
+  var root = document.querySelector("[data-sig]");
+  if (!root) return;
+  var track = root.querySelector(".sig-track");
+  if (!track) return;
+  var slides = Array.prototype.slice.call(root.querySelectorAll(".sig-slide"));
+  var tags = Array.prototype.slice.call(root.querySelectorAll("[data-sig-tag]"));
+  if (!slides.length) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  root.classList.add("has-sig-js");
+
+  function slideStep() {
+    var gap = parseFloat(window.getComputedStyle(track).getPropertyValue("gap")) || 0;
+    return slides[0].getBoundingClientRect().width + gap;
+  }
+  var prev = root.querySelector("[data-sig-prev]");
+  var next = root.querySelector("[data-sig-next]");
+  if (prev) prev.addEventListener("click", function () {
+    track.scrollBy({ left: -slideStep(), behavior: reduce ? "auto" : "smooth" });
+  });
+  if (next) next.addEventListener("click", function () {
+    track.scrollBy({ left: slideStep(), behavior: reduce ? "auto" : "smooth" });
+  });
+
+  function sync() {
+    var base = track.getBoundingClientRect().left;
+    var sl = 0;
+    var best = -1, bd = Infinity;
+    slides.forEach(function (s, i) {
+      if (s.hasAttribute("hidden")) return;
+      var d = Math.abs(s.getBoundingClientRect().left - base);
+      if (d < bd) { bd = d; best = i; }
+    });
+    if (best < 0) return;
+    slides.forEach(function (s, i) {
+      var on = i === best;
+      s.classList.toggle("is-active", on);
+      s.classList.toggle("is-off", !on);
+    });
+    /* chip « en vue » : la catégorie de la slide visible s'indique
+       visuellement — l'état pressé (aria-pressed) du filtre ne bouge pas. */
+    var cat = slides[best].getAttribute("data-sig-cat");
+    tags.forEach(function (t) {
+      t.classList.toggle("is-view", t.getAttribute("data-sig-tag") === cat);
+    });
+  }
+  var ticking = false;
+  track.addEventListener("scroll", function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { sync(); ticking = false; });
+  }, { passive: true });
+  sync();
+})();
+
+/* ---------- 107.B RevealLines (captures 0044/0046 — directive 2) ---------
+   Révélation typographique ligne par ligne au scroll : la ligne la plus
+   proche du point focal (40 % du viewport) passe à l'encre pleine
+   (.is-live), celles au-dessus restent pâles (.is-past), celles en
+   dessous pâles neutres. L'état pâle n'est posé que si JS actif + non
+   reduced-motion (classe .has-rv) — sinon le statement rend comme avant.
+   Section gardée par IntersectionObserver : hors écran, tout est pâle. */
+(function () {
+  var sec = document.querySelector(".vision-sec");
+  if (!sec) return;
+  var lines = Array.prototype.slice.call(sec.querySelectorAll(".rv-ln"));
+  if (lines.length < 2) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) return;
+
+  function mark() {
+    var focus = window.innerHeight * 0.4;
+    var best = -1, bd = Infinity;
+    lines.forEach(function (ln, i) {
+      var r = ln.getBoundingClientRect();
+      if (!r.height) return;
+      var c = r.top + r.height / 2;
+      var d = Math.abs(c - focus);
+      if (d < bd) { bd = d; best = i; }
+    });
+    if (best < 0) return;
+    lines.forEach(function (ln, i) {
+      ln.classList.toggle("is-live", i === best);
+      ln.classList.toggle("is-past", i < best);
+    });
+  }
+  var visible = false;
+  var ticking = false;
+  function onScroll() {
+    if (!visible || ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { mark(); ticking = false; });
+  }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        visible = e.isIntersecting;
+        if (visible) {
+          sec.classList.add("has-rv");
+          mark();
+        } else {
+          /* hors écran : retour à l'état pâle neutre (référent 0044) */
+          lines.forEach(function (ln) {
+            ln.classList.remove("is-live");
+            ln.classList.remove("is-past");
+          });
+        }
+      });
+    }, { threshold: 0.15 });
+    io.observe(sec);
+  } else {
+    visible = true;
+    sec.classList.add("has-rv");
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+})();
+
+/* ---------- 107.C SwIndex (capture 0048 — directive 11) -----------------
+   L'index décimal /0.x des familles s'assombrit à l'arrivée de la rangée
+   dans le viewport (compteur dynamique du référent) — le survol fait le
+   reste (CSS). Sans-JS : l'index reste gris pâle lisible. */
+(function () {
+  var rows = Array.prototype.slice.call(document.querySelectorAll(".c107-sw-row"));
+  if (!rows.length || !("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      e.target.classList.toggle("is-in", e.isIntersecting);
+    });
+  }, { threshold: 0.4 });
+  rows.forEach(function (r) { io.observe(r); });
+})();
