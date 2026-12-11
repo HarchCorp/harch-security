@@ -96,8 +96,23 @@ vérifiables depuis le sandbox (GitHub seul vérifiable — corrigé).
 - Captures de preuve : `qa/chantier108/captures/fix-*.png` (recherche
   ouverte, arêtes m2 + preuve, solutions filtrées, rail TOC).
 
-## Preuves d'acceptation live
+## Preuves d'acceptation live (orchestrateur, post-push 42d3e21)
 
-(à compléter après le push — protocole 105/107 : empreinte HTML octet/octet
-local↔production, marqueurs 108 servis, re-mesure des 5 correctifs sur le
-live.)
+- **Déploiement Vercel confirmé par empreinte** : le HTML servi sur
+  https://harchsecurity.tech/en/ est identique octet pour octet au build
+  local — sha256[:16] = `ecf1ad29ac1bc337` des deux côtés, 83 364 octets
+  (était `31e570c07d4c308f` avant le push, 83 711 octets).
+- **Les cinq correctifs re-mesurés SUR LA PRODUCTION** :
+  1. recherche : panneau `block` + backdrop `block`, focus au champ, **12
+     résultats « quantum », 0 erreur console**, Échap referme et restaure le
+     scroll (`overflow:""`) ;
+  2. graphe m2 : 79 arêtes tracées (échantillon du chemin actif en acide
+     rgb(181,224,46)), clic d'arête → panneau de preuve ;
+  3. filtre solutions : **3 visibles / 8** après « Access & mobility 3 » ;
+  4. rail TOC sur article blog : `position:fixed`, 176 px, 7 liens visibles ;
+  5. pilule sociale GitHub : `https://github.com/HarchCorp`.
+- **Marqueurs 108 servis** : le CSS live `main-4282b97d55.css` contient les
+  trois règles restaurées (`.sol-card.is-hidden`, `.mod-edge{stroke…}`,
+  `.toc{position:fixed…`) ; le JS live `main-35bc44ef76.js` contient les deux
+  correctifs (`is-open` posé sur panneau/backdrop, Échap au niveau document).
+- **Verdict live : PASS.**
