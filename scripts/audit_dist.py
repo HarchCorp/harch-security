@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Audit du build dist/ : liens internes cassés, marqueurs parasites, locales."""
+import os, re, sys
+
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dist")
+problems = []
+href_re = re.compile(r'href="([^"]*)"')
+
+def resolve(path):
+    p = path.split("#")[0].split("?")[0]
+    if not p.startswith("/"):
+        return None
+    if p in ("/", "/en", "/fr", "/en/", "/fr/"):
+        return "root"
+    parts = p.strip("/").split("/")
+    if parts[0] not in ("en", "fr"):
+        return "asset:" + os.path.join(OUT, *parts)
+    rest = parts[1:]
+    if not rest:
+        return os.path.join(OUT, parts[0], "index.html")
+    if p.endswith("/"):
+        return os.path.join(OUT, parts[0], *rest, "index.html")
+    return os.path.join(OUT, parts[0], *rest) + ".html"
+
+html_files = []
+for root, _, files in os.walk(OUT):
+    for f in files:
+        if f.endswith(".html"):
+            html_files.append(os.path.join(root, f))
+
+for fp in html_files:
+    with open(fp, encoding="utf-8") as fh:
+        src = fh.read()
+    rel = os.path.relpath(fp, OUT)
+    # locale-concat bug pattern
+    for m in re.finditer(r'href="/(en|fr)[a-z]', src):
+        problems.append("%s: locale-concat %s" % (rel, m.group(0)))
+    for m in href_re.finditer(src):
+        href = m.group(1)
+        if href.startswith(("http", "mailto:", "tel:", "#", "data:")):
+            continue
+        if href.startswith("//"):
+            continue
+        target = resolve(href)
+        if target is None:
+            continue
+        if target == "root":
+            continue
+        if target.startswith("asset:"):
+            if not os.path.isfile(target[6:]):
+                problems.append("%s: asset manquant %s" % (rel, href))
+            continue
+        if not os.path.isfile(target):
+            problems.append("%s: lien cassé %s" % (rel, href))
+    # stray markers
+    for pat in ("TODO", "XXX", "undefined", "NaN", "【"):
+        if pat in src:
+            problems.append("%s: marqueur parasite %s" % (rel, pat))
+
+print("Fichiers HTML: %d" % len(html_files))
+if problems:
+    print("PROBLÈMES (%d):" % len(problems))
+    for p in problems[:40]:
+        print(" -", p)
+    sys.exit(1)
+print("Aucun problème détecté.")
