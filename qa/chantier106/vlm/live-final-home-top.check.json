@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```json\n{\"footage\": \"oui\", \"sub_lisible\": \"oui\", \"theme_btn_non_vide\": \"oui\", \"defauts_restants\": \"aucun\"}\n```",
+        "reasoning_content": "Footage: image shows a dust storm / haboob over city — appears to be real footage (a paused video frame with pause button bottom right). Yes. Subtitle readable. Theme button (sun icon) present, FR link present. Defaults: none.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796948944,
+  "id": "202612110829019ae0c25ea28245a0",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612110829019ae0c25ea28245a0",
+  "usage": {
+    "completion_tokens": 95,
+    "completion_tokens_details": {
+      "reasoning_tokens": 54
+    },
+    "prompt_tokens": 2083,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2178
+  }
+}
