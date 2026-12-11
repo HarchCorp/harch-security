@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "## Audit — « Le laboratoire, en figures » (mobile 390px, home FR)\n\n**1. Langue**\n- « EN » (sélecteur de langue, top bar)\n- « Legacy / déprécié » (anglais — libellé de catégorie)\n- « Quantum-safe » (anglais — libellé de catégorie)\n\nLe reste des libellés est en français → **non 100 % FR** (2 libellés de données en anglais).\n\n**2. Lisibilité mobile**\nOui. Compteurs (« 28 · 32 % », etc.) et libellés lisibles sans zoom. Les barres de petite valeur (2 %, 5 %, 6 %) sont très courtes mais leur valeur numérique compense ; les couleurs (rouge, gris, vert) sont différenciables. Lisibilité globalement correcte.\n\n**3. Intégrité**\n- Barre « Exposé au quantique » (32 %) : longueurs globalement cohérentes entre valeurs et barres (32 % > 16 % > 6/5/2 %), sommes vérifiées (87 actifs ; % totalisant 100). Cohérent.\n- Anomalies concrètes relevées :\n  - **Troncature** : le pied de carte (« …re-généré à chaque build ») et un bloc blanc sont coupés au bas de la capture — probablement juste le viewport, mais la carte n'est pas entièrement visible.\n  - **Barre bandeau CTA** (« SCAN TLS GRATUIT / DÉMARRER ») fixe en bas de page, superposée au contenu — risque de masquage du bas de section au scroll.\n  - La légende utilise une police monospace en très petit corps (≈10–11 px), à la limite de lisibilité confortable sur mobile.\n\nHors ces points : **AUCUNE** anomalie de calcul ou d'incohérence données/barres.",
+        "reasoning_content": "Anomalies: barre \"Exposé au quantique\" 32% semble plus courte que \"Non évaluable\" 39% — barre 32% visible mais petite; cohérence: barres semblent proportionnelles (32% > 6% > ...). \"Non évaluable\" 39% barre semble très petite/invisible? On voit barre grise sous 39%. Possibly issue: bar for 39% appears similar to others. Also CTA banner overlaps content, cut card at bottom (\"re-généré à chaque build\" + white box cut). Non-French: \"EN\", \"Legacy / déprécié\" (anglais), \"Quantum-safe\". Also totals: 28+5+4+34+2+14=87 ✓, percentages sum 32+6+5+39+2+16=100 ✓.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797019488,
+  "id": "202612120404371009afc425314b8b",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612120404371009afc425314b8b",
+  "usage": {
+    "completion_tokens": 614,
+    "completion_tokens_details": {
+      "reasoning_tokens": 188
+    },
+    "prompt_tokens": 564,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1178
+  }
+}

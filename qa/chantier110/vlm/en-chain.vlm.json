@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**1. LANGUE :** 100% EN\n\nAucun texte de la section n'est en français (les compteurs comme « 87 assets » sont en anglais, hors section ; le bouton « FR » et « GET STARTED » sont hors de la section analysée).\n\n**2. CONTENU :** Les 5 étapes sont complètes et lisibles :\n1. **Discovery** — « Scans, inventories, adapters — the factual base. » — badge LAB — « scans · adapters · inventories · discovery-1.0.0 »\n2. **CBOM** — « The registry of cryptographic assets and their relations. » — badge LAB — « 87 assets · 2 relations · cbom-1.0.0 »\n3. **Assessment** — « Exposure, risk, priorities — the evaluated facts. » — badge LAB — « 18 impacts · 173 paths · assessment-1.0.0 »\n4. **Migration** — « Paths, constraints, work packages — the execution order. » — badge LAB — « 69 constraints · 37 packages · migration-1.0.0 »\n5. **Orchestration** — « Governed approvals, tracking, verifications. » — badge LAB — « governance · drift · re-approval · orchestration-1.0.0 »\n\nChaque étape comporte bien numéro, titre, description, badge LAB et fait chiffré (note : l'étape 5 indique « governance · drift · re-approval » sans fait chiffré numérique, mais un fait factuel versionné).\n\n**3. INTÉGRITÉ :** AUCUNE",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797019464,
+  "id": "20261212040419a9728640a2b6464c",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261212040419a9728640a2b6464c",
+  "usage": {
+    "completion_tokens": 355,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2154,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2509
+  }
+}

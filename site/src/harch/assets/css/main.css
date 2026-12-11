@@ -1158,6 +1158,34 @@ html.no-js .widget-blog{opacity:1}
   .chain-wrap .viz--chain-mini{display:none}
   .chain-wrap{grid-template-columns:1fr}
 }
+/* 110 — repli mobile des figures « laboratoire » (#figures, home) : les SVG
+   exposure (viewBox 760) et readiness (520) tombent à ~2,7 px / ~4 px de
+   texte effectif à 390 px (mesure Playwright) — illisibles. Le procédé du
+   récit chaîne (92) : le SVG est masqué sous 640 px, la même information
+   vit dans une liste .viz-m lisible. Desktop inchangé ; portée #figures
+   uniquement — aucun autre viz du site n'est affecté. */
+.viz-m{list-style:none;margin:0;padding:0;font-size:var(--fs-sm);display:none}
+.viz-m li{padding:.5rem 0;border-bottom:1px solid var(--hairline)}
+.viz-m li:last-child{border-bottom:0}
+.viz-m-r{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem}
+.viz-m-l{font-family:var(--sans);font-size:.9rem;color:var(--ink-1)}
+.viz-m-n{font-family:var(--mono);font-size:.8rem;
+  color:var(--ink-3);white-space:nowrap}
+.viz-m-b{display:block;height:4px;margin-top:.4rem}
+.viz-m-b i{display:block;height:4px;background:var(--ink-3);border-radius:1px}
+.viz-m-b i.viz-qe{background:var(--err)}
+.viz-m-b i.viz-qr,.viz-m-b i.viz-qs{background:var(--ok)}
+.viz-m-b i.viz-na{background:var(--paper-3)}
+@media (max-width:639.98px){
+  #figures .v26-figure__media svg.viz--exposure,
+  #figures .v26-figure__media svg.viz--readiness{display:none}
+  #figures .viz-m{display:block}
+}
+/* 110 — compteurs du graphe d'exposition lisibles au desktop : 9 px
+   user-units × échelle 0,72 = 6,5 px effectifs (mesure) ; 12 px → 8,6 px.
+   Colonne libellés : 0–218, le plus long (« Résistance quantique
+   présente », 29 car. mono) ≈ 209 unités à 12 px — tient. */
+svg.viz--exposure text{font-size:12px}
 
 /* --------------------------------------------------------------------------
    14. MODULES M1–M5, PLATEFORME, PRICING, MÉTHODE (familles mod/m1–m5/pmod)

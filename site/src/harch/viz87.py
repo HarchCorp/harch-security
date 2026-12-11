@@ -71,9 +71,19 @@ def exposure_distribution(loc):
     maxn = max(counts.values())
     bar_max = W - 330.0   # 87 fix VLM : compteur toujours dans le cadre
     y = 30
+    m_rows = []   # 110 — repli mobile lisible (même information)
     for k in order:
         n = counts[k]
-        label, _, cls = L.get(k, (k, k, "viz-un"))
+        # Chantier 110 : la table L porte les libellés FR depuis le 87 mais
+        # le code ne lisait que l'élément EN — la home FR affichait
+        # « Quantum-exposed », « Not assessable »... Les libellés changent,
+        # pas la donnée (compteurs, data-viz-filter=clé enregistrée inchangé).
+        l_en, l_fr, cls = L.get(k, (k, k, "viz-un"))
+        label = l_en if loc == "en" else l_fr
+        m_rows.append('<li><div class="viz-m-r"><span class="viz-m-l">%s</span>'
+                      '<span class="viz-m-n">%d · %.0f%%</span></div>'
+                      '<span class="viz-m-b"><i class="%s" style="width:%.0f%%"></i></span></li>'
+                      % (_esc(label), n, 100.0 * n / total, cls, 100.0 * n / total))
         bw = max(6.0, bar_max * n / maxn)
         pct = 100.0 * n / total
         out.append(
@@ -90,6 +100,10 @@ def exposure_distribution(loc):
         out.append('</g>')
         y += ROW_H
     out.append('</svg>')
+    # 110 — à 390 px le viewBox 760 rend le texte à ~2,7 px effectifs
+    # (mesure) : le SVG est masqué sous 640 px (CSS #figures) et la même
+    # information vit dans cette liste — le procédé du récit chaîne (92).
+    out.append('<ul class="viz-m">' + "".join(m_rows) + '</ul>')
     return "".join(out), counts, total
 
 
@@ -97,11 +111,14 @@ def exposure_distribution(loc):
 # 2. La chaîne cryptographique (réutilisable : mini + récit complet)
 # ---------------------------------------------------------------------------
 _STEPS = [
-    ("discovery", "Discovery", "Découverte", "Scans, inventaires, adapters — la base factuelle."),
-    ("cbom", "CBOM", "CBOM", "Le registre des actifs cryptographiques et de leurs relations."),
-    ("assessment", "Assessment", "Évaluation", "Exposition, risque, priorités — les faits évalués."),
-    ("migration", "Migration", "Migration", "Chemins, contraintes, work packages — l'ordre d'exécution."),
-    ("orchestration", "Orchestration", "Orchestration", "Approbations gouvernées, suivi, vérifications."),
+    # 4e élément = description EN (la FR vit dans _FR_DESC, plus bas).
+    # Chantier 110 : le récit home EN recevait la description FR — corrige
+    # l'inversion loc (« desc if loc == 'en' » lisait le texte français).
+    ("discovery", "Discovery", "Découverte", "Scans, inventories, adapters — the factual base."),
+    ("cbom", "CBOM", "CBOM", "The registry of cryptographic assets and their relations."),
+    ("assessment", "Assessment", "Évaluation", "Exposure, risk, priorities — the evaluated facts."),
+    ("migration", "Migration", "Migration", "Paths, constraints, work packages — the execution order."),
+    ("orchestration", "Orchestration", "Orchestration", "Governed approvals, tracking, verifications."),
 ]
 
 
@@ -233,8 +250,21 @@ def readiness_bars(loc):
                    '<text class="viz-num" x="%.1f" y="70">%d en attente</text>' % (x2 + 4, pending))
     out.append('<text class="viz-lbl" x="12" y="16">%s</text>' % _esc(
         "%d work packages · an order, never a calendar" % total if loc == "en"
-        else "%d work packages · un ordre, jamais un calendrier" % total))
+        else "%d packages · un ordre, jamais un calendrier" % total))
     out.append('</svg>')
+    # 110 — repli mobile lisible (viewBox 520 → ~4 px effectifs à 390 px) :
+    # mêmes trois mesures que le SVG, masqué sous 640 px (CSS #figures).
+    if loc == "en":
+        m = [("blocked", "%d" % blocked), ("pending approval", "%d" % pending),
+             ("work packages", "%d · an order, never a calendar" % total)]
+    else:
+        m = [("bloqués", "%d" % blocked), ("en attente d'approbation", "%d" % pending),
+             ("packages", "%d · un ordre, jamais un calendrier" % total)]
+    out.append('<ul class="viz-m">'
+               + "".join('<li><span class="viz-m-l">%s</span>'
+                          '<span class="viz-m-n">%s</span></li>' % (_esc(l), _esc(v))
+                          for l, v in m)
+               + '</ul>')
     return "".join(out), blocked, pending, total
 
 

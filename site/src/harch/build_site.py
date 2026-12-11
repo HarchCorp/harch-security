@@ -963,11 +963,20 @@ def render_home(loc):
     # épinglé. C'est la narration que les concurrents n'ont pas : eux n'ont
     # pas de chaîne réelle à montrer.
     chain_steps = VZ.chain_diagram(loc, "full")
+    # Chantier 110 : _chain_facts était français des deux côtés (seul
+    # orchestration était loc-aware) — la home EN affichait « 87 actifs ·
+    # 2 relations », « 18 impacts · 173 chemins », « 69 contraintes ».
+    # Aligné sur le libellé canonique de la salle des instruments
+    # (palantir107.iso_scene) : wording identique d'un écran à l'autre.
     _chain_facts = {
-        "discovery": ("scans · adapters · inventaires", "discovery-1.0.0"),
-        "cbom": ("%d actifs · %d relations" % (fb["assets"], fb["relations"]), "cbom-1.0.0"),
-        "assessment": ("%d impacts · %d chemins" % (fb["impacts"], fb["paths"]), "assessment-1.0.0"),
-        "migration": ("%d contraintes · %d packages" % (fb["constraints"], fb["packages"]), "migration-1.0.0"),
+        "discovery": ("scans · adapters · inventories" if loc == "en"
+                      else "scans · adapters · inventaires", "discovery-1.0.0"),
+        "cbom": (("%d assets · %d relations" if loc == "en" else "%d actifs · %d relations")
+                 % (fb["assets"], fb["relations"]), "cbom-1.0.0"),
+        "assessment": (("%d impacts · %d paths" if loc == "en" else "%d impacts · %d chemins")
+                       % (fb["impacts"], fb["paths"]), "assessment-1.0.0"),
+        "migration": (("%d constraints · %d packages" if loc == "en" else "%d contraintes · %d packages")
+                      % (fb["constraints"], fb["packages"]), "migration-1.0.0"),
         "orchestration": ("gouvernance · dérive · ré-approbation" if loc == "fr"
                           else "governance · drift · re-approval", "orchestration-1.0.0"),
     }

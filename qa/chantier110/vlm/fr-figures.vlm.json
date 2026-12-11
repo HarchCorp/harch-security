@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Analyse factuelle — « Le laboratoire, en figures »\n\n## 1. Langue — libellés non français dans les graphes\n\n- **« Legacy / déprécié »** — « Legacy » est un anglicisme.\n- **« Quantum-safe »** — libellé anglais (non traduit).\n- **« build »** (dans les deux légendes : « re-généré à chaque build ») — anglicisme.\n\nSinon, les autres libellés (« Exposé au quantique », « Non classé », « Non évaluable », « Résistance quantique présente », « bloqués », « en attente », etc.) sont en français. **→ Pas 100 % FR.**\n\n## 2. Contenu\n\n**Graphe à barres horizontales** (6 classes) :\n| Classe | Compteur | % |\n|---|---|---|\n| Exposé au quantique | 28 | 32% |\n| Legacy / déprécié | 5 | 6% |\n| Non classé | 4 | 5% |\n| Non évaluable | 34 | 39% |\n| Résistance quantique présente | 2 | 2% |\n| Quantum-safe | 14 | 16% |\n\n- Barres lisibles, longueurs proportionnelles ✓\n- Légende complète : « Distribution d'exposition — 87 actifs du dataset labsource : artefacts lab sha256-épinglés · re-généré à chaque build » ✓\n- Cohérence : 28+5+4+34+2+14 = 87 actifs ✓\n\n**Graphe de disponibilité** :\n- Libellés : « 37 packages · un ordre, jamais un calendrier », « 15 bloqués », « 22 en attente » — compteurs lisibles ✓ (15+22 = 37 ✓)\n- Légende : « Disponibilité des 37 packages de migrationsource : artefacts lab sha256-épinglés · re-généré à chaque build » ✓\n\n## 3. Intégrité — anomalies concrètes\n\n- **AUCUNE** anomalie majeure : pas de barre hors cadre, pas de texte tronqué, pas de chevauchement dans les graphes.\n- Remarque mineure factuelle : le « chemin de dépendance » (3e bloc annoncé) n'est **pas visible** dans cette capture — son cadre est vide dans la zone capturenée (contenu probablement hors du viewport).",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797019477,
+  "id": "20261212040429dd011e6ce2944e16",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261212040429dd011e6ce2944e16",
+  "usage": {
+    "completion_tokens": 548,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2143,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2691
+  }
+}

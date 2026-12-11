@@ -1,0 +1,2103 @@
+{
+ "fr_in_en": [
+  {
+   "page": "about.html",
+   "words": {
+    "services": 8,
+    "solutions": 2
+   },
+   "accents": {},
+   "ctx": {
+    "services": "loud, endpoint, identity and AI — and the professional services that operate it. About Harch Security | Harch ",
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐"
+   }
+  },
+  {
+   "page": "blog.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "careers.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "compliance.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "contact.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "crypto-intelligence.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "design-system.html",
+   "words": {
+    "solutions": 2,
+    "services": 3,
+    "clients": 1
+   },
+   "accents": {
+    "clé": 1
+   },
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp",
+    "clients": " transition. Dropping classical too early breaks older clients. 11 Async states Skeleton (pulsing), loading (s"
+   }
+  },
+  {
+   "page": "get-started.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "index.html",
+   "words": {
+    "solutions": 2,
+    "services": 5,
+    "pages": 1,
+    "clients": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp",
+    "pages": "ree TLS scan — live on this site knowledge center — 13 pages, EN/FR representative · demonstration · public sc",
+    "clients": "d the working tools: every claim sourced , no invented clients, no fabricated track record. The broader securi"
+   }
+  },
+  {
+   "page": "industries.html",
+   "words": {
+    "services": 7,
+    "solutions": 3
+   },
+   "accents": {},
+   "ctx": {
+    "services": "s | Harch Security Sector security programs: financial services, healthcare, public sector, retail, manufactur",
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐"
+   }
+  },
+  {
+   "page": "method.html",
+   "words": {
+    "solutions": 2,
+    "services": 4,
+    "pages": 1
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp",
+    "pages": "nds and results, right here the site regenerates — 330 pages EN/FR, zero CMS static parity, sitemap, 13/13 URL"
+   }
+  },
+  {
+   "page": "newsroom.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "partners.html",
+   "words": {
+    "solutions": 2,
+    "services": 2,
+    "clients": 1
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp",
+    "clients": "y Service Providers Deliver security outcomes for your clients on the Harch stack. ↗ Technology Alliances Make"
+   }
+  },
+  {
+   "page": "platform.html",
+   "words": {
+    "solutions": 2,
+    "services": 3
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "pqc-assessment.html",
+   "words": {
+    "solutions": 2,
+    "services": 3,
+    "clients": 1
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp",
+    "clients": "scope in writing before you sign anything. No invented clients, no courtesy logos: our track record section sa"
+   }
+  },
+  {
+   "page": "pqc-scan.html",
+   "words": {
+    "solutions": 2,
+    "services": 4
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "pqc.html",
+   "words": {
+    "solutions": 2,
+    "services": 6,
+    "pages": 5
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp",
+    "pages": "ntext. 03 The territory map Four quadrants, twelve sub-pages — click to enter by the angle that concerns you. "
+   }
+  },
+  {
+   "page": "pricing.html",
+   "words": {
+    "solutions": 2,
+    "services": 4
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "privacy.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products.html",
+   "words": {
+    "solutions": 2,
+    "services": 8
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "proof.html",
+   "words": {
+    "solutions": 2,
+    "services": 2,
+    "pages": 1
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp",
+    "pages": "atteries, replayable the entire site regenerates — 330 pages, EN/FR, zero CMS static integrity: parity, sitema"
+   }
+  },
+  {
+   "page": "resources.html",
+   "words": {
+    "solutions": 2,
+    "services": 6
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "responsible-disclosure.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "services.html",
+   "words": {
+    "services": 8,
+    "solutions": 2
+   },
+   "accents": {},
+   "ctx": {
+    "services": "Services | Harch Security Security services: 24/7 incident response, MDR, penetration testing, red",
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐"
+   }
+  },
+  {
+   "page": "solutions.html",
+   "words": {
+    "solutions": 2,
+    "services": 3
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "support.html",
+   "words": {
+    "solutions": 2,
+    "services": 3
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "terms.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "solutions/cloud-migration-security.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "solutions/hybrid-workforce-security.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "solutions/ot-industrial-security.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "solutions/ransomware-defense.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "solutions/sase-adoption.html",
+   "words": {
+    "services": 6,
+    "solutions": 2
+   },
+   "accents": {},
+   "ctx": {
+    "services": "livered edge. SASE adoption moves security and network services from stacked on-premises appliances to a singl",
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐"
+   }
+  },
+  {
+   "page": "solutions/secure-ai-adoption.html",
+   "words": {
+    "solutions": 2,
+    "services": 4
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "solutions/soc-modernization.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "solutions/zero-trust-transformation.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "pqc/ai.html",
+   "words": {
+    "solutions": 2,
+    "services": 2,
+    "pages": 1
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp",
+    "pages": " Continue through the knowledge center The neighboring pages in this cluster and the hub. Post-Quantum Readine"
+   }
+  },
+  {
+   "page": "pqc/algorithms.html",
+   "words": {
+    "solutions": 2,
+    "services": 3,
+    "pages": 1
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp",
+    "pages": " Continue through the knowledge center The neighboring pages in this cluster and the hub. The NIST post-quantu"
+   }
+  },
+  {
+   "page": "pqc/cloud.html",
+   "words": {
+    "services": 9,
+    "solutions": 2,
+    "clients": 2,
+    "pages": 1
+   },
+   "accents": {},
+   "ctx": {
+    "services": "what each has actually shipped at the edge, in managed services and in the trust layer Cloud post-quantum impl",
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "clients": "3 mode — with a deliberate compatibility path: TLS 1.2 clients keep working while the estate migrates. A datab",
+    "pages": " Continue through the knowledge center The neighboring pages in this cluster and the hub. How to build a reali"
+   }
+  },
+  {
+   "page": "pqc/energy.html",
+   "words": {
+    "solutions": 2,
+    "services": 2,
+    "pages": 1
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp",
+    "pages": " Continue through the knowledge center The neighboring pages in this cluster and the hub. Beyond Washington: t"
+   }
+  },
+  {
+   "page": "pqc/faq.html",
+   "words": {
+    "solutions": 2,
+    "services": 4,
+    "clients": 1,
+    "pages": 1
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp",
+    "clients": "s use it because it removes the compatibility gamble — clients that lack the new algorithms still connect. Is ",
+    "pages": " Continue through the knowledge center The neighboring pages in this cluster and the hub. Post-Quantum Readine"
+   }
+  },
+  {
+   "page": "pqc/finserv.html",
+   "words": {
+    "services": 6,
+    "solutions": 2,
+    "pages": 1
+   },
+   "accents": {},
+   "ctx": {
+    "services": "PQC readiness for financial services | Harch Security The sector with the longest data life",
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "pages": " Continue through the knowledge center The neighboring pages in this cluster and the hub. Post-Quantum Readine"
+   }
+  },
+  {
+   "page": "pqc/healthcare.html",
+   "words": {
+    "solutions": 2,
+    "services": 2,
+    "pages": 1
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp",
+    "pages": " Continue through the knowledge center The neighboring pages in this cluster and the hub. Energy and critical "
+   }
+  },
+  {
+   "page": "pqc/regulatory.html",
+   "words": {
+    "solutions": 2,
+    "services": 2,
+    "pages": 1
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp",
+    "pages": " Continue through the knowledge center The neighboring pages in this cluster and the hub. The post-quantum cal"
+   }
+  },
+  {
+   "page": "pqc/roadmap.html",
+   "words": {
+    "solutions": 2,
+    "services": 5,
+    "pages": 1
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp",
+    "pages": " Continue through the knowledge center The neighboring pages in this cluster and the hub. Post-Quantum Readine"
+   }
+  },
+  {
+   "page": "pqc/standards.html",
+   "words": {
+    "solutions": 2,
+    "services": 2,
+    "pages": 1
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp",
+    "pages": " Continue through the knowledge center The neighboring pages in this cluster and the hub. The post-quantum cal"
+   }
+  },
+  {
+   "page": "pqc/timeline.html",
+   "words": {
+    "solutions": 2,
+    "services": 2,
+    "pages": 1
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp",
+    "pages": " Continue through the knowledge center The neighboring pages in this cluster and the hub. Post-Quantum Readine"
+   }
+  },
+  {
+   "page": "pqc/tutorial.html",
+   "words": {
+    "solutions": 2,
+    "services": 3,
+    "pages": 1
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp",
+    "pages": " Continue through the knowledge center The neighboring pages in this cluster and the hub. Inside the standardi"
+   }
+  },
+  {
+   "page": "services/compromise-assessment.html",
+   "words": {
+    "solutions": 2,
+    "services": 3
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "services/incident-response.html",
+   "words": {
+    "solutions": 2,
+    "services": 3
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "services/mdr.html",
+   "words": {
+    "solutions": 2,
+    "services": 3
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "services/penetration-testing.html",
+   "words": {
+    "solutions": 2,
+    "services": 3
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "services/pqc-readiness.html",
+   "words": {
+    "solutions": 2,
+    "services": 3
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "services/red-team.html",
+   "words": {
+    "solutions": 2,
+    "services": 3
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "services/security-awareness-training.html",
+   "words": {
+    "solutions": 2,
+    "services": 3
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "services/soc-assessment.html",
+   "words": {
+    "solutions": 2,
+    "services": 3
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "services/tabletop-exercises.html",
+   "words": {
+    "solutions": 2,
+    "services": 3
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "services/virtual-ciso.html",
+   "words": {
+    "solutions": 2,
+    "services": 3
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/ai-gateway.html",
+   "words": {
+    "solutions": 3,
+    "services": 5
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/ai-runtime-security.html",
+   "words": {
+    "solutions": 3,
+    "services": 4
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/ai-security.html",
+   "words": {
+    "solutions": 3,
+    "services": 5
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/ai-spm.html",
+   "words": {
+    "solutions": 3,
+    "services": 5
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/api-security.html",
+   "words": {
+    "solutions": 3,
+    "services": 4
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/attack-surface-management.html",
+   "words": {
+    "solutions": 3,
+    "services": 4
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/casb.html",
+   "words": {
+    "services": 7,
+    "solutions": 3
+   },
+   "accents": {},
+   "ctx": {
+    "services": "ople actually use. A CASB sits between users and cloud services to discover shadow IT, enforce access policy a",
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐"
+   }
+  },
+  {
+   "page": "products/ciem.html",
+   "words": {
+    "solutions": 3,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/cloud-security.html",
+   "words": {
+    "solutions": 3,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/cnapp.html",
+   "words": {
+    "solutions": 3,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/cspm.html",
+   "words": {
+    "solutions": 3,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/cwpp.html",
+   "words": {
+    "solutions": 3,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/ddos-protection.html",
+   "words": {
+    "services": 7,
+    "solutions": 3
+   },
+   "accents": {},
+   "ctx": {
+    "services": "lumetric and application-layer floods before they take services offline. Distributed denial-of-service protect",
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐"
+   }
+  },
+  {
+   "page": "products/dlp.html",
+   "words": {
+    "solutions": 3,
+    "services": 4
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/dns-protection.html",
+   "words": {
+    "solutions": 3,
+    "services": 4,
+    "pages": 1
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp",
+    "pages": " to domains known to distribute malware, host phishing pages or exfiltrate data, and reports which endpoints a"
+   }
+  },
+  {
+   "page": "products/edr.html",
+   "words": {
+    "solutions": 3,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/email-security.html",
+   "words": {
+    "solutions": 3,
+    "services": 4
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/endpoint-xdr.html",
+   "words": {
+    "solutions": 3,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/epp.html",
+   "words": {
+    "solutions": 3,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/iam.html",
+   "words": {
+    "solutions": 3,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/identity-security.html",
+   "words": {
+    "solutions": 3,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/itdr.html",
+   "words": {
+    "solutions": 3,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/kubernetes-container-security.html",
+   "words": {
+    "solutions": 3,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/network-security.html",
+   "words": {
+    "solutions": 3,
+    "services": 5
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/ngfw.html",
+   "words": {
+    "solutions": 3,
+    "services": 4
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/pam.html",
+   "words": {
+    "solutions": 3,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/post-quantum-scanner.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/sase-zero-trust.html",
+   "words": {
+    "solutions": 3,
+    "services": 5
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/sase.html",
+   "words": {
+    "services": 6,
+    "solutions": 3
+   },
+   "accents": {},
+   "ctx": {
+    "services": "e (SASE) | Harch Security Deliver network and security services together, from the cloud, to every user and si",
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐"
+   }
+  },
+  {
+   "page": "products/sd-wan.html",
+   "words": {
+    "solutions": 3,
+    "services": 6
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/secrets-management.html",
+   "words": {
+    "solutions": 3,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/security-operations.html",
+   "words": {
+    "solutions": 3,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/siem.html",
+   "words": {
+    "solutions": 3,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/soar.html",
+   "words": {
+    "solutions": 3,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/threat-intelligence.html",
+   "words": {
+    "solutions": 3,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/vulnerability-management.html",
+   "words": {
+    "solutions": 3,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/waf.html",
+   "words": {
+    "solutions": 3,
+    "services": 4,
+    "clients": 1
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp",
+    "clients": "ng. Rate limiting and bot mitigation Throttles abusive clients and slows down brute-force and stuffing campaig"
+   }
+  },
+  {
+   "page": "products/xdr.html",
+   "words": {
+    "solutions": 3,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "products/ztna.html",
+   "words": {
+    "solutions": 3,
+    "services": 5
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "partners/mssp.html",
+   "words": {
+    "clients": 3,
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "clients": "rs | Harch Security Deliver security outcomes for your clients on the Harch stack. MSSPs operate security prog",
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "partners/resellers-distributors.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "partners/technology-alliances.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "industries/education.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "industries/energy-utilities.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "industries/financial-services.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "industries/healthcare.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "industries/manufacturing.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "industries/public-sector.html",
+   "words": {
+    "services": 8,
+    "solutions": 2
+   },
+   "accents": {},
+   "ctx": {
+    "services": "Public Sector | Harch Security Critical services, state-level adversaries, public accountability. Gover",
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐"
+   }
+  },
+  {
+   "page": "industries/retail-ecommerce.html",
+   "words": {
+    "solutions": 2,
+    "services": 3
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "industries/small-medium-business.html",
+   "words": {
+    "solutions": 2,
+    "services": 3,
+    "clients": 1
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp",
+    "clients": "ty attacks. When does an SMB need a virtual CISO? When clients, insurers or contracts demand a security progra"
+   }
+  },
+  {
+   "page": "industries/transportation-logistics.html",
+   "words": {
+    "solutions": 2,
+    "services": 3
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "blog/cryptographic-inventory-where-rsa-hides.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "blog/law-05-20-vital-operator-proof.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "blog/morocco-09-08-personal-data-security.html",
+   "words": {
+    "solutions": 2,
+    "services": 2,
+    "des": 1
+   },
+   "accents": {
+    "contrôle": 1,
+    "Données": 1,
+    "à": 1,
+    "Caractère": 1
+   },
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp",
+    "des": "NDP (Commission Nationale de contrôle de la protection des Données à Caractère Personnel), is often reduced to"
+   }
+  },
+  {
+   "page": "blog/morocco-outsourcing-article-12-controls.html",
+   "words": {
+    "solutions": 2,
+    "services": 4
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "blog/nist-ir-8547-what-changes.html",
+   "words": {
+    "solutions": 2,
+    "services": 3
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "blog/passi-how-to-verify-a-security-provider.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "blog/ransomware-defense-fundamentals.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "blog/zero-trust-five-phases.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary.html",
+   "words": {
+    "solutions": 2,
+    "services": 6
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/apt.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/attack-surface.html",
+   "words": {
+    "services": 5,
+    "solutions": 2
+   },
+   "accents": {},
+   "ctx": {
+    "services": "n adversary could interact with your systems — exposed services, credentials, APIs, supply chain, people Defin",
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐"
+   }
+  },
+  {
+   "page": "resources/glossary/bec.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/botnet.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/casb.html",
+   "words": {
+    "services": 5,
+    "solutions": 2
+   },
+   "accents": {},
+   "ctx": {
+    "services": "Harch Security A control point between users and cloud services that discovers shadow IT, enforces access poli",
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐"
+   }
+  },
+  {
+   "page": "resources/glossary/cbom.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/ciem.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/cnapp.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/credential-stuffing.html",
+   "words": {
+    "services": 5,
+    "solutions": 2
+   },
+   "accents": {},
+   "ctx": {
+    "services": "sword pairs at scale, exploiting password reuse across services until a match grants access Definition: Creden",
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐"
+   }
+  },
+  {
+   "page": "resources/glossary/cryptographic-agility.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/cspm.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/cwpp.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/ddos.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/dlp.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/edr.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/epp.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/fwaas.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/harvest-now-decrypt-later.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/iam.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/ids-ips.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/itdr.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/mdr.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/mfa.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/mitre-attck.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/ml-kem.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/mssp.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/ngfw.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/nist-ir-8547.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/owasp-top-10.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/pam.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/phishing.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/post-quantum-cryptography.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/ransomware.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/sase.html",
+   "words": {
+    "services": 6,
+    "solutions": 2
+   },
+   "accents": {},
+   "ctx": {
+    "services": "hitecture that converges network (SD-WAN) and security services (ZTNA, SWG, CASB, DLP) into a single cloud-del",
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐"
+   }
+  },
+  {
+   "page": "resources/glossary/sd-wan.html",
+   "words": {
+    "solutions": 2,
+    "services": 4
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/siem.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/soar.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/soc.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/sql-injection.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/sse.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/sso.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/supply-chain-attack.html",
+   "words": {
+    "services": 5,
+    "solutions": 2
+   },
+   "accents": {},
+   "ctx": {
+    "services": "Harch Security Compromise of the software, hardware or services you consume — dependencies, build systems, upd",
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐"
+   }
+  },
+  {
+   "page": "resources/glossary/swg.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/threat-intelligence.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/vpn.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/waf.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/xdr.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/zero-day.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/zero-trust.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  },
+  {
+   "page": "resources/glossary/ztna.html",
+   "words": {
+    "solutions": 2,
+    "services": 2
+   },
+   "accents": {},
+   "ctx": {
+    "solutions": "y ⌐ Identity Security ⌐ AI Security 04 Solutions ⌐ All solutions ⌐ Zero Trust Transformation ⌐ SASE Adoption ⌐",
+    "services": " Logistics ⌐ Small & Medium Business 06 Services ⌐ All services ⌐ Incident Response ⌐ Managed Detection & Resp"
+   }
+  }
+ ],
+ "en_in_fr": [
+  {
+   "page": "platform.html",
+   "words": {
+    "the": 94,
+    "not": 68,
+    "are": 19,
+    "NOT": 4,
+    "with": 3,
+    "Which": 1,
+    "and": 9,
+    "their": 2,
+    "from": 11,
+    "this": 6,
+    "This": 2,
+    "What": 2,
+    "when": 2,
+    "which": 1,
+    "through": 3,
+    "after": 1,
+    "before": 5
+   },
+   "ctx": {
+    "the": "(2) no-dataflow — No taint/data-flow analysis: whether the key generated reaches a long-term store is not dete",
+    "not": "whether the key generated reaches a long-term store is not determined here. derivation-name-based — import↔man",
+    "are": "ere. derivation-name-based — import↔manifest relations are joined by NAME equality. La discipline du chantier ",
+    "NOT": " poetry.lock, Cargo.lock, pom.xml, gradle, gemfile are NOT parsed (skipped with reason if in scope). adapter-l"
+   }
+  }
+ ],
+ "stats": {
+  "fr_in_en_pages": 167,
+  "en_in_fr_pages": 1
+ }
+}

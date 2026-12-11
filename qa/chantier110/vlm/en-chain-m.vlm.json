@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**1. LANGUE :** 100% EN — aucun texte non anglais visible.\n\n**2. LISIBILITÉ mobile :** Titre, sous-titre et les 4 étapes (Discovery, CBOM, Assessment, Migration) sont lisibles sans zoom, rien n'est rogné latéralement.\n\n**3. INTÉGRITÉ :**\n- L'étape 4 « Migration » est coupée en bas de viewport : son badge • LAB et les chips « 69 constraints · 37 packages » sont partiellement tronqués par la barre CTA fixe (FREE TLS SCAN / GET STARTED) — acceptable si simple scroll, mais visible dans la capture.\n- Titre « The chain, end to end » : la majuscule de départ contraste avec le sous-titre en minuscule (« what each layer produces… ») — incohérence de casse, non bloquant.\n- Le badge « FR » dans le header est visible alors que la page est en anglais (sélecteur de langue, pas un défaut de contenu).",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797019469,
+  "id": "2026121204042589c3cb5382b248a6",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026121204042589c3cb5382b248a6",
+  "usage": {
+    "completion_tokens": 230,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 554,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 784
+  }
+}
