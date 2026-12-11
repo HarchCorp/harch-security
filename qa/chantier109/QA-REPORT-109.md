@@ -92,3 +92,21 @@ QA-REPORT-108.md, EVAL-108.md, README.md (+ ce rapport).
 Aucun nouveau. `~4 tables registre sans th` (marginal, du 108) inchangé —
 les chantiers futurs le traiteront par mesure s'il remonte comme priorité
 d'expérience réelle.
+
+## Preuves d'acceptation live (orchestrateur, post-push cd2e36b)
+
+- Déploiement Vercel confirmé : `real-dunes.mp4` et `main_old_99.css.bak`
+  passés de **200 à 404** (~60 s après le push) — le nouvel artefact sert.
+- `/en/` sha256 `ecf1ad29ac1bc337…` (83 364 octets) == build local ==
+  production d'avant le chantier — **pages BYTE-IDENTIQUES avant/après** ;
+  idem `/fr/` (`07ee1d13…`) et `sitemap.xml` (byte-identique).
+- Média vivant mesuré **200** sur le live : `real-sandstorm-99d3c29226.mp4`,
+  `poster-real-sandstorm-1925cff73e.jpg`, `still-cnc-01-4c5a29c565.jpg`,
+  `still-dunes-02-card-e4539423d2.webp`, `main-4282b97d55.css`,
+  `main-35bc44ef76.js` — la purge n'a touché aucun média référencé.
+- Mort mesuré **404** sur le live : `real-dunes.mp4`, `real-dust-phoenix.mp4`,
+  `ambient-dusk.mp4`, `real-dunes-4e50e08166.mp4` (copie hachée),
+  `main_old_99.css.bak` — notons que ce `.bak` était **servi
+  publiquement** sur la production (exposition fermée par effet du
+  chantier).
+- **Verdict live : PASS.**
