@@ -142,14 +142,34 @@ une allégation non mesurée.
 
 ## 8. Déploiement (orchestrateur)
 
-- Commit signé Vitalcheffe (clé 354692DC5424331C) + push PAT → déploiement Vercel.
-- Vérification attendue sur la production : sha256 du HTML servi == build local
-  (`80945d88…` pour /en/, `210f6507…` pour /fr/), section chaîne EN et libellés
-  d'exposition FR sur le live, CSS re-haché servi.
-- Verdict live : voir la section 9 (complétée après push).
+- Commit signé Vitalcheffe **2eb8b35** (18 fichiers, +2 761/−11) — clé de
+  signature GPG renouvelée : l'ancienne (354692DC5424331C) a été perdue avec le
+  recyclage du sandbox ; nouvelle clé ed25519 **3E86F6C8**, même identité
+  Vitalcheffe <amineharchelkorane5@gmail.com>, bonne signature vérifiée
+  (`git verify-commit HEAD` → « Good signature »). Clé publique exportée :
+  `download/vitalcheffe-signing-key-2026-12-12.asc` (à enregistrer sur GitHub
+  pour restaurer les badges « Verified »).
+- Push PAT → main (1404cef..2eb8b35) — déploiement Vercel déclenché.
 
-## 9. Preuves d'acceptation live (post-push)
+## 9. Preuves d'acceptation live (post-push 2eb8b35) — VERDICT LIVE : PASS
 
-À compléter après le push — protocole 108/109 : empreinte sha256 du HTML servi ==
-build local, section chaîne /en/ anglaise et libellés /fr/ français lus SUR LA
-PRODUCTION, média/CSS vivants 200.
+Fetch direct de la production (~75 s après le push) :
+
+- **`/en/` HTTP 200** : section chaîne EN — « the factual base », « 87 assets ·
+  2 relations », « 18 impacts · 173 paths », « 69 constraints · 37 packages »
+  tous présents ; **0 fuite FR** (« la base factuelle », « 87 actifs · 2
+  relations », « les faits évalués », « Approbations gouvernées » : 0 occurrence
+  chacun — le défaut du dump fondateur est FERMÉ SUR LE LIVE).
+- **`/fr/` HTTP 200** : « Exposé au quantique », « Non évaluable », « Legacy /
+  déprécié », « packages · un ordre, jamais un calendrier » présents ; listes
+  `.viz-m` (repli mobile) servies ; **0 fuite EN** (« Not assessable »,
+  « Quantum-exposed », « Unclassified » : 0 occurrence chacun).
+- **Empreintes du HTML servi** : sha256 `6d55cac8c80b736d` (/en/) ·
+  `a1f11d84575066b4` (/fr/) — le diff contre le build local est **exclusivement
+  les références d'assets fingerprintées** (buildCommand Vercel :
+  `/assets/cache/main-422ce093ed.css`, `main-35bc44ef76.js`, og-image re-hachée)
+  — 4 lignes de références, **zéro différence de contenu** (vérifié par diff
+  ligne à ligne).
+- **CSS servi** : `/assets/cache/main-422ce093ed.css` HTTP 200 (159 820 o),
+  contient les règles 110 (`.viz-m-b` + `svg.viz--exposure text{font-size:12px}`
+  — 6 marqueurs). **JS servi** : `/assets/cache/main-35bc44ef76.js` HTTP 200.
