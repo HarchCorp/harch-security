@@ -254,3 +254,27 @@ VLM grille stricte (`scripts/vlm_107.py`, sorties `qa/chantier107/vlm/`).
 
 **Verdict boucle : 3 défauts racine corrigés, 10 allégations réfutées par
 mesure, batteries vertes. PASS.**
+
+## Preuves d'acceptation live (orchestrateur, post-push b543202)
+
+- **Déploiement Vercel confirmé par empreinte** : le HTML servi sur
+  https://harchsecurity.tech/en/ est identique octet pour octet au build
+  local — sha256[:16] = `31e570c07d4c308f` des deux côtés, 83711 octets,
+  et le CSS servi porte le même hash de cache-busting que le build local
+  (`main-d0211fc2e6.css`).
+- **« Our software » servie en production** (index /0.1–/0.7 visible dans
+  le HTML live), marqueurs `c107`/`hdr-tiles`/`sig-arrow` présents dans le
+  HTML servi.
+- **VLM final sur le LIVE** (2 captures production) :
+  - live-final-home-top : coin header droit conforme (Get started puis
+    tuiles loupe|menu collées à bordures partagées), H1 sentence-case
+    « Post-quantum security, engineered » conforme — note 8,5/10 ;
+  - live-final-signal : carrousel conforme (flèches ‹ › en tuiles carrées,
+    slide plein-cadre, carte-titre compacte avec surtitre mono + ↗ + date,
+    frange de la slide suivante visible à droite), chips et CTA conformes —
+    note 8,5/10 ;
+  - remarques résiduelles = chrome préexistant validé en 106 (pause vidéo,
+    ticker, advisory), frange tronquée VOLONTAIRE (edge-peek du référent
+    0045), « virgule espacée » déjà réfutée par mesure (textContent sans
+    espace ; caret du rotor).
+- **Verdict live : PASS.**
