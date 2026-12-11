@@ -66,7 +66,50 @@ def h(path):
     return hashlib.sha1(open(path, 'rb').read()).hexdigest()[:10]
 
 
+def purge_dead_video():
+    """Chantier 109 (« delete every old thing ») : ne garder en
+    dist/assets/video QUE le média que les pages construites référencent
+    réellement. Mesure 108 : real-dunes (7,3 Mo) + real-dust-phoenix
+    (3,6 Mo) + ambient-*/poster-* jamais référencés = ~11 Mo servis pour
+    rien — doublés par les copies fingerprintées (ce script hachait tout
+    ce qui vivait dans dist/assets/video). Le filtre tourne ICI, post-build
+    COMPLET (pages de build_site.main() ET pages v4 de build_v4.py déjà
+    écrites) : le scan des références voit donc TOUTES les pages, avant la
+    moindre empreinte. Scan vide = repli : on ne supprime rien (jamais
+    pire qu'avant). Les sources restent dans site/src/harch/assets/video
+    (stills générés, fallback ambient-sahara de fetch_footage) — seul
+    l'étage d'émission dist est purgé."""
+    vdir = os.path.join(DIST, 'assets', 'video')
+    if not os.path.isdir(vdir):
+        return
+    refs = set()
+    for root, _, files in os.walk(DIST):
+        for fn in files:
+            if not fn.endswith(('.html', '.css', '.js', '.json', '.xml')):
+                continue
+            try:
+                s = open(os.path.join(root, fn), encoding='utf-8',
+                         errors='ignore').read()
+            except OSError:
+                continue
+            for m in re.finditer(r'/assets/video/([A-Za-z0-9._-]+)', s):
+                refs.add(m.group(1))
+    if not refs:
+        print('chantier 109 : scan de références vide — aucun média purgé '
+              '(repli sur le comportement précédent)')
+        return
+    removed = [fn for fn in sorted(os.listdir(vdir))
+               if fn not in refs
+               and os.path.isfile(os.path.join(vdir, fn))]
+    for fn in removed:
+        os.remove(os.path.join(vdir, fn))
+    kept = [fn for fn in sorted(os.listdir(vdir))]
+    print('chantier 109 : %d média(s) mort(s) retiré(s) de dist/assets/video '
+          '| %d référencé(s) conservé(s)' % (len(removed), len(kept)))
+
+
 def main():
+    purge_dead_video()
     os.makedirs(CACHE_DIR, exist_ok=True)
     mapping = {}  # url originale → url fingerprintée
     # 1. fingerprinter assets/css, assets/js, assets/video
