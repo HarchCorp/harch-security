@@ -1,0 +1,269 @@
+{
+ "cat-network": [
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/25c4b4654d56.jpeg",
+   "source": "Pexels",
+   "w": 1213,
+   "h": 750,
+   "license": "free-platform (Pexels)",
+   "landing": "",
+   "title": ""
+  }
+ ],
+ "cat-identity": [],
+ "cat-operations": [],
+ "cat-data": [],
+ "cat-cryptography": [],
+ "cat-threat": [],
+ "cat-cloud": [
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b2024fccc2cb.jpg",
+   "source": "Unsplash",
+   "w": 3000,
+   "h": 3714,
+   "license": "free-platform (Unsplash)",
+   "landing": "",
+   "title": ""
+  }
+ ],
+ "cat-endpoint": [
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/cef29a774e39.jpg",
+   "source": "Unsplash",
+   "w": 3000,
+   "h": 2000,
+   "license": "free-platform (Unsplash)",
+   "landing": "",
+   "title": ""
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b9639d3e5f4a.jpeg",
+   "source": "Pexels",
+   "w": 4480,
+   "h": 6720,
+   "license": "free-platform (Pexels)",
+   "landing": "",
+   "title": ""
+  }
+ ],
+ "cat-architecture": [
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/274d61dba8ee.jpeg",
+   "source": "Pexels",
+   "w": 1059,
+   "h": 750,
+   "license": "free-platform (Pexels)",
+   "landing": "",
+   "title": ""
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3bca3095c09e.jpg",
+   "source": "Unsplash",
+   "w": 3000,
+   "h": 2000,
+   "license": "free-platform (Unsplash)",
+   "landing": "",
+   "title": ""
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/44880aba4ccd.jpg",
+   "source": "Unsplash",
+   "w": 3000,
+   "h": 4501,
+   "license": "free-platform (Unsplash)",
+   "landing": "",
+   "title": ""
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a1d3599f61be.jpeg",
+   "source": "Pexels",
+   "w": 4590,
+   "h": 3672,
+   "license": "free-platform (Pexels)",
+   "landing": "",
+   "title": ""
+  }
+ ],
+ "ind-financial-services": [
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f2bb748adb1d.jpg",
+   "source": "Unsplash",
+   "w": 3000,
+   "h": 4500,
+   "license": "free-platform (Unsplash)",
+   "landing": "",
+   "title": ""
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/27a21db2ea8f.jpeg",
+   "source": "Pexels",
+   "w": 3024,
+   "h": 4032,
+   "license": "free-platform (Pexels)",
+   "landing": "",
+   "title": ""
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/42bb57e252d1.jpg",
+   "source": "Unsplash",
+   "w": 3000,
+   "h": 2062,
+   "license": "free-platform (Unsplash)",
+   "landing": "",
+   "title": ""
+  }
+ ],
+ "ind-healthcare": [
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3d9a8f1b8789.jpg",
+   "source": "Unsplash",
+   "w": 3000,
+   "h": 2000,
+   "license": "free-platform (Unsplash)",
+   "landing": "",
+   "title": ""
+  }
+ ],
+ "ind-energy-utilities": [
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7bc41e3aa19a.jpg",
+   "source": "Unsplash",
+   "w": 3000,
+   "h": 2000,
+   "license": "free-platform (Unsplash)",
+   "landing": "",
+   "title": "",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-energy-utilities--2.jpg"
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ce334c865258.jpg",
+   "source": "Unsplash",
+   "w": 3000,
+   "h": 2000,
+   "license": "free-platform (Unsplash)",
+   "landing": "",
+   "title": "",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-energy-utilities--3.jpg"
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ddfd659345f.jpg",
+   "source": "Unsplash",
+   "w": 3000,
+   "h": 2000,
+   "license": "free-platform (Unsplash)",
+   "landing": "",
+   "title": "",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-energy-utilities--4.jpg"
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b168696e0335.jpeg",
+   "source": "Pexels",
+   "w": 4000,
+   "h": 6000,
+   "license": "free-platform (Pexels)",
+   "landing": "",
+   "title": ""
+  }
+ ],
+ "ind-manufacturing": [
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/cefb56fdbc35.jpg",
+   "source": "Unsplash",
+   "w": 3000,
+   "h": 1881,
+   "license": "free-platform (Unsplash)",
+   "landing": "",
+   "title": ""
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7b944f523f9d.jpg",
+   "source": "Unsplash",
+   "w": 3000,
+   "h": 2001,
+   "license": "free-platform (Unsplash)",
+   "landing": "",
+   "title": ""
+  }
+ ],
+ "ind-retail-ecommerce": [],
+ "ind-education": [],
+ "ind-public-sector": [],
+ "ind-transportation-logistics": [
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5b08d613cdca.jpg",
+   "source": "Unsplash",
+   "w": 3000,
+   "h": 2000,
+   "license": "free-platform (Unsplash)",
+   "landing": "",
+   "title": ""
+  }
+ ],
+ "ind-small-medium-business": [],
+ "blog-nist-8547": [],
+ "blog-rsa-hides": [
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/454c6e6fb096.jpeg",
+   "source": "Pexels",
+   "w": 3840,
+   "h": 2160,
+   "license": "free-platform (Pexels)",
+   "landing": "",
+   "title": ""
+  }
+ ],
+ "blog-zero-trust": [
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b5935d028778.jpg",
+   "source": "Unsplash",
+   "w": 3000,
+   "h": 2004,
+   "license": "free-platform (Unsplash)",
+   "landing": "",
+   "title": "",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-zero-trust--2.jpg"
+  },
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/95f633366c38.jpg",
+   "source": "Unsplash",
+   "w": 3000,
+   "h": 1950,
+   "license": "free-platform (Unsplash)",
+   "landing": "",
+   "title": "",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-zero-trust--3.jpg"
+  }
+ ],
+ "blog-ransomware": [],
+ "blog-law-proof": [
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/177a35dd1695.jpeg",
+   "source": "Pexels",
+   "w": 1124,
+   "h": 750,
+   "license": "free-platform (Pexels)",
+   "landing": "",
+   "title": ""
+  }
+ ],
+ "blog-morocco-data": [],
+ "blog-passi-verify": [],
+ "blog-outsourcing": [],
+ "band-join": [],
+ "hero-datacenter": [],
+ "company-about": [],
+ "careers": [
+  {
+   "url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/04fee3a0eefc.jpeg",
+   "source": "Pexels",
+   "w": 6000,
+   "h": 4000,
+   "license": "free-platform (Pexels)",
+   "landing": "",
+   "title": "",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/careers--2.jpeg"
+  }
+ ],
+ "platform": [],
+ "blog-morocco-alt": []
+}

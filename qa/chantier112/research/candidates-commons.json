@@ -1,0 +1,2052 @@
+{
+ "cat-network": [
+  {
+   "title": "File:Ethernet switch Atlantis A02-F5P 5 ports backend.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Ethernet_switch_Atlantis_A02-F5P_5_ports_backend.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AEthernet_switch_Atlantis_A02-F5P_5_ports_backend.jpg",
+   "w": 2010,
+   "h": 1493,
+   "license": "Public domain",
+   "artist": "Sub",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-network--0.jpg"
+  },
+  {
+   "title": "File:Ethernet switch Atlantis A02-F5P 5 ports backend detail.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Ethernet_switch_Atlantis_A02-F5P_5_ports_backend_detail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AEthernet_switch_Atlantis_A02-F5P_5_ports_backend_detail.jpg",
+   "w": 1674,
+   "h": 660,
+   "license": "Public domain",
+   "artist": "Sub",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-network--1.jpg"
+  },
+  {
+   "title": "File:Ethernet switch Atlantis A02-F5P 5 ports frontend.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Ethernet_switch_Atlantis_A02-F5P_5_ports_frontend.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AEthernet_switch_Atlantis_A02-F5P_5_ports_frontend.jpg",
+   "w": 2272,
+   "h": 1704,
+   "license": "Public domain",
+   "artist": "Sub",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-network--2.jpg"
+  },
+  {
+   "title": "File:Network Device (Switch).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Network_Device_%28Switch%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ANetwork_Device_%28Switch%29.jpg",
+   "w": 4080,
+   "h": 3060,
+   "license": "CC BY 4.0",
+   "artist": "JBequio",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-network--3.jpg"
+  },
+  {
+   "title": "File:Raspberry Pi 4 on a network switch.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Raspberry_Pi_4_on_a_network_switch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ARaspberry_Pi_4_on_a_network_switch.jpg",
+   "w": 5496,
+   "h": 3654,
+   "license": "CC0",
+   "artist": "RAIL P (RAIL.PHOTOGRAPHY)",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-network--4.jpg"
+  },
+  {
+   "title": "File:Switch sobremesa con 8 puertos Ethernet.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Switch_sobremesa_con_8_puertos_Ethernet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ASwitch_sobremesa_con_8_puertos_Ethernet.jpg",
+   "w": 4000,
+   "h": 3000,
+   "license": "CC0",
+   "artist": "Teoprofe",
+   "credit": "Own work"
+  }
+ ],
+ "cat-identity": [
+  {
+   "title": "File:Dermalog Fingerprint Scanner ZF1.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Dermalog_Fingerprint_Scanner_ZF1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ADermalog_Fingerprint_Scanner_ZF1.jpg",
+   "w": 2482,
+   "h": 3311,
+   "license": "Public domain",
+   "artist": "Sarang",
+   "credit": "Own work  This photo was taken with Olympus VR-360 / D-760",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-identity--0.jpg"
+  },
+  {
+   "title": "File:Fingerprint reader 2.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Fingerprint_reader_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AFingerprint_reader_2.jpg",
+   "w": 3024,
+   "h": 4032,
+   "license": "CC0",
+   "artist": "Flanoz",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-identity--1.jpg"
+  },
+  {
+   "title": "File:Fingerprint scanner in Tel Aviv.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Fingerprint_scanner_in_Tel_Aviv.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AFingerprint_scanner_in_Tel_Aviv.jpg",
+   "w": 1829,
+   "h": 2601,
+   "license": "CC BY 3.0",
+   "artist": "David Shankbone",
+   "credit": "David Shankbone",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-identity--2.jpg"
+  },
+  {
+   "title": "File:Biometric Island, Gdansk University of Technology 2021.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Biometric_Island%2C_Gdansk_University_of_Technology_2021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ABiometric_Island%2C_Gdansk_University_of_Technology_2021.jpg",
+   "w": 2079,
+   "h": 3115,
+   "license": "CC BY 3.0",
+   "artist": "Dawid Weber",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-identity--3.jpg"
+  },
+  {
+   "title": "File:Biometrics-154660.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Biometrics-154660.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ABiometrics-154660.png",
+   "w": 1920,
+   "h": 1216,
+   "license": "CC0",
+   "artist": "OpenClipartVectors",
+   "credit": "https://pixabay.com/en/biometrics-eye-security-154660/ archive copy at the Wayba",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-identity--4.png"
+  },
+  {
+   "title": "File:IrisScanIraq.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/IrisScanIraq.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AIrisScanIraq.jpg",
+   "w": 1500,
+   "h": 1000,
+   "license": "Public domain",
+   "artist": "Cpl. Spencer M. Murphy",
+   "credit": "Trans Formation Photo archive April 2006"
+  }
+ ],
+ "cat-operations": [
+  {
+   "title": "File:7.11.2014 Commissioner O’Rielly visits Iridium’s Satellite Network Operations Center (14467254200).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/7.11.2014_Commissioner_O%E2%80%99Rielly_visits_Iridium%E2%80%99s_Satellite_Network_Operations_Center_%2814467254200%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3A7.11.2014_Commissioner_O%E2%80%99Rielly_visits_Iridium%E2%80%99s_Satellite_Network_Operations_Center_%2814467254200%29.jpg",
+   "w": 2448,
+   "h": 2990,
+   "license": "Public domain",
+   "artist": "Federal Communications Commission",
+   "credit": "7.11.2014 Commissioner O’Rielly visits Iridium’s Satellite Network Operations Ce",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-operations--0.jpg"
+  },
+  {
+   "title": "File:Emergency Operations Center in Vietnam (36374809624).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Emergency_Operations_Center_in_Vietnam_%2836374809624%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AEmergency_Operations_Center_in_Vietnam_%2836374809624%29.jpg",
+   "w": 3456,
+   "h": 2304,
+   "license": "CC BY 2.0",
+   "artist": "CDC Global",
+   "credit": "Emergency Operations Center in Vietnam",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-operations--1.jpg"
+  },
+  {
+   "title": "File:NOC-Architel.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/NOC-Architel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ANOC-Architel.jpg",
+   "w": 2560,
+   "h": 1920,
+   "license": "CC BY 2.0",
+   "artist": "Mike Reyher",
+   "credit": "Architel Operations Center",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-operations--2.jpg"
+  },
+  {
+   "title": "File:NOC-IUPUI.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/NOC-IUPUI.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ANOC-IUPUI.jpg",
+   "w": 1800,
+   "h": 1350,
+   "license": "CC BY 2.0",
+   "artist": "Alan Levine from United States",
+   "credit": "Network Operations Center",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-operations--3.jpg"
+  },
+  {
+   "title": "File:Space Flight Operations Center in Building 125 316-89ac.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Space_Flight_Operations_Center_in_Building_125_316-89ac.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ASpace_Flight_Operations_Center_in_Building_125_316-89ac.jpg",
+   "w": 2790,
+   "h": 2178,
+   "license": "Public domain",
+   "artist": "NASA",
+   "credit": "https://pub-lib.jpl.nasa.gov/docushare/dsweb/View/Collection-115",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-operations--4.jpg"
+  },
+  {
+   "title": "File:TOC-01.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/TOC-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ATOC-01.jpg",
+   "w": 2592,
+   "h": 1944,
+   "license": "Public domain",
+   "artist": "Mastman49631 at English Wikipedia",
+   "credit": "Transferred from en.wikipedia to Commons by Mastman49631."
+  },
+  {
+   "title": "File:Watching Over the Deep Space Network Before Artemis II Signal Acquisition.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Watching_Over_the_Deep_Space_Network_Before_Artemis_II_Signal_Acquisition.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AWatching_Over_the_Deep_Space_Network_Before_Artemis_II_Signal_Acquisition.jpg",
+   "w": 8272,
+   "h": 6200,
+   "license": "Public domain",
+   "artist": "NASA/JPL-Caltech",
+   "credit": "Watching Over the Deep Space Network Before Artemis II Signal Acquisition"
+  }
+ ],
+ "cat-data": [
+  {
+   "title": "File:HIVE Computing at FDA (1686) (14468127038).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/HIVE_Computing_at_FDA_%281686%29_%2814468127038%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AHIVE_Computing_at_FDA_%281686%29_%2814468127038%29.jpg",
+   "w": 4256,
+   "h": 2832,
+   "license": "Public domain",
+   "artist": "The U.S. Food and Drug Administration",
+   "credit": "HIVE Computing at FDA (1686)",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-data--0.jpg"
+  },
+  {
+   "title": "File:Innuos ZENith SE (48013609928).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Innuos_ZENith_SE_%2848013609928%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AInnuos_ZENith_SE_%2848013609928%29.jpg",
+   "w": 4032,
+   "h": 3024,
+   "license": "CC BY 2.0",
+   "artist": "david falkner from Birmingham, England",
+   "credit": "Innuos ZENith SE",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-data--1.jpg"
+  },
+  {
+   "title": "File:Innuos ZENith SE (48013685317).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Innuos_ZENith_SE_%2848013685317%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AInnuos_ZENith_SE_%2848013685317%29.jpg",
+   "w": 3598,
+   "h": 2008,
+   "license": "CC BY 2.0",
+   "artist": "david falkner from Birmingham, England",
+   "credit": "Innuos ZENith SE",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-data--2.jpg"
+  },
+  {
+   "title": "File:Innuos ZENith SE music server (48013685397).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Innuos_ZENith_SE_music_server_%2848013685397%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AInnuos_ZENith_SE_music_server_%2848013685397%29.jpg",
+   "w": 4032,
+   "h": 3024,
+   "license": "CC BY 2.0",
+   "artist": "david falkner from Birmingham, England",
+   "credit": "Innuos ZENith SE music server",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-data--3.jpg"
+  },
+  {
+   "title": "File:Data center roof.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Data_center_roof.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AData_center_roof.jpg",
+   "w": 4096,
+   "h": 3072,
+   "license": "CC0",
+   "artist": "Rsparks3",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-data--4.jpg"
+  },
+  {
+   "title": "File:Feeding a Baby Star with a Dusty Hamburger.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Feeding_a_Baby_Star_with_a_Dusty_Hamburger.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AFeeding_a_Baby_Star_with_a_Dusty_Hamburger.jpg",
+   "w": 2683,
+   "h": 1788,
+   "license": "CC BY 4.0",
+   "artist": "ALMA (ESO/NAOJ/NRAO)/ Lee et al.",
+   "credit": "https://www.eso.org/public/images/potw1720a/"
+  },
+  {
+   "title": "File:Feeding a Baby Star with a Dusty Hamburger (potw1720a).tiff",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Feeding_a_Baby_Star_with_a_Dusty_Hamburger_%28potw1720a%29.tiff?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AFeeding_a_Baby_Star_with_a_Dusty_Hamburger_%28potw1720a%29.tiff",
+   "w": 2683,
+   "h": 1788,
+   "license": "CC BY 4.0",
+   "artist": "ALMA (ESO/NAOJ/NRAO)/ Lee et al.",
+   "credit": "\n\n\n\nThis media was produced by the European Southern Observatory (ESO), under th"
+  }
+ ],
+ "cat-cryptography": [
+  {
+   "title": "File:D-Wave Two 512 qubit Vesuvius chip.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/D-Wave_Two_512_qubit_Vesuvius_chip.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AD-Wave_Two_512_qubit_Vesuvius_chip.jpg",
+   "w": 3630,
+   "h": 3345,
+   "license": "CC BY 2.0",
+   "artist": "Steve Jurvetson",
+   "credit": "https://www.flickr.com/photos/jurvetson/38611834850/",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-cryptography--0.jpg"
+  },
+  {
+   "title": "File:Dilution Fridge with Quantum Processors Enclosed 008 8K.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Dilution_Fridge_with_Quantum_Processors_Enclosed_008_8K.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ADilution_Fridge_with_Quantum_Processors_Enclosed_008_8K.png",
+   "w": 7860,
+   "h": 7860,
+   "license": "CC BY 4.0",
+   "artist": "OJB Quantum",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-cryptography--1.png"
+  },
+  {
+   "title": "File:Full wafer of Intel quantum computers.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Full_wafer_of_Intel_quantum_computers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AFull_wafer_of_Intel_quantum_computers.jpg",
+   "w": 5215,
+   "h": 3648,
+   "license": "CC BY 2.0",
+   "artist": "Steve Jurvetson from Menlo Park, USA",
+   "credit": "A full wafer of Intel quantum computers",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-cryptography--2.jpg"
+  },
+  {
+   "title": "File:Google Sycamore Chip 001.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Google_Sycamore_Chip_001.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AGoogle_Sycamore_Chip_001.png",
+   "w": 1920,
+   "h": 1080,
+   "license": "CC BY 3.0",
+   "artist": "Google (https://www.youtube.com/channel/UCK8sQmJBp8GCxrOtXWBpyEA)",
+   "credit": "YouTube: https://www.youtube.com/watch?v=-ZNEzzDcllU – View/save archived versio",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-cryptography--3.png"
+  },
+  {
+   "title": "File:IBM Quantum System One.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/91/IBM_Quantum_System_One.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AIBM_Quantum_System_One.jpg",
+   "w": 6144,
+   "h": 8160,
+   "license": "CC BY 4.0",
+   "artist": "OJB Quantum",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-cryptography--4.jpg"
+  },
+  {
+   "title": "File:IBM and The Future of Computing Reporting Tour - 54299246740.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/IBM_and_The_Future_of_Computing_Reporting_Tour_-_54299246740.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AIBM_and_The_Future_of_Computing_Reporting_Tour_-_54299246740.jpg",
+   "w": 2611,
+   "h": 3483,
+   "license": "Public domain",
+   "artist": "foreignpressctr",
+   "credit": "https://www.flickr.com/photos/131370540@N03/54299246740/"
+  }
+ ],
+ "cat-threat": [
+  {
+   "title": "File:A Hacker Works at a COmputer in a Dark Room.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/A_Hacker_Works_at_a_COmputer_in_a_Dark_Room.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AA_Hacker_Works_at_a_COmputer_in_a_Dark_Room.png",
+   "w": 5824,
+   "h": 3264,
+   "license": "CC BY 2.0",
+   "artist": "Microbiz Mag",
+   "credit": "https://www.flickr.com/photos/microbizmag/53344484803/",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-threat--0.png"
+  },
+  {
+   "title": "File:Cyberattack chain.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Cyberattack_chain.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ACyberattack_chain.jpg",
+   "w": 2160,
+   "h": 1080,
+   "license": "Public domain",
+   "artist": "Morey J. Haber and \n\nBrad Hibbert",
+   "credit": "Asset Attack \nVectors\nBuilding Effective Vulnerability \nManagement Strategies to",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-threat--1.jpg"
+  }
+ ],
+ "ind-healthcare": [
+  {
+   "title": "File:2026-11-22 Operating room aboard Gil Eannes 1.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/2026-11-22_Operating_room_aboard_Gil_Eannes_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3A2026-11-22_Operating_room_aboard_Gil_Eannes_1.jpg",
+   "w": 5283,
+   "h": 3522,
+   "license": "CC BY 4.0",
+   "artist": "Alexkom000",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-healthcare--0.jpg"
+  },
+  {
+   "title": "File:2026-11-22 Operating room aboard Gil Eannes 2.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/2026-11-22_Operating_room_aboard_Gil_Eannes_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3A2026-11-22_Operating_room_aboard_Gil_Eannes_2.jpg",
+   "w": 5148,
+   "h": 3432,
+   "license": "CC BY 4.0",
+   "artist": "Alexkom000",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-healthcare--1.jpg"
+  },
+  {
+   "title": "File:Facial Plastic Surgeon Performing Precision Facial Surgery in Operating Room.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Facial_Plastic_Surgeon_Performing_Precision_Facial_Surgery_in_Operating_Room.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AFacial_Plastic_Surgeon_Performing_Precision_Facial_Surgery_in_Operating_Room.jpg",
+   "w": 5465,
+   "h": 8198,
+   "license": "CC BY 4.0",
+   "artist": "BalikianFacialPlasticSurgery",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-healthcare--2.jpg"
+  },
+  {
+   "title": "File:Facial plastic surgeon wearing surgical loupes and headlight during an operating room procedure.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Facial_plastic_surgeon_wearing_surgical_loupes_and_headlight_during_an_operating_room_procedure.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AFacial_plastic_surgeon_wearing_surgical_loupes_and_headlight_during_an_operating_room_procedure.jpg",
+   "w": 4757,
+   "h": 7135,
+   "license": "CC BY 4.0",
+   "artist": "BalikianFacialPlasticSurgery",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-healthcare--3.jpg"
+  },
+  {
+   "title": "File:McKinley Hospital interior view of a general operating room, postcard - DPLA - 3079b5b01fbc2156fda54d431838d3f9.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/McKinley_Hospital_interior_view_of_a_general_operating_room%2C_postcard_-_DPLA_-_3079b5b01fbc2156fda54d431838d3f9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AMcKinley_Hospital_interior_view_of_a_general_operating_room%2C_postcard_-_DPLA_-_3079b5b01fbc2156fda54d431838d3f9.jpg",
+   "w": 4138,
+   "h": 2730,
+   "license": "Public domain",
+   "artist": "",
+   "credit": "This file was contributed to Wikimedia Commons by Columbus Metropolitan Library ",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-healthcare--4.jpg"
+  },
+  {
+   "title": "File:Wishard Hospital infant operating room, c. 1916.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Wishard_Hospital_infant_operating_room%2C_c._1916.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AWishard_Hospital_infant_operating_room%2C_c._1916.jpg",
+   "w": 2046,
+   "h": 1470,
+   "license": "Public domain",
+   "artist": "Author unknown, digitized by the Indiana State Archives",
+   "credit": "https://www.reddit.com/r/Indiana/comments/g5lqfd/wishard_hospital_infant_operati"
+  }
+ ],
+ "ind-manufacturing": [
+  {
+   "title": "File:2024-07-26 Rechenwerk, Halle (Saale), 07.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/2024-07-26_Rechenwerk%2C_Halle_%28Saale%29%2C_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3A2024-07-26_Rechenwerk%2C_Halle_%28Saale%29%2C_07.jpg",
+   "w": 3648,
+   "h": 2736,
+   "license": "CC0",
+   "artist": "Stefan Kühn",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-manufacturing--0.jpg"
+  },
+  {
+   "title": "File:Factory Automation Robotics Palettizing Bread.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Factory_Automation_Robotics_Palettizing_Bread.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AFactory_Automation_Robotics_Palettizing_Bread.jpg",
+   "w": 3417,
+   "h": 2563,
+   "license": "Public domain",
+   "artist": "KUKA Roboter GmbH, Bachmann",
+   "credit": "KUKA Roboter GmbH, Zugspitzstraße 140, D-86165 Augsburg, Germany, Dep. Marketing",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-manufacturing--1.jpg"
+  },
+  {
+   "title": "File:Industrial robot accident.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Industrial_robot_accident.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AIndustrial_robot_accident.png",
+   "w": 1858,
+   "h": 1201,
+   "license": "Public domain",
+   "artist": "U.S. National Institute for Occupational Safety and Health",
+   "credit": "https://www.cdc.gov/niosh/docs/85-103/",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-manufacturing--2.png"
+  },
+  {
+   "title": "File:Robotic Arm Polishing Guitars at Martin Guitar Factory.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Robotic_Arm_Polishing_Guitars_at_Martin_Guitar_Factory.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ARobotic_Arm_Polishing_Guitars_at_Martin_Guitar_Factory.jpg",
+   "w": 4000,
+   "h": 6000,
+   "license": "CC BY 4.0",
+   "artist": "Henrysz",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-manufacturing--3.jpg"
+  },
+  {
+   "title": "File:Tour4 Spoetzl Brewery Shiner Texas 2024.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Tour4_Spoetzl_Brewery_Shiner_Texas_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ATour4_Spoetzl_Brewery_Shiner_Texas_2024.jpg",
+   "w": 3556,
+   "h": 2000,
+   "license": "CC BY 4.0",
+   "artist": "Larry D. Moore",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-manufacturing--4.jpg"
+  },
+  {
+   "title": "File:Allen-Bradley Clock Tower, September 2006 (237441735).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Allen-Bradley_Clock_Tower%2C_September_2006_%28237441735%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AAllen-Bradley_Clock_Tower%2C_September_2006_%28237441735%29.jpg",
+   "w": 2048,
+   "h": 1536,
+   "license": "CC BY 2.0",
+   "artist": "Purple Slog from West Allis Wisconsin, USA",
+   "credit": "Allen-Bradley Clock Tower"
+  },
+  {
+   "title": "File:Allen-Bradley Clock Tower - panoramio (1).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Allen-Bradley_Clock_Tower_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AAllen-Bradley_Clock_Tower_-_panoramio_%281%29.jpg",
+   "w": 2684,
+   "h": 2651,
+   "license": "CC BY 3.0",
+   "artist": "Corey Coyle",
+   "credit": "https://web.archive.org/web/20161027015458/http://www.panoramio.com/photo/773117"
+  },
+  {
+   "title": "File:Allen-Bradley Clock Tower - panoramio (2).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Allen-Bradley_Clock_Tower_-_panoramio_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AAllen-Bradley_Clock_Tower_-_panoramio_%282%29.jpg",
+   "w": 5184,
+   "h": 3888,
+   "license": "CC BY 3.0",
+   "artist": "Corey Coyle",
+   "credit": "https://web.archive.org/web/20161031034446/http://www.panoramio.com/photo/122594"
+  }
+ ],
+ "ind-retail-ecommerce": [
+  {
+   "title": "File:VB-Distribution-new-Lancashire-warehouse-complex.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/VB-Distribution-new-Lancashire-warehouse-complex.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AVB-Distribution-new-Lancashire-warehouse-complex.jpg",
+   "w": 5272,
+   "h": 2962,
+   "license": "CC0",
+   "artist": "VB Distribution",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-retail-ecommerce--0.jpg"
+  },
+  {
+   "title": "File:Addison D. Moore, icehouse, Greenwich, Mass., Dec. 23, 1932 Parcel no. 309-24, Addison D. and Frances M. Moore - DPLA - 5850a4ea8e48ffdf6ce2721b9b9fcd03.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Addison_D._Moore%2C_icehouse%2C_Greenwich%2C_Mass.%2C_Dec._23%2C_1932_Parcel_no._309-24%2C_Addison_D._and_Frances_M._Moore_-_DPLA_-_5850a4ea8e48ffdf6ce2721b9b9fcd03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AAddison_D._Moore%2C_icehouse%2C_Greenwich%2C_Mass.%2C_Dec._23%2C_1932_Parcel_no._309-24%2C_Addison_D._and_Frances_M._Moore_-_DPLA_-_5850a4ea8e48ffdf6ce2721b9b9fcd03.jpg",
+   "w": 4554,
+   "h": 2865,
+   "license": "Public domain",
+   "artist": "Massachusetts. Metropolitan District Water Supply Commission, Pike, Stuart D., 1",
+   "credit": " File URL IIIF manifest Catalog record",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-retail-ecommerce--1.jpg"
+  },
+  {
+   "title": "File:Addison D. Moore, icehouse, Greenwich, Mass., Dec. 23, 1932 Parcel no. 309-24, Addison D. and Frances M. Moore - DPLA - 93860d91da6a0a616569bc36b5acdd31.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Addison_D._Moore%2C_icehouse%2C_Greenwich%2C_Mass.%2C_Dec._23%2C_1932_Parcel_no._309-24%2C_Addison_D._and_Frances_M._Moore_-_DPLA_-_93860d91da6a0a616569bc36b5acdd31.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AAddison_D._Moore%2C_icehouse%2C_Greenwich%2C_Mass.%2C_Dec._23%2C_1932_Parcel_no._309-24%2C_Addison_D._and_Frances_M._Moore_-_DPLA_-_93860d91da6a0a616569bc36b5acdd31.jpg",
+   "w": 4572,
+   "h": 2862,
+   "license": "Public domain",
+   "artist": "Massachusetts. Metropolitan District Water Supply Commission, Pike, Stuart D., 1",
+   "credit": " File URL IIIF manifest Catalog record",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-retail-ecommerce--2.jpg"
+  },
+  {
+   "title": "File:Addison D. Moore, icehouse, Greenwich, Mass., Dec. 23, 1932 Parcel no. 309-24, Addison D. and Frances M. Moore - DPLA - a6109d1c577dbf704b3ca8e93b8fa439.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Addison_D._Moore%2C_icehouse%2C_Greenwich%2C_Mass.%2C_Dec._23%2C_1932_Parcel_no._309-24%2C_Addison_D._and_Frances_M._Moore_-_DPLA_-_a6109d1c577dbf704b3ca8e93b8fa439.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AAddison_D._Moore%2C_icehouse%2C_Greenwich%2C_Mass.%2C_Dec._23%2C_1932_Parcel_no._309-24%2C_Addison_D._and_Frances_M._Moore_-_DPLA_-_a6109d1c577dbf704b3ca8e93b8fa439.jpg",
+   "w": 4561,
+   "h": 2913,
+   "license": "Public domain",
+   "artist": "Massachusetts. Metropolitan District Water Supply Commission, Pike, Stuart D., 1",
+   "credit": " File URL IIIF manifest Catalog record",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-retail-ecommerce--3.jpg"
+  },
+  {
+   "title": "File:Addison D. Moore, icehouse, Greenwich, Mass., Dec. 23, 1932 Parcel no. 309-24, Addison D. and Frances M. Moore - DPLA - ff41ffc239acf29fc68c208e8f62eb6f.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Addison_D._Moore%2C_icehouse%2C_Greenwich%2C_Mass.%2C_Dec._23%2C_1932_Parcel_no._309-24%2C_Addison_D._and_Frances_M._Moore_-_DPLA_-_ff41ffc239acf29fc68c208e8f62eb6f.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AAddison_D._Moore%2C_icehouse%2C_Greenwich%2C_Mass.%2C_Dec._23%2C_1932_Parcel_no._309-24%2C_Addison_D._and_Frances_M._Moore_-_DPLA_-_ff41ffc239acf29fc68c208e8f62eb6f.jpg",
+   "w": 4544,
+   "h": 2857,
+   "license": "Public domain",
+   "artist": "Massachusetts. Metropolitan District Water Supply Commission, Pike, Stuart D., 1",
+   "credit": " File URL IIIF manifest Catalog record",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-retail-ecommerce--4.jpg"
+  },
+  {
+   "title": "File:Addison D. Moore, icehouse, Greenwich, Mass., Feb. 7, 1933 Parcel no. 309-24, Addison D. and Frances M. Moore - DPLA - 60d41207786cc72a04adb8e3175703f6.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Addison_D._Moore%2C_icehouse%2C_Greenwich%2C_Mass.%2C_Feb._7%2C_1933_Parcel_no._309-24%2C_Addison_D._and_Frances_M._Moore_-_DPLA_-_60d41207786cc72a04adb8e3175703f6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AAddison_D._Moore%2C_icehouse%2C_Greenwich%2C_Mass.%2C_Feb._7%2C_1933_Parcel_no._309-24%2C_Addison_D._and_Frances_M._Moore_-_DPLA_-_60d41207786cc72a04adb8e3175703f6.jpg",
+   "w": 4554,
+   "h": 2890,
+   "license": "Public domain",
+   "artist": "Massachusetts. Metropolitan District Water Supply Commission, Pike, Stuart D., 1",
+   "credit": " File URL IIIF manifest Catalog record"
+  },
+  {
+   "title": "File:Addison D. Moore, icehouse, Greenwich, Mass., Feb. 7, 1933 Parcel no. 309-24, Addison D. and Frances M. Moore - DPLA - fc704d86fafe348895569ea35c6f23e2.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Addison_D._Moore%2C_icehouse%2C_Greenwich%2C_Mass.%2C_Feb._7%2C_1933_Parcel_no._309-24%2C_Addison_D._and_Frances_M._Moore_-_DPLA_-_fc704d86fafe348895569ea35c6f23e2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AAddison_D._Moore%2C_icehouse%2C_Greenwich%2C_Mass.%2C_Feb._7%2C_1933_Parcel_no._309-24%2C_Addison_D._and_Frances_M._Moore_-_DPLA_-_fc704d86fafe348895569ea35c6f23e2.jpg",
+   "w": 4550,
+   "h": 2866,
+   "license": "Public domain",
+   "artist": "Massachusetts. Metropolitan District Water Supply Commission, Pike, Stuart D., 1",
+   "credit": " File URL IIIF manifest Catalog record"
+  },
+  {
+   "title": "File:Addison D. Moore and wife, icehouse, Greenwich, Mass., Mar. 16, 1933 Parcel no. 309-24, Addison D. and Frances M. Moore - DPLA - b472fdb1f4f3c4dbc8a57ab6214c6aa6.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Addison_D._Moore_and_wife%2C_icehouse%2C_Greenwich%2C_Mass.%2C_Mar._16%2C_1933_Parcel_no._309-24%2C_Addison_D._and_Frances_M._Moore_-_DPLA_-_b472fdb1f4f3c4dbc8a57ab6214c6aa6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AAddison_D._Moore_and_wife%2C_icehouse%2C_Greenwich%2C_Mass.%2C_Mar._16%2C_1933_Parcel_no._309-24%2C_Addison_D._and_Frances_M._Moore_-_DPLA_-_b472fdb1f4f3c4dbc8a57ab6214c6aa6.jpg",
+   "w": 4554,
+   "h": 2861,
+   "license": "Public domain",
+   "artist": "Massachusetts. Metropolitan District Water Supply Commission, Pike, Stuart D., 1",
+   "credit": " File URL IIIF manifest Catalog record"
+  },
+  {
+   "title": "File:Addison D. Moore and wife, icehouse, Greenwich, Mass., Mar. 16, 1933 Parcel no. 309-24, Addison D. and Frances M. Moore - DPLA - f9b1f82f3f90292018f9501cd492e73d.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Addison_D._Moore_and_wife%2C_icehouse%2C_Greenwich%2C_Mass.%2C_Mar._16%2C_1933_Parcel_no._309-24%2C_Addison_D._and_Frances_M._Moore_-_DPLA_-_f9b1f82f3f90292018f9501cd492e73d.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AAddison_D._Moore_and_wife%2C_icehouse%2C_Greenwich%2C_Mass.%2C_Mar._16%2C_1933_Parcel_no._309-24%2C_Addison_D._and_Frances_M._Moore_-_DPLA_-_f9b1f82f3f90292018f9501cd492e73d.jpg",
+   "w": 4565,
+   "h": 2923,
+   "license": "Public domain",
+   "artist": "Massachusetts. Metropolitan District Water Supply Commission, Pike, Stuart D., 1",
+   "credit": " File URL IIIF manifest Catalog record"
+  }
+ ],
+ "ind-education": [
+  {
+   "title": "File:Cornell University - Campus from Library Tower.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Cornell_University_-_Campus_from_Library_Tower.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ACornell_University_-_Campus_from_Library_Tower.jpg",
+   "w": 1904,
+   "h": 1219,
+   "license": "Public domain",
+   "artist": "Unknown author",
+   "credit": "Digital scan of postcard",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-education--0.jpg"
+  },
+  {
+   "title": "File:Cornell University - Campus from Library Tower 02.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Cornell_University_-_Campus_from_Library_Tower_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ACornell_University_-_Campus_from_Library_Tower_02.jpg",
+   "w": 1910,
+   "h": 1208,
+   "license": "Public domain",
+   "artist": "John P. Troy",
+   "credit": "Digital scan of postcard",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-education--1.jpg"
+  },
+  {
+   "title": "File:Cornell University - Campus north from Library Tower.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Cornell_University_-_Campus_north_from_Library_Tower.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ACornell_University_-_Campus_north_from_Library_Tower.jpg",
+   "w": 3263,
+   "h": 2094,
+   "license": "Public domain",
+   "artist": "Cornell Co-Operative Society",
+   "credit": "Digital scan of postcard",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-education--2.jpg"
+  },
+  {
+   "title": "File:Massey University Library Auckland campus, 2009.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Massey_University_Library_Auckland_campus%2C_2009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AMassey_University_Library_Auckland_campus%2C_2009.jpg",
+   "w": 2304,
+   "h": 1943,
+   "license": "CC BY 3.0",
+   "artist": "Unknown authorUnknown author",
+   "credit": "Massey University Archives",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-education--3.jpg"
+  },
+  {
+   "title": "File:Massey University Library Wellington campus, 2008.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Massey_University_Library_Wellington_campus%2C_2008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AMassey_University_Library_Wellington_campus%2C_2008.jpg",
+   "w": 3165,
+   "h": 2239,
+   "license": "CC BY 3.0",
+   "artist": "Unknown authorUnknown author",
+   "credit": "Massey University Archives",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-education--4.jpg"
+  },
+  {
+   "title": "File:Modern building university Barcelone.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Modern_building_university_Barcelone.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AModern_building_university_Barcelone.jpg",
+   "w": 3168,
+   "h": 4752,
+   "license": "CC BY 3.0",
+   "artist": "Léna",
+   "credit": "Own work"
+  }
+ ],
+ "ind-public-sector": [
+  {
+   "title": "File:Building from rear, Robert A. Young Federal Building, St. Louis, Missouri LCCN2010719792.tiff",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Building_from_rear%2C_Robert_A._Young_Federal_Building%2C_St._Louis%2C_Missouri_LCCN2010719792.tiff?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ABuilding_from_rear%2C_Robert_A._Young_Federal_Building%2C_St._Louis%2C_Missouri_LCCN2010719792.tiff",
+   "w": 6006,
+   "h": 3669,
+   "license": "Public domain",
+   "artist": "Carol M. Highsmith",
+   "credit": "Library of Congress\n\nCatalog: http://lccn.loc.gov/2010719792\nImage download: htt",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-public-sector--0.jpg"
+  },
+  {
+   "title": "File:Federal Building and US Courthouse, Roswell, NM-front.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Federal_Building_and_US_Courthouse%2C_Roswell%2C_NM-front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AFederal_Building_and_US_Courthouse%2C_Roswell%2C_NM-front.jpg",
+   "w": 3906,
+   "h": 2102,
+   "license": "CC BY 4.0",
+   "artist": "Myotus",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-public-sector--1.jpg"
+  },
+  {
+   "title": "File:Federal Building and US Courthouse, Roswell, NM-side.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Federal_Building_and_US_Courthouse%2C_Roswell%2C_NM-side.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AFederal_Building_and_US_Courthouse%2C_Roswell%2C_NM-side.jpg",
+   "w": 3830,
+   "h": 2477,
+   "license": "CC BY 4.0",
+   "artist": "Myotus",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-public-sector--2.jpg"
+  },
+  {
+   "title": "File:Juliette Gordon Low Federal Building-01.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Juliette_Gordon_Low_Federal_Building-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AJuliette_Gordon_Low_Federal_Building-01.jpg",
+   "w": 4284,
+   "h": 5712,
+   "license": "CC BY 4.0",
+   "artist": "Myotus",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-public-sector--3.jpg"
+  },
+  {
+   "title": "File:Juliette Gordon Low Federal Building-02.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Juliette_Gordon_Low_Federal_Building-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AJuliette_Gordon_Low_Federal_Building-02.jpg",
+   "w": 4032,
+   "h": 3024,
+   "license": "CC BY 4.0",
+   "artist": "Myotus",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-public-sector--4.jpg"
+  },
+  {
+   "title": "File:Coat of arms of the Soviet Union on the Ministry of Foreign Affairs building in Moscow.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Coat_of_arms_of_the_Soviet_Union_on_the_Ministry_of_Foreign_Affairs_building_in_Moscow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ACoat_of_arms_of_the_Soviet_Union_on_the_Ministry_of_Foreign_Affairs_building_in_Moscow.jpg",
+   "w": 2642,
+   "h": 3303,
+   "license": "CC0",
+   "artist": "FeklaIvanova16",
+   "credit": "Own work"
+  },
+  {
+   "title": "File:East Façade of Ministry of Foreign Affairs and Foreign Trade Building, Skopje, North Macedonia.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/East_Fa%C3%A7ade_of_Ministry_of_Foreign_Affairs_and_Foreign_Trade_Building%2C_Skopje%2C_North_Macedonia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AEast_Fa%C3%A7ade_of_Ministry_of_Foreign_Affairs_and_Foreign_Trade_Building%2C_Skopje%2C_North_Macedonia.jpg",
+   "w": 3511,
+   "h": 4883,
+   "license": "CC0",
+   "artist": "Julian Lupyan",
+   "credit": "Own work"
+  },
+  {
+   "title": "File:Ministry of Foreign Affairs building in Moscow - upper facade and spire.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Ministry_of_Foreign_Affairs_building_in_Moscow_-_upper_facade_and_spire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AMinistry_of_Foreign_Affairs_building_in_Moscow_-_upper_facade_and_spire.jpg",
+   "w": 4000,
+   "h": 6000,
+   "license": "CC0",
+   "artist": "FeklaIvanova16",
+   "credit": "Own work"
+  },
+  {
+   "title": "File:Moscow - 2025 - Headquarters of the Ministry of Foreign Affairs of Russia - Facade details1.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Moscow_-_2025_-_Headquarters_of_the_Ministry_of_Foreign_Affairs_of_Russia_-_Facade_details1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AMoscow_-_2025_-_Headquarters_of_the_Ministry_of_Foreign_Affairs_of_Russia_-_Facade_details1.jpg",
+   "w": 4200,
+   "h": 5576,
+   "license": "CC BY 4.0",
+   "artist": "Юрий Д.К.",
+   "credit": "Own work"
+  },
+  {
+   "title": "File:Moscow - 2025 - Headquarters of the Ministry of Foreign Affairs of Russia - Facade details2.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Moscow_-_2025_-_Headquarters_of_the_Ministry_of_Foreign_Affairs_of_Russia_-_Facade_details2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AMoscow_-_2025_-_Headquarters_of_the_Ministry_of_Foreign_Affairs_of_Russia_-_Facade_details2.jpg",
+   "w": 2732,
+   "h": 5584,
+   "license": "CC BY 4.0",
+   "artist": "Юрий Д.К.",
+   "credit": "Own work"
+  },
+  {
+   "title": "File:Moscow - 2025 - Headquarters of the Ministry of Foreign Affairs of Russia - Facade details3.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Moscow_-_2025_-_Headquarters_of_the_Ministry_of_Foreign_Affairs_of_Russia_-_Facade_details3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AMoscow_-_2025_-_Headquarters_of_the_Ministry_of_Foreign_Affairs_of_Russia_-_Facade_details3.jpg",
+   "w": 6992,
+   "h": 5602,
+   "license": "CC BY 4.0",
+   "artist": "Юрий Д.К.",
+   "credit": "Own work"
+  },
+  {
+   "title": "File:Moscow - 2026 - Facade of the Ministry of Defense building.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Moscow_-_2026_-_Facade_of_the_Ministry_of_Defense_building.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AMoscow_-_2026_-_Facade_of_the_Ministry_of_Defense_building.jpg",
+   "w": 6743,
+   "h": 4815,
+   "license": "CC BY 4.0",
+   "artist": "Юрий Д.К.",
+   "credit": "Own work"
+  }
+ ],
+ "ind-small-medium-business": [
+  {
+   "title": "File:Denis Salatin working on-site with the team during the discovery phase in the Dubai office.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Denis_Salatin_working_on-site_with_the_team_during_the_discovery_phase_in_the_Dubai_office.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ADenis_Salatin_working_on-site_with_the_team_during_the_discovery_phase_in_the_Dubai_office.jpg",
+   "w": 2048,
+   "h": 1536,
+   "license": "CC0",
+   "artist": "Denissalatin",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-small-medium-business--0.jpg"
+  },
+  {
+   "title": "File:Margo Martin - The team that’s working to Make DC Safe Again. 🇺🇸.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Margo_Martin_-_The_team_that%E2%80%99s_working_to_Make_DC_Safe_Again._%F0%9F%87%BA%F0%9F%87%B8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AMargo_Martin_-_The_team_that%E2%80%99s_working_to_Make_DC_Safe_Again._%F0%9F%87%BA%F0%9F%87%B8.jpg",
+   "w": 3072,
+   "h": 4096,
+   "license": "Public domain",
+   "artist": "Margo Martin",
+   "credit": "https://x.com/MargoMartin47/status/1960009512590647481",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-small-medium-business--1.jpg"
+  },
+  {
+   "title": "File:Military working dog team during August 2 2017 training exercise.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Military_working_dog_team_during_August_2_2017_training_exercise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AMilitary_working_dog_team_during_August_2_2017_training_exercise.jpg",
+   "w": 2289,
+   "h": 1526,
+   "license": "Public domain",
+   "artist": "Wesley Farnsworth",
+   "credit": "https://www.defense.gov/Photos/Essay-View/CollectionId/16857/",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-small-medium-business--2.jpg"
+  },
+  {
+   "title": "File:Military working dog team supports Pope's visit 151007-M-RT059-058.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Military_working_dog_team_supports_Pope%27s_visit_151007-M-RT059-058.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AMilitary_working_dog_team_supports_Pope%27s_visit_151007-M-RT059-058.jpg",
+   "w": 5760,
+   "h": 3840,
+   "license": "Public domain",
+   "artist": "Sgt. Dengrier Baez",
+   "credit": "https://www.dvidshub.net/image/2222181/military-working-dog-team-supports-popes-",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-small-medium-business--3.jpg"
+  },
+  {
+   "title": "File:Riveting Team working Cockpit Shell 1a35284u.tiff",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Riveting_Team_working_Cockpit_Shell_1a35284u.tiff?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ARiveting_Team_working_Cockpit_Shell_1a35284u.tiff",
+   "w": 9084,
+   "h": 7386,
+   "license": "Public domain",
+   "artist": "\nPalmer, Alfred T., photographer",
+   "credit": "This image  is available from the United States Library of Congress's Prints and",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-small-medium-business--4.jpg"
+  }
+ ],
+ "blog-rsa-hides": [
+  {
+   "title": "File:Green circuit board II (2389301870).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Green_circuit_board_II_%282389301870%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AGreen_circuit_board_II_%282389301870%29.jpg",
+   "w": 2816,
+   "h": 2112,
+   "license": "CC BY 2.0",
+   "artist": "Peter Shanks from Hobart, Australia",
+   "credit": "green circuit board II",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-rsa-hides--0.jpg"
+  },
+  {
+   "title": "File:AGP-ALI-Back-Closeup.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/AGP-ALI-Back-Closeup.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AAGP-ALI-Back-Closeup.png",
+   "w": 6000,
+   "h": 4000,
+   "license": "CC0",
+   "artist": "Nicolasfoster",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-rsa-hides--1.png"
+  },
+  {
+   "title": "File:Amiga A500+ motherboard and chips closeup (35178333722).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Amiga_A500%2B_motherboard_and_chips_closeup_%2835178333722%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AAmiga_A500%2B_motherboard_and_chips_closeup_%2835178333722%29.jpg",
+   "w": 5456,
+   "h": 3632,
+   "license": "CC0",
+   "artist": "Werner Ziegelwanger",
+   "credit": "DSC02951",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-rsa-hides--2.jpg"
+  },
+  {
+   "title": "File:Amiga A500+ motherboard drive and chips closeup (35178338272).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Amiga_A500%2B_motherboard_drive_and_chips_closeup_%2835178338272%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AAmiga_A500%2B_motherboard_drive_and_chips_closeup_%2835178338272%29.jpg",
+   "w": 5456,
+   "h": 3632,
+   "license": "CC0",
+   "artist": "Werner Ziegelwanger",
+   "credit": "DSC02952",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-rsa-hides--3.jpg"
+  },
+  {
+   "title": "File:B&W motherboard circuits (38855379565).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/B%26W_motherboard_circuits_%2838855379565%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AB%26W_motherboard_circuits_%2838855379565%29.jpg",
+   "w": 3967,
+   "h": 2558,
+   "license": "CC BY 2.0",
+   "artist": "Jonathan Cutrer from San Angelo, Texas, United States",
+   "credit": "B&amp;W motherboard circuits",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-rsa-hides--4.jpg"
+  },
+  {
+   "title": "File:Circuit board Closeup (39722209902).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Circuit_board_Closeup_%2839722209902%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ACircuit_board_Closeup_%2839722209902%29.jpg",
+   "w": 3024,
+   "h": 4032,
+   "license": "CC BY 2.0",
+   "artist": "Jonathan Cutrer from San Angelo, Texas, United States",
+   "credit": "Circuit board Closeup"
+  },
+  {
+   "title": "File:Computer Motherboard Closeup.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Computer_Motherboard_Closeup.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AComputer_Motherboard_Closeup.jpg",
+   "w": 4764,
+   "h": 3156,
+   "license": "CC0",
+   "artist": "Lenharth Systems",
+   "credit": "https://isorepublic.com/media-author/lenharth-systems/"
+  },
+  {
+   "title": "File:Computer motherboard mounting clip closeup.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Computer_motherboard_mounting_clip_closeup.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AComputer_motherboard_mounting_clip_closeup.jpg",
+   "w": 2048,
+   "h": 1536,
+   "license": "Public domain",
+   "artist": "Chris McKenna (Thryduulf)",
+   "credit": "Own work"
+  },
+  {
+   "title": "File:IMac A1173 Motherboard Closeup.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/IMac_A1173_Motherboard_Closeup.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AIMac_A1173_Motherboard_Closeup.jpg",
+   "w": 6000,
+   "h": 4000,
+   "license": "CC0",
+   "artist": "Oligopolism",
+   "credit": "Own work"
+  },
+  {
+   "title": "File:Motherboard in Color (24884297877).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Motherboard_in_Color_%2824884297877%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AMotherboard_in_Color_%2824884297877%29.jpg",
+   "w": 2989,
+   "h": 3985,
+   "license": "CC BY 2.0",
+   "artist": "Jonathan Cutrer from San Angelo, Texas, United States",
+   "credit": "Motherboard in Color"
+  }
+ ],
+ "blog-ransomware": [
+  {
+   "title": "File:Home server equipment.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Home_server_equipment.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AHome_server_equipment.jpg",
+   "w": 5125,
+   "h": 3417,
+   "license": "CC BY 2.0",
+   "artist": "Alan Levine",
+   "credit": "https://www.flickr.com/photos/cogdog/14544403553/",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-ransomware--0.jpg"
+  },
+  {
+   "title": "File:Server room backup power generator (2) - IMG 0449.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Server_room_backup_power_generator_%282%29_-_IMG_0449.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AServer_room_backup_power_generator_%282%29_-_IMG_0449.jpg",
+   "w": 1600,
+   "h": 1200,
+   "license": "CC BY 2.0",
+   "artist": "Jemimus",
+   "credit": "https://www.flickr.com/photos/12967790@N00/42470746/",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-ransomware--1.jpg"
+  },
+  {
+   "title": "File:Server room backup power generator - IMG 0451.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Server_room_backup_power_generator_-_IMG_0451.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AServer_room_backup_power_generator_-_IMG_0451.jpg",
+   "w": 1600,
+   "h": 1200,
+   "license": "CC BY 2.0",
+   "artist": "Jemimus",
+   "credit": "https://www.flickr.com/photos/12967790@N00/42470722/",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-ransomware--2.jpg"
+  },
+  {
+   "title": "File:Closeup of robotic arm in StorageTek tape library at NERSC (1).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Closeup_of_robotic_arm_in_StorageTek_tape_library_at_NERSC_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ACloseup_of_robotic_arm_in_StorageTek_tape_library_at_NERSC_%281%29.jpg",
+   "w": 4304,
+   "h": 2860,
+   "license": "CC0",
+   "artist": "Derrick Coetzee from Berkeley, CA, USA",
+   "credit": "Closeup of robotic arm in StorageTek tape library at NERSC (1)\n\nUploaded by Dcoe",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-ransomware--3.jpg"
+  },
+  {
+   "title": "File:Computer tapes.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Computer_tapes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AComputer_tapes.jpg",
+   "w": 2700,
+   "h": 1800,
+   "license": "Public domain",
+   "artist": "Linda Bartlett (Photographer)",
+   "credit": "This image was released by the National Cancer Institute, an agency part of the ",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-ransomware--4.jpg"
+  },
+  {
+   "title": "File:IBM TS3500 tape library (1).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/IBM_TS3500_tape_library_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AIBM_TS3500_tape_library_%281%29.jpg",
+   "w": 4925,
+   "h": 3972,
+   "license": "CC BY 2.0",
+   "artist": "Patrick Finnegan",
+   "credit": "https://www.flickr.com/photos/vax-o-matic/8186085875/"
+  },
+  {
+   "title": "File:IBM TS3500 tape library overhead - 8470619723.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/IBM_TS3500_tape_library_overhead_-_8470619723.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AIBM_TS3500_tape_library_overhead_-_8470619723.jpg",
+   "w": 6000,
+   "h": 4000,
+   "license": "CC BY 2.0",
+   "artist": "vaxomatic",
+   "credit": "https://www.flickr.com/photos/21881956@N05/8470619723/"
+  },
+  {
+   "title": "File:Interior of StorageTek tape library at NERSC (1).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Interior_of_StorageTek_tape_library_at_NERSC_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AInterior_of_StorageTek_tape_library_at_NERSC_%281%29.jpg",
+   "w": 4304,
+   "h": 2860,
+   "license": "CC0",
+   "artist": "Derrick Coetzee from Berkeley, CA, USA",
+   "credit": "Interior of StorageTek tape library at NERSC (1)\n\nUploaded by Dcoetzee"
+  },
+  {
+   "title": "File:Interior of StorageTek tape library at NERSC (2).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Interior_of_StorageTek_tape_library_at_NERSC_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AInterior_of_StorageTek_tape_library_at_NERSC_%282%29.jpg",
+   "w": 4141,
+   "h": 2752,
+   "license": "CC0",
+   "artist": "Derrick Coetzee from Berkeley, CA, USA",
+   "credit": "Interior of StorageTek tape library at NERSC (2)\n\nUploaded by Dcoetzee"
+  },
+  {
+   "title": "File:Magnetic tape library at USDA.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Magnetic_tape_library_at_USDA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AMagnetic_tape_library_at_USDA.jpg",
+   "w": 3853,
+   "h": 5000,
+   "license": "Public domain",
+   "artist": "U.S. Department of Agriculture",
+   "credit": "20120105-OC-AMW-0418"
+  },
+  {
+   "title": "File:StorageTek tape library (51993015872).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/StorageTek_tape_library_%2851993015872%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AStorageTek_tape_library_%2851993015872%29.jpg",
+   "w": 3375,
+   "h": 2250,
+   "license": "CC BY 2.0",
+   "artist": "Jorge Franganillo",
+   "credit": "StorageTek tape library"
+  },
+  {
+   "title": "File:StorageTek tape library service panel.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/StorageTek_tape_library_service_panel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AStorageTek_tape_library_service_panel.jpg",
+   "w": 4288,
+   "h": 2848,
+   "license": "CC0",
+   "artist": "Derrick Coetzee from Berkeley, CA, USA",
+   "credit": "StorageTek tape library service panel\n\nUploaded by Dcoetzee"
+  }
+ ],
+ "blog-law-proof": [
+  {
+   "title": "File:Allegory of war and Law - Prunksaal - Austrian National Library.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Allegory_of_war_and_Law_-_Prunksaal_-_Austrian_National_Library.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AAllegory_of_war_and_Law_-_Prunksaal_-_Austrian_National_Library.jpg",
+   "w": 3078,
+   "h": 1989,
+   "license": "CC BY 2.5",
+   "artist": "Daniel Gran",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-law-proof--0.jpg"
+  },
+  {
+   "title": "File:Indiana Supreme Court Law Library rare books shelf.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Indiana_Supreme_Court_Law_Library_rare_books_shelf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AIndiana_Supreme_Court_Law_Library_rare_books_shelf.jpg",
+   "w": 3024,
+   "h": 4032,
+   "license": "CC0",
+   "artist": "Dominic",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-law-proof--1.jpg"
+  },
+  {
+   "title": "File:International books at Kent Library.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/International_books_at_Kent_Library.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AInternational_books_at_Kent_Library.jpg",
+   "w": 3024,
+   "h": 4032,
+   "license": "CC0",
+   "artist": "Roc0ast3r",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-law-proof--2.jpg"
+  },
+  {
+   "title": "File:Litigation and Civil Trial Practice Law Books in Law School Library (29955442088).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Litigation_and_Civil_Trial_Practice_Law_Books_in_Law_School_Library_%2829955442088%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ALitigation_and_Civil_Trial_Practice_Law_Books_in_Law_School_Library_%2829955442088%29.jpg",
+   "w": 7395,
+   "h": 4977,
+   "license": "CC BY 2.0",
+   "artist": "Tony Webster from Minneapolis, Minnesota, United States",
+   "credit": "Litigation and Civil Trial Practice Law Books",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-law-proof--3.jpg"
+  },
+  {
+   "title": "File:Allgemeine Preussische Staatszeitung 18190102.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Allgemeine_Preussische_Staatszeitung_18190102.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AAllgemeine_Preussische_Staatszeitung_18190102.png",
+   "w": 1936,
+   "h": 3258,
+   "license": "Public domain",
+   "artist": "Königreich Preußen",
+   "credit": "Allgemeine Preußische Staats-Zeitung 1819, No. 1 (Digitalisat der Universitätsbi",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-law-proof--4.png"
+  },
+  {
+   "title": "File:Amtsblatt Službeni glasnik Užice.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Amtsblatt_Slu%C5%BEbeni_glasnik_U%C5%BEice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AAmtsblatt_Slu%C5%BEbeni_glasnik_U%C5%BEice.jpg",
+   "w": 2333,
+   "h": 2885,
+   "license": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "credit": "Public Library Uzice"
+  },
+  {
+   "title": "File:Amtsblatt des Kantons Thurgau, 4.Februar 1871, Mitteilung Übertritt der Armée de l'Est in die Schweiz.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Amtsblatt_des_Kantons_Thurgau%2C_4.Februar_1871%2C_Mitteilung_%C3%9Cbertritt_der_Arm%C3%A9e_de_l%27Est_in_die_Schweiz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AAmtsblatt_des_Kantons_Thurgau%2C_4.Februar_1871%2C_Mitteilung_%C3%9Cbertritt_der_Arm%C3%A9e_de_l%27Est_in_die_Schweiz.jpg",
+   "w": 2369,
+   "h": 6176,
+   "license": "CC BY 4.0",
+   "artist": "Christian Boss 1965",
+   "credit": "Own work"
+  },
+  {
+   "title": "File:Cover of the Federal Register.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Cover_of_the_Federal_Register.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ACover_of_the_Federal_Register.jpg",
+   "w": 1522,
+   "h": 2133,
+   "license": "Public domain",
+   "artist": "U.S Federal Government",
+   "credit": "US gov"
+  },
+  {
+   "title": "File:Gazette of the removal of 10 Negeri Sembilan Exco members 1.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Gazette_of_the_removal_of_10_Negeri_Sembilan_Exco_members_1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AGazette_of_the_removal_of_10_Negeri_Sembilan_Exco_members_1.png",
+   "w": 1386,
+   "h": 1969,
+   "license": "Public domain",
+   "artist": "Government of Negeri Sembilan",
+   "credit": "Obtained from Lawnet.com.my website with subscription. The website is operated b"
+  },
+  {
+   "title": "File:Gazette of the removal of 10 Negeri Sembilan Exco members 2.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Gazette_of_the_removal_of_10_Negeri_Sembilan_Exco_members_2.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AGazette_of_the_removal_of_10_Negeri_Sembilan_Exco_members_2.png",
+   "w": 1386,
+   "h": 1969,
+   "license": "Public domain",
+   "artist": "Government of Negeri Sembilan",
+   "credit": "Obtained from Lawnet.com.my website with subscription. The website is operated b"
+  },
+  {
+   "title": "File:Gazette order to deprive the Singapore citizenship of Radin Imran in 2024.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Gazette_order_to_deprive_the_Singapore_citizenship_of_Radin_Imran_in_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AGazette_order_to_deprive_the_Singapore_citizenship_of_Radin_Imran_in_2024.jpg",
+   "w": 1040,
+   "h": 1477,
+   "license": "Public domain",
+   "artist": "Republic of Singapore Government Gazette",
+   "credit": "https://assets.egazette.gov.sg/2024/Government%20Gazette/Notices%20under%20the%2"
+  },
+  {
+   "title": "File:La Gazette des Tribunaux.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/La_Gazette_des_Tribunaux.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ALa_Gazette_des_Tribunaux.jpg",
+   "w": 2048,
+   "h": 2553,
+   "license": "CC0",
+   "artist": "Source gallica.bnf.fr / BnF",
+   "credit": "https://gallica.bnf.fr/ark:/12148/bpt6k6801586p/f0.item#"
+  },
+  {
+   "title": "File:Ministerial-Amtsblatt Bayern 1890 002 011.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Ministerial-Amtsblatt_Bayern_1890_002_011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AMinisterial-Amtsblatt_Bayern_1890_002_011.jpg",
+   "w": 1504,
+   "h": 2472,
+   "license": "Public domain",
+   "artist": "\nofficial juridical document",
+   "credit": "self scanned from own book"
+  }
+ ],
+ "blog-morocco-data": [
+  {
+   "title": "File:Benguerir Business Center, Mohammed VI Green City, Benguerir (Morocco).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Benguerir_Business_Center%2C_Mohammed_VI_Green_City%2C_Benguerir_%28Morocco%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ABenguerir_Business_Center%2C_Mohammed_VI_Green_City%2C_Benguerir_%28Morocco%29.jpg",
+   "w": 2048,
+   "h": 1536,
+   "license": "CC0",
+   "artist": "SkyeyIncrease",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-morocco-data--0.jpg"
+  },
+  {
+   "title": "File:North-West View of the Benguerir Business Center, Mohammed VI Green City, Benguerir (Morocco).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/North-West_View_of_the_Benguerir_Business_Center%2C_Mohammed_VI_Green_City%2C_Benguerir_%28Morocco%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ANorth-West_View_of_the_Benguerir_Business_Center%2C_Mohammed_VI_Green_City%2C_Benguerir_%28Morocco%29.jpg",
+   "w": 2048,
+   "h": 1536,
+   "license": "CC0",
+   "artist": "SkyeyIncrease",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-morocco-data--1.jpg"
+  }
+ ],
+ "blog-passi-verify": [
+  {
+   "title": "File:Home inspection - DPLA - 84fc7cd647c40bb73b78d27bf0846701.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Home_inspection_-_DPLA_-_84fc7cd647c40bb73b78d27bf0846701.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AHome_inspection_-_DPLA_-_84fc7cd647c40bb73b78d27bf0846701.jpg",
+   "w": 2169,
+   "h": 3204,
+   "license": "Public domain",
+   "artist": "David E. Lucas",
+   "credit": "This file was contributed to Wikimedia Commons by Columbus Metropolitan Library ",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-passi-verify--0.jpg"
+  },
+  {
+   "title": "File:Home inspection - DPLA - bd3717eefdd0d480667c68b6ce8c61ef.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Home_inspection_-_DPLA_-_bd3717eefdd0d480667c68b6ce8c61ef.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AHome_inspection_-_DPLA_-_bd3717eefdd0d480667c68b6ce8c61ef.jpg",
+   "w": 2133,
+   "h": 3202,
+   "license": "Public domain",
+   "artist": "David E. Lucas",
+   "credit": "This file was contributed to Wikimedia Commons by Columbus Metropolitan Library ",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-passi-verify--1.jpg"
+  },
+  {
+   "title": "File:Home inspection - DPLA - c457f7381b0b328182c2e0b1765ca5f2.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Home_inspection_-_DPLA_-_c457f7381b0b328182c2e0b1765ca5f2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AHome_inspection_-_DPLA_-_c457f7381b0b328182c2e0b1765ca5f2.jpg",
+   "w": 2134,
+   "h": 3206,
+   "license": "Public domain",
+   "artist": "David E. Lucas",
+   "credit": "This file was contributed to Wikimedia Commons by Columbus Metropolitan Library ",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-passi-verify--2.jpg"
+  },
+  {
+   "title": "File:Home inspection - DPLA - e0bae7492b4096f3f017997481032fe8.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Home_inspection_-_DPLA_-_e0bae7492b4096f3f017997481032fe8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AHome_inspection_-_DPLA_-_e0bae7492b4096f3f017997481032fe8.jpg",
+   "w": 2098,
+   "h": 3214,
+   "license": "Public domain",
+   "artist": "David E. Lucas",
+   "credit": "This file was contributed to Wikimedia Commons by Columbus Metropolitan Library ",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-passi-verify--3.jpg"
+  },
+  {
+   "title": "File:Home inspection - DPLA - f5bfdcaba797c4577c8e1d2e9f8b0262.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Home_inspection_-_DPLA_-_f5bfdcaba797c4577c8e1d2e9f8b0262.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AHome_inspection_-_DPLA_-_f5bfdcaba797c4577c8e1d2e9f8b0262.jpg",
+   "w": 2123,
+   "h": 3219,
+   "license": "Public domain",
+   "artist": "David E. Lucas",
+   "credit": "This file was contributed to Wikimedia Commons by Columbus Metropolitan Library ",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-passi-verify--4.jpg"
+  },
+  {
+   "title": "File:North Dakota Air National Guard (NDANG) STAFF Sergeant (SSGT) Jeffrey D. Triplett (with clipboard), and Technical Sergeant (TSGT) Geffrey R. Rodlund, both 119th Logistics Group, Hec - DPLA - fe713871ac648748441dad2330efd8ed.jpeg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/North_Dakota_Air_National_Guard_%28NDANG%29_STAFF_Sergeant_%28SSGT%29_Jeffrey_D._Triplett_%28with_clipboard%29%2C_and_Technical_Sergeant_%28TSGT%29_Geffrey_R._Rodlund%2C_both_119th_Logistics_Group%2C_Hec_-_DPLA_-_fe713871ac648748441dad2330efd8ed.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ANorth_Dakota_Air_National_Guard_%28NDANG%29_STAFF_Sergeant_%28SSGT%29_Jeffrey_D._Triplett_%28with_clipboard%29%2C_and_Technical_Sergeant_%28TSGT%29_Geffrey_R._Rodlund%2C_both_119th_Logistics_Group%2C_Hec_-_DPLA_-_fe713871ac648748441dad2330efd8ed.jpeg",
+   "w": 1960,
+   "h": 3008,
+   "license": "Public domain",
+   "artist": "Department of Defense. American Forces Information Service. Defense Visual Infor",
+   "credit": "This file was contributed to Wikimedia Commons by National Archives and Records "
+  },
+  {
+   "title": "File:Sharpening the Focus- Buckley Implements Standards and Readiness Reviews (8947405).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Sharpening_the_Focus-_Buckley_Implements_Standards_and_Readiness_Reviews_%288947405%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ASharpening_the_Focus-_Buckley_Implements_Standards_and_Readiness_Reviews_%288947405%29.jpg",
+   "w": 5794,
+   "h": 3855,
+   "license": "Public domain",
+   "artist": "U.S. Space Force photo by Senior Airman Joshua Hollis",
+   "credit": "\n\n\n\n\n\n \nThis image was released by the United States Space Force with the ID 250"
+  },
+  {
+   "title": "File:USMC-100914-M-0646Q-45.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/USMC-100914-M-0646Q-45.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AUSMC-100914-M-0646Q-45.jpg",
+   "w": 5616,
+   "h": 3744,
+   "license": "Public domain",
+   "artist": "",
+   "credit": "\n\n\n\n\n\n \nThis image was released by the United States Marine Corps with the ID 10"
+  }
+ ],
+ "blog-outsourcing": [
+  {
+   "title": "File:Barack Obama business meeting in the Blue Room.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Barack_Obama_business_meeting_in_the_Blue_Room.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ABarack_Obama_business_meeting_in_the_Blue_Room.jpg",
+   "w": 3500,
+   "h": 2333,
+   "license": "Public domain",
+   "artist": "White House (Pete Souza) / Maison Blanche  (Pete Souza)",
+   "credit": "https://www.flickr.com/photos/whitehouse/3484010523/ (The Official White House P",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-outsourcing--0.jpg"
+  },
+  {
+   "title": "File:Business breakfast meeting. (54641476579).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Business_breakfast_meeting._%2854641476579%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ABusiness_breakfast_meeting._%2854641476579%29.jpg",
+   "w": 3548,
+   "h": 2199,
+   "license": "CC BY 4.0",
+   "artist": "Foreign, Commonwealth &amp; Development Office ",
+   "credit": "Flickr ",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-outsourcing--1.jpg"
+  },
+  {
+   "title": "File:Business professional engages in note-taking during a meeting at a modern office desk.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Business_professional_engages_in_note-taking_during_a_meeting_at_a_modern_office_desk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ABusiness_professional_engages_in_note-taking_during_a_meeting_at_a_modern_office_desk.jpg",
+   "w": 6016,
+   "h": 4016,
+   "license": "CC BY 2.0",
+   "artist": "Shixart1985",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-outsourcing--2.jpg"
+  },
+  {
+   "title": "File:Business professional walks confidently in modern office setting.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Business_professional_walks_confidently_in_modern_office_setting.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ABusiness_professional_walks_confidently_in_modern_office_setting.jpg",
+   "w": 4032,
+   "h": 6048,
+   "license": "CC BY 2.0",
+   "artist": "Shixart1985",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-outsourcing--3.jpg"
+  },
+  {
+   "title": "File:Kamala Harris meeting with small business owners - 2021-01-22.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Kamala_Harris_meeting_with_small_business_owners_-_2021-01-22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AKamala_Harris_meeting_with_small_business_owners_-_2021-01-22.jpg",
+   "w": 3000,
+   "h": 1688,
+   "license": "Public domain",
+   "artist": "Lawrence Jackson",
+   "credit": "https://twitter.com/VP/status/1352772236411887619/photo/1",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-outsourcing--4.jpg"
+  },
+  {
+   "title": "File:Midge Costanza Youth Leadership business meeting...Edie Draper of Ham Jordan's Office - DPLA - af081936008914589aedfc2becfeba38.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Midge_Costanza_Youth_Leadership_business_meeting...Edie_Draper_of_Ham_Jordan%27s_Office_-_DPLA_-_af081936008914589aedfc2becfeba38.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AMidge_Costanza_Youth_Leadership_business_meeting...Edie_Draper_of_Ham_Jordan%27s_Office_-_DPLA_-_af081936008914589aedfc2becfeba38.jpg",
+   "w": 1583,
+   "h": 2143,
+   "license": "Public domain",
+   "artist": "President (1977-1981 : Carter). White House Staff Photographers. 1/20/1977-1/20/",
+   "credit": " File URL Catalog record"
+  },
+  {
+   "title": "File:Small Business Administrator Isabel Guzman participates in a meeting with child care businesses, lenders, national child care organizations and philanthropy, March 24, 2024, in the Eisenhower Executive Office Building at the White House.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Small_Business_Administrator_Isabel_Guzman_participates_in_a_meeting_with_child_care_businesses%2C_lenders%2C_national_child_care_organizations_and_philanthropy%2C_March_24%2C_2024%2C_in_the_Eisenhower_Executive_Office_Building_at_the_White_House.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ASmall_Business_Administrator_Isabel_Guzman_participates_in_a_meeting_with_child_care_businesses%2C_lenders%2C_national_child_care_organizations_and_philanthropy%2C_March_24%2C_2024%2C_in_the_Eisenhower_Executive_Office_Building_at_the_White_House.jpg",
+   "w": 3000,
+   "h": 2000,
+   "license": "Public domain",
+   "artist": "The White House",
+   "credit": "A20240325KR-0114"
+  }
+ ],
+ "band-join": [
+  {
+   "title": "File:Commander greets Romania Project Office team (10606004275).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Commander_greets_Romania_Project_Office_team_%2810606004275%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ACommander_greets_Romania_Project_Office_team_%2810606004275%29.jpg",
+   "w": 3456,
+   "h": 2304,
+   "license": "Public domain",
+   "artist": "U.S. Army Corps of Engineers Europe District from Wiesbaden, Germany",
+   "credit": "Commander greets Romania Project Office team",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/band-join--0.jpg"
+  },
+  {
+   "title": "File:Commander greets Romania Project Office team (10606027396).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Commander_greets_Romania_Project_Office_team_%2810606027396%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ACommander_greets_Romania_Project_Office_team_%2810606027396%29.jpg",
+   "w": 3456,
+   "h": 2304,
+   "license": "Public domain",
+   "artist": "U.S. Army Corps of Engineers Europe District from Wiesbaden, Germany",
+   "credit": "Commander greets Romania Project Office team",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/band-join--1.jpg"
+  },
+  {
+   "title": "File:Commander greets Romania Project Office team (10606256273).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Commander_greets_Romania_Project_Office_team_%2810606256273%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ACommander_greets_Romania_Project_Office_team_%2810606256273%29.jpg",
+   "w": 3456,
+   "h": 2304,
+   "license": "Public domain",
+   "artist": "U.S. Army Corps of Engineers Europe District from Wiesbaden, Germany",
+   "credit": "Commander greets Romania Project Office team",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/band-join--2.jpg"
+  },
+  {
+   "title": "File:MISAWA, JAPAN- TIGHT KNIT ENGINEERS MAKE THE TEAM WORK (8611550).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/MISAWA%2C_JAPAN-_TIGHT_KNIT_ENGINEERS_MAKE_THE_TEAM_WORK_%288611550%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AMISAWA%2C_JAPAN-_TIGHT_KNIT_ENGINEERS_MAKE_THE_TEAM_WORK_%288611550%29.jpg",
+   "w": 5915,
+   "h": 4320,
+   "license": "Public domain",
+   "artist": "U.S. Army USACE-JD by Patrick Ciccarone",
+   "credit": "\n\n\n\n\n\n \nThis image was released by the United States Department of Defense with ",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/band-join--3.jpg"
+  },
+  {
+   "title": "File:MISAWA, JAPAN- TIGHT KNIT ENGINEERS MAKE THE TEAM WORK (8611552).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/MISAWA%2C_JAPAN-_TIGHT_KNIT_ENGINEERS_MAKE_THE_TEAM_WORK_%288611552%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AMISAWA%2C_JAPAN-_TIGHT_KNIT_ENGINEERS_MAKE_THE_TEAM_WORK_%288611552%29.jpg",
+   "w": 6831,
+   "h": 4425,
+   "license": "Public domain",
+   "artist": "U.S. Army USACE-JD by Patrick Ciccarone",
+   "credit": "\n\n\n\n\n\n \nThis image was released by the United States Department of Defense with ",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/band-join--4.jpg"
+  },
+  {
+   "title": "File:Power restoration team - USACE San Juan Area Office in Puerto Rico.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Power_restoration_team_-_USACE_San_Juan_Area_Office_in_Puerto_Rico.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3APower_restoration_team_-_USACE_San_Juan_Area_Office_in_Puerto_Rico.jpg",
+   "w": 2048,
+   "h": 1365,
+   "license": "CC BY 2.0",
+   "artist": "Western Area Power",
+   "credit": "https://www.flickr.com/photos/westernareapower/25010413937/"
+  },
+  {
+   "title": "File:U S Army Corps of Engineers team checks on water supply project in Armenia (9422903).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/U_S_Army_Corps_of_Engineers_team_checks_on_water_supply_project_in_Armenia_%289422903%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AU_S_Army_Corps_of_Engineers_team_checks_on_water_supply_project_in_Armenia_%289422903%29.jpg",
+   "w": 5198,
+   "h": 3470,
+   "license": "Public domain",
+   "artist": "U.S. Army photo by Christopher Gardner",
+   "credit": "\n\n\n\n\n\n \nThis image was released by the United States Army with the ID 251028-A-W"
+  },
+  {
+   "title": "File:U S Army Corps of Engineers team checks on water supply project in Armenia (9422907).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/U_S_Army_Corps_of_Engineers_team_checks_on_water_supply_project_in_Armenia_%289422907%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AU_S_Army_Corps_of_Engineers_team_checks_on_water_supply_project_in_Armenia_%289422907%29.jpg",
+   "w": 5499,
+   "h": 3671,
+   "license": "Public domain",
+   "artist": "U.S. Army photo by Christopher Gardner",
+   "credit": "\n\n\n\n\n\n \nThis image was released by the United States Army with the ID 251028-A-W"
+  }
+ ],
+ "hero-datacenter": [
+  {
+   "title": "File:STS083-308-018 - STS-083 - Crouch and Gernhardt unpack items from Spacelab center aisle - DPLA - f3f6cc799b6c44f5f8e536f1e8fbc355.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/STS083-308-018_-_STS-083_-_Crouch_and_Gernhardt_unpack_items_from_Spacelab_center_aisle_-_DPLA_-_f3f6cc799b6c44f5f8e536f1e8fbc355.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ASTS083-308-018_-_STS-083_-_Crouch_and_Gernhardt_unpack_items_from_Spacelab_center_aisle_-_DPLA_-_f3f6cc799b6c44f5f8e536f1e8fbc355.jpg",
+   "w": 3568,
+   "h": 2245,
+   "license": "Public domain",
+   "artist": "National Aeronautics and Space Administration. Lyndon B. Johnson Space Center. 2",
+   "credit": "This file was contributed to Wikimedia Commons by National Archives at College P",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/hero-datacenter--0.jpg"
+  },
+  {
+   "title": "File:Datacenter Server Racks (22370909788).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Datacenter_Server_Racks_%2822370909788%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ADatacenter_Server_Racks_%2822370909788%29.jpg",
+   "w": 6000,
+   "h": 4000,
+   "license": "CC BY 2.0",
+   "artist": "Carl Lender from Sunrise, USA",
+   "credit": "Real Estate",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/hero-datacenter--1.jpg"
+  },
+  {
+   "title": "File:Cathedral Fribourg vitrail Apostel 03.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Cathedral_Fribourg_vitrail_Apostel_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ACathedral_Fribourg_vitrail_Apostel_03.jpg",
+   "w": 3144,
+   "h": 2676,
+   "license": "Public domain",
+   "artist": "Józef Mehoffer",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/hero-datacenter--2.jpg"
+  },
+  {
+   "title": "File:Cathedral Fribourg vitrail Apostel 04.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Cathedral_Fribourg_vitrail_Apostel_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ACathedral_Fribourg_vitrail_Apostel_04.jpg",
+   "w": 2616,
+   "h": 3272,
+   "license": "Public domain",
+   "artist": "Józef Mehoffer",
+   "credit": "Own work Taken on 15 December 2021",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/hero-datacenter--3.jpg"
+  },
+  {
+   "title": "File:Cathedral Fribourg vitrail Apostel 05.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Cathedral_Fribourg_vitrail_Apostel_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ACathedral_Fribourg_vitrail_Apostel_05.jpg",
+   "w": 2236,
+   "h": 2956,
+   "license": "Public domain",
+   "artist": "Józef Mehoffer",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/hero-datacenter--4.jpg"
+  },
+  {
+   "title": "File:Cathedral Fribourg vitrail Dreikönig 01.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Cathedral_Fribourg_vitrail_Dreik%C3%B6nig_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ACathedral_Fribourg_vitrail_Dreik%C3%B6nig_01.jpg",
+   "w": 2128,
+   "h": 4016,
+   "license": "Public domain",
+   "artist": "Józef Mehoffer",
+   "credit": "Own work"
+  },
+  {
+   "title": "File:Cathedral Fribourg vitrail Georg Michael Anna Maria 07.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Cathedral_Fribourg_vitrail_Georg_Michael_Anna_Maria_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ACathedral_Fribourg_vitrail_Georg_Michael_Anna_Maria_07.jpg",
+   "w": 2784,
+   "h": 4240,
+   "license": "Public domain",
+   "artist": "Józef Mehoffer",
+   "credit": "Own work"
+  },
+  {
+   "title": "File:Coast Guard Sector St Petersburg holds change of command ceremony at Port Tampa Bay (9110906).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Coast_Guard_Sector_St_Petersburg_holds_change_of_command_ceremony_at_Port_Tampa_Bay_%289110906%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ACoast_Guard_Sector_St_Petersburg_holds_change_of_command_ceremony_at_Port_Tampa_Bay_%289110906%29.jpg",
+   "w": 4739,
+   "h": 7109,
+   "license": "Public domain",
+   "artist": "U.S. Coast Guard photo by Petty Officer 1st Class Riley Perkofski",
+   "credit": "\n\n\n\n\n\n \nThis image was released by the United States Coast Guard with the ID 250"
+  }
+ ],
+ "company-about": [
+  {
+   "title": "File:Boston Modern Theatre interior circa 1920.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Boston_Modern_Theatre_interior_circa_1920.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ABoston_Modern_Theatre_interior_circa_1920.jpg",
+   "w": 2491,
+   "h": 1940,
+   "license": "Public domain",
+   "artist": "AnonymousUnknown author",
+   "credit": "https://www.epsteinjoslin.com/details",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/company-about--0.jpg"
+  },
+  {
+   "title": "File:Interior, modern (...) market LCCN2016821079.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Interior%2C_modern_%28...%29_market_LCCN2016821079.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AInterior%2C_modern_%28...%29_market_LCCN2016821079.jpg",
+   "w": 6054,
+   "h": 4369,
+   "license": "Public domain",
+   "artist": "National Photo Company Collection",
+   "credit": "Library of Congress\n\nCatalog: http://lccn.loc.gov/2016821079\nImage download: htt",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/company-about--1.jpg"
+  },
+  {
+   "title": "File:Interior, modern (...) market LCCN2016821079.tif",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Interior%2C_modern_%28...%29_market_LCCN2016821079.tif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AInterior%2C_modern_%28...%29_market_LCCN2016821079.tif",
+   "w": 6054,
+   "h": 4369,
+   "license": "Public domain",
+   "artist": "National Photo Company Collection",
+   "credit": "Library of Congress\n\nCatalog: http://lccn.loc.gov/2016821079\nImage download: htt",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/company-about--2.jpg"
+  },
+  {
+   "title": "File:Modern medical office interior design.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Modern_medical_office_interior_design.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AModern_medical_office_interior_design.jpg",
+   "w": 6016,
+   "h": 4016,
+   "license": "CC BY 2.0",
+   "artist": "Shixart1985",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/company-about--3.jpg"
+  }
+ ],
+ "careers": [
+  {
+   "title": "File:Mobile developer at work (Unsplash).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Mobile_developer_at_work_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AMobile_developer_at_work_%28Unsplash%29.jpg",
+   "w": 5279,
+   "h": 3519,
+   "license": "CC0",
+   "artist": "Parker Byrd parkerabyrd",
+   "credit": "https://unsplash.com/photos/gxD8hCmi0IQ\nImage at the Wayback Machine\n\nGallery at",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/careers--0.jpg"
+  },
+  {
+   "title": "File:Wikimedia Hackathon 2013 - Flickr - Sebastiaan ter Burg (19).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Wikimedia_Hackathon_2013_-_Flickr_-_Sebastiaan_ter_Burg_%2819%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AWikimedia_Hackathon_2013_-_Flickr_-_Sebastiaan_ter_Burg_%2819%29.jpg",
+   "w": 3973,
+   "h": 2424,
+   "license": "CC BY 2.0",
+   "artist": "Sebastiaan ter Burg from Utrecht, The Netherlands",
+   "credit": "Wikimedia Hackathon 2013",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/careers--1.jpg"
+  }
+ ],
+ "platform": [
+  {
+   "title": "File:Ethernet Patch Panel 20171121 130458.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Ethernet_Patch_Panel_20171121_130458.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AEthernet_Patch_Panel_20171121_130458.jpg",
+   "w": 2246,
+   "h": 4112,
+   "license": "CC BY 4.0",
+   "artist": "Kbh3rd",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/platform--0.jpg"
+  },
+  {
+   "title": "File:Ligovsky Avenue 44 2016-07 1468594804.JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Ligovsky_Avenue_44_2016-07_1468594804.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ALigovsky_Avenue_44_2016-07_1468594804.JPG",
+   "w": 3072,
+   "h": 4608,
+   "license": "CC BY 4.0",
+   "artist": "Artyom Svetlov",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/platform--1.jpg"
+  },
+  {
+   "title": "File:Ligovsky Avenue 44 2016-07 1468594814.JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Ligovsky_Avenue_44_2016-07_1468594814.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ALigovsky_Avenue_44_2016-07_1468594814.JPG",
+   "w": 4608,
+   "h": 3072,
+   "license": "CC BY 4.0",
+   "artist": "Artyom Svetlov",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/platform--2.jpg"
+  },
+  {
+   "title": "File:PATCH PANEL - TRANSDUCERS - 2 RAKES MOUNTING BOARDS - DPLA - 8c9001a6da323dcc30d55757a3a39588.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/PATCH_PANEL_-_TRANSDUCERS_-_2_RAKES_MOUNTING_BOARDS_-_DPLA_-_8c9001a6da323dcc30d55757a3a39588.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3APATCH_PANEL_-_TRANSDUCERS_-_2_RAKES_MOUNTING_BOARDS_-_DPLA_-_8c9001a6da323dcc30d55757a3a39588.jpg",
+   "w": 6268,
+   "h": 4888,
+   "license": "Public domain",
+   "artist": "\nMartin Brown",
+   "credit": "This file was contributed to Wikimedia Commons by National Archives at College P",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/platform--3.jpg"
+  },
+  {
+   "title": "File:20180201-RD-PJK-2108 TONED (40120095701).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/20180201-RD-PJK-2108_TONED_%2840120095701%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3A20180201-RD-PJK-2108_TONED_%2840120095701%29.jpg",
+   "w": 5184,
+   "h": 3456,
+   "license": "Public domain",
+   "artist": "U.S. Department of Agriculture\n\nPreston Keres/Office of Communications-Photograp",
+   "credit": "20180201-RD-PJK-2108_TONED",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/platform--4.jpg"
+  },
+  {
+   "title": "File:20180201-RD-PJK-2147 TONED (39408041184).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/20180201-RD-PJK-2147_TONED_%2839408041184%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3A20180201-RD-PJK-2147_TONED_%2839408041184%29.jpg",
+   "w": 5184,
+   "h": 3456,
+   "license": "Public domain",
+   "artist": "U.S. Department of Agriculture\n\nPreston Keres/Office of Communications-Photograp",
+   "credit": "20180201-RD-PJK-2147_TONED"
+  },
+  {
+   "title": "File:Aerial ADSS FTTH Poland.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Aerial_ADSS_FTTH_Poland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AAerial_ADSS_FTTH_Poland.jpg",
+   "w": 6000,
+   "h": 7400,
+   "license": "CC0",
+   "artist": "RAIL P (RAIL.PHOTOGRAPHY)",
+   "credit": "Own work"
+  },
+  {
+   "title": "File:Construction site with large wooden cable drums and orange conduit for fibre-optic installation, Germany.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Construction_site_with_large_wooden_cable_drums_and_orange_conduit_for_fibre-optic_installation%2C_Germany.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AConstruction_site_with_large_wooden_cable_drums_and_orange_conduit_for_fibre-optic_installation%2C_Germany.jpg",
+   "w": 4032,
+   "h": 3024,
+   "license": "CC0",
+   "artist": "Profpcde",
+   "credit": "Own work"
+  },
+  {
+   "title": "File:LSST 2017 Patch (rubin-2017-patch).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/LSST_2017_Patch_%28rubin-2017-patch%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ALSST_2017_Patch_%28rubin-2017-patch%29.jpg",
+   "w": 1700,
+   "h": 2200,
+   "license": "CC BY 4.0",
+   "artist": "Rubin Observatory/NSF/AURA",
+   "credit": "LSST 2017 Patch"
+  },
+  {
+   "title": "File:LSST 2017 Patch (rubin-2017-patch).tiff",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/LSST_2017_Patch_%28rubin-2017-patch%29.tiff?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ALSST_2017_Patch_%28rubin-2017-patch%29.tiff",
+   "w": 1700,
+   "h": 2200,
+   "license": "CC BY 4.0",
+   "artist": "Rubin Observatory/NSF/AURA",
+   "credit": "LSST 2017 Patch"
+  }
+ ],
+ "blog-nist-8547": [
+  {
+   "title": "File:D-Wave Two 512 qubit Vesuvius chip.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/D-Wave_Two_512_qubit_Vesuvius_chip.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AD-Wave_Two_512_qubit_Vesuvius_chip.jpg",
+   "w": 3630,
+   "h": 3345,
+   "license": "CC BY 2.0",
+   "artist": "Steve Jurvetson",
+   "credit": "https://www.flickr.com/photos/jurvetson/38611834850/",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-nist-8547--0.jpg"
+  },
+  {
+   "title": "File:Dilution Fridge with Quantum Processors Enclosed 008 8K.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Dilution_Fridge_with_Quantum_Processors_Enclosed_008_8K.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ADilution_Fridge_with_Quantum_Processors_Enclosed_008_8K.png",
+   "w": 7860,
+   "h": 7860,
+   "license": "CC BY 4.0",
+   "artist": "OJB Quantum",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-nist-8547--1.png"
+  },
+  {
+   "title": "File:Full wafer of Intel quantum computers.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Full_wafer_of_Intel_quantum_computers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AFull_wafer_of_Intel_quantum_computers.jpg",
+   "w": 5215,
+   "h": 3648,
+   "license": "CC BY 2.0",
+   "artist": "Steve Jurvetson from Menlo Park, USA",
+   "credit": "A full wafer of Intel quantum computers",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-nist-8547--2.jpg"
+  }
+ ],
+ "blog-zero-trust": [
+  {
+   "title": "File:All Saints Church - Kings Heath Village Square - snow (6823759855).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/All_Saints_Church_-_Kings_Heath_Village_Square_-_snow_%286823759855%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AAll_Saints_Church_-_Kings_Heath_Village_Square_-_snow_%286823759855%29.jpg",
+   "w": 3648,
+   "h": 2736,
+   "license": "CC BY 2.0",
+   "artist": "Elliott Brown from Birmingham, United Kingdom",
+   "credit": "All Saints Church - Kings Heath Village Square - snow",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-zero-trust--0.jpg"
+  }
+ ],
+ "cat-cloud": [
+  {
+   "title": "File:Dulles Technology Corridor.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Dulles_Technology_Corridor.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ADulles_Technology_Corridor.png",
+   "w": 2500,
+   "h": 1500,
+   "license": "Public domain",
+   "artist": "\nTom Fish · geo.fish · Fish Eye",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-cloud--0.png"
+  },
+  {
+   "title": "File:Kansas - Oklahoma Center Pivot Irrigation Corridor, United States (34731310832).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Kansas_-_Oklahoma_Center_Pivot_Irrigation_Corridor%2C_United_States_%2834731310832%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AKansas_-_Oklahoma_Center_Pivot_Irrigation_Corridor%2C_United_States_%2834731310832%29.jpg",
+   "w": 15582,
+   "h": 15842,
+   "license": "CC BY 2.0",
+   "artist": "O.V.E.R.V.I.E.W.",
+   "credit": "Kansas - Oklahoma Center Pivot Irrigation Corridor, United States",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-cloud--1.jpg"
+  },
+  {
+   "title": "File:Pasillo de servicio en el Mazatlán International Center, 3 de febrero de 2023.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Pasillo_de_servicio_en_el_Mazatl%C3%A1n_International_Center%2C_3_de_febrero_de_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3APasillo_de_servicio_en_el_Mazatl%C3%A1n_International_Center%2C_3_de_febrero_de_2023.jpg",
+   "w": 4160,
+   "h": 1920,
+   "license": "CC0",
+   "artist": "DogeGamer2015MZT",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-cloud--2.jpg"
+  },
+  {
+   "title": "File:Photograph of a Side Corridor on a Dirigible - DPLA - a472bfe9c5aefe65e0d5e01433497cea.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Photograph_of_a_Side_Corridor_on_a_Dirigible_-_DPLA_-_a472bfe9c5aefe65e0d5e01433497cea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3APhotograph_of_a_Side_Corridor_on_a_Dirigible_-_DPLA_-_a472bfe9c5aefe65e0d5e01433497cea.jpg",
+   "w": 3150,
+   "h": 2538,
+   "license": "Public domain",
+   "artist": "U.S. Congress. Joint Committee to Investigate Dirigible Disasters. 1933-6/14/193",
+   "credit": " File URL Catalog record",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-cloud--3.jpg"
+  },
+  {
+   "title": "File:New customer for the \"Beloved Brethren Moratorium\", subsidiary of theoLife Industries (Ubik) 04.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/New_customer_for_the_%22Beloved_Brethren_Moratorium%22%2C_subsidiary_of_theoLife_Industries_%28Ubik%29_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ANew_customer_for_the_%22Beloved_Brethren_Moratorium%22%2C_subsidiary_of_theoLife_Industries_%28Ubik%29_04.jpg",
+   "w": 3072,
+   "h": 3072,
+   "license": "CC0",
+   "artist": "Prototyperspective",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-cloud--4.jpg"
+  },
+  {
+   "title": "File:Upper floor of \"Beloved Brethren Moratorium\", subsidiary of theoLife Industries (Ubik fan art).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Upper_floor_of_%22Beloved_Brethren_Moratorium%22%2C_subsidiary_of_theoLife_Industries_%28Ubik_fan_art%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AUpper_floor_of_%22Beloved_Brethren_Moratorium%22%2C_subsidiary_of_theoLife_Industries_%28Ubik_fan_art%29.jpg",
+   "w": 3072,
+   "h": 3072,
+   "license": "CC0",
+   "artist": "Prototyperspective",
+   "credit": "Own work"
+  }
+ ],
+ "cat-endpoint": [
+  {
+   "title": "File:Books, pencils, laptop, and iphone on a desk (Unsplash).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Books%2C_pencils%2C_laptop%2C_and_iphone_on_a_desk_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ABooks%2C_pencils%2C_laptop%2C_and_iphone_on_a_desk_%28Unsplash%29.jpg",
+   "w": 3670,
+   "h": 2462,
+   "license": "CC0",
+   "artist": "Aleks Dorohovich aleksdorohovich",
+   "credit": "http://unsplash.com/photos/nJdwUHmaY8A\nImage at the Wayback Machine\n\nGallery at ",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-endpoint--0.jpg"
+  },
+  {
+   "title": "File:Desktop with laptop and calculator (Unsplash).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Desktop_with_laptop_and_calculator_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ADesktop_with_laptop_and_calculator_%28Unsplash%29.jpg",
+   "w": 4032,
+   "h": 3024,
+   "license": "CC0",
+   "artist": "AnonymousUnknown author",
+   "credit": "https://unsplash.com/photos/U_5BNLNfPn4\n\narchive copy at the Wayback Machine",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-endpoint--1.jpg"
+  },
+  {
+   "title": "File:Professional woman working at desk with laptop and documents in bright office setting.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Professional_woman_working_at_desk_with_laptop_and_documents_in_bright_office_setting.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AProfessional_woman_working_at_desk_with_laptop_and_documents_in_bright_office_setting.jpg",
+   "w": 4016,
+   "h": 6016,
+   "license": "CC BY 2.0",
+   "artist": "Shixart1985",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-endpoint--2.jpg"
+  },
+  {
+   "title": "File:Professional woman working at her desk with a laptop, coffee, and handcuffs in an office setting.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Professional_woman_working_at_her_desk_with_a_laptop%2C_coffee%2C_and_handcuffs_in_an_office_setting.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AProfessional_woman_working_at_her_desk_with_a_laptop%2C_coffee%2C_and_handcuffs_in_an_office_setting.jpg",
+   "w": 6016,
+   "h": 4016,
+   "license": "CC BY 2.0",
+   "artist": "Shixart1985",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-endpoint--3.jpg"
+  },
+  {
+   "title": "File:Woman in professional attire typing on laptop with handcuffs on desk near coffee cup in modern office setting.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Woman_in_professional_attire_typing_on_laptop_with_handcuffs_on_desk_near_coffee_cup_in_modern_office_setting.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AWoman_in_professional_attire_typing_on_laptop_with_handcuffs_on_desk_near_coffee_cup_in_modern_office_setting.jpg",
+   "w": 6016,
+   "h": 4016,
+   "license": "CC BY 2.0",
+   "artist": "Shixart1985",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-endpoint--4.jpg"
+  },
+  {
+   "title": "File:Woman sits at desk working on laptop in home office.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Woman_sits_at_desk_working_on_laptop_in_home_office.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AWoman_sits_at_desk_working_on_laptop_in_home_office.jpg",
+   "w": 6048,
+   "h": 4032,
+   "license": "CC BY 2.0",
+   "artist": "Shixart1985",
+   "credit": "Own work"
+  },
+  {
+   "title": "File:Woman stretches at home office desk while working on laptop.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Woman_stretches_at_home_office_desk_while_working_on_laptop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AWoman_stretches_at_home_office_desk_while_working_on_laptop.jpg",
+   "w": 6048,
+   "h": 4024,
+   "license": "CC BY 2.0",
+   "artist": "Shixart1985",
+   "credit": "Own work"
+  }
+ ],
+ "cat-architecture": [
+  {
+   "title": "File:2024 - free download photo of Leiden Centraal Station with people in front of the modern glass facade in the sun. Street photography of modern station architecture in high resolution, Fons Heijnsbroek, The Netherlands.tif",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/2024_-_free_download_photo_of_Leiden_Centraal_Station_with_people_in_front_of_the_modern_glass_facade_in_the_sun._Street_photography_of_modern_station_architecture_in_high_resolution%2C_Fons_Heijnsbroek%2C_The_Netherlands.tif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3A2024_-_free_download_photo_of_Leiden_Centraal_Station_with_people_in_front_of_the_modern_glass_facade_in_the_sun._Street_photography_of_modern_station_architecture_in_high_resolution%2C_Fons_Heijnsbroek%2C_The_Netherlands.tif",
+   "w": 4112,
+   "h": 3088,
+   "license": "CC0",
+   "artist": "Fons Heijnsbroek",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-architecture--0.jpg"
+  },
+  {
+   "title": "File:Close-up of the sloping white facade of the Eye film museum on the North border of IJ river in Amsterdam; free photo of modern architecture in The Netherlands bij Fons Heijnsbroek, December 2020.tif",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Close-up_of_the_sloping_white_facade_of_the_Eye_film_museum_on_the_North_border_of_IJ_river_in_Amsterdam%3B_free_photo_of_modern_architecture_in_The_Netherlands_bij_Fons_Heijnsbroek%2C_December_2020.tif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AClose-up_of_the_sloping_white_facade_of_the_Eye_film_museum_on_the_North_border_of_IJ_river_in_Amsterdam%3B_free_photo_of_modern_architecture_in_The_Netherlands_bij_Fons_Heijnsbroek%2C_December_2020.tif",
+   "w": 3307,
+   "h": 2480,
+   "license": "CC0",
+   "artist": "Fons Heijnsbroek",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-architecture--1.jpg"
+  },
+  {
+   "title": "File:Free download photo of Leiden Centraal Station with a lot of people in front of the glass facade Street photography in sunlight and shadow of modern Dutch architecture in high resolution, Fons Heijnsbroek.tif",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Free_download_photo_of_Leiden_Centraal_Station_with_a_lot_of_people_in_front_of_the_glass_facade_Street_photography_in_sunlight_and_shadow_of_modern_Dutch_architecture_in_high_resolution%2C_Fons_Heijnsbroek.tif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AFree_download_photo_of_Leiden_Centraal_Station_with_a_lot_of_people_in_front_of_the_glass_facade_Street_photography_in_sunlight_and_shadow_of_modern_Dutch_architecture_in_high_resolution%2C_Fons_Heijnsbroek.tif",
+   "w": 4112,
+   "h": 3088,
+   "license": "CC0",
+   "artist": "Fons Heijnsbroek",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-architecture--2.jpg"
+  },
+  {
+   "title": "File:Reflections and transparency in the windows of the glass facade of station Amsterdam Bijmer Arena, groundfloor; free modern architecture photo by Fons Heijnsbroek, The Netherlands, november 2012.tif",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Reflections_and_transparency_in_the_windows_of_the_glass_facade_of_station_Amsterdam_Bijmer_Arena%2C_groundfloor%3B_free_modern_architecture_photo_by_Fons_Heijnsbroek%2C_The_Netherlands%2C_november_2012.tif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AReflections_and_transparency_in_the_windows_of_the_glass_facade_of_station_Amsterdam_Bijmer_Arena%2C_groundfloor%3B_free_modern_architecture_photo_by_Fons_Heijnsbroek%2C_The_Netherlands%2C_november_2012.tif",
+   "w": 3780,
+   "h": 2835,
+   "license": "CC0",
+   "artist": "Fons Heijnsbroek",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-architecture--3.jpg"
+  },
+  {
+   "title": "File:The reflecting glass facade of loungebar Jinso at the Johan Cruijff Boulevard in Amsterdam Bijlmer; free photo of modern architecture by Fons Heijnbroek, 2012.tif",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/91/The_reflecting_glass_facade_of_loungebar_Jinso_at_the_Johan_Cruijff_Boulevard_in_Amsterdam_Bijlmer%3B_free_photo_of_modern_architecture_by_Fons_Heijnbroek%2C_2012.tif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AThe_reflecting_glass_facade_of_loungebar_Jinso_at_the_Johan_Cruijff_Boulevard_in_Amsterdam_Bijlmer%3B_free_photo_of_modern_architecture_by_Fons_Heijnbroek%2C_2012.tif",
+   "w": 3307,
+   "h": 2480,
+   "license": "CC0",
+   "artist": "Fons Heijnsbroek",
+   "credit": "Own work",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-architecture--4.jpg"
+  },
+  {
+   "title": "File:Building in Paulista Avenue 09.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Building_in_Paulista_Avenue_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ABuilding_in_Paulista_Avenue_09.jpg",
+   "w": 2958,
+   "h": 2482,
+   "license": "CC0",
+   "artist": "Wilfredo Rodríguez (Wilfredor)",
+   "credit": "Own work"
+  }
+ ]
+}

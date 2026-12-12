@@ -2489,6 +2489,13 @@ function esc87(s) {
       };
       syncAdv();
       window.addEventListener("resize", syncAdv);
+      // CHANTIER 112 (QA mobile) : la mesure tombait AVANT le chargement
+      // des webfonts — le texte se réemballait ensuite sur 3 lignes (70 px)
+      // tandis que --adv-h restait à la hauteur fallback (53 px) : le header
+      // fixe recouvrait la 3e ligne. Re-mesure quand les polices sont prêtes.
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () { syncAdv(); });
+      }
       var advX = adv.querySelector("[data-advisory-close]");
       if (advX) advX.addEventListener("click", function () { advDismiss(true); });
     }

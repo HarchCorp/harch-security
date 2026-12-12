@@ -1,17 +1,22 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""fetch_footage.py — build-time real-footage pipeline (v23 « Harmattan »).
+"""fetch_footage.py — build-time real-footage pipeline (Chantier 112 « Média »).
 
 The repo carries NO binary footage for the real clips: the Vercel build
 downloads the three documented Wikimedia sources (licenses verified in
-docs/design/footage-ledger-v23.md) and encodes them exactly like the local
-pipeline (cuts, grades, posters, stills). Locally, existing files short-circuit
-each step, so `python3 site/src/harch/build_v4.py` stays deterministic.
+docs/design/media-ledger-112.md) and encodes them exactly like the local
+pipeline (cuts, grades, posters, stills + card/thumb variants). Locally,
+existing files short-circuit each step, so
+`python3 site/src/harch/build_v4.py` stays deterministic.
 
-Sources (2026-12-02, ledger §HS-W-PHOENIX/DUNES/CNC):
-- Phoenix_DustStorm.webm        CC BY 3.0  (credited in the site footer)
-- Imperial_Sand_Dunes_...webm   Public domain
-- CNC_Plasma_Cutting.ogv        CC0
+Sources (2026-12-13, Chantier 112 — remplacement complet du média désert):
+- Unveiling IBM Quantum System Two.webm        CC BY 3.0  IBM Research  (hero)
+- Fiber Optic Filament Tips (...).webm          CC BY 3.0  Jeffrey Beach (réseau)
+- Building an IBM Quantum computer in hyperspeed.webm  CC BY 3.0 IBM Research (R&D)
+
+Les trois clips remplacent les scènes v23 (phoenix/dunes/CNC), hors-sujet
+pour une société de cryptographie post-quantique. Crédits pied de page
+mis à jour dans template.py (CHANTIER 112).
 
 The pipeline is idempotent: every output already present is skipped.
 """
@@ -26,36 +31,37 @@ VIDEO = os.path.join(HERE, "assets", "video")
 CACHE = os.path.join(HERE, "assets", ".footage-cache")
 UA = {"User-Agent": "HarchSecurity-site-build/1.0 (amine@harchcorp.com)"}
 
-# direct upload URLs first (no redirect), Special:FilePath as fallback
 SOURCES = {
-    "phoenix.webm": ["https://upload.wikimedia.org/wikipedia/commons/7/70/Phoenix_DustStorm.webm",
-                     "https://commons.wikimedia.org/wiki/Special:FilePath/Phoenix_DustStorm.webm"],
-    "dunes.webm": ["https://upload.wikimedia.org/wikipedia/commons/2/20/Imperial_Sand_Dunes_Recreation_Area_%2828999837086%29.webm",
-                   "https://commons.wikimedia.org/wiki/Special:FilePath/Imperial_Sand_Dunes_Recreation_Area_(28999837086).webm"],
-    "cnc.ogv": ["https://upload.wikimedia.org/wikipedia/commons/d/d7/CNC_Plasma_Cutting.ogv",
-                 "https://commons.wikimedia.org/wiki/Special:FilePath/CNC_Plasma_Cutting.ogv"],
+    "systemtwo.webm": ["https://upload.wikimedia.org/wikipedia/commons/1/13/Unveiling_IBM_Quantum_System_Two.webm",
+                       "https://commons.wikimedia.org/wiki/Special:FilePath/Unveiling_IBM_Quantum_System_Two.webm"],
+    "fiber.webm": ["https://upload.wikimedia.org/wikipedia/commons/7/77/Fiber_Optic_Filament_Tips_%28Free_to_Use_Stock_Video_Footage%29.webm",
+                   "https://commons.wikimedia.org/wiki/Special:FilePath/Fiber_Optic_Filament_Tips_%28Free_to_Use_Stock_Video_Footage%29.webm"],
+    "quantum.webm": ["https://upload.wikimedia.org/wikipedia/commons/a/ad/Building_an_IBM_Quantum_computer_in_hyperspeed.webm",
+                     "https://commons.wikimedia.org/wiki/Special:FilePath/Building_an_IBM_Quantum_computer_in_hyperspeed.webm"],
 }
 import time as _time
 
-# (source, output, start, seconds, vf grade) — mirrors the local encodes
+# (source, output, start, seconds, vf grade) — grades sobres, palette du site
 JOBS = [
-    ("phoenix.webm", "real-sandstorm", 2, 12,
-     "eq=brightness=0.06:contrast=0.85:saturation=0.74, colorbalance=rs=0.05:gs=0.01:bs=-0.05"),
-    ("dunes.webm", "real-dunes", 4, 12,
-     "eq=brightness=-0.02:saturation=0.9:gamma=1.03, colorbalance=rs=0.02:bs=-0.02"),
-    ("cnc.ogv", "real-dust-phoenix", 6, 12,
-     "unsharp=5:5:0.9, eq=brightness=0.02:saturation=0.85"),
+    # IBM Quantum System Two — couloir sombre, dolly lent : le HERO home.
+    ("systemtwo.webm", "real-systemtwo", 1, 12,
+     "eq=brightness=-0.03:contrast=1.04:saturation=0.85"),
+    # Fibre optique — macro bokeh doré/vert : la scène réseau.
+    ("fiber.webm", "real-fiber", 2, 12,
+     "eq=contrast=1.04:saturation=1.02"),
+    # Assemblage d'un calculateur quantique en hyperspeed — la scène R&D.
+    ("quantum.webm", "real-quantum", 2, 12,
+     "eq=contrast=1.03:saturation=0.88"),
 ]
 
 STILLS = {
-    "real-dunes": [2.2, 4.6, 7.2, 9.6],
-    "real-sandstorm": [3.0, 5.5, 8.0, 10.5],
-    "real-dust-phoenix": [2.5, 5.0, 7.5, 10.0],
+    "real-systemtwo": [1.6, 4.2, 7.0, 9.8],
+    "real-fiber": [2.4, 5.0, 7.6, 10.2],
+    "real-quantum": [2.6, 5.2, 7.8, 10.4],
 }
-STILL_PREFIX = {"real-dunes": "still-dunes", "real-sandstorm": "still-sand",
-                "real-dust-phoenix": "still-cnc"}
-# CNC stills get a light sharpen (soft 528x304 source)
-STILL_VF_EXTRA = {"real-dust-phoenix": ",unsharp=5:5:0.9"}
+STILL_PREFIX = {"real-systemtwo": "still-systemtwo", "real-fiber": "still-fiber",
+                "real-quantum": "still-quantum"}
+STILL_VF_EXTRA = {}
 
 
 def _ffmpeg_bin():
@@ -116,7 +122,7 @@ def _placeholder(out_name):
 
 
 def ensure_real_footage():
-    """Main entry: guarantee real-*.mp4 + posters + still-*.jpg exist."""
+    """Main entry: guarantee real-*.mp4 + posters exist."""
     os.makedirs(VIDEO, exist_ok=True)
     needed = False
     for _, out, _s, _d, _g in JOBS:
@@ -157,9 +163,14 @@ def ensure_real_footage():
 
 
 def ensure_stills():
-    """12 photographic stills for the v23 cards (SCR-005/SCR-009)."""
+    """12 photographic stills for the cards + card/thumb WebP variants.
+
+    Chantier 112 : les variantes -card (640×1134, portrait cover) et -thumb
+    (480×300) sont générées ICI (PIL) — plus de binaires one-off v111 dans
+    le dépôt ; le pipeline les recrée depuis les stills sources.
+    """
     ok_any = any(os.path.isfile(os.path.join(VIDEO, "still-%s-01.jpg" % p))
-                 for p in ("dunes", "sand", "cnc"))
+                 for p in ("systemtwo", "fiber", "quantum"))
     if ok_any:
         return True
     ff = _ffmpeg_bin()
@@ -180,10 +191,43 @@ def ensure_stills():
                       "-ss", str(t), "-i", mp4, "-frames:v", "1",
                       "-vf", "crop=1152:720:(in_w-1152)/2:0" + extra,
                       "-q:v", "5", dst])
+        _still_variants()
         return True
     except Exception as e:
         print("stills: failed (%s)" % str(e)[:120])
         return False
+
+
+def _still_variants():
+    """-card.webp (640×1134 portrait cover) + -thumb.webp (480×300)."""
+    try:
+        from PIL import Image
+    except Exception:
+        print("stills: PIL absent — variantes webp ignorées")
+        return
+    for prefix in ("still-systemtwo", "still-fiber", "still-quantum"):
+        for i in range(1, 5):
+            jpg = os.path.join(VIDEO, "%s-%02d.jpg" % (prefix, i))
+            if not os.path.isfile(jpg):
+                continue
+            card = os.path.join(VIDEO, "%s-%02d-card.webp" % (prefix, i))
+            thumb = os.path.join(VIDEO, "%s-%02d-thumb.webp" % (prefix, i))
+            try:
+                im = Image.open(jpg).convert("RGB")
+                # card : crop cover portrait 640×1134
+                w, h = im.size
+                cw = int(h * 640 / 1134)
+                x = (w - cw) // 2
+                c = im.crop((x, 0, x + cw, h)).resize((640, 1134), Image.LANCZOS)
+                c.save(card, "WEBP", quality=80, method=6)
+                # thumb : 480×300 cover
+                th = int(w * 300 / h)
+                t = im.resize((th, 300), Image.LANCZOS)
+                if th < 480:
+                    t = im.crop((0, 0, w, int(w * 300 / 480))).resize((480, 300), Image.LANCZOS)
+                t.save(thumb, "WEBP", quality=78, method=6)
+            except Exception as e:
+                print("stills: variante %s échouée (%s)" % (prefix, str(e)[:60]))
 
 
 if __name__ == "__main__":

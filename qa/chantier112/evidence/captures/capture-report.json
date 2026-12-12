@@ -1,0 +1,108 @@
+{
+ "console_errors": [],
+ "pages": {
+  "d-en-home": {
+   "url": "/en/",
+   "console_errors": []
+  },
+  "d-en-home-band": {
+   "url": "/en/",
+   "console_errors": []
+  },
+  "d-fr-home": {
+   "url": "/fr/",
+   "console_errors": []
+  },
+  "d-en-platform": {
+   "url": "/en/platform.html",
+   "console_errors": []
+  },
+  "d-en-crypto-intel": {
+   "url": "/en/crypto-intelligence.html",
+   "console_errors": []
+  },
+  "d-en-about": {
+   "url": "/en/about.html",
+   "console_errors": []
+  },
+  "d-en-careers": {
+   "url": "/en/careers.html",
+   "console_errors": []
+  },
+  "d-en-industry-energy": {
+   "url": "/en/industries/energy-utilities.html",
+   "console_errors": []
+  },
+  "d-fr-industry-finance": {
+   "url": "/fr/industries/financial-services.html",
+   "console_errors": []
+  },
+  "d-en-industry-retail": {
+   "url": "/en/industries/retail-ecommerce.html",
+   "console_errors": []
+  },
+  "d-en-glossary-zt": {
+   "url": "/en/resources/glossary/zero-trust.html",
+   "console_errors": []
+  },
+  "d-fr-glossary-siem": {
+   "url": "/fr/resources/glossary/siem.html",
+   "console_errors": []
+  },
+  "d-en-blog": {
+   "url": "/en/blog.html",
+   "console_errors": []
+  },
+  "d-en-blog-article": {
+   "url": "/en/blog/nist-ir-8547-what-changes.html",
+   "console_errors": []
+  },
+  "d-fr-blog-article": {
+   "url": "/fr/blog/morocco-09-08-personal-data-security.html",
+   "console_errors": []
+  },
+  "d-en-media-credits": {
+   "url": "/en/media-credits.html",
+   "console_errors": []
+  },
+  "d-fr-media-credits": {
+   "url": "/fr/media-credits.html",
+   "console_errors": []
+  },
+  "t-en-home": {
+   "url": "/en/",
+   "console_errors": []
+  },
+  "t-en-platform": {
+   "url": "/en/platform.html",
+   "console_errors": []
+  },
+  "m-en-home": {
+   "url": "/en/",
+   "console_errors": []
+  },
+  "m-en-industry-energy": {
+   "url": "/en/industries/energy-utilities.html",
+   "console_errors": []
+  },
+  "m-en-blog-article": {
+   "url": "/en/blog/nist-ir-8547-what-changes.html",
+   "console_errors": []
+  },
+  "m-en-media-credits": {
+   "url": "/en/media-credits.html",
+   "console_errors": []
+  },
+  "m-en-about": {
+   "url": "/en/about.html",
+   "console_errors": []
+  }
+ },
+ "hero_video": {
+  "src": "http://127.0.0.1:8088/assets/cache/real-systemtwo-b0bbc2ec9a.mp4",
+  "ready": 4,
+  "t": 0.563232,
+  "w": 1280,
+  "h": 720
+ }
+}

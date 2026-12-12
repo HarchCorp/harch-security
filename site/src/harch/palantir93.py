@@ -115,7 +115,7 @@ def signal_carousel(loc):
         '<h3 class="sig-slide-t">%s<span class="sig-slide-a" aria-hidden="true">↗</span></h3>'
         '<span class="sig-slide-d">%s</span></div></a>'
         % (c, esc(u(loc, href)),
-           T.still_picture("still-dunes-0%d" % (i + 1), "card", lazy=True),
+           T.still_picture("still-fiber-0%d" % (i + 1), "card", lazy=True, loc=loc),
            esc(k2), esc(t2), esc(d2))
         for i, (c, k2, t2, d2, href) in enumerate(slides))
     return ('<section class="v26-band v26-r c93-signal" data-sig>'
@@ -155,9 +155,11 @@ def build_more(loc):
              "institutions that must make the post-quantum transition.")
         b = "LEARN MORE"
     art = ('<picture class="c93-photo"><source type="image/webp" '
-           'srcset="/assets/video/still-sand-02-card.webp">'
-           '<img src="/assets/video/still-sand-02.jpg" alt="" '
-           'loading="lazy" decoding="async"></picture>')
+           'srcset="/assets/video/still-systemtwo-02-card.webp">'
+           '<img src="/assets/video/still-systemtwo-02.jpg" alt="%s" '
+           'loading="lazy" decoding="async"></picture>') % (
+        esc("Quantum computer laboratory, IBM Quantum System Two" if loc == "en"
+            else "Laboratoire du calculateur quantique IBM Quantum System Two"))
     # triage 93 (mesure : photo x=0 w=873 sur 1440 — la grille c93-more
     # vivait HORS .container, contrairement à toutes les sections du site) :
     # la section passe dans .container — photo alignée sur la grille

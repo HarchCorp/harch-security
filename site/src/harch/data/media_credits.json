@@ -1,0 +1,277 @@
+{
+ "videos": [
+  {
+   "file": "real-systemtwo.mp4 + poster + stills (still-systemtwo-*)",
+   "title": "Unveiling IBM Quantum System Two (webm)",
+   "artist": "IBM Research",
+   "license": "CC BY 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Unveiling_IBM_Quantum_System_Two.webm",
+   "usage": {
+    "en": "Homepage hero ambient loop + homepage stills",
+    "fr": "Boucle d'ambiance du hero accueil + stills d'accueil"
+   }
+  },
+  {
+   "file": "real-fiber.mp4 + poster + stills (still-fiber-*)",
+   "title": "Fiber Optic Filament Tips (Free to Use Stock Video Footage) (webm)",
+   "artist": "Jeffrey Beach",
+   "license": "CC BY 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Fiber_Optic_Filament_Tips_(Free_to_Use_Stock_Video_Footage).webm",
+   "usage": {
+    "en": "Network section loop + cards",
+    "fr": "Boucle de la section réseau + cartes"
+   }
+  },
+  {
+   "file": "real-quantum.mp4 + poster + stills (still-quantum-*)",
+   "title": "Building an IBM Quantum computer in hyperspeed (webm)",
+   "artist": "IBM Research",
+   "license": "CC BY 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Building_an_IBM_Quantum_computer_in_hyperspeed.webm",
+   "usage": {
+    "en": "R&D / quantum section loop + cards",
+    "fr": "Boucle R&D / quantique + cartes"
+   }
+  }
+ ],
+ "images": [
+  {
+   "file": "/assets/img/cat-architecture.jpg",
+   "title": "Black and white facade (Unsplash)",
+   "artist": "Osman Rana osmanrana",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Black_and_white_facade_(Unsplash).jpg"
+  },
+  {
+   "file": "/assets/img/cat-cloud.jpg",
+   "title": "New customer for the \"Beloved Brethren Moratorium\", subsidiary of theoLife Industries (Ubi",
+   "artist": "Prototyperspective",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File%3ANew_customer_for_the_%22Beloved_Brethren_Moratorium%22%2C_subsidiary_of_theoLife_Industries_%28Ubik%29_04.jpg"
+  },
+  {
+   "file": "/assets/img/cat-cryptography.jpg",
+   "title": "IBM Quantum System One.jpg",
+   "artist": "OJB Quantum",
+   "license": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AIBM_Quantum_System_One.jpg"
+  },
+  {
+   "file": "/assets/img/cat-data.jpg",
+   "title": "Data center roof.jpg",
+   "artist": "Rsparks3",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AData_center_roof.jpg"
+  },
+  {
+   "file": "/assets/img/cat-endpoint.jpg",
+   "title": "Professional woman working at her desk with a laptop, coffee, and handcuffs in an office s",
+   "artist": "Shixart1985",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AProfessional_woman_working_at_her_desk_with_a_laptop%2C_coffee%2C_and_handcuffs_in_an_office_setting.jpg"
+  },
+  {
+   "file": "/assets/img/cat-identity.jpg",
+   "title": "Biometric Island, Gdansk University of Technology 2021.jpg",
+   "artist": "Dawid Weber",
+   "license": "CC BY 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3ABiometric_Island%2C_Gdansk_University_of_Technology_2021.jpg"
+  },
+  {
+   "file": "/assets/img/cat-network.jpg",
+   "title": "Network switches arranged in a server rack with visible LED lights indicating connection s",
+   "artist": "Shixart1985",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3ANetwork_switches_arranged_in_a_server_rack_with_visible_LED_lights_indicating_connection_status_and_power_levels.jpg"
+  },
+  {
+   "file": "/assets/img/cat-operations.jpg",
+   "title": "NOC-Architel.jpg",
+   "artist": "Mike Reyher",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3ANOC-Architel.jpg"
+  },
+  {
+   "file": "/assets/img/cat-threat.jpg",
+   "title": "BSC MareNostrum 5 (54686085845).jpg",
+   "artist": "Steve Jurvetson",
+   "license": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3ABSC_MareNostrum_5_%2854686085845%29.jpg"
+  },
+  {
+   "file": "/assets/img/ind-education.jpg",
+   "title": "Massey University Library Auckland campus, 2009.jpg",
+   "artist": "Unknown authorUnknown author",
+   "license": "CC BY 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AMassey_University_Library_Auckland_campus%2C_2009.jpg"
+  },
+  {
+   "file": "/assets/img/ind-energy-utilities.jpg",
+   "title": "<div class='fn'> Power Cable</div>",
+   "artist": "Claudio Saraceno",
+   "license": "cc0",
+   "source": "https://commons.wikimedia.org/w/index.php?curid=71412883"
+  },
+  {
+   "file": "/assets/img/ind-financial-services.jpg",
+   "title": "East Midtown skyline, NYC (9636312625) (2)",
+   "artist": "Dimitry B. from London",
+   "license": "by",
+   "source": "https://commons.wikimedia.org/w/index.php?curid=43207939"
+  },
+  {
+   "file": "/assets/img/ind-healthcare.jpg",
+   "title": "Facial Plastic Surgeon Performing Precision Facial Surgery in Operating Room.jpg",
+   "artist": "BalikianFacialPlasticSurgery",
+   "license": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AFacial_Plastic_Surgeon_Performing_Precision_Facial_Surgery_in_Operating_Room.jpg"
+  },
+  {
+   "file": "/assets/img/ind-manufacturing.jpg",
+   "title": "Tour4 Spoetzl Brewery Shiner Texas 2024.jpg",
+   "artist": "Larry D. Moore",
+   "license": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3ATour4_Spoetzl_Brewery_Shiner_Texas_2024.jpg"
+  },
+  {
+   "file": "/assets/img/ind-public-sector.jpg",
+   "title": "Building from rear, Robert A. Young Federal Building, St. Louis, Missouri LCCN2010719792.t",
+   "artist": "Carol M. Highsmith",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ABuilding_from_rear%2C_Robert_A._Young_Federal_Building%2C_St._Louis%2C_Missouri_LCCN2010719792.tiff"
+  },
+  {
+   "file": "/assets/img/ind-retail-ecommerce.jpg",
+   "title": "405th AFSB conducts professional development staff visit to Amazon fulfillment center (907",
+   "artist": "U.S. Army 405TH-AFSB by Cameron Porter",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3A405th_AFSB_conducts_professional_development_staff_visit_to_Amazon_fulfillment_center_%289079630%29.jpg"
+  },
+  {
+   "file": "/assets/img/ind-small-medium-business.jpg",
+   "title": "Denis Salatin working on-site with the team during the discovery phase in the Dubai office",
+   "artist": "Denissalatin",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File%3ADenis_Salatin_working_on-site_with_the_team_during_the_discovery_phase_in_the_Dubai_office.jpg"
+  },
+  {
+   "file": "/assets/img/ind-transportation-logistics.jpg",
+   "title": "Free container terminal Port Melbourne",
+   "artist": "—",
+   "license": "cc0",
+   "source": "https://www.rawpixel.com/image/4026120/container-terminal"
+  },
+  {
+   "file": "/assets/img/blog-law-proof.webp",
+   "title": "International books at Kent Library.jpg",
+   "artist": "Roc0ast3r",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AInternational_books_at_Kent_Library.jpg"
+  },
+  {
+   "file": "/assets/img/blog-morocco-data.webp",
+   "title": "North-West View of the Benguerir Business Center, Mohammed VI Green City, Benguerir (Moroc",
+   "artist": "SkyeyIncrease",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File%3ANorth-West_View_of_the_Benguerir_Business_Center%2C_Mohammed_VI_Green_City%2C_Benguerir_%28Morocco%29.jpg"
+  },
+  {
+   "file": "/assets/img/blog-nist-8547.webp",
+   "title": "D-Wave Two 512 qubit Vesuvius chip.jpg",
+   "artist": "Steve Jurvetson",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AD-Wave_Two_512_qubit_Vesuvius_chip.jpg"
+  },
+  {
+   "file": "/assets/img/blog-outsourcing.webp",
+   "title": "Business professional engages in note-taking during a meeting at a modern office desk.jpg",
+   "artist": "Shixart1985",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3ABusiness_professional_engages_in_note-taking_during_a_meeting_at_a_modern_office_desk.jpg"
+  },
+  {
+   "file": "/assets/img/blog-passi-verify.webp",
+   "title": "Aviation maintenance technicians help keep the Coast Guard in flight 141118-G-LS819-001.jp",
+   "artist": "Petty Officer 3rd Class Nate Littlejohn",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AAviation_maintenance_technicians_help_keep_the_Coast_Guard_in_flight_141118-G-LS819-001.jpg"
+  },
+  {
+   "file": "/assets/img/blog-ransomware.webp",
+   "title": "Computer tapes.jpg",
+   "artist": "Linda Bartlett (Photographer)",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AComputer_tapes.jpg"
+  },
+  {
+   "file": "/assets/img/blog-rsa-hides.webp",
+   "title": "B&W motherboard circuits (38855379565).jpg",
+   "artist": "Jonathan Cutrer from San Angelo, Texas, United States",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AB%26W_motherboard_circuits_%2838855379565%29.jpg"
+  },
+  {
+   "file": "/assets/img/blog-zero-trust.webp",
+   "title": "",
+   "artist": "—",
+   "license": "free-platform (Unsplash)",
+   "source": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/95f633366c38.jpg"
+  },
+  {
+   "file": "/assets/img/band-join.jpg",
+   "title": "WeWork Coworking Space, 333 Seymour, Vancouver (31392420497).jpg",
+   "artist": "GoToVan from Vancouver, Canada",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AWeWork_Coworking_Space%2C_333_Seymour%2C_Vancouver_%2831392420497%29.jpg"
+  },
+  {
+   "file": "/assets/img/careers-hero.jpg",
+   "title": "",
+   "artist": "—",
+   "license": "free-platform (Pexels)",
+   "source": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/04fee3a0eefc.jpeg"
+  },
+  {
+   "file": "/assets/img/company-about.jpg",
+   "title": "Modern office workspace featuring a computer.jpg",
+   "artist": "Shixart1985",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AModern_office_workspace_featuring_a_computer.jpg"
+  },
+  {
+   "file": "/assets/img/platform-hero.jpg",
+   "title": "Ethernet Patch Panel 20171121 130458.jpg",
+   "artist": "Kbh3rd",
+   "license": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AEthernet_Patch_Panel_20171121_130458.jpg"
+  },
+  {
+   "file": "/assets/img/hero-datacenter.jpg",
+   "title": "",
+   "artist": "—",
+   "license": "—",
+   "source": null
+  },
+  {
+   "file": "/assets/img/lib-rackbay.jpg",
+   "title": "",
+   "artist": "—",
+   "license": "—",
+   "source": null
+  },
+  {
+   "file": "/assets/img/lib-aisle-b.jpg",
+   "title": "",
+   "artist": "—",
+   "license": "—",
+   "source": null
+  },
+  {
+   "file": "/assets/img/lib-aisle-c.jpg",
+   "title": "",
+   "artist": "—",
+   "license": "—",
+   "source": null
+  }
+ ]
+}

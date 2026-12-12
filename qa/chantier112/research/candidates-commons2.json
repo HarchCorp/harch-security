@@ -1,0 +1,652 @@
+{
+ "band-join": [
+  {
+   "title": "File:Alessandro Magnasco - Landscape with Shepherds - Google Art Project.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Alessandro_Magnasco_-_Landscape_with_Shepherds_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AAlessandro_Magnasco_-_Landscape_with_Shepherds_-_Google_Art_Project.jpg",
+   "w": 4006,
+   "h": 2862,
+   "license": "Public domain",
+   "artist": "Alessandro Magnasco",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/band-join--v2-0.jpg"
+  },
+  {
+   "title": "File:Alessandro Magnasco - Landscape with Stormy Sea - Google Art Project.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Alessandro_Magnasco_-_Landscape_with_Stormy_Sea_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AAlessandro_Magnasco_-_Landscape_with_Stormy_Sea_-_Google_Art_Project.jpg",
+   "w": 4124,
+   "h": 3001,
+   "license": "Public domain",
+   "artist": "Alessandro Magnasco",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/band-join--v2-1.jpg"
+  },
+  {
+   "title": "File:Giovanni Segantini - The Punishment of Lust - Google Art Project.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Giovanni_Segantini_-_The_Punishment_of_Lust_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AGiovanni_Segantini_-_The_Punishment_of_Lust_-_Google_Art_Project.jpg",
+   "w": 2993,
+   "h": 1702,
+   "license": "Public domain",
+   "artist": "Giovanni Segantini",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/band-join--v2-2.jpg"
+  },
+  {
+   "title": "File:Google (3749333568).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Google_%283749333568%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AGoogle_%283749333568%29.jpg",
+   "w": 1920,
+   "h": 2560,
+   "license": "CC BY 2.0",
+   "artist": "Daniel Lobo",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/band-join--v2-3.jpg"
+  },
+  {
+   "title": "File:Henry Fuseli - An Hermaphrodite - Google Art Project.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Henry_Fuseli_-_An_Hermaphrodite_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AHenry_Fuseli_-_An_Hermaphrodite_-_Google_Art_Project.jpg",
+   "w": 2836,
+   "h": 4900,
+   "license": "Public domain",
+   "artist": "Henry Fuseli",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/band-join--v2-4.jpg"
+  },
+  {
+   "title": "File:Henry Fuseli - Dido - Google Art Project.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Henry_Fuseli_-_Dido_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AHenry_Fuseli_-_Dido_-_Google_Art_Project.jpg",
+   "w": 4730,
+   "h": 6265,
+   "license": "Public domain",
+   "artist": "Henry Fuseli"
+  },
+  {
+   "title": "File:Jusepe de Ribera - Philosopher Crates - Google Art Project.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Jusepe_de_Ribera_-_Philosopher_Crates_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AJusepe_de_Ribera_-_Philosopher_Crates_-_Google_Art_Project.jpg",
+   "w": 3102,
+   "h": 3982,
+   "license": "Public domain",
+   "artist": "Jusepe de Ribera"
+  },
+  {
+   "title": "File:Pierre-Auguste Renoir, French - The Grands Boulevards - Google Art Project.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Pierre-Auguste_Renoir%2C_French_-_The_Grands_Boulevards_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3APierre-Auguste_Renoir%2C_French_-_The_Grands_Boulevards_-_Google_Art_Project.jpg",
+   "w": 5105,
+   "h": 4158,
+   "license": "Public domain",
+   "artist": "Pierre-Auguste Renoir"
+  },
+  {
+   "title": "File:Pierre-Auguste Renoir - Two Sisters (On the Terrace) - Google Art Project.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Pierre-Auguste_Renoir_-_Two_Sisters_%28On_the_Terrace%29_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3APierre-Auguste_Renoir_-_Two_Sisters_%28On_the_Terrace%29_-_Google_Art_Project.jpg",
+   "w": 3711,
+   "h": 4639,
+   "license": "Public domain",
+   "artist": "Pierre-Auguste Renoir"
+  },
+  {
+   "title": "File:Werefkin, Marianne von - Selfportrait I - Google Art Project.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Werefkin%2C_Marianne_von_-_Selfportrait_I_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AWerefkin%2C_Marianne_von_-_Selfportrait_I_-_Google_Art_Project.jpg",
+   "w": 3841,
+   "h": 5800,
+   "license": "Public domain",
+   "artist": "Marianne von Werefkin"
+  },
+  {
+   "title": "File:Wilhelm Lehmbruck - Standing Youth - Google Art Project.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Wilhelm_Lehmbruck_-_Standing_Youth_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AWilhelm_Lehmbruck_-_Standing_Youth_-_Google_Art_Project.jpg",
+   "w": 1861,
+   "h": 2704,
+   "license": "Public domain",
+   "artist": "Wilhelm Lehmbruck"
+  }
+ ],
+ "blog-passi-verify": [
+  {
+   "title": "File:Aviation maintenance technicians help keep the Coast Guard in flight 141114-G-LS819-001.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Aviation_maintenance_technicians_help_keep_the_Coast_Guard_in_flight_141114-G-LS819-001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AAviation_maintenance_technicians_help_keep_the_Coast_Guard_in_flight_141114-G-LS819-001.jpg",
+   "w": 5176,
+   "h": 4912,
+   "license": "Public domain",
+   "artist": "Petty Officer 3rd Class Nate Littlejohn",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-passi-verify--v2-0.jpg"
+  },
+  {
+   "title": "File:Aviation maintenance technicians help keep the Coast Guard in flight 141114-G-LS819-003.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Aviation_maintenance_technicians_help_keep_the_Coast_Guard_in_flight_141114-G-LS819-003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AAviation_maintenance_technicians_help_keep_the_Coast_Guard_in_flight_141114-G-LS819-003.jpg",
+   "w": 7360,
+   "h": 4912,
+   "license": "Public domain",
+   "artist": "Petty Officer 3rd Class Nate Littlejohn",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-passi-verify--v2-1.jpg"
+  },
+  {
+   "title": "File:Aviation maintenance technicians help keep the Coast Guard in flight 141118-G-LS819-001.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Aviation_maintenance_technicians_help_keep_the_Coast_Guard_in_flight_141118-G-LS819-001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AAviation_maintenance_technicians_help_keep_the_Coast_Guard_in_flight_141118-G-LS819-001.jpg",
+   "w": 7360,
+   "h": 4912,
+   "license": "Public domain",
+   "artist": "Petty Officer 3rd Class Nate Littlejohn",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-passi-verify--v2-2.jpg"
+  },
+  {
+   "title": "File:Coast Guard aviation maintenance technician unloads cargo from a HC-130 Hercules aircraft in Kodiak, Alaska 140814-G-FO900-049.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Coast_Guard_aviation_maintenance_technician_unloads_cargo_from_a_HC-130_Hercules_aircraft_in_Kodiak%2C_Alaska_140814-G-FO900-049.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ACoast_Guard_aviation_maintenance_technician_unloads_cargo_from_a_HC-130_Hercules_aircraft_in_Kodiak%2C_Alaska_140814-G-FO900-049.jpg",
+   "w": 3872,
+   "h": 2592,
+   "license": "Public domain",
+   "artist": "Tracey Mertens",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-passi-verify--v2-3.jpg"
+  },
+  {
+   "title": "File:U.S. Coast Guard Aviation Maintenance Technician 2nd Class Cory Salamon carries tools to perform maintenance on a propeller of an HC-130 Hercules aircraft July 29, 2013, at Coast Guard Air Station Elizabeth 130729-G-ZV557-657.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/U.S._Coast_Guard_Aviation_Maintenance_Technician_2nd_Class_Cory_Salamon_carries_tools_to_perform_maintenance_on_a_propeller_of_an_HC-130_Hercules_aircraft_July_29%2C_2013%2C_at_Coast_Guard_Air_Station_Elizabeth_130729-G-ZV557-657.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AU.S._Coast_Guard_Aviation_Maintenance_Technician_2nd_Class_Cory_Salamon_carries_tools_to_perform_maintenance_on_a_propeller_of_an_HC-130_Hercules_aircraft_July_29%2C_2013%2C_at_Coast_Guard_Air_Station_Elizabeth_130729-G-ZV557-657.jpg",
+   "w": 3024,
+   "h": 4544,
+   "license": "Public domain",
+   "artist": "PO3 David Weydert",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/blog-passi-verify--v2-4.jpg"
+  },
+  {
+   "title": "File:U.S. Coast Guard Aviation Maintenance Technician 2nd Class Harold Vanleeuwan, left, reviews a maintenance checklist with Petty Officer 1st Class Matthew Weatherhold while working on an HC-130 Hercules aircraft 130729-G-ZV557-764.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/U.S._Coast_Guard_Aviation_Maintenance_Technician_2nd_Class_Harold_Vanleeuwan%2C_left%2C_reviews_a_maintenance_checklist_with_Petty_Officer_1st_Class_Matthew_Weatherhold_while_working_on_an_HC-130_Hercules_aircraft_130729-G-ZV557-764.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AU.S._Coast_Guard_Aviation_Maintenance_Technician_2nd_Class_Harold_Vanleeuwan%2C_left%2C_reviews_a_maintenance_checklist_with_Petty_Officer_1st_Class_Matthew_Weatherhold_while_working_on_an_HC-130_Hercules_aircraft_130729-G-ZV557-764.jpg",
+   "w": 3024,
+   "h": 4544,
+   "license": "Public domain",
+   "artist": "PO3 David Weydert"
+  },
+  {
+   "title": "File:U.S. Coast Guard Aviation Maintenance Technician 2nd Class Joseph Sippel, right, lifts part of an engine cowling on an HC-130 Hercules aircraft for Avionics Electrical Technician 2nd Class Michael Mckinney while 130729-G-ZV557-792.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/U.S._Coast_Guard_Aviation_Maintenance_Technician_2nd_Class_Joseph_Sippel%2C_right%2C_lifts_part_of_an_engine_cowling_on_an_HC-130_Hercules_aircraft_for_Avionics_Electrical_Technician_2nd_Class_Michael_Mckinney_while_130729-G-ZV557-792.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AU.S._Coast_Guard_Aviation_Maintenance_Technician_2nd_Class_Joseph_Sippel%2C_right%2C_lifts_part_of_an_engine_cowling_on_an_HC-130_Hercules_aircraft_for_Avionics_Electrical_Technician_2nd_Class_Michael_Mckinney_while_130729-G-ZV557-792.jpg",
+   "w": 4256,
+   "h": 2832,
+   "license": "Public domain",
+   "artist": "PO3 David Weydert"
+  }
+ ],
+ "cat-threat": [
+  {
+   "title": "File:National Security Operations Center photograph, 2001, with Gen. Michael Hayden - National Cryptologic Museum - DSC07662.JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/National_Security_Operations_Center_photograph%2C_2001%2C_with_Gen._Michael_Hayden_-_National_Cryptologic_Museum_-_DSC07662.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ANational_Security_Operations_Center_photograph%2C_2001%2C_with_Gen._Michael_Hayden_-_National_Cryptologic_Museum_-_DSC07662.JPG",
+   "w": 4320,
+   "h": 3240,
+   "license": "CC0",
+   "artist": "Daderot",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-threat--v2-0.jpg"
+  },
+  {
+   "title": "File:National Security Operations Center photograph, c. 1975 - National Cryptologic Museum - DSC07658.JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/National_Security_Operations_Center_photograph%2C_c._1975_-_National_Cryptologic_Museum_-_DSC07658.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ANational_Security_Operations_Center_photograph%2C_c._1975_-_National_Cryptologic_Museum_-_DSC07658.JPG",
+   "w": 4320,
+   "h": 3240,
+   "license": "CC0",
+   "artist": "Daderot",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-threat--v2-1.jpg"
+  },
+  {
+   "title": "File:National Security Operations Center photograph, c. 1985 - National Cryptologic Museum - DSC07661.JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/National_Security_Operations_Center_photograph%2C_c._1985_-_National_Cryptologic_Museum_-_DSC07661.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ANational_Security_Operations_Center_photograph%2C_c._1985_-_National_Cryptologic_Museum_-_DSC07661.JPG",
+   "w": 4320,
+   "h": 3240,
+   "license": "CC0",
+   "artist": "Daderot",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-threat--v2-2.jpg"
+  },
+  {
+   "title": "File:Secretary of State Colin Powell and National Security Advisor Condoleezza Rice in the President's Emergency Operations Center (PEOC) - DPLA - 6d2de2fe61c5482948810afb392e760d.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Secretary_of_State_Colin_Powell_and_National_Security_Advisor_Condoleezza_Rice_in_the_President%27s_Emergency_Operations_Center_%28PEOC%29_-_DPLA_-_6d2de2fe61c5482948810afb392e760d.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ASecretary_of_State_Colin_Powell_and_National_Security_Advisor_Condoleezza_Rice_in_the_President%27s_Emergency_Operations_Center_%28PEOC%29_-_DPLA_-_6d2de2fe61c5482948810afb392e760d.jpg",
+   "w": 3072,
+   "h": 2048,
+   "license": "Public domain",
+   "artist": "President (2001-2009 : Bush). Office of Management and Administration. Office of",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-threat--v2-3.jpg"
+  },
+  {
+   "title": "File:Secretary of State Colin Powell and National Security Advisor Condoleezza Rice in the President's Emergency Operations Center (PEOC) - DPLA - a0be3c1fed26895452a0e20d365228c1.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Secretary_of_State_Colin_Powell_and_National_Security_Advisor_Condoleezza_Rice_in_the_President%27s_Emergency_Operations_Center_%28PEOC%29_-_DPLA_-_a0be3c1fed26895452a0e20d365228c1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ASecretary_of_State_Colin_Powell_and_National_Security_Advisor_Condoleezza_Rice_in_the_President%27s_Emergency_Operations_Center_%28PEOC%29_-_DPLA_-_a0be3c1fed26895452a0e20d365228c1.jpg",
+   "w": 3072,
+   "h": 2048,
+   "license": "Public domain",
+   "artist": "President (2001-2009 : Bush). Office of Management and Administration. Office of",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-threat--v2-4.jpg"
+  },
+  {
+   "title": "File:Secretary of State Colin Powell and National Security Advisor Condoleezza Rice in the President's Emergency Operations Center (PEOC) - DPLA - aa799785c557376a1fa183f77ede5a64.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Secretary_of_State_Colin_Powell_and_National_Security_Advisor_Condoleezza_Rice_in_the_President%27s_Emergency_Operations_Center_%28PEOC%29_-_DPLA_-_aa799785c557376a1fa183f77ede5a64.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ASecretary_of_State_Colin_Powell_and_National_Security_Advisor_Condoleezza_Rice_in_the_President%27s_Emergency_Operations_Center_%28PEOC%29_-_DPLA_-_aa799785c557376a1fa183f77ede5a64.jpg",
+   "w": 3072,
+   "h": 2048,
+   "license": "Public domain",
+   "artist": "President (2001-2009 : Bush). Office of Management and Administration. Office of"
+  },
+  {
+   "title": "File:Vice President Cheney with National Security Advisor Condoleezza Rice in the President's Emergency Operations Center (PEOC) - DPLA - 40357b174380077da92d7e475abdc7ef.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Vice_President_Cheney_with_National_Security_Advisor_Condoleezza_Rice_in_the_President%27s_Emergency_Operations_Center_%28PEOC%29_-_DPLA_-_40357b174380077da92d7e475abdc7ef.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AVice_President_Cheney_with_National_Security_Advisor_Condoleezza_Rice_in_the_President%27s_Emergency_Operations_Center_%28PEOC%29_-_DPLA_-_40357b174380077da92d7e475abdc7ef.jpg",
+   "w": 3072,
+   "h": 2048,
+   "license": "Public domain",
+   "artist": "President (2001-2009 : Bush). Office of Management and Administration. Office of"
+  },
+  {
+   "title": "File:Vice President Cheney with National Security Advisor Condoleezza Rice in the President's Emergency Operations Center (PEOC) - DPLA - 8fb6094e39e22c7e14a144383fc5eafa.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Vice_President_Cheney_with_National_Security_Advisor_Condoleezza_Rice_in_the_President%27s_Emergency_Operations_Center_%28PEOC%29_-_DPLA_-_8fb6094e39e22c7e14a144383fc5eafa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AVice_President_Cheney_with_National_Security_Advisor_Condoleezza_Rice_in_the_President%27s_Emergency_Operations_Center_%28PEOC%29_-_DPLA_-_8fb6094e39e22c7e14a144383fc5eafa.jpg",
+   "w": 3072,
+   "h": 2048,
+   "license": "Public domain",
+   "artist": "President (2001-2009 : Bush). Office of Management and Administration. Office of"
+  },
+  {
+   "title": "File:Vice President Cheney with National Security Advisor Condoleezza Rice in the President's Emergency Operations Center (PEOC) - DPLA - d03f9c358c94caa6814e92d038b734f2.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Vice_President_Cheney_with_National_Security_Advisor_Condoleezza_Rice_in_the_President%27s_Emergency_Operations_Center_%28PEOC%29_-_DPLA_-_d03f9c358c94caa6814e92d038b734f2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AVice_President_Cheney_with_National_Security_Advisor_Condoleezza_Rice_in_the_President%27s_Emergency_Operations_Center_%28PEOC%29_-_DPLA_-_d03f9c358c94caa6814e92d038b734f2.jpg",
+   "w": 3072,
+   "h": 2048,
+   "license": "Public domain",
+   "artist": "President (2001-2009 : Bush). Office of Management and Administration. Office of"
+  },
+  {
+   "title": "File:Vice President Cheney with National Security Advisor Condoleezza Rice in the President's Emergency Operations Center (PEOC) - DPLA - feb055a38834cf694bbf6d01be9ebbc2.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Vice_President_Cheney_with_National_Security_Advisor_Condoleezza_Rice_in_the_President%27s_Emergency_Operations_Center_%28PEOC%29_-_DPLA_-_feb055a38834cf694bbf6d01be9ebbc2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AVice_President_Cheney_with_National_Security_Advisor_Condoleezza_Rice_in_the_President%27s_Emergency_Operations_Center_%28PEOC%29_-_DPLA_-_feb055a38834cf694bbf6d01be9ebbc2.jpg",
+   "w": 3072,
+   "h": 2048,
+   "license": "Public domain",
+   "artist": "President (2001-2009 : Bush). Office of Management and Administration. Office of"
+  }
+ ],
+ "cat-network": [
+  {
+   "title": "File:Ethernet Patch Panel 20171121 130458.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Ethernet_Patch_Panel_20171121_130458.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AEthernet_Patch_Panel_20171121_130458.jpg",
+   "w": 2246,
+   "h": 4112,
+   "license": "CC BY 4.0",
+   "artist": "Kbh3rd",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-network--v2-0.jpg"
+  },
+  {
+   "title": "File:Network switches arranged in a server rack with visible LED lights indicating connection status and power levels.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Network_switches_arranged_in_a_server_rack_with_visible_LED_lights_indicating_connection_status_and_power_levels.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ANetwork_switches_arranged_in_a_server_rack_with_visible_LED_lights_indicating_connection_status_and_power_levels.jpg",
+   "w": 6016,
+   "h": 4016,
+   "license": "CC BY 2.0",
+   "artist": "Shixart1985",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-network--v2-1.jpg"
+  },
+  {
+   "title": "File:Korean Cable Management (176085185).jpeg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Korean_Cable_Management_%28176085185%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AKorean_Cable_Management_%28176085185%29.jpeg",
+   "w": 2048,
+   "h": 1365,
+   "license": "CC BY 3.0",
+   "artist": "\nMathew Schwartz",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-network--v2-2.jpg"
+  },
+  {
+   "title": "File:Server cable management (2) - IMG 3548.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Server_cable_management_%282%29_-_IMG_3548.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AServer_cable_management_%282%29_-_IMG_3548.jpg",
+   "w": 2304,
+   "h": 3072,
+   "license": "CC BY 2.0",
+   "artist": "Jemimus",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-network--v2-3.jpg"
+  },
+  {
+   "title": "File:Server cable management - IMG 3545.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Server_cable_management_-_IMG_3545.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AServer_cable_management_-_IMG_3545.jpg",
+   "w": 3072,
+   "h": 2304,
+   "license": "CC BY 2.0",
+   "artist": "Jemimus",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/cat-network--v2-4.jpg"
+  },
+  {
+   "title": "File:UPS Power Management Module, iDataPlex racks with network cabling in NERSC data center (2).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/UPS_Power_Management_Module%2C_iDataPlex_racks_with_network_cabling_in_NERSC_data_center_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AUPS_Power_Management_Module%2C_iDataPlex_racks_with_network_cabling_in_NERSC_data_center_%282%29.jpg",
+   "w": 4036,
+   "h": 2682,
+   "license": "CC0",
+   "artist": "D Coetzee"
+  },
+  {
+   "title": "File:UPS Power Management Module, racks with network cabling in NERSC data center.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/UPS_Power_Management_Module%2C_racks_with_network_cabling_in_NERSC_data_center.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AUPS_Power_Management_Module%2C_racks_with_network_cabling_in_NERSC_data_center.jpg",
+   "w": 4288,
+   "h": 2848,
+   "license": "CC0",
+   "artist": "Derrick Coetzee from Berkeley, CA, USA"
+  }
+ ],
+ "company-about": [
+  {
+   "title": "File:20220929 Local coworking office \"Łódzkie for business\" in Tomaszów Mazowiecki, Poland.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/20220929_Local_coworking_office_%22%C5%81%C3%B3dzkie_for_business%22_in_Tomasz%C3%B3w_Mazowiecki%2C_Poland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3A20220929_Local_coworking_office_%22%C5%81%C3%B3dzkie_for_business%22_in_Tomasz%C3%B3w_Mazowiecki%2C_Poland.jpg",
+   "w": 2560,
+   "h": 1536,
+   "license": "Public domain",
+   "artist": "WrS.tm.pl",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/company-about--v2-0.jpg"
+  },
+  {
+   "title": "File:Design Coworking Space Creative Office (39993748614).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Design_Coworking_Space_Creative_Office_%2839993748614%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ADesign_Coworking_Space_Creative_Office_%2839993748614%29.jpg",
+   "w": 3840,
+   "h": 5760,
+   "license": "CC0",
+   "artist": "Markus Spiske from Forchheim, Bavaria Upper Franconia",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/company-about--v2-1.jpg"
+  },
+  {
+   "title": "File:Basement floor plan - National Zoological Park, Elephant House, 3001 Connecticut Avenue NW, Washington, District of Columbia, DC HABS dc-777-C (sheet 3 of 11).png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Basement_floor_plan_-_National_Zoological_Park%2C_Elephant_House%2C_3001_Connecticut_Avenue_NW%2C_Washington%2C_District_of_Columbia%2C_DC_HABS_dc-777-C_%28sheet_3_of_11%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ABasement_floor_plan_-_National_Zoological_Park%2C_Elephant_House%2C_3001_Connecticut_Avenue_NW%2C_Washington%2C_District_of_Columbia%2C_DC_HABS_dc-777-C_%28sheet_3_of_11%29.png",
+   "w": 14401,
+   "h": 9601,
+   "license": "Public domain",
+   "artist": "\nDavidson, Paul A., creator",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/company-about--v2-2.jpg"
+  },
+  {
+   "title": "File:Basement floor plan - National Zoological Park, Elephant House, 3001 Connecticut Avenue NW, Washington, District of Columbia, DC HABS dc-777-C (sheet 3 of 11).tif",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Basement_floor_plan_-_National_Zoological_Park%2C_Elephant_House%2C_3001_Connecticut_Avenue_NW%2C_Washington%2C_District_of_Columbia%2C_DC_HABS_dc-777-C_%28sheet_3_of_11%29.tif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ABasement_floor_plan_-_National_Zoological_Park%2C_Elephant_House%2C_3001_Connecticut_Avenue_NW%2C_Washington%2C_District_of_Columbia%2C_DC_HABS_dc-777-C_%28sheet_3_of_11%29.tif",
+   "w": 14401,
+   "h": 9601,
+   "license": "Public domain",
+   "artist": "\nDavidson, Paul A.",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/company-about--v2-3.jpg"
+  },
+  {
+   "title": "File:FIRE STATION AND GUARD HOUSE, ELEVATIONS, SECTIONS, AND DETAILS. Plan No. 6754-320, dated August 1, 1933. Constructing Division, Office of the Constructing Quartermaster - HABS CAL,21-NOVA,1AB-2.tif",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/FIRE_STATION_AND_GUARD_HOUSE%2C_ELEVATIONS%2C_SECTIONS%2C_AND_DETAILS._Plan_No._6754-320%2C_dated_August_1%2C_1933._Constructing_Division%2C_Office_of_the_Constructing_Quartermaster_-_HABS_CAL%2C21-NOVA%2C1AB-2.tif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AFIRE_STATION_AND_GUARD_HOUSE%2C_ELEVATIONS%2C_SECTIONS%2C_AND_DETAILS._Plan_No._6754-320%2C_dated_August_1%2C_1933._Constructing_Division%2C_Office_of_the_Constructing_Quartermaster_-_HABS_CAL%2C21-NOVA%2C1AB-2.tif",
+   "w": 5000,
+   "h": 3998,
+   "license": "Public domain",
+   "artist": "",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/company-about--v2-4.jpg"
+  },
+  {
+   "title": "File:FIRE STATION AND GUARD HOUSE, PLANS AND DETAILS. Plan No. 6754-319, dated August 1, 1933. Construction Division, Office of the Constructing Quartermaster - Hamilton Field, Fire HABS CAL,21-NOVA,1AB-8.tif",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/FIRE_STATION_AND_GUARD_HOUSE%2C_PLANS_AND_DETAILS._Plan_No._6754-319%2C_dated_August_1%2C_1933._Construction_Division%2C_Office_of_the_Constructing_Quartermaster_-_Hamilton_Field%2C_Fire_HABS_CAL%2C21-NOVA%2C1AB-8.tif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AFIRE_STATION_AND_GUARD_HOUSE%2C_PLANS_AND_DETAILS._Plan_No._6754-319%2C_dated_August_1%2C_1933._Construction_Division%2C_Office_of_the_Constructing_Quartermaster_-_Hamilton_Field%2C_Fire_HABS_CAL%2C21-NOVA%2C1AB-8.tif",
+   "w": 5329,
+   "h": 4360,
+   "license": "Public domain",
+   "artist": ""
+  },
+  {
+   "title": "File:First floor plan - National Zoological Park, Elephant House, 3001 Connecticut Avenue NW, Washington, District of Columbia, DC HABS dc-777-C (sheet 4 of 11).png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/First_floor_plan_-_National_Zoological_Park%2C_Elephant_House%2C_3001_Connecticut_Avenue_NW%2C_Washington%2C_District_of_Columbia%2C_DC_HABS_dc-777-C_%28sheet_4_of_11%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AFirst_floor_plan_-_National_Zoological_Park%2C_Elephant_House%2C_3001_Connecticut_Avenue_NW%2C_Washington%2C_District_of_Columbia%2C_DC_HABS_dc-777-C_%28sheet_4_of_11%29.png",
+   "w": 14401,
+   "h": 9601,
+   "license": "Public domain",
+   "artist": "\nDavidson, Paul A.\nRelated names:\n\nMann, William M; Clark, Edwin Hill; Knight, C"
+  },
+  {
+   "title": "File:First floor plan - National Zoological Park, Elephant House, 3001 Connecticut Avenue NW, Washington, District of Columbia, DC HABS dc-777-C (sheet 4 of 11).tif",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/First_floor_plan_-_National_Zoological_Park%2C_Elephant_House%2C_3001_Connecticut_Avenue_NW%2C_Washington%2C_District_of_Columbia%2C_DC_HABS_dc-777-C_%28sheet_4_of_11%29.tif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AFirst_floor_plan_-_National_Zoological_Park%2C_Elephant_House%2C_3001_Connecticut_Avenue_NW%2C_Washington%2C_District_of_Columbia%2C_DC_HABS_dc-777-C_%28sheet_4_of_11%29.tif",
+   "w": 14401,
+   "h": 9601,
+   "license": "Public domain",
+   "artist": "\nDavidson, Paul A.\nRelated names:\n\nMann, William M; Clark, Edwin Hill; Knight, C"
+  },
+  {
+   "title": "File:September 1971 DETAIL VIEW OF CHAIN PADLOCK AND KEY TO SECURE DOOR TO MAIN CELL BLOCK, NOTE STANDARD MODERN PADLOCK FOR SIZE COMPARISON - Jefferson County Jail and Sheriff's Office HABS IND,39-MAD,9-6.tif",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/September_1971_DETAIL_VIEW_OF_CHAIN_PADLOCK_AND_KEY_TO_SECURE_DOOR_TO_MAIN_CELL_BLOCK%2C_NOTE_STANDARD_MODERN_PADLOCK_FOR_SIZE_COMPARISON_-_Jefferson_County_Jail_and_Sheriff%27s_Office_HABS_IND%2C39-MAD%2C9-6.tif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3ASeptember_1971_DETAIL_VIEW_OF_CHAIN_PADLOCK_AND_KEY_TO_SECURE_DOOR_TO_MAIN_CELL_BLOCK%2C_NOTE_STANDARD_MODERN_PADLOCK_FOR_SIZE_COMPARISON_-_Jefferson_County_Jail_and_Sheriff%27s_Office_HABS_IND%2C39-MAD%2C9-6.tif",
+   "w": 5000,
+   "h": 3563,
+   "license": "Public domain",
+   "artist": "Jack Boucher"
+  }
+ ],
+ "ind-retail-ecommerce": [
+  {
+   "title": "File:405th AFSB conducts professional development staff visit to Amazon fulfillment center (9079630).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/405th_AFSB_conducts_professional_development_staff_visit_to_Amazon_fulfillment_center_%289079630%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3A405th_AFSB_conducts_professional_development_staff_visit_to_Amazon_fulfillment_center_%289079630%29.jpg",
+   "w": 4806,
+   "h": 3588,
+   "license": "Public domain",
+   "artist": "U.S. Army 405TH-AFSB by Cameron Porter",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-retail-ecommerce--v2-0.jpg"
+  },
+  {
+   "title": "File:405th AFSB conducts professional development staff visit to Amazon fulfillment center (9079634).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/405th_AFSB_conducts_professional_development_staff_visit_to_Amazon_fulfillment_center_%289079634%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3A405th_AFSB_conducts_professional_development_staff_visit_to_Amazon_fulfillment_center_%289079634%29.jpg",
+   "w": 3947,
+   "h": 2971,
+   "license": "Public domain",
+   "artist": "U.S. Army 405TH-AFSB by Cameron Porter",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-retail-ecommerce--v2-1.jpg"
+  },
+  {
+   "title": "File:405th AFSB conducts professional development staff visit to Amazon fulfillment center (9079637).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/405th_AFSB_conducts_professional_development_staff_visit_to_Amazon_fulfillment_center_%289079637%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3A405th_AFSB_conducts_professional_development_staff_visit_to_Amazon_fulfillment_center_%289079637%29.jpg",
+   "w": 3024,
+   "h": 2255,
+   "license": "Public domain",
+   "artist": "U.S. Army 405TH-AFSB by Cameron Porter",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-retail-ecommerce--v2-2.jpg"
+  },
+  {
+   "title": "File:Amazon Fulfillment Center, Ocala.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Amazon_Fulfillment_Center%2C_Ocala.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AAmazon_Fulfillment_Center%2C_Ocala.jpg",
+   "w": 5184,
+   "h": 3456,
+   "license": "CC0",
+   "artist": "Michael Rivera",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-retail-ecommerce--v2-3.jpg"
+  },
+  {
+   "title": "File:Amazon Fulfillment Center MSP1 (48609899896).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Amazon_Fulfillment_Center_MSP1_%2848609899896%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AAmazon_Fulfillment_Center_MSP1_%2848609899896%29.jpg",
+   "w": 7850,
+   "h": 5238,
+   "license": "CC BY 2.0",
+   "artist": "Tony Webster from Minneapolis, Minnesota, United States",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/ind-retail-ecommerce--v2-4.jpg"
+  },
+  {
+   "title": "File:Amazon Fulfillment Center Warehouse in Thornton, Denver, Colorado (DEN3) (55253052895).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Amazon_Fulfillment_Center_Warehouse_in_Thornton%2C_Denver%2C_Colorado_%28DEN3%29_%2855253052895%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AAmazon_Fulfillment_Center_Warehouse_in_Thornton%2C_Denver%2C_Colorado_%28DEN3%29_%2855253052895%29.jpg",
+   "w": 3516,
+   "h": 2354,
+   "license": "CC BY 4.0",
+   "artist": "Tony Webster"
+  },
+  {
+   "title": "File:Amazon fulfillment center (14544646554).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Amazon_fulfillment_center_%2814544646554%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AAmazon_fulfillment_center_%2814544646554%29.jpg",
+   "w": 3264,
+   "h": 2448,
+   "license": "CC BY 2.0",
+   "artist": "Akos Kokai"
+  }
+ ],
+ "hero-datacenter": [
+  {
+   "title": "File:Google Data Center, Council Bluffs Iowa (49062863796).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Google_Data_Center%2C_Council_Bluffs_Iowa_%2849062863796%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AGoogle_Data_Center%2C_Council_Bluffs_Iowa_%2849062863796%29.jpg",
+   "w": 4000,
+   "h": 2250,
+   "license": "CC BY 2.0",
+   "artist": "Chad Davis",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/hero-datacenter--v2-0.jpg"
+  },
+  {
+   "title": "File:Google Datacenter - The Dalles, Oregon (17832143871).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Google_Datacenter_-_The_Dalles%2C_Oregon_%2817832143871%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AGoogle_Datacenter_-_The_Dalles%2C_Oregon_%2817832143871%29.jpg",
+   "w": 5294,
+   "h": 3357,
+   "license": "CC BY 2.0",
+   "artist": "Tony Webster from Minneapolis, Minnesota, United States",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/hero-datacenter--v2-1.jpg"
+  },
+  {
+   "title": "File:Google data center and wind turbines in Eemshaven.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Google_data_center_and_wind_turbines_in_Eemshaven.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AGoogle_data_center_and_wind_turbines_in_Eemshaven.jpg",
+   "w": 4032,
+   "h": 2268,
+   "license": "CC0",
+   "artist": "Wvdp",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/hero-datacenter--v2-2.jpg"
+  },
+  {
+   "title": "File:Google台灣資料中心內部.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Google%E5%8F%B0%E7%81%A3%E8%B3%87%E6%96%99%E4%B8%AD%E5%BF%83%E5%85%A7%E9%83%A8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AGoogle%E5%8F%B0%E7%81%A3%E8%B3%87%E6%96%99%E4%B8%AD%E5%BF%83%E5%85%A7%E9%83%A8.jpg",
+   "w": 2464,
+   "h": 1632,
+   "license": "Attribution",
+   "artist": "Changhua County Government",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/hero-datacenter--v2-3.jpg"
+  },
+  {
+   "title": "File:Google台灣資料中心啟用典禮.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Google%E5%8F%B0%E7%81%A3%E8%B3%87%E6%96%99%E4%B8%AD%E5%BF%83%E5%95%9F%E7%94%A8%E5%85%B8%E7%A6%AE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AGoogle%E5%8F%B0%E7%81%A3%E8%B3%87%E6%96%99%E4%B8%AD%E5%BF%83%E5%95%9F%E7%94%A8%E5%85%B8%E7%A6%AE.jpg",
+   "w": 2464,
+   "h": 1524,
+   "license": "Attribution",
+   "artist": "彰化縣政府",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/hero-datacenter--v2-4.jpg"
+  },
+  {
+   "title": "File:US Patent 7525207 - Water-based data center (Google Inc.) Fig. 2.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/US_Patent_7525207_-_Water-based_data_center_%28Google_Inc.%29_Fig._2.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AUS_Patent_7525207_-_Water-based_data_center_%28Google_Inc.%29_Fig._2.png",
+   "w": 2681,
+   "h": 1681,
+   "license": "Public domain",
+   "artist": "Google, Inc."
+  }
+ ],
+ "careers": [
+  {
+   "title": "File:Chris Hecker - Game Developers Conference 2010.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Chris_Hecker_-_Game_Developers_Conference_2010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AChris_Hecker_-_Game_Developers_Conference_2010.jpg",
+   "w": 2191,
+   "h": 2111,
+   "license": "CC BY 2.0",
+   "artist": "Official GDC",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/careers--v2-0.jpg"
+  },
+  {
+   "title": "File:Game Developers Conference 2017, Registration 03.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Game_Developers_Conference_2017%2C_Registration_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AGame_Developers_Conference_2017%2C_Registration_03.jpg",
+   "w": 2400,
+   "h": 1600,
+   "license": "CC BY 2.0",
+   "artist": "Official GDC",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/careers--v2-1.jpg"
+  },
+  {
+   "title": "File:Game Developers Conference 2017, Registration 08.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Game_Developers_Conference_2017%2C_Registration_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AGame_Developers_Conference_2017%2C_Registration_08.jpg",
+   "w": 2400,
+   "h": 1600,
+   "license": "CC BY 2.0",
+   "artist": "Official GDC",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/careers--v2-2.jpg"
+  },
+  {
+   "title": "File:Game Developers Conference 2017, Registration 19.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Game_Developers_Conference_2017%2C_Registration_19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AGame_Developers_Conference_2017%2C_Registration_19.jpg",
+   "w": 2400,
+   "h": 1600,
+   "license": "CC BY 2.0",
+   "artist": "Official GDC",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/careers--v2-3.jpg"
+  },
+  {
+   "title": "File:Game Developers Conference 2017, Registration 21.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Game_Developers_Conference_2017%2C_Registration_21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AGame_Developers_Conference_2017%2C_Registration_21.jpg",
+   "w": 2400,
+   "h": 1600,
+   "license": "CC BY 2.0",
+   "artist": "Official GDC",
+   "_file": "/home/z/my-project/harch-security/qa/chantier112/research/raw/careers--v2-4.jpg"
+  },
+  {
+   "title": "File:Game Developers Conference 2017, Registration 23.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Game_Developers_Conference_2017%2C_Registration_23.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AGame_Developers_Conference_2017%2C_Registration_23.jpg",
+   "w": 2400,
+   "h": 1600,
+   "license": "CC BY 2.0",
+   "artist": "Official GDC"
+  },
+  {
+   "title": "File:Game Developers Conference 2017, Registration 24.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Game_Developers_Conference_2017%2C_Registration_24.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AGame_Developers_Conference_2017%2C_Registration_24.jpg",
+   "w": 2400,
+   "h": 1600,
+   "license": "CC BY 2.0",
+   "artist": "Official GDC"
+  },
+  {
+   "title": "File:Jonatan Söderström (Cactus) - Game Developers Conference 2010.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Jonatan_S%C3%B6derstr%C3%B6m_%28Cactus%29_-_Game_Developers_Conference_2010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AJonatan_S%C3%B6derstr%C3%B6m_%28Cactus%29_-_Game_Developers_Conference_2010.jpg",
+   "w": 2357,
+   "h": 2294,
+   "license": "CC BY 2.0",
+   "artist": "Official GDC"
+  },
+  {
+   "title": "File:WTS HACKATHON 2024.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/WTS_HACKATHON_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "descpage": "https://commons.wikimedia.org/wiki/File%3AWTS_HACKATHON_2024.jpg",
+   "w": 4160,
+   "h": 2773,
+   "license": "CC0",
+   "artist": "Moniruj"
+  }
+ ]
+}

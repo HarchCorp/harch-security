@@ -77,13 +77,66 @@ GLX_IMG = {
     "Data": "cat-data.jpg",
 }
 
-def media_plate(img, ratio="8/4.6", alt=""):
-    """Chantier 111 — le composant d'incrustation propre : cadre hairline,
-    ratio fixé (zéro CLS), object-fit cover, voile dégradé bas (le texte
-    reste lisible par-dessus), lazy. Le clic ouvre la lightbox v111.G."""
+# CHANTIER 112 — médias réels (photos Wikimedia Commons / Openverse, licences
+# CC BY / CC0 / PD — manifeste complet : qa/chantier112/media-manifest.json,
+# page de crédits /media-credits). Textes alternatifs bilingues par slot.
+ALT_IMG = {
+    "cat-architecture.jpg": ("Brutalist concrete towers against the sky, monochrome", "Tours de béton brutalistes face au ciel, monochrome"),
+    "cat-cloud.jpg": ("Server aisle in a data center, silhouette lighting", "Allée de serveurs dans un centre de données, contre-jour"),
+    "cat-cryptography.jpg": ("Quantum computer cryostat in a laboratory", "Cryostat d'un calculateur quantique en laboratoire"),
+    "cat-data.jpg": ("Aerial view of server racks in a data hall", "Vue aérienne de baies de serveurs dans une salle"),
+    "cat-endpoint.jpg": ("Laptop on a modern office desk", "Ordinateur portable sur un bureau moderne"),
+    "cat-identity.jpg": ("Biometric identity verification terminal", "Terminal de vérification d'identité biométrique"),
+    "cat-network.jpg": ("Network patch panel with cables in a rack", "Panneau de brassage réseau et câbles en baie"),
+    "cat-operations.jpg": ("Operations center with monitor wall and control desks", "Centre d'exploitation avec mur d'écrans et pupitres"),
+    "cat-threat.jpg": ("Dark server racks with status LEDs", "Baies de serveurs sombres aux LED d'état"),
+    "ind-education.jpg": ("University campus, library building", "Campus universitaire, bâtiment de bibliothèque"),
+    "ind-energy-utilities.jpg": ("High-voltage transmission lines across the landscape", "Lignes très haute tension dans le paysage"),
+    "ind-financial-services.jpg": ("Financial district towers at dusk", "Tours du quartier financier au crépuscule"),
+    "ind-healthcare.jpg": ("Modern operating room under surgical lighting", "Bloc opératoire moderne sous éclairage chirurgical"),
+    "ind-manufacturing.jpg": ("Robotic arms on an assembly line", "Bras robotisés sur une ligne d'assemblage"),
+    "ind-public-sector.jpg": ("Modern government office building", "Bâtiment administratif moderne"),
+    "ind-retail-ecommerce.jpg": ("Fulfillment center aisles with high-visibility staff", "Allées d'un centre logistique, personnel en gilet"),
+    "ind-small-medium-business.jpg": ("Small team working on laptops in an office", "Petite équipe sur ordinateurs portables"),
+    "ind-transportation-logistics.jpg": ("Container port with gantry cranes", "Port à conteneurs avec portiques"),
+    "blog-law-proof.webp": ("Dim library aisle with rows of bound records", "Allée de bibliothèque et registres reliés"),
+    "blog-morocco-data.webp": ("Modern building and palm-lined street in Morocco", "Bâtiment moderne et rue plantée de palmiers au Maroc"),
+    "blog-nist-8547.webp": ("Macro photograph of quantum computer chip wiring", "Macro des câblages d'une puce de calculateur quantique"),
+    "blog-outsourcing.webp": ("Professional working at a laptop with documents", "Professionnel au travail, ordinateur et documents"),
+    "blog-passi-verify.webp": ("Technicians inspecting equipment together", "Techniciens inspectant un équipement ensemble"),
+    "blog-ransomware.webp": ("Tape library racks for data backup", "Bibliothèque de bandes pour la sauvegarde des données"),
+    "blog-rsa-hides.webp": ("Macro of a motherboard and electronic components", "Macro d'une carte mère et de composants électroniques"),
+    "blog-zero-trust.webp": ("Symmetric data center corridor", "Couloir symétrique d'un centre de données"),
+    "band-join.jpg": ("Modern office lounge, shared workspace", "Espace de repos d'un bureau moderne, espace partagé"),
+    "careers-hero.jpg": ("Developer focused at a workstation", "Développeur concentré à son poste de travail"),
+    "company-about.jpg": ("Modern workspace with desktop computer", "Espace de travail moderne avec ordinateur fixe"),
+    "platform-hero.jpg": ("Structured network cabling in a rack", "Câblage réseau structuré en baie"),
+    "hero-datacenter.jpg": ("Dark data center aisle, symmetric perspective", "Allée sombre d'un centre de données, perspective symétrique"),
+    "lib-rackbay.jpg": ("Dense server rack bay with status LEDs", "Dense baie de serveurs aux LED d'état"),
+    "lib-aisle-b.jpg": ("Data center aisle with racks and ceiling light", "Allée de centre de données, baies et plafonnier"),
+    "lib-aisle-c.jpg": ("Dark server aisle with status LEDs", "Allée de serveurs sombre aux LED d'état"),
+}
+
+def media_plate(img, ratio="8/4.6", alt="", loc="en"):
+    """Chantier 111 : cadre hairline, ratio fixé (zéro CLS), object-fit cover,
+    voile dégradé bas. CHANTIER 112 : photos réelles sous licence libre,
+    alt bilingue réel (plus un alt vide), variante responsive srcset
+    (-960/-640 générées par scripts/media_process_112.py) et dimensions
+    explicites. Le clic ouvre la lightbox v111.G."""
+    base = img.rsplit(".", 1)[0]
+    ext = img.rsplit(".", 1)[-1]
+    if not alt:
+        alt = ALT_IMG.get(img, ("", ""))[0 if loc == "en" else 1]
+    src = "/assets/img/%s" % img
+    srcset = ""
+    if ext == "jpg":
+        srcset = (' srcset="/assets/img/%s-960.jpg 960w, /assets/img/%s-640.jpg 640w"'
+                  ' sizes="(min-width: 760px) 46vw, 96vw"' % (base, base))
+    elif ext == "webp":
+        srcset = (' srcset="/assets/img/%s.webp 1x, /assets/img/%s-1152.webp 1.5x"' % (base, base))
     return ('<figure class="media-plate" style="aspect-ratio:%s">'
-            '<img src="/assets/img/%s" alt="%s" loading="lazy" decoding="async">'
-            '</figure>') % (ratio, img, esc(alt))
+            '<img src="%s"%s alt="%s" loading="lazy" decoding="async">'
+            '</figure>') % (ratio, src, srcset, esc(alt))
 for p in PRODUCTS: BY[p["slug"]] = p
 SBY = {s["slug"]: s for s in SOLUTIONS}
 IBY = {i["slug"]: i for i in INDUSTRIES}
@@ -1383,7 +1436,7 @@ def render_products_hub(loc):
                 "Complete capability coverage across seven security domains." if loc == "en" else "Une couverture complète sur sept domaines de sécurité.",
                 u(loc, "/pqc-scan"), scan_l,
                 u(loc, "/pqc"), branch_l,
-                scene="real-dunes", hero_cls="page-hero--caps",
+                scene="real-fiber", hero_cls="page-hero--caps",
                 primary_acid=True)
     # CHANTIER 87 — la chaîne TSF en miniature : les 7 domaines se lisent
     # SUR la chaîne cryptographique (le point d'entrée du récit), et la
@@ -2180,7 +2233,7 @@ def render_industry(loc, i):
     _topic = "incident" if i["slug"] == "small-medium-business" else "audit"
     # CHANTIER 111 — bannière visuelle du secteur (générée, 1920px, incrustée
     # propre via media-plate : cadre, cover, voile — plus de page « tout texte »).
-    _art = media_plate("ind-%s.jpg" % i["slug"], ratio="8/4.6")
+    _art = media_plate("ind-%s.jpg" % i["slug"], ratio="8/4.6", loc=loc)
     body = hero(loc, "Industries" if loc == "en" else "Secteurs", d["title"], d["claim"], u(loc, "/contact") + "?topic=" + _topic, ui["buttons"]["demo"], u(loc, "/pqc-scan"), ("Free TLS scan" if loc == "en" else "Scan TLS gratuit"), art=_art)
     # Chantier 45 (axe 2) : bandeau de statut honnête — le profil sectoriel
     # adapte le programme d'ingénierie ; la livraison reste un engagement à
@@ -2736,7 +2789,7 @@ def render_glossary_term(loc, g):
                 "%s — %s" % (d["category"], cut(d["definition"], 110)),
                 u(loc, "/resources/glossary"), ui["buttons"]["see_all_glossary"],
                 u(loc, "/get-started"), ui["buttons"]["demo"],
-                art=media_plate(GLX_IMG.get(g["en"]["category"], "cat-architecture.jpg")))
+                art=media_plate(GLX_IMG.get(g["en"]["category"], "cat-architecture.jpg"), loc=loc))
 
     # ---- bande de métadonnées : famille + copier définition + copier lien
     copy_val = esc("%s — %s" % (d["term"], d["definition"]))
@@ -3201,8 +3254,12 @@ def contact_form(loc, d):
 def _company_body(loc, key):
     d = M.COMPANY[key][loc]; ui = C.UI[loc]
     film_by_key = {"about": "4377018", "careers": "18382358", "newsroom": "38779108", "contact": "19217898"}
+    # CHANTIER 112 — les pages entreprises ne sont plus sèches : une vraie
+    # photo (Commons, licence libre) incrustée via media-plate au hero.
+    _art_key = {"about": "company-about.jpg", "careers": "careers-hero.jpg"}.get(key)
+    _art = media_plate(_art_key, ratio="8/4.6", loc=loc) if _art_key else None
     body = hero(loc, "Company" if loc == "en" else "Entreprise", d["title"], d["intro"],
-                u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/get-started"), ui["topbar"]["get_started"], film=film_by_key.get(key))
+                u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/get-started"), ui["topbar"]["get_started"], film=film_by_key.get(key), art=_art)
     if "body" in d:
         blocks = "".join('<div class="prose"><h2>%s</h2><p>%s</p></div>' % (esc(t), esc(x)) for t, x in d["body"])
         body += '<section class="section prose-sec"><div class="container">%s</div></section>' % blocks

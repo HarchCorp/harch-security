@@ -13,6 +13,7 @@ Réutilise le système de design existant (hero/section/cards/faq/link_cards)
 sans toucher à template.py, main.js, main.css ou build_site.py.
 """
 import os
+import json
 
 import template as T
 from template import esc, u, hero, section, faq, cards, link_cards, list_block
@@ -37,6 +38,7 @@ cut = build_site.cut
 # key → route ; l'ordre est aussi l'ordre d'écriture et du sitemap.
 ROUTES = [
     ("trust", "/trust"),
+    ("media-credits", "/media-credits"),
     ("docs", "/docs"),
     ("status", "/status"),
     ("events", "/events"),
@@ -177,6 +179,88 @@ def render_a2z_page(loc, key, route):
     ld = _faq_jsonld(faqs)
     return build_site.page(loc, route, d["title"] + BRAND_TAIL[loc],
                            d["meta"], body, trail, ld=ld)
+
+
+# ---------------------------------------------------------------------------
+# CHANTIER 112 — /media-credits : la page d'attribution des médias réels
+# ---------------------------------------------------------------------------
+def render_media_credits(loc):
+    """Attribution complète des photographies et vidéos sous licence libre
+    (CC BY / CC0 / domaine public) intégrées au Chantier 112. Sources,
+    auteurs et licences — lien vers la page de description de chaque
+    fichier, exigence de la licence CC BY."""
+    try:
+        credits = json.load(open(os.path.join(build_site.BASE, "data", "media_credits.json"), encoding="utf-8"))
+    except Exception:
+        credits = {"images": [], "videos": []}
+    if loc == "fr":
+        eyebrow = "Crédits des médias"
+        title = "Crédits des médias"
+        claim = ("L'attribution complète des photographies et vidéos utilisées "
+                 "sur ce site : source, auteur et licence de chaque média, "
+                 "conformément aux exigences des licences Creative Commons.")
+        t_int = "Vidéos et boucles"
+        t_img = "Photographies"
+        h_file = "Média"
+        h_title = "Fichier d'origine"
+        h_artist = "Auteur"
+        h_lic = "Licence"
+        h_src = "Source"
+        note = ("Chaque photographie est hébergée localement (aucune liaison "
+                "chaude externe) ; les fichiers d'origine restent disponibles "
+                "aux adresses ci-dessus. Les variantes servant ce site "
+                "(recadrage, redimensionnement, conversion WebP) sont des "
+                "dérivés déclarés des fichiers d'origine.")
+        cta1 = ("Voir le centre de confiance", "/trust")
+        cta2 = ("Accueil", "/")
+    else:
+        eyebrow = "Media credits"
+        title = "Media credits"
+        claim = ("Full attribution for the photography and video used on this "
+                 "site: each medium's source, author and licence, as required "
+                 "by the Creative Commons licence terms.")
+        t_int = "Video loops"
+        t_img = "Photographs"
+        h_file = "Medium"
+        h_title = "Source file"
+        h_artist = "Author"
+        h_lic = "Licence"
+        h_src = "Origin"
+        note = ("Every photograph is hosted locally (no external hotlinking); "
+                "the origin files remain available at the addresses above. "
+                "The variants this site serves (crop, resize, WebP "
+                "conversion) are declared derivatives of the origin files.")
+        cta1 = ("See the trust center", "/trust")
+        cta2 = ("Home", "/")
+
+    def _row(kind, c):
+        return ('<tr><td class="mc-file"><code>%s</code></td>'
+                '<td>%s</td><td>%s</td><td>%s</td>'
+                '<td><a href="%s" rel="noopener nofollow">↗</a></td></tr>') % (
+            esc(c["file"]), esc(c.get("title") or "—"), esc(c.get("artist") or "—"),
+            esc(c.get("license") or "—"), esc(c.get("source") or "#"))
+
+    head = ('<thead><tr><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th></tr></thead>'
+            % (esc(h_file), esc(h_title), esc(h_artist), esc(h_lic), esc(h_src)))
+    vrows = "".join(_row("v", c) for c in credits.get("videos", []))
+    irows = "".join(_row("i", c) for c in credits.get("images", []))
+    body = hero(loc, eyebrow, title, claim,
+                u(loc, cta1[1]), cta1[0], u(loc, cta2[1]), cta2[0])
+    body += ('<section class="section" id="videos"><div class="container">'
+             '<h2>%s</h2>'
+             '<div class="table-wrap"><table class="mc-table">%s<tbody>%s</tbody></table></div>'
+             '</div></section>') % (esc(t_int), head, vrows)
+    body += ('<section class="section alt" id="photos"><div class="container">'
+             '<h2>%s</h2>'
+             '<div class="table-wrap"><table class="mc-table">%s<tbody>%s</tbody></table></div>'
+             '</div></section>') % (esc(t_img), head, irows)
+    body += ('<section class="section prose-sec"><div class="container">'
+             '<div class="prose"><p>%s</p></div></div></section>' % esc(note))
+    meta = ("Media credits: photography and video attribution, licences and sources — Harch Security"
+            if loc == "en" else
+            "Crédits des médias : attribution des photographies et vidéos, licences et sources — Harch Security")
+    trail = [("Trust", "/trust"), (title, None)]
+    return build_site.page(loc, "/media-credits", title + BRAND_TAIL[loc], meta, body, trail)
 
 
 # ---------------------------------------------------------------------------
@@ -326,9 +410,13 @@ def render_sitemap_page(loc):
                                 (L["col_partners"], part_links)]),
                     cls="alt", idattr="company", sub=L["company_s"])
 
-    # — les pages structurelles (celles-ci incluses)
-    struct_links = [(DATA.A2Z_PAGES[k][loc]["title"], route)
-                    for k, route in ROUTES[:9]]
+    # — les pages structurelles (celles-ci incluses) — chantier 112 :
+    # media-credits n'a pas d'entrée dans A2Z_PAGES (rendu dédié) ; son
+    # titre est fourni ici même.
+    _mc_title = "Media credits" if loc == "en" else "Crédits des médias"
+    struct_links = [(_mc_title if k == "media-credits"
+                     else DATA.A2Z_PAGES[k][loc]["title"], route)
+                    for k, route in ROUTES[:10]]
     struct_links.append((d["title"], "/sitemap-page"))
     body += section(L["col_structure"],
                     _cols(loc, [(L["col_structure"], struct_links)]),
@@ -361,7 +449,9 @@ def build():
         for key, route in ROUTES:
             if key == "sitemap":
                 W("%s/sitemap-page.html" % loc, render_sitemap_page(loc))
+            elif key == "media-credits":
+                W("%s%s.html" % (loc, route), render_media_credits(loc))
             else:
                 W("%s%s.html" % (loc, route), render_a2z_page(loc, key, route))
-            entries.append((route, DATA.A2Z_PAGES[key]["prio"]))
+            entries.append((route, DATA.A2Z_PAGES[key]["prio"] if key in DATA.A2Z_PAGES else "0.3"))
     return entries

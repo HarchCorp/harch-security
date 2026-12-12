@@ -932,17 +932,34 @@ def scan_report_demo(loc):
         esc(verdict_k), esc(verdict_t), esc(verdict_d))
 
 
-def still_picture(name, kind, cls_img="", lazy=True, sizes=None):
+STILL_ALT = {
+    "still-fiber": ("Close-up of optical fiber tips", "Extrémités de fibres optiques en gros plan"),
+    "still-systemtwo": ("Quantum computer laboratory, IBM Quantum System Two", "Laboratoire du calculateur quantique IBM Quantum System Two"),
+    "still-quantum": ("Assembly of a quantum computer", "Assemblage d'un calculateur quantique"),
+}
+
+
+def still_alt(name, loc="en"):
+    """Chantier 112 : alt bilingue des stills extraits des 3 clips réels."""
+    for k, v in STILL_ALT.items():
+        if name.startswith(k):
+            return v[0 if loc == "en" else 1]
+    return ""
+
+
+def still_picture(name, kind, cls_img="", lazy=True, sizes=None, alt=None, loc="en"):
     """Chantier 64 : <picture> pour les stills — variante -thumb (480×300) ou
     -card (640×1134, crop cover portrait) en WebP avec fallback JPEG de même
     dimension. L'image originale 1152×720 reste servie aux navigateurs sans
-    WebP ET reste la référence qualitative (aucun octet ré-encodé)."""
+    WebP ET reste la référence qualitative (aucun octet ré-encodé).
+    Chantier 112 : alt descriptif bilingue (plus d'alt vide)."""
     base = "/assets/video/%s-%s" % (name, kind)
     base_jpg = "/assets/video/%s" % name  # 108 : le fallback JPEG pointe sur le still d'origine
     lazy_attr = ' loading="lazy" decoding="async"' if lazy else ' decoding="async"'
     srcset = ' srcset="%s.webp 1x, %s.webp 2x" sizes="%s"' % (base, base, sizes) if sizes else ''
+    alt = alt if alt is not None else still_alt(name, loc)
     return ('<picture><source type="image/webp" srcset="%s.webp">'
-            '<img src="%s.jpg" alt=""%s%s></picture>') % (base, base_jpg, lazy_attr, srcset)
+            '<img src="%s.jpg" alt="%s"%s%s></picture>') % (base, base_jpg, esc(alt), lazy_attr, srcset)
 
 
 def aurora():
@@ -987,7 +1004,7 @@ def hero_home(loc, lines, sub, proof, primary_href, primary_label, secondary_hre
     plusieurs états (data-hero-rotor, JS cyclique 4 s, reduced-motion
     statique). L'accessibilité : un seul aria-live OFF (décoration) — le H1
     reste lisible mot pour mot en sans-JS."""
-    sc = scene or "real-sandstorm"
+    sc = scene or "real-systemtwo"
     # CHANTIER 104 : hero PLEIN ÉCRAN (capture 1) — vidéo en fond absolu,
     # scrim de lisibilité, contenu CLAIR centré, scroll cue bas-centre,
     # pause bas-droite. Le rotor (chantier 93) et le lexique mesuré du H1
@@ -1536,12 +1553,13 @@ def join_band(loc):
         st = "Harch Security is growing and hiring exacting engineers."
         d = ""
         c1 = "Careers"; c2 = "Join us"
-    # CHANTIER 111 : la bande rejoint une image dédiée générée à 1920 (fin
-    # ridge de dunes, calage exact du ratio de la bande) — plus de still
-    # 1152×720 sur-étiré plein cadre (l'audit 111 mesurait ×1,67 d'upscale).
+    # CHANTIER 112 : la bande rejoint une VRAIE photographie (Commons,
+    # licence libre — bureau moderne, 1920px, calage exact du ratio).
     art = ('<picture class="join-media-fallback">'
-           '<img src="/assets/img/band-join.jpg" alt="" '
-           'loading="lazy" decoding="async" width="1920" height="724"></picture>')
+           '<img src="/assets/img/band-join.jpg" alt="%s" '
+           'loading="lazy" decoding="async" width="1920" height="724"></picture>') % (
+        esc("Modern office lounge, shared workspace" if loc == "en"
+            else "Espace de repos d'un bureau moderne, espace partagé"))
     # v23 pass 19 (SCR-001) : photo nette plein cadre + voile brun translucide
     # droit ; label et titre en haut du panneau, CTA ancrés en bas.
     return ('<section class="join-band">'
@@ -1912,7 +1930,7 @@ def _footer(loc, path=""):
         m_scan = "Scan TLS gratuit"
         tag = "Sécurité d'entreprise — de bout en bout."
         legal = "HARCH SECURITY 2026 · TOUS DROITS RÉSERVÉS"
-        credits = "IMAGES ET VIDÉOS : PHOENIX DUSTSTORM — CC BY 3.0 · IMPERIAL SAND DUNES — DOMAINE PUBLIC · CNC PLASMA — CC0"
+        credits = ("MÉDIAS : PHOTOGRAPHIES WIKIMÉDIA COMMONS — CC BY/CC0/PD · VIDÉOS IBM RESEARCH ET JEFFREY BEACH — CC BY 3.0 · CRÉDITS COMPLETS : /media-credits")
         follow = "Suivre"
         c1_h = "Post-quantique"
         c1 = [("Le centre de connaissances", "/pqc"), ("Normes — FIPS 203/204/205", "/pqc/standards"),
@@ -1946,7 +1964,7 @@ def _footer(loc, path=""):
         m_scan = "Free TLS scan"
         tag = "Enterprise security — end to end."
         legal = "HARCH SECURITY 2026 · ALL RIGHTS RESERVED"
-        credits = "FOOTAGE & STILLS: PHOENIX DUSTSTORM — CC BY 3.0 · IMPERIAL SAND DUNES — PUBLIC DOMAIN · CNC PLASMA — CC0"
+        credits = ("MEDIA: PHOTOGRAPHS FROM WIKIMEDIA COMMONS — CC BY/CC0/PD · FOOTAGE BY IBM RESEARCH & JEFFREY BEACH — CC BY 3.0 · FULL CREDITS: /media-credits")
         follow = "Follow"
         c1_h = "Post-quantum"
         c1 = [("The knowledge center", "/pqc"), ("Standards — FIPS 203/204/205", "/pqc/standards"),

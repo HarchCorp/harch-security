@@ -486,6 +486,7 @@ def render_platform(loc):
     body = hero(loc, eyebrow, title, claim,
                 u(loc, "/pqc-assessment"), cta_primary,
                 u(loc, "/pqc-scan"), cta_secondary, scene="void",
+                art=build_site.media_plate("platform-hero.jpg", ratio="8/4.6", loc=loc),
                 primary_acid=True)  # v25 : la vitrine plateforme convertit vers l'assessment (ACIDE)
     body += ('<section class="section prose-sec"><div class="container">'
              '<div class="prose"><p>%s</p></div></div></section>' % esc(intro))
@@ -1010,9 +1011,9 @@ BLOG_IMG = {
     "morocco-outsourcing-article-12-controls": "/assets/img/blog-outsourcing.webp",
 }
 BLOG_IMG_CAT = {
-    "architecture": "/assets/video/still-dunes-02.jpg",
-    "operations": "/assets/video/still-sand-03.jpg",
-    "compliance": "/assets/video/still-cnc-03.jpg",
+    "architecture": "/assets/video/still-fiber-02.jpg",
+    "operations": "/assets/video/still-systemtwo-03.jpg",
+    "compliance": "/assets/video/still-quantum-03.jpg",
 }
 
 def render_blog_hub(loc):
@@ -1059,12 +1060,16 @@ def render_blog_hub(loc):
 
     def post_card(p):
         cat = POST_CAT.get(p["slug"], "architecture")
-        img = BLOG_IMG.get(p["slug"], BLOG_IMG_CAT.get(cat, "/assets/video/still-dunes-01.jpg"))
+        img = BLOG_IMG.get(p["slug"], BLOG_IMG_CAT.get(cat, "/assets/video/still-fiber-01.jpg"))
         if "/assets/img/" in img:
-            art = ('<picture class="blog-art-img"><img src="%s" alt="" loading="lazy" '
-                   'decoding="async" width="864" height="1152"></picture>' % img)
+            _base = img.rsplit("/", 1)[-1].rsplit(".", 1)[0]
+            art = ('<picture class="blog-art-img">'
+                   '<source type="image/webp" srcset="%s 1x, /assets/img/%s-1152.webp 1.5x">'
+                   '<img src="%s" alt="%s" loading="lazy" '
+                   'decoding="async" width="864" height="1152"></picture>') % (
+                img, _base, img, esc(build_site.ALT_IMG.get(_base + ".webp", ("", ""))[0 if loc == "en" else 1]))
         else:
-            art = T.still_picture(img.rsplit("/", 1)[-1].rsplit(".", 1)[0], "card", lazy=True)
+            art = T.still_picture(img.rsplit("/", 1)[-1].rsplit(".", 1)[0], "card", lazy=True, loc=loc)
         return (
             '<article class="card blog-card" data-cat="%s" data-q="%s">'
             '<a href="%s" aria-label="%s">'
@@ -1094,7 +1099,7 @@ def render_blog_hub(loc):
         '<span class="card-more" aria-hidden="true">↘</span>'
         '</a></article>' % (
             esc((C.UI[loc]["footer"]["glossary"] + " reference definitions").lower()),
-            u(loc, "/resources/glossary"), esc(C.UI[loc]["footer"]["glossary"]), T.still_picture("still-cnc-01", "card", lazy=True), esc(cat_labels["all"]), esc(tag_company),
+            u(loc, "/resources/glossary"), esc(C.UI[loc]["footer"]["glossary"]), T.still_picture("still-quantum-01", "card", lazy=True, loc=loc), esc(cat_labels["all"]), esc(tag_company),
             C.UI[loc]["footer"]["glossary"],
             esc("%d reference terms, clearly defined." % len(T.GLOSSARY) if loc == "en"
                 else "%d termes de référence, définis clairement." % len(T.GLOSSARY))))
@@ -1187,8 +1192,12 @@ def render_blog_post(loc, p):
         prev_l = "Previous article"
         next_l = "Next article"
         rel_k = "Related"
+    # CHANTIER 112 — l'article porte sa couverture réelle au hero (photo
+    # Commons licence libre ; les 8 slugs couverts, les autres restent sobres).
+    _cover = BLOG_IMG.get(p["slug"])
+    _c_art = build_site.media_plate(_cover.rsplit("/", 1)[-1], ratio="3/4", loc=loc) if _cover else None
     body = hero(loc, "Blog" if loc == "en" else "Blog", d["title"], d["claim"],
-                u(loc, "/blog"), ui["buttons"]["view_all"], film="2278095")
+                u(loc, "/blog"), ui["buttons"]["view_all"], film="2278095", art=_c_art)
     body += ('<section class="post-meta-sec"><div class="container">'
              '<p class="post-meta"><span>%s</span><i class="post-meta-dot" aria-hidden="true"></i>'
              '<span class="post-meta-read">%s</span></p></div></section>') % (
@@ -1274,7 +1283,8 @@ def render_crypto_division(loc):
         review_l = "Read the note" ; branch_l = "The branch"
     body = hero(loc, d["eyebrow"], d["title"], d["claim"],
                 u(loc, "/services/pqc-readiness"), cta_review,
-                u(loc, "/contact"), ui["buttons"]["contact"], scene="night")
+                u(loc, "/contact"), ui["buttons"]["contact"], scene="night",
+                art=build_site.media_plate("hero-datacenter.jpg", ratio="8/4.6", loc=loc))
     # — bandeau de statut honnête (convention du programme)
     body += ('<section class="section status-band" aria-label="%s">'
              '<div class="container"><div class="status-in">'

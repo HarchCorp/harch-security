@@ -1,0 +1,5913 @@
+{
+ "pages": [
+  {
+   "page": "/en/about.html",
+   "family": "company",
+   "lang": "en",
+   "media": [
+    "/assets/img/company-about-640.jpg",
+    "/assets/img/company-about-960.jpg",
+    "/assets/img/company-about.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/blog.html",
+   "family": "other:blog.html",
+   "lang": "en",
+   "media": [
+    "/assets/cache/still-quantum-01-bd28fd93e4.jpg",
+    "/assets/cache/still-quantum-01-card-dff1e29485.webp",
+    "/assets/img/blog-law-proof-1152.webp",
+    "/assets/img/blog-law-proof.webp",
+    "/assets/img/blog-morocco-data-1152.webp",
+    "/assets/img/blog-morocco-data.webp",
+    "/assets/img/blog-nist-8547-1152.webp",
+    "/assets/img/blog-nist-8547.webp",
+    "/assets/img/blog-outsourcing-1152.webp",
+    "/assets/img/blog-outsourcing.webp",
+    "/assets/img/blog-passi-verify-1152.webp",
+    "/assets/img/blog-passi-verify.webp",
+    "/assets/img/blog-ransomware-1152.webp",
+    "/assets/img/blog-ransomware.webp",
+    "/assets/img/blog-rsa-hides-1152.webp",
+    "/assets/img/blog-rsa-hides.webp",
+    "/assets/img/blog-zero-trust-1152.webp",
+    "/assets/img/blog-zero-trust.webp"
+   ],
+   "n_img": 9,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 18
+  },
+  {
+   "page": "/en/careers.html",
+   "family": "other:careers.html",
+   "lang": "en",
+   "media": [
+    "/assets/img/careers-hero-640.jpg",
+    "/assets/img/careers-hero-960.jpg",
+    "/assets/img/careers-hero.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/changelog.html",
+   "family": "other:changelog.html",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/compliance.html",
+   "family": "trust-legal",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/contact.html",
+   "family": "other:contact.html",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/crypto-intelligence.html",
+   "family": "other:crypto-intelligence.html",
+   "lang": "en",
+   "media": [
+    "/assets/img/hero-datacenter-640.jpg",
+    "/assets/img/hero-datacenter-960.jpg",
+    "/assets/img/hero-datacenter.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/demo.html",
+   "family": "other:demo.html",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/design-system.html",
+   "family": "other:design-system.html",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/docs.html",
+   "family": "other:docs.html",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/events.html",
+   "family": "other:events.html",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/faq.html",
+   "family": "other:faq.html",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/get-started.html",
+   "family": "other:get-started.html",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/index.html",
+   "family": "homepage",
+   "lang": "en",
+   "media": [
+    "/assets/cache/poster-real-systemtwo-792e4735f2.jpg",
+    "/assets/cache/real-systemtwo-b0bbc2ec9a.mp4",
+    "/assets/cache/still-fiber-01-7f1522b5ea.jpg",
+    "/assets/cache/still-fiber-02-a1ee4a17bf.jpg",
+    "/assets/cache/still-fiber-02-card-709d85922a.webp",
+    "/assets/cache/still-fiber-03-b67ad4fb87.jpg",
+    "/assets/cache/still-fiber-03-card-8190195b3a.webp",
+    "/assets/cache/still-systemtwo-02-card-72252bbda1.webp",
+    "/assets/cache/still-systemtwo-02-ed2cfe0741.jpg",
+    "/assets/img/band-join.jpg"
+   ],
+   "n_img": 5,
+   "n_video": 1,
+   "empty_alt": 0,
+   "n_media": 10
+  },
+  {
+   "page": "/en/industries.html",
+   "family": "other:industries.html",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/leadership.html",
+   "family": "company",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/media-credits.html",
+   "family": "other:media-credits.html",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/method.html",
+   "family": "other:method.html",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/newsroom.html",
+   "family": "other:newsroom.html",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/partners.html",
+   "family": "other:partners.html",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/platform.html",
+   "family": "other:platform.html",
+   "lang": "en",
+   "media": [
+    "/assets/img/platform-hero-640.jpg",
+    "/assets/img/platform-hero-960.jpg",
+    "/assets/img/platform-hero.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/pqc-assessment.html",
+   "family": "other:pqc-assessment.html",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/pqc-scan.html",
+   "family": "other:pqc-scan.html",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/pqc.html",
+   "family": "other:pqc.html",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/press.html",
+   "family": "other:press.html",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/pricing.html",
+   "family": "pricing",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/privacy.html",
+   "family": "trust-legal",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products.html",
+   "family": "other:products.html",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/proof.html",
+   "family": "other:proof.html",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/resources.html",
+   "family": "other:resources.html",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/responsible-disclosure.html",
+   "family": "other:responsible-disclosure.html",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/services.html",
+   "family": "other:services.html",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/sitemap-page.html",
+   "family": "other:sitemap-page.html",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/solutions.html",
+   "family": "other:solutions.html",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/status.html",
+   "family": "trust-legal",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/support.html",
+   "family": "other:support.html",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/terms.html",
+   "family": "trust-legal",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/trust.html",
+   "family": "other:trust.html",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/partners/mssp.html",
+   "family": "other:partners",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/partners/resellers-distributors.html",
+   "family": "other:partners",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/partners/technology-alliances.html",
+   "family": "other:partners",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/blog/cryptographic-inventory-where-rsa-hides.html",
+   "family": "blog",
+   "lang": "en",
+   "media": [
+    "/assets/img/blog-rsa-hides-1152.webp",
+    "/assets/img/blog-rsa-hides.webp"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 2
+  },
+  {
+   "page": "/en/blog/law-05-20-vital-operator-proof.html",
+   "family": "blog",
+   "lang": "en",
+   "media": [
+    "/assets/img/blog-law-proof-1152.webp",
+    "/assets/img/blog-law-proof.webp"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 2
+  },
+  {
+   "page": "/en/blog/morocco-09-08-personal-data-security.html",
+   "family": "blog",
+   "lang": "en",
+   "media": [
+    "/assets/img/blog-morocco-data-1152.webp",
+    "/assets/img/blog-morocco-data.webp"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 2
+  },
+  {
+   "page": "/en/blog/morocco-outsourcing-article-12-controls.html",
+   "family": "blog",
+   "lang": "en",
+   "media": [
+    "/assets/img/blog-outsourcing-1152.webp",
+    "/assets/img/blog-outsourcing.webp"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 2
+  },
+  {
+   "page": "/en/blog/nist-ir-8547-what-changes.html",
+   "family": "blog",
+   "lang": "en",
+   "media": [
+    "/assets/img/blog-nist-8547-1152.webp",
+    "/assets/img/blog-nist-8547.webp"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 2
+  },
+  {
+   "page": "/en/blog/passi-how-to-verify-a-security-provider.html",
+   "family": "blog",
+   "lang": "en",
+   "media": [
+    "/assets/img/blog-passi-verify-1152.webp",
+    "/assets/img/blog-passi-verify.webp"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 2
+  },
+  {
+   "page": "/en/blog/ransomware-defense-fundamentals.html",
+   "family": "blog",
+   "lang": "en",
+   "media": [
+    "/assets/img/blog-ransomware-1152.webp",
+    "/assets/img/blog-ransomware.webp"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 2
+  },
+  {
+   "page": "/en/blog/zero-trust-five-phases.html",
+   "family": "blog",
+   "lang": "en",
+   "media": [
+    "/assets/img/blog-zero-trust-1152.webp",
+    "/assets/img/blog-zero-trust.webp"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 2
+  },
+  {
+   "page": "/en/pqc/ai.html",
+   "family": "pqc-knowledge",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/pqc/algorithms.html",
+   "family": "pqc-knowledge",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/pqc/cloud.html",
+   "family": "pqc-knowledge",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/pqc/energy.html",
+   "family": "pqc-knowledge",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/pqc/faq.html",
+   "family": "pqc-knowledge",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/pqc/finserv.html",
+   "family": "pqc-knowledge",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/pqc/healthcare.html",
+   "family": "pqc-knowledge",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/pqc/regulatory.html",
+   "family": "pqc-knowledge",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/pqc/roadmap.html",
+   "family": "pqc-knowledge",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/pqc/standards.html",
+   "family": "pqc-knowledge",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/pqc/timeline.html",
+   "family": "pqc-knowledge",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/pqc/tutorial.html",
+   "family": "pqc-knowledge",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/ai-gateway.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/ai-runtime-security.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/ai-security.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/ai-spm.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/api-security.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/attack-surface-management.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/casb.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/ciem.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/cloud-security.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/cnapp.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/cspm.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/cwpp.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/ddos-protection.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/dlp.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/dns-protection.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/edr.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/email-security.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/endpoint-xdr.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/epp.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/iam.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/identity-security.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/itdr.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/kubernetes-container-security.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/network-security.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/ngfw.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/pam.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/post-quantum-scanner.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/sase-zero-trust.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/sase.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/sd-wan.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/secrets-management.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/security-operations.html",
+   "family": "trust-legal",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/siem.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/soar.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/threat-intelligence.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/vulnerability-management.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/waf.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/xdr.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/products/ztna.html",
+   "family": "other:products",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/industries/education.html",
+   "family": "industries",
+   "lang": "en",
+   "media": [
+    "/assets/img/ind-education-640.jpg",
+    "/assets/img/ind-education-960.jpg",
+    "/assets/img/ind-education.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/industries/energy-utilities.html",
+   "family": "industries",
+   "lang": "en",
+   "media": [
+    "/assets/img/ind-energy-utilities-640.jpg",
+    "/assets/img/ind-energy-utilities-960.jpg",
+    "/assets/img/ind-energy-utilities.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/industries/financial-services.html",
+   "family": "industries",
+   "lang": "en",
+   "media": [
+    "/assets/img/ind-financial-services-640.jpg",
+    "/assets/img/ind-financial-services-960.jpg",
+    "/assets/img/ind-financial-services.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/industries/healthcare.html",
+   "family": "industries",
+   "lang": "en",
+   "media": [
+    "/assets/img/ind-healthcare-640.jpg",
+    "/assets/img/ind-healthcare-960.jpg",
+    "/assets/img/ind-healthcare.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/industries/manufacturing.html",
+   "family": "industries",
+   "lang": "en",
+   "media": [
+    "/assets/img/ind-manufacturing-640.jpg",
+    "/assets/img/ind-manufacturing-960.jpg",
+    "/assets/img/ind-manufacturing.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/industries/public-sector.html",
+   "family": "industries",
+   "lang": "en",
+   "media": [
+    "/assets/img/ind-public-sector-640.jpg",
+    "/assets/img/ind-public-sector-960.jpg",
+    "/assets/img/ind-public-sector.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/industries/retail-ecommerce.html",
+   "family": "industries",
+   "lang": "en",
+   "media": [
+    "/assets/img/ind-retail-ecommerce-640.jpg",
+    "/assets/img/ind-retail-ecommerce-960.jpg",
+    "/assets/img/ind-retail-ecommerce.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/industries/small-medium-business.html",
+   "family": "industries",
+   "lang": "en",
+   "media": [
+    "/assets/img/ind-small-medium-business-640.jpg",
+    "/assets/img/ind-small-medium-business-960.jpg",
+    "/assets/img/ind-small-medium-business.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/industries/transportation-logistics.html",
+   "family": "industries",
+   "lang": "en",
+   "media": [
+    "/assets/img/ind-transportation-logistics-640.jpg",
+    "/assets/img/ind-transportation-logistics-960.jpg",
+    "/assets/img/ind-transportation-logistics.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/resources/glossary/apt.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-threat-640.jpg",
+    "/assets/img/cat-threat-960.jpg",
+    "/assets/img/cat-threat.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/attack-surface.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-architecture-640.jpg",
+    "/assets/img/cat-architecture-960.jpg",
+    "/assets/img/cat-architecture.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/bec.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-threat-640.jpg",
+    "/assets/img/cat-threat-960.jpg",
+    "/assets/img/cat-threat.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/botnet.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-threat-640.jpg",
+    "/assets/img/cat-threat-960.jpg",
+    "/assets/img/cat-threat.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/casb.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-cloud-640.jpg",
+    "/assets/img/cat-cloud-960.jpg",
+    "/assets/img/cat-cloud.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/cbom.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-cryptography-640.jpg",
+    "/assets/img/cat-cryptography-960.jpg",
+    "/assets/img/cat-cryptography.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/ciem.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-cloud-640.jpg",
+    "/assets/img/cat-cloud-960.jpg",
+    "/assets/img/cat-cloud.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/cnapp.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-cloud-640.jpg",
+    "/assets/img/cat-cloud-960.jpg",
+    "/assets/img/cat-cloud.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/credential-stuffing.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-threat-640.jpg",
+    "/assets/img/cat-threat-960.jpg",
+    "/assets/img/cat-threat.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/cryptographic-agility.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-cryptography-640.jpg",
+    "/assets/img/cat-cryptography-960.jpg",
+    "/assets/img/cat-cryptography.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/cspm.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-cloud-640.jpg",
+    "/assets/img/cat-cloud-960.jpg",
+    "/assets/img/cat-cloud.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/cwpp.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-cloud-640.jpg",
+    "/assets/img/cat-cloud-960.jpg",
+    "/assets/img/cat-cloud.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/ddos.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-network-640.jpg",
+    "/assets/img/cat-network-960.jpg",
+    "/assets/img/cat-network.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/dlp.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-data-640.jpg",
+    "/assets/img/cat-data-960.jpg",
+    "/assets/img/cat-data.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/edr.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-endpoint-640.jpg",
+    "/assets/img/cat-endpoint-960.jpg",
+    "/assets/img/cat-endpoint.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/epp.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-endpoint-640.jpg",
+    "/assets/img/cat-endpoint-960.jpg",
+    "/assets/img/cat-endpoint.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/fwaas.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-network-640.jpg",
+    "/assets/img/cat-network-960.jpg",
+    "/assets/img/cat-network.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/harvest-now-decrypt-later.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-cryptography-640.jpg",
+    "/assets/img/cat-cryptography-960.jpg",
+    "/assets/img/cat-cryptography.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/iam.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-identity-640.jpg",
+    "/assets/img/cat-identity-960.jpg",
+    "/assets/img/cat-identity.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/ids-ips.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-network-640.jpg",
+    "/assets/img/cat-network-960.jpg",
+    "/assets/img/cat-network.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/itdr.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-identity-640.jpg",
+    "/assets/img/cat-identity-960.jpg",
+    "/assets/img/cat-identity.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/mdr.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-operations-640.jpg",
+    "/assets/img/cat-operations-960.jpg",
+    "/assets/img/cat-operations.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/mfa.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-identity-640.jpg",
+    "/assets/img/cat-identity-960.jpg",
+    "/assets/img/cat-identity.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/mitre-attck.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-architecture-640.jpg",
+    "/assets/img/cat-architecture-960.jpg",
+    "/assets/img/cat-architecture.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/ml-kem.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-cryptography-640.jpg",
+    "/assets/img/cat-cryptography-960.jpg",
+    "/assets/img/cat-cryptography.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/mssp.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-operations-640.jpg",
+    "/assets/img/cat-operations-960.jpg",
+    "/assets/img/cat-operations.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/ngfw.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-network-640.jpg",
+    "/assets/img/cat-network-960.jpg",
+    "/assets/img/cat-network.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/nist-ir-8547.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-cryptography-640.jpg",
+    "/assets/img/cat-cryptography-960.jpg",
+    "/assets/img/cat-cryptography.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/owasp-top-10.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-architecture-640.jpg",
+    "/assets/img/cat-architecture-960.jpg",
+    "/assets/img/cat-architecture.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/pam.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-identity-640.jpg",
+    "/assets/img/cat-identity-960.jpg",
+    "/assets/img/cat-identity.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/phishing.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-threat-640.jpg",
+    "/assets/img/cat-threat-960.jpg",
+    "/assets/img/cat-threat.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/post-quantum-cryptography.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-cryptography-640.jpg",
+    "/assets/img/cat-cryptography-960.jpg",
+    "/assets/img/cat-cryptography.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/ransomware.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-threat-640.jpg",
+    "/assets/img/cat-threat-960.jpg",
+    "/assets/img/cat-threat.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/sase.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-architecture-640.jpg",
+    "/assets/img/cat-architecture-960.jpg",
+    "/assets/img/cat-architecture.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/sd-wan.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-network-640.jpg",
+    "/assets/img/cat-network-960.jpg",
+    "/assets/img/cat-network.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/siem.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-operations-640.jpg",
+    "/assets/img/cat-operations-960.jpg",
+    "/assets/img/cat-operations.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/soar.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-operations-640.jpg",
+    "/assets/img/cat-operations-960.jpg",
+    "/assets/img/cat-operations.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/soc.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-operations-640.jpg",
+    "/assets/img/cat-operations-960.jpg",
+    "/assets/img/cat-operations.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/sql-injection.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-architecture-640.jpg",
+    "/assets/img/cat-architecture-960.jpg",
+    "/assets/img/cat-architecture.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/sse.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-architecture-640.jpg",
+    "/assets/img/cat-architecture-960.jpg",
+    "/assets/img/cat-architecture.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/sso.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-identity-640.jpg",
+    "/assets/img/cat-identity-960.jpg",
+    "/assets/img/cat-identity.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/supply-chain-attack.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-threat-640.jpg",
+    "/assets/img/cat-threat-960.jpg",
+    "/assets/img/cat-threat.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/swg.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-identity-640.jpg",
+    "/assets/img/cat-identity-960.jpg",
+    "/assets/img/cat-identity.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/threat-intelligence.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-operations-640.jpg",
+    "/assets/img/cat-operations-960.jpg",
+    "/assets/img/cat-operations.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/vpn.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-identity-640.jpg",
+    "/assets/img/cat-identity-960.jpg",
+    "/assets/img/cat-identity.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/waf.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-architecture-640.jpg",
+    "/assets/img/cat-architecture-960.jpg",
+    "/assets/img/cat-architecture.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/xdr.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-operations-640.jpg",
+    "/assets/img/cat-operations-960.jpg",
+    "/assets/img/cat-operations.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/zero-day.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-threat-640.jpg",
+    "/assets/img/cat-threat-960.jpg",
+    "/assets/img/cat-threat.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/zero-trust.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-architecture-640.jpg",
+    "/assets/img/cat-architecture-960.jpg",
+    "/assets/img/cat-architecture.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/resources/glossary/ztna.html",
+   "family": "glossary",
+   "lang": "en",
+   "media": [
+    "/assets/img/cat-identity-640.jpg",
+    "/assets/img/cat-identity-960.jpg",
+    "/assets/img/cat-identity.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/en/solutions/cloud-migration-security.html",
+   "family": "solutions-platform",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/solutions/hybrid-workforce-security.html",
+   "family": "solutions-platform",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/solutions/ot-industrial-security.html",
+   "family": "solutions-platform",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/solutions/ransomware-defense.html",
+   "family": "solutions-platform",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/solutions/sase-adoption.html",
+   "family": "solutions-platform",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/solutions/secure-ai-adoption.html",
+   "family": "solutions-platform",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/solutions/soc-modernization.html",
+   "family": "solutions-platform",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/solutions/zero-trust-transformation.html",
+   "family": "solutions-platform",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/services/compromise-assessment.html",
+   "family": "services",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/services/incident-response.html",
+   "family": "services",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/services/mdr.html",
+   "family": "services",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/services/penetration-testing.html",
+   "family": "services",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/services/pqc-readiness.html",
+   "family": "services",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/services/red-team.html",
+   "family": "services",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/services/security-awareness-training.html",
+   "family": "services",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/services/soc-assessment.html",
+   "family": "services",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/services/tabletop-exercises.html",
+   "family": "services",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/en/services/virtual-ciso.html",
+   "family": "services",
+   "lang": "en",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/about.html",
+   "family": "company",
+   "lang": "fr",
+   "media": [
+    "/assets/img/company-about-640.jpg",
+    "/assets/img/company-about-960.jpg",
+    "/assets/img/company-about.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/blog.html",
+   "family": "other:blog.html",
+   "lang": "fr",
+   "media": [
+    "/assets/cache/still-quantum-01-bd28fd93e4.jpg",
+    "/assets/cache/still-quantum-01-card-dff1e29485.webp",
+    "/assets/img/blog-law-proof-1152.webp",
+    "/assets/img/blog-law-proof.webp",
+    "/assets/img/blog-morocco-data-1152.webp",
+    "/assets/img/blog-morocco-data.webp",
+    "/assets/img/blog-nist-8547-1152.webp",
+    "/assets/img/blog-nist-8547.webp",
+    "/assets/img/blog-outsourcing-1152.webp",
+    "/assets/img/blog-outsourcing.webp",
+    "/assets/img/blog-passi-verify-1152.webp",
+    "/assets/img/blog-passi-verify.webp",
+    "/assets/img/blog-ransomware-1152.webp",
+    "/assets/img/blog-ransomware.webp",
+    "/assets/img/blog-rsa-hides-1152.webp",
+    "/assets/img/blog-rsa-hides.webp",
+    "/assets/img/blog-zero-trust-1152.webp",
+    "/assets/img/blog-zero-trust.webp"
+   ],
+   "n_img": 9,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 18
+  },
+  {
+   "page": "/fr/careers.html",
+   "family": "other:careers.html",
+   "lang": "fr",
+   "media": [
+    "/assets/img/careers-hero-640.jpg",
+    "/assets/img/careers-hero-960.jpg",
+    "/assets/img/careers-hero.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/changelog.html",
+   "family": "other:changelog.html",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/compliance.html",
+   "family": "trust-legal",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/contact.html",
+   "family": "other:contact.html",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/crypto-intelligence.html",
+   "family": "other:crypto-intelligence.html",
+   "lang": "fr",
+   "media": [
+    "/assets/img/hero-datacenter-640.jpg",
+    "/assets/img/hero-datacenter-960.jpg",
+    "/assets/img/hero-datacenter.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/demo.html",
+   "family": "other:demo.html",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/design-system.html",
+   "family": "other:design-system.html",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/docs.html",
+   "family": "other:docs.html",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/events.html",
+   "family": "other:events.html",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/faq.html",
+   "family": "other:faq.html",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/get-started.html",
+   "family": "other:get-started.html",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/index.html",
+   "family": "homepage",
+   "lang": "fr",
+   "media": [
+    "/assets/cache/poster-real-systemtwo-792e4735f2.jpg",
+    "/assets/cache/real-systemtwo-b0bbc2ec9a.mp4",
+    "/assets/cache/still-fiber-01-7f1522b5ea.jpg",
+    "/assets/cache/still-fiber-02-a1ee4a17bf.jpg",
+    "/assets/cache/still-fiber-02-card-709d85922a.webp",
+    "/assets/cache/still-fiber-03-b67ad4fb87.jpg",
+    "/assets/cache/still-fiber-03-card-8190195b3a.webp",
+    "/assets/cache/still-systemtwo-02-card-72252bbda1.webp",
+    "/assets/cache/still-systemtwo-02-ed2cfe0741.jpg",
+    "/assets/img/band-join.jpg"
+   ],
+   "n_img": 5,
+   "n_video": 1,
+   "empty_alt": 0,
+   "n_media": 10
+  },
+  {
+   "page": "/fr/industries.html",
+   "family": "other:industries.html",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/leadership.html",
+   "family": "company",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/media-credits.html",
+   "family": "other:media-credits.html",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/method.html",
+   "family": "other:method.html",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/newsroom.html",
+   "family": "other:newsroom.html",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/partners.html",
+   "family": "other:partners.html",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/platform.html",
+   "family": "other:platform.html",
+   "lang": "fr",
+   "media": [
+    "/assets/img/platform-hero-640.jpg",
+    "/assets/img/platform-hero-960.jpg",
+    "/assets/img/platform-hero.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/pqc-assessment.html",
+   "family": "other:pqc-assessment.html",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/pqc-scan.html",
+   "family": "other:pqc-scan.html",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/pqc.html",
+   "family": "other:pqc.html",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/press.html",
+   "family": "other:press.html",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/pricing.html",
+   "family": "pricing",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/privacy.html",
+   "family": "trust-legal",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products.html",
+   "family": "other:products.html",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/proof.html",
+   "family": "other:proof.html",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/resources.html",
+   "family": "other:resources.html",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/responsible-disclosure.html",
+   "family": "other:responsible-disclosure.html",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/services.html",
+   "family": "other:services.html",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/sitemap-page.html",
+   "family": "other:sitemap-page.html",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/solutions.html",
+   "family": "other:solutions.html",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/status.html",
+   "family": "trust-legal",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/support.html",
+   "family": "other:support.html",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/terms.html",
+   "family": "trust-legal",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/trust.html",
+   "family": "other:trust.html",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/partners/mssp.html",
+   "family": "other:partners",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/partners/resellers-distributors.html",
+   "family": "other:partners",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/partners/technology-alliances.html",
+   "family": "other:partners",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/blog/cryptographic-inventory-where-rsa-hides.html",
+   "family": "blog",
+   "lang": "fr",
+   "media": [
+    "/assets/img/blog-rsa-hides-1152.webp",
+    "/assets/img/blog-rsa-hides.webp"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 2
+  },
+  {
+   "page": "/fr/blog/law-05-20-vital-operator-proof.html",
+   "family": "blog",
+   "lang": "fr",
+   "media": [
+    "/assets/img/blog-law-proof-1152.webp",
+    "/assets/img/blog-law-proof.webp"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 2
+  },
+  {
+   "page": "/fr/blog/morocco-09-08-personal-data-security.html",
+   "family": "blog",
+   "lang": "fr",
+   "media": [
+    "/assets/img/blog-morocco-data-1152.webp",
+    "/assets/img/blog-morocco-data.webp"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 2
+  },
+  {
+   "page": "/fr/blog/morocco-outsourcing-article-12-controls.html",
+   "family": "blog",
+   "lang": "fr",
+   "media": [
+    "/assets/img/blog-outsourcing-1152.webp",
+    "/assets/img/blog-outsourcing.webp"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 2
+  },
+  {
+   "page": "/fr/blog/nist-ir-8547-what-changes.html",
+   "family": "blog",
+   "lang": "fr",
+   "media": [
+    "/assets/img/blog-nist-8547-1152.webp",
+    "/assets/img/blog-nist-8547.webp"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 2
+  },
+  {
+   "page": "/fr/blog/passi-how-to-verify-a-security-provider.html",
+   "family": "blog",
+   "lang": "fr",
+   "media": [
+    "/assets/img/blog-passi-verify-1152.webp",
+    "/assets/img/blog-passi-verify.webp"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 2
+  },
+  {
+   "page": "/fr/blog/ransomware-defense-fundamentals.html",
+   "family": "blog",
+   "lang": "fr",
+   "media": [
+    "/assets/img/blog-ransomware-1152.webp",
+    "/assets/img/blog-ransomware.webp"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 2
+  },
+  {
+   "page": "/fr/blog/zero-trust-five-phases.html",
+   "family": "blog",
+   "lang": "fr",
+   "media": [
+    "/assets/img/blog-zero-trust-1152.webp",
+    "/assets/img/blog-zero-trust.webp"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 2
+  },
+  {
+   "page": "/fr/pqc/ai.html",
+   "family": "pqc-knowledge",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/pqc/algorithms.html",
+   "family": "pqc-knowledge",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/pqc/cloud.html",
+   "family": "pqc-knowledge",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/pqc/energy.html",
+   "family": "pqc-knowledge",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/pqc/faq.html",
+   "family": "pqc-knowledge",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/pqc/finserv.html",
+   "family": "pqc-knowledge",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/pqc/healthcare.html",
+   "family": "pqc-knowledge",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/pqc/regulatory.html",
+   "family": "pqc-knowledge",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/pqc/roadmap.html",
+   "family": "pqc-knowledge",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/pqc/standards.html",
+   "family": "pqc-knowledge",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/pqc/timeline.html",
+   "family": "pqc-knowledge",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/pqc/tutorial.html",
+   "family": "pqc-knowledge",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/ai-gateway.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/ai-runtime-security.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/ai-security.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/ai-spm.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/api-security.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/attack-surface-management.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/casb.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/ciem.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/cloud-security.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/cnapp.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/cspm.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/cwpp.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/ddos-protection.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/dlp.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/dns-protection.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/edr.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/email-security.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/endpoint-xdr.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/epp.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/iam.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/identity-security.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/itdr.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/kubernetes-container-security.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/network-security.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/ngfw.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/pam.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/post-quantum-scanner.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/sase-zero-trust.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/sase.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/sd-wan.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/secrets-management.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/security-operations.html",
+   "family": "trust-legal",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/siem.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/soar.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/threat-intelligence.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/vulnerability-management.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/waf.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/xdr.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/products/ztna.html",
+   "family": "other:products",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/industries/education.html",
+   "family": "industries",
+   "lang": "fr",
+   "media": [
+    "/assets/img/ind-education-640.jpg",
+    "/assets/img/ind-education-960.jpg",
+    "/assets/img/ind-education.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/industries/energy-utilities.html",
+   "family": "industries",
+   "lang": "fr",
+   "media": [
+    "/assets/img/ind-energy-utilities-640.jpg",
+    "/assets/img/ind-energy-utilities-960.jpg",
+    "/assets/img/ind-energy-utilities.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/industries/financial-services.html",
+   "family": "industries",
+   "lang": "fr",
+   "media": [
+    "/assets/img/ind-financial-services-640.jpg",
+    "/assets/img/ind-financial-services-960.jpg",
+    "/assets/img/ind-financial-services.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/industries/healthcare.html",
+   "family": "industries",
+   "lang": "fr",
+   "media": [
+    "/assets/img/ind-healthcare-640.jpg",
+    "/assets/img/ind-healthcare-960.jpg",
+    "/assets/img/ind-healthcare.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/industries/manufacturing.html",
+   "family": "industries",
+   "lang": "fr",
+   "media": [
+    "/assets/img/ind-manufacturing-640.jpg",
+    "/assets/img/ind-manufacturing-960.jpg",
+    "/assets/img/ind-manufacturing.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/industries/public-sector.html",
+   "family": "industries",
+   "lang": "fr",
+   "media": [
+    "/assets/img/ind-public-sector-640.jpg",
+    "/assets/img/ind-public-sector-960.jpg",
+    "/assets/img/ind-public-sector.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/industries/retail-ecommerce.html",
+   "family": "industries",
+   "lang": "fr",
+   "media": [
+    "/assets/img/ind-retail-ecommerce-640.jpg",
+    "/assets/img/ind-retail-ecommerce-960.jpg",
+    "/assets/img/ind-retail-ecommerce.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/industries/small-medium-business.html",
+   "family": "industries",
+   "lang": "fr",
+   "media": [
+    "/assets/img/ind-small-medium-business-640.jpg",
+    "/assets/img/ind-small-medium-business-960.jpg",
+    "/assets/img/ind-small-medium-business.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/industries/transportation-logistics.html",
+   "family": "industries",
+   "lang": "fr",
+   "media": [
+    "/assets/img/ind-transportation-logistics-640.jpg",
+    "/assets/img/ind-transportation-logistics-960.jpg",
+    "/assets/img/ind-transportation-logistics.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/resources/glossary/apt.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-threat-640.jpg",
+    "/assets/img/cat-threat-960.jpg",
+    "/assets/img/cat-threat.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/attack-surface.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-architecture-640.jpg",
+    "/assets/img/cat-architecture-960.jpg",
+    "/assets/img/cat-architecture.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/bec.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-threat-640.jpg",
+    "/assets/img/cat-threat-960.jpg",
+    "/assets/img/cat-threat.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/botnet.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-threat-640.jpg",
+    "/assets/img/cat-threat-960.jpg",
+    "/assets/img/cat-threat.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/casb.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-cloud-640.jpg",
+    "/assets/img/cat-cloud-960.jpg",
+    "/assets/img/cat-cloud.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/cbom.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-cryptography-640.jpg",
+    "/assets/img/cat-cryptography-960.jpg",
+    "/assets/img/cat-cryptography.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/ciem.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-cloud-640.jpg",
+    "/assets/img/cat-cloud-960.jpg",
+    "/assets/img/cat-cloud.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/cnapp.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-cloud-640.jpg",
+    "/assets/img/cat-cloud-960.jpg",
+    "/assets/img/cat-cloud.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/credential-stuffing.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-threat-640.jpg",
+    "/assets/img/cat-threat-960.jpg",
+    "/assets/img/cat-threat.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/cryptographic-agility.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-cryptography-640.jpg",
+    "/assets/img/cat-cryptography-960.jpg",
+    "/assets/img/cat-cryptography.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/cspm.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-cloud-640.jpg",
+    "/assets/img/cat-cloud-960.jpg",
+    "/assets/img/cat-cloud.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/cwpp.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-cloud-640.jpg",
+    "/assets/img/cat-cloud-960.jpg",
+    "/assets/img/cat-cloud.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/ddos.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-network-640.jpg",
+    "/assets/img/cat-network-960.jpg",
+    "/assets/img/cat-network.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/dlp.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-data-640.jpg",
+    "/assets/img/cat-data-960.jpg",
+    "/assets/img/cat-data.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/edr.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-endpoint-640.jpg",
+    "/assets/img/cat-endpoint-960.jpg",
+    "/assets/img/cat-endpoint.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/epp.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-endpoint-640.jpg",
+    "/assets/img/cat-endpoint-960.jpg",
+    "/assets/img/cat-endpoint.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/fwaas.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-network-640.jpg",
+    "/assets/img/cat-network-960.jpg",
+    "/assets/img/cat-network.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/harvest-now-decrypt-later.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-cryptography-640.jpg",
+    "/assets/img/cat-cryptography-960.jpg",
+    "/assets/img/cat-cryptography.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/iam.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-identity-640.jpg",
+    "/assets/img/cat-identity-960.jpg",
+    "/assets/img/cat-identity.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/ids-ips.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-network-640.jpg",
+    "/assets/img/cat-network-960.jpg",
+    "/assets/img/cat-network.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/itdr.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-identity-640.jpg",
+    "/assets/img/cat-identity-960.jpg",
+    "/assets/img/cat-identity.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/mdr.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-operations-640.jpg",
+    "/assets/img/cat-operations-960.jpg",
+    "/assets/img/cat-operations.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/mfa.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-identity-640.jpg",
+    "/assets/img/cat-identity-960.jpg",
+    "/assets/img/cat-identity.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/mitre-attck.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-architecture-640.jpg",
+    "/assets/img/cat-architecture-960.jpg",
+    "/assets/img/cat-architecture.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/ml-kem.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-cryptography-640.jpg",
+    "/assets/img/cat-cryptography-960.jpg",
+    "/assets/img/cat-cryptography.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/mssp.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-operations-640.jpg",
+    "/assets/img/cat-operations-960.jpg",
+    "/assets/img/cat-operations.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/ngfw.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-network-640.jpg",
+    "/assets/img/cat-network-960.jpg",
+    "/assets/img/cat-network.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/nist-ir-8547.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-cryptography-640.jpg",
+    "/assets/img/cat-cryptography-960.jpg",
+    "/assets/img/cat-cryptography.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/owasp-top-10.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-architecture-640.jpg",
+    "/assets/img/cat-architecture-960.jpg",
+    "/assets/img/cat-architecture.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/pam.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-identity-640.jpg",
+    "/assets/img/cat-identity-960.jpg",
+    "/assets/img/cat-identity.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/phishing.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-threat-640.jpg",
+    "/assets/img/cat-threat-960.jpg",
+    "/assets/img/cat-threat.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/post-quantum-cryptography.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-cryptography-640.jpg",
+    "/assets/img/cat-cryptography-960.jpg",
+    "/assets/img/cat-cryptography.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/ransomware.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-threat-640.jpg",
+    "/assets/img/cat-threat-960.jpg",
+    "/assets/img/cat-threat.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/sase.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-architecture-640.jpg",
+    "/assets/img/cat-architecture-960.jpg",
+    "/assets/img/cat-architecture.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/sd-wan.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-network-640.jpg",
+    "/assets/img/cat-network-960.jpg",
+    "/assets/img/cat-network.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/siem.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-operations-640.jpg",
+    "/assets/img/cat-operations-960.jpg",
+    "/assets/img/cat-operations.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/soar.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-operations-640.jpg",
+    "/assets/img/cat-operations-960.jpg",
+    "/assets/img/cat-operations.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/soc.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-operations-640.jpg",
+    "/assets/img/cat-operations-960.jpg",
+    "/assets/img/cat-operations.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/sql-injection.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-architecture-640.jpg",
+    "/assets/img/cat-architecture-960.jpg",
+    "/assets/img/cat-architecture.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/sse.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-architecture-640.jpg",
+    "/assets/img/cat-architecture-960.jpg",
+    "/assets/img/cat-architecture.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/sso.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-identity-640.jpg",
+    "/assets/img/cat-identity-960.jpg",
+    "/assets/img/cat-identity.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/supply-chain-attack.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-threat-640.jpg",
+    "/assets/img/cat-threat-960.jpg",
+    "/assets/img/cat-threat.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/swg.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-identity-640.jpg",
+    "/assets/img/cat-identity-960.jpg",
+    "/assets/img/cat-identity.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/threat-intelligence.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-operations-640.jpg",
+    "/assets/img/cat-operations-960.jpg",
+    "/assets/img/cat-operations.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/vpn.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-identity-640.jpg",
+    "/assets/img/cat-identity-960.jpg",
+    "/assets/img/cat-identity.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/waf.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-architecture-640.jpg",
+    "/assets/img/cat-architecture-960.jpg",
+    "/assets/img/cat-architecture.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/xdr.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-operations-640.jpg",
+    "/assets/img/cat-operations-960.jpg",
+    "/assets/img/cat-operations.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/zero-day.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-threat-640.jpg",
+    "/assets/img/cat-threat-960.jpg",
+    "/assets/img/cat-threat.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/zero-trust.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-architecture-640.jpg",
+    "/assets/img/cat-architecture-960.jpg",
+    "/assets/img/cat-architecture.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/resources/glossary/ztna.html",
+   "family": "glossary",
+   "lang": "fr",
+   "media": [
+    "/assets/img/cat-identity-640.jpg",
+    "/assets/img/cat-identity-960.jpg",
+    "/assets/img/cat-identity.jpg"
+   ],
+   "n_img": 1,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 3
+  },
+  {
+   "page": "/fr/solutions/cloud-migration-security.html",
+   "family": "solutions-platform",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/solutions/hybrid-workforce-security.html",
+   "family": "solutions-platform",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/solutions/ot-industrial-security.html",
+   "family": "solutions-platform",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/solutions/ransomware-defense.html",
+   "family": "solutions-platform",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/solutions/sase-adoption.html",
+   "family": "solutions-platform",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/solutions/secure-ai-adoption.html",
+   "family": "solutions-platform",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/solutions/soc-modernization.html",
+   "family": "solutions-platform",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/solutions/zero-trust-transformation.html",
+   "family": "solutions-platform",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/services/compromise-assessment.html",
+   "family": "services",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/services/incident-response.html",
+   "family": "services",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/services/mdr.html",
+   "family": "services",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/services/penetration-testing.html",
+   "family": "services",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/services/pqc-readiness.html",
+   "family": "services",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/services/red-team.html",
+   "family": "services",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/services/security-awareness-training.html",
+   "family": "services",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/services/soc-assessment.html",
+   "family": "services",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/services/tabletop-exercises.html",
+   "family": "services",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  },
+  {
+   "page": "/fr/services/virtual-ciso.html",
+   "family": "services",
+   "lang": "fr",
+   "media": [],
+   "n_img": 0,
+   "n_video": 0,
+   "empty_alt": 0,
+   "n_media": 0
+  }
+ ],
+ "assets": {
+  "/assets/cache/poster-real-systemtwo-792e4735f2.jpg": {
+   "path": "/assets/cache/poster-real-systemtwo-792e4735f2.jpg",
+   "exists": true,
+   "bytes": 79634,
+   "w": 1152,
+   "h": 720,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/index.html",
+    "/fr/index.html"
+   ],
+   "in_css": false,
+   "classification": "brand/static"
+  },
+  "/assets/cache/real-systemtwo-b0bbc2ec9a.mp4": {
+   "path": "/assets/cache/real-systemtwo-b0bbc2ec9a.mp4",
+   "exists": true,
+   "bytes": 1016756,
+   "w": 1280,
+   "h": 720,
+   "dur": 12.012,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/index.html",
+    "/fr/index.html"
+   ],
+   "in_css": false,
+   "classification": "brand/static"
+  },
+  "/assets/cache/still-fiber-01-7f1522b5ea.jpg": {
+   "path": "/assets/cache/still-fiber-01-7f1522b5ea.jpg",
+   "exists": true,
+   "bytes": 29213,
+   "w": 1152,
+   "h": 720,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/index.html",
+    "/fr/index.html"
+   ],
+   "in_css": false,
+   "classification": "brand/static"
+  },
+  "/assets/cache/still-fiber-02-a1ee4a17bf.jpg": {
+   "path": "/assets/cache/still-fiber-02-a1ee4a17bf.jpg",
+   "exists": true,
+   "bytes": 26428,
+   "w": 1152,
+   "h": 720,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/index.html",
+    "/fr/index.html"
+   ],
+   "in_css": false,
+   "classification": "brand/static"
+  },
+  "/assets/cache/still-fiber-02-card-709d85922a.webp": {
+   "path": "/assets/cache/still-fiber-02-card-709d85922a.webp",
+   "exists": true,
+   "bytes": 12104,
+   "w": 640,
+   "h": 1134,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/index.html",
+    "/fr/index.html"
+   ],
+   "in_css": false,
+   "classification": "brand/static"
+  },
+  "/assets/cache/still-fiber-03-b67ad4fb87.jpg": {
+   "path": "/assets/cache/still-fiber-03-b67ad4fb87.jpg",
+   "exists": true,
+   "bytes": 26187,
+   "w": 1152,
+   "h": 720,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/index.html",
+    "/fr/index.html"
+   ],
+   "in_css": false,
+   "classification": "brand/static"
+  },
+  "/assets/cache/still-fiber-03-card-8190195b3a.webp": {
+   "path": "/assets/cache/still-fiber-03-card-8190195b3a.webp",
+   "exists": true,
+   "bytes": 11790,
+   "w": 640,
+   "h": 1134,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/index.html",
+    "/fr/index.html"
+   ],
+   "in_css": false,
+   "classification": "brand/static"
+  },
+  "/assets/cache/still-quantum-01-bd28fd93e4.jpg": {
+   "path": "/assets/cache/still-quantum-01-bd28fd93e4.jpg",
+   "exists": true,
+   "bytes": 60999,
+   "w": 1152,
+   "h": 720,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/blog.html",
+    "/fr/blog.html"
+   ],
+   "in_css": false,
+   "classification": "brand/static"
+  },
+  "/assets/cache/still-quantum-01-card-dff1e29485.webp": {
+   "path": "/assets/cache/still-quantum-01-card-dff1e29485.webp",
+   "exists": true,
+   "bytes": 31676,
+   "w": 640,
+   "h": 1134,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/blog.html",
+    "/fr/blog.html"
+   ],
+   "in_css": false,
+   "classification": "brand/static"
+  },
+  "/assets/cache/still-systemtwo-02-card-72252bbda1.webp": {
+   "path": "/assets/cache/still-systemtwo-02-card-72252bbda1.webp",
+   "exists": true,
+   "bytes": 2518,
+   "w": 640,
+   "h": 1134,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/index.html",
+    "/fr/index.html"
+   ],
+   "in_css": false,
+   "classification": "brand/static"
+  },
+  "/assets/cache/still-systemtwo-02-ed2cfe0741.jpg": {
+   "path": "/assets/cache/still-systemtwo-02-ed2cfe0741.jpg",
+   "exists": true,
+   "bytes": 7404,
+   "w": 1152,
+   "h": 720,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/index.html",
+    "/fr/index.html"
+   ],
+   "in_css": false,
+   "classification": "brand/static"
+  },
+  "/assets/img/band-join.jpg": {
+   "path": "/assets/img/band-join.jpg",
+   "exists": true,
+   "bytes": 358699,
+   "w": 1920,
+   "h": 724,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/index.html",
+    "/fr/index.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:band (Ch111 généré)"
+  },
+  "/assets/img/blog-law-proof-1152.webp": {
+   "path": "/assets/img/blog-law-proof-1152.webp",
+   "exists": true,
+   "bytes": 296226,
+   "w": 1152,
+   "h": 1536,
+   "used_on_count": 4,
+   "used_on": [
+    "/en/blog.html",
+    "/en/blog/law-05-20-vital-operator-proof.html",
+    "/fr/blog.html",
+    "/fr/blog/law-05-20-vital-operator-proof.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:blog (Ch111 généré)"
+  },
+  "/assets/img/blog-law-proof.webp": {
+   "path": "/assets/img/blog-law-proof.webp",
+   "exists": true,
+   "bytes": 212318,
+   "w": 864,
+   "h": 1152,
+   "used_on_count": 4,
+   "used_on": [
+    "/en/blog.html",
+    "/en/blog/law-05-20-vital-operator-proof.html",
+    "/fr/blog.html",
+    "/fr/blog/law-05-20-vital-operator-proof.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:blog (Ch111 généré)"
+  },
+  "/assets/img/blog-morocco-data-1152.webp": {
+   "path": "/assets/img/blog-morocco-data-1152.webp",
+   "exists": true,
+   "bytes": 250458,
+   "w": 1152,
+   "h": 1536,
+   "used_on_count": 4,
+   "used_on": [
+    "/en/blog.html",
+    "/en/blog/morocco-09-08-personal-data-security.html",
+    "/fr/blog.html",
+    "/fr/blog/morocco-09-08-personal-data-security.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:blog (Ch111 généré)"
+  },
+  "/assets/img/blog-morocco-data.webp": {
+   "path": "/assets/img/blog-morocco-data.webp",
+   "exists": true,
+   "bytes": 178654,
+   "w": 864,
+   "h": 1152,
+   "used_on_count": 4,
+   "used_on": [
+    "/en/blog.html",
+    "/en/blog/morocco-09-08-personal-data-security.html",
+    "/fr/blog.html",
+    "/fr/blog/morocco-09-08-personal-data-security.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:blog (Ch111 généré)"
+  },
+  "/assets/img/blog-nist-8547-1152.webp": {
+   "path": "/assets/img/blog-nist-8547-1152.webp",
+   "exists": true,
+   "bytes": 202840,
+   "w": 1152,
+   "h": 1536,
+   "used_on_count": 4,
+   "used_on": [
+    "/en/blog.html",
+    "/en/blog/nist-ir-8547-what-changes.html",
+    "/fr/blog.html",
+    "/fr/blog/nist-ir-8547-what-changes.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:blog (Ch111 généré)"
+  },
+  "/assets/img/blog-nist-8547.webp": {
+   "path": "/assets/img/blog-nist-8547.webp",
+   "exists": true,
+   "bytes": 154426,
+   "w": 864,
+   "h": 1152,
+   "used_on_count": 4,
+   "used_on": [
+    "/en/blog.html",
+    "/en/blog/nist-ir-8547-what-changes.html",
+    "/fr/blog.html",
+    "/fr/blog/nist-ir-8547-what-changes.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:blog (Ch111 généré)"
+  },
+  "/assets/img/blog-outsourcing-1152.webp": {
+   "path": "/assets/img/blog-outsourcing-1152.webp",
+   "exists": true,
+   "bytes": 39684,
+   "w": 1152,
+   "h": 1536,
+   "used_on_count": 4,
+   "used_on": [
+    "/en/blog.html",
+    "/en/blog/morocco-outsourcing-article-12-controls.html",
+    "/fr/blog.html",
+    "/fr/blog/morocco-outsourcing-article-12-controls.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:blog (Ch111 généré)"
+  },
+  "/assets/img/blog-outsourcing.webp": {
+   "path": "/assets/img/blog-outsourcing.webp",
+   "exists": true,
+   "bytes": 32246,
+   "w": 864,
+   "h": 1152,
+   "used_on_count": 4,
+   "used_on": [
+    "/en/blog.html",
+    "/en/blog/morocco-outsourcing-article-12-controls.html",
+    "/fr/blog.html",
+    "/fr/blog/morocco-outsourcing-article-12-controls.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:blog (Ch111 généré)"
+  },
+  "/assets/img/blog-passi-verify-1152.webp": {
+   "path": "/assets/img/blog-passi-verify-1152.webp",
+   "exists": true,
+   "bytes": 155212,
+   "w": 1152,
+   "h": 1536,
+   "used_on_count": 4,
+   "used_on": [
+    "/en/blog.html",
+    "/en/blog/passi-how-to-verify-a-security-provider.html",
+    "/fr/blog.html",
+    "/fr/blog/passi-how-to-verify-a-security-provider.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:blog (Ch111 généré)"
+  },
+  "/assets/img/blog-passi-verify.webp": {
+   "path": "/assets/img/blog-passi-verify.webp",
+   "exists": true,
+   "bytes": 124698,
+   "w": 864,
+   "h": 1152,
+   "used_on_count": 4,
+   "used_on": [
+    "/en/blog.html",
+    "/en/blog/passi-how-to-verify-a-security-provider.html",
+    "/fr/blog.html",
+    "/fr/blog/passi-how-to-verify-a-security-provider.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:blog (Ch111 généré)"
+  },
+  "/assets/img/blog-ransomware-1152.webp": {
+   "path": "/assets/img/blog-ransomware-1152.webp",
+   "exists": true,
+   "bytes": 132390,
+   "w": 1152,
+   "h": 1536,
+   "used_on_count": 4,
+   "used_on": [
+    "/en/blog.html",
+    "/en/blog/ransomware-defense-fundamentals.html",
+    "/fr/blog.html",
+    "/fr/blog/ransomware-defense-fundamentals.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:blog (Ch111 généré)"
+  },
+  "/assets/img/blog-ransomware.webp": {
+   "path": "/assets/img/blog-ransomware.webp",
+   "exists": true,
+   "bytes": 110562,
+   "w": 864,
+   "h": 1152,
+   "used_on_count": 4,
+   "used_on": [
+    "/en/blog.html",
+    "/en/blog/ransomware-defense-fundamentals.html",
+    "/fr/blog.html",
+    "/fr/blog/ransomware-defense-fundamentals.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:blog (Ch111 généré)"
+  },
+  "/assets/img/blog-rsa-hides-1152.webp": {
+   "path": "/assets/img/blog-rsa-hides-1152.webp",
+   "exists": true,
+   "bytes": 130258,
+   "w": 1152,
+   "h": 1536,
+   "used_on_count": 4,
+   "used_on": [
+    "/en/blog.html",
+    "/en/blog/cryptographic-inventory-where-rsa-hides.html",
+    "/fr/blog.html",
+    "/fr/blog/cryptographic-inventory-where-rsa-hides.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:blog (Ch111 généré)"
+  },
+  "/assets/img/blog-rsa-hides.webp": {
+   "path": "/assets/img/blog-rsa-hides.webp",
+   "exists": true,
+   "bytes": 102694,
+   "w": 864,
+   "h": 1152,
+   "used_on_count": 4,
+   "used_on": [
+    "/en/blog.html",
+    "/en/blog/cryptographic-inventory-where-rsa-hides.html",
+    "/fr/blog.html",
+    "/fr/blog/cryptographic-inventory-where-rsa-hides.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:blog (Ch111 généré)"
+  },
+  "/assets/img/blog-zero-trust-1152.webp": {
+   "path": "/assets/img/blog-zero-trust-1152.webp",
+   "exists": true,
+   "bytes": 101434,
+   "w": 1152,
+   "h": 1536,
+   "used_on_count": 4,
+   "used_on": [
+    "/en/blog.html",
+    "/en/blog/zero-trust-five-phases.html",
+    "/fr/blog.html",
+    "/fr/blog/zero-trust-five-phases.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:blog (Ch111 généré)"
+  },
+  "/assets/img/blog-zero-trust.webp": {
+   "path": "/assets/img/blog-zero-trust.webp",
+   "exists": true,
+   "bytes": 77590,
+   "w": 864,
+   "h": 1152,
+   "used_on_count": 4,
+   "used_on": [
+    "/en/blog.html",
+    "/en/blog/zero-trust-five-phases.html",
+    "/fr/blog.html",
+    "/fr/blog/zero-trust-five-phases.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:blog (Ch111 généré)"
+  },
+  "/assets/img/careers-hero-640.jpg": {
+   "path": "/assets/img/careers-hero-640.jpg",
+   "exists": true,
+   "bytes": 22269,
+   "w": 640,
+   "h": 368,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/careers.html",
+    "/fr/careers.html"
+   ],
+   "in_css": false,
+   "classification": "brand/static"
+  },
+  "/assets/img/careers-hero-960.jpg": {
+   "path": "/assets/img/careers-hero-960.jpg",
+   "exists": true,
+   "bytes": 45831,
+   "w": 960,
+   "h": 552,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/careers.html",
+    "/fr/careers.html"
+   ],
+   "in_css": false,
+   "classification": "brand/static"
+  },
+  "/assets/img/careers-hero.jpg": {
+   "path": "/assets/img/careers-hero.jpg",
+   "exists": true,
+   "bytes": 178746,
+   "w": 1920,
+   "h": 1104,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/careers.html",
+    "/fr/careers.html"
+   ],
+   "in_css": false,
+   "classification": "brand/static"
+  },
+  "/assets/img/cat-architecture-640.jpg": {
+   "path": "/assets/img/cat-architecture-640.jpg",
+   "exists": true,
+   "bytes": 46137,
+   "w": 640,
+   "h": 368,
+   "used_on_count": 16,
+   "used_on": [
+    "/en/resources/glossary/attack-surface.html",
+    "/en/resources/glossary/mitre-attck.html",
+    "/en/resources/glossary/owasp-top-10.html",
+    "/en/resources/glossary/sase.html",
+    "/en/resources/glossary/sql-injection.html",
+    "/en/resources/glossary/sse.html",
+    "/en/resources/glossary/waf.html",
+    "/en/resources/glossary/zero-trust.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:cat (Ch111 généré)"
+  },
+  "/assets/img/cat-architecture-960.jpg": {
+   "path": "/assets/img/cat-architecture-960.jpg",
+   "exists": true,
+   "bytes": 97291,
+   "w": 960,
+   "h": 552,
+   "used_on_count": 16,
+   "used_on": [
+    "/en/resources/glossary/attack-surface.html",
+    "/en/resources/glossary/mitre-attck.html",
+    "/en/resources/glossary/owasp-top-10.html",
+    "/en/resources/glossary/sase.html",
+    "/en/resources/glossary/sql-injection.html",
+    "/en/resources/glossary/sse.html",
+    "/en/resources/glossary/waf.html",
+    "/en/resources/glossary/zero-trust.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:cat (Ch111 généré)"
+  },
+  "/assets/img/cat-architecture.jpg": {
+   "path": "/assets/img/cat-architecture.jpg",
+   "exists": true,
+   "bytes": 370861,
+   "w": 1920,
+   "h": 1104,
+   "used_on_count": 16,
+   "used_on": [
+    "/en/resources/glossary/attack-surface.html",
+    "/en/resources/glossary/mitre-attck.html",
+    "/en/resources/glossary/owasp-top-10.html",
+    "/en/resources/glossary/sase.html",
+    "/en/resources/glossary/sql-injection.html",
+    "/en/resources/glossary/sse.html",
+    "/en/resources/glossary/waf.html",
+    "/en/resources/glossary/zero-trust.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:cat (Ch111 généré)"
+  },
+  "/assets/img/cat-cloud-640.jpg": {
+   "path": "/assets/img/cat-cloud-640.jpg",
+   "exists": true,
+   "bytes": 27238,
+   "w": 640,
+   "h": 368,
+   "used_on_count": 10,
+   "used_on": [
+    "/en/resources/glossary/casb.html",
+    "/en/resources/glossary/ciem.html",
+    "/en/resources/glossary/cnapp.html",
+    "/en/resources/glossary/cspm.html",
+    "/en/resources/glossary/cwpp.html",
+    "/fr/resources/glossary/casb.html",
+    "/fr/resources/glossary/ciem.html",
+    "/fr/resources/glossary/cnapp.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:cat (Ch111 généré)"
+  },
+  "/assets/img/cat-cloud-960.jpg": {
+   "path": "/assets/img/cat-cloud-960.jpg",
+   "exists": true,
+   "bytes": 61889,
+   "w": 960,
+   "h": 552,
+   "used_on_count": 10,
+   "used_on": [
+    "/en/resources/glossary/casb.html",
+    "/en/resources/glossary/ciem.html",
+    "/en/resources/glossary/cnapp.html",
+    "/en/resources/glossary/cspm.html",
+    "/en/resources/glossary/cwpp.html",
+    "/fr/resources/glossary/casb.html",
+    "/fr/resources/glossary/ciem.html",
+    "/fr/resources/glossary/cnapp.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:cat (Ch111 généré)"
+  },
+  "/assets/img/cat-cloud.jpg": {
+   "path": "/assets/img/cat-cloud.jpg",
+   "exists": true,
+   "bytes": 251314,
+   "w": 1920,
+   "h": 1104,
+   "used_on_count": 10,
+   "used_on": [
+    "/en/resources/glossary/casb.html",
+    "/en/resources/glossary/ciem.html",
+    "/en/resources/glossary/cnapp.html",
+    "/en/resources/glossary/cspm.html",
+    "/en/resources/glossary/cwpp.html",
+    "/fr/resources/glossary/casb.html",
+    "/fr/resources/glossary/ciem.html",
+    "/fr/resources/glossary/cnapp.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:cat (Ch111 généré)"
+  },
+  "/assets/img/cat-cryptography-640.jpg": {
+   "path": "/assets/img/cat-cryptography-640.jpg",
+   "exists": true,
+   "bytes": 48624,
+   "w": 640,
+   "h": 368,
+   "used_on_count": 12,
+   "used_on": [
+    "/en/resources/glossary/cbom.html",
+    "/en/resources/glossary/cryptographic-agility.html",
+    "/en/resources/glossary/harvest-now-decrypt-later.html",
+    "/en/resources/glossary/ml-kem.html",
+    "/en/resources/glossary/nist-ir-8547.html",
+    "/en/resources/glossary/post-quantum-cryptography.html",
+    "/fr/resources/glossary/cbom.html",
+    "/fr/resources/glossary/cryptographic-agility.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:cat (Ch111 généré)"
+  },
+  "/assets/img/cat-cryptography-960.jpg": {
+   "path": "/assets/img/cat-cryptography-960.jpg",
+   "exists": true,
+   "bytes": 120236,
+   "w": 960,
+   "h": 552,
+   "used_on_count": 12,
+   "used_on": [
+    "/en/resources/glossary/cbom.html",
+    "/en/resources/glossary/cryptographic-agility.html",
+    "/en/resources/glossary/harvest-now-decrypt-later.html",
+    "/en/resources/glossary/ml-kem.html",
+    "/en/resources/glossary/nist-ir-8547.html",
+    "/en/resources/glossary/post-quantum-cryptography.html",
+    "/fr/resources/glossary/cbom.html",
+    "/fr/resources/glossary/cryptographic-agility.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:cat (Ch111 généré)"
+  },
+  "/assets/img/cat-cryptography.jpg": {
+   "path": "/assets/img/cat-cryptography.jpg",
+   "exists": true,
+   "bytes": 495546,
+   "w": 1920,
+   "h": 1104,
+   "used_on_count": 12,
+   "used_on": [
+    "/en/resources/glossary/cbom.html",
+    "/en/resources/glossary/cryptographic-agility.html",
+    "/en/resources/glossary/harvest-now-decrypt-later.html",
+    "/en/resources/glossary/ml-kem.html",
+    "/en/resources/glossary/nist-ir-8547.html",
+    "/en/resources/glossary/post-quantum-cryptography.html",
+    "/fr/resources/glossary/cbom.html",
+    "/fr/resources/glossary/cryptographic-agility.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:cat (Ch111 généré)"
+  },
+  "/assets/img/cat-data-640.jpg": {
+   "path": "/assets/img/cat-data-640.jpg",
+   "exists": true,
+   "bytes": 71289,
+   "w": 640,
+   "h": 368,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/resources/glossary/dlp.html",
+    "/fr/resources/glossary/dlp.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:cat (Ch111 généré)"
+  },
+  "/assets/img/cat-data-960.jpg": {
+   "path": "/assets/img/cat-data-960.jpg",
+   "exists": true,
+   "bytes": 163832,
+   "w": 960,
+   "h": 552,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/resources/glossary/dlp.html",
+    "/fr/resources/glossary/dlp.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:cat (Ch111 généré)"
+  },
+  "/assets/img/cat-data.jpg": {
+   "path": "/assets/img/cat-data.jpg",
+   "exists": true,
+   "bytes": 653748,
+   "w": 1920,
+   "h": 1104,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/resources/glossary/dlp.html",
+    "/fr/resources/glossary/dlp.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:cat (Ch111 généré)"
+  },
+  "/assets/img/cat-endpoint-640.jpg": {
+   "path": "/assets/img/cat-endpoint-640.jpg",
+   "exists": true,
+   "bytes": 26621,
+   "w": 640,
+   "h": 368,
+   "used_on_count": 4,
+   "used_on": [
+    "/en/resources/glossary/edr.html",
+    "/en/resources/glossary/epp.html",
+    "/fr/resources/glossary/edr.html",
+    "/fr/resources/glossary/epp.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:cat (Ch111 généré)"
+  },
+  "/assets/img/cat-endpoint-960.jpg": {
+   "path": "/assets/img/cat-endpoint-960.jpg",
+   "exists": true,
+   "bytes": 49873,
+   "w": 960,
+   "h": 552,
+   "used_on_count": 4,
+   "used_on": [
+    "/en/resources/glossary/edr.html",
+    "/en/resources/glossary/epp.html",
+    "/fr/resources/glossary/edr.html",
+    "/fr/resources/glossary/epp.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:cat (Ch111 généré)"
+  },
+  "/assets/img/cat-endpoint.jpg": {
+   "path": "/assets/img/cat-endpoint.jpg",
+   "exists": true,
+   "bytes": 160923,
+   "w": 1920,
+   "h": 1104,
+   "used_on_count": 4,
+   "used_on": [
+    "/en/resources/glossary/edr.html",
+    "/en/resources/glossary/epp.html",
+    "/fr/resources/glossary/edr.html",
+    "/fr/resources/glossary/epp.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:cat (Ch111 généré)"
+  },
+  "/assets/img/cat-identity-640.jpg": {
+   "path": "/assets/img/cat-identity-640.jpg",
+   "exists": true,
+   "bytes": 15062,
+   "w": 640,
+   "h": 368,
+   "used_on_count": 16,
+   "used_on": [
+    "/en/resources/glossary/iam.html",
+    "/en/resources/glossary/itdr.html",
+    "/en/resources/glossary/mfa.html",
+    "/en/resources/glossary/pam.html",
+    "/en/resources/glossary/sso.html",
+    "/en/resources/glossary/swg.html",
+    "/en/resources/glossary/vpn.html",
+    "/en/resources/glossary/ztna.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:cat (Ch111 généré)"
+  },
+  "/assets/img/cat-identity-960.jpg": {
+   "path": "/assets/img/cat-identity-960.jpg",
+   "exists": true,
+   "bytes": 28933,
+   "w": 960,
+   "h": 552,
+   "used_on_count": 16,
+   "used_on": [
+    "/en/resources/glossary/iam.html",
+    "/en/resources/glossary/itdr.html",
+    "/en/resources/glossary/mfa.html",
+    "/en/resources/glossary/pam.html",
+    "/en/resources/glossary/sso.html",
+    "/en/resources/glossary/swg.html",
+    "/en/resources/glossary/vpn.html",
+    "/en/resources/glossary/ztna.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:cat (Ch111 généré)"
+  },
+  "/assets/img/cat-identity.jpg": {
+   "path": "/assets/img/cat-identity.jpg",
+   "exists": true,
+   "bytes": 163266,
+   "w": 1920,
+   "h": 1104,
+   "used_on_count": 16,
+   "used_on": [
+    "/en/resources/glossary/iam.html",
+    "/en/resources/glossary/itdr.html",
+    "/en/resources/glossary/mfa.html",
+    "/en/resources/glossary/pam.html",
+    "/en/resources/glossary/sso.html",
+    "/en/resources/glossary/swg.html",
+    "/en/resources/glossary/vpn.html",
+    "/en/resources/glossary/ztna.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:cat (Ch111 généré)"
+  },
+  "/assets/img/cat-network-640.jpg": {
+   "path": "/assets/img/cat-network-640.jpg",
+   "exists": true,
+   "bytes": 37986,
+   "w": 640,
+   "h": 368,
+   "used_on_count": 10,
+   "used_on": [
+    "/en/resources/glossary/ddos.html",
+    "/en/resources/glossary/fwaas.html",
+    "/en/resources/glossary/ids-ips.html",
+    "/en/resources/glossary/ngfw.html",
+    "/en/resources/glossary/sd-wan.html",
+    "/fr/resources/glossary/ddos.html",
+    "/fr/resources/glossary/fwaas.html",
+    "/fr/resources/glossary/ids-ips.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:cat (Ch111 généré)"
+  },
+  "/assets/img/cat-network-960.jpg": {
+   "path": "/assets/img/cat-network-960.jpg",
+   "exists": true,
+   "bytes": 84227,
+   "w": 960,
+   "h": 552,
+   "used_on_count": 10,
+   "used_on": [
+    "/en/resources/glossary/ddos.html",
+    "/en/resources/glossary/fwaas.html",
+    "/en/resources/glossary/ids-ips.html",
+    "/en/resources/glossary/ngfw.html",
+    "/en/resources/glossary/sd-wan.html",
+    "/fr/resources/glossary/ddos.html",
+    "/fr/resources/glossary/fwaas.html",
+    "/fr/resources/glossary/ids-ips.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:cat (Ch111 généré)"
+  },
+  "/assets/img/cat-network.jpg": {
+   "path": "/assets/img/cat-network.jpg",
+   "exists": true,
+   "bytes": 492188,
+   "w": 1920,
+   "h": 1104,
+   "used_on_count": 10,
+   "used_on": [
+    "/en/resources/glossary/ddos.html",
+    "/en/resources/glossary/fwaas.html",
+    "/en/resources/glossary/ids-ips.html",
+    "/en/resources/glossary/ngfw.html",
+    "/en/resources/glossary/sd-wan.html",
+    "/fr/resources/glossary/ddos.html",
+    "/fr/resources/glossary/fwaas.html",
+    "/fr/resources/glossary/ids-ips.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:cat (Ch111 généré)"
+  },
+  "/assets/img/cat-operations-640.jpg": {
+   "path": "/assets/img/cat-operations-640.jpg",
+   "exists": true,
+   "bytes": 47809,
+   "w": 640,
+   "h": 368,
+   "used_on_count": 14,
+   "used_on": [
+    "/en/resources/glossary/mdr.html",
+    "/en/resources/glossary/mssp.html",
+    "/en/resources/glossary/siem.html",
+    "/en/resources/glossary/soar.html",
+    "/en/resources/glossary/soc.html",
+    "/en/resources/glossary/threat-intelligence.html",
+    "/en/resources/glossary/xdr.html",
+    "/fr/resources/glossary/mdr.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:cat (Ch111 généré)"
+  },
+  "/assets/img/cat-operations-960.jpg": {
+   "path": "/assets/img/cat-operations-960.jpg",
+   "exists": true,
+   "bytes": 102511,
+   "w": 960,
+   "h": 552,
+   "used_on_count": 14,
+   "used_on": [
+    "/en/resources/glossary/mdr.html",
+    "/en/resources/glossary/mssp.html",
+    "/en/resources/glossary/siem.html",
+    "/en/resources/glossary/soar.html",
+    "/en/resources/glossary/soc.html",
+    "/en/resources/glossary/threat-intelligence.html",
+    "/en/resources/glossary/xdr.html",
+    "/fr/resources/glossary/mdr.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:cat (Ch111 généré)"
+  },
+  "/assets/img/cat-operations.jpg": {
+   "path": "/assets/img/cat-operations.jpg",
+   "exists": true,
+   "bytes": 400008,
+   "w": 1920,
+   "h": 1104,
+   "used_on_count": 14,
+   "used_on": [
+    "/en/resources/glossary/mdr.html",
+    "/en/resources/glossary/mssp.html",
+    "/en/resources/glossary/siem.html",
+    "/en/resources/glossary/soar.html",
+    "/en/resources/glossary/soc.html",
+    "/en/resources/glossary/threat-intelligence.html",
+    "/en/resources/glossary/xdr.html",
+    "/fr/resources/glossary/mdr.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:cat (Ch111 généré)"
+  },
+  "/assets/img/cat-threat-640.jpg": {
+   "path": "/assets/img/cat-threat-640.jpg",
+   "exists": true,
+   "bytes": 83756,
+   "w": 640,
+   "h": 368,
+   "used_on_count": 16,
+   "used_on": [
+    "/en/resources/glossary/apt.html",
+    "/en/resources/glossary/bec.html",
+    "/en/resources/glossary/botnet.html",
+    "/en/resources/glossary/credential-stuffing.html",
+    "/en/resources/glossary/phishing.html",
+    "/en/resources/glossary/ransomware.html",
+    "/en/resources/glossary/supply-chain-attack.html",
+    "/en/resources/glossary/zero-day.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:cat (Ch111 généré)"
+  },
+  "/assets/img/cat-threat-960.jpg": {
+   "path": "/assets/img/cat-threat-960.jpg",
+   "exists": true,
+   "bytes": 211941,
+   "w": 960,
+   "h": 552,
+   "used_on_count": 16,
+   "used_on": [
+    "/en/resources/glossary/apt.html",
+    "/en/resources/glossary/bec.html",
+    "/en/resources/glossary/botnet.html",
+    "/en/resources/glossary/credential-stuffing.html",
+    "/en/resources/glossary/phishing.html",
+    "/en/resources/glossary/ransomware.html",
+    "/en/resources/glossary/supply-chain-attack.html",
+    "/en/resources/glossary/zero-day.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:cat (Ch111 généré)"
+  },
+  "/assets/img/cat-threat.jpg": {
+   "path": "/assets/img/cat-threat.jpg",
+   "exists": true,
+   "bytes": 968607,
+   "w": 1920,
+   "h": 1104,
+   "used_on_count": 16,
+   "used_on": [
+    "/en/resources/glossary/apt.html",
+    "/en/resources/glossary/bec.html",
+    "/en/resources/glossary/botnet.html",
+    "/en/resources/glossary/credential-stuffing.html",
+    "/en/resources/glossary/phishing.html",
+    "/en/resources/glossary/ransomware.html",
+    "/en/resources/glossary/supply-chain-attack.html",
+    "/en/resources/glossary/zero-day.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:cat (Ch111 généré)"
+  },
+  "/assets/img/company-about-640.jpg": {
+   "path": "/assets/img/company-about-640.jpg",
+   "exists": true,
+   "bytes": 22829,
+   "w": 640,
+   "h": 368,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/about.html",
+    "/fr/about.html"
+   ],
+   "in_css": false,
+   "classification": "brand/static"
+  },
+  "/assets/img/company-about-960.jpg": {
+   "path": "/assets/img/company-about-960.jpg",
+   "exists": true,
+   "bytes": 46461,
+   "w": 960,
+   "h": 552,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/about.html",
+    "/fr/about.html"
+   ],
+   "in_css": false,
+   "classification": "brand/static"
+  },
+  "/assets/img/company-about.jpg": {
+   "path": "/assets/img/company-about.jpg",
+   "exists": true,
+   "bytes": 198015,
+   "w": 1920,
+   "h": 1104,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/about.html",
+    "/fr/about.html"
+   ],
+   "in_css": false,
+   "classification": "brand/static"
+  },
+  "/assets/img/hero-datacenter-640.jpg": {
+   "path": "/assets/img/hero-datacenter-640.jpg",
+   "exists": true,
+   "bytes": 29306,
+   "w": 640,
+   "h": 368,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/crypto-intelligence.html",
+    "/fr/crypto-intelligence.html"
+   ],
+   "in_css": false,
+   "classification": "brand/static"
+  },
+  "/assets/img/hero-datacenter-960.jpg": {
+   "path": "/assets/img/hero-datacenter-960.jpg",
+   "exists": true,
+   "bytes": 71104,
+   "w": 960,
+   "h": 552,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/crypto-intelligence.html",
+    "/fr/crypto-intelligence.html"
+   ],
+   "in_css": false,
+   "classification": "brand/static"
+  },
+  "/assets/img/hero-datacenter.jpg": {
+   "path": "/assets/img/hero-datacenter.jpg",
+   "exists": true,
+   "bytes": 335223,
+   "w": 1920,
+   "h": 1104,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/crypto-intelligence.html",
+    "/fr/crypto-intelligence.html"
+   ],
+   "in_css": false,
+   "classification": "brand/static"
+  },
+  "/assets/img/ind-education-640.jpg": {
+   "path": "/assets/img/ind-education-640.jpg",
+   "exists": true,
+   "bytes": 48875,
+   "w": 640,
+   "h": 368,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/industries/education.html",
+    "/fr/industries/education.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:ind (Ch111 généré)"
+  },
+  "/assets/img/ind-education-960.jpg": {
+   "path": "/assets/img/ind-education-960.jpg",
+   "exists": true,
+   "bytes": 104695,
+   "w": 960,
+   "h": 552,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/industries/education.html",
+    "/fr/industries/education.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:ind (Ch111 généré)"
+  },
+  "/assets/img/ind-education.jpg": {
+   "path": "/assets/img/ind-education.jpg",
+   "exists": true,
+   "bytes": 413632,
+   "w": 1920,
+   "h": 1104,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/industries/education.html",
+    "/fr/industries/education.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:ind (Ch111 généré)"
+  },
+  "/assets/img/ind-energy-utilities-640.jpg": {
+   "path": "/assets/img/ind-energy-utilities-640.jpg",
+   "exists": true,
+   "bytes": 47925,
+   "w": 640,
+   "h": 368,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/industries/energy-utilities.html",
+    "/fr/industries/energy-utilities.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:ind (Ch111 généré)"
+  },
+  "/assets/img/ind-energy-utilities-960.jpg": {
+   "path": "/assets/img/ind-energy-utilities-960.jpg",
+   "exists": true,
+   "bytes": 112583,
+   "w": 960,
+   "h": 552,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/industries/energy-utilities.html",
+    "/fr/industries/energy-utilities.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:ind (Ch111 généré)"
+  },
+  "/assets/img/ind-energy-utilities.jpg": {
+   "path": "/assets/img/ind-energy-utilities.jpg",
+   "exists": true,
+   "bytes": 479534,
+   "w": 1920,
+   "h": 1104,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/industries/energy-utilities.html",
+    "/fr/industries/energy-utilities.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:ind (Ch111 généré)"
+  },
+  "/assets/img/ind-financial-services-640.jpg": {
+   "path": "/assets/img/ind-financial-services-640.jpg",
+   "exists": true,
+   "bytes": 89462,
+   "w": 640,
+   "h": 368,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/industries/financial-services.html",
+    "/fr/industries/financial-services.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:ind (Ch111 généré)"
+  },
+  "/assets/img/ind-financial-services-960.jpg": {
+   "path": "/assets/img/ind-financial-services-960.jpg",
+   "exists": true,
+   "bytes": 209703,
+   "w": 960,
+   "h": 552,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/industries/financial-services.html",
+    "/fr/industries/financial-services.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:ind (Ch111 généré)"
+  },
+  "/assets/img/ind-financial-services.jpg": {
+   "path": "/assets/img/ind-financial-services.jpg",
+   "exists": true,
+   "bytes": 855647,
+   "w": 1920,
+   "h": 1104,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/industries/financial-services.html",
+    "/fr/industries/financial-services.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:ind (Ch111 généré)"
+  },
+  "/assets/img/ind-healthcare-640.jpg": {
+   "path": "/assets/img/ind-healthcare-640.jpg",
+   "exists": true,
+   "bytes": 31394,
+   "w": 640,
+   "h": 368,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/industries/healthcare.html",
+    "/fr/industries/healthcare.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:ind (Ch111 généré)"
+  },
+  "/assets/img/ind-healthcare-960.jpg": {
+   "path": "/assets/img/ind-healthcare-960.jpg",
+   "exists": true,
+   "bytes": 67145,
+   "w": 960,
+   "h": 552,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/industries/healthcare.html",
+    "/fr/industries/healthcare.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:ind (Ch111 généré)"
+  },
+  "/assets/img/ind-healthcare.jpg": {
+   "path": "/assets/img/ind-healthcare.jpg",
+   "exists": true,
+   "bytes": 317154,
+   "w": 1920,
+   "h": 1104,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/industries/healthcare.html",
+    "/fr/industries/healthcare.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:ind (Ch111 généré)"
+  },
+  "/assets/img/ind-manufacturing-640.jpg": {
+   "path": "/assets/img/ind-manufacturing-640.jpg",
+   "exists": true,
+   "bytes": 69622,
+   "w": 640,
+   "h": 368,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/industries/manufacturing.html",
+    "/fr/industries/manufacturing.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:ind (Ch111 généré)"
+  },
+  "/assets/img/ind-manufacturing-960.jpg": {
+   "path": "/assets/img/ind-manufacturing-960.jpg",
+   "exists": true,
+   "bytes": 162009,
+   "w": 960,
+   "h": 552,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/industries/manufacturing.html",
+    "/fr/industries/manufacturing.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:ind (Ch111 généré)"
+  },
+  "/assets/img/ind-manufacturing.jpg": {
+   "path": "/assets/img/ind-manufacturing.jpg",
+   "exists": true,
+   "bytes": 694994,
+   "w": 1920,
+   "h": 1104,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/industries/manufacturing.html",
+    "/fr/industries/manufacturing.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:ind (Ch111 généré)"
+  },
+  "/assets/img/ind-public-sector-640.jpg": {
+   "path": "/assets/img/ind-public-sector-640.jpg",
+   "exists": true,
+   "bytes": 47630,
+   "w": 640,
+   "h": 368,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/industries/public-sector.html",
+    "/fr/industries/public-sector.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:ind (Ch111 généré)"
+  },
+  "/assets/img/ind-public-sector-960.jpg": {
+   "path": "/assets/img/ind-public-sector-960.jpg",
+   "exists": true,
+   "bytes": 101254,
+   "w": 960,
+   "h": 552,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/industries/public-sector.html",
+    "/fr/industries/public-sector.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:ind (Ch111 généré)"
+  },
+  "/assets/img/ind-public-sector.jpg": {
+   "path": "/assets/img/ind-public-sector.jpg",
+   "exists": true,
+   "bytes": 368965,
+   "w": 1920,
+   "h": 1104,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/industries/public-sector.html",
+    "/fr/industries/public-sector.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:ind (Ch111 généré)"
+  },
+  "/assets/img/ind-retail-ecommerce-640.jpg": {
+   "path": "/assets/img/ind-retail-ecommerce-640.jpg",
+   "exists": true,
+   "bytes": 75533,
+   "w": 640,
+   "h": 368,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/industries/retail-ecommerce.html",
+    "/fr/industries/retail-ecommerce.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:ind (Ch111 généré)"
+  },
+  "/assets/img/ind-retail-ecommerce-960.jpg": {
+   "path": "/assets/img/ind-retail-ecommerce-960.jpg",
+   "exists": true,
+   "bytes": 167490,
+   "w": 960,
+   "h": 552,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/industries/retail-ecommerce.html",
+    "/fr/industries/retail-ecommerce.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:ind (Ch111 généré)"
+  },
+  "/assets/img/ind-retail-ecommerce.jpg": {
+   "path": "/assets/img/ind-retail-ecommerce.jpg",
+   "exists": true,
+   "bytes": 631252,
+   "w": 1920,
+   "h": 1104,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/industries/retail-ecommerce.html",
+    "/fr/industries/retail-ecommerce.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:ind (Ch111 généré)"
+  },
+  "/assets/img/ind-small-medium-business-640.jpg": {
+   "path": "/assets/img/ind-small-medium-business-640.jpg",
+   "exists": true,
+   "bytes": 46214,
+   "w": 640,
+   "h": 368,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/industries/small-medium-business.html",
+    "/fr/industries/small-medium-business.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:ind (Ch111 généré)"
+  },
+  "/assets/img/ind-small-medium-business-960.jpg": {
+   "path": "/assets/img/ind-small-medium-business-960.jpg",
+   "exists": true,
+   "bytes": 98808,
+   "w": 960,
+   "h": 552,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/industries/small-medium-business.html",
+    "/fr/industries/small-medium-business.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:ind (Ch111 généré)"
+  },
+  "/assets/img/ind-small-medium-business.jpg": {
+   "path": "/assets/img/ind-small-medium-business.jpg",
+   "exists": true,
+   "bytes": 346953,
+   "w": 1920,
+   "h": 1104,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/industries/small-medium-business.html",
+    "/fr/industries/small-medium-business.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:ind (Ch111 généré)"
+  },
+  "/assets/img/ind-transportation-logistics-640.jpg": {
+   "path": "/assets/img/ind-transportation-logistics-640.jpg",
+   "exists": true,
+   "bytes": 49929,
+   "w": 640,
+   "h": 368,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/industries/transportation-logistics.html",
+    "/fr/industries/transportation-logistics.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:ind (Ch111 généré)"
+  },
+  "/assets/img/ind-transportation-logistics-960.jpg": {
+   "path": "/assets/img/ind-transportation-logistics-960.jpg",
+   "exists": true,
+   "bytes": 106129,
+   "w": 960,
+   "h": 552,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/industries/transportation-logistics.html",
+    "/fr/industries/transportation-logistics.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:ind (Ch111 généré)"
+  },
+  "/assets/img/ind-transportation-logistics.jpg": {
+   "path": "/assets/img/ind-transportation-logistics.jpg",
+   "exists": true,
+   "bytes": 330316,
+   "w": 1920,
+   "h": 1104,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/industries/transportation-logistics.html",
+    "/fr/industries/transportation-logistics.html"
+   ],
+   "in_css": false,
+   "classification": "replaced-candidate:ind (Ch111 généré)"
+  },
+  "/assets/img/platform-hero-640.jpg": {
+   "path": "/assets/img/platform-hero-640.jpg",
+   "exists": true,
+   "bytes": 64117,
+   "w": 640,
+   "h": 368,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/platform.html",
+    "/fr/platform.html"
+   ],
+   "in_css": false,
+   "classification": "brand/static"
+  },
+  "/assets/img/platform-hero-960.jpg": {
+   "path": "/assets/img/platform-hero-960.jpg",
+   "exists": true,
+   "bytes": 126217,
+   "w": 960,
+   "h": 552,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/platform.html",
+    "/fr/platform.html"
+   ],
+   "in_css": false,
+   "classification": "brand/static"
+  },
+  "/assets/img/platform-hero.jpg": {
+   "path": "/assets/img/platform-hero.jpg",
+   "exists": true,
+   "bytes": 362767,
+   "w": 1920,
+   "h": 1104,
+   "used_on_count": 2,
+   "used_on": [
+    "/en/platform.html",
+    "/fr/platform.html"
+   ],
+   "in_css": false,
+   "classification": "brand/static"
+  }
+ },
+ "families": {
+  "company": {
+   "pages": 4,
+   "with_media": 2,
+   "media_total": 6,
+   "empty_alt": 0
+  },
+  "other:blog.html": {
+   "pages": 2,
+   "with_media": 2,
+   "media_total": 36,
+   "empty_alt": 0
+  },
+  "other:careers.html": {
+   "pages": 2,
+   "with_media": 2,
+   "media_total": 6,
+   "empty_alt": 0
+  },
+  "other:changelog.html": {
+   "pages": 2,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  },
+  "trust-legal": {
+   "pages": 10,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  },
+  "other:contact.html": {
+   "pages": 2,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  },
+  "other:crypto-intelligence.html": {
+   "pages": 2,
+   "with_media": 2,
+   "media_total": 6,
+   "empty_alt": 0
+  },
+  "other:demo.html": {
+   "pages": 2,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  },
+  "other:design-system.html": {
+   "pages": 2,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  },
+  "other:docs.html": {
+   "pages": 2,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  },
+  "other:events.html": {
+   "pages": 2,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  },
+  "other:faq.html": {
+   "pages": 2,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  },
+  "other:get-started.html": {
+   "pages": 2,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  },
+  "homepage": {
+   "pages": 2,
+   "with_media": 2,
+   "media_total": 20,
+   "empty_alt": 0
+  },
+  "other:industries.html": {
+   "pages": 2,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  },
+  "other:media-credits.html": {
+   "pages": 2,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  },
+  "other:method.html": {
+   "pages": 2,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  },
+  "other:newsroom.html": {
+   "pages": 2,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  },
+  "other:partners.html": {
+   "pages": 2,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  },
+  "other:platform.html": {
+   "pages": 2,
+   "with_media": 2,
+   "media_total": 6,
+   "empty_alt": 0
+  },
+  "other:pqc-assessment.html": {
+   "pages": 2,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  },
+  "other:pqc-scan.html": {
+   "pages": 2,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  },
+  "other:pqc.html": {
+   "pages": 2,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  },
+  "other:press.html": {
+   "pages": 2,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  },
+  "pricing": {
+   "pages": 2,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  },
+  "other:products.html": {
+   "pages": 2,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  },
+  "other:proof.html": {
+   "pages": 2,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  },
+  "other:resources.html": {
+   "pages": 2,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  },
+  "other:responsible-disclosure.html": {
+   "pages": 2,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  },
+  "other:services.html": {
+   "pages": 2,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  },
+  "other:sitemap-page.html": {
+   "pages": 2,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  },
+  "other:solutions.html": {
+   "pages": 2,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  },
+  "other:support.html": {
+   "pages": 2,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  },
+  "other:trust.html": {
+   "pages": 2,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  },
+  "other:partners": {
+   "pages": 6,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  },
+  "blog": {
+   "pages": 16,
+   "with_media": 16,
+   "media_total": 32,
+   "empty_alt": 0
+  },
+  "pqc-knowledge": {
+   "pages": 24,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  },
+  "other:products": {
+   "pages": 76,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  },
+  "industries": {
+   "pages": 18,
+   "with_media": 18,
+   "media_total": 54,
+   "empty_alt": 0
+  },
+  "glossary": {
+   "pages": 102,
+   "with_media": 100,
+   "media_total": 300,
+   "empty_alt": 0
+  },
+  "solutions-platform": {
+   "pages": 16,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  },
+  "services": {
+   "pages": 20,
+   "with_media": 0,
+   "media_total": 0,
+   "empty_alt": 0
+  }
+ }
+}

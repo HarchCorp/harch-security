@@ -69,9 +69,11 @@ def signal_carousel(loc):
         for t, l in tags)
 
     def _slide(i, c, k2, t2, d2, href):
-        media = ('<img src="/assets/video/still-dunes-01.jpg" alt="" '
-                 'loading="lazy" decoding="async">') if i == 0 else \
-            T.still_picture("still-dunes-0%d" % (i + 1), "card", lazy=True)
+        media = ('<img src="/assets/video/still-fiber-01.jpg" alt="%s" '
+                 'loading="lazy" decoding="async">') % (
+            esc("Close-up of optical fiber tips" if loc == "en"
+                else "Extrémités de fibres optiques en gros plan")) if i == 0 else \
+            T.still_picture("still-fiber-0%d" % (i + 1), "card", lazy=True, loc=loc)
         # capture 0046 : le titre de la slide plein cadre est découpé en
         # lignes sémantiques (.sig-ln) qui fondent ligne par ligne à l'arrivée.
         lines = _split_title(t2, loc) if i == 0 else [t2]

@@ -75,3 +75,8 @@ cryptomap/lab/out/
 core
 .gnupg/
 .footage-cache/
+
+# Chantier 112 — candidats bruts de recherche média (trop lourds pour le dépôt ;
+# les gagnants vivent dans site/src/harch/assets/ avec leur manifeste)
+qa/chantier112/research/raw/
+qa/chantier112/research/raw-video/
