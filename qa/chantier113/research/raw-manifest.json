@@ -1,0 +1,151 @@
+{
+ "signal-register": [
+  {
+   "title": "File:DSC01448 - Computer Room (30841534898).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/DSC01448_-_Computer_Room_%2830841534898%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 6000,
+   "h": 4000,
+   "mime": "image/jpeg",
+   "license": "CC BY-SA 2.0",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3ADSC01448_-_Computer_Room_%2830841534898%29.jpg",
+   "artist_clean": "Dennis G. Jarvis",
+   "credit_clean": "DSC01448 - Computer Room",
+   "local": "/home/z/my-project/harch-security/qa/chantier113/research/raw/signal-register__DSC01448_-_Computer_Room_(30841534898).jpg.img",
+   "fetch": "ok(9981 Ko)"
+  },
+  {
+   "title": "File:Dept of Agriculture Computer Room.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Dept_of_Agriculture_Computer_Room.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4877,
+   "h": 3391,
+   "mime": "image/jpeg",
+   "license": "Public domain",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3ADept_of_Agriculture_Computer_Room.jpg",
+   "artist_clean": "Warren K. Leffler",
+   "credit_clean": "https://www.loc.gov/item/2019636785/",
+   "local": "/home/z/my-project/harch-security/qa/chantier113/research/raw/signal-register__Dept_of_Agriculture_Computer_Room.jpg.img",
+   "fetch": "ok(8256 Ko)"
+  },
+  {
+   "title": "File:DSC01446 - Computer Room (43994242024).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/DSC01446_-_Computer_Room_%2843994242024%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 6000,
+   "h": 4000,
+   "mime": "image/jpeg",
+   "license": "CC BY-SA 2.0",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3ADSC01446_-_Computer_Room_%2843994242024%29.jpg",
+   "artist_clean": "Dennis G. Jarvis",
+   "credit_clean": "DSC01446 - Computer Room",
+   "local": "/home/z/my-project/harch-security/qa/chantier113/research/raw/signal-register__DSC01446_-_Computer_Room_(43994242024).jpg.img",
+   "fetch": "ok(11283 Ko)"
+  }
+ ],
+ "interlude-quantum": [
+  {
+   "title": "File:Gold Cryostat 8K-4.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Gold_Cryostat_8K-4.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 7680,
+   "h": 4320,
+   "mime": "image/png",
+   "license": "CC BY-SA 2.0",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3AGold_Cryostat_8K-4.png",
+   "artist_clean": "Onri Jay Benally",
+   "credit_clean": "https://www.flickr.com/photos/194516106@N05/53526139080/",
+   "local": "/home/z/my-project/harch-security/qa/chantier113/research/raw/interlude-quantum__Gold_Cryostat_8K-4.png.img",
+   "fetch": "ok(129807 Ko)"
+  },
+  {
+   "title": "File:Gold Cryostat 8K-3.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Gold_Cryostat_8K-3.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 7680,
+   "h": 4320,
+   "mime": "image/png",
+   "license": "CC BY-SA 2.0",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3AGold_Cryostat_8K-3.png",
+   "artist_clean": "Onri Jay Benally",
+   "credit_clean": "https://www.flickr.com/photos/194516106@N05/53525879513/",
+   "local": "/home/z/my-project/harch-security/qa/chantier113/research/raw/interlude-quantum__Gold_Cryostat_8K-3.png.img",
+   "fetch": "ok(129807 Ko)"
+  },
+  {
+   "title": "File:Navaho Dilution Refrigerator.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Navaho_Dilution_Refrigerator.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3475,
+   "h": 1675,
+   "mime": "image/png",
+   "license": "CC BY 4.0",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3ANavaho_Dilution_Refrigerator.png",
+   "artist_clean": "OJB Quantum",
+   "credit_clean": "Own work",
+   "local": "/home/z/my-project/harch-security/qa/chantier113/research/raw/interlude-quantum__Navaho_Dilution_Refrigerator.png.img",
+   "fetch": "ok(1421 Ko)"
+  },
+  {
+   "title": "File:Dilution Fridge in Navaho.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Dilution_Fridge_in_Navaho.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3705,
+   "h": 1955,
+   "mime": "image/png",
+   "license": "CC BY 4.0",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3ADilution_Fridge_in_Navaho.png",
+   "artist_clean": "OJB Quantum",
+   "credit_clean": "Own work",
+   "local": "/home/z/my-project/harch-security/qa/chantier113/research/raw/interlude-quantum__Dilution_Fridge_in_Navaho.png.img",
+   "fetch": "ok(1903 Ko)"
+  }
+ ],
+ "interlude-cabling": [
+  {
+   "title": "File:20180201-RD-PJK-2147 TONED (39408041184).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/20180201-RD-PJK-2147_TONED_%2839408041184%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 5184,
+   "h": 3456,
+   "mime": "image/jpeg",
+   "license": "Public domain",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3A20180201-RD-PJK-2147_TONED_%2839408041184%29.jpg",
+   "artist_clean": "U.S. Department of Agriculture\n\nPreston Keres/Office of Communications-Photography Services Center",
+   "credit_clean": "20180201-RD-PJK-2147_TONED",
+   "local": "/home/z/my-project/harch-security/qa/chantier113/research/raw/interlude-cabling__20180201-RD-PJK-2147_TONED_(39408041184).jpg.img",
+   "fetch": "ok(3613 Ko)"
+  },
+  {
+   "title": "File:20180201-RD-PJK-2108 TONED (40120095701).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/20180201-RD-PJK-2108_TONED_%2840120095701%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 5184,
+   "h": 3456,
+   "mime": "image/jpeg",
+   "license": "Public domain",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3A20180201-RD-PJK-2108_TONED_%2840120095701%29.jpg",
+   "artist_clean": "U.S. Department of Agriculture\n\nPreston Keres/Office of Communications-Photography Services Center",
+   "credit_clean": "20180201-RD-PJK-2108_TONED",
+   "local": "/home/z/my-project/harch-security/qa/chantier113/research/raw/interlude-cabling__20180201-RD-PJK-2108_TONED_(40120095701).jpg.img",
+   "fetch": "ok(3897 Ko)"
+  },
+  {
+   "title": "File:Server cable management (2) - IMG 3548.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Server_cable_management_%282%29_-_IMG_3548.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 2304,
+   "h": 3072,
+   "mime": "image/jpeg",
+   "license": "CC BY 2.0",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3AServer_cable_management_%282%29_-_IMG_3548.jpg",
+   "artist_clean": "Jemimus",
+   "credit_clean": "https://www.flickr.com/photos/12967790@N00/2561938863/",
+   "local": "/home/z/my-project/harch-security/qa/chantier113/research/raw/interlude-cabling__Server_cable_management_(2)_-_IMG_3548.jpg.img",
+   "fetch": "ok(3020 Ko)"
+  },
+  {
+   "title": "File:Server cable management - IMG 3545.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Server_cable_management_-_IMG_3545.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3072,
+   "h": 2304,
+   "mime": "image/jpeg",
+   "license": "CC BY 2.0",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3AServer_cable_management_-_IMG_3545.jpg",
+   "artist_clean": "Jemimus",
+   "credit_clean": "https://www.flickr.com/photos/12967790@N00/2562757472/",
+   "local": "/home/z/my-project/harch-security/qa/chantier113/research/raw/interlude-cabling__Server_cable_management_-_IMG_3545.jpg.img",
+   "fetch": "ok(3288 Ko)"
+  }
+ ]
+}

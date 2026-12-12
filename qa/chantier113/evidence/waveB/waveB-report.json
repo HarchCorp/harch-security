@@ -1,0 +1,92 @@
+{
+  "pages": {
+    "d:/en/crypto-intelligence": {
+      "console_errors": [],
+      "imgs": 2
+    },
+    "m:/en/crypto-intelligence": {
+      "console_errors": [],
+      "imgs": 2
+    },
+    "d:/fr/crypto-intelligence": {
+      "console_errors": [],
+      "imgs": 2
+    },
+    "d:/en/pqc": {
+      "console_errors": [],
+      "imgs": 2
+    },
+    "m:/en/pqc": {
+      "console_errors": [],
+      "imgs": 2
+    },
+    "d:/en/platform": {
+      "console_errors": [],
+      "imgs": 2
+    },
+    "m:/en/platform": {
+      "console_errors": [],
+      "imgs": 2
+    },
+    "d:/en/pqc-scan": {
+      "console_errors": [],
+      "imgs": 0
+    },
+    "m:/en/pqc-scan": {
+      "console_errors": [],
+      "imgs": 0
+    },
+    "d:/en/proof": {
+      "console_errors": [],
+      "imgs": 0
+    },
+    "m:/en/proof": {
+      "console_errors": [],
+      "imgs": 0
+    },
+    "d:/en/method": {
+      "console_errors": [],
+      "imgs": 0
+    },
+    "d:/en/pqc-assessment": {
+      "console_errors": [],
+      "imgs": 0
+    },
+    "d:/en/get-started": {
+      "console_errors": [],
+      "imgs": 0
+    },
+    "d:/en/contact": {
+      "console_errors": [],
+      "imgs": 0
+    },
+    "d:/en/products": {
+      "console_errors": [],
+      "imgs": 0
+    },
+    "d:/en/solutions": {
+      "console_errors": [],
+      "imgs": 0
+    },
+    "d:/en/services": {
+      "console_errors": [],
+      "imgs": 0
+    },
+    "d:/en/industries": {
+      "console_errors": [],
+      "imgs": 0
+    },
+    "d:/en/demo": {
+      "console_errors": [],
+      "imgs": 0
+    },
+    "d:/en/pricing": {
+      "console_errors": [],
+      "imgs": 0
+    },
+    "d:/en/blog": {
+      "console_errors": [],
+      "imgs": 9
+    }
+  }
+}

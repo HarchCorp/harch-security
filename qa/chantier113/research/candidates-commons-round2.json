@@ -1,0 +1,338 @@
+{
+ "interlude-quantum2": [
+  {
+   "title": "File:IBM Quantum System One.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/91/IBM_Quantum_System_One.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 6144,
+   "h": 8160,
+   "mime": "image/jpeg",
+   "license": "CC BY 4.0",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3AIBM_Quantum_System_One.jpg",
+   "artist_clean": "OJB Quantum",
+   "credit_clean": "Own work"
+  },
+  {
+   "title": "File:IBM and The Future of Computing Reporting Tour - 54299246740.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/IBM_and_The_Future_of_Computing_Reporting_Tour_-_54299246740.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 2611,
+   "h": 3483,
+   "mime": "image/jpeg",
+   "license": "Public domain",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3AIBM_and_The_Future_of_Computing_Reporting_Tour_-_54299246740.jpg",
+   "artist_clean": "foreignpressctr",
+   "credit_clean": "https://www.flickr.com/photos/131370540@N03/54299246740/"
+  },
+  {
+   "title": "File:JAXA astronaut Kimiya Yui works on the Cold Atom Lab (iss073e0431947).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/JAXA_astronaut_Kimiya_Yui_works_on_the_Cold_Atom_Lab_%28iss073e0431947%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 8256,
+   "h": 5504,
+   "mime": "image/jpeg",
+   "license": "Public domain",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3AJAXA_astronaut_Kimiya_Yui_works_on_the_Cold_Atom_Lab_%28iss073e0431947%29.jpg",
+   "artist_clean": "NASA Johnson Space Center",
+   "credit_clean": "This image or video was catalogued by Lyndon B. Johnson Space Center of the United States National Aeronautics and Space Admin"
+  },
+  {
+   "title": "File:JAXA astronaut Kimiya Yui works on the Cold Atom Lab (iss073e0431957).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/JAXA_astronaut_Kimiya_Yui_works_on_the_Cold_Atom_Lab_%28iss073e0431957%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 8256,
+   "h": 5504,
+   "mime": "image/jpeg",
+   "license": "Public domain",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3AJAXA_astronaut_Kimiya_Yui_works_on_the_Cold_Atom_Lab_%28iss073e0431957%29.jpg",
+   "artist_clean": "NASA Johnson Space Center",
+   "credit_clean": "This image or video was catalogued by Lyndon B. Johnson Space Center of the United States National Aeronautics and Space Admin"
+  },
+  {
+   "title": "File:Hot off the press — the latest D-Wave wafer of quantum processors and TIME cover story.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Hot_off_the_press_%E2%80%94_the_latest_D-Wave_wafer_of_quantum_processors_and_TIME_cover_story.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3839,
+   "h": 3000,
+   "mime": "image/jpeg",
+   "license": "CC BY 2.0",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3AHot_off_the_press_%E2%80%94_the_latest_D-Wave_wafer_of_quantum_processors_and_TIME_cover_story.jpg",
+   "artist_clean": "Steve Jurvetson",
+   "credit_clean": "https://www.flickr.com/photos/jurvetson/12369089904/"
+  },
+  {
+   "title": "File:IBM Q system (Fraunhofer 2).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/IBM_Q_system_%28Fraunhofer_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 5166,
+   "h": 3584,
+   "mime": "image/jpeg",
+   "license": "CC BY 2.0",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3AIBM_Q_system_%28Fraunhofer_2%29.jpg",
+   "artist_clean": "IBM Research",
+   "credit_clean": "https://www.flickr.com/photos/ibm_research_zurich/51248690716/"
+  },
+  {
+   "title": "File:IBM Q System One (Fraunhofer) installation.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/IBM_Q_System_One_%28Fraunhofer%29_installation.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 5472,
+   "h": 3648,
+   "mime": "image/jpeg",
+   "license": "CC BY 2.0",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3AIBM_Q_System_One_%28Fraunhofer%29_installation.jpg",
+   "artist_clean": "IBM Research",
+   "credit_clean": "https://www.flickr.com/photos/ibm_research_zurich/51248884043/"
+  },
+  {
+   "title": "File:2024 IBM Quantum Roadmap Update – Software & Hardware.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/2024_IBM_Quantum_Roadmap_Update_%E2%80%93_Software_%26_Hardware.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3840,
+   "h": 2160,
+   "mime": "image/png",
+   "license": "CC BY 3.0",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3A2024_IBM_Quantum_Roadmap_Update_%E2%80%93_Software_%26_Hardware.png",
+   "artist_clean": "IBM Research",
+   "credit_clean": "YouTube: <a rel=\"nofollow\" class=\"external text\" href=\"https://www.youtu"
+  },
+  {
+   "title": "File:2024 IBM Quantum Roadmap Update – Overview 01.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/2024_IBM_Quantum_Roadmap_Update_%E2%80%93_Overview_01.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3840,
+   "h": 2160,
+   "mime": "image/png",
+   "license": "CC BY 3.0",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3A2024_IBM_Quantum_Roadmap_Update_%E2%80%93_Overview_01.png",
+   "artist_clean": "IBM Research",
+   "credit_clean": "YouTube: <a rel=\"nofollow\" class=\"external text\" href=\"https://www.youtu"
+  },
+  {
+   "title": "File:Keynote - Entering the Era of Quantum Utility (IBM Research) 09.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Keynote_-_Entering_the_Era_of_Quantum_Utility_%28IBM_Research%29_09.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1080,
+   "mime": "image/png",
+   "license": "CC BY 3.0",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3AKeynote_-_Entering_the_Era_of_Quantum_Utility_%28IBM_Research%29_09.png",
+   "artist_clean": "IBM Research",
+   "credit_clean": "YouTube: <a rel=\"nofollow\" class=\"external text\" href=\"https://www.youtu"
+  }
+ ],
+ "interlude-cabling2": [
+  {
+   "title": "File:Technician with laptop working on server rack at NERSC.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Technician_with_laptop_working_on_server_rack_at_NERSC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4288,
+   "h": 2848,
+   "mime": "image/jpeg",
+   "license": "CC0",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3ATechnician_with_laptop_working_on_server_rack_at_NERSC.jpg",
+   "artist_clean": "Derrick Coetzee from Berkeley, CA, USA",
+   "credit_clean": "Technician with laptop working on server rack at NERSC\n\nUploaded by <a href=\"//comm"
+  },
+  {
+   "title": "File:KSC-06pd0005 - Technicians working on fuel cell in OPF.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/KSC-06pd0005_-_Technicians_working_on_fuel_cell_in_OPF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3008,
+   "h": 2000,
+   "mime": "image/jpeg",
+   "license": "Public domain",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3AKSC-06pd0005_-_Technicians_working_on_fuel_cell_in_OPF.jpg",
+   "artist_clean": "Kim Shiflett",
+   "credit_clean": "NASA Image and Video Library"
+  },
+  {
+   "title": "File:KSC-06pd0003 - Technicians working on fuel cell in OPF.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/KSC-06pd0003_-_Technicians_working_on_fuel_cell_in_OPF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3008,
+   "h": 2000,
+   "mime": "image/jpeg",
+   "license": "Public domain",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3AKSC-06pd0003_-_Technicians_working_on_fuel_cell_in_OPF.jpg",
+   "artist_clean": "Kim Shiflett",
+   "credit_clean": "NASA Image and Video Library"
+  },
+  {
+   "title": "File:KSC-06pd0006 - Technicians working on fuel cell in OPF.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/KSC-06pd0006_-_Technicians_working_on_fuel_cell_in_OPF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3008,
+   "h": 2000,
+   "mime": "image/jpeg",
+   "license": "Public domain",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3AKSC-06pd0006_-_Technicians_working_on_fuel_cell_in_OPF.jpg",
+   "artist_clean": "Kim Shiflett",
+   "credit_clean": "NASA Image and Video Library"
+  },
+  {
+   "title": "File:KSC-06pd0004 - Technicians working on fuel cell in OPF.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/KSC-06pd0004_-_Technicians_working_on_fuel_cell_in_OPF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3008,
+   "h": 2000,
+   "mime": "image/jpeg",
+   "license": "Public domain",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3AKSC-06pd0004_-_Technicians_working_on_fuel_cell_in_OPF.jpg",
+   "artist_clean": "Kim Shiflett",
+   "credit_clean": "NASA Image and Video Library"
+  },
+  {
+   "title": "File:Technicians check the working lists after mating the nine boosters.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Technicians_check_the_working_lists_after_mating_the_nine_boosters.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3000,
+   "h": 2008,
+   "mime": "image/jpeg",
+   "license": "Public domain",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3ATechnicians_check_the_working_lists_after_mating_the_nine_boosters.jpg",
+   "artist_clean": "NASA/Troy Cryder",
+   "credit_clean": "https://images.nasa.gov/details/KSC-08pd0902\n<bdi lang=\"en\" dir=\"ltr\" title=\"archived o"
+  },
+  {
+   "title": "File:Starliner Technicians Working On OFT-2 Vehicle.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Starliner_Technicians_Working_On_OFT-2_Vehicle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 2121,
+   "h": 1414,
+   "mime": "image/jpeg",
+   "license": "Public domain",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3AStarliner_Technicians_Working_On_OFT-2_Vehicle.jpg",
+   "artist_clean": "Boeing",
+   "credit_clean": "https://images.nasa.gov/details-KSC-20220113-PH-BOE01_0001"
+  },
+  {
+   "title": "File:Technicians working in the McDonnell White Room on the Mercury - GPN-2002-000040.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Technicians_working_in_the_McDonnell_White_Room_on_the_Mercury_-_GPN-2002-000040.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1901,
+   "h": 2842,
+   "mime": "image/jpeg",
+   "license": "Public domain",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3ATechnicians_working_in_the_McDonnell_White_Room_on_the_Mercury_-_GPN-2002-000040.jpg",
+   "artist_clean": "NASA",
+   "credit_clean": "<a rel=\"nofollow\" class=\"external text\" href=\"https://web.archive.org/web/20041103175807/http://dayton.hq.na"
+  },
+  {
+   "title": "File:Mike Vitulio, a NASA mechanical integration engineering technician and machinist working on the DAVINCI project poses stands with his back to the helicopter as it takes off to shield himself from the roto-was (GSFC 20260625 DV 001493).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Mike_Vitulio%2C_a_NASA_mechanical_integration_engineering_technician_and_machinist_working_on_the_DAVINCI_project_poses_stands_with_his_back_to_the_helicopter_as_it_takes_off_to_shield_himself_from_the_roto-was_%28GSFC_20260625_DV_001493%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 8256,
+   "h": 5504,
+   "mime": "image/jpeg",
+   "license": "Public domain",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3AMike_Vitulio%2C_a_NASA_mechanical_integration_engineering_technician_and_machinist_working_on_the_DAVINCI_project_poses_stands_with_his_back_to_the_helicopter_as_it_takes_off_to_shield_himself_from_the_roto-was_%28GSFC_20260625_DV_001493%29.jpg",
+   "artist_clean": "NASA Goddard Space Flight Center / MIKE GUINTO",
+   "credit_clean": "This image or video was catalogued by Goddard Space Flight Center of the United States National Aeronautics and Space Administ"
+  },
+  {
+   "title": "File:Technicians working in the McDonnell White Room on the Mercury-crop.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Technicians_working_in_the_McDonnell_White_Room_on_the_Mercury-crop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1901,
+   "h": 2487,
+   "mime": "image/jpeg",
+   "license": "Public domain",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3ATechnicians_working_in_the_McDonnell_White_Room_on_the_Mercury-crop.jpg",
+   "artist_clean": "NASA",
+   "credit_clean": "http://day"
+  }
+ ],
+ "interlude-abstract2": [
+  {
+   "title": "File:Duga-1 radar data center inside dark corridor 2018.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Duga-1_radar_data_center_inside_dark_corridor_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4514,
+   "h": 3005,
+   "mime": "image/jpeg",
+   "license": "CC BY-SA 4.0",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3ADuga-1_radar_data_center_inside_dark_corridor_2018.jpg",
+   "artist_clean": "Joël van der Loo",
+   "credit_clean": "Own work"
+  },
+  {
+   "title": "File:Strasbourg and the Rhine corridor, France (P-070208-00-07).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Strasbourg_and_the_Rhine_corridor%2C_France_%28P-070208-00-07%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4961,
+   "h": 3508,
+   "mime": "image/jpeg",
+   "license": "CC BY 4.0",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3AStrasbourg_and_the_Rhine_corridor%2C_France_%28P-070208-00-07%29.jpg",
+   "artist_clean": "Copernicus Sentinel-2 imagery, EK - GD DEFIS, EC - DG DEFIS, SPACETEC PARTNERS, CE - DG DEFIS",
+   "credit_clean": "Image of the Day - April 2026"
+  },
+  {
+   "title": "File:Redwood National Park (29143747381).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Redwood_National_Park_%2829143747381%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 2400,
+   "h": 3000,
+   "mime": "image/jpeg",
+   "license": "Public domain",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3ARedwood_National_Park_%2829143747381%29.jpg",
+   "artist_clean": "NASA Goddard Space Flight Center from Greenbelt, MD, USA",
+   "credit_clean": "Redwood National Park"
+  },
+  {
+   "title": "File:Students make Groningen one of the youngest cities in the Netherlands (P-070474-00-12).tiff",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Students_make_Groningen_one_of_the_youngest_cities_in_the_Netherlands_%28P-070474-00-12%29.tiff?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4961,
+   "h": 3508,
+   "mime": "image/tiff",
+   "license": "CC BY 4.0",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3AStudents_make_Groningen_one_of_the_youngest_cities_in_the_Netherlands_%28P-070474-00-12%29.tiff",
+   "artist_clean": "Copernicus Sentinel-2 imagery, EK - GD DEFIS, EC - DG DEFIS, SPACETEC PARTNERS, CE - DG DEFIS",
+   "credit_clean": "Image of the day - July 2026"
+  },
+  {
+   "title": "File:Geometric Connections in Puglia (154075).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Geometric_Connections_in_Puglia_%28154075%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3712,
+   "h": 5568,
+   "mime": "image/jpeg",
+   "license": "Public domain",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3AGeometric_Connections_in_Puglia_%28154075%29.jpg",
+   "artist_clean": "Astronaut photograph ISS070-E-105442 was acquired on December 19, 2023, with a Nikon D5 digital camera using a focal length of 1,200 millimeters. It is provided by the ISS Crew Earth Observations Facility and the Earth Science and Remote Sensing Unit at NASA Johnson Space Center. The image was taken",
+   "credit_clean": "This image or video was catalogued by Goddard Space Flight Center of the United States National Aeronautics and Space Administ"
+  },
+  {
+   "title": "File:STS039-151-193A Strait of Gibraltar.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/STS039-151-193A_Strait_of_Gibraltar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 5248,
+   "h": 4096,
+   "mime": "image/jpeg",
+   "license": "Public domain",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3ASTS039-151-193A_Strait_of_Gibraltar.jpg",
+   "artist_clean": "NASA",
+   "credit_clean": "https://www.flickr.com/photos/nasa2explore/9360050512/"
+  },
+  {
+   "title": "File:Eastern United States (MODIS 2015-09-19).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Eastern_United_States_%28MODIS_2015-09-19%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 7200,
+   "h": 9400,
+   "mime": "image/jpeg",
+   "license": "Public domain",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3AEastern_United_States_%28MODIS_2015-09-19%29.jpg",
+   "artist_clean": "Jeff Schmaltz, MODIS Land Rapid Response Team, NASA GSFC",
+   "credit_clean": "This image or video was catalogued by Goddard Space Flight Center of the United States National Aeronautics and Space Administ"
+  },
+  {
+   "title": "File:Northeastern and Mid-Atlantic United States (MODIS 2018-05-29).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Northeastern_and_Mid-Atlantic_United_States_%28MODIS_2018-05-29%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 6895,
+   "h": 5927,
+   "mime": "image/jpeg",
+   "license": "Public domain",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3ANortheastern_and_Mid-Atlantic_United_States_%28MODIS_2018-05-29%29.jpg",
+   "artist_clean": "Jeff Schmaltz, MODIS Land Rapid Response Team, NASA GSFC",
+   "credit_clean": "This image or video was catalogued by Goddard Space Flight Center of the United States National Aeronautics and Space Administ"
+  },
+  {
+   "title": "File:Dark Skies Over the Great Basin (154735 - vir 20250812 lrg).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Dark_Skies_Over_the_Great_Basin_%28154735_-_vir_20250812_lrg%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 2069,
+   "h": 1379,
+   "mime": "image/jpeg",
+   "license": "Public domain",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3ADark_Skies_Over_the_Great_Basin_%28154735_-_vir_20250812_lrg%29.jpg",
+   "artist_clean": "NASA Earth Observatory image by Wanmei Liang, using Landsat data from the U.S. Geological Survey and VIIRS day-night band data from the Suomi National Polar-orbiting Partnership. Photo by Paul Gardner. Story by Lindsey Doermann.",
+   "credit_clean": "This image or video was catalogued by Goddard Space Flight Center of the United States National Aeronautics and Space Administ"
+  },
+  {
+   "title": "File:File server pic.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/File_server_pic.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4032,
+   "h": 3024,
+   "mime": "image/jpeg",
+   "license": "CC BY-SA 4.0",
+   "descurl": "https://commons.wikimedia.org/wiki/File%3AFile_server_pic.jpg",
+   "artist_clean": "Penguin905",
+   "credit_clean": "Own work"
+  }
+ ]
+}

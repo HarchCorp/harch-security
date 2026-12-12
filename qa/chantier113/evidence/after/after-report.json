@@ -1,0 +1,82 @@
+{
+  "pages": {
+    "d:/en/": {
+      "console_errors": [],
+      "height_px": 20344
+    },
+    "t:/en/": {
+      "console_errors": [],
+      "height_px": 20402
+    },
+    "m:/en/": {
+      "console_errors": [],
+      "height_px": 24897
+    },
+    "d:/fr/": {
+      "console_errors": [],
+      "height_px": 20629
+    },
+    "m:/fr/": {
+      "console_errors": [],
+      "height_px": 25810
+    }
+  },
+  "media_map": [
+    {
+      "tag": "VIDEO",
+      "src": "real-systemtwo.mp4",
+      "y": 45,
+      "w": 1600,
+      "h": 900
+    },
+    {
+      "tag": "IMG",
+      "src": "blog-nist-8547-wide-960.jpg",
+      "y": 1965,
+      "w": 1432,
+      "h": 544
+    },
+    {
+      "tag": "IMG",
+      "src": "blog-rsa-hides.webp",
+      "y": 1966,
+      "w": 542,
+      "h": 542
+    },
+    {
+      "tag": "IMG",
+      "src": "signal-register.jpg",
+      "y": 1966,
+      "w": 542,
+      "h": 542
+    },
+    {
+      "tag": "IMG",
+      "src": "still-systemtwo-02.jpg",
+      "y": 4296,
+      "w": 650,
+      "h": 542
+    },
+    {
+      "tag": "IMG",
+      "src": "interlude-quantum.jpg",
+      "y": 11393,
+      "w": 1600,
+      "h": 342
+    },
+    {
+      "tag": "IMG",
+      "src": "interlude-cabling.jpg",
+      "y": 15566,
+      "w": 1600,
+      "h": 342
+    },
+    {
+      "tag": "IMG",
+      "src": "band-join.jpg",
+      "y": 17663,
+      "w": 1600,
+      "h": 414
+    }
+  ]
+}

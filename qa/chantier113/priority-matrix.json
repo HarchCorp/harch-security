@@ -1,0 +1,1082 @@
+{
+  "criteria": "Navigation proximity + homepage link frequency + commercial importance. No analytics available — stated explicitly.",
+  "tier_counts": {
+    "1": 1,
+    "2": 16,
+    "3": 84,
+    "4": 22,
+    "5": 55
+  },
+  "total_logical_pages": 178,
+  "total_files": 356,
+  "pages": [
+    {
+      "page": "index",
+      "tier": 1,
+      "rationale": "Homepage — the single entry impression",
+      "fr_equivalent": "/fr/"
+    },
+    {
+      "page": "blog",
+      "tier": 2,
+      "rationale": "Hub — 12+ homepage links into articles",
+      "fr_equivalent": "/fr/blog"
+    },
+    {
+      "page": "contact",
+      "tier": 2,
+      "rationale": "Engagement entry point",
+      "fr_equivalent": "/fr/contact"
+    },
+    {
+      "page": "crypto-intelligence",
+      "tier": 2,
+      "rationale": "Core commercial capability page",
+      "fr_equivalent": "/fr/crypto-intelligence"
+    },
+    {
+      "page": "demo",
+      "tier": 2,
+      "rationale": "Engagement entry",
+      "fr_equivalent": "/fr/demo"
+    },
+    {
+      "page": "get-started",
+      "tier": 2,
+      "rationale": "Header persistent CTA",
+      "fr_equivalent": "/fr/get-started"
+    },
+    {
+      "page": "industries",
+      "tier": 2,
+      "rationale": "Nav 05 hub — 6 homepage links",
+      "fr_equivalent": "/fr/industries"
+    },
+    {
+      "page": "method",
+      "tier": 2,
+      "rationale": "6 homepage links — the delivery method",
+      "fr_equivalent": "/fr/method"
+    },
+    {
+      "page": "platform",
+      "tier": 2,
+      "rationale": "Nav 02 hub — 16 homepage links (highest)",
+      "fr_equivalent": "/fr/platform"
+    },
+    {
+      "page": "pqc",
+      "tier": 2,
+      "rationale": "Nav 01 hub — PQC knowledge center",
+      "fr_equivalent": "/fr/pqc"
+    },
+    {
+      "page": "pqc-assessment",
+      "tier": 2,
+      "rationale": "Hero CTA — published fees",
+      "fr_equivalent": "/fr/pqc-assessment"
+    },
+    {
+      "page": "pqc-scan",
+      "tier": 2,
+      "rationale": "Hero CTA + nav 02 (M5 Live TLS Scanner)",
+      "fr_equivalent": "/fr/pqc-scan"
+    },
+    {
+      "page": "pricing",
+      "tier": 2,
+      "rationale": "Engagement entry",
+      "fr_equivalent": "/fr/pricing"
+    },
+    {
+      "page": "products",
+      "tier": 2,
+      "rationale": "Nav 03 hub",
+      "fr_equivalent": "/fr/products"
+    },
+    {
+      "page": "proof",
+      "tier": 2,
+      "rationale": "Proof registry — 14 homepage links, conversion asset",
+      "fr_equivalent": "/fr/proof"
+    },
+    {
+      "page": "services",
+      "tier": 2,
+      "rationale": "Nav 06 hub",
+      "fr_equivalent": "/fr/services"
+    },
+    {
+      "page": "solutions",
+      "tier": 2,
+      "rationale": "Nav 04 hub",
+      "fr_equivalent": "/fr/solutions"
+    },
+    {
+      "page": "industries/education",
+      "tier": 3,
+      "rationale": "Industry subpage (footer reachable)",
+      "fr_equivalent": "/fr/industries/education"
+    },
+    {
+      "page": "industries/energy-utilities",
+      "tier": 3,
+      "rationale": "Industry subpage (footer reachable)",
+      "fr_equivalent": "/fr/industries/energy-utilities"
+    },
+    {
+      "page": "industries/financial-services",
+      "tier": 3,
+      "rationale": "Industry subpage (footer reachable)",
+      "fr_equivalent": "/fr/industries/financial-services"
+    },
+    {
+      "page": "industries/healthcare",
+      "tier": 3,
+      "rationale": "Industry subpage (footer reachable)",
+      "fr_equivalent": "/fr/industries/healthcare"
+    },
+    {
+      "page": "industries/manufacturing",
+      "tier": 3,
+      "rationale": "Industry subpage (footer reachable)",
+      "fr_equivalent": "/fr/industries/manufacturing"
+    },
+    {
+      "page": "industries/public-sector",
+      "tier": 3,
+      "rationale": "Industry subpage (footer reachable)",
+      "fr_equivalent": "/fr/industries/public-sector"
+    },
+    {
+      "page": "industries/retail-ecommerce",
+      "tier": 3,
+      "rationale": "Industry subpage (footer reachable)",
+      "fr_equivalent": "/fr/industries/retail-ecommerce"
+    },
+    {
+      "page": "industries/small-medium-business",
+      "tier": 3,
+      "rationale": "Industry subpage (footer reachable)",
+      "fr_equivalent": "/fr/industries/small-medium-business"
+    },
+    {
+      "page": "industries/transportation-logistics",
+      "tier": 3,
+      "rationale": "Industry subpage (footer reachable)",
+      "fr_equivalent": "/fr/industries/transportation-logistics"
+    },
+    {
+      "page": "partners",
+      "tier": 3,
+      "rationale": "Partners hub + subpages",
+      "fr_equivalent": "/fr/partners"
+    },
+    {
+      "page": "partners/mssp",
+      "tier": 3,
+      "rationale": "Partners hub + subpages",
+      "fr_equivalent": "/fr/partners/mssp"
+    },
+    {
+      "page": "partners/resellers-distributors",
+      "tier": 3,
+      "rationale": "Partners hub + subpages",
+      "fr_equivalent": "/fr/partners/resellers-distributors"
+    },
+    {
+      "page": "partners/technology-alliances",
+      "tier": 3,
+      "rationale": "Partners hub + subpages",
+      "fr_equivalent": "/fr/partners/technology-alliances"
+    },
+    {
+      "page": "pqc/ai",
+      "tier": 3,
+      "rationale": "PQC knowledge subpage (footer reachable)",
+      "fr_equivalent": "/fr/pqc/ai"
+    },
+    {
+      "page": "pqc/algorithms",
+      "tier": 3,
+      "rationale": "PQC knowledge subpage (footer reachable)",
+      "fr_equivalent": "/fr/pqc/algorithms"
+    },
+    {
+      "page": "pqc/cloud",
+      "tier": 3,
+      "rationale": "PQC knowledge subpage (footer reachable)",
+      "fr_equivalent": "/fr/pqc/cloud"
+    },
+    {
+      "page": "pqc/energy",
+      "tier": 3,
+      "rationale": "PQC knowledge subpage (footer reachable)",
+      "fr_equivalent": "/fr/pqc/energy"
+    },
+    {
+      "page": "pqc/faq",
+      "tier": 3,
+      "rationale": "PQC knowledge subpage (footer reachable)",
+      "fr_equivalent": "/fr/pqc/faq"
+    },
+    {
+      "page": "pqc/finserv",
+      "tier": 3,
+      "rationale": "PQC knowledge subpage (footer reachable)",
+      "fr_equivalent": "/fr/pqc/finserv"
+    },
+    {
+      "page": "pqc/healthcare",
+      "tier": 3,
+      "rationale": "PQC knowledge subpage (footer reachable)",
+      "fr_equivalent": "/fr/pqc/healthcare"
+    },
+    {
+      "page": "pqc/regulatory",
+      "tier": 3,
+      "rationale": "PQC knowledge subpage (footer reachable)",
+      "fr_equivalent": "/fr/pqc/regulatory"
+    },
+    {
+      "page": "pqc/roadmap",
+      "tier": 3,
+      "rationale": "PQC knowledge subpage (footer reachable)",
+      "fr_equivalent": "/fr/pqc/roadmap"
+    },
+    {
+      "page": "pqc/standards",
+      "tier": 3,
+      "rationale": "PQC knowledge subpage (footer reachable)",
+      "fr_equivalent": "/fr/pqc/standards"
+    },
+    {
+      "page": "pqc/timeline",
+      "tier": 3,
+      "rationale": "PQC knowledge subpage (footer reachable)",
+      "fr_equivalent": "/fr/pqc/timeline"
+    },
+    {
+      "page": "pqc/tutorial",
+      "tier": 3,
+      "rationale": "PQC knowledge subpage (footer reachable)",
+      "fr_equivalent": "/fr/pqc/tutorial"
+    },
+    {
+      "page": "products/ai-gateway",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/ai-gateway"
+    },
+    {
+      "page": "products/ai-runtime-security",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/ai-runtime-security"
+    },
+    {
+      "page": "products/ai-security",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/ai-security"
+    },
+    {
+      "page": "products/ai-spm",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/ai-spm"
+    },
+    {
+      "page": "products/api-security",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/api-security"
+    },
+    {
+      "page": "products/attack-surface-management",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/attack-surface-management"
+    },
+    {
+      "page": "products/casb",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/casb"
+    },
+    {
+      "page": "products/ciem",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/ciem"
+    },
+    {
+      "page": "products/cloud-security",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/cloud-security"
+    },
+    {
+      "page": "products/cnapp",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/cnapp"
+    },
+    {
+      "page": "products/cspm",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/cspm"
+    },
+    {
+      "page": "products/cwpp",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/cwpp"
+    },
+    {
+      "page": "products/ddos-protection",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/ddos-protection"
+    },
+    {
+      "page": "products/dlp",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/dlp"
+    },
+    {
+      "page": "products/dns-protection",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/dns-protection"
+    },
+    {
+      "page": "products/edr",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/edr"
+    },
+    {
+      "page": "products/email-security",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/email-security"
+    },
+    {
+      "page": "products/endpoint-xdr",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/endpoint-xdr"
+    },
+    {
+      "page": "products/epp",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/epp"
+    },
+    {
+      "page": "products/iam",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/iam"
+    },
+    {
+      "page": "products/identity-security",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/identity-security"
+    },
+    {
+      "page": "products/itdr",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/itdr"
+    },
+    {
+      "page": "products/kubernetes-container-security",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/kubernetes-container-security"
+    },
+    {
+      "page": "products/network-security",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/network-security"
+    },
+    {
+      "page": "products/ngfw",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/ngfw"
+    },
+    {
+      "page": "products/pam",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/pam"
+    },
+    {
+      "page": "products/post-quantum-scanner",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/post-quantum-scanner"
+    },
+    {
+      "page": "products/sase",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/sase"
+    },
+    {
+      "page": "products/sase-zero-trust",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/sase-zero-trust"
+    },
+    {
+      "page": "products/sd-wan",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/sd-wan"
+    },
+    {
+      "page": "products/secrets-management",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/secrets-management"
+    },
+    {
+      "page": "products/security-operations",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/security-operations"
+    },
+    {
+      "page": "products/siem",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/siem"
+    },
+    {
+      "page": "products/soar",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/soar"
+    },
+    {
+      "page": "products/threat-intelligence",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/threat-intelligence"
+    },
+    {
+      "page": "products/vulnerability-management",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/vulnerability-management"
+    },
+    {
+      "page": "products/waf",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/waf"
+    },
+    {
+      "page": "products/xdr",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/xdr"
+    },
+    {
+      "page": "products/ztna",
+      "tier": 3,
+      "rationale": "Product subpage (nav+footer reachable)",
+      "fr_equivalent": "/fr/products/ztna"
+    },
+    {
+      "page": "resources",
+      "tier": 3,
+      "rationale": "Resources hub",
+      "fr_equivalent": "/fr/resources"
+    },
+    {
+      "page": "resources/glossary",
+      "tier": 3,
+      "rationale": "Resources hub",
+      "fr_equivalent": "/fr/resources/glossary"
+    },
+    {
+      "page": "services/compromise-assessment",
+      "tier": 3,
+      "rationale": "Service subpage (footer reachable)",
+      "fr_equivalent": "/fr/services/compromise-assessment"
+    },
+    {
+      "page": "services/incident-response",
+      "tier": 3,
+      "rationale": "Service subpage (footer reachable)",
+      "fr_equivalent": "/fr/services/incident-response"
+    },
+    {
+      "page": "services/mdr",
+      "tier": 3,
+      "rationale": "Service subpage (footer reachable)",
+      "fr_equivalent": "/fr/services/mdr"
+    },
+    {
+      "page": "services/penetration-testing",
+      "tier": 3,
+      "rationale": "Service subpage (footer reachable)",
+      "fr_equivalent": "/fr/services/penetration-testing"
+    },
+    {
+      "page": "services/pqc-readiness",
+      "tier": 3,
+      "rationale": "Service subpage (footer reachable)",
+      "fr_equivalent": "/fr/services/pqc-readiness"
+    },
+    {
+      "page": "services/red-team",
+      "tier": 3,
+      "rationale": "Service subpage (footer reachable)",
+      "fr_equivalent": "/fr/services/red-team"
+    },
+    {
+      "page": "services/security-awareness-training",
+      "tier": 3,
+      "rationale": "Service subpage (footer reachable)",
+      "fr_equivalent": "/fr/services/security-awareness-training"
+    },
+    {
+      "page": "services/soc-assessment",
+      "tier": 3,
+      "rationale": "Service subpage (footer reachable)",
+      "fr_equivalent": "/fr/services/soc-assessment"
+    },
+    {
+      "page": "services/tabletop-exercises",
+      "tier": 3,
+      "rationale": "Service subpage (footer reachable)",
+      "fr_equivalent": "/fr/services/tabletop-exercises"
+    },
+    {
+      "page": "services/virtual-ciso",
+      "tier": 3,
+      "rationale": "Service subpage (footer reachable)",
+      "fr_equivalent": "/fr/services/virtual-ciso"
+    },
+    {
+      "page": "solutions/cloud-migration-security",
+      "tier": 3,
+      "rationale": "Solution subpage (footer reachable)",
+      "fr_equivalent": "/fr/solutions/cloud-migration-security"
+    },
+    {
+      "page": "solutions/hybrid-workforce-security",
+      "tier": 3,
+      "rationale": "Solution subpage (footer reachable)",
+      "fr_equivalent": "/fr/solutions/hybrid-workforce-security"
+    },
+    {
+      "page": "solutions/ot-industrial-security",
+      "tier": 3,
+      "rationale": "Solution subpage (footer reachable)",
+      "fr_equivalent": "/fr/solutions/ot-industrial-security"
+    },
+    {
+      "page": "solutions/ransomware-defense",
+      "tier": 3,
+      "rationale": "Solution subpage (footer reachable)",
+      "fr_equivalent": "/fr/solutions/ransomware-defense"
+    },
+    {
+      "page": "solutions/sase-adoption",
+      "tier": 3,
+      "rationale": "Solution subpage (footer reachable)",
+      "fr_equivalent": "/fr/solutions/sase-adoption"
+    },
+    {
+      "page": "solutions/secure-ai-adoption",
+      "tier": 3,
+      "rationale": "Solution subpage (footer reachable)",
+      "fr_equivalent": "/fr/solutions/secure-ai-adoption"
+    },
+    {
+      "page": "solutions/soc-modernization",
+      "tier": 3,
+      "rationale": "Solution subpage (footer reachable)",
+      "fr_equivalent": "/fr/solutions/soc-modernization"
+    },
+    {
+      "page": "solutions/zero-trust-transformation",
+      "tier": 3,
+      "rationale": "Solution subpage (footer reachable)",
+      "fr_equivalent": "/fr/solutions/zero-trust-transformation"
+    },
+    {
+      "page": "about",
+      "tier": 4,
+      "rationale": "Supporting content",
+      "fr_equivalent": "/fr/about"
+    },
+    {
+      "page": "blog/cryptographic-inventory-where-rsa-hides",
+      "tier": 4,
+      "rationale": "Article (supporting content)",
+      "fr_equivalent": "/fr/blog/cryptographic-inventory-where-rsa-hides"
+    },
+    {
+      "page": "blog/law-05-20-vital-operator-proof",
+      "tier": 4,
+      "rationale": "Article (supporting content)",
+      "fr_equivalent": "/fr/blog/law-05-20-vital-operator-proof"
+    },
+    {
+      "page": "blog/morocco-09-08-personal-data-security",
+      "tier": 4,
+      "rationale": "Article (supporting content)",
+      "fr_equivalent": "/fr/blog/morocco-09-08-personal-data-security"
+    },
+    {
+      "page": "blog/morocco-outsourcing-article-12-controls",
+      "tier": 4,
+      "rationale": "Article (supporting content)",
+      "fr_equivalent": "/fr/blog/morocco-outsourcing-article-12-controls"
+    },
+    {
+      "page": "blog/nist-ir-8547-what-changes",
+      "tier": 4,
+      "rationale": "Article (supporting content)",
+      "fr_equivalent": "/fr/blog/nist-ir-8547-what-changes"
+    },
+    {
+      "page": "blog/passi-how-to-verify-a-security-provider",
+      "tier": 4,
+      "rationale": "Article (supporting content)",
+      "fr_equivalent": "/fr/blog/passi-how-to-verify-a-security-provider"
+    },
+    {
+      "page": "blog/ransomware-defense-fundamentals",
+      "tier": 4,
+      "rationale": "Article (supporting content)",
+      "fr_equivalent": "/fr/blog/ransomware-defense-fundamentals"
+    },
+    {
+      "page": "blog/zero-trust-five-phases",
+      "tier": 4,
+      "rationale": "Article (supporting content)",
+      "fr_equivalent": "/fr/blog/zero-trust-five-phases"
+    },
+    {
+      "page": "careers",
+      "tier": 4,
+      "rationale": "Supporting content",
+      "fr_equivalent": "/fr/careers"
+    },
+    {
+      "page": "changelog",
+      "tier": 4,
+      "rationale": "Supporting content",
+      "fr_equivalent": "/fr/changelog"
+    },
+    {
+      "page": "compliance",
+      "tier": 4,
+      "rationale": "Supporting content",
+      "fr_equivalent": "/fr/compliance"
+    },
+    {
+      "page": "docs",
+      "tier": 4,
+      "rationale": "Supporting content",
+      "fr_equivalent": "/fr/docs"
+    },
+    {
+      "page": "events",
+      "tier": 4,
+      "rationale": "Supporting content",
+      "fr_equivalent": "/fr/events"
+    },
+    {
+      "page": "faq",
+      "tier": 4,
+      "rationale": "Supporting content",
+      "fr_equivalent": "/fr/faq"
+    },
+    {
+      "page": "leadership",
+      "tier": 4,
+      "rationale": "Supporting content",
+      "fr_equivalent": "/fr/leadership"
+    },
+    {
+      "page": "newsroom",
+      "tier": 4,
+      "rationale": "Supporting content",
+      "fr_equivalent": "/fr/newsroom"
+    },
+    {
+      "page": "press",
+      "tier": 4,
+      "rationale": "Supporting content",
+      "fr_equivalent": "/fr/press"
+    },
+    {
+      "page": "sitemap-page",
+      "tier": 4,
+      "rationale": "Supporting content",
+      "fr_equivalent": "/fr/sitemap-page"
+    },
+    {
+      "page": "status",
+      "tier": 4,
+      "rationale": "Supporting content",
+      "fr_equivalent": "/fr/status"
+    },
+    {
+      "page": "support",
+      "tier": 4,
+      "rationale": "Supporting content",
+      "fr_equivalent": "/fr/support"
+    },
+    {
+      "page": "trust",
+      "tier": 4,
+      "rationale": "Supporting content",
+      "fr_equivalent": "/fr/trust"
+    },
+    {
+      "page": "design-system",
+      "tier": 5,
+      "rationale": "Legal / structural",
+      "fr_equivalent": "/fr/design-system"
+    },
+    {
+      "page": "media-credits",
+      "tier": 5,
+      "rationale": "Legal / structural",
+      "fr_equivalent": "/fr/media-credits"
+    },
+    {
+      "page": "privacy",
+      "tier": 5,
+      "rationale": "Legal / structural",
+      "fr_equivalent": "/fr/privacy"
+    },
+    {
+      "page": "resources/glossary/apt",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/apt"
+    },
+    {
+      "page": "resources/glossary/attack-surface",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/attack-surface"
+    },
+    {
+      "page": "resources/glossary/bec",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/bec"
+    },
+    {
+      "page": "resources/glossary/botnet",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/botnet"
+    },
+    {
+      "page": "resources/glossary/casb",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/casb"
+    },
+    {
+      "page": "resources/glossary/cbom",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/cbom"
+    },
+    {
+      "page": "resources/glossary/ciem",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/ciem"
+    },
+    {
+      "page": "resources/glossary/cnapp",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/cnapp"
+    },
+    {
+      "page": "resources/glossary/credential-stuffing",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/credential-stuffing"
+    },
+    {
+      "page": "resources/glossary/cryptographic-agility",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/cryptographic-agility"
+    },
+    {
+      "page": "resources/glossary/cspm",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/cspm"
+    },
+    {
+      "page": "resources/glossary/cwpp",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/cwpp"
+    },
+    {
+      "page": "resources/glossary/ddos",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/ddos"
+    },
+    {
+      "page": "resources/glossary/dlp",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/dlp"
+    },
+    {
+      "page": "resources/glossary/edr",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/edr"
+    },
+    {
+      "page": "resources/glossary/epp",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/epp"
+    },
+    {
+      "page": "resources/glossary/fwaas",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/fwaas"
+    },
+    {
+      "page": "resources/glossary/harvest-now-decrypt-later",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/harvest-now-decrypt-later"
+    },
+    {
+      "page": "resources/glossary/iam",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/iam"
+    },
+    {
+      "page": "resources/glossary/ids-ips",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/ids-ips"
+    },
+    {
+      "page": "resources/glossary/itdr",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/itdr"
+    },
+    {
+      "page": "resources/glossary/mdr",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/mdr"
+    },
+    {
+      "page": "resources/glossary/mfa",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/mfa"
+    },
+    {
+      "page": "resources/glossary/mitre-attck",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/mitre-attck"
+    },
+    {
+      "page": "resources/glossary/ml-kem",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/ml-kem"
+    },
+    {
+      "page": "resources/glossary/mssp",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/mssp"
+    },
+    {
+      "page": "resources/glossary/ngfw",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/ngfw"
+    },
+    {
+      "page": "resources/glossary/nist-ir-8547",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/nist-ir-8547"
+    },
+    {
+      "page": "resources/glossary/owasp-top-10",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/owasp-top-10"
+    },
+    {
+      "page": "resources/glossary/pam",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/pam"
+    },
+    {
+      "page": "resources/glossary/phishing",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/phishing"
+    },
+    {
+      "page": "resources/glossary/post-quantum-cryptography",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/post-quantum-cryptography"
+    },
+    {
+      "page": "resources/glossary/ransomware",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/ransomware"
+    },
+    {
+      "page": "resources/glossary/sase",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/sase"
+    },
+    {
+      "page": "resources/glossary/sd-wan",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/sd-wan"
+    },
+    {
+      "page": "resources/glossary/siem",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/siem"
+    },
+    {
+      "page": "resources/glossary/soar",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/soar"
+    },
+    {
+      "page": "resources/glossary/soc",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/soc"
+    },
+    {
+      "page": "resources/glossary/sql-injection",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/sql-injection"
+    },
+    {
+      "page": "resources/glossary/sse",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/sse"
+    },
+    {
+      "page": "resources/glossary/sso",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/sso"
+    },
+    {
+      "page": "resources/glossary/supply-chain-attack",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/supply-chain-attack"
+    },
+    {
+      "page": "resources/glossary/swg",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/swg"
+    },
+    {
+      "page": "resources/glossary/threat-intelligence",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/threat-intelligence"
+    },
+    {
+      "page": "resources/glossary/vpn",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/vpn"
+    },
+    {
+      "page": "resources/glossary/waf",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/waf"
+    },
+    {
+      "page": "resources/glossary/xdr",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/xdr"
+    },
+    {
+      "page": "resources/glossary/zero-day",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/zero-day"
+    },
+    {
+      "page": "resources/glossary/zero-trust",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/zero-trust"
+    },
+    {
+      "page": "resources/glossary/ztna",
+      "tier": 5,
+      "rationale": "Glossary entry (deep content)",
+      "fr_equivalent": "/fr/resources/glossary/ztna"
+    },
+    {
+      "page": "responsible-disclosure",
+      "tier": 5,
+      "rationale": "Legal / structural",
+      "fr_equivalent": "/fr/responsible-disclosure"
+    },
+    {
+      "page": "terms",
+      "tier": 5,
+      "rationale": "Legal / structural",
+      "fr_equivalent": "/fr/terms"
+    }
+  ]
+}
