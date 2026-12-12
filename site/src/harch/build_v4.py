@@ -1284,7 +1284,7 @@ def render_crypto_division(loc):
     body = hero(loc, d["eyebrow"], d["title"], d["claim"],
                 u(loc, "/services/pqc-readiness"), cta_review,
                 u(loc, "/contact"), ui["buttons"]["contact"], scene="night",
-                art=build_site.media_plate("hero-datacenter.jpg", ratio="8/4.6", loc=loc))
+                art=build_site.media_plate("crypto-hero.jpg", ratio="8/4.6", loc=loc))
     # — bandeau de statut honnête (convention du programme)
     body += ('<section class="section status-band" aria-label="%s">'
              '<div class="container"><div class="status-in">'

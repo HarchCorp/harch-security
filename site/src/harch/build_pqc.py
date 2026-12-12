@@ -246,9 +246,15 @@ def _lab_section(loc, d):
 
 def render_pqc_hub(loc):
     d = PQC.PQC_HUB[loc]; s = PQC.PQC_SHARED[loc]
+    # CHANTIER 113 (Wave B) — le hub PQC (nav 01, première entrée du menu)
+    # gagne un héros photographique réel : un piège à ions DORÉ du NIST
+    # (macro PD, QC VLM 9/10 — « vraie recherche ») — le centre de
+    # connaissances construit sur les normes NIST, illustré par un
+    # instrument réel du NIST. Aucun doublon : sujet non utilisé ailleurs.
     body = hero(loc, d["eyebrow"], d["title"], d["claim"],
                 u(loc, "/pqc-scan"), s["scan_cta"],
                 u(loc, "/pqc-assessment"), s["scan_cta_2"], scene="night",
+                art=build_site.media_plate("pqc-hero.jpg", ratio="8/4.6", loc=loc),
                 primary_acid=True)  # v25 : la conversion du hub = le scan (ACIDE)
     cnt = _Counter()
     body += _num_section(cnt, d["what_t"], _prose([d["what_p"]]))

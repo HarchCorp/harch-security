@@ -246,13 +246,6 @@
    "source": "https://commons.wikimedia.org/wiki/File%3AEthernet_Patch_Panel_20171121_130458.jpg"
   },
   {
-   "file": "/assets/img/hero-datacenter.jpg",
-   "title": "",
-   "artist": "—",
-   "license": "—",
-   "source": null
-  },
-  {
    "file": "/assets/img/lib-rackbay.jpg",
    "title": "",
    "artist": "—",
@@ -272,6 +265,72 @@
    "artist": "—",
    "license": "—",
    "source": null
+  },
+  {
+   "file": "/assets/img/interlude-quantum.jpg + -960/-640",
+   "title": "IBM Q System One (Fraunhofer) installation.jpg",
+   "artist": "IBM Research",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:IBM_Q_System_One_(Fraunhofer)_installation.jpg",
+   "usage": {
+    "en": "Homepage editorial interlude 1 (mid-page pause)",
+    "fr": "Pause éditoriale 1 de l'accueil (milieu de page)"
+   }
+  },
+  {
+   "file": "/assets/img/interlude-cabling.jpg + -960/-640",
+   "title": "Server cable management - IMG 3545.jpg",
+   "artist": "Jemimus",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Server_cable_management_-_IMG_3545.jpg",
+   "usage": {
+    "en": "Homepage editorial interlude 2 (before final CTA)",
+    "fr": "Pause éditoriale 2 de l'accueil (avant le CTA final)"
+   }
+  },
+  {
+   "file": "/assets/video/signal-register.jpg + signal-register-card.webp",
+   "title": "Dept of Agriculture Computer Room.jpg (1961, B&W archive)",
+   "artist": "Warren K. Leffler (U.S. News & World Report)",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Dept_of_Agriculture_Computer_Room.jpg",
+   "usage": {
+    "en": "Homepage 'The signal' carousel — register slide card",
+    "fr": "Carte « registre » du carrousel « Le signal » de l'accueil"
+   }
+  },
+  {
+   "file": "/assets/img/blog-nist-8547-wide.jpg + -960",
+   "title": "D-Wave Two 512 qubit Vesuvius chip.jpg (dedicated wide crop)",
+   "artist": "D-Wave Systems",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:D-Wave_Two_512_qubit_Vesuvius_chip.jpg",
+   "usage": {
+    "en": "Homepage 'The signal' carousel — full-bleed NIST slide (wide cut of the article cover)",
+    "fr": "Slide plein cadre NIST du carrousel « Le signal » (découpe large de la couverture de l'article)"
+   }
+  },
+  {
+   "file": "/assets/img/crypto-hero.jpg + -960/-640",
+   "title": "National WWII Museum Dec 2015 - Enigma machine up close.jpg",
+   "artist": "Andrea Hager",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:National_WWII_Museum_Dec_2015_-_Enigma_machine_up_close.jpg",
+   "usage": {
+    "en": "Cryptographic Intelligence page hero",
+    "fr": "Héro de la page Crypto Intelligence"
+   }
+  },
+  {
+   "file": "/assets/img/pqc-hero.jpg + -960/-640",
+   "title": "Gold Ion Trap (6029437325).jpg",
+   "artist": "National Institute of Standards and Technology",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Gold_Ion_Trap_(6029437325).jpg",
+   "usage": {
+    "en": "PQC knowledge-center hub hero",
+    "fr": "Héro du hub PQC (centre de connaissances)"
+   }
   }
  ]
 }

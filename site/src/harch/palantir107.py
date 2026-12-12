@@ -69,11 +69,34 @@ def signal_carousel(loc):
         for t, l in tags)
 
     def _slide(i, c, k2, t2, d2, href):
-        media = ('<img src="/assets/video/still-fiber-01.jpg" alt="%s" '
-                 'loading="lazy" decoding="async">') % (
-            esc("Close-up of optical fiber tips" if loc == "en"
-                else "Extrémités de fibres optiques en gros plan")) if i == 0 else \
-            T.still_picture("still-fiber-0%d" % (i + 1), "card", lazy=True, loc=loc)
+        # CHANTIER 113 (Wave A) — une image UNIQUE et pertinente par slide.
+        # Défaut 112 corrigé : les trois slides portaient trois stills
+        # quasi identiques de la même séquence fibre (dHash d=1–6) — le
+        # visiteur voyait un carrousel en boucle sur lui-même. Désormais :
+        # slide plein cadre = couverture WIDE dédiée de l'article NIST
+        # (découpe 1920×768 de l'original 3630×3345 — QC VLM PASS), carte
+        # RSA = sa propre couverture (déjà publiée), carte « register » =
+        # archive B&W 1961 d'une salle machine (Warren K. Leffler, PD).
+        if i == 0:
+            media = ('<img src="/assets/img/blog-nist-8547-wide.jpg" '
+                     'srcset="/assets/img/blog-nist-8547-wide-960.jpg 960w" '
+                     'sizes="(min-width:760px) 71vw, 100vw" width="1920" height="768" '
+                     'alt="%s" loading="lazy" decoding="async">') % (
+                esc("Macro photograph of a quantum processor chip, gold wiring on black"
+                    if loc == "en" else
+                    "Macro d'une puce de processeur quantique, câblage doré sur noir"))
+        elif i == 1:
+            media = ('<img src="/assets/img/blog-rsa-hides.webp" '
+                     'width="864" height="1152" alt="%s" '
+                     'loading="lazy" decoding="async">') % (
+                esc("Macro of a motherboard and electronic components" if loc == "en"
+                    else "Macro d'une carte mère et de composants électroniques"))
+        else:
+            media = T.still_picture(
+                "signal-register", "card", lazy=True, loc=loc,
+                alt=("1960s computer room, operator at a teletype, tape servers in background"
+                     if loc == "en" else
+                     "Salle informatique des années 1960, opérateur au teletype, serveurs à bandes"))
         # capture 0046 : le titre de la slide plein cadre est découpé en
         # lignes sémantiques (.sig-ln) qui fondent ligne par ligne à l'arrivée.
         lines = _split_title(t2, loc) if i == 0 else [t2]

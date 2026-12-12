@@ -111,10 +111,16 @@ ALT_IMG = {
     "careers-hero.jpg": ("Developer focused at a workstation", "Développeur concentré à son poste de travail"),
     "company-about.jpg": ("Modern workspace with desktop computer", "Espace de travail moderne avec ordinateur fixe"),
     "platform-hero.jpg": ("Structured network cabling in a rack", "Câblage réseau structuré en baie"),
-    "hero-datacenter.jpg": ("Dark data center aisle, symmetric perspective", "Allée sombre d'un centre de données, perspective symétrique"),
+    # chantier 113 Wave B — 2 héros Tier 2 neufs (crypto-intelligence, hub PQC)
+    "crypto-hero.jpg": ("Enigma cipher machine, rotors and plugboard close-up", "Machine de chiffrement Enigma, rotors et tableau de connexions en gros plan"),
+    "pqc-hero.jpg": ("NIST gold ion-trap chip, macro photograph", "Puce dorée de piège à ions du NIST, photographie macro"),
     "lib-rackbay.jpg": ("Dense server rack bay with status LEDs", "Dense baie de serveurs aux LED d'état"),
     "lib-aisle-b.jpg": ("Data center aisle with racks and ceiling light", "Allée de centre de données, baies et plafonnier"),
     "lib-aisle-c.jpg": ("Dark server aisle with status LEDs", "Allée de serveurs sombre aux LED d'état"),
+    # chantier 113 — Wave A (home) : 3 photographies réelles neuves + wide NIST
+    "interlude-quantum.jpg": ("Technicians installing an IBM Quantum System One cryostat", "Techniciens installant un cryostat IBM Quantum System One"),
+    "interlude-cabling.jpg": ("Black server rack being cabled, bundles of gray cables", "Baie de serveurs noire en cours de câblage, faisceaux de câbles gris"),
+    "blog-nist-8547-wide.jpg": ("Macro photograph of a quantum processor chip, gold wiring on black", "Macro d'une puce de processeur quantique, câblage doré sur noir"),
 }
 
 def media_plate(img, ratio="8/4.6", alt="", loc="en"):
@@ -1215,6 +1221,26 @@ def render_home(loc):
     # 6 — 04 · le contexte entreprise (secteurs)
     items = [(u(loc, _pq(slug)), t, d) for slug, t, d in Q["ent_cards"]]
     body += _num(Q["ent_t"], _link_cards(items), cls="alt", sub=Q["ent_s"])
+    # CHANTIER 113 — Wave A : PAUSE ÉDITORIALE 1. Le milieu de home est une
+    # suite dense de grilles/cartes (le défaut VLM n°1 du before) ; cette
+    # photographie pleine page interrompt la course et ouvre le récit vers
+    # les figures du labo : les machines qui casseront RSA s'installent.
+    # Photo réelle (IBM Research — installation Fraunhofer du System One,
+    # CC BY 2.0), crop VLM-guidé 2,5:1, QC VLM PASS, crédit visible.
+    if loc == "fr":
+        i1_k = "La partie adverse"
+        i1_st = ("Les machines qui casseront RSA et l'ECC s'installent déjà — "
+                 "salle après salle, machine après machine.")
+        i1_cr = "IBM Quantum System One — installation Fraunhofer · IBM Research · CC BY 2.0"
+    else:
+        i1_k = "The counterparty"
+        i1_st = ("The machines that will break RSA and ECC are being installed now — "
+                 "room by room, machine by machine.")
+        i1_cr = "IBM Quantum System One — Fraunhofer installation · IBM Research · CC BY 2.0"
+    body += T.interlude_band(
+        loc, "interlude-quantum.jpg", 1920, 511, i1_k, i1_st, i1_cr,
+        "Technicians installing an IBM Quantum System One cryostat",
+        "Techniciens installant un cryostat IBM Quantum System One")
     # CHANTIER 87 — 04b · LE LABORATOIRE EN FIGURES : la dataviz des vraies
     # distributions (viz87.py). Les trois figures sont cliquables vers les
     # instruments qui portent ces données (DistBars lie la première à M1).
@@ -1335,6 +1361,24 @@ def render_home(loc):
         '<span class="row-arrow" aria-hidden="true">↗</span></a>'
         % (esc(u(loc, "/method")), esc(t), esc(d)) for t, d in diffs)
     body += _num(diff_t, '<div class="psvc-list">%s</div>' % diff_rows)
+    # CHANTIER 113 — Wave A : PAUSE ÉDITORIALE 2. Dernière respiration avant
+    # le CTA final : la migration finit en travail physique (câbles, baies,
+    # firmware). Photo réelle (Jemimus, CC BY 2.0), recrop VLM-guidé
+    # (poteau central exclu), QC VLM PASS, crédit visible.
+    if loc == "fr":
+        i2_k = "Le travail est physique"
+        i2_st = ("La migration finit en travail physique : câbles, baies, "
+                 "firmware — et un calendrier qui tient.")
+        i2_cr = "Câblage en baie · Jemimus · CC BY 2.0"
+    else:
+        i2_k = "The work is physical"
+        i2_st = ("Migration ends as physical work: cables, racks, firmware — "
+                 "and a schedule that holds.")
+        i2_cr = "In-rack cabling · Jemimus · CC BY 2.0"
+    body += T.interlude_band(
+        loc, "interlude-cabling.jpg", 1782, 668, i2_k, i2_st, i2_cr,
+        "Black server rack being cabled, bundles of gray cables",
+        "Baie de serveurs noire en cours de câblage, faisceaux de câbles gris")
     # 7c — CTA final : UN SEUL chemin d'argent (scan gratuit), maquette 68.
     final_cta = ('<section class="section reveal cta-final">'
                  '<div class="container cta-final-in">'
@@ -2081,6 +2125,13 @@ def render_solution(loc, s):
                         cls="tight", sub=mech_sub + " — " + act_hint)
     else:
         body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
+    # CHANTIER 113 (Wave C) — la page Zero Trust reçoit le diagramme du
+    # basculement (périmètre implicite → accès vérifié) : le concept est
+    # spatial, un schéma filaire le dit mieux qu'une photo (défaut VLM :
+    # « la plus plate des trois — aucun artefact visuel entre le hero et
+    # les listes »).
+    if s["slug"] == "zero-trust-transformation":
+        body += T.zt_shift_diagram(loc)
     # CHANTIER 88 — les capacités deviennent un datasheet dépliable : chaque
     # capacité expose son fonctionnement en accordéon accessible
     # (<details> natif — première dépliée).
@@ -2461,6 +2512,13 @@ def render_service(loc, s):
         esc("Régime cible — engagements sur périmètre" if loc == "fr" else "Target regime — scoped engagements"),
         esc(sv_st))
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
+    # CHANTIER 113 (Wave C) — la page MDR reçoit la ligne 24/7 (télémétrie →
+    # détection → investigation → action, boucle continue) : comble le
+    # défaut VLM (« gros blanc entre le statut et l'intro — le rythme
+    # s'effondre ») par un artefact de service, pas une photo d'équipe
+    # (une photo de SOC contredirait « sans construire un SOC »).
+    if s["slug"] == "mdr":
+        body += T.mdr_line_diagram(loc)
     # CHANTIER 88 (WALL 3) — le canvas de l'engagement : ce qui entre, ce qui
     # se passe, ce qui sort. Trois colonnes réelles (prérequis/rules, étapes
     # du process, livrables) ; la colonne centrale est un stepper navigable

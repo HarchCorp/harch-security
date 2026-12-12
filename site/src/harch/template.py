@@ -1575,6 +1575,214 @@ def join_band(loc):
         u(loc, "/get-started"), esc(c2), u(loc, "/careers"), esc(c1))
 
 # ---------------------------------------------------------------------------
+def zt_shift_diagram(loc):
+    """CHANTIER 113 (Wave C) — diagramme technique original pour la page
+    solution « Transformation Zero Trust » : le basculement AVANT/APRÈS
+    (périmètre implicite → accès explicite vérifié), filaire monochrome,
+    vocabulaire du registre. Aucune photographie : le zero trust est un
+    concept spatial — un schéma le dit mieux qu'une photo (directive 113,
+    « a strong technical diagram can be better than a generic photo »)."""
+    if loc == "fr":
+        sec_k = "Le basculement, dessiné"
+        sec_s = ("de la confiance implicite de périmètre à l'accès explicite vérifié — "
+                 "le même mouvement, acte par acte")
+        before_k = "AVANT — périmètre implicite"
+        before_n = "tout ce qui est à l'intérieur est réputé fiable"
+        after_k = "APRÈS — accès explicite et vérifié"
+        after_n = "chaque accès porte sa preuve"
+        res = "ressource"; usr = "utilisateur"; gate = "vérifier"
+        inside = "réseau = confiance"
+        loop = "aucune frontière implicite — chaque chemin est vérifié"
+    else:
+        sec_k = "The shift, drawn"
+        sec_s = ("from implicit perimeter trust to explicit verified access — "
+                 "the same movement, act by act")
+        before_k = "BEFORE — implicit perimeter"
+        before_n = "everything inside is believed"
+        after_k = "AFTER — explicit verified access"
+        after_n = "every access carries its proof"
+        res = "resource"; usr = "user"; gate = "verify"
+        inside = "network = trust"
+        loop = "no implicit boundary — every path is verified"
+    # panneau AVANT : une frontière épaisse, des nœuds « dedans donc cru »
+    before = """<svg viewBox="0 0 340 240" fill="none" aria-hidden="true">
+<g stroke="var(--ink-3)" stroke-width="1.2" stroke-dasharray="6 5" fill="none">
+<rect x="40" y="34" width="260" height="172" rx="14"/></g>
+<g stroke="var(--ink-2)" stroke-width="1.4" fill="none">
+<rect x="84" y="74" width="46" height="34" rx="3"/>
+<rect x="204" y="64" width="46" height="34" rx="3"/>
+<rect x="146" y="140" width="46" height="34" rx="3"/>
+<rect x="240" y="146" width="46" height="34" rx="3"/></g>
+<g stroke="var(--hairline-2)" stroke-width="1" stroke-dasharray="2 4">
+<line x1="130" y1="91" x2="204" y2="81"/><line x1="107" y1="108" x2="146" y2="140"/>
+<line x1="227" y1="98" x2="240" y2="146"/><line x1="169" y1="140" x2="240" y2="163"/></g>
+<g font-family="'IBM Plex Mono',monospace" font-size="9.5" letter-spacing="1">
+<text x="40" y="24" fill="var(--ink-3)">%s</text>
+<text x="52" y="132" fill="var(--ink-3)" opacity=".85">%s</text>
+<text x="90" y="66" fill="var(--ink-3)">·</text></g>
+<g font-family="'IBM Plex Mono',monospace" font-size="8.5" fill="var(--ink-3)">
+<text x="86" y="120">%s</text><text x="206" y="110">%s</text>
+<text x="148" y="186">%s</text><text x="242" y="192">%s</text></g>
+</svg>""" % (esc("AVANT" if loc == "fr" else "BEFORE"), esc(inside), esc(res), esc(res), esc(res), esc(res))
+    # panneau APRÈS : plus de frontière — chaque ressource porte sa micro-
+    # frontière, chaque chemin passe par un portillon vérifié (accent acide)
+    after = """<svg viewBox="0 0 340 240" fill="none" aria-hidden="true">
+<g stroke="var(--ink-2)" stroke-width="1.4" fill="none">
+<rect x="78" y="70" width="46" height="34" rx="3"/>
+<rect x="196" y="58" width="46" height="34" rx="3"/>
+<rect x="136" y="138" width="46" height="34" rx="3"/>
+<rect x="232" y="144" width="46" height="34" rx="3"/></g>
+<g stroke="var(--ink-3)" stroke-width=".9" stroke-dasharray="3 4" fill="none">
+<circle cx="101" cy="87" r="34"/><circle cx="219" cy="75" r="34"/>
+<circle cx="159" cy="155" r="34"/><circle cx="255" cy="161" r="34"/></g>
+<g stroke="var(--hairline-2)" stroke-width="1" stroke-dasharray="2 4">
+<line x1="124" y1="84" x2="160" y2="76"/><line x1="102" y1="104" x2="140" y2="138"/>
+<line x1="219" y1="92" x2="236" y2="144"/><line x1="173" y1="155" x2="232" y2="161"/></g>
+<g font-family="'IBM Plex Mono',monospace" font-size="8.5" fill="var(--acid)">
+<text x="118" y="80">▸ %s</text><text x="106" y="128">▸ %s</text>
+<text x="222" y="122">▸ %s</text><text x="178" y="178">▸ %s</text></g>
+<g font-family="'IBM Plex Mono',monospace" font-size="9.5" letter-spacing="1" fill="var(--ink-3)">
+<text x="40" y="24">%s</text></g>
+<g font-family="'IBM Plex Mono',monospace" font-size="8.5" fill="var(--ink-3)">
+<text x="78" y="116">%s</text><text x="196" y="104">%s</text>
+<text x="136" y="184">%s</text><text x="232" y="190">%s</text></g>
+</svg>""" % (esc(gate), esc(gate), esc(gate), esc(gate), esc("APRÈS" if loc == "fr" else "AFTER"), esc(res), esc(res), esc(res), esc(res))
+    # flèche de basculement entre les deux panneaux
+    arrow = ('<div class="zt-arrow" aria-hidden="true"><span>→</span>'
+             '<span class="zt-arrow-k">%s</span></div>') % (
+        esc("the shift" if loc == "en" else "le basculement"))
+    return ('<section class="section zt-sec"><div class="container">'
+            '<div class="section-head"><h2>%s</h2><p class="lede">%s</p></div>'
+            '<div class="zt-grid"><figure class="zt-pane"><figcaption class="zt-cap">'
+            '<span class="zt-cap-k">%s</span><span>%s</span></figcaption>%s</figure>%s'
+            '<figure class="zt-pane"><figcaption class="zt-cap">'
+            '<span class="zt-cap-k">%s</span><span>%s</span></figcaption>%s</figure></div>'
+            '<p class="zt-note">%s</p>'
+            '</div></section>') % (
+        esc(sec_k), esc(sec_s),
+        esc(before_k), esc(before_n), before, arrow,
+        esc(after_k), esc(after_n), after,
+        esc(inside + " → " + loop if loc == "en" else inside + " → " + loop))
+
+# ---------------------------------------------------------------------------
+def mdr_line_diagram(loc):
+    """CHANTIER 113 (Wave C) — diagramme technique original pour la page
+    service MDR : la ligne 24/7 (télémétrie → détection → investigation →
+    action) en style filaire, avec la boucle continue. Comble le défaut
+    VLM (« gros blanc entre le statut et l'intro — le rythme s'effondre »)
+    par un artefact de service, pas une photo d'équipe/SOC (la photo
+    contredirait « sans construire un SOC »)."""
+    if loc == "fr":
+        k = "La ligne, 24h/24"
+        s = ("ce que la ligne transporte en continu — télémétrie, détection, "
+             "investigation, action — et ce qu'elle rapporte")
+        st = [("TÉLÉMÉTRIE", "les flux entrent dans la ligne"),
+              ("DÉTECTION", "un signal se lève, qualifié"),
+              ("INVESTIGATION", "le signal devient un fait"),
+              ("ACTION", "le fait devient une réponse écrite")]
+        back = "la ligne ne s'arrête pas — chaque action retourne à la télémétrie"
+        meas = "mesuré en minutes, pas en discours"
+    else:
+        k = "The line, 24/7"
+        s = ("what the line carries continuously — telemetry, detection, "
+             "investigation, action — and what it reports back")
+        st = [("TELEMETRY", "the flows enter the line"),
+              ("DETECTION", "a signal rises, qualified"),
+              ("INVESTIGATION", "the signal becomes a fact"),
+              ("ACTION", "the fact becomes a written response")]
+        back = "the line never stops — every action returns to telemetry"
+        meas = "measured in minutes, not in words"
+    # stations
+    glyphs = [
+        # télémétrie : trois points qui affluent
+        '<circle cx="0" cy="0" r="2.6" fill="var(--ink-2)"/>'
+        '<circle cx="9" cy="-3" r="2.2" fill="var(--ink-2)" opacity=".7"/>'
+        '<circle cx="7" cy="6" r="2" fill="var(--ink-2)" opacity=".5"/>',
+        # détection : signal qui se lève
+        '<path d="M-8 6 L-3 6 L0 -6 L3 6 L8 6" stroke="var(--acid)" stroke-width="1.6" fill="none"/>',
+        # investigation : loupe
+        '<circle cx="-1" cy="-1" r="6" stroke="var(--ink-2)" stroke-width="1.5" fill="none"/>'
+        '<line x1="3.5" y1="3.5" x2="8" y2="8" stroke="var(--ink-2)" stroke-width="1.5"/>',
+        # action : flèche
+        '<path d="M-8 0 H6 M2 -4 L7 0 L2 4" stroke="var(--acid)" stroke-width="1.7" fill="none"/>',
+    ]
+    W, H = 760, 190
+    xs = [80, 270, 470, 665]
+    parts = ['<svg class="mdr-line-svg" viewBox="0 0 %d %d" role="img" '
+            'aria-label="%s">' % (W, H,
+            esc("The MDR line: telemetry, detection, investigation, action" if loc == "en"
+                else "La ligne MDR : télémétrie, détection, investigation, action"))]
+    # axe
+    parts.append('<line x1="24" y1="96" x2="%d" y2="96" stroke="var(--ink-3)" '
+                 'stroke-width="1.2" stroke-dasharray="1 5"/>' % (W - 24))
+    for (label, cap), x, g in zip(st, xs, glyphs):
+        parts.append('<line x1="%d" y1="88" x2="%d" y2="104" stroke="var(--ink-2)" '
+                     'stroke-width="1.6"/>' % (x, x))
+        parts.append('<g transform="translate(%d 62)">%s</g>' % (x, g))
+        parts.append('<g font-family="\'IBM Plex Mono\',monospace" font-size="9.5" '
+                     'letter-spacing="1.4" fill="var(--ink-1)">'
+                     '<text x="%d" y="128" text-anchor="middle">%s</text></g>'
+                     % (x, esc(label)))
+        parts.append('<g font-family="\'IBM Plex Mono\',monospace" font-size="8.5" '
+                     'fill="var(--ink-3)"><text x="%d" y="146" text-anchor="middle">%s</text></g>'
+                     % (x, esc(cap)))
+        if x != xs[-1]:
+            nx = xs[xs.index(x) + 1]
+            parts.append('<path d="M%d 96 H%d" stroke="var(--hairline-2)" '
+                         'stroke-width="1"/>' % (x + 8, nx - 10))
+            parts.append('<path d="M%d 92 L%d 96 L%d 100" stroke="var(--ink-3)" '
+                         'stroke-width="1.2" fill="none"/>' % (nx - 12, nx - 6, nx - 12))
+    # boucle 24/7 : retour discret sous l'axe
+    parts.append('<path d="M665 112 C 620 168, 120 168, 80 112" stroke="var(--acid)" '
+                 'stroke-width="1" stroke-dasharray="3 6" fill="none" opacity=".8"/>')
+    parts.append('<path d="M84 116 L78 108 L88 108" stroke="var(--acid)" '
+                 'stroke-width="1.2" fill="none" opacity=".8"/>')
+    parts.append('<text x="380" y="178" text-anchor="middle" font-family='
+                 "'IBM Plex Mono',monospace" ' font-size="8.5" letter-spacing="1.2" '
+                 'fill="var(--ink-3)">%s</text>' % esc(back))
+    parts.append('</svg>')
+    svg = "".join(parts)
+    # variante mobile : index vertical lisible (le SVG 760-wide tombe à
+    # ~4,9 px de texte effectif à 390 px — même convention que chain-m)
+    m_list = "".join(
+        '<li><span class="mdr-m-n">%02d</span><span class="mdr-m-t">%s</span>'
+        '<span class="mdr-m-c">%s</span></li>' % (i + 1, esc(l), esc(c))
+        for i, (l, c) in enumerate(st))
+    return ('<section class="section mdr-sec"><div class="container">'
+            '<div class="section-head"><h2>%s</h2><p class="lede">%s</p></div>'
+            '%s<ul class="mdr-m" aria-label="%s">%s</ul>'
+            '<p class="mdr-meas">%s</p></div></section>') % (
+        esc(k), esc(s), svg,
+        esc("the four stations" if loc == "en" else "les quatre stations"),
+        m_list, esc(meas))
+
+# ---------------------------------------------------------------------------
+def interlude_band(loc, img, w, h, eyebrow, statement, credit, alt_en, alt_fr):
+    """CHANTIER 113 — Wave A : pause éditoriale pleine page entre les
+    sections denses du milieu de la home. Une photographie réelle, une
+    phrase, un crédit visible — pas de CTA (c'est une respiration, pas un
+    panneau commercial). Variantes responsive -960/-640, dimensions
+    explicites (zéro CLS), alt bilingue, lazy + async. Le traitement
+    chromatique sombre est porté par le CSS (.interlude-media img filter,
+    même famille que join-band) — l'original n'est jamais re-tonné."""
+    base = img.rsplit(".", 1)[0]
+    art = ('<picture class="interlude-media-fallback">'
+           '<img src="/assets/img/%s" '
+           'srcset="/assets/img/%s-960.jpg 960w, /assets/img/%s-640.jpg 640w" '
+           'sizes="100vw" alt="%s" loading="lazy" decoding="async" '
+           'width="%d" height="%d"></picture>') % (
+        img, base, base,
+        esc(alt_en if loc == "en" else alt_fr), w, h)
+    return ('<section class="interlude">'
+            '<div class="interlude-media">%s</div>'
+            '<div class="interlude-scrim"><div class="container interlude-in">'
+            '<p class="eyebrow interlude-k">%s</p>'
+            '<p class="interlude-st">%s</p>'
+            '<p class="interlude-credit">%s</p>'
+            '</div></div></section>') % (
+        art, esc(eyebrow), esc(statement), esc(credit))
+
+# ---------------------------------------------------------------------------
 def _cta_band(loc):
     """Get-in-touch band — taupe, asymmetric (reference signature)."""
     s = STRINGS[loc]
@@ -1692,6 +1900,10 @@ def signature_section(loc, accent, badge, para, panel_title, items):
 <path d="M82 203 L86 196 L90 203"/><path d="M82 223 L86 230 L90 223"/></g>
 <g stroke="%s" stroke-width="1.3">
 <path d="M96 252 L210 190 L324 252 L210 314 Z" fill="#1a1812" stroke-opacity=".8"/>
+</g>
+<g stroke="#5a554c" stroke-width=".8" stroke-opacity=".5">
+<path d="M170 230 L250 274"/><path d="M150 241 L230 285"/>
+<path d="M170 274 L250 230"/><path d="M150 285 L230 241"/>
 </g>
 <g font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="500" letter-spacing="1.2">
 <text transform="translate(104 124) rotate(-25.2)" fill="%s">%s</text>
