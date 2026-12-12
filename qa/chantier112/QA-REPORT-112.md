@@ -131,3 +131,23 @@ complétée au moment du push — empreintes sha256 + sondes 200/404).
 professionnelle licenciée, 3/3 clips remplacés, alt bilingue complet,
 attribution publique, 0 erreur console, les trois viewports validés, la
 batterie d'intégrité au vert.
+
+## 9. Vérification PRODUCTION (post-push 613de61)
+
+- Déploiement Vercel confirmé ~90 s après le push : `/en/`, `/fr/`,
+  `/en/media-credits`, `/fr/media-credits`, `/en/platform` → **200**.
+- **Vidéo hero LIVE en lecture** : `real-systemtwo-eecd48ee34.mp4`,
+  readyState 4, currentTime progressif, poster servi (mesure navigateur
+  directe sur harchsecurity.tech).
+- Médias live sondés 200 : hero mp4 (1,0 Mo), still-fiber-01.jpg,
+  band-join.jpg, platform-hero.jpg, company-about.jpg,
+  cat-cryptography.jpg, cat-architecture-960.jpg (srcset),
+  blog-nist-8547.webp, still-quantum-01.jpg.
+  Les bruts `real-fiber.mp4`/`real-quantum.mp4` → 404 VOLONTAIRES (purge du
+  média non référencé du 109 — seules leurs empreintes référencées servent).
+- **0 erreur console** sur le live (mesure navigateur).
+- VLM live : HOME — « dark cinematic video visible (IBM Quantum System Two
+  lab), typography highly readable » ; CREDITS — PASS (tables d'attribution
+  + licences + liens d'origine).
+
+**VERDICT LIVE : PASS.**
