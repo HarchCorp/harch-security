@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. IMAGE : aucune image ou bannière illustrée n'est présente dans la capture — la page repose sur un design typographique sobre (fond clair, bandeau d'alerte noir en haut, titre « Careers » en gros corps).\n\n2. INTERACTIONS VISIBLES : bandeau d'alerte avec lien « read the standards ↗ » et bouton fermer (×) ; logo Harch Security ; sélecteur de langue « FR » ; bouton « GET STARTED » ; icônes recherche et menu hamburger ; boutons « Contact us ↘ » et « Get started ↘ » ; rail de navigation latéral droit (« Details / Where we hire / Applying, concretely / Candidate questions ») ; boutons flottants partage et aide (?) ; trois cartes cliquables « What we look for », « How we work », « Disciplines ».\n\n3. INTÉGRITÉ : AUCUNE — pas de chevauchement ni de texte tronqué ; le haut des trois cartes « Details » est simplement coupé par le bord bas de la capture (découpage de screenshot, pas un défaut de la page).\n\n4. QUALITÉ : premium — mise en page épurée et alignée, typographie soignée, hiérarchie claire et rail de navigation contextuel.\n\nNote : les éléments demandés (accordéon « Where we hire », 3 étapes de candidature, FAQ candidat) ne sont pas visibles dans cette capture, qui montre uniquement le haut de page (hero + section « Details »).",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797091712,
+  "id": "20261213000826ed56d68966e14b43",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261213000826ed56d68966e14b43",
+  "usage": {
+    "completion_tokens": 337,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2178,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2515
+  }
+}

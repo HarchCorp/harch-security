@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. IMAGE : Aucune image/bannière illustrée n'est présente sur cette capture — uniquement un bandeau d'avis noir en haut et une page typographique (titre XXL « Managed Security Service Providers ») sur fond beige, sans visuel.\n\n2. INTERACTIONS VISIBLES :\n- Bandeau ADVISORY avec lien « read the standards ↗ » et croix de fermeture (×)\n- Boutons header : bascule FR (souligné), bouton accessibilité/étoile, « GET STARTED », icône recherche, menu hamburger\n- Boutons hero : « Discuss the program ↘ » et « Partners ↘ » (avec zone grise de survol apparente)\n- Rail de navigation latéral droit (« Program / How it gets set up / Program questions / The other programs ») avec l'item actif marqué\n- Flottants bas-droite : bouton partage (↑) et bouton « ? »\n- Logo Harch Security cliquable\n\n3. INTÉGRITÉ : Éléments attendus non visibles dans cette capture : les 4 cartes du programme, les 4 étapes numérotées, la FAQ dépliable et la section « autres programmes » ne sont pas montrés (probablement sous le pli) — mais aucune anomalie concrète de mise en page (chevauchement, troncature, débordement) sur la partie visible. Noter aussi un léger espace blanc à côté du logo, non gênant.\n\n4. QUALITÉ : « premium » — typographie hero massive maîtrisée, alignements propres, rail de navigation contextuel soigné, style éditorial cohérent.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797091706,
+  "id": "2026121300081886b21b626e414471",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026121300081886b21b626e414471",
+  "usage": {
+    "completion_tokens": 369,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2185,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2554
+  }
+}

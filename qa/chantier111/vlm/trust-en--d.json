@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. IMAGE : Aucune image/bannière illustrée n'est présente — la page repose sur une mise en page typographique (grand titre « Trust center », pastille « TRUST CENTER », bandeau d'avis noir en haut) et une carte latérale de navigation.\n\n2. INTERACTIONS VISIBLES : bandeau d'avis avec lien « read the standards ↗ » et bouton de fermeture « ✕ » ; sélecteur de langue « FR » ; bouton « GET STARTED » ; icônes recherche (loupe) et menu (hamburger) ; bouton « Run a free scan » avec flèche « ↘ » ; bouton « Read the privacy policy » avec flèche « ↘ » ; rail/mini-carte de navigation latérale (How this site is built, Responsible disclosure, GDPR and Moroccan Law 09-08, What data the site handles, Sub-processors, Questions) ; boutons flottants en bas à droite (partage « ↑ » et aide « ? ») ; pastille de temps de lecture « 4 MIN READ » partiellement visible sous le header.\n\n3. INTÉGRITÉ : la pastille « 4 MIN READ » est tronquée/rognée par le bord supérieur de la section (coin haut-gauche, juste sous la barre de navigation) ; une ligne de texte apparaît coupée au bord inférieur de la capture (« The site has no third-party… ») — artefact de cadrage de la capture plus que défaut de la page ; sinon AUCUNE.\n\n4. QUALITÉ : « correct » — mise en page éditoriale propre et lisible, mais la pastille de temps de lecture mal positionnée et le fort espace vide à droite du contenu principal trahissent un layout perfectible.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797091719,
+  "id": "20261213000832e3ba137532fd43bb",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261213000832e3ba137532fd43bb",
+  "usage": {
+    "completion_tokens": 390,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2172,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2562
+  }
+}

@@ -380,9 +380,16 @@ def _nav(loc, path=""):
         esc(ui["nav"]["partners"]), _mega_col(part_links, loc, "partners"))
 
     # Company mega — reference IA: company visible in the main nav
+    # Chantier 111 — les pages structurelles A→Z entrent dans la navigation :
+    # Trust center, Leadership et Press kit dans la colonne Entreprise.
     f = ui["footer"]
-    comp_links = [(f["about"], "about"), (f["careers"], "careers"),
-                 (f["newsroom"], "newsroom"), (f["contact"], "contact")]
+    if loc == "fr":
+        _trust_l, _lead_l, _press_l = "Centre de confiance", "Direction", "Salle de presse & kit"
+    else:
+        _trust_l, _lead_l, _press_l = "Trust center", "Leadership", "Press & press kit"
+    comp_links = [(f["about"], "about"), (_lead_l, "leadership"), (f["careers"], "careers"),
+                 (_trust_l, "trust"), (f["newsroom"], "newsroom"), (_press_l, "press"),
+                 (f["contact"], "contact")]
     comp_mega = (
         '<div class="mega mega-two"><div class="mega-cols">'
         '<div class="mega-col"><p class="mega-col-h">%s</p><ul>%s</ul></div>'
@@ -396,6 +403,9 @@ def _nav(loc, path=""):
             [("Get started" if loc == "en" else "Démarrer", "get-started"),
              (("Pricing" if loc == "en" else "Tarifs"), "pricing"),
              (("Support" if loc == "en" else "Assistance"), "support"),
+             (("FAQ" if loc == "en" else "FAQ"), "faq"),
+             (("Documentation" if loc == "en" else "Documentation"), "docs"),
+             (("Changelog" if loc == "en" else "Changelog"), "changelog"),
              (f["privacy"], "privacy"), (f["terms"], "terms")])))
 
     # v23 pass 9 (SCR-004/006) : navbar référence = liens simples.
@@ -1526,13 +1536,12 @@ def join_band(loc):
         st = "Harch Security is growing and hiring exacting engineers."
         d = ""
         c1 = "Careers"; c2 = "Join us"
-    # CHANTIER 100 (restart) : la photo de la join-band devient une STILL
-    # réelle du dépôt (papier) — la section garde sa géométrie (photo +
-    # voile + texte), sans vidéo. Le master jpg sert de source (1152×720).
+    # CHANTIER 111 : la bande rejoint une image dédiée générée à 1920 (fin
+    # ridge de dunes, calage exact du ratio de la bande) — plus de still
+    # 1152×720 sur-étiré plein cadre (l'audit 111 mesurait ×1,67 d'upscale).
     art = ('<picture class="join-media-fallback">'
-           '<source type="image/webp" srcset="/assets/video/still-sand-04-card.webp">'
-           '<img src="/assets/video/still-sand-04.jpg" alt="" '
-           'loading="lazy" decoding="async"></picture>')
+           '<img src="/assets/img/band-join.jpg" alt="" '
+           'loading="lazy" decoding="async" width="1920" height="724"></picture>')
     # v23 pass 19 (SCR-001) : photo nette plein cadre + voile brun translucide
     # droit ; label et titre en haut du panneau, CTA ancrés en bas.
     return ('<section class="join-band">'
@@ -1809,6 +1818,21 @@ def _site_chrome(loc):
         sch_none = "Aucun résultat"
         sch_open = "Ouvrir la recherche"
         sch_close = "Fermer la recherche"
+        hlp_lab = "Raccourcis clavier"
+        hlp_t = "Raccourcis clavier"
+        hlp_sub = "Toute la mécanique du site, sans souris."
+        h_k = "Touche"
+        h_d = "Action"
+        hlp_rows = [("Ctrl + K", "Rechercher sur le site"), ("?", "Ouvrir cette aide"),
+                    ("T", "Basculer le thème clair/sombre"), ("L", "Passer en anglais"),
+                    ("C", "Copier le lien de la page"), ("P", "Imprimer la page"),
+                    ("Échap", "Fermer un panneau")]
+        shr_lab = "Partager cette page"
+        shr_t = "Partager cette page"
+        shr_copy = "Copier le lien"
+        shr_mail = "Par e-mail"
+        shr_x = "Sur X"
+        shr_li = "Sur LinkedIn"
     else:
         top_lab = "Back to top"
         sch_lab = "Search"
@@ -1817,10 +1841,48 @@ def _site_chrome(loc):
         sch_none = "No results"
         sch_open = "Open search"
         sch_close = "Close search"
+        hlp_lab = "Keyboard shortcuts"
+        hlp_t = "Keyboard shortcuts"
+        hlp_sub = "The whole site mechanics, mouse-free."
+        h_k = "Key"
+        h_d = "Action"
+        hlp_rows = [("Ctrl + K", "Search the site"), ("?", "Open this help"),
+                    ("T", "Toggle light/dark theme"), ("L", "Switch language"),
+                    ("C", "Copy this page's link"), ("P", "Print the page"),
+                    ("Esc", "Close a panel")]
+        shr_lab = "Share this page"
+        shr_t = "Share this page"
+        shr_copy = "Copy link"
+        shr_mail = "By email"
+        shr_x = "On X"
+        shr_li = "On LinkedIn"
+    hlp_rows = "".join('<div class="v111-hrow"><kbd>%s</kbd><span>%s</span></div>' % (esc(k), esc(d)) for k, d in hlp_rows)
+    shr_print = "Imprimer la page" if loc == "fr" else "Print the page"
     return f"""<div class="progress" aria-hidden="true"><i data-progress></i></div>
 <button class="to-top" data-to-top aria-label="{esc(top_lab)}" title="{esc(top_lab)}" hidden>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V6M6 12l6-6 6 6"/></svg>
 </button>
+<button class="v111-fab v111-fab--share" data-v111-share aria-label="{esc(shr_lab)}" title="{esc(shr_lab)}" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 12v7h14v-7"/></svg>
+</button>
+<button class="v111-fab v111-fab--help" data-v111-help aria-label="{esc(hlp_lab)}" title="{esc(hlp_lab)}" hidden>
+  <span aria-hidden="true">?</span>
+</button>
+<div class="v111-panel" data-v111-share-panel hidden role="dialog" aria-modal="false" aria-label="{esc(shr_t)}">
+  <p class="v111-panel-t">{esc(shr_t)}</p>
+  <div class="v111-panel-b">
+    <button class="v111-act" data-v111-share-act="copy">{esc(shr_copy)}</button>
+    <button class="v111-act" data-v111-share-act="mail">{esc(shr_mail)}</button>
+    <button class="v111-act" data-v111-share-act="x">{esc(shr_x)}</button>
+    <button class="v111-act" data-v111-share-act="li">{esc(shr_li)}</button>
+    <button class="v111-act" data-v111-share-act="print">{esc(shr_print)}</button>
+  </div>
+</div>
+<div class="v111-panel" data-v111-help-panel hidden role="dialog" aria-modal="false" aria-label="{esc(hlp_t)}">
+  <p class="v111-panel-t">{esc(hlp_t)}</p>
+  <p class="v111-panel-sub">{esc(hlp_sub)}</p>
+  <div class="v111-hrows">{hlp_rows}</div>
+</div>
 <div class="search" data-search hidden>
   <div class="search-backdrop" data-search-close></div>
   <div class="search-panel" role="dialog" aria-modal="true" aria-label="{esc(sch_lab)}">
@@ -1873,11 +1935,13 @@ def _footer(loc, path=""):
         c5 = [("Tous les services", "/services")] + [(x[loc]["title"], "/services/" + x["slug"]) for x in SERVICES] + [
              ("Assistance", "/support"), ("Conformité", "/compliance")]
         c6_h = "Entreprise & savoir"
-        c6 = [("À propos", "/about"), ("La méthode d'intervention", "/method"), ("Preuve — /proof", "/proof"),
-              ("Tarifs", "/pricing"), ("Partenaires", "/partners"), ("Salle de presse", "/newsroom"),
-              ("Carrières", "/careers"), ("Contact", "/contact"), ("Démarrer", "/get-started"),
+        c6 = [("À propos", "/about"), ("Direction", "/leadership"), ("La méthode d'intervention", "/method"), ("Preuve — /proof", "/proof"),
+              ("Tarifs", "/pricing"), ("Partenaires", "/partners"), ("Salle de presse", "/newsroom"), ("Kit de presse", "/press"),
+              ("Carrières", "/careers"), ("Contact", "/contact"), ("Démarrer", "/get-started"), ("Demander une démo", "/demo"),
+              ("Centre de confiance", "/trust"), ("Documentation", "/docs"), ("Statut des services", "/status"), ("Changelog", "/changelog"),
+              ("FAQ", "/faq"), ("Événements & webinaires", "/events"),
               ("Glossaire — %d termes" % len(GLOSSARY), "/resources/glossary"), ("Blog", "/blog"),
-              ("Ressources", "/resources"), ("Intelligence cryptographique", "/crypto-intelligence")]
+              ("Ressources", "/resources"), ("Index A→Z du site", "/sitemap-page"), ("Intelligence cryptographique", "/crypto-intelligence")]
     else:
         m_scan = "Free TLS scan"
         tag = "Enterprise security — end to end."
@@ -1905,11 +1969,13 @@ def _footer(loc, path=""):
         c5 = [("All services", "/services")] + [(x[loc]["title"], "/services/" + x["slug"]) for x in SERVICES] + [
              ("Support", "/support"), ("Compliance", "/compliance")]
         c6_h = "Company & learn"
-        c6 = [("About", "/about"), ("The engagement method", "/method"), ("Proof — /proof", "/proof"),
-              ("Pricing", "/pricing"), ("Partners", "/partners"), ("Newsroom", "/newsroom"),
-              ("Careers", "/careers"), ("Contact", "/contact"), ("Get started", "/get-started"),
+        c6 = [("About", "/about"), ("Leadership", "/leadership"), ("The engagement method", "/method"), ("Proof — /proof", "/proof"),
+              ("Pricing", "/pricing"), ("Partners", "/partners"), ("Newsroom", "/newsroom"), ("Press kit", "/press"),
+              ("Careers", "/careers"), ("Contact", "/contact"), ("Get started", "/get-started"), ("Request a demo", "/demo"),
+              ("Trust center", "/trust"), ("Documentation", "/docs"), ("Service status", "/status"), ("Changelog", "/changelog"),
+              ("FAQ", "/faq"), ("Events & webinars", "/events"),
               ("Glossary — %d terms" % len(GLOSSARY), "/resources/glossary"), ("Blog", "/blog"),
-              ("Resources", "/resources"), ("Cryptographic Intelligence", "/crypto-intelligence")]
+              ("Resources", "/resources"), ("A→Z site index", "/sitemap-page"), ("Cryptographic Intelligence", "/crypto-intelligence")]
     # CHANTIER 107 (capture 0050 — directive 5) : les icônes inline 16 px
     # deviennent des PILULES « stadium » empilées, libellée uppercase en
     # préfixe d'icône — UNIQUEMENT les réseaux réellement présents dans le

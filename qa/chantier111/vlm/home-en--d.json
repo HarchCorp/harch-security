@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. IMAGE : Oui, une grande photo d'arrière-plan (ciels orageux/tempestes au-dessus d'une ville) est présente et bien incrustée en plein écran, avec un assombrissement propre qui rend le texte du hero parfaitement lisible, sans pixelisation ni débordement.\n\n2. INTERACTIONS VISIBLES : bouton de fermeture « × » du bandeau d'annonce, lien « read the standards ↗ », sélecteur de langue « FR », icône accessibilité/thème (soleil), bouton « GET STARTED », icône recherche, menu hamburger, boutons CTA « Scan one endpoint free ↘ » et « PQC assessment — published fees ↘ », boutons flottants partage et aide « ? », flèche de défilement vers le bas et bouton pause (autoplay) en bas.\n\n3. INTÉGRITÉ : AUCUNE — header intact, bandeau NIST IR 8547 lisible, hero complet, aucun chevauchement ni texte tronqué.\n\n4. QUALITÉ : premium — composition hero soignée (typographie large, CTA contrastés, méta-informations en monospace) sans aucun défaut visuel détecté.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797091750,
+  "id": "20261213000904ce193528080d47f0",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261213000904ce193528080d47f0",
+  "usage": {
+    "completion_tokens": 273,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2176,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2449
+  }
+}

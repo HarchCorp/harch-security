@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. IMAGE : Oui, chaque carte article porte une illustration bien incrustée — images nettes et propres (silhouette parmi des cadres lumineux, porte sombre, découpe laser), avec badges de catégorie lisibles par-dessus, aucun débordement ni pixelisation visible.\n\n2. INTERACTIONS VISIBLES : bandeau d'annonce avec lien « read the standards » et bouton de fermeture (×), boutons FR, accessibilité (icône soleil), « GET STARTED », recherche (loupe), menu hamburger, boutons « Read more » et « Contact us » avec flèches, badges/tags sur les cartes (ARCHITECTURE, OPERATIONS, ALL, COMPANY), boutons flottants partage et FAQ « ? » à droite.\n\n3. INTÉGRITÉ : AUCUNE (les cartes sont coupées en bas de capture, mais c'est un simple recadrage de viewport).\n\n4. QUALITÉ : premium — composition typographique forte, illustrations cohérentes et bien cadrées, hiérarchie visuelle soignée.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797091739,
+  "id": "20261213000854a5ea0c3495ad436e",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261213000854a5ea0c3495ad436e",
+  "usage": {
+    "completion_tokens": 234,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2182,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2416
+  }
+}

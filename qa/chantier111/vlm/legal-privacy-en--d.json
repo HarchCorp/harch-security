@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. IMAGE : Aucune image ou bannière illustrée n'est présente dans la capture ; seule une typographie éditoriale (titre « Privacy Policy » sur fond clair) illustre l'en-tête, sans cadre ni recadrage à évaluer.\n\n2. INTERACTIONS VISIBLES : bandeau d'avis (badge « ADVISORY », lien « read the standards », bouton de fermeture ×), bascule de langue « FR », bouton « GET STARTED », icône de recherche, menu hamburger, bouton « Contact us », badge « TEXT LAST REVISED 2026-12 », boutons « CITE THIS PAGE » et « PRINT THIS PAGE », rail de navigation ancré à droite (Data we collect, Purpose and retention, Your rights, Cookies, Related documents, FAQ), boutons flottants de partage et d'aide « ? ».\n\n3. INTÉGRITÉ : anomalie localisée — le rail de navigation ancré à droite chevauche la bande de métadonnées (« TEXT LAST REVISED / CITE THIS PAGE / PRINT THIS PAGE »), la liste « Purpose and retention », « Your rights » et « Frequently asked questions about this text » étant partiellement tronquée/coupée par la bordure de page ; par ailleurs, la section « Purpose and retention » et « Your rights » semblent très resserrées sous le paragraphe précédent (espacement réduit).\n\n4. QUALITÉ : correct — mise en page typographique propre et hiérarchie claire, mais le rail ancré qui déborde/tronque en bas de page nuit à la finition.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797091698,
+  "id": "20261213000811fdc54625b5794015",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261213000811fdc54625b5794015",
+  "usage": {
+    "completion_tokens": 358,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2191,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2549
+  }
+}

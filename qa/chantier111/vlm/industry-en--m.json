@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. IMAGE : Oui, une bannière illustrée (skyline nocturne dorée, type Empire State) est présente en bas de capture ; elle est bien incrustée, recadrée proprement dans le cadre, sans pixelisation ni débordement, avec un bouton de partage superposé discret.\n\n2. INTERACTIONS VISIBLES : bouton fermer « × » du bandeau NIST, lien « read the standards ↗ », logo Harch Security, sélecteur de langue « FR », bouton « GET STARTED », menu hamburger, badge « 2 MIN READ », boutons « Request a demo ↗ » et « Free TLS scan ↗ », bouton de partage sur l'image, barre d'action fixe en bas « FREE TLS SCAN » / « GET STARTED ».\n\n3. INTÉGRITÉ : le badge « 2 MIN READ » en haut est partiellement tronqué/rogné par le header (haut du badge coupé) ; sinon AUCUNE.\n\n4. QUALITÉ : « premium » — mise en page nette, hiérarchie typographique soignée et CTA bien structurés, malgré le léger rognage du badge.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797091691,
+  "id": "202612130008063149ce4bd3fc4b0d",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612130008063149ce4bd3fc4b0d",
+  "usage": {
+    "completion_tokens": 265,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 672,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 937
+  }
+}

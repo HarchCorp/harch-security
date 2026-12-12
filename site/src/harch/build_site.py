@@ -61,6 +61,29 @@ GROUP_INTRO = {
 }
 
 BY = {}
+
+# CHANTIER 111 — bannières visuelles des familles du glossaire : 13 familles
+# regroupées en 9 clusters visuels (images générées /assets/img/, 1920px).
+GLX_IMG = {
+    "Cryptography": "cat-cryptography.jpg",
+    "Identity": "cat-identity.jpg", "Access": "cat-identity.jpg",
+    "Network": "cat-network.jpg",
+    "Cloud": "cat-cloud.jpg",
+    "Endpoint": "cat-endpoint.jpg",
+    "Operations": "cat-operations.jpg",
+    "Threat": "cat-threat.jpg",
+    "Architecture": "cat-architecture.jpg", "Application": "cat-architecture.jpg",
+    "Framework": "cat-architecture.jpg", "Concept": "cat-architecture.jpg",
+    "Data": "cat-data.jpg",
+}
+
+def media_plate(img, ratio="8/4.6", alt=""):
+    """Chantier 111 — le composant d'incrustation propre : cadre hairline,
+    ratio fixé (zéro CLS), object-fit cover, voile dégradé bas (le texte
+    reste lisible par-dessus), lazy. Le clic ouvre la lightbox v111.G."""
+    return ('<figure class="media-plate" style="aspect-ratio:%s">'
+            '<img src="/assets/img/%s" alt="%s" loading="lazy" decoding="async">'
+            '</figure>') % (ratio, img, esc(alt))
 for p in PRODUCTS: BY[p["slug"]] = p
 SBY = {s["slug"]: s for s in SOLUTIONS}
 IBY = {i["slug"]: i for i in INDUSTRIES}
@@ -2155,7 +2178,10 @@ def render_industry(loc, i):
     clip = "6534500" if i.get("slug") == "energy-utilities" else "4377018"
     # CHANTIER 88 — la conversion est qualifiée par la menace du secteur.
     _topic = "incident" if i["slug"] == "small-medium-business" else "audit"
-    body = hero(loc, "Industries" if loc == "en" else "Secteurs", d["title"], d["claim"], u(loc, "/contact") + "?topic=" + _topic, ui["buttons"]["demo"], u(loc, "/pqc-scan"), ("Free TLS scan" if loc == "en" else "Scan TLS gratuit"), film=clip)
+    # CHANTIER 111 — bannière visuelle du secteur (générée, 1920px, incrustée
+    # propre via media-plate : cadre, cover, voile — plus de page « tout texte »).
+    _art = media_plate("ind-%s.jpg" % i["slug"], ratio="8/4.6")
+    body = hero(loc, "Industries" if loc == "en" else "Secteurs", d["title"], d["claim"], u(loc, "/contact") + "?topic=" + _topic, ui["buttons"]["demo"], u(loc, "/pqc-scan"), ("Free TLS scan" if loc == "en" else "Scan TLS gratuit"), art=_art)
     # Chantier 45 (axe 2) : bandeau de statut honnête — le profil sectoriel
     # adapte le programme d'ingénierie ; la livraison reste un engagement à
     # périmètre par l'équipe (fermeture du constat « secteurs sans étiquette »).
@@ -2662,22 +2688,128 @@ def render_glossary_index(loc):
                 body, [("Resources" if loc == "en" else "Ressources", "/resources"), (C.UI[loc]["footer"]["glossary"], "/resources/glossary")])
 
 def render_glossary_term(loc, g):
+    """Chantier 111 — la page-terme quitte son état « sec » (1-3 interactions
+    mesurées à l'audit) : bande de métadonnées (famille + copier la définition),
+    sections ancrées pour le sommaire flottant v111.D, rail A→Z du glossaire
+    complet, paginateur alphonumérique voisin, famille élargie, compteur de
+    collection, JSON-LD DefinedTerm. Les infobulles de termes (111.I), la
+    rétroaction (111.E) et le partage (111.C) s'appliquent en plus."""
     d = g[loc]; ui = C.UI[loc]
-    body = hero(loc, "Glossary" if loc == "en" else "Glossaire", ui["sections"]["what_is"].format(t=d["term"]), None,
-                u(loc, "/get-started"), ui["buttons"]["demo"], u(loc, "/resources/glossary"), ui["buttons"]["see_all_glossary"], film="3141207")
-    body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p><h2>%s</h2><p>%s</p></div></div></section>' % (
-        esc(d["definition"]), esc(ui["sections"]["why_matters"]), esc(d["why"]))
+    import unicodedata as _ud
+    def _skey(x):
+        return _ud.normalize("NFKD", x[loc]["term"]).encode("ascii", "ignore").decode().lower()
+    order = sorted(GLOSSARY, key=_skey)
+    pos = order.index(g)
+    prev_t = order[pos - 1] if pos > 0 else None
+    next_t = order[pos + 1] if pos + 1 < len(order) else None
+    def _init(t):
+        c = _ud.normalize("NFKD", t[0]).encode("ascii", "ignore").decode().upper()
+        return c if c else "#"
+    letters = sorted(set(_init(x[loc]["term"]) for x in GLOSSARY))
+    cur_letter = _init(d["term"])
+    if loc == "fr":
+        fam_l = "Famille"
+        copy_def = "Copier la définition"
+        copy_lnk = "Copier le lien du terme"
+        a_z = "Le glossaire de A à Z"
+        read_more = "Lire la définition complète"
+        why_t = ui["sections"]["why_matters"]
+        fam_more = "Dans la même famille"
+        nav_l = "Termes voisins"
+        stats_sub = "Le registre de référence, les deux langues."
+        gloss_stats = [("termes", len(GLOSSARY)), ("familles", len(set(x[loc]["category"] for x in GLOSSARY))), ("langues", 2)]
+        sfx = {"termes": " termes", "familles": " familles", "langues": " langues"}
+    else:
+        fam_l = "Family"
+        copy_def = "Copy the definition"
+        copy_lnk = "Copy this term's link"
+        a_z = "The glossary, A to Z"
+        read_more = "Read the full definition"
+        why_t = ui["sections"]["why_matters"]
+        fam_more = "In the same family"
+        nav_l = "Neighbouring terms"
+        stats_sub = "The reference register, in both languages."
+        gloss_stats = [("terms", len(GLOSSARY)), ("families", len(set(x[loc]["category"] for x in GLOSSARY))), ("languages", 2)]
+        sfx = {"terms": " terms", "families": " families", "languages": " languages"}
+    body = hero(loc, "Glossary" if loc == "en" else "Glossaire",
+                ui["sections"]["what_is"].format(t=d["term"]),
+                "%s — %s" % (d["category"], cut(d["definition"], 110)),
+                u(loc, "/resources/glossary"), ui["buttons"]["see_all_glossary"],
+                u(loc, "/get-started"), ui["buttons"]["demo"],
+                art=media_plate(GLX_IMG.get(g["en"]["category"], "cat-architecture.jpg")))
+
+    # ---- bande de métadonnées : famille + copier définition + copier lien
+    copy_val = esc("%s — %s" % (d["term"], d["definition"]))
+    meta = ('<section class="section glx-meta"><div class="container">'
+            '<div class="glx-meta-r">'
+            '<span class="badge">%s</span>'
+            '<button type="button" class="chip chip-btn" data-v111-copy-val="%s">%s</button>'
+            '<button type="button" class="chip chip-btn" data-v111-copy-val="%s">%s</button>'
+            '</div></div></section>') % (
+        esc(d["category"]), copy_val, esc(copy_def),
+        esc(T.D + "/" + loc + "/resources/glossary/" + g["slug"]), esc(copy_lnk))
+    body += meta
+
+    # ---- définition + pourquoi (ancrées : sommaire flottant v111)
+    body += ('<section class="section prose-sec" id="definition"><div class="container"><div class="prose">'
+            '<p class="glx-def">%s</p>'
+            '<h2 id="why">%s</h2><p>%s</p></div></div></section>') % (
+        esc(d["definition"]), esc(why_t), esc(d["why"]))
+
+    # ---- famille élargie (même catégorie, hors terme courant)
+    fam = [x for x in order if x[loc]["category"] == d["category"] and x["slug"] != g["slug"]][:4]
+    if fam:
+        rel_fam = [(u(loc, "/resources/glossary/" + x["slug"]), x[loc]["term"], x[loc]["category"]) for x in fam]
+        body += section(fam_more, link_cards(rel_fam), cls="alt", idattr="family")
+
+    # ---- termes liés (données curatées related)
     rel = [(u(loc, "/resources/glossary/" + GBY[r]["slug"]), GBY[r][loc]["term"], GBY[r][loc]["category"]) for r in g["related"] if r in GBY]
     if rel:
-        body += section(ui["sections"]["related_terms"], link_cards(rel), cls="alt")
+        body += section(ui["sections"]["related_terms"], link_cards(rel), idattr="related")
+
     if g["slug"] in BY:
         p = BY[g["slug"]]
-        body += section(ui["sections"]["related_products"], link_cards([(u(loc, "/products/" + p["slug"]), p[loc]["title"], p[loc]["claim"])]))
+        body += section(ui["sections"]["related_products"], link_cards([(u(loc, "/products/" + p["slug"]), p[loc]["title"], p[loc]["claim"])]), cls="alt", idattr="product")
+
+    # ---- paginateur alphonumérique (voisins A→Z)
+    def _pg(x, side):
+        return ('<a class="glx-pg-%s" href="%s"><span class="glx-pg-k">%s</span>'
+                '<span class="glx-pg-t">%s</span><span class="badge">%s</span></a>') % (
+            side, u(loc, "/resources/glossary/" + x["slug"]),
+            ("←" if side == "prev" else "→"), esc(x[loc]["term"]), esc(x[loc]["category"]))
+    pg = ('<section class="section glx-nav" id="neighbors"><div class="container">'
+          '<p class="eyebrow">%s</p><div class="glx-pg">%s%s</div></div></section>') % (
+        esc(nav_l), (_pg(prev_t, "prev") if prev_t else ""),
+        (_pg(next_t, "next") if next_t else ""))
+    body += pg
+
+    # ---- rail A→Z : lettres couvertes par le glossaire, la lettre courante active
+    az = "".join(
+        ('<a href="%s?letter=%s" class="glx-az-l%s" aria-label="%s">%s</a>' % (
+            u(loc, "/resources/glossary"), l,
+            " is-cur" if l == cur_letter else "", l, l))
+        for l in letters)
+    body += ('<section class="section glx-az" id="az"><div class="container">'
+             '<p class="eyebrow">%s</p><div class="glx-az-r" role="group" aria-label="A–Z">%s</div>'
+             '</div></section>') % (esc(a_z), az)
+
+    # ---- compteur de collection
+    stats_html = "".join(
+        '<div class="stat"><b data-count="%d">0</b><span>%s%s</span></div>' % (
+            n, esc(_k), esc(sfx.get(_k, ""))) for _k, n in gloss_stats)
+    body += ('<section class="section glx-count"><div class="container">'
+             '<div class="stats stats-bare">%s</div></div></section>') % stats_html
+
     # SEO : « Définition : » distingue la page glossaire de la page produit
     # homonyme (SIEM, SOAR) — plus de titres dupliqués même-locale.
     gloss_title = (("Definition: " if loc == "en" else "Définition : ") + d["term"] + BRAND_TAIL[loc])
+    ld_term = {"@context": "https://schema.org", "@type": "DefinedTerm",
+               "name": d["term"], "description": d["definition"],
+               "inDefinedTermSet": T.page_url(loc, "/resources/glossary"),
+               "url": T.page_url(loc, "/resources/glossary/" + g["slug"])}
     return page(loc, "/resources/glossary/" + g["slug"], gloss_title, cut(d["definition"] + " " + d["why"]),
-                body, [("Resources" if loc == "en" else "Ressources", "/resources"), (C.UI[loc]["footer"]["glossary"], "/resources/glossary"), (d["term"], None)])
+                body, [("Resources" if loc == "en" else "Ressources", "/resources"), (C.UI[loc]["footer"]["glossary"], "/resources/glossary"), (d["term"], None)],
+                ld=[json.dumps(ld_term, ensure_ascii=False)])
 
 
 
@@ -2817,14 +2949,52 @@ def render_partners_hub(loc):
                 body, [("Partners", "/partners")] if loc == "en" else [("Partenaires", "/partners")])
 
 def render_partner(loc, p):
+    """Chantier 111 — la page partenaire complète son kit : déroulé du
+    partenariat en 4 étapes, FAQ du programme (réponses tirées des données
+    du programme), croisement vers les autres programmes. Le kit universel
+    v111 (sommaire, partage, rétroaction, infobulles) s'ajoute par-dessus."""
     d = p[loc]; ui = C.UI[loc]
     if loc == "fr":
         _pd_cta = "Discuter du programme"
+        st_t = "Comment ça se met en place"
+        st_d = "Quatre étapes, de la candidature à l'exploitation conjointe."
+        st = [("01", "Candidature", "Un message via le formulaire (sujet Partenariat) décrit votre activité et vos clients types — le tri se fait sur le fit, pas sur la taille."),
+              ("02", "Revue de correspondance", "Un échange direct sur ce que vous délivrez et ce que la pile Harch exige — quand ce n'est pas le bon moment, nous le disons."),
+              ("03", "Enablement", "Les contenus, modèles et appuis du programme : profondeur produit pour l'équipe de delivery, gabarits prêts à l'emploi."),
+              ("04", "Exploitation conjointe", "Premiers engagements accompagnés, puis remise des clés — la qualité reste mesurée, pas déclarée.")]
+        faq_t = "Questions sur le programme"
+        fq = [
+          ("Comment démarre-t-on ?", "Par le formulaire de contact, sujet « Partenariat » — ou directement par e-mail. Premier échange : ce que vous délivrez, ce que la pile exige, et si les deux se correspondent."),
+          ("Que couvre l'enablement technique ?", d["points"][2][1]),
+          ("Où se situe l'économie du programme ?", d["points"][3][1]),
+        ]
+        cross_t = "Les autres programmes"
+        cross_s = "Opérer, intégrer, distribuer — les trois façons de bâtir sur Harch."
     else:
         _pd_cta = "Discuss the program"
+        st_t = "How it gets set up"
+        st_d = "Four steps, from application to joint operation."
+        st = [("01", "Application", "One message through the form (topic: Partnership) describing your practice and typical clients — fit is the filter, not size."),
+              ("02", "Fit review", "A direct exchange on what you deliver and what the Harch stack requires — if the timing is wrong, we say so."),
+              ("03", "Enablement", "The program's content, templates and support: product depth for the delivery team, ready-to-use patterns."),
+              ("04", "Joint operation", "First engagements are accompanied, then the keys are handed over — quality stays measured, not asserted.")]
+        faq_t = "Program questions"
+        fq = [
+          ("How do we start?", "Through the contact form, topic « Partnership » — or directly by email. First exchange: what you deliver, what the stack requires, and whether the two match."),
+          ("What does technical enablement cover?", d["points"][2][1]),
+          ("Where do the economics sit?", d["points"][3][1]),
+        ]
+        cross_t = "The other programs"
+        cross_s = "Operate, integrate, distribute — three ways to build on Harch."
     body = hero(loc, "Partners", d["title"], d["claim"], u(loc, "/contact") + "?topic=partner", _pd_cta, u(loc, "/partners"), C.UI[loc]["nav"]["partners"], film="4377018")
-    body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
-    body += section("Program" if loc == "en" else "Programme", cards(d["points"]))
+    body += '<section class="section prose-sec" id="overview"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
+    body += section("Program" if loc == "en" else "Programme", cards(d["points"]), idattr="program")
+    st_html = "".join('<article class="card st-card"><span class="st-k">%s</span><h3>%s</h3><p>%s</p></article>' % (esc(k), esc(t), esc(x)) for k, t, x in st)
+    body += section(st_t, '<div class="grid cards cards-2">%s</div>' % st_html, sub=st_d, cls="alt", idattr="steps")
+    body += section(faq_t, faq(fq), idattr="faq")
+    others = [(u(loc, "/partners/" + o["slug"]), o[loc]["title"], o[loc]["claim"]) for o in M.PARTNERS if o["slug"] != p["slug"]]
+    if others:
+        body += section(cross_t, link_cards(others), cls="alt", sub=cross_s, idattr="cross")
     return page(loc, "/partners/" + p["slug"], d["title"] + BRAND_TAIL[loc], cut(d["claim"] + " " + d["intro"]),
                 body, [("Partners" if loc == "en" else "Partenaires", "/partners"), (d["title"], None)])
 
@@ -3127,19 +3297,53 @@ def _company_body(loc, key):
         posts = [(u(loc, "/blog/" + p["slug"]), p[loc]["title"], p[loc]["claim"]) for p in _SEC.POSTS]
         body += section(notes_t, link_cards(posts), cls="alt", sub=notes_s)
     if key == "careers":
+        # Chantier 111 — carrières quitte son bloc sec : les disciplines en
+        # accordéon cliquable, le processus de candidature en 3 étapes, une
+        # FAQ honnête (aucun poste publié — et ça se dit), contact direct.
         if loc == "fr":
             roles_t = "Postes ouverts"
             roles_d = "Aucun poste publié pour l'instant — nous recrutons avec discernement, rôle par rôle. Écrivez-nous : les candidatures spontanées sérieuses reçoivent une réponse."
             roles_cta = "Écrire à l'équipe"
+            disc_t = "Nos terrains de recrutement"
+            disc_s = "Les disciplines où le jugement fait la différence — ouvrez celle qui vous ressemble."
+            app_t = "Postuler, concrètement"
+            app_s = "Trois gestes — pas de tunnel de candidature."
+            app = [("01", "Le travail dont vous êtes fier", "Un e-mail avec ce que vous avez réellement construit, écrit ou opéré — pas une liste de mots-clés."),
+                   ("02", "La réponse", "Chaque candidature sérieuse reçoit une réponse, écrite par un membre de l'équipe, en français ou en anglais."),
+                   ("03", "L'échange", "Un entretien de travail sur un cas réel — on raisonne ensemble, pas un QCM de filtrage.")]
+            fq = [("Qu'embauchez-vous vraiment ?", d["points"][0][1]),
+                  ("À quoi ressemble le quotidien ?", d["points"][1][1]),
+                  ("Quelles sont les disciplines ?", d["points"][2][1])]
+            faq_t = "Questions de candidature"
         else:
             roles_t = "Open roles"
             roles_d = "No published roles yet — we hire deliberately, role by role. Write to us: serious spontaneous applications get an answer."
             roles_cta = "Write to the team"
-        body += ('<section class="section alt"><div class="container">'
+            disc_t = "Where we hire"
+            disc_s = "The disciplines where judgment makes the difference — open the one that looks like you."
+            app_t = "Applying, concretely"
+            app_s = "Three moves — no application tunnel."
+            app = [("01", "The work you are proud of", "One email with what you actually built, wrote or operated — not a keyword list."),
+                   ("02", "The reply", "Every serious application gets an answer, written by a team member, in English or French."),
+                   ("03", "The exchange", "A working interview on a real case — we reason together, no screening quiz.")]
+            fq = [("What do you actually hire for?", d["points"][0][1]),
+                  ("What does the day-to-day look like?", d["points"][1][1]),
+                  ("Which disciplines?", d["points"][2][1])]
+            faq_t = "Candidate questions"
+        body += ('<section class="section" id="open-roles"><div class="container">'
                  '<div class="dd-grid"><article class="dd-card"><h3>%s</h3>'
                  '<p>%s</p>'
                  '<a class="btn btn-primary" href="mailto:%s"><span>%s</span></a></article></div></div></section>') % (
             esc(roles_t), esc(roles_d), C.SITE["email"], esc(roles_cta))
+        # disciplines en accordéon <details> (le JS existant ferme les sœurs)
+        disc_html = "".join(
+            '<details class="dd-disc"><summary><span class="dd-disc-k">%02d</span>%s</summary><p>%s</p></details>'
+            % (i + 1, esc(t), esc(x)) for i, (t, x) in enumerate(d["points"]))
+        body += section(disc_t, disc_html, sub=disc_s, cls="alt", idattr="disciplines")
+        app_html = "".join('<article class="card st-card"><span class="st-k">%s</span><h3>%s</h3><p>%s</p></article>'
+                           % (esc(k), esc(t), esc(x)) for k, t, x in app)
+        body += section(app_t, '<div class="grid cards cards-2">%s</div>' % app_html, sub=app_s, idattr="apply")
+        body += section(faq_t, faq(fq), cls="alt", idattr="faq")
     if "apply" in d:
         body += '<section class="section alt"><div class="container"><div class="prose"><p><strong>%s</strong> — <a class="text-link" href="mailto:%s">%s</a></p></div></div></section>' % (
             esc(d["apply"]), C.SITE["email"], C.SITE["email"])
@@ -3208,10 +3412,69 @@ def render_company(loc, key):
 def render_legal(loc, key):
     d = M.LEGAL[key][loc]
     body = hero(loc, "Legal" if loc == "en" else "Informations légales", d["title"], None, u(loc, "/contact"), C.UI[loc]["buttons"]["contact"], film="19217898")
-    blocks = "".join('<div class="prose"><h2>%s</h2><p>%s</p></div>' % (esc(t), esc(x)) for t, x in d["sections"])
+    # Chantier 111 — les pages légales sortent de leur état sec (0 interaction
+    # mesurée) : bande méta (citer cette page + imprimer), sections ancrées
+    # (sommaire flottant v111), documents liés. Le kit universel ajoute le
+    # reste (partage, rétroaction, infobulles de termes, raccourcis).
+    if loc == "fr":
+        cite_l = "Citer cette page"
+        print_l = "Imprimer cette page"
+        rel_t = "Documents liés"
+        rel_s = "Les autres textes qui régissent le site et le travail."
+        last_l = "Dernière révision du texte"
+    else:
+        cite_l = "Cite this page"
+        print_l = "Print this page"
+        rel_t = "Related documents"
+        rel_s = "The other texts that govern the site and the work."
+        last_l = "Text last revised"
+    body += ('<section class="section glx-meta"><div class="container"><div class="glx-meta-r">'
+             '<span class="badge">%s · %s</span>'
+             '<button type="button" class="chip chip-btn" data-v111-copy-val="%s">%s</button>'
+             '<button type="button" class="chip chip-btn" data-v111-print="1">%s</button>'
+             '</div></div></section>') % (
+        esc(last_l), esc("2026-12"), esc(T.D + "/" + loc + "/" + key), esc(cite_l), esc(print_l))
+    blocks = "".join('<div class="prose" id="sec-%d"><h2>%s</h2><p>%s</p></div>' % (i, esc(t), esc(x))
+                     for i, (t, x) in enumerate(d["sections"]))
     body += '<section class="section prose-sec"><div class="container">%s</div></section>' % blocks
+    others = [k for k in M.LEGAL if k != key]
+    rel = [(u(loc, "/" + o), M.LEGAL[o][loc]["title"], "") for o in others]
+    rel.append((u(loc, "/trust"), "Trust center" if loc == "en" else "Centre de confiance", ""))
+    rel.append((u(loc, "/contact"), C.UI[loc]["buttons"]["contact"], ""))
+    body += section(rel_t, link_cards(rel), cls="alt", sub=rel_s, idattr="related")
+    # Chantier 111 — FAQ courte, honnête, composée depuis les sections réelles
+    # de la page (aucune promesse inventée) : l'accordéon anime la page et
+    # répond aux questions réelles du lecteur pressé.
+    if loc == "fr":
+        faq_t = "Questions fréquentes sur ce texte"
+        if key == "privacy":
+            fq = [("Ce site utilise-t-il des cookies ?", d["sections"][3][1]),
+                  ("Que deviennent les données du formulaire ?", d["sections"][0][1]),
+                  ("Comment faire supprimer mes données ?", d["sections"][2][1])]
+        elif key == "responsible-disclosure":
+            fq = [("Comment signaler une constatation ?", d["sections"][1][1]),
+                  ("Quelle est votre réponse à un rapport ?", d["sections"][2][1]),
+                  ("Le scanneur est-il dans le périmètre ?", d["sections"][0][1])]
+        else:
+            fq = [("Ce contenu est-il un conseil professionnel ?", d["sections"][0][1]),
+                  ("Que gouverne exactement ce texte ?", d["sections"][0][1])]
+    else:
+        faq_t = "Frequently asked questions about this text"
+        if key == "privacy":
+            fq = [("Does this site use cookies?", d["sections"][3][1]),
+                  ("What happens to form data?", d["sections"][0][1]),
+                  ("How do I get my data deleted?", d["sections"][2][1])]
+        elif key == "responsible-disclosure":
+            fq = [("How do I report a finding?", d["sections"][1][1]),
+                  ("What is your response commitment?", d["sections"][2][1]),
+                  ("Is the scanner in scope?", d["sections"][0][1])]
+        else:
+            fq = [("Is this content professional advice?", d["sections"][0][1]),
+                  ("What exactly does this text govern?", d["sections"][0][1])]
+    body += section(faq_t, faq(fq), idattr="faq")
     path = "/" + key
-    return page(loc, path, d["title"] + BRAND_TAIL[loc], d["sections"][0][1], body, [(d["title"], None)])
+    return page(loc, path, d["title"] + BRAND_TAIL[loc], d["sections"][0][1], body,
+                [("Legal" if loc == "en" else "Informations légales", None), (d["title"], None)])
 
 def render_get_started(loc):
     d = M.GET_STARTED[loc]; ui = C.UI[loc]
@@ -3497,7 +3760,7 @@ def main():
     # configuration de production.
     # static assets from the generator's own assets/ (shipped with the repo)
     import shutil
-    for sub in ("css", "js", "video", "fonts"):
+    for sub in ("css", "js", "video", "fonts", "img"):
         src = os.path.join(BASE, "assets", sub)
         dst = os.path.join(OUT, "assets", sub)
         if not os.path.isdir(src):

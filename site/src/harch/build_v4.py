@@ -48,8 +48,10 @@ import site_data_offers as OFF
 import site_data_scan as SCAN
 import build_pqc  # Chantier 54 (reconstruction) — centre de connaissances PQC
 import build_modules as MODULES  # Chantier 84 — modules M1–M4 (v25-modules.md)
+import build_a2z  # Chantier 111-B — pages structurelles A→Z (trust, docs, status…)
 import build_pqc  # Chantier 54 (reconstruction) — centre de connaissances PQC
 import build_modules as MODULES  # Chantier 84 — modules M1–M4 (v25-modules.md)
+import build_a2z  # Chantier 111-B — pages structurelles A→Z (trust, docs, status…)
 
 OUT = build_site.OUT
 W = build_site.W
@@ -994,18 +996,18 @@ def render_compliance(loc):
 # Chantier 30 : les deux articles de la branche cryptographique réutilisent
 # le registre existant (aucun nouveau binaire).
 BLOG_IMG = {
-    "zero-trust-five-phases": "/assets/video/still-dunes-02.jpg",
-    "ransomware-defense-fundamentals": "/assets/video/still-sand-03.jpg",
-    "law-05-20-vital-operator-proof": "/assets/video/still-sand-02.jpg",
-    # chantier 31 : motif cyclique dunes→sand→cnc sur la grille 3×3 — aucune
-    # paire de tuiles adjacentes (horizontale ou verticale) ne partage le
-    # même clip ; les clichés d'un même clip sont quasi identiques (diff
-    # 0.02–0.08 vs 0.26 entre clips).
-    "passi-how-to-verify-a-security-provider": "/assets/video/still-cnc-03.jpg",
-    "nist-ir-8547-what-changes": "/assets/video/still-dunes-04.jpg",
-    "cryptographic-inventory-where-rsa-hides": "/assets/video/still-sand-01.jpg",
-    "morocco-09-08-personal-data-security": "/assets/video/still-dunes-03.jpg",
-    "morocco-outsourcing-article-12-controls": "/assets/video/still-cnc-04.jpg",
+    # CHANTIER 111 — illustrations dédiées par article (générées 864×1152,
+    # WebP, direction Basalte : quasi-noir, sable, sauge). Fini le motif
+    # cyclique dunes→sand→cnc réutilisé partout (l'audit 111 : « 165 pages
+    # sans aucune photo »).
+    "zero-trust-five-phases": "/assets/img/blog-zero-trust.webp",
+    "ransomware-defense-fundamentals": "/assets/img/blog-ransomware.webp",
+    "law-05-20-vital-operator-proof": "/assets/img/blog-law-proof.webp",
+    "passi-how-to-verify-a-security-provider": "/assets/img/blog-passi-verify.webp",
+    "nist-ir-8547-what-changes": "/assets/img/blog-nist-8547.webp",
+    "cryptographic-inventory-where-rsa-hides": "/assets/img/blog-rsa-hides.webp",
+    "morocco-09-08-personal-data-security": "/assets/img/blog-morocco-data.webp",
+    "morocco-outsourcing-article-12-controls": "/assets/img/blog-outsourcing.webp",
 }
 BLOG_IMG_CAT = {
     "architecture": "/assets/video/still-dunes-02.jpg",
@@ -1058,7 +1060,11 @@ def render_blog_hub(loc):
     def post_card(p):
         cat = POST_CAT.get(p["slug"], "architecture")
         img = BLOG_IMG.get(p["slug"], BLOG_IMG_CAT.get(cat, "/assets/video/still-dunes-01.jpg"))
-        art = T.still_picture(img.rsplit("/", 1)[-1].rsplit(".", 1)[0], "card", lazy=True)
+        if "/assets/img/" in img:
+            art = ('<picture class="blog-art-img"><img src="%s" alt="" loading="lazy" '
+                   'decoding="async" width="864" height="1152"></picture>' % img)
+        else:
+            art = T.still_picture(img.rsplit("/", 1)[-1].rsplit(".", 1)[0], "card", lazy=True)
         return (
             '<article class="card blog-card" data-cat="%s" data-q="%s">'
             '<a href="%s" aria-label="%s">'
@@ -1113,11 +1119,26 @@ def render_blog_hub(loc):
     body = hero(loc, blog_eyebrow, blog_title, "",
                 u(loc, "/blog/nist-ir-8547-what-changes"), ("Read more" if loc == "en" else "Lire la suite"),
                 u(loc, "/contact"), ui["buttons"]["contact"], scene="night", hero_cls="page-hero--compact")
-    body += ('<section class="section" style="padding-top:1.2rem"><div class="container">%s</div></section>' % blog_inner)
     # marker for v23 CSS: compact hero layout applies to .page-hero:has(.hero-copy) + blog tools
     about = ("Educational notes from the Harch Security team — architecture and operations, written to be useful without being shouted." if loc == "en"
              else "Des notes éducatives de l'équipe Harch Security — architecture et opérations, écrites pour être utiles sans être hurlées.")
-    body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(about)
+    if loc == "fr":
+        latest_h = "Les derniers articles"
+        line_h = "La ligne éditoriale"
+        faq_b_h = "Questions sur le blog"
+        bfq = [("Qui écrit ces notes ?", "L'équipe d'ingénierie et de sécurité elle-même — pas une rédaction externe. Ce qui est publié a été travaillé en premier lieu pour nos propres engagements."),
+               ("Quelle est la ligne éditoriale ?", about),
+               ("Peut-on réutiliser ces notes ?", "Les notes sont écrites pour servir : citez la source et l'auteur de l'analyse reste responsable de sa propre lecture d'un texte normatif ou légal.")]
+    else:
+        latest_h = "The latest articles"
+        line_h = "The editorial line"
+        faq_b_h = "Questions about the blog"
+        bfq = [("Who writes these notes?", "The engineering and security team itself — not an outside newsroom. What gets published was worked on first for our own engagements."),
+               ("What is the editorial line?", about),
+               ("Can we reuse these notes?", "The notes are written to be useful: cite the source — and the reader of a standard or legal text stays responsible for their own reading.")]
+    body += section(latest_h, blog_inner, cls="tight", idattr="latest")
+    body += section(line_h, '<div class="prose"><p>%s</p></div>' % esc(about), idattr="line", cls="alt")
+    body += section(faq_b_h, faq(bfq), idattr="faq")
     desc = ("Harch Security blog: Zero Trust, ransomware defense, security architecture and operations." if loc == "en"
             else "Blog Harch Security : Zero Trust, défense contre le ransomware, architecture et opérations de sécurité.")
     return page(loc, "/blog", h["title"] + BRAND_TAIL[loc], desc,
@@ -1531,6 +1552,14 @@ for loc in ("en", "fr"):
 new_entries += build_pqc.build()
 
 # ---------------------------------------------------------------------------
+# Chantier 111-B : les 10 pages structurelles A→Z — trust, docs, status,
+# events, faq, changelog, press, demo, leadership, sitemap-page. Écrites
+# APRÈS le centre PQC et AVANT la construction du search-index (qui scanne
+# dist/ en fin de build) pour que les nouvelles pages y figurent.
+# ---------------------------------------------------------------------------
+new_entries += build_a2z.build()
+
+# ---------------------------------------------------------------------------
 # v8: site search index — scan built pages, extract title + description
 # ---------------------------------------------------------------------------
 SECTION_LABEL = {
@@ -1584,6 +1613,19 @@ os.makedirs(os.path.join(OUT, "assets", "js"), exist_ok=True)
 with open(os.path.join(OUT, "assets", "js", "search-index.json"), "w", encoding="utf-8") as f:
     json.dump(_search, f, ensure_ascii=False, separators=(",", ":"))
 print("Search index: %d entries" % len(_search))
+
+# ---------------------------------------------------------------------------
+# Chantier 111 : index des termes du glossaire pour les infobulles v111 —
+# term + définition + slug par locale, sérialisé pour main.js (module 111.I).
+# ---------------------------------------------------------------------------
+import site_data_glossary as _GL
+_v111_terms = [{"s": g["slug"],
+                "e": g["en"]["term"], "f": g["fr"]["term"],
+                "de": g["en"]["definition"], "df": g["fr"]["definition"]}
+               for g in _GL.GLOSSARY]
+with open(os.path.join(OUT, "assets", "js", "glossary-terms.json"), "w", encoding="utf-8") as f:
+    json.dump(_v111_terms, f, ensure_ascii=False, separators=(",", ":"))
+print("Glossary terms index (chantier 111): %d terms" % len(_v111_terms))
 
 # ---------------------------------------------------------------------------
 # Update sitemap: insert new URLs before </urlset>

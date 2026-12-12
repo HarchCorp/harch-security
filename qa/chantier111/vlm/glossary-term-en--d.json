@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. IMAGE : Oui, une bannière illustrée est présente en haut à droite (gratte-ciel sombre en contre-plongée avec lignes ondulées décoratives), bien incrustée dans un cadre rectangulaire net, sans pixelisation ni débordement.\n\n2. INTERACTIONS VISIBLES : bandeau d'alerte avec lien « read the standards » et croix de fermeture, bouton « GET STARTED », sélecteur « FR », icônes recherche et menu, bouton flottant avec « ? », boutons « See all terms » et « Request a demo » avec flèches, badge famille « ARCHITECTURE », boutons « COPY THE DEFINITION » et « COPY THIS TERM'S LINK », carte latérale « Why it matters / In the same family / Related terms », bouton de partage.\n\n3. INTÉGRITÉ : un chevauchement — la carte flottante « Why it matters / In the same family / Related terms » (en bas à droite de la bannière) empiète sur le bord droit de l'image ; par ailleurs le texte de la section « Why it matters » est tronqué en bas de la capture (coupure de capture, non anomale de la page) ; la carte flottante semble par ailleurs vide de liens cliquables visibles au-delà de ses libellés.\n\n4. QUALITÉ : « premium » — mise en page éditoriale soignée, typographie contrastée, image nette ; seule la carte flottante chevauchant légèrement la bannière mérite un ajustement.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797091674,
+  "id": "20261213000746d44e9430c6644253",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261213000746d44e9430c6644253",
+  "usage": {
+    "completion_tokens": 350,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2218,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2568
+  }
+}

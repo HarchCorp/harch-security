@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **IMAGE** : Oui, une bannière illustrée est présente — une skyline nocturne de tours illuminées avec traînées de lumière dorées, bien incrustée dans un cadre net sans pixelisation ni débordement (mais une carte flottante de navigation recouvre son bord droit).\n\n2. **INTERACTIONS VISIBLES** : bandeau advisory avec lien « read the standards ↗ » et bouton de fermeture (×) ; boutons « GET STARTED », « Request a demo », « Free TLS scan » ; sélecteur « FR », icônes recherche et menu, thème (✳) ; carte de navigation « The sector's threat chain / Security priorities / Related products / Frequently asked questions » ; badge « 2 MIN READ » ; boutons flottants partage (↑) et aide (?).\n\n3. **INTÉGRITÉ** : la carte flottante « The sector's threat chain » chevauche la bannière illustrée (bord droit) ; le badge « ≈ 2 MIN READ » est coupé en haut par le header ; le paragraphe final est tronqué par le bord de la capture (« a market access condition »).\n\n4. **QUALITÉ** : **correct** — composition hero propre et premium dans l'ensemble, mais les chevauchements de la carte flottante et du badge tronqué nuisent à la finition.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797091686,
+  "id": "20261213000759b6bba3c833094547",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261213000759b6bba3c833094547",
+  "usage": {
+    "completion_tokens": 308,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2175,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2483
+  }
+}

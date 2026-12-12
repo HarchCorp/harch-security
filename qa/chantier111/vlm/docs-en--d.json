@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. IMAGE : Aucune image ou bannière illustrée n'est présente sur cette capture — uniquement du texte, une pastille « DOCUMENTATION » avec carré vert, et des boutons.\n\n2. INTERACTIONS VISIBLES :\n- Bandeau d'avis avec lien « read the standards ↗ » et bouton de fermeture (×)\n- Sélecteur de langue « FR », icône accessibilité (✳), bouton « GET STARTED », recherche (loupe), menu hamburger\n- Pastille « ~ 9 min read » (partiellement coupée en haut)\n- Deux boutons d'action : « Open the scan page ↓ » et « Read the proof dossier ↘ »\n- Rail de navigation latéral droit (sommaire : GET /api/scan, The other two endpoints, PQC assessment, Reading a CBOM, Verifiable proofs, Questions)\n- Boutons flottants en bas à droite : partage (↥) et aide (?)\n\n3. INTÉGRITÉ :\n- La pastille « ~ 9 min read » est tronquée par le bord supérieur (coupée par le header sticky).\n- Le grand titre « Documentation » est très proche du bord gauche, mais lisible.\n- Pas de chevauchement de colonnes ; le rail latéral est correctement positionné.\n- Sinon : aucune anomalie majeure.\n\n4. QUALITÉ : « correct » — mise en page éditoriale propre et rail de sommaire fonctionnel, mais la pastille « 9 min read » tronquée en haut trahit un défaut de recadrage/scroll capture.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797091733,
+  "id": "202612130008462692755c89bd4b40",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612130008462692755c89bd4b40",
+  "usage": {
+    "completion_tokens": 352,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2175,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2527
+  }
+}

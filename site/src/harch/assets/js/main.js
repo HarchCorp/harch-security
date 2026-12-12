@@ -2815,3 +2815,508 @@ function esc87(s) {
   }, { threshold: 0.4 });
   rows.forEach(function (r) { io.observe(r); });
 })();
+
+
+/* ================================================================ CHANTIER 111
+   Kit d'interactions universel v111 — « une quinzaine d'interactions par
+   page ». Chaque module est un IIFE autonome, progressif (sans JS : rien ne
+   manque), respectueux de prefers-reduced-motion, sans dépendance.
+   A. Toast   B. Raccourcis clavier + panneau d'aide   C. Partage
+   D. Sommaire flottant (scrollspy)   E. Rétroaction de page
+   F. Copier les extraits de code   G. Lightbox images
+   H. Spotlight cartes   I. Infobulles de termes du glossaire
+   J. Temps de lecture   K. Révélation automatique des sections. */
+(function () {
+  "use strict";
+  var docEl = document.documentElement;
+  var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var HOVERABLE = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var LANG = (docEl.getAttribute("lang") || "en") === "fr" ? "fr" : "en";
+  var MAIN = document.querySelector("main");
+  var IS_HOME = document.body.classList.contains("home-hero");
+
+  var I18N = {
+    fr: {
+      copied: "Lien copié", copyOk: "Extrait copié", toc: "Sur cette page",
+      min: "min de lecture", useful: "Cette page vous a été utile ?",
+      yes: "Oui", no: "Non", thanks: "Merci — noté pour la prochaine visite.",
+      local: "Votre réponse reste locale à cette session.",
+      whyNo: "Qu'est-ce qui manque ?", r1: "Trop long", r2: "Pas assez concret",
+      r3: "Trop technique", r4: "Il manque un exemple", glossary: "Glossaire",
+      copy: "Copier", print: "Imprimer cette page", feedback: "Votre avis"
+    },
+    en: {
+      copied: "Link copied", copyOk: "Snippet copied", toc: "On this page",
+      min: "min read", useful: "Was this page useful?",
+      yes: "Yes", no: "No", thanks: "Thank you — noted for the next visit.",
+      local: "Your answer stays local to this session.",
+      whyNo: "What was missing?", r1: "Too long", r2: "Not concrete enough",
+      r3: "Too technical", r4: "Missing an example", glossary: "Glossary",
+      copy: "Copy", print: "Print this page", feedback: "Your feedback"
+    }
+  };
+  var T = I18N[LANG];
+
+  /* ---------------- 111.A — Toast ---------------- */
+  var toastHost = null;
+  function toast(msg) {
+    if (!toastHost) {
+      toastHost = document.createElement("div");
+      toastHost.className = "v111-toasts";
+      toastHost.setAttribute("role", "status");
+      toastHost.setAttribute("aria-live", "polite");
+      document.body.appendChild(toastHost);
+    }
+    var t = document.createElement("div");
+    t.className = "v111-toast";
+    t.textContent = msg;
+    toastHost.appendChild(t);
+    requestAnimationFrame(function () { t.classList.add("is-in"); });
+    setTimeout(function () {
+      t.classList.remove("is-in");
+      setTimeout(function () { t.remove(); }, 350);
+    }, 2400);
+  }
+
+  /* ---------------- 111.B — Raccourcis + aide ---------------- */
+  var helpBtn = document.querySelector("[data-v111-help]");
+  var helpPanel = document.querySelector("[data-v111-help-panel]");
+  var shareBtn = document.querySelector("[data-v111-share]");
+  var sharePanel = document.querySelector("[data-v111-share-panel]");
+
+  function openPanel(panel, btn) {
+    if (!panel) return;
+    panel.hidden = false;
+    requestAnimationFrame(function () { panel.classList.add("is-open"); });
+    if (btn) btn.classList.add("is-active");
+    var first = panel.querySelector("button");
+    if (first) first.focus();
+  }
+  function closePanel(panel, btn) {
+    if (!panel || panel.hidden) return;
+    panel.classList.remove("is-open");
+    if (btn) btn.classList.remove("is-active");
+    setTimeout(function () { panel.hidden = true; }, 220);
+  }
+  function anyOpen() {
+    return [helpPanel, sharePanel].filter(function (p) { return p && !p.hidden; });
+  }
+  if (helpBtn && helpPanel) {
+    helpBtn.hidden = false;
+    helpBtn.addEventListener("click", function () {
+      (helpPanel.hidden ? openPanel(helpPanel, helpBtn) : closePanel(helpPanel, helpBtn));
+    });
+    helpPanel.addEventListener("click", function (e) {
+      if (e.target === helpPanel) closePanel(helpPanel, helpBtn);
+    });
+  }
+  if (shareBtn && sharePanel) {
+    shareBtn.hidden = false;
+    shareBtn.addEventListener("click", function () {
+      (sharePanel.hidden ? openPanel(sharePanel, shareBtn) : closePanel(sharePanel, shareBtn));
+    });
+    sharePanel.addEventListener("click", function (e) {
+      if (e.target === sharePanel) closePanel(sharePanel, shareBtn);
+    });
+  }
+
+  function copyLink() {
+    var url = location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { toast(T.copied); },
+        function () { toast(url); });
+    } else { toast(url); }
+  }
+  function goSiblingLang() {
+    var want = LANG === "fr" ? "en" : "fr";
+    var alt = document.querySelector('link[rel="alternate"][hreflang="' + want + '"]');
+    if (alt) location.href = alt.getAttribute("href");
+  }
+  function typing(e) {
+    var t = e.target;
+    return t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" ||
+      t.tagName === "SELECT" || t.isContentEditable);
+  }
+  document.addEventListener("keydown", function (e) {
+    if (typing(e)) return;
+    /* Échap ferme le panneau ouvert */
+    if (e.key === "Escape") {
+      var open = anyOpen();
+      if (open.length) { open.forEach(function (p) {
+        closePanel(p, p === helpPanel ? helpBtn : shareBtn);
+      }); return; }
+      return;
+    }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key;
+    if (k === "?") {
+      e.preventDefault();
+      if (helpPanel) (helpPanel.hidden ? openPanel(helpPanel, helpBtn) : closePanel(helpPanel, helpBtn));
+    } else if (k === "t" || k === "T") {
+      var tg = document.querySelector("[data-theme-toggle]");
+      if (tg) tg.click();
+    } else if (k === "l" || k === "L") {
+      goSiblingLang();
+    } else if (k === "c" || k === "C") {
+      e.preventDefault();
+      copyLink();
+    } else if (k === "p" || k === "P") {
+      e.preventDefault();
+      window.print();
+    }
+  });
+  /* boutons visibles [data-v111-print] — « Imprimer cette page » */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-v111-print]"), function (b) {
+    b.addEventListener("click", function () { window.print(); });
+  });
+
+  /* ---------------- 111.C — Partage ---------------- */
+  if (sharePanel) {
+    sharePanel.addEventListener("click", function (e) {
+      var act = e.target.closest("[data-v111-share-act]");
+      if (!act) return;
+      var kind = act.getAttribute("data-v111-share-act");
+      var url = encodeURIComponent(location.href);
+      var title = encodeURIComponent(document.title.replace(" | Harch Security", ""));
+      if (kind === "copy") {
+        copyLink();
+        closePanel(sharePanel, shareBtn);
+      } else if (kind === "print") {
+        closePanel(sharePanel, shareBtn);
+        window.print();
+      } else if (kind === "mail") {
+        location.href = "mailto:?subject=" + title + "&body=" + title + "%0A" + url;
+      } else if (kind === "x") {
+        window.open("https://x.com/intent/post?text=" + title + "&url=" + url, "_blank", "noopener");
+      } else if (kind === "li") {
+        window.open("https://www.linkedin.com/sharing/share-offsite/?url=" + url, "_blank", "noopener");
+      }
+    });
+  }
+
+  /* ---------------- 111.D — Sommaire (scrollspy) ----------------
+     V111.1 (correctif VLM) : le rail FIXE chevauchait le contenu à 1600px
+     (container 1392px — aucune marge). Le sommaire vit désormais EN FLUX :
+     un accordéon « Sur cette page » injecté après le fil d'Ariane, ouvert
+     sur desktop ≥981px, fermé en mobile. Le rail flottant ne survit que
+     ≥1768px, où la marge latérale le contient réellement hors contenu. */
+  (function () {
+    if (!MAIN || IS_HOME) return;
+    var hs = Array.prototype.slice.call(MAIN.querySelectorAll("h2[id]"));
+    if (hs.length < 3) return;
+    var links_html = hs.map(function (h) {
+      var label = h.textContent.trim();
+      if (label.length > 46) label = label.slice(0, 45) + "…";
+      return '<li><a href="#' + h.id + '">' + label + "</a></li>";
+    }).join("");
+    function bind(container) {
+      Array.prototype.forEach.call(container.querySelectorAll("a"), function (a) {
+        a.addEventListener("click", function (e) {
+          var el = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));
+          if (!el) return;
+          e.preventDefault();
+          el.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
+          if (history.replaceState) history.replaceState(null, "", a.getAttribute("href"));
+        });
+      });
+    }
+    /* accordéon en flux — l'ancre d'injection : après le fil d'Ariane s'il
+       existe, sinon au début du premier .section du main. */
+    var host = MAIN.querySelector(".breadcrumb") || MAIN.querySelector(".section");
+    if (host) {
+      var toc = document.createElement("details");
+      toc.className = "v111-tocin";
+      var isDesk = window.matchMedia("(min-width: 981px)").matches;
+      if (isDesk) toc.setAttribute("open", "");
+      toc.innerHTML = '<summary><span class="v111-tocin-k">' + T.toc +
+        '</span><span class="v111-tocin-n">' + hs.length + "</span></summary>" +
+        '<ul class="v111-toc-l">' + links_html + "</ul>";
+      if (MAIN.querySelector(".breadcrumb")) {
+        host.parentNode.insertBefore(toc, host.nextSibling);
+      } else {
+        host.parentNode.insertBefore(toc, host);
+      }
+      bind(toc);
+    }
+    /* rail flottant — uniquement là où il tient SANS chevaucher (≥1768px) */
+    var rail = document.createElement("nav");
+    rail.className = "v111-toc";
+    rail.setAttribute("aria-label", T.toc);
+    rail.innerHTML = '<p class="v111-toc-t">' + T.toc + '</p><ul class="v111-toc-l">' + links_html + "</ul>";
+    document.body.appendChild(rail);
+    bind(rail);
+    var links = Array.prototype.slice.call(rail.querySelectorAll("a"));
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (en) {
+          if (en.isIntersecting) {
+            var id = en.target.id;
+            links.forEach(function (a) {
+              a.classList.toggle("is-cur", a.getAttribute("href") === "#" + id);
+            });
+            var inflow = Array.prototype.slice.call(
+              document.querySelectorAll(".v111-tocin a"));
+            inflow.forEach(function (a) {
+              a.classList.toggle("is-cur", a.getAttribute("href") === "#" + id);
+            });
+          }
+        });
+      }, { rootMargin: "-18% 0px -70% 0px", threshold: 0 });
+      hs.forEach(function (h) { io.observe(h); });
+    }
+  })();
+
+  /* 111.D-bis — rail A→Z : le lien ?letter=X depuis une page-terme
+     active le filtre par initiale sur l'index du glossaire. */
+  (function () {
+    try {
+      var ls = new URLSearchParams(location.search).get("letter");
+      if (!ls) return;
+      var btn = document.querySelector('[data-gl-letter="' + CSS.escape(ls) + '"]');
+      if (btn) btn.click();
+    } catch (e) { /* opérotation best-effort */ }
+  })();
+
+  /* ---------------- 111.E — Rétroaction de page ---------------- */
+  (function () {
+    if (!MAIN || IS_HOME) return;
+    var band = document.querySelector(".cta-band");
+    var fb = document.createElement("section");
+    fb.className = "v111-fb";
+    fb.setAttribute("aria-label", T.feedback);
+    function renderStep(html) {
+      fb.innerHTML = '<p class="v111-fb-q">' + html + '</p><p class="v111-fb-note">' + T.local + "</p>";
+    }
+    function step1() {
+      renderStep(T.useful +
+        ' <button class="v111-fb-b" data-v111-fb="1">' + T.yes + "</button>" +
+        ' <button class="v111-fb-b" data-v111-fb="0">' + T.no + "</button>");
+      fb.querySelectorAll("[data-v111-fb]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (b.getAttribute("data-v111-fb") === "1") { done(); }
+          else step2();
+        });
+      });
+    }
+    function step2() {
+      renderStep(T.whyNo +
+        ["r1", "r2", "r3", "r4"].map(function (k) {
+          return '<button class="v111-fb-b" data-v111-r="' + k + '">' + T[k] + "</button>";
+        }).join(" "));
+      fb.querySelectorAll("[data-v111-r]").forEach(function (b) {
+        b.addEventListener("click", done);
+      });
+    }
+    function done() {
+      renderStep(T.thanks);
+      fb.classList.add("is-done");
+      toast(T.thanks);
+    }
+    step1();
+    if (band && band.parentNode) band.parentNode.insertBefore(fb, band);
+    else MAIN.appendChild(fb);
+  })();
+
+  /* ---------------- 111.F — Copier les extraits de code ---------------- */
+  (function () {
+    if (!MAIN) return;
+    var pres = Array.prototype.slice.call(MAIN.querySelectorAll("pre"));
+    pres.forEach(function (pre) {
+      if (pre.closest(".v111-lb") || pre.getAttribute("data-v111-copy")) return;
+      pre.setAttribute("data-v111-copy", "1");
+      var btn = document.createElement("button");
+      btn.className = "v111-copy";
+      btn.type = "button";
+      btn.textContent = T.copy;
+      btn.setAttribute("aria-label", T.copy);
+      pre.appendChild(btn);
+      btn.addEventListener("click", function () {
+        var txt = pre.getAttribute("data-code") || pre.innerText;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            btn.classList.add("is-ok"); toast(T.copyOk);
+            setTimeout(function () { btn.classList.remove("is-ok"); }, 1400);
+          });
+        }
+      });
+    });
+    /* boutons génériques [data-v111-copy-val] — « copier cette définition »,
+       « copier le lien du terme »… la valeur est dans l'attribut. */
+    Array.prototype.forEach.call(MAIN.querySelectorAll("[data-v111-copy-val]"), function (b) {
+      b.addEventListener("click", function () {
+        var val = b.getAttribute("data-v111-copy-val") || "";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(function () {
+            b.classList.add("is-ok"); toast(T.copyOk);
+            setTimeout(function () { b.classList.remove("is-ok"); }, 1400);
+          }, function () { toast(val); });
+        } else { toast(val); }
+      });
+    });
+  })();
+
+  /* ---------------- 111.G — Lightbox images ---------------- */
+  (function () {
+    if (!MAIN) return;
+    var imgs = Array.prototype.slice.call(
+      MAIN.querySelectorAll("figure img, .media-plate img"));
+    /* une image DANS un lien reste navigation d'abord (cartes blog,
+       carrousel) — la lightbox ne s'ouvre que sur les figures libres. */
+    imgs = imgs.filter(function (img) { return !img.closest("a"); });
+    if (!imgs.length) return;
+    var lb = document.createElement("div");
+    lb.className = "v111-lb";
+    lb.hidden = true;
+    lb.setAttribute("role", "dialog");
+    lb.setAttribute("aria-modal", "true");
+    lb.innerHTML = '<button class="v111-lb-x" aria-label="×">\u00d7</button><figure><img alt=""></figure>';
+    document.body.appendChild(lb);
+    var cap = document.createElement("figcaption");
+    lb.querySelector("figure").appendChild(cap);
+    var lastFocus = null;
+    function open(img) {
+      lastFocus = document.activeElement;
+      var fig = img.closest("figure");
+      var src = img.currentSrc || img.src;
+      lb.querySelector("img").src = src;
+      lb.querySelector("img").alt = img.alt || "";
+      cap.textContent = (fig && fig.querySelector("figcaption") ? fig.querySelector("figcaption").textContent : "") || img.alt || "";
+      lb.hidden = false;
+      document.body.style.overflow = "hidden";
+      requestAnimationFrame(function () { lb.classList.add("is-open"); });
+      lb.querySelector(".v111-lb-x").focus();
+    }
+    function close() {
+      lb.classList.remove("is-open");
+      setTimeout(function () { lb.hidden = true; }, 200);
+      document.body.style.overflow = "";
+      if (lastFocus) lastFocus.focus();
+    }
+    imgs.forEach(function (img) {
+      img.classList.add("v111-zoom");
+      img.addEventListener("click", function () { open(img); });
+    });
+    lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+    lb.querySelector(".v111-lb-x").addEventListener("click", close);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !lb.hidden) close();
+    });
+  })();
+
+  /* ---------------- 111.H — Spotlight sur cartes ---------------- */
+  (function () {
+    if (!HOVERABLE || REDUCED || !MAIN) return;
+    var sel = ".card, .lib-card, .gl-item, .sol-card, .stack-card, .blog-card, .az-item";
+    MAIN.addEventListener("pointermove", function (e) {
+      var card = e.target.closest(sel);
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      card.style.setProperty("--v111-x", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+      card.style.setProperty("--v111-y", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+    }, { passive: true });
+  })();
+
+  /* ---------------- 111.I — Infobulles de termes du glossaire ---------------- */
+  (function () {
+    if (!MAIN) return;
+    fetch("/assets/js/glossary-terms.json").then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (!data || !data.length) return;
+        var terms = data.map(function (t) {
+          var name = LANG === "fr" ? t.f : t.e;
+          var def = (LANG === "fr" ? t.df : t.de) || "";
+          return { name: name, def: def, slug: t.s };
+        }).filter(function (t) { return t.name && t.name.length >= 5 && t.name.length <= 32; })
+          .sort(function (a, b) { return b.name.length - a.name.length; });
+        var wrapped = 0;
+        var pop = document.createElement("div");
+        pop.className = "v111-pop";
+        pop.setAttribute("role", "tooltip");
+        document.body.appendChild(pop);
+        function showPop(el, t) {
+          var d = t.def.length > 150 ? t.def.slice(0, 149) + "…" : t.def;
+          pop.innerHTML = "<b>" + t.name + "</b>" + d + "<span class=\u0022v111-pop-k\u0022>" + T.glossary + " \u2192</span>";
+          pop.classList.add("show");
+          var r = el.getBoundingClientRect();
+          pop.style.left = Math.min(Math.max(10, r.left + r.width / 2 - pop.offsetWidth / 2),
+            window.innerWidth - pop.offsetWidth - 10) + "px";
+          var y = r.top - pop.offsetHeight - 10;
+          pop.style.top = (y < 8 ? r.bottom + 10 : y) + "px";
+        }
+        function hidePop() { pop.classList.remove("show"); }
+
+        var zones = Array.prototype.slice.call(MAIN.querySelectorAll(".prose p, .prose li, .faq-a p"));
+        zones.forEach(function (node) {
+          if (wrapped >= 20) return;
+          terms.forEach(function (t) {
+            if (wrapped >= 20 || t.done) return;
+            var walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+            var txtNode;
+            while ((txtNode = walker.nextNode())) {
+              if (txtNode.parentNode.closest("a,button,h1,h2,h3,h4,h5,h6,code,pre,kbd")) continue;
+              var idx = txtNode.nodeValue.indexOf(t.name);
+              if (idx === -1) continue;
+              var after = txtNode.splitText(idx + t.name.length);
+              var hit = txtNode.splitText(idx);
+              var b = document.createElement("button");
+              b.type = "button";
+              b.className = "term-ln";
+              b.setAttribute("data-term-slug", t.slug);
+              b.innerHTML = t.name;
+              hit.parentNode.replaceChild(b, hit);
+              after.nodeValue = after.nodeValue;
+              b.addEventListener("mouseenter", function () { showPop(b, t); });
+              b.addEventListener("mouseleave", hidePop);
+              b.addEventListener("focus", function () { showPop(b, t); });
+              b.addEventListener("blur", hidePop);
+              b.addEventListener("click", function () {
+                location.href = "/" + LANG + "/resources/glossary/" + t.slug;
+              });
+              t.done = true;
+              wrapped++;
+              break;
+            }
+          });
+        });
+      }).catch(function () { /* index absent : silencieux */ });
+  })();
+
+  /* ---------------- 111.J — Temps de lecture ---------------- */
+  (function () {
+    if (!MAIN || IS_HOME) return;
+    var words = (MAIN.textContent || "").trim().split(/\s+/).length;
+    if (words < 350) return;
+    var mins = Math.max(1, Math.min(15, Math.round(words / 200)));
+    var host = document.querySelector(".v111-tocin") ||
+      document.querySelector(".breadcrumb .container") ||
+      document.querySelector(".page-hero");
+    if (!host) return;
+    var chip = document.createElement("span");
+    chip.className = "v111-read";
+    chip.textContent = "\u2248 " + mins + " " + T.min;
+    host.appendChild(chip);
+  })();
+
+  /* ---------------- 111.K — Révélation auto des sections ---------------- */
+  (function () {
+    if (!MAIN || REDUCED) return;
+    var secs = Array.prototype.slice.call(
+      MAIN.querySelectorAll(":scope > .section, :scope > section.section"));
+    var cand = secs.filter(function (s) {
+      return !s.classList.contains("is-in") && !s.querySelector(":scope > .is-in") &&
+        getComputedStyle(s).opacity !== "0" && !s.classList.contains("reveal");
+    });
+    if (!cand.length) return;
+    cand.forEach(function (s) { s.classList.add("reveal", "v111-rv"); });
+    if (!("IntersectionObserver" in window)) {
+      cand.forEach(function (s) { s.classList.add("is-in"); }); return;
+    }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -5% 0px", threshold: 0.03 });
+    cand.forEach(function (s) { io.observe(s); });
+    setTimeout(function () { cand.forEach(function (s) { s.classList.add("is-in"); }); }, 1800);
+  })();
+})();

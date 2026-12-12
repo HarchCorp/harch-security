@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. IMAGE : Oui, une illustration 3:4 (silhouette humaine entourée de cadres lumineux dorés sur fond sombre) est présente en tête de carte article, bien incrustée avec un recadrage propre, sans pixelisation ni débordement, et deux étiquettes (« ARCHITECTURE », « COMPANY ») lisibles par-dessus.\n\n2. INTERACTIONS VISIBLES : bouton de fermeture de la bannière (×), lien « read the standards ↗ », bouton « GET STARTED », bouton menu (≡), sélecteur de langue « FR », boutons « Read more ↘ » et « Contact us ↘ », barre de partage flottante (icône partage), boutons de bas de page « FREE TLS SCAN » et « GET STARTED » ; les cartes et puces « ARCHITECTURE »/« COMPANY » suggèrent des zones cliquables.\n\n3. INTÉGRITÉ : AUCUNE.\n\n4. QUALITÉ : Premium — hiérarchie typographique nette, illustration de haute qualité, boutons et badges bien alignés, aucune anomalie visible.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797091744,
+  "id": "20261213000859e368c33f2b814b52",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261213000859e368c33f2b814b52",
+  "usage": {
+    "completion_tokens": 254,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 679,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 933
+  }
+}

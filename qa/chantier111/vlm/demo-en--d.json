@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. IMAGE : Aucune image ou bannière illustrée n'est présente dans la capture — la page est typographique (grand titre « Demo », cartes à icônes), sans visuel incrusté.\n\n2. INTERACTIONS VISIBLES : bandeau d'annonce NIST IR 8547 avec lien « read the standards ↗ » et bouton fermer (×) ; header avec switch de langue « FR », icône accessibilité, bouton « GET STARTED », icône recherche et menu hamburger ; badges « ~2 MIN READ » ; deux CTA « Book a demo ↘ » et « Try the scan first ↘ » ; rail sommaire flottant « What a demo covers » (Three formats, Ten minutes of preparation, Booking and logistics, Questions) ; trois cartes de couverture (A live TLS scan (M5), A CBOM read, The M1→M5 parcours) ; deux boutons flottants en bas à droite (partage ↥ et aide ?).\n\n3. INTÉGRITÉ : le badge « ~2 MIN READ » en haut à gauche est partiellement tronqué/chevauché par le bord du header (il passe sous la ligne du bandeau d'annonce) ; les trois cartes sont coupées en bas de la capture (horsviewport, non anormal en soi).\n\n4. QUALITÉ : correct — mise en page propre et rail de navigation soigné, mais le badge « ~2 MIN READ » mal positionné sous le header trahit un léger défaut d'assemblage.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797091726,
+  "id": "202612130008396694cfdebb2642f1",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612130008396694cfdebb2642f1",
+  "usage": {
+    "completion_tokens": 339,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2170,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2509
+  }
+}
