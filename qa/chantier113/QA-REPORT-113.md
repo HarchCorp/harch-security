@@ -127,3 +127,26 @@ correctifs, gel. Vagues D/E/F explicitement reportées avec justification.
 - Pages visuellement revalidées par VLM : home (5 rounds), 6 Tier 2 en
   détail, 3 Tier 3 cœur — toutes PASS.
 - Ergonomie : zéro régression (routes, parité, navigation intacts).
+
+## Vérification production (post-push 7858ee3 — harchsecurity.tech)
+
+- Poussée PAT : `dece0df..7858ee3 main -> main` (2 commits signés
+  Vitalcheffe : 560aeac feat + 7858ee3 qa).
+- Déploiement Vercel confirmé : /en/ → 200.
+- **13 médias neufs sondés → tous 200** : interlude-quantum (base/-960/-640),
+  interlude-cabling (×3), crypto-hero (×2), pqc-hero (×2),
+  blog-nist-8547-wide (×2), signal-register (.jpg + -card.webp).
+- Média mort confirmé 404 en production : hero-datacenter (×2),
+  still-fiber-03, still-quantum-04.
+- Vidéo hero en lecture sur le live : readyState 4, w=1280, paused=false.
+- 2 interludes présents dans le HTML servi ; **chargement de la photo
+  interlude prouvé dans le navigateur** (img complete=true,
+  naturalWidth=1600, variant 960w servie) — un premier échec VLM sur
+  capture full-page était un artefact lazy-load (images `loading=lazy`
+  non chargées hors viewport lors de la capture), réfuté par la capture
+  viewport réel + état de chargement mesuré.
+- 0 erreur console sur le live.
+- VLM live : hero **PASS** · interlude **PASS** (« photographie visible en
+  plein écran, bien chargée, eyebrow/déclaration/crédit lisibles »).
+
+**Verdict live : PASS — le chantier 113 est accepté en production.**
