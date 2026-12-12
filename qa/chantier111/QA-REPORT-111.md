@@ -58,8 +58,20 @@ Recherche concurrentielle (18 spécialistes PQC + 10 plateformes, sources primai
 
 ---
 
-## 7. Vérification live (post-push)
+## 7. Vérification live (post-push 6b9d558 — production harchsecurity.tech)
 
-- sha256 de `/fr/` servi == build local : voir commit de QA suivant.
-- Routes nouvelles (`/en/trust/`, `/en/demo/`, `/en/status/`…) : 200 en production.
-- `main.js` live porte le marqueur `CHANTIER 111` ; `main.css` live porte `.v111-`.
+Mesuré ~90 s après le push (déploiement Vercel) :
+
+| Contrôle | Résultat |
+|---|---|
+| Routes nouvelles | `/en/trust/` `/en/demo/` `/en/docs/` `/en/status/` `/en/sitemap-page/` `/fr/faq/` → **200** (échantillon 10/10) |
+| Chrome v111 dans le HTML servi | FR home : 9 marqueurs `data-v111`/`v111-fab` présents |
+| CSS fingerprinté servi `main-18288fe9ac.css` | contient les règles v111 ; **sha256 == build local** (a9c08ff2375aed5b…) — byte-identique |
+| JS fingerprinté servi `main-b55599cf15.js` | contient « CHANTIER 111 » + 45 marqueurs v111 ; **sha256 == build local** (8d47566932b23c7d…) — byte-identique |
+| Page-terme live (zero-trust) | 10 marqueurs du kit (media-plate, rail A→Z, paginateur, data-v111) |
+| Images servies | band-join.jpg (164 Ko), cat-cryptography.jpg (366 Ko), ind-financial-services.jpg (343 Ko), blog-nist-8547.webp (52 Ko) — **200** |
+| `glossary-terms.json` | **200** (26 340 octets — 50 termes) |
+
+Nota : le HTML servi embarque les URLs fingerprintées `/assets/cache/main-<hash>` (post-traitement déploiement) — la comparaison byte-à-byte se fait sur les fichiers asset servis, qui sont identiques au build local (ci-dessus).
+
+**Verdict live : PASS.**
