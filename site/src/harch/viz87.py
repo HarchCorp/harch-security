@@ -63,13 +63,17 @@ def exposure_distribution(loc):
     W = 760.0                     # 87 fix VLM : marge droite pour les compteurs
     ROW_H = 34
     H = 30 + len(order) * ROW_H + 8
-    out = ['<svg class="viz viz--exposure" viewBox="0 0 %d %d" role="img" '
+    out = ['<svg class="viz viz--exposure" viewBox="0 0 %d %d" width="%d" height="%d" role="img" '
            'aria-label="%s" preserveAspectRatio="xMidYMid meet">' % (
-               int(W), int(H), _esc("Exposure distribution of the %d recorded assets" % total
+               int(W), int(H), int(W), int(H), _esc("Exposure distribution of the %d recorded assets" % total
                                    if loc == "en" else
                                    "Distribution d'exposition des %d actifs enregistrés" % total))]
     maxn = max(counts.values())
-    bar_max = W - 330.0   # 87 fix VLM : compteur toujours dans le cadre
+    # v116 : bar_max resserré (430→300) — le compteur de la PLUS GRANDE barre
+    # (x=222+430=652) tombait AU-DELÀ de la cellule ~655px et restait
+    # invisible sans scroll horizontal (allégation VLM récurrente
+    # « Quantum-exposed sans valeur »). Tous les compteurs ≤ 577px.
+    bar_max = W - 460.0   # 87 fix VLM : compteur toujours dans le cadre
     y = 30
     m_rows = []   # 110 — repli mobile lisible (même information)
     for k in order:
@@ -229,8 +233,8 @@ def readiness_bars(loc):
     pending = counts.get("pending-approval", 0)
     W, H = 520.0, 96.0
     # barres empilées horizontales : blocked | pending (2 segments réels)
-    out = ['<svg class="viz viz--readiness" viewBox="0 0 %d %d" role="img" '
-           'aria-label="%s">' % (int(W), int(H),
+    out = ['<svg class="viz viz--readiness" viewBox="0 0 %d %d" width="%d" height="%d" role="img" '
+           'aria-label="%s">' % (int(W), int(H), int(W), int(H),
            _esc("Migration packages readiness: %d blocked, %d pending approval" % (blocked, pending)
                 if loc == "en" else
                 "Disponibilité des packages : %d bloqués, %d en attente d'approbation" % (blocked, pending)))]
@@ -245,9 +249,11 @@ def readiness_bars(loc):
     x2 = x + inner * blocked / total
     if pending:
         out.append('<rect class="viz-bar viz-pd" x="%.1f" y="34" width="%.1f" height="18" rx="1"/>' % (x2, inner * pending / total))
-        out.append('<text class="viz-num" x="%.1f" y="70">%d pending</text>'
+        # v116 : le libellé « pending » vivait SOUS la barre (y=70), détaché —
+        # aligné au-dessus comme « blocked » (y=30), lecture d'un seul tenant.
+        out.append('<text class="viz-num" x="%.1f" y="30">%d pending</text>'
                    % (x2 + 4, pending) if loc == "en" else
-                   '<text class="viz-num" x="%.1f" y="70">%d en attente</text>' % (x2 + 4, pending))
+                   '<text class="viz-num" x="%.1f" y="30">%d en attente</text>' % (x2 + 4, pending))
     out.append('<text class="viz-lbl" x="12" y="16">%s</text>' % _esc(
         "%d work packages · an order, never a calendar" % total if loc == "en"
         else "%d packages · un ordre, jamais un calendrier" % total))
@@ -280,8 +286,8 @@ def standards_timeline(loc, events):
     # 87 fix VLM : marge latérale pour les libellés deux-lignes (aucun rognage)
     W = max(760.0, n * 168.0 + 180.0)
     H = 150.0
-    out = ['<svg class="viz viz--timeline" viewBox="0 0 %d %d" role="img" '
-           'aria-label="%s">' % (int(W), int(H),
+    out = ['<svg class="viz viz--timeline" viewBox="0 0 %d %d" width="%d" height="%d" role="img" '
+           'aria-label="%s">' % (int(W), int(H), int(W), int(H),
            _esc("Post-quantum standards timeline" if loc == "en"
                 else "Chronologie des normes post-quantiques"))]
     out.append('<line class="viz-tl-axis" x1="8" y1="70" x2="%.0f" y2="70"/>' % (W - 8))
@@ -321,36 +327,83 @@ def standards_timeline(loc, events):
 # ---------------------------------------------------------------------------
 # 6. L'arbre de dépendances (mini — path sample du migration réel)
 # ---------------------------------------------------------------------------
+def _dep_label(hop_id):
+    """asset:lab://certs/api_ecdsa_p256.key → api_ecdsa_p256.key — lisible."""
+    s = str(hop_id).replace("algo:", "").replace("asset:lab://", "")
+    return s.split("/")[-1] if "/" in s else s
+
+
 def dependency_mini(loc, max_nodes=7):
     """Échantillon VRAI du premier chemin multi-saut du migration__reference :
     rendu en arbre horizontal compact (la version interactive complète
-    vit dans M2). Preuve visuelle du multi-hop, sourcée."""
+    vit dans M2). Preuve visuelle du multi-hop, sourcée.
+
+    v115 (audit VLM) : hops = dicts {from,to} (pas des chaînes — str()
+    produisait le repr du dict, tronqué en « api_ecdsa_p256.k » géant car
+    viewBox 112 sur toute la largeur). On reconstruit la séquence réelle
+    de nœuds, on choisit le premier chemin RÉELLEMENT multi-saut, et le
+    svg porte width/height intrinsèques : taille de texte constante,
+    zoom impossible, repli scroll horizontal sur mobile."""
     m = load("migration__reference")
     paths = m.get("paths", [])
-    if not paths:
-        return "", 0, 0
-    p = paths[0]
-    hops = p.get("hops") or p.get("nodes") or []
-    if not hops and p.get("from") and p.get("to"):
-        hops = [p["from"], p.get("via"), p["to"]] if p.get("via") else [p["from"], p["to"]]
-    hops = [h for h in hops if h][:max_nodes]
-    n = len(hops)
+
+    def _nodes(p):
+        hs = p.get("hops") or p.get("nodes") or []
+        seq = []
+        for h in hs:
+            if isinstance(h, dict):
+                f, t = h.get("from"), h.get("to")
+                if f and (not seq or seq[-1] != _dep_label(f)):
+                    seq.append(_dep_label(f))
+                if t:
+                    seq.append(_dep_label(t))
+            elif h:
+                seq.append(_dep_label(h))
+        # dédoublonne les répétitions immédiates (a→b, b→c : b une fois)
+        out = []
+        for x in seq:
+            if not out or out[-1] != x:
+                out.append(x)
+        return out
+
+    # le premier chemin VRAIMENT multi-saut dont la séquence est LINÉAIRE
+    # (nœuds tous distincts — un arbre aplati revisite sa source et se lit
+    # « pub.pem … pub.pem », allégation VLM « libellés répétés ») ;
+    # repli : premier multi-saut, sinon paths[0].
+    nodes = []
+    for p in paths:
+        ns = _nodes(p)
+        if len(ns) >= 3 and len(set(ns)) == len(ns):
+            nodes = ns
+            break
+    if not nodes:
+        for p in paths:
+            ns = _nodes(p)
+            if len(ns) >= 3:
+                nodes = ns
+                break
+    if not nodes and paths:
+        nodes = _nodes(paths[0])
+    nodes = nodes[:max_nodes]
+    n = len(nodes)
     if not n:
         return "", 0, len(paths)
-    W = 92.0 * n + 20
+    # v115 : boîtes élargies pour le label 10px + troncature AVÉUÉE (…)
+    # — la boîte 72 coupait « api_ecdsa_p256.key » en plein mot.
+    BW, STEP = 140.0, 152.0
+    W = STEP * n + 12.0
     H = 120.0
-    out = ['<svg class="viz viz--dep" viewBox="0 0 %d %d" role="img" aria-label="%s">'
-           % (int(W), int(H), _esc("A recorded %d-hop dependency path" % (n - 1) if loc == "en"
+    out = ['<svg class="viz viz--dep" viewBox="0 0 %d %d" width="%d" height="%d" role="img" aria-label="%s">'
+           % (int(W), int(H), int(W), int(H), _esc("A recorded %d-hop dependency path" % (n - 1) if loc == "en"
                                    else "Un chemin de dépendance enregistré à %d sauts" % (n - 1)))]
-    for i, h in enumerate(hops):
-        x = 12.0 + i * 92.0
-        label = str(h).replace("algo:", "").replace("asset:lab://", "")
-        short = label.split("/")[-1][:16] if len(label) > 16 else label
+    for i, h in enumerate(nodes):
+        x = 6.0 + i * STEP
+        short = h[:20] + "…" if len(h) > 20 else h
         out.append('<g class="viz-dep-node">')
-        out.append('<rect x="%.1f" y="44" width="72" height="30" rx="2"/>' % x)
-        out.append('<text class="viz-clbl" x="%.1f" y="63">%s</text>' % (x + 36, _esc(short)))
+        out.append('<rect x="%.1f" y="44" width="%.1f" height="30" rx="2"/>' % (x, BW))
+        out.append('<text class="viz-clbl" x="%.1f" y="63">%s</text>' % (x + BW / 2, _esc(short)))
         if i < n - 1:
-            out.append('<path class="viz-link" d="M%.1f 59 h%.1f" marker-end="url(#chain-arrow)"/>' % (x + 74, 8))
+            out.append('<path class="viz-link" d="M%.1f 59 h%.1f" marker-end="url(#chain-arrow)"/>' % (x + BW + 2, STEP - BW - 6))
         out.append('</g>')
     out.append('</svg>')
     return "".join(out), n - 1, len(paths)

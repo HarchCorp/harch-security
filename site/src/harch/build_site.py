@@ -1146,15 +1146,19 @@ def render_home(loc):
     # convention du site (chantier 54, _sources_section) : 4 cartes → grille
     # 2×2 complète, 2 cartes → 2 colonnes — jamais de rangée orpheline en 3
     # colonnes ; 3 cartes → la grille standard de 3.
-    def _link_cards(items):
+    def _link_cards(items, more=None):
         cls = "grid cards cards-2" if len(items) in (2, 4) else "grid cards"
+        tail = ('<span class="card-more" aria-hidden="true">%s</span>' % esc(more)) if more else '<span class="card-more" aria-hidden="true">↗</span>'
         cells = []
         for href, t, d in items:
             cells.append('<a class="card card-link" href="%s"><span class="card-ico">%s</span>'
-                         '<h3>%s</h3><p>%s</p><span class="card-more" aria-hidden="true">↗</span></a>'
+                         '<h3>%s</h3><p>%s</p>%s</a>'
                          % (esc(href), icon(T.SECTION_ICON[len(cells) % len(T.SECTION_ICON)]),
-                            esc(t), esc(d or "")))
+                            esc(t), esc(d or ""), tail))
         return '<div class="%s">%s</div>' % (cls, "".join(cells))
+    # v115 : libellé localisé de l'affordance des cartes liées (fini la
+    # flèche orpheline lue « artefact »).
+    _more = "Explorer ↗" if loc == "fr" else "Explore ↗"
     # 3 — 01 · pourquoi maintenant (chantier 70 : intro découpée + preuve
     # structurée). L'ancien bloc de 8 lignes d'un tenant (défaut VLM 69) devient
     # 2 paragraphes courts + le TABLEAU des trois normes — la preuve lisible,
@@ -1210,17 +1214,17 @@ def render_home(loc):
                    PQCD.PQC_PAGES["timeline"][loc]["claim"]),
                   ("faq", PQCD.PQC_PAGES["faq"][loc]["title"],
                    PQCD.PQC_PAGES["faq"][loc]["claim"])]
-    inner += _link_cards([(u(loc, _pq(s)), t, c) for s, t, c in wave_cards])
+    inner += _link_cards([(u(loc, _pq(s)), t, c) for s, t, c in wave_cards], _more)
     body += _num(wave_t, inner, sub=wave_s)
     # 4 — 02 · les normes (fondations du hub — cartes sourcées)
     items = [(u(loc, _pq(slug)), t, d) for slug, t, d in Q["found_cards"]]
-    body += _num(std_t, _link_cards(items), cls="alt", sub=Q["found_s"])
+    body += _num(std_t, _link_cards(items, _more), cls="alt", sub=Q["found_s"])
     # 5 — 03 · la pratique (roadmap, laboratoire, cloud)
     items = [(u(loc, _pq(slug)), t, d) for slug, t, d in Q["prac_cards"]]
-    body += _num(Q["prac_t"], _link_cards(items), sub=Q["prac_s"])
+    body += _num(Q["prac_t"], _link_cards(items, _more), sub=Q["prac_s"])
     # 6 — 04 · le contexte entreprise (secteurs)
     items = [(u(loc, _pq(slug)), t, d) for slug, t, d in Q["ent_cards"]]
-    body += _num(Q["ent_t"], _link_cards(items), cls="alt", sub=Q["ent_s"])
+    body += _num(Q["ent_t"], _link_cards(items, _more), cls="alt", sub=Q["ent_s"])
     # CHANTIER 113 — Wave A : PAUSE ÉDITORIALE 1. Le milieu de home est une
     # suite dense de grilles/cartes (le défaut VLM n°1 du before) ; cette
     # photographie pleine page interrompt la course et ouvre le récit vers
@@ -1276,7 +1280,7 @@ def render_home(loc):
                 '<figure class="v26-figure"><div class="v26-figure__media">%s</div>'
                 '<figcaption class="v26-figure__cap"><span>%s</span><span>%s</span></figcaption></figure>'
                 '</div>'
-                '<figure class="v26-figure"><div class="v26-figure__media">%s%s</div>'
+                '<figure class="v26-figure"><div class="v26-figure__media" style="overflow-x:auto">%s%s</div>'
                 '<figcaption class="v26-figure__cap"><span>%s</span><span>%s</span></figcaption></figure>'
                 '<a class="card-more" href="%s">%s</a>'
                 '</div></section>') % (
@@ -1353,7 +1357,7 @@ def render_home(loc):
                           esc(t), esc(d))
                        for i, (t, d) in enumerate(bens))
     body += _num(ben_t, '<ol class="use-list">%s</ol>' % ben_rows, sub=ben_s)
-    body += _num(use_t, _link_cards([(u(loc, "/industries"), t, d) for t, d in uses]), cls="alt")
+    body += _num(use_t, _link_cards([(u(loc, "/industries"), t, d) for t, d in uses], _more), cls="alt")
     # la différence — RANGÉES (chantier 76 : trois preuves vérifiables = un
     # tableau à lignes, pas une 4e grille de cartes consécutive)
     diff_rows = "".join(
@@ -1402,7 +1406,7 @@ def render_home(loc):
         (u(loc, "/services"), "Services" if loc == "en" else "Services",
          "Ten engagement models, from assessment to 24/7 response."
          if loc == "en" else "Dix modèles d'engagement, de l'évaluation à la réponse 24/7."),
-    ])
+    ], _more)
     body += _num(prog_t, inner, cls="alt", sub=prog_s)
     # (chantier 55, VLM QA : le rail produits reste sur le hub /products —
     # ici il faisait doublon avec la section numérotée et laissait une bande
@@ -1603,8 +1607,7 @@ def render_products_hub(loc):
         active = " is-on" if gi == 0 else ""
         rail.append('<button type="button" class="xp-rail-btn%s" data-xp="%s"'
                     ' id="xp-tab-%s" aria-controls="xp-panel-%s" aria-expanded="%s">'
-                    '%s<span class="xp-rail-txt"><strong>%s</strong><em>%d %s</em></span>'
-                    '<span class="xp-rail-a" aria-hidden="true">→</span></button>' % (
+                    '%s<span class="xp-rail-txt"><strong>%s</strong><em>%d %s</em></span>' % (
                     active, gslug, gslug, gslug, "true" if gi == 0 else "false",
                     icon(GROUP_ICON[gslug], "ico ico-sm xp-rail-ico"), esc(gname), len(prods),
                     esc(("capacités" if loc == "fr" else "capabilities"))))
@@ -2003,8 +2006,8 @@ def render_solutions_hub(loc):
         cards.append(
             '<article class="card sol-card" data-family="%s">'
             '<a href="%s"><span class="sol-fam sol-fam--%s">%s</span><h3>%s</h3><p>%s</p>'
-            '<span class="card-more" aria-hidden="true">→</span></a></article>' % (
-                fam, u(loc, "/solutions/" + s["slug"]), esc(fam),
+            '<span class="card-more" aria-hidden="true">%s</span></a></article>' % (
+                fam, esc("Explorer →" if loc == "fr" else "Explore →"), u(loc, "/solutions/" + s["slug"]), esc(fam),
                 esc(dict((k, l[loc == "en"]) for k, l, _ in SOLUTION_FAMILIES).get(fam, "")),
                 esc(s[loc]["title"]), esc(s[loc]["claim"])))
     sol_inner = ('<div class="chips sol-pills" role="group" aria-label="%s">%s</div>'
@@ -2029,7 +2032,7 @@ def render_solutions_hub(loc):
                 ("Production et industriel", "ot-industrial-security:3"),
                 ("Opérations de sécurité", "soc-modernization:3,ransomware-defense:1")]
         wz_h = "Vos solutions recommandées, recomptées :"
-        wz_n = "chaque réponse ajoute ses poids affichés dans le HTML de la page — le classement est exactement ce recompte."
+        wz_n = "chaque réponse ajoute ses poids affichés dans le HTML de la page — l'encadré affiche exactement ce recompte dès que vous répondez."
     else:
         wz_t = "Two questions, two recommended solutions"
         wz_s = "the recommendation is a published matrix — recount it yourself"
@@ -2044,7 +2047,7 @@ def render_solutions_hub(loc):
                 ("Production and industrial", "ot-industrial-security:3"),
                 ("Security operations", "soc-modernization:3,ransomware-defense:1")]
         wz_h = "Your recommended solutions, recounted:"
-        wz_n = "every answer adds the weights displayed in the page's HTML — the ranking is exactly that recount."
+        wz_n = "every answer adds the weights displayed in the page's HTML — the result box shows exactly that recount once you answer."
     _sol_links = {s["slug"]: u(loc, "/solutions/" + s["slug"]) for s in SOLUTIONS}
     def _wz_step(q, opts):
         return ('<div class="v26-wizard__step"><p class="v26-wizard__q">%s</p>'
@@ -2059,18 +2062,28 @@ def render_solutions_hub(loc):
     _wz_step_w = "Step %d of %d" if loc == "en" else "Étape %d sur %d"
     _wz_dots = "".join('<button type="button" class="v26-wizard__dot" aria-label="%s"></button>'
                        % (_wz_step_w % (i + 1, 2)) for i in (0, 1))
+    # v115 : état vide explicite de la boîte résultat (allégation VLM
+    # « grande zone blanche sans contenu ») — remplacé au premier clic.
+    if loc == "fr":
+        wz_empty = ("Répondez aux deux questions — le recompte de vos poids "
+                    "s'affichera ici, vérifiable dans le HTML de la page.")
+    else:
+        wz_empty = ("Answer the two questions — the recount of your weights "
+                     "appears here, verifiable in the page's HTML.")
     body += ('<section class="section v26-r"><div class="container">'
              '<div class="section-head"><h2>%s</h2><p class="lede">%s</p></div>'
              '<div class="v26-wizard" data-v26-wizard data-v26-links="%s">'
              '<div class="v26-wizard__rail">%s</div>%s'
-             '<p class="v26-wizard__res" data-v26-res data-v26-h="%s"></p>'
+             '<p class="v26-wizard__res" data-v26-res data-v26-h="%s">%s</p>'
              '<p class="mod-note">%s</p>'
              '</div></div></section>') % (
         esc(wz_t), esc(wz_s), esc(_json.dumps(_sol_links)), _wz_dots, _wz_steps,
-        esc(wz_h), esc(wz_n))
+        esc(wz_h), esc(wz_empty), esc(wz_n))
     body += section(exp_t, sol_inner, cls="tight", sub=exp_s)
     ind = [(u(loc, "/industries/" + i["slug"]), i[loc]["title"], i[loc]["claim"]) for i in INDUSTRIES]
-    body += section(C.UI[loc]["nav"]["industries"], link_cards(ind), cls="alt")
+    # v116 : 10 cartes en 3 colonnes laissaient la 10e orpheline (allégation
+    # VLM « SMB isolée sur la rangée ») — 2 colonnes, 5 rangées complètes.
+    body += section(C.UI[loc]["nav"]["industries"], link_cards(ind, "Explore →" if loc == "en" else "Explorer →", "grid cards cards-2"), cls="alt")
     return page(loc, "/solutions", C.UI[loc]["nav"]["solutions"] + BRAND_TAIL[loc],
                 "Outcome-driven security programs: Zero Trust, SASE, SOC modernization, cloud migration, ransomware defense, hybrid workforce, OT, AI." if loc == "en" else "Programmes de sécurité orientés résultats : Zero Trust, SASE, modernisation SOC, migration cloud, ransomware, main-d'œuvre hybride, OT, IA.",
                 body, [])  # v23 pass 10 : pas de fil d'Ariane sur le hub (SCR-007)
@@ -2220,11 +2233,12 @@ def render_industries_hub(loc):
         '<a class="card sol-card f88-rank-card" data-f88-item data-w-reg="%d" data-w-crit="%d" data-w-vol="%d" href="%s">'
         '<span class="sol-fam">%d · %d · %d</span>'
         '<h3>%s</h3><p>%s</p>'
-        '<span class="card-more" aria-hidden="true">→</span></a>' % (
+        '<span class="card-more" aria-hidden="true">%s</span></a>' % (
             _RANK_W[i["slug"]][0], _RANK_W[i["slug"]][1], _RANK_W[i["slug"]][2],
             u(loc, "/industries/" + i["slug"]),
             _RANK_W[i["slug"]][0], _RANK_W[i["slug"]][1], _RANK_W[i["slug"]][2],
-            esc(i[loc]["title"]), esc(i[loc]["claim"]))
+            esc(i[loc]["title"]), esc(i[loc]["claim"]),
+            esc("Explorer →" if loc == "fr" else "Explore →"))
         for i in INDUSTRIES)
     rk_grid = rk_ctrls + ('<div class="grid cards" data-f88-rank-grid>%s</div>' % rk_cards)
     body += section(rk_k, rk_grid, sub=rk_s)
@@ -3640,7 +3654,7 @@ def render_get_started(loc):
         ]
         res_h = "Votre point d'entrée recompté :"
         note = ("chaque réponse ajoute ses poids affichés dans le HTML de la page — "
-                "le classement ci-dessus est exactement ce recompte, vous pouvez le vérifier.")
+                "l'encadré ci-dessus affiche exactement ce recompte dès que vous répondez ; vous pouvez le vérifier.")
     else:
         fun_t = "Four questions, your entry point"
         fun_s = "the recommendation is a published matrix — recount it yourself"
@@ -3663,8 +3677,8 @@ def render_get_started(loc):
               ("Talk to the team", "contact:3")]),
         ]
         res_h = "Your entry point, recounted:"
-        note = ("every answer adds the weights displayed in the page's HTML — the "
-                "ranking above is exactly that recount; you can verify it.")
+        note = ("every answer adds the weights displayed in the page's HTML — "
+                "the result box above shows exactly that recount once you answer; you can verify it.")
     dest_links = {
         "scan": u(loc, "/pqc-scan"), "assessment": u(loc, "/pqc-assessment"),
         "method": u(loc, "/method"), "platform": u(loc, "/platform"),
@@ -3685,16 +3699,25 @@ def render_get_started(loc):
     dot_w = "Step %d of %d" if loc == "en" else "Étape %d sur %d"
     dots = "".join('<button type="button" class="v26-wizard__dot" aria-current="true" aria-label="%s"></button>'
                     % (dot_w % (i + 1, len(qs))) for i, _ in enumerate(qs))
+    # v115 (audit VLM) : la boîte résultat partait VIDE (large champ sans
+    # libellé, lu « incompris ») ; état vide explicite, remplacé au premier
+    # clic par le recompte (main.js 87.D écrase out.innerHTML).
+    if loc == "fr":
+        empty_state = ("Répondez aux quatre questions — le recompte de vos poids "
+                       "s'affichera ici, vérifiable dans le HTML de la page.")
+    else:
+        empty_state = ("Answer the four questions — the recount of your weights "
+                       "appears here, verifiable in the page's HTML.")
     body += ('<section class="section v26-r"><div class="container">'
              '<div class="section-head"><h2>%s</h2><p class="lede">%s</p></div>'
              '<div class="v26-wizard" data-v26-wizard data-v26-links="%s">'
              '<div class="v26-wizard__rail">%s</div>%s'
-             '<p class="v26-wizard__res" data-v26-res data-v26-h="%s"></p>'
+             '<p class="v26-wizard__res" data-v26-res data-v26-h="%s">%s</p>'
              '<p class="mod-note">%s</p>'
              '</div></div></section>') % (
         esc(fun_t), esc(fun_s), esc(_json.dumps(dest_links)), dots, steps_html,
-        esc(res_h), esc(note))
-    body += section("Three ways to move" if loc == "en" else "Trois façons d'avancer", link_cards(lc))
+        esc(res_h), esc(empty_state), esc(note))
+    body += section("Three ways to move" if loc == "en" else "Trois façons d'avancer", link_cards(lc, "Explore ↗" if loc == "en" else "Explorer ↗"))
     # Axe 5 : honnêteté de conversion — la démo montre le programme en cours
     # d'ingénierie (architecture, livrables), pas un service en exploitation.
     if loc == "fr":

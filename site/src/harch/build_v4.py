@@ -1104,6 +1104,8 @@ def render_blog_hub(loc):
     posts = list(SEC.POSTS)
     cards = [post_card(p) for p in posts[:2]]
     # tuile sombre : 3e position de la rangée (référence : fin de rangée sombre)
+    # v115 : libellé localisé de l'affordance (fini le ↘ orphelin lu « artefact »)
+    _dark_more = esc("Lire ↘" if loc == "fr" else "Read ↘")
     cards.append(
         '<article class="card blog-card blog-card--dark" data-cat="all" data-q="%s">'
         '<a href="%s" aria-label="%s">'
@@ -1112,13 +1114,14 @@ def render_blog_hub(loc):
         '<span class="blog-cat blog-cat--co">%s</span></span>'
         '<h3>%s</h3>'
         '<p>%s</p>'
-        '<span class="card-more" aria-hidden="true">↘</span>'
+        '<span class="card-more" aria-hidden="true">%s</span>'
         '</a></article>' % (
             esc((C.UI[loc]["footer"]["glossary"] + " reference definitions").lower()),
             u(loc, "/resources/glossary"), esc(C.UI[loc]["footer"]["glossary"]), T.still_picture("still-quantum-01", "card", lazy=True, loc=loc), esc(cat_labels["all"]), esc(tag_company),
             C.UI[loc]["footer"]["glossary"],
             esc("%d reference terms, clearly defined." % len(T.GLOSSARY) if loc == "en"
-                else "%d termes de référence, définis clairement." % len(T.GLOSSARY))))
+                else "%d termes de référence, définis clairement." % len(T.GLOSSARY)),
+            _dark_more))
     cards += [post_card(p) for p in posts[2:]]
     # v23 pass 9 : outils de filtre SOUS la grille (référence : viewport de
     # départ = photos uniquement) ; compteur conservé pour l'accessibilité.
@@ -1339,9 +1342,9 @@ def render_crypto_division(loc):
             '<a class="card card-link" href="%s" target="_blank" rel="noopener">'
             '<span class="card-ico">%s</span><h3>%s</h3><p>%s</p>'
             '<p class="eco-st-row"><span class="badge badge--acc eco-st eco-st--%s">%s</span></p>'
-            '<span class="card-more" aria-hidden="true">↗</span></a>'
+            '<span class="card-more" aria-hidden="true">%s</span></a>'
             % (esc(href), T.icon(T.SECTION_ICON[len(eco_cells) % len(T.SECTION_ICON)]),
-               esc(name), esc(role), esc(st_class), esc(status)))
+               esc(name), esc(role), esc(st_class), esc(status), esc("Ouvrir ↗" if loc == "fr" else "Open ↗")))
     # Chantier 33 (QA live) : 4 cartes — la grille 3 colonnes laissait la
     # rangée 2 orpheline (3+1, mesuré en production). Passage en 2×2
     # (.cards-2 existant, ≥1050px ; 1 colonne en mobile conservée) + badges

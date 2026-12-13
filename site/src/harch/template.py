@@ -861,10 +861,18 @@ def terminal_v26(loc):
         note = "recorded run · real report format"
         cta = "Scan your endpoint"
     import json as _json
+    # v115 (audit VLM) : le corps du terminal partait VIDE (l'animation JS ne
+    # joue qu'à l'intersection) — capture pleine page et sans-JS = boîte noire
+    # vide, allégation VLM « zone noire sans contenu ». Rendu statique
+    # progressif : les lignes enregistrées vivent dans le HTML ; main.js les
+    # efface (textContent="") puis rejoue la frappe à l'intersection.
+    static_lines = [(typing[0]["t"], typing[0]["c"])] + [(l["t"], l["c"]) for l in lignes]
+    static_html = "".join('<span class="v26-term__l v26-term__l--%s">%s</span>' % (c, esc(t))
+                          for t, c in static_lines)
     return ('<div class="v26-term" data-v26-term aria-label="%s">'
             '<div class="v26-term__bar"><span class="v26-term__dots" aria-hidden="true">'
             '<i></i><i></i><i></i></span><b>%s · %s · %s</b></div>'
-            '<div class="v26-term__body" data-v26-lines="%s" data-v26-typing="%s"></div>'
+            '<div class="v26-term__body" data-v26-lines="%s" data-v26-typing="%s">%s</div>'
             '<div class="v26-term__foot">'
             '<button class="v26-term__replay" data-v26-replay type="button">%s ↻</button>'
             '<span>%s</span>'
@@ -872,6 +880,7 @@ def terminal_v26(loc):
             '</div></div>') % (
         esc("%s %s %s" % titre_bar), esc(titre_bar[0]), esc(titre_bar[1]), esc(titre_bar[2]),
         esc(_json.dumps(lignes, ensure_ascii=False)), esc(_json.dumps(typing, ensure_ascii=False)),
+        static_html,
         esc(replay), esc(note), u(loc, "/pqc-scan"), esc(cta))
 
 
@@ -1351,12 +1360,19 @@ def cards(items, cls="grid cards"):
                      % (icon(SECTION_ICON[i % len(SECTION_ICON)]), esc(t), esc(d)))
     return '<div class="%s">%s</div>' % (cls, "".join(cells))
 
-def link_cards(items):
+def link_cards(items, more=None, cls=None):
+    # v115 : more = libellé localisé de l'affordance (sinon flèche seule,
+    # lue « glyphe orphelin » par le VLM sur les cartes non étiquetées).
+    # v116 : cls — la convention « 4 cartes → 2×2 » n'était pas pilotable ici
+    # (10 cartes secteurs laissaient une orpheline en 3 colonnes).
+    if cls is None:
+        cls = "grid cards cards-2" if len(items) in (2, 4) else "grid cards"
+    tail = ('<span class="card-more" aria-hidden="true">%s</span>' % esc(more)) if more else '<span class="card-more" aria-hidden="true">↗</span>'
     cells = []
     for href, t, d in items:
-        cells.append('<a class="card card-link" href="%s"><span class="card-ico">%s</span><h3>%s</h3><p>%s</p><span class="card-more" aria-hidden="true">↗</span></a>'
-                     % (esc(href), icon(SECTION_ICON[len(cells) % len(SECTION_ICON)]), esc(t), esc(d or "")))
-    return '<div class="grid cards">%s</div>' % "".join(cells)
+        cells.append('<a class="card card-link" href="%s"><span class="card-ico">%s</span><h3>%s</h3><p>%s</p>%s</a>'
+                     % (esc(href), icon(SECTION_ICON[len(cells) % len(SECTION_ICON)]), esc(t), esc(d or ""), tail))
+    return '<div class="%s">%s</div>' % (cls, "".join(cells))
 
 def list_block(items, numbered=False):
     if numbered:
@@ -2164,11 +2180,14 @@ def _footer(loc, path=""):
         c5_h = "Services"
         c5 = [("Tous les services", "/services")] + [(x[loc]["title"], "/services/" + x["slug"]) for x in SERVICES] + [
              ("Assistance", "/support"), ("Conformité", "/compliance")]
-        c6_h = "Entreprise & savoir"
+        c6_h = "Entreprise"
         c6 = [("À propos", "/about"), ("Direction", "/leadership"), ("La méthode d'intervention", "/method"), ("Preuve — /proof", "/proof"),
               ("Tarifs", "/pricing"), ("Partenaires", "/partners"), ("Salle de presse", "/newsroom"), ("Kit de presse", "/press"),
-              ("Carrières", "/careers"), ("Contact", "/contact"), ("Démarrer", "/get-started"), ("Demander une démo", "/demo"),
-              ("Centre de confiance", "/trust"), ("Documentation", "/docs"), ("Statut des services", "/status"), ("Changelog", "/changelog"),
+              ("Carrières", "/careers"), ("Contact", "/contact"), ("Démarrer", "/get-started"), ("Demander une démo", "/demo")]
+        # v115 : la colonne 23 liens se scinde — le pied redevient équilibré
+        # (12/11 au lieu de 23 vs 12, allégation VLM « colonnes déséquilibrées »).
+        c7_h = "Savoir & documentation"
+        c7 = [("Centre de confiance", "/trust"), ("Documentation", "/docs"), ("Statut des services", "/status"), ("Changelog", "/changelog"),
               ("FAQ", "/faq"), ("Événements & webinaires", "/events"),
               ("Glossaire — %d termes" % len(GLOSSARY), "/resources/glossary"), ("Blog", "/blog"),
               ("Ressources", "/resources"), ("Index A→Z du site", "/sitemap-page"), ("Intelligence cryptographique", "/crypto-intelligence")]
@@ -2198,11 +2217,12 @@ def _footer(loc, path=""):
         c5_h = "Services"
         c5 = [("All services", "/services")] + [(x[loc]["title"], "/services/" + x["slug"]) for x in SERVICES] + [
              ("Support", "/support"), ("Compliance", "/compliance")]
-        c6_h = "Company & learn"
+        c6_h = "Company"
         c6 = [("About", "/about"), ("Leadership", "/leadership"), ("The engagement method", "/method"), ("Proof — /proof", "/proof"),
               ("Pricing", "/pricing"), ("Partners", "/partners"), ("Newsroom", "/newsroom"), ("Press kit", "/press"),
-              ("Careers", "/careers"), ("Contact", "/contact"), ("Get started", "/get-started"), ("Request a demo", "/demo"),
-              ("Trust center", "/trust"), ("Documentation", "/docs"), ("Service status", "/status"), ("Changelog", "/changelog"),
+              ("Careers", "/careers"), ("Contact", "/contact"), ("Get started", "/get-started"), ("Request a demo", "/demo")]
+        c7_h = "Knowledge & docs"
+        c7 = [("Trust center", "/trust"), ("Documentation", "/docs"), ("Service status", "/status"), ("Changelog", "/changelog"),
               ("FAQ", "/faq"), ("Events & webinars", "/events"),
               ("Glossary — %d terms" % len(GLOSSARY), "/resources/glossary"), ("Blog", "/blog"),
               ("Resources", "/resources"), ("A→Z site index", "/sitemap-page"), ("Cryptographic Intelligence", "/crypto-intelligence")]
@@ -2232,6 +2252,7 @@ def _footer(loc, path=""):
     except NameError:
         import hashlib as _hl
         SITE_HASH = _hl.sha256(open(os.path.join(os.path.dirname(__file__), 'assets', 'css', 'main.css'), 'rb').read()).hexdigest()[:16]
+    sig_label = 'build main.css — signature du bundle servi' if loc == 'fr' else 'build main.css — served bundle signature'
     gs = esc(ui['topbar']['get_started'])
     return f"""<footer class="footer footer--map">
  <div class="container">
@@ -2244,6 +2265,7 @@ def _footer(loc, path=""):
    {col(c4_h, c4)}
    {col(c5_h, c5)}
    {col(c6_h, c6)}
+   {col(c7_h, c7)}
    </div>
   </div>
   <div class="footer-legal">
@@ -2256,7 +2278,7 @@ def _footer(loc, path=""):
   </div>
   <p class="footer-credits">{esc(credits)}</p>
  </div>
- <div class="footer-sig" aria-hidden="true"><span class="footer-sig-h">sha256:{SITE_HASH}</span></div>
+ <div class="footer-sig" aria-hidden="true"><span class="footer-sig-h">{sig_label} · sha256:{SITE_HASH}</span></div>
 </footer>
 <div class="mobile-actionbar" data-mobile-actionbar>
  <a class="mobile-actionbar-b mobile-actionbar-primary" href="{u(loc, '/pqc-scan')}"><span>{esc(m_scan)}</span></a>

@@ -399,10 +399,16 @@ def render_m2(loc):
         hint = "Pick a source, then a path — every hop carries its relation id, its state and its basis."
         legend = ("A potential path stays potential — never confirmed by accumulation "
                   "(chantier 80 wall). Inferred hops are counted, never promoted.")
+        # v116 : blast_radius est une LISTE de dicts (impacted_id, via_paths…)
+        # — interpolée brute, elle vidait des centaines de lignes de JSON
+        # dans la note du module (BLOQUANT VLM « dump JSON brut »). Le compte
+        # suffit ; le détail vit dans l'artefact épinglé.
+        _br = prop.get("blast_radius", [])
+        _n_br = len(_br) if isinstance(_br, list) else _br
         note = ("Migration intelligence layer — 173 explicit paths, 69 constraints, "
                 "41 multi-hop pairs over the lab dataset (87 assets). Blast radius: %s "
                 "impacted pairs. Foundations, nothing run."
-                % prop.get("blast_radius", "?"))
+                % _n_br)
         empty = "Select a source to draw its paths."
         # chantier 85 — preuve au clic d'arête + intro plain-language
         intro = ("What you are looking at: when one exposed algorithm is used by "
@@ -421,10 +427,12 @@ def render_m2(loc):
         hint = "Choisissez une source puis un chemin — chaque saut porte son id de relation, son état et sa base."
         legend = ("Un chemin potential reste potential — jamais confirmé par accumulation "
                   "(mur du chantier 80). Les sauts inférés sont comptés, jamais promus.")
+        _br = prop.get("blast_radius", [])
+        _n_br = len(_br) if isinstance(_br, list) else _br
         note = ("Couche intelligence de migration — 173 chemins explicites, 69 contraintes, "
                 "41 paires multi-sauts sur le dataset lab (87 actifs). Rayon d'explosion : %s "
                 "paires impactées. Fondations, rien n'est exécuté."
-                % prop.get("blast_radius", "?"))
+                % _n_br)
         empty = "Sélectionnez une source pour tracer ses chemins."
         # chantier 85 — preuve au clic d'arête + intro plain-language
         intro = ("Ce que vous regardez : quand un algorithme exposé est utilisé par "
@@ -450,6 +458,19 @@ def render_m2(loc):
            % (esc(sel_h), esc(sel_h), opts))
     svg_h = ('<svg class="mod-svg" data-m2-svg viewBox="0 0 640 240" role="img" '
              'aria-label="dependency paths"></svg>')
+    # v115 (audit VLM « pas de légende ni d'échelle ») : légende visuelle de la
+    # carte — source / atteint, arêtes confirmées / potentielles / active.
+    if loc == "en":
+        lg_src, lg_reach = "source (exposed)", "reached asset"
+        lg_pot, lg_conf, lg_on = "potential edge", "confirmed edge", "active path"
+    else:
+        lg_src, lg_reach = "source (exposée)", "actif atteint"
+        lg_pot, lg_conf, lg_on = "arête potentielle", "arête confirmée", "chemin actif"
+    legend_map = ('<p class="mod-legend"><b aria-hidden="true"></b>%s '
+                  '<b class="lg-reach" aria-hidden="true"></b>%s '
+                  '<i aria-hidden="true"></i>%s <i class="lg-conf" aria-hidden="true"></i>%s '
+                  '<i class="lg-on" aria-hidden="true"></i>%s</p>'
+                  % (esc(lg_src), esc(lg_reach), esc(lg_pot), esc(lg_conf), esc(lg_on)))
     rail = ('<div class="mod-rail" data-m2-rail><p class="mod-note">%s</p></div>' % esc(empty))
     toggle = ('<label class="mod-toggle" style="display:inline-flex;align-items:center;gap:.5rem;'
               'font-family:var(--mono);font-size:var(--fs-meta);color:var(--txt-d-2);margin-top:.6rem">'
@@ -464,8 +485,8 @@ def render_m2(loc):
              % (esc(p_l["t"]), esc(p_l["rel"]), esc(p_l["ep"]), esc(p_l["st"]),
                 esc(p_l["ev"]), esc(p_l["nosrc"]), esc(proof_hint)))
     body = ('<p class="mod-intro">%s</p>'
-            '<div class="mod-cols"><div>%s%s%s%s</div><div>%s%s</div></div>'
-            % (esc(intro), sel, svg_h, proof, toggle, rail, legend_p))
+            '<div class="mod-cols"><div>%s%s%s%s%s</div><div>%s%s</div></div>'
+            % (esc(intro), sel, svg_h, legend_map, proof, toggle, rail, legend_p))
 
     # données compactes figées — compression par tables de jetons (nœuds,
     # états, preuves) : les OCTETS de l'artefact restent la source ; cette
@@ -902,7 +923,7 @@ def render_m4(loc):
 # ---------------------------------------------------------------------------
 def render_chain(loc):
     if loc == "en":
-        t = "The stratified chain — chantiers 77 to 81"
+        t = "The stratified chain — five numbered layers (77 to 81)"
         d = ("Each layer consumes the previous one's recorded output and adds its own "
              "guarantee. The modules below walk the real artifacts of that chain.")
         layers = [("77", "Discovery", "authorized runs, provenance on every observation"),
@@ -911,7 +932,7 @@ def render_chain(loc):
                   ("80", "Migration Intelligence", "explicit paths, constraints, work packages"),
                   ("81", "Orchestration", "governed approval, deterministic sequencing")]
     else:
-        t = "La chaîne stratifiée — chantiers 77 à 81"
+        t = "La chaîne stratifiée — cinq couches numérotées (77 à 81)"
         d = ("Chaque couche consomme la sortie enregistrée de la précédente et apporte sa "
              "propre garantie. Les modules ci-dessous parcourent les artefacts réels de "
              "cette chaîne.")
@@ -964,8 +985,9 @@ def chain_css():
     return """
 .chain{display:flex;gap:.5rem;flex-wrap:wrap;align-items:stretch;margin-top:.4rem}
 .chain-node{flex:1 1 10rem;border:1px solid var(--hairline);border-radius:var(--r-sm);
-  padding:.7rem .8rem;background:var(--surface-2);display:flex;flex-direction:column;gap:.2rem;min-width:0}
+  padding:.7rem .8rem;background:var(--surface-2);display:flex;flex-direction:column;gap:.5rem;min-width:0}
 .chain-n{font-family:var(--mono);font-size:var(--fs-meta);letter-spacing:.08em;color:var(--acid)}
+/* v116 : « 77Discovery » se lisaient collés (gap .2rem) — respiration. */
 .chain-node b{font-size:var(--fs-body-s);color:var(--txt-d)}
 .chain-node span:last-child{font-size:var(--fs-meta);line-height:1.45;color:var(--txt-d-3)}
 [data-theme="light"] .chain-node{background:var(--surface-3);border-color:var(--hairline-l)}

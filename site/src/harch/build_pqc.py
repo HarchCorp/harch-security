@@ -108,7 +108,7 @@ def _neighbors_section(loc, cnt, page):
         desc = PQC_DESCS.get(slug, {}).get(loc, "")
         href = u(loc, pqc_path(slug))
         items.append((href, title, desc))
-    return _num_section(cnt, s["continue_t"], link_cards(items), sub=s["continue_s"])
+    return _num_section(cnt, s["continue_t"], link_cards(items, "Read ↗" if loc == "en" else "Lire ↗"), sub=s["continue_s"])
 
 
 def _sources_section(loc, cnt, page):
@@ -117,9 +117,9 @@ def _sources_section(loc, cnt, page):
     for t, d, url in page["sources"]:
         cells.append('<a class="card card-link pqc-src-card" href="%s" target="_blank" rel="noopener">'
                      '<span class="card-ico">%s</span><h3>%s</h3><p>%s</p>'
-                     '<span class="card-more" aria-hidden="true">↗</span></a>'
+                     '<span class="card-more" aria-hidden="true">%s</span></a>'
                      % (esc(url), T.icon(T.SECTION_ICON[len(cells) % len(T.SECTION_ICON)]),
-                        esc(t), esc(d)))
+                        esc(t), esc(d), esc("Ouvrir ↗" if loc == "fr" else "Open ↗")))
     # 4 sources → grille 2×2 complète (pas de rangée orpheline) ; sinon 3 colonnes,
     # convention du site.
     grid_cls = "grid cards cards-2" if len(cells) == 4 else "grid cards"
@@ -141,7 +141,7 @@ def _also_section(loc, cnt):
             rel.append((u(loc, "/blog/" + pslug), p[loc]["title"], p[loc]["claim"]))
     if not rel:
         return ""
-    return _num_section(cnt, s["also_t"], link_cards(rel[:5]), cls="alt")
+    return _num_section(cnt, s["also_t"], link_cards(rel[:5], "Read ↗" if loc == "en" else "Lire ↗"), cls="alt")
 
 
 # CHANTIER 87 — exploreur de paramètres (page algorithms) : la table des

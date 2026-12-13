@@ -120,7 +120,8 @@
   --fs-body-s: .9375rem;
   --fs-sm: .875rem;
   --fs-xs: .8125rem;
-  --fs-2xs: .6875rem;       /* labels mono uppercase */
+  --fs-2xs: .75rem;         /* labels mono uppercase — v115 : 11px→12px,
+                               allégation VLM récurrente « micro-labels illisibles » */
 
   /* rythme — chantier 103 : axe gauche bord à bord (référent fondateur :
      contenu à ~43px du bord viewport à 1440, pas le container centré
@@ -383,6 +384,11 @@ table{border-collapse:collapse;width:100%}
 /* faq — accordéon filet */
 .faq{border-top:1px solid var(--hairline)}
 .faq-item{border-bottom:1px solid var(--hairline)}
+/* v115 : le <summary> gardait son marqueur natif ▶ en plus du « + » CSS —
+   deux indicateurs contradictoires (allégation VLM FAQ). Marqueur retiré. */
+summary.faq-item summary, .faq-item > summary{list-style:none}
+.faq-item > summary::-webkit-details-marker{display:none}
+.faq-item > summary::marker{content:""}
 .faq-q{
   display:flex;align-items:center;justify-content:space-between;gap:1rem;
   width:100%;background:none;border:0;cursor:pointer;
@@ -1154,10 +1160,16 @@ html.no-js .widget-blog{opacity:1}
 .chain-m-t{font-family:var(--sans);font-size:1rem;color:var(--ink-1)}
 .chain-m-a{margin-left:auto;color:var(--ink-3);font-family:var(--mono);
   font-size:.8rem}
-@media (max-width:639.98px){
+@media (max-width:767.98px){
+  /* v115 : repli étendu jusqu'à la tablette — à 680 px le SVG 560-616
+     rendait ~8-9 px effectifs (VLM : libellés « Disovey », « Ochestratio »).
+     La liste indexée lisible prend le relais. */
   .chain-wrap .viz--chain-mini{display:none}
   .chain-wrap{grid-template-columns:1fr}
 }
+/* v115 : le SVG chaîne ne s'étire plus au-delà de ses unités de conception
+   (2,26× à 1392px → texte démesuré) ; il vit à l'échelle 1:1. */
+.chain-wrap .viz--chain-mini{max-width:616px;margin-inline:auto}
 /* 110 — repli mobile des figures « laboratoire » (#figures, home) : les SVG
    exposure (viewBox 760) et readiness (520) tombent à ~2,7 px / ~4 px de
    texte effectif à 390 px (mesure Playwright) — illisibles. Le procédé du
@@ -1186,6 +1198,14 @@ html.no-js .widget-blog{opacity:1}
    Colonne libellés : 0–218, le plus long (« Résistance quantique
    présente », 29 car. mono) ≈ 209 unités à 12 px — tient. */
 svg.viz--exposure text{font-size:12px}
+/* v115 (audit VLM) : les figures du labo vivent à taille INTRINSÈQUE —
+   fini l'écrasement 0,25× du viewBox 760 dans une cellule 191 px (texte 3 px,
+   « micro-graphiques illisibles ») et fini l'inflation du viz--dep.
+   Les SVG gardent leurs unités de conception ; le conteneur défile
+   latéralement au besoin. */
+#figures .v26-figure__media{overflow-x:auto}
+#figures .v26-figure__media svg.viz{max-width:none;flex:none}
+svg.viz--readiness text{font-size:11px}
 
 /* --------------------------------------------------------------------------
    14. MODULES M1–M5, PLATEFORME, PRICING, MÉTHODE (familles mod/m1–m5/pmod)
@@ -1197,14 +1217,20 @@ svg.viz--exposure text{font-size:12px}
   letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
 .mod-t{font-size:1.125rem;font-weight:600}
 .mod-src{margin-inline-start:auto;font-family:var(--mono);
-  font-size:var(fs-2xs);font-size:.66rem;color:var(--ink-3)}
+  font-size:var(--fs-2xs);color:var(--ink-3)}
 .mod-src b{color:var(--ink-2)}
 .mod-intro{padding:1.1rem 1.3rem;color:var(--ink-2);font-size:var(--fs-sm);
   border-bottom:1px solid var(--hairline)}
 .mod-note{padding:.8rem 1.3rem;font-family:var(--mono);
   font-size:var(--fs-2xs);color:var(--ink-3);letter-spacing:.04em}
-.mod-seq-card{border:1px solid var(--hairline);padding:1rem 1.1rem;
-  background:var(--paper)}
+.mod-seq-card{border:1px solid var(--hairline);padding:.65rem .8rem;
+  background:var(--paper);display:grid;gap:.2rem;cursor:pointer;font:inherit;
+  color:var(--ink-1);text-align:left;min-width:0;
+  transition:border-color var(--dur-fast) var(--ease-out)}
+.mod-seq-card:hover{border-color:var(--ink-2)}
+.mod-seq-card[aria-pressed="true"]{border-color:var(--ink-1);
+  box-shadow:inset 0 0 0 1px var(--ink-1)}
+.mod-seq-card b{font-family:var(--mono);font-size:.75rem;color:var(--ink-1)}
 
 /* M1 — CBOM explorer */
 .m1-dot{width:.8rem;height:.8rem;border-radius:50%;flex:none;
@@ -1222,6 +1248,12 @@ svg.viz--exposure text{font-size:12px}
 
 /* M3 — approval flow replay */
 .m3-fp{padding:1rem 1.1rem;border:1px solid var(--hairline)}
+/* v115 : dans la fiche M4, « <detail> » et « base: … » se lisaient collés
+   (« observedbase: ») — deux blocs séparés. */
+.m4-blk-list li{display:grid;gap:.15rem .45rem;padding:.4rem 0;
+  border-bottom:1px solid var(--hairline)}
+.m4-blk-list li:last-child{border-bottom:0}
+.m4-blk-b{color:var(--ink-3)}
 .m3-b{display:flex;align-items:baseline;gap:.7rem;padding:.6rem .8rem;
   border:1px solid var(--hairline);background:var(--paper)}
 .m3-b--pending{border-inline-start:2px solid var(--warn)}
@@ -1243,6 +1275,11 @@ svg.viz--exposure text{font-size:12px}
   margin:1rem 0 .4rem}
 .m4-blk-d{font-size:var(--fs-sm);color:var(--ink-2)}
 .m4-blk-list{list-style:none;margin:0;padding:0}
+/* v116 : fiches M4 — dl respirable, dd détachés (l'empreinte recouvrait le scope) */
+.m4-sheet-p dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.3rem .8rem;margin:.6rem 0 0}
+.m4-sheet-p dt{font-family:var(--mono);font-size:var(--fs-2xs);color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;padding-top:.1rem}
+.m4-sheet-p dd{margin:0;min-width:0}
+.m4-sheet-p dd code{overflow-wrap:anywhere}
 .m4-blk-list li{padding:.4rem 0;border-bottom:1px solid var(--hairline);
   font-size:var(--fs-sm);color:var(--ink-2)}
 .m4-chip{font-family:var(--mono);font-size:var(fs-2xs);font-size:.66rem;
@@ -1489,7 +1526,10 @@ svg.viz--exposure text{font-size:12px}
 .tl-year{font-family:var(--mono);font-size:1.05rem;font-weight:500;
   color:var(--ink-1)}
 .tl-what{font-size:var(--fs-sm);color:var(--ink-2)}
-.tl-home{font-family:var(--mono);font-size:var(--fs-2xs);color:var(--ink-3)}
+.tl-home{font-family:var(--sans);font-size:var(--fs-sm);color:var(--ink-2)}
+  /* v115 : le wrapper ne force plus mono 11px --ink-3 sur les descriptions
+     (allégation VLM « descriptions des jalons quasi illisibles ») ; seul le
+     millésime .tl-year reste mono. */
 @media (max-width:639.98px){.tl-j{grid-template-columns:1fr;gap:.2rem}}
 
 /* --------------------------------------------------------------------------
@@ -1503,10 +1543,13 @@ body.has-advisory .hero-home{padding-top:calc(4.25rem + var(--adv-h,2.6rem)
   padding-block:clamp(3rem,6vw,5rem)}
 .cta-in{max-width:var(--container);margin-inline:auto;
   padding-inline:var(--gutter)}
-.cta-main{display:flex;gap:2rem;align-items:flex-end;justify-content:space-between;
+/* v115 : le CTA « Contact us » collait au bas d'une zone vide (lue 4×
+   « isolé à droite, grand vide ») — centré verticalement, lede resserré. */
+.cta-main{display:flex;gap:2rem;align-items:center;justify-content:space-between;
   flex-wrap:wrap}
+.cta-lede{max-width:34rem}
 .cta-lede{font-size:clamp(1.25rem,2vw,1.75rem);line-height:1.35;
-  font-family:var(--display);font-weight:500;max-width:38rem;margin:0;
+  font-family:var(--display);font-weight:500;margin:0;
   color:var(--paper)}
 .cta-mark{color:var(--paper);opacity:.18;width:4rem;height:4rem}
 .cta-sla{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;
@@ -1574,8 +1617,11 @@ body.has-advisory .hero-home{padding-top:calc(4.25rem + var(--adv-h,2.6rem)
 .interlude-media picture,.interlude-media img{position:absolute;inset:0;
   width:100%;height:100%;object-fit:cover}
 .interlude-media img{filter:brightness(.85) contrast(1.05) saturate(.88)}
+/* v115 : renfort du scrim (fin .34→.5, milieu .58→.68) — l'audit VLM lisait
+   « texte en surimpression quasi illisible sur fond noir texturé » ; le
+   sous-titre reste dans la zone gauche la plus dense, la photo respire à droite. */
 .interlude-scrim{position:absolute;inset:0;
-  background:linear-gradient(90deg,rgba(26,24,21,.88) 0%,rgba(26,24,21,.58) 46%,rgba(26,24,21,.34) 100%)}
+  background:linear-gradient(90deg,rgba(26,24,21,.9) 0%,rgba(26,24,21,.68) 46%,rgba(26,24,21,.5) 100%)}
 .interlude-in{position:relative;z-index:1;width:100%;display:flex;
   flex-direction:column;gap:1rem;padding-block:3.2rem;max-width:46rem}
 .interlude-k{font-family:var(--mono);font-size:var(--fs-2xs);font-weight:500;
@@ -1584,7 +1630,7 @@ body.has-advisory .hero-home{padding-top:calc(4.25rem + var(--adv-h,2.6rem)
   margin:0;text-wrap:balance;text-shadow:0 1px 3px rgba(26,24,21,.65),
   0 0 22px rgba(26,24,21,.4)}
 .interlude-credit{font-family:var(--mono);font-size:var(--fs-2xs);
-  letter-spacing:.05em;color:rgba(246,244,239,.8);margin:0;
+  letter-spacing:.05em;color:rgba(246,244,239,.85);margin:0;
   text-shadow:0 1px 2px rgba(26,24,21,.7)}
 @media (max-width:760px){
   .interlude{min-height:clamp(16rem,32svh,22rem)}
@@ -1840,7 +1886,15 @@ html.no-js .reveal{opacity:1;transform:none}
 .scope-in,.scope-out{padding:.9rem 1.1rem;border-bottom:1px solid var(--hairline)}
 .scope-pre{font-family:var(--mono);font-size:var(--fs-2xs);
   text-transform:uppercase;letter-spacing:.1em;color:var(--ink-3)}
-.offer-strip{border-inline-start:2px solid var(--acid)}
+/* v115 : offer-strip reçoit le même catch-all display:grid que les
+   surfaces standard (l.1833) — le CTA <a.btn> devenait une BARRE encre
+   pleine largeur 1281px, lue « rectangle noir sans label / input vide »
+   (BLOQUANT VLM platform + products). Mise en page réelle : texte gauche,
+   CTA droite à sa taille naturelle — l'idiome .scan-next (chantier 102). */
+.offer-strip{border-inline-start:2px solid var(--acid);display:flex;gap:1rem;
+  align-items:center;justify-content:space-between;flex-wrap:wrap}
+.offer-strip > div{display:grid;gap:.3rem;min-width:min(100%,24rem)}
+.offer-strip .btn{flex:none;white-space:nowrap}
 .offer-k{font-family:var(--mono);font-size:var(--fs-2xs);
   text-transform:uppercase;letter-spacing:.12em;color:var(--ink-3)}
 .offer-t{font-size:1.05rem;font-weight:600}
@@ -1936,7 +1990,11 @@ html.no-js .reveal{opacity:1;transform:none}
    conteneur borne la largeur, le track scrolle en dedans. */
 .c93-signal .container{max-width:100%;overflow-x:clip}
 .sig-track{display:flex;gap:1.1rem;overflow-x:auto;
-  scroll-snap-type:x mandatory;padding-bottom:.6rem;max-width:100%}
+  scroll-snap-type:x mandatory;padding-bottom:.6rem;max-width:100%;
+  /* v116 : fondu à droite — la carte « peek » suivante se lit comme un
+     aperçu volontaire, pas comme un texte coupé (allégation VLM). */
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 92%,transparent 100%);
+  mask-image:linear-gradient(90deg,#000 0%,#000 92%,transparent 100%)}
 .sig-slide{flex:0 0 min(34rem,84vw);position:relative;display:block;
   scroll-snap-align:start;text-decoration:none;color:inherit;
   border:1px solid var(--hairline);border-radius:var(--r-md);
@@ -2067,12 +2125,17 @@ html.no-js .reveal{opacity:1;transform:none}
 /* chantier 105 — la signature sha256 vit sur la grille du container (même
    marge que footer-credits, mesure x=124 sur 1600) et respire en bas
    (1.5rem de sol au lieu de ~4px) */
-.footer-sig-h{font-family:var(--mono);font-size:.625rem;
-  text-transform:uppercase;letter-spacing:.12em;color:var(--ink-3)}
+.footer-sig-h{font-family:var(--mono);font-size:var(--fs-2xs);
+  text-transform:uppercase;letter-spacing:.1em;color:var(--ink-2)}
+/* v115 : 10px illisible en capture JPEG (« XXXX3% [IT1998B15A29A8] » lu
+   placeholder, BLOQUANT VLM) — 12px + libellé « build » émis par template.py */
 
 /* viz — sous-éléments des figures */
 .viz-cnum{font-family:var(--mono);font-size:8px;fill:var(--ink-3)}
-.viz-clbl{font-family:var(--mono);font-size:8px;fill:var(--ink-2);text-anchor:middle}
+.viz-clbl{font-family:var(--mono);font-size:10px;fill:var(--ink-2);text-anchor:middle}
+/* v115 : libellés de la chaîne mini lisibles en capture (11px) */
+svg.viz--chain-mini text{font-size:11px}
+svg.viz--chain-mini .viz-cnum{font-size:9px}
 .viz-depmap-node{fill:var(--paper);stroke:var(--ink-2);stroke-width:1.1}
 .viz-depmap-node.is-on{fill:var(--ink-1);stroke:var(--ink-1)}
 .viz-depmap-lbl{font-family:var(--mono);font-size:8px;fill:var(--ink-2)}
@@ -2164,8 +2227,22 @@ html.no-js .reveal{opacity:1;transform:none}
 .f88-toc-k{font-family:var(--mono);font-size:var(--fs-2xs);
   text-transform:uppercase;letter-spacing:.12em;color:var(--ink-3);
   margin-bottom:.5rem}
-.v26-opt{display:flex;gap:.6rem;align-items:baseline}
-.v26-opt__box{width:.9rem;height:.9rem;border:1px solid var(--hairline-2)}
+/* v115 (audit VLM) : les options du questionnaire étaient des lignes de texte
+   pâles soulignées (allégation « liens bruts, escalier décalé ») — de vrais
+   boutons sélectionnables : bordure, padding, hover, état sélectionné encre. */
+.v26-opt{display:flex;gap:.6rem;align-items:center;text-align:left;width:100%;
+  background:var(--paper);border:1px solid var(--hairline-2);
+  padding:.55rem .8rem;cursor:pointer;font:inherit;color:var(--ink-1);
+  transition:border-color var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out)}
+.v26-opt:hover{border-color:var(--ink-2);background:var(--paper-2)}
+.v26-opt:focus-visible{outline:2px solid var(--ink-1);outline-offset:2px}
+.v26-opt[aria-pressed="true"]{background:var(--ink-1);color:var(--paper);
+  border-color:var(--ink-1)}
+.v26-opt[aria-pressed="true"] .v26-opt__box{background:var(--acid);
+  border-color:var(--acid)}
+.v26-opt__box{width:.9rem;height:.9rem;border:1px solid var(--hairline-2);
+  flex:none;transition:background var(--dur-fast) var(--ease-out)}
 .v26-opt.is-on .v26-opt__box{background:var(--ink-1)}
 .sg-type-row{display:grid;grid-template-columns:minmax(0,1fr) auto;
   gap:1rem;padding:1rem 0;border-bottom:1px solid var(--hairline)}
@@ -2174,8 +2251,17 @@ html.no-js .reveal{opacity:1;transform:none}
 
 /* sous-éléments restants (3e passe — finalisation) */
 .m3-log-fp{font-family:var(--mono);font-size:var(--fs-2xs);color:var(--ink-3)}
-.m3-dot{width:.8rem;height:.8rem;border-radius:50%;
-  background:var(--paper-3);border:1px solid var(--hairline-2);flex:none}
+.m3-dot{width:1.7rem;height:1.7rem;border-radius:50%;
+  background:var(--paper-3);border:1px solid var(--hairline-2);flex:none;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:.75rem;line-height:1;padding:0;
+  cursor:pointer;color:var(--ink-2);margin:0;
+  transition:background var(--dur-fast) var(--ease-out)}
+.m3-dot:hover{border-color:var(--ink-2)}
+.m3-dot.is-on{background:var(--ink-1);border-color:var(--ink-1);color:var(--paper)}
+.m3-dot[aria-pressed="true"]{background:var(--ink-1);border-color:var(--ink-1);color:var(--paper)}
+/* v116 : les pastilles 13px portaient un texte 14px/22.4 — les glyphes se
+   chevauchaient (« 1 ② ④ ⑧ ⑥ ⑥ », allégation VLM). Cercle 27px centré. */
 .m3-stage{display:grid;gap:.4rem;padding:.8rem 0;
   border-bottom:1px solid var(--hairline)}
 .m3-stage-h{display:flex;gap:.8rem;align-items:baseline}
@@ -2215,12 +2301,21 @@ html.no-js .reveal{opacity:1;transform:none}
 .viz--exposure .bar{cursor:pointer}
 .v26-figure__cap{font-family:var(--mono);font-size:var(--fs-2xs);
   color:var(--ink-3);margin-top:.6rem}
+/* v115 : les deux spans de la caption (libellé + source) se lisaient collés
+   (« labsource », « migrationsource », « parmi 173source ») — séparateur
+   explicite + respiration. */
+.v26-figure__cap span + span::before{content:" — ";color:var(--hairline-2)}
 .v26-wizard__dot{width:.8rem;height:.8rem;border-radius:50%;
   border:1px solid var(--hairline-2);background:var(--paper)}
 .v26-wizard__step.is-on .v26-wizard__dot{background:var(--ink-1)}
-.v26-wizard__step{display:flex;gap:.6rem;align-items:center;
-  font-family:var(--mono);font-size:var(--fs-xs);color:var(--ink-3)}
-.v26-wizard__q{font-size:1.05rem;font-weight:600;margin-bottom:.5rem}
+/* v115 — BUG MAJEUR de l'audit : AUCUNE règle ne masquait les étapes non
+   actives (les 4 questions + grilles d'options se superposaient en flex,
+   lues « escalier décalé » / « chevauchement »). Une étape à la fois ;
+   sans JS (html sans .js) tout reste visible et répondable en sémantique. */
+html.js .v26-wizard__step{display:none}
+html.js .v26-wizard__step.is-on{display:block}
+.v26-wizard__q{font-size:1.05rem;font-weight:600;margin:0 0 .5rem;
+  font-family:var(--sans);color:var(--ink-1)}
 .v26-wizard__opts{display:grid;gap:.5rem;margin:.8rem 0}
 .v26-verdict{border:1px solid var(--hairline);padding:1rem 1.2rem;
   background:var(--paper)}
@@ -2239,6 +2334,9 @@ html.no-js .reveal{opacity:1;transform:none}
 .blog-card--dark h3{color:var(--paper)}
 .blog-art--darkbg{background:var(--ink-1)}
 .xp-rail-btn{display:grid;gap:.8rem}
+/* v116 : « Network Security5 capabilities » — le compteur collait au titre. */
+.xp-rail-txt{display:grid;gap:.15rem}
+.xp-rail-txt em{color:var(--ink-3);font-style:normal;font-size:var(--fs-sm)}
 .xp-grid{display:grid;gap:1.4rem;
   grid-template-columns:minmax(0,.3fr) minmax(0,1fr)}
 @media (max-width:980px){.xp-grid{grid-template-columns:1fr}}
@@ -2464,8 +2562,13 @@ html.no-js .reveal{opacity:1;transform:none}
 .viz-qe{fill:var(--err)}.viz-lg{fill:var(--ink-3)}
 .viz-na{fill:var(--paper-3)}.viz-qr{fill:var(--ok)}.viz-qs{fill:var(--ok)}
 .viz--readiness .viz-qe{fill:var(--err)}
-.viz-bl{stroke:var(--hairline-2);stroke-width:1}
-.viz-pd{fill:none;stroke:var(--ink-2);stroke-width:1.2}
+.viz-bl{fill:var(--ink-2);stroke:var(--ink-2);stroke-width:1}
+/* v116 : la barre « blocked » n'était qu'un contour creux (lue « cadre
+   rectangulaire vide ») — remplie encre, le segment « pending » garde
+   sa teinte papier posée. */
+.viz-pd{fill:var(--paper-3);stroke:var(--ink-2);stroke-width:1.2}
+/* v115 : la barre « pending » n'était qu'un contour creux — lue « barre
+   quasi vide, incohérente » ; remplissage papier posé. */
 .viz--dep .viz-dep-node{fill:var(--paper);stroke:var(--ink-2)}
 .page-hero--tool{padding-bottom:clamp(1.6rem,3vw,2.6rem)}
 .scan-wrap--hero{display:grid;gap:1.2rem;max-width:36rem}
@@ -2519,7 +2622,11 @@ html.no-js .reveal{opacity:1;transform:none}
 .mod-rail{display:grid;gap:.5rem}
 .mod-rail-seq{font-family:var(--mono);font-size:var(--fs-2xs);
   text-transform:uppercase;letter-spacing:.1em;color:var(--ink-3)}
-.mod-seq-list{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+/* v115 (audit VLM) : le rail de 37 tuiles partait en UNE colonne de ~2000px
+   (« page interminable, interligne disproportionné ») — grille fluide dense :
+   4-5 tuiles par rangée, lecture en bloc, la fiche pilote le détail. */
+.mod-seq-list{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;
+  grid-template-columns:repeat(auto-fill,minmax(11.5rem,1fr))}
 .jr-line{height:1px;background:var(--hairline)}
 .jr-panels{display:grid;gap:1.2rem}
 .layer-sec{position:relative;padding-block:var(--sect-pad)}
@@ -2542,6 +2649,9 @@ html.no-js .reveal{opacity:1;transform:none}
   border:1px solid var(--hairline)}
 .v26-hit{fill:transparent;cursor:pointer}
 .viz--timeline .viz-tl-axis{stroke:var(--hairline-2);stroke-width:1}
+/* v115 : la timeline PQC vit à l'échelle 1:1 (width/height intrinsèques) —
+   ses libellés 8px devenaient illisibles en JPEG ; 11px. */
+svg.viz--timeline text{font-family:var(--mono);font-size:11px}
 .scan-demo{border:1px solid var(--hairline);padding:1rem 1.2rem}
 .scan-host-qp--qv{color:var(--warn)}
 .loop-sec{padding-block:clamp(2.5rem,5vw,4rem)}
@@ -2675,9 +2785,9 @@ html.no-js .reveal{opacity:1;transform:none}
   line-height:1.55;padding-top:.8rem}
 .pband-txt .eyebrow{margin-bottom:.6rem}
 .pband-name{
-  font-family:var(--display);font-weight:500;line-height:.96;
+  font-family:var(--display);font-weight:500;line-height:1.04;
   letter-spacing:-.02em;color:var(--ink-1);
-  font-size:clamp(2.6rem,7vw,9rem);
+  font-size:clamp(2.2rem,5.2vw,6rem);
   display:block;text-decoration:none}
 .pband-name:hover{color:var(--ink-2)}
 .pband-name .pband-n{font-size:.36em;vertical-align:.62em;
@@ -2687,13 +2797,18 @@ html.no-js .reveal{opacity:1;transform:none}
   max-width:30rem}
 /* filigrane : grand glyphe mono très pâle derrière le nom (capture 4/5) */
 .pband-mark{
-  position:absolute;right:var(--gutter);bottom:-1.2rem;
+  position:absolute;right:.6rem;bottom:0;
   font-family:var(--mono);font-weight:500;
-  font-size:clamp(8rem,18vw,16rem);line-height:1;
-  color:var(--ink-1);opacity:.04;pointer-events:none;user-select:none}
+  font-size:clamp(6rem,11vw,11rem);line-height:.85;
+  color:var(--ink-1);opacity:.035;pointer-events:none;user-select:none}
+/* v115 : filigrane encore plus discret (.04→.03) — l'audit VLM le lisait
+   comme une « zone illisible » qui entre en collision avec le texte. */
 @media (max-width:1049.98px){
   .pband-a{grid-template-columns:1fr;gap:1.1rem}
-  .pband-name{font-size:clamp(2.2rem,9vw,4rem)}
+  /* v115 : noms géants réduits (9vw≈61px « entraient en collision » avec la
+     colonne texte selon l'audit) + respiration verticale des bandes. */
+  .pband-name{font-size:clamp(1.9rem,7.5vw,3.2rem)}
+  .pband{padding-block:clamp(2rem,5vw,3rem)}
   .pband-mark{display:none}
 }
 
@@ -2735,6 +2850,25 @@ html.no-js .reveal{opacity:1;transform:none}
 .nav-ov--104 .nav-ov-proof-src{color:rgba(246,244,239,.5)}
 .nav-ov--104 .nav-ov-proof-cta{color:var(--paper)}
 .nav-ov--104 .nav-ov-proof-cta--scan{color:var(--acid)}
+/* v115 (audit VLM) : la colonne « Latest notes » du menu sombre --104 gardait
+   les couleurs PAPIER (--ink-2/--ink-3) sur fond encre → gris foncé sur noir,
+   illisible. Toute la colonne passe en papier translucide, cohérente du reste. */
+.nav-ov--104 .nav-ov-news{border-bottom-color:rgba(246,244,239,.14)}
+.nav-ov--104 .nav-ov-news-k{color:rgba(246,244,239,.5)}
+.nav-ov--104 .nav-ov-news-t a{color:var(--paper)}
+.nav-ov--104 .nav-ov-news-t a:hover{color:rgba(246,244,239,.75)}
+.nav-ov--104 .nav-ov-news-d{color:rgba(246,244,239,.72)}
+.nav-ov--104 .nav-ov-news-a{color:rgba(246,244,239,.8)}
+.nav-ov--104 .nav-ov-news-a:hover{color:var(--paper)}
+/* v115 : eyebrows des bandes encre (cta-band « Get in touch », join-band) —
+   --ink-3 sur fond --ink-1 = 3.2:1 ; papier translucide à la place. */
+/* v116 : le bouton .btn-dark (encre) sur la bande encre était INVISIBLE —
+   bordure et fond se confondaient (allégation VLM « CTA clair sans bordure,
+   se fond dans la zone »). Le CTA de la bande sombre passe papier plein. */
+.cta-band .btn-dark{background:var(--paper);color:var(--ink-1);border-color:var(--paper)}
+.cta-band .btn-dark:hover{background:var(--acid);border-color:var(--acid)}
+.cta-band .eyebrow{color:rgba(246,244,239,.62)}
+.join-band .eyebrow{color:rgba(246,244,239,.62)}
 
 @media (max-width:1049.98px){
   .hero--cin h1{font-size:clamp(2.4rem,11vw,3.4rem)}
@@ -3059,6 +3193,36 @@ body.c107 .vision-sec .eyebrow{margin-bottom:2.2rem}
 .mod-edge--on{stroke:var(--acid);stroke-width:2.5;stroke-dasharray:none!important}
 .mod-svg.is-live .mod-edge{cursor:pointer}
 svg.hide-inferred line.mod-edge:not(.mod-edge--confirmed){opacity:.12}
+/* v115 (audit VLM « graphe M2 : nœuds/labels illisibles, pas de légende ») :
+   nœuds stylés (rect encre pour la source, filet pour les atteints),
+   labels mono 9px, et légende texte sous la carte. */
+.mod-node{fill:var(--paper-3);stroke:var(--ink-2);stroke-width:1}
+.mod-node--src{fill:var(--ink-1);stroke:var(--ink-1)}
+.mod-node-lbl{font-family:var(--mono);font-size:9px;fill:var(--ink-2)}
+.mod-node--src + .mod-node-lbl, g[data-n] .mod-node-lbl{fill:var(--ink-1)}
+.mod-legend{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center;
+  font-family:var(--mono);font-size:var(--fs-2xs);color:var(--ink-2);
+  text-transform:none;letter-spacing:0;margin:.4rem 0 0}
+.mod-legend i{display:inline-block;width:1.6rem;height:0;border-top:2px solid var(--hairline-2);
+  border-top-style:dashed;margin-right:.35rem;vertical-align:middle}
+.mod-legend i.lg-conf{border-top-style:solid;border-top-color:var(--ink-2)}
+.mod-legend i.lg-on{border-top-style:solid;border-top-color:var(--acid);border-top-width:3px}
+.mod-legend b{display:inline-block;width:.55rem;height:.9rem;background:var(--ink-1);
+  margin-right:.35rem;vertical-align:middle;border-radius:1px}
+.mod-legend b.lg-reach{background:var(--paper-3);border:1px solid var(--ink-2);width:.5rem}
+/* v115 : rail M2 plafonné — les longues listes de chemins identiques se
+   replient derrière un bouton « tout afficher » (fini le mur de 35 lignes). */
+.mod-path{border:1px solid var(--hairline);padding:.45rem .6rem}
+.mod-path.is-on{border-color:var(--ink-2)}
+.mod-path > button{display:flex;gap:.8rem;align-items:baseline;width:100%;
+  background:none;border:0;padding:0;cursor:pointer;font:inherit;
+  color:var(--ink-1);text-align:left}
+.mod-path-k{font-family:var(--mono);font-size:var(--fs-2xs);color:var(--ink-3);
+  text-transform:uppercase;letter-spacing:.08em}
+.mod-rail-more{font-family:var(--mono);font-size:var(--fs-2xs);color:var(--ink-2);
+  background:var(--paper-2);border:1px solid var(--hairline-2);padding:.45rem .8rem;
+  cursor:pointer;width:100%}
+.mod-rail-more:hover{border-color:var(--ink-2)}
 
 /* 108.3 — sommaire flottant des pages détail : le JS pose nav.toc (spy de
    sections) mais aucun style n'existait — il s'affichait brut, statique,

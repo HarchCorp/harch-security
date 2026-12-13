@@ -1475,6 +1475,7 @@
     var hideInf = m2.querySelector("[data-m2-hide-inferred]");
     var proof = m2.querySelector("[data-m2-proof]");
     var edgePool = [];
+    var showAll = false; /* v115 : rail plafonné à 8 chemins tant que « tout afficher » n'est pas cliqué */
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // tables de jetons (détokenisation : les mêmes octets de l'artefact)
     var N = src.nodes, ST = src.states, EV = src.evs, SRC = src.srcs, P = src.paths;
@@ -1545,11 +1546,17 @@
         var n = nodes[k]; perLvl[n.lvl] = (perLvl[n.lvl] || 0) + 1;
       });
       var yIdx = {};
-      var H = 240, pad = 18;
+      /* v115 : hauteur dynamique — avant, rows = min(perLvl, 8) faisait
+         empiler 3 nœuds par rangée dès qu'un niveau dépassait 8 nœuds
+         (chevauchement de labels mesuré par le VLM). Une rangée par nœud,
+         hauteur qui suit, plus aucun empilement. */
+      var maxRows = Math.max.apply(null, Object.keys(perLvl).map(function (k) { return perLvl[k]; }));
+      var H = Math.max(240, maxRows * 26 + 36), pad = 18;
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
       Object.keys(nodes).forEach(function (k) {
         var n = nodes[k];
         var x = 30 + lvls.indexOf(n.lvl) * colW;
-        var rows = Math.min(perLvl[n.lvl] || 1, 8);
+        var rows = perLvl[n.lvl] || 1;
         var rowH = (H - 2 * pad) / Math.max(rows, 1);
         yIdx[n.lvl] = (yIdx[n.lvl] === undefined ? 0 : yIdx[n.lvl] + 1);
         var row = yIdx[n.lvl] % rows;
@@ -1577,6 +1584,11 @@
                              rx: 3, class: "mod-node" + (n.id === N[si] ? " mod-node--src" : "") });
         var t = el("text", { x: n.x + 6, y: n.y + 4, class: "mod-node-lbl" });
         t.textContent = shorten(n.id);
+        /* v115 : tooltip natif SVG — le libellé raccourci garde l'identité
+           complet au survol (allégation VLM « libellés tronqués illisibles »). */
+        var tip = document.createElementNS("http://www.w3.org/2000/svg", "title");
+        tip.textContent = n.id;
+        g.appendChild(tip);
         g.appendChild(r); g.appendChild(t);
         svg.appendChild(g);
       });
@@ -1587,7 +1599,12 @@
     function renderRail(si) {
       var ps = pathsOf(si);
       var html = [];
-      ps.forEach(function (p, i) {
+      /* v115 : plafond d'affichage — au-delà de 8 chemins, le rail se replie
+         derrière « tout afficher » (le mur de ~35 lignes identiques tue la
+         lecture ; l'information reste à un clic). */
+      var CAP = 8;
+      var shown = ps.length > CAP && !showAll ? ps.slice(0, CAP) : ps;
+      shown.forEach(function (p, i) {
         var hops = p[4] || [];
         var hopsHtml = hops.map(function (h) {
           return '<li><button type="button" data-m2-hop="' + h[1] + '|' + N[h[0]] + '|' + N[h[3]] + '">'
@@ -1595,15 +1612,31 @@
                + '<b>' + h[1] + '</b> ' + N[h[0]] + ' → ' + N[h[3]]
                + (EV[h[4]] ? ' <span style="opacity:.65">· ' + EV[h[4]] + '</span>' : '') + '</button></li>';
         }).join("");
+        /* v115 : chaque rangée porte sa CIBLE — des rangées « depth 2 ·
+           confirmed · inferred hops 0 » identiques étaient lues comme du
+           remplissage ; la destination réelle différencie chaque chemin. */
+        var tgt = hops.length ? N[hops[hops.length - 1][3]] : N[p[0]];
+        tgt = String(tgt || "").split("/").pop();
         html.push(
           '<div class="mod-path" data-m2-path="' + i + '">'
           + '<button type="button" data-m2-pick="' + i + '">'
           + '<span class="mod-path-k">path ' + (i + 1) + '</span>'
-          + '<span>depth ' + p[2] + ' · ' + ST[p[1]] + ' · inferred hops ' + p[3] + '</span></button>'
+          + '<span>depth ' + p[2] + ' · ' + ST[p[1]] + ' · ' + hops.length + ' hop' + (hops.length > 1 ? 's' : '') + ' · → ' + tgt + '</span></button>'
           + '<ol class="mod-rail-hops"' + (i === 0 ? "" : " hidden") + '>' + hopsHtml + '</ol>'
           + '</div>');
       });
+      if (ps.length > CAP && !showAll) {
+        html.push('<button type="button" class="mod-rail-more" data-m2-show-all">'
+                 + (ps.length - CAP) + ' more path' + (ps.length - CAP > 1 ? 's' : '')
+                 + ' — show all ' + ps.length + '</button>');
+      }
       rail.innerHTML = html.join("");
+      var moreBtn = rail.querySelector("[data-m2-show-all]");
+      if (moreBtn) moreBtn.addEventListener("click", function () {
+        showAll = true; renderRail(si);
+        var first = rail.querySelector(".mod-path");
+        if (first) { first.querySelector(".mod-rail-hops").hidden = false; first.classList.add("is-on"); }
+      });
       rail.querySelectorAll("[data-m2-pick]").forEach(function (b) {
         b.addEventListener("click", function () {
           var i = +b.getAttribute("data-m2-pick");
@@ -1652,6 +1685,7 @@
     });
     function onChange() {
       var si = SRC[+sel.value];
+      showAll = false; /* v115 : changement de source → le plafond du rail se réapplique */
       draw(si, pathsOf(si)[0]);
       renderRail(si);
     }

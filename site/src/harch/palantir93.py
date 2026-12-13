@@ -155,8 +155,8 @@ def build_more(loc):
              "institutions that must make the post-quantum transition.")
         b = "LEARN MORE"
     art = ('<picture class="c93-photo"><source type="image/webp" '
-           'srcset="/assets/video/still-systemtwo-02-card.webp">'
-           '<img src="/assets/video/still-systemtwo-02.jpg" alt="%s" '
+           'srcset="/assets/video/still-systemtwo-03-card.webp">'
+           '<img src="/assets/video/still-systemtwo-03.jpg" alt="%s" '
            'loading="lazy" decoding="async"></picture>') % (
         esc("Quantum computer laboratory, IBM Quantum System Two" if loc == "en"
             else "Laboratoire du calculateur quantique IBM Quantum System Two"))
