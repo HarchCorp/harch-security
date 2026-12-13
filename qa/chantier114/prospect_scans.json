@@ -1,0 +1,87 @@
+{
+ "qonto.com": {
+  "segment": "FR fintech — SME banking",
+  "tls": "TLSv1.3",
+  "kex": "X25519MLKEM768",
+  "cert_sig": "sha256WithRSAEncryption",
+  "qv_count": 2,
+  "pq_kex": true,
+  "qv_surfaces": [
+   "Certificate signature algorithm",
+   "Certificate public key"
+  ],
+  "not_after": "Apr 26 23:59:59 2027 GMT"
+ },
+ "payfit.com": {
+  "segment": "FR HR SaaS — long-lived payroll data",
+  "tls": "TLSv1.3",
+  "kex": "X25519MLKEM768",
+  "cert_sig": "sha256WithRSAEncryption",
+  "qv_count": 2,
+  "pq_kex": true,
+  "qv_surfaces": [
+   "Certificate signature algorithm",
+   "Certificate public key"
+  ],
+  "not_after": "May  5 23:59:59 2027 GMT"
+ },
+ "ovh.com": {
+  "segment": "FR hosting/cloud provider",
+  "tls": "TLSv1.2",
+  "kex": "classical only",
+  "cert_sig": "ecdsa-with-SHA384",
+  "qv_count": 4,
+  "pq_kex": false,
+  "qv_surfaces": [
+   "Certificate signature algorithm",
+   "Certificate public key",
+   "Negotiated cipher suite",
+   "Key-exchange group (transport)"
+  ],
+  "not_after": "Feb 26 09:18:02 2027 GMT"
+ },
+ "worldline.com": {
+  "segment": "FR payments processor",
+  "tls": "TLSv1.3",
+  "kex": "X25519MLKEM768",
+  "cert_sig": "sha256WithRSAEncryption",
+  "qv_count": 2,
+  "pq_kex": true,
+  "qv_surfaces": [
+   "Certificate signature algorithm",
+   "Certificate public key"
+  ],
+  "not_after": "May 26 23:59:59 2027 GMT"
+ },
+ "attijariwafabank.com": {
+  "segment": "MA universal bank",
+  "tls": "TLSv1.3",
+  "kex": "X25519MLKEM768",
+  "cert_sig": "ecdsa-with-SHA256",
+  "qv_count": 2,
+  "pq_kex": true,
+  "qv_surfaces": [
+   "Certificate signature algorithm",
+   "Certificate public key"
+  ],
+  "not_after": "Feb 19 21:29:00 2027 GMT"
+ },
+ "bankofafrica.ma": {
+  "segment": "MA universal bank",
+  "tls": "TLSv1.3",
+  "kex": "classical only",
+  "cert_sig": "sha256WithRSAEncryption",
+  "qv_count": 3,
+  "pq_kex": false,
+  "qv_surfaces": [
+   "Certificate signature algorithm",
+   "Certificate public key",
+   "Key-exchange group (transport)"
+  ],
+  "not_after": "Jan  3 23:59:59 2027 GMT"
+ },
+ "luxtrust.lu": {
+  "segment": "LU identity & trust services",
+  "error": "HTTPError"
+ }
+}
