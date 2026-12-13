@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "(1) **No** — tier cards (Baseline €1,900 / Estate €4,900 / Regulated €12,500) start at ~y=755 and are cut off at the fold; prices visible but not full cards with Book CTAs in the first viewport.\n\n(2) **Yes** — \"PUBLISHED FIXED FEES · NIST IR 8547 · FIPS 203/204/205 · REPLY WITHIN 1 BUSINESS DAY · EN / FR\" sits directly under the hero CTAs at ~y=449.\n\n(3) **Yes** — \"REPLY WITHIN 1 BUSINESS DAY · NO TRACKERS, NO THIRD PARTIES · EN / FR\" visible at ~y=531.\n\n(4) Defects a bank CISO might notice:\n- **/pricing:** Cards below the fold — the primary conversion content (priced tiers) isn't in the first viewport; a CISO must scroll to see any Book CTA. Minor.\n- **/contact:** Both the general/commercial and security incident channels point to the same address (**amine@harchcorp.com**) — for a security vendor, a personal-looking mailbox handling incidents undermines credibility; no dedicated incident@ or PGP/key reference is visible.\n- Minor: hero sections have large empty right-side whitespace on both pages (content is left-column only).\n\n**VERDICT /pricing: PASS** (content complete, trust row present; cards just below fold).\n**VERDICT /contact: PASS with caveat** — layout passes, but the shared personal email for incident handling is a credibility flag worth fixing.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797182646,
+  "id": "20261214012359642fb8d7977e4c4e",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261214012359642fb8d7977e4c4e",
+  "usage": {
+    "completion_tokens": 338,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 3612,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3950
+  }
+}
