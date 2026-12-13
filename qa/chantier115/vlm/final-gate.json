@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**Image 1 — /pricing**\n1) Stray badge: gone — clean header.\n2) Tier cards: visible — Baseline €1,900 / Estate €4,900 / Regulated €12,500 all present (CTAs below fold, cards render correctly).\n3) N/A. Trust row present (\"PUBLISHED FIXED FEES · NIST IR 8547…\").\n4) N/A.\n5) Defects: none visible. Card bottoms slightly clipped by viewport fold only (scroll state, not a bug).\n**VERDICT: PASS**\n\n**Image 2 — /contact**\n1) Stray badge: gone.\n2) N/A.\n3) Yes — \"REPLY WITHIN 1 BUSINESS DAY · NO TRACKERS, NO THIRD PARTIES · EN / FR\" under hero CTAs.\n4) N/A.\n5) Defects: none; text clipped only at viewport fold.\n**VERDICT: PASS**\n\n**Image 3 — /demo**\n1) Stray badge: gone.\n2) N/A.\n3) Yes — \"REPLY WITHIN 1 BUSINESS DAY · 30 / 45 / 90 MIN FORMATS · EN / FR\".\n4) N/A.\n5) Minor: floating TOC (\"What a demo covers\") sits close to right edge and its item \"Booking and logistics\" nearly touches panel border — cosmetic, not blocking.\n**VERDICT: PASS**\n\n**Image 4 — /products**\n1) Stray badge: **NOT gone** — \"≈ 6 MIN READ\" pill fragment now renders as an orphaned fragment left-aligned below the CTAs, oddly placed and looking broken (clipped \"≈\", no context).\n2) N/A.\n3) N/A.\n4) Yes — secondary CTA reads \"PQC knowledge center\".\n5) Defect: the orphaned MIN READ badge fragment is the remaining issue.\n**VERDICT: FAIL** — remove or properly contextualize the \"6 MIN READ\" badge (e.g., attach it to the relevant article/card, or delete). All else fixed.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797181793,
+  "id": "20261214010945d59cb53e5e744d64",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261214010945d59cb53e5e744d64",
+  "usage": {
+    "completion_tokens": 436,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 7084,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 7520
+  }
+}

@@ -223,30 +223,46 @@ def render_pricing(loc):
     # v25 (chantier 84) : la conversion des tarifs = Book the Baseline tier
     # (ACIDE) — l'offre payante, pas la démo.
     book_b = "Book the Baseline tier" if loc == "en" else "Réserver le niveau Baseline"
+    # CHANTIER 115 — le premier écran d'argent : la ligne de preuve du hero
+    # (l'audit VLM du parcours d'argent : un CISO ne voit AUCUN signal de
+    # confiance dans le premier viewport de la page tarifs — les pages de
+    # conversion de référence en affichent toutes une sous le CTA).
+    _proof = (["Published fixed fees", "NIST IR 8547 · FIPS 203/204/205",
+               "Reply within 1 business day", "EN / FR"] if loc == "en" else
+              ["Tarifs fixes publiés", "NIST IR 8547 · FIPS 203/204/205",
+               "Réponse sous 1 jour ouvré", "EN / FR"])
     body = hero(loc, eyebrow, d["title"], d["claim"],
                 u(loc, "/contact") + "?topic=audit", book_b,
                 u(loc, "/get-started"), ui["buttons"]["demo"],
-                film="1085656", primary_acid=True)
+                film="1085656", primary_acid=True, proof=_proof)
+    # CHANTIER 115 — les trois niveaux à tarif publié montent DANS le
+    # premier écran de /pricing : avant, le prix vivait dans un bandeau
+    # texte sous le premier repli (audit VLM : « zero prices and zero plan
+    # names in the first viewport — buyer must scroll »). Version compacte
+    # de la grille de /pqc-assessment : nom, prix, périmètre, durée, CTA —
+    # le détail complet (inclusions/exclusions, FAQ) reste sur la page de
+    # l'offre, lié depuis chaque carte.
+    tiers_t = "Published fees — pick a scope" if loc == "en" else "Tarifs publiés — choisissez un périmètre"
+    tiers_s = OFF.PQC_ASSESS[loc]["vat_note"]
+    tier_cells = []
+    for name, price, scope, blurb, (dur, items) in OFF.PQC_ASSESS[loc]["tiers"]:
+        tier_cells.append(
+            '<article class="card tier-card">'
+            '<p class="tier-name">%s</p>'
+            '<p class="tier-price"><span>%s</span></p>'
+            '<p class="tier-scope">%s</p>'
+            '<p class="tier-dur">%s</p>'
+            '<a class="btn btn-primary" href="%s"><span>%s</span></a>'
+            '<a class="text-link" href="%s">%s</a>'
+            '</article>' % (
+                esc(name), esc(price), esc(scope), esc(dur),
+                u(loc, "/contact") + "?topic=audit",
+                esc("Book this tier" if loc == "en" else "Réserver ce niveau"),
+                u(loc, "/pqc-assessment"),
+                esc("Full scope and terms ↗" if loc == "en" else "Périmètre complet et modalités ↗")))
+    tier_grid = '<div class="grid cards tier-grid">%s</div>' % "".join(tier_cells)
+    body += section(tiers_t, tier_grid, sub=tiers_s, idattr="tiers")
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
-    # Chantier 35 : premier tarif publié — l'évaluation PQC à tarif fixe,
-    # mise en avant depuis la page tarifs (les deux langues).
-    if loc == "fr":
-        _of_k = "Premier tarif publié"
-        _of_t = "Évaluation d'exposition post-quantique — trois niveaux à tarif fixe (1 900 / 4 900 / 12 500 € HT)"
-        _of_d = ("Chaque niveau : un périmètre défini, un rapport écrit, un tarif publié — la forme d'engagement la plus simple "
-                 "à décider. Voir l'offre complète — périmètres, livrables et modalités.")
-        _of_l = "Voir l'offre"
-    else:
-        _of_k = "First published fee"
-        _of_t = "Post-Quantum Exposure Assessment — three fixed-fee tiers (€1,900 / €4,900 / €12,500 ex. VAT)"
-        _of_d = ("Each tier: one defined scope, one written report, one published fee — the simplest engagement to decide on. "
-                 "See the full offer — scopes, deliverables and terms.")
-        _of_l = "See the offer"
-    body += ('<section class="section reveal"><div class="container">'
-             '<div class="offer-strip"><div><p class="offer-k">%s</p>'
-             '<h3 class="offer-t">%s</h3><p class="offer-d">%s</p></div>'
-             '<a class="btn btn-primary" href="%s"><span>%s</span></a></div></div></section>') % (
-        esc(_of_k), esc(_of_t), esc(_of_d), u(loc, "/pqc-assessment"), esc(_of_l))
     # ---- Interactive engagement estimator: three chip groups -> recommended model
     if loc == "fr":
         est_t = "Estimateur d'engagement"; est_s = "Trois questions, une orientation — le modèle d'engagement qui correspond à votre besoin."

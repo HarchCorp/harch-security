@@ -1471,7 +1471,11 @@ def render_products_hub(loc):
     # l'exploration par domaine) ; la conversion du hub = le scan GRATUIT
     # (ACIDE) ; la branche spécialisée ↗ reste l'unique second lien.
     scan_l = "Free TLS scan" if loc == "en" else "Scan TLS gratuit"
-    branch_l = "Enter the specialized branch" if loc == "en" else "Entrer dans la branche spécialisée"
+    # CHANTIER 115 — l'étiquette du second lien du hub produits dit enfin
+    # sa DESTINATION (audit VLM : « Enter the specialized branch » — a CISO
+    # cannot tell what this opens ; meaningless jargon). /pqc est le centre
+    # de connaissances PQC : l'étiquette le nomme.
+    branch_l = "PQC knowledge center" if loc == "en" else "Centre de connaissances PQC"
     # Chantier 91 phase 3 : l'eyebrow remonte dans le hero — le hub produits
     # était le seul de la famille sans kicker (le VLM baseline lisait un
     # titre orphelin « no eyebrow, no kicker, no subline »).
@@ -3316,8 +3320,18 @@ def _company_body(loc, key):
     # photo (Commons, licence libre) incrustée via media-plate au hero.
     _art_key = {"about": "company-about.jpg", "careers": "careers-hero.jpg"}.get(key)
     _art = media_plate(_art_key, ratio="8/4.6", loc=loc) if _art_key else None
+    # CHANTIER 115 — le premier écran d'argent : la page contact (point de
+    # conversion terminal du parcours d'argent) reçoit la même ligne de
+    # preuve que /pricing et /demo — l'audit VLM du parcours : « hero very
+    # sparse, no visible trust signal » ; la preuve existe (SLA « réponse
+    # sous 1 jour ouvré », absence de traceurs) mais vivait sous le repli.
+    _proof = None
+    if key == "contact":
+        _proof = (["Reply within 1 business day", "No trackers, no third parties", "EN / FR"]
+                  if loc == "en" else
+                  ["Réponse sous 1 jour ouvré", "Ni traceurs ni tiers", "EN / FR"])
     body = hero(loc, "Company" if loc == "en" else "Entreprise", d["title"], d["intro"],
-                u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/get-started"), ui["topbar"]["get_started"], film=film_by_key.get(key), art=_art)
+                u(loc, "/contact"), ui["buttons"]["contact"], u(loc, "/get-started"), ui["topbar"]["get_started"], film=film_by_key.get(key), art=_art, proof=_proof)
     if "body" in d:
         blocks = "".join('<div class="prose"><h2>%s</h2><p>%s</p></div>' % (esc(t), esc(x)) for t, x in d["body"])
         body += '<section class="section prose-sec"><div class="container">%s</div></section>' % blocks

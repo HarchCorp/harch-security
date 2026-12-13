@@ -165,8 +165,13 @@ def _faq_jsonld(faqs):
 def render_a2z_page(loc, key, route):
     d = DATA.A2Z_PAGES[key][loc]
     (l1, h1), (l2, h2) = d["cta1"], d["cta2"]
+    # CHANTIER 115 — ligne de preuve data-driven : la clé optionnelle
+    # "proof" monte la ligne de confiance directement sous le hero (les
+    # pages de conversion du parcours d'argent la portent toutes ; les
+    # pages de lecture n'en ont pas besoin et ne changent pas).
+    _proof = d.get("proof")
     body = hero(loc, d["eyebrow"], d["title"], d["claim"],
-                _href(loc, h1), l1, _href(loc, h2), l2)
+                _href(loc, h1), l1, _href(loc, h2), l2, proof=_proof)
     faqs = []
     for i, s in enumerate(d["sections"]):
         body += section(s["t"], _blocks(loc, s["blocks"]),

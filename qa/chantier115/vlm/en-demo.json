@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**PAGE_NAME:** /demo\n\n**VISUAL_ISSUES:**\n- Orphaned clipped badge fragment (\"…2 MIN READ\" pill) at top-left, cut off by the header — leftover element from another component\n- Nav lacks any visible page links (logo + icons + GET STARTED only); hamburger-only navigation feels unfinished for desktop\n- Right-side \"What a demo covers\" box floats awkwardly with uneven internal padding; list items wrap inconsistently (\"Ten minutes of preparation\" wraps, others don't)\n- Large dead whitespace between hero and next section; hero right half is empty while sidebar floats mid-air\n- Overall layout is clean/typographically strong otherwise; issues are polish-level, not broken\n\n**CONVERSION_ISSUES:**\n- No trust signals on viewport: no client logos, certifications (SOC 2 / ISO), or named team — major friction for a bank CISO\n- No phone/email or human contact visible; \"Book a demo\" flow unknown (form? calendar?) — small risk of friction\n- Value proposition is narrower than the crisis framing in the banner: banner screams NIST deadline, page only sells a demo — missing urgency linkage (\"assess your RSA/ECC exposure now\")\n- \"Try the scan first\" is a strong low-commitment CTA but its outcome isn't stated (what do I get? how long? data privacy?)\n- Duplicate navigation CTA (\"GET STARTED\") ambiguous vs \"Book a demo\" — where does it lead?\n\n**FIRST_ACTION_VISITOR_SEES:** Primary \"Book a demo\" button (black, high contrast), with secondary \"Try the scan first\"\n\n**VERDICT: PASS** — clean, credible design with clear primary CTA; the orphaned badge and missing trust signals are notable but not buyer-visible defects at this viewport.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797180757,
+  "id": "20261214005228769cae2a5667409f",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261214005228769cae2a5667409f",
+  "usage": {
+    "completion_tokens": 372,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1923,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2295
+  }
+}

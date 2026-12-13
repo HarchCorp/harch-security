@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "(1) Yes — no stray 'MIN READ' fragment below the hero CTAs; area is clean.\n(2) Yes — 'PQC knowledge center' renders fully with arrow icon, label meaningful.\n(3) No notable defects: header, announcement bar, hero, chain diagram, and domain list all aligned; no overlap or clipped content (floating share/help buttons are intentional). Minor nit: list arrows slightly off-right alignment, but not buyer-noticeable.\n\n**VERDICT: PASS**",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797182439,
+  "id": "202612140120353dd8d21e6f774e1f",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612140120353dd8d21e6f774e1f",
+  "usage": {
+    "completion_tokens": 104,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1815,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1919
+  }
+}

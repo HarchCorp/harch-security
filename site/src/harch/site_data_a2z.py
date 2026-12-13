@@ -1237,6 +1237,11 @@ A2Z_PAGES = {
            "real pinned lab artifacts."),
   "cta1": ("Book a demo", "/contact"),
   "cta2": ("Try the scan first", "/pqc-scan"),
+  # CHANTIER 115 — ligne de preuve du hero : la page démo est une page de
+  # conversion du parcours d'argent (audit VLM : « no trust signals on
+  # viewport, booking flow unknown ») — les faits déjà publiés sur la page
+  # montent sous le CTA : SLA de réponse, trois formats, bilingue.
+  "proof": ["Reply within 1 business day", "30 / 45 / 90 min formats", "EN / FR"],
   "trail": [("Get started", "/get-started")],
   "sections": [
    {"id": "covers", "t": "What a demo covers",
@@ -1297,6 +1302,8 @@ A2Z_PAGES = {
            "de la plateforme sur des artefacts épinglés."),
   "cta1": ("Réserver une démo", "/contact"),
   "cta2": ("Essayer d'abord le scan", "/pqc-scan"),
+  # CHANTIER 115 — ligne de preuve du hero (miroir FR de l'édition EN).
+  "proof": ["Réponse sous 1 jour ouvré", "Formats 30 / 45 / 90 min", "EN / FR"],
   "trail": [("Démarrer", "/get-started")],
   "sections": [
    {"id": "covers", "t": "Ce que couvre une démo",

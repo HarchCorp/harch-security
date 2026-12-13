@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "PAGE_NAME: Mission Capabilities (Products)\n\nVISUAL_ISSUES:\n1. \"Enter the specialized branch\" CTA is vague, unlabeled text on a button — looks like a placeholder, not a real product name\n2. \"≈ 6 MIN READ\" badge floats awkwardly below the CTAs, orphaned and unexplained (a read of what?)\n3. Large dead whitespace right of the two buttons — right half of hero is empty, composition feels unfinished\n4. Discovery chain diagram (5 boxes) duplicates the list on the right (01–05) — redundant content occupying two zones\n5. Flow connectors (▷) between chain boxes are small/low-contrast; arrow affordances on list rows (→) inconsistent (some rows missing)\n\nCONVERSION_ISSUES:\n1. \"Enter the specialized branch\" — a CISO cannot tell what product this opens; meaningless jargon\n2. No trust signals on viewport: no logos, certifications (SOC 2, FIPS/CMVP), customer names, or NIST compliance claims beyond the banner\n3. Heading \"Mission capabilities\" says nothing about value — no mention of crypto-agility, PQC migration outcomes, or bank-relevant benefit\n4. No obvious primary CTA beyond \"Get Started\" in nav; two hero CTAs compete and neither states an outcome\n5. No mention of who this is for (enterprises, banks, regulated sectors) or pricing/demo path (\"Book a demo\" absent)\n\nFIRST_ACTION_VISITOR_SEES: Bright green \"Free TLS scan\" button (arguably a good, concrete lead magnet) — but its placement/contrast against the adjacent vague button muddies hierarchy\n\nVERDICT: FAIL",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797180781,
+  "id": "20261214005253f04ba91a325241e5",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261214005253f04ba91a325241e5",
+  "usage": {
+    "completion_tokens": 351,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1923,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2274
+  }
+}

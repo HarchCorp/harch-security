@@ -3291,12 +3291,24 @@ function esc87(s) {
   /* ---------------- 111.J — Temps de lecture ---------------- */
   (function () {
     if (!MAIN || IS_HOME) return;
+    /* CHANTIER 115 — pas de « temps de lecture » sur les pages de conversion
+       (contact, démo, tarifs, démarrer) : la file d'argent n'est pas une
+       lecture, et le badge y invitait au mauvais réflexe — deux audits VLM
+       indépendants du parcours d'argent le lisaient en prime comme un
+       fragment de template cassé, isolé sous l'en-tête. Les pages de contenu
+       (centre PQC, docs, blog, glossaire) conservent le badge : c'est là
+       qu'il a du sens. */
+    if (/\/(contact|demo|pricing|get-started)(\.html)?\/?$/.test(location.pathname)) return;
     var words = (MAIN.textContent || "").trim().split(/\s+/).length;
     if (words < 350) return;
     var mins = Math.max(1, Math.min(15, Math.round(words / 200)));
+    /* CHANTIER 115 (suite) — plus de repli .page-hero : sans fil d'Ariane
+       ni sommaire (les hubs produits, solutions, industries…), le badge
+       tombait SOUS les CTA du hero et se lisait en fragment cassé (deux
+       verdicts VLM). Un badge de temps de lecture n'a de sens qu'en tête
+       d'un vrai contexte de lecture — sinon, rien. */
     var host = document.querySelector(".v111-tocin") ||
-      document.querySelector(".breadcrumb .container") ||
-      document.querySelector(".page-hero");
+      document.querySelector(".breadcrumb .container");
     if (!host) return;
     var chip = document.createElement("span");
     chip.className = "v111-read";
