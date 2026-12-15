@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : La capture montre la page d'article de blog « Zero Trust: five phases that actually matter » de Harch Security, avec un bandeau d'avis NIST IR 8547 en haut, le fil d'Ariane (Home / Blog / titre de l'article), un sommaire « On this page » à 5 entrées, un hero avec grand titre, sous-titre et bouton « View all », et une photo N&B de porte de coffre-fort à droite.\n\n2. IMAGE/BANNIÈRE : Oui, une image illustrant une porte de coffre-fort en noir et blanc est présente à droite du hero ; elle est bien incrustée dans un cadre rectangulaire net, recadrage propre, aucune pixelisation, aucun débordement, et on n'y voit aucun filigrane « Unsplash »/« Unsplash+ » ni texte semi-transparent répété.\n\n3. INTERACTIONS VISIBLES : Bouton de fermeture « × » du bandeau d'avis, lien « read the standards ↗ » dans le bandeau, logo Harch Security, sélecteur de langue « FR », icône thème (soleil), bouton « GET STARTED », icône recherche, menu hamburger, liens du fil d'Ariane (Home, Blog), rail de navigation « ON THIS PAGE » avec 5 liens de sections (le lien actif « Enforce per application, then iterate » est en gras), bouton « View all ↗ », icône de partage flottante en bas à droite et bouton « ? » d'aide.\n\n4. INTÉGRITÉ : AUCUNE. La date, l'auteur et le badge « 2 min read » apparaissent bien EN DESSOUS de l'en-tête du hero (ligne « 29 November 2026 — Harch Security · 2 min read »), complets et non coupés.\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797299862,
+  "id": "2026121509573369e940108f5c4070",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026121509573369e940108f5c4070",
+  "usage": {
+    "completion_tokens": 425,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2215,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2640
+  }
+}

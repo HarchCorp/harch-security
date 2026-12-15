@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : La capture montre le hub de connaissances « Post-quantum readiness » de Harch Security avec une bannière d'avis NIST IR 8547 en haut, un grand titre, une présentation de référence d'ingénierie, deux boutons d'action (« Scan a TLS endpoint — free » et « PQC assessment — published fees ») et une image de circuit/quantum à droite.\n\n2. IMAGE/BANNIÈRE : Oui, une image illustrée (puce/circuit doré sur fond rouge sombre) est bien incrustée à droite du hero : cadre net, recadrage propre, aucune pixelisation ni débordement.\n\n3. INTERACTIONS VISIBLES : Lien « read the standards ↗ » dans la bannière d'avis ; croix de fermeture (×) de la bannière ; boutons « FR » (sélecteur de langue) et icône accessibilité (asterisk) ; bouton « GET STARTED » ; icône recherche (loupe) ; menu hamburger ; deux boutons CTA avec flèches diagonales (« Scan a TLS endpoint — free ↘ » et « PQC assessment — published fees ↘ ») ; boutons flottants en bas à droite (partage et « ? »).\n\n4. INTÉGRITÉ : AUCUNE.\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797299149,
+  "id": "20261215094543d773ab4e3b234e01",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261215094543d773ab4e3b234e01",
+  "usage": {
+    "completion_tokens": 309,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2166,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2475
+  }
+}

@@ -949,7 +949,15 @@
     });
     if (links.length < 3) return;
     document.body.appendChild(toc);
-    toc.classList.add("has-toc");
+    /* chantier 117 : le sommaire flottant (fixe, centré à droite) recouvrait
+       la couverture de l'article au premier écran — il n'apparaît que quand
+       son bord haut franchit la première section de lecture. */
+    function vis() {
+      var topEdge = (window.innerHeight - toc.offsetHeight) / 2;
+      toc.classList.toggle("has-toc", window.scrollY + topEdge >= links[0].sec.offsetTop);
+    }
+    window.addEventListener("scroll", vis, { passive: true });
+    vis();
     function spy() {
       var y = window.scrollY + 170, cur = 0;
       links.forEach(function (l, i) { if (l.sec.offsetTop <= y) cur = i; });

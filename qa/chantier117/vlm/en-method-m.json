@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : La capture montre la page « Method » de Harch Security sur mobile avec une bannière d'information NIST en haut, l'en-tête avec sélecteur de langue et CTA « GET STARTED », le titre « How we work, written down » avec un paragraphe d'introduction et deux boutons d'action (« Contact us », « See all services »), suivi d'un paragraphe descriptif et de la barre d'action fixe de conversion en bas.\n\n2. IMAGE/BANNIÈRE : Pas d'image ou bannière illustrée ; seule la bannière texte NIST IR 8547 (fond noir, lien « read the standards ↗ » en vert) est présente, propre et lisible.\n\n3. INTERACTIONS VISIBLES : bouton de fermeture (×) de la bannière ; lien « read the standards ↗ » ; logo/grille d'icônes en haut à gauche ; sélecteur de langue « FR » ; bouton étoile (favoris/réduction?) ; CTA « GET STARTED » ; bouton menu hamburger ; boutons « Contact us ↘ » et « See all services ↘ » ; barre d'action fixe bas avec « FREE TLS SCAN » et « GET STARTED ».\n\n4. INTÉGRITÉ :\n- Le texte du dernier paragraphe est partiellement recouvert par la barre d'action fixe (« tell us » coupé visuellement par « FREE TLS SCAN ») — cela correspond au comportement mesuré du chrome standard (le contenu passe au-dessus à la fin du défilement), donc ACCEPTABLE.\n- Aucun autre défaut : aucun débordement horizontal, texte lisible sans zoom, alignements propres.\nSinon : AUCUNE anomalie notable (la recouverte ci-dessus = ACCEPTABLE).\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797299786,
+  "id": "2026121509561727ad79d1bc93480b",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026121509561727ad79d1bc93480b",
+  "usage": {
+    "completion_tokens": 415,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1019,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1434
+  }
+}

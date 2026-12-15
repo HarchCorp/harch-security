@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : La capture montre le haut de la page hub « Solutions » de Harch Security avec une bannière d'avis « ADVISORY » sur NIST IR 8547, l'en-tête avec logo et bouton « GET STARTED », un grand titre « Outcomes that hold, across the whole estate. », un sous-titre sur huit programmes, deux boutons d'action (« Request a conversation », « Learn more »), puis une section « STATUS — Scoped engagements ».\n\n2. IMAGE/BANNIÈRE : Aucune image ou bannière illustrée n'est présente ; la page est typographique (fond clair, texte noir), sans pixelisation ni débordement, le texte est lisible.\n\n3. INTERACTIONS VISIBLES : \n- Bouton de fermeture « × » de la bannière advisory\n- Lien « read the standards ↗ » dans la bannière\n- Bouton « GET STARTED »\n- Sélecteur de langue « FR »\n- Icône (astérisque/soleil) probablement de bascule de thème\n- Icône de recherche (loupe)\n- Icône de menu (hamburger)\n- Boutons « Request a conversation ↘ » et « Learn more ↘ »\n- Boutons flottants en bas à droite : partage (flèche vers le haut) et « ? » (aide)\n\n4. INTÉGRITÉ : AUCUNE\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797299110,
+  "id": "20261215094503efbb3e7a03e34290",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261215094503efbb3e7a03e34290",
+  "usage": {
+    "completion_tokens": 333,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2147,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2480
+  }
+}

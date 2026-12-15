@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : La capture montre la page hub « Blog » de Harch Security avec un bandeau d'avis (advisory NIST IR 8547) en haut, un grand titre « Discover our company news & tech feed. », deux boutons d'action (« Read more » et « Contact us »), puis la section « The latest articles » présentant trois cartes d'articles illustrées avec étiquettes de catégories.\n\n2. IMAGE/BANNIÈRE : Oui, trois images d'illustration d'articles sont présentes (coffre-fort en N&B, étagères rouges avec rouleaux, homme près d'un cadre lumineux) ; elles semblent propres, sans pixelisation ni débordement visibles, mais elles sont coupées au bord inférieur du viewport (recadrage dû à la capture, pas une anomalie d'incrustation) ; les étiquettes de catégorie par-dessus sont lisibles.\n\n3. INTERACTIONS VISIBLES : Bouton de fermeture « ✕ » du bandeau advisory, lien « read the standards ↗ », bouton « GET STARTED », sélecteur de langue « FR », icône accessibilité (soleil/contraste), icône de recherche, icône de menu (hamburger), boutons « Read more ↘ » et « Contact us ↘ », cartes d'articles cliquables (présumées), boutons flottants de partage et d'aide « ? » en bas à droite.\n\n4. INTÉGRITÉ :\n- Les trois images d'articles sont tronquées en bas de viewport (la section « The latest articles » est coupée) : ACCEPTABLE (effet de capture au-dessus de la ligne de flottaison).\n- Aucun chevauchement, texte tronqué, glyphe orphelin ou problème de contraste relevé.\n\n5. VERDICT : VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797299134,
+  "id": "2026121509452607a60dfd2bb943cb",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026121509452607a60dfd2bb943cb",
+  "usage": {
+    "completion_tokens": 425,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2135,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2560
+  }
+}

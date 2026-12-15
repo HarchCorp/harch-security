@@ -1,0 +1,210 @@
+{
+ "home-m": {
+  "page": "home-m",
+  "sticky_end": {
+   "bar": true,
+   "bar_top": 791,
+   "last_bottom": -2946,
+   "overlap": -3737.46875
+  },
+  "bar": {
+   "cls": "mobile-actionbar",
+   "h": 53
+  },
+  "h_overflow": 0,
+  "right_offenders": [],
+  "badge": null
+ },
+ "method-m": {
+  "page": "method-m",
+  "sticky_end": {
+   "bar": true,
+   "bar_top": 791,
+   "last_bottom": -3059,
+   "overlap": -3850.484375
+  },
+  "bar": {
+   "cls": "mobile-actionbar",
+   "h": 53
+  },
+  "h_overflow": 0,
+  "right_offenders": [],
+  "badge": null
+ },
+ "solutions-m": {
+  "page": "solutions-m",
+  "sticky_end": {
+   "bar": true,
+   "bar_top": 791,
+   "last_bottom": -3060,
+   "overlap": -3850.75
+  },
+  "bar": {
+   "cls": "mobile-actionbar",
+   "h": 53
+  },
+  "h_overflow": 0,
+  "right_offenders": [],
+  "badge": null
+ },
+ "home-d": {
+  "page": "home-d",
+  "bar": null,
+  "h_overflow": 0,
+  "right_offenders": [],
+  "badge": null,
+  "404": {
+   "imgs": [],
+   "marks": [
+    {
+     "cls": "[object SVGAnimatedString]",
+     "w": 41.59375
+    }
+   ],
+   "bodyBg": "rgb(26, 24, 21)"
+  }
+ },
+ "glossary-d": {
+  "page": "glossary-d",
+  "bar": null,
+  "h_overflow": 0,
+  "right_offenders": [],
+  "badge": {
+   "txt": "≈ 4 min read",
+   "top": 100,
+   "left": 44,
+   "w": 117,
+   "h": 31,
+   "adv_h": 9851,
+   "vw": 1440
+  },
+  "rail": null
+ },
+ "mdr-d": {
+  "page": "mdr-d",
+  "bar": null,
+  "h_overflow": 0,
+  "right_offenders": [],
+  "badge": {
+   "txt": "≈ 2 min read",
+   "top": 100,
+   "left": 44,
+   "w": 117,
+   "h": 31,
+   "adv_h": 7672,
+   "vw": 1440
+  }
+ },
+ "docs-d": {
+  "page": "docs-d",
+  "bar": null,
+  "h_overflow": 0,
+  "right_offenders": [],
+  "badge": {
+   "txt": "≈ 4 min read",
+   "top": 100,
+   "left": 44,
+   "w": 117,
+   "h": 31,
+   "adv_h": 8083,
+   "vw": 1440
+  }
+ },
+ "getstarted-d": {
+  "page": "getstarted-d",
+  "bar": null,
+  "h_overflow": 0,
+  "right_offenders": [],
+  "badge": null,
+  "bands": [
+   {
+    "cls": "page-hero bg-grid hero-go",
+    "h": 415,
+    "txt_len": 111
+   },
+   {
+    "cls": "section prose-sec reveal v111-rv is-in",
+    "h": 243,
+    "txt_len": 129
+   },
+   {
+    "cls": "section v26-r reveal v111-rv is-in",
+    "h": 698,
+    "txt_len": 728
+   },
+   {
+    "cls": "v26-wizard__step is-on",
+    "h": 204,
+    "txt_len": 107
+   },
+   {
+    "cls": "section reveal ",
+    "h": 464,
+    "txt_len": 350
+   }
+  ]
+ },
+ "pqc-m": {
+  "page": "pqc-m",
+  "sticky_end": {
+   "bar": true,
+   "bar_top": 791,
+   "last_bottom": -3060,
+   "overlap": -3850.546875
+  },
+  "bar": {
+   "cls": "mobile-actionbar",
+   "h": 53
+  },
+  "h_overflow": 0,
+  "right_offenders": [],
+  "badge": null,
+  "header_m": {
+   "hdr_top": 70,
+   "hdr_h": 69,
+   "vw": 390,
+   "btns": [
+    {
+     "txt": "Harch Securitypost-qua",
+     "top": 78,
+     "bottom": 130,
+     "left": 20,
+     "right": 155,
+     "h": 51
+    },
+    {
+     "txt": "FR",
+     "top": 83,
+     "bottom": 125,
+     "left": 164,
+     "right": 203,
+     "h": 42
+    },
+    {
+     "txt": "Get started",
+     "top": 74,
+     "bottom": 134,
+     "left": 240,
+     "right": 328,
+     "h": 60
+    }
+   ]
+  }
+ },
+ "fr-method-m": {
+  "page": "fr-method-m",
+  "sticky_end": {
+   "bar": true,
+   "bar_top": 791,
+   "last_bottom": -3276,
+   "overlap": -4066.8125
+  },
+  "bar": {
+   "cls": "mobile-actionbar",
+   "h": 53
+  },
+  "h_overflow": 0,
+  "right_offenders": [],
+  "badge": null
+ }
+}

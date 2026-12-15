@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : La capture montre la page « Get started » de Harch Security avec un bandeau d'avis NIST en haut, un grand titre « Get started », un sous-titre, deux boutons d'action (« Scan one endpoint free » en vert fluo et « Contact us »), puis une section « Four questions, your entry point » amorçant un assistant.\n\n2. IMAGE/BANNIÈRE : Aucune image ou bannière illustrée n'est visible ; il n'y a donc rien à évaluer sur l'incrustation.\n\n3. INTERACTIONS VISIBLES : bouton fermer (×) du bandeau d'avis, lien « read the standards ↗ », logo Harch Security, commutateur « FR », icône astérisque, bouton « GET STARTED », icône loupe (recherche), icône menu hamburger, bouton « Scan one endpoint free ↘ », bouton « Contact us ↘ », boutons flottants en bas à droite (partage ↥ et aide « ? »), et quatre puces rondes (indicateur d'étapes du StepWizard).\n\n4. INTÉGRITÉ :\n   - En bas de la capture, la question de l'assistant est coupée au bord (« Wh… » visible partiellement) — texte coupé par le recadrage de la capture : ACCEPTABLE (simple effet de cadrage, non une anomalie de la page).\n   - Bande grise intermédiaire très vide (grand espace avant/après le texte « Three ways to move… ») : ACCEPTABLE (choix de mise en page, pas de défaut fonctionnel).\n   Aucune anomalie BLOQUANTE ou A_CORRIGER localisée.\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797299196,
+  "id": "2026121509462880dfda882c7d45e2",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026121509462880dfda882c7d45e2",
+  "usage": {
+    "completion_tokens": 391,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2138,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2529
+  }
+}

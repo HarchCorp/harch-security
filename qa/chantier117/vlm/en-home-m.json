@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : Capture mobile 390px de la page d'accueil anglaise de Harch Security montrant une bannière d'annonce NIST IR 8547 en haut, un en-tête avec logo/sélecteur FR/bouton GET STARTED, puis un hero sombre avec la promesse « Post-quantum security, engineered » et deux boutons d'action dont le principal « Scan one endpoint free ».\n\n2. IMAGE/BANNIÈRE : Oui, une bannière illustrée sombre (visuel photographique abstrait, grille/structure métallique) occupe le fond du hero ; elle est bien incrustée, recadrage propre, sans pixelisation ni débordement, et le texte par-dessus reste parfaitement lisible (fort contraste blanc/noir).\n\n3. INTERACTIONS VISIBLES : bouton de fermeture « × » de la bannière d'annonce, lien « read the standards ↗ », sélecteur de langue « FR », bouton « GET STARTED » de l'en-tête, icône menu hamburger, bouton « Scan one endpoint free ↘ », bouton « PQC assessment — published fees ↘ », texte défilant/carrousel signal (« FIPS 203 · 204 · 205 – STANDARDIZED / FREE TLS SCAN – LIVE ON THIS SITE »), et barre d'action fixe en bas « FREE TLS SCAN / GET STARTED ».\n\n4. INTÉGRITÉ : AUCUNE. Le titre hero « engineered ↘ » est proche du bord gauche avec le glyphe flèche, mais sans troncature ni débordement ; le texte « ↘ » après « engineered » est visible et complet ; la barre d'advisory et la barre d'action fixe sont conformes au chrome standard du site et ne masquent aucun contenu lisible à ce niveau du défilement.\n\n5. VERDICT : PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797299847,
+  "id": "2026121509571846ef22bec196428c",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026121509571846ef22bec196428c",
+  "usage": {
+    "completion_tokens": 421,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1035,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1456
+  }
+}

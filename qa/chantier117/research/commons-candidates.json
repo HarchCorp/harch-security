@@ -1,0 +1,42 @@
+{
+ "aisle1": {
+  "title": "CERN Computer Center 03.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/CERN_Computer_Center_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "descurl": "https://commons.wikimedia.org/wiki/File:CERN_Computer_Center_03.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "SimonWaldherr",
+  "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/CERN_Computer_Center_03.jpg?width=2400"
+ },
+ "aisle2": {
+  "title": "CERN Server 02.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/CERN_Server_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "descurl": "https://commons.wikimedia.org/wiki/File:CERN_Server_02.jpg",
+  "lic": "CC BY-SA 3.0",
+  "artist": "Florian Hirzinger - www.fh-ap.com",
+  "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/CERN_Server_02.jpg?width=2400"
+ },
+ "aisle3": {
+  "title": "A NASA computer server farm -a.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/A_NASA_computer_server_farm_-a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "descurl": "https://commons.wikimedia.org/wiki/File:A_NASA_computer_server_farm_-a.jpg",
+  "lic": "Public domain",
+  "artist": "NASA",
+  "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/A_NASA_computer_server_farm_-a.jpg?width=2400"
+ },
+ "careers1": {
+  "title": "A Hacker Works at a COmputer in a Dark Room.png",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/A_Hacker_Works_at_a_COmputer_in_a_Dark_Room.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "descurl": "https://commons.wikimedia.org/wiki/File:A_Hacker_Works_at_a_COmputer_in_a_Dark_Room.png",
+  "lic": "CC BY 2.0",
+  "artist": "Microbiz Mag",
+  "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/A_Hacker_Works_at_a_COmputer_in_a_Dark_Room.png?width=2400"
+ },
+ "careers3": {
+  "title": "Office desk with computer and music player (Unsplash).jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Office_desk_with_computer_and_music_player_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "descurl": "https://commons.wikimedia.org/wiki/File:Office_desk_with_computer_and_music_player_(Unsplash).jpg",
+  "lic": "CC0",
+  "artist": "Jeff Sheldon ugmonk",
+  "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Office_desk_with_computer_and_music_player_%28Unsplash%29.jpg?width=2400"
+ }
+}

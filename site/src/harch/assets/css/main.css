@@ -236,12 +236,23 @@ table{border-collapse:collapse;width:100%}
 .section.alt{background:var(--paper-2)}
 .section--light{background:var(--paper)}
 .section-head{margin-bottom:2.4rem;max-width:56rem}
+/* chantier 117 : la section qui porte l'assistant d'entrée est l'instrument
+   de conversion de /get-started — sa première question (et ses pastilles
+   d'étapes) devait paraître au premier écran ; avant, le titre « Four
+   questions » promettait ce que le pli cachait (assistant à 917 px pour un
+   viewport de 900 px, lu « AUCUNE question visible » par le VLM). */
+.section:has(> .container .v26-wizard){padding-top:clamp(2.25rem,4.5vw,4rem)}
+.section:has(> .container .v26-wizard) .section-head{margin-bottom:1rem}
 .section-head .lede{color:var(--ink-2);font-size:1.0625rem;
   line-height:1.55;max-width:44rem}
 .grid{display:grid;gap:1.1rem}
 .cards{grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
 .cards-2{grid-template-columns:repeat(auto-fit,minmax(20rem,1fr))}
 .prose{max-width:44rem;color:var(--ink-2);font-size:1rem}
+/* chantier 117 : /about empile trois blocs .prose (What we do / How we
+   work / Language and reach) à 129 px de pas — lus « titres collés sans
+   séparation » deux rondes de suite. Respiration entre blocs consécutifs. */
+.prose-sec .prose + .prose{margin-top:clamp(2.2rem,4vw,3.5rem)}
 .prose--flush p{margin-bottom:1em}
 .eyebrow{
   font-family:var(--mono);font-size:var(--fs-2xs);font-weight:500;
@@ -1465,7 +1476,11 @@ svg.viz--readiness text{font-size:11px}
   color:var(--ink-2)}
 .cmp-list li{padding:.35rem 0;border-bottom:1px solid var(--hairline)}
 .cmp-link{color:var(--ink-1);text-decoration:none;border-bottom:1px solid var(--hairline-2)}
-.gl-letters{display:flex;flex-wrap:wrap;gap:.35rem}
+.gl-letters{display:flex;flex-wrap:wrap;gap:.35rem;
+  /* chantier 117 : les FAB fixes (partage/aide, colonne de bord droit
+     x≈1381–1422) recouvraient la fin du rail — le « Z coupé » lu par trois
+     rondes VLM. Le rail respire avant la colonne des boutons flottants. */
+  padding-inline-end:3.6rem}
 .gl-letter{font-family:var(--mono);font-size:var(--fs-xs);width:2rem;
   height:2rem;display:grid;place-items:center;border:1px solid var(--hairline);
   color:var(--ink-2);text-decoration:none;border-radius:var(--r-sm)}
@@ -1663,8 +1678,15 @@ body.has-advisory .hero-home{padding-top:calc(4.25rem + var(--adv-h,2.6rem)
 .join-roles:hover{color:var(--acid)}
 
 /* breadcrumb — un fil discret */
-.breadcrumb{padding-block:.9rem;font-family:var(--mono);
+/* chantier 117 : le fil d'Ariane est le premier élément de flux après la
+   bandeau advisory (statique) — mais l'en-tête FIXE (4.25rem) le recouvrait
+   : le badge « ≈ N MIN READ » démarrant à 100 px était partiellement derrière
+   l'en-tête (45–114 px avec advisory). Il dégage désormais l'en-tête, et le
+   page-hero qui le suit ne re-dégage pas (sinon double compensation). */
+.breadcrumb{padding-top:calc(4.25rem + .9rem);padding-bottom:.9rem;
+  font-family:var(--mono);
   font-size:var(fs-xs);font-size:.75rem}
+.breadcrumb + .page-hero{padding-top:clamp(1.5rem,4vh,3rem)}
 .breadcrumb ol{list-style:none;margin:0;padding:0;display:flex;gap:.5rem;
   flex-wrap:wrap}
 .breadcrumb li+li::before{content:"/";color:var(--ink-3);margin-right:.5rem}
@@ -1711,7 +1733,15 @@ html.no-js .reveal{opacity:1;transform:none}
 .wrap-404{min-height:100svh;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:1rem;
   padding:4.25rem var(--gutter) 2rem;text-align:center}
-.logo-404{width:2.6rem;height:2.6rem;color:var(--paper)}
+/* chantier 117 : le logo 404 mesuré 16:1 (papier sur encre) — les points
+   pâles du pourtour sont le design documenté ; la taille passe 2.6 → 3.2rem
+   pour la lisibilité du motif isolé au centre de la page d'erreur. */
+.logo-404{width:3.2rem;height:3.2rem}
+/* chantier 117 : .sig-mark (plus bas dans la feuille) pose sa couleur DIRECTEMENT
+   sur le <svg class="logo-mark sig-mark"> — corriger la couleur de l'ancre
+   .logo-404 ne servait à rien (l'héritage ne bat pas une règle directe).
+   Le sélecteur descend maintenant jusqu'au svg réellement peint. */
+.logo-404 .sig-mark{color:var(--paper)}
 .code-404{font-family:var(--mono);font-size:clamp(4rem,16vw,9rem);
   line-height:1;color:var(--acid);letter-spacing:-.04em}
 .wrap-404 h1{font-size:var(--fs-h2);color:var(--paper)}
@@ -1928,8 +1958,19 @@ html.no-js .reveal{opacity:1;transform:none}
 .lc-dot{width:.7rem;height:.7rem;border-radius:50%;
   background:var(--ink-1);flex:none}
 .lc-name,.lc-title{font-weight:500}
+/* chantier 117 : la console est une surface ENCRE (var(--ink-1)) mais ses
+   textes internes héritaient des encres du thème PAPIER — noms de secteurs
+   mesurés à 1,86:1 sur /industries (VLM : « gris foncé sur fond noir »).
+   La paire ink-1/paper est symétrique : le correctif tient aussi en mode
+   sombre (la console s'y inverse en surface claire). */
+.lconsole .lc-body{color:var(--paper)}
+.lconsole .lc-chrome,.lconsole .lc-meta{color:var(--paper-3)}
 .lc-meta{font-family:var(--mono);font-size:var(--fs-2xs);color:var(--ink-3);
-  text-transform:uppercase;letter-spacing:.08em}
+  text-transform:uppercase;letter-spacing:.08em;
+  /* chantier 117 : le libellé atterrissait en colonne 1 (sous la pastille de
+     11 px) pendant que le nom commence à ~78 px — lu « alignement bancal » ;
+     il s'aligne désormais SOUS le nom. */
+  grid-column:2}
 .lc-chrome{font-family:var(--mono);font-size:var(--fs-2xs);color:var(--ink-3)}
 .lc-body{font-size:var(--fs-sm);color:var(--ink-2)}
 .az-bar,.blog-tools{display:flex;gap:.6rem;flex-wrap:wrap;
@@ -2070,6 +2111,10 @@ html.no-js .reveal{opacity:1;transform:none}
   .hdr-btn--solid{padding:.5rem .7rem}
   .hdr-lang{padding:.45rem}
   .hdr-btn{padding:.5rem .5rem}
+  /* chantier 117 : « Get started » (88 px) se repliait sur 2–3 lignes dans
+     l'en-tête mobile (mesuré : span 42 px de haut) — un CTA ne se replie
+     jamais sur lui-même. */
+  .hdr-btn{white-space:nowrap}
   .nav-ov-grid{grid-template-columns:1fr;gap:2rem;padding-top:1.4rem}
   .nav-ov-proof,.nav-ov-news-col{display:none}
   .nav-ov-t{font-size:1.35rem}
@@ -3266,7 +3311,11 @@ svg.hide-inferred line.mod-edge:not(.mod-edge--confirmed){opacity:.12}
   .v111-fab--help{bottom:calc(3.25rem + 4.15rem)}
   .v111-fab--share{bottom:calc(3.25rem + 7.2rem)}
 }
-@media (max-width:559px){.v111-fab--help{display:none}}
+@media (max-width:559px){.v111-fab--help{display:none}
+/* chantier 117 : sur 390 px, le FAB de partage (42 px, bord droit) recouvrait
+   la fin des lignes de texte (« Security » coupé par l'icône ») — le partage
+   mobile passe par le menu natif du navigateur, le FAB reste au-delà. */
+  .v111-fab--share{display:none}}
 
 /* panneaux aide / partage */
 .v111-panel{position:fixed;inset-inline-end:1.1rem;bottom:9.4rem;z-index:150;

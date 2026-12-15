@@ -35,14 +35,22 @@ détail exhaustif dans `media_credits.json` et sur `/media-credits`.
   bloc opératoire, ligne d'assemblage robotisée, centre logistique, campus
   universitaire, bâtiment administratif, port à conteneurs, équipe PME.
 - **8 couvertures blog** (blog-*) : macro puce quantique, macro carte mère,
-  couloir datacenter symétrique, bibliothèque de bandes, registres reliés,
-  Casablanca moderne, techniciens en inspection, professionnel au bureau.
+  **porte de coffre-fort bancaire (chantier 117 : remplace le « couloir
+  datacenter » du 112 — l'image d'origine provenait d'une recherche web avec
+  filigrane « Unsplash+ » répété, donc PAS sous licence libre ; nouvelle
+  image : Buffy May, CC BY-SA 2.0, Reserve Bank Museum Wellington, QC VLM
+  « rendu éditorial haut de gamme »)**, bibliothèque de bandes, registres
+  reliés, Casablanca moderne, techniciens en inspection, professionnel au
+  bureau.
 - **Bande recrutement** (band-join.jpg) : salon de bureau moderne.
 - **Nouveaux slots structurels** : platform-hero (brassage), hero-datacenter
   (allée sombre symétrique — aussi crypto-intelligence), company-about
-  (espace de travail moderne), careers-hero (développeur au poste).
-- **Bibliothèque** (lib-*) : rackbay, allées b/c — réserves pour placements
-  futurs.
+  (espace de travail moderne), careers-hero (développeur au poste — Pexels
+  License, aucune attribution exigée, registre 117 explicité).
+- ~~**Bibliothèque** (lib-*) : rackbay, allées b/c — réserves pour placements
+  futurs.~~ **Purgées au chantier 117** : trois fichiers sans provenance
+  enregistrée, listés « — / — / — » sur la page publique /media-credits —
+  retirées du registre et du dépôt (récupérables dans l'historique git).
 
 ## Conformité
 

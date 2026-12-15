@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : La capture montre le hero de la page « Méthode » de Harch Security — étiquette verte « MÉTHODE », grand titre « Notre manière de travailler, par écrit », paragraphe d'introduction sur le déroulement d'un engagement, deux boutons « Nous contacter » (noir) et « Voir tous les services », le tout sous une barre d'annonce NIST IR 8547 et un en-tête avec logo, sélecteur EN, bouton « DÉMARRER », recherche et menu.\n\n2. IMAGE/BANNIÈRE : Aucune image ou bannière illustrée n'est présente sur cette portion de page ; la mise en page est purement typographique, sans aucune anomalie d'incrustation à signaler.\n\n3. INTERACTIONS VISIBLES :\n- Lien « lire les normes ↗ » dans la barre d'annonce, bouton fermeture (×) à droite\n- Sélecteur de langue « EN » (souligné), icône accessibilité (astérisque)\n- Bouton « DÉMARRER », icône recherche, icône menu hamburger\n- Boutons « Nous contacter » et « Voir tous les services » (avec flèches ↘)\n- Deux boutons flottants en bas à droite (partage ↥ et « ? »)\n\n4. INTÉGRITÉ : AUCUNE. La page visible est intégralement en français (« Notre manière de travailler, par écrit », « Nous contacter », « DÉMARRER », texte introductif et paragraphe explicatif en français) ; seuls les noms propres (Harch Security, NIST, RSA, ECC) et éléments techniques restent en anglais, ce qui est conforme.\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797299794,
+  "id": "20261215095626b097da279a6c48d8",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261215095626b097da279a6c48d8",
+  "usage": {
+    "completion_tokens": 403,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2350,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2753
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : La capture montre le hub « Cybersecurity glossary » de Harch Security, avec un bandeau d'annonce NIST IR 8547, une navigation et fil d'Ariane, un grand titre avec sous-titre « Plain definitions of the terms this industry runs on. », deux boutons d'action (Request a demo, Resources), puis la section « Search a term » (50 termes, 13 familles) avec champ de recherche, rail de lettres A–Z et puces de familles de termes.\n\n2. IMAGE/BANNIÈRE : Aucune image ou bannière illustrée n'est présente sur cette capture (le bandeau supérieur est purement textuel) ; rien à évaluer.\n\n3. INTERACTIONS VISIBLES : bandeau d'annonce avec lien « read the standards ↗ » et bouton de fermeture (×) ; logo Harch Security ; sélecteur FR ; icône accessibilité ; bouton « GET STARTED » ; icône recherche ; menu hamburger ; fil d'Ariane (Home / Resources / Cybersecurity glossary) ; boutons « Request a demo » et « Resources » avec flèches ; champ de recherche « Search a term… » ; rail de lettres (·, A, B, C, D, E, F, H, I, M, N, O, P, R, S, T, V, W, X, Z) ; puces de familles avec compteurs (ALL 50, ACCESS 3, APPLICATION 2, ARCHITECTURE 3, CLOUD 5, CONCEPT 1, CRYPTOGRAPHY 6, DATA 1, ENDPOINT 2, FRAMEWORK 2, IDENTITY, NETWORK, OPERATIONS, THREAT partiellement visibles) ; boutons flottants partage et aide (?) en bas à droite.\n\n4. INTÉGRITÉ : AUCUNE.\n\n5. VERDICT : PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797299823,
+  "id": "202612150956568c9c1510195a4859",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612150956568c9c1510195a4859",
+  "usage": {
+    "completion_tokens": 427,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2130,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2557
+  }
+}

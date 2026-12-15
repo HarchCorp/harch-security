@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : la capture montre la page de service « Managed Detection & Response (MDR) » de Harch Security avec un bandeau d'avis NIST en haut, un grand titre, la baseline « 24/7 monitoring, investigation and response — without building a SOC », les boutons « Contact us » et « See all services », un sommaire latéral à droite et un encadré « STATUS » en bas.\n\n2. IMAGE/BANNIÈRE : aucune image ou bannière illustrée n'est présente sur la portion visible ; seule une pastille verte décorative (« ■ SERVICES ») et le logo apparaissent, tous deux nettement rendus.\n\n3. INTERACTIONS VISIBLES :\n- Lien « read the standards ↗ » et croix de fermeture (×) du bandeau d'avis\n- Bouton « GET STARTED », icône recherche, icône menu hamburger\n- Sélecteur de langue « FR » et icône accessibilité (soleil)\n- Fil d'Ariane cliquable (Home / Services)\n- Badge « ≈ 2 MIN READ » (informatif)\n- Boutons « Contact us ↘ » et « See all services ↘ »\n- Sommaire latéral : « The line, 24/7 » (actif), « The engagement canvas », « Engagement scope », « Deliverables », « Engagement model », « Frequently asked questions »\n- Boutons flottants en bas à droite : partage et « ? »\n\n4. INTÉGRITÉ :\n- La ligne du sommaire « The engagement canvas » est coupée sur deux lignes, légèrement plus resserrée que les autres entrées — ACCEPTABLE.\n- Dans l'encadré STATUS, le texte « round-the-clock coverage becomes effective » s'arrête très près du bord droit du viewport avant de repasser à la ligne — ACCEPTABLE.\n- Sinon : AUCUNE autre anomalie constatée.\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797299178,
+  "id": "20261215094610a82eab6e0c7049d0",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261215094610a82eab6e0c7049d0",
+  "usage": {
+    "completion_tokens": 433,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2154,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2587
+  }
+}

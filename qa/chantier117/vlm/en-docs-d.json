@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : La capture montre la page « Documentation » de Harch Security à 1440px, avec un bandeau d'avis NIST IR 8547 en haut, un fil d'Ariane, un grand titre « Documentation », une introduction listant les interfaces publiques documentées et deux boutons d'action (« Open the scan page », « Read the proof dossier »).\n\n2. IMAGE/BANNIÈRE : Aucune image ou bannière illustrée n'est présente ; seul un bandeau texte (ADVISORY) noir en haut, bien rendu, avec lien « read the standards ↗ » lisible et bouton de fermeture ×.\n\n3. INTERACTIONS VISIBLES :\n   - Bandeau ADVISORY : lien « read the standards ↗ » et bouton fermeture ×\n   - Header : logo, sélecteur de langue « FR », icône (astérisque/soleil), bouton « GET STARTED », icône recherche, icône menu hamburger\n   - Fil d'Ariane : liens « Home / Resources / Documentation »\n   - Badge « ≈ 4 MIN READ »\n   - Boutons « Open the scan page ↘ » et « Read the proof dossier ↘ »\n   - Boutons flottants en bas à droite : partage et aide « ? »\n   - Contenu visible : section « GET /api/scan — the free TLS scan » avec son paragraphe descriptif et un paragraphe sur le paramètre host (le reste du contenu évoqué — autres points d'API, évaluation PQC, CBOM, preuves — n'est pas visible dans la capture)\n\n4. INTÉGRITÉ :\n   - Le texte du dernier paragraphe visible est coupé au bord inférieur du viewport (« timeout, classifies what the handshake announces against a published knowledge base, and returns… » tronqué) — ACCEPTABLE (simple recadrage du viewport, la suite de la page existe en scroll).\n   Sinon : AUCUNE autre anomalie localisée.\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797299838,
+  "id": "202612150957092d88c3e6b3ec46a3",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612150957092d88c3e6b3ec46a3",
+  "usage": {
+    "completion_tokens": 460,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2153,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2613
+  }
+}

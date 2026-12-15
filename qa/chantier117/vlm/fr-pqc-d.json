@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : La capture montre la page « Centre de connaissances — Préparation post-quantique » de Harch Security avec un bandeau d'alerte IR 8547 du NIST (RSA et ECC dépréciées après 2030, interdites après 2035), un grand titre, un paragraphe d'introduction, deux boutons d'action (« Scanner un point de terminaison TLS — gratuit », « Évaluation PQC — tarifs publiés »), une image de puce quantique à droite et le début de la section « Une référence d'ingénierie, construite sur des sources publiées ».\n\n2. IMAGE/BANNIÈRE : Oui, une image illustrée (puce/circuit en angle cardinal sur fond rouge) est présente à droite du titre ; elle est bien incrustée, recadrage propre, aucun débordement ni pixelisation visible, aucun texte par-dessus.\n\n3. INTERACTIONS VISIBLES : lien « lire les normes » dans le bandeau, bouton de fermeture « × » du bandeau, bascule de langue « EN », icône accessibilité, bouton « DÉMARRER », icône recherche, icône menu hamburger, bouton « Scanner un point de terminaison TLS — gratuit ↘ », bouton « Évaluation PQC — tarifs publiés ↘ », et deux boutons flottants en bas à droite (partage et aide « ? »).\n\n4. INTÉGRITÉ : AUCUNE anomalie détectée sur les sections visibles ; le contenu est intégralement en français (seule la bascule « EN » est un sélecteur de langue, pas du contenu).\n\nVERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797299164,
+  "id": "202612150945562bf28f5f89474c61",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612150945562bf28f5f89474c61",
+  "usage": {
+    "completion_tokens": 384,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2160,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2544
+  }
+}

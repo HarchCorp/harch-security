@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : la capture montre la page « Méthode » de Harch Security en mobile, avec un bandeau d'information NIST en haut, l'en-tête avec logo et actions (EN, étoile, DÉMARRER, menu), puis le titre « Notre manière de travailler, par écrit », un paragraphe d'introduction et deux boutons (« Nous contacter », « Voir tous les services »), le tout suivi du début d'un paragraphe explicatif.\n\n2. IMAGE/BANNIÈRE : aucune image ou bannière illustrée n'est présente dans cette capture ; la page est typographique, sans problème d'incrustation à signaler.\n\n3. INTERACTIONS VISIBLES : lien « lire les normes ↗ » dans le bandeau supérieur ; bouton de fermeture « × » du bandeau ; sélecteur de langue « EN » (langue cible, motif standard) ; icône étoile ; bouton « DÉMARRER » ; bouton de menu hamburger ; boutons « Nous contacter ↗ » et « Voir tous les services ↗ » ; barre d'action fixe en bas avec « SCAN TLS GRATUIT » et « DÉMARRER » (chrome de conversion standard).\n\n4. INTÉGRITÉ : aucun débordement horizontal ni texte tronqué ; le paragraphe du bas est partiellement recouvert par la barre d'action fixe en fin de défilement, ce qui est le comportement standard documenté du chrome — ACCEPTABLE. Sinon : AUCUNE autre anomalie.\n\n5. VERDICT : VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797299800,
+  "id": "20261215095634f8aedc4e95d84a09",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261215095634f8aedc4e95d84a09",
+  "usage": {
+    "completion_tokens": 364,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1008,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1372
+  }
+}

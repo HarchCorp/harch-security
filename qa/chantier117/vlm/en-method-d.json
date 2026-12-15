@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : La capture montre la page « Method » de Harch Security avec un bandeau d'avis NIST IR 8547, un en-tête avec logo et navigation (FR, GET STARTED, recherche, menu), puis un hero « How we work, written down » avec sous-titre explicatif et deux CTA (« Contact us » et « See all services »), suivis d'un paragraphe d'introduction et du début de section « The five phases of an engagement ».\n\n2. IMAGE/BANNIÈRE : Aucune image ou bannière illustrée n'est présente ; la page est typographique (texte sur fond clair), sans pixelisation ni problème d'incrustation à signaler.\n\n3. INTERACTIONS VISIBLES : bandeau d'avis avec lien « read the standards ↗ » et bouton de fermeture (×) ; bouton « GET STARTED » ; lien/toggle « FR » ; icône accessibilité/contraste ; icône de recherche ; bouton menu hamburger ; boutons « Contact us ↗ » et « See all services ↗ » ; boutons flottants en bas à droite (partage/upload et aide « ? ») ; lien texte (paragraphe d'intro, non cliquable visiblement).\n\n4. INTÉGRITÉ : AUCUNE.\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797299777,
+  "id": "202612150956129f45663785594bb9",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612150956129f45663785594bb9",
+  "usage": {
+    "completion_tokens": 309,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2161,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2470
+  }
+}

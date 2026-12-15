@@ -106,7 +106,7 @@ ALT_IMG = {
     "blog-passi-verify.webp": ("Technicians inspecting equipment together", "Techniciens inspectant un équipement ensemble"),
     "blog-ransomware.webp": ("Tape library racks for data backup", "Bibliothèque de bandes pour la sauvegarde des données"),
     "blog-rsa-hides.webp": ("Macro of a motherboard and electronic components", "Macro d'une carte mère et de composants électroniques"),
-    "blog-zero-trust.webp": ("Symmetric data center corridor", "Couloir symétrique d'un centre de données"),
+    "blog-zero-trust.webp": ("Bank vault door, close-up of the locking mechanism", "Porte de coffre-fort bancaire, gros plan sur le mécanisme de verrouillage"),
     "band-join.jpg": ("Modern office lounge, shared workspace", "Espace de repos d'un bureau moderne, espace partagé"),
     "careers-hero.jpg": ("Developer focused at a workstation", "Développeur concentré à son poste de travail"),
     "company-about.jpg": ("Modern workspace with desktop computer", "Espace de travail moderne avec ordinateur fixe"),
@@ -114,9 +114,6 @@ ALT_IMG = {
     # chantier 113 Wave B — 2 héros Tier 2 neufs (crypto-intelligence, hub PQC)
     "crypto-hero.jpg": ("Enigma cipher machine, rotors and plugboard close-up", "Machine de chiffrement Enigma, rotors et tableau de connexions en gros plan"),
     "pqc-hero.jpg": ("NIST gold ion-trap chip, macro photograph", "Puce dorée de piège à ions du NIST, photographie macro"),
-    "lib-rackbay.jpg": ("Dense server rack bay with status LEDs", "Dense baie de serveurs aux LED d'état"),
-    "lib-aisle-b.jpg": ("Data center aisle with racks and ceiling light", "Allée de centre de données, baies et plafonnier"),
-    "lib-aisle-c.jpg": ("Dark server aisle with status LEDs", "Allée de serveurs sombre aux LED d'état"),
     # chantier 113 — Wave A (home) : 3 photographies réelles neuves + wide NIST
     "interlude-quantum.jpg": ("Technicians installing an IBM Quantum System One cryostat", "Techniciens installant un cryostat IBM Quantum System One"),
     "interlude-cabling.jpg": ("Black server rack being cabled, bundles of gray cables", "Baie de serveurs noire en cours de câblage, faisceaux de câbles gris"),
@@ -2170,7 +2167,10 @@ def render_solution(loc, s):
 
 def render_industries_hub(loc):
     ui = C.UI[loc]
-    ind_rows = [(i[loc]["title"], "profiled" if loc == "en" else "profilé") for i in INDUSTRIES[:7]]
+    # chantier 117 : la tranche [:7] contredisait la ligne de preuve
+    # « 9 sectors » (le VLM lisait « 9 annoncés, 7 visibles, coupés au
+    # bord ») — la console liste les 9 secteurs profilés, comme annoncé.
+    ind_rows = [(i[loc]["title"], "profiled" if loc == "en" else "profilé") for i in INDUSTRIES]
     # v25 : conversion du hub secteurs = le scan gratuit (ACIDE).
     scan_l = "Free TLS scan" if loc == "en" else "Scan TLS gratuit"
     body = hero(loc, "Industries" if loc == "en" else "Secteurs", C.UI[loc]["nav"]["industries"],

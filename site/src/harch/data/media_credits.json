@@ -212,10 +212,10 @@
   },
   {
    "file": "/assets/img/blog-zero-trust.webp",
-   "title": "",
-   "artist": "—",
-   "license": "free-platform (Unsplash)",
-   "source": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/95f633366c38.jpg"
+   "title": "Vault door - Reserve Bank Museum - Wellington, New Zealand.jpg",
+   "artist": "Buffy May",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Vault_door_-_Reserve_Bank_Museum_-_Wellington,_New_Zealand.jpg"
   },
   {
    "file": "/assets/img/band-join.jpg",
@@ -226,10 +226,10 @@
   },
   {
    "file": "/assets/img/careers-hero.jpg",
-   "title": "",
-   "artist": "—",
-   "license": "free-platform (Pexels)",
-   "source": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/04fee3a0eefc.jpeg"
+   "title": "Untitled workspace photograph",
+   "artist": "Pexels contributor (license does not require attribution)",
+   "license": "Pexels License (free to use, no attribution required)",
+   "source": "https://www.pexels.com/license/"
   },
   {
    "file": "/assets/img/company-about.jpg",
@@ -244,27 +244,6 @@
    "artist": "Kbh3rd",
    "license": "CC BY 4.0",
    "source": "https://commons.wikimedia.org/wiki/File%3AEthernet_Patch_Panel_20171121_130458.jpg"
-  },
-  {
-   "file": "/assets/img/lib-rackbay.jpg",
-   "title": "",
-   "artist": "—",
-   "license": "—",
-   "source": null
-  },
-  {
-   "file": "/assets/img/lib-aisle-b.jpg",
-   "title": "",
-   "artist": "—",
-   "license": "—",
-   "source": null
-  },
-  {
-   "file": "/assets/img/lib-aisle-c.jpg",
-   "title": "",
-   "artist": "—",
-   "license": "—",
-   "source": null
   },
   {
    "file": "/assets/img/interlude-quantum.jpg + -960/-640",

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : Page hub « Industries » de Harch Security avec un grand titre à gauche, un sous-titre « Security shaped by sector… », deux boutons d'action (Free TLS scan, See all solutions) et à droite un panneau sombre listant les secteurs profilés (Financial Services à Small & Medium Business), sous un bandeau d'avis NIST IR 8547.\n\n2. IMAGE/BANNIÈRE : Aucune image ou bannière illustrée ; la page repose sur une composition typographique et un panneau de texte, aucun défaut d'incrustation observable.\n\n3. INTERACTIONS VISIBLES : bouton « GET STARTED » ; boutons de recherche et de menu (icônes loupe et hamburger) ; sélecteur de langue « FR » ; bouton fermeture « × » du bandeau d'avis ; lien « read the standards ↗ » ; boutons « Free TLS scan » et « See all solutions » avec flèches ↘ ; entrées de la liste « Sectors profiled » (Financial Services, Healthcare, Public Sector, Retail & E-Commerce, Manufacturing, Energy & Utilities, Education, Transportation & Logistics, Small & Medium Business) ; boutons flottants partage (icône flèche montante) et aide « ? ».\n\n4. INTÉGRITÉ :\n   - « Small & Medium Business » (dernier secteur du panneau) coupé par le bord bas du viewport — ACCEPTABLE (recadrage de capture, contenu vraisemblablement continu au scroll).\n   - Dans le bandeau d'avis, le lien « read the standards ↗ » est collé directement à la phrase sans espace visible après « 2035 » — ACCEPTABLE.\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797300243,
+  "id": "20261215100355d3fae6f722c14eb9",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261215100355d3fae6f722c14eb9",
+  "usage": {
+    "completion_tokens": 387,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2132,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2519
+  }
+}

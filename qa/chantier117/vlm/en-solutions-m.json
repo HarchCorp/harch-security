@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : capture 390px du hub « Solutions » de Harch Security — bandeau noir NIST IR 8547 en haut, en-tête avec logo, sélecteur FR et « GET STARTED », titre « Outcomes that hold, across the whole estate. », paragraphe d'introduction, CTA « Request a conversation » et « Learn more », puis le début d'une carte « STATUS / Scoped engagements — program shape », avec la barre d'action fixe FREE TLS SCAN / GET STARTED en bas.\n\n2. IMAGE/BANNIÈRE : aucune image ou bannière illustrée sur cette portion de page ; seule une pastille verte décorative (■) précède le label « SOLUTIONS », bien rendue.\n\n3. INTERACTIONS VISIBLES : lien « read the standards ↗ » et croix de fermeture du bandeau ; sélecteur de langue « FR » ; bouton étoile/favori ; « GET STARTED » (en-tête) ; menu hamburger ; CTA « Request a conversation » avec flèche ↘ ; CTA « Learn more » avec flèche ↘ ; carte « STATUS » (début de section) ; barre fixe « FREE TLS SCAN » et « GET STARTED ».\n\n4. INTÉGRITÉ : AUCUNE — l'empilement est vertical propre, aucun débordement horizontal ; le texte « program. Engagements are delivered… » coupé en bas de carte est simplement recouvert par la barre d'action fixe standard (chrome de conception, contenu défilant au-dessus, non une anomalie) — ACCEPTABLE.\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797299808,
+  "id": "20261215095641bbe91226a5d84755",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261215095641bbe91226a5d84755",
+  "usage": {
+    "completion_tokens": 364,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 996,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1360
+  }
+}

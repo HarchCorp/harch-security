@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : Capture mobile de la page « Post-quantum readiness » de Harch Security, montrant une bannière d'annonce NIST IR 8547, l'en-tête avec logo et boutons FR/GET STARTED, un titre H1, un paragraphe d'introduction, deux boutons d'action (scan TLS gratuit, évaluation PQC) et le début d'une image illustrée, avec la barre d'action fixe en bas.\n\n2. IMAGE/BANNIÈRE : Une image illustrée (carte électronique/circuit micro-ondes, photographie avec fond brun-orange) est présente en bas de page ; elle est bien cadrée, nette, sans pixelisation ni débordement latéral.\n\n3. INTERACTIONS VISIBLES : Bouton de fermeture « × » de la bannière, lien « read the standards ↗ », bouton grille (9 points), sélecteur de langue « FR », bouton étoile, bouton « GET STARTED », bouton menu hamburger, lien/bouton « Scan a TLS endpoint — free ↘ », bouton « PQC assessment — published fees ↘ », barre fixe bas « FREE TLS SCAN » / « GET STARTED ».\n\n4. INTÉGRITÉ : AUCUNE. (La barre fixe recouvrant le bas et le bouton « EN » non visible — ici « FR » affiché — relèvent du chrome standard.)\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797299829,
+  "id": "20261215095703e7840c490ad441b2",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261215095703e7840c490ad441b2",
+  "usage": {
+    "completion_tokens": 330,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1005,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1335
+  }
+}
