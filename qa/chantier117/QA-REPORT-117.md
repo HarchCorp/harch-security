@@ -111,3 +111,22 @@ des FAB · 0 débordement horizontal sur toutes les pages mesurées.
   récapitulative est ajoutée avec celle du 117.
 
 ## Verdict : PASS (déploiement autorisé, preuves §5)
+
+## 7. Preuves d'acceptance live (post-push a7a5ec0)
+
+Déploiement Vercel confirmé sur harchsecurity.tech :
+- `/en/blog` 200 — alt « Bank vault door, close-up of the locking mechanism »
+  servi en production ; l'asset couverture répond 200 (123 522 octets —
+  taille exacte du fichier remplacé) ;
+- `/en/industries` 200 — la console liste les 9 secteurs en production
+  (Transportation & Logistics et Small & Medium Business désormais présents),
+  cohérente avec la ligne de preuve « 9 sectors » ;
+- `/en/media-credits` — les trois lignes « — / — / — » (lib-*) ont disparu ;
+- VLM live : blog PASS (« coffre-fort propre : aucun filigrane Unsplash,
+  bien intégré, aucun défaut ») ; industries : 9 secteurs listés, contraste
+  « très lisible » — la 9e ligne sous le pli à 900 px est un artefact de
+  capture (mesuré : dernière rangée ENTIÈRE dans le panneau, bas de console
+  927 px < bas de hero 978 px, 0 débordement) ;
+- 0 erreur console sur les captures live.
+
+**Verdict live : PASS.**
