@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit QA visuel — Harch Security (1280×900)\n\n## Image 1 — Tableau de bord « Your estate » (Compte Recensement)\n\n### a) Corrections visibles et lisibles ?\n- **Bandeau de synthèse : OUI ✅** — Les 4 métriques sont présentes, alignées sur une rangée séparées par des filets verticaux : `5 / HOSTS IN YOUR ESTATE`, `38 d / SOONEST EXPIRY`, `5/5 / QUANTUM-VULNERABLE (MEASURED)`, `4/5 / NEGOTIATE THE PQ HYBRID`. Libellés lisibles, chiffres en gras, bon contraste, pas de troncature.\n- **Formulaire d'ajout de hosts : NON VISIBLE ❌** — Aucun champ/formulaire n'apparaît. La zone sous le bandeau (y≈745 → 900) est **vide**, alors qu'un formulaire placé « adjacent » devrait y être au moins partiellement visible (~150 px disponibles). S'il existe, il est repoussé trop bas.\n- **Compteur « 5/5 — the next host opens a block » : NON VISIBLE ❌**\n- **Mur de conversion : NON VISIBLE ❌**\n\n### b) Défauts visuels restants\n- Espace vide anormalement important (~150 px) entre le bandeau de synthèse et le bas du viewport — incohérent avec un formulaire « adjacent ».\n- Pas de troncature, chevauchement ni problème de contraste sur les éléments effectivement rendus (bandeau, hero, CTA « Add hosts » propres).\n\n### c) Verdict : **FAIL**\nLe bandeau de synthèse est conforme, mais **3 des 4 corrections attendues ne sont ni visibles ni vérifiables** dans la capture, et le vide sous le bandeau suggère qu'elles ne sont pas adjacentes au formulaire comme spécifié.\n\n---\n\n## Image 2 — Page scanner Post-Quantum TLS\n\n### a) Corrections visibles et lisibles ?\n- **Bloc « SAVE THE ESTATE » : NON VISIBLE ❌** — La capture montre le bloc VERDICT (encadré, lisible : « Quantum-vulnerable public-key cryptography in use » + paragraphe explicatif), mais **aucun bloc SAVE THE ESTATE n'apparaît entre le verdict et le bas du viewport**. Le verdict se poursuit jusqu'au bord bas (« handshake from today. ») et la capture s'arrête là. Le bloc est soit absent, soit placé après le tableau des findings (donc mal positionné), soit trop bas — dans tous les cas **la correction demandée n'est pas vérifiable dans cette capture**.\n- Autres éléments (hero, tabs SINGLE HOST / ESTATE, input hostname, CTA « Scan this host », notes) : corrects.\n\n### b) Défauts visuels restants\n- Le texte du verdict touche le bord bas du viewport (acceptable — coupe délibérée).\n- Pas de chevauchement ni défaut de contraste sur le reste ; largeur du bloc verdict (~595 px) laisse une colonne droite vide, mais c'est cohérent avec la maquette.\n\n### c) Verdict : **FAIL**\nLa reposition du bloc « SAVE THE ESTATE » juste après le verdict n'est **pas démontrée** par la capture : il faudrait une capture pleine page ou plus profonde pour valider le placement.\n\n---\n\n## Synthèse\n\n| Image | Correction principale vérifiable | Verdict |\n|---|---|---|\n| 1 — Your estate | Bandeau ✅ / formulaire, compteur, mur ❌ | **FAIL** |\n| 2 — Scanner | Bloc SAVE THE ESTATE non visible | **FAIL** |\n\n**Recommandation** : refournir deux captures — Image 1 pleine hauteur (ou jusqu'au mur de conversion) ; Image 2 incluant la zone sous le verdict jusqu'au tableau des findings pour prouver l'ordre verdict → SAVE THE ESTATE → findings.",
+        "reasoning_content": "Image 1: bandeau de synthèse visible ✓. Mais les éléments demandés: formulaire d'ajout, compteur \"5/5 — the next host opens a block\", mur de conversion — non visibles dans la capture (elle est limitée au premier écran, mais le bandeau de synthèse est censé être APRÈS corrections, or ces éléments devraient apparaître sous le bandeau... le viewport coupe à ~900px, bandeau finit ~745. Le formulaire d'ajout devrait suivre juste après; la capture s'arrête à 900, espace vide 745-900. On ne voit ni formulaire ni compteur ni mur — soit ils sont plus bas (hors viewport, acceptable?), soit absents. Consigne: ne pas signaler coupés par bord bas. Mais il y a ~150px de vide entre le bandeau et le bas — si le formulaire était juste après, il devrait être partiellement visible. Sa borderline. Le verdict peut être PARTIEL: bandeau visible mais les autres éléments attendus non vérifiables/absents → FAIL ou PASS conditionnel.\n\nImage 2: bloc \"SAVE THE ESTATE\" attendu juste après verdict, avant findings. Verdict visible, mais aucun bloc SAVE THE ESTATE visible avant la coupure basse — le verdict se poursuit jusqu'au bas du viewport, donc le bloc pourrait être en dessous. Mais verdict text est coupé au bord bas (\"handshake from today.\" touche le bord — c'est le bord bas, ok). Le bloc SAVE THE ESTATE ne peut pas être vérifié → FAIL/insuffisant? Strict: les corrections ne sont pas vérifiables dans la capture → FAIL de vérification.\n\nRédiger audit strict.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797828599,
+  "id": "2026122112493762f139d993b640cc",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026122112493762f139d993b640cc",
+  "usage": {
+    "completion_tokens": 1253,
+    "completion_tokens_details": {
+      "reasoning_tokens": 368
+    },
+    "prompt_tokens": 3292,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 4545
+  }
+}

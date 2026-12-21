@@ -57,6 +57,11 @@ SCAN_PAGE = {
    next_t="This endpoint is one surface. The estate is the risk.",
    next_d="A full PQC exposure assessment inventories every authorized perimeter — certificates, algorithm usages, code, dependencies — against the same NIST IR 8547 schedule. Fixed published fees.",
    next_b="Book the assessment",
+   # CHANTIER 118 — la falaise naturelle : « Sauver ce parc » (étape 3 du chemin)
+   save_k="SAVE THE ESTATE",
+   save_t="One host scanned. Your estate has more than one.",
+   save_d="The Census account keeps your hosts, their expiry countdowns and their post-quantum verdicts — first 5 hosts free, forever, no credit card.",
+   save_b="Save this estate",
    estate_single="Single host",
    estate_multi="Estate — up to 5 hosts",
    estate_label="One hostname per line (up to 5)",
@@ -133,6 +138,11 @@ SCAN_PAGE = {
    next_t="Ce point de terminaison n'est qu'une surface. Le risque, c'est le parc.",
    next_d="L'évaluation d'exposition PQC complète inventorie chaque périmètre autorisé — certificats, usages d'algorithmes, code, dépendances — au regard du même calendrier NIST IR 8547. Tarifs fixes, publiés.",
    next_b="Réserver l'évaluation",
+   # CHANTIER 118 — la falaise naturelle : « Sauver ce parc » (étape 3 du chemin)
+   save_k="SAUVER LE PARC",
+   save_t="Un hôte scanné. Votre parc en a plus d'un.",
+   save_d="Le Compte Recensement garde vos hôtes, leurs comptes à rebours d'expiration et leurs verdicts post-quantiques — 5 premiers hôtes gratuits, pour toujours, sans carte.",
+   save_b="Sauver ce parc",
    estate_single="Hôte unique",
    estate_multi="Parc — jusqu'à 5 hôtes",
    estate_label="Un nom d'hôte par ligne (jusqu'à 5)",

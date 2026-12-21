@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit QA visuel — \"Your estate\" (Compte Recensement, Harch Security)\n\n## Image 1 — Zone \"Add hosts\" + mur de conversion\n\n**a) Rendu et lisibilité**\n- Rendu général propre : bandeau ADVISORY, header, fil d'Ariane, titre H1, boutons \"Add hosts\" / \"How the account works\" — rien de tronqué ni chevauché.\n- **Problème majeur : le contenu demandé est absent.** Aucun formulaire \"Add hosts\", aucun mur de conversion \"Your 6th host opens a block (€9/month per block of 25 hosts)\". Seule la phrase de pricing statique est visible (\"Free up to 5 monitored hosts — then €9/month per block…\").\n- La bande de stats (5 hôtes / 38 d / 5/5 / 4/5) est coupée en bas de capture — acceptable pour un scroll, mais rien en dessous n'est exploré.\n\n**b) Typographie / contrastes**\n- Bonne hiérarchie : mono pour les labels/eyebrows, sans-serif pour le corps. Contrastes OK (jaune-vert sur noir du bandeau, bouton lime \"Add hosts\" lisibles).\n- Point mineur : contraste du lien \"read the standards ↗\" (vert sur noir) un peu faible mais acceptable.\n\n**Verdict : ❌ FAIL** — le formulaire \"Add hosts\" et le mur de conversion ne sont pas rendus/présents dans la capture.\n\n---\n\n## Image 2 — Tableau du parc + score de parc\n\n**a) Rendu et lisibilité**\n- **Image 1 et Image 2 sont strictement identiques** (même viewport, même position de scroll, pixel pour pixel). Le défilement réel n'a pas eu lieu entre les deux captures.\n- **Le tableau des 5 hôtes est absent** : pas de comptes à rebours d'expiration, pas de verdicts, pas de colonne X25519MLKEM768 / PQ-hybrid.\n- **Le score de parc est absent** — seuls les 4 KPI partiels (5 / 38 d / 5/5 / 4/5) apparaissent, tronqués en bas du viewport.\n\n**b) Typographie / contrastes**\n- Cohérent avec l'image 1 (même rendu, puisque même capture). Aucun défaut typographique nouveau à signaler — mais rien du contenu demandé à évaluer.\n\n**Verdict : ❌ FAIL** — capture dupliquée de l'image 1 ; ni le tableau du parc ni le score de parc ne sont visibles.\n\n---\n\n## Image 3 — Section Exports\n\n**a) Rendu et lisibilité**\n- Les trois cartes d'export sont rendues et alignées : **Calendar alerts (.ics)**, **Estate CSV**, **Estate file (JSON)**, avec boutons ↘ et descriptions lisibles, aucune troncature dans les cartes.\n- Bouton **Import ↘** présent et lisible.\n- Encart \"Where your estate lives — said plainly\" rendu avec bordure gauche et lien mono en bas.\n- Régressions à corriger :\n  1. **Le header sticky flotte en position intermédiaire** (~y=80) sur un fond coupé, avec un bloc noir tronqué au-dessus — artefact de capture/scroll qui donne un rendu \"cassé\" en haut de page.\n  2. **Chevauchement partiel** : les boutons flottants (partage ↑, ?, ↑) recouvrent le bord droit du paragraphe ; le texte \"who opened\" / \"when it does.\" arrive au ras du bord droit de la colonne — margin de sécurité insuffisante côté droit.\n\n**b) Typographie / contrastes**\n- Corps mono lisible, contrastes corrects. Hiérarchie H2 \"Exports\" cohérente avec le H1 de la page. Le texte du lien mono en bas de l'encart est très clair (gris clair) mais reste déchiffrable — acceptable.\n\n**Verdict : ⚠️ PASS avec réserves** — contenu présent et lisible, mais artefact de header flottant + chevauchement des boutons flottants avec le texte à corriger.\n\n---\n\n## Synthèse\n\n| Image | Contenu demandé | Verdict |\n|---|---|---|\n| 1 — Add hosts + mur de conversion | Absent | ❌ FAIL |\n| 2 — Tableau parc + score | Absent (dupliqué de l'img 1) | ❌ FAIL |\n| 3 — Exports | Présent, 2 défauts mineurs | ⚠️ PASS (réserves) |\n\n**Actions prioritaires :** refaire les captures 1 et 2 avec un scroll réel atteignant le formulaire/mur de conversion puis le tableau des hôtes ; corriger le header sticky en position intermédiaire et ajouter un padding droit pour éviter le chevauchement des boutons flottants avec le texte.",
+        "reasoning_content": "Three images: Image 1 and 2 are identical (hero + stats strip), no \"Add hosts\" form, no conversion wall, no host table visible. Image 3 shows exports section, but no sticky header issue — header appears duplicated/positioned oddly (header at y~80, below cropped content — actually it's a sticky header captured mid-scroll, fine). Image 3 issues: text overlapping floating buttons? The paragraph at right edge — \"founder sees who opened\" appears truncated at right edge? Line wraps fine. Floating help buttons overlap text? They sit at right margin, possibly overlapping paragraph edge (\"who opened\" cut). Also image 3 header floats over content cropped above — top shows black bar cut off. Verdicts: Img1 FAIL (requested content missing), Img2 FAIL, Img3 mostly PASS with minor notes.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797828695,
+  "id": "20261221125112c7f3c5a2e2f54a6f",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261221125112c7f3c5a2e2f54a6f",
+  "usage": {
+    "completion_tokens": 1285,
+    "completion_tokens_details": {
+      "reasoning_tokens": 174
+    },
+    "prompt_tokens": 4780,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 6065
+  }
+}

@@ -11,6 +11,7 @@ import site_data_solutions as SOL
 import site_data_services as SRV
 import site_data_glossary as GL
 import site_data_method as METHOD
+import site_data_offers as OFF  # chantier 118 — CENSUS + THE_PATH (la carte A→Z)
 import viz88 as V88          # chantier 88 — instruments visuels des familles
 import site_data_f88 as F88  # chantier 88 — actes/chaînes/phases des familles
 
@@ -204,6 +205,9 @@ def _scan_client_js(loc):
         next_k=d.get("next_k", ""), next_t=d.get("next_t", ""),
         next_d=d.get("next_d", ""), next_b=d.get("next_b", ""),
         next_url="/%s/pqc-assessment" % loc,
+        save_k=d.get("save_k", ""), save_t=d.get("save_t", ""),
+        save_d=d.get("save_d", ""), save_b=d.get("save_b", ""),
+        save_url="/%s/account" % loc,
     )
     payload = _json.dumps(strings, ensure_ascii=False)
     js = """
@@ -213,6 +217,17 @@ def _scan_client_js(loc):
   var form = document.querySelector("[data-scan-form]");
   if (!form) return;
   var input = form.querySelector("#scan-host");
+  // CHANTIER 118 — pré-remplissage depuis ?host= (les profils d'hôtes de
+  // l'Index PQC portent le visiteur vers un re-scan en direct de CE site —
+  // la boucle du chemin, étape 9). Nettoyage identique à la soumission.
+  try {
+    var qh = new URLSearchParams(window.location.search).get("host");
+    if (qh && input && !input.value) {
+      input.value = String(qh).trim().toLowerCase()
+        .replace(/^https?:\\/\\//, "").replace(/\\/$/, "")
+        .split(":")[0].split("/")[0];
+    }
+  } catch (e) {}
   var btn = form.querySelector("[data-scan-btn]");
   var out = document.querySelector("[data-scan-results]");
   function esc(s) {
@@ -244,6 +259,19 @@ def _scan_client_js(loc):
       + '<a class="btn btn-acid" href="' + href + '"><span>' + esc(S.next_b) + '</span></a>'
       + '</div>';
   }
+  // CHANTIER 118 — la falaise naturelle : « Sauver ce parc » (étape 3 du chemin,
+  // docs/CHANTIER-118/A2Z-MAP.md). Le scan vient de rendre une valeur réelle ;
+  // la suite logique est de la CONSERVER — compte Recensement, 5 premiers
+  // hôtes gratuits, aucune carte.
+  function renderSave(hosts) {
+    if (!S.save_t) return "";
+    return '<div class="scan-save" data-scan-save>'
+      + '<div class="scan-save-txt"><p class="scan-save-k">' + esc(S.save_k) + '</p>'
+      + '<h3 class="scan-save-t">' + esc(S.save_t) + '</h3>'
+      + '<p class="scan-save-d">' + esc(S.save_d) + '</p></div>'
+      + '<a class="btn btn-acid" href="' + S.save_url + '?hosts=' + encodeURIComponent(hosts.join(",")) + '"><span>' + esc(S.save_b) + '</span></a>'
+      + '</div>';
+  }
   function render(data) {
     var qv = (data.summary && data.summary.quantum_vulnerable) || 0;
     var v = qv > 0 ? {k:S.vq_k, t:S.vq_t, d:S.vq_d, cls:"scan-verdict--qv"} : {k:S.vc_k, t:S.vc_t, d:S.vc_d, cls:"scan-verdict--ok"};
@@ -259,6 +287,7 @@ def _scan_client_js(loc):
     out.innerHTML = '<div class="scan-verdict ' + v.cls + '"><span class="scan-vk">' + esc(v.k) + '</span>'
       + '<h3 class="scan-vt">' + esc(v.t) + '</h3><p class="scan-vd">' + esc(v.d) + '</p></div>'
       + meta
+      + renderSave([data.host])
       + '<table class="scan-table"><caption class="scan-tbl-title">' + esc(S.find_title) + '</caption>'
       + '<thead><tr><th>' + esc(S.th_surface) + '</th><th>' + esc(S.th_value) + '</th><th>' + esc(S.th_verdict) + '</th></tr></thead>'
       + '<tbody>' + rows + '</tbody></table>'
@@ -469,8 +498,11 @@ def _scan_client_js(loc):
     // (ceux qui ont répondu) partent vers l'évaluation.
     var goodHosts = good.map(function (p) { return p.j.host; });
     var nextBlk = qvHosts > 0 ? renderNext(goodHosts, qvHosts, tot) : "";
+    // CHANTIER 118 — la falaise naturelle côté parc : les hôtes scannés partent
+    // vers le compte Recensement (5 premiers gratuits, cf. renderSave).
+    var saveBlk = tot > 0 ? renderSave(goodHosts) : "";
     out.hidden = false;
-    out.innerHTML = badNote + summary + blocks + nextBlk
+    out.innerHTML = badNote + summary + blocks + nextBlk + saveBlk
       + (toks.length ? renderReport({tokens: toks}) : "");
     // jetons du lot, pour le listener délégué
     var holder = document.createElement("i");
@@ -3627,6 +3659,24 @@ def render_get_started(loc):
     scan_l = "Scan one endpoint free" if loc == "en" else "Scanner un point de terminaison"
     body = hero(loc, "Get started" if loc == "en" else "Démarrer", d["title"], d["claim"], u(loc, "/pqc-scan"), scan_l, u(loc, "/contact"), ui["buttons"]["contact"], film="3141207", primary_acid=True)
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
+    # CHANTIER 118 — LE CHEMIN, publié : les dix étapes du parcours que nous
+    # dessinons (docs/CHANTIER-118/A2Z-MAP.md §3). Chaque rangée dit ce que le
+    # visiteur reçoit — le tunnel entier est sur la page, rien n'est caché.
+    _P = OFF.THE_PATH[loc]
+    _prows = []
+    for _i, (_k, _give, _gain, _href) in enumerate(_P["steps"]):
+        _prows.append(
+            '<a class="path-row" href="%s">'
+            '<span class="path-idx">/%02d</span>'
+            '<span class="path-main"><span class="path-k">%s</span>'
+            '<span class="path-give">%s</span>'
+            '<span class="path-gain">%s</span></span>'
+            '<span class="path-arrow" aria-hidden="true">→</span></a>'
+            % (u(loc, _href), _i + 1, esc(_k), esc(_give), esc(_gain)))
+    body += ('<section class="section" id="path"><div class="container">'
+             '<div class="section-head"><h2>%s</h2><p class="lede">%s</p></div>'
+             '<div class="path-list">%s</div></div></section>') % (
+        esc(_P["title"]), esc(_P["sub"]), "".join(_prows))
     # CHANTIER 87 — l'entonoir interactif : quatre questions, une
     # recommandation DÉTERMINISTE (matrice de poids publiée dans la page :
     # chaque réponse porte ses poids, le résultat les recompte — aucun
@@ -3828,7 +3878,70 @@ Allow: /
 # search-bot traffic from burning edge requests on multi-megabyte assets.
 Disallow: /assets/video/
 
+# CHANTIER 118 (GEO) — explicit AI-crawler policy: every assistant crawler
+# is named and allowed. The free scanner IS the marketing machine: being
+# in training corpora AND RAG indexes is worth more than any exclusivity.
+# Full rationale: docs/CHANTIER-118/A2Z-MAP.md §4.1, harch-seo/01 report.
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Perplexity-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+User-agent: Amazonbot
+Allow: /
+User-agent: CCBot
+Allow: /
+User-agent: Meta-ExternalAgent
+Allow: /
+
 Sitemap: https://harchsecurity.tech/sitemap.xml
+"""
+
+# CHANTIER 118 (GEO) — llms.txt à la racine. Rapport 01 : lu par certains
+# agents, ignoré par Google — coût ~0, gain marginal, publié sans illusion.
+# Les faits sont copiables verbatim : prix publiés, calendrier NIST, périmètre
+# défensif, rien n'est stocké d'un scan.
+LLMS_TXT = """# Harch Security
+
+> Free no-signup post-quantum TLS scanner + Census account for certificate
+> expiry monitoring (first 5 hosts free, then EUR 9/month per block of 25
+> hosts) + fixed-fee PQC assessments (Baseline EUR 1,900 / Estate EUR 4,900 /
+> Regulated EUR 12,500, VAT excluded). Bilingual EN/FR. Company: Harch Corp.
+
+Harch Security (harchsecurity.tech) measures cryptographic exposure against
+the published NIST IR 8547 schedule: RSA and ECC are deprecated after 2030
+and disallowed after 2035, at any key size. FIPS 203 (ML-KEM), FIPS 204
+(ML-DSA) and FIPS 205 (SLH-DSA) were published on 2024-08-13. The scanner
+performs one TLS handshake per layer and reads published properties only —
+no probing, no breaking, nothing stored.
+
+Resources:
+- [Free TLS scanner, no signup](https://harchsecurity.tech/en/pqc-scan): live identity + transport verdicts, PQC hybrid key-exchange test (X25519MLKEM768)
+- [Census account — the one account type](https://harchsecurity.tech/en/account): local-vault estate monitoring, .ics calendar alerts, first 5 hosts free
+- [Plans and pricing — every number published](https://harchsecurity.tech/en/pricing)
+- [The Harch PQC Index — measured quarterly, not written](https://harchsecurity.tech/en/pqc-index)
+- [Post-Quantum Exposure Assessment — fixed published fees](https://harchsecurity.tech/en/pqc-assessment)
+- [Method](https://harchsecurity.tech/en/method) / [Platform](https://harchsecurity.tech/en/platform) / [Cybersecurity glossary](https://harchsecurity.tech/en/resources/glossary)
+- [Scanner TLS gratuit en français](https://harchsecurity.tech/fr/pqc-scan)
+
+Quotable facts: every measurement date and methodology is printed on the
+public pages; prices are published, fixed, VAT-excluded; scans store
+nothing.
 """
 
 # (Chantier 45 : constante README morte supprimée — ~40 lignes jamais lues
@@ -3883,6 +3996,8 @@ def main():
     W("index.html", root_redirect())
     W("404.html", render_404())
     W("robots.txt", ROBOTS)
+    # CHANTIER 118 (GEO) — llms.txt servi à la racine, à côté de robots.txt
+    W("llms.txt", LLMS_TXT)
     # Chantier 42 (acquisition) : IndexNow — soumission auto-déclarée des URLs
     # aux moteurs participants (Bing, Yandex, Seznam…), SANS compte : la clé
     # est publique par protocole (le fichier {clé}.txt à la racine prouve la

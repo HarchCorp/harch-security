@@ -33,7 +33,12 @@ fi
 # délibérées (chantier 58 : style guide, référence interne)
 MISSING=0
 while IFS= read -r f; do
-  case "$f" in design-system.html) continue;; esac
+  # Pages noindex délibérées, hors sitemap par design :
+  #   - design-system.html (chantier 58 : référence interne)
+  #   - account.html + account/estate.html (chantier 118 : écrans
+  #     d'application du Compte Recensement — meta robots noindex,follow,
+  #     aucune valeur de contenu public à indexer)
+  case "$f" in design-system.html|account.html|account/estate.html) continue;; esac
   p="/en/${f%.html}"; p="${p%/index}"; [ -z "$p" ] && p="/en"
   grep -q "<loc>https://harchsecurity.tech${p}</loc>\|<loc>https://harchsecurity.tech${p}/</loc>" dist/sitemap.xml || { echo "absente du sitemap : $p"; MISSING=1; }
 done <<< "$EN"
@@ -86,12 +91,14 @@ for u in /en/ /fr/ /en/method /fr/method /en/contact /en/services/mdr \
          /en/blog/morocco-09-08-personal-data-security \
          /fr/blog/morocco-outsourcing-article-12-controls \
          /assets/og-default.png /sitemap.xml /robots.txt \
-         /en/design-system /fr/design-system; do
+         /en/design-system /fr/design-system \
+         /en/pqc-index /fr/pqc-index /en/tls/google.com /fr/tls/lemonde.fr \
+         /en/account /fr/account /en/account/estate /llms.txt; do
   code=$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:$PORT$u")
   if [ "$code" != "200" ]; then echo "URL $u -> $code"; FAIL=1; fi
 done
 kill $SRV 2>/dev/null
-[ "$FAIL" = "0" ] && echo "13/13 URLs OK" || echo "des URLs échouent"
+[ "$FAIL" = "0" ] && echo "22/22 URLs OK" || echo "des URLs échouent"
 
 if [ "$FAIL" = "1" ]; then echo "=== TEST BUILD : ÉCHEC ==="; exit 1; fi
 echo "=== TEST BUILD : OK ==="

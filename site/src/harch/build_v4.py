@@ -49,9 +49,8 @@ import site_data_scan as SCAN
 import build_pqc  # Chantier 54 (reconstruction) — centre de connaissances PQC
 import build_modules as MODULES  # Chantier 84 — modules M1–M4 (v25-modules.md)
 import build_a2z  # Chantier 111-B — pages structurelles A→Z (trust, docs, status…)
-import build_pqc  # Chantier 54 (reconstruction) — centre de connaissances PQC
-import build_modules as MODULES  # Chantier 84 — modules M1–M4 (v25-modules.md)
-import build_a2z  # Chantier 111-B — pages structurelles A→Z (trust, docs, status…)
+import build_account as ACCOUNT   # Chantier 118 — le Compte Recensement (A→Z du cycle de vie)
+import build_pqc_index as PQCIDX  # Chantier 118 — l'Index PQC mesuré + profils d'hôtes
 
 OUT = build_site.OUT
 W = build_site.W
@@ -210,9 +209,37 @@ def render_pqc_scan(loc):
                            for q, a in d["faq"]]}]
     # ---- the scan client script, page-scoped (inline, tiny, no dependencies)
     scan_js = build_site._scan_client_js(loc)
-    return page(loc, "/pqc-scan", d["title"] + BRAND_TAIL[loc],
-                cut(d["claim"] + " " + d["intro"]),
-                body, [("Pricing", "/pricing"), (d["title"], None)],
+    # CHANTIER 118 — SEO/GEO : titre + description branchés sur les requêtes
+    # prioritaires (harch-seo/03 : « tls scanner », « scanner tls gratuit »),
+    # + SoftwareApplication (price 0 — ce que les assistants extraient).
+    if loc == "en":
+        seo_title = "Free TLS scanner — post-quantum readiness check" + BRAND_TAIL[loc]
+        seo_desc = ("Free no-signup TLS scanner: check any public host's certificate "
+                    "expiry, algorithms and post-quantum readiness against the NIST "
+                    "IR 8547 schedule — live, one handshake, nothing stored.")
+    else:
+        seo_title = "Scanner TLS gratuit — vérification post-quantique" + BRAND_TAIL[loc]
+        seo_desc = ("Scanner TLS gratuit sans inscription : vérifiez l'expiration du "
+                    "certificat de n'importe quel hôte public, ses algorithmes et sa "
+                    "préparation post-quantique au calendrier NIST IR 8547 — en direct, "
+                    "une poignée, rien n'est stocké.")
+    _ld_sw = {"@context": "https://schema.org", "@type": "SoftwareApplication",
+              "name": ("Harch Security Post-Quantum TLS Scanner" if loc == "en" else
+                       "Scanner TLS post-quantique Harch Security"),
+              "applicationCategory": "SecurityApplication", "operatingSystem": "Web",
+              "url": "https://harchsecurity.tech%s" % u(loc, "/pqc-scan"),
+              "description": seo_desc,
+              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+              "isAccessibleForFree": True,
+              "publisher": {"@type": "Organization", "name": "Harch Security",
+                            "url": "https://harchsecurity.tech"}}
+    _ld.append(_ld_sw)
+    # CHANTIER 118 — fil d'Ariane corrigé : « Home / Post-quantique / Scan »
+    # (l'ancien « Home / Pricing » sur une page gratuite : contradiction lue
+    # par l'audit VLM du 2026-12-21).
+    return page(loc, "/pqc-scan", seo_title,
+                cut(seo_desc),
+                body, [(C.UI[loc]["nav"]["post_quantum"], "/pqc"), (d["title"], None)],
                 ld=build_site._ld_jsonld(_ld), scene="sahara",
                 extra_script=scan_js)
 
@@ -231,10 +258,31 @@ def render_pricing(loc):
                "Reply within 1 business day", "EN / FR"] if loc == "en" else
               ["Tarifs fixes publiés", "NIST IR 8547 · FIPS 203/204/205",
                "Réponse sous 1 jour ouvré", "EN / FR"])
+    # CHANTIER 118 — LE PREMIER VIEWPORT PRouve LES PRIX (audit VLM 2026-12-21 :
+    # « PUBLISHED FIXED FEES » sans aucun chiffre au premier écran — le hero
+    # plein ecran cachait la grille). La bande de prix vit DANS le hero.
+    cen = OFF.CENSUS[loc]
+    _baseline_price = OFF.PQC_ASSESS[loc]["tiers"][0][1]  # « €1,900 » / « 1 900 € »
+    if loc == "en":
+        _strip = [
+            ("Scanner", "€0", "no signup, no limits, forever"),
+            ("Census account", "0 → €9 /month", "first 5 hosts free, then per block of 25 hosts"),
+            ("Baseline", _baseline_price, "fixed-fee assessment, 3 weeks"),
+        ]
+    else:
+        _strip = [
+            ("Scanner", "0 €", "sans inscription, sans limite, pour toujours"),
+            ("Compte Recensement", "0 → 9 €/mois", "5 premiers hôtes gratuits, puis par bloc de 25"),
+            ("Baseline", _baseline_price, "évaluation à tarif fixe, 3 semaines"),
+        ]
+    _promo = ('<div class="price-strip">%s</div>' % "".join(
+        '<div class="price-strip-cell"><p class="price-strip-k">%s</p>'
+        '<p class="price-strip-n">%s</p><p class="price-strip-d">%s</p></div>'
+        % (esc(k), esc(n), esc(x)) for k, n, x in _strip))
     body = hero(loc, eyebrow, d["title"], d["claim"],
                 u(loc, "/contact") + "?topic=audit", book_b,
                 u(loc, "/get-started"), ui["buttons"]["demo"],
-                film="1085656", primary_acid=True, proof=_proof)
+                film="1085656", primary_acid=True, proof=_proof, promo=_promo)
     # CHANTIER 115 — les trois niveaux à tarif publié montent DANS le
     # premier écran de /pricing : avant, le prix vivait dans un bandeau
     # texte sous le premier repli (audit VLM : « zero prices and zero plan
@@ -262,6 +310,37 @@ def render_pricing(loc):
                 esc("Full scope and terms ↗" if loc == "en" else "Périmètre complet et modalités ↗")))
     tier_grid = '<div class="grid cards tier-grid">%s</div>' % "".join(tier_cells)
     body += section(tiers_t, tier_grid, sub=tiers_s, idattr="tiers")
+    # CHANTIER 118 — LE Compte Recensement : section dédiée, ancre #census
+    # (c'est ici que pointe le mur du 6e hôte — le chemin, étape 7). Prix
+    # publié, privacy dite sans détour, CTA création de compte 60 s.
+    cen_create_b = ("Create my Census account — 60 seconds, no credit card"
+                    if loc == "en" else
+                    "Créer mon Compte Recensement — 60 secondes, sans carte")
+    cen_open_b = ("Open the estate dashboard" if loc == "en"
+                  else "Ouvrir le tableau de bord du parc")
+    inc_html = "".join('<li><b>%s</b><span>%s</span></li>' % (esc(t), esc(x))
+                       for t, x in cen["includes"])
+    census_html = (
+        '<div class="census-band">'
+        '<div class="census-left">'
+        '<p class="offer-k">%s</p>'
+        '<h3 class="offer-t">%s</h3>'
+        '<p class="census-price">%s</p>'
+        '<ul class="census-list">%s</ul>'
+        '<div class="census-cta"><a class="btn btn-acid" href="%s"><span>%s</span></a>'
+        '<a class="text-link" href="%s">%s</a></div>'
+        '</div>'
+        '<div class="census-right">'
+        '<h4>%s</h4><p>%s</p>'
+        '<div class="census-wall"><h4>%s</h4><p>%s</p></div>'
+        '</div></div>') % (
+        esc(cen["eyebrow"]), esc(cen["name"]), esc(cen["price_line"]),
+        inc_html,
+        u(loc, "/account"), esc(cen_create_b),
+        u(loc, "/account/estate"), esc(cen_open_b),
+        esc(cen["privacy_t"]), esc(cen["privacy_d"]),
+        esc(cen["wall_t"]), esc(cen["wall_d"]))
+    body += section(cen["name"], census_html, sub=cen["claim"], idattr="census")
     body += '<section class="section prose-sec"><div class="container"><div class="prose"><p>%s</p></div></div></section>' % esc(d["intro"])
     # ---- Interactive engagement estimator: three chip groups -> recommended model
     if loc == "fr":
@@ -1587,6 +1666,12 @@ new_entries += build_pqc.build()
 # dist/ en fin de build) pour que les nouvelles pages y figurent.
 # ---------------------------------------------------------------------------
 new_entries += build_a2z.build()
+# CHANTIER 118 — les deux nouvelles familles : le Compte Recensement
+# (/account + /account/estate — noindex, zéro entrée sitemap assumée) et
+# l'Index PQC mesuré (+ 80 profils d'hôtes /tls/<hostname>/ — indexés, hreflang
+# via le mécanisme v4 existant).
+new_entries += ACCOUNT.build()
+new_entries += PQCIDX.build()
 
 # ---------------------------------------------------------------------------
 # v8: site search index — scan built pages, extract title + description

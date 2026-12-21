@@ -363,7 +363,14 @@ def scan_host(host, port=443):
 
     subject = dict(x[0] for x in cert.get("subject", ())) if cert.get("subject") else {}
     issuer = dict(x[0] for x in cert.get("issuer", ())) if cert.get("issuer") else {}
-    sans = [v for k, v in (cert.get("subjectAltName") or ({})).get("DNS", [])] if isinstance(cert.get("subjectAltName"), dict) else []
+    # Chantier 118 (fix) : le SAN de getpeercert() est un tuple de paires
+    # (('DNS','a'), ('DNS','b')) — l'ancien accès .get("DNS", []) sur ce
+    # tuple échouait silencieusement → toujours []. Les deux formes gérées.
+    san_raw = cert.get("subjectAltName")
+    if isinstance(san_raw, dict):
+        sans = [v for k, v in (san_raw.get("DNS") or [])]
+    else:
+        sans = [v for k, v in (san_raw or ()) if k == "DNS"]
     qv_count = sum(1 for f in findings if f["quantum_vulnerable"])
     pqc_count = sum(1 for f in findings if f.get("nist") == "pqc_standard")
     # scan-result token (lets the visitor request the report by email; the

@@ -37,7 +37,7 @@ MAX_FIELD = 2000           # per-field cap (message gets more)
 MAX_MSG = 4000
 MIN_FORM_SECONDS = 2.5     # time-trap threshold — matches the client's
                             # pre-check (2500 ms); a fast human still passes
-ALLOWED_TOPICS = {"demo", "audit", "incident", "partner", "other"}
+ALLOWED_TOPICS = {"demo", "audit", "incident", "partner", "signup", "other"}
 ALLOWED_SIZES = {"1-49", "50-249", "250-999", "1000+", "unknown"}
 ALLOWED_WHEN = {"now", "month", "quarter", "explore"}
 ALLOWED_SECTORS_LEN = 64   # free text, capped

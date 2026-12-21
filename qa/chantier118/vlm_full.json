@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit QA visuel — Harch Security\n\n## Image 1 — Page scanner (scan réel de cloudflare.com)\n\n**a) Présence des blocs demandés :**\n\n| Bloc | Statut | Détail |\n|---|---|---|\n| Verdict (QUANTUM-VULNERABLE) | ✅ Présent | Encadré lisible, badge doré, texte complet sans troncature |\n| Bloc « SAVE THE ESTATE » | ✅ Présent | Bien placé entre le verdict et le tableau ; bouton « Save this estate » intact |\n| Tableau des findings | ✅ Présent | 6 lignes (signature, clé publique, cipher suite, TLS 1.3, X25519MLKEM768, expiration) ; badges QUANTUM-VULNERABLE / NO MIGRATION PRESSURE / NO VERDICT lisibles |\n| Bloc « NEXT STEP » | ✅ Présent | Avec CTA « Book the assessment » |\n| Bloc de rapport (« What this scan does not see » / CBOM) | ✅ Présent | Contenu complet, CTA « Open the CBOM explorer » |\n\n**b) Hiérarchie & typographie :**\n- ✅ Hiérarchie claire : titre H1 → verdict → conversion → findings → next step → explicatif → FAQ → footer.\n- ✅ Typographie cohérente (mono pour les badges/valeurs techniques, sans pour les titres), alignements corrects, aucun chevauchement ni troncature détecté.\n- ⚠️ Point mineur : la colonne de contenu scan est étroite (colonne gauche ~50 %) avec un grand vide à droite — intentionnel mais donne une impression de page déséquilibrée ; pas bloquant.\n\n**c) Verdict Image 1 : ✅ PASS**\n\n---\n\n## Image 2 — Tableau de bord « Your estate »\n\n**a) Présence des blocs demandés :**\n\n| Bloc | Statut | Détail |\n|---|---|---|\n| Bandeau 4 métriques | ✅ Présent | 5 hôtes / 38 d / 5-5 quantum-vulnerable / 4-5 PQ hybrid — lisible |\n| Formulaire « Add hosts » | ❌ Absent | Seuls deux boutons CTA en haut (« Add hosts », « How the account works ») ; aucun formulaire d'ajout visible |\n| Compteur « 5/5 — the next host opens a block » | ❌ Absent | Non trouvé sur la page |\n| Mur de conversion (« Your 6th host opens a block », 9 €/mois) | ❌ Absent | Non trouvé |\n| Tableau des 5 hôtes scannés | ❌ Absent | **Énorme zone blanche vide** sous le bandeau de métriques |\n| Score de parc | ❌ Absent | Non trouvé |\n| Exports | ❌ Absent | Aucun bloc export visible |\n\n**b) Hiérarchie & typographie :**\n- Header, bandeau métriques et footer corrects et lisibles.\n- ❌ **Défaut majeur** : le corps de la page est un vide blanc gigantesque (~8000 px) entre le bandeau de métriques et le « Was this page useful ? ». La capture pleine page ne fait qu'aggraver le problème : tout le contenu dynamique attendu (tableau, paywall, formulaire, exports) est absent ou non rendu.\n- ⚠️ Suspect : le « ≈ 3 MIN READ » (badge éditorial d'article) apparaît sur une page de dashboard — probablement un template hérité à tort.\n\n**c) Verdict Image 2 : ❌ FAIL**\n\n---\n\n## Synthèse\n\n| Image | Verdict | Cause principale |\n|---|---|---|\n| 1 — Scanner | **PASS** | Tous les blocs présents, lisibles, sans chevauchement |\n| 2 — Estate | **FAIL** | 6 blocs sur 7 absents ; page quasi vide (données non rendues / hydratation JS échouée ?) |\n\n**Recommandation prioritaire :** investiguer le rendu de la page « Your estate » (contenu dynamique non généré en capture pleine page, ou données de session absentes lors du crawl) et retirer le badge « 3 min read » du template dashboard.",
+        "reasoning_content": "Image 2 is largely empty — the estate dashboard body missing (no form, no counter, no paywall, no hosts table, no exports). FAIL.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797828637,
+  "id": "202612211250185326a99c852e43a9",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612211250185326a99c852e43a9",
+  "usage": {
+    "completion_tokens": 990,
+    "completion_tokens_details": {
+      "reasoning_tokens": 33
+    },
+    "prompt_tokens": 16242,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 17232
+  }
+}

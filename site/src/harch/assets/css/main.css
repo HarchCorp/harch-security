@@ -3609,3 +3609,148 @@ pre{position:relative}
   .mc-table td,.mc-table th{padding:.45rem .5rem}
   .mc-file code{white-space:normal;word-break:break-all}
 }
+
+
+/* ==========================================================================
+   CHANTIER 118 — le chemin, le Compte Recensement, l'Index PQC mesuré.
+   Idiomes existants uniquement : filet acide, labels mono uppercase,
+   tokens papier/encre, bordures hairline. Append-only (règle 91.11).
+   ========================================================================== */
+
+/* — la bande de prix DANS le hero tarifs (l'audit VLM : aucun chiffre au
+   premier viewport — corrigé : trois chiffres, trois noms, zéro scroll) */
+.price-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:var(--hairline);border:1px solid var(--hairline);margin-top:1.4rem}
+.price-strip-cell{background:var(--paper);padding:.9rem 1.1rem;
+  display:grid;gap:.25rem}
+.price-strip-k{font-family:var(--mono);font-size:var(--fs-2xs);
+  text-transform:uppercase;letter-spacing:.12em;color:var(--ink-3);margin:0}
+.price-strip-n{font-family:var(--mono);font-size:1.3rem;font-weight:600;
+  color:var(--ink-1);margin:0}
+.price-strip-d{font-size:var(--fs-xs);color:var(--ink-2);margin:0}
+
+/* — la bande Census sur /pricing#census : deux colonnes, mur visible */
+.census-band{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);
+  gap:2rem;align-items:start}
+.census-price{font-size:1.02rem;font-weight:600;color:var(--ink-1);margin:0 0 .8rem}
+.census-list{list-style:none;margin:0 0 1.1rem;padding:0;display:grid;gap:.55rem}
+.census-list li{display:grid;gap:.1rem}
+.census-list b{font-size:var(--fs-sm);font-weight:600;color:var(--ink-1)}
+.census-list span{font-size:var(--fs-xs);color:var(--ink-2)}
+.census-cta{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.census-right h4{font-size:var(--fs-sm);font-weight:600;margin:0 0 .4rem}
+.census-right p{font-size:var(--fs-xs);color:var(--ink-2);margin:0 0 .9rem}
+.census-wall{border:1px solid var(--hairline);border-inline-start:2px solid var(--acid);
+  padding:.9rem 1.1rem;margin-bottom:.9rem}
+.census-wall h4{margin:0 0 .25rem}
+.census-wall p{margin:0}
+
+/* — LE CHEMIN : les dix étapes, idiome rangée-index /0.01 (chantier 91-4d) */
+.path-list{border-top:1px solid var(--hairline)}
+.path-row{display:grid;grid-template-columns:3.6rem minmax(0,1fr) auto;
+  gap:1rem;align-items:center;padding:1rem .2rem;
+  border-bottom:1px solid var(--hairline);text-decoration:none}
+.path-row:hover{background:var(--paper-2)}
+.path-idx{font-family:var(--mono);font-size:var(--fs-xs);color:var(--ink-3)}
+.path-main{display:grid;gap:.15rem}
+.path-k{font-size:1rem;font-weight:600;color:var(--ink-1)}
+.path-give{font-size:var(--fs-xs);color:var(--ink-2)}
+.path-gain{font-size:var(--fs-xs);color:var(--ink-3)}
+.path-arrow{font-family:var(--mono);color:var(--ink-3)}
+
+/* — « Sauver ce parc » dans le panneau de résultat du scanner : le même
+   idiome que .scan-next, filet encre pour se distinguer de l'offre acide */
+.scan-save{border:1px solid var(--hairline);border-inline-start:2px solid var(--ink-1);
+  background:var(--paper);padding:1.1rem 1.3rem;display:flex;gap:1rem;
+  align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:.9rem}
+.scan-save-txt{display:grid;gap:.3rem;min-width:min(100%,18rem)}
+.scan-save-k{font-family:var(--mono);font-size:var(--fs-2xs);
+  text-transform:uppercase;letter-spacing:.12em;color:var(--ink-3)}
+.scan-save-t{font-size:1.05rem;font-weight:600}
+.scan-save-d{font-size:var(--fs-sm);color:var(--ink-2)}
+
+/* — écrans du Compte Recensement (/account, /account/estate) */
+.est-form{display:grid;gap:.55rem;max-width:34rem}
+.est-label{font-family:var(--mono);font-size:var(--fs-2xs);
+  text-transform:uppercase;letter-spacing:.12em;color:var(--ink-3)}
+.est-input,.est-area{font:inherit;color:var(--ink-1);background:var(--paper);
+  border:1px solid var(--hairline);padding:.65rem .8rem;width:100%}
+.est-input:focus,.est-area:focus{outline:2px solid var(--acid);outline-offset:-1px}
+.est-area{resize:vertical;font-family:var(--mono);font-size:var(--fs-sm)}
+.est-check{display:flex;gap:.6rem;align-items:flex-start;font-size:var(--fs-xs);
+  color:var(--ink-2)}
+.est-check input{accent-color:var(--acid);margin-top:.15rem}
+.est-err{font-size:var(--fs-xs);color:var(--ink-1);font-weight:600;margin:0}
+.est-row-btns{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.est-counter{font-family:var(--mono);font-size:var(--fs-xs);color:var(--ink-3);margin:0}
+.est-counter--full{color:var(--ink-1);font-weight:600}
+.est-cont{border:1px solid var(--hairline);border-inline-start:2px solid var(--acid);
+  padding:1.1rem 1.3rem;display:grid;gap:.55rem;margin-top:1.2rem}
+.est-cont-t{font-size:1.05rem;font-weight:600;margin:0}
+.est-cont-d{font-size:var(--fs-sm);color:var(--ink-2);margin:0}
+.est-cont-cta{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.est-cont-note{font-size:var(--fs-xs);color:var(--ink-2);margin:0}
+.est-sugg{border:1px solid var(--hairline);padding:1.1rem 1.3rem;margin-top:1.2rem;
+  display:grid;gap:.5rem}
+.est-sugg-t{font-size:var(--fs-sm);font-weight:600;margin:0}
+.est-sugg-d{font-size:var(--fs-xs);color:var(--ink-2);margin:0}
+.est-sugg-row{display:flex;gap:.6rem;flex-wrap:wrap}
+.est-sugg-row .est-input{flex:1;min-width:12rem;max-width:18rem}
+.est-sugg-out{font-size:var(--fs-xs);color:var(--ink-2);margin:0}
+.est-wall{border:1px solid var(--hairline);border-inline-start:2px solid var(--acid);
+  background:var(--paper);padding:1.1rem 1.3rem;margin-top:1.2rem;
+  display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.est-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.est-table{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
+.est-table th{font-family:var(--mono);font-size:var(--fs-2xs);
+  text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);
+  text-align:start;padding:.55rem .8rem;border-bottom:1px solid var(--hairline-2)}
+.est-table td{padding:.55rem .8rem;border-bottom:1px solid var(--hairline);
+  color:var(--ink-2);vertical-align:top}
+.est-table th[scope=row]{font-family:var(--mono);font-size:var(--fs-2xs);
+  text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);width:12rem}
+.est-table td code{font-family:var(--mono);font-size:.78rem;color:var(--ink-1)}
+.est-host{word-break:break-all}
+.est-act{white-space:nowrap}
+.est-kex--pq{font-weight:600;color:var(--ink-1)}
+.est-score{border:1px solid var(--hairline);border-inline-start:2px solid var(--acid);
+  background:var(--paper);padding:1.1rem 1.3rem;margin-top:1.2rem;display:grid;gap:.5rem}
+.est-score-n{font-size:1.15rem;font-weight:600;margin:0}
+.est-score-n b{font-family:var(--mono);font-size:1.45rem}
+.est-imp{margin-top:.8rem}
+.est-empty{margin-top:.8rem}
+
+/* — Index PQC + profils d'hôtes (/pqc-index, /tls/<hostname>/) */
+.idx-stats{margin:0}
+.idx-stat-n{font-family:var(--mono);font-size:1.6rem;font-weight:600;
+  color:var(--ink-1);margin:0}
+.idx-stat-k{font-size:var(--fs-xs);color:var(--ink-2);margin:0}
+.idx-kex{font-family:var(--mono);font-size:var(--fs-2xs);white-space:nowrap;
+  border:1px solid var(--hairline);padding:.15rem .5rem;color:var(--ink-2)}
+.idx-kex--pq{background:var(--acid);border-color:var(--acid);color:#1a1815;font-weight:600}
+.idx-kex--na{border-style:dashed;color:var(--ink-3)}
+.idx-host{color:var(--ink-1);font-family:var(--mono);font-size:.85rem;
+  text-decoration:underline;text-underline-offset:.18em}
+.idx-host:hover{color:var(--ink-2)}
+.idx-na{color:var(--ink-3);font-style:italic}
+
+@media (max-width:760px){
+  .price-strip{grid-template-columns:1fr}
+  .census-band{grid-template-columns:1fr;gap:1.4rem}
+  .path-row{grid-template-columns:2.6rem minmax(0,1fr);gap:.6rem}
+  .path-arrow{display:none}
+  .est-table th[scope=row]{width:auto}
+}
+
+/* — chantier 118 (fix VLM) : le bandeau de synthèse du parc — le regard du
+   matin dans le premier viewport (hôtes, expiration la plus proche, QV,
+   hybride PQ). Mêmes cellules que .price-strip, grille de 4. */
+.est-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--hairline);border:1px solid var(--hairline)}
+@media (max-width:760px){.est-strip{grid-template-columns:repeat(2,1fr)}}
+
+/* — chantier 118 (fix VLM) : les noms d'hôtes ne se coupent jamais en deux
+   lignes dans le tableau du parc (nowrap — la zone défile latéralement si
+   besoin) ; les ancres internes (#add) ne passent pas sous l'en-tête fixe. */
+code.est-host{white-space:nowrap;word-break:normal}
+.est-form,section[id],[data-est-strip]{scroll-margin-top:6.5rem}

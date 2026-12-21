@@ -134,3 +134,132 @@ PQC_ASSESS = {
    ],
  ),
 }
+
+# ---------------------------------------------------------------------------
+# CHANTIER 118 — le Compte Recensement (Census account) : LE type de compte.
+# Un opérateur, un parc, un compteur d'hôtes. Gratuit jusqu'à 5 hôtes
+# surveillés, puis 9 €/mois par bloc de 25 hôtes (86 €/an : 2 mois offerts).
+# Décision fondateur déléguée à l'ingénieur (« c'est à toi de décider ») —
+# tarifs EUR hors TVE, publiés, identiques EN/FR. Le mur est le 6e hôte ;
+# aucune fonctionnalité n'est gating — seul le compteur parle.
+# ---------------------------------------------------------------------------
+CENSUS = {
+ "en": dict(
+   eyebrow="The one account",
+   name="Census account",
+   claim="One operator, one estate, one host counter. Monitor what expires, on your terms — the first 5 hosts are free, forever.",
+   price_line="Free up to 5 monitored hosts — then €9/month per block of 25 hosts (€86/year per block, 2 months off). EUR, VAT excluded.",
+   wall_t="Your 6th host opens a block",
+   wall_d=("You have scanned your free 5. Your estate did not shrink while you "
+           "were reading this. One block of 25 hosts costs €9/month — every "
+           "feature, every host, no feature gating: the counter is the only wall."),
+   wall_cta="See the published prices",
+   includes_t="What the account includes — for every host, free or paid",
+   includes=[
+     ("Expiry countdown, per host", "Days remaining on the certificate chain your visitors actually see — the number the 2 a.m. outage is made of."),
+     ("Post-quantum verdict, per host", "Certificate and transport layers classified against the NIST IR 8547 schedule — the same knowledge base as the free scanner."),
+     ("Calendar alerts, no mailbox needed", "Export a .ics feed: D-30, D-14, D-7 and D-day land in YOUR calendar (Google, Outlook, Apple) — no server, no email to trust."),
+     ("Estate suggestions", "Public certificate logs (crt.sh) suggest subdomains you may not know you own — the census effect, before the spreadsheet does."),
+     ("CSV and estate-file export", "Your estate leaves your browser only when you export it — CSV for the audit, a signed estate file to move between machines."),
+     ("Estate score", "How many of your hosts sit on public-key cryptography deprecated after 2030 — measured, not guessed."),
+   ],
+   privacy_t="Where your estate lives — said plainly",
+   privacy_d=("The Census account is a local vault in your browser: hosts, scan "
+              "results and exports never leave your device unless you explicitly "
+              "send them. No password theater: a browser store is not a bank "
+              "vault, so we do not pretend otherwise. Creating the account "
+              "records your e-mail server-side (one minimal line — the founder "
+              "sees who opened an account, nothing else) so phase 2 — server-side "
+              "sync and e-mail alerts — can reach you when it ships. The prices, "
+              "the URL and the wall do not change when it does."),
+   privacy_note="Full lifecycle: docs/CHANTIER-118/A2Z-MAP.md (the A-to-Z map — the path is published, not hidden).",
+   faq=[
+     ("Why is there only one account type?", "Because the buyer of a census is one operator with one estate — not a matrix of seats and permissions. One account, one counter, one price: less to explain, less to invoice."),
+     ("What happens at the 6th host?", "The counter shows the wall, with the published price. Nothing is cut, nothing is throttled — you decide when the estate is worth 9 €/month."),
+     ("Is the local vault real storage?", "It is a real, exportable, importable store on your machine — deliberately local until server-side sync ships (phase 2, documented). We say what it is; privacy-first is a feature, not an apology."),
+     ("Do the alerts depend on your servers?", "No. The .ics export puts the reminders in your own calendar — they fire even if every Harch server is down. That is the honest kind of alerting."),
+     ("Can an MSP use one Census account for several clients?", "Yes — that is what blocks are for: 15 clients × 5 hosts = 75 hosts = 3 blocks = €27/month. One operator, one counter, every client's certificates."),
+   ],
+ ),
+ "fr": dict(
+   eyebrow="Le compte unique",
+   name="Compte Recensement",
+   claim="Un opérateur, un parc, un compteur d'hôtes. Surveillez ce qui expire, à vos conditions — les 5 premiers hôtes sont gratuits, pour toujours.",
+   price_line="Gratuit jusqu'à 5 hôtes surveillés — puis 9 €/mois par bloc de 25 hôtes (86 €/an par bloc, 2 mois offerts). EUR, hors TVE.",
+   wall_t="Votre 6e hôte ouvre un bloc",
+   wall_d=("Vous avez scanné vos 5 gratuits. Votre parc n'a pas rétréci pendant "
+           "cette lecture. Un bloc de 25 hôtes coûte 9 €/mois — toutes les "
+           "fonctionnalités, tous les hôtes, aucun gating : le compteur est le "
+           "seul mur."),
+   wall_cta="Voir les tarifs publiés",
+   includes_t="Ce que le compte inclut — pour chaque hôte, gratuit ou payant",
+   includes=[
+     ("Compte à rebours d'expiration, par hôte", "Les jours restants sur la chaîne de certificats que vos visiteurs voient — le nombre dont sont faites les pannes de 2 h du matin."),
+     ("Verdict post-quantique, par hôte", "Couches certificat et transport classées au calendrier NIST IR 8547 — la même base de connaissances que le scanner gratuit."),
+     ("Alertes calendrier, sans boîte mail", "Exportez un flux .ics : J-30, J-14, J-7 et J-J atterrissent dans VOTRE calendrier (Google, Outlook, Apple) — sans serveur, sans email à qui faire confiance."),
+     ("Suggestions de parc", "Les journaux publics de certificats (crt.sh) suggèrent des sous-domaines que vous ne savez peut-être pas posséder — l'effet recensement, avant le tableur."),
+     ("Export CSV et fichier de parc", "Votre parc ne quitte votre navigateur que si vous l'exportez — CSV pour l'audit, un fichier de parc signé pour passer d'une machine à l'autre."),
+     ("Score du parc", "Combien de vos hôtes reposent sur de la cryptographie à clé publique dépréciée après 2030 — mesuré, pas deviné."),
+   ],
+   privacy_t="Où vit votre parc — dit sans détour",
+   privacy_d=("Le Compte Recensement est un coffre local dans votre navigateur : "
+              "hôtes, résultats de scan et exports ne quittent jamais votre "
+              "appareil sans votre geste explicite. Pas de théâtre du mot de "
+              "passe : un stockage de navigateur n'est pas un coffre-fort de "
+              "banque, alors nous ne faisons pas semblant. La création de compte "
+              "enregistre votre e-mail côté serveur (une ligne minimale — le "
+              "fondateur voit qui a ouvert un compte, rien d'autre) afin que la "
+              "phase 2 — synchronisation serveur et alertes email — puisse vous "
+              "rejoindre quand elle arrive. Les prix, l'URL et le mur ne changent "
+              "pas quand elle arrivera."),
+   privacy_note="Cycle complet : docs/CHANTIER-118/A2Z-MAP.md (la carte A→Z — le chemin est publié, pas caché).",
+   faq=[
+     ("Pourquoi un seul type de compte ?", "Parce que l'acheteur d'un recensement est un opérateur avec un parc — pas une matrice de sièges et de permissions. Un compte, un compteur, un prix : moins à expliquer, moins à facturer."),
+     ("Que se passe-t-il au 6e hôte ?", "Le compteur affiche le mur, avec le tarif publié. Rien n'est coupé, rien n'est ralenti — vous décidez quand le parc vaut 9 €/mois."),
+     ("Le coffre local, c'est du vrai stockage ?", "C'est un stockage réel, exportable et importable, sur votre machine — délibérément local jusqu'à la synchronisation serveur (phase 2, documentée). Nous disons ce que c'est ; le privacy-first est une fonctionnalité, pas une excuse."),
+     ("Les alertes dépendent-elles de vos serveurs ?", "Non. L'export .ics pose les rappels dans votre propre calendrier — ils sonnent même si tous les serveurs Harch sont éteints. C'est le genre honnête d'alerte."),
+     ("Un MSP peut-il utiliser un compte Recensement pour plusieurs clients ?", "Oui — c'est à cela que servent les blocs : 15 clients × 5 hôtes = 75 hôtes = 3 blocs = 27 €/mois. Un opérateur, un compteur, les certificats de tous les clients."),
+   ],
+ ),
+}
+
+# ---------------------------------------------------------------------------
+# CHANTIER 118 — LE CHEMIN : les dix étapes du parcours que nous dessinons
+# (lisible sur /get-started#path ; la carte complète vit dans
+# docs/CHANTIER-118/A2Z-MAP.md). Chaque étape : ce qu'il reçoit / ce que
+# l'entreprise gagne — publié, pas caché.
+# ---------------------------------------------------------------------------
+THE_PATH = {
+ "en": dict(
+   title="The path, start to finish",
+   sub="Ten steps — every one gives you something real, every one is drawn by us. This is the whole funnel, published.",
+   steps=[
+    ("A question", "A Google search, an AI assistant, a shared report", "The scanner answers — free, no signup", "/pqc-scan"),
+    ("The free scan", "One hostname, one handshake per layer", "A measured verdict against the NIST IR 8547 schedule", "/pqc-scan"),
+    ("The natural cliff", "One host scanned. Estates have more than one.", "Save the estate — account creation, 60 seconds", "/account"),
+    ("First login", "Your empty estate, an add box, public-log suggestions", "The vault opens; your hosts go in", "/account/estate"),
+    ("Activation", "The first host monitored — expiry countdown, PQC verdict", "Alerts land in YOUR calendar (.ics export)", "/account/estate"),
+    ("The habit", "The morning check: hosts, countdowns, re-scans", "The estate score computes from real scans", "/account/estate"),
+    ("The wall", "The 6th host — the only gate that exists", "A block of 25 hosts at €9/month, published", "/pricing#census"),
+    ("The written proof", "The estate score says how many hosts expire after 2030", "The Baseline assessment, €1,900 fixed, 3 weeks", "/pqc-assessment"),
+    ("The loop", "A shared report — your hierarchy, your clients", "Every public report is a new door into step 1", "/pqc-index"),
+    ("The long run", "Prices never move without notice; re-scans are visible", "The quarterly PQC Index, measured in the open", "/pqc-index"),
+   ],
+ ),
+ "fr": dict(
+   title="Le chemin, du début à la fin",
+   sub="Dix étapes — chacune vous donne quelque chose de réel, chacune est dessinée par nous. Voici le tunnel entier, publié.",
+   steps=[
+    ("Une question", "Une recherche Google, un assistant IA, un rapport partagé", "Le scanner répond — gratuit, sans inscription", "/pqc-scan"),
+    ("Le scan gratuit", "Un nom d'hôte, une poignée par couche", "Un verdict mesuré au calendrier NIST IR 8547", "/pqc-scan"),
+    ("La falaise naturelle", "Un hôte scanné. Les parcs en ont plus d'un.", "Sauver le parc — création de compte, 60 secondes", "/account"),
+    ("Première connexion", "Votre parc vide, une zone d'ajout, des suggestions issues des journaux publics", "Le coffre s'ouvre ; vos hôtes entrent", "/account/estate"),
+    ("Activation", "Le premier hôte surveillé — compte à rebours d'expiration, verdict PQC", "Les alertes atterrissent dans VOTRE calendrier (export .ics)", "/account/estate"),
+    ("L'habitude", "La vérification du matin : hôtes, comptes à rebours, re-scans", "Le score du parc se calcule sur des scans réels", "/account/estate"),
+    ("Le mur", "Le 6e hôte — la seule porte qui existe", "Un bloc de 25 hôtes à 9 €/mois, publié", "/pricing#census"),
+    ("La preuve écrite", "Le score du parc dit combien d'hôtes expirent après 2030", "L'évaluation Baseline, 1 900 € fixe, 3 semaines", "/pqc-assessment"),
+    ("La boucle", "Un rapport partagé — votre hiérarchie, vos clients", "Chaque rapport public est une nouvelle porte vers l'étape 1", "/pqc-index"),
+    ("Le long terme", "Les prix ne bougent jamais sans préavis ; les re-scans sont visibles", "L'Index PQC trimestriel, mesuré au grand jour", "/pqc-index"),
+   ],
+ ),
+}

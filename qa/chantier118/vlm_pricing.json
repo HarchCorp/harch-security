@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit QA visuel — Viewport 1280×900, page « Plans & pricing »\n\n## 1) Bandeau de prix (price strip) — VISIBLE ✅\nLe strip apparaît entièrement dans le premier écran (bordure du cadre visible à ~586px). Les trois tiers sont lisibles avec les prix exacts :\n\n| Tiers | Prix | Sous-texte |\n|---|---|---|\n| **SCANNER** | **€0** | no signup, no limits, forever |\n| **CENSUS ACCOUNT** | **0 → €9 /month** | first 5 hosts free, then per block of 25 hosts |\n| **BASELINE** | **€1,900** | fixed-fee assessment, 3 weeks |\n\n## 2) Défauts visuels\n- **Pas de texte tronqué ni chevauchement** détecté sur les blocs principaux.\n- **Contraste global bon** : texte noir/gris foncé sur fond clair, bandeau annonce lisible (orange/jaune sur noir).\n- **Point mineur** : la carte du milieu (Census Account) n'a pas de bordure de fermeture à droite alignée comme les autres (le strip s'arrête à ~1043px, laissant un espace vide à droite) — léger déséquilibre de grille, non bloquant.\n- **Titre « Plans & pricing »** : bien aligné, pas de clipping.\n- Bouton « GET STARTED » (noir sur texte clair) : lisible.\n\n## 3) CTA principal — VISIBLE et lisible ✅\n- **« Book the Baseline tier »** : bouton vert lime plein avec flèche, très visible et contrasté, présent à ~370px du haut.\n- **« Request a demo »** : bouton secondaire contourné, également lisible.\n- CTA header « GET STARTED » également visible.\n\n## 4) Verdict : **PASS** ✅\nLe bandeau des trois prix (Scanner €0, Census 0 → €9/mois, Baseline €1,900), les CTA et le titre sont tous entièrement visibles, lisibles et sans défaut bloquant ; seule une légère asymétrie de largeur du strip de prix est à noter (cosmétique).",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797828066,
+  "id": "20261221124056f00887dc052c42cb",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261221124056f00887dc052c42cb",
+  "usage": {
+    "completion_tokens": 503,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1675,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2178
+  }
+}
