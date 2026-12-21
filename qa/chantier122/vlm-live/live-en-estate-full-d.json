@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : la capture pleine page montre la page « Census account — Your estate » de harchsecurity.tech, avec le bandeau d'advisory NIST IR 8547, les métriques de l'estate (3 hôtes, 38 j, 3/3 vulnérables, 2/3 PQ), le bandeau « SINCE YOUR LAST VISIT » (1 host changed), le formulaire « Add hosts », « THE ROUNDS » avec la note de phase 2, le tableau des 3 hôtes mesurés (expirations, verdicts QUANTUM-VULNERABLE, TLS, échange de clés), le bloc « ESTATE EXPOSURE » avec graphique deux courbes, le journal « What changed — written by the measurements », les exports, la FAQ, un bloc contact et le pied de page complet.\n\n2. TABLEAU/DONNÉES : oui — le tableau d'hôtes est bien aligné en colonnes propres (HOST / EXPIRES / POST-QUANTUM VERDICT / TLS / KEY EXCHANGE / ACTIONS) avec des valeurs lisibles (ex. « 74 days · Mar 5 01:41:02 2027 GMT », « TLS_AES_128_GCM_SHA256 », « X25519MLKEM768 · PQ-hybrid ») ; les métriques de synthèse (3, 38 d, 3/3, 2/3) sont lisibles et bien présentées ; les dates du journal sont correctement formatées.\n\n3. INTERACTIONS VISIBLES : lien « read the standards » et croix du bandeau advisory ; boutons « GET STARTED », recherche, menu ; fil d'Ariane ; boutons « Add hosts » et « How the account works » ; champ textarea d'ajout d'hôtes, bouton « Add and scan », champ « Suggest subdomains » + bouton ; bouton « Scan the whole estate now » ; filtres « ALL » / « CLIENT A » ; boutons « Re-scan », « Open the citable report », « Remove » pour chaque hôte ; bouton « Get the written assessment » ; boutons d'export (Calendar .ics, Estate CSV, Estate JSON, Estate report HTML) et « Import » ; bouton « Read the path » ; boutons « Yes »/« No » (Was this page useful ?) ; « Contact us » ; entrées de FAQ ; liens du pied de page et réseaux sociaux.\n\n4. INTÉGRITÉ :\n- Tableau : les cellules « ACTIONS » (Re-scan / Open the citable report / Remove) touchent presque le bord droit des lignes, resserrées sur la ligne github.com — ACCEPTABLE.\n- Ligne github.com : le badge « CLIENT A » chevauche légèrement le nom d'hôte en dessous — ACCEPTABLE (esthétique).\n- Statut de phase 2 dans THE ROUNDS : présent et cohérent (« Server-side scheduled scanning and e-mail alerts are Phase 2 ») — AUCUNE anomalie.\n- Bandeau « SINCE YOUR LAST VISIT » : une seule cellule renseignée (« 1 hosts changed »), conforme à l'attendu (cellules uniquement pour les faits vrais) — AUCUNE anomalie.\n- Graphique « YOUR ESTATE OVER TIME » : légende deux courbes (ambre « hosts carrying quantum-vulnerable keys » / vert « hosts negotiating the PQ hybrid ») et ligne « How to read the verdict » présentes ; la courbe ambre reste plate en haut, rendu minimal — ACCEPTABLE.\n- Sinon : AUCUNE anomalie BLOQUANTE ou A_CORRIGER.\n\n5. VERDICT : VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797881634,
+  "id": "20261222033340ef5a4c85d0494463",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261222033340ef5a4c85d0494463",
+  "usage": {
+    "completion_tokens": 811,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 8401,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 9212
+  }
+}

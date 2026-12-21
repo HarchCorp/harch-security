@@ -103,7 +103,7 @@
   {
    "name": "since banner shows 1 host changed",
    "ok": true,
-   "detail": "SINCE YOUR LAST VISIT\n\n1\n\nhosts changed"
+   "detail": "SINCE YOUR LAST VISIT\n\n1\n\nhost changed"
   },
   {
    "name": "digest: title + operator",
@@ -163,7 +163,7 @@
   {
    "name": "since banner refreshed after rounds (no reload)",
    "ok": true,
-   "detail": "SINCE YOUR LAST VISIT\n\nNothing changed s  ->  SINCE YOUR LAST VISIT\n\n1\n\nhosts changed"
+   "detail": "SINCE YOUR LAST VISIT\n\nNothing changed s  ->  SINCE YOUR LAST VISIT\n\n1\n\nhost changed"
   },
   {
    "name": "rounds note (phase 2 honesty)",
@@ -193,7 +193,7 @@
   {
    "name": "FR since banner localized",
    "ok": true,
-   "detail": "DEPUIS VOTRE DERNIÈRE VISITE\n\n1\n\nhôtes ont changé"
+   "detail": "DEPUIS VOTRE DERNIÈRE VISITE\n\n1\n\nhôte a changé"
   },
   {
    "name": "FR rounds note localized",
@@ -254,7 +254,7 @@
    "email": "jane.operator@example.com",
    "topic": "signup",
    "consent": true,
-   "elapsed_ms": 234,
+   "elapsed_ms": 200,
    "locale": "en",
    "when": "explore",
    "size": "unknown",
@@ -265,7 +265,7 @@
    "email": "jane.operator@example.com",
    "topic": "block",
    "consent": true,
-   "elapsed_ms": 3519,
+   "elapsed_ms": 3534,
    "locale": "en",
    "when": "now",
    "size": "unknown",
@@ -276,7 +276,7 @@
    "email": "jane.operator@example.com",
    "topic": "block",
    "consent": true,
-   "elapsed_ms": 2132,
+   "elapsed_ms": 2116,
    "locale": "fr",
    "when": "now",
    "size": "unknown",

@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **PREMIER ÉCRAN** : la capture montre, sur 390 px, la page « Your estate » du Compte Recensement de Harch Security — bandeau NIST IR 8547, en-tête, synthèse (3 hôtes, 38 d, 3/3, 2/3), bandeau « SINCE YOUR LAST VISIT », ajout d'hôtes, « THE ROUNDS », tableau des hôtes mesurés avec verdicts « QUANTUM-VULNERABLE », synthèse d'exposition avec graphique deux courbes, journal daté, exports, FAQ et pied de page.\n\n2. **TABLEAU/DONNÉES** : oui — les trois hôtes (harchsecurity.tech 74 d · Mar 5 2027 ; github.com/client A 38 d · Jan 27 2027 ; www.cloudflare.com 54 d · Feb 13 2027) sont présentés en cartes empilées avec horodatages GMT complets, badges de verdict et étiquette client lisibles et alignés ; aucun débordement latéral, le tableau s'adapte au conteneur mobile.\n\n3. **INTERACTIONS VISIBLES** : bouton fermeture du bandeau NIST + lien « read the standards » ; bouton menu hamburger, sélecteur FR, « GET STARTED » ; boutons « Add hosts », « How the account works », « Add and scan », « Suggest subdomains », « Scan the whole estate now » ; filtres « ALL » / « CLIENT A » ; « Get the written assessment — Baseline, €1,900 fixed » ; exports « Calendar alerts (.ics) », « Estate CSV », « Estate file (JSON) », « Estate report (HTML) », « Import » ; accordéons FAQ (5 questions avec chevrons) ; « Read the path » ; « Yes / No » (feedback de page) ; « Contact us » ; liens sociaux et liens de pied de page ; barre d'action fixe bas « FREE TLS SCAN » / « GET STARTED ».\n\n4. **INTÉGRITÉ** : AUCUNE. (La barre d'action fixe recouvre le bas du viewport par conception, conformément au chrome standard du site ; le graphique de tendance ambre/vert avec légende et la ligne « How to read the verdict » sont présents et lisibles.)\n\n5. **VERDICT** : VERDICT: PASS",
+        "reasoning_content": "Need to factually describe screenshot. Mobile full page. No overflow apparent. Table scrolls in container — hosts appear stacked as cards on mobile, readable. Fixed bottom bar \"FREE TLS SCAN / GET STARTED\" overlaps content by design.\n\nPoints: first screen, data readability, interactions, integrity, verdict. Any anomalies? Possible: score chart appears small; \"3/3 hosts carry quantum-vulnerable...\" legible. The stat cells: \"3 HOSTS IN YOUR ESTATE\", \"38 d SOONEST EXPIRY\", \"3/3\", \"2/3\" — labels partially visible (\"MEASURED)\" truncated? There's \"MEASURED)\" visible under FREE TLS SCAN band overlapping — actually \"MEASURED)\" appears with the fixed bar covering label text. That could be an anomaly: fixed action bar overlaps the \"3/3 ... MEASURED\" label — but spec says fixed bar overlapping is standard chrome. Hmm, the bar covers the fourth stat's label. It's by design per prompt. So AUCUNE.\n\nAnswer in French, 5 points, PASS.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797881674,
+  "id": "20261222033419dfe60723262c43ac",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261222033419dfe60723262c43ac",
+  "usage": {
+    "completion_tokens": 752,
+    "completion_tokens_details": {
+      "reasoning_tokens": 224
+    },
+    "prompt_tokens": 5843,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 6595
+  }
+}

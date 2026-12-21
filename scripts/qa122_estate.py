@@ -274,7 +274,8 @@ def main():
             # ---------- 10. bandeau « depuis votre dernière visite »
             since_txt = page.locator("[data-est-since]").inner_text()
             check("since banner shows 1 host changed",
-                  "hosts changed" in since_txt and "1" in since_txt, since_txt[:120])
+                  ("host changed" in since_txt or "hosts changed" in since_txt) and "1" in since_txt,
+                  since_txt[:120])
             report["console_errors"]["since"] = list(errors); errors.clear()
 
             # ---------- 11. exports (digest HTML, CSV, ICS)
@@ -347,7 +348,8 @@ def main():
             page.wait_for_timeout(600)
             banner_after = page.locator("[data-est-since]").inner_text()
             check("since banner refreshed after rounds (no reload)",
-                  banner_before != banner_after and "hosts changed" in banner_after,
+                  banner_before != banner_after
+                  and ("host changed" in banner_after or "hosts changed" in banner_after),
                   "%s  ->  %s" % (banner_before[:40], banner_after[:40]))
             check("rounds note (phase 2 honesty)",
                   "Phase 2" in page.locator(".est-rounds-note").inner_text())

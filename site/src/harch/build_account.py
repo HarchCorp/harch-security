@@ -145,9 +145,14 @@ _L = {
    # ---- CHANTIER 122 — la mémoire du parc (history, journal, rounds, digest)
    since_k="Since your last visit",
    since_changed="hosts changed",
+   # r3 : accord au singulier — « 1 host changed », pas « 1 hosts changed »
+   since_changed_1="host changed",
    since_exp="expiring within 30 days",
+   since_exp_1="host expiring within 30 days",
    since_expired="expired",
+   since_expired_1="expired",
    since_pqlost="lost the PQ hybrid",
+   since_pqlost_1="lost the PQ hybrid",
    since_ok="Nothing changed since your last visit — measurements below are current.",
    since_first="First visit on this estate — every change from here on lands in the journal.",
    rounds_k="The rounds",
@@ -328,9 +333,15 @@ _L = {
    # ---- CHANTIER 122 — la mémoire du parc (historique, journal, ronde, rapport)
    since_k="Depuis votre dernière visite",
    since_changed="hôtes ont changé",
+   # r3 : accord au singulier — « 1 hôte a changé », pas « 1 hôtes ont changé »
+   # (défaut réel relevé par l'audit VLM live du 122)
+   since_changed_1="hôte a changé",
    since_exp="expirent sous 30 jours",
+   since_exp_1="expire sous 30 jours",
    since_expired="expirés",
+   since_expired_1="expiré",
    since_pqlost="ont perdu l'hybride PQ",
+   since_pqlost_1="a perdu l'hybride PQ",
    since_ok="Rien n'a changé depuis votre dernière visite — les mesures ci-dessous sont à jour.",
    since_first="Première visite sur ce parc — chaque changement à venir entre au journal.",
    rounds_k="La ronde",
@@ -1298,11 +1309,13 @@ def _estate_js(loc):
       return;
     }
     var html = "";
+    // r3 : accord au singulier quand le fait ne touche qu'un hôte
+    // (« 1 hôte a changé » / « 1 host changed » — défaut réel VLM live).
     function cell(n, label) { return '<div class="est-since-cell"><p class="est-since-n">' + n + "</p><p>" + esc(label) + "</p></div>"; }
-    if (changedN) html += cell(changedN, S.since_changed);
-    if (exp30) html += cell(exp30, S.since_exp);
-    if (expiredN) html += cell(expiredN, S.since_expired);
-    if (pqLost) html += cell(pqLost, S.since_pqlost);
+    if (changedN) html += cell(changedN, changedN === 1 ? S.since_changed_1 : S.since_changed);
+    if (exp30) html += cell(exp30, exp30 === 1 ? S.since_exp_1 : S.since_exp);
+    if (expiredN) html += cell(expiredN, expiredN === 1 ? S.since_expired_1 : S.since_expired);
+    if (pqLost) html += cell(pqLost, pqLost === 1 ? S.since_pqlost_1 : S.since_pqlost);
     el.hidden = false;
     cells.innerHTML = html;
   }

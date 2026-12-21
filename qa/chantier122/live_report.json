@@ -1,0 +1,113 @@
+{
+ "checks": [
+  {
+   "name": "FR compare link ssl-labs-alternatives → 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "FR compare link pqc-readiness-checkers → 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "FR compare link tls-ssl-checkers → 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "fr/pqc-scan links to served FR compare URLs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "live signup → estate",
+   "ok": true,
+   "detail": "https://harchsecurity.tech/en/account/estate?welcome=1"
+  },
+  {
+   "name": "5 REAL production scans measured",
+   "ok": true,
+   "detail": "5"
+  },
+  {
+   "name": "rounds note live (phase 2)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "two-layer explainer live",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seeded priors for live diff journey",
+   "ok": true,
+   "detail": "{'harch': True, 'github': True}"
+  },
+  {
+   "name": "live rounds re-measured the stale hosts",
+   "ok": true,
+   "detail": "2 hosts re-measured — history and journal updated."
+  },
+  {
+   "name": "live journal: certificate renewed written by production scans",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "live journal: PQ hybrid gained",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "live since banner speaks",
+   "ok": true,
+   "detail": "since your last visit\n\n2\n\nhosts changed"
+  },
+  {
+   "name": "live digest: title + journal + two-layer line",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "live CSV export",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "live wall at 6th host",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "live block request ok",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "live FR verdict localized",
+   "ok": true,
+   "detail": "VULNÉRABLE AU QUANTIQUE"
+  },
+  {
+   "name": "live FR journal localized",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "live FR rounds note localized",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "console_errors": {
+  "signup": [],
+  "estate": [],
+  "journal": [],
+  "exports": [],
+  "wall": [],
+  "fr": []
+ },
+ "summary": "20/20 checks pass, console errors: 0"
+}

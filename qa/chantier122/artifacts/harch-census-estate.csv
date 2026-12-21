@@ -1,4 +1,4 @@
 ﻿"host","tag","expires","days_left","tls","cipher","key_exchange","pq_hybrid_kex","qv_findings","issuer","scanned_at","report_url"
-"www.example.com","client A","2027-04-30T19:26:50Z","130","TLSv1.3","TLS_AES_256_GCM_SHA384","X25519MLKEM768","yes","2","Let's Encrypt R11","2026-12-21T19:26:50Z","/api/report?format=html&token=qa-token-www-2"
-"harchsecurity.tech","","Mar  5 01:41:02 2027 GMT","74","TLSv1.3","TLS_AES_128_GCM_SHA256","X25519MLKEM768","yes","2","YE1","2026-12-21T19:26:51Z",""
-"api.example.com","","2027-07-09T19:26:51Z","200","TLSv1.3","TLS_AES_256_GCM_SHA384","classical only","no","0","Let's Encrypt R11","2026-12-21T19:26:51Z","/api/report?format=html&token=qa-token-api-1"
+"www.example.com","client A","2027-04-30T19:35:52Z","130","TLSv1.3","TLS_AES_256_GCM_SHA384","X25519MLKEM768","yes","2","Let's Encrypt R11","2026-12-21T19:35:52Z","/api/report?format=html&token=qa-token-www-2"
+"harchsecurity.tech","","Mar  5 01:41:02 2027 GMT","74","TLSv1.3","TLS_AES_128_GCM_SHA256","X25519MLKEM768","yes","2","YE1","2026-12-21T19:35:53Z",""
+"api.example.com","","2027-07-09T19:35:53Z","200","TLSv1.3","TLS_AES_256_GCM_SHA384","classical only","no","0","Let's Encrypt R11","2026-12-21T19:35:53Z","/api/report?format=html&token=qa-token-api-1"
