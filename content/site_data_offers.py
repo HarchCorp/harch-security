@@ -147,7 +147,9 @@ CENSUS = {
  "en": dict(
    eyebrow="The one account",
    name="Census account",
-   claim="One operator, one estate, one host counter. Monitor what expires, on your terms — the first 5 hosts are free, forever.",
+   claim=("Every host you scan, its expiry countdown and its post-quantum "
+          "verdict — in one table, kept in this browser. The first 5 hosts "
+          "are free, forever."),
    price_line="Free up to 5 monitored hosts — then €9/month per block of 25 hosts (€86/year per block, 2 months off). EUR, VAT excluded.",
    wall_t="Your 6th host opens a block",
    wall_d=("You have scanned your free 5. Your estate did not shrink while you "
@@ -167,11 +169,10 @@ CENSUS = {
    privacy_d=("The Census account is a local vault in your browser: hosts, scan "
               "results and exports never leave your device unless you explicitly "
               "send them. No password theater: a browser store is not a bank "
-              "vault, so we do not pretend otherwise. Creating the account "
-              "records your e-mail server-side (one minimal line — the founder "
-              "sees who opened an account, nothing else) so phase 2 — server-side "
-              "sync and e-mail alerts — can reach you when it ships. The prices, "
-              "the URL and the wall do not change when it does."),
+              "vault, so we do not pretend otherwise. Creating the account sends "
+              "the server one minimal record — your e-mail and the date — used "
+              "to reach you when phase 2 (server-side sync and e-mail alerts) "
+              "ships. The prices, the URL and the wall do not change when it does."),
    privacy_note="Full lifecycle: docs/CHANTIER-118/A2Z-MAP.md (the A-to-Z map — the path is published, not hidden).",
    faq=[
      ("Why is there only one account type?", "Because the buyer of a census is one operator with one estate — not a matrix of seats and permissions. One account, one counter, one price: less to explain, less to invoice."),
@@ -184,7 +185,9 @@ CENSUS = {
  "fr": dict(
    eyebrow="Le compte unique",
    name="Compte Recensement",
-   claim="Un opérateur, un parc, un compteur d'hôtes. Surveillez ce qui expire, à vos conditions — les 5 premiers hôtes sont gratuits, pour toujours.",
+   claim=("Chaque hôte que vous scannez, son compte à rebours d'expiration et "
+          "son verdict post-quantique — dans un seul tableau, gardé dans ce "
+          "navigateur. Les 5 premiers hôtes sont gratuits, pour toujours."),
    price_line="Gratuit jusqu'à 5 hôtes surveillés — puis 9 €/mois par bloc de 25 hôtes (86 €/an par bloc, 2 mois offerts). EUR, hors TVE.",
    wall_t="Votre 6e hôte ouvre un bloc",
    wall_d=("Vous avez scanné vos 5 gratuits. Votre parc n'a pas rétréci pendant "
@@ -207,11 +210,10 @@ CENSUS = {
               "appareil sans votre geste explicite. Pas de théâtre du mot de "
               "passe : un stockage de navigateur n'est pas un coffre-fort de "
               "banque, alors nous ne faisons pas semblant. La création de compte "
-              "enregistre votre e-mail côté serveur (une ligne minimale — le "
-              "fondateur voit qui a ouvert un compte, rien d'autre) afin que la "
-              "phase 2 — synchronisation serveur et alertes email — puisse vous "
-              "rejoindre quand elle arrive. Les prix, l'URL et le mur ne changent "
-              "pas quand elle arrivera."),
+              "envoie au serveur un enregistrement minimal — votre e-mail et la "
+              "date — utilisé pour vous prévenir quand la phase 2 (synchronisation "
+              "serveur et alertes email) arrive. Les prix, l'URL et le mur ne "
+              "changent pas quand elle arrivera."),
    privacy_note="Cycle complet : docs/CHANTIER-118/A2Z-MAP.md (la carte A→Z — le chemin est publié, pas caché).",
    faq=[
      ("Pourquoi un seul type de compte ?", "Parce que l'acheteur d'un recensement est un opérateur avec un parc — pas une matrice de sièges et de permissions. Un compte, un compteur, un prix : moins à expliquer, moins à facturer."),

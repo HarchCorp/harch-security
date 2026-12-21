@@ -105,9 +105,43 @@ def render_pqc_scan(loc):
     # s'affichent sous lui — l'ancienne section #scan séparée disparaît.
     tool = ('<div class="scan-wrap scan-wrap--hero">%s'
             '<div class="scan-results" data-scan-results hidden></div></div>') % form
+    # CHANTIER 119 (lentille CISO) — la charte du scan remplit la moitié
+    # droite du hero : l'audit VLM live comptait ~55% d'espace mort et
+    # « zero trust scaffolding » à côté du formulaire. Chaque ligne est
+    # VRAIE et vérifiable : la charte figure déjà sur cette page (section
+    # « What this scan is — and is not »), la fonction de scan est dans le
+    # dépôt public (api/scan.py : log_message supprimé, Cache-Control
+    # no-store), et l'absence de compte est le produit lui-même.
+    if loc == "fr":
+        ch_t = "Ce qui arrive à votre nom d'hôte"
+        ch_rows = [
+            ("Une seule poignée de main TLS", "le certificat et les paramètres que votre point de terminaison annonce déjà"),
+            ("Aucun sondage, aucun test", "aucune tentative d'affaiblir un mécanisme"),
+            ("Rien n'est stocké ni journalisé", "le code de la fonction de scan est public, et il ne garde rien"),
+            ("Aucun compte requis", "sauver votre parc est facultatif, gratuit — et reste dans votre navigateur"),
+        ]
+        ch_f = "La charte complète figure sur cette page — le code du scan vit dans notre dépôt public."
+    else:
+        ch_t = "What happens to your hostname"
+        ch_rows = [
+            ("One TLS handshake", "the certificate and parameters your endpoint already announces"),
+            ("No probing, no testing", "no attempt to weaken any cryptographic mechanism"),
+            ("Nothing stored, nothing logged", "the scan function's code is public — and it keeps nothing"),
+            ("No account required", "saving your estate is optional, free — and stays in your browser"),
+        ]
+        ch_f = "The full charter is on this page — the scan code lives in our public repository."
+    _rows = "".join(
+        '<div class="ch-row"><span class="ch-dot" aria-hidden="true"></span>'
+        '<span class="ch-name">%s</span><span class="ch-meta">%s</span></div>' % (
+            esc(n_), esc(m_)) for n_, m_ in ch_rows)
+    charter = ('<div class="scan-charter"><div class="ch-chrome">'
+               '<span class="ch-title">%s</span></div>'
+               '<div class="ch-body">%s</div>'
+               '<p class="ch-foot">%s</p></div>') % (esc(ch_t), _rows, esc(ch_f))
     body = hero_tool(loc, d["eyebrow"], d["title"], d["claim"], tool,
-                     u(loc, "/pqc-assessment"), ui["buttons"]["learn_more"],
-                     scene="sahara")
+                     u(loc, "/products/post-quantum-scanner"),
+                     ("How this scanner works" if loc == "en" else "Comment ce scanner fonctionne"),
+                     scene="sahara", art=charter)
     # CHANTIER 87 — pédagogie des verdicts : chaque badge du rapport
     # s'explique DANS la page (v26-verdict, dépliable), et le scan dit ce
     # qu'il ne voit pas → les instruments M1/M5 comblent. Conversion par
@@ -255,9 +289,9 @@ def render_pricing(loc):
     # confiance dans le premier viewport de la page tarifs — les pages de
     # conversion de référence en affichent toutes une sous le CTA).
     _proof = (["Published fixed fees", "NIST IR 8547 · FIPS 203/204/205",
-               "Reply within 1 business day", "EN / FR"] if loc == "en" else
+               "Reply within 1 business day", "No sales call"] if loc == "en" else
               ["Tarifs fixes publiés", "NIST IR 8547 · FIPS 203/204/205",
-               "Réponse sous 1 jour ouvré", "EN / FR"])
+               "Réponse sous 1 jour ouvré", "Sans appel commercial"])
     # CHANTIER 118 — LE PREMIER VIEWPORT PRouve LES PRIX (audit VLM 2026-12-21 :
     # « PUBLISHED FIXED FEES » sans aucun chiffre au premier écran — le hero
     # plein ecran cachait la grille). La bande de prix vit DANS le hero.
@@ -265,23 +299,26 @@ def render_pricing(loc):
     _baseline_price = OFF.PQC_ASSESS[loc]["tiers"][0][1]  # « €1,900 » / « 1 900 € »
     if loc == "en":
         _strip = [
-            ("Scanner", "€0", "no signup, no limits, forever"),
-            ("Census account", "0 → €9 /month", "first 5 hosts free, then per block of 25 hosts"),
-            ("Baseline", _baseline_price, "fixed-fee assessment, 3 weeks"),
+            ("Scanner", "€0", "no signup, no limits — free forever"),
+            ("Census account", "€0 → €9/month", "per block of 25 monitored hosts — first 5 free"),
+            ("Baseline assessment", _baseline_price, "fixed fee, 3 weeks, retest included"),
         ]
     else:
         _strip = [
-            ("Scanner", "0 €", "sans inscription, sans limite, pour toujours"),
-            ("Compte Recensement", "0 → 9 €/mois", "5 premiers hôtes gratuits, puis par bloc de 25"),
-            ("Baseline", _baseline_price, "évaluation à tarif fixe, 3 semaines"),
+            ("Scanner", "0 €", "sans inscription, sans limite — gratuit pour toujours"),
+            ("Compte Recensement", "0 € → 9 €/mois", "par bloc de 25 hôtes surveillés — les 5 premiers gratuits"),
+            ("Évaluation Baseline", _baseline_price, "tarif fixe, 3 semaines, retest inclus"),
         ]
     _promo = ('<div class="price-strip">%s</div>' % "".join(
         '<div class="price-strip-cell"><p class="price-strip-k">%s</p>'
         '<p class="price-strip-n">%s</p><p class="price-strip-d">%s</p></div>'
         % (esc(k), esc(n), esc(x)) for k, n, x in _strip))
+    # CHANTIER 119 (r2) : UN SEUL CTA au hero — « Book the Baseline tier ».
+    # L'audit VLM live tenait « Request a demo » pour un co-égal qui réintroduit
+    # la friction que « No sales call » promet d'absenter. La démo reste
+    # disponible plus bas (estimateur + contact), pas au premier écran.
     body = hero(loc, eyebrow, d["title"], d["claim"],
                 u(loc, "/contact") + "?topic=audit", book_b,
-                u(loc, "/get-started"), ui["buttons"]["demo"],
                 film="1085656", primary_acid=True, proof=_proof, promo=_promo)
     # CHANTIER 115 — les trois niveaux à tarif publié montent DANS le
     # premier écran de /pricing : avant, le prix vivait dans un bandeau

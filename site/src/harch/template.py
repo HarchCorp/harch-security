@@ -472,16 +472,19 @@ def _nav(loc, path=""):
 # réservé à ce qui compte : l'échéance réglementaire réelle (contenu sourcé
 # du centre PQC). Fermable, mémorisé (localStorage).
 def _advisory(loc):
+    # CHANTIER 119 (lentille CISO) : la phrase finit par un POINT et le lien
+    # vit derrière un filet séparateur (CSS) — plus de « 2035read the
+    # standards » collés (audit VLM live : « one cramped run-on »).
     if loc == "fr":
         k = "Conseil"
         t = ("IR 8547 du NIST final — RSA et ECC dépréciées après 2030, "
-             "interdites après 2035")
+             "interdites après 2035.")
         a = "lire les normes"
         x = "Fermer le conseil"
     else:
         k = "Advisory"
         t = ("NIST IR 8547 final — RSA and ECC deprecated after 2030, "
-             "disallowed after 2035")
+             "disallowed after 2035.")
         a = "read the standards"
         x = "Dismiss advisory"
     return f"""<aside class="advisory" data-advisory>
@@ -1046,8 +1049,11 @@ def hero_home(loc, lines, sub, proof, primary_href, primary_label, secondary_hre
     # v25 (audit §3.2.1) : hiérarchie du hero — le CTA primaire passe ACIDE
     # (LA conversion de l'écran, unique en contenu) ; le secondaire reste
     # outline ivoire. Le blanc ne concurrence plus le terminal.
+    # CHANTIER 119 (lentille CISO) : le secondaire DESCEND au format standard
+    # (plus de btn-lg) — deux gros CTA de même poids se lisaient « two
+    # co-equal CTAs, no primary action » (audit VLM live du hero).
     out.append('<div class="hero-cta"><a class="btn btn-acid btn-lg" href="%s"><span>%s</span></a>'
-               '<a class="btn btn-outline btn-lg" href="%s"><span>%s</span></a></div>' % (
+               '<a class="btn btn-outline" href="%s"><span>%s</span></a></div>' % (
         esc(primary_href), esc(primary_label), esc(secondary_href), esc(secondary_label)))
     if proof:
         out.append('<ul class="hero-proof">%s</ul>' % "".join('<li>%s</li>' % esc(x) for x in proof))
@@ -1113,13 +1119,17 @@ def hero(loc, eyebrow, title, claim, primary_href, primary_label,
     out.append('</div>')
     if proof:
         out.append('<ul class="hero-proof">%s</ul>' % "".join('<li>%s</li>' % esc(x) for x in proof))
-    if promo:
-        out.append('<div class="promo-grid">%s</div>' % promo)
     if anchors:
         out.append('<div class="hero-anchors">%s</div>' % "".join(
             '<a href="%s">%s<span class="hero-anchor-a" aria-hidden="true">↘</span></a>' % (esc(h), esc(t))
             for t, h in anchors))
     out.append('</div>')
+    # CHANTIER 119 : la promo (bande de prix) vit HORS de .hero-copy — au
+    # plein conteneur. Engoncé dans la colonne 64rem, le tableau s'arrêtait
+    # ~340px avant le bord des sections suivantes et l'audit VLM lisait une
+    # « coupe de tableau » (bords arrêtés, marge droite orpheline).
+    if promo:
+        out.append('<div class="promo-grid">%s</div>' % promo)
     if art:
         out.append('<div class="page-hero-art">%s</div>' % art)
     out.append('%s</div></section>' % close)
@@ -1131,12 +1141,17 @@ def hero(loc, eyebrow, title, claim, primary_href, primary_label,
 # est l'ACIDE unique de l'écran ; l'ancien CTA « Learn more » primaire devient
 # lien tertiaire SOUS le formulaire.
 def hero_tool(loc, eyebrow, title, claim, tool_html, secondary_href=None,
-              secondary_label=None, secondary_note=None, scene=None):
+              secondary_label=None, secondary_note=None, scene=None, art=None):
     # chantier 106 : vidéo d'ambiance non émise (cf. hero() — élément mort
     # display:none qui téléchargeait le mp4 pour rien).
+    # CHANTIER 119 (lentille CISO) : art — un panneau à droite du formulaire
+    # (page-hero-grid 1fr/.6fr) : les pages outils ne sont plus un formulaire
+    # orphelin à 34rem dans un viewport 1440 (l'audit VLM live comptait
+    # ~55-60% d'espace mort à droite du scan et du compte).
     out = ['<section class="page-hero page-hero--tool bg-grid">'
            '<div class="page-hero-bg" aria-hidden="true"></div>'
-           '<div class="container"><div class="hero-copy">']
+           '<div class="container">%s<div class="hero-copy">'
+           % ('<div class="page-hero-grid">' if art else '')]
     if eyebrow:
         out.append('<p class="eyebrow">%s</p>' % esc(eyebrow))
     out.append('<h1 class="t-page">%s</h1>' % _h1(title))
@@ -1148,7 +1163,10 @@ def hero_tool(loc, eyebrow, title, claim, tool_html, secondary_href=None,
                    '<a href="%s">%s<span class="hero-anchor-a" aria-hidden="true">↘</span></a>%s</div>'
                    % (esc(secondary_href), esc(secondary_label),
                       ('<span class="hero-links-note">%s</span>' % esc(secondary_note)) if secondary_note else ""))
-    out.append('</div></div></section>')
+    out.append('</div>')
+    if art:
+        out.append('<div class="page-hero-art">%s</div>' % art)
+    out.append('%s</div></section>' % ('</div>' if art else ''))
     return "".join(out)
 
 # ---------------------------------------------------------------------------

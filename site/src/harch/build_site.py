@@ -898,13 +898,18 @@ def render_home(loc):
     if loc == "fr":
         hero_lines = ["Sécurité", "post-quantique,", "conçue|"]
         hero_rotor = ["post-quantique", "vérifiable", "publiée"]
-        hero_sub = ["des normes FIPS 203/204/205 au scan TLS en direct —",
-                    "la migration, conçue de bout en bout"]
+        # CHANTIER 119 (lentille CISO) : le sous-titre ne redit plus
+        # « conçue » (le H1 vient de le dire) et commence par une capitale —
+        # l'audit VLM live lisait « starts lowercase, repeats engineered ».
+        hero_sub = ["Des normes NIST FIPS 203/204/205 au scan TLS en direct —",
+                    "le chemin de migration complet, prix publiés compris."]
         proof = ["FIPS 203 · 204 · 205 — normatisées",
                  "scan TLS gratuit — en direct",
-                 "centre de connaissances — 13 pages, EN/FR"]
+                 "prix publiés — sans appel commercial"]
         hero_cta_primary = "Scanner un point de terminaison"
-        hero_cta_secondary = "Évaluation PQC — tarifs publiés"
+        # CHANTIER 119 (r2) : « PQC » est épelé au premier contact (l'audit VLM :
+        # acronyme jamais développé pour un premier visiteur).
+        hero_cta_secondary = "Évaluations post-quantiques — tarifs fixes"
         vision = ("Harch Security est construite autour de la transition que toute "
                   "l'industrie doit maintenant opérer — de RSA et des courbes elliptiques "
                   "vers les normes post-quantiques du NIST. Nous publions le centre de "
@@ -951,13 +956,17 @@ def render_home(loc):
     else:
         hero_lines = ["Post-quantum", "security,", "engineered|"]
         hero_rotor = ["security", "verifiable", "published"]
-        hero_sub = ["from NIST FIPS 203/204/205 to a live TLS scan —",
-                    "the migration, engineered end to end"]
+        # CHANTIER 119 (lentille CISO) : capital start, no repeated "engineered",
+        # prices mentioned — the sub is a value line, not a subtitle echo.
+        hero_sub = ["From the NIST FIPS 203/204/205 standards to a live TLS scan —",
+                    "the whole migration path, published prices included."]
         proof = ["FIPS 203 · 204 · 205 — standardized",
                  "free TLS scan — live on this site",
-                 "knowledge center — 13 pages, EN/FR"]
+                 "published prices — no sales call"]
         hero_cta_primary = "Scan one endpoint free"
-        hero_cta_secondary = "PQC assessment — published fees"
+        # CHANTIER 119 (r2) : PQC spelled out — the acronym was never expanded
+        # for a first-time buyer (VLM audit).
+        hero_cta_secondary = "Post-quantum assessments — fixed fees"
         vision = ("Harch Security is built around the transition the whole industry "
                   "must now make — from RSA and elliptic curves to NIST's "
                   "post-quantum standards. We publish the knowledge center, the "

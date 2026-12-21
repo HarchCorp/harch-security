@@ -40,11 +40,17 @@ _L = {
    signup_cta="Create my Census account — 60 seconds, no credit card",
    signup_email="Your e-mail",
    signup_email_ph="operator@company.com",
-   signup_name="Name or alias (for the record — optional)",
-   signup_name_ph="Jane Operator",
-   signup_consent=("Record my e-mail server-side (one line: the founder sees who "
-                   "opened an account — nothing else) and notify me when "
-                   "server-side sync and e-mail alerts ship. Privacy policy applies."),
+   signup_name="Name or company (optional)",
+   signup_name_ph="Jane Doe",
+   # CHANTIER 119 (lentille CISO) : le consentement devient une déclaration
+   # de traitement professionnelle — la version précédente (« the founder
+   # sees who opened an account ») était lue par l'audit VLM comme un
+   # anti-signal entreprise (« could kill the conversion »). Le fait reste
+   # identique et honnête : un enregistrement minimal, e-mail + date, pour
+   # prévenir quand la phase 2 arrive.
+   signup_consent=("I agree to a minimal server record — my e-mail and the "
+                   "date — so we can notify me when server-side sync and "
+                   "e-mail alerts ship. Nothing else is sent."),
    signup_running="Creating…",
    signup_done="Vault created — opening your estate…",
    signup_err_email="Enter a valid e-mail (operator@company.com).",
@@ -135,12 +141,13 @@ _L = {
    signup_cta="Créer mon compte Recensement — 60 secondes, sans carte",
    signup_email="Votre e-mail",
    signup_email_ph="operateur@entreprise.com",
-   signup_name="Nom ou alias (pour le registre — facultatif)",
-   signup_name_ph="Jean Opérateur",
-   signup_consent=("Enregistrer mon e-mail côté serveur (une ligne : le fondateur voit qui "
-                   "a ouvert un compte — rien d'autre) et me prévenir quand la "
-                   "synchronisation serveur et les alertes email arrivent. La politique "
-                   "de confidentialité s'applique."),
+   signup_name="Nom ou société (facultatif)",
+   signup_name_ph="Jeanne Dupont",
+   # CHANTIER 119 : cf. version EN — déclaration de traitement professionnelle.
+   signup_consent=("J'accepte un enregistrement serveur minimal — mon e-mail "
+                   "et la date — pour être prévenu quand la synchronisation "
+                   "serveur et les alertes e-mail arrivent. Rien d'autre n'est "
+                   "envoyé."),
    signup_running="Création…",
    signup_done="Coffre créé — ouverture de votre parc…",
    signup_err_email="Saisissez un e-mail valide (operateur@entreprise.com).",
@@ -232,8 +239,56 @@ FREE_HOSTS = 5
 
 
 def _noindex(html):
-    """noindex,follow — écran d'application, pas une page de contenu."""
-    return html.replace("</head>", '<meta name="robots" content="noindex,follow">\n</head>', 1)
+    """noindex,follow — écran d'application, pas une page de contenu.
+    CHANTIER 119 (lentille CISO) : les widgets flottants de partage/aide sont
+    retirés de ces deux écrans — l'audit VLM live lisait deux boutons sans
+    étiquette en collision avec la bande de prix (« unclear purpose »). Un
+    écran d'application n'est pas une page à partager."""
+    import re as _re
+    html = html.replace("</head>", '<meta name="robots" content="noindex,follow">\n</head>', 1)
+    # les boutons FAB partent — les panneaux restent mais jamais ouvrables
+    html = _re.sub(r'<button class="v111-fab[^>]*>.*?</button>', "", html, flags=_re.S)
+    return html
+
+
+# ---------------------------------------------------------------------------
+# Le panneau de définition (CHANTIER 119) — « Census account » est expliqué
+# à CÔTÉ du formulaire, pas en dessous du pli : l'audit VLM live demandait
+# « is this a product name? a billing tier? » au premier viewport.
+# ---------------------------------------------------------------------------
+def _census_def_panel(loc):
+    d = CENSUS[loc]
+    if loc == "en":
+        k = "The account, defined"
+        definition = ("One account = one estate: every host you scan, its expiry "
+                      "countdown and its post-quantum verdict, in one table.")
+        bullets = [
+            "Expiry countdown per host — the 2 a.m. outage number",
+            ".ics alerts in YOUR calendar: D-30, D-14, D-7, D-day",
+            "CSV + signed estate file — exportable at any time",
+        ]
+        priv = "Your estate lives in this browser — it never leaves unless you export it."
+    else:
+        k = "Le compte, défini"
+        definition = ("Un compte = un parc : chaque hôte que vous scannez, son "
+                      "compte à rebours d'expiration et son verdict "
+                      "post-quantique, dans un seul tableau.")
+        bullets = [
+            "Compte à rebours par hôte — le nombre des pannes de 2 h",
+            "Alertes .ics dans VOTRE calendrier : J-30, J-14, J-7, J-J",
+            "CSV + fichier de parc signé — exportable à tout moment",
+        ]
+        priv = "Votre parc vit dans ce navigateur — il ne le quitte que si vous l'exportez."
+    items = "".join("<li>%s</li>" % esc(x) for x in bullets)
+    return (
+        '<div class="census-def">'
+        '<p class="census-def-k">%s</p>'
+        '<p class="census-def-t">%s</p>'
+        '<ul class="census-def-list">%s</ul>'
+        '<p class="census-def-price">%s</p>'
+        '<p class="census-def-priv">%s</p>'
+        '</div>') % (esc(k), esc(definition), items,
+                    esc(d["price_line"]), esc(priv))
 
 
 # ---------------------------------------------------------------------------
@@ -242,6 +297,11 @@ def _noindex(html):
 def render_account(loc):
     d = CENSUS[loc]
     s = _L[loc]
+    # CHANTIER 119 (r2) : « Privacy policy » devient un VRAI lien vers /privacy —
+    # l'audit VLM : « a privacy statement that isn't clickable is an
+    # overpromise ».
+    priv_l = "Privacy policy" if loc == "en" else "Politique de confidentialité"
+    priv_u = u(loc, "/privacy")
     form = (
         '<form class="est-form" data-acc-form>'
         '<input type="hidden" name="company_url" value="" data-acc-hp>'
@@ -252,13 +312,13 @@ def render_account(loc):
         '<input class="est-input" id="acc-email" type="email" required maxlength="254" '
         'autocomplete="email" placeholder="%s" data-acc-email>'
         '<label class="est-check"><input type="checkbox" data-acc-consent>'
-        '<span>%s</span></label>'
+        '<span>%s <a class="text-link" href="%s">%s</a>.</span></label>'
         '<p class="est-err" data-acc-err hidden></p>'
         '<button class="btn btn-acid btn-lg" type="submit" data-acc-btn><span>%s</span></button>'
         '</form>') % (
         esc(s["signup_name"]), esc(s["signup_name_ph"]),
         esc(s["signup_email"]), esc(s["signup_email_ph"]),
-        esc(s["signup_consent"]), esc(s["signup_cta"]))
+        esc(s["signup_consent"]), priv_u, esc(priv_l), esc(s["signup_cta"]))
     # Panneau « continuer » (remplace le formulaire si un coffre existe — JS)
     cont = (
         '<div class="est-cont" data-acc-cont hidden>'
@@ -273,11 +333,14 @@ def render_account(loc):
         esc(s["cont_t"]), esc(u(loc, "/account/estate")),
         esc(s["cont_b"]), esc(s["cont_erase"]), esc(s["cont_erased"]))
     tool = form + cont
+    # CHANTIER 119 : panneau de définition à droite du formulaire — le hero
+    # n'est plus un formulaire orphelin sur 40% de la largeur.
     body = hero_tool(loc, d["eyebrow"], s["signup_title"], d["claim"], tool,
-                     u(loc, "/pricing") + "#census", s["est_cta2"])
-    # Le prix publié, dit dans la page (le mur n'est pas un secret)
-    body += ('<section class="section reveal"><div class="container">'
-             '<div class="census-price"><p>%s</p></div></div></section>') % esc(d["price_line"])
+                     u(loc, "/pricing") + "#census", s["est_cta2"],
+                     art=_census_def_panel(loc))
+    # CHANTIER 119 : la ligne de prix vit DANS le panneau de définition du
+    # hero — plus de bande orpheline sous le hero (« orphaned content in a
+    # sea of padding », audit VLM live).
     # Privacy — dite sans détour (docs/CHANTIER-118/A2Z-MAP.md §5)
     body += ('<section class="section reveal alt"><div class="container">'
              '<div class="v26-aside"><h3>%s</h3><p>%s</p>'
@@ -313,7 +376,11 @@ def _includes_grid(loc):
 def render_estate(loc):
     d = CENSUS[loc]
     s = _L[loc]
-    body = hero(loc, s["est_eyebrow"], s["est_title"], d["price_line"],
+    body = hero(loc, s["est_eyebrow"], s["est_title"],
+                ("Every host you scan, its countdown and its post-quantum verdict — "
+                 "in one table, in this browser." if loc == "en" else
+                 "Chaque hôte que vous scannez, son compte à rebours et son verdict "
+                 "post-quantique — dans un seul tableau, dans ce navigateur."),
                 "#add", s["est_cta"], u(loc, "/pricing") + "#census",
                 s["est_cta2"], primary_acid=True)
     # ---- 1. ajout des hôtes

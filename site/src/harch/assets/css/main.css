@@ -111,7 +111,7 @@
   --mono: "IBM Plex Mono", ui-monospace, monospace;
 
   /* échelle — grande typo du référent */
-  --fs-hero: clamp(3rem, 8.5vw, 7.5rem);      /* hero : 120px max */
+  --fs-hero: clamp(2.75rem, 6vw, 5.75rem);      /* chantier 119 : 120px→92px max */
   --fs-h1: clamp(2.1rem, 3.2vw, 2.9rem);
   --fs-h2: clamp(1.5rem, 2.2vw, 2rem);
   --fs-h3: 1.1875rem;
@@ -287,21 +287,25 @@ table{border-collapse:collapse;width:100%}
 .btn-lg>span,.btn-lg .btn-l{min-height:3.25rem;padding:0 1.4rem;font-size:1rem}
 .btn-sm>span,.btn-sm .btn-l{min-height:2rem;padding:0 .8rem;font-size:.875rem}
 
-/* variantes — une seule couleur pleine : l'acide (CTA primaire) */
+/* variantes — une seule couleur pleine : l'acide (CTA primaire)
+   CHANTIER 119 (lentille CISO — audit VLM live) : la cellule flèche ne
+   s'inverse PLUS en bloc opposé (5 verdicts « two buttons / detached ») —
+   elle devient transparente, le corps du bouton continue à travers, un
+   filet 1px seul sépare. UN bouton, UN objet. */
 .btn-acid{background:var(--acid);color:var(--acid-ink)}
-.btn-acid::after{background-color:var(--acid-ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b5e02e' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E")}
+.btn-acid::after{background-color:transparent;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1815' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E")}
 .btn-acid:hover{background:#c8ea41}
 .btn-dark{background:var(--ink-1);color:var(--paper)}
-.btn-dark::after{background-color:var(--paper);background-image:var(--arrow-ink)}
+.btn-dark::after{background-color:transparent;background-image:var(--arrow-ink);box-shadow:inset 1px 0 0 rgba(246,244,239,.25)}
 .btn-dark:hover{filter:brightness(1.15)}
 .btn-light{background:var(--paper);color:var(--ink-1);box-shadow:inset 0 0 0 1px var(--hairline-2)}
-.btn-light::after{background-color:var(--paper-3);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1815' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E")}
+.btn-light::after{background-color:transparent;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1815' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 9v8H9'/%3E%3C/svg%3E");box-shadow:inset 1px 0 0 var(--hairline-2)}
 .btn-light:hover{box-shadow:inset 0 0 0 1px var(--ink-1)}
 .btn-outline{box-shadow:inset 0 0 0 1px var(--hairline-2)}
-.btn-outline::after{background-color:var(--paper-3)}
+.btn-outline::after{background-color:transparent}
 .btn-outline:hover{box-shadow:inset 0 0 0 1px var(--ink-1)}
 .btn-primary{background:var(--ink-1);color:var(--paper)}
-.btn-primary::after{background-color:var(--paper);background-image:var(--arrow-ink)}
+.btn-primary::after{background-color:transparent;background-image:var(--arrow-ink);box-shadow:inset 1px 0 0 rgba(246,244,239,.25)}
 .btn-primary:hover{filter:brightness(1.15)}
 /* chantier 101 : en thème sombre l'encre s'inverse — la flèche posée sur
    la cellule papier (clair en sombre) doit rester un glyphe sombre lisible ;
@@ -310,7 +314,7 @@ table{border-collapse:collapse;width:100%}
 [data-theme="dark"] .btn-light::after,[data-theme="dark"] .btn-outline::after,
 [data-theme="dark"] .btn-beige::after{background-image:var(--arrow-paper)}
 .btn-beige{background:var(--paper-3);color:var(--ink-1)}
-.btn-beige::after{background-color:var(--paper-2)}
+.btn-beige::after{background-color:transparent;box-shadow:inset 1px 0 0 var(--hairline-2)}
 .btn-beige:hover{background:var(--hairline)}
 /* bouton texte seul (liens-boutons de formulaires) */
 .btn--text>span,.btn--text .btn-l{padding:0;min-height:auto}
@@ -454,7 +458,7 @@ summary.faq-item summary, .faq-item > summary{list-style:none}
 .hdr-brand svg.logo-mark{width:1.9rem;height:1.9rem;color:var(--ink-1)}
 .hdr-brand-txt{font-family:var(--display);font-size:1.0625rem;font-weight:600;
   letter-spacing:-.01em}
-.hdr-brand-txt em{font-style:normal;font-weight:400;color:var(--ink-2)}
+.hdr-brand-txt em{font-style:normal;font-weight:400;color:var(--ink-1);opacity:.66}
 .hdr-meta{display:none;font-family:var(--mono);font-size:var(--fs-2xs);
   letter-spacing:.08em;color:var(--ink-3);margin-inline-start:.4rem}
 .hdr-ctl{display:flex;align-items:center;gap:.45rem}
@@ -475,7 +479,7 @@ summary.faq-item summary, .faq-item > summary{list-style:none}
   width:.9rem}
 .hdr-btn--menu .menu-g i{height:1.5px;background:currentColor;
   transition:transform var(--dur-fast) var(--ease-out)}
-.hdr-lang{border:1px solid var(--hairline-2);border-radius:var(--r-sm)}
+.hdr-lang{border:1px solid var(--hairline-2);border-radius:var(--r-sm);text-decoration:none}
 .lang-switch{cursor:pointer}
 
 /* toggle thème — icônes soleil/lune */
@@ -509,8 +513,10 @@ html[data-theme="dark"] .theme-toggle-moon{display:block}
 .advisory-t{margin:0;flex:1;min-width:0}
 .advisory-t a{color:var(--paper);text-decoration:none}
 .advisory-t a:hover{color:var(--acid)}
-.advisory-a{font-family:var(--mono);font-size:var(--fs-2xs);
-  letter-spacing:.06em;color:var(--acid);white-space:nowrap}
+.advisory-a{font-family:var(--mono);font-size:var(--fs-xs);
+  letter-spacing:.06em;color:var(--acid);white-space:nowrap;
+  margin-inline-start:.7rem;padding-inline-start:.7rem;
+  border-inline-start:1px solid rgba(246,244,239,.28)}
 .advisory-x{flex:none;width:1.7rem;height:1.7rem;display:grid;place-items:center;
   background:none;border:1px solid transparent;border-radius:var(--r-sm);
   color:var(--paper);opacity:.85;cursor:pointer;
@@ -728,6 +734,7 @@ body.has-advisory .hero-home{padding-top:calc(7rem + clamp(2rem,6vh,4rem))}
   .hero h1 .hl{opacity:1;transform:none;animation:none}
 }
 html.no-js .hero h1 .hl{opacity:1;transform:none}
+.hero h1 .hl--rotor{display:block;gap:0}
 .hero h1 .hl .caret{
   /* triage 100 (mesure : 8.4×86px — trop grand pour le nouveau hero 120px
      lh .92, lu comme « barre parasite ») : hauteur calibrée .58em */
@@ -2753,7 +2760,7 @@ svg.viz--timeline text{font-family:var(--mono);font-size:11px}
 .hero--cin .caret{background:#f6f4ef}
 .hero--cin .hl-arrow{color:#f6f4ef}
 .hero--cin .hero-sub--subhero{color:rgba(246,244,239,1)}
-.hero--cin .hero-proof{color:rgba(246,244,239,.72)}
+.hero--cin .hero-proof{color:rgba(246,244,239,.85)}
 .hero--cin .hero-proof li+li::before{color:rgba(246,244,239,.5)}
 /* CTA : le primaire acide reste LA conversion ; le secondaire passe
    outline clair (papier) — capture 1 : chrome discret sur média */
@@ -3621,6 +3628,10 @@ pre{position:relative}
    premier viewport — corrigé : trois chiffres, trois noms, zéro scroll) */
 .price-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
   background:var(--hairline);border:1px solid var(--hairline);margin-top:1.4rem}
+@media (max-width:980px){.price-strip{grid-template-columns:1fr}}
+/* chantier 119 : la bande vit au plein conteneur (promo-grid n'est plus
+   engoncé dans hero-copy 64rem — l'audit VLM lisait la marge droite
+   comme une coupe de tableau) */
 .price-strip-cell{background:var(--paper);padding:.9rem 1.1rem;
   display:grid;gap:.25rem}
 .price-strip-k{font-family:var(--mono);font-size:var(--fs-2xs);
@@ -3754,3 +3765,48 @@ pre{position:relative}
    besoin) ; les ancres internes (#add) ne passent pas sous l'en-tête fixe. */
 code.est-host{white-space:nowrap;word-break:normal}
 .est-form,section[id],[data-est-strip]{scroll-margin-top:6.5rem}
+
+/* --------------------------------------------------------------------------
+   CHANTIER 119 (lentille CISO) — les panneaux de hero outils : la charte du
+   scan (moitié droite de /pqc-scan) et la définition du compte (moitié
+   droite de /account). Idiome console encre : chrome mono, lignes à filet.
+   -------------------------------------------------------------------------- */
+.scan-charter{background:var(--ink-1);color:var(--paper);border:0;
+  display:grid;gap:0;align-self:start;max-width:30rem;justify-self:end;width:100%}
+.scan-charter .ch-chrome{padding:.8rem 1.1rem .5rem;
+  border-bottom:1px solid rgba(246,244,239,.18)}
+.scan-charter .ch-title{font-family:var(--mono);font-size:var(--fs-2xs);
+  letter-spacing:.12em;text-transform:uppercase;color:var(--acid)}
+.scan-charter .ch-body{padding:.25rem 1.1rem .5rem}
+.ch-row{display:grid;grid-template-columns:auto 1fr;gap:.65rem;
+  padding:.6rem 0;border-bottom:1px solid rgba(246,244,239,.12);
+  align-items:baseline}
+.ch-row:last-child{border-bottom:0}
+.ch-dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--acid);
+  flex:none;align-self:center}
+.ch-name{font-size:var(--fs-sm);font-weight:500;color:var(--paper)}
+.ch-meta{grid-column:2;font-size:var(--fs-xs);color:var(--paper-3)}
+.scan-charter .ch-foot{margin:0;padding:.7rem 1.1rem .95rem;
+  border-top:1px solid rgba(246,244,239,.18);
+  font-size:var(--fs-xs);color:var(--paper-3)}
+[data-theme="dark"] .scan-charter .ch-row{border-color:rgba(21,20,18,.14)}
+[data-theme="dark"] .scan-charter .ch-chrome,
+[data-theme="dark"] .scan-charter .ch-foot{border-color:rgba(21,20,18,.2)}
+[data-theme="dark"] .ch-dot{background:var(--acid)}
+[data-theme="dark"] .ch-meta,[data-theme="dark"] .scan-charter .ch-foot{color:var(--ink-2)}
+
+/* — la définition du Compte Recensement (moitié droite de /account) — */
+.census-def{border:1px solid var(--hairline);background:var(--paper);
+  padding:1.2rem 1.3rem;display:grid;gap:.75rem;align-self:start;
+  max-width:30rem;justify-self:end;width:100%}
+.census-def-k{font-family:var(--mono);font-size:var(--fs-2xs);
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0}
+.census-def-t{font-size:1.02rem;font-weight:600;color:var(--ink-1);margin:0}
+.census-def-list{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.census-def-list li{display:grid;grid-template-columns:auto 1fr;gap:.6rem;
+  font-size:var(--fs-xs);color:var(--ink-2)}
+.census-def-list li::before{content:"";width:.42rem;height:.42rem;
+  border-radius:50%;background:var(--acid);margin-top:.32rem}
+.census-def-price{font-size:var(--fs-sm);font-weight:600;color:var(--ink-1);
+  margin:0;padding-top:.75rem;border-top:1px solid var(--hairline)}
+.census-def-priv{font-size:var(--fs-xs);color:var(--ink-2);margin:0}

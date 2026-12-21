@@ -3340,7 +3340,11 @@ function esc87(s) {
        fragment de template cassé, isolé sous l'en-tête. Les pages de contenu
        (centre PQC, docs, blog, glossaire) conservent le badge : c'est là
        qu'il a du sens. */
-    if (/\/(contact|demo|pricing|get-started)(\.html)?\/?$/.test(location.pathname)) return;
+    /* CHANTIER 119 (lentille CISO) : le scanner est un OUTIL, pas une
+       lecture — « ≤ 3 MIN READ » sur /pqc-scan se lisait « blog post »
+       (audit VLM live). L'évaluation, l'index mesuré et les écrans du
+       compte suivent : aucun badge de lecture sur un outil ou un écran. */
+    if (/\/(contact|demo|pricing|get-started|pqc-scan|pqc-assessment|pqc-index|account)(\.html)?(\/.*)?\/?$/.test(location.pathname)) return;
     var words = (MAIN.textContent || "").trim().split(/\s+/).length;
     if (words < 350) return;
     var mins = Math.max(1, Math.min(15, Math.round(words / 200)));
