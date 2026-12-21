@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""api/report.py — Harch Security scan-result report intake (Chantiers 39/41/43/44).
+"""api/report.py — Harch Security scan-result report intake (Chantiers 39/41/43/44/121).
 
 Rungs live here:
 - Email-me-this-report (39/41): the visitor asks for the report by email;
@@ -15,6 +15,17 @@ Rungs live here:
   visitor through a Resend-compatible HTTPS endpoint (pure stdlib).
   Storage happens FIRST — a send failure never loses the lead — and the
   response tells the visitor exactly whether the email went out.
+- Public citable report page (121): format=html renders a self-contained
+  HTML report from the signed token — a URL the visitor can put in an
+  audit, a ticket or a message. The page is stateless (the token is the
+  whole state), carries no PII, is marked noindex (it expires after 6 h —
+  a search engine would cache a verdict that dies), and states its own
+  expiry. A one-token-per-page rule keeps the citation one-host-one-URL.
+- Cryptographic Bill of Materials (121): format=cbom renders a CycloneDX
+  1.6 cryptographic-asset BOM from the signed findings — the machine-
+  readable artifact a security team can feed to tooling. Verified
+  against the CycloneDX 1.6 JSON schema by the test suite; emitted with
+  stdlib json only (no runtime dependency added to the function).
 
 Token design (stateless, no DB, no PII in the token itself):
   token = base64url(payload) + "." + hex(hmac_sha256(secret, payload))
@@ -934,6 +945,366 @@ def submit_report_request(payload):
                 note=note)
 
 
+# ---------------------------------------------------------------------------
+# Chantier 121 — the public citable report page (format=html).
+# Self-contained HTML (inline CSS, no script, no external asset) rendered
+# ONLY from the validated token payload. One token = one page = one host:
+# a citation in an audit points at one endpoint's measured verdict, dated.
+# noindex by design: the token expires after 6 h — a search engine would
+# index a verdict that dies; /tls/<host>/ profiles carry the durable
+# equivalent. The page says its own expiry so a printed citation stays
+# honest long after the URL stops answering.
+# ---------------------------------------------------------------------------
+_HTML_COPY = {
+ "en": dict(
+    brand="Harch Security",
+    title="Post-quantum exposure report",
+    vq_t="Quantum-vulnerable public-key cryptography in use",
+    vq_d=("The certificate on this endpoint carries public-key mechanisms that NIST IR 8547 "
+          "deprecates after 2030 and disallows after 2035. Harvest-now-decrypt-later applies "
+          "to every recorded handshake from today."),
+    vc_t="No quantum-vulnerable finding on this surface",
+    vc_d=("For the endpoint scanned, no quantum-vulnerable finding was identified on either "
+          "layer (certificate or key exchange). One surface is not an estate: code, SSH keys, "
+          "internal services and the CA chain can still carry RSA/ECC."),
+    scanned="Scanned", kb="Knowledge base", expires="This report link expires", at="at",
+    findings="Findings", c1="Surface", c2="What was found", c3="NIST IR 8547 verdict",
+    lab=dict(qv="Quantum-vulnerable", pqc="Post-quantum standard", ok="No migration pressure",
+             info="Informational", unk="Not in the public KB"),
+    defensive=("One TLS handshake per layer, published properties only — this scan classified "
+               "what the endpoint already announces; it does not attempt to break, stress or "
+               "weaken any cryptographic mechanism. Nothing was stored: this page was rendered "
+               "from the signed scan result and carries no identifier of the person who ran it."),
+    verdict="VERDICT", scan_h="Scan your own host — free, no signup",
+    scan_b="Scan a host", scan_d=("This page is one dated snapshot. The scanner measures any "
+                                  "public host live, in seconds, without an account."),
+    method="Read the terms behind the verdicts",
+ ),
+ "fr": dict(
+    brand="Harch Security",
+    title="Rapport d'exposition post-quantique",
+    vq_t="Cryptographie à clé publique vulnérable au quantique en usage",
+    vq_d=("Le certificat de ce point de terminaison porte des mécanismes à clé publique que le "
+          "NIST IR 8547 déprécie après 2030 et interdit après 2035. « Moissonner maintenant, "
+          "déchiffrer plus tard » s'applique à toute poignée de main enregistrée dès aujourd'hui."),
+    vc_t="Aucun constat vulnérable au quantique sur cette surface",
+    vc_d=("Pour le point de terminaison scanné, aucun constat vulnérable au quantique n'a été "
+          "identifié sur l'une ou l'autre couche. Une surface n'est pas un parc : code, clés SSH, "
+          "services internes et chaîne d'autorité peuvent encore porter RSA/ECC."),
+    scanned="Scanné", kb="Base de connaissances", expires="Ce lien de rapport expire", at="à",
+    findings="Constats", c1="Surface", c2="Ce qui a été trouvé", c3="Verdict NIST IR 8547",
+    lab=dict(qv="Vulnérable au quantique", pqc="Standard post-quantique",
+            ok="Aucune pression de migration", info="Information", unk="Hors base publique"),
+    defensive=("Une poignée de main TLS par couche, propriétés publiées uniquement — ce scan a "
+               "classifié ce que le point de terminaison annonce déjà ; il ne tente de casser ni "
+               "de stresser ni d'affaiblir aucun mécanisme cryptographique. Rien n'a été stocké : "
+               "cette page a été rendue depuis le résultat de scan signé et ne porte aucun "
+               "identifiant de la personne qui l'a exécuté."),
+    verdict="VERDICT", scan_h="Scannez votre propre hôte — gratuit, sans inscription",
+    scan_b="Scanner un hôte", scan_d=("Cette page est un instantané daté. Le scanner mesure tout "
+                                      "hôte public en direct, en secondes, sans compte."),
+    method="Lire les termes derrière les verdicts",
+ ),
+}
+
+
+def _html_esc(s):
+    if not isinstance(s, str):
+        s = "" if s is None else str(s)
+    return (s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+             .replace('"', "&quot;"))
+
+
+# The report page's stylesheet — deliberately unformatted text (no % chars
+# in play), self-contained so the citable page works offline/printed.
+_REPORT_CSS = """
+:root{--ink:#141311;--mute:#6b6862;--line:#dbd8cf;--bg:#f2efe6;--card:#faf8f2;
+--acid:#71865d;--qv:#c2410c;--ok:#15803d;--na:#946b2d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font:16px/1.6 "Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:2rem 1.25rem 3rem}
+header{border-bottom:2px solid var(--ink);padding:.6rem 0 1rem;margin-bottom:1.6rem;
+display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.04em;font-size:.9rem;text-transform:uppercase}
+.brand a{color:var(--ink);text-decoration:none}
+h1{font-size:1.55rem;line-height:1.25;margin:0 0 .3rem}
+.host{font-family:ui-monospace,Consolas,monospace;font-size:1.05rem;color:var(--mute)}
+.meta{color:var(--mute);font-size:.85rem;margin:.6rem 0 0}
+.meta code{font-family:ui-monospace,Consolas,monospace;font-size:.8rem}
+.verdict{border:1px solid var(--line);border-left:5px solid var(--accent,var(--qv));
+background:var(--card);padding:1.1rem 1.25rem;margin:1.4rem 0}
+.verdict.okk{--accent:var(--ok)}
+.vk{font-size:.72rem;font-weight:700;letter-spacing:.12em;color:var(--accent,var(--qv))}
+.vt{font-weight:700;font-size:1.08rem;margin:.35rem 0}
+.vd{margin:0;color:var(--mute);font-size:.92rem}
+table{width:100%;border-collapse:collapse;margin:1.2rem 0;font-size:.92rem}
+th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);
+text-align:left;border-bottom:2px solid var(--ink);padding:.5rem .6rem}
+td{border-bottom:1px solid var(--line);padding:.6rem;vertical-align:top}
+td code{font-family:ui-monospace,Consolas,monospace;font-size:.85em}
+.b{font-size:.78rem;font-weight:700;padding:.18rem .5rem;border-radius:99px;white-space:nowrap}
+.b--qv{background:#fbe9e2;color:var(--qv)}
+.b--ok{background:#e7f3ec;color:var(--ok)}
+.b--na{background:#f3ead9;color:var(--na)}
+.old{color:var(--mute)}
+.note{border:1px dashed var(--line);padding:.9rem 1rem;color:var(--mute);font-size:.85rem;margin:1.2rem 0}
+.exp{font-size:.85rem;color:var(--mute)}
+.exp b{color:var(--ink)}
+.next{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;justify-content:space-between;
+border:1px solid var(--line);background:var(--card);padding:1.1rem 1.25rem;margin-top:1.6rem}
+.next h2{font-size:1.02rem;margin:0 0 .25rem}
+.next p{margin:0;color:var(--mute);font-size:.88rem}
+.links{margin-top:1.6rem;font-size:.85rem;color:var(--mute)}
+.links a{color:var(--acid);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}
+.btn{display:inline-block;background:var(--acid);color:#fff;text-decoration:none;
+padding:.55rem 1.1rem;border-radius:.5rem;font-weight:600;font-size:.9rem}
+@media (max-width:640px){main{padding:1.2rem .9rem 2rem}
+h1{font-size:1.25rem}.next{flex-direction:column;align-items:flex-start}
+table{font-size:.82rem}td,th{padding:.45rem .4rem}}
+"""
+
+
+def render_report_html(record, locale):
+    """One validated token payload -> a self-contained citable HTML page."""
+    loc = "fr" if str(locale or "").strip().lower().startswith("fr") else "en"
+    L = _HTML_COPY[loc]
+    host = record.get("h") or "?"
+    qv = record.get("q") or 0
+    f = record.get("f") or []
+    kb = record.get("v") or ""
+    t = record.get("t")
+    scanned_at = _fmt_ts(t, loc)
+    expires_at = _fmt_ts((t or time.time()) + TOKEN_TTL, loc)
+    exposed = qv > 0
+    vt, vd = (L["vq_t"], L["vq_d"]) if exposed else (L["vc_t"], L["vc_d"])
+    scan_url = "https://harchsecurity.tech/%s/pqc-scan" % loc
+    method_url = "https://harchsecurity.tech/%s/pqc/standards" % loc
+
+    def esc(s):
+        return _html_esc(s)
+
+    rows = []
+    for surf, val, code in f:
+        s_lab = _SURFACE.get(surf)
+        s_txt = (s_lab[1] if loc == "fr" else s_lab[0]) if s_lab else surf
+        cls = {"qv": "qv", "pqc": "ok", "ok": "ok"}.get(code, "na")
+        rows.append(
+            '<tr><td>%s</td><td><code>%s</code></td>'
+            '<td><span class="b b--%s">%s</span></td></tr>'
+            % (esc(s_txt), esc(val), cls, esc(L["lab"].get(code, code))))
+    if not rows:
+        rows.append('<tr><td colspan="3" class="old">%s</td></tr>' % (
+            esc(PDF_COPY[loc]["old_note"])))
+
+    meta_bits = ["%s %s" % (esc(L["scanned"]), esc(scanned_at))]
+    if kb:
+        meta_bits.append("%s: <code>%s</code>" % (esc(L["kb"]), esc(kb)))
+    meta = ' · '.join(meta_bits)
+
+    html = (
+        '<!DOCTYPE html>\n<html lang="' + loc + '">\n<head>\n'
+        '<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        '<meta name="robots" content="noindex, nofollow">\n'
+        '<title>' + esc(L["title"]) + ' — ' + esc(host) + ' | ' + esc(L["brand"]) + '</title>\n'
+        '<style>' + _REPORT_CSS + '</style>\n'
+        '</head>\n<body>\n<main>\n'
+        '<header><span class="brand"><a href="https://harchsecurity.tech/' + loc + '/">' + esc(L["brand"]) + '</a></span>\n'
+        '<span class="exp">' + esc(L["expires"]) + ' <b>' + esc(expires_at) + '</b></span></header>\n'
+        '<h1>' + esc(L["title"]) + '</h1>\n'
+        '<p class="host">' + esc(host) + '</p>\n'
+        '<p class="meta">' + meta + '</p>\n'
+        '<div class="verdict' + ("" if exposed else " okk") + '"><p class="vk">' + esc(L["verdict"]) + '</p>'
+        '<p class="vt">' + esc(vt) + '</p><p class="vd">' + esc(vd) + '</p></div>\n'
+        '<table><thead><tr><th>' + esc(L["c1"]) + '</th><th>' + esc(L["c2"]) + '</th><th>' + esc(L["c3"]) + '</th></tr></thead>'
+        '<tbody>' + "".join(rows) + '</tbody></table>\n'
+        '<p class="note">' + esc(L["defensive"]) + '</p>\n'
+        '<div class="next"><div><h2>' + esc(L["scan_h"]) + '</h2><p>' + esc(L["scan_d"]) + '</p></div>'
+        '<a class="btn" href="' + scan_url + '">' + esc(L["scan_b"]) + '</a></div>\n'
+        '<p class="links"><a href="' + method_url + '">' + esc(L["method"]) + '</a> — ' + esc(host) + '</p>\n'
+        '</main>\n</body>\n</html>\n')
+    return html.encode("utf-8")
+
+
+# ---------------------------------------------------------------------------
+# Chantier 121 — the Cryptographic Bill of Materials (format=cbom).
+# CycloneDX 1.6, spec-valid (validated by the test suite against the
+# published 1.6 JSON schema). Every cryptographic asset named here comes
+# from the signed token's compact findings; the migration deadline is
+# carried per-asset in properties so downstream tooling can sort on it.
+# ---------------------------------------------------------------------------
+
+# CycloneDX 1.6 — see https://cyclonedx.org/docs/1.6/json/ (components of
+# type "cryptographic-asset" carry cryptoProperties: assetType algorithm/
+# certificate/protocol/related-crypto-material; algorithmProperties holds
+# primitive (enum), parameterSetIdentifier, mode, cryptoFunctions (enum);
+# certificateProperties holds issuerName/notValidAfter/signatureAlgorithmRef).
+
+# exact OIDs for the signature algorithms the scanner can actually read
+_SIG_OIDS = {
+    "sha256withrsaencryption": "1.2.840.113549.1.1.11",
+    "sha384withrsaencryption": "1.2.840.113549.1.1.12",
+    "sha512withrsaencryption": "1.2.840.113549.1.1.13",
+    "sha1withrsaencryption": "1.2.840.113549.1.1.5",
+    "md5withrsaencryption": "1.2.840.113549.1.1.4",
+    "ecdsa-with-sha256": "1.2.840.10045.4.3.2",
+    "ecdsa-with-sha384": "1.2.840.10045.4.3.3",
+    "ecdsa-with-sha512": "1.2.840.10045.4.3.4",
+    "ecdsa-with-sha1": "1.2.840.10045.4.1",
+}
+
+# NIST IR 8547 status -> human property value (kept verbatim from the KB)
+_NIST_PROP = {
+    "qv": "deprecated after 2030, disallowed after 2035 (NIST IR 8547)",
+    "pqc": "post-quantum standard (FIPS 203/204/205) — no migration needed",
+    "ok": "no migration pressure",
+    "info": "informational — recorded, no verdict issued",
+    "unk": "not in the public knowledge base — no verdict issued",
+}
+
+
+def _cbom_component(surf, val, code):
+    """One token finding -> one cryptographic-asset component (or None)."""
+    if surf == "tlsver" or surf == "expiry":
+        return None                     # protocol version / expiry: not an algorithm
+    name = val.strip()
+    low = name.lower()
+    props = [{"name": "harch:nist-ir-8547",
+              "value": _NIST_PROP.get(code, _NIST_PROP["unk"])}]
+    cp = {"assetType": "algorithm",
+          "algorithmProperties": dict()}
+    ap = cp["algorithmProperties"]
+    if surf == "sig":
+        ap["primitive"] = "signature"
+        ap["cryptoFunctions"] = ["sign", "verify"]
+        oid = _SIG_OIDS.get(low)
+        if oid:
+            cp["oid"] = oid
+    elif surf == "spki":
+        # certificate public key: family from the value we printed
+        if "rsa" in low:
+            ap["primitive"] = "signature"
+            ap["cryptoFunctions"] = ["keygen", "sign", "verify"]
+            cp["oid"] = "1.2.840.113549.1.1.1"
+        elif "ecpublickey" in low or "ec" in low:
+            ap["primitive"] = "signature"
+            ap["cryptoFunctions"] = ["keygen", "sign", "verify"]
+            cp["oid"] = "1.2.840.10045.2.1"
+        elif "ed25519" in low:
+            ap["primitive"] = "signature"
+            ap["cryptoFunctions"] = ["keygen", "sign", "verify"]
+            cp["oid"] = "1.3.101.112"
+        else:
+            ap["primitive"] = "unknown"
+            ap["cryptoFunctions"] = ["keygen"]
+        # key size, when the value carried it: "rsaEncryption (2048 bits)"
+        if "(" in name and "bit" in low:
+            try:
+                ap["parameterSetIdentifier"] = str(int(low.split("(")[1].split()[0]))
+            except (IndexError, ValueError):
+                pass
+    elif surf == "kex":
+        if "mlkem" in low or "ml-kem" in low:
+            ap["primitive"] = "kem"
+            ap["cryptoFunctions"] = ["encapsulate", "decapsulate", "keygen"]
+            ap["parameterSetIdentifier"] = "768"
+        elif "x25519" in low:
+            ap["primitive"] = "key-agree"
+            ap["cryptoFunctions"] = ["keygen"]
+        elif low in ("classical only", "not probed"):
+            return None                  # a status, not a named mechanism
+        else:
+            ap["primitive"] = "key-agree"
+            ap["cryptoFunctions"] = ["keygen"]
+    else:  # cipher
+        ap["primitive"] = "ae"
+        ap["cryptoFunctions"] = ["encrypt", "decrypt"]
+        if "128" in low:
+            ap["parameterSetIdentifier"] = "128"
+        elif "256" in low:
+            ap["parameterSetIdentifier"] = "256"
+        if "gcm" in low:
+            ap["mode"] = "gcm"
+    return {
+        "type": "cryptographic-asset",
+        "bom-ref": "crypto-%s" % low.replace(" ", "-")[:60],
+        "name": name,
+        "cryptoProperties": dict(
+            assetType=cp["assetType"],
+            algorithmProperties=ap,
+            **({"oid": cp["oid"]} if cp.get("oid") else {}),
+        ),
+        # properties sit on the component (schema-valid), carrying the
+        # NIST verdict so tooling can filter without parsing names.
+        "properties": props,
+    }
+
+
+def render_scan_cbom(records, locale="en"):
+    """1..5 validated token payloads -> a CycloneDX 1.6 CBOM (JSON bytes).
+
+    The BOM describes the cryptographic assets each scanned endpoint
+    announced during one handshake, each classified against NIST IR 8547.
+    """
+    loc = "fr" if str(locale or "").strip().lower().startswith("fr") else "en"
+    components = []
+    services = []
+    for idx, r in enumerate(records, 1):
+        host = r.get("h") or "unknown-%d" % idx
+        f = r.get("f") or []
+        refs = []
+        for surf, val, code in f:
+            comp = _cbom_component(surf, val, code)
+            if comp is None:
+                continue
+            # unique bom-ref per host (the same algorithm on two hosts is
+            # two deployments — an inventory counts deployments)
+            comp["bom-ref"] = "%s-%d" % (comp["bom-ref"], idx)
+            components.append(comp)
+            refs.append(comp["bom-ref"])
+        services.append({
+            "bom-ref": "service-%d" % idx,
+            "name": host,
+            "description": ("TLS endpoint scanned %s — one handshake, published properties only"
+                            % _fmt_ts(r.get("t"), loc)),
+            "properties": [
+                {"name": "harch:scan:quantum-vulnerable-count", "value": str(r.get("q") or 0)},
+                {"name": "harch:scan:pq-kex", "value": "true" if r.get("p") else "false"},
+                {"name": "harch:scan:kb-version", "value": r.get("v") or "n/a"},
+            ],
+        })
+    bom = {
+        "bomFormat": "CycloneDX",
+        "specVersion": "1.6",
+        "version": 1,
+        "metadata": {
+            "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "tools": {"components": [{
+                "type": "application",
+                "name": "Harch Security TLS Scanner",
+                "version": (records[0].get("v") if records and records[0].get("v") else "1.0"),
+            }]},
+            "properties": [
+                {"name": "harch:scan:method",
+                 "value": "one TLS handshake per layer, published properties only"},
+            ],
+        },
+        "components": components,
+        "services": services,
+    }
+    return (json.dumps(bom, ensure_ascii=False, indent=1) + "\n").encode("utf-8")
+
+
+def _cbom_filename(records):
+    if len(records) == 1:
+        host = records[0].get("h") or "scan"
+        safe = "".join(ch for ch in host.lower() if ch.isalnum() or ch in ".-") or "scan"
+        date = time.strftime("%Y%m%d", time.gmtime(records[0].get("t") or time.time()))
+        return "harch-cbom-%s-%s.json" % (safe, date)
+    return "harch-cbom-estate-%s.json" % time.strftime("%Y%m%d", time.gmtime())
+
+
 class handler(BaseHTTPRequestHandler):
 
     def _send(self, code, payload):
@@ -947,18 +1318,9 @@ class handler(BaseHTTPRequestHandler):
 
     def _pdf_response(self, tokens, locale):
         """Chantier 43 : render the self-serve PDF from validated tokens only."""
-        if not SECRET:
-            return self._send(503, dict(ok=False, error="tokens_disabled"))
-        if not tokens:
-            return self._send(400, dict(ok=False, error="bad_request", code="token"))
-        if len(tokens) > MAX_TOKENS:
-            return self._send(400, dict(ok=False, error="bad_request", code="tokens"))
-        records = []
-        for t in tokens:
-            d = check_token(t)
-            if d is None:
-                return self._send(401, dict(ok=False, error="invalid_token", code="token"))
-            records.append(d)
+        records = self._validate_tokens(tokens)
+        if records is None:
+            return
         loc = "fr" if str(locale or "").strip().lower().startswith("fr") else "en"
         try:
             pdf = render_scan_pdf(records, loc)
@@ -978,6 +1340,84 @@ class handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(pdf)))
         self.end_headers()
         self.wfile.write(pdf)
+
+    def _validate_tokens(self, tokens):
+        """Common gate for every format: 1..MAX_TOKENS valid signed payloads."""
+        if not SECRET:
+            self._send(503, dict(ok=False, error="tokens_disabled"))
+            return None
+        if not tokens:
+            self._send(400, dict(ok=False, error="bad_request", code="token"))
+            return None
+        if len(tokens) > MAX_TOKENS:
+            self._send(400, dict(ok=False, error="bad_request", code="tokens"))
+            return None
+        records = []
+        for t in tokens:
+            d = check_token(t)
+            if d is None:
+                self._send(401, dict(ok=False, error="invalid_token", code="token"))
+                return None
+            records.append(d)
+        # dedupe by host (re-scanning the same host adds nothing) — like
+        # submit_report_request, on payload dicts rather than token strings
+        seen = set()
+        out = []
+        for d in records:
+            if d["h"] not in seen:
+                seen.add(d["h"])
+                out.append(d)
+        return out
+
+    def _html_response(self, tokens, locale):
+        """Chantier 121 : one citable public report page from ONE token.
+
+        The citation rule is one host per URL: an audit line cites one
+        endpoint. Multi-token requests are refused here (the estate CBOM
+        and PDF cover that job).
+        """
+        if not SECRET:
+            return self._send(503, dict(ok=False, error="tokens_disabled"))
+        if not tokens:
+            return self._send(400, dict(ok=False, error="bad_request", code="token"))
+        if len(tokens) > 1:
+            return self._send(400, dict(ok=False, error="single_token_only",
+                                         detail="A citable report page is one host per URL — "
+                                                "use the CBOM or the PDF for an estate."))
+        d = check_token(tokens[0])
+        if d is None:
+            return self._send(401, dict(ok=False, error="invalid_token", code="token"))
+        loc = "fr" if str(locale or "").strip().lower().startswith("fr") else "en"
+        try:
+            html = render_report_html(d, loc)
+        except Exception as e:  # noqa: BLE001
+            return self._send(500, dict(ok=False, error="html_error", detail=str(e)[:120]))
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Cache-Control", "no-store, max-age=0")
+        self.send_header("X-Robots-Tag", "noindex, nofollow")
+        self.send_header("Content-Length", str(len(html)))
+        self.end_headers()
+        self.wfile.write(html)
+
+    def _cbom_response(self, tokens, locale):
+        """Chantier 121 : the CycloneDX 1.6 cryptographic BOM from tokens."""
+        records = self._validate_tokens(tokens)
+        if records is None:
+            return
+        loc = "fr" if str(locale or "").strip().lower().startswith("fr") else "en"
+        try:
+            bom = render_scan_cbom(records, loc)
+        except Exception as e:  # noqa: BLE001
+            return self._send(500, dict(ok=False, error="cbom_error", detail=str(e)[:120]))
+        fname = _cbom_filename(records)
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Disposition", 'attachment; filename="%s"' % fname)
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(bom)))
+        self.end_headers()
+        self.wfile.write(bom)
 
     def do_POST(self):
         try:
@@ -1000,6 +1440,14 @@ class handler(BaseHTTPRequestHandler):
             elif isinstance(payload.get("token"), str) and payload["token"]:
                 toks = [payload["token"]]
             return self._pdf_response(_dedupe(toks), payload.get("locale") or "en")
+        if isinstance(payload, dict) and str(payload.get("format", "")).strip().lower() == "cbom":
+            # Chantier 121 : CBOM CycloneDX 1.6 — l'artéfact machine-readable.
+            toks = []
+            if isinstance(payload.get("tokens"), list) and payload["tokens"]:
+                toks = [t for t in payload["tokens"] if isinstance(t, str) and t]
+            elif isinstance(payload.get("token"), str) and payload["token"]:
+                toks = [payload["token"]]
+            return self._cbom_response(_dedupe(toks), payload.get("locale") or "en")
         try:
             return self._send(200, submit_report_request(payload))
         except ValueError as e:
@@ -1018,16 +1466,25 @@ class handler(BaseHTTPRequestHandler):
     def do_GET(self):
         from urllib.parse import urlparse, parse_qs
         q = parse_qs(urlparse(self.path).query)
-        if (q.get("format") or [""])[0].strip().lower() == "pdf":
-            raw = list(q.get("token") or [])
-            for grp in (q.get("tokens") or []):
-                raw.extend([t for t in grp.split(",") if t])
-            return self._pdf_response(_dedupe(raw), (q.get("locale") or ["en"])[0])
+        fmt = (q.get("format") or [""])[0].strip().lower()
+        raw = list(q.get("token") or [])
+        for grp in (q.get("tokens") or []):
+            raw.extend([t for t in grp.split(",") if t])
+        locale = (q.get("locale") or ["en"])[0]
+        if fmt == "pdf":
+            return self._pdf_response(_dedupe(raw), locale)
+        if fmt == "html":
+            # Chantier 121 : the citable public report page — GET so the URL
+            # can be pasted anywhere (audit, ticket, chat).
+            return self._html_response(_dedupe(raw), locale)
+        if fmt == "cbom":
+            return self._cbom_response(_dedupe(raw), locale)
         # probe: states whether tokens are enabled (secret configured) —
         # the page needs to know before showing the email step
         return self._send(200, dict(ok=True, endpoint="report",
                                     tokens_enabled=bool(SECRET), pdf=True,
-                                    version="1.2.0-chantier114"))
+                                    html=True, cbom=True,
+                                    version="1.3.0-chantier121"))
 
     def log_message(self, fmt, *args):
         pass

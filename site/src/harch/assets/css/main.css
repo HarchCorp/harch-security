@@ -2652,6 +2652,22 @@ html.js .v26-wizard__step.is-on{display:block}
 .scan-report-form{display:grid;gap:.6rem}
 .scan-report-actions{display:flex;gap:.6rem;flex-wrap:wrap}
 .scan-report-note{font-family:var(--mono);font-size:var(--fs-2xs);color:var(--ink-3)}
+/* chantier 121 : la ligne de preuve — URL citable + CBOM (même idiome que
+   scan-next : filet gauche acide, texte à gauche, actions en dessous) */
+.scan-cite{border:1px solid var(--hairline);border-inline-start:2px solid var(--acid);
+  background:var(--paper);padding:1.1rem 1.3rem;display:grid;gap:.7rem}
+.scan-cite-txt{display:grid;gap:.3rem}
+.scan-cite-k{font-family:var(--mono);font-size:var(--fs-2xs);
+  text-transform:uppercase;letter-spacing:.12em;color:var(--ink-3)}
+.scan-cite-t{font-size:1.05rem;font-weight:600}
+.scan-cite-d{font-size:var(--fs-sm);color:var(--ink-2)}
+.scan-cite-row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+/* chantier 121 fix : le bouton long (CBOM) passe seul sur sa ligne — la
+   flex-wrap sans row-gap collait les lignes ; un vrai grid avec gap lit
+   la coupure comme une rangée propre, pas comme un élément cassé */
+.scan-cite-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,max-content));gap:.6rem .6rem;align-items:center}
+.scan-cite-note{font-family:var(--mono);font-size:var(--fs-2xs);color:var(--ink-3);
+  margin:0}
 .scan-host-err{border-color:var(--err);color:var(--err)}
 .scan-estate-sum{display:grid;gap:.5rem}
 .scan-estate-ul{list-style:none;margin:0;padding:0;font-size:var(--fs-sm);

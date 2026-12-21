@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : La capture montre la page « Post-quantum TLS in telecoms — measured » de Harch Security avec une bannière advisory NIST, un fil d'Ariane, un grand titre, un sous-titre sur six télécoms européennes mesurées (certificats vulnérables au quantique), deux CTA (« Scan your own host — free, no signup » et « Book the Baseline assessment »), et le début d'une section « The numbers, from one measurement day » avec quatre cartes de statistiques (6/6, 3/6, 6/6, 6/6) partiellement visibles en bas du viewport.\n\n2. TABLEAU/DONNÉES : Le tableau des télécoms (Orange, Free, SFR, Bouygues, Telekom, T-Online) n'est pas visible dans cette capture (il se situe plus bas dans la page) ; les quatre cartes de stats visibles présentent des chiffres (6/6, 3/6) lisibles, alignés à gauche dans des cellules propres, mais leur texte descriptif est coupé par le bord bas du viewport (ex. « the winners are named » tronqué), ce qui est un état de défilement normal, pas une colonne vide ni une ligne cassée.\n\n3. INTERACTIONS VISIBLES : Bouton fermer « × » de la bannière advisory ; lien « read the standards ↗ » ; boutons d'en-tête « FR », icône accessibilité, « GET STARTED », recherche (loupe) et menu (hamburger) ; liens du fil d'Ariane (« Home », « The Harch PQC Index ») ; boutons CTA « Scan your own host — free, no signup » et « Book the Baseline assessment » ; boutons flottants en bas à droite (partage et « ? »).\n\n4. INTÉGRITÉ :\n   - Texte descriptif des cartes de stats coupé au bord bas du viewport (« the winners are named », « (ML-KEM, FIPS 203) » tronqués) : ACCEPTABLE (coupure due au défilement, contenu complet plus bas).\n   - Aucun chevauchement, aucun texte tronqué horizontalement, aucun contraste illisible constaté.\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797867648,
+  "id": "20261221234039d0e175872b344f1c",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261221234039d0e175872b344f1c",
+  "usage": {
+    "completion_tokens": 516,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2280,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2796
+  }
+}

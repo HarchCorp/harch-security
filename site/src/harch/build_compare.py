@@ -182,7 +182,7 @@ PAGES = {
         ],
         faq=[
             ("Is this comparison biased toward Harch?",
-             "The matrix only states what each tool's own pages document, with the source linked in every row. Harch is in the matrix with its own limits stated: per-scan public report pages are on the roadmap, only 40 host profiles exist today, and the scanner reads published properties — one handshake, no probing."),
+             "The matrix only states what each tool's own pages document, with the source linked in every row. Harch is in the matrix with its own limits stated: a per-scan public report page exists and expires after 6 hours (a verdict is a moment, not a status), the static host profiles cover 40 hosts today, and the scanner reads published properties — one handshake, no probing."),
             ("Why does 'results indexable' matter?",
              "Because a finding you cannot link is a finding you cannot cite — in an audit report, a ticket, or a message to your CDN provider. SSL Labs and internet.nl block their result pages by robots.txt by design; CryptCheck serves an empty shell. If you need evidence, the tool must produce a stable, readable page."),
             ("What does the PQ verdict column mean?",
@@ -235,7 +235,7 @@ PAGES = {
         ],
         faq=[
             ("Cette comparaison est-elle biaisée en faveur de Harch ?",
-             "La matrice ne dit que ce que les pages des outils documentent, source liée sur chaque ligne. Harch y figure avec ses propres limites énoncées : les pages de rapport public par scan sont sur la feuille de route, seuls 40 profils d'hôtes existent aujourd'hui, et le scanner lit les propriétés publiées — une poignée de main, aucun sondage."),
+             "La matrice ne dit que ce que les pages des outils documentent, source liée sur chaque ligne. Harch y figure avec ses propres limites énoncées : une page de rapport public par scan existe et expire après 6 heures (un verdict est un moment, pas un statut), les profils d'hôtes statiques couvrent 40 hôtes aujourd'hui, et le scanner lit les propriétés publiées — une poignée de main, aucun sondage."),
             ("Pourquoi « pages indexables » est-il important ?",
              "Parce qu'un constat qu'on ne peut pas lier est un constat qu'on ne peut pas citer — dans un rapport d'audit, un ticket, ou un message à votre CDN. SSL Labs et internet.nl bloquent leurs pages de résultats par robots.txt, par design ; CryptCheck sert une coquille vide. S'il vous faut une preuve, l'outil doit produire une page stable et lisible."),
             ("Que signifie la colonne « verdict PQ » ?",

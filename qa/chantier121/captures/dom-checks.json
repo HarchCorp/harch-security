@@ -1,0 +1,11 @@
+{
+ "scan_flow": {
+  "cite_panel": true,
+  "cite_copy_btn": true,
+  "cbom_btn": true,
+  "report_open_link": true,
+  "token_in_dom": true,
+  "public_report_h1": true,
+  "public_report_title": "Post-quantum exposure report — harchsecurity.tech | Harch Security"
+ }
+}

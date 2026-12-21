@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : La capture montre le hero de la page « Post-quantum TLS in European banking — measured » de Harch Security, avec un bandeau d'avis NIST en haut, un fil d'Ariane, un grand titre sur le TLS post-quantum dans les banques européennes, un résumé chiffré (7 banques mesurées le 21 décembre 2026), deux boutons d'action (« Scan your own host — free, no signup » en vert et « Book the Baseline assessment »), et le début de la section « The numbers, from one measurement day » dont les cartes sont coupées au bas du viewport.\n\n2. TABLEAU/DONNÉES : Le tableau des banques mesurées (BNP, Crédit Agricole, LCL, La Banque Postale, ING, Nordea, PayPal + 2 non-mesurés) et les 4 cartes de statistiques (7/9 hôtes, 4/7 hybride PQ, 5/7 TLS 1.3, 7/7 certificat QV) ne sont PAS visibles dans cette capture — seuls les bords supérieurs de 4 cartes sont visibles au bas du viewport, sans contenu chiffré lisible ; il est donc impossible de vérifier leur lisibilité ou leur complétude sur cette capture.\n\n3. INTERACTIONS VISIBLES : Lien « read the standards ↗ » et bouton de fermeture (×) du bandeau d'avis ; logo Harch Security ; sélecteur de langue « FR » ; bouton accessibilité (icône soleil) ; bouton « GET STARTED » ; icône recherche ; icône menu hamburger ; liens du fil d'Ariane (Home, The Harch PQC Index) ; boutons « Scan your own host — free, no signup » et « Book the Baseline assessment » ; icônes flottantes de partage et d'aide (?) en bas à droite.\n\n4. INTÉGRITÉ : AUCUNE — les cartes de statistiques coupées au bas du viewport relèvent du cadrage de capture (le défilement continue), et la barre d'action fixe mentionnée n'est pas visible sur cette capture, sans élément cassé localisé.\n\n5. VERDICT : VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797867639,
+  "id": "202612212340319d02f44d55a549a6",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612212340319d02f44d55a549a6",
+  "usage": {
+    "completion_tokens": 512,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2348,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2860
+  }
+}

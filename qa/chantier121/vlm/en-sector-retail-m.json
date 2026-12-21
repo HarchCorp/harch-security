@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : Page d'article « Post-quantum TLS in European retail — measured » avec bandeau d'annonce en haut, breadcrumb, titre H1, paragraphe de synthèse et deux boutons d'action (CTA vert « Scan your own host » et « Book the Baseline assessment »).\n\n2. TABLEAU/DONNÉES : Aucun tableau visible dans cette capture ; les seules données chiffrées sont dans le texte du bandeau (2030, 2035) et du paragraphe (« Seven major retailers », « December 21, 2026 ») — lisibles, sans troncature.\n\n3. INTERACTIONS VISIBLES : bouton fermeture « × » du bandeau, lien « read the standards ↗ », logo Harch Security, bouton « FR », icône soleil (thème), bouton « GET STARTED », icône menu hamburger, liens du fil d'Ariane (« Home », « The Harch PQC Index »), bouton CTA vert « Scan your own host — free, no signup », bouton « Book the Baseline assessment », barre fixe bas « FREE TLS SCAN / GET STARTED » (chrome standard).\n\n4. INTÉGRITÉ : AUCUNE anomalie ; la barre fixe bas recouvre le bas du viewport par conception (chrome), le bouton « FR » affiche la langue cible, tout le texte est lisible sans zoom et aucun débordement n'apparaît au bord du viewport.\n\nVERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797867712,
+  "id": "2026122123414648daa549f7804cbe",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026122123414648daa549f7804cbe",
+  "usage": {
+    "completion_tokens": 339,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 961,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1300
+  }
+}

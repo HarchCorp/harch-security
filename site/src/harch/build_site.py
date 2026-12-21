@@ -201,6 +201,13 @@ def _scan_client_js(loc):
         loc=loc,
         pdf_btn=d.get("pdf_btn", ""), pdf_run=d.get("pdf_run", ""),
         pdf_bad=d.get("pdf_bad", ""), pdf_note=d.get("pdf_note", ""),
+        # Chantier 121 : la ligne de preuve — URL citable + CBOM
+        cite_k=d.get("cite_k", ""), cite_t=d.get("cite_t", ""),
+        cite_d=d.get("cite_d", ""), cite_copy=d.get("cite_copy", ""),
+        cite_copied=d.get("cite_copied", ""), cite_copy_bad=d.get("cite_copy_bad", ""),
+        cite_open=d.get("cite_open", ""),
+        cbom_btn=d.get("cbom_btn", ""), cbom_run=d.get("cbom_run", ""),
+        cbom_bad=d.get("cbom_bad", ""), cbom_note=d.get("cbom_note", ""),
         # Chantier 102 : prochaine étape dans le panneau de résultat
         next_k=d.get("next_k", ""), next_t=d.get("next_t", ""),
         next_d=d.get("next_d", ""), next_b=d.get("next_b", ""),
@@ -293,7 +300,8 @@ def _scan_client_js(loc):
       + '<tbody>' + rows + '</tbody></table>'
       + '<p class="scan-kbv">' + esc(data.defensive_note || "") + '</p>'
       + renderNext([data.host], qv, 1)
-      + renderReport(data);
+      + renderReport(data)
+      + renderCite();
     // Chantier 43 (fix) : le jeton doit vivre dans le DOM — sans porte-jeton,
     // la soumission « envoyez-moi ce rapport » partait sans jeton (401 silencieux)
     if (data.token) {
@@ -320,6 +328,26 @@ def _scan_client_js(loc):
       + '</div>'
       + '<p class="scan-report-out" data-scan-report-out hidden></p>'
       + '<p class="scan-report-out" data-scan-pdf-out hidden></p>'
+      + '</div>';
+  }
+  // CHANTIER 121 — la ligne de preuve : l'URL publique citable + le CBOM.
+  // Un scan ne doit pas finir en capture d'écran : le verdict doit pouvoir
+  // entrer dans un audit, un ticket ou un message — URL datée d'un côté,
+  // artéfact machine-readable de l'autre. Rendu seulement si un jeton vit
+  // dans le DOM (les boutons lisent collectTokens()).
+  function renderCite() {
+    if (!S.cite_t) return "";
+    return '<div class="scan-cite" data-scan-cite>'
+      + '<div class="scan-cite-txt"><p class="scan-cite-k">' + esc(S.cite_k) + '</p>'
+      + '<h3 class="scan-cite-t">' + esc(S.cite_t) + '</h3>'
+      + '<p class="scan-cite-d">' + esc(S.cite_d) + '</p></div>'
+      + '<div class="scan-cite-row">'
+      + '<button type="button" class="btn btn-outline" data-scan-cite-copy><span>' + esc(S.cite_copy) + '</span></button>'
+      + '<a class="btn btn-primary" target="_blank" rel="noopener" data-scan-cite-open href="#"><span>' + esc(S.cite_open) + '</span></a>'
+      + '<button type="button" class="btn btn-outline" data-scan-cbom><span>' + esc(S.cbom_btn) + '</span></button>'
+      + '</div>'
+      + '<p class="scan-cite-note">' + esc(S.cbom_note) + '</p>'
+      + '<p class="scan-report-out" data-scan-cite-out hidden></p>'
       + '</div>';
   }
   function reportSubmit(ev, tokenOrTokens) {
@@ -417,6 +445,77 @@ def _scan_client_js(loc):
       if (o) { o.hidden = false; o.textContent = S.pdf_bad; o.classList.add("scan-report-out--bad"); }
     });
   });
+  // ---------------------------------------------- Chantier 121 : la ligne de preuve
+  // URL citable : copie presse-papiers + ouverture ; CBOM : téléchargement.
+  // Le lien est reconstruit depuis le jeton vivant dans le DOM — un scan
+  // antérieur ne peut pas être « cité » après expiration (honnêteté).
+  function reportUrl() {
+    var t = collectTokens();
+    if (!t) return null;
+    if (Object.prototype.toString.call(t) === "[object Array]") {
+      if (t.length !== 1) return null;   // la page citable = un hôte, un URL
+      t = t[0];
+    }
+    return "/api/report?format=html&token=" + encodeURIComponent(t);
+  }
+  document.addEventListener("click", function (ev) {
+    var cp = ev.target.closest ? ev.target.closest("[data-scan-cite-copy]") : null;
+    if (cp) {
+      var url = reportUrl();
+      var o = document.querySelector("[data-scan-cite-out]");
+      if (!url) return;
+      var abs = window.location.origin + url;
+      var done = function () { if (o) { o.hidden = false; o.textContent = S.cite_copied; o.classList.add("scan-report-out--ok"); } };
+      var fail = function () { if (o) { o.hidden = false; o.textContent = S.cite_copy_bad + " " + abs; } };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(abs).then(done, fail);
+      } else { fail(); }
+      var oa = document.querySelector("[data-scan-cite-open]");
+      if (oa) oa.href = url;
+      return;
+    }
+    var oa2 = ev.target.closest ? ev.target.closest("[data-scan-cite-open]") : null;
+    if (oa2) {
+      var u2 = reportUrl();
+      if (u2) oa2.href = u2;
+      return;
+    }
+    var cb = ev.target.closest ? ev.target.closest("[data-scan-cbom]") : null;
+    if (!cb) return;
+    var t = collectTokens();
+    if (!t) return;
+    var lbl = cb.querySelector("span") || cb;
+    var old = lbl ? lbl.textContent : "";
+    if (lbl) lbl.textContent = S.cbom_run || old;
+    cb.disabled = true;
+    var payload = {format: "cbom", locale: S.loc || "en"};
+    if (Object.prototype.toString.call(t) === "[object Array]") payload.tokens = t;
+    else payload.token = t;
+    fetch("/api/report", {method: "POST",
+      headers: {"Content-Type": "application/json", "Accept": "application/json"},
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      if (!r.ok) throw new Error("http " + r.status);
+      var cd = r.headers.get("Content-Disposition") || "";
+      var m = /filename="?([^";]+)"?/i.exec(cd);
+      return r.blob().then(function (blob) {
+        return {blob: blob, name: (m && m[1]) || "harch-cbom.json"};
+      });
+    }).then(function (p) {
+      var url = URL.createObjectURL(p.blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = p.name;
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 400);
+      if (lbl) lbl.textContent = old;
+      cb.disabled = false;
+    }).catch(function () {
+      if (lbl) lbl.textContent = old;
+      cb.disabled = false;
+      var o = document.querySelector("[data-scan-cite-out]");
+      if (o) { o.hidden = false; o.textContent = S.cbom_bad; o.classList.add("scan-report-out--bad"); }
+    });
+  });
   // ---------------------------------------------------------------- Chantier 41 : mode « parc »
   var mode = "single";
   var modeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-scan-mode]"));
@@ -503,7 +602,8 @@ def _scan_client_js(loc):
     var saveBlk = tot > 0 ? renderSave(goodHosts) : "";
     out.hidden = false;
     out.innerHTML = badNote + summary + blocks + nextBlk + saveBlk
-      + (toks.length ? renderReport({tokens: toks}) : "");
+      + (toks.length ? renderReport({tokens: toks}) : "")
+      + (toks.length ? renderCite() : "");
     // jetons du lot, pour le listener délégué
     var holder = document.createElement("i");
     holder.hidden = true;
@@ -3944,9 +4044,20 @@ Resources:
 - [Census account — the one account type](https://harchsecurity.tech/en/account): local-vault estate monitoring, .ics calendar alerts, first 5 hosts free
 - [Plans and pricing — every number published](https://harchsecurity.tech/en/pricing)
 - [The Harch PQC Index — measured quarterly, not written](https://harchsecurity.tech/en/pqc-index)
+- [PQC in European banking — measured](https://harchsecurity.tech/en/pqc-index/banking): 7 banks measured, all 7 on quantum-vulnerable certificates
+- [PQC in telecoms — measured](https://harchsecurity.tech/en/pqc-index/telecom) / [news media](https://harchsecurity.tech/en/pqc-index/media) / [retail](https://harchsecurity.tech/en/pqc-index/retail): the same snapshot cut by sector
 - [Post-Quantum Exposure Assessment — fixed published fees](https://harchsecurity.tech/en/pqc-assessment)
 - [Method](https://harchsecurity.tech/en/method) / [Platform](https://harchsecurity.tech/en/platform) / [Cybersecurity glossary](https://harchsecurity.tech/en/resources/glossary)
 - [Scanner TLS gratuit en français](https://harchsecurity.tech/fr/pqc-scan)
+
+Evidence artifacts (Chantier 121): every scan can be cited two ways — a
+public report page (GET /api/report?format=html&token=...) rendered from
+the HMAC-signed result, and a CycloneDX 1.6 cryptographic bill of materials
+(GET /api/report?format=cbom&token=...) listing each algorithm the endpoint
+announced, classified against NIST IR 8547. Static machine-readable CBOMs
+for the 40 measured Index hosts are published at
+https://harchsecurity.tech/cbom/<hostname>.json (e.g.
+https://harchsecurity.tech/cbom/lemonde.fr.json).
 
 Quotable facts: every measurement date and methodology is printed on the
 public pages; prices are published, fixed, VAT-excluded; scans store

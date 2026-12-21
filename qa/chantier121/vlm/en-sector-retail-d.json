@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : La capture montre le haut d'une page Harch Security avec un bandeau d'avis NIST IR 8547, un fil d'Ariane, un grand titre « Post-quantum TLS in European retail — measured », un sous-titre résumant la mesure du 21 décembre 2026 sur sept distributeurs, deux boutons d'action (« Scan your own host — free, no signup » et « Book the Baseline assessment »), puis le début d'une section « The numbers, from one measurement day » avec quatre cartes de statistiques « 7/7 » partiellement visibles.\n\n2. TABLEAU/DONNÉES : Le tableau des distributeurs (Carrefour, Leroy Merlin, etc.) n'est pas visible dans cette capture ; les quatre cartes de stats visibles (« 7/7 » avec libellés) sont propres, alignées et lisibles, mais la carte la plus à droite et les textes des cartes sont coupés par le bord bas du viewport (coupure de capture, pas de mise en page cassée) ; aucune colonne vide ni ligne cassée visible.\n\n3. INTERACTIONS VISIBLES : bouton fermer « × » du bandeau, lien « read the standards ↗ », bouton « FR », icône accessibilité (astérisque), bouton « GET STARTED », icône recherche, menu hamburger, liens du fil d'Ariane (Home, The Harch PQC Index), boutons « Scan your own host » et « Book the Baseline assessment », icône de partage flottante et bouton « ? » à droite.\n\n4. INTÉGRITÉ :\n   - Textes des cartes de stats coupés au bord bas du viewport (« the retails are named… », « KEM: FIPS 203) » tronqués) — coupure liée au défilement de la capture, non à un défaut de mise en page — ACCEPTABLE.\n   - La barre d'action fixe en bas (FREE TLS SCAN / GET STARTED) mentionnée dans le contexte n'apparaît pas dans la capture — ACCEPTABLE (hors cadre de capture).\n   - Sinon : AUCUNE anomalie de chevauchement, troncature latérale ou contraste.\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797867665,
+  "id": "202612212340562db97412ce104a51",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612212340562db97412ce104a51",
+  "usage": {
+    "completion_tokens": 500,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2269,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2769
+  }
+}

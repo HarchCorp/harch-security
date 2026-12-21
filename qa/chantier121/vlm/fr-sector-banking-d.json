@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : La capture montre la page d'article « TLS post-quantique dans la banque européenne — mesuré » de Harch Security, avec un bandeau de conseil en haut (IR 8547 du NIST), un fil d'Ariane, un grand titre, un résumé chiffré (sept banques mesurées en décembre 2026), deux boutons d'appel à l'action (scan gratuit vert / évaluation Baseline), et le début d'une section « Les chiffres, un jour de mesure » avec quatre cartes de statistiques (7/9, 4/7, 5/7, 7/7) entamées en bas de l'écran.\n\n2. TABLEAU/DONNÉES : Les cartes statistiques visibles (7/9, 4/7, 5/7, 7/7) sont propres et alignées, mais leurs libellés sont coupés par le bord bas du viewport — c'est un artefact de capture (premier écran), pas une anomalie de rendu ; aucun tableau complet n'est visible sur cette vue.\n\n3. INTERACTIONS VISIBLES : lien « lire les normes ↗ » et bouton de fermeture (×) du bandeau ; logo Harch Security ; sélecteur de langue « EN » ; icône soleil (mode clair/sombre) ; bouton « DÉMARRER » ; icône recherche ; icône menu hamburger ; liens du fil d'Ariane (Accueil, L'Index PQC Harch) ; bouton « Scannez votre propre hôte — gratuit, sans inscription » ; bouton « Réserver l'évaluation Baseline » ; icône de partage flottante ; icône « ? » flottante ; bouton de fermeture du fil d'Ariane visible en haut à droite du bandeau (×).\n\n4. INTÉGRITÉ :\n   - Sélecteur de langue affichant « EN » alors que la page est en français : c'est le chrome standard (affiche la langue cible), non anomalie — ACCEPTABLE/non noté.\n   - Texte tronqué en bas (libellés des cartes statistiques) : conséquence normale du pli du viewport, non bloquant — ACCEPTABLE.\n   - Aucun chevauchement, aucun texte coupé latéralement, aucun glyphe orphelin, aucun contraste illisible constaté.\n   Langue : tout le texte visible est en français (hors noms propres et termes techniques TLS, RSA, ECC, NIST, PQC, IR 8547) — conforme.\n\n5. VERDICT : PASS\n\nVERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797867674,
+  "id": "202612212341059e6df679d529428c",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612212341059e6df679d529428c",
+  "usage": {
+    "completion_tokens": 591,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2274,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2865
+  }
+}

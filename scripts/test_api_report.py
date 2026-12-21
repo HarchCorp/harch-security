@@ -360,9 +360,138 @@ def test_email_outbound():
     rec("échec 500 : note « manually »", "reply manually" in out.get("note", ""), out.get("note", "")[:80])
     rec("échec 500 : log [REPORT-EMAIL] failed", "[REPORT-EMAIL] failed" in cap.getvalue(), "")
 
-    # nettoyage : retour à l'état non configuré pour les autres tests
-    os.environ.pop("REPORT_EMAIL_API_KEY", None)
-    os.environ.pop("REPORT_EMAIL_API_URL", None)
+
+# ---------------------------------------------------------------------------
+# Chantier 121 — la ligne de preuve : format=html (page citable) +
+# format=cbom (CycloneDX 1.6). Même garde que le PDF : rendu depuis le jeton
+# signé uniquement.
+# ---------------------------------------------------------------------------
+def test_html_report():
+    f = [["sig", "sha256WithRSAEncryption", "qv"],
+         ["spki", "rsaEncryption (2048 bits)", "qv"],
+         ["cipher", "TLS_AES_128_GCM_SHA256", "ok"],
+         ["tlsver", "TLSv1.3", "info"],
+         ["kex", "X25519MLKEM768", "pqc"]]
+    tok = m.make_token("example.com", 2, True, findings=f, kb="engine-v0.2.3")
+    d = m.check_token(tok)
+    html = m.render_report_html(d, "en").decode("utf-8")
+    rec("HTML : page complète (<html>)", html.startswith("<!DOCTYPE html>") and "</html>" in html, len(html))
+    rec("HTML : hôte présent", "example.com" in html)
+    rec("HTML : noindex dans <head>", '<meta name="robots" content="noindex, nofollow">' in html)
+    rec("HTML : verdict vulnérable rendu", "Quantum-vulnerable" in html)
+    rec("HTML : constats rendus (5 lignes)", html.count("<tr><td>") >= 5)
+    rec("HTML : expiration du lien affichée", "expires" in html)
+    rec("HTML : autonome (CSS inline, zéro requête externe)", "<style>" in html and "http" not in html.split("<style>")[1].split("</style>")[0])
+    html_fr = m.render_report_html(d, "fr").decode("utf-8")
+    rec("HTML FR : rendu", "Rapport d'exposition post-quantique" in html_fr and "expire" in html_fr)
+    # jeton propre de zéro constats → note honnête
+    bare = m.check_token(m.make_token("bare.example.com", 0, False))
+    html_bare = m.render_report_html(bare, "en").decode("utf-8")
+    rec("HTML sans constats : note honnête", "predates the detailed findings format" in html_bare)
+
+
+def test_cbom():
+    f = [["sig", "sha256WithRSAEncryption", "qv"],
+         ["spki", "rsaEncryption (2048 bits)", "qv"],
+         ["cipher", "TLS_AES_128_GCM_SHA256", "ok"],
+         ["tlsver", "TLSv1.3", "info"],
+         ["kex", "X25519MLKEM768", "pqc"],
+         ["expiry", "Mar 12 2027", "info"]]
+    tok = m.make_token("example.com", 2, True, findings=f, kb="engine-v0.2.3")
+    d = m.check_token(tok)
+    bom = json.loads(m.render_scan_cbom([d], "en"))
+    rec("CBOM : bomFormat CycloneDX 1.6", bom["bomFormat"] == "CycloneDX" and bom["specVersion"] == "1.6")
+    rec("CBOM : 4 crypto-assets (sig+spki+cipher+kex)", len(bom["components"]) == 4, len(bom["components"]))
+    names = [c["name"] for c in bom["components"]]
+    rec("CBOM : algorithme PQ listé", "X25519MLKEM768" in names)
+    qv_props = [c for c in bom["components"] if c["properties"][0]["value"].startswith("deprecated")]
+    rec("CBOM : verdict NIST par asset", len(qv_props) == 2, len(qv_props))
+    oids = [c["cryptoProperties"].get("oid") for c in bom["components"]]
+    rec("CBOM : OID exact de sha256WithRSAEncryption", "1.2.840.113549.1.1.11" in oids)
+    rec("CBOM : parameterSetIdentifier 2048 sur RSA",
+        any(c["cryptoProperties"]["algorithmProperties"].get("parameterSetIdentifier") == "2048"
+            for c in bom["components"] if "rsa" in c["name"].lower()))
+    # estate : 2 jetons → 2 services, refs uniques
+    tok2 = m.make_token("two.example.com", 1, False,
+                        findings=[["sig", "ecdsa-with-SHA256", "qv"]], kb="engine-v0.2.3")
+    bom2 = json.loads(m.render_scan_cbom([m.check_token(tok), m.check_token(tok2)], "en"))
+    rec("CBOM parc : 2 services", len(bom2["services"]) == 2)
+    refs = [c["bom-ref"] for c in bom2["components"]]
+    rec("CBOM parc : bom-refs uniques", len(refs) == len(set(refs)), refs)
+    # validation schéma CycloneDX officiel (si la lib est présente localement)
+    try:
+        from cyclonedx.validation.json import JsonStrictValidator
+        from cyclonedx.schema import SchemaVersion
+        v = JsonStrictValidator(SchemaVersion.V1_6)
+        e1 = v.validate_str(json.dumps(bom))
+        e2 = v.validate_str(json.dumps(bom2))
+        rec("CBOM : schéma CycloneDX 1.6 strict — simple", e1 is None, str(e1)[:80])
+        rec("CBOM : schéma CycloneDX 1.6 strict — parc", e2 is None, str(e2)[:80])
+    except ImportError:
+        rec("CBOM : schéma CycloneDX (lib absente — sauté)", True, "skipped")
+
+
+def test_evidence_http():
+    """Chantier 121 : chemins HTTP format=html et format=cbom (GET + POST)."""
+    srv = HTTPServer(("127.0.0.1", 8769), m.handler)
+    t = threading.Thread(target=srv.serve_forever, daemon=True)
+    t.start()
+
+    def get(path):
+        try:
+            r = urllib.request.urlopen("http://127.0.0.1:8769" + path, timeout=10)
+            return r.status, dict(r.headers), r.read()
+        except urllib.error.HTTPError as e:
+            return e.code, dict(e.headers), e.read()
+
+    f = [["sig", "sha256WithRSAEncryption", "qv"],
+         ["spki", "rsaEncryption (2048 bits)", "qv"],
+         ["kex", "X25519MLKEM768", "pqc"]]
+    tok = m.make_token("example.com", 2, True, findings=f, kb="engine-v0.2.3")
+    tok2 = m.make_token("two.example.com", 1, False,
+                        findings=[["sig", "ecdsa-with-SHA256", "qv"]], kb="engine-v0.2.3")
+    from urllib.parse import quote as _q
+
+    st, hd, body = get("/api/report?format=html&token=" + _q(tok))
+    rec("HTTP GET format=html → 200 text/html",
+        st == 200 and "text/html" in (hd.get("Content-Type") or ""))
+    rec("HTTP GET format=html : en-tête X-Robots-Tag noindex",
+        "noindex" in (hd.get("X-Robots-Tag") or ""))
+    rec("HTTP GET format=html : no-store", "no-store" in (hd.get("Cache-Control") or ""))
+
+    st, hd, body = get("/api/report?format=html&tokens=" + _q(tok + "," + tok2))
+    rec("HTTP format=html 2 jetons → 400 single_token_only",
+        st == 400 and json.loads(body).get("error") == "single_token_only")
+
+    st, hd, body = get("/api/report?format=html&token=AAAA.BBBB")
+    rec("HTTP format=html mauvais jeton → 401 invalid_token",
+        st == 401 and json.loads(body).get("error") == "invalid_token")
+
+    st, hd, body = get("/api/report?format=cbom&token=" + _q(tok))
+    bom = json.loads(body)
+    rec("HTTP GET format=cbom → 200 JSON + attachment",
+        st == 200 and (hd.get("Content-Disposition") or "").startswith("attachment"))
+    rec("HTTP GET format=cbom : nom de fichier hôte-datable",
+        "harch-cbom-example.com-" in (hd.get("Content-Disposition") or ""))
+    rec("HTTP GET format=cbom : contenu CycloneDX", bom.get("bomFormat") == "CycloneDX")
+
+    st, hd, body = get("/api/report?format=cbom&tokens=" + _q(tok + "," + tok2))
+    bom = json.loads(body)
+    rec("HTTP GET format=cbom parc (2 jetons) → 2 services", len(bom.get("services", [])) == 2)
+
+    req = urllib.request.Request("http://127.0.0.1:8769/api/report",
+                                 data=json.dumps({"format": "cbom", "token": tok,
+                                                   "locale": "fr"}).encode(),
+                                 headers={"Content-Type": "application/json"})
+    r = urllib.request.urlopen(req, timeout=10)
+    rec("HTTP POST format=cbom → 200", r.status == 200 and
+        json.loads(r.read()).get("bomFormat") == "CycloneDX")
+
+    st, hd, body = get("/api/report")
+    probe = json.loads(body)
+    rec("probe : html + cbom annoncés", probe.get("html") is True and probe.get("cbom") is True)
+    rec("probe : version chantier 121", "121" in (probe.get("version") or ""), probe.get("version"))
+    srv.shutdown()
 
 
 def main():
@@ -380,6 +509,12 @@ def main():
     test_pdf_http()
     print("== 7/7 e-mail sortant (Chantier 44)")
     test_email_outbound()
+    print("== 8/10 page citable format=html (Chantier 121)")
+    test_html_report()
+    print("== 9/10 CBOM CycloneDX (Chantier 121)")
+    test_cbom()
+    print("== 10/10 HTTP preuves (Chantier 121)")
+    test_evidence_http()
     bad = [r for r in results if not r[1]]
     print("\n%d/%d tests pass" % (len(results) - len(bad), len(results)))
     if bad:

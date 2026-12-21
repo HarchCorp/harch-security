@@ -93,12 +93,15 @@ for u in /en/ /fr/ /en/method /fr/method /en/contact /en/services/mdr \
          /assets/og-default.png /sitemap.xml /robots.txt \
          /en/design-system /fr/design-system \
          /en/pqc-index /fr/pqc-index /en/tls/google.com /fr/tls/lemonde.fr \
-         /en/account /fr/account /en/account/estate /llms.txt; do
+         /en/account /fr/account /en/account/estate /llms.txt \
+         /en/pqc-index/banking /fr/pqc-index/banking /en/pqc-index/telecom \
+         /en/pqc-index/media /fr/pqc-index/retail \
+         /cbom/lemonde.fr.json /cbom/google.com.json; do
   code=$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:$PORT$u")
   if [ "$code" != "200" ]; then echo "URL $u -> $code"; FAIL=1; fi
 done
 kill $SRV 2>/dev/null
-[ "$FAIL" = "0" ] && echo "22/22 URLs OK" || echo "des URLs échouent"
+[ "$FAIL" = "0" ] && echo "29/29 URLs OK" || echo "des URLs échouent"
 
 if [ "$FAIL" = "1" ]; then echo "=== TEST BUILD : ÉCHEC ==="; exit 1; fi
 echo "=== TEST BUILD : OK ==="

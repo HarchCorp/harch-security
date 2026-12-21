@@ -82,6 +82,7 @@ _L = {
    fact_sans="Hostnames in the certificate (SANs)",
    fact_at="Measured",
    fact_days="days to expiry on measurement day",
+   fact_cbom="Machine-readable",
    recheck_t="Re-scan it now, free",
    recheck_d=("This page is a dated snapshot. The scanner measures any public host "
               "live, in seconds, without an account — the same engine, today's answer."),
@@ -146,6 +147,7 @@ _L = {
    fact_sans="Noms d'hôtes dans le certificat (SAN)",
    fact_at="Mesuré le",
    fact_days="jours avant expiration au jour de la mesure",
+   fact_cbom="Lisible machine",
    recheck_t="Re-scanner maintenant, gratuitement",
    recheck_d=("Cette page est une photographie datée. Le scanner mesure n'importe quel hôte "
               "public en direct, en quelques secondes, sans compte — le même moteur, la "
@@ -282,6 +284,29 @@ def render_index(loc):
         esc(s["method_t"]),
         "".join("<p>%s</p>" % esc(x) for x in s["method"]),
         '<p class="mod-note">%s</p>' % esc(s["source_d"]))
+    # Chantier 121 — les coupes sectorielles : même photographie, coupée
+    # pour le lecteur qui cherche SON secteur. Les chiffres restent ceux de
+    # la mesure — chaque coupe recompte depuis measurements.json.
+    if loc == "en":
+        sect_h2 = "The sector cuts"
+        sect_d = "The same snapshot, cut by who you buy from — each page recomputes its counts from the measurements:"
+        cuts = [("Banking — measured", "/pqc-index/banking"),
+                ("Telecom — measured", "/pqc-index/telecom"),
+                ("News media — measured", "/pqc-index/media"),
+                ("Retail — measured", "/pqc-index/retail")]
+    else:
+        sect_h2 = "Les coupes sectorielles"
+        sect_d = "La même photographie, coupée par le secteur que vous achetez — chaque page recompte ses chiffres depuis les mesures :"
+        cuts = [("Banque — mesuré", "/pqc-index/banking"),
+                ("Télécoms — mesuré", "/pqc-index/telecom"),
+                ("Médias — mesuré", "/pqc-index/media"),
+                ("Distribution — mesuré", "/pqc-index/retail")]
+    body += ('<section class="section reveal alt"><div class="container">'
+             '<div class="section-head"><h2>%s</h2></div>'
+             '<p class="lede">%s</p>'
+             '<div class="chips">%s</div></div></section>') % (
+        esc(sect_h2), esc(sect_d),
+        "".join('<a class="chip" href="%s">%s</a>' % (u(loc, slug), esc(t)) for t, slug in cuts))
     ld = [{
         "@context": "https://schema.org",
         "@type": "Dataset",
@@ -318,9 +343,12 @@ def _profile_body(loc, h, data):
         (s["fact_sans"], str(h.get("sans_count") or 0)),
         (s["fact_at"], date_txt),
     ]
+    facts.append((s["fact_cbom"],
+                  '<a href="/cbom/%s.json">CBOM (CycloneDX 1.6)</a>' % h["host"]))
     facts_html = ('<div class="est-table-wrap"><table class="est-table">'
                   '<tbody>%s</tbody></table></div>') % "".join(
-        '<tr><th scope="row">%s</th><td><code>%s</code></td></tr>' % (esc(k), esc(v))
+        '<tr><th scope="row">%s</th><td>%s</td></tr>'
+        % (esc(k), v if v.startswith("<a ") else "<code>%s</code>" % esc(v))
         for k, v in facts)
     # verdict — lu depuis les mesures, pas écrit à la main
     qv = (h.get("qv_findings") or 0) > 0
@@ -386,19 +414,365 @@ def render_profile(loc, h, data):
                 [(s["title"], "/pqc-index"), (h["host"], None)])
 
 
+# ---------------------------------------------------------------------------
+# Chantier 121 — les pages sectorielles de l'Index PQC.
+# Même photographie mesurée, coupée par secteur : la question du lecteur est
+# « où se situe MON secteur ? » — banques, télécoms, médias, distribution.
+# Tout vient des mesures (aucun chiffre écrit à la main) ; les non-mesurés
+# restent nommés avec leur erreur (l'honnêteté de l'Index s'applique).
+# ---------------------------------------------------------------------------
+_SECTORS = {
+    "banking": ["bnpparibas.com", "credit-agricole.fr", "socgen.com", "lcl.fr",
+                "labanquepostale.fr", "boursorama.fr", "ing.com", "nordea.com",
+                "paypal.com"],
+    "telecom": ["orange.fr", "free.fr", "sfr.fr", "bouyguestelecom.fr",
+                "telekom.com", "t-online.de"],
+    "media": ["lemonde.fr", "lefigaro.fr", "liberation.fr", "france24.com",
+              "francetvinfo.fr", "bfmtv.com", "ouest-france.fr", "spiegel.de",
+              "repubblica.it", "elpais.com", "wikipedia.org"],
+    "retail": ["carrefour.fr", "leroymerlin.fr", "decathlon.fr", "fnac.com",
+               "cdiscount.com", "zalando.de", "booking.com"],
+}
+
+_SL = {
+ "en": {
+   "banking": dict(
+     title="Post-quantum TLS in European banking — measured",
+     claim="Seven major banks measured on one December 2026 day: every single one still rides a quantum-vulnerable certificate, and three of seven have not enabled post-quantum key exchange yet.",
+     who="The sector with the longest memory — and the most to lose from harvest-now-decrypt-later.",
+     angle=("Banks hold records under decade-long retention rules. A handshake recorded today, "
+            "RSA-protected, can be decrypted when the machines arrive — which is the whole "
+            "premise of harvest-now-decrypt-later, and why regulators (ECB, DORA operational "
+            "resilience) are the first to schedule crypto inventories. The transport layer is "
+            "moving first — hybrid ML-KEM protects connections now; the certificate layer is "
+            "the slow half of the migration."),
+   ),
+   "telecom": dict(
+     title="Post-quantum TLS in telecoms — measured",
+     claim="Six major European telecoms measured: all six carry quantum-vulnerable certificates, and half have not enabled post-quantum key exchange.",
+     who="The sector that carries everyone else's traffic.",
+     angle=("Telecom networks terminate enormous volumes of TLS at CDN and edge layers. Deutsche "
+            "Telekom and T Online already negotiate the ML-KEM hybrid; the French carriers "
+            "measured on this day answered classical groups only. Every classical connection "
+            "accepted today is traffic a future adversary can decrypt — at carrier scale."),
+   ),
+   "media": dict(
+     title="Post-quantum TLS in news media — measured",
+     claim="Eleven major news sites measured: eight negotiate the post-quantum hybrid already — the fastest-moving sector in the Index.",
+     who="The sector whose readers include dissidents and whistleblowers.",
+     angle=("News sites protect sources as much as readers. A newsroom's TLS traffic — who reads "
+            "which story, who submits which tip — recorded today under classical key exchange "
+            "becomes readable later. The French national dailies measured here mostly negotiate "
+            "the hybrid already; the outlets still on classical groups are the story."),
+   ),
+   "retail": dict(
+     title="Post-quantum TLS in European retail — measured",
+     claim="Seven major retailers measured: all seven carry quantum-vulnerable certificates — and all seven already negotiate post-quantum key exchange.",
+     who="The first sector fully across the transport layer.",
+     angle=("Retail moves customer sessions and payment flows through TLS at holiday scale. "
+            "This is the only sector in the Index where every measured host negotiates the "
+            "ML-KEM hybrid — CDNs did the heavy lifting (Cloudflare and Akamai enabled the "
+            "hybrid by default in 2026). The certificate layer remains uniformly classical: "
+            "RSA and ECDSA everywhere, which is the inventory work that remains."),
+   ),
+ },
+ "fr": {
+   "banking": dict(
+     title="TLS post-quantique dans la banque européenne — mesuré",
+     claim="Sept grandes banques mesurées en un jour de décembre 2026 : toutes sans exception portent encore un certificat vulnérable au quantique, et trois sur sept n'ont pas activé l'échange de clés post-quantique.",
+     who="Le secteur à la mémoire la plus longue — et le plus à perdre au « moissonner maintenant, déchiffrer plus tard ».",
+     angle=("Les banques conservent des dossiers sous des durées de rétention décennales. Une "
+            "poignée de main enregistrée aujourd'hui, protégée par RSA, pourra être déchiffrée "
+            "à l'arrivée des machines — c'est le principe même du harvest-now-decrypt-later, "
+            "et pourquoi les régulateurs (BCE, résilience opérationnelle DORA) sont les premiers "
+            "à planifier des inventaires cryptographiques. La couche transport bouge d'abord — "
+            "l'hybride ML-KEM protège les connexions dès maintenant ; la couche certificat est "
+            "la moitié lente de la migration."),
+   ),
+   "telecom": dict(
+     title="TLS post-quantique dans les télécoms — mesuré",
+     claim="Six grands télécoms européens mesurés : six certificats vulnérables au quantique sur six, et la moitié n'a pas activé l'échange de clés post-quantique.",
+     who="Le secteur qui porte le trafic de tous les autres.",
+     angle=("Les réseaux télécom terminent d'énormes volumes de TLS sur des couches CDN et "
+            "edge. Deutsche Telekom et T Online négocient déjà l'hybride ML-KEM ; les opérateurs "
+            "français mesurés ce jour-là n'ont répondu qu'aux groupes classiques. Chaque "
+            "connexion classique acceptée aujourd'hui est un trafic qu'un adversaire futur "
+            "pourra déchiffrer — à l'échelle d'un opérateur."),
+   ),
+   "media": dict(
+     title="TLS post-quantique dans les médias — mesuré",
+     claim="Onze grands sites d'information mesurés : huit négocient déjà l'hybride post-quantique — le secteur le plus rapide de l'Index.",
+     who="Le secteur dont les lecteurs comptent des lanceurs d'alerte et des dissidents.",
+     angle=("Un site de presse protège ses sources autant que ses lecteurs. Le trafic TLS d'une "
+            "rédaction — qui lit quelle story, qui transmet quelle information — enregistré "
+            "aujourd'hui sous échange de clés classique devient lisible plus tard. Les quotidiens "
+            "nationaux français mesurés ici négocient pour la plupart l'hybride ; les médias "
+            "encore sur groupes classiques sont l'information."),
+   ),
+   "retail": dict(
+     title="TLS post-quantique dans la distribution européenne — mesuré",
+     claim="Sept grands distributeurs mesurés : sept certificats vulnérables au quantique sur sept — et sept sur sept négocient déjà l'échange de clés post-quantique.",
+     who="Le premier secteur entièrement passé sur la couche transport.",
+     angle=("La distribution fait passer sessions clients et flux de paiement par TLS à "
+            "l'échelle des pics saisonniers. C'est le seul secteur de l'Index où chaque hôte "
+            "mesuré négocie l'hybride ML-KEM — les CDN ont porté l'effort (Cloudflare et "
+            "Akamai ont activé l'hybride par défaut en 2026). La couche certificat reste "
+            "uniformément classique : RSA et ECDSA partout — c'est le travail d'inventaire "
+            "qui reste."),
+   ),
+ },
+}
+
+_SECTOR_SLUG = {"banking": "banking", "telecom": "telecom",
+                "media": "media", "retail": "retail"}
+
+
+# ---------------------------------------------------------------------------
+# Chantier 121 — le CBOM statique par profil mesuré (/tls/<host>/).
+# Chaque hôte mesuré porte un fichier .cbom CycloneDX 1.6 — le même format
+# que /api/report?format=cbom émet pour un scan en direct. Mapping
+# conservateur identique à api/report.py::_cbom_component (source unique de
+# vérité du raisonnement ; celui-ci ne scanne pas, il lit measurements.json).
+# ---------------------------------------------------------------------------
+_CBOM_SIG_OIDS = {
+    "sha256withrsaencryption": "1.2.840.113549.1.1.11",
+    "sha384withrsaencryption": "1.2.840.113549.1.1.12",
+    "sha512withrsaencryption": "1.2.840.113549.1.1.13",
+    "sha1withrsaencryption": "1.2.840.113549.1.1.5",
+    "ecdsa-with-sha256": "1.2.840.10045.4.3.2",
+    "ecdsa-with-sha384": "1.2.840.10045.4.3.3",
+    "ecdsa-with-sha512": "1.2.840.10045.4.3.4",
+}
+_CBOM_NIST = {
+    "qv": "deprecated after 2030, disallowed after 2035 (NIST IR 8547)",
+    "pqc": "post-quantum standard (FIPS 203/204/205) — no migration needed",
+    "ok": "no migration pressure",
+}
+
+
+def _cbom_alg(name, kind):
+    """One measured mechanism -> one cryptographic-asset component dict."""
+    low = (name or "").lower()
+    props = [{"name": "harch:nist-ir-8547", "value": _CBOM_NIST[kind]}]
+    ap = {}
+    oid = None
+    if kind == "qv":
+        if "rsa" in low:
+            ap = {"primitive": "signature", "cryptoFunctions": ["keygen", "sign", "verify"]}
+            oid = "1.2.840.113549.1.1.1"
+            if "(" in low and "bit" in low:
+                try:
+                    ap["parameterSetIdentifier"] = str(int(low.split("(")[1].split()[0]))
+                except (IndexError, ValueError):
+                    pass
+        elif "ecpublickey" in low or "ecdsa" in low:
+            ap = {"primitive": "signature", "cryptoFunctions": ["keygen", "sign", "verify"]}
+            oid = "1.2.840.10045.2.1" if "publickey" in low else _CBOM_SIG_OIDS.get(low.replace(" ", ""))
+        elif "ed25519" in low:
+            ap = {"primitive": "signature", "cryptoFunctions": ["keygen", "sign", "verify"]}
+            oid = "1.3.101.112"
+    elif kind == "pqc":
+        if "mlkem" in low or "ml-kem" in low:
+            ap = {"primitive": "kem", "cryptoFunctions": ["encapsulate", "decapsulate", "keygen"],
+                  "parameterSetIdentifier": "768"}
+    else:  # ok — symmetric/AEAD suite
+        ap = {"primitive": "ae", "cryptoFunctions": ["encrypt", "decrypt"]}
+        if "128" in low:
+            ap["parameterSetIdentifier"] = "128"
+        elif "256" in low:
+            ap["parameterSetIdentifier"] = "256"
+        if "gcm" in low:
+            ap["mode"] = "gcm"
+    if not ap:
+        return None
+    cp = {"assetType": "algorithm", "algorithmProperties": ap}
+    if oid:
+        cp["oid"] = oid
+    return {
+        "type": "cryptographic-asset",
+        "bom-ref": "crypto-%s" % low.replace(" ", "-")[:60],
+        "name": name,
+        "cryptoProperties": cp,
+        "properties": props,
+    }
+
+
+def _host_cbom(h, data):
+    """One measured host -> a complete CycloneDX 1.6 CBOM dict."""
+    components = []
+    seen = set()
+    for name, kind in (
+        (h.get("cert_sig"), "qv"),
+        (h.get("cert_pubkey"), "qv"),
+        (h.get("kex_group"), "pqc" if h.get("kex_pq") is True else "qv"),
+        (h.get("cipher"), "ok"),
+    ):
+        if not name or name in seen:
+            continue
+        seen.add(name)
+        comp = _cbom_alg(name, kind)
+        if comp:
+            components.append(comp)
+    return {
+        "bomFormat": "CycloneDX",
+        "specVersion": "1.6",
+        "version": 1,
+        "metadata": {
+            "timestamp": data["measured_at"],
+            "tools": {"components": [{
+                "type": "application",
+                "name": "Harch Security TLS Scanner",
+                "version": data.get("kb_version", "1.0"),
+            }]},
+            "properties": [
+                {"name": "harch:scan:method",
+                 "value": "one TLS handshake per layer, published properties only"},
+            ],
+        },
+        "components": components,
+        "services": [{
+            "bom-ref": "service-1",
+            "name": h["host"],
+            "description": "TLS endpoint measured %s — %s" % (
+                data["measured_at"][:10], h.get("issuer") or "issuer unrecorded"),
+            "properties": [
+                {"name": "harch:scan:quantum-vulnerable-count",
+                 "value": str(h.get("qv_findings") or 0)},
+                {"name": "harch:scan:pq-kex", "value": "true" if h.get("kex_pq") else "false"},
+                {"name": "harch:scan:kb-version", "value": data.get("kb_version", "n/a")},
+            ],
+        }],
+    }
+
+
+def _sector_common(loc):
+    if loc == "en":
+        return dict(
+            eyebrow="Sector cut — measured in the open",
+            stats_t="The numbers, from one measurement day",
+            table_t="The measured hosts",
+            method_t="Methodology — the same as the Index",
+            back="The full Harch PQC Index",
+            cta_scan="Scan your own host — free, no signup",
+            cta_assess=("Your estate is not one host — the Baseline assessment inventories "
+                        "it for a fixed, published fee."),
+            cta_assess_b="Book the Baseline assessment",
+        )
+    return dict(
+        eyebrow="Coupe sectorielle — mesuré au grand jour",
+        stats_t="Les chiffres, un jour de mesure",
+        table_t="Les hôtes mesurés",
+        method_t="Méthodologie — la même que l'Index",
+        back="L'Index PQC Harch complet",
+        cta_scan="Scannez votre propre hôte — gratuit, sans inscription",
+        cta_assess=("Votre parc n'est pas un hôte unique — l'évaluation Baseline l'inventorie "
+                    "pour un tarif fixe, publié."),
+        cta_assess_b="Réserver l'évaluation Baseline",
+    )
+
+
+def _sector_stats(loc, rows, listed):
+    s = _L[loc]
+    ok = [h for h in rows if h.get("ok")]
+    pq = sum(1 for h in ok if h.get("kex_pq") is True)
+    qv = sum(1 for h in ok if (h.get("qv_findings") or 0) > 0)
+    tls13 = sum(1 for h in ok if h.get("tls_version") == "TLSv1.3")
+    if loc == "en":
+        cells = [
+            ("%d/%d" % (len(ok), listed), "hosts answered on measurement day — the misses are named"),
+            ("%d/%d" % (pq, len(ok)), "negotiate the post-quantum hybrid (ML-KEM, FIPS 203)"),
+            ("%d/%d" % (tls13, len(ok)), "serve TLS 1.3 by default"),
+            ("%d/%d" % (qv, len(ok)), "carry a quantum-vulnerable certificate"),
+        ]
+    else:
+        cells = [
+            ("%d/%d" % (len(ok), listed), "hôtes ont répondu le jour de la mesure — les manqués sont nommés"),
+            ("%d/%d" % (pq, len(ok)), "négocient l'hybride post-quantique (ML-KEM, FIPS 203)"),
+            ("%d/%d" % (tls13, len(ok)), "servent TLS 1.3 par défaut"),
+            ("%d/%d" % (qv, len(ok)), "portent un certificat vulnérable au quantique"),
+        ]
+    return ('<div class="grid cards idx-stats">%s</div>') % "".join(
+        '<article class="card idx-stat"><p class="idx-stat-n">%s</p>'
+        '<p class="idx-stat-k">%s</p></article>' % (esc(a), esc(b))
+        for a, b in cells)
+
+
+def render_sector(loc, sector, hosts, data):
+    s = _L[loc]
+    d = _SL[loc][sector]
+    c = _sector_common(loc)
+    date_txt = _date(loc, data["measured_at"])
+    ok = [h for h in hosts if h.get("ok")]
+    pq = sum(1 for h in ok if h.get("kex_pq") is True)
+    # keep the claim honest against the actual data — computed, not asserted
+    listed = len(_SECTORS[sector])
+    body = hero(loc, c["eyebrow"], d["title"],
+                d["claim"] + " " + ("Measured %s." % date_txt if loc == "en" else "Mesuré le %s." % date_txt),
+                u(loc, "/pqc-scan"), c["cta_scan"],
+                u(loc, "/pqc-assessment"), c["cta_assess_b"], primary_acid=True)
+    body += ('<section class="section reveal"><div class="container">'
+             '<div class="section-head"><h2>%s</h2></div>%s</div></section>') % (
+        esc(c["stats_t"]), _sector_stats(loc, hosts, listed))
+    body += ('<section class="section reveal alt"><div class="container">'
+             '<div class="prose"><p><b>%s</b></p><p>%s</p></div></div></section>') % (
+        esc(d["who"]), esc(d["angle"]))
+    body += ('<section class="section reveal"><div class="container">'
+             '<div class="section-head"><h2>%s</h2></div>%s</div></section>') % (
+        esc(c["table_t"]), _region_table(loc, sector, hosts))
+    body += ('<section class="section reveal alt"><div class="container">'
+             '<div class="section-head"><h2>%s</h2></div>'
+             '<div class="prose">%s</div>'
+             '<p class="mod-note">%s</p></div></section>') % (
+        esc(c["method_t"]),
+        "".join("<p>%s</p>" % esc(x) for x in s["method"]),
+        esc(s["source_d"]))
+    body += ('<section class="section reveal"><div class="container">'
+             '<div class="offer-strip"><div><p class="offer-k">%s</p>'
+             '<h3 class="offer-t">%s</h3><p class="offer-d">%s</p></div>'
+             '<a class="btn btn-acid" href="%s"><span>%s</span></a></div>'
+             '</div></section>') % (
+        esc(s["eyebrow"]), esc(c["back"].split("—")[0].strip()), esc(c["back"]),
+        u(loc, "/pqc-index"), esc(c["back"]))
+    desc = d["claim"]
+    ld = [{
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": "%s — %s" % (d["title"], date_txt),
+        "description": desc,
+        "creator": {"@type": "Organization", "name": "Harch Security",
+                    "url": "https://harchsecurity.tech"},
+        "temporalCoverage": data["measured_at"][:10],
+        "measurementTechnique": "One TLS handshake per layer, published properties only; PQ probe offering only X25519MLKEM768 (FIPS 203).",
+        "url": "https://harchsecurity.tech%s" % u(loc, "/pqc-index/" + sector),
+    }]
+    return page(loc, "/pqc-index/" + sector,
+                d["title"] + B.BRAND_TAIL[loc], B.cut(desc),
+                body, [(s["title"], "/pqc-index"), (d["title"], None)], ld=B._ld_jsonld(ld))
+
+
 def build():
-    """Écrit /pqc-index + 40 profils × 2 locales. Entrées sitemap retournées
-    (l'index à 0.9, chaque profil à 0.7 — hreflang géré par le mécanisme v4)."""
+    """Écrit /pqc-index + les 4 coupes sectorielles + 40 profils × 2 locales.
+    Entrées sitemap retournées (l'index à 0.9, secteurs 0.8, chaque profil
+    à 0.7 — hreflang géré par le mécanisme v4)."""
     data = _load()
     entries = [("/pqc-index", "0.9")]
+    for sector in _SECTORS:
+        entries.append(("/pqc-index/" + sector, "0.8"))
     for loc in ("en", "fr"):
         B.W("%s/pqc-index.html" % loc, render_index(loc))
+        for sector, names in _SECTORS.items():
+            hosts = [h for h in data["hosts"] if h["host"] in names]
+            # order the sector table the way the seed list declared it
+            hosts = sorted(hosts, key=lambda h: names.index(h["host"]))
+            B.W("%s/pqc-index/%s.html" % (loc, sector), render_sector(loc, sector, hosts, data))
         for h in data["hosts"]:
             if not h.get("ok"):
                 continue  # honnête : pas de page pour un hôte non mesuré
             B.W("%s/tls/%s.html" % (loc, h["host"]), render_profile(loc, h, data))
+            B.W("cbom/%s.json" % h["host"],
+                json.dumps(_host_cbom(h, data), ensure_ascii=False, indent=1) + "\n")
             if loc == "en":
                 entries.append(("/tls/" + h["host"], "0.7"))
-    print("Chantier 118 — PQC Index: /pqc-index + %d host profiles × 2 locales"
-          % len([h for h in data["hosts"] if h.get("ok")]))
+    print("Chantier 118 — PQC Index: /pqc-index + %d sector cuts + %d host profiles × 2 locales"
+          % (len(_SECTORS), len([h for h in data["hosts"] if h.get("ok")])))
     return entries

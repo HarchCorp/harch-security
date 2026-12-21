@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : la capture montre la page article « Post-quantum TLS in European banking — measured » du site Harch Security en mobile 390px, avec un bandeau supérieur (NIST IR 8547), l'en-tête avec logo, sélecteur FR et bouton GET STARTED, un fil d'Ariane, le titre de l'article en grande typographie, un paragraphe de synthèse et deux appels à l'action (« Scan your own host » et « Book the Baseline assessment »).\n\n2. TABLEAU/DONNÉES : aucun tableau ni donnée chiffrée visible dans cette capture (le contenu visible se limite au bandeau, en-tête, fil d'Ariane, titre, paragraphe et CTA) ; rien à signaler.\n\n3. INTERACTIONS VISIBLES : bouton de fermeture (×) du bandeau NIST ; lien « read the standards ↗ » ; logo/menu en grille ; sélecteur de langue « FR » ; bouton GET STARTED ; icône menu ( hamburger) ; liens du fil d'Ariane « Home » et « The Harch PQC Index » ; deux boutons CTA pleine largeur (« Scan your own host — free, no signup ↘ », « Book the Baseline assessment ↘ ») ; barre d'action fixe en bas avec FREE TLS SCAN et GET STARTED.\n\n4. INTÉGRITÉ : AUCUNE. (La barre d'action fixe en bas et le bouton FR sont du chrome standard conforme au contexte ; aucun texte coupé, aucun chevauchement, lisibilité correcte sans zoom.)\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797867706,
+  "id": "202612212341400a6a83ac149943c0",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612212341400a6a83ac149943c0",
+  "usage": {
+    "completion_tokens": 370,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 988,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1358
+  }
+}

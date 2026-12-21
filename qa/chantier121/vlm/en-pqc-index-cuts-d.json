@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : La capture montre le haut de la page « The Harch PQC Index » avec une bannière advisory NIST IR 8547, le titre principal, un texte d'introduction sur 42 sites mesurés au 21 décembre 2026, deux boutons d'action (scan gratuit / compte Census), et le début de la section « The December 2026 snapshot » avec cinq cartes de statistiques.\n\n2. TABLEAU/DONNÉES : Les chiffres des cartes snapshot (40/42, 29/40, 36/40, 40/40, 83) sont lisibles, bien alignés, dans des cellules propres et homogènes ; aucune colonne vide ni ligne cassée constatée.\n\n3. INTERACTIONS VISIBLES : bouton de fermeture « × » de la bannière advisory ; lien « read the standards ↗ » ; boutons FR, GET STARTED, icône de recherche et icône de menu dans l'en-tête ; boutons « Scan your own host — free, no signup » et « Keep your whole estate on a counter — Census account » ; boutons flottants en bas à droite (partage ↥ et « ? »). IMPORTANT : les liens sectoriels « The sector cuts » (Banking, Telecom, News media, Retail) ne sont PAS visibles dans cette capture — la vue s'arrête au début de la section snapshot, avant ces puces.\n\n4. INTÉGRITÉ : AUCUNE anomalie constatée sur les éléments visibles ; la barre de conversion fixe en bas n'apparaît pas dans ce viewport mais est du chrome standard par conception. L'absence des liens sectoriels est un état de défilement, pas un défaut visuel — ACCEPTABLE (ils devraient apparaître plus bas dans la page, non capturés).\n\n5. VERDICT : VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797867681,
+  "id": "202612212341142a83b79d89204482",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612212341142a83b79d89204482",
+  "usage": {
+    "completion_tokens": 422,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2275,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2697
+  }
+}

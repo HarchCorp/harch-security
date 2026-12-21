@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : La capture montre une section médiane/basse de la page « Post-Quantum TLS Scan » avec le panneau « CITE THIS VERDICT » (boutons Copy the report URL, Open the report, Download the CBOM CycloneDX 1.6) à gauche, le panneau sombre « WHAT HAPPENS TO YOUR INSTANCE » à droite, et une section « Reading a verdict » avec trois cartes explicatives — sans le tableau de constats ni l'en-tête visible à l'écran.\n\n2. TABLEAU/DONNÉES : Aucun tableau de chiffres n'est visible dans cette capture (le tableau de constats n'est pas rendu dans le viewport) ; les textes visibles sont lisibles et bien alignés dans leurs cartes/panneaux, sans cellule vide ni ligne cassée.\n\n3. INTERACTIONS VISIBLES : En-tête sticky avec bouton « FR », icône thème (soleil), bouton « GET STARTED », icône recherche et menu hamburger ; boutons « Copy the report URL », « Open the report », « Download the CBOM (CycloneDX 1.6) » ; trois cartes « Why this classification? » cliquables (click to open) avec badges QUANTUM-VULNERABLE / NO MIGRATION PRESSURE / NO VERDICT ; boutons flottants latéraux (partage, aide « ? », retour en haut) ; barre d'action fixe en bas (FREE TLS SCAN / GET STARTED) partiellement visible au bord.\n\n4. INTÉGRITÉ :\n   - Le titre du panneau sombre « WHAT HAPPENS TO YOUR INSTANCE » est coupé/ masqué par le passage de l'en-tête sticky (zone jaune à peine lisible derrière la barre d'en-tête) — ACCEPTABLE (artefact de défilement, non bloquant).\n   - En haut à gauche, un bloc de texte est tronqué par le bord supérieur du viewport («account is needed» et un champ coupé) — ACCEPTABLE (simple conséquence du point de capture dans la page).\n   - La barre d'action fixe en bas n'apparaît que comme une fine bande grise sans libellés visibles — ACCEPTABLE (chrome standard recouvrant le bas du viewport par conception).\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797867963,
+  "id": "20261221234554b5cbadb5b550451f",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261221234554b5cbadb5b550451f",
+  "usage": {
+    "completion_tokens": 514,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2316,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2830
+  }
+}

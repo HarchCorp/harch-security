@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : La capture montre un rapport autonome sur fond crème avec l'en-tête HARCH SECURITY, une mention d'expiration du lien (21 Dec 2026, 21:39 UTC), le titre « Post-quantum exposure report » pour l'hôte harchsecurity.tech scanné le 21 Dec 2026, un encart VERDICT orange annonçant « Quantum-vulnerable public-key cryptography in use », le tout sans navigation de site principal.\n\n2. TABLEAU/DONNÉES : Le tableau à trois colonnes (SURFACE / WHAT WAS FOUND / NIST IR 8547 VERDICT) est propre : valeurs techniques en monospace (ecdsa-with-SHA384, X25519MLKEM768…), verdicts colorés et en gras bien alignés à gauche, séparateurs de lignes réguliers, aucune colonne vide ni ligne cassée, tous les chiffres (TLSv1.3, Mar 5 01:41:02 2027 GMT) parfaitement lisibles.\n\n3. INTERACTIONS VISIBLES : Aucun élément interactif visible — pas de bouton, lien, onglet, accordéon ou rail de navigation dans la zone capturée ; la page est statique. L'encart « Scan your own host » mentionné n'apparaît pas dans le viewport capturé (la capture s'arrête sur l'encart de note méthodologique en pointillés).\n\n4. INTÉGRITÉ :\n   - Encart « Scan your own host » absent du premier écran (probablement sous la ligne de flotte) : ACCEPTABLE — la capture ne montre que le haut de page, rien n'est coupé anormalement.\n   - Sinon AUCUNE anomalie de lisibilité, chevauchement, troncature ou contraste : tous les textes sont complets, le bord droit du tableau ne coupe rien, contrastes orange/vert/ocre sur fond clair restent lisibles.\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797867700,
+  "id": "20261221234132807126cafde6464f",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261221234132807126cafde6464f",
+  "usage": {
+    "completion_tokens": 445,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2196,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2641
+  }
+}
