@@ -1,0 +1,34 @@
+{
+ "checks": [
+  {
+   "name": "fresh live visit: panel hidden",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "REAL production scan → recent row with live measurement",
+   "ok": true,
+   "detail": "harchsecurity.tech\nQUANTUM-VULNERABLE\n2026-12-21 · 74 days\nScan again Add to Census estate"
+  },
+  {
+   "name": "recent citable link offered (fresh token)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FR reads the same memory, localized",
+   "ok": true,
+   "detail": "VULNÉRABLE AU QUANTIQUE"
+  },
+  {
+   "name": "FR honesty note live",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "console_errors": {
+  "en-scan": [],
+  "fr": []
+ },
+ "summary": "5/5 checks pass, console errors: 0"
+}

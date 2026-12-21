@@ -66,8 +66,15 @@ navigateurs de test. Sur harchsecurity.tech, le panneau ne rend QUE ce que
 le visiteur a réellement scanné dans SON navigateur — aucune donnée serveur,
 aucun tracking, aucun cookie.
 
-## 4. Vérification live (post-push)
+## 4. Vérification live (post-push f5b9451) — FAITE
 
-À compléter après le déploiement : marqueurs du 123 présents sur
-/en/pqc-scan et /fr/pqc-scan ; scan réel en production → panneau + rangée
-mesurée ; FR localisé ; 0 erreur console.
+- Marqueurs du 123 présents sur /en/pqc-scan et /fr/pqc-scan (déployé en 4 min).
+- **qa123_live.py → 5/5 checks, 0 erreur console sur production** : scan
+  RÉEL de harchsecurity.tech via l'API de production → le panneau
+  s'écrit avec la mesure du jour (74 days · QUANTUM-VULNERABLE · le
+  rapport citable offert, jeton frais) ; la MÊME mémoire se lit en
+  français sur la même origine (« Vos scans récents », badge
+  « VULNÉRABLE AU QUANTIQUE », note d'honnêteté) — la mémoire du scanner
+  est locale à l'origine, pas à la langue.
+- Aucune interception : la mesure vérifiée est celle que tout visiteur
+  obtient en production.
