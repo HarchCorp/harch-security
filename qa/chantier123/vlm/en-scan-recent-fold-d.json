@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **PREMIER ÉCRAN** : La capture montre la page « Post-Quantum TLS Scan » de harchsecurity.tech avec le formulaire de scan d'hôte en haut et le début du panneau « RECENT SCANS — IN THIS BROWSER » listant un premier scan (www.example.com) en bas du viewport.\n\n2. **TABLEAU/DONNÉES** : Les données visibles du panneau sont lisibles et alignées : hôte « www.example.com », badge « QUANTUM-VULNERABLE » ambre, date « 2026-12-20 » et « 74 days » alignés sur la même rangée. L'alerte « 1 host expiring within 30 days » est cohérente avec cette rangée (74 jours restants ≠ expiration sous 30 jours, mais seul www.example.com est visible — les autres rangées sont hors écran ; l'alerte se rapporte vraisemblablement à vpn.example.com, non visible). Aucun désalignement constaté sur ce qui est visible.\n\n3. **INTERACTIONS VISIBLES** : Bouton fermer « ✕ » de la bannière advisory ; lien « read the standards ↗ » ; sélecteur « FR » ; bascule de thème (soleil) ; bouton « GET STARTED » ; recherche ; menu hamburger ; onglets « SINGLE HOST » / « MULTIPLE HOSTS — UP TO 5 » ; champ « HOSTNAME TO SCAN » (placeholder example.com) ; bouton « Scan this host ↘ » ; boutons flottants (partage « ↑ », aide « ? ») ; dans le panneau : actions « Scan again » et « Add to Census estate » (partiellement coupées par le bord inférieur).\n\n4. **INTÉGRITÉ** : ACCEPTABLE — le panneau « Recent scans » est coupé au bord inférieur du viewport (seule la rangée www.example.com et le haut des actions sont visibles) ; c'est un effet normal de capture du premier viewport, non un défaut de rendu. Aucune autre anomalie localisée : aucun lien de rapport n'apparaît sur la rangée visible (cohérent avec des jetons expirés).\n\n5. **VERDICT** : VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797883066,
+  "id": "20261222035738492b16c591214984",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261222035738492b16c591214984",
+  "usage": {
+    "completion_tokens": 497,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2193,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2690
+  }
+}

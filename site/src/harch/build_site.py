@@ -215,6 +215,18 @@ def _scan_client_js(loc):
         save_k=d.get("save_k", ""), save_t=d.get("save_t", ""),
         save_d=d.get("save_d", ""), save_b=d.get("save_b", ""),
         save_url="/%s/account" % loc,
+        # Chantier 123 : le scanner se souvient aussi (scans récents —
+        # navigateur local, aucun stockage serveur).
+        recent_k=d.get("recent_k", ""), recent_t=d.get("recent_t", ""),
+        recent_d=d.get("recent_d", ""), recent_rescan=d.get("recent_rescan", ""),
+        recent_add=d.get("recent_add", ""), recent_clear=d.get("recent_clear", ""),
+        recent_day=d.get("recent_day", ""), recent_days=d.get("recent_days", ""),
+        recent_expired=d.get("recent_expired", ""), recent_expwarn=d.get("recent_expwarn", ""),
+        recent_expwarn_1=d.get("recent_expwarn_1", ""),
+        recent_report=d.get("recent_report", ""),
+        badge_qv=d.get("badge_qv", ""), badge_ok=d.get("badge_ok", ""),
+        badge_na=d.get("badge_na", ""),
+        estate_url="/%s/account/estate" % loc,
     )
     payload = _json.dumps(strings, ensure_ascii=False)
     js = """
@@ -242,9 +254,9 @@ def _scan_client_js(loc):
     return d.innerHTML;
   }
   function badgeFor(f) {
-    if (f.quantum_vulnerable === true) return '<span class="scan-badge scan-badge--qv">quantum-vulnerable</span>';
-    if (f.quantum_vulnerable === false) return '<span class="scan-badge scan-badge--ok">no migration pressure</span>';
-    return '<span class="scan-badge scan-badge--na">no verdict</span>';
+    if (f.quantum_vulnerable === true) return '<span class="scan-badge scan-badge--qv">' + esc(S.badge_qv) + '</span>';
+    if (f.quantum_vulnerable === false) return '<span class="scan-badge scan-badge--ok">' + esc(S.badge_ok) + '</span>';
+    return '<span class="scan-badge scan-badge--na">' + esc(S.badge_na) + '</span>';
   }
   function renderErr(msg) {
     out.hidden = false;
@@ -657,6 +669,88 @@ def _scan_client_js(loc):
       renderEstate(results);
     });
   }
+  // -------------------------------------- Chantier 123 : la mémoire courte du scanner
+  // Les scans récents vivent dans CE navigateur (localStorage) — jamais
+  // côté serveur. La porte du retour anonyme : re-scanner un hôte déjà
+  // mesuré, rouvrir son rapport citable (tant que le jeton vit, 6 h), ou
+  // rejoindre le compte Recensement. L'expiration du jeton est respectée :
+  // un scan ancien ne propose PAS un lien mort (honnêteté 121).
+  var RECENT_KEY = "harch.scans.v1", RECENT_CAP = 12, TOKEN_MS = 6 * 3600 * 1000;
+  function recentGet() {
+    try { var r = JSON.parse(localStorage.getItem(RECENT_KEY) || "null"); }
+    catch (e) { return null; }
+    return (r && r.v === 1 && r.scans) ? r : null;
+  }
+  function recentSet(scans) {
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify({v: 1, scans: scans})); }
+    catch (e) {}
+  }
+  function remember(data) {
+    if (!data || !data.host || data.error || !data.summary) return;
+    var scans = (recentGet() || {scans: []}).scans.filter(function (x) { return x.host !== data.host; });
+    scans.unshift({host: data.host, qv: data.summary.quantum_vulnerable || 0,
+                   not_after: data.not_after || "", tls: data.tls_version || "",
+                   token: data.token || null, t: Date.now(),
+                   token_exp: data.token ? Date.now() + TOKEN_MS : 0});
+    if (scans.length > RECENT_CAP) scans.length = RECENT_CAP;
+    recentSet(scans);
+    renderRecent();
+  }
+  function daysTo(na) {
+    if (!na) return null;
+    var t = Date.parse(na);
+    if (isNaN(t)) return null;
+    return Math.ceil((t - Date.now()) / 86400000);
+  }
+  function escA(s) { return esc(s).replace(/"/g, "&quot;"); }
+  function renderRecent() {
+    var box = document.querySelector("[data-scan-recent]");
+    if (!box) return;
+    var r = recentGet();
+    if (!r || !r.scans.length) { box.hidden = true; box.innerHTML = ""; return; }
+    var rows = r.scans.map(function (x) {
+      var d = daysTo(x.not_after);
+      var dd = (d === null) ? "" : (d < 0 ? S.recent_expired : d + " " + (d === 1 ? S.recent_day : S.recent_days));
+      var when = new Date(x.t).toISOString().slice(0, 10);
+      var rep = (x.token && x.token_exp && Date.now() < x.token_exp)
+        ? ' <a class="text-link" target="_blank" rel="noopener" href="/api/report?format=html&token=' + encodeURIComponent(x.token) + '">' + esc(S.recent_report) + '</a>'
+        : "";
+      return '<li class="scan-rec-row">'
+        + '<div class="scan-rec-host"><code>' + esc(x.host) + '</code>'
+        + (x.qv > 0 ? '<span class="scan-badge scan-badge--qv">' + esc(S.badge_qv) + '</span>'
+                    : '<span class="scan-badge scan-badge--ok">' + esc(S.badge_ok) + '</span>') + '</div>'
+        + '<div class="scan-rec-when">' + esc(when) + ' · ' + esc(dd) + '</div>'
+        + '<div class="scan-rec-act">'
+        + '<button type="button" class="text-link" data-rec-rescan="' + escA(x.host) + '">' + esc(S.recent_rescan) + '</button>'
+        + ' <a class="text-link" href="' + S.estate_url + '?hosts=' + encodeURIComponent(x.host) + '">' + esc(S.recent_add) + '</a>'
+        + rep
+        + '</div></li>';
+    }).join("");
+    var warn = 0;
+    r.scans.forEach(function (x) {
+      var d = daysTo(x.not_after);
+      if (d !== null && d >= 0 && d <= 30) warn = warn + 1;
+    });
+    box.innerHTML = '<p class="scan-rec-k">' + esc(S.recent_k) + '</p>'
+      + '<h3 class="scan-rec-t">' + esc(S.recent_t) + '</h3>'
+      + (warn ? '<p class="scan-rec-warn">' + warn + " " + esc(warn === 1 ? S.recent_expwarn_1 : S.recent_expwarn) + '</p>' : "")
+      + '<ul class="scan-rec-list">' + rows + '</ul>'
+      + '<p class="scan-rec-note">' + esc(S.recent_d) + '</p>'
+      + '<button type="button" class="text-link" data-rec-clear>' + esc(S.recent_clear) + '</button>';
+    box.hidden = false;
+  }
+  document.addEventListener("click", function (ev) {
+    var rs = ev.target.closest ? ev.target.closest("[data-rec-rescan]") : null;
+    if (rs && input) {
+      setMode("single");
+      input.value = rs.getAttribute("data-rec-rescan");
+      if (btn) btn.click();
+      return;
+    }
+    var cl = ev.target.closest ? ev.target.closest("[data-rec-clear]") : null;
+    if (cl) { recentSet([]); renderRecent(); }
+  });
+
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
     if (mode === "multi") {
@@ -691,9 +785,13 @@ def _scan_client_js(loc):
         }
         window.__scanAt = Date.now();
         render(p.j);
+        remember(p.j);
       })
       .catch(function () { old.textContent = oldT; btn.disabled = false; renderErr(S.err_network); });
   });
+  // Chantier 123 : la mémoire courte s'affiche dès l'arrivée — le visiteur
+  // qui revient retrouve ses scans passés sans compte, sans cookie serveur.
+  renderRecent();
 })();
 """ % payload
     return js

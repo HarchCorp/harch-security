@@ -33,10 +33,16 @@ for fp in html_files:
     with open(fp, encoding="utf-8") as fh:
         src = fh.read()
     rel = os.path.relpath(fp, OUT)
+    # CHANTIER 123 : hrefs et marqueurs parasites = CONTENU RENDU. Les blocs
+    # <script> contiennent du CODE qui construit des hrefs à l'exécution
+    # (ex. le rapport citable des scans récents) — un regex href= sur le code
+    # produirait de faux « liens cassés ». Les vrais liens vivent dans le
+    # markup ; les défauts d'exécution restent attrapés par la QA navigateur.
+    markup = re.sub(r"<script[^>]*>.*?</script>", "", src, flags=re.S)
     # locale-concat bug pattern
-    for m in re.finditer(r'href="/(en|fr)[a-z]', src):
+    for m in re.finditer(r'href="/(en|fr)[a-z]', markup):
         problems.append("%s: locale-concat %s" % (rel, m.group(0)))
-    for m in href_re.finditer(src):
+    for m in href_re.finditer(markup):
         href = m.group(1)
         if href.startswith(("http", "mailto:", "tel:", "#", "data:")):
             continue
@@ -59,7 +65,6 @@ for fp in html_files:
     # « undefined » et « NaN » sont des opérandes légitimes (isNaN, === null).
     # Les vrais défauts de rendu restent attrapés par la QA navigateur (e2e,
     # captures, VLM). On retire donc les blocs <script> avant la passe.
-    markup = re.sub(r"<script[^>]*>.*?</script>", "", src, flags=re.S)
     for pat in ("TODO", "XXX", "undefined", "NaN", "【"):
         if pat in markup:
             problems.append("%s: marqueur parasite %s" % (rel, pat))

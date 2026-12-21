@@ -3939,3 +3939,29 @@ code.est-host{white-space:nowrap;word-break:normal}
   .est-since-cell{flex:1 1 45%}
 }
 
+/* --------------------------------------------------------------------------
+   CHANTIER 123 — LE SCANNER SE SOUVIENT AUSSI : les scans récents de CE
+   navigateur (localStorage, aucun stockage serveur), sous les résultats.
+   La porte du retour anonyme — même idiome console que le reste de l'outil.
+   -------------------------------------------------------------------------- */
+.scan-recent{border:1px solid var(--hairline);background:var(--paper-2);
+  padding:1rem 1.2rem;margin-top:1rem;display:grid;gap:.55rem;
+  scroll-margin-top:6.5rem}
+.scan-rec-k{font-family:var(--mono);font-size:var(--fs-2xs);letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-3);margin:0}
+.scan-rec-t{font-size:1.02rem;font-weight:600;margin:0}
+.scan-rec-warn{font-family:var(--mono);font-size:var(--fs-xs);color:var(--warn);margin:0}
+.scan-rec-list{list-style:none;padding:0;margin:0;display:grid;gap:.15rem}
+.scan-rec-row{display:flex;gap:.9rem;align-items:baseline;flex-wrap:wrap;
+  padding:.5rem 0;border-bottom:1px solid var(--hairline);font-size:var(--fs-sm)}
+.scan-rec-row:last-child{border-bottom:0}
+.scan-rec-host{display:flex;gap:.7rem;align-items:baseline;min-width:13.5rem}
+.scan-rec-host code{font-family:var(--mono);font-size:.82rem}
+.scan-rec-when{color:var(--ink-3);font-family:var(--mono);font-size:var(--fs-2xs)}
+.scan-rec-act{margin-inline-start:auto;white-space:nowrap}
+.scan-rec-note{font-size:var(--fs-2xs);color:var(--ink-3);margin:0}
+@media (max-width:760px){
+  .scan-rec-host{min-width:100%}
+  .scan-rec-act{margin-inline-start:0;width:100%;white-space:normal}
+}
+

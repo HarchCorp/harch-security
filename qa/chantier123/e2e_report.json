@@ -1,0 +1,102 @@
+{
+ "checks": [
+  {
+   "name": "fresh visit: recent panel hidden",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "recent panel visible with 1 row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "recent badge EN (quantum-vulnerable)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "recent countdown days",
+   "ok": true,
+   "detail": "www.example.com\nQUANTUM-VULNERABLE\n2026-12-21 · 74 days\nScan again Add to Census"
+  },
+  {
+   "name": "recent citable report link (token alive)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rescan same host dedupes (1 row)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "second host adds a row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "recent badge EN (no migration pressure)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "30-day warning line",
+   "ok": true,
+   "detail": "1 host expiring within 30 days"
+  },
+  {
+   "name": "scan-again refills and rescans",
+   "ok": true,
+   "detail": "api.example.com — TLSv1.3 / TLS_AES_256_GCM_SHA384 — 150 ms"
+  },
+  {
+   "name": "add-to-estate link",
+   "ok": true,
+   "detail": "/en/account/estate?hosts=api.example.com"
+  },
+  {
+   "name": "expired token: no report link offered",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "clear hides the panel",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FR recent labels",
+   "ok": true,
+   "detail": "Vos scans récents"
+  },
+  {
+   "name": "FR recent badge localized",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FR findings-table badge localized (fix chantier 38)",
+   "ok": true,
+   "detail": "VULNÉRABLE AU QUANTIQUE"
+  },
+  {
+   "name": "FR honesty note present",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "console_errors": {
+  "fresh": [],
+  "scan-1": [],
+  "scan-2": [],
+  "scan-3": [],
+  "warn": [],
+  "rescan-btn": [],
+  "add-link": [],
+  "token-exp": [],
+  "clear": [],
+  "fr": []
+ },
+ "summary": "17/17 checks pass, console errors: 0"
+}

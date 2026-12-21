@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **PREMIER ÉCRAN** : Capture pleine page de la page « Post-Quantum TLS Scan » de Harch Security montrant le formulaire de scan d'hôte, le panneau « RECENT SCANS — IN THIS BROWSER » avec 4 rangées, et les sections explicatives, badges, FAQ et footer de la page.\n\n2. **TABLEAU/DONNÉES** : Les dates et compteurs du panneau récent sont lisibles et cohérents : www.example.com — 2026-12-28 · 74 days ; api.example.com — 2026-12-19 · 280 days ; vpn.example.com — 2026-12-18 · 28 days (aligné avec l'alerte « 1 host expiring within 30 days ») ; mail.example.com — 2026-12-17 · 143 days. Alignement correct sur chaque rangée.\n\n3. **INTERACTIONS VISIBLES** : Onglets SINGLE HOST / MULTIPLE HOSTS ; champ hostname et bouton « Scan this host » ; liens « Scan again » et « Add to Census estate » sur chaque rangée ; bouton « Clear recent scans » ; bouton fermeture de la bannière advisory ; liens « Open the CBOM explorer », « See the assessment offer », « How this scanner works » ; accordéons FAQ (4 questions, chevrons +) ; boutons Yes/No (« Was this page useful? ») ; liens footer ; boutons Contact us, GET STARTED, FR, recherche, menu.\n\n4. **INTÉGRITÉ** : AUCUNE. Les quatre dates et compteurs de jours sont cohérents entre eux (dates décalées d'un jour, compteurs décroissants logiquement), l'alerte « 1 host expiring within 30 days » correspond bien à vpn.example.com (28 days), et le contexte indique que cette valeur est confirmée dans dom-at-capture.json sans raccord de bande à cet endroit.\n\n5. **VERDICT**: VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797883086,
+  "id": "202612220357582f3b547953a744ea",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612220357582f3b547953a744ea",
+  "usage": {
+    "completion_tokens": 446,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 8477,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 8923
+  }
+}

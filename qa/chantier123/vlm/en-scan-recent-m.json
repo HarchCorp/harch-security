@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : La capture mobile (390px) de la page scan de harchsecurity.tech montre le panneau « Your recent scans » listant quatre hôpes avec badges de verdict, dates et actions visibles sans zoom.\n\n2. TABLEAU/DONNÉES : Les chiffres (dates 2026-12-20 à 2026-12-17 et comptes à rebours 74, 200, 20, 143 days) sont lisibles et alignés verticalement sur chaque rangée, sans débordement.\n\n3. INTERACTIONS VISIBLES : Bouton « GET STARTED » (header, noir), menu hamburger (≡), sélecteur de langue « FR », bouton « Scan again » (×4), lien « Add to Census estate » (×4), bouton « FREE TLS SCAN » (barre fixe basse), lien « GET STARTED » (barre fixe basse).\n\n4. INTÉGRITÉ : AUCUNE.\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797883100,
+  "id": "20261222035816ba4d55b5dea04375",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261222035816ba4d55b5dea04375",
+  "usage": {
+    "completion_tokens": 226,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 940,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1166
+  }
+}

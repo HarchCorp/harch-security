@@ -104,8 +104,12 @@ def render_pqc_scan(loc):
          esc(d["form_note"]), esc(no_js))
     # v25 Outil : le formulaire vit DANS le hero (viewport 1), les résultats
     # s'affichent sous lui — l'ancienne section #scan séparée disparaît.
+    # CHANTIER 123 : la mémoire courte du scanner — le conteneur des scans
+    # récents de CE navigateur (rempli par le JS, caché quand vide). Il vit
+    # sous les résultats : le retour anonyme retrouve ses mesures passées.
     tool = ('<div class="scan-wrap scan-wrap--hero">%s'
-            '<div class="scan-results" data-scan-results hidden></div></div>') % form
+            '<div class="scan-results" data-scan-results hidden></div>'
+            '<div class="scan-recent" data-scan-recent hidden></div></div>') % form
     # CHANTIER 119 (lentille CISO) — la charte du scan remplit la moitié
     # droite du hero : l'audit VLM live comptait ~55% d'espace mort et
     # « zero trust scaffolding » à côté du formulaire. Chaque ligne est

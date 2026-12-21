@@ -74,6 +74,29 @@ SCAN_PAGE = {
    save_t="One host scanned. Your estate has more than one.",
    save_d="The Census account keeps your hosts, their expiry countdowns and their post-quantum verdicts — first 5 hosts free, forever, no credit card.",
    save_b="Save this estate",
+   # CHANTIER 123 — le scanner se souvient aussi : les scans récents de CE
+   # navigateur (aucune donnée serveur), la porte du retour anonyme.
+   recent_k="RECENT SCANS — IN THIS BROWSER",
+   recent_t="Your recent scans",
+   recent_d=("Kept in this browser only — nothing leaves it, nothing is stored "
+             "server-side. A Census account keeps the full estate memory: journal, "
+             "rounds, trend."),
+   recent_rescan="Scan again",
+   recent_add="Add to Census estate",
+   recent_clear="Clear recent scans",
+   recent_day="day",
+   recent_days="days",
+   recent_expired="EXPIRED",
+   recent_expwarn="expiring within 30 days",
+   # r123 : accord au singulier (la forme EN est invariable ; la FR l'exige)
+   recent_expwarn_1="host expiring within 30 days",
+   recent_report="Open the citable report",
+   # CHANTIER 123 (i18n fix) : les badges du tableau des constats étaient
+   # codés en dur en anglais depuis le chantier 38 — la page FR les affichait
+   # en anglais. Localisés comme le reste.
+   badge_qv="quantum-vulnerable",
+   badge_ok="no migration pressure",
+   badge_na="no verdict",
    estate_single="Single host",
    estate_multi="Multiple hosts — up to 5",
    estate_label="One hostname per line (up to 5)",
@@ -167,6 +190,25 @@ SCAN_PAGE = {
    save_t="Un hôte scanné. Votre parc en a plus d'un.",
    save_d="Le Compte Recensement garde vos hôtes, leurs comptes à rebours d'expiration et leurs verdicts post-quantiques — 5 premiers hôtes gratuits, pour toujours, sans carte.",
    save_b="Sauver ce parc",
+   # CHANTIER 123 — cf. version EN : la mémoire courte du scanner.
+   recent_k="SCANS RÉCENTS — DANS CE NAVIGATEUR",
+   recent_t="Vos scans récents",
+   recent_d=("Conservés dans ce navigateur uniquement — rien n'en sort, rien n'est "
+             "stocké côté serveur. Un compte Recensement garde la mémoire complète "
+             "du parc : journal, ronde, tendance."),
+   recent_rescan="Re-scanner",
+   recent_add="Ajouter au parc Recensement",
+   recent_clear="Effacer les scans récents",
+   recent_day="jour",
+   recent_days="jours",
+   recent_expired="EXPIRÉ",
+   recent_expwarn="expirent sous 30 jours",
+   # r123 : accord au singulier (cf. bandeau du matin du 122)
+   recent_expwarn_1="expire sous 30 jours",
+   recent_report="Ouvrir le rapport citable",
+   badge_qv="vulnérable au quantique",
+   badge_ok="pas de pression de migration",
+   badge_na="sans verdict",
    estate_single="Hôte unique",
    estate_multi="Plusieurs hôtes — jusqu'à 5",
    estate_label="Un nom d'hôte par ligne (jusqu'à 5)",

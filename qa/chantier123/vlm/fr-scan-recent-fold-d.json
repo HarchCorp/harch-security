@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **PREMIER ÉCRAN** : La capture montre la page de l'outil « Free Post-Quantum TLS Scan » de harchsecurity.tech, avec le panneau « SCANS RÉCENTS — DANS CE NAVIGATEUR » affichant quatre scans passés avec badges de verdict, dates et compte à rebours, à côté d'un encadré noir « CE QUI ARRIVE À VOTRE NOM D'HÔTE ».\n\n2. **TABLEAU/DONNÉES** : Les chiffres (dates « 2026-12-20 », « 2026-12-19 », « 2026-12-18 », « 2026-12-17 » et comptes à rebours « 74 jours », « 200 jours », « 20 jours », « 143 jours ») sont lisibles, en police monospace, correctement alignés. L'alerte « 1 expire sous 30 jours » correspond bien au vpn.example.com à 20 jours.\n\n3. **INTERACTIONS VISIBLES** : bouton « DÉMARRER », sélecteur « EN », icône de thème (soleil), icône de recherche, menu hamburger ; dans le panneau des scans : quatre boutons « Re-scanner », quatre liens « Ajouter au parc Recensement », bouton « Effacer les scans récents » ; boutons flottants en bas à droite (partage, aide, retour en haut).\n\n4. **INTÉGRITÉ** :\n   - Titre du panneau « SCANS RÉCENTS — DANS CE NAVIGATEUR » avec sous-titre « Vos scans récents » : légèrement redondant mais ACCEPTABLE.\n   - Ligne d'en-tête coupée en haut de capture (texte partiellement tronqué au-dessus de la zone blanche/verte) : ACCEPTABLE (hors périmètre du panneau, artefact de capture).\n   - Aucun lien de rapport sur les rangées, cohérent avec l'expiration des jetons (>6 h) : ACCEPTABLE (honnêteté voulue).\n   - Les rangées api/vpn ont la date et le compte à rebours sous l'hôte tandis que www/mail les ont sur la même ligne : légère incohérence de mise en page — ACCEPTABLE (probablement wrap responsive).\n   - Aucune anomalie BLOQUANT ni A_CORRIGER.\n\n5. **VERDICT** : le français est correct partout (« VULNÉRABLE AU QUANTIQUE », « PAS DE PRESSION DE MIGRATION », « Ajouter au parc Recensement », « Effacer les scans récents », « Conservés dans ce navigateur uniquement… »). VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797883096,
+  "id": "2026122203580784c8464c62b040ce",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026122203580784c8464c62b040ce",
+  "usage": {
+    "completion_tokens": 600,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2268,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2868
+  }
+}

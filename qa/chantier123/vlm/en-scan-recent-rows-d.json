@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **PREMIER ÉCRAN** : la capture montre le panneau « RECENT SCANS — IN THIS BROWSER » (« Your recent scans ») de la page Free Post-Quantum TLS Scan de Harch Security, listant 4 scans passés avec verdicts, dates et comptes à rebours, plus un encart noir « WHAT HAPPENS TO YOUR HOSTNAME » à droite.\n\n2. **TABLEAU/DONNÉES** : les comptes en jours sont lisibles et alignés sur une même colonne après les dates. Transcription chiffre par chiffre : www.example.com → « 7-4 » (74 days) ; api.example.com → « 2-0-0 » (200 days) ; vpn.example.com → « 2-0 » (20 days) ; mail.example.com → « 1-4-3 » (143 days). Correspondance exacte avec le dump DOM attendu ; dates (2026-12-20 / -19 / -18 / -17) cohérentes avec les compteurs ; l'alerte « 1 host expiring within 30 days » correspond bien au seul host ≤ 30 jours (vpn, 20 days).\n\n3. **INTERACTIONS VISIBLES** : bouton « GET STARTED », boutons de recherche et de menu (icônes), sélecteur « FR », pour chaque rangée : liens/boutons « Scan again » et « Add to Census estate » (×4), bouton « Clear recent scans », bouton de partage flottant et bouton « ? » en bas à droite.\n\n4. **INTÉGRITÉ** :\n   - Ligne vpn.example.com (20 days, « expiring within 30 days ») porte un badge vert « NO MIGRATION PRESSURE » alors que les rangées vulnérables (>30 days) portent le badge ambre — l'incohérence couleur/statut d'urgence est localisée à cette rangée : **ACCEPTABLE** (le badge reflète le verdict TLS, l'alerte d'expiration est traitée séparément en ambre au-dessus du panneau).\n   - Aucun lien de rapport sur les rangées (jetons >6 h expirés) : conforme à l'honnêteté annoncée par la note « Kept in this browser only… » : **ACCEPTABLE** (comportement attendu, non anomalie).\n   - Bande de capture unique, aucun raccord détectable (fond continu, alignements des rangées cohérents) : AUCUNE anomalie de recollage.\n\n5. **VERDICT** : aucune anomalie BLOQUANTE ni A_CORRIGER. VERDICT: PASS",
+        "reasoning_content": "Transcribe digits: 74, 200, 20, 143. Note: vpn.example.com 20 days has green badge while alert says expiring — acceptable? Alert amber, badge green — could be anomaly but maybe by design. Verdict likely PASS; possible A_CORRIGER for badge color mismatch with 20-day expiry? Alert says \"1 host expiring within 30 days\" and vpn row shows green badge — incongruity but alert is amber text; arguably acceptable. Also count \"1 expiring\" matches. Digits match measured dump. PASS.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797883077,
+  "id": "2026122203574606910d7741c24ed3",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026122203574606910d7741c24ed3",
+  "usage": {
+    "completion_tokens": 704,
+    "completion_tokens_details": {
+      "reasoning_tokens": 119
+    },
+    "prompt_tokens": 2289,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2993
+  }
+}
