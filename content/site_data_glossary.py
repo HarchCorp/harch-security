@@ -2,6 +2,20 @@
 """Harch Security — cybersecurity glossary terms."""
 
 GLOSSARY = [
+ dict(slug="tls-1-3", related=["hybrid-key-exchange", "post-quantum-cryptography", "cryptographic-agility"],
+   en=dict(term="TLS 1.3", category="Cryptography",
+     definition="The current version of the Transport Layer Security protocol (RFC 8446, 2018). It removes the legacy algorithms and handshake steps of TLS 1.2: RSA key exchange is gone, forward secrecy is mandatory, the handshake drops from two round-trips to one, and session resumption and 0-RTT data are added. Only a short list of strong cipher suites survives.",
+     why="TLS 1.3 is the transport baseline every modern protocol migration lands on — and it is the version that made the post-quantum hybrid key exchanges possible, because it standardized the extension mechanism they ride on."),
+   fr=dict(term="TLS 1.3", category="Cryptographie",
+     definition="La version actuelle du protocole Transport Layer Security (RFC 8446, 2018). Elle supprime les algorithmes hérités et les étapes de poignée de main de TLS 1.2 : l'échange de clés RSA disparaît, la confidentialité persistante est obligatoire, la poignée de main passe de deux allers-retours à un, et la reprise de session avec données 0-RTT est ajoutée. Seule une courte liste de suites fortes survit.",
+     why="TLS 1.3 est la base de transport sur laquelle toute migration de protocole moderne se pose — et c'est la version qui a rendu possibles les échanges de clés hybrides post-quantiques, en standardisant le mécanisme d'extension qu'ils empruntent.")),
+ dict(slug="hybrid-key-exchange", related=["tls-1-3", "ml-kem", "harvest-now-decrypt-later", "nist-ir-8547"],
+   en=dict(term="Hybrid key exchange", category="Cryptography",
+     definition="A TLS key exchange that combines a classical algorithm (X25519 elliptic curve) with a post-quantum KEM (ML-KEM, FIPS 203) in the same handshake, so the session is safe if EITHER resists: an attacker must break both the elliptic curve AND the lattice to recover the keys. Deployed today as X25519MLKEM768 in Chrome, Firefox and major CDNs.",
+     why="Hybridity is the migration's insurance clause: it removes the harvest-now-decrypt-later risk immediately without betting everything on a single new algorithm family — the recommended default until classical algorithms are formally deprecated after 2030."),
+   fr=dict(term="Échange de clés hybride", category="Cryptographie",
+     definition="Un échange de clés TLS qui combine un algorithme classique (courbe elliptique X25519) et un KEM post-quantique (ML-KEM, FIPS 203) dans la même poignée de main : la session est sûre si L'UN OU L'AUTRE résiste — un attaquant doit casser à la fois la courbe elliptique ET le réseau de treillis pour retrouver les clés. Déployé aujourd'hui sous le nom X25519MLKEM768 dans Chrome, Firefox et les grands CDN.",
+     why="L'hybridité est la clause d'assurance de la migration : elle supprime immédiatement le risque « récolter maintenant, déchiffrer plus tard » sans parier tout sur une seule famille d'algorithmes — le défaut recommandé jusqu'à la dépréciation formelle des algorithmes classiques après 2030.")),
  dict(slug="zero-trust", related=["sase", "ztna", "iam"],
    en=dict(term="Zero Trust", category="Architecture",
      definition="A security architecture that removes implicit trust based on network location. Every access request is authenticated, authorized and continuously verified — regardless of whether it originates inside or outside the corporate network.",

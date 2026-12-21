@@ -51,6 +51,7 @@ import build_modules as MODULES  # Chantier 84 — modules M1–M4 (v25-modules.
 import build_a2z  # Chantier 111-B — pages structurelles A→Z (trust, docs, status…)
 import build_account as ACCOUNT   # Chantier 118 — le Compte Recensement (A→Z du cycle de vie)
 import build_pqc_index as PQCIDX  # Chantier 118 — l'Index PQC mesuré + profils d'hôtes
+import build_compare as COMPARE   # Chantier 120 — les 3 comparaisons programmatiques (EN/FR)
 
 OUT = build_site.OUT
 W = build_site.W
@@ -234,6 +235,24 @@ def render_pqc_scan(loc):
             if loc == "en" else
             "Ce qu'est cet outil, pour qui, sa politique de données et ses limites — la page produit."),
         u(loc, "/products/post-quantum-scanner"), esc(prod_l))
+    # CHANTIER 120 — liens croisés vers les comparaisons (maillage interne : la
+    # page outil à forte autorité injecte de l'équité vers les pages comparaison).
+    if loc == "en":
+        cmp_d = ("Comparing TLS checkers? We published the matrix — one documented fact per "
+                 "cell, sources linked:")
+        cmp_l = [("SSL Labs alternatives", "/compare/ssl-labs-alternatives"),
+                 ("Post-quantum readiness checkers", "/compare/pqc-readiness-checkers"),
+                 ("TLS and SSL checkers compared", "/compare/tls-ssl-checkers")]
+    else:
+        cmp_d = ("Vous comparez les vérificateurs TLS ? Nous avons publié la matrice — un fait "
+                 "documenté par cellule, sources liées :")
+        cmp_l = [("Alternatives à SSL Labs", "/compare/alternatives-ssl-labs"),
+                 ("Contrôles de préparation post-quantique", "/compare/verificateurs-preparation-post-quantique"),
+                 ("Vérificateurs TLS et SSL comparés", "/compare/verificateurs-tls-ssl")]
+    cmp_html = ('<div class="offer-strip offer-strip--sub"><div>'
+                '<p class="offer-d">%s %s</p></div></div>') % (
+        esc(cmp_d), " · ".join('<a class="text-link" href="%s">%s</a>' % (u(loc, h), esc(l)) for l, h in cmp_l))
+    cta += cmp_html
     body += ('<section class="section reveal"><div class="container">%s</div></section>') % cta
     # ---- FAQ + JSON-LD
     body += section(ui["sections"]["faq"], faq(d["faq"]), cls="alt")
@@ -1709,6 +1728,10 @@ new_entries += build_a2z.build()
 # via le mécanisme v4 existant).
 new_entries += ACCOUNT.build()
 new_entries += PQCIDX.build()
+# CHANTIER 120 — la surface programmatique comparaisons : 3 pages EN/FR
+# (ssl-labs-alternatives, pqc-readiness-checkers, tls-ssl-checkers) —
+# indexables, sourcées, hreflang via le mécanisme v4.
+new_entries += COMPARE.build()
 
 # ---------------------------------------------------------------------------
 # v8: site search index — scan built pages, extract title + description
