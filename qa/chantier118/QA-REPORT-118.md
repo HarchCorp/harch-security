@@ -157,8 +157,31 @@ Idiome rangée-index /0.01 du chantier 91.
 - Troubles du glossaire (« tls-1-3 », « hybrid-key-exchange » — 404 vérifiés
   par le rapport 02) à combler.
 
-## 5. Post-push (live)
+## 5. Post-push (live) — VÉRIFIÉ
 
-À compléter après le déploiement Vercel : parité sha256 dist ↔ production,
-200 sur /llms.txt + /robots.txt + les nouvelles familles, scan live du
-compte sur la production, capture VLM live de /en/pricing.
+Commit signé `9c8ac41` (GPG Good signature, Vitalcheffe) poussé sur
+`main` → déploiement Vercel automatique. Vérifié sur production
+(harchsecurity.tech) :
+
+- **200** sur /en/pricing, /llms.txt, /en/pqc-index, /en/tls/google.com,
+  /en/account, /en/get-started, /fr/pqc-index ; robots.txt : 14 User-agent
+  (politique IA live) ; llms.txt servi avec les prix publiés.
+- **Bande de prix live** : €0 · « 0 → €9 /month » · €1,900 présents dans le
+  HTML servi (parité de contenu vérifiée ; l'écart d'octets local/production
+  = uniquement les URLs fingerprintées /assets/cache/* du pipeline Vercel,
+  diff de 3 lignes identifié et expliqué).
+- **CSS déployé** = la couche 118 complète (12 marqueurs price-strip /
+  est-strip / nowrap vérifiés dans main-f219f19a17.css).
+- **E2E sur production** : signup réel (prodtest@harchcorp.com) → estate →
+  ajout de harchsecurity.tech + github.com → scans RÉELS via la fonction
+  Vercel live : 74 j / 38 j, verdicts QV, 1× PQ-hybrid ✓ — compteur
+  « 2/5 — 3 free hosts left », bandeau de synthèse actif, 0 erreur console.
+- **Porte VLM production (3 écrans)** : estate PASS (valeurs exactes,
+  cohérence interne vérifiée par le VLM), pricing PASS (bande conforme +
+  cohérence inter-pages), index PASS au viewport élargi (les cinq stats
+  40/42 · 29/40 · 36/40 · 40/40 · 83 exactes, tableau France cohérent,
+  aucun défaut bloquant) — la première capture index (scroll manuel à
+  700 px) mettait l'en-tête sticky SUR les stats : artefact de cadrage de
+  la capture, réputé par re-capture au viewport 1280×1250.
+- Preuves : qa/chantier118/captures/PROD_*.png, qa/chantier118/vlm_prod_final.json,
+  qa/chantier118/vlm_prod_index2.json.
