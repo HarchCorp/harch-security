@@ -71,6 +71,11 @@
    "detail": ""
   },
   {
+   "name": "invariant: strip soonest expiry == min(table countdowns)",
+   "ok": true,
+   "detail": "strip='74 d' table_min=74"
+  },
+  {
    "name": "tag chip appears",
    "ok": true,
    "detail": ""
@@ -254,7 +259,7 @@
    "email": "jane.operator@example.com",
    "topic": "signup",
    "consent": true,
-   "elapsed_ms": 200,
+   "elapsed_ms": 230,
    "locale": "en",
    "when": "explore",
    "size": "unknown",
@@ -265,7 +270,7 @@
    "email": "jane.operator@example.com",
    "topic": "block",
    "consent": true,
-   "elapsed_ms": 3534,
+   "elapsed_ms": 3500,
    "locale": "en",
    "when": "now",
    "size": "unknown",
@@ -276,12 +281,12 @@
    "email": "jane.operator@example.com",
    "topic": "block",
    "consent": true,
-   "elapsed_ms": 2116,
+   "elapsed_ms": 2131,
    "locale": "fr",
    "when": "now",
    "size": "unknown",
    "message": "Demande d'activation de bloc Recensement — 5 hôtes dans le parc local, mur du 6e hôte atteint. Bloc de 25 hôtes à 9 €/mois demandé."
   }
  ],
- "summary": "46/46 checks pass, console errors: 0"
+ "summary": "47/47 checks pass, console errors: 0"
 }

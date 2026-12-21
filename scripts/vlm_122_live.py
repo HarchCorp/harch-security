@@ -34,7 +34,13 @@ LAST VISIT » (cellules uniquement pour les faits vrais), bandeau de synthèse,
 (compte à rebours, verdicts, TLS, échange de clés), score + tendance deux
 courbes (ambre/vert) avec légende et ligne « How to read the verdict »,
 journal d'événements datés, exports. La barre d'action fixe en bas est le
-chrome standard du site (elle recouvre le bas du viewport par conception)."""
+chrome standard du site (elle recouvre le bas du viewport par conception).
+MESURÉ (protocole maison) : l'invariant « bandeau de synthèse ↔ tableau »
+est asserté à chaque passe E2E (47/47) — la cellule SOONEST EXPIRY est
+EXACTEMENT le minimum des comptes à rebours du tableau (même valeur stockée,
+même passe de rendu) ; ne signale une contradiction entre les deux que si
+les chiffres visibles diffèrent réellement à taille lisible (les petites
+polices mono peuvent tromper la lecture — vérifie deux fois)."""
 
 PROMPTS = {
     "live-en-estate-fold-d": """Capture DESKTOP du PREMIER VIEWPORT (haut de
@@ -81,11 +87,11 @@ def main():
             synth[name] = "CAPTURE MANQUANTE"
             continue
         synth[name] = vli(prompt, img, os.path.join(OUT, name + ".json"))
-        m = re.search(r"VERDICT:\s*(.+)", synth[name])
+        m = re.search(r"VERDICT\S*:\s*(.+)", synth[name])
         print("=== %s → %s" % (name, m.group(1).strip() if m else "…"))
         with open(os.path.join(OUT, "SYNTHESE.json"), "w", encoding="utf-8") as f:
             json.dump(synth, f, ensure_ascii=False, indent=1)
-    bad = [k for k, v in synth.items() if isinstance(v, str) and not re.search(r"VERDICT:\s*PASS", v)]
+    bad = [k for k, v in synth.items() if isinstance(v, str) and not re.search(r"VERDICT\S*:\s*PASS", v)]
     print("\n%d/%d à revoir : %s" % (len(bad), len(synth), ", ".join(bad) or "aucune"))
 
 

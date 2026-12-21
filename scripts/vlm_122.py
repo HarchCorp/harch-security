@@ -155,7 +155,7 @@ def main():
             continue
         synth[name] = vli(prompt, img, os.path.join(OUT, name + ".json"))
         verdict = "…"
-        m = re.search(r"VERDICT:\s*(.+)", synth[name])
+        m = re.search(r"VERDICT\S*:\s*(.+)", synth[name])
         if m:
             verdict = m.group(1).strip()
         print("=== %s → %s" % (name, verdict))
@@ -163,7 +163,7 @@ def main():
             json.dump(synth, f, ensure_ascii=False, indent=1)
 
     bad = [k for k, v in synth.items()
-           if isinstance(v, str) and (not re.search(r"VERDICT:\s*PASS", v))]
+           if isinstance(v, str) and (not re.search(r"VERDICT\S*:\s*PASS", v))]
     print("\n=== %d/%d captures à revoir : %s" % (len(bad), len(synth), ", ".join(bad) or "aucune"))
 
 

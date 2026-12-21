@@ -4,26 +4,25 @@
       "finish_reason": "stop",
       "index": 0,
       "message": {
-        "content": "1. PREMIER ÉCRAN : la capture ne montre pas le tableau de bord attendu mais une page « Add hosts » (formulaire d'ajout d'hôtes avec compteur 3/5 et suggestions crt.sh), sans aucun des éléments annoncés (bandeau « SINCE YOUR LAST VISIT » exploitable, synthèse, « THE ROUNDS », tableau d'hôtes, score, journal, exports).\n\n2. TABLEAU/DONNÉES : aucun tableau d'hôtes ni chiffre de mesure visible ; seul un compteur « 3/5 – 2 free hosts left » apparaît, lisible, mais il ne s'agit pas des données attendues (compte à rebours, verdicts, TLS, échange de clés).\n\n3. INTERACTIONS VISIBLES : bouton « GET STARTED », sélecteur « FR », icône accessibilité, icône de recherche, menu hamburger, zone de texte multi-lignes (www.example.com / api.example.com / vpn.example.com), bouton « Add and scan », champ « example.com », bouton « Suggest subdomains », bouton de retour en haut de page (flèche, en bas à droite).\n\n4. INTÉGRITÉ :\n   - En haut de page, le libellé « SINCE YOUR LAST VISIT » est tronqué et un élément de formulaire est partiellement masqué/chevauché par la barre de navigation — contexte cassé, contenu illisible : A_CORRIGER.\n   - Absence totale des blocs attendus (bandeau de synthèse, THE ROUNDS avec statut/note de phase 2, tableau d'hôtes mesurés, score + tendances deux courbes, légende « How to read the verdict », journal d'événements datés, exports) : la capture ne correspond pas à l'écran décrit — A_CORRIGER (cible de capture erronée ou page en échec).\n   - Grand zone vide entre le formulaire du haut et le titre « Add hosts » : ACCEPTABLE.\n\n5. VERDICT: FAIL — 2 anomalie(s) A_CORRIGER, 0 BLOQUANT.",
-        "reasoning_content": "The screenshot doesn't match the expected dashboard at all: it shows an \"Add hosts\" page, no \"SINCE YOUR LAST VISIT\" facts, no rounds, no table, no score. Header overlaps content (\"SINCE YOUR LAST VISIT\" cut, an element hidden behind header). So fail.",
+        "content": "1. **PREMIER ÉCRAN** : Capture du haut de page du tableau de bord « Your estate » du Compte Recensement — bandeau d'avis NIST, en-tête avec logo et navigation, titre « Your estate » avec boutons d'action, bandeau de synthèse à quatre cellules (3 hôtes, expiration la plus proche 38 j, 3/3 quantique-vulnérables, 2/3 négocient le PQ hybrid) et bandeau « SINCE YOUR LAST VISIT » avec une cellule « 1 host changed ».\n\n2. **TABLEAU/DONNÉES** : Les chiffres du bandeau de synthèse sont grands, lisibles et correctement alignés dans quatre cellules propres et séparées ; la cellule « SINCE YOUR LAST VISIT » (1 / host changed) est claire ; le tableau d'hôtes détaillé est hors viewport par conception.\n\n3. **INTERACTIONS VISIBLES** : bouton de fermeture du bandeau d'avis (×), lien « read the standards ↗ », lien logo « Harch Security », sélecteur « FR », icône thème (soleil), bouton « GET STARTED », recherche (loupe), menu hamburger, fil d'Ariane cliquable (Home / Census account), boutons « Add hosts » et « How the account works ».\n\n4. **INTÉGRITÉ** : AUCUNE. La cellule « 38 d » (SOONEST EXPIRY) ne peut pas être comparée au tableau d'hôtes (hors viewport par conception) ; aucune contradiction visible à taille lisible. Les sections ronde/tableau/journal absentes sont attendues dans ce viewport.\n\n5. **VERDICT**: PASS",
         "role": "assistant"
       }
     }
   ],
-  "created": 1797881620,
-  "id": "20261222033332917ed1fb08654128",
+  "created": 1797882196,
+  "id": "20261222034310d7f11812d4ca44d2",
   "model": "glm-5.3-flash",
   "object": "chat.completion",
-  "request_id": "20261222033332917ed1fb08654128",
+  "request_id": "20261222034310d7f11812d4ca44d2",
   "usage": {
-    "completion_tokens": 540,
+    "completion_tokens": 382,
     "completion_tokens_details": {
-      "reasoning_tokens": 65
+      "reasoning_tokens": 1
     },
-    "prompt_tokens": 2128,
+    "prompt_tokens": 2363,
     "prompt_tokens_details": {
       "cached_tokens": 0
     },
-    "total_tokens": 2668
+    "total_tokens": 2745
   }
 }

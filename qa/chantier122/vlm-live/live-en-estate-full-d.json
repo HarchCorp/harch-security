@@ -4,25 +4,26 @@
       "finish_reason": "stop",
       "index": 0,
       "message": {
-        "content": "1. PREMIER ÉCRAN : la capture pleine page montre la page « Census account — Your estate » de harchsecurity.tech, avec le bandeau d'advisory NIST IR 8547, les métriques de l'estate (3 hôtes, 38 j, 3/3 vulnérables, 2/3 PQ), le bandeau « SINCE YOUR LAST VISIT » (1 host changed), le formulaire « Add hosts », « THE ROUNDS » avec la note de phase 2, le tableau des 3 hôtes mesurés (expirations, verdicts QUANTUM-VULNERABLE, TLS, échange de clés), le bloc « ESTATE EXPOSURE » avec graphique deux courbes, le journal « What changed — written by the measurements », les exports, la FAQ, un bloc contact et le pied de page complet.\n\n2. TABLEAU/DONNÉES : oui — le tableau d'hôtes est bien aligné en colonnes propres (HOST / EXPIRES / POST-QUANTUM VERDICT / TLS / KEY EXCHANGE / ACTIONS) avec des valeurs lisibles (ex. « 74 days · Mar 5 01:41:02 2027 GMT », « TLS_AES_128_GCM_SHA256 », « X25519MLKEM768 · PQ-hybrid ») ; les métriques de synthèse (3, 38 d, 3/3, 2/3) sont lisibles et bien présentées ; les dates du journal sont correctement formatées.\n\n3. INTERACTIONS VISIBLES : lien « read the standards » et croix du bandeau advisory ; boutons « GET STARTED », recherche, menu ; fil d'Ariane ; boutons « Add hosts » et « How the account works » ; champ textarea d'ajout d'hôtes, bouton « Add and scan », champ « Suggest subdomains » + bouton ; bouton « Scan the whole estate now » ; filtres « ALL » / « CLIENT A » ; boutons « Re-scan », « Open the citable report », « Remove » pour chaque hôte ; bouton « Get the written assessment » ; boutons d'export (Calendar .ics, Estate CSV, Estate JSON, Estate report HTML) et « Import » ; bouton « Read the path » ; boutons « Yes »/« No » (Was this page useful ?) ; « Contact us » ; entrées de FAQ ; liens du pied de page et réseaux sociaux.\n\n4. INTÉGRITÉ :\n- Tableau : les cellules « ACTIONS » (Re-scan / Open the citable report / Remove) touchent presque le bord droit des lignes, resserrées sur la ligne github.com — ACCEPTABLE.\n- Ligne github.com : le badge « CLIENT A » chevauche légèrement le nom d'hôte en dessous — ACCEPTABLE (esthétique).\n- Statut de phase 2 dans THE ROUNDS : présent et cohérent (« Server-side scheduled scanning and e-mail alerts are Phase 2 ») — AUCUNE anomalie.\n- Bandeau « SINCE YOUR LAST VISIT » : une seule cellule renseignée (« 1 hosts changed »), conforme à l'attendu (cellules uniquement pour les faits vrais) — AUCUNE anomalie.\n- Graphique « YOUR ESTATE OVER TIME » : légende deux courbes (ambre « hosts carrying quantum-vulnerable keys » / vert « hosts negotiating the PQ hybrid ») et ligne « How to read the verdict » présentes ; la courbe ambre reste plate en haut, rendu minimal — ACCEPTABLE.\n- Sinon : AUCUNE anomalie BLOQUANTE ou A_CORRIGER.\n\n5. VERDICT : VERDICT: PASS",
+        "content": "1. **PREMIER ÉCRAN** : capture pleine page de l'écran « Your estate » du Compte Recensement de harchsecurity.tech, montrant une synthèse (3 hôtes, expiration la plus proche 38 d, 3/3 vulnérables au quantique, 2/3 hybride PQ), le bandeau « Since your last visit » (1 host changed), le formulaire d'ajout d'hôtes, le tableau « The Rounds » des hôtes mesurés, le score avec courbe de tendance, le journal daté, les exports, la FAQ et le footer complet.\n\n2. **TABLEAU/DONNÉES** : oui — les trois hôtes (harchsecurity.tech, github.com [CLIENT A], www.cloudflare.com) présentent des compte à rebours lisibles (74 d, 38 d, 54 d) et alignés, avec verdicts « QUANTUM-VULNERABLE » en badges, colonnes TLS et key exchange propres. Invariant vérifié deux fois : la cellule « SOONEST EXPIRY = 38 d » correspond bien au minimum des comptes à rebours du tableau (github.com, 38 d) — pas de contradiction visible. Le « 2/3 » hybride correspond aux 2 hôtes X25519MLKEM768·PQ-hybrid et au « classical only » de github.com. Cohérent.\n\n3. **INTERACTIONS VISIBLES** : bouton « GET STARTED », recherche et menu (icônes), fermeture du bandeau advisory (×), boutons « Add hosts » / « How the account works », zone de texte multi-hôtes + « Add and scan », champ « example.com » + « Suggest subdomains », « Scan the whole estate now », filtres ALL / CLIENT A, par ligne : Re-scan / Open the citable report / Remove, « Get the written assessment », 4 cartes d'export (ICS, CSV, JSON, HTML) + Import, accordéons FAQ, « Read the path », « Was this page useful? Yes/No », « Contact us », nombreux liens de footer.\n\n4. **INTÉGRITÉ** : AUCUNE. (La barre d'action fixe en bas n'apparaît pas dans cette capture pleine page, ce qui est un comportement attendu du chrome fixe lors d'un rendu pleine page, pas une anomalie.)\n\n5. **VERDICT** : VERDICT: PASS",
+        "reasoning_content": "The screenshot is a full page capture. Need to check SOONEST EXPIRY 38 d vs table minimum: host expiries: 74 days, 38 days (github.com), 54 days. Minimum = 38 ✓ consistent. Score 3/3 matches verdicts. 2/3 hybrid matches key exchange (2 hybrid, 1 classical only) ✓. No fixed action bar visible? Prompt says fixed bar covers bottom by design — in full-page capture, footer visible. I see no action bar at bottom; but it's standard, fixed bar may not render in full-page screenshot — that's fine, not an anomaly.\n\nAnswer 5 points, French.",
         "role": "assistant"
       }
     }
   ],
-  "created": 1797881634,
-  "id": "20261222033340ef5a4c85d0494463",
+  "created": 1797882209,
+  "id": "20261222034317c1f07124541c4ba6",
   "model": "glm-5.3-flash",
   "object": "chat.completion",
-  "request_id": "20261222033340ef5a4c85d0494463",
+  "request_id": "20261222034317c1f07124541c4ba6",
   "usage": {
-    "completion_tokens": 811,
+    "completion_tokens": 678,
     "completion_tokens_details": {
-      "reasoning_tokens": 1
+      "reasoning_tokens": 141
     },
-    "prompt_tokens": 8401,
+    "prompt_tokens": 8519,
     "prompt_tokens_details": {
       "cached_tokens": 0
     },
-    "total_tokens": 9212
+    "total_tokens": 9197
   }
 }

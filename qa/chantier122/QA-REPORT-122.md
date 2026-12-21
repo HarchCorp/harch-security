@@ -139,9 +139,35 @@ navigateur de l'opérateur ; ces fixtures vivent uniquement dans les
 navigateurs de test. Les valeurs des captures (jours, verdicts, X25519MLKEM768)
 sont des mesures réelles effectuées en direct.
 
-## 7. Vérification live (post-push)
+## 7. Vérification live (post-push 711164f + e50436d) — FAITE
 
-À compléter après le déploiement Vercel : E2E navigateur sur
-harchsecurity.tech (signup → scan réel → journal → bandeau → exports),
-captures live + VLM, 0 erreur console, et les 3 liens comparaison FR
-désormais vivants sur /fr/pqc-scan.
+- **qa122_live.py → 20/20 checks, 0 erreur console sur production** : signup
+  live → 5 SCANS RÉELS de production (harchsecurity.tech, github.com,
+  google.com, www.cloudflare.com, wikipedia.org) → note de phase 2 +
+  ligne deux couches présentes → états antérieurs semés → LA RONDE
+  re-scanne en live (« 2 hosts re-measured ») → journal écrit par les scans
+  de production (« certificate renewed » ×2, « PQ hybrid gained ») → bandeau
+  « Since your last visit / 2 hosts changed » → exports digest + CSV
+  téléchargés et inspectés (titre, journal, ligne deux couches) → mur au 6e
+  hôte + demande de bloc → parcours FR complet (verdicts, journal, note).
+  Le canal /api/lead est intercepté dans ce test pour ne pas polluer les
+  leads réels (la validation serveur de topic block/signup est couverte par
+  test_api_lead.py 24/24).
+- **Les 3 liens comparaison FR vivants** : /fr/compare/ssl-labs-alternatives,
+  pqc-readiness-checkers, tls-ssl-checkers → 200 ×3, et /fr/pqc-scan pointe
+  désormais aux URLs servies (plus aucun slug FR mort).
+- **Captures LIVE (capture_122_live.py)** : 3 scans réels + journal écrit par
+  la ronde contre les mesures du jour, 0 erreur console, dump DOM au moment
+  de la capture (dom-at-capture.json).
+- **VLM live → 4/4 PASS** (fold, pleine page EN, pleine page FR, mobile) —
+  2 itérations de boucle. Deux allégations réfutées par mesure au passage :
+  (1) « bandeau 38 d vs tableau 35 days » — le dump DOM prouve strip 38 ==
+  tableau « 38 days · Jan 27 » == coffre 38 == min(74, 38, 54), lecture
+  VLM erronée du chiffre ; l'invariant bandeau↔tableau est désormais un
+  gate E2E permanent (47/47) ; (2) « coquille QUANTIQUÉ dans le badge FR » —
+  le texte DOM est asserté mot à mot par l'E2E, rendu en majuscules par la
+  feuille de style.
+- **Un défaut réel trouvé par le VLM live et corrigé (r3, e50436d)** :
+  « 1 hôtes ont changé » → formes singulières EN+FR pour les 4 cellules du
+  bandeau (« 1 host changed », « 1 hôte a changé ») — déployé et re-vérifié
+  (VLM live 4/4 après le fix).

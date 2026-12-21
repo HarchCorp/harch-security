@@ -235,6 +235,24 @@ def main():
             api_row = page.locator("tr:has-text('api.example.com')")
             check("api verdict EN (no migration pressure)",
                   "no migration pressure" in api_row.locator(".scan-badge").first.inner_text().lower())
+            # invariant structurel (allégation VLM live « bandeau 38 d vs tableau
+            # 35 days ») : les DEUX sources lisent la même valeur stockée dans la
+            # même passe de rendu — le bandeau « soonest expiry » DOIT être le
+            # minimum des comptes à rebours du tableau.
+            strip_next = page.locator("[data-strip-next]").inner_text().strip()
+            table_days = page.evaluate("""() => {
+                const out = [];
+                document.querySelectorAll('[data-est-body] tr:not(.est-drawer)')
+                  .forEach(tr => {
+                    const t = (tr.cells[1] || {}).textContent || '';
+                    const m = t.match(/^-?\\d+/);
+                    if (m) out.push(parseInt(m[0], 10));
+                  });
+                return out;
+            }""")
+            check("invariant: strip soonest expiry == min(table countdowns)",
+                  bool(table_days) and strip_next == ("%d d" % min(table_days)),
+                  "strip=%r table_min=%r" % (strip_next, min(table_days) if table_days else None))
             report["console_errors"]["add-api"] = list(errors); errors.clear()
 
             # ---------- 8. étiquette + filtre

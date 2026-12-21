@@ -1,0 +1,29 @@
+{
+ "strip": "38 d",
+ "rounds": "1 hosts re-measured \u2014 history and journal updated.",
+ "rows": [
+  {
+   "host": "harchsecurity.tech",
+   "days": 74,
+   "na": "Mar  5 01:41:02 2027 GMT",
+   "sc": "2026-12-21T19:42:39Z"
+  },
+  {
+   "host": "github.com",
+   "days": 38,
+   "na": "Jan 27 23:59:59 2027 GMT",
+   "sc": "2026-12-21T19:42:35Z"
+  },
+  {
+   "host": "www.cloudflare.com",
+   "days": 54,
+   "na": "Feb 13 10:17:38 2027 GMT",
+   "sc": "2026-12-21T19:42:35Z"
+  }
+ ],
+ "table": [
+  "74 days \u00b7 Mar  5 01:41:02 2027 GMT",
+  "38 days \u00b7 Jan 27 23:59:59 2027 GMT",
+  "54 days \u00b7 Feb 13 10:17:38 2027 GMT"
+ ]
+}

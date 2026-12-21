@@ -112,6 +112,25 @@ def main():
                 break
         page.wait_for_selector("[data-journal] li:has-text('certificate renewed')", timeout=20000)
         page.wait_for_timeout(800)
+        # r3 : dump DOM au moment des captures — l'allégation VLM « bandeau 38 d
+        #      vs tableau 35 days » se tranche par les valeurs réelles du DOM.
+        dom_dump = page.evaluate("""() => {
+            const v = JSON.parse(localStorage.getItem('harch.census.v1'));
+            return {
+              strip: (document.querySelector('[data-strip-next]') || {}).textContent,
+              rounds: (document.querySelector('[data-rounds-status]') || {}).textContent,
+              rows: v.hosts.map(h => ({host: h.host, days: h.last_scan && h.last_scan.days,
+                                        na: h.last_scan && h.last_scan.not_after,
+                                        sc: h.last_scan && h.last_scan.scanned_at})),
+              table: Array.from(document.querySelectorAll('[data-est-body] tr:not(.est-drawer) td:nth-child(2)'))
+                          .map(td => td.textContent.trim()),
+            };
+        }""")
+        with open(os.path.join(OUT, "dom-at-capture.json"), "w", encoding="utf-8") as fh:
+            json.dump(dom_dump, fh, indent=1)
+        print("DOM at capture: strip=%r rows=%s" % (
+            dom_dump.get("strip"),
+            [(r["host"], r["days"]) for r in dom_dump.get("rows", [])]))
         # r3 : replier la vue au sommet avant la capture du premier viewport
         page.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
         page.wait_for_timeout(1200)
