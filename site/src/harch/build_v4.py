@@ -246,9 +246,13 @@ def render_pqc_scan(loc):
     else:
         cmp_d = ("Vous comparez les vérificateurs TLS ? Nous avons publié la matrice — un fait "
                  "documenté par cellule, sources liées :")
-        cmp_l = [("Alternatives à SSL Labs", "/compare/alternatives-ssl-labs"),
-                 ("Contrôles de préparation post-quantique", "/compare/verificateurs-preparation-post-quantique"),
-                 ("Vérificateurs TLS et SSL comparés", "/compare/verificateurs-tls-ssl")]
+        # CHANTIER 122 (fix audit) : les pages comparaison sont publiées aux
+        # slugs EN dans les DEUX locales (build_compare.py — sitemap, canoniques
+        # et fichiers s'accordent) ; les libellés restent français, seules les
+        # cibles passent aux URLs réellement servies (3 liens morts en FR).
+        cmp_l = [("Alternatives à SSL Labs", "/compare/ssl-labs-alternatives"),
+                 ("Contrôles de préparation post-quantique", "/compare/pqc-readiness-checkers"),
+                 ("Vérificateurs TLS et SSL comparés", "/compare/tls-ssl-checkers")]
     cmp_html = ('<div class="offer-strip offer-strip--sub"><div>'
                 '<p class="offer-d">%s %s</p></div></div>') % (
         esc(cmp_d), " · ".join('<a class="text-link" href="%s">%s</a>' % (u(loc, h), esc(l)) for l, h in cmp_l))

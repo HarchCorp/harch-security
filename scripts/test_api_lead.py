@@ -59,6 +59,17 @@ def test_validation():
     rec("storage mode logged (no BLOB_STORE_ID)", out.get("storage_mode") == "logged", out.get("storage_mode"))
     rec("record written to stderr ([LEAD] prefix)", "[LEAD]" in err and json.loads(err.split("[LEAD] ", 1)[1].strip())["ref"] == out["ref"], err[:60])
     rec("note present", bool(out.get("note")))
+    # CHANTIER 122 : le mur — la demande d'activation de bloc passe par le
+    # même canal (topic=block, facturation manuelle par le fondateur) ;
+    # le signup (chantier 118) reste accepté.
+    out, _ = captured_stderr(lambda: m.submit_lead(good_payload(
+        topic="block",
+        message="Census block activation request — 5 hosts in the local estate, 6th-host wall reached.")))
+    rec("topic=block (mur) accepté → ref", out.get("ok") and out["ref"].startswith("HAR-"), out)
+    out, _ = captured_stderr(lambda: m.submit_lead(good_payload(
+        topic="signup", message="Census account created from the account page. Local vault."))
+    )
+    rec("topic=signup accepté → ref", out.get("ok") and out["ref"].startswith("HAR-"), out)
     # each invalid field — submit_lead raises ValueError(code) by design
     for field, val in (("name", ""), ("name", "x" * 500),
                        ("email", "not-an-email"), ("email", "a@b"),

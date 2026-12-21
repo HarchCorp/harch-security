@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : La capture montre l'écran « Census account » de Harch Security, un tableau d'inventaire TLS/post-quantum de plusieurs hôtes avec des pastilles « QUANTUM-VULNERABLE », un bouton « Scan the whole estate now » et des actions « Re-scan / Remove » par ligne.\n\n2. TABLEAU/DONNÉES : Les chiffres (jours restants, dates horodatées) sont lisibles, dans des cellules propres et correctement alignées par colonne ; aucune colonne vide, aucune ligne cassée ; la ligne github.com est suivie d'un tiroir « HISTORY » correctement aligné sous la ligne, montrant 2 mesures horodatées (2026-12-21 et 2026-12-09) avec l'écart « +60 days », et un champ d'étiquette « client A » avec son bouton « Save tag » bien lisibles.\n\n3. INTERACTIONS VISIBLES : Bouton « Scan the whole estate now », puces de filtre « ALL / CLIENT A / EDGE NETWORK », liens hôtes (harchsecurity.tech, github.com, google.com, www.cloudflare.com, wikipedia.org), boutons « Re-scan » et « Remove » par ligne, tiroir HISTORY avec champ de saisie « client A » et bouton « Save tag », bouton « FR », bouton « GET STARTED », icônes de recherche et de menu, bouton flèche en bas à droite.\n\n4. INTÉGRITÉ :\n   - La ligne wikipedia.org en bas du tableau est partiellement recouverte par le bouton flottant « ↑ » et coupée par le bord du viewport — mais le bandeau d'action fixe bas (non visible ici) est du chrome standard assumé ; la ligne tronquée en bas de viewport est un comportement de scroll normal : ACCEPTABLE.\n   - Sinon : AUCUNE anomalie bloquante ou à corriger.\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797881285,
+  "id": "2026122203275701bdf38ca2f6430f",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026122203275701bdf38ca2f6430f",
+  "usage": {
+    "completion_tokens": 433,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2262,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2695
+  }
+}

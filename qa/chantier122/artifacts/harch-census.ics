@@ -1,0 +1,125 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Harch Security//Census//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:www.example.com-D-30@harchsecurity.tech
+DTSTAMP:20261221T192655Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:TLS certificate expires: client A · www.example.com (D-30)
+DESCRIPTION:Measured by Harch Security — Census account. 2027-04-30T19:26:50Z
+END:VEVENT
+BEGIN:VEVENT
+UID:www.example.com-D-14@harchsecurity.tech
+DTSTAMP:20261221T192655Z
+DTSTART;VALUE=DATE:20270416
+DTEND;VALUE=DATE:20270417
+SUMMARY:TLS certificate expires: client A · www.example.com (D-14)
+DESCRIPTION:Measured by Harch Security — Census account. 2027-04-30T19:26:50Z
+END:VEVENT
+BEGIN:VEVENT
+UID:www.example.com-D-7@harchsecurity.tech
+DTSTAMP:20261221T192655Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270424
+SUMMARY:TLS certificate expires: client A · www.example.com (D-7)
+DESCRIPTION:Measured by Harch Security — Census account. 2027-04-30T19:26:50Z
+END:VEVENT
+BEGIN:VEVENT
+UID:www.example.com-D-1@harchsecurity.tech
+DTSTAMP:20261221T192655Z
+DTSTART;VALUE=DATE:20270429
+DTEND;VALUE=DATE:20270430
+SUMMARY:TLS certificate expires: client A · www.example.com (D-1)
+DESCRIPTION:Measured by Harch Security — Census account. 2027-04-30T19:26:50Z
+END:VEVENT
+BEGIN:VEVENT
+UID:www.example.com-D-day@harchsecurity.tech
+DTSTAMP:20261221T192655Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:TLS certificate expires: client A · www.example.com (D-day)
+DESCRIPTION:Measured by Harch Security — Census account. 2027-04-30T19:26:50Z
+END:VEVENT
+BEGIN:VEVENT
+UID:harchsecurity.tech-D-30@harchsecurity.tech
+DTSTAMP:20261221T192655Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+SUMMARY:TLS certificate expires: harchsecurity.tech (D-30)
+DESCRIPTION:Measured by Harch Security — Census account. Mar  5 01:41:02 2027 GMT
+END:VEVENT
+BEGIN:VEVENT
+UID:harchsecurity.tech-D-14@harchsecurity.tech
+DTSTAMP:20261221T192655Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+SUMMARY:TLS certificate expires: harchsecurity.tech (D-14)
+DESCRIPTION:Measured by Harch Security — Census account. Mar  5 01:41:02 2027 GMT
+END:VEVENT
+BEGIN:VEVENT
+UID:harchsecurity.tech-D-7@harchsecurity.tech
+DTSTAMP:20261221T192655Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:TLS certificate expires: harchsecurity.tech (D-7)
+DESCRIPTION:Measured by Harch Security — Census account. Mar  5 01:41:02 2027 GMT
+END:VEVENT
+BEGIN:VEVENT
+UID:harchsecurity.tech-D-1@harchsecurity.tech
+DTSTAMP:20261221T192655Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:TLS certificate expires: harchsecurity.tech (D-1)
+DESCRIPTION:Measured by Harch Security — Census account. Mar  5 01:41:02 2027 GMT
+END:VEVENT
+BEGIN:VEVENT
+UID:harchsecurity.tech-D-day@harchsecurity.tech
+DTSTAMP:20261221T192655Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
+SUMMARY:TLS certificate expires: harchsecurity.tech (D-day)
+DESCRIPTION:Measured by Harch Security — Census account. Mar  5 01:41:02 2027 GMT
+END:VEVENT
+BEGIN:VEVENT
+UID:api.example.com-D-30@harchsecurity.tech
+DTSTAMP:20261221T192655Z
+DTSTART;VALUE=DATE:20270609
+DTEND;VALUE=DATE:20270610
+SUMMARY:TLS certificate expires: api.example.com (D-30)
+DESCRIPTION:Measured by Harch Security — Census account. 2027-07-09T19:26:51Z
+END:VEVENT
+BEGIN:VEVENT
+UID:api.example.com-D-14@harchsecurity.tech
+DTSTAMP:20261221T192655Z
+DTSTART;VALUE=DATE:20270625
+DTEND;VALUE=DATE:20270626
+SUMMARY:TLS certificate expires: api.example.com (D-14)
+DESCRIPTION:Measured by Harch Security — Census account. 2027-07-09T19:26:51Z
+END:VEVENT
+BEGIN:VEVENT
+UID:api.example.com-D-7@harchsecurity.tech
+DTSTAMP:20261221T192655Z
+DTSTART;VALUE=DATE:20270702
+DTEND;VALUE=DATE:20270703
+SUMMARY:TLS certificate expires: api.example.com (D-7)
+DESCRIPTION:Measured by Harch Security — Census account. 2027-07-09T19:26:51Z
+END:VEVENT
+BEGIN:VEVENT
+UID:api.example.com-D-1@harchsecurity.tech
+DTSTAMP:20261221T192655Z
+DTSTART;VALUE=DATE:20270708
+DTEND;VALUE=DATE:20270709
+SUMMARY:TLS certificate expires: api.example.com (D-1)
+DESCRIPTION:Measured by Harch Security — Census account. 2027-07-09T19:26:51Z
+END:VEVENT
+BEGIN:VEVENT
+UID:api.example.com-D-day@harchsecurity.tech
+DTSTAMP:20261221T192655Z
+DTSTART;VALUE=DATE:20270709
+DTEND;VALUE=DATE:20270710
+SUMMARY:TLS certificate expires: api.example.com (D-day)
+DESCRIPTION:Measured by Harch Security — Census account. 2027-07-09T19:26:51Z
+END:VEVENT
+END:VCALENDAR

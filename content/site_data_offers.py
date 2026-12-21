@@ -173,7 +173,9 @@ CENSUS = {
               "the server one minimal record — your e-mail and the date — used "
               "to reach you when phase 2 (server-side sync and e-mail alerts) "
               "ships. The prices, the URL and the wall do not change when it does."),
-   privacy_note="Full lifecycle: docs/CHANTIER-118/A2Z-MAP.md (the A-to-Z map — the path is published, not hidden).",
+   # CHANTIER 122 (fix copy) : la note pointait vers un chemin interne du dépôt
+   # (docs/CHANTIER-118/A2Z-MAP.md) — le chemin publié vit sur le site.
+   privacy_note="The full lifecycle — free scan to written assessment — is published on /get-started, not hidden.",
    faq=[
      ("Why is there only one account type?", "Because the buyer of a census is one operator with one estate — not a matrix of seats and permissions. One account, one counter, one price: less to explain, less to invoice."),
      ("What happens at the 6th host?", "The counter shows the wall, with the published price. Nothing is cut, nothing is throttled — you decide when the estate is worth 9 €/month."),
@@ -214,7 +216,7 @@ CENSUS = {
               "date — utilisé pour vous prévenir quand la phase 2 (synchronisation "
               "serveur et alertes email) arrive. Les prix, l'URL et le mur ne "
               "changent pas quand elle arrivera."),
-   privacy_note="Cycle complet : docs/CHANTIER-118/A2Z-MAP.md (la carte A→Z — le chemin est publié, pas caché).",
+   privacy_note="Le cycle complet — du scan gratuit à l'évaluation écrite — est publié sur /get-started, pas caché.",
    faq=[
      ("Pourquoi un seul type de compte ?", "Parce que l'acheteur d'un recensement est un opérateur avec un parc — pas une matrice de sièges et de permissions. Un compte, un compteur, un prix : moins à expliquer, moins à facturer."),
      ("Que se passe-t-il au 6e hôte ?", "Le compteur affiche le mur, avec le tarif publié. Rien n'est coupé, rien n'est ralenti — vous décidez quand le parc vaut 9 €/mois."),

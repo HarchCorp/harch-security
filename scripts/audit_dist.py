@@ -54,8 +54,14 @@ for fp in html_files:
         if not os.path.isfile(target):
             problems.append("%s: lien cassé %s" % (rel, href))
     # stray markers
+    # CHANTIER 122 : la recherche porte sur le CONTENU RENDU, pas sur le code —
+    # les écrans d'application (Compte Recensement) embarquent du JS inline où
+    # « undefined » et « NaN » sont des opérandes légitimes (isNaN, === null).
+    # Les vrais défauts de rendu restent attrapés par la QA navigateur (e2e,
+    # captures, VLM). On retire donc les blocs <script> avant la passe.
+    markup = re.sub(r"<script[^>]*>.*?</script>", "", src, flags=re.S)
     for pat in ("TODO", "XXX", "undefined", "NaN", "【"):
-        if pat in src:
+        if pat in markup:
             problems.append("%s: marqueur parasite %s" % (rel, pat))
 
 print("Fichiers HTML: %d" % len(html_files))

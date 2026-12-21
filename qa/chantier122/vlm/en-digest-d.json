@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : un rapport standalone « State of the estate » de Harch Security, généré le 2026-12-21 par operator@harch-demo.example, présentant 5 cellules de chiffres clés, une courbe de tendance à deux lignes, un journal des changements, un tableau des mesures TLS/post-quantum de 5 hôtes et un pied de page méthodologique — document purement informatif, sans appel à l'action.\n\n2. TABLEAU/DONNÉES : oui, tous les chiffres sont lisibles, les cellules propres et bien bordées ; les 5 cellules KPI sont alignées, le tableau « Measurements » a 7 colonnes remplies (aucune colonne vide — certaines cellules TAG sont vides mais c'est un champ données légitime), lignes complètes, dates et durées bien alignées, aucun texte tronqué.\n\n3. INTERACTIONS VISIBLES : aucune — la capture ne montre aucun bouton, lien, champ, menu ou tiroir ; c'est un document statique (texte, cellules KPI, graphique, listes numérotées, tableau).\n\n4. INTÉGRITÉ :\n   - Cellule KPI « QUANTUM-VULNERABLE » : label en majuscules réparti sur deux lignes (« QUANTUM- » / « VULNERABLE »), léger déséquilibre visuel par rapport aux autres cellules — ACCEPTABLE.\n   - Cellules vides de la colonne TAG (harchsecurity.tech, google.com, wikipedia.org) : champ non renseigné sans marqueur explicite (tiret, « — ») — ACCEPTABLE.\n   - Graphique de tendance : axes et échelles absents, courbes sans valeurs chiffrées ; lecture qualitative seulement — ACCEPTABLE.\n   Sinon : AUCUNE anomalie BLOQUANTE ou A_CORRIGER.\n\n5. VERDICT : document propre, lisible, structure de rapport complète (en-tête, KPI, tendance, journal, tableau, note méthodologique).\n\nVERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797881305,
+  "id": "2026122203281611504eaaeab644d7",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026122203281611504eaaeab644d7",
+  "usage": {
+    "completion_tokens": 459,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2810,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3269
+  }
+}

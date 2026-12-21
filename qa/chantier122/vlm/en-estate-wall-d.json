@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : La capture montre l'écran d'application « LE MUR » de Harch Security : un panneau encadré (bordure verticale jaune) intitulé « THE ONE ACCOUNT — Your 6th host opens a block » expliquant qu'un bloc de 25 hôtes coûte 9 €/mois, avec un CTA « See the published prices » et en dessous le formulaire « Request block activation » (champ e-mail pour la facture, note facultative, bouton noir « Send the activation request »), la mention « NO CARD HERE — INVOICE BY E-MAIL » étant visible au-dessus du formulaire.\n\n2. TABLEAU/DONNÉES : Aucun tableau de données chiffré sur cette vue hormis le compteur « 5/5 » et « 9 €/month » dans la phrase du panneau ; ces valeurs sont lisibles, dans des cellules/blocs propres ; la zone de saisie des hostnames (haut gauche, « www.example.com / api.example.com ») est partiellement coupée en haut du viewport mais ses lignes restent lisibles ; aucune colonne vide ni ligne cassée visible.\n\n3. INTERACTIONS VISIBLES :\n   - Bouton « Add and scan ↘ » (vert lime) en haut\n   - Champ hostnames (liste en haut à gauche, partiellement visible)\n   - Bouton « FR » (sélecteur de langue), icône thème, bouton « GET STARTED », icône recherche, menu hamburger dans l'en-tête\n   - Lien/bouton « See the published prices »\n   - Champ « E-MAIL FOR THE INVOICE » (prérempli operator@harch-demo.example)\n   - Zone de texte « ANYTHING TO ADD (OPTIONAL) »\n   - Bouton « Send the activation request »\n   - Bouton retour en haut de page (flèche ↑, bas droite)\n   - (La barre d'action fixe bas FREE TLS SCAN / GET STARTED n'est pas visible dans cette capture.)\n\n4. INTÉGRITÉ :\n   - Le champ hostnames et la zone en haut à gauche sont coupés par le bord supérieur du viewport (contenu masqué au-dessus du pli) — ACCEPTABLE (débord de scroll, contenu accessible en défilant).\n   - La légende sous le formulaire « One hostname per line — paste your list… » flotte entre le panneau et la section suivante, son rattachement au champ hostnames (hors écran) n'est pas évidente — ACCEPTABLE.\n   - Aucun chevauchement, troncature, glyphe orphelin ou problème de contraste : le mur (6e hôte = bloc payant, 25 hôtes, 9 €/mois) est compréhensible au premier regard.\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797881296,
+  "id": "20261222032806c3af499e383e4882",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261222032806c3af499e383e4882",
+  "usage": {
+    "completion_tokens": 635,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2306,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2941
+  }
+}

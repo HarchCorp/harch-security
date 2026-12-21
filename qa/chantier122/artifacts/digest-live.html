@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Harch Security — State of the estate — 2026-12-21</title>
+<style>
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#141414;background:#fff;max-width:52rem;margin:0 auto;padding:2.5rem 1.5rem;box-sizing:border-box}
+.dg-brand{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#555;margin:0}
+h1{font-size:1.6rem;margin:.4rem 0 .2rem}
+.dg-meta{color:#555;font-size:.85rem;margin:0 0 2rem}
+.dg-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;margin:0 0 1.6rem}
+.dg-cell{border:1px solid #ddd;padding:.8rem}
+.dg-cell b{display:block;font-size:1.3rem}
+.dg-cell span{color:#555;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+h2{font-size:1.05rem;margin:2.2rem 0 .8rem}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid #ddd;padding:.45rem .55rem;text-align:left;vertical-align:top}
+th{background:#f6f6f6;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+ol{padding-left:1.2rem;font-size:.88rem;margin:0}
+.dg-j li{margin:.3rem 0}
+.dg-spark{display:block;width:100%;max-width:24rem;margin:.6rem 0 .5rem}
+.dg-spark-base{stroke:#ddd;stroke-width:1}
+.dg-line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.dg-line--qv{stroke:#a8681f}
+.dg-line--pq{stroke:#2e7d4f}
+.dg-dot--qv{fill:#a8681f}
+.dg-leg{margin:0 0 1.2rem;font-size:.72rem;color:#555;display:flex;gap:1.1rem;flex-wrap:wrap}
+.dg-legk{display:inline-block;width:.95rem;height:2px;vertical-align:middle;margin-right:.35rem}
+.dg-legk--qv{background:#a8681f}
+.dg-legk--pq{background:#2e7d4f}
+.dg-foot{margin-top:2.5rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.78rem}
+.dg-layers{margin:.5rem 0 0;font-size:.75rem;color:#555;border-inline-start:2px solid #ddd;padding-left:.6rem}
+@media print{body{padding:0;max-width:none}}
+</style></head><body>
+<p class="dg-brand">Harch Security</p>
+<h1>State of the estate</h1>
+<p class="dg-meta">Generated 2026-12-21 · Operator: operator@harch-demo.example</p>
+<div class="dg-grid">
+<div class="dg-cell"><b>5</b><span>Hosts</span></div>
+<div class="dg-cell"><b>5</b><span>measured</span></div>
+<div class="dg-cell"><b>5/5</b><span>Quantum-vulnerable</span></div>
+<div class="dg-cell"><b>4/5</b><span>PQ hybrid</span></div>
+<div class="dg-cell"><b>38 d</b><span>Soonest expiry</span></div>
+</div>
+<svg class="dg-spark" viewBox="0 0 300 64" preserveAspectRatio="none" role="img" aria-label="Your estate over time"><line x1="8" y1="56" x2="292" y2="56" class="dg-spark-base"/><polyline points="8.0,27.2 79.0,27.2 150.0,36.8 221.0,36.8 292.0,8.0" class="dg-line dg-line--qv"/><polyline points="8.0,46.4 79.0,36.8 150.0,36.8 221.0,27.2 292.0,17.6" class="dg-line dg-line--pq"/><circle cx="292.0" cy="8.0" r="3" class="dg-dot dg-dot--qv"/></svg><p class="dg-leg"><span class="dg-legk dg-legk--qv"></span>hosts carrying quantum-vulnerable keys<span class="dg-legk dg-legk--pq"></span>hosts negotiating the PQ hybrid</p>
+<h2>Journal — latest recorded changes</h2>
+<ol class="dg-j"><li><b>2026-12-21</b> — <code>github.com</code> — certificate renewed — expiry moved to 2027-01-27 (+60 days)</li><li><b>2026-12-21</b> — <code>harchsecurity.tech</code> — certificate renewed — expiry moved to 2027-03-05 (+60 days)</li><li><b>2026-12-21</b> — <code>harchsecurity.tech</code> — now negotiates the post-quantum hybrid (X25519MLKEM768)</li><li><b>2026-12-21</b> — <code>wikipedia.org</code> — host added to the estate</li><li><b>2026-12-21</b> — <code>www.cloudflare.com</code> — host added to the estate</li><li><b>2026-12-21</b> — <code>google.com</code> — host added to the estate</li><li><b>2026-12-21</b> — <code>github.com</code> — host added to the estate</li><li><b>2026-12-21</b> — <code>harchsecurity.tech</code> — host added to the estate</li></ol>
+<h2>Measurements</h2>
+<table><thead><tr><th>Host</th><th>Tag (client, site, group)</th><th>Expires</th><th>days</th><th>TLS</th><th>Key exchange</th><th>Post-quantum verdict</th></tr></thead><tbody><tr><td><code>harchsecurity.tech</code></td><td></td><td>Mar  5 01:41:02 2027 GMT</td><td>74</td><td>TLSv1.3</td><td>X25519MLKEM768</td><td>quantum-vulnerable</td></tr><tr><td><code>github.com</code></td><td>client A</td><td>Jan 27 23:59:59 2027 GMT</td><td>38</td><td>TLSv1.3</td><td>classical only</td><td>quantum-vulnerable</td></tr><tr><td><code>google.com</code></td><td></td><td>Feb 22 08:34:08 2027 GMT</td><td>63</td><td>TLSv1.3</td><td>X25519MLKEM768</td><td>quantum-vulnerable</td></tr><tr><td><code>www.cloudflare.com</code></td><td>edge network</td><td>Feb 13 10:17:38 2027 GMT</td><td>54</td><td>TLSv1.3</td><td>X25519MLKEM768</td><td>quantum-vulnerable</td></tr><tr><td><code>wikipedia.org</code></td><td></td><td>Mar  3 18:11:15 2027 GMT</td><td>72</td><td>TLSv1.3</td><td>X25519MLKEM768</td><td>quantum-vulnerable</td></tr></tbody></table>
+<p class="dg-layers">How to read the verdict: it counts the certificate layer (NIST IR 8547). A host can be quantum-vulnerable on its certificate while its key exchange negotiates the post-quantum hybrid — two layers, measured independently, one handshake each.</p>
+<p class="dg-foot">Defensive measurements only: one TLS handshake per layer, published properties read from what each endpoint already announces — nothing is broken, stressed or weakened (NIST IR 8547 knowledge base). This document was generated client-side from the operator's local Census vault and carries its own dates; every measurement keeps its timestamp in the vault. harchsecurity.tech</p>
+</body></html>

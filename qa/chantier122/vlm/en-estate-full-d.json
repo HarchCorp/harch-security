@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **PREMIER ÉCRAN** : la capture montre la page « Your estate » du compte Census de Harch Security — bandeau d'avertissement NIST IR 8547, hero avec CTA « Add hosts », bandeau de synthèse (5 HOSTS / 38 d / 5/5 QV / 4/5 PQ hybrid) avec bandeau « SINCE YOUR LAST VISIT » affichant une seule cellule « 2 hosts changed », puis section « Add hosts » avec zone de saisie multiligne et suggestion crt.sh (« Suggest subdomains »).\n\n2. **TABLEAU/DONNÉES** : le tableau des 5 hôtes (harchsecurity.tech, github.com, google.com, www.cloudflare.com, wikipedia.org) est propre et aligné — colonnes HOST, EXPIRES (jours + date GMT lisibles), POST-QUANTUM VERDICT (badges ambre « QUANTUM-VULNERABLE »), TLS, KEY EXCHANGE, ACTIONS (Re-scan / Remove) ; étiquettes « client A » (github.com) et « edge network » (cloudflare) visibles ; aucune cellule vide ni ligne cassée. Le panneau « ESTATE SCORE » affiche bien deux courbes (ambre = vulnérables au quantique, verte = hybride PQ) avec légende, et le JOURNAL contient 8 événements horodatés 2026-12-21, en phrases lisibles avec nom d'hôte (renouvellements de certificats, hybride PQ gagné sur harchsecurity.tech, ajouts d'hôtes), couleurs vert/ambre différenciées.\n\n3. **INTERACTIONS VISIBLES** : bouton de fermeture du bandeau NIST, sélecteur « FR », « GET STARTED », recherche et menu hamburger ; CTA « Add hosts » et « How the account works » ; textarea « ADD HOSTS », bouton « Add and scan », champ domaine + « Suggest subdomains » ; « Scan the whole estate now » ; chips de filtre ALL / CLIENT A / EDGE NETWORK ; boutons Re-scan et Remove par ligne ; « Get the written assessment — Baseline, €1,900 fixed » ; quatre exports (Calendar alerts .ics / Estate CSV / Estate file JSON / Estate report HTML) + bouton Import ; « Read the path » ; Yes/No « Was this page useful? » ; « Contact us » ; accordéons FAQ (5 questions) ; nombreux liens de footer.\n\n4. **INTÉGRITÉ** :\n   - La barre fixe basse FREE TLS SCAN / GET STARTED n'est pas visible dans cette capture pleine page (le pied de page est apparent jusqu'au « BUILD main.css… ») — ACCEPTABLE (comportement volontaire documenté en contexte Chrome).\n   - Légende du graphique de tendance : les deux libellés (« hosts carrying quantum-vulnerable keys » / « hosts negotiating the PQ hybrid ») sont empilés verticalement avec de l'espace entre eux plutôt que côte à côte — ACCEPTABLE.\n   - Sinon : AUCUNE anomalie bloquante ou à corriger ; les chips, le journal, le tableau et les exports sont rendus proprement.\n\n5. **VERDICT** : toutes les sections attendues sont présentes et lisibles (bandeau du matin, synthèse, ronde/phase 2, ajout d'hôtes, crt.sh, tableau 5 hôtes avec étiquettes, score + tendance deux courbes avec légende, journal daté avec noms d'hôtes, exports, mur/FAQ) ; aucune anomalie BLOQUANT ni A_CORRIGER détectée.\n\nVERDICT: PASS",
+        "reasoning_content": "Analyze the screenshot. Check journal, trend chart, table. Everything seems present. Any anomalies? The trend chart legend two curves present. Journal phrases readable dated with hostname. Table cells fine. Minor: chips, exports, FAQ all there. Possible anomaly: journal dates \"2026-12-21\" vs expiries 2027 — fine. Verdict PASS.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797881277,
+  "id": "20261222032742e57f249d67a44ebe",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261222032742e57f249d67a44ebe",
+  "usage": {
+    "completion_tokens": 884,
+    "completion_tokens_details": {
+      "reasoning_tokens": 77
+    },
+    "prompt_tokens": 8906,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 9790
+  }
+}

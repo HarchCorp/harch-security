@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : La capture montre l'écran « Your estate » du Compte Recensement de Harch Security — un bandeau d'avis NIST en haut, un titre avec les boutons « Add hosts » et « How the account works » comme appels à l'action, puis un bandeau de synthèse (5 hôtes / expiration la plus proche 38 j / 5/5 vulnérables au quantique / 4/5 hybride PQ) suivi du bandeau « SINCE YOUR LAST VISIT » n'affichant qu'une cellule (« 2 hosts changed »).\n\n2. TABLEAU/DONNÉES : Seule la partie supérieure du tableau de bord est visible dans ce viewport (1440px) ; les quatre métriques de synthèse sont lisibles, alignées en quatre colonnes égales avec des cellules propres et séparées par des filets verticaux ; le bandeau « SINCE YOUR LAST VISIT » présente une unique cellule factuelle nette ; aucune colonne vide ni ligne cassée sur ce qui est visible (le tableau d'hôtes détaillé et les panneaux THE ROUNDS / ESTATE SCORE / JOURNAL ne sont pas encore visibles dans ce premier viewport).\n\n3. INTERACTIONS VISIBLES : bouton de fermeture « × » du bandeau d'avis, lien « read the standards ↗ », bouton « FR » (sélecteur de langue), icône accessibilité (soleil/thème), bouton « GET STARTED », icône de recherche, icône de menu hamburger, fil d'Ariane cliquable (Home / Census account / Your estate), boutons « Add hosts ↗ » et « How the account works ↗ ».\n\n4. INTÉGRITÉ : AUCUNE anomalie visible dans ce viewport — la hiérarchie est claire, le bandeau « since your last visit » et la synthèse sont lisibles au premier coup d'œil, aucun texte tronqué ni chevauchement (la barre d'action fixe basse et la suite du tableau ne sont pas capturées ici).\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797881262,
+  "id": "20261222032734aa16393f07e848e1",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261222032734aa16393f07e848e1",
+  "usage": {
+    "completion_tokens": 474,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2582,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3056
+  }
+}

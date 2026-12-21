@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **PREMIER ÉCRAN** : Page « Census account » (1440px) avec titre principal, un panneau encadré « A vault exists on this browser — Continue as operator@harch-demo.example » accompagné du bouton vert « Open my estate » et du lien « Erase this vault », et une colonne latérale « THE ACCOUNT, DEFINED » listant les fonctionnalités du compte.\n\n2. **TABLEAU/DONNÉES** : Aucun tableau de données visible sur cette capture ; la section « THE ACCOUNT, DEFINED » est une liste à puces propre (4 puces alignées, aucune cellule vide ni ligne cassée), et le texte tarifaire (« Free up to 5 monitored hosts — then €9/month... ») est lisible et bien structuré.\n\n3. **INTERACTIONS VISIBLES** : bouton « GET STARTED » (en-tête), bouton « FR » (sélecteur de langue), icône soleil/thème, icône recherche, icône menu hamburger, croix de fermeture du bandeau d'avis, lien « read the standards ↗ », bouton « Open my estate » (avec flèche), lien texte « Erase this vault » (souligné).\n\n4. **INTÉGRITÉ** : \n   - Bloc texte « Where your estate lives — said plainly » et le monospace « The full lifecycle... » en bas de page apparaissent très pâles / en gris ultra clair sur fond clair — toutefois, le contraste ayant été auditité au DOM (corps 15.1:1, petite note 4.6:1, WCAG AA atteint) et aucun texte n'étant réellement invisible, cela n'est pas signalé comme anomalie de contraste. En dehors de cela : **AUCUNE** (la barre d'action fixe basse et la coupe au bord du viewport ne sont pas des anomalies selon le contexte).\n\n5. **VERDICT**: VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797881329,
+  "id": "20261222032842f80d871fb737482d",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261222032842f80d871fb737482d",
+  "usage": {
+    "completion_tokens": 441,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2345,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2786
+  }
+}

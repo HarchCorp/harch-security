@@ -925,6 +925,13 @@
     if (crumbs.length < 3) return;
     var hs = Array.prototype.slice.call(main.querySelectorAll(".section h2"));
     if (hs.length < 3) return;
+    /* CHANTIER 122 : le sommaire flottant est un outil de LECTURE (pages de
+       contenu). Les écrans d'application noindex (Compte Recensement :
+       /account, /account/estate) l'excluent — mesuré au DOM, il recouvrait
+       les boutons Re-scan/Remove des premières lignes du tableau du parc
+       (nav.toc ∩ boutons = 54×28 px, capture en-estate-drawer-d). */
+    var robots = document.querySelector('meta[name="robots"]');
+    if (robots && /noindex/.test(robots.getAttribute("content") || "")) return;
     var toc = document.createElement("nav");
     toc.className = "toc";
     toc.setAttribute("aria-label", "Sections");

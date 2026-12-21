@@ -1,0 +1,287 @@
+{
+ "checks": [
+  {
+   "name": "no-vault redirect to /account",
+   "ok": true,
+   "detail": "http://127.0.0.1:8090/en/account"
+  },
+  {
+   "name": "signup redirects to estate",
+   "ok": true,
+   "detail": "http://127.0.0.1:8090/en/account/estate?welcome=1"
+  },
+  {
+   "name": "first-visit banner",
+   "ok": true,
+   "detail": "SINCE YOUR LAST VISIT\n\nFirst visit on this estate — every change from here on la"
+  },
+  {
+   "name": "journal empty note visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "www row rendered",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "www verdict EN (quantum-vulnerable)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "strip hosts=1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "journal added event",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "score 1/1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "journal renewal event",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "drawer shows 2 measurements",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "drawer delta +56 days",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "REAL scan renders a measured row (local API, no interception)",
+   "ok": true,
+   "detail": "harchsecurity.tech\t74 days · Mar 5 01:41:02 2027 GMT\tQUANTUM-VULNERABLE\tTLSv1.3 · TLS_AES_128_GCM_SHA256\tX25519MLKEM768 "
+  },
+  {
+   "name": "api verdict EN (no migration pressure)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tag chip appears",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "filter shows 1 host",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "filter All shows 3 hosts",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "name": "trend: QV polyline drawn",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "trend: PQ polyline drawn",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "trend legend labels",
+   "ok": true,
+   "detail": "hosts carrying quantum-vulnerable keys\nhosts negotiating the PQ hybrid"
+  },
+  {
+   "name": "since banner shows 1 host changed",
+   "ok": true,
+   "detail": "SINCE YOUR LAST VISIT\n\n1\n\nhosts changed"
+  },
+  {
+   "name": "digest: title + operator",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "digest: journal + rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "digest: two-curve trend + legend",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CSV: 3 hosts + tag",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ICS: calendar with reminders",
+   "ok": true,
+   "detail": "15"
+  },
+  {
+   "name": "counter 5/5",
+   "ok": true,
+   "detail": "5/5 — the next host opens a block"
+  },
+  {
+   "name": "wall visible at 6th host",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "wall block request ok note",
+   "ok": true,
+   "detail": "Request recorded — reference QA-122-2. The reply and the invoice come by e-mail;"
+  },
+  {
+   "name": "wall request topic=block",
+   "ok": true,
+   "detail": "block"
+  },
+  {
+   "name": "rounds re-measured the stale host",
+   "ok": true,
+   "detail": "1 hosts re-measured — history and journal updated."
+  },
+  {
+   "name": "rounds journal: expiry moved earlier",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "since banner refreshed after rounds (no reload)",
+   "ok": true,
+   "detail": "SINCE YOUR LAST VISIT\n\nNothing changed s  ->  SINCE YOUR LAST VISIT\n\n1\n\nhosts changed"
+  },
+  {
+   "name": "rounds note (phase 2 honesty)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FR verdict localized (vulnérable au quantique)",
+   "ok": true,
+   "detail": "VULNÉRABLE AU QUANTIQUE"
+  },
+  {
+   "name": "FR verdict localized (pas de pression de migration)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FR journal localized (certificat renouvelé)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FR journal localized (expiration avancée)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FR since banner localized",
+   "ok": true,
+   "detail": "DEPUIS VOTRE DERNIÈRE VISITE\n\n1\n\nhôtes ont changé"
+  },
+  {
+   "name": "FR rounds note localized",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FR trend legend localized",
+   "ok": true,
+   "detail": "hôtes portant des clés vulnérables au quantique\nhôtes négociant l'hybride PQ"
+  },
+  {
+   "name": "FR wall visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FR block request accepted",
+   "ok": true,
+   "detail": "Demande enregistrée — référence QA-122-3. La réponse et la facture arrivent par "
+  },
+  {
+   "name": "FR block request topic=block",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FR account form hidden behind continue panel",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FR continue panel with operator e-mail (fix cont_d)",
+   "ok": true,
+   "detail": "Continuer en tant que jane.operator@example.com — votre parc vit dans ce navigat"
+  }
+ ],
+ "console_errors": {
+  "no-vault": [],
+  "signup": [],
+  "estate-empty": [],
+  "add-www": [],
+  "rescan-renewal": [],
+  "real-scan": [],
+  "add-api": [],
+  "tag-filter": [],
+  "trend": [],
+  "since": [],
+  "exports": [],
+  "wall": [],
+  "rounds": [],
+  "fr-journey": [],
+  "fr-account": []
+ },
+ "lead_bodies": [
+  {
+   "name": "jane.operator",
+   "email": "jane.operator@example.com",
+   "topic": "signup",
+   "consent": true,
+   "elapsed_ms": 234,
+   "locale": "en",
+   "when": "explore",
+   "size": "unknown",
+   "message": "Census account created from the account page — local vault, no password theater, phase 2 documented."
+  },
+  {
+   "name": "jane.operator",
+   "email": "jane.operator@example.com",
+   "topic": "block",
+   "consent": true,
+   "elapsed_ms": 3519,
+   "locale": "en",
+   "when": "now",
+   "size": "unknown",
+   "message": "Census block activation request — 5 hosts in the local estate, 6th-host wall reached. Block of 25 hosts at EUR 9/month requested."
+  },
+  {
+   "name": "jane.operator",
+   "email": "jane.operator@example.com",
+   "topic": "block",
+   "consent": true,
+   "elapsed_ms": 2132,
+   "locale": "fr",
+   "when": "now",
+   "size": "unknown",
+   "message": "Demande d'activation de bloc Recensement — 5 hôtes dans le parc local, mur du 6e hôte atteint. Bloc de 25 hôtes à 9 €/mois demandé."
+  }
+ ],
+ "summary": "46/46 checks pass, console errors: 0"
+}

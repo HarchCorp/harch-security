@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : page d'application « Votre parc » (Compte Recensement) de Harch Security : bandeau conseil NIST IR 8547 en tête, titre « Votre parc » avec deux CTA (« Ajouter des hôtes », « Comment le compte fonctionne »), puis une bande de synthèse (5 hôtes, 38 d d'expiration la plus proche, 5/5 vulnérables au quantique, 4/5 négociant l'hybride PQ) et un bandeau « DEPUIS VOTRE DERNIÈRE VISITE » affichant une seule cellule (« 2 hôtes ont changé »), conformément à la logique attendue.\n\n2. TABLEAU/DONNÉES : le tableau d'hôtes est propre — 5 lignes (harchsecurity.tech, github.com, google.com, www.cloudflare.com, wikipedia.org) avec expiration datée et compte à rebours en jours, verdict post-quantique en badges ambre, TLSv1.3 + suites de chiffrement, échange de clés (X25519MLKEM768 · PQ hybride / classical only), boutons d'action par ligne ; colonnes alignées, aucune cellule vide ni ligne cassée ; le graphique « VOTRE PARC DANS LE TEMPS » montre bien deux courbes (ambre et vert) avec une légende française à deux entrées, et le journal horodaté liste certificats renouvelés, hybride post-quantique gagné et hôtes ajoutés.\n\n3. INTERACTIONS VISIBLES : lien « lire les normes ↗ » et croix du bandeau conseil ; commutateur EN, bouton DÉMARRER, icônes recherche et menu d'en-tête ; boutons « Ajouter des hôtes » et « Comment le compte fonctionne » ; champ multi-lignes de saisie d'hôtes + « Ajouter et scanner » ; champ exemple.com + « Suggérer des sous-domaines » ; « Scanner tout le parc maintenant » ; chips de filtre (TOUS, CLIENT A, EDGE NETWORK) ; « Re-scanner » / « Retirer » sur chaque ligne d'hôte ; bouton « Obtenir l'évaluation écrite — Baseline, 1 900 € fixe » ; quatre cartes d'export (« Alertes calendrier (.ics) », « CSV du parc », « Fichier de parc (JSON) », « Rapport de parc (HTML) ») et « Importer » ; accordéons FAQ (5 questions) ; « Lire le chemin » ; boutons Oui/Non de la page utile ; « Contactez-nous » ; nombreux liens de pied de page et réseaux sociaux.\n\n4. INTÉGRITÉ : la français est cohérent sur tous les libellés contrôlés (bandeau « DEPUIS VOTRE DERNIÈRE VISITE », « LA RONDE », « Scanner tout le parc maintenant », « NEGOcient l'hybride PQ » en capitales stylistiques, légende du graphique, journal « certificat renouvelé — expiration déplacée au… », « négocie désormais l'hybride post-quantique (X25519MLKEM768) », « hôte ajouté au parc », exports libellés en français) ; la barre d'action fixe basse FREE TLS SCAN / GET STARTED n'apparaît pas dans cette capture pleine page mais son absence ici correspond au chrome standard et n'est pas une anomalie. AUCUNE anomalie localisée.\n\n5. VERDICT : PASS\n\nVERDICT: PASS",
+        "reasoning_content": "Analyze screenshot. Bandeau « depuis votre dernière visite » shows \"2 hôtes ont changé\" — one cell with a fact, correct. Table with hosts, verdicts, journal, chart, exports. French looks coherent. Check for anomalies: labels seem fine. \"NEGOcient\" displayed uppercase styling. Chart legend French. The \"La rondée\"? It says \"LA RONDE\". Everything looks fine. Note: fixed bottom bar FREE TLS SCAN / GET STARTED — expected chrome, not visible in capture? Bottom shows footer, no fixed bar visible in this full-page capture — that's fine. Verdict PASS.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797881321,
+  "id": "20261222032825eb8e614cf5cf4fea",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261222032825eb8e614cf5cf4fea",
+  "usage": {
+    "completion_tokens": 920,
+    "completion_tokens_details": {
+      "reasoning_tokens": 130
+    },
+    "prompt_tokens": 8883,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 9803
+  }
+}
