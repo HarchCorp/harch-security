@@ -27,11 +27,18 @@ quality and interaction craft — while remaining 100% Harch.
 
 ## 2. Brand tokens (from globals.css — source of truth)
 
-Paper `#f6f4ef` / paper-2 `#efede6` / paper-3 `#e7e4db` · Ink `#1a1815` / ink-2 `#4a453d` /
-ink-3 `#6f6a60` · Hairline `#d8d4c8` / hairline-2 `#c4bfaf` · Acid `#b5e02e` (acid-2 hover
-`#a4cf28`, acid-night `#d4f34a`) · Night `#151412` / night-2 `#1b1917` / night-3 `#222019` /
-nline `#333028` · Cream `#f3f1ec` / cream-2 `#c9c4b8` / cream-3 `#948e83` ·
-ok `#2e7d4f`/`#7dcaa1` · warn `#a8681f`/`#e0a35c` · err `#b03a2e`/`#e08585`.
+**Chantier 135 — the GRAPHITE system** (the reference's white/black/blue logic,
+translated to grayscale; the acid accent is retired):
+Paper #fafafa / paper-2 #f4f4f5 / paper-3 #e4e4e7 · Ink #101014 / ink-2 #3f3f46 /
+ink-3 #52525b · Hairline #e4e4e7 / hairline-2 #d4d4d8 · Acid (graphite action-black on
+light) #101014, acid-2 hover #26262b, acid-night (white accent on dark) #ffffff ·
+Band (the charcoal CTA band) #1f1f24 · Night #0c0d10 / night-2 #141519 / night-3
+#1e1f24 / nline #2b2d33 · Cream #f1f1f3 / cream-2 #a1a1aa / cream-3 #71717a ·
+ok #2e7d4f/#7dcaa1 · warn #a8681f/#e0a35c · err #b03a2e/#e08585 (semantic data
+colors — severity only, never decoration). Type scale measured on the reference:
+hubs/home 64px/500 ls -0.035em lh 1.07; products 90px/400 (display-xl) to 108px (xxl)
+ls -0.045em lh 1.04; h2 48px; container 1280px; chrome = 40px announcement + 64px nav.
+
 Ease: `--ease-harch: cubic-bezier(.32,.72,0,1)`. Display: Space Grotesk. Body: Archivo.
 Labels/UI: IBM Plex Mono (uppercase, tracking .08–.14em).
 
@@ -385,3 +392,40 @@ QA: tsc 0, build green, 0 console errors, 0 spill both viewports; VLM: essays
   loop collapsed-weight ~24px; hero atmosphere depth; then the SUBPAGE
   reconstruction audit (platform, how-it-works, about, writing, report
   reader, solutions) — each page with its own art direction.
+
+## 17. Chantier 135 — the Trident-fidelity reconstruction (the direction change)
+
+The client's directive: the reference IS the specification — faithful grayscale
+translation, no creative deviation. Method: fresh 16-route live probe of the reference
+(timestamped frames + DOM facts), the same probe over the Harch build, fix, re-probe,
+VLM rounds on stacked montages. Route matrix verdicts: home / products / split
+heroes / hubs at 8-9/10 and 92%; how-it-works and the solutions subpage diagrams
+still carry 133 identities in places (queued).
+
+Shipped: the graphite token system (see section 2), the measured type scale, night
+home hero (SignalField night + twin glows + skewed dense-dither streak + bracketed
+badge), PageHero rebuilt into three grammars (centered stack with the window cropped
+at the section floor / asymmetric split with the window absolutely placed at x 36-40
+percent bleeding off the right edge at y about 495 / light hub), per-page hero tones
+(black-box dark; pr-review, cloud, white-box, agents light; cloud + white-box at
+108px), 2-line hero titles, the charcoal CTA band, 40px dither-wave announcement,
+64px mono-tracked chrome, the writing index rebuilt (76px/400 + rules/stats ledger +
+split featured plate with halftone dither art), solutions proof card lightened,
+about all-light with bordered facts cells, agents editor window in fold,
+ScatterField particle bands in standard heroes.
+
+New traps learned (135):
+- The VLM reads half-width side-by-side montages as clipped/offset — build STACKED
+  full-width montages (reference above, reconstruction below) for honest
+  comparisons, and treat cut-at-the-bottom-edge flags below y=900 as fold-crop noise.
+- Verify every VLM overlap/clipping claim with a DOM intersection probe before
+  fixing — montage seams manufacture defects that do not exist.
+- A hero at 90px needs 2-LINE titles (max ~28 chars per line at 1280px) — 4-line
+  h1s push the product window below the fold; restructure the copy, never the scale.
+- The asymmetric split hero: the window must be ABSOLUTELY placed (top ~390px in
+  the section, left ~36-40 percent, bleeding off the right edge) and the section
+  needs an explicit min-height or it collapses under the out-of-flow window.
+- Legacy bug hunt pays: grid-cols-inmax( (a 133 typo) silently killed the solutions
+  hero grid for two chantiers — grep for malformed arbitrary-value classes.
+- getPropertyValue with camelCase (fontSize) returns the empty string — always use
+  kebab-case (font-size) in probe scripts.

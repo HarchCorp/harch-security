@@ -59,7 +59,7 @@ export default function About() {
                 <br />
                 make more sense
                 <br />
-                <span className="text-ink-3">under attack.</span>
+                <span className="text-ink-2">under attack.</span>
               </h1>
             </Reveal>
             <Reveal delay={140}>
@@ -81,27 +81,28 @@ export default function About() {
         </div>
       </section>
 
-      {/* ---------- the record — the night facts band ---------- */}
-      <section className="night bg-night hairline-b-0 relative">
-        <div className="container-h py-12 lg:py-14">
+      {/* ---------- the record — the light facts band (the reference's
+            about page runs all-light; the facts sit in bordered cells) ---------- */}
+      <section className="bg-paper hairline-b">
+        <div className="container-h py-10 lg:py-12">
           <Reveal>
             <p className="kicker kicker-acid mb-6 flex items-center gap-3">
-              <span aria-hidden="true" className="inline-block w-[7px] h-[7px] bg-acid-night shrink-0" />
+              <span aria-hidden="true" className="inline-block w-[7px] h-[7px] bg-ink shrink-0" />
               Company facts — the whole record
             </p>
           </Reveal>
           <Reveal delay={100}>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px border border-nline bg-nline">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px border border-hairline-2 bg-hairline-2">
               {FACTS.map(([k, v]) => (
-                <div key={k} className="bg-night p-6 lg:p-7 min-w-0">
-                  <p className="font-mono text-[0.625rem] tracking-[0.16em] uppercase text-cream-3">{k}</p>
-                  <p className="font-display text-[1.0625rem] leading-[1.45] text-cream mt-3">{v}</p>
+                <div key={k} className="bg-paper p-6 lg:p-7 min-w-0">
+                  <p className="font-mono text-[0.625rem] tracking-[0.16em] uppercase text-ink-3">{k}</p>
+                  <p className="font-display text-[1.0625rem] leading-[1.45] text-ink mt-3">{v}</p>
                 </div>
               ))}
             </div>
           </Reveal>
           <Reveal delay={160}>
-            <p className="mt-4 font-mono text-[0.5625rem] tracking-[0.16em] uppercase text-cream-3">
+            <p className="mt-4 font-mono text-[0.5625rem] tracking-[0.16em] uppercase text-ink-3">
               No invented facts — every line above is verifiable on this site.
             </p>
           </Reveal>

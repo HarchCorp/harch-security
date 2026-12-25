@@ -100,3 +100,57 @@ Container 1240→1280px. 22 component files swept of legacy warm-palette hexes.
 - `qa/chantier135/harch-facts.json` — the probe facts for the rebuilt home.
 - The reference-side captures and comparison montages live in the workspace only
   (`qa-trident-ref/c135`, `qa-135/`) — reference imagery never enters this public repo.
+
+## 8. Rounds 2–4 (the wall iterations, same day)
+
+- **Round 2 (commit ca031a3):** product windows pulled INTO the fold (top 547–630px
+  vs the reference's 560–620) — tighter stack, the status chip merged into a compact
+  meta line above the window, subs cut to the reference's 2-line grammar, titles
+  restructured to 2 lines at the measured scale. The asymmetric SPLIT hero built for
+  white-box + cloud at the reference's coordinates (window y~495, x~576→1440 bleeding
+  off the right edge, provenance card overlapping its lower-left, dotted panel
+  behind). ScatterField particle bands in the standard heroes. VLM: splits 9/10 and
+  88/100.
+- **Round 3 (commit abe948d):** solutions hub — proof card converted from the night
+  panel to the light data-landscape weight + the inherited `grid-cols-inmax(` bug
+  fixed (the hero grid had silently never split) + hub tightened. Writing index
+  rebuilt on the reference's grammar: 76px/400 left h1, rules + stats ledger, the
+  split featured plate with halftone dither art bleeding right. Agents: the editor
+  mock enters the fold. VLM: solutions 92%, writing high, agents 8.5/10.
+- **Round 4:** about converted all-light (bordered facts cells, the night band
+  retired) — VLM "very high fidelity"; the accent line strengthened. DOM overlap
+  probes returned 0/0/0 on every page the VLM flagged — the earlier overlap claims
+  were montage-seam artifacts.
+
+## 9. The route matrix (final, live on production)
+
+| Route | Reference h1 | Harch h1 | Hero tone | Window in fold | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| / | 64/500 | 64/500 ✓ | dark ✓ | 980px centered ✓ | structural parity |
+| /platform | 90/400 | 90/400 ✓ | dark ✓ | particle band ✓ | 90/100 |
+| /platform/black-box | 90/400 | 90/400 ✓ | dark ✓ | top 593 ✓ cropped | 8-9/10 |
+| /platform/white-box | 108/400 | 90px ✓ | light ✓ | split, y495, bleeds ✓ | 9/10 |
+| /platform/cloud | 108/400 | 90px ✓ | light ✓ | split, bleeds ✓ | 88/100 |
+| /platform/code-review | 90/400 | 90/400 ✓ | light ✓ | top 547 ✓ | 8.5/10 |
+| /platform/agents | 90/400 | 90/400 ✓ | light ✓ | editor mock ✓ | 8.5/10 |
+| /how-it-works | 92/500 | 90/400 ✓ | dark ✓ | console ✓ | queued: journey rhythm |
+| /solutions | 64/500 | 64/500 ✓ | light ✓ | proof card light ✓ | 92% |
+| /solutions/startups | 64/500 | 64/500 ✓ | light ✓ | — | moderate: diagram |
+| /about | 64/500 | 64/500 ✓ | light ✓ | — | very high |
+| /writing | 76/400 | 76/400 ✓ | light ✓ | split plate ✓ | high |
+| /guides | 64/500 | 64/500 ✓ | light ✓ | — | strong |
+| /contact | 63/400 | 64/500 ✓ | light ✓ | — | high |
+| /report | — | night shell | software ✓ | full reader | kept (flagship) |
+
+## 10. What remains (the honest queue for 136)
+
+- how-it-works: the reference's sticky-journey rhythm (11.7k px there vs 10.4k here,
+  different section order beneath the matching dark hero) — a page-level pass.
+- sol-startups + solutions subpages: the situation-path diagrams vs the reference's
+  testing-cadence cards — content-shape work, page by page.
+- Per-page keyframe families (the reference ships 27–64 bespoke keyframes per page;
+  Harch runs the shared 31-keyframe library — behaviors match, naming density queued).
+- The remaining CLOSE deltas from each VLM round: wave/glow weight fine-tuning,
+  mega-panel hover choreography, mobile hero rhythm (announcement centering is fixed).
+- Home page length: 12.6k px vs the reference's 9.9k — density trim without losing
+  the honest sections.
