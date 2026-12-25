@@ -190,6 +190,7 @@ export function Navbar() {
         }`}
         style={{ transitionTimingFunction: "cubic-bezier(.32,.72,0,1)" }}
         aria-hidden={!mobileOpen}
+        inert={!mobileOpen}
       >
         <div className="container-h pt-[84px] pb-10 h-full overflow-y-auto">
           {NAV.map((group, gi) => (

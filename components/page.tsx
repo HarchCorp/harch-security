@@ -243,8 +243,23 @@ export function ClosingCta({
 /* ------------------------------------------------------------- faq used on pages -- */
 
 export function FaqBlock({ items }: { items: { q: string; a: string }[] }) {
+  /* Visible FAQ + matching FAQPage JSON-LD (chantier 126 — the schema was
+     missing; every engine that reads it gets the same honest answers). */
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
   return (
     <section className="bg-paper hairline-b">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <div className="container-h py-16 lg:py-20">
         <div className="grid lg:grid-cols-[1fr_1.6fr] gap-10">
           <Reveal>

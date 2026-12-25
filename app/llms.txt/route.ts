@@ -1,0 +1,59 @@
+import { SITE } from "@/lib/site";
+
+/* llms.txt — the machine-readable front door for answer engines (GEO).
+   v1 served one (chantier 118); the v2 rewrite lost it. Every line below is
+   a fact verifiable on the site itself — the honesty rules apply here too. */
+
+export const dynamic = "force-static";
+
+export function GET() {
+  const body = `# Harch Security
+
+> Autonomous offensive security agents: they attack your applications, APIs,
+> code and cloud like a real adversary, chain findings into attack paths, and
+> prove every finding with evidence you can replay yourself.
+
+Harch Security is operated by ${SITE.operator} and founded by Amine Harchelkorane.
+The company is pre-pilot and says so in writing. Facts on this site are
+verifiable; nothing here claims a capability that does not exist yet.
+
+## Current state (honest)
+
+- Pre-pilot: the attack engine and the proof format are in active development.
+- Pilot cohort 01 opens early 2027 — engagements are read-only and scoped in writing.
+- Certifications: none yet. Announced the day they hold, not before.
+- No invented customers, benchmarks or integrations. Mocks are labeled illustrative.
+- Source of truth for what exists: https://${SITE.domain}/status
+
+## The standard every finding is held to
+
+- Prove before prioritizing: a finding counts only when reproduced end to end.
+- Preserve the path: the chain — how it got in, what it reached — is the deliverable.
+- Retest the fix: a finding closes when the replayed proof fails.
+
+## Key pages
+
+- Platform — one platform, four ways in: https://${SITE.domain}/platform
+- How it works — from a URL to a verified fix: https://${SITE.domain}/how-it-works
+- Solutions — startups, security teams, engineering teams, enterprise: https://${SITE.domain}/solutions
+- Security & trust — what Harch touches, stores and never does: https://${SITE.domain}/security
+- Platform status — what exists, what's next, what's planned: https://${SITE.domain}/status
+- About: https://${SITE.domain}/about
+- Contact — the founder reads everything: https://${SITE.domain}/contact
+
+## Writing
+
+- Essays and field guides: https://${SITE.domain}/writing
+- Field guides (vendor-neutral, with primary sources): https://${SITE.domain}/guides
+- RSS feed: https://${SITE.domain}/writing/feed.xml
+
+## Open source
+
+- This website is open source: ${SITE.repo}
+- Contact: ${SITE.email}
+`;
+
+  return new Response(body, {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
+}
