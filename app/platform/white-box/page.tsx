@@ -193,6 +193,8 @@ export default function WhiteBoxPage() {
   return (
     <>
       <PageHero
+        heroTone="light"
+        scale="xxl"
         kicker="Platform — white-box"
         title="Your code, read like an attacker."
         titleAccent="Paths and intent, not warning walls."

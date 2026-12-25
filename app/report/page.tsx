@@ -32,7 +32,7 @@ export default function ReportPage() {
               <h1 className="display-1-paired">
                 Read a finding like a customer does.
                 <br />
-                <span className="text-[#44403a]">Then try to imagine a PDF doing this.</span>
+                <span className="text-[#3f3f46]">Then try to imagine a PDF doing this.</span>
               </h1>
             </Reveal>
             <Reveal delay={140}>

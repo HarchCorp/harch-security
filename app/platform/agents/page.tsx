@@ -90,6 +90,7 @@ export default function AgentsPage() {
   return (
     <>
       <PageHero
+        heroTone="light"
         kicker="Platform — agents & integrations"
         title="Findings land where you fix code."
         titleAccent="From proof to a merged pull request."

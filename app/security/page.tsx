@@ -125,7 +125,7 @@ export default function Security() {
               <h1 className="font-display font-medium text-[clamp(2.4rem,3.6vw,3.4rem)] leading-[1.05] tracking-[-0.02em] text-ink">
                 What Harch touches,
                 <br />
-                <span className="text-[#44403a]">stores, and never does.</span>
+                <span className="text-[#3f3f46]">stores, and never does.</span>
               </h1>
             </Reveal>
             <Reveal delay={140}>

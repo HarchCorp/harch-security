@@ -1,8 +1,11 @@
 /* ============================================================================
-   HARCH SECURITY — design system « PAPIER / OFFENSIVE » (v2, the offensive turn)
-   Identity: warm paper, near-black ink, one acid accent. Hairlines, giant
-   Space Grotesk display, mono labels, signal dot-grid motif. Discipline:
-   acid is reserved for proof, action and live states — never decoration.
+   HARCH SECURITY — design system « GRAPHITE » (v3, the Trident-fidelity turn)
+   Identity: white and off-white surfaces, black and charcoal sections, a
+   disciplined grayscale accent. Hairlines, giant Space Grotesk display, mono
+   labels. Palette logic mirrors the reference's white / black / blue system
+   with the blue translated to a restrained grayscale hierarchy: action-black
+   on light surfaces, pure white on dark surfaces, semantic tones reserved for
+   evidence states (ok / warn / err) — never decoration.
    ========================================================================== */
 
 @import "tailwindcss";
@@ -51,30 +54,33 @@
    1. TOKENS
    -------------------------------------------------------------------------- */
 @theme {
-  /* paper & ink (light) */
-  --color-paper:        #f6f4ef;
-  --color-paper-2:      #efede6;
-  --color-paper-3:      #e7e4db;
-  --color-ink:          #1a1815;
-  --color-ink-2:        #4a453d;
-  --color-ink-3:        #6f6a60;
-  --color-hairline:     #d8d4c8;
-  --color-hairline-2:   #c4bfaf;
+  /* paper & ink (light) — white / off-white / gray surfaces */
+  --color-paper:        #fafafa;
+  --color-paper-2:      #f4f4f5;
+  --color-paper-3:      #e4e4e7;
+  --color-ink:          #101014;
+  --color-ink-2:        #3f3f46;
+  --color-ink-3:        #52525b;
+  --color-hairline:     #e4e4e7;
+  --color-hairline-2:   #d4d4d8;
 
-  /* acid — the one accent */
-  --color-acid:         #b5e02e;
-  --color-acid-2:       #a4cf28;   /* hover, pressed */
-  --color-acid-night:   #d4f34a;   /* acid on dark surfaces */
+  /* graphite — the one accent (action black on light, white on dark) */
+  --color-acid:         #101014;
+  --color-acid-2:       #26262b;   /* hover, pressed */
+  --color-acid-night:   #ffffff;   /* accent on dark surfaces */
+
+  /* the CTA band — the one charcoal moment between light and dark */
+  --color-band:         #1f1f24;
 
   /* night (dark sections) */
-  --color-night:        #151412;
-  --color-night-2:      #1b1917;
-  --color-night-3:      #222019;
-  --color-nline:        #333028;
-  --color-nline-2:      #4a453d;
-  --color-cream:        #f3f1ec;
-  --color-cream-2:      #c9c4b8;
-  --color-cream-3:      #948e83;
+  --color-night:        #0c0d10;
+  --color-night-2:      #141519;
+  --color-night-3:      #1e1f24;
+  --color-nline:        #2b2d33;
+  --color-nline-2:      #3f3f46;
+  --color-cream:        #f1f1f3;
+  --color-cream-2:      #a1a1aa;
+  --color-cream-3:      #71717a;
 
   /* states of truth */
   --color-ok:           #2e7d4f;
@@ -92,16 +98,20 @@
   /* motion */
   --ease-harch: cubic-bezier(.32,.72,0,1);
 
-  /* scale */
-  --text-hero: clamp(2.6rem, 5.6vw, 5.4rem);
-  --text-hero--line-height: 1.02;
-  --text-hero--letter-spacing: -0.025em;
+  /* scale — display grammar measured on the reference:
+     hubs/home 64px w500 ls-2.6px · products 90–108px w400 ls-4.05px lh1.04 */
+  --text-hero: clamp(2.375rem, 4.45vw, 4rem);
+  --text-hero--line-height: 1.07;
+  --text-hero--letter-spacing: -0.035em;
+  --text-display-xl: clamp(2.75rem, 6.25vw, 5.625rem);
+  --text-display-xl--line-height: 1.04;
+  --text-display-xl--letter-spacing: -0.045em;
   --text-h1: clamp(2.1rem, 3.4vw, 3.1rem);
   --text-h1--line-height: 1.06;
   --text-h1--letter-spacing: -0.02em;
-  --text-h2: clamp(1.55rem, 2.4vw, 2.15rem);
-  --text-h2--line-height: 1.12;
-  --text-h2--letter-spacing: -0.015em;
+  --text-h2: clamp(1.625rem, 3.1vw, 3rem);
+  --text-h2--line-height: 1.125;
+  --text-h2--letter-spacing: -0.027em;
   --text-h3: 1.3125rem;
   --text-h3--line-height: 1.2;
   --text-body: 1.0625rem;
@@ -139,9 +149,9 @@
     -webkit-font-smoothing:antialiased;
     text-rendering:optimizeLegibility;
   }
-  ::selection{background:var(--color-acid);color:var(--color-ink)}
+  ::selection{background:var(--color-ink);color:#fff}
   .night ::selection{background:var(--color-acid-night);color:var(--color-night)}
-  :focus-visible{outline:2px solid var(--color-acid-2);outline-offset:3px;border-radius:1px}
+  :focus-visible{outline:2px solid var(--color-ink);outline-offset:3px;border-radius:1px}
   .night :focus-visible{outline-color:var(--color-acid-night)}
   b,strong{font-weight:500}
   ::-webkit-scrollbar{width:10px;height:10px}
@@ -158,16 +168,16 @@
    3. COMPONENTS
    -------------------------------------------------------------------------- */
 @layer components {
-  /* Container */
-  .container-h{width:100%;max-width:1240px;margin-inline:auto;padding-inline:clamp(1.25rem,4vw,2.5rem)}
+  /* Container — 1280px content column (reference --ds-max) */
+  .container-h{width:100%;max-width:1280px;margin-inline:auto;padding-inline:clamp(1.25rem,4vw,2.5rem)}
 
   /* Kicker — mono micro-label */
   .kicker{
     font-family:var(--font-mono);font-weight:500;font-size:var(--text-micro);
     letter-spacing:.14em;text-transform:uppercase;color:var(--color-ink-3);
   }
-  .night .kicker{color:var(--color-cream-3)}
-  .kicker-acid{color:#5f7a10}
+  .night .kicker{color:var(--color-cream-2)}
+  .kicker-acid{color:var(--color-ink)}
   .night .kicker-acid{color:var(--color-acid-night)}
 
   /* Buttons ------------------------------------------------------------- */
@@ -184,7 +194,7 @@
   .btn:hover .btn-arrow{transform:translateX(4px)}
 
   .btn-primary{
-    background:var(--color-acid);color:var(--color-ink);
+    background:var(--color-acid);color:#fff;
   }
   .btn-primary:hover{background:var(--color-acid-2);transform:translateY(-1px);box-shadow:0 3px 0 0 var(--color-ink)}
   .btn-primary:active{transform:translateY(1px);box-shadow:none}
@@ -194,14 +204,22 @@
   }
   .btn-ghost:hover{border-color:var(--color-ink);transform:translateY(-1px);box-shadow:0 3px 0 0 var(--color-hairline-2)}
   .btn-ghost:active{transform:translateY(1px);box-shadow:none}
-  .night .btn-ghost{color:var(--color-cream);border-color:var(--color-nline-2)}
+  .night .btn-ghost{color:var(--color-cream);border-color:rgba(255,255,255,.35)}
   .night .btn-ghost:hover{border-color:var(--color-cream)}
 
   .btn-inverse{
     background:var(--color-ink);color:var(--color-acid-night);
   }
-  .btn-inverse:hover{background:#000;transform:translateY(-1px);box-shadow:0 3px 0 0 var(--color-acid)}
+  .btn-inverse:hover{background:#000;transform:translateY(-1px);box-shadow:0 3px 0 0 var(--color-ink)}
   .btn-inverse:active{transform:translateY(1px);box-shadow:none}
+
+  /* the reference's white-solid CTA on dark surfaces */
+  .night .btn-primary{background:#fff;color:var(--color-ink)}
+  .night .btn-primary:hover{background:var(--color-paper);box-shadow:0 3px 0 0 rgba(255,255,255,.38)}
+  .site-header[data-tone="night"] .btn-primary{background:#fff;color:var(--color-ink)}
+  .site-header[data-tone="night"] .btn-primary:hover{background:var(--color-paper);box-shadow:0 3px 0 0 rgba(255,255,255,.38)}
+  .site-header[data-tone="night"] .btn-ghost{color:var(--color-cream);border-color:var(--color-nline-2)}
+  .site-header[data-tone="night"] .btn-ghost:hover{border-color:var(--color-cream)}
 
   /* signal dots inside buttons — the 9-cell mark, fills on hover */
   .btn-dots{display:grid;grid-template-columns:repeat(3,3px);grid-auto-rows:3px;gap:2px;flex:none}
@@ -222,7 +240,7 @@
     .chip{white-space:normal;line-height:1.5}
   }
   .chip-dot{width:5px;height:5px;border-radius:50%;background:currentColor;flex:none}
-  .chip-proof{background:color-mix(in srgb,var(--color-acid) 16%,transparent);border-color:color-mix(in srgb,var(--color-acid) 45%,transparent);color:#4d6407}
+  .chip-proof{background:color-mix(in srgb,var(--color-ink) 8%,transparent);border-color:color-mix(in srgb,var(--color-ink) 35%,transparent);color:var(--color-ink)}
   .night .chip-proof{background:color-mix(in srgb,var(--color-acid-night) 14%,transparent);border-color:color-mix(in srgb,var(--color-acid-night) 45%,transparent);color:var(--color-acid-night)}
   .chip-critical{background:color-mix(in srgb,var(--color-err) 10%,transparent);border-color:color-mix(in srgb,var(--color-err) 40%,transparent);color:var(--color-err)}
   .night .chip-critical{background:color-mix(in srgb,var(--color-err-n) 10%,transparent);border-color:color-mix(in srgb,var(--color-err-n) 45%,transparent);color:var(--color-err-n)}
@@ -265,6 +283,10 @@
   .bg-dots-night{
     background-image:radial-gradient(color-mix(in srgb,var(--color-cream) 10%,transparent) 1.1px, transparent 1.1px);
     background-size:22px 22px;
+  }
+  .bg-dots-night-dense{
+    background-image:radial-gradient(color-mix(in srgb,var(--color-cream) 16%,transparent) 1.4px, transparent 1.4px);
+    background-size:14px 14px;
   }
 
   /* Reveal on scroll ------------------------------------------------------- */
@@ -339,22 +361,24 @@
   .prose-harch h3{font-family:var(--font-display);font-weight:500;font-size:1.25rem;color:var(--color-ink);margin-block:1.8em .5em}
   .prose-harch ul{margin-block:1em;padding-left:0;list-style:none}
   .prose-harch li{position:relative;padding-left:1.5em;margin-block:.45em}
-  .prose-harch li::before{content:"";position:absolute;left:.2em;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--color-acid-2)}
-  .prose-harch a{color:var(--color-ink);text-decoration:underline;text-decoration-color:var(--color-acid-2);text-decoration-thickness:2px;text-underline-offset:3px}
-  .prose-harch a:hover{background:color-mix(in srgb,var(--color-acid) 22%,transparent)}
+  .prose-harch li::before{content:"";position:absolute;left:.2em;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--color-ink-2)}
+  .prose-harch a{color:var(--color-ink);text-decoration:underline;text-decoration-color:var(--color-ink-3);text-decoration-thickness:2px;text-underline-offset:3px}
+  .prose-harch a:hover{background:color-mix(in srgb,var(--color-ink) 8%,transparent)}
   .prose-harch table{width:100%;border-collapse:collapse;margin-block:1.5em;font-size:.9375rem}
   .prose-harch th{font-family:var(--font-mono);font-weight:500;font-size:var(--text-micro);letter-spacing:.1em;text-transform:uppercase;color:var(--color-ink-3);text-align:left;padding:.5rem .75rem;border-bottom:1px solid var(--color-hairline-2)}
   .prose-harch td{padding:.625rem .75rem;border-bottom:1px solid var(--color-hairline);vertical-align:top}
-  .prose-harch blockquote{margin-block:1.5em;padding:1rem 1.25rem;border-left:2px solid var(--color-acid-2);background:var(--color-paper-2)}
+  .prose-harch blockquote{margin-block:1.5em;padding:1rem 1.25rem;border-left:2px solid var(--color-ink-2);background:var(--color-paper-2)}
 
   /* underline link */
   .link-h{color:inherit;text-decoration:underline;text-decoration-color:var(--color-hairline-2);text-decoration-thickness:1px;text-underline-offset:4px;transition:text-decoration-color 140ms,background-color 140ms}
-  .link-h:hover{text-decoration-color:var(--color-acid-2);background:color-mix(in srgb,var(--color-acid) 16%,transparent)}
+  .link-h:hover{text-decoration-color:var(--color-ink);background:color-mix(in srgb,var(--color-ink) 8%,transparent)}
 
   /* big display helpers */
-  .display-1{font-family:var(--font-display);font-weight:500;font-size:var(--text-hero);line-height:1.02;letter-spacing:-0.025em;text-wrap:balance}
+  .display-1{font-family:var(--font-display);font-weight:500;font-size:var(--text-hero);line-height:1.07;letter-spacing:-0.035em;text-wrap:balance}
+  /* product-hero scale — the reference's 90–108px w400 display */
+  .display-xl{font-family:var(--font-display);font-weight:400;font-size:var(--text-display-xl);line-height:1.04;letter-spacing:-0.045em;text-wrap:balance}
   /* product-hero scale for the visual variant (headline beside a machine) */
-  .display-1-paired{font-family:var(--font-display);font-weight:500;font-size:clamp(2.2rem,3.6vw,3.4rem);line-height:1.06;letter-spacing:-0.02em;text-wrap:balance}
+  .display-1-paired{font-family:var(--font-display);font-weight:400;font-size:clamp(2.2rem,3.6vw,3.4rem);line-height:1.06;letter-spacing:-0.02em;text-wrap:balance}
   .display-2{font-family:var(--font-display);font-weight:500;font-size:var(--text-h1);line-height:1.06;letter-spacing:-0.02em;text-wrap:balance}
   .display-3{font-family:var(--font-display);font-weight:500;font-size:var(--text-h2);line-height:1.12;letter-spacing:-0.015em;text-wrap:balance}
   .muted{color:var(--color-ink-3)}
@@ -363,11 +387,11 @@
   .night .muted-2{color:var(--color-cream-2)}
 
   /* corner pixels — the framing motif (chantier 127) */
-  .px-corner{position:absolute;width:4px;height:4px;background:var(--pxc,var(--color-acid-2));pointer-events:none}
-  .px-corner.tl{top:-2px;left:-2px}
-  .px-corner.tr{top:-2px;right:-2px}
-  .px-corner.bl{bottom:-2px;left:-2px}
-  .px-corner.br{bottom:-2px;right:-2px}
+  .px-corner{position:absolute;width:4px;height:4px;background:var(--pxc,var(--color-ink-2));pointer-events:none}
+  .px-corner.tl{top:var(--pco,-2px);left:var(--pco,-2px)}
+  .px-corner.tr{top:var(--pco,-2px);right:var(--pco,-2px)}
+  .px-corner.bl{bottom:var(--pco,-2px);left:var(--pco,-2px)}
+  .px-corner.br{bottom:var(--pco,-2px);right:var(--pco,-2px)}
 
   /* grow-underline (featured titles) */
   .h-underline{
@@ -560,13 +584,13 @@ html.js [data-armed] .arm-pre{opacity:1}
 @media print{
   .rp-no-print{display:none!important}
   .rp-shell{
-    --color-night:#ffffff;--color-night-2:#ffffff;--color-night-3:#f6f4ef;
-    --color-nline:#d8d4c8;--color-nline-2:#c4bfaf;
-    --color-cream:#1a1815;--color-cream-2:#4a453d;--color-cream-3:#6f6a60;
-    --color-acid-night:#5f7a0f;--color-warn-n:#8a5318;--color-err-n:#a3352a;--color-ok-n:#2e6b47;
-    border-color:#d8d4c8;box-shadow:none;
+    --color-night:#ffffff;--color-night-2:#ffffff;--color-night-3:#fafafa;
+    --color-nline:#e4e4e7;--color-nline-2:#d4d4d8;
+    --color-cream:#101014;--color-cream-2:#3f3f46;--color-cream-3:#52525b;
+    --color-acid-night:#3f3f46;--color-warn-n:#8a5318;--color-err-n:#a3352a;--color-ok-n:#2e6b47;
+    border-color:#e4e4e7;box-shadow:none;
   }
-  .rp-shell .code-block{background:#efede6!important;color:#1a1815!important;border-color:#d8d4c8}
+  .rp-shell .code-block{background:#f4f4f5!important;color:#101014!important;border-color:#e4e4e7}
   .rp-shell pre, .rp-shell table{page-break-inside:avoid}
   .rp-shell article{page-break-inside:avoid}
   .rp-shell section{page-break-inside:auto}
@@ -609,7 +633,7 @@ html.js [data-armed] .arm-pre{opacity:1}
   /* ---- numbered section head with rule --------------------------------- */
   .sec-head{display:flex;align-items:center;gap:1.1rem;margin:3.4em 0 1.1em;scroll-margin-top:7.5rem}
   .sec-head:first-child{margin-top:.2em}
-  .sec-num{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.12em;color:#5f7a10;flex:none}
+  .sec-num{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.12em;color:var(--color-ink-2);flex:none}
   .sec-title{font-family:var(--font-display);font-weight:500;font-size:var(--text-h2);
     line-height:1.12;letter-spacing:-.015em;color:var(--color-ink);margin:0!important}
   .sec-rule{flex:1;height:1px;background:var(--color-hairline);min-width:2rem}
@@ -627,14 +651,14 @@ html.js [data-armed] .arm-pre{opacity:1}
   .tldr-row{display:grid;grid-template-columns:2.2rem 1fr;gap:.9rem;padding:.85rem 1.25rem;
     border-bottom:1px solid var(--color-hairline);font-size:.9688rem;line-height:1.58;color:var(--color-ink-2)}
   .tldr-row:last-child{border-bottom:0}
-  .tldr-num{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.08em;color:#5f7a10;padding-top:.2em}
+  .tldr-num{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.08em;color:var(--color-ink-2);padding-top:.2em}
 
   /* ---- the exhibit — code & tables framed as numbered plates ------------- */
   .exhibit{border:1px solid var(--color-hairline);background:var(--color-paper);margin-block:2.1em}
   .exhibit-cap{display:flex;justify-content:space-between;align-items:center;gap:1rem;
     background:var(--color-paper-2);border-bottom:1px solid var(--color-hairline);padding:.62rem 1.25rem;
     font-family:var(--font-mono);font-size:.625rem;letter-spacing:.12em;text-transform:uppercase;color:var(--color-ink-3)}
-  .exhibit-cap .ex-n{color:#5f7a10}
+  .exhibit-cap .ex-n{color:var(--color-ink-2)}
   .exhibit .code-block{border:0;border-radius:0;margin:0;border-top:0}
   .exhibit table{margin:0;width:100%;font-size:.875rem}
   .exhibit td:first-child,.exhibit th:first-child{padding-left:1.25rem}
@@ -663,7 +687,7 @@ html.js [data-armed] .arm-pre{opacity:1}
   .atlas-row::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;
     background:var(--color-ink);transition:width .5s var(--ease-harch)}
   .atlas-row:hover::after{width:100%}
-  .atlas-row:hover .row-num{color:#5f7a10}
+  .atlas-row:hover .row-num{color:var(--color-ink)}
   .atlas-row:hover .row-arrow{opacity:1;transform:translateX(4px)}
 
   /* ---- the covenant ledger (security) -------------------------------------- */
@@ -696,7 +720,7 @@ html.js [data-armed] .arm-pre{opacity:1}
   .frame-page::before{left:0}
   .frame-page::after{right:0}
   .plus-mark{position:absolute;width:15px;height:15px;pointer-events:none;z-index:1}
-  .plus-mark::before,.plus-mark::after{content:"";position:absolute;background:var(--color-acid-2)}
+  .plus-mark::before,.plus-mark::after{content:"";position:absolute;background:var(--color-ink-2)}
   .plus-mark::before{left:7px;top:0;width:1px;height:15px}
   .plus-mark::after{top:7px;left:0;width:15px;height:1px}
   .plus-mark.pm-tl{top:-8px;left:-8px}
@@ -710,7 +734,7 @@ html.js [data-armed] .arm-pre{opacity:1}
   .path-node-sub{font-family:var(--font-mono);font-size:8.5px;letter-spacing:.05em;fill:var(--color-ink-3)}
   .path-meta{font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;fill:var(--color-ink-3)}
   .path-wire{stroke:var(--color-hairline-2);stroke-width:1.5;fill:none}
-  .path-wire-lit{stroke:#5f7a10;stroke-width:1.5;fill:none}
+  .path-wire-lit{stroke:var(--color-ink);stroke-width:1.5;fill:none}
   .path-packet{fill:var(--color-acid)}
   @media (prefers-reduced-motion:reduce){.path-packet{visibility:hidden}}
 
@@ -727,7 +751,7 @@ html.js [data-armed] .arm-pre{opacity:1}
 
   /* ---- two-tone display, hand-set (ledger/about hero) --------------------------- */
   .display-ledger{font-family:var(--font-display);font-weight:500;
-    font-size:clamp(2.3rem,3.4vw,3.1rem);line-height:1.05;letter-spacing:-.02em;color:var(--color-ink)}
+    font-size:clamp(2.375rem,4.45vw,4rem);line-height:1.07;letter-spacing:-.035em;color:var(--color-ink)}
 
   /* ---- dot-grid densities (chantier 133 r2) -------------------------------------- */
   .bg-dots-paper-wide{ /* calmer field for the paired solution heroes */
@@ -746,12 +770,12 @@ html.js [data-armed] .arm-pre{opacity:1}
   .read-body ul{margin-block:1.05em;padding-left:0;list-style:none}
   .read-body li{position:relative;padding-left:1.5em;margin-block:.5em}
   .read-body li::before{content:"";position:absolute;left:.2em;top:.62em;width:6px;height:6px;
-    border-radius:50%;background:var(--color-acid-2)}
-  .read-body a{color:var(--color-ink);text-decoration:underline;text-decoration-color:var(--color-acid-2);
+    border-radius:50%;background:var(--color-ink-2)}
+  .read-body a{color:var(--color-ink);text-decoration:underline;text-decoration-color:var(--color-ink-3);
     text-decoration-thickness:2px;text-underline-offset:3px}
   .read-body a:hover{background:color-mix(in srgb,var(--color-ink) 6%,transparent)}
   .read-body h3{font-family:var(--font-display);font-weight:500;font-size:1.25rem;color:var(--color-ink);margin-block:1.8em .5em}
-  .read-body blockquote{margin-block:1.5em;padding:1rem 1.25rem;border-left:2px solid var(--color-acid-2);background:var(--color-paper-2)}
+  .read-body blockquote{margin-block:1.5em;padding:1rem 1.25rem;border-left:2px solid var(--color-ink-2);background:var(--color-paper-2)}
 
   /* signed line — essays close like letters */
   .signed-line{font-family:var(--font-mono);font-size:.8125rem;letter-spacing:.06em;color:var(--color-ink-3)}

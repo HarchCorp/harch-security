@@ -47,7 +47,7 @@ function Graph() {
           <path
             d={PATH_D}
             fill="none"
-            stroke="#f3f1ec"
+            stroke="#f1f1f3"
             strokeWidth="1"
             strokeLinecap="round"
             strokeDasharray="3 308"

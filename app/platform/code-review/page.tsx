@@ -169,6 +169,7 @@ export default function CodeReviewPage() {
   return (
     <>
       <PageHero
+        heroTone="light"
         kicker="Platform — code review"
         title="Caught before it merges."
         titleAccent="Every pull request, read like an attacker."

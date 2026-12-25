@@ -10,7 +10,7 @@ export default function NotFound() {
         <h1 className="display-2">
           Not even a vulnerability.
           <br />
-          <span className="text-[#44403a]">Just a missing page.</span>
+          <span className="text-[#3f3f46]">Just a missing page.</span>
         </h1>
         <p className="mt-6 text-body muted-2 max-w-lg">
           The address you asked for doesn&apos;t exist — which, on a security site, is at least

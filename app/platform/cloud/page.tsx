@@ -169,6 +169,8 @@ export default function CloudPage() {
   return (
     <>
       <PageHero
+        heroTone="light"
+        scale="xxl"
         kicker="Platform — cloud"
         title="The paths that reach your data."
         titleAccent="Routes, not counters."

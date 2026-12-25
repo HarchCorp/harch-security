@@ -154,7 +154,7 @@ export default function HowItWorks() {
           <Reveal className="mb-10 max-w-3xl">
             <p className="kicker kicker-acid mb-4">The engagement, live</p>
             <h2 className="display-3">
-              After the run starts, <span className="text-[#44403a]">you watch it work.</span>
+              After the run starts, <span className="text-[#3f3f46]">you watch it work.</span>
             </h2>
             <p className="mt-5 text-body muted-2 max-w-2xl">
               Scrub through an engagement&apos;s life. Agents map, candidates become verified

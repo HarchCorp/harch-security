@@ -116,7 +116,7 @@ function Brackets({ target }: { target: number }) {
       }}
     >
       {corners.map((d, i) => (
-        <path key={i} d={d} fill="none" stroke="#d4f34a" strokeWidth="1.6" strokeLinecap="square" />
+        <path key={i} d={d} fill="none" stroke="#ffffff" strokeWidth="1.6" strokeLinecap="square" />
       ))}
     </g>
   );
@@ -163,8 +163,8 @@ function Diagram({ step }: { step: number }) {
           <stop offset="100%" stopColor="#e08585" stopOpacity="0" />
         </radialGradient>
         <radialGradient id="kc-vault" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#d4f34a" stopOpacity=".45" />
-          <stop offset="100%" stopColor="#d4f34a" stopOpacity="0" />
+          <stop offset="0%" stopColor="#ffffff" stopOpacity=".45" />
+          <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
         </radialGradient>
         <filter id="kc-lit-glow" x="-20%" y="-60%" width="140%" height="220%">
           <feGaussianBlur stdDeviation="3.4" />
@@ -179,7 +179,7 @@ function Diagram({ step }: { step: number }) {
         d={PATH_D}
         pathLength="1108"
         fill="none"
-        stroke="#d4f34a"
+        stroke="#ffffff"
         strokeWidth="6"
         opacity=".3"
         filter="url(#kc-lit-glow)"
@@ -190,7 +190,7 @@ function Diagram({ step }: { step: number }) {
         d={PATH_D}
         pathLength="1108"
         fill="none"
-        stroke="#d4f34a"
+        stroke="#ffffff"
         strokeWidth="2.4"
         strokeDasharray={`${lit} 1108`}
         style={{ transition: "stroke-dasharray .8s cubic-bezier(.32,.72,0,1)" }}
@@ -215,16 +215,16 @@ function Diagram({ step }: { step: number }) {
       <circle cx={940} cy={168} r="66" fill="url(#kc-vault)" opacity={vaultOn ? undefined : 0} style={{ transition: "opacity .6s" }} className={vaultOn ? "h-breathe" : ""} />
 
       {/* probes — lead with glow + two trailing packets */}
-      <circle r="4.5" fill="#d4f34a" className="probe">
+      <circle r="4.5" fill="#ffffff" className="probe">
         <animateMotion dur="7.5s" repeatCount="indefinite" path={PATH_D} />
       </circle>
-      <circle r="3" fill="#c9d6a0" opacity=".55" className="probe">
+      <circle r="3" fill="#d4d4d8" opacity=".55" className="probe">
         <animateMotion dur="7.5s" begin="-0.28s" repeatCount="indefinite" path={PATH_D} />
       </circle>
       <circle r="2.2" fill="#949e6a" opacity=".35">
         <animateMotion dur="7.5s" begin="-0.56s" repeatCount="indefinite" path={PATH_D} />
       </circle>
-      <circle r="10" fill="none" stroke="#d4f34a" strokeWidth="1" opacity="0.35">
+      <circle r="10" fill="none" stroke="#ffffff" strokeWidth="1" opacity="0.35">
         <animateMotion dur="7.5s" repeatCount="indefinite" path={PATH_D} />
       </circle>
 
@@ -236,15 +236,15 @@ function Diagram({ step }: { step: number }) {
       <path
         d="M 740 136 C 786 162, 786 200, 740 232"
         fill="none"
-        stroke="#4a453d"
+        stroke="#3f3f46"
         strokeWidth="1.4"
         strokeDasharray="3 4"
         opacity={step === 3 ? 0.9 : 0.25}
         style={{ transition: "opacity .5s" }}
       />
       <g opacity={step === 3 ? 1 : 0.35} style={{ transition: "opacity .5s" }}>
-        <rect x="660" y="232" width="160" height="26" rx="2" fill="#151412" stroke={step === 3 ? "#d4f34a" : "#333028"} strokeWidth="1" />
-        <text x="740" y="249" textAnchor="middle" fontSize="10.5" fill={step === 3 ? "#d4f34a" : "#948e83"} fontFamily="var(--font-mono)">
+        <rect x="660" y="232" width="160" height="26" rx="2" fill="#0c0d10" stroke={step === 3 ? "#ffffff" : "#2b2d33"} strokeWidth="1" />
+        <text x="740" y="249" textAnchor="middle" fontSize="10.5" fill={step === 3 ? "#ffffff" : "#71717a"} fontFamily="var(--font-mono)">
           PR #482 — THE FIX
         </text>
       </g>
@@ -254,39 +254,39 @@ function Diagram({ step }: { step: number }) {
         const labelY = below ? nd.y + 48 : nd.y - 40;
         const noteY = below ? nd.y + 66 : nd.y - 22;
         const activeNow = on(nd.id);
-        const strokeCol = activeNow ? "#d4f34a" : "#8a8478";
+        const strokeCol = activeNow ? "#ffffff" : "#8a8478";
         const sw = activeNow ? "1.6" : "1.1";
         return (
           <g key={nd.id} style={{ transition: "opacity .45s cubic-bezier(.32,.72,0,1)", opacity: activeNow ? 1 : 0.8 }}>
             {activeNow && (
-              <circle cx={nd.x} cy={nd.y} r="34" fill="none" stroke="#d4f34a" strokeWidth="1" opacity=".5" className="h-ping" />
+              <circle cx={nd.x} cy={nd.y} r="34" fill="none" stroke="#ffffff" strokeWidth="1" opacity=".5" className="h-ping" />
             )}
             {/* the node body — the form carries the meaning:
                 origin (dashed), surface (solid), the flaw (bracketed),
                 code (cells), data (the vault) */}
             {nd.shape === "dashed" && (
-              <circle cx={nd.x} cy={nd.y} r="26" fill="#151412" stroke={strokeCol} strokeWidth="1.4" strokeDasharray="4 5" style={{ transition: "stroke .45s" }} />
+              <circle cx={nd.x} cy={nd.y} r="26" fill="#0c0d10" stroke={strokeCol} strokeWidth="1.4" strokeDasharray="4 5" style={{ transition: "stroke .45s" }} />
             )}
             {nd.shape === "solid" && (
-              <rect x={nd.x - 27} y={nd.y - 27} width="54" height="54" rx="4" fill="#1b1917" stroke={strokeCol} strokeWidth={sw} style={{ transition: "stroke .45s" }} />
+              <rect x={nd.x - 27} y={nd.y - 27} width="54" height="54" rx="4" fill="#141519" stroke={strokeCol} strokeWidth={sw} style={{ transition: "stroke .45s" }} />
             )}
             {nd.shape === "flaw" && (
               <g>
-                <rect x={nd.x - 27} y={nd.y - 27} width="54" height="54" rx="4" fill="#1b1917" stroke={strokeCol} strokeWidth={sw} style={{ transition: "stroke .45s" }} />
+                <rect x={nd.x - 27} y={nd.y - 27} width="54" height="54" rx="4" fill="#141519" stroke={strokeCol} strokeWidth={sw} style={{ transition: "stroke .45s" }} />
                 <rect x={nd.x - 17} y={nd.y - 17} width="34" height="34" fill="none" stroke={strokeCol} strokeWidth="1" strokeDasharray="3 4" opacity=".7" />
               </g>
             )}
             {nd.shape === "cells" && (
               <g>
-                <rect x={nd.x - 27} y={nd.y - 27} width="54" height="54" rx="4" fill="#1b1917" stroke={strokeCol} strokeWidth={sw} style={{ transition: "stroke .45s" }} />
+                <rect x={nd.x - 27} y={nd.y - 27} width="54" height="54" rx="4" fill="#141519" stroke={strokeCol} strokeWidth={sw} style={{ transition: "stroke .45s" }} />
                 {[[nd.x - 9, nd.y - 9], [nd.x + 9, nd.y - 9], [nd.x - 9, nd.y + 9], [nd.x + 9, nd.y + 9]].map(([cx, cy], i) => (
-                  <circle key={i} cx={cx} cy={cy} r="2.4" fill="#d4f34a" opacity={activeNow ? 1 : 0.5} />
+                  <circle key={i} cx={cx} cy={cy} r="2.4" fill="#ffffff" opacity={activeNow ? 1 : 0.5} />
                 ))}
               </g>
             )}
             {nd.shape === "vault" && (
               <g>
-                <circle cx={nd.x} cy={nd.y} r="30" fill="#1b1917" stroke={strokeCol} strokeWidth={sw} style={{ transition: "stroke .45s" }} />
+                <circle cx={nd.x} cy={nd.y} r="30" fill="#141519" stroke={strokeCol} strokeWidth={sw} style={{ transition: "stroke .45s" }} />
                 <circle cx={nd.x} cy={nd.y} r="21" fill="none" stroke={strokeCol} strokeWidth="1" strokeDasharray="2 3" opacity=".8" />
               </g>
             )}
@@ -295,7 +295,7 @@ function Diagram({ step }: { step: number }) {
               y={nd.y + 4}
               textAnchor="middle"
               fontSize="13"
-              fill={activeNow ? "#f3f1ec" : "#c9c4b8"}
+              fill={activeNow ? "#f1f1f3" : "#a1a1aa"}
               fontFamily="var(--font-mono)"
               style={{ transition: "fill .45s" }}
             >
@@ -306,7 +306,7 @@ function Diagram({ step }: { step: number }) {
               y={labelY}
               textAnchor="middle"
               fontSize="13.5"
-              fill={activeNow ? "#f3f1ec" : "#c9c4b8"}
+              fill={activeNow ? "#f1f1f3" : "#a1a1aa"}
               fontFamily="var(--font-display)"
               fontWeight="500"
             >
@@ -317,7 +317,7 @@ function Diagram({ step }: { step: number }) {
               y={noteY}
               textAnchor="middle"
               fontSize="11"
-              fill={activeNow ? "#d4f34a" : "#948e83"}
+              fill={activeNow ? "#ffffff" : "#71717a"}
               fontFamily="var(--font-mono)"
               style={{ transition: "fill .45s" }}
             >
@@ -329,7 +329,7 @@ function Diagram({ step }: { step: number }) {
                 y={nd.y > 137 ? nd.y + 82 : nd.y + 48}
                 textAnchor="middle"
                 fontSize="9.5"
-                fill="#6f6a60"
+                fill="#52525b"
                 fontFamily="var(--font-mono)"
                 opacity=".8"
               >
@@ -348,14 +348,14 @@ function Diagram({ step }: { step: number }) {
           width="164"
           height="26"
           rx="2"
-          fill="#151412"
-          stroke={step === 1 ? "#d4f34a" : "#333028"}
+          fill="#0c0d10"
+          stroke={step === 1 ? "#ffffff" : "#2b2d33"}
           strokeWidth="1"
         />
-        <text x={520} y={273} textAnchor="middle" fontSize="10.5" fill="#d4f34a" fontFamily="var(--font-mono)">
+        <text x={520} y={273} textAnchor="middle" fontSize="10.5" fill="#ffffff" fontFamily="var(--font-mono)">
           REPRODUCED WITH PROOF
         </text>
-        <line x1={520} y1={234} x2={520} y2={256} stroke={step === 1 ? "#d4f34a" : "#333028"} strokeWidth="1" strokeDasharray="2 3" opacity={step === 1 ? 0.7 : 0.3} />
+        <line x1={520} y1={234} x2={520} y2={256} stroke={step === 1 ? "#ffffff" : "#2b2d33"} strokeWidth="1" strokeDasharray="2 3" opacity={step === 1 ? 0.7 : 0.3} />
       </g>
     </svg>
   );

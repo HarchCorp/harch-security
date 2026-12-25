@@ -37,7 +37,7 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#f6f4ef",
+          background: "#fafafa",
           padding: "64px 72px",
           position: "relative",
         }}
@@ -61,13 +61,13 @@ export default function OpengraphImage() {
         </div>
 
         <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between" }}>
-          <Dots color="#1a1815" dim="rgba(26,24,21,0.3)" />
+          <Dots color="#101014" dim="rgba(26,24,21,0.3)" />
           <div
             style={{
               fontFamily: "monospace",
               fontSize: 22,
               letterSpacing: "0.14em",
-              color: "#6f6a60",
+              color: "#52525b",
               textTransform: "uppercase",
             }}
           >
@@ -81,7 +81,7 @@ export default function OpengraphImage() {
               fontFamily: "monospace",
               fontSize: 24,
               letterSpacing: "0.16em",
-              color: "#5f7a10",
+              color: "#52525b",
               textTransform: "uppercase",
               marginBottom: 22,
             }}
@@ -93,7 +93,7 @@ export default function OpengraphImage() {
               fontFamily: "sans-serif",
               fontSize: 86,
               fontWeight: 700,
-              color: "#1a1815",
+              color: "#ffffff",
               letterSpacing: "-0.025em",
               lineHeight: 1.02,
               display: "flex",
@@ -101,7 +101,7 @@ export default function OpengraphImage() {
             }}
           >
             <span>Prove your security</span>
-            <span style={{ color: "#44403a" }}>the way an attacker would.</span>
+            <span style={{ color: "#3f3f46" }}>the way an attacker would.</span>
           </div>
         </div>
 
@@ -111,7 +111,7 @@ export default function OpengraphImage() {
               fontFamily: "sans-serif",
               fontSize: 40,
               fontWeight: 700,
-              color: "#1a1815",
+              color: "#101014",
               letterSpacing: "-0.02em",
             }}
           >
@@ -119,8 +119,8 @@ export default function OpengraphImage() {
           </div>
           <div
             style={{
-              background: "#b5e02e",
-              color: "#1a1815",
+              background: "#101014",
+              color: "#101014",
               fontFamily: "monospace",
               fontSize: 20,
               letterSpacing: "0.1em",

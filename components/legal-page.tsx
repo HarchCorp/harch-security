@@ -20,7 +20,7 @@ function LegalPage({ kicker, title, accent, updated, sections }: {
             <h1 className="display-2">
               {title}
               <br />
-              <span className="text-[#44403a]">{accent}</span>
+              <span className="text-[#3f3f46]">{accent}</span>
             </h1>
             <p className="mt-5 font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-ink-3">
               Last updated — {updated}

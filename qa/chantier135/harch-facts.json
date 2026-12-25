@@ -1,0 +1,1678 @@
+{
+ "url": "http://127.0.0.1:3100/",
+ "label": "home",
+ "captured": "2026-12-25T16:49:32.523035",
+ "facts": {
+  "title": "Harch Security \u2014 Autonomous offensive security agents",
+  "pageHeight": 12636,
+  "tokens": {
+   "--container-md": "28rem",
+   "--tw-ring-offset-shadow": "0 0 #0000",
+   "--color-night": "#0c0d10",
+   "--tw-inset-shadow-alpha": "100%",
+   "--tw-ring-shadow": "0 0 #0000",
+   "--leading-relaxed": "1.625",
+   "--text-hero": "clamp(2.375rem, 4.45vw, 4rem)",
+   "--leading-snug": "1.375",
+   "--text-body": "1.0625rem",
+   "--tw-drop-shadow-alpha": "100%",
+   "--text-h2": "clamp(1.625rem, 3.1vw, 3rem)",
+   "--color-paper-2": "#f4f4f5",
+   "--color-night-3": "#1e1f24",
+   "--default-transition-timing-function": "cubic-bezier(.4, 0, .2, 1)",
+   "--color-err": "#b03a2e",
+   "--color-ink": "#101014",
+   "--tw-outline-style": "solid",
+   "--container-5xl": "64rem",
+   "--tw-inset-ring-shadow": "0 0 #0000",
+   "--spacing": ".25rem",
+   "--color-band": "#1f1f24",
+   "--tw-translate-z": "0",
+   "--color-warn": "#a8681f",
+   "--font-mono": "\"IBM Plex Mono\", ui-monospace, \"SFMono-Regular\", Menlo, monospace",
+   "--text-small--line-height": "1.55",
+   "--color-hairline-2": "#d4d4d8",
+   "--color-warn-n": "#e0a35c",
+   "--container-3xl": "48rem",
+   "--tw-translate-y": "0",
+   "--color-hairline": "#e4e4e7",
+   "--ease-out": "cubic-bezier(0, 0, .2, 1)",
+   "--color-nline-2": "#3f3f46",
+   "--color-acid-2": "#26262b",
+   "--container-4xl": "56rem",
+   "--tw-inset-shadow": "0 0 #0000",
+   "--tw-ring-offset-color": "#fff",
+   "--tw-divide-x-reverse": "0",
+   "--color-white": "#fff",
+   "--text-display-xl": "clamp(2.75rem, 6.25vw, 5.625rem)",
+   "--color-ok-n": "#7dcaa1",
+   "--tw-shadow-alpha": "100%",
+   "--leading-tight": "1.25",
+   "--color-cream": "#f1f1f3",
+   "--color-cream-2": "#a1a1aa",
+   "--font-sans": "\"Archivo\", system-ui, -apple-system, sans-serif",
+   "--color-ok": "#2e7d4f",
+   "--tw-border-style": "solid",
+   "--color-acid-night": "#fff",
+   "--color-paper-3": "#e4e4e7",
+   "--ease-harch": "cubic-bezier(.32,.72,0,1)",
+   "--text-small": ".9375rem",
+   "--container-2xl": "42rem",
+   "--tw-shadow": "0 0 #0000",
+   "--container-sm": "24rem",
+   "--tw-translate-x": "0",
+   "--tw-ring-offset-width": "0px",
+   "--color-acid": "#101014",
+   "--default-font-family": "\"Archivo\", system-ui, -apple-system, sans-serif",
+   "--spacing-section": "clamp(4.5rem, 9vw, 8.5rem)",
+   "--font-weight-medium": "500",
+   "--font-weight-normal": "400",
+   "--container-lg": "32rem",
+   "--color-err-n": "#e08585",
+   "--color-ink-3": "#52525b",
+   "--color-cream-3": "#71717a",
+   "--color-night-2": "#141519",
+   "--color-ink-2": "#3f3f46",
+   "--text-h1": "clamp(2.1rem, 3.4vw, 3.1rem)",
+   "--default-transition-duration": ".15s",
+   "--text-body--line-height": "1.6",
+   "--font-display": "\"Space Grotesk\", \"Archivo\", system-ui, -apple-system, sans-serif",
+   "--text-micro": ".6875rem",
+   "--color-paper": "#fafafa",
+   "--container-xl": "36rem",
+   "--color-nline": "#2b2d33",
+   "--blur-sm": "8px",
+   "--default-mono-font-family": "\"IBM Plex Mono\", ui-monospace, \"SFMono-Regular\", Menlo, monospace",
+   "--ease-in-out": "cubic-bezier(.4, 0, .2, 1)"
+  },
+  "chrome": [
+   {
+    "tag": "header",
+    "cls": "site-header sticky top-0 z-50 backdrop-blur-sm bg-paper/95 h",
+    "rect": {
+     "y": 40,
+     "h": 65,
+     "w": 1440
+    },
+    "bg": "oklab(0.985098 0.0000447631 0.0000197291 / 0.95)",
+    "color": "rgb(16, 16, 20)",
+    "borderBottom": "1px solid rgb(228, 228, 231)",
+    "blur": "blur(8px)",
+    "fs": "17px",
+    "ff": "Archivo, system-ui, -apple-system, sans-serif",
+    "ls": "normal"
+   }
+  ],
+  "header": {
+   "rect": {
+    "top": 40,
+    "height": 65,
+    "width": 1440
+   },
+   "style": {
+    "height": "65px",
+    "backgroundColor": "",
+    "position": "sticky",
+    "top": "0px",
+    "borderBottom": "",
+    "backdropFilter": "",
+    "color": "rgb(16, 16, 20)",
+    "fontFamily": "",
+    "fontSize": "",
+    "zIndex": "",
+    "boxShadow": "",
+    "paddingTop": "",
+    "paddingBottom": ""
+   }
+  },
+  "navItems": [
+   {
+    "text": "",
+    "href": "/",
+    "style": {
+     "font-size": "17px",
+     "font-weight": "400",
+     "letter-spacing": "normal",
+     "line-height": "27.2px",
+     "font-family": "Archivo, system-ui, -apple-system, sans-serif",
+     "color": "rgb(16, 16, 20)",
+     "text-transform": "none"
+    }
+   },
+   {
+    "text": "Platform",
+    "href": "/platform",
+    "style": {
+     "font-size": "12px",
+     "font-weight": "400",
+     "letter-spacing": "1.44px",
+     "line-height": "19.2px",
+     "font-family": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+     "color": "rgb(63, 63, 70)",
+     "text-transform": "uppercase"
+    }
+   },
+   {
+    "text": "Solutions",
+    "href": "/solutions",
+    "style": {
+     "font-size": "12px",
+     "font-weight": "400",
+     "letter-spacing": "1.44px",
+     "line-height": "19.2px",
+     "font-family": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+     "color": "rgb(63, 63, 70)",
+     "text-transform": "uppercase"
+    }
+   },
+   {
+    "text": "Learn",
+    "href": "/guides",
+    "style": {
+     "font-size": "12px",
+     "font-weight": "400",
+     "letter-spacing": "1.44px",
+     "line-height": "19.2px",
+     "font-family": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+     "color": "rgb(63, 63, 70)",
+     "text-transform": "uppercase"
+    }
+   },
+   {
+    "text": "Company",
+    "href": "/about",
+    "style": {
+     "font-size": "12px",
+     "font-weight": "400",
+     "letter-spacing": "1.44px",
+     "line-height": "19.2px",
+     "font-family": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+     "color": "rgb(63, 63, 70)",
+     "text-transform": "uppercase"
+    }
+   },
+   {
+    "text": "Request accessRequest access\u2192",
+    "href": "/contact",
+    "style": {
+     "font-size": "12px",
+     "font-weight": "500",
+     "letter-spacing": "1.32px",
+     "line-height": "19.2px",
+     "font-family": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+     "color": "rgb(255, 255, 255)",
+     "text-transform": "uppercase"
+    }
+   },
+   {
+    "text": "\u251c\u2500OverviewOverview",
+    "href": "/platform",
+    "style": {
+     "font-size": "12px",
+     "font-weight": "400",
+     "letter-spacing": "0.6px",
+     "line-height": "19.2px",
+     "font-family": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+     "color": "rgb(113, 113, 122)",
+     "text-transform": "none"
+    }
+   },
+   {
+    "text": "\u251c\u2500Black-box pentestBlack-box pentest",
+    "href": "/platform/black-box",
+    "style": {
+     "font-size": "12px",
+     "font-weight": "400",
+     "letter-spacing": "0.6px",
+     "line-height": "19.2px",
+     "font-family": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+     "color": "rgb(113, 113, 122)",
+     "text-transform": "none"
+    }
+   },
+   {
+    "text": "\u251c\u2500White-box analysisWhite-box analysis",
+    "href": "/platform/white-box",
+    "style": {
+     "font-size": "12px",
+     "font-weight": "400",
+     "letter-spacing": "0.6px",
+     "line-height": "19.2px",
+     "font-family": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+     "color": "rgb(113, 113, 122)",
+     "text-transform": "none"
+    }
+   },
+   {
+    "text": "\u251c\u2500Continuous code reviewContinuous code ",
+    "href": "/platform/code-review",
+    "style": {
+     "font-size": "12px",
+     "font-weight": "400",
+     "letter-spacing": "0.6px",
+     "line-height": "19.2px",
+     "font-family": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+     "color": "rgb(113, 113, 122)",
+     "text-transform": "none"
+    }
+   },
+   {
+    "text": "\u251c\u2500Cloud attack pathsCloud attack paths",
+    "href": "/platform/cloud",
+    "style": {
+     "font-size": "12px",
+     "font-weight": "400",
+     "letter-spacing": "0.6px",
+     "line-height": "19.2px",
+     "font-family": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+     "color": "rgb(113, 113, 122)",
+     "text-transform": "none"
+    }
+   },
+   {
+    "text": "\u251c\u2500Agents & integrationsAgents & integrat",
+    "href": "/platform/agents",
+    "style": {
+     "font-size": "12px",
+     "font-weight": "400",
+     "letter-spacing": "0.6px",
+     "line-height": "19.2px",
+     "font-family": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+     "color": "rgb(113, 113, 122)",
+     "text-transform": "none"
+    }
+   },
+   {
+    "text": "\u2514\u2500Sample reportSample report",
+    "href": "/report",
+    "style": {
+     "font-size": "12px",
+     "font-weight": "400",
+     "letter-spacing": "0.6px",
+     "line-height": "19.2px",
+     "font-family": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+     "color": "rgb(113, 113, 122)",
+     "text-transform": "none"
+    }
+   },
+   {
+    "text": "\u251c\u2500All solutionsAll solutions",
+    "href": "/solutions",
+    "style": {
+     "font-size": "12px",
+     "font-weight": "400",
+     "letter-spacing": "0.6px",
+     "line-height": "19.2px",
+     "font-family": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+     "color": "rgb(113, 113, 122)",
+     "text-transform": "none"
+    }
+   },
+   {
+    "text": "\u251c\u2500For startupsFor startups",
+    "href": "/solutions/startups",
+    "style": {
+     "font-size": "12px",
+     "font-weight": "400",
+     "letter-spacing": "0.6px",
+     "line-height": "19.2px",
+     "font-family": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+     "color": "rgb(113, 113, 122)",
+     "text-transform": "none"
+    }
+   },
+   {
+    "text": "\u251c\u2500For security teamsFor security teams",
+    "href": "/solutions/security-teams",
+    "style": {
+     "font-size": "12px",
+     "font-weight": "400",
+     "letter-spacing": "0.6px",
+     "line-height": "19.2px",
+     "font-family": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+     "color": "rgb(113, 113, 122)",
+     "text-transform": "none"
+    }
+   },
+   {
+    "text": "\u251c\u2500For engineering teamsFor engineering t",
+    "href": "/solutions/engineering-teams",
+    "style": {
+     "font-size": "12px",
+     "font-weight": "400",
+     "letter-spacing": "0.6px",
+     "line-height": "19.2px",
+     "font-family": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+     "color": "rgb(113, 113, 122)",
+     "text-transform": "none"
+    }
+   },
+   {
+    "text": "\u2514\u2500EnterpriseEnterprise",
+    "href": "/solutions/enterprise",
+    "style": {
+     "font-size": "12px",
+     "font-weight": "400",
+     "letter-spacing": "0.6px",
+     "line-height": "19.2px",
+     "font-family": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+     "color": "rgb(113, 113, 122)",
+     "text-transform": "none"
+    }
+   },
+   {
+    "text": "\u251c\u2500Field guidesField guides",
+    "href": "/guides",
+    "style": {
+     "font-size": "12px",
+     "font-weight": "400",
+     "letter-spacing": "0.6px",
+     "line-height": "19.2px",
+     "font-family": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+     "color": "rgb(113, 113, 122)",
+     "text-transform": "none"
+    }
+   },
+   {
+    "text": "\u251c\u2500WritingWriting",
+    "href": "/writing",
+    "style": {
+     "font-size": "12px",
+     "font-weight": "400",
+     "letter-spacing": "0.6px",
+     "line-height": "19.2px",
+     "font-family": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+     "color": "rgb(113, 113, 122)",
+     "text-transform": "none"
+    }
+   },
+   {
+    "text": "\u2514\u2500How it worksHow it works",
+    "href": "/how-it-works",
+    "style": {
+     "font-size": "12px",
+     "font-weight": "400",
+     "letter-spacing": "0.6px",
+     "line-height": "19.2px",
+     "font-family": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+     "color": "rgb(113, 113, 122)",
+     "text-transform": "none"
+    }
+   },
+   {
+    "text": "\u251c\u2500AboutAbout",
+    "href": "/about",
+    "style": {
+     "font-size": "12px",
+     "font-weight": "400",
+     "letter-spacing": "0.6px",
+     "line-height": "19.2px",
+     "font-family": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+     "color": "rgb(113, 113, 122)",
+     "text-transform": "none"
+    }
+   },
+   {
+    "text": "\u251c\u2500Platform statusPlatform status",
+    "href": "/status",
+    "style": {
+     "font-size": "12px",
+     "font-weight": "400",
+     "letter-spacing": "0.6px",
+     "line-height": "19.2px",
+     "font-family": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+     "color": "rgb(113, 113, 122)",
+     "text-transform": "none"
+    }
+   },
+   {
+    "text": "\u251c\u2500Security & trustSecurity & trust",
+    "href": "/security",
+    "style": {
+     "font-size": "12px",
+     "font-weight": "400",
+     "letter-spacing": "0.6px",
+     "line-height": "19.2px",
+     "font-family": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+     "color": "rgb(113, 113, 122)",
+     "text-transform": "none"
+    }
+   },
+   {
+    "text": "\u2514\u2500ContactContact",
+    "href": "/contact",
+    "style": {
+     "font-size": "12px",
+     "font-weight": "400",
+     "letter-spacing": "0.6px",
+     "line-height": "19.2px",
+     "font-family": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+     "color": "rgb(113, 113, 122)",
+     "text-transform": "none"
+    }
+   },
+   {
+    "text": "\u251c\u2500Request accessRequest access",
+    "href": "/contact",
+    "style": {
+     "font-size": "12px",
+     "font-weight": "400",
+     "letter-spacing": "0.6px",
+     "line-height": "19.2px",
+     "font-family": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+     "color": "rgb(113, 113, 122)",
+     "text-transform": "none"
+    }
+   },
+   {
+    "text": "\u251c\u2500Email the founderEmail the founder",
+    "href": "mailto:amine@harchcorp.com",
+    "style": {
+     "font-size": "12px",
+     "font-weight": "400",
+     "letter-spacing": "0.6px",
+     "line-height": "19.2px",
+     "font-family": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+     "color": "rgb(113, 113, 122)",
+     "text-transform": "none"
+    }
+   },
+   {
+    "text": "\u2514\u2500GitHubGitHub",
+    "href": "https://github.com/HarchCorp/harch-security",
+    "style": {
+     "font-size": "12px",
+     "font-weight": "400",
+     "letter-spacing": "0.6px",
+     "line-height": "19.2px",
+     "font-family": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+     "color": "rgb(113, 113, 122)",
+     "text-transform": "none"
+    }
+   }
+  ],
+  "hero": {
+   "height": 1297,
+   "top": 105,
+   "bg": {
+    "background-color": "rgb(12, 13, 16)"
+   }
+  },
+  "heroH1": {
+   "rect": {
+    "top": 193.796875,
+    "left": 120,
+    "width": 1200,
+    "height": 136.9375
+   },
+   "style": {
+    "font-size": "64px",
+    "font-weight": "500",
+    "letter-spacing": "-2.24px",
+    "line-height": "68.48px",
+    "font-family": "\"Space Grotesk\", Archivo, system-ui, -apple-system, sans-serif",
+    "color": "rgb(241, 241, 243)",
+    "text-transform": "none"
+   },
+   "text": "Prove your securitythe way an attacker would."
+  },
+  "h2": {
+   "y": 1811,
+   "style": {
+    "font-size": "48.96px",
+    "font-weight": "500",
+    "letter-spacing": "-0.9792px",
+    "line-height": "51.8976px",
+    "font-family": "\"Space Grotesk\", Archivo, system-ui, -apple-system, sans-serif",
+    "color": "rgb(241, 241, 243)",
+    "text-transform": "none"
+   },
+   "text": "A list tells you what's broken.A story tells you how."
+  },
+  "sections": [
+   {
+    "i": 0,
+    "tag": "section",
+    "id": "",
+    "cls": "night relative overflow-hidden bg-night hairline-b",
+    "h": 1297,
+    "bg": "rgb(12, 13, 16)",
+    "fg": "rgb(16, 16, 20)",
+    "text": "An HarchCorp company \u2014 pilot cohort 01 opens"
+   },
+   {
+    "i": 1,
+    "tag": "section",
+    "id": "",
+    "cls": "bg-paper-2 hairline-b",
+    "h": 224,
+    "bg": "rgb(244, 244, 245)",
+    "fg": "rgb(16, 16, 20)",
+    "text": "01 \u2014 Proof, or it isn't reportedA finding on"
+   },
+   {
+    "i": 2,
+    "tag": "section",
+    "id": "",
+    "cls": "night bg-night bg-grid-night relative overflow-hidden",
+    "h": 1540,
+    "bg": "rgb(12, 13, 16)",
+    "fg": "rgb(16, 16, 20)",
+    "text": "The kill chainA list tells you what's broken"
+   },
+   {
+    "i": 3,
+    "tag": "section",
+    "id": "",
+    "cls": "bg-paper hairline-b",
+    "h": 798,
+    "bg": "rgb(250, 250, 250)",
+    "fg": "rgb(16, 16, 20)",
+    "text": "The platformOne platform. Four ways in.Outsi"
+   },
+   {
+    "i": 4,
+    "tag": "section",
+    "id": "",
+    "cls": "bg-paper-2 hairline-b bg-dots-paper",
+    "h": 1251,
+    "bg": "rgb(244, 244, 245)",
+    "fg": "rgb(16, 16, 20)",
+    "text": "The operating loopHarch runs at every stepof"
+   },
+   {
+    "i": 5,
+    "tag": "section",
+    "id": "",
+    "cls": "night bg-night bg-dots-night relative hairline-b-0",
+    "h": 1315,
+    "bg": "rgb(12, 13, 16)",
+    "fg": "rgb(16, 16, 20)",
+    "text": "The standard of proofEvidence is the product"
+   },
+   {
+    "i": 6,
+    "tag": "section",
+    "id": "",
+    "cls": "bg-paper hairline-b",
+    "h": 927,
+    "bg": "rgb(250, 250, 250)",
+    "fg": "rgb(16, 16, 20)",
+    "text": "Where Harch standsThe state of the build,not"
+   },
+   {
+    "i": 7,
+    "tag": "section",
+    "id": "",
+    "cls": "night bg-night bg-dots-night hairline-b-0 relative overflow-",
+    "h": 1579,
+    "bg": "rgb(12, 13, 16)",
+    "fg": "rgb(16, 16, 20)",
+    "text": "Notes from the labEssays on the offensewe ar"
+   },
+   {
+    "i": 8,
+    "tag": "section",
+    "id": "",
+    "cls": "bg-paper-2 hairline-b",
+    "h": 1114,
+    "bg": "rgb(244, 244, 245)",
+    "fg": "rgb(16, 16, 20)",
+    "text": "Security that holds itself to the same barAn"
+   },
+   {
+    "i": 9,
+    "tag": "section",
+    "id": "",
+    "cls": "bg-paper hairline-b",
+    "h": 670,
+    "bg": "rgb(250, 250, 250)",
+    "fg": "rgb(16, 16, 20)",
+    "text": "{\"@context\":\"https://schema.org\",\"@type\":\"FA"
+   },
+   {
+    "i": 10,
+    "tag": "section",
+    "id": "",
+    "cls": "night bg-band text-cream relative overflow-hidden",
+    "h": 648,
+    "bg": "rgb(31, 31, 36)",
+    "fg": "rgb(241, 241, 243)",
+    "text": "Pilot cohort 01 \u2014 early 2027Could an agent b"
+   },
+   {
+    "i": 11,
+    "tag": "footer",
+    "id": "",
+    "cls": "night bg-night bg-grid-night text-cream relative overflow-hi",
+    "h": 1168,
+    "bg": "rgb(12, 13, 16)",
+    "fg": "rgb(241, 241, 243)",
+    "text": "Autonomous offensive security for teams that"
+   }
+  ],
+  "keyframes": [
+   "signal-pulse",
+   "caret-blink",
+   "h-rise",
+   "h-rise-sm",
+   "h-pop",
+   "h-swap-in",
+   "h-comet",
+   "h-ripple",
+   "h-ping",
+   "h-blink",
+   "h-shake",
+   "h-glint",
+   "h-marquee",
+   "h-advance",
+   "h-breathe",
+   "h-segfill",
+   "h-type",
+   "h-dashmove",
+   "h-float",
+   "h-spin",
+   "arm-pop",
+   "arm-rise",
+   "arm-slide",
+   "arm-settle",
+   "arm-grow",
+   "arm-wipe",
+   "arm-dot",
+   "arm-lit",
+   "arm-join",
+   "arm-dash",
+   "arm-count"
+  ],
+  "animEls": [
+   {
+    "name": "h-blink",
+    "dur": "1.3s",
+    "iter": "2",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0s",
+    "tag": "circle",
+    "cls": "[object SVGAnimatedString]",
+    "rect": {
+     "x": 123,
+     "y": 62,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "name": "h-blink",
+    "dur": "1.3s",
+    "iter": "2",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.3s",
+    "tag": "circle",
+    "cls": "[object SVGAnimatedString]",
+    "rect": {
+     "x": 138,
+     "y": 62,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "name": "h-blink",
+    "dur": "1.3s",
+    "iter": "2",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.15s",
+    "tag": "circle",
+    "cls": "[object SVGAnimatedString]",
+    "rect": {
+     "x": 123,
+     "y": 70,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "name": "h-blink",
+    "dur": "1.3s",
+    "iter": "2",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.3s",
+    "tag": "circle",
+    "cls": "[object SVGAnimatedString]",
+    "rect": {
+     "x": 131,
+     "y": 70,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "name": "h-blink",
+    "dur": "1.3s",
+    "iter": "2",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.45s",
+    "tag": "circle",
+    "cls": "[object SVGAnimatedString]",
+    "rect": {
+     "x": 138,
+     "y": 70,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "name": "h-blink",
+    "dur": "1.3s",
+    "iter": "2",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.3s",
+    "tag": "circle",
+    "cls": "[object SVGAnimatedString]",
+    "rect": {
+     "x": 123,
+     "y": 77,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "name": "h-blink",
+    "dur": "1.3s",
+    "iter": "2",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.6s",
+    "tag": "circle",
+    "cls": "[object SVGAnimatedString]",
+    "rect": {
+     "x": 138,
+     "y": 77,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "name": "h-rise",
+    "dur": "0.75s",
+    "iter": "1",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.04s",
+    "tag": "div",
+    "cls": "relative inline-flex mb-5 h-rise",
+    "rect": {
+     "x": 460,
+     "y": 156,
+     "w": 520,
+     "h": 18
+    }
+   },
+   {
+    "name": "h-blink",
+    "dur": "2.2s",
+    "iter": "infinite",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0s",
+    "tag": "svg",
+    "cls": "[object SVGAnimatedString]",
+    "rect": {
+     "x": 472,
+     "y": 158,
+     "w": 14,
+     "h": 14
+    }
+   },
+   {
+    "name": "h-rise",
+    "dur": "0.75s",
+    "iter": "1",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.12s",
+    "tag": "span",
+    "cls": "block h-rise",
+    "rect": {
+     "x": 120,
+     "y": 194,
+     "w": 1200,
+     "h": 68
+    }
+   },
+   {
+    "name": "h-rise",
+    "dur": "0.75s",
+    "iter": "1",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.22s",
+    "tag": "span",
+    "cls": "block h-rise text-cream-2",
+    "rect": {
+     "x": 120,
+     "y": 262,
+     "w": 1200,
+     "h": 68
+    }
+   },
+   {
+    "name": "h-rise",
+    "dur": "0.75s",
+    "iter": "1",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.32s",
+    "tag": "p",
+    "cls": "mt-6 text-[1.0625rem] leading-[1.6] text-cream-2 m",
+    "rect": {
+     "x": 400,
+     "y": 355,
+     "w": 640,
+     "h": 82
+    }
+   },
+   {
+    "name": "h-rise",
+    "dur": "0.75s",
+    "iter": "1",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.42s",
+    "tag": "div",
+    "cls": "mt-7 flex flex-wrap justify-center gap-4 h-rise",
+    "rect": {
+     "x": 120,
+     "y": 464,
+     "w": 1200,
+     "h": 49
+    }
+   },
+   {
+    "name": "h-rise",
+    "dur": "0.75s",
+    "iter": "1",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.52s",
+    "tag": "p",
+    "cls": "mt-5 flex flex-wrap items-center justify-center ga",
+    "rect": {
+     "x": 120,
+     "y": 533,
+     "w": 1200,
+     "h": 27
+    }
+   },
+   {
+    "name": "h-rise",
+    "dur": "0.75s",
+    "iter": "1",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.26s",
+    "tag": "div",
+    "cls": "relative mt-9 h-rise",
+    "rect": {
+     "x": 120,
+     "y": 596,
+     "w": 1200,
+     "h": 805
+    }
+   },
+   {
+    "name": "h-segfill",
+    "dur": "4.6s",
+    "iter": "infinite",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0s",
+    "tag": "div",
+    "cls": "h-full h-segfill rounded-[2px]",
+    "rect": {
+     "x": 254,
+     "y": 994,
+     "w": 104,
+     "h": 3
+    }
+   },
+   {
+    "name": "h-blink",
+    "dur": "2.2s",
+    "iter": "infinite",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0s",
+    "tag": "i",
+    "cls": "w-1.5 h-1.5 rounded-full bg-acid-night h-blink",
+    "rect": {
+     "x": 254,
+     "y": 1066,
+     "w": 6,
+     "h": 6
+    }
+   },
+   {
+    "name": "caret-blink",
+    "dur": "1.06s",
+    "iter": "infinite",
+    "timing": "steps(1)",
+    "delay": "0s",
+    "tag": "span",
+    "cls": "caret",
+    "rect": {
+     "x": 1005,
+     "y": 1260,
+     "w": 6,
+     "h": 12
+    }
+   },
+   {
+    "name": "h-float",
+    "dur": "7s",
+    "iter": "infinite",
+    "timing": "ease-in-out",
+    "delay": "0s",
+    "tag": "div",
+    "cls": "hidden lg:block absolute -top-6 -right-5 z-10 h-fl",
+    "rect": {
+     "x": 1043,
+     "y": 566,
+     "w": 187,
+     "h": 104
+    }
+   },
+   {
+    "name": "h-float",
+    "dur": "7s",
+    "iter": "infinite",
+    "timing": "ease-in-out",
+    "delay": "-3.5s",
+    "tag": "div",
+    "cls": "hidden lg:block absolute top-[188px] -left-14 z-10",
+    "rect": {
+     "x": 174,
+     "y": 784,
+     "w": 260,
+     "h": 106
+    }
+   },
+   {
+    "name": "h-ping",
+    "dur": "1.9s",
+    "iter": "infinite",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0s",
+    "tag": "circle",
+    "cls": "[object SVGAnimatedString]",
+    "rect": {
+     "x": 103,
+     "y": 2194,
+     "w": 169,
+     "h": 169
+    }
+   },
+   {
+    "name": "h-ping",
+    "dur": "1.9s",
+    "iter": "infinite",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0s",
+    "tag": "circle",
+    "cls": "[object SVGAnimatedString]",
+    "rect": {
+     "x": 379,
+     "y": 2117,
+     "w": 169,
+     "h": 169
+    }
+   },
+   {
+    "name": "h-ping",
+    "dur": "1.9s",
+    "iter": "infinite",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0s",
+    "tag": "circle",
+    "cls": "[object SVGAnimatedString]",
+    "rect": {
+     "x": 654,
+     "y": 2194,
+     "w": 169,
+     "h": 169
+    }
+   },
+   {
+    "name": "h-pop",
+    "dur": "0.5s",
+    "iter": "1",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0s",
+    "tag": "span",
+    "cls": "h-pop inline-flex items-center gap-2 border border",
+    "rect": {
+     "x": 388,
+     "y": 2454,
+     "w": 222,
+     "h": 32
+    }
+   },
+   {
+    "name": "h-pop",
+    "dur": "0.5s",
+    "iter": "1",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.11s",
+    "tag": "span",
+    "cls": "h-pop inline-flex items-center gap-2 border border",
+    "rect": {
+     "x": 618,
+     "y": 2454,
+     "w": 180,
+     "h": 32
+    }
+   },
+   {
+    "name": "h-pop",
+    "dur": "0.5s",
+    "iter": "1",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.22s",
+    "tag": "span",
+    "cls": "h-pop inline-flex items-center gap-2 border border",
+    "rect": {
+     "x": 806,
+     "y": 2454,
+     "w": 246,
+     "h": 32
+    }
+   },
+   {
+    "name": "h-pop",
+    "dur": "0.5s",
+    "iter": "1",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0s",
+    "tag": "span",
+    "cls": "h-pop block",
+    "rect": {
+     "x": 153,
+     "y": 2847,
+     "w": 830,
+     "h": 166
+    }
+   },
+   {
+    "name": "h-type, h-rise-sm",
+    "dur": "0.9s, 0.4s",
+    "iter": "1, 1",
+    "timing": "steps(20), cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.3s",
+    "tag": "span",
+    "cls": "ml-2 font-mono text-[0.5625rem] text-cream-3 bg-ni",
+    "rect": {
+     "x": 196,
+     "y": 3587,
+     "w": 161,
+     "h": 18
+    }
+   },
+   {
+    "name": "h-type, h-rise-sm",
+    "dur": "0.7s, 0.4s",
+    "iter": "1, 1",
+    "timing": "steps(20), cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.5s",
+    "tag": "span",
+    "cls": "h-type-loop font-mono text-[0.5rem] flex items-cen",
+    "rect": {
+     "x": 294,
+     "y": 3635,
+     "w": 65,
+     "h": 13
+    }
+   },
+   {
+    "name": "h-type, h-rise-sm",
+    "dur": "0.7s, 0.4s",
+    "iter": "1, 1",
+    "timing": "steps(20), cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.76s",
+    "tag": "span",
+    "cls": "h-type-loop font-mono text-[0.5rem] flex items-cen",
+    "rect": {
+     "x": 274,
+     "y": 3652,
+     "w": 85,
+     "h": 13
+    }
+   },
+   {
+    "name": "h-type, h-rise-sm",
+    "dur": "0.7s, 0.4s",
+    "iter": "1, 1",
+    "timing": "steps(20), cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "1.02s",
+    "tag": "span",
+    "cls": "h-type-loop font-mono text-[0.5rem] flex items-cen",
+    "rect": {
+     "x": 289,
+     "y": 3669,
+     "w": 70,
+     "h": 13
+    }
+   },
+   {
+    "name": "h-type, h-rise-sm",
+    "dur": "0.8s, 0.4s",
+    "iter": "1, 1",
+    "timing": "steps(20), cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.7s",
+    "tag": "p",
+    "cls": "mt-1 text-acid-night h-type-loop",
+    "rect": {
+     "x": 459,
+     "y": 3672,
+     "w": 168,
+     "h": 18
+    }
+   },
+   {
+    "name": "h-comet",
+    "dur": "3.2s",
+    "iter": "infinite",
+    "timing": "linear",
+    "delay": "0s",
+    "tag": "path",
+    "cls": "[object SVGAnimatedString]",
+    "rect": {
+     "x": 1081,
+     "y": 3644,
+     "w": 193,
+     "h": 22
+    }
+   },
+   {
+    "name": "h-ping",
+    "dur": "1.9s",
+    "iter": "infinite",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0s",
+    "tag": "circle",
+    "cls": "[object SVGAnimatedString]",
+    "rect": {
+     "x": 1154,
+     "y": 3620,
+     "w": 48,
+     "h": 48
+    }
+   },
+   {
+    "name": "h-comet",
+    "dur": "2.4s",
+    "iter": "infinite",
+    "timing": "linear",
+    "delay": "0s",
+    "tag": "path",
+    "cls": "[object SVGAnimatedString]",
+    "rect": {
+     "x": 992,
+     "y": 4637,
+     "w": 59,
+     "h": 87
+    }
+   },
+   {
+    "name": "h-ripple",
+    "dur": "2.4s",
+    "iter": "infinite",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0s",
+    "tag": "circle",
+    "cls": "[object SVGAnimatedString]",
+    "rect": {
+     "x": 980,
+     "y": 4537,
+     "w": 140,
+     "h": 140
+    }
+   },
+   {
+    "name": "h-ripple",
+    "dur": "2.4s",
+    "iter": "infinite",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.8s",
+    "tag": "circle",
+    "cls": "[object SVGAnimatedString]",
+    "rect": {
+     "x": 966,
+     "y": 4522,
+     "w": 169,
+     "h": 169
+    }
+   },
+   {
+    "name": "h-ripple",
+    "dur": "2.4s",
+    "iter": "infinite",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "1.6s",
+    "tag": "circle",
+    "cls": "[object SVGAnimatedString]",
+    "rect": {
+     "x": 907,
+     "y": 4464,
+     "w": 286,
+     "h": 286
+    }
+   },
+   {
+    "name": "h-blink",
+    "dur": "2.2s",
+    "iter": "infinite",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0s",
+    "tag": "circle",
+    "cls": "[object SVGAnimatedString]",
+    "rect": {
+     "x": 1037,
+     "y": 4594,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "name": "h-blink",
+    "dur": "2.2s",
+    "iter": "infinite",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.18s",
+    "tag": "circle",
+    "cls": "[object SVGAnimatedString]",
+    "rect": {
+     "x": 1048,
+     "y": 4594,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "name": "h-blink",
+    "dur": "2.2s",
+    "iter": "infinite",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.36s",
+    "tag": "circle",
+    "cls": "[object SVGAnimatedString]",
+    "rect": {
+     "x": 1059,
+     "y": 4594,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "name": "h-blink",
+    "dur": "2.2s",
+    "iter": "infinite",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.54s",
+    "tag": "circle",
+    "cls": "[object SVGAnimatedString]",
+    "rect": {
+     "x": 1037,
+     "y": 4604,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "name": "h-blink",
+    "dur": "2.2s",
+    "iter": "infinite",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.72s",
+    "tag": "circle",
+    "cls": "[object SVGAnimatedString]",
+    "rect": {
+     "x": 1048,
+     "y": 4604,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "name": "h-blink",
+    "dur": "2.2s",
+    "iter": "infinite",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.9s",
+    "tag": "circle",
+    "cls": "[object SVGAnimatedString]",
+    "rect": {
+     "x": 1059,
+     "y": 4604,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "name": "h-blink",
+    "dur": "2.2s",
+    "iter": "infinite",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "1.08s",
+    "tag": "circle",
+    "cls": "[object SVGAnimatedString]",
+    "rect": {
+     "x": 1037,
+     "y": 4615,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "name": "h-blink",
+    "dur": "2.2s",
+    "iter": "infinite",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "1.26s",
+    "tag": "circle",
+    "cls": "[object SVGAnimatedString]",
+    "rect": {
+     "x": 1048,
+     "y": 4615,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "name": "h-blink",
+    "dur": "2.2s",
+    "iter": "infinite",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "1.44s",
+    "tag": "circle",
+    "cls": "[object SVGAnimatedString]",
+    "rect": {
+     "x": 1059,
+     "y": 4615,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "name": "h-pop",
+    "dur": "0.5s",
+    "iter": "1",
+    "timing": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0s",
+    "tag": "div",
+    "cls": "h-pop",
+    "rect": {
+     "x": 780,
+     "y": 4840,
+     "w": 540,
+     "h": 223
+    }
+   },
+   {
+    "name": "h-type, h-rise-sm",
+    "dur": "0.761905s, 0.4s",
+    "iter": "1, 1",
+    "timing": "steps(20), cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.24s",
+    "tag": "p",
+    "cls": "h-type-loop text-cream break-words",
+    "rect": {
+     "x": 797,
+     "y": 4888,
+     "w": 506,
+     "h": 23
+    }
+   },
+   {
+    "name": "h-type, h-rise-sm",
+    "dur": "1.2619s, 0.4s",
+    "iter": "1, 1",
+    "timing": "steps(20), cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.5s",
+    "tag": "p",
+    "cls": "h-type-loop text-cream-2 break-words",
+    "rect": {
+     "x": 797,
+     "y": 4911,
+     "w": 506,
+     "h": 23
+    }
+   },
+   {
+    "name": "h-type, h-rise-sm",
+    "dur": "0.928571s, 0.4s",
+    "iter": "1, 1",
+    "timing": "steps(20), cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.76s",
+    "tag": "p",
+    "cls": "h-type-loop text-cream-2 break-words",
+    "rect": {
+     "x": 797,
+     "y": 4934,
+     "w": 506,
+     "h": 23
+    }
+   },
+   {
+    "name": "h-type, h-rise-sm",
+    "dur": "1.2381s, 0.4s",
+    "iter": "1, 1",
+    "timing": "steps(20), cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "1.02s",
+    "tag": "p",
+    "cls": "h-type-loop text-cream-2 break-words",
+    "rect": {
+     "x": 797,
+     "y": 4956,
+     "w": 506,
+     "h": 23
+    }
+   },
+   {
+    "name": "h-type, h-rise-sm",
+    "dur": "0.952381s, 0.4s",
+    "iter": "1, 1",
+    "timing": "steps(20), cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "1.28s",
+    "tag": "p",
+    "cls": "h-type-loop text-ok-n break-words",
+    "rect": {
+     "x": 797,
+     "y": 4979,
+     "w": 506,
+     "h": 23
+    }
+   },
+   {
+    "name": "h-type, h-rise-sm",
+    "dur": "1.07143s, 0.4s",
+    "iter": "1, 1",
+    "timing": "steps(20), cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "1.54s",
+    "tag": "p",
+    "cls": "h-type-loop text-acid-night break-words",
+    "rect": {
+     "x": 797,
+     "y": 5002,
+     "w": 506,
+     "h": 23
+    }
+   },
+   {
+    "name": "caret-blink",
+    "dur": "1.06s",
+    "iter": "infinite",
+    "timing": "steps(1)",
+    "delay": "0s",
+    "tag": "span",
+    "cls": "caret",
+    "rect": {
+     "x": 812,
+     "y": 5029,
+     "w": 7,
+     "h": 13
+    }
+   },
+   {
+    "name": "h-type, h-rise-sm",
+    "dur": "0.75s, 0.4s",
+    "iter": "1, 1",
+    "timing": "steps(20), cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.2s",
+    "tag": "p",
+    "cls": "h-type-loop break-words",
+    "rect": {
+     "x": 831,
+     "y": 8330,
+     "w": 476,
+     "h": 18
+    }
+   },
+   {
+    "name": "h-type, h-rise-sm",
+    "dur": "0.95s, 0.4s",
+    "iter": "1, 1",
+    "timing": "steps(20), cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.64s",
+    "tag": "p",
+    "cls": "h-type-loop break-words",
+    "rect": {
+     "x": 831,
+     "y": 8348,
+     "w": 476,
+     "h": 18
+    }
+   },
+   {
+    "name": "h-type, h-rise-sm",
+    "dur": "0.75s, 0.4s",
+    "iter": "1, 1",
+    "timing": "steps(20), cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.2s",
+    "tag": "p",
+    "cls": "h-type-loop break-words",
+    "rect": {
+     "x": 831,
+     "y": 8564,
+     "w": 476,
+     "h": 18
+    }
+   },
+   {
+    "name": "h-type, h-rise-sm",
+    "dur": "1.025s, 0.4s",
+    "iter": "1, 1",
+    "timing": "steps(20), cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.64s",
+    "tag": "p",
+    "cls": "h-type-loop break-words",
+    "rect": {
+     "x": 831,
+     "y": 8582,
+     "w": 476,
+     "h": 18
+    }
+   },
+   {
+    "name": "h-type, h-rise-sm",
+    "dur": "0.625s, 0.4s",
+    "iter": "1, 1",
+    "timing": "steps(20), cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.2s",
+    "tag": "p",
+    "cls": "h-type-loop break-words",
+    "rect": {
+     "x": 831,
+     "y": 8775,
+     "w": 476,
+     "h": 18
+    }
+   },
+   {
+    "name": "h-type, h-rise-sm",
+    "dur": "0.925s, 0.4s",
+    "iter": "1, 1",
+    "timing": "steps(20), cubic-bezier(0.32, 0.72, 0, 1)",
+    "delay": "0.64s",
+    "tag": "p",
+    "cls": "h-type-loop break-words",
+    "rect": {
+     "x": 831,
+     "y": 8793,
+     "w": 476,
+     "h": 18
+    }
+   }
+  ],
+  "canvases": [
+   {
+    "w": 1440,
+    "h": 1297,
+    "rect": {
+     "x": 0,
+     "y": 105,
+     "w": 1440,
+     "h": 1297
+    }
+   }
+  ],
+  "smil": 5,
+  "videos": 0,
+  "sticky": [
+   {
+    "tag": "header",
+    "cls": "site-header sticky top-0 z-50 backdrop-blur-sm bg-",
+    "top": 40,
+    "h": 65
+   },
+   {
+    "tag": "div",
+    "cls": "flex flex-col gap-6 lg:sticky lg:top-24",
+    "top": 4375,
+    "h": 727
+   },
+   {
+    "tag": "div",
+    "cls": "panel !bg-night-2/60 !border-nline rounded-[4px] p",
+    "top": 5622,
+    "h": 464
+   },
+   {
+    "tag": "div",
+    "cls": "lg:sticky lg:top-28 lg:self-start",
+    "top": 10297,
+    "h": 208
+   }
+  ],
+  "buttons": 30,
+  "body": {
+   "background-color": "rgb(250, 250, 250)",
+   "color": "rgb(16, 16, 20)",
+   "font-family": "Archivo, system-ui, -apple-system, sans-serif",
+   "font-size": "17px"
+  },
+  "html": {
+   "background-color": "rgba(0, 0, 0, 0)"
+  }
+ },
+ "scroll_positions": [
+  0,
+  900,
+  1800,
+  2700,
+  3600,
+  4500,
+  5400,
+  6300,
+  7200,
+  8100,
+  9000,
+  9900,
+  10800,
+  11700
+ ],
+ "ambient_frames": [
+  0.5,
+  2.5,
+  4.5,
+  6.5
+ ],
+ "console_errors": []
+}

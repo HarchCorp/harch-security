@@ -5,11 +5,17 @@
 export function Corners({
   color,
   className = "",
+  offset,
 }: {
   color?: string;
   className?: string;
+  /** inset of the brackets in px (default -2); the badge spread uses -8 */
+  offset?: number;
 }) {
-  const style = color ? ({ "--pxc": color } as React.CSSProperties) : undefined;
+  const style = {
+    ...(color ? { "--pxc": color } : {}),
+    ...(offset !== undefined ? { "--pco": `${offset}px` } : {}),
+  } as React.CSSProperties;
   return (
     <span aria-hidden="true" className={`pointer-events-none absolute inset-0 ${className}`} style={style}>
       <i className="px-corner tl" />

@@ -170,7 +170,7 @@ export default function About() {
                 </span>
                 <Link
                   href="/writing/the-offensive-turn"
-                  className="font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-[#5f7a10] font-medium inline-flex items-center gap-2"
+                  className="font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-[#52525b] font-medium inline-flex items-center gap-2"
                 >
                   Read the letter
                   <ArrowRight className="w-3.5 h-3.5" />

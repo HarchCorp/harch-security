@@ -70,7 +70,7 @@ const CHANGELOG: [string, string][] = [
 const LEGEND: { label: string; dot: string; tone: "ok" | "high" | "neutral" }[] = [
   { label: "In the lab — working code", dot: "#2e7d4f", tone: "ok" },
   { label: "Next — cohort 01", dot: "#a8681f", tone: "high" },
-  { label: "Planned — designed, honest enough to be cut", dot: "#6f6a60", tone: "neutral" },
+  { label: "Planned — designed, honest enough to be cut", dot: "#52525b", tone: "neutral" },
 ];
 
 export default function Status() {
@@ -84,14 +84,14 @@ export default function Status() {
               <p className="kicker mb-8">Platform status — last reviewed 2026-12-25</p>
             </Reveal>
             <Reveal delay={60}>
-              <h1 className="font-display font-medium text-[clamp(2.8rem,5.6vw,5.4rem)] leading-[0.98] tracking-[-0.025em] text-ink">
+              <h1 className="font-display font-medium text-[clamp(2.2rem,4.4vw,3.95rem)] leading-[1.05] tracking-[-0.035em] text-ink">
                 The state of
                 <br />
                 the build,
                 <br />
-                <span className="text-[#44403a]">not roadmap</span>
+                <span className="text-[#3f3f46]">not roadmap</span>
                 <br />
-                <span className="text-[#44403a]">theater.</span>
+                <span className="text-[#3f3f46]">theater.</span>
               </h1>
             </Reveal>
             <Reveal delay={140}>
@@ -103,7 +103,7 @@ export default function Status() {
             </Reveal>
             <Reveal delay={200}>
               <div className="mt-7 flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-2.5 border border-hairline-2 px-3.5 py-2 font-mono text-[0.6875rem] tracking-[0.15em] uppercase text-[#5f7a10]">
+                <span className="inline-flex items-center gap-2.5 border border-hairline-2 px-3.5 py-2 font-mono text-[0.6875rem] tracking-[0.15em] uppercase text-[#52525b]">
                   <span className="w-1.5 h-1.5 rounded-full bg-acid-2" aria-hidden="true" />
                   Pre-pilot
                 </span>

@@ -95,8 +95,8 @@ function Pipeline({ step }: { step: number }) {
     >
       <defs>
         <radialGradient id="runs-hub-glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#d4f34a" stopOpacity=".22" />
-          <stop offset="100%" stopColor="#d4f34a" stopOpacity="0" />
+          <stop offset="0%" stopColor="#ffffff" stopOpacity=".22" />
+          <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
         </radialGradient>
       </defs>
       {/* actor → hub connectors */}
@@ -107,7 +107,7 @@ function Pipeline({ step }: { step: number }) {
             key={a.label}
             d={`M ${a.x} ${a.y + 20} C ${a.x} ${midY}, ${HUB.x} ${midY - 20}, ${HUB.x} ${HUB.y - 34}`}
             fill="none"
-            stroke="#948e83"
+            stroke="#71717a"
             strokeWidth="1.5"
             opacity=".5"
           />
@@ -121,12 +121,12 @@ function Pipeline({ step }: { step: number }) {
         const active = i === activeSurface;
         return (
           <g key={s.label}>
-            <path d={d} fill="none" stroke={active ? "var(--color-acid-2)" : "#4a453d"} strokeWidth={active ? 1.6 : 1.4} style={{ transition: "stroke .45s" }} />
+            <path d={d} fill="none" stroke={active ? "var(--color-acid-2)" : "#3f3f46"} strokeWidth={active ? 1.6 : 1.4} style={{ transition: "stroke .45s" }} />
             {active && (
               <path
                 d={d}
                 fill="none"
-                stroke="#f3f1ec"
+                stroke="#f1f1f3"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeDasharray="7 220"
@@ -157,8 +157,8 @@ function Pipeline({ step }: { step: number }) {
       {/* actors */}
       {ACTORS.map((a) => (
         <g key={a.label}>
-          <circle cx={a.x} cy={a.y} r="15" fill="#222019" stroke="#948e83" strokeWidth="1.2" />
-          <text x={a.x} y={a.y - 24} textAnchor="middle" fontSize="10.5" fill="#948e83" fontFamily="var(--font-mono)" letterSpacing="1">
+          <circle cx={a.x} cy={a.y} r="15" fill="#1e1f24" stroke="#71717a" strokeWidth="1.2" />
+          <text x={a.x} y={a.y - 24} textAnchor="middle" fontSize="10.5" fill="#71717a" fontFamily="var(--font-mono)" letterSpacing="1">
             {a.label.toUpperCase()}
           </text>
         </g>
@@ -167,14 +167,14 @@ function Pipeline({ step }: { step: number }) {
       {/* hub — the signal mark in a notched square, in its own glow */}
       <circle cx={HUB.x} cy={HUB.y} r="88" fill="url(#runs-hub-glow)" />
       <g>
-        <rect x={HUB.x - 27} y={HUB.y - 27} width="54" height="54" rx="4" fill="#f3f1ec" stroke="var(--color-acid-2)" strokeWidth="1.2" />
+        <rect x={HUB.x - 27} y={HUB.y - 27} width="54" height="54" rx="4" fill="#f1f1f3" stroke="var(--color-acid-2)" strokeWidth="1.2" />
         {/* 9-cell signal mark, acid */}
         {[
           [HUB.x - 12, HUB.y - 12], [HUB.x, HUB.y - 12], [HUB.x + 12, HUB.y - 12],
           [HUB.x - 12, HUB.y], [HUB.x, HUB.y], [HUB.x + 12, HUB.y],
           [HUB.x - 12, HUB.y + 12], [HUB.x, HUB.y + 12], [HUB.x + 12, HUB.y + 12],
         ].map(([cx, cy], i) => (
-          <circle key={i} cx={cx} cy={cy} r="2.6" fill="#d4f34a" className="h-blink" style={{ animationDelay: `${i * 0.18}s` }} />
+          <circle key={i} cx={cx} cy={cy} r="2.6" fill="#ffffff" className="h-blink" style={{ animationDelay: `${i * 0.18}s` }} />
         ))}
       </g>
 
@@ -185,14 +185,14 @@ function Pipeline({ step }: { step: number }) {
           <g key={s.label} style={{ transition: "opacity .45s" }} opacity={active ? 1 : 0.62}>
             <rect
               x={s.x - 52} y={SURFACE_Y - 15} width="104" height="30" rx="3"
-              fill={active ? "#d4f34a" : "#222019"}
-              stroke={active ? "#d4f34a" : "#4a453d"}
+              fill={active ? "#ffffff" : "#1e1f24"}
+              stroke={active ? "#ffffff" : "#3f3f46"}
               strokeWidth="1"
             />
             <text
               x={s.x} y={SURFACE_Y + 4} textAnchor="middle"
               fontSize="10" letterSpacing="1.5"
-              fill={active ? "#151412" : "#948e83"}
+              fill={active ? "#0c0d10" : "#71717a"}
               fontFamily="var(--font-mono)"
               style={{ transition: "fill .45s" }}
             >
@@ -202,7 +202,7 @@ function Pipeline({ step }: { step: number }) {
               <text
                 x={s.x} y={SURFACE_Y + 30} textAnchor="middle"
                 fontSize="9" letterSpacing="0.5"
-                fill="#d4f34a"
+                fill="#ffffff"
                 fontFamily="var(--font-mono)"
                 style={{ transition: "opacity .45s" }}
               >

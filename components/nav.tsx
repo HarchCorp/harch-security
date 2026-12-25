@@ -29,27 +29,43 @@ export function AnnouncementBar() {
   const [open, setOpen] = useState(true);
   // The letter does not need to announce itself (chantier 126 r5).
   if (!open || pathname === "/writing/the-offensive-turn") return null;
-  const strip = TICKER.join("  ·  ") + "  ·  ";
   return (
+    /* The reference's announcement grammar: a 40px band, mirrored dither
+       wave fields fading toward a centered sentence and one mono CTA. */
     <div className="bg-night text-cream relative z-[60] overflow-hidden group">
-      <div className="flex items-center h-[34px]">
-        <Signal size={13} tone="acid" className="shrink-0 ml-4 sm:ml-6 h-blink" pulse />
-        <div className="flex-1 overflow-hidden relative" aria-hidden="true">
-          <div className="h-marquee absolute whitespace-nowrap font-mono text-[0.625rem] tracking-[0.14em] uppercase text-cream-3 top-1/2 -translate-y-1/2" style={{ "--mdur": "48s" } as React.CSSProperties}>
-            <span>{strip}</span>
-            <span>{strip}</span>
-          </div>
-        </div>
-        <Link
-          href="/writing/the-offensive-turn"
-          className="shrink-0 font-mono text-[0.625rem] tracking-[0.14em] uppercase text-cream-2 underline decoration-cream-3/60 underline-offset-4 hover:text-cream hover:decoration-cream transition-colors mr-8 sm:mr-10"
-        >
-          Read the letter →
-        </Link>
+      <div className="flex items-center h-10 relative">
+        {/* mirrored dither waves — the ambient motion of the band */}
+        <div
+          aria-hidden="true"
+          className="hidden md:block absolute left-0 top-0 h-full w-[38%] bg-dots-night"
+          style={{
+            maskImage: "linear-gradient(to right, black 30%, transparent 96%)",
+            WebkitMaskImage: "linear-gradient(to right, black 30%, transparent 96%)",
+            opacity: 0.6,
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="hidden md:block absolute right-0 top-0 h-full w-[38%] bg-dots-night"
+          style={{
+            maskImage: "linear-gradient(to left, black 30%, transparent 96%)",
+            WebkitMaskImage: "linear-gradient(to left, black 30%, transparent 96%)",
+            opacity: 0.6,
+          }}
+        />
+        <p className="relative z-10 mx-auto flex items-center justify-center gap-6 font-mono text-[0.6875rem] tracking-[0.14em] uppercase text-cream-2 px-4 text-center">
+          <span className="whitespace-nowrap">Pilot cohort 01 opens early 2027</span>
+          <Link
+            href="/writing/the-offensive-turn"
+            className="shrink-0 hidden min-[480px]:inline text-cream underline decoration-cream-3/60 underline-offset-4 hover:text-white hover:decoration-cream transition-colors"
+          >
+            Read the letter →
+          </Link>
+        </p>
         <button
           onClick={() => setOpen(false)}
           aria-label="Dismiss announcement"
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-cream-3 hover:text-cream transition-colors"
+          className="absolute right-3 top-1/2 -translate-y-1/2 z-20 text-cream-3 hover:text-cream transition-colors"
         >
           <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
             <path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" strokeWidth="1.3" />
@@ -285,7 +301,7 @@ export function Navbar() {
   return (
     <>
       <header ref={headerRef} data-tone={tone} className={`site-header sticky top-0 z-50 backdrop-blur-sm ${tone === "night" ? "bg-night/95 border-b border-nline" : "bg-paper/95 hairline-b"}`}>
-        <div className="container-h flex h-[68px] items-center justify-between gap-6">
+        <div className="container-h flex h-16 items-center justify-between gap-6">
           <Link href="/" aria-label="Harch Security — home" className="flex items-center gap-3 shrink-0">
             <Lockup height={26} tone={tone === "night" ? "cream" : "ink"} live />
           </Link>
@@ -319,7 +335,7 @@ export function Navbar() {
                           }
                         }}
                         onFocus={() => items.length && open(group.label)}
-                        className={`nav-ul nav-link flex items-center gap-2 px-3.5 py-2.5 font-mono text-[0.8125rem] tracking-[0.08em] uppercase transition-colors ${
+                        className={`nav-ul nav-link flex items-center gap-2 px-3.5 py-2.5 font-mono text-[0.75rem] tracking-[0.12em] uppercase transition-colors ${
                           isActive(group.href) || openMenu === group.label ? (tone === "night" ? "text-cream" : "text-ink") : tone === "night" ? "" : "text-ink-2 hover:text-ink"
                         }`}
                       >

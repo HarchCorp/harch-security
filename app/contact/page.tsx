@@ -24,7 +24,7 @@ export default function Contact() {
             <h1 className="display-1">
               Tell us what you&apos;re defending.
               <br />
-              <span className="text-[#44403a]">We&apos;ll tell you how we&apos;d attack it.</span>
+              <span className="text-[#3f3f46]">We&apos;ll tell you how we&apos;d attack it.</span>
             </h1>
             <p className="mt-7 text-[1.125rem] leading-[1.65] text-ink-2 max-w-2xl">
               Pilot requests, walkthroughs, incidents, hard questions — one form, one inbox, and

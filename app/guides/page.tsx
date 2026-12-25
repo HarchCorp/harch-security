@@ -53,7 +53,7 @@ export default function GuidesIndex() {
               <h1 className="display-1">
                 The methods, without
                 <br />
-                <span className="text-[#44403a]">the magic tricks.</span>
+                <span className="text-[#3f3f46]">the magic tricks.</span>
               </h1>
             </Reveal>
             <Reveal delay={140}>
@@ -97,7 +97,7 @@ export default function GuidesIndex() {
                     <span className="font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-ink mb-3 flex items-center gap-2">
                       Field guide
                       <span aria-hidden="true" className="text-ink-3">/</span>
-                      <span className="text-[#5f7a10]">{categoryTail(g.category)}</span>
+                      <span className="text-[#52525b]">{categoryTail(g.category)}</span>
                     </span>
                     <span className="block font-display text-[1.375rem] leading-[1.25] text-ink group-hover:underline underline-offset-4 decoration-1">
                       {g.title}
@@ -106,7 +106,7 @@ export default function GuidesIndex() {
                       {structureStats(g)}
                     </span>
                   </span>
-                  <span className="flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.14em] uppercase text-[#5f7a10] font-medium">
+                  <span className="flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.14em] uppercase text-[#52525b] font-medium">
                     Open
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                   </span>

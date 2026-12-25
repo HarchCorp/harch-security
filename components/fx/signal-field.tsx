@@ -1,9 +1,10 @@
 "use client";
 
-/* SignalField — the ambient hero canvas: layered ink-halftone waves drifting
-   across the paper, with sparse acid "live" cells riding the crest. The
-   printed-signal answer to the reference's pixel ocean. rAF-driven, paused
-   when offscreen or hidden, one static frame under reduced motion. */
+/* SignalField — the ambient hero canvas: layered halftone waves drifting
+   across the surface, with sparse live cells riding the crest. Night tone:
+   white-on-black dither bands (the grayscale answer to the reference's
+   pixel ocean). rAF-driven, paused when offscreen or hidden, one static
+   frame under reduced motion. */
 
 import { useEffect, useRef } from "react";
 
@@ -25,7 +26,11 @@ const CELL = 8;
 
 type Live = { x: number; band: number; v: number; life: number; max: number };
 
-export function SignalField({ className = "" }: { className?: string }) {
+export function SignalField({ className = "", tone = "paper" }: { className?: string; tone?: "paper" | "night" }) {
+  const night = tone === "night";
+  const waveInk = night ? "255,255,255" : "26,24,21";
+  const liveInk = night ? "255,255,255" : "181,224,46";
+  const aScale = night ? 2.2 : 1;
   const ref = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -71,7 +76,7 @@ export function SignalField({ className = "" }: { className?: string }) {
         for (let x = 0; x <= W; x += 8) ctx.lineTo(x, crestY(w, x, t));
         ctx.lineTo(W, H);
         ctx.closePath();
-        ctx.fillStyle = `rgba(26,24,21,${w.a})`;
+        ctx.fillStyle = `rgba(${waveInk},${w.a * aScale})`;
         ctx.fill();
       }
 
@@ -81,12 +86,12 @@ export function SignalField({ className = "" }: { className?: string }) {
         for (let x = 0; x <= W; x += step) {
           const y = crestY(w, x, t);
           const qy = Math.round(y / CELL) * CELL;
-          ctx.fillStyle = `rgba(26,24,21,${w.a * 3.2})`;
+          ctx.fillStyle = `rgba(${waveInk},${w.a * 3.2 * aScale})`;
           ctx.fillRect(x, qy, CELL - 2, CELL - 2);
         }
       }
 
-      // 3 — sparse acid live cells riding the crests
+      // 3 — sparse live cells riding the crests (the accent on night)
       for (let i = live.length - 1; i >= 0; i--) {
         const p = live[i];
         const age = t - p.life;
@@ -97,10 +102,10 @@ export function SignalField({ className = "" }: { className?: string }) {
         const w = WAVES[p.band];
         const fade = Math.sin((age / p.max) * Math.PI); // in → out
         const y = crestY(w, p.x, t) - CELL / 2;
-        ctx.fillStyle = `rgba(181,224,46,${0.34 + fade * 0.52})`;
+        ctx.fillStyle = `rgba(${liveInk},${(night ? 0.3 : 0.34) + fade * 0.52})`;
         ctx.fillRect(p.x, y, CELL - 2, CELL - 2);
         // small tail
-        ctx.fillStyle = `rgba(181,224,46,${0.1 + fade * 0.18})`;
+        ctx.fillStyle = `rgba(${liveInk},${0.1 + fade * 0.18})`;
         ctx.fillRect(p.x - CELL, y + 1, CELL - 3, CELL - 4);
         p.x += (p.v * 16) / 1000;
       }

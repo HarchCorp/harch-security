@@ -51,7 +51,7 @@ export default function WritingIndex() {
             <h1 className="display-1">
               Notes from the lab.
               <br />
-              <span className="text-[#44403a]">The offense we are encoding.</span>
+              <span className="text-[#3f3f46]">The offense we are encoding.</span>
             </h1>
             <p className="mt-7 text-[1.125rem] leading-[1.65] text-ink-2 max-w-2xl">
               The vulnerability classes our agents are taught to reason about, the methods we

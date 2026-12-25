@@ -433,39 +433,49 @@ export function Faq() {
 
 export function FinalCta() {
   return (
-    <section className="bg-acid text-ink relative overflow-hidden">
+    /* Chantier 135 — the charcoal band: the reference's saturated CTA band
+       translated to the loudest grayscale tone between light and dark. */
+    <section className="night bg-band text-cream relative overflow-hidden">
       <div
         aria-hidden="true"
         className="absolute inset-0 opacity-100"
         style={{
           backgroundImage:
-            "linear-gradient(to right, rgba(26,24,21,.09) 1px, transparent 1px), linear-gradient(to bottom, rgba(26,24,21,.09) 1px, transparent 1px)",
+            "linear-gradient(to right, rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.07) 1px, transparent 1px)",
           backgroundSize: "56px 56px",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(760px 380px at 50% 118%, rgba(255,255,255,0.10), transparent 60%)",
         }}
       />
       <div className="container-h relative py-section text-center">
         {/* No Reveal — the final CTA renders unconditionally (chantier 126). */}
         <p className="kicker mb-6">Pilot cohort 01 — early 2027</p>
-        <h2 className="display-2 max-w-5xl mx-auto !text-[clamp(1.9rem,3.5vw,3rem)]">
+        <h2 className="display-2 max-w-5xl mx-auto !text-[clamp(2.3rem,4.6vw,3.75rem)]">
           Could an agent break into your app?
           <br />
-          <span className="text-ink-2">Be among the first to know.</span>
+          <span className="text-cream-2">Be among the first to know.</span>
         </h2>
-        <p className="mt-6 text-[1.125rem] text-ink-2 max-w-xl mx-auto">
+        <p className="mt-6 text-[1.125rem] text-cream-2 max-w-xl mx-auto">
           Tell us about your application. If you&apos;re a fit for the first cohort, we&apos;ll
           show you what an attacker could reach — before anyone else tries.
         </p>
         <div className="mt-10 flex flex-wrap justify-center gap-4">
-          <Btn href="/contact" variant="inverse" dots>Request access</Btn>
+          <Btn href="/contact" dots>Request access</Btn>
           <a
             href={`mailto:${SITE.email}`}
             className="btn"
-            style={{ background: "transparent", border: "1.5px solid rgba(26,24,21,.55)", color: "#1a1815", fontWeight: 500 }}
+            style={{ background: "transparent", border: "1.5px solid rgba(255,255,255,.32)", color: "#fff", fontWeight: 500 }}
           >
             or email the founder
           </a>
         </div>
-        <p className="mt-8 font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-ink">
+        <p className="mt-8 font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-cream-3">
           Read-only access · scope in writing · no lock-in · no invented numbers
         </p>
       </div>

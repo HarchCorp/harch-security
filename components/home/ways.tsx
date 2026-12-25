@@ -24,15 +24,15 @@ function MiniBrowser() {
       <div className="relative px-3 py-4 flex items-center justify-between overflow-hidden">
         {/* the sweep */}
         <svg width="120" height="60" viewBox="0 0 120 60" aria-hidden="true" className="shrink-0">
-          <circle cx="34" cy="30" r="17" stroke="#4a453d" strokeWidth="1" fill="none" />
-          <circle cx="34" cy="30" r="10" stroke="#333028" strokeWidth="1" fill="none" />
-          <circle cx="34" cy="30" r="3" stroke="#4a453d" strokeWidth="1" fill="none" />
+          <circle cx="34" cy="30" r="17" stroke="#3f3f46" strokeWidth="1" fill="none" />
+          <circle cx="34" cy="30" r="10" stroke="#2b2d33" strokeWidth="1" fill="none" />
+          <circle cx="34" cy="30" r="3" stroke="#3f3f46" strokeWidth="1" fill="none" />
           <g>
-            <line x1="34" y1="30" x2="34" y2="13" stroke="#d4f34a" strokeWidth="1.4">
+            <line x1="34" y1="30" x2="34" y2="13" stroke="#ffffff" strokeWidth="1.4">
               <animateTransform attributeName="transform" type="rotate" from="0 34 30" to="360 34 30" dur="3.4s" repeatCount="indefinite" />
             </line>
           </g>
-          <circle cx="34" cy="30" r="1.4" fill="#d4f34a" />
+          <circle cx="34" cy="30" r="1.4" fill="#ffffff" />
         </svg>
         {/* mapped routes */}
         <div className="flex flex-col gap-1 items-end">
@@ -82,7 +82,7 @@ function MiniDiff() {
       <p className="px-3 text-ok-n bg-ok-n/10">+ where: {"{ id, orgId: req.org.id }"}</p>
       <p className="px-3 py-1.5 text-acid-night border-t border-nline flex items-center gap-2">
         <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true" className="shrink-0">
-          <path d="M2 6.5 5 9.5 10 3" stroke="#d4f34a" strokeWidth="1.6" fill="none" className="draw-line is-in" style={{ "--len": 20 } as React.CSSProperties} />
+          <path d="M2 6.5 5 9.5 10 3" stroke="#ffffff" strokeWidth="1.6" fill="none" className="draw-line is-in" style={{ "--len": 20 } as React.CSSProperties} />
         </svg>
         gate: fix lands → check passes
       </p>
@@ -97,19 +97,19 @@ function MiniGraph() {
         internet → exports bucket · 3 hops
       </div>
       <svg viewBox="0 0 200 56" className="w-full" aria-hidden="true">
-        <path id="mg-path" d="M 20 36 C 55 36 65 18 100 18 C 135 18 145 36 180 36" stroke="#333028" strokeWidth="1.5" fill="none" />
+        <path id="mg-path" d="M 20 36 C 55 36 65 18 100 18 C 135 18 145 36 180 36" stroke="#2b2d33" strokeWidth="1.5" fill="none" />
         <path
           d="M 20 36 C 55 36 65 18 100 18 C 135 18 145 36 180 36"
-          stroke="#d4f34a" strokeWidth="2" fill="none" strokeLinecap="round"
+          stroke="#ffffff" strokeWidth="2" fill="none" strokeLinecap="round"
           strokeDasharray="6 96"
           className="h-comet"
           style={{ "--cfrom": 104, "--cto": -14, "--cdur": "3.2s" } as React.CSSProperties}
         />
-        <circle cx="20" cy="36" r="5.5" fill="#1b1917" stroke="#d4f34a" strokeWidth="1.2" />
-        <circle cx="100" cy="18" r="5.5" fill="#1b1917" stroke="#e0a35c" strokeWidth="1.2" />
+        <circle cx="20" cy="36" r="5.5" fill="#141519" stroke="#ffffff" strokeWidth="1.2" />
+        <circle cx="100" cy="18" r="5.5" fill="#141519" stroke="#e0a35c" strokeWidth="1.2" />
         <circle cx="100" cy="18" r="10" fill="none" stroke="#e0a35c" strokeWidth="1" className="h-ping" />
-        <circle cx="180" cy="36" r="5.5" fill="#1b1917" stroke="#e08585" strokeWidth="1.2" />
-        <text x="100" y="46" textAnchor="middle" fontSize="9" fill="#948e83" fontFamily="var(--font-mono)">choke point</text>
+        <circle cx="180" cy="36" r="5.5" fill="#141519" stroke="#e08585" strokeWidth="1.2" />
+        <text x="100" y="46" textAnchor="middle" fontSize="9" fill="#71717a" fontFamily="var(--font-mono)">choke point</text>
       </svg>
     </div>
   );

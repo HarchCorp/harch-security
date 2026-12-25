@@ -18,6 +18,8 @@ export function PageHero({
   aside,
   visual,
   paired = false,
+  heroTone = "night",
+  scale = "xl",
 }: {
   kicker: string;
   title: string;
@@ -26,97 +28,206 @@ export function PageHero({
   ctas?: ReactNode;
   status?: { tone: "ok" | "high" | "neutral"; label: string; note: string };
   aside?: ReactNode;
-  /** optional hero mock rendered beside the headline (stacks on mobile) */
+  /** optional hero mock rendered under the CTA row, cropped at the fold */
   visual?: ReactNode;
-  /** chantier 133 — the 56px paired scale for solutions subpage heroes */
+  /** chantier 133 — solutions subpage heroes use the light compact scale */
   paired?: boolean;
+  /** chantier 135 — per-page hero tone, matching the reference page-by-page */
+  heroTone?: "night" | "light";
+  /** chantier 135 — 108px display for the reference's largest light heroes */
+  scale?: "xl" | "xxl";
 }) {
   if (visual) {
+    /* Chantier 135 — the product-hero grammar, reconstructed from the
+       reference: centered display at the measured 90–108px/400 scale,
+       subtext at ~640px, the CTA pair, and the product window at ~77%
+       viewport width, CROPPED at the section boundary like the reference
+       (the window never shows its bottom edge in the hero). */
+    const light = heroTone === "light";
+    const h1cls = scale === "xxl" ? "display-xl !text-[clamp(3rem,7.5vw,6.75rem)]" : "display-xl";
     return (
-      <section className="bg-dots-paper hairline-b relative overflow-hidden">
-        <div className="container-h relative pt-12 lg:pt-16 pb-10 lg:pb-12">
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.35fr] gap-12 lg:gap-14 items-center">
-            <div className="max-w-3xl min-w-0">
-              <Reveal>
-                <p className="kicker mb-6">{kicker}</p>
-              </Reveal>
-              <Reveal delay={60}>
-                <h1 className="display-1-paired">
-                  {title}
-                  {titleAccent && (
-                    <>
-                      <br />
-                      <span className="text-[#44403a]">{titleAccent}</span>
-                    </>
-                  )}
-                </h1>
-              </Reveal>
-              <Reveal delay={140}>
-                <p className="mt-7 text-[1.0625rem] leading-[1.65] text-ink-2 max-w-2xl">{sub}</p>
-              </Reveal>
-              {status && (
-                <Reveal delay={200}>
-                  <div className="mt-8 flex flex-wrap items-center gap-3">
-                    <Chip tone={status.tone}>{status.label}</Chip>
-                    <span className="text-small muted">{status.note}</span>
-                  </div>
-                </Reveal>
+      <section
+        className={`${light ? "bg-paper" : "night bg-night"} hairline-b relative overflow-hidden`}
+      >
+        {light ? (
+          /* the light hero's floating object — the dither ridge */
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute right-0 top-0 h-full w-[44%] bg-dots-paper hidden lg:block"
+            style={{
+              maskImage: "linear-gradient(to top right, black 6%, transparent 60%)",
+              WebkitMaskImage: "linear-gradient(to top right, black 6%, transparent 60%)",
+              opacity: 0.5,
+            }}
+          />
+        ) : (
+          /* depth — the twin radial glows, concentrated under the window */
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(880px 460px at 50% 78%, rgba(255,255,255,0.075), transparent 60%), radial-gradient(640px 380px at 12% 24%, rgba(255,255,255,0.045), transparent 58%)",
+            }}
+          />
+        )}
+        <div className="container-h relative pt-10 lg:pt-14 text-center">
+          <Reveal>
+            <p className="kicker mb-6">{kicker}</p>
+          </Reveal>
+          <Reveal delay={60}>
+            <h1 className={`${h1cls} ${light ? "text-ink" : "text-cream"} text-balance mx-auto`}>
+              {title}
+              {titleAccent && (
+                <>
+                  <br />
+                  <span className={light ? "text-ink-3" : "text-cream-2"}>{titleAccent}</span>
+                </>
               )}
-              {ctas && (
-                <Reveal delay={220}>
-                  <div className="mt-9 flex flex-wrap gap-4">{ctas}</div>
-                </Reveal>
-              )}
-            </div>
-            <Reveal delay={180} className="min-w-0">
-              {visual}
-              <p className="mt-3 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3 text-right">
-                Illustrative — Meridian is a fictional target
-              </p>
+            </h1>
+          </Reveal>
+          <Reveal delay={140}>
+            <p className={`mt-6 text-[1.0625rem] leading-[1.65] ${light ? "text-ink-2" : "text-cream-2"} max-w-[40rem] mx-auto`}>{sub}</p>
+          </Reveal>
+          {status && (
+            <Reveal delay={200}>
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+                <Chip tone={status.tone}>{status.label}</Chip>
+                <span className={`text-small ${light ? "muted" : "night-muted"}`}>{status.note}</span>
+              </div>
             </Reveal>
-          </div>
+          )}
+          {ctas && (
+            <Reveal delay={220}>
+              <div className="mt-8 flex flex-wrap justify-center gap-4">{ctas}</div>
+            </Reveal>
+          )}
+          {/* the window — ~77% of the viewport, cropped mid-window at the
+              section floor, exactly the reference's bottom-cropped frame */}
+          <Reveal delay={260} className="min-w-0">
+            <p className={`mt-10 font-mono text-[0.625rem] tracking-[0.1em] uppercase ${light ? "text-ink-3" : "text-cream-3"}`}>
+              Illustrative — Meridian is a fictional target
+            </p>
+            <div className="mx-auto mt-3 w-full max-w-[1000px]">
+              <div className={`h-[420px] sm:h-[480px] lg:h-[520px] overflow-hidden [clip-path:inset(0_0_0_0)]`}>
+                {visual}
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
     );
   }
-  return (
-    <section className={`${paired ? "bg-dots-paper-wide" : "bg-dots-paper"} hairline-b`}>
-      <div className={`container-h ${paired ? "pt-20 lg:pt-28" : "pt-16 lg:pt-24"} pb-12 lg:pb-16`}>
-        <div className={`grid grid-cols-1 ${paired ? "lg:grid-cols-[minmax(0,1fr)_400px]" : "lg:grid-cols-[minmax(0,1fr)_360px]"} gap-12 lg:gap-16 items-start`}>
-          <div className="max-w-3xl min-w-0">
-            <Reveal>
-              <p className="kicker mb-6">{kicker}</p>
+  /* Chantier 135 — hub pages (solutions subpages): the reference's light
+     compact hero — left-aligned 64px/500 display, short subtext, a dither
+     ridge on the right edge, a hairline floor. */
+  if (paired) {
+    return (
+      <section className="bg-paper hairline-b relative overflow-hidden">
+        {/* the dither ridge — the light hero's floating object */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-0 top-0 h-full w-[46%] bg-dots-paper hidden lg:block"
+          style={{
+            maskImage: "linear-gradient(to top right, black 8%, transparent 58%)",
+            WebkitMaskImage: "linear-gradient(to top right, black 8%, transparent 58%)",
+            opacity: 0.55,
+          }}
+        />
+        <div className="container-h relative pt-12 lg:pt-16 pb-10 lg:pb-12">
+          <Reveal>
+            <p className="kicker mb-5">{kicker}</p>
+          </Reveal>
+          <Reveal delay={60}>
+            <h1 className="display-1 text-ink text-balance max-w-4xl">
+              {title}
+              {titleAccent && (
+                <>
+                  {" "}
+                  <span className="text-ink-3">{titleAccent}</span>
+                </>
+              )}
+            </h1>
+          </Reveal>
+          <Reveal delay={140}>
+            <p className="mt-6 text-[1.0625rem] leading-[1.65] text-ink-2 max-w-xl">{sub}</p>
+          </Reveal>
+          {status && (
+            <Reveal delay={200}>
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <Chip tone={status.tone}>{status.label}</Chip>
+                <span className="text-small muted">{status.note}</span>
+              </div>
             </Reveal>
-            <Reveal delay={60}>
-              <h1 className={paired ? "display-1-paired !text-[clamp(2.4rem,4.1vw,3.75rem)]" : "display-1"}>
-                {title}
-                {titleAccent && (
-                  <>
-                    <br />
-                    <span className="text-[#44403a]">{titleAccent}</span>
-                  </>
-                )}
-              </h1>
+          )}
+          {ctas && (
+            <Reveal delay={220}>
+              <div className="mt-8 flex flex-wrap gap-4">{ctas}</div>
             </Reveal>
-            <Reveal delay={140}>
-              <p className="mt-7 text-[1.125rem] leading-[1.65] text-ink-2 max-w-2xl">{sub}</p>
-            </Reveal>
-            {status && (
-              <Reveal delay={200}>
-                <div className="mt-8 flex flex-wrap items-center gap-3">
-                  <Chip tone={status.tone}>{status.label}</Chip>
-                  <span className="text-small muted">{status.note}</span>
-                </div>
-              </Reveal>
-            )}
-            {ctas && (
-              <Reveal delay={220}>
-                <div className="mt-9 flex flex-wrap gap-4">{ctas}</div>
-              </Reveal>
-            )}
-          </div>
-          {aside && <div className="hidden lg:block">{aside}</div>}
+          )}
         </div>
+      </section>
+    );
+  }
+  /* Chantier 135 — product pages without a window carry the same centered
+     hero grammar at the 90px scale; the tone follows the reference page. */
+  const lightStd = heroTone === "light";
+  return (
+    <section
+      className={`${lightStd ? "bg-paper" : "night bg-night"} relative overflow-hidden hairline-b`}
+    >
+      {!lightStd && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(760px 420px at 50% 64%, rgba(255,255,255,0.07), transparent 62%), radial-gradient(560px 340px at 10% 22%, rgba(255,255,255,0.045), transparent 58%)",
+          }}
+        />
+      )}
+      {lightStd && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-0 top-0 h-full w-[44%] bg-dots-paper hidden lg:block"
+          style={{
+            maskImage: "linear-gradient(to top right, black 6%, transparent 60%)",
+            WebkitMaskImage: "linear-gradient(to top right, black 6%, transparent 60%)",
+            opacity: 0.5,
+          }}
+        />
+      )}
+      <div className="container-h relative pt-12 lg:pt-16 pb-14 lg:pb-20 text-center">
+        <Reveal>
+          <p className="kicker mb-6">{kicker}</p>
+        </Reveal>
+        <Reveal delay={60}>
+          <h1 className={`display-xl ${lightStd ? "text-ink" : "text-cream"} text-balance mx-auto`}>
+            {title}
+            {titleAccent && (
+              <>
+                <br />
+                <span className={lightStd ? "text-ink-3" : "text-cream-2"}>{titleAccent}</span>
+              </>
+            )}
+          </h1>
+        </Reveal>
+        <Reveal delay={140}>
+          <p className={`mt-6 text-[1.0625rem] leading-[1.65] ${lightStd ? "text-ink-2" : "text-cream-2"} max-w-[40rem] mx-auto`}>{sub}</p>
+        </Reveal>
+        {status && (
+          <Reveal delay={200}>
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <Chip tone={status.tone}>{status.label}</Chip>
+              <span className={`text-small ${lightStd ? "muted" : "night-muted"}`}>{status.note}</span>
+            </div>
+          </Reveal>
+        )}
+        {ctas && (
+          <Reveal delay={220}>
+            <div className="mt-8 flex flex-wrap justify-center gap-4">{ctas}</div>
+          </Reveal>
+        )}
       </div>
     </section>
   );

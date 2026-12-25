@@ -76,8 +76,8 @@ export function ScatterField({
         const flick = motionOK ? 0.75 + 0.25 * Math.sin(t / 1400 + d.ph) : 1;
         ctx.globalAlpha = d.a * flick;
         ctx.fillStyle = d.acid
-          ? tone === "paper" ? "#8fae1d" : "#d4f34a"
-          : tone === "paper" ? "#4a453d" : "#c9c4b8";
+          ? tone === "paper" ? "#8fae1d" : "#ffffff"
+          : tone === "paper" ? "#3f3f46" : "#a1a1aa";
         ctx.fillRect(d.x, d.y, d.s, d.s);
       }
       ctx.globalAlpha = 1;

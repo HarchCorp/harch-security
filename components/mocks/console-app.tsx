@@ -333,7 +333,7 @@ export function ConsoleApp({ compact = false }: { compact?: boolean }) {
       {!compact && (
       <>
       <div className="hidden lg:block absolute -top-6 -right-5 z-10 h-float" aria-hidden="true">
-        <div className="night relative rounded-[3px] border border-nline bg-night-2 px-4 py-3 shadow-[0_20px_44px_-20px_rgba(21,20,18,0.6)]">
+        <div className="night relative rounded-[3px] border border-nline-2 bg-night-3 px-4 py-3 shadow-[0_24px_56px_-16px_rgba(0,0,0,0.65)]">
           <Corners />
           <p className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-cream-3">Open findings</p>
           <p className="font-display font-medium text-[1.75rem] text-cream leading-none mt-1">
@@ -353,8 +353,8 @@ export function ConsoleApp({ compact = false }: { compact?: boolean }) {
         </div>
       </div>
 
-      <div className="hidden lg:block absolute -bottom-8 -left-6 z-10 h-float" style={{ animationDelay: "-3.5s" }} aria-hidden="true">
-        <div className="night relative rounded-[3px] border border-nline bg-night-2 p-4 shadow-[0_20px_44px_-20px_rgba(21,20,18,0.6)] w-[290px]">
+      <div className="hidden lg:block absolute top-[188px] -left-14 z-10 h-float" style={{ animationDelay: "-3.5s" }} aria-hidden="true">
+        <div className="night relative rounded-[3px] border border-nline-2 bg-night-3 p-4 shadow-[0_24px_56px_-16px_rgba(0,0,0,0.65)] w-[260px]">
           <Corners />
           <div className="flex items-center gap-4">
             <CvssDial />

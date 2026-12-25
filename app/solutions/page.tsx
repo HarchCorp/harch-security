@@ -82,7 +82,7 @@ export default function SolutionsPage() {
                 </p>
               </Reveal>
               <Reveal delay={60}>
-                <h1 className="font-display font-medium text-[clamp(3.1rem,6.8vw,5.75rem)] leading-[1.0] tracking-[-0.03em] text-ink">
+                <h1 className="font-display font-medium text-[clamp(2.375rem,4.45vw,4rem)] leading-[1.07] tracking-[-0.035em] text-ink">
                   How would
                   <br />
                   they get in?

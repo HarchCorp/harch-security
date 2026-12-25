@@ -58,7 +58,7 @@ function ConsoleChip({
   children: React.ReactNode;
 }) {
   const map: Record<string, string> = {
-    proof: "text-acid-night border-[color-mix(in_srgb,#d4f34a_45%,transparent)] bg-[color-mix(in_srgb,#d4f34a_10%,transparent)]",
+    proof: "text-acid-night border-[color-mix(in_srgb,#ffffff_45%,transparent)] bg-[color-mix(in_srgb,#ffffff_10%,transparent)]",
     critical: "text-err-n border-[color-mix(in_srgb,#e08585_45%,transparent)] bg-[color-mix(in_srgb,#e08585_10%,transparent)]",
     high: "text-warn-n border-[color-mix(in_srgb,#e0a35c_45%,transparent)] bg-[color-mix(in_srgb,#e0a35c_12%,transparent)]",
     dropped: "text-cream-3 border-nline-2",
