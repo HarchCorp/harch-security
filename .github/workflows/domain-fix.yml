@@ -1,0 +1,84 @@
+name: Ops — production domain
+
+# Chantier 132 — moves the production domain harchsecurity.tech from the retired
+# `harch-security` project (broken edge routing, serving 404 since 2026-12-23)
+# onto the live `harchsecurity` project that the Git integration deploys on
+# every push to main. Idempotent, manual dispatch only, prints no secrets.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  domain:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
+      - name: Move harchsecurity.tech to the live project
+        run: |
+          set -uo pipefail
+          TOKEN="$VERCEL_TOKEN"
+          API="https://api.vercel.com"
+          AUTH="Authorization: Bearer $TOKEN"
+          CT="Content-Type: application/json"
+          DOMAIN="harchsecurity.tech"
+
+          echo "== projects =="
+          PROJECTS=$(curl -sS -H "$AUTH" "$API/v9/projects?limit=100")
+          OLD_ID=$(echo "$PROJECTS" | jq -r '.projects[] | select(.name=="harch-security") | .id')
+          NEW_ID=$(echo "$PROJECTS" | jq -r '.projects[] | select(.name=="harchsecurity") | .id')
+          echo "retired project: harch-security ($OLD_ID)"
+          echo "live project:    harchsecurity ($NEW_ID)"
+          if [ -z "$NEW_ID" ]; then echo "FATAL: live project not found"; exit 1; fi
+
+          list_ids () { curl -sS -H "$AUTH" "$API/v9/projects/$1/domains" | jq -r '.domains[] | "\(.name) verified=\(.verified // false)"'; }
+
+          for NAME in "$DOMAIN" "www.$DOMAIN"; do
+            echo ""
+            echo "== $NAME =="
+            echo "  on retired project:"; list_ids "$OLD_ID" | sed 's/^/    /'
+            echo "  on live project:";     list_ids "$NEW_ID" | sed 's/^/    /'
+
+            ON_NEW=$(curl -sS -H "$AUTH" "$API/v9/projects/$NEW_ID/domains" | jq -r --arg n "$NAME" '[.domains[]? | select(.name==$n)] | length')
+            ON_OLD=$(curl -sS -H "$AUTH" "$API/v9/projects/$OLD_ID/domains" | jq -r --arg n "$NAME" '[.domains[]? | select(.name==$n)] | length')
+
+            if [ "$ON_NEW" != "0" ]; then
+              echo "  $NAME already attached to the live project — nothing to do."
+              continue
+            fi
+
+            # apex: attach even if found on no project (DNS already points at Vercel).
+            # www: only move it if it was actually attached to the retired project.
+            if [ "$ON_OLD" == "0" ] && [ "$NAME" != "$DOMAIN" ]; then
+              echo "  $NAME not attached anywhere — leaving www alone."
+              continue
+            fi
+
+            if [ "$ON_OLD" != "0" ]; then
+              echo "  detaching $NAME from the retired project..."
+              curl -sS -X DELETE -H "$AUTH" "$API/v9/projects/$OLD_ID/domains/$NAME" -o /dev/null -w "    detach HTTP %{http_code}\n"
+            fi
+
+            echo "  attaching $NAME to the live project..."
+            ATT=$(curl -sS -X POST -H "$AUTH" -H "$CT" -d "{\"name\":\"$NAME\"}" "$API/v10/projects/$NEW_ID/domains")
+            ERR=$(echo "$ATT" | jq -r '.errorCode // empty')
+            if [ -n "$ERR" ]; then
+              echo "    v10 attach said: $ERR — retrying via v9..."
+              ATT=$(curl -sS -X POST -H "$AUTH" -H "$CT" -d "{\"domain\":\"$NAME\"}" "$API/v9/projects/$NEW_ID/domains")
+              ERR=$(echo "$ATT" | jq -r '.errorCode // empty')
+            fi
+            echo "    attach response: $(echo "$ATT" | jq -c '{name: (.name // .domain // "unknown"), verified, errorCode}' 2>/dev/null || echo "$ATT" | head -c 200)"
+          done
+
+          echo ""
+          echo "== final domains on the live project =="
+          list_ids "$NEW_ID" | sed 's/^/  /'
+
+          echo ""
+          echo "== probing https://$DOMAIN =="
+          for i in $(seq 1 12); do
+            CODE=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "https://$DOMAIN" || echo 000)
+            echo "  attempt $i: HTTP $CODE"
+            if [ "$CODE" = "200" ]; then break; fi
+            sleep 15
+          done

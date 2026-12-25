@@ -1,14 +1,14 @@
-name: Deploy harchsecurity.tech
+name: Deploy harchsecurity.tech (manual backup)
 
-# Chantier 125 — the production domain serves the Vercel project `harchsecurity`.
-# The repo cannot be Git-linked to that project until a GitHub login connection
-# is added to the Vercel account (dashboard-only action), so production deploys
-# go through this workflow: prebuilt CLI deploy on every push to main.
-# Secrets (set 2026-12-25): VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID.
+# Chantier 132 — the GitHub ↔ Vercel Git integration is now live: every push to
+# main auto-deploys and posts the "Vercel – harchsecurity" commit status, so
+# this prebuilt-CLI workflow is no longer the deploy path. It stays as a MANUAL
+# backup only: on the Vercel free plan the file-upload quota (api-upload-free,
+# 5000 requests / 24 h) made automated runs fail on every push (chantiers
+# 127 → 131) while burning quota and red X's on the commit history.
+# Run it only if the Git integration is unavailable — and mind the quota.
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:

@@ -113,14 +113,19 @@ the client — it stays even where it resembles a "default look".
 ## 7. Deployment workflow (never change it)
 
 Git identity: `Vitalcheffe <amineharchelkorane5@gmail.com>`, 100% commits GPG-signed.
-Signing: `export GNUPGHOME=/home/z/my-project/.gnupg` and
-`git config gpg.program ".../scripts/gpg-wrapper.sh"` (key 61036C13AF34C84F, verify
-"Good signature"). Push:
-`git push https://<PAT>@github.com/HarchCorp/harch-security.git main`
-Then poll `api.github.com/repos/HarchCorp/harch-security/commits/<sha>/status` until both
-Vercel projects report success; verify the new build live (marker grep on the deployment
-URL). Prod domain harchsecurity.tech must be attached in Vercel project settings by the
-owner (external action — remind if still 404).
+**The sandbox is recycled between sessions** — the signing key does not survive. Each
+session: generate a fresh key under `GNUPGHOME=/home/z/my-project/.gnupg`, register its
+public key via the PAT (`admin:gpg_key` scope, field `armored_public_key` — the account
+already carries one key per session), then `git config gpg.program
+"scripts/gpg-wrapper.sh"` + `user.signingkey` + `commit.gpgsign true`; verify "Good
+signature" with `git log --show-signatures`.
+Push with the PAT via `GIT_ASKPASS` (a script that reads the token from the
+environment) — never embed the token in a remote URL, argv or a file.
+After pushing, poll `api.github.com/repos/HarchCorp/harch-security/commits/<sha>/status`
+until `Vercel – harchsecurity` reports success (the Git integration auto-deploys every
+push to main — the CLI-deploy workflow is manual-only, free-plan upload quota), then
+verify the new build live on `https://harchsecurity.tech` (marker grep + viewport
+captures). Domain attachments are managed by the `Ops — production domain` workflow.
 
 ## 8. Reference behavior notes (live-browser findings)
 
@@ -191,6 +196,12 @@ docs/design/trident-behavior-notes.md in the repo.)
   ~13% cream on night is the legible-faint floor.
 - The reference's own site throws React #418 hydration errors — don't inherit anxiety
   from their console; clear yours and count fresh.
+- **THE CHANTIER-131 LESSON — the sandbox is recycled between sessions**: anything not
+  pushed to GitHub is destroyed. The 131 agent's three signed commits, its evidence
+  package and its .gnupg keyring were wiped with its sandbox; the SHAs 404 on GitHub and
+  the whole chantier had to be rebuilt. Rule: push every chantier the moment it is green;
+  keep evidence inside the repo (`qa/chantierNN/`) — never only in
+  /home/z/my-project/download/; re-create the signing key each session (see §7).
 
 ## 10. Chantier 128 — what shipped (the A→Z round)
 
