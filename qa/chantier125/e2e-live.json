@@ -1,0 +1,198 @@
+{
+ "summary": "38/38 pass, 0 vercel-only, 0 failures",
+ "results": {
+  "checks": [
+   {
+    "name": "GET /",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "GET /how-it-works",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "GET /platform",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "GET /platform/black-box",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "GET /platform/white-box",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "GET /platform/code-review",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "GET /platform/agents",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "GET /platform/cloud",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "GET /solutions",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "GET /solutions/enterprise",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "GET /solutions/security-teams",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "GET /solutions/engineering-teams",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "GET /solutions/startups",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "GET /writing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "GET /writing/the-offensive-turn",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "GET /writing/anatomy-of-an-idor",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "GET /writing/ssrf-the-door-to-your-cloud",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "GET /writing/dependency-confusion",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "GET /about",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "GET /status",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "GET /security",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "GET /contact",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "GET /guides",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "GET /legal/privacy",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "GET /legal/terms",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "GET /robots.txt",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "GET /sitemap.xml",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "GET /manifest.webmanifest",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "GET /opengraph-image",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "GET /writing/feed.xml",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "GET /api/lead",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "redirect /en",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "redirect /en/pricing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "redirect /fr",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "redirect /fr/scan",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "redirect /pqc-scan",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "lead API honeypot rejection",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "honesty: no certification/client claims",
+    "ok": true,
+    "detail": "'none yet' phrasing verified for SOC 2 mentions"
+   }
+  ],
+  "console_errors": 0
+ }
+}

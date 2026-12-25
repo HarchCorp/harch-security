@@ -33,10 +33,24 @@ integrations. All product mocks are labeled illustrative (Meridian is a fictiona
 
 ## Deployment
 
-Vercel auto-deploys from `main` (Next.js is auto-detected; `vercel.json` carries security headers
-and legacy `/en/*`, `/fr/*` redirects to `/`). Leads from `/contact` POST to `/api/lead`
-(honeypot + time-trap + caps), stored in Vercel Blob when `BLOB_READ_WRITE_TOKEN` is set —
-otherwise recorded in function logs, stated honestly in the response.
+The production domain `harchsecurity.tech` serves the Vercel project **`harchsecurity`**
+(created in chantier 125, 2026-12-25, after the v2 promotion broke the previous project's
+edge routing beyond API repair — full forensic in `qa/chantier125/QA-REPORT-125.md`).
+
+- **Push to `main` → GitHub Actions deploys** (`.github/workflows/deploy.yml`):
+  `vercel pull` → `vercel build --prod` → `vercel deploy --prebuilt --prod`.
+- `.vercelignore` keeps the retired v1 stack (Python `api/`, `content/`, `site/`, …) out of
+  every deployment. Without it Vercel zero-config builds the v1 Python functions and mounts
+  them at `/api/*`, hijacking the v2 routes — this was live for a few hours on 2026-12-25.
+- The repo cannot be Git-linked to the `harchsecurity` project until a GitHub login
+  connection is added to the Vercel account (dashboard → Settings → Login Methods); the
+  Actions workflow covers deploys in the meantime.
+- The old `harch-security` project keeps the Git integration and still builds — it serves nothing.
+
+`vercel.json` carries security headers and legacy `/en/*`, `/fr/*` redirects to `/`.
+Leads from `/contact` POST to `/api/lead` (honeypot + time-trap + caps), stored in Vercel
+Blob when `BLOB_READ_WRITE_TOKEN` is set — otherwise recorded in function logs, stated
+honestly in the response.
 
 ## Reset references — do not delete
 

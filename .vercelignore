@@ -1,2 +1,30 @@
-# No exclusions — the build (site/src/harch/build_site.py) needs full repo access.
-# Output goes to dist/ so source files never reach the deployment.
+# Chantier 125 — the v2 deployment ships ONLY what the Next.js app needs.
+#
+# History: with no exclusions, Vercel zero-config detected the retired v1
+# Python stack (api/*.py + pyproject.toml) and built its serverless functions,
+# mounting them at /api/scan, /api/report and /api/lead — hijacking the v2
+# routes on production (found live on harchsecurity.tech, 2026-12-25).
+#
+# Everything below stays in git for history and reference; it just never
+# reaches a deployment again. Nothing the v2 app imports lives in these
+# paths (v2 content lives in lib/content/, assets in public/).
+
+# retired v1 product stack — the hijack culprits
+/api
+/content
+/site
+/data
+/pyproject.toml
+/uv.lock
+/.python-version
+
+# canonical brand source (served copies live in public/brand)
+/brand
+
+# engineering docs, QA evidence, tooling — never runtime dependencies
+/docs
+/qa
+/scripts
+
+# state files (100+ KB of internal history)
+/*.md

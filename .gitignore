@@ -80,3 +80,4 @@ core
 # les gagnants vivent dans site/src/harch/assets/ avec leur manifeste)
 qa/chantier112/research/raw/
 qa/chantier112/research/raw-video/
+.env*
