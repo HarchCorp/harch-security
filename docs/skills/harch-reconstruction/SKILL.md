@@ -173,3 +173,57 @@ docs/design/trident-behavior-notes.md in the repo.)
   public repo — no competitor imagery on GitHub). Text notes only in the repo.
 - Console buffer accumulates across reloads: `agent-browser console --clear` before
   counting fresh errors.
+- `agent-browser eval` shares one JS context per page — wrap probe scripts in IIFEs or
+  `const` re-declaration throws.
+- `next start` spawns a process named `next-server (v1…)` — `pkill -f "next start"` does
+  NOT kill it. Find the pid with `ss -tlnp | grep <port>` and `kill` it, or a stale server
+  serves the old build and you chase ghosts.
+- Viewport-based breakpoints (sm:/lg:) inside component mocks break when the mock is
+  placed in a narrow column (product-hero visual): the homepage-wide layout activates
+  inside a 600px container. Long-term fix: container queries. Chantier-128 workaround:
+  `compact` prop + tighter paddings + hero scale `display-1-paired` (56px class, matching
+  the reference's product-hero scale).
+- Ambient canvas art must be probed, not trusted: "paints" ≠ "visible" (alpha too low,
+  below the fold, or washed out by an overlay gradient). Probe with getImageData AND
+  check element rects vs viewport, then VLM the capture.
+- ASCII/character art legibility: uniform density beats gradient ramps at low opacity
+  (sparse top rows make letterforms collapse); vertically double pixels for presence;
+  ~13% cream on night is the legible-faint floor.
+- The reference's own site throws React #418 hydration errors — don't inherit anxiety
+  from their console; clear yours and count fresh.
+
+## 10. Chantier 128 — what shipped (the A→Z round)
+
+Live-browser investigation (evidence: /home/z/my-project/qa-trident-ref/, 64 captures +
+keyframes/tokens/widgets JSON) → behavior notes at docs/design/trident-behavior-notes.md.
+Shipped on top of 127:
+- `components/fx/signal-field.tsx` — ambient hero canvas (3 layered ink sine-bands +
+  halftone crest cells + drifting acid live cells; rAF, offscreen/visibility pause,
+  reduced-motion static frame). Baselines 0.55/0.65/0.76 so crests show at first paint.
+- Kill-chain 2.0: stepped circuit route, per-step MOVING corner brackets (SVG g with CSS
+  transform transition), flaw ignition (red scatter squares + radial glow), 4-column
+  auto-advancing stepper (mobile keeps vertical), artifact panel below.
+- Product pages: PageHero `visual` variant (paired headline+machine at 56px scale) with
+  per-mock compact modes; sticky scroll-spy tours (`components/platform/tour.tsx`) with
+  overlay chips + corner framing; per-stop honest status chips.
+- How-it-works: sticky left step column + tick-strip rail + scroll-synced panels
+  (`components/how-it-works/journey.tsx`); RetestLedger + MiniTermCover extracted to
+  `components/mocks/` for reuse.
+- Chrome: tone-aware header (`data-tone` + scroll probe), live Lockup sweep on mount,
+  mega-menu proof-sheet context art (rows pop in), Ask-AI footer tiles with honest
+  prefilled prompts, ASCII dot-matrix wordmark (`components/fx/ascii-wordmark.tsx`).
+- Writing index: featured dark card + typed terminal covers everywhere.
+- AdvanceBar now holds full-width when pinned (was vanishing).
+
+Ship record: commit f536850 (GPG Good signature, Vitalcheffe), pushed, both Vercel
+projects success, verified live on https://harchsecurity.tech (console + Ask-AI markers,
+HTTP 200). E2E 32/37 (0 fail), 0 console/hydration errors, 0 overflow, both viewports.
+
+## 11. Where Harch already EXCEEDS the reference (do not level down)
+
+- The console mock is ALIVE at rest (typing line, blinking dots, progress bars) — the
+  reference's hero mock is static until scrolled.
+- Honesty system: fictional-target captions, "The Bar" protocol diagram instead of a
+  benchmark scoreboard, pre-pilot status chips everywhere, Ask-AI prompts that ask for
+  what exists vs planned.
+- Header/nav legibility (VLM-judged better than the reference's blue-on-blue).
