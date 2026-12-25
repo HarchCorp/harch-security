@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Btn, Chip, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
+import { ScatterField } from "@/components/fx/scatter-field";
 
 /* Shared building blocks for marketing pages. */
 
@@ -31,8 +32,8 @@ export function PageHero({
     return (
       <section className="bg-dots-paper hairline-b relative overflow-hidden">
         <div className="container-h relative pt-12 lg:pt-16 pb-10 lg:pb-12">
-          <div className="grid lg:grid-cols-[1fr_1.35fr] gap-12 lg:gap-14 items-center">
-            <div className="max-w-3xl">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.35fr] gap-12 lg:gap-14 items-center">
+            <div className="max-w-3xl min-w-0">
               <Reveal>
                 <p className="kicker mb-6">{kicker}</p>
               </Reveal>
@@ -78,8 +79,8 @@ export function PageHero({
   return (
     <section className="bg-dots-paper hairline-b">
       <div className="container-h pt-16 lg:pt-24 pb-14 lg:pb-20">
-        <div className="grid lg:grid-cols-[minmax(0,1fr)_360px] gap-12 lg:gap-16 items-start">
-          <div className="max-w-3xl">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_360px] gap-12 lg:gap-16 items-start">
+          <div className="max-w-3xl min-w-0">
             <Reveal>
               <p className="kicker mb-6">{kicker}</p>
             </Reveal>
@@ -270,6 +271,8 @@ export function ClosingCta({
      a missed observer transition left it as an empty dark band). */
   return (
     <section className="night bg-night relative overflow-hidden">
+      {/* the particle field — every closing band breathes (chantier 129) */}
+      <ScatterField tone="night" />
       <div className="container-h py-20 lg:py-28 text-center relative">
           <h2 className="display-2 text-cream max-w-3xl mx-auto">
             {title}

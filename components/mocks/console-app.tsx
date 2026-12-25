@@ -9,6 +9,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Corners } from "@/components/fx/corners";
 import { useTypewriter, useMotionOK } from "@/components/fx/typewriter";
+import { CountUp } from "@/components/fx/count-up";
 
 const AGENT_LOG = [
   "agent: enumerating checkout.meridian.shop → 214 endpoints mapped",
@@ -248,7 +249,7 @@ export function ConsoleApp({ compact = false }: { compact?: boolean }) {
                   <div>
                     <p className="font-mono text-[0.625rem] tracking-[0.14em] uppercase text-ink-3">Open findings</p>
                     <p className={`font-display font-medium ${compact ? "text-[1.75rem]" : "text-[2.25rem]"} leading-none mt-1.5`}>
-                      02 <span className="font-mono text-[0.6875rem] text-ink-3 font-normal tracking-[0.08em] uppercase ml-1">across 05 assets</span>
+                      <CountUp to={2} pad={2} dur={950} /> <span className="font-mono text-[0.6875rem] text-ink-3 font-normal tracking-[0.08em] uppercase ml-1">across 05 assets</span>
                     </p>
                   </div>
                   <p className="font-mono text-[0.625rem] text-ink-3">↓ 12 closed / 30 days</p>

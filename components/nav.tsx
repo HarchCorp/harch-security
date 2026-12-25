@@ -282,7 +282,7 @@ export function Navbar() {
 
   return (
     <>
-      <header ref={headerRef} data-tone={tone} className="site-header sticky top-0 z-50 bg-paper/95 backdrop-blur-sm hairline-b">
+      <header ref={headerRef} data-tone={tone} className={`site-header sticky top-0 z-50 backdrop-blur-sm ${tone === "night" ? "bg-night/95 border-b border-nline" : "bg-paper/95 hairline-b"}`}>
         <div className="container-h flex h-[68px] items-center justify-between gap-6">
           <Link href="/" aria-label="Harch Security — home" className="flex items-center gap-3 shrink-0">
             <Lockup height={26} tone={tone === "night" ? "cream" : "ink"} live />

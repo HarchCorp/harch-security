@@ -13,6 +13,7 @@ import { Tour, type TourItem } from "@/components/platform/tour";
 import { Btn, Chip, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { ScanReport } from "@/components/mocks/scan-report";
+import { CodeToCloud } from "@/components/mocks/code-to-cloud";
 import { Terminal } from "@/components/mocks/terminal";
 import { FindingDetail } from "@/components/mocks/finding-detail";
 
@@ -84,12 +85,11 @@ const LINEAGE = [
     title: "The workload",
     text: "ECS task checkout-7f3b — what actually serves it in production.",
   },
-];
-
-const LINEAGE_MOCK: [string, string][] = [
-  ["the line", "src/api/orders.ts:41"],
-  ["the change", "PR #482 · merged 11 days ago"],
-  ["the workload", "ECS task checkout-7f3b"],
+  {
+    n: "04",
+    title: "Where it's declared",
+    text: "terraform/services.tf — the file the proposed fix lands in, so infra owns the cut.",
+  },
 ];
 
 const GUIDES = [
@@ -297,26 +297,8 @@ export default function WhiteBoxPage() {
                 </div>
               ))}
             </div>
-            <Reveal delay={160} className="lg:sticky lg:top-24">
-              <div className="panel p-6 sm:p-7">
-                <p className="kicker kicker-acid mb-5">Lineage — as the queue holds it</p>
-                <div className="flex flex-col font-mono text-[0.75rem]">
-                  {LINEAGE_MOCK.map(([k, v]) => (
-                    <div key={k} className="flex flex-wrap justify-between gap-x-6 gap-y-1 py-3 border-t border-nline">
-                      <span className="text-cream-3">{k}</span>
-                      <span className="text-cream text-right break-words">{v}</span>
-                    </div>
-                  ))}
-                  <p className="py-3 border-t border-nline text-cream-3">
-                    fix routed to the team that owns the surface
-                  </p>
-                </div>
-                <p className="mt-5 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
-                  Illustrative — Meridian is a fictional target
-                </p>
-              </div>
-            </Reveal>
           </div>
+          <CodeToCloud className="mt-12" />
         </div>
       </section>
 

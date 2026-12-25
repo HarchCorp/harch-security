@@ -15,6 +15,8 @@ import { Reveal } from "@/components/reveal";
 import { ConsoleApp } from "@/components/mocks/console-app";
 import { Terminal } from "@/components/mocks/terminal";
 import { FindingDetail } from "@/components/mocks/finding-detail";
+import { SetupWizard } from "@/components/mocks/setup-wizard";
+import { ExploitProof } from "@/components/mocks/exploit-proof";
 
 /* ============================================================================
    /platform/black-box — the live application, attacked from the outside.
@@ -73,44 +75,7 @@ const SETUP = [
   },
 ];
 
-const RUN_CONFIG = `new run · target: checkout.meridian.shop
-auth          staging (vaulted)
-rate ceiling  60 req/min
-forbidden     destructive actions
-stop          on scope breach`;
 
-const EXPLOIT_CLASSES = [
-  {
-    n: "01",
-    title: "IDOR & broken object-level authz",
-    line: "GET /api/v1/orders/:id — any session",
-  },
-  {
-    n: "02",
-    title: "Tenant isolation",
-    line: "GET /api/v1/invoices/:id — orgId never checked",
-  },
-  {
-    n: "03",
-    title: "Privilege escalation",
-    line: "PATCH /api/v1/users/12 — role field accepted",
-  },
-  {
-    n: "04",
-    title: "Authentication bypass",
-    line: "POST /auth/reset — token works twice",
-  },
-  {
-    n: "05",
-    title: "Business-logic flaws",
-    line: "checkout total trusted from the client",
-  },
-  {
-    n: "06",
-    title: "REST & GraphQL surfaces",
-    line: "introspection returns hidden mutations",
-  },
-];
 
 const GUIDES = [
   {
@@ -280,22 +245,19 @@ export default function BlackBoxPage() {
             accent="Authorized in minutes, in writing."
             sub="Scope, access, rules, check — four steps, all of them enforced by the harness, none of them a PDF."
           />
-          <div className="grid lg:grid-cols-[1.15fr_1fr] gap-10 items-start">
+          <div className="grid lg:grid-cols-[1fr_1.25fr] gap-10 items-start">
             <div className="hairline-t">
               {SETUP.map((s) => (
                 <div key={s.n} className="hairline-b">
                   <FeatureRow n={s.n} title={s.title} text={s.text} />
                 </div>
               ))}
+              <p className="pt-6 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3 max-w-sm leading-relaxed">
+                Walk the wizard on the right — the same four gates, operable.
+              </p>
             </div>
             <Reveal delay={140} className="lg:sticky lg:top-24">
-              <div className="panel-raised p-6">
-                <p className="kicker mb-4">Run config — enforced by the harness</p>
-                <pre className="code-block text-[0.75rem]">{RUN_CONFIG}</pre>
-                <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
-                  Illustrative — Meridian is a fictional target
-                </p>
-              </div>
+              <SetupWizard />
             </Reveal>
           </div>
         </div>
@@ -311,21 +273,8 @@ export default function BlackBoxPage() {
             accent="not a wall of maybes."
             sub="Scanners match signatures. Attackers — and Harch's agents — exploit intent. The difference is the classes below."
           />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {EXPLOIT_CLASSES.map((c, i) => (
-              <Reveal key={c.n} delay={i * 60}>
-                <div className="panel p-5 h-full">
-                  <p className="font-mono text-[0.6875rem] text-cream-3 mb-3">{c.n}</p>
-                  <p className="font-display text-[1.0625rem] text-cream mb-3">{c.title}</p>
-                  <p className="font-mono text-[0.6875rem] text-cream-3 leading-relaxed">{c.line}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <ExploitProof className="!gap-4" />
           <Reveal delay={220}>
-            <p className="mt-6 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
-              Flavor lines are illustrative — Meridian is a fictional target
-            </p>
             <p className="mt-4 text-body muted-2 max-w-2xl">
               Signatures find these after someone writes them down. Intent finds them the day they ship.
             </p>

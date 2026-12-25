@@ -63,9 +63,9 @@ export function FourWays() {
   };
 
   return (
-    <div ref={hostRef} className="grid lg:grid-cols-[1fr_1.25fr] gap-8 items-start">
+    <div ref={hostRef} className="grid grid-cols-1 lg:grid-cols-[1fr_1.25fr] gap-8 items-start">
       {/* accordion */}
-      <div className="hairline-t">
+      <div className="hairline-t min-w-0">
         {WAYS.map((w, i) => (
           <div key={w.n} className="hairline-b">
             <button

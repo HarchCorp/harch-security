@@ -214,7 +214,12 @@
     display:inline-flex;align-items:center;gap:.4375rem;
     font-family:var(--font-mono);font-weight:500;font-size:var(--text-micro);
     letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;
+    max-width:100%;
     padding:.25rem .5rem;border:1px solid;border-radius:2px;
+  }
+  /* a chip longer than its row wraps gracefully instead of poking out */
+  @media (max-width:420px){
+    .chip{white-space:normal;line-height:1.5}
   }
   .chip-dot{width:5px;height:5px;border-radius:50%;background:currentColor;flex:none}
   .chip-proof{background:color-mix(in srgb,var(--color-acid) 16%,transparent);border-color:color-mix(in srgb,var(--color-acid) 45%,transparent);color:#4d6407}
@@ -455,9 +460,91 @@ html.js .h-glint{opacity:0}
 html.js .is-in .h-glint{opacity:1;animation:h-glint 5.4s var(--ease-harch) .8s 2}
 /* advance bar — re-mounts per step via key prop */
 .h-advance{transform-origin:left;animation:h-advance var(--adur,7s) linear forwards}
+
+/* --------------------------------------------------------------------------
+   4b. ARMED CHOREOGRAPHY (chantier 129 — scroll-triggered multi-element plays)
+   <Arm> adds data-armed when it enters the viewport; children with arm-*
+   classes play once, staggered by --ai (index). End state = resting layout.
+   -------------------------------------------------------------------------- */
+@keyframes arm-pop{0%{opacity:0;transform:scale(.55)}62%{opacity:1;transform:scale(1.18)}100%{opacity:1;transform:scale(1)}}
+@keyframes arm-rise{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:none}}
+@keyframes arm-slide{0%{opacity:0;transform:translateX(var(--adx,34px))}100%{opacity:1;transform:none}}
+@keyframes arm-settle{0%{opacity:0;transform:translate3d(0,var(--afrom,26px),0)}38%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes arm-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes arm-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes arm-dot{0%{opacity:0;transform:translate3d(0,var(--aride,40px),0)}32%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes arm-lit{from{opacity:0}to{opacity:1}}
+@keyframes arm-join{0%{fill:var(--color-ink);opacity:.25}55%{fill:var(--color-ink);opacity:1}100%{opacity:1}}
+@keyframes arm-dash{from{stroke-dashoffset:var(--alen,220)}to{stroke-dashoffset:0}}
+@keyframes arm-count{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* wire: draws a dashed connector from 0 */
+html.js [data-armed] .arm-pop{opacity:0;animation:arm-pop .62s var(--ease-harch) forwards;animation-delay:calc(var(--ai,0)*var(--astep,85ms) + var(--abase,0ms))}
+html.js [data-armed] .arm-rise{opacity:0;animation:arm-rise .6s var(--ease-harch) forwards;animation-delay:calc(var(--ai,0)*var(--astep,85ms) + var(--abase,0ms))}
+html.js [data-armed] .arm-slide{opacity:0;animation:arm-slide .6s var(--ease-harch) forwards;animation-delay:calc(var(--ai,0)*var(--astep,85ms) + var(--abase,0ms))}
+html.js [data-armed] .arm-settle{opacity:0;animation:arm-settle .68s var(--ease-harch) forwards;animation-delay:calc(var(--ai,0)*var(--astep,85ms) + var(--abase,0ms))}
+html.js [data-armed] .arm-grow{transform:scaleY(0);transform-origin:bottom;animation:arm-grow .7s var(--ease-harch) forwards;animation-delay:calc(var(--ai,0)*var(--astep,85ms) + var(--abase,0ms))}
+html.js [data-armed] .arm-wipe{clip-path:inset(0 100% 0 0);animation:arm-wipe .8s var(--ease-harch) forwards;animation-delay:calc(var(--ai,0)*var(--astep,85ms) + var(--abase,0ms))}
+html.js [data-armed] .arm-dot{opacity:0;animation:arm-dot .66s var(--ease-harch) forwards;animation-delay:calc(var(--ai,0)*var(--astep,85ms) + var(--abase,0ms))}
+html.js [data-armed] .arm-lit{opacity:0;animation:arm-lit .5s ease-out forwards;animation-delay:calc(var(--ai,0)*var(--astep,85ms) + var(--abase,0ms))}
+html.js [data-armed] .arm-join{animation:arm-join .7s var(--ease-harch) forwards;animation-delay:calc(var(--ai,0)*var(--astep,85ms) + var(--abase,0ms))}
+html.js [data-armed] .arm-dash{stroke-dasharray:var(--alen,220);stroke-dashoffset:var(--alen,220);animation:arm-dash .9s var(--ease-harch) forwards;animation-delay:calc(var(--ai,0)*var(--astep,85ms) + var(--abase,0ms))}
+html.js [data-armed] .arm-count{opacity:0;animation:arm-count .5s var(--ease-harch) forwards;animation-delay:calc(var(--ai,0)*var(--astep,85ms) + var(--abase,0ms))}
+/* no-js / pre-arm: hidden only when js armed classes are active */
+html.js .arm-pre{opacity:0}
+html.js [data-armed] .arm-pre{opacity:1}
+
+/* --------------------------------------------------------------------------
+   4c. MOCK TABS (chantier 129 — operable software surfaces)
+   Real <button role="tab"> widgets inside simulated windows.
+   -------------------------------------------------------------------------- */
+.mtab-row{display:flex;gap:2px;border-bottom:1px solid var(--sep);overflow-x:auto;scrollbar-width:none}
+.mtab-row::-webkit-scrollbar{display:none}
+.mtab{position:relative;flex:none;font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.06em;
+  text-transform:uppercase;padding:.55rem .85rem;color:var(--tab-dim);background:none;border:0;
+  cursor:pointer;transition:color 180ms var(--ease-harch)}
+.mtab::after{content:"";position:absolute;left:.5rem;right:.5rem;bottom:-1px;height:2px;background:var(--tab-accent,var(--color-ink));
+  transform:scaleX(0);transform-origin:left;transition:transform .28s var(--ease-harch)}
+.mtab[aria-selected="true"]{color:var(--tab-lit,var(--color-ink))}
+.mtab[aria-selected="true"]::after{transform:scaleX(1)}
+.mtab:focus-visible{outline:2px solid var(--tab-accent,var(--color-ink));outline-offset:-2px}
+.mpanel{animation:h-swap-in .38s var(--ease-harch)}
+@media (prefers-reduced-motion:reduce){.mpanel{animation:none}}
+
+/* delta chip bar — the run-over-run ledger (new / fixed / still there …) */
+.deltabar{display:flex;flex-wrap:wrap;gap:2px}
+.deltabar .dchip{font-family:var(--font-mono);font-size:.5625rem;letter-spacing:.08em;text-transform:uppercase;
+  padding:.3rem .55rem;display:inline-flex;gap:.4rem;align-items:center;border:1px solid transparent;
+  border-radius:2px;cursor:pointer;background:none;color:var(--tab-dim);transition:color 160ms var(--ease-harch),border-color 160ms var(--ease-harch),background-color 160ms var(--ease-harch)}
+.deltabar .dchip b{font-weight:500}
+.deltabar .dchip[aria-pressed="true"]{color:var(--tab-lit);border-color:var(--tab-accent);background:var(--tab-hi,transparent)}
+.deltabar .dchip:focus-visible{outline:2px solid var(--tab-accent);outline-offset:1px}
+
+/* step dots — wizard / pipeline states */
+.sdot{width:9px;height:9px;border-radius:2px;border:1.5px solid var(--tab-dim);display:inline-block;transition:border-color 200ms var(--ease-harch),background-color 200ms var(--ease-harch)}
+.sdot[data-s="done"]{background:var(--tab-accent);border-color:var(--tab-accent)}
+.sdot[data-s="live"]{border-color:var(--tab-accent);animation:h-blink 1.6s var(--ease-harch) infinite}
+.sdot[data-s="todo"]{opacity:.5}
+
+/* card hover lift — hover-capable pointers only */
+@media (hover:hover) and (pointer:fine){
+  .lift{transition:transform .32s var(--ease-harch),box-shadow .32s var(--ease-harch),border-color .32s var(--ease-harch)}
+  .lift:hover{transform:translateY(-3px);box-shadow:0 18px 36px -18px rgba(26,24,21,.28)}
+  .night .lift:hover{box-shadow:0 18px 36px -16px rgba(0,0,0,.6)}
+}
+
+/* orbit — the mcp protocol diagram: ring drifts, pulse travels (SMIL) */
+.orbit-ring{transform-box:view-box;transform-origin:50% 50%;animation:h-spin 64s linear infinite}
+@media (prefers-reduced-motion:reduce){.orbit-ring{animation:none!important}}
+
 @media (prefers-reduced-motion:reduce){
   .h-rise,.h-rise-sm,.h-pop,.h-swap,.h-ripple,.h-ping,.h-blink,.h-breathe,.h-float,.h-comet,
   .h-segfill,.h-marquee,.h-spin,.h-glint,.h-advance{animation:none!important;opacity:1!important;transform:none!important}
   html.js .h-type,html.js .h-type-loop{clip-path:inset(0 0 0 0);animation:none!important}
   .h-segfill{width:92%!important}
+  html.js [data-armed] .arm-pop,html.js [data-armed] .arm-rise,html.js [data-armed] .arm-slide,
+  html.js [data-armed] .arm-settle,html.js [data-armed] .arm-grow,html.js [data-armed] .arm-wipe,
+  html.js [data-armed] .arm-dot,html.js [data-armed] .arm-lit,html.js [data-armed] .arm-join,
+  html.js [data-armed] .arm-dash,html.js [data-armed] .arm-count{animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important;stroke-dashoffset:0!important}
+  html.js .arm-pre{opacity:1!important}
+  .sdot[data-s="live"]{animation:none!important}
 }

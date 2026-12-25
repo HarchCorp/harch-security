@@ -13,6 +13,8 @@ import { Tour, type TourItem } from "@/components/platform/tour";
 import { Chip, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { CloudGraph } from "@/components/mocks/cloud-graph";
+import { AttackPath } from "@/components/mocks/attack-path";
+import { ScannersOneList } from "@/components/mocks/scanners-one-list";
 import { Terminal } from "@/components/mocks/terminal";
 import cloudAttackPaths from "@/lib/content/articles/cloud-attack-paths";
 import choosingAnAiPentestVendor from "@/lib/content/articles/choosing-an-ai-pentest-vendor";
@@ -102,21 +104,6 @@ const FAQ = [
   },
 ];
 
-/* ------------------------------------------------------- illustrative svg -- */
-
-const NODES = [
-  { x: 0, label: "internet", sub: "unauthenticated", tone: "base" },
-  { x: 175, label: "public endpoint", sub: "checkout.meridian.shop", tone: "base" },
-  { x: 350, label: "SSRF", sub: "open fetch · checkout-web", tone: "base" },
-  { x: 525, label: "instance role", sub: "deploy role", tone: "acid" },
-  { x: 700, label: "customer exports", sub: "s3://meridian-exports", tone: "err" },
-] as const;
-
-const NODE_W = 140;
-const NODE_H = 62;
-const NODE_Y = 56;
-const MID_Y = NODE_Y + NODE_H / 2;
-
 /* ------------------------------------------------- the tour — three stops -- */
 
 const TOUR: TourItem[] = [
@@ -191,7 +178,7 @@ export default function CloudPage() {
           label: "Planned",
           note: "The cloud graph is designed; it ships after the core attack loop proves out.",
         }}
-        visual={<CloudGraph />}
+        visual={<AttackPath />}
       />
 
       {/* the window — the graph as the console holds it */}
@@ -227,96 +214,7 @@ export default function CloudPage() {
             sub="Thousands of standalone misconfigurations can't tell you what to fix first. A verified path can: cut at the choke point and the whole route dies."
           />
 
-          {/* illustrative attack path */}
-          <Reveal delay={120}>
-            <div className="night border border-nline bg-night rounded-[3px] overflow-hidden">
-              <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 border-b border-nline font-mono">
-                <p className="text-[0.6875rem] text-cream-3">
-                  attack path — internet → customer exports · 4 hops
-                </p>
-                <Chip tone="proof" dot={false}>✓ verified against live policy</Chip>
-              </div>
-              <div className="overflow-x-auto">
-                <svg
-                  viewBox="-16 0 872 148"
-                  className="w-full min-w-[720px]"
-                  role="img"
-                  aria-label="Attack path from internet to customer exports, with the instance role as choke point"
-                >
-                  {/* connectors */}
-                  {NODES.slice(0, -1).map((n) => (
-                    <g key={n.x}>
-                      <line
-                        x1={n.x + NODE_W + 7}
-                        y1={MID_Y}
-                        x2={n.x + NODE_W + 28}
-                        y2={MID_Y}
-                        stroke="#4a453d"
-                        strokeWidth="1.2"
-                      />
-                      <path
-                        d={`M ${n.x + NODE_W + 23} ${MID_Y - 3.5} L ${n.x + NODE_W + 29} ${MID_Y} L ${n.x + NODE_W + 23} ${MID_Y + 3.5}`}
-                        fill="none"
-                        stroke="#4a453d"
-                        strokeWidth="1.2"
-                      />
-                    </g>
-                  ))}
-                  {/* choke point callout */}
-                  <line x1={595} y1={34} x2={595} y2={NODE_Y - 3} stroke="#d4f34a" strokeWidth="1" strokeDasharray="3 3" />
-                  <text
-                    x={595}
-                    y={26}
-                    textAnchor="middle"
-                    fontSize="10"
-                    fill="#d4f34a"
-                    fontFamily="var(--font-mono)"
-                    letterSpacing="0.5"
-                  >
-                    choke point: instance role
-                  </text>
-                  {/* nodes */}
-                  {NODES.map((n) => (
-                    <g key={n.label}>
-                      <rect
-                        x={n.x}
-                        y={NODE_Y}
-                        width={NODE_W}
-                        height={NODE_H}
-                        rx="3"
-                        fill="#1b1917"
-                        stroke={n.tone === "acid" ? "#d4f34a" : n.tone === "err" ? "#e08585" : "#333028"}
-                        strokeWidth={n.tone === "base" ? 1 : 1.4}
-                      />
-                      <text
-                        x={n.x + NODE_W / 2}
-                        y={NODE_Y + 28}
-                        textAnchor="middle"
-                        fontSize="12"
-                        fill="#f3f1ec"
-                        fontFamily="var(--font-mono)"
-                      >
-                        {n.label}
-                      </text>
-                      <text
-                        x={n.x + NODE_W / 2}
-                        y={NODE_Y + 46}
-                        textAnchor="middle"
-                        fontSize="8.5"
-                        fill="#948e83"
-                        fontFamily="var(--font-mono)"
-                      >
-                        {n.sub}
-                      </text>
-                    </g>
-                  ))}
-                </svg>
-              </div>
-            </div>
-            <p className="mt-3 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
-              Illustrative — Meridian is a fictional target
-            </p>
-          </Reveal>
+          <ScannersOneList />
         </div>
       </section>
 

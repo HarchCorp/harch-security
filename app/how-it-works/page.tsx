@@ -126,7 +126,7 @@ export default function HowItWorks() {
         sub="Harch's agents are being built to map what you own, attack it like a real adversary, prove what they find, hand you the fix, and retest until the door is actually shut. No step is skipped, and none is taken on faith."
         status={{
           tone: "neutral",
-          label: "Pre-pilot — the loop is in active development",
+          label: "Pre-pilot — in active development",
           note: "This page describes how every engagement will run; the status page tracks what exists today.",
         }}
         ctas={

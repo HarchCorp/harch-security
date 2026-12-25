@@ -73,12 +73,14 @@ export function Tour({ items }: { items: TourItem[] }) {
   };
 
   return (
-    <div className="grid lg:grid-cols-[260px_1fr] gap-12 items-start">
-      {/* the rail — scroll-spy stops (horizontal strip below lg) */}
-      <div className="self-start lg:sticky lg:top-28">
+    <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-12 items-start">
+      {/* the rail — scroll-spy stops (horizontal strip below lg; min-w-0 so the
+          nowrap buttons never force the mobile grid track wider than the
+          viewport — they scroll inside the rail instead) */}
+      <div className="self-start lg:sticky lg:top-28 min-w-0 w-full">
         <nav aria-label="Product tour">
           <p className="kicker mb-4 hidden lg:block">The tour</p>
-          <ol className="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible -mx-1 px-1">
+          <ol className="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible -mx-1 px-1 max-w-full">
             {items.map((it, i) => {
               const isActive = it.id === active;
               return (

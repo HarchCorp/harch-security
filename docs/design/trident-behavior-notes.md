@@ -86,3 +86,76 @@ implements its own original assets, copy and visuals in every case.
 4. Product pages: hero mock windows + sticky scroll-spy tours with overlay chips.
 5. How-it-works: sticky step journey with tick-strip rail.
 6. Writing index: featured card + typing terminal covers + meta chips.
+
+---
+
+## Chantier 129 — the second deep investigation (all pages, operability focus)
+
+Method upgrade: a scripted `r129_probe` (Playwright) captured every page at 1440×900 —
+scroll-through captures, hover/click probes, and a JSON behavior profile (keyframes,
+`:hover` transform rules, sticky elements, canvases, SMIL, tab/accordion inventory).
+Verified against live VLM reviews of both sites.
+
+### The decisive findings
+
+1. **The reference product pages are quiet AT REST (0–1 running animations) — their
+   motion is scroll-armed one-shot choreography** (`[data-armed]` → cs-* families on
+   cloud-security, eng-*/ent-* on enterprise, 27–64 keyframes per page). Harch had
+   h-rise reveals only; product pages had ZERO tabs, canvases, SMIL.
+2. **Operable widgets are the reference's signature**: black-box alone carries 30 tab
+   controls (Solution/Reproduction/Network requests/Analysis ×3 windows, Report/Trace,
+   New/Fixed/Still there/Came back deltas, a Target/Access/Rules/Check wizard).
+3. Page-specific animation families: `cs-cand/cs-join/cs-plate/cs-ride` (cloud path),
+   `ent-march/ent-ring/eng-turn` (estate diagram), SMIL opacity/r pulses (18–24 on
+   white-box/pr-review), per-page CTA particle canvases + ASCII terrain band.
+
+### What Harch shipped (chantier 129 — "the operable machine")
+
+- **FX primitives**: `Arm` (IO adds data-armed + is-in; children play arm-pop/-rise/
+  -slide/-settle/-grow/-wipe/-dot/-lit/-join/-dash staggered by --ai×--astep),
+  `CountUp`, `MockTabs/TabPanel` (ARIA tablist, arrow keys), `ScatterField` (dot-matrix
+  canvas, night/paper, DPR-aware, IO-paused), `.mtab/.dchip/.sdot/.lift` CSS systems.
+- **FindingDetail 2.0**: delta ledger (New/Fixed/Still there/Came back/Dropped —
+  each with its history note) + 4 operable tabs (Solution diff, Reproduction steps,
+  Network requests as recorded, Analysis reasoning).
+- **SetupWizard**: 4-step operable run-scoping modal (domain picker with status dots,
+  vaulted access, harness rules, countersignature summary; Back/Next validates).
+- **ExploitProof**: the six scanner-blind classes with request→verdict pairs + typed
+  proof notes.
+- **ScanReport 2.0**: Report/Trace tabs, blame popover (author, PR, reviewer, flag),
+  findings rows with trace affordance.
+- **CodeToCloud**: 4-card armed chain (line → change → workload → declaration) with a
+  notch-rail; reconciled to site canon (flaw introduced in PR #482, fixed by #512).
+- **PrReview 2.0**: bot comment + author reply + agent answer (evidence link), checks
+  panel, SMIL-pulsing 5-node review pipeline.
+- **AttackPath**: account swimlanes settle, nodes pop, proven wires draw hop by hop,
+  choke point pings, data ignites, draft-PR card slides in; mobile chip-walk.
+- **ScannersOneList**: six tick-bar feeds, convergence curves draw into a 06→01 chip,
+  ranked list staggers in (9/10 on VLM review).
+- **AgentIde**: generic editor (no third-party chrome), sequenced MCP tool calls
+  (list_findings → get_finding → edit → run_tests → draft_pr), honest "in the lab" chip.
+- **McpOrbit**: hub + drifting dashed ring + SMIL pulse; generic surface chips
+  ("your editor"…), explicit "no live integrations claimed" label.
+- **ClosingCta ScatterField** on 15 pages; CountUp on the hero findings number.
+
+### Bugs found & fixed during this chantier (VLM-verified)
+
+- Header tone system dead at the CSS layer: night rules sat in `@layer components`
+  and lost to the `bg-paper/95` utility → text went cream over a paper bar. Fixed by
+  swapping the utility per tone.
+- **Masked mobile spill**: nowrap tour buttons + `min-width:auto` grid items expanded
+  implicit mobile tracks to 574px; `overflow-x: clip` on html hid it from scrollWidth
+  checks. Fixed with `grid-cols-1` + `min-w-0` on PageHero/tour/four-ways items; new
+  spill probe (ancestor-aware, clip-mask-safe) now runs over all 16 routes.
+- Chip > viewport ("Pre-pilot — the loop is in active development", 385px nowrap):
+  label shortened + `.chip{max-width:100%}` with wrap under 420px.
+- CHOKE POINT label/node collision, scanners caption/curve collision, PR-number
+  canon mismatch, blame popover chain — all VLM-caught, all fixed and re-shot.
+
+### Honest-surface rules extended (129)
+
+- Third-party IDE chrome is NOT faked: the agents page shows a generic editor and
+  generic surface categories, with the status line naming the MCP surface as
+  designed + "no live integrations claimed".
+- Per-window fictional-target captions stay; page-level duplicates were deduped
+  (hero visual captions are provided by PageHero once).

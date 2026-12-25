@@ -11,6 +11,8 @@ import {
 } from "@/components/page";
 import { ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
+import { McpOrbit } from "@/components/mocks/mcp-orbit";
+import { AgentIde } from "@/components/mocks/agent-ide";
 import choosingAnAiPentestVendor from "@/lib/content/articles/choosing-an-ai-pentest-vendor";
 import continuousPentesting from "@/lib/content/articles/continuous-pentesting";
 import theOffensiveTurn from "@/lib/content/articles/the-offensive-turn";
@@ -107,7 +109,8 @@ export default function AgentsPage() {
             title="From a finding"
             accent="to a draft PR."
           />
-          <div className="max-w-3xl hairline-t">
+          <AgentIde className="max-w-4xl" />
+          <div className="mt-12 max-w-3xl hairline-t">
             {LOOP.map((s) => (
               <div key={s.n} className="hairline-b">
                 <FeatureRow n={s.n} title={s.title} text={s.text} />
@@ -125,6 +128,7 @@ export default function AgentsPage() {
             title="Wherever your team"
             accent="already looks."
           />
+          <McpOrbit className="mb-14" />
           <FeatureGrid items={SURFACES} />
         </div>
       </section>
