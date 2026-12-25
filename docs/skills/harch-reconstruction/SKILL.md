@@ -344,3 +344,44 @@ QA record (130): tsc 0, build 40/40 static, e2e 33/38+5 vercel-only/0 fail, swee
 = 0 console errors, 0 spill (ancestor-aware probe), interactions live-verified (filters,
 tabs, expand, arrows, scrubbers, pins, clipboard, print), VLM rounds: report 7.5/10 ship,
 console 7→ship, estate 9/10 ship, dealdesk 8/10 ship, mobile re-reviews confirmed fixes.
+
+## 16. Chantier 132 — the lost 131 rebuilt, the production domain reattached
+
+**Recovery first.** The 131 sandbox was recycled: its three signed commits were
+never pushed (404 on GitHub) and the evidence package + keyring were wiped.
+Recovered from the real remote (main = 130-b), re-created the session signing
+key (registered via `admin:gpg_key` — field `armored_public_key`), and moved
+the production domain onto the live project with the `Ops — production domain`
+workflow (the domain had been 404 since 2026-12-23, attached to the retired
+project). The CLI-deploy workflow is now manual-only: the Vercel free-plan
+upload quota (api-upload-free, 5000/24h) failed it on every push from 127 on;
+the GitHub↔Vercel Git integration deploys every push to main (poll the
+`Vercel – harchsecurity` commit status, then verify the domain live).
+
+**Shipped (the visual foundation, rebuilt past 131):** centered hero with
+display ~86px and a 980px console running under the fold (322px visible at
+first paint), floating evidence cards (severity histogram, CVSS, coverage),
+SignalField presence +40% / fade retargeted; kill chain full-bleed with a
+per-step lit route (glow twin), erratic red breach run-in, five node forms
+(origin/surface/flaw/code/vault), curved PR branch, per-node forensic
+metadata; the runs pipeline as a night hero-object (halo hub, acid surface
+chips, consequence chip); essays titles +25% + card fixes; footer grid+glow.
+QA: tsc 0, build green, 0 console errors, 0 spill both viewports; VLM: essays
+8/10 = reference parity. Evidence: `qa/chantier132/`.
+
+**New traps learned (132):**
+- Fold-budget geometry: the announcement bar + header eat ~104px of the
+  viewport before the hero even starts. Probe with getBoundingClientRect on
+  the hero elements (`console_top`, `visible`) — four geometry-driven rounds
+  moved the console from 70px visible to 322px; opinions did not.
+- Display size vs line length: at 6.5rem "the way an attacker would." wraps to
+  three lines in a 1240px container (≈26 chars × ~0.5em). Set the clamp from
+  the LONGEST line, not the average.
+- VLM comparison cadence: cap it at "max 3 gaps / max 3 leads" per composite —
+  long lists diverge; short lists converge in one or two rounds.
+- Composites with reference imagery never enter this public repo; Harch-only
+  captures do (qa/chantierNN/) — that is the durable evidence trail.
+- Chantier 133 queue (from the VLM): essays featured-card void + fold payoff;
+  loop collapsed-weight ~24px; hero atmosphere depth; then the SUBPAGE
+  reconstruction audit (platform, how-it-works, about, writing, report
+  reader, solutions) — each page with its own art direction.
