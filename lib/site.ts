@@ -44,22 +44,14 @@ export const NAV: NavGroup[] = [
     ],
   },
   {
-    label: "Learn",
-    href: "/guides",
+    label: "Research",
+    href: "/writing",
     items: [
-      { label: "Field guides", href: "/guides", note: "Pentesting and cloud security, explained with sources" },
       { label: "Writing", href: "/writing", note: "Essays from the team building Harch" },
+      { label: "Field guides", href: "/guides", note: "Pentesting and cloud security, explained with sources" },
       { label: "How it works", href: "/how-it-works", note: "From a URL to a verified fix" },
-    ],
-  },
-  {
-    label: "Company",
-    href: "/about",
-    items: [
       { label: "About", href: "/about", note: "Why Harch exists" },
       { label: "Platform status", href: "/status", note: "What exists, what's next — honestly" },
-      { label: "Security & trust", href: "/security", note: "What Harch touches, stores, and never does" },
-      { label: "Contact", href: "/contact", note: "Talk to the founders" },
     ],
   },
 ];

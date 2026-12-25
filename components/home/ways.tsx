@@ -148,7 +148,7 @@ const WAYS = [
 
 export function WaysIn() {
   return (
-    <section className="bg-paper hairline-b">
+    <section className="bg-paper-2">
       <div className="container-h pt-section pb-20">
         <Reveal className="max-w-3xl mb-14">
           <p className="kicker mb-5">The platform</p>

@@ -118,7 +118,7 @@ function CvssDial() {
   );
 }
 
-export function ConsoleApp({ compact = false }: { compact?: boolean }) {
+export function ConsoleApp({ compact = false, hero = false }: { compact?: boolean; hero?: boolean }) {
   const motionOK = useMotionOK();
   const typed = useTypewriter(AGENT_LOG, motionOK);
   const [showMore, setShowMore] = useState(false);
@@ -128,7 +128,7 @@ export function ConsoleApp({ compact = false }: { compact?: boolean }) {
       {/* ---------------------------------------------------- the window */}
       <div className="night relative rounded-[5px] border border-nline bg-night-2 overflow-hidden shadow-[0_48px_90px_-36px_rgba(21,20,18,0.55)]">
         <Corners />
-        {/* chrome */}
+        {/* chrome — in hero mode a clean app-window bar, not a terminal strip */}
         <div className={`flex items-center justify-between gap-3 px-4 ${compact ? "py-1.5" : "py-2.5"} border-b border-nline bg-night`}>
           <div className="flex items-center gap-3 min-w-0">
             <span className="flex gap-[5px] shrink-0" aria-hidden="true">
@@ -136,9 +136,13 @@ export function ConsoleApp({ compact = false }: { compact?: boolean }) {
               <i className="w-2 h-2 rounded-full bg-warn-n/70" />
               <i className="w-2 h-2 rounded-full bg-ok-n/70" />
             </span>
-            <span className="font-mono text-[0.625rem] sm:text-[0.6875rem] tracking-[0.1em] text-cream-3 bg-night-3 border border-nline rounded-[2px] px-2.5 py-1 truncate min-w-0 lg:max-w-[62%]">
-              console.harchsecurity.tech<span className="text-nline-2">/</span><span className="text-cream-2">meridian</span><span className="text-nline-2">/</span><span className="text-cream-2">findings</span>
-            </span>
+            {hero ? (
+              <span className="font-mono text-[0.6875rem] tracking-[0.1em] text-cream-2">Harch console</span>
+            ) : (
+              <span className="font-mono text-[0.625rem] sm:text-[0.6875rem] tracking-[0.1em] text-cream-3 bg-night-3 border border-nline rounded-[2px] px-2.5 py-1 truncate min-w-0 lg:max-w-[62%]">
+                console.harchsecurity.tech<span className="text-nline-2">/</span><span className="text-cream-2">meridian</span><span className="text-nline-2">/</span><span className="text-cream-2">findings</span>
+              </span>
+            )}
           </div>
           <span className="chip chip-proof !text-[0.5625rem] !py-0.5 !px-1.5 shrink-0">demo</span>
         </div>
@@ -231,14 +235,23 @@ export function ConsoleApp({ compact = false }: { compact?: boolean }) {
           </div>
 
           {/* ------------------------------------------------- main panel */}
-          <div className={`flex-1 min-w-0 bg-paper text-ink flex flex-col ${compact ? "" : ""}`}>
-            {/* panel header */}
-            <div className={`flex items-center justify-between gap-3 px-4 sm:px-5 ${compact ? "pt-2.5 pb-2" : "pt-4 pb-3"} border-b border-hairline`}>
-              <p className="font-mono text-[0.625rem] tracking-[0.12em] uppercase text-ink-3 truncate">
-                Surface <span className="text-hairline-2">›</span> <span className="text-ink">Findings</span>
-                <span className="text-hairline-2 mx-1.5">·</span>
-                <span className="hidden sm:inline">last swept 2h ago</span>
-              </p>
+          <div className={`flex-1 min-w-0 bg-paper text-ink flex flex-col`}>
+            {/* panel header — the reference's dashboard opening: the greeting */}
+            <div className={`flex items-end justify-between gap-3 px-4 sm:px-5 ${compact ? "pt-2.5 pb-2" : hero ? "pt-4 pb-3.5" : "pt-4 pb-3"} border-b border-hairline`}>
+              <div className="min-w-0">
+                {hero && (
+                  <p className="font-display font-normal text-[1.375rem] text-ink leading-tight">Good afternoon</p>
+                )}
+                <p className={`font-mono text-[0.625rem] tracking-[0.12em] uppercase ${hero ? "text-ink-3 mt-1" : "text-ink-3"}`}>
+                  {hero ? "Thursday · Meridian — last swept 2h ago" : (
+                    <>
+                      Surface <span className="text-hairline-2">›</span> <span className="text-ink">Findings</span>
+                      <span className="text-hairline-2 mx-1.5">·</span>
+                      <span className="hidden sm:inline">last swept 2h ago</span>
+                    </>
+                  )}
+                </p>
+              </div>
               <span className="chip chip-ok !text-[0.5625rem] !py-0.5 !px-1.5 !gap-1 shrink-0">live</span>
             </div>
 
@@ -330,7 +343,7 @@ export function ConsoleApp({ compact = false }: { compact?: boolean }) {
       </div>
 
       {/* ---------------------------------------------- floating stat cards */}
-      {!compact && (
+      {!compact && !hero && (
       <>
       <div className="hidden lg:block absolute -top-6 -right-5 z-10 h-float" aria-hidden="true">
         <div className="night relative rounded-[3px] border border-nline-2 bg-night-3 px-4 py-3 shadow-[0_24px_56px_-16px_rgba(0,0,0,0.65)]">

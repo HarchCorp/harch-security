@@ -780,3 +780,27 @@ html.js [data-armed] .arm-pre{opacity:1}
   /* signed line — essays close like letters */
   .signed-line{font-family:var(--font-mono);font-size:.8125rem;letter-spacing:.06em;color:var(--color-ink-3)}
 }
+
+/* ------------------------------------------------------------------ */
+/* chantier 136 — the reference's notch-corner button grammar, the
+   hero evidence-card bob, and the announcement band's living wave. */
+
+@layer components {
+  /* the reference's notch ring — the angular cut-corner geometry its
+     buttons carry, translated 1:1 into the Harch system. */
+  .btn-notch{
+    clip-path:polygon(evenodd,
+      0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0,
+      calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px,
+      100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%,
+      6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px));
+  }
+  .btn-notch:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+  /* the floating evidence cards' slow drift — translate-only so the card's
+     resting rotation is untouched */
+  @keyframes h-bob-a{
+    0%,100%{translate:0 0}
+    50%{translate:0 -9px}
+  }
+}

@@ -12,6 +12,7 @@ import { NAV, SITE } from "@/lib/site";
 import { Lockup, Signal, ArrowRight } from "@/components/ui";
 import { Corners } from "@/components/fx/corners";
 import { Scramble } from "@/components/fx/scramble";
+import { PixelField } from "@/components/fx/pixel-field";
 
 /* ------------------------------------------------------------- ticker -- */
 
@@ -23,54 +24,52 @@ const TICKER = [
   "No invented numbers",
   "Every finding reproduces",
 ];
+void TICKER;
 
 export function AnnouncementBar() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(true);
   // The letter does not need to announce itself (chantier 126 r5).
-  if (!open || pathname === "/writing/the-offensive-turn") return null;
+  if (pathname === "/writing/the-offensive-turn") return null;
   return (
-    /* The reference's announcement grammar: a 40px band, mirrored dither
-       wave fields fading toward a centered sentence and one mono CTA. */
-    <div className="bg-night text-cream relative z-[60] overflow-hidden group">
+    /* The reference's announcement grammar: a light 40px band, animated
+       pixel-wave fields flanking it and fading toward a centered sentence
+       with one mono CTA. No dismissal — the band is chrome, not a notice. */
+    <div className="bg-paper text-ink relative z-[60] overflow-hidden">
       <div className="flex items-center h-10 relative">
-        {/* mirrored dither waves — the ambient motion of the band */}
+        {/* mirrored living waves — the band's ambient motion */}
         <div
           aria-hidden="true"
-          className="hidden md:block absolute left-0 top-0 h-full w-[38%] bg-dots-night"
+          className="hidden md:block absolute left-0 top-0 h-full w-[36%]"
           style={{
-            maskImage: "linear-gradient(to right, black 30%, transparent 96%)",
-            WebkitMaskImage: "linear-gradient(to right, black 30%, transparent 96%)",
-            opacity: 0.6,
+            maskImage: "linear-gradient(to right, black 20%, transparent 94%)",
+            WebkitMaskImage: "linear-gradient(to right, black 20%, transparent 94%)",
           }}
-        />
+        >
+          <PixelField variant="band" beamDeg={18} ink="#101014" />
+        </div>
         <div
           aria-hidden="true"
-          className="hidden md:block absolute right-0 top-0 h-full w-[38%] bg-dots-night"
+          className="hidden md:block absolute right-0 top-0 h-full w-[36%]"
           style={{
-            maskImage: "linear-gradient(to left, black 30%, transparent 96%)",
-            WebkitMaskImage: "linear-gradient(to left, black 30%, transparent 96%)",
-            opacity: 0.6,
+            maskImage: "linear-gradient(to left, black 20%, transparent 94%)",
+            WebkitMaskImage: "linear-gradient(to left, black 20%, transparent 94%)",
           }}
-        />
-        <p className="relative z-10 mx-auto flex items-center justify-center gap-6 font-mono text-[0.6875rem] tracking-[0.14em] uppercase text-cream-2 px-4 text-center">
-          <span className="whitespace-nowrap">Pilot cohort 01 opens early 2027</span>
+        >
+          <PixelField variant="band" beamDeg={18} ink="#101014" />
+        </div>
+        <p className="relative z-10 mx-auto flex items-center justify-center gap-3 px-4 text-center text-[0.875rem] text-ink-2">
+          <span className="whitespace-nowrap hidden min-[520px]:inline">
+            Pilot cohort 01 opens early 2027 — <span className="text-ink font-medium">scope in writing, proof in every finding.</span>
+          </span>
+          <span className="whitespace-nowrap min-[520px]:hidden font-medium">Pilot cohort 01 — early 2027</span>
+          <span aria-hidden="true" className="hidden min-[520px]:inline-block w-px h-3.5 bg-hairline-2" />
           <Link
-            href="/writing/the-offensive-turn"
-            className="shrink-0 hidden min-[480px]:inline text-cream underline decoration-cream-3/60 underline-offset-4 hover:text-white hover:decoration-cream transition-colors"
+            href="/contact"
+            className="shrink-0 font-mono text-[0.75rem] font-medium tracking-[0.08em] uppercase text-ink hover:underline underline-offset-4 transition-opacity hover:opacity-70"
           >
-            Read the letter →
+            Request access →
           </Link>
         </p>
-        <button
-          onClick={() => setOpen(false)}
-          aria-label="Dismiss announcement"
-          className="absolute right-3 top-1/2 -translate-y-1/2 z-20 text-cream-3 hover:text-cream transition-colors"
-        >
-          <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-            <path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" strokeWidth="1.3" />
-          </svg>
-        </button>
       </div>
     </div>
   );
@@ -165,23 +164,13 @@ const CONTEXT: Record<string, { kicker: string; body: React.ReactNode; cta: stri
       </p>
     ),
   },
-  Learn: {
+  Research: {
     kicker: "Latest from the lab",
     href: "/writing",
     cta: "Read the writing",
     body: (
       <p className="text-[0.8125rem] text-ink-2 leading-relaxed">
         Essays and field guides on the offense we are encoding — with sources, not slogans.
-      </p>
-    ),
-  },
-  Company: {
-    kicker: "Where the build stands",
-    href: "/status",
-    cta: "Platform status",
-    body: (
-      <p className="text-[0.8125rem] text-ink-2 leading-relaxed">
-        What exists, what is next, what is planned — updated as the work moves, honestly.
       </p>
     ),
   },
@@ -204,17 +193,14 @@ const GROUP_ITEMS: Record<string, Item[]> = {
     { label: "For engineering teams", href: "/solutions/engineering-teams", note: "Findings that arrive as code", glyph: "engineering" },
     { label: "Enterprise", href: "/solutions/enterprise", note: "Nobody can draw the estate anymore", glyph: "enterprise" },
   ],
-  Learn: [
-    { label: "Field guides", href: "/guides", note: "Pentesting and cloud security, explained with sources", glyph: "guides" },
+  Research: [
     { label: "Writing", href: "/writing", note: "Essays from the team building Harch", glyph: "writing" },
+    { label: "Field guides", href: "/guides", note: "Pentesting and cloud security, explained with sources", glyph: "guides" },
     { label: "How it works", href: "/how-it-works", note: "From a URL to a verified fix", glyph: "how" },
-  ],
-  Company: [
     { label: "About", href: "/about", note: "Why Harch exists", glyph: "about" },
     { label: "Platform status", href: "/status", note: "What exists, what's next — honestly", glyph: "status" },
-    { label: "Security & trust", href: "/security", note: "What Harch touches, stores, and never does", glyph: "trust" },
-    { label: "Contact", href: "/contact", note: "Talk to the founders", glyph: "contact" },
   ],
+
 };
 
 /* ----------------------------------------------------------------- nav -- */
@@ -224,6 +210,7 @@ export function Navbar() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [tone, setTone] = useState<"day" | "night">("day");
+  const [scrolled, setScrolled] = useState(false);
   const openTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const headerRef = useRef<HTMLElement | null>(null);
@@ -247,6 +234,7 @@ export function Navbar() {
         if (sr.top <= hr.bottom - 4 && sr.bottom >= hr.top + 4) night = true;
       });
       setTone(night ? "night" : "day");
+      setScrolled(window.scrollY > 88);
     };
     const onScroll = () => {
       if (ticking) return;
@@ -300,7 +288,17 @@ export function Navbar() {
 
   return (
     <>
-      <header ref={headerRef} data-tone={tone} className={`site-header sticky top-0 z-50 backdrop-blur-sm ${tone === "night" ? "bg-night/95 border-b border-nline" : "bg-paper/95 hairline-b"}`}>
+      <header
+        ref={headerRef}
+        data-tone={tone}
+        className={`site-header sticky top-0 z-50 ${
+          tone === "night" && !scrolled
+            ? "bg-transparent border-b-0"
+            : tone === "night"
+              ? "bg-night/95 backdrop-blur-sm border-b border-nline"
+              : "bg-paper/95 backdrop-blur-sm hairline-b"
+        }`}
+      >
         <div className="container-h flex h-16 items-center justify-between gap-6">
           <Link href="/" aria-label="Harch Security — home" className="flex items-center gap-3 shrink-0">
             <Lockup height={26} tone={tone === "night" ? "cream" : "ink"} live />
@@ -420,8 +418,16 @@ export function Navbar() {
 
           <div className="flex items-center gap-3">
             <Link
+              href="/report"
+              className={`hidden md:inline-flex font-mono text-[0.75rem] font-medium tracking-[0.1em] uppercase transition-colors ${
+                tone === "night" ? "text-cream-2 hover:text-cream" : "text-ink-2 hover:text-ink"
+              }`}
+            >
+              View the report
+            </Link>
+            <Link
               href="/contact"
-              className="btn btn-primary hidden sm:inline-flex !py-2.5 !px-4 !text-[0.75rem] group/mega"
+              className="btn btn-primary btn-notch hidden sm:inline-flex !py-2.5 !px-4 !text-[0.75rem] group/mega"
             >
               <Scramble text="Request access" trigger="view" duration={420} />
               <span className="btn-arrow" aria-hidden="true">→</span>
@@ -433,9 +439,9 @@ export function Navbar() {
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((v) => !v)}
             >
-              <span className={`nav-bar h-[1.5px] w-5 bg-ink transition-transform ${mobileOpen ? "translate-y-[6.5px] rotate-45" : ""}`} />
-              <span className={`nav-bar h-[1.5px] w-5 bg-ink transition-opacity ${mobileOpen ? "opacity-0" : ""}`} />
-              <span className={`nav-bar h-[1.5px] w-5 bg-ink transition-transform ${mobileOpen ? "-translate-y-[6.5px] -rotate-45" : ""}`} />
+              <span className={`nav-bar h-[1.5px] w-5 transition-transform ${tone === "night" ? "bg-cream" : "bg-ink"} ${mobileOpen ? "translate-y-[6.5px] rotate-45" : ""}`} />
+              <span className={`nav-bar h-[1.5px] w-5 transition-opacity ${tone === "night" ? "bg-cream" : "bg-ink"} ${mobileOpen ? "opacity-0" : ""}`} />
+              <span className={`nav-bar h-[1.5px] w-5 transition-transform ${tone === "night" ? "bg-cream" : "bg-ink"} ${mobileOpen ? "-translate-y-[6.5px] -rotate-45" : ""}`} />
             </button>
           </div>
         </div>
