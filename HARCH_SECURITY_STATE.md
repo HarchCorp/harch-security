@@ -1,5 +1,35 @@
 # HARCH_SECURITY_STATE.md
 
+## Status — 2026-12-25: CHANTIER 133 (REBUILT) — THE FULL-SITE VISUAL RECONSTRUCTION : THE READING ROOM, THE FIELD MANUAL, THE LEDGER, THE ATLAS, THE COVENANT, THE INSTRUMENT
+
+**Mandat** : plus une belle page d'accueil entourée de pages ordinaires. **Le point de
+départ réel** : le 133 original (rounds 1+2, commits `3780265`/`b0154c2`) n'a jamais été
+poussé et le sandbox a été recyclé — le code était perdu ; reconstruit depuis `ffab1d3`
+sur les preuves survivantes (spec du rapport, captures r1, VLM Trident, facts.json).
+**Livré** : 16 routes reconstruites, 8 directions artistiques distinctes dans la même
+marque papier/encre/acide — essays en « reading room » (specimen `cat essays/<slug>.md`
+avec manifeste honnete : mots réels, TL;DR numéroté, lettrine, exhibits numérotées,
+sources en ledger, progression de lecture + scroll-spy), guides en « field manual »
+(Working Definition, index ON THIS PAGE sticky numéroté, rail de workflow connecté,
+disclosure mobile), guides-index en « manual cover » (colonne éditoriale en retrait,
+stat rail, rangées avec stats de structure réelles), about en « ledger » (cadre
+spec-sheet, bande nuit des 8 faits vérifiables, la lettre du fondateur comme artifact),
+solutions-hub en « operations atlas » (one-punch 80.64px, carte nuit du standard de
+proof F-001 CVSS 8.2 canon, index atlas), les 4 pages audience à l'échelle appariée
+51.84px + « situation path » animée par audience (SMIL, gated), security en « covenant »
+(plaque no-certifications, ledger DOES papier vs NEVER nuit), status en « instrument »
+(légende à points + comptes réels). **Méthode** : composites r1-vs-rebuild + VLM sévère
+×4 rounds + calibration pixel (titre guides x=251 vs 250 ; h1Size reproduits : 80.64 /
+54.72 / 51.84 / 48.96). **QA** : tsc 0, build 40/40 statiques, e2e 32 routes 200, 0
+console, 0 spill (desktop+mobile), interactions vérifiées (progression, scroll-spy,
+exhibits, SMIL, disclosure). Round final : 8/8 CLOSE — pas PARITY (le brief le
+demandait : honnêteté sur ce qui reste). **Déploiement** : commits GPG signés 100%,
+push via PAT (jamais imprimé), Vercel → harchsecurity.tech vérifié live. **Piège
+consigné** : le server 3100 périmé a resservi un manifest mort (CSS 500) — kill propre
+avant chaque capture ; voir qa/chantier133-r/QA-REPORT-133.md.
+
+---
+
 ## Status — 2026-12-25: CHANTIER 130 — THE THREE FLAGSHIP EXPERIENCES : THE REPORT READER, THE ENGAGEMENT CONSOLE, FOUR DISTINCT SOLUTION DEMOS — ONE CANON
 
 **Mandat** : « The flagship report reader / The engagement dashboard journey / Solutions pages » + continue
