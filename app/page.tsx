@@ -1,7 +1,7 @@
 import { Hero } from "@/components/home/hero";
 import { Statement } from "@/components/home/statement";
 import { KillChain } from "@/components/home/kill-chain";
-import { WaysIn } from "@/components/home/ways";
+import { RunsSection } from "@/components/home/runs";
 import { LabNotes, FinalCta } from "@/components/home/sections";
 import { AboutBand } from "@/components/home/about-band";
 import { Footer } from "@/components/footer";
@@ -27,7 +27,7 @@ export default function Home() {
       <PixelBand brick="var(--color-night)" ground="var(--color-paper-2)" flip />
       <KillChain />
       <PixelBand brick="var(--color-night)" ground="var(--color-paper-2)" />
-      <WaysIn />
+      <RunsSection />
       <PixelBand brick="var(--color-night)" ground="var(--color-paper-2)" flip />
       <LabNotes />
       <PixelBand brick="var(--color-night)" ground="var(--color-paper)" />
