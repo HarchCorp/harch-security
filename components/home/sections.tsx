@@ -143,7 +143,13 @@ export function LabNotes() {
     ["same object, two sessions", "the check that should have been there", "idor"],
   ];
   return (
-    <section className="night bg-night hairline-b-0">
+    <section className="night bg-night bg-dots-night hairline-b-0 relative overflow-hidden">
+      {/* the lab's ambient glow — atmosphere, never decoration */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{ background: "radial-gradient(700px 360px at 84% 12%, rgba(212,243,74,.05), transparent 70%), radial-gradient(560px 300px at 10% 88%, rgba(243,241,236,.04), transparent 70%)" }}
+      />
       <div className="container-h py-section">
         <Reveal className="flex flex-wrap items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
@@ -166,7 +172,7 @@ export function LabNotes() {
             >
               <Corners color="var(--color-acid-night)" />
               <p className="kicker kicker-acid mb-4">{featured.category} · {featured.date}</p>
-              <p className="font-display text-[1.5rem] sm:text-[1.75rem] text-cream leading-tight max-w-lg">
+              <p className="font-display text-[1.625rem] sm:text-[2rem] text-cream leading-tight max-w-lg">
                 <span className="h-underline">{featured.title}</span>
               </p>
               <p className="text-body muted-2 mt-4 max-w-xl">{featured.dek}</p>
@@ -196,7 +202,7 @@ export function LabNotes() {
                 >
                   <MiniTermCover lines={[covers[i][0], covers[i][1]]} label={covers[i][2]} />
                   <span className="flex items-start justify-between gap-4">
-                    <span>
+                    <span className="min-w-0 flex-1">
                       <span className="kicker block mb-2.5">{a.category} · {a.date}</span>
                       <span className="font-display text-[1.0625rem] text-cream leading-snug block">
                         {a.title}

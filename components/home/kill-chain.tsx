@@ -14,15 +14,19 @@ import { useAutoAdvance, AdvanceBar } from "@/components/fx/auto-advance";
 /* ---------------------------------------------------------------- data -- */
 
 const NODES = [
-  { id: 0, label: "Internet", x: 80, y: 168, note: "the open web" },
-  { id: 1, label: "Web app", x: 300, y: 106, note: "checkout.meridian.shop" },
-  { id: 2, label: "API", x: 520, y: 168, note: "POST /api/v1/orders" },
-  { id: 3, label: "Code + cloud", x: 740, y: 106, note: "src/api/orders.ts:41 · PR #482" },
-  { id: 4, label: "Data", x: 940, y: 168, note: "customer orders — PII" },
+  { id: 0, label: "Internet", x: 80, y: 168, note: "the open web", shape: "dashed" as const, meta: null },
+  { id: 1, label: "Web app", x: 300, y: 106, note: "checkout.meridian.shop", shape: "solid" as const, meta: "swept 2h ago" },
+  { id: 2, label: "API", x: 520, y: 168, note: "POST /api/v1/orders", shape: "flaw" as const, meta: null },
+  { id: 3, label: "Code + cloud", x: 740, y: 106, note: "src/api/orders.ts:41 · PR #482", shape: "cells" as const, meta: "served by ECS checkout-7f3b" },
+  { id: 4, label: "Data", x: 940, y: 168, note: "customer orders — PII", shape: "vault" as const, meta: "readable across tenants" },
 ];
 
-/* stepped circuit route — the trace an attacker's packets follow */
-const PATH_D = "M 80 168 H 190 V 106 H 410 V 168 H 630 V 106 H 840 V 168 H 940";
+/* stepped circuit route — the trace an attacker's packets follow. It enters
+   and exits outside the frame: the route continues beyond what you can see. */
+const PATH_D = "M -60 168 H 190 V 106 H 410 V 168 H 630 V 106 H 840 V 168 H 1080";
+
+/* cumulative route length at each node — drives the lit overlay */
+const CUM = [0, 282, 564, 846, 1108];
 
 type Step = {
   n: string;
@@ -145,9 +149,10 @@ function Diagram({ step }: { step: number }) {
   const on = (i: number) => active.includes(i);
   const glowOn = step >= 1;
   const vaultOn = step >= 2;
+  const lit = CUM[Math.max(...STEPS[step].active)];
   return (
     <svg
-      viewBox="0 0 1020 300"
+      viewBox="-70 0 1150 300"
       className="w-full h-auto"
       role="img"
       aria-label="Attack path from the internet, through the web application and API, to code, cloud and customer data"
@@ -161,10 +166,46 @@ function Diagram({ step }: { step: number }) {
           <stop offset="0%" stopColor="#d4f34a" stopOpacity=".45" />
           <stop offset="100%" stopColor="#d4f34a" stopOpacity="0" />
         </radialGradient>
+        <filter id="kc-lit-glow" x="-20%" y="-60%" width="140%" height="220%">
+          <feGaussianBlur stdDeviation="3.4" />
+        </filter>
       </defs>
 
-      {/* base trace */}
-      <path d={PATH_D} fill="none" stroke="#333028" strokeWidth="1.5" />
+      {/* base trace — the whole route, present */}
+      <path d={PATH_D} fill="none" stroke="#6a645b" strokeWidth="2" />
+
+      {/* the lit route — acid up to the step's furthest node, glow twin under it */}
+      <path
+        d={PATH_D}
+        pathLength="1108"
+        fill="none"
+        stroke="#d4f34a"
+        strokeWidth="6"
+        opacity=".3"
+        filter="url(#kc-lit-glow)"
+        strokeDasharray={`${lit} 1108`}
+        style={{ transition: "stroke-dasharray .8s cubic-bezier(.32,.72,0,1)" }}
+      />
+      <path
+        d={PATH_D}
+        pathLength="1108"
+        fill="none"
+        stroke="#d4f34a"
+        strokeWidth="2.4"
+        strokeDasharray={`${lit} 1108`}
+        style={{ transition: "stroke-dasharray .8s cubic-bezier(.32,.72,0,1)" }}
+      />
+
+      {/* the breach run-in — an erratic red entry into the flaw, lit on proof */}
+      <path
+        d="M 410 168 H 520"
+        fill="none"
+        stroke="#e08585"
+        strokeWidth="2"
+        strokeDasharray="2 3"
+        opacity={glowOn ? 0.9 : 0}
+        style={{ transition: "opacity .5s" }}
+      />
 
       {/* breach glow + flaw ignition at the API node */}
       <circle cx={520} cy={168} r="72" fill="url(#kc-breach)" opacity={glowOn ? 1 : 0} style={{ transition: "opacity .6s" }} />
@@ -190,25 +231,65 @@ function Diagram({ step }: { step: number }) {
       {/* the moving brackets — they follow the story */}
       <Brackets target={STEPS[step].bracket} />
 
+      {/* the code branch — the fix route down to the PR that introduced it.
+          It swerves around the node's serving metadata. */}
+      <path
+        d="M 740 136 C 786 162, 786 200, 740 232"
+        fill="none"
+        stroke="#4a453d"
+        strokeWidth="1.4"
+        strokeDasharray="3 4"
+        opacity={step === 3 ? 0.9 : 0.25}
+        style={{ transition: "opacity .5s" }}
+      />
+      <g opacity={step === 3 ? 1 : 0.35} style={{ transition: "opacity .5s" }}>
+        <rect x="660" y="232" width="160" height="26" rx="2" fill="#151412" stroke={step === 3 ? "#d4f34a" : "#333028"} strokeWidth="1" />
+        <text x="740" y="249" textAnchor="middle" fontSize="10.5" fill={step === 3 ? "#d4f34a" : "#948e83"} fontFamily="var(--font-mono)">
+          PR #482 — THE FIX
+        </text>
+      </g>
+
       {NODES.map((nd) => {
         const below = nd.y > 137;
         const labelY = below ? nd.y + 48 : nd.y - 40;
         const noteY = below ? nd.y + 66 : nd.y - 22;
         const activeNow = on(nd.id);
+        const strokeCol = activeNow ? "#d4f34a" : "#8a8478";
+        const sw = activeNow ? "1.6" : "1.1";
         return (
           <g key={nd.id} style={{ transition: "opacity .45s cubic-bezier(.32,.72,0,1)", opacity: activeNow ? 1 : 0.8 }}>
             {activeNow && (
-              <circle cx={nd.x} cy={nd.y} r="30" fill="none" stroke="#d4f34a" strokeWidth="1" opacity=".5" className="h-ping" />
+              <circle cx={nd.x} cy={nd.y} r="34" fill="none" stroke="#d4f34a" strokeWidth="1" opacity=".5" className="h-ping" />
             )}
-            <circle
-              cx={nd.x}
-              cy={nd.y}
-              r="26"
-              fill="#1b1917"
-              stroke={activeNow ? "#d4f34a" : "#8a8478"}
-              strokeWidth={activeNow ? "1.6" : "1.1"}
-              style={{ transition: "stroke .45s cubic-bezier(.32,.72,0,1)" }}
-            />
+            {/* the node body — the form carries the meaning:
+                origin (dashed), surface (solid), the flaw (bracketed),
+                code (cells), data (the vault) */}
+            {nd.shape === "dashed" && (
+              <circle cx={nd.x} cy={nd.y} r="26" fill="#151412" stroke={strokeCol} strokeWidth="1.4" strokeDasharray="4 5" style={{ transition: "stroke .45s" }} />
+            )}
+            {nd.shape === "solid" && (
+              <rect x={nd.x - 27} y={nd.y - 27} width="54" height="54" rx="4" fill="#1b1917" stroke={strokeCol} strokeWidth={sw} style={{ transition: "stroke .45s" }} />
+            )}
+            {nd.shape === "flaw" && (
+              <g>
+                <rect x={nd.x - 27} y={nd.y - 27} width="54" height="54" rx="4" fill="#1b1917" stroke={strokeCol} strokeWidth={sw} style={{ transition: "stroke .45s" }} />
+                <rect x={nd.x - 17} y={nd.y - 17} width="34" height="34" fill="none" stroke={strokeCol} strokeWidth="1" strokeDasharray="3 4" opacity=".7" />
+              </g>
+            )}
+            {nd.shape === "cells" && (
+              <g>
+                <rect x={nd.x - 27} y={nd.y - 27} width="54" height="54" rx="4" fill="#1b1917" stroke={strokeCol} strokeWidth={sw} style={{ transition: "stroke .45s" }} />
+                {[[nd.x - 9, nd.y - 9], [nd.x + 9, nd.y - 9], [nd.x - 9, nd.y + 9], [nd.x + 9, nd.y + 9]].map(([cx, cy], i) => (
+                  <circle key={i} cx={cx} cy={cy} r="2.4" fill="#d4f34a" opacity={activeNow ? 1 : 0.5} />
+                ))}
+              </g>
+            )}
+            {nd.shape === "vault" && (
+              <g>
+                <circle cx={nd.x} cy={nd.y} r="30" fill="#1b1917" stroke={strokeCol} strokeWidth={sw} style={{ transition: "stroke .45s" }} />
+                <circle cx={nd.x} cy={nd.y} r="21" fill="none" stroke={strokeCol} strokeWidth="1" strokeDasharray="2 3" opacity=".8" />
+              </g>
+            )}
             <text
               x={nd.x}
               y={nd.y + 4}
@@ -242,6 +323,19 @@ function Diagram({ step }: { step: number }) {
             >
               {nd.note}
             </text>
+            {nd.meta && (
+              <text
+                x={nd.x}
+                y={nd.y > 137 ? nd.y + 82 : nd.y + 48}
+                textAnchor="middle"
+                fontSize="9.5"
+                fill="#6f6a60"
+                fontFamily="var(--font-mono)"
+                opacity=".8"
+              >
+                {nd.meta}
+              </text>
+            )}
           </g>
         );
       })}
@@ -382,7 +476,13 @@ export function KillChain() {
   const { index: step, select, pinned, inView } = useAutoAdvance(STEPS.length, STEP_MS, hostRef);
 
   return (
-    <section className="night bg-night bg-grid-night relative">
+    <section className="night bg-night bg-grid-night relative overflow-hidden">
+      {/* the fog the route travels through — depth behind the map, not a box */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{ background: "radial-gradient(560px 300px at 22% 26%, rgba(212,243,74,.08), transparent 70%), radial-gradient(820px 460px at 74% 66%, rgba(243,241,236,.075), transparent 70%)" }}
+      />
       <div className="container-h py-section" ref={hostRef}>
         <Reveal className="max-w-3xl mb-12">
           <p className="kicker kicker-acid mb-5">The kill chain</p>
@@ -398,20 +498,21 @@ export function KillChain() {
           </p>
         </Reveal>
 
-        <Reveal delay={120} className="mt-10">
-          <div className="panel !bg-night-2/60 !border-nline rounded-[4px] p-4 sm:p-8 overflow-hidden">
-            <div className="hidden md:block">
-              <Diagram step={step} />
-            </div>
-            <div className="md:hidden">
-              <DiagramMobile step={step} />
-            </div>
-            {/* swapping callouts */}
-            <div className="mt-4 pt-4 border-t border-nline hidden md:block">
-              <Callouts step={step} />
-            </div>
+        {/* the map — full-bleed to the viewport edges. The route enters from
+            outside the frame and exits the other side: the story continues. */}
+        <Reveal delay={120} className="mt-12 hidden md:block">
+          <div style={{ width: "100vw", marginLeft: "calc(50% - 50vw)" }}>
+            <Diagram step={step} />
           </div>
         </Reveal>
+        <Reveal delay={120} className="mt-10 md:hidden">
+          <DiagramMobile step={step} />
+        </Reveal>
+
+        {/* swapping callouts */}
+        <div className="hidden md:block mt-7">
+          <Callouts step={step} />
+        </div>
 
         {/* four-column stepper — desktop */}
         <Reveal delay={180} className="mt-10 hidden md:block">

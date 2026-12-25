@@ -16,9 +16,9 @@ type Wave = {
 };
 
 const WAVES: Wave[] = [
-  { sp: 9, wl: 560, amp: 20, base: 0.55, a: 0.07 },
-  { sp: 17, wl: 380, amp: 28, base: 0.65, a: 0.10 },
-  { sp: 29, wl: 260, amp: 24, base: 0.76, a: 0.14 },
+  { sp: 9, wl: 560, amp: 22, base: 0.55, a: 0.10 },
+  { sp: 17, wl: 380, amp: 30, base: 0.65, a: 0.13 },
+  { sp: 29, wl: 260, amp: 26, base: 0.76, a: 0.17 },
 ];
 
 const CELL = 8;
@@ -50,7 +50,7 @@ export function SignalField({ className = "" }: { className?: string }) {
     };
 
     const spawnLive = (t: number) => {
-      if (live.length >= 18 || Math.random() > 0.045) return;
+      if (live.length >= 22 || Math.random() > 0.05) return;
       const band = Math.floor(Math.random() * WAVES.length);
       live.push({
         x: Math.random() * W,
@@ -81,7 +81,7 @@ export function SignalField({ className = "" }: { className?: string }) {
         for (let x = 0; x <= W; x += step) {
           const y = crestY(w, x, t);
           const qy = Math.round(y / CELL) * CELL;
-          ctx.fillStyle = `rgba(26,24,21,${w.a * 3})`;
+          ctx.fillStyle = `rgba(26,24,21,${w.a * 3.2})`;
           ctx.fillRect(x, qy, CELL - 2, CELL - 2);
         }
       }
@@ -97,7 +97,7 @@ export function SignalField({ className = "" }: { className?: string }) {
         const w = WAVES[p.band];
         const fade = Math.sin((age / p.max) * Math.PI); // in → out
         const y = crestY(w, p.x, t) - CELL / 2;
-        ctx.fillStyle = `rgba(181,224,46,${0.28 + fade * 0.5})`;
+        ctx.fillStyle = `rgba(181,224,46,${0.34 + fade * 0.52})`;
         ctx.fillRect(p.x, y, CELL - 2, CELL - 2);
         // small tail
         ctx.fillStyle = `rgba(181,224,46,${0.1 + fade * 0.18})`;

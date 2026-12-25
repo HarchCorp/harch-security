@@ -93,6 +93,12 @@ function Pipeline({ step }: { step: number }) {
       role="img"
       aria-label="Pipeline map: engineers, coding agents and packages flow through the Harch hub into code, live apps, cloud and tickets"
     >
+      <defs>
+        <radialGradient id="runs-hub-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#d4f34a" stopOpacity=".22" />
+          <stop offset="100%" stopColor="#d4f34a" stopOpacity="0" />
+        </radialGradient>
+      </defs>
       {/* actor → hub connectors */}
       {ACTORS.map((a) => {
         const midY = (a.y + HUB.y) / 2 + 24;
@@ -101,8 +107,9 @@ function Pipeline({ step }: { step: number }) {
             key={a.label}
             d={`M ${a.x} ${a.y + 20} C ${a.x} ${midY}, ${HUB.x} ${midY - 20}, ${HUB.x} ${HUB.y - 34}`}
             fill="none"
-            stroke="var(--color-hairline-2)"
-            strokeWidth="1.2"
+            stroke="#948e83"
+            strokeWidth="1.5"
+            opacity=".5"
           />
         );
       })}
@@ -114,12 +121,12 @@ function Pipeline({ step }: { step: number }) {
         const active = i === activeSurface;
         return (
           <g key={s.label}>
-            <path d={d} fill="none" stroke={active ? "var(--color-acid-2)" : "var(--color-hairline-2)"} strokeWidth={active ? 1.6 : 1.2} style={{ transition: "stroke .45s" }} />
+            <path d={d} fill="none" stroke={active ? "var(--color-acid-2)" : "#4a453d"} strokeWidth={active ? 1.6 : 1.4} style={{ transition: "stroke .45s" }} />
             {active && (
               <path
                 d={d}
                 fill="none"
-                stroke="var(--color-ink)"
+                stroke="#f3f1ec"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeDasharray="7 220"
@@ -150,16 +157,17 @@ function Pipeline({ step }: { step: number }) {
       {/* actors */}
       {ACTORS.map((a) => (
         <g key={a.label}>
-          <circle cx={a.x} cy={a.y} r="15" fill="var(--color-paper)" stroke="var(--color-ink-3)" strokeWidth="1.2" />
-          <text x={a.x} y={a.y - 24} textAnchor="middle" fontSize="10.5" fill="var(--color-ink-2)" fontFamily="var(--font-mono)" letterSpacing="1">
+          <circle cx={a.x} cy={a.y} r="15" fill="#222019" stroke="#948e83" strokeWidth="1.2" />
+          <text x={a.x} y={a.y - 24} textAnchor="middle" fontSize="10.5" fill="#948e83" fontFamily="var(--font-mono)" letterSpacing="1">
             {a.label.toUpperCase()}
           </text>
         </g>
       ))}
 
-      {/* hub — the signal mark in a notched square */}
+      {/* hub — the signal mark in a notched square, in its own glow */}
+      <circle cx={HUB.x} cy={HUB.y} r="88" fill="url(#runs-hub-glow)" />
       <g>
-        <rect x={HUB.x - 27} y={HUB.y - 27} width="54" height="54" rx="4" fill="var(--color-ink)" stroke="var(--color-acid-2)" strokeWidth="1.2" />
+        <rect x={HUB.x - 27} y={HUB.y - 27} width="54" height="54" rx="4" fill="#f3f1ec" stroke="var(--color-acid-2)" strokeWidth="1.2" />
         {/* 9-cell signal mark, acid */}
         {[
           [HUB.x - 12, HUB.y - 12], [HUB.x, HUB.y - 12], [HUB.x + 12, HUB.y - 12],
@@ -177,19 +185,30 @@ function Pipeline({ step }: { step: number }) {
           <g key={s.label} style={{ transition: "opacity .45s" }} opacity={active ? 1 : 0.62}>
             <rect
               x={s.x - 52} y={SURFACE_Y - 15} width="104" height="30" rx="3"
-              fill={active ? "var(--color-ink)" : "var(--color-paper-3)"}
-              stroke={active ? "var(--color-ink)" : "var(--color-hairline-2)"}
+              fill={active ? "#d4f34a" : "#222019"}
+              stroke={active ? "#d4f34a" : "#4a453d"}
               strokeWidth="1"
             />
             <text
               x={s.x} y={SURFACE_Y + 4} textAnchor="middle"
               fontSize="10" letterSpacing="1.5"
-              fill={active ? "#d4f34a" : "var(--color-ink-3)"}
+              fill={active ? "#151412" : "#948e83"}
               fontFamily="var(--font-mono)"
               style={{ transition: "fill .45s" }}
             >
               {s.label}
             </text>
+            {active && (
+              <text
+                x={s.x} y={SURFACE_Y + 30} textAnchor="middle"
+                fontSize="9" letterSpacing="0.5"
+                fill="#d4f34a"
+                fontFamily="var(--font-mono)"
+                style={{ transition: "opacity .45s" }}
+              >
+                {STEPS[step].chip}
+              </text>
+            )}
           </g>
         );
       })}
@@ -232,7 +251,10 @@ export function RunsSection() {
                   }`}
                 >
                   <span className={`font-mono text-[0.8125rem] ${step === i ? "text-ink" : "text-ink-3"}`}>{s.n}</span>
-                  <span className="font-display text-[1.0625rem] sm:text-[1.1875rem] text-ink flex-1">{s.title}</span>
+                  {step === i && (
+                    <span aria-hidden="true" className="absolute left-0 top-4 bottom-4 w-[2px] bg-acid" />
+                  )}
+                  <span className="font-display text-[1.1875rem] sm:text-[1.25rem] text-ink flex-1">{s.title}</span>
                   <span
                     className={`text-ink-3 transition-transform duration-300 ${step === i ? "rotate-45" : ""}`}
                     aria-hidden="true"
@@ -262,9 +284,9 @@ export function RunsSection() {
 
           {/* live artifacts: pipeline + outcome */}
           <div className="flex flex-col gap-6 lg:sticky lg:top-24">
-            <div className="panel-raised relative p-5 overflow-hidden">
-              <Corners color="var(--color-acid-2)" />
-              <p className="kicker mb-2">The loop, mapped</p>
+            <div className="night relative rounded-[4px] border border-nline bg-night-2 p-5 overflow-hidden">
+              <Corners color="var(--color-acid-night)" />
+              <p className="kicker kicker-acid mb-2">The loop, mapped</p>
               <Pipeline step={step} />
             </div>
 

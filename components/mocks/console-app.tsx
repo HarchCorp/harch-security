@@ -270,6 +270,15 @@ export function ConsoleApp({ compact = false }: { compact?: boolean }) {
                 <div className="mt-5">
                   <Trend />
                 </div>
+
+                {/* coverage strip — what the sweep actually touched */}
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {["214 endpoints", "03 flows walked", "04 repos watched", "03 cloud accounts"].map((c) => (
+                    <span key={c} className="font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-2 border border-hairline rounded-[2px] px-1.5 py-1 bg-paper-2/60">
+                      {c}
+                    </span>
+                  ))}
+                </div>
               </div>
 
               {/* fix-first list */}
@@ -330,9 +339,16 @@ export function ConsoleApp({ compact = false }: { compact?: boolean }) {
           <p className="font-display font-medium text-[1.75rem] text-cream leading-none mt-1">
             02 <span className="font-mono text-[0.5625rem] text-cream-3 font-normal tracking-[0.1em] uppercase">↓12 / 30d</span>
           </p>
-          <div className="mt-2 flex h-[5px] rounded-[2px] overflow-hidden w-[120px]">
+          {/* the severity histogram — what the two open findings are */}
+          <div className="mt-2 flex h-[5px] rounded-[2px] overflow-hidden w-[132px] border border-nline">
             <span className="bg-err" style={{ flex: 1 }} />
             <span className="bg-warn" style={{ flex: 1 }} />
+            <span className="bg-night-3" style={{ flex: 3 }} title="no medium or low open" />
+          </div>
+          <div className="mt-1.5 flex gap-3 font-mono text-[0.5rem] tracking-[0.08em] uppercase text-cream-3">
+            <span className="flex items-center gap-1"><i className="w-1 h-1 rounded-full bg-err" />Crit 01</span>
+            <span className="flex items-center gap-1"><i className="w-1 h-1 rounded-full bg-warn" />High 01</span>
+            <span>Med 00</span>
           </div>
         </div>
       </div>

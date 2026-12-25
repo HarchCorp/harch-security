@@ -54,7 +54,13 @@ function TreeColumn({ dir, leaves }: { dir: string; leaves: Leaf[] }) {
 
 export function Footer() {
   return (
-    <footer className="night bg-night text-cream relative overflow-hidden">
+    <footer className="night bg-night bg-grid-night text-cream relative overflow-hidden">
+      {/* the glow the tree grows out of — atmosphere, not decoration */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{ background: "radial-gradient(640px 320px at 16% 8%, rgba(212,243,74,.05), transparent 70%)" }}
+      />
       <div className="container-h relative">
         {/* brand row */}
         <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end py-14 lg:py-16 hairline-b">
