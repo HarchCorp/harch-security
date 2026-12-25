@@ -92,8 +92,8 @@ export default function AgentsPage() {
       <PageHero
         heroTone="light"
         kicker="Platform — agents & integrations"
-        title="Findings land where you fix code."
-        titleAccent="From proof to a merged pull request."
+        title="Findings land"
+        titleAccent="where you fix code."
         sub="A finding proven and then pasted into a ticket is a finding half-served. Harch's delivery layer — the planned last mile of the pipeline — hands findings to the tools that act on them, with the proof attached."
         status={{
           tone: "neutral",

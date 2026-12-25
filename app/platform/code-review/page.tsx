@@ -171,8 +171,8 @@ export default function CodeReviewPage() {
       <PageHero
         heroTone="light"
         kicker="Platform — code review"
-        title="Caught before it merges."
-        titleAccent="Every pull request, read like an attacker."
+        title="Caught before"
+        titleAccent="it merges."
         sub="New code is where new doors come from. Harch's review — planned, once the core loop proves out — will run the same offensive rules as its pentests on every pull request, flagging the exact line before the change ships."
         status={{
           tone: "neutral",

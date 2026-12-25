@@ -122,8 +122,8 @@ export default function HowItWorks() {
     <>
       <PageHero
         kicker="How it works"
-        title="From a URL to a verified fix."
-        titleAccent="One loop, run on every change."
+        title="From a URL"
+        titleAccent="to a verified fix."
         sub="Harch's agents are being built to map what you own, attack it like a real adversary, prove what they find, hand you the fix, and retest until the door is actually shut. No step is skipped, and none is taken on faith."
         status={{
           tone: "neutral",

@@ -193,12 +193,11 @@ export default function WhiteBoxPage() {
   return (
     <>
       <PageHero
-        heroTone="light"
-        scale="xxl"
+        layout="split"
         kicker="Platform — white-box"
-        title="Your code, read like an attacker."
-        titleAccent="Paths and intent, not warning walls."
-        sub="The agent is being built to read your repository hunting for the missing check, the dangerous default, the path from input to impact — and to test what it finds against the live app before it counts."
+        title="Your code, read"
+        titleAccent="like an attacker."
+        sub="The agent reads your repository like an attacker — the missing check, the dangerous default, the path from input to impact — and tests what it finds live before it counts."
         status={{
           tone: "high",
           label: "Next — cohort 01",

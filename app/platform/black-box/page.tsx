@@ -184,9 +184,9 @@ export default function BlackBoxPage() {
     <>
       <PageHero
         kicker="Platform — black-box"
-        title="Your live application, under real attack."
-        titleAccent="From the outside, like a real adversary."
-        sub="Point Harch at a URL. The agent is being built to walk your app like an attacker — sign in, follow flows, chain what it finds — and land every finding with the requests that prove it."
+        title="Your live application,"
+        titleAccent="attacked from the outside."
+        sub="Point Harch at a URL. The agent walks your app like a real attacker — and lands every finding with the requests that prove it."
         status={{
           tone: "ok",
           label: "In the lab — first capability",

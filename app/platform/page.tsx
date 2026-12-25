@@ -104,8 +104,8 @@ export default function PlatformPage() {
     <>
       <PageHero
         kicker="Platform — overview"
-        title="One platform. Four ways in."
-        titleAccent="Outside, inside, at every merge — and across the estate."
+        title="One platform."
+        titleAccent="Four ways in."
         sub="Connect a URL, a repository or a cloud account. Harch is being built to attack what you ship, chain what it finds into paths, and land every result in one queue — proof attached."
         status={{
           tone: "neutral",

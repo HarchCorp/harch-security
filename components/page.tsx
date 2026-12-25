@@ -20,6 +20,7 @@ export function PageHero({
   paired = false,
   heroTone = "night",
   scale = "xl",
+  layout = "stack",
 }: {
   kicker: string;
   title: string;
@@ -36,7 +37,83 @@ export function PageHero({
   heroTone?: "night" | "light";
   /** chantier 135 — 108px display for the reference's largest light heroes */
   scale?: "xl" | "xxl";
+  /** chantier 135 r2 — asymmetric split hero (white-box / cloud grammar:
+      left headline column, window below-right bleeding off the right edge) */
+  layout?: "stack" | "split";
 }) {
+  if (visual && layout === "split") {
+    /* The asymmetric hero — measured on the reference's white-box and
+       cloud-security pages: left-aligned display headline in the left
+       ~52%, sub + CTAs under it; the product window starts below the
+       headline baseline, offset right, bleeding off the viewport's right
+       edge, with a floating provenance card overlapping its lower-left. */
+    return (
+      <section className="bg-paper hairline-b relative overflow-hidden">
+        {/* the dotted panel behind the window — the reference's light field */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-0 top-16 bottom-0 w-[60%] bg-dots-paper hidden lg:block"
+          style={{
+            maskImage: "linear-gradient(to left, black 55%, transparent 96%)",
+            WebkitMaskImage: "linear-gradient(to left, black 55%, transparent 96%)",
+            opacity: 0.65,
+          }}
+        />
+        <div className="relative pt-10 lg:pt-12 pb-0 container-h lg:px-10 lg:min-h-[1100px]">
+          {/* the window — absolutely placed like the reference: begins below the
+              headline baseline at ~x34%, and bleeds off the right viewport edge */}
+          <Reveal delay={180} className="lg:absolute lg:top-[390px] lg:left-[40%] lg:right-[-5rem] z-0">
+            <div className="relative">
+              <div className="overflow-hidden h-[360px] sm:h-[440px] lg:h-[600px]">{visual}</div>
+              {/* the provenance card — overlapping the window's lower-left */}
+              <div className="hidden lg:flex absolute -bottom-5 -left-10 z-10 night rounded-[3px] border border-nline-2 bg-night-3 px-4 py-3 shadow-[0_24px_56px_-16px_rgba(0,0,0,0.65)] font-mono text-[0.5625rem] tracking-[0.12em] uppercase text-cream-3" aria-hidden="true">
+                <span className="text-cream-2">meridian/payments-api</span>
+                <span>·</span>
+                <span>introduced in PR #482</span>
+              </div>
+            </div>
+          </Reveal>
+          <div className="relative z-10 grid gap-8 lg:max-w-[52%] lg:pt-2">
+            <div className="min-w-0 max-w-[44rem]">
+              <Reveal>
+                <p className="kicker mb-5">{kicker}</p>
+              </Reveal>
+              <Reveal delay={60}>
+                <h1 className="display-xl text-ink text-balance">
+                  {title}
+                  {titleAccent && (
+                    <>
+                      <br />
+                      <span className="text-ink-3">{titleAccent}</span>
+                    </>
+                  )}
+                </h1>
+              </Reveal>
+              <Reveal delay={140}>
+                <p className="mt-5 text-[1.0625rem] leading-[1.6] text-ink-2 max-w-[27rem]">{sub}</p>
+              </Reveal>
+              {ctas && (
+                <Reveal delay={200}>
+                  <div className="mt-6 flex flex-wrap gap-4">{ctas}</div>
+                </Reveal>
+              )}
+              <Reveal delay={240}>
+                <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3 max-w-[26rem]">
+                  {status && (
+                    <span className="flex items-center gap-2.5">
+                      <Chip tone={status.tone}>{status.label}</Chip>
+                      <span className="hidden md:inline">{status.note}</span>
+                    </span>
+                  )}
+                  <span>Illustrative — Meridian is a fictional target</span>
+                </div>
+              </Reveal>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
   if (visual) {
     /* Chantier 135 — the product-hero grammar, reconstructed from the
        reference: centered display at the measured 90–108px/400 scale,
@@ -71,9 +148,9 @@ export function PageHero({
             }}
           />
         )}
-        <div className="container-h relative pt-10 lg:pt-14 text-center">
+        <div className="container-h relative pt-8 lg:pt-12 text-center">
           <Reveal>
-            <p className="kicker mb-6">{kicker}</p>
+            <p className="kicker mb-5">{kicker}</p>
           </Reveal>
           <Reveal delay={60}>
             <h1 className={`${h1cls} ${light ? "text-ink" : "text-cream"} text-balance mx-auto`}>
@@ -87,29 +164,31 @@ export function PageHero({
             </h1>
           </Reveal>
           <Reveal delay={140}>
-            <p className={`mt-6 text-[1.0625rem] leading-[1.65] ${light ? "text-ink-2" : "text-cream-2"} max-w-[40rem] mx-auto`}>{sub}</p>
+            <p className={`mt-5 text-[1.0625rem] leading-[1.6] ${light ? "text-ink-2" : "text-cream-2"} max-w-[44rem] mx-auto`}>{sub}</p>
           </Reveal>
-          {status && (
-            <Reveal delay={200}>
-              <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-                <Chip tone={status.tone}>{status.label}</Chip>
-                <span className={`text-small ${light ? "muted" : "night-muted"}`}>{status.note}</span>
-              </div>
-            </Reveal>
-          )}
           {ctas && (
-            <Reveal delay={220}>
-              <div className="mt-8 flex flex-wrap justify-center gap-4">{ctas}</div>
+            <Reveal delay={200}>
+              <div className="mt-6 flex flex-wrap justify-center gap-4">{ctas}</div>
             </Reveal>
           )}
+          {/* the meta line — honesty chips + the illustrative caption, one
+              compact row above the window so the fold shows the window */}
+          <Reveal delay={240}>
+            <div className={`mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-mono text-[0.625rem] tracking-[0.1em] uppercase ${light ? "text-ink-3" : "text-cream-3"}`}>
+              {status && (
+                <span className="flex items-center gap-2.5">
+                  <Chip tone={status.tone}>{status.label}</Chip>
+                  <span className="hidden md:inline">{status.note}</span>
+                </span>
+              )}
+              <span>Illustrative — Meridian is a fictional target</span>
+            </div>
+          </Reveal>
           {/* the window — ~77% of the viewport, cropped mid-window at the
               section floor, exactly the reference's bottom-cropped frame */}
           <Reveal delay={260} className="min-w-0">
-            <p className={`mt-10 font-mono text-[0.625rem] tracking-[0.1em] uppercase ${light ? "text-ink-3" : "text-cream-3"}`}>
-              Illustrative — Meridian is a fictional target
-            </p>
-            <div className="mx-auto mt-3 w-full max-w-[1000px]">
-              <div className={`h-[420px] sm:h-[480px] lg:h-[520px] overflow-hidden [clip-path:inset(0_0_0_0)]`}>
+            <div className="mx-auto mt-4 w-full max-w-[1000px]">
+              <div className="h-[420px] sm:h-[480px] lg:h-[520px] overflow-hidden">
                 {visual}
               </div>
             </div>
@@ -176,6 +255,8 @@ export function PageHero({
     <section
       className={`${lightStd ? "bg-paper" : "night bg-night"} relative overflow-hidden hairline-b`}
     >
+      {/* the particle dissolve field — the reference's hero texture band */}
+      <ScatterField tone={lightStd ? "paper" : "night"} />
       {!lightStd && (
         <div
           aria-hidden="true"

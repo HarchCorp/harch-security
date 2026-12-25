@@ -169,11 +169,10 @@ export default function CloudPage() {
   return (
     <>
       <PageHero
-        heroTone="light"
-        scale="xxl"
+        layout="split"
         kicker="Platform — cloud"
-        title="The paths that reach your data."
-        titleAccent="Routes, not counters."
+        title="The paths that reach"
+        titleAccent="your data."
         sub="A public bucket means nothing until you know what can reach it. Harch's cloud graph — planned — joins exposure, identities and permissions into ordered, multi-hop routes, ranked by what they actually reach."
         status={{
           tone: "neutral",
