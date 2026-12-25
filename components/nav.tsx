@@ -70,6 +70,7 @@ const GLYPHS: Record<string, string> = {
   review: "101011101",
   cloud: "011110110",
   agents: "101010101",
+  report: "101111101",
   all: "111111111",
   startups: "001011100",
   security: "010010111",
@@ -106,8 +107,8 @@ type Item = { label: string; href: string; note?: string; glyph?: string };
 const CONTEXT: Record<string, { kicker: string; body: React.ReactNode; cta: string; href: string }> = {
   Platform: {
     kicker: "How a finding reads",
-    href: "/platform/black-box",
-    cta: "See how a finding reads",
+    href: "/report",
+    cta: "Open the sample report",
     body: (
       /* the proof sheet — what every finding carries, rows draw in on open */
       <div className="relative rounded-[3px] border border-hairline bg-paper-2/70 p-3.5">
@@ -178,6 +179,7 @@ const GROUP_ITEMS: Record<string, Item[]> = {
     { label: "Continuous code review", href: "/platform/code-review", note: "Every merge, checked before it ships", glyph: "review" },
     { label: "Cloud attack paths", href: "/platform/cloud", note: "The routes that reach your data", glyph: "cloud" },
     { label: "Agents & integrations", href: "/platform/agents", note: "Findings land where you fix code", glyph: "agents" },
+    { label: "Sample report", href: "/report", note: "The engagement report, operable", glyph: "report" },
   ],
   Solutions: [
     { label: "All solutions", href: "/solutions", note: "Where Harch fits", glyph: "all" },

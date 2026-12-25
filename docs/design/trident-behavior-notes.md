@@ -159,3 +159,25 @@ Verified against live VLM reviews of both sites.
   designed + "no live integrations claimed".
 - Per-window fictional-target captions stay; page-level duplicates were deduped
   (hero visual captions are provided by PageHero once).
+
+
+---
+
+## Chantier 130 — the three flagship experiences + coherence
+
+Brief: report reader, engagement dashboard, four distinct solutions demos, one story.
+
+- **/report (the flagship)**: a full engagement report as software — sticky contents rail
+  (scroll-spy, findings win observer batches), severity/status filters, expandable
+  request/response evidence (pre-wrap), attack-path chains, code refs + remediation,
+  custody timelines, prev/next + arrow-key walking, print (CSS token flip to paper),
+  copy-as-JSON. Canon from components/canon.ts.
+- **/how-it-works**: EngagementConsole — 5-day scrubber (auto 8s, click pins), agent
+  roster, findings ledger evolving per day, remediation segments, typing run log; ends
+  on the day-68 "came back" honesty beat.
+- **Solutions demos (distinct per page)**: DealDesk (startups — questionnaire answered by
+  artifacts), RedTeamOps (security teams — triage + filters + case panel + dropped
+  visible), DeliverySurfaces (engineering — PR/shell/editor tabs, command chips),
+  EstateMap (enterprise — unit drill + rollup).
+- **Coherence**: canon.ts everywhere; mega-menu Platform → /report (context art + item);
+  footer tree; sitemap; homepage proof card; black-box tour; report → story strip back.

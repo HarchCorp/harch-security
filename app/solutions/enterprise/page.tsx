@@ -3,6 +3,7 @@ import { PageHero, SectionHead, FeatureRow, HonestyNote, FaqBlock, ClosingCta } 
 import { Btn, Chip } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { ScopeCard } from "@/components/scope-card";
+import { EstateMap } from "@/components/mocks/estate-map";
 
 export const metadata: Metadata = {
   title: "For enterprise",
@@ -147,6 +148,27 @@ export default function EnterprisePage() {
           <Reveal delay={160}>
             <p className="mt-6 font-mono text-[0.6875rem] tracking-[0.08em] uppercase text-ink-3">
               Every hop verified · every account read-only · every step before it happens, in writing
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* B2 — the estate, drawn from reality — the map, operable */}
+      <section className="night bg-night bg-dots-night">
+        <div className="container-h py-section">
+          <SectionHead
+            night
+            kicker="The estate, drawn from reality"
+            title="Nobody can draw it anymore."
+            accent="So the run draws it, every night."
+            sub="Five units, walked from what is actually deployed — endpoints, repos, accounts and findings per unit, drift caught when it happens. Select a unit: the rollup is what your security council would ask for, without a single meeting to produce it."
+          />
+          <Reveal delay={140}>
+            <EstateMap />
+          </Reveal>
+          <Reveal delay={220}>
+            <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
+              Illustrative — Meridian is a fictional target · auto-advances; click a unit to drill in
             </p>
           </Reveal>
         </div>

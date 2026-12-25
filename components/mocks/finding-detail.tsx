@@ -7,39 +7,10 @@
    surfaces the shipped product will carry. CVSS dial draws on view; the
    retest chip stays live. Illustrative; Meridian is a fictional target. */
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Corners } from "@/components/fx/corners";
 import { MockTabs, TabPanel } from "@/components/fx/mock-tabs";
-
-/* ------------------------------------------------------------------ dial -- */
-function Dial() {
-  const ref = useRef<HTMLDivElement | null>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      (es) => es.forEach((e) => e.isIntersecting && el.classList.add("is-in")),
-      { threshold: 0.4 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  const C = 2 * Math.PI * 26;
-  return (
-    <div ref={ref} className="relative w-[64px] h-[64px] shrink-0">
-      <svg viewBox="0 0 64 64" className="w-full h-full" role="img" aria-label="CVSS 8.2 of 10">
-        <circle cx="32" cy="32" r="26" fill="none" stroke="var(--color-nline-2)" strokeWidth="4" />
-        <circle
-          cx="32" cy="32" r="26" fill="none" stroke="var(--color-warn-n)" strokeWidth="4"
-          strokeDasharray={C} strokeDashoffset={C}
-          className="draw-line"
-          style={{ "--len": C, transform: "rotate(-90deg)", transformOrigin: "center" } as React.CSSProperties}
-        />
-      </svg>
-      <span className="absolute inset-0 grid place-items-center font-display font-medium text-[0.9375rem] text-cream">8.2</span>
-    </div>
-  );
-}
+import { Dial } from "@/components/fx/dial";
 
 /* ---------------------------------------------------------------- delta bar */
 const DELTAS = [
@@ -92,7 +63,7 @@ export function FindingDetail({ className = "" }: { className?: string }) {
       <Corners />
       {/* header */}
       <div className="px-4 sm:px-5 py-4 border-b border-nline bg-night flex items-start gap-4">
-        <Dial />
+        <Dial score="8.2" />
         <div className="min-w-0 flex-1">
           <p className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-cream-3">Finding 001 · checkout-web</p>
           <p className="font-display text-[1.0625rem] text-cream mt-1 leading-snug">

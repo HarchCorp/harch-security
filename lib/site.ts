@@ -76,6 +76,7 @@ export const FOOTER_TREE: { dir: string; leaves: NavLeaf[] }[] = [
       { label: "Continuous code review", href: "/platform/code-review" },
       { label: "Cloud attack paths", href: "/platform/cloud" },
       { label: "Agents & integrations", href: "/platform/agents" },
+      { label: "Sample report", href: "/report" },
     ],
   },
   {

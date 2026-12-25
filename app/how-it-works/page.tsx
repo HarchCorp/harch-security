@@ -7,6 +7,7 @@ import { Terminal } from "@/components/mocks/terminal";
 import { FindingDetail } from "@/components/mocks/finding-detail";
 import { PrReview } from "@/components/mocks/pr-review";
 import { RetestLedger } from "@/components/mocks/retest-ledger";
+import { EngagementConsole } from "@/components/mocks/engagement-console";
 
 /* ============================================================================
    /how-it-works — the run as a sticky scroll journey: connect, map, prove,
@@ -146,6 +147,32 @@ export default function HowItWorks() {
           accent: "Every one leaves evidence behind.",
         }}
       />
+
+      {/* the engagement, live — the mission dashboard, operable */}
+      <section className="bg-paper-2 hairline-b">
+        <div className="container-h py-section">
+          <Reveal className="mb-10 max-w-3xl">
+            <p className="kicker kicker-acid mb-4">The engagement, live</p>
+            <h2 className="display-3">
+              After the run starts, <span className="text-[#44403a]">you watch it work.</span>
+            </h2>
+            <p className="mt-5 text-body muted-2 max-w-2xl">
+              Scrub through an engagement&apos;s life. Agents map, candidates become verified
+              findings, fixes land, retests decide — and the ledger never lies about where
+              anything stands. This is the mission view the console is being built around:
+              every row an object, every state change cited.
+            </p>
+          </Reveal>
+          <Reveal delay={120}>
+            <EngagementConsole />
+          </Reveal>
+          <Reveal delay={200}>
+            <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
+              Illustrative — Meridian is a fictional target · auto-advances; click a day to take over
+            </p>
+          </Reveal>
+        </div>
+      </section>
 
       {/* what one bug can reach — the impact ledger */}
       <section className="night bg-night bg-dots-night">

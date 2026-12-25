@@ -4,9 +4,10 @@
    Real buttons, real ARIA, arrow-key navigation. Tone vars adapt to the host:
    --tab-dim / --tab-lit / --tab-accent / --sep / --tab-hi.
    `tabs` = [{ id, label, count? }]; active state owned by the parent mock so
-   panels can live anywhere in the window layout. */
+   panels can live anywhere in the window layout.
+   When the strip overflows (mobile), a right-edge fade hints the swipe. */
 
-import { useCallback, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useRef, type KeyboardEvent } from "react";
 
 export type MockTab = { id: string; label: string; count?: number };
 
@@ -23,6 +24,26 @@ export function MockTabs({
   label?: string;
   className?: string;
 }) {
+  const rowRef = useRef<HTMLDivElement | null>(null);
+
+  /* overflow fade: only while the strip actually scrolls and isn't at its end */
+  useEffect(() => {
+    const row = rowRef.current;
+    if (!row) return;
+    const check = () => {
+      const over = row.scrollWidth > row.clientWidth + 1;
+      const atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 1;
+      row.classList.toggle("mtab-more", over && !atEnd);
+    };
+    check();
+    row.addEventListener("scroll", check, { passive: true });
+    const t = window.setTimeout(check, 400);
+    return () => {
+      row.removeEventListener("scroll", check);
+      window.clearTimeout(t);
+    };
+  }, [tabs]);
+
   const onKey = useCallback(
     (e: KeyboardEvent<HTMLButtonElement>) => {
       const i = tabs.findIndex((t) => t.id === active);
@@ -41,7 +62,7 @@ export function MockTabs({
   );
 
   return (
-    <div className={`mtab-row ${className}`} role="tablist" aria-label={label}>
+    <div ref={rowRef} className={`mtab-row ${className}`} role="tablist" aria-label={label}>
       {tabs.map((t) => (
         <button
           key={t.id}

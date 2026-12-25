@@ -498,10 +498,13 @@ html.js [data-armed] .arm-pre{opacity:1}
    Real <button role="tab"> widgets inside simulated windows.
    -------------------------------------------------------------------------- */
 .mtab-row{display:flex;gap:2px;border-bottom:1px solid var(--sep);overflow-x:auto;scrollbar-width:none}
+/* overflow hint — only on strips that actually scroll (class set by MockTabs) */
+.mtab-row.mtab-more{mask-image:linear-gradient(to right,#000 0 86%,transparent 100%);-webkit-mask-image:linear-gradient(to right,#000 0 86%,transparent 100%)}
 .mtab-row::-webkit-scrollbar{display:none}
 .mtab{position:relative;flex:none;font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.06em;
   text-transform:uppercase;padding:.55rem .85rem;color:var(--tab-dim);background:none;border:0;
   cursor:pointer;transition:color 180ms var(--ease-harch)}
+@media (max-width:639px){.mtab{font-size:.625rem;padding:.5rem .45rem;letter-spacing:.03em}}
 .mtab::after{content:"";position:absolute;left:.5rem;right:.5rem;bottom:-1px;height:2px;background:var(--tab-accent,var(--color-ink));
   transform:scaleX(0);transform-origin:left;transition:transform .28s var(--ease-harch)}
 .mtab[aria-selected="true"]{color:var(--tab-lit,var(--color-ink))}
@@ -547,4 +550,24 @@ html.js [data-armed] .arm-pre{opacity:1}
   html.js [data-armed] .arm-dash,html.js [data-armed] .arm-count{animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important;stroke-dashoffset:0!important}
   html.js .arm-pre{opacity:1!important}
   .sdot[data-s="live"]{animation:none!important}
+}
+
+/* --------------------------------------------------------------------------
+   4d. THE REPORT, IN PRINT (chantier 130 — /report prints like a document)
+   The shell is night on screen; on paper it flips to ink-on-paper by
+   re-aiming the same tokens. Chrome (.rp-no-print) drops away.
+   -------------------------------------------------------------------------- */
+@media print{
+  .rp-no-print{display:none!important}
+  .rp-shell{
+    --color-night:#ffffff;--color-night-2:#ffffff;--color-night-3:#f6f4ef;
+    --color-nline:#d8d4c8;--color-nline-2:#c4bfaf;
+    --color-cream:#1a1815;--color-cream-2:#4a453d;--color-cream-3:#6f6a60;
+    --color-acid-night:#5f7a0f;--color-warn-n:#8a5318;--color-err-n:#a3352a;--color-ok-n:#2e6b47;
+    border-color:#d8d4c8;box-shadow:none;
+  }
+  .rp-shell .code-block{background:#efede6!important;color:#1a1815!important;border-color:#d8d4c8}
+  .rp-shell pre, .rp-shell table{page-break-inside:avoid}
+  .rp-shell article{page-break-inside:avoid}
+  .rp-shell section{page-break-inside:auto}
 }

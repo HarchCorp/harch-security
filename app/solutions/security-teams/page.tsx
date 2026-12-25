@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero, SectionHead, FeatureRow, FeatureGrid, HonestyNote, FaqBlock, ClosingCta } from "@/components/page";
-import { Btn, Chip } from "@/components/ui";
+import { Btn } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { ScopeCard } from "@/components/scope-card";
+import { RedTeamOps } from "@/components/mocks/redteam-ops";
 
 export const metadata: Metadata = {
   title: "For security teams",
@@ -45,24 +46,6 @@ const FIT = [
     n: "03",
     title: "With your auditors",
     text: "Every finding keeps a verifiable history: raised, proven, fixed, retested, closed. When the review asks for evidence, the history is the answer.",
-  },
-];
-
-const METRICS = [
-  {
-    label: "time-to-proof · median",
-    value: "6h 40m",
-    note: "run start → replayable proof attached",
-  },
-  {
-    label: "reproduction rate",
-    value: "100% by construction",
-    note: "what doesn't reproduce is dropped, never reported",
-  },
-  {
-    label: "reopen rate · 90 days",
-    value: "0 of 24",
-    note: "closed when the replayed proof fails — and stays closed",
   },
 ];
 
@@ -140,44 +123,15 @@ export default function SecurityTeamsPage() {
             title="Time-to-proof. Reproduction rate. Reopen rate."
             accent="The numbers that don't lie."
           />
-          <Reveal delay={140} className="max-w-4xl">
-            <div className="panel rounded-[4px] overflow-hidden">
-              {/* header */}
-              <div className="px-5 sm:px-7 py-4 border-b border-nline flex flex-wrap items-center justify-between gap-3">
-                <p className="font-mono text-[0.625rem] tracking-[0.14em] uppercase text-cream-3">
-                  Program dashboard — metric design
-                </p>
-                <Chip tone="neutral">dashboard mock — illustrative only</Chip>
-              </div>
-              {/* rows */}
-              <div className="grid md:grid-cols-3">
-                {METRICS.map((m, i) => (
-                  <div
-                    key={m.label}
-                    className={`px-5 sm:px-7 py-7 ${i > 0 ? "border-t md:border-t-0 border-nline md:border-l" : ""}`}
-                  >
-                    <p className="font-mono text-[0.6875rem] tracking-[0.08em] uppercase text-cream-3">
-                      {m.label}
-                    </p>
-                    <p className="font-display text-[1.375rem] sm:text-[1.5rem] text-cream mt-3">
-                      {m.value}
-                    </p>
-                    <p className="font-mono text-[0.6875rem] text-cream-2 mt-2.5 leading-relaxed">
-                      {m.note}
-                    </p>
-                  </div>
-                ))}
-              </div>
-              <div className="px-5 sm:px-7 py-4 border-t border-nline">
-                <p className="font-mono text-[0.6875rem] text-cream-3 leading-relaxed">
-                  Dashboard mock — illustrative only. These are the metrics the dashboard is being
-                  designed around, not measured results. Harch has no production numbers yet — and
-                  will not invent any.
-                </p>
-              </div>
-            </div>
+          <Reveal delay={140}>
+            <RedTeamOps />
           </Reveal>
-          <Reveal delay={220}>
+          <Reveal delay={200}>
+            <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
+              Illustrative — Meridian is a fictional target · the triage surface is a design target for cohort 01, not a measured result
+            </p>
+          </Reveal>
+          <Reveal delay={260}>
             <p className="mt-8 font-mono text-[0.75rem] text-cream-2 max-w-2xl leading-relaxed">
               We published the questions we would ask any AI pentesting vendor — including
               ourselves.{" "}

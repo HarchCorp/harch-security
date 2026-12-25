@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE.url}/platform/code-review`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE.url}/platform/cloud`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE.url}/platform/agents`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE.url}/report`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE.url}/how-it-works`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE.url}/solutions`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE.url}/solutions/startups`, changeFrequency: "monthly", priority: 0.7 },

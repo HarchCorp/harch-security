@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { PageHero, SectionHead, FeatureRow, FeatureGrid, HonestyNote, FaqBlock, ClosingCta } from "@/components/page";
-import { Btn, Chip } from "@/components/ui";
+import { Btn } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { ScopeCard } from "@/components/scope-card";
+import { DeliverySurfaces } from "@/components/mocks/delivery-surfaces";
 
 export const metadata: Metadata = {
   title: "For engineering teams",
@@ -112,95 +113,21 @@ export default function EngineeringTeamsPage() {
         </div>
       </section>
 
-      {/* C — where it lands (planned) */}
+      {/* C — where it lands (planned) — the delivery surfaces, operable */}
       <section className="night bg-night bg-dots-night">
         <div className="container-h py-section">
           <SectionHead
             night
             kicker="Where it lands — planned"
-            title="In the review. In the editor. In the shell."
-            sub="Delivery surfaces ship after the core loop — designed for the tools your team already lives in."
+            title="In the review. In the shell. In the editor."
+            sub="One finding object, three delivery surfaces — switch between them. The core loop ships first; these surfaces are how findings arrive once it is proven, designed for the tools your team already lives in."
           />
-          <div className="grid md:grid-cols-3 gap-5">
-            {/* 01 — PR review comment */}
-            <Reveal>
-              <div className="panel p-5 h-full flex flex-col gap-4">
-                <div className="flex items-center justify-between gap-3">
-                  <p className="kicker">01 — In the review</p>
-                  <Chip tone="neutral">planned</Chip>
-                </div>
-                <div className="border border-nline rounded-[3px] bg-night font-mono text-[0.6875rem] leading-[1.9] text-cream-2 px-3.5 py-3">
-                  <p className="text-cream-3 border-b border-nline pb-1.5 mb-2">
-                    PR #488 · src/api/orders.ts · line 41
-                  </p>
-                  <p>
-                    <span className="text-acid-night">harch:</span> object-level authz missing —
-                    any session reads any tenant&apos;s order.
-                  </p>
-                  <p className="text-cream-3">proof attached · suggested diff ↓</p>
-                </div>
-                <p className="text-small muted-2 leading-relaxed mt-auto">
-                  The finding lands on the exact line it was written, before the merge — with the
-                  reproduction one click away.
-                </p>
-              </div>
-            </Reveal>
-
-            {/* 02 — CLI */}
-            <Reveal delay={90}>
-              <div className="panel p-5 h-full flex flex-col gap-4">
-                <div className="flex items-center justify-between gap-3">
-                  <p className="kicker">02 — In the shell</p>
-                  <Chip tone="neutral">planned</Chip>
-                </div>
-                <div className="border border-nline rounded-[3px] bg-night font-mono text-[0.6875rem] leading-[1.9] text-cream-2 px-3.5 py-3">
-                  <p className="text-cream-3">$ harch findings list</p>
-                  <p className="flex items-center justify-between gap-3">
-                    <span className="truncate">F-001  IDOR /api/v1/orders/:id</span>
-                    <span className="shrink-0 flex gap-3">
-                      <span className="text-warn-n">open</span>
-                      <span className="text-cream-3">proof attached</span>
-                    </span>
-                  </p>
-                  <p className="flex items-center justify-between gap-3">
-                    <span className="truncate">F-002  exports bucket policy</span>
-                    <span className="shrink-0 flex gap-3">
-                      <span className="text-ok-n">closed</span>
-                      <span className="text-cream-3">retest passed</span>
-                    </span>
-                  </p>
-                  <p className="text-cream-3">02 findings · 01 dropped in last run</p>
-                </div>
-                <p className="text-small muted-2 leading-relaxed mt-auto">
-                  The same objects your CI sees — listable, scriptable, greppable from wherever you
-                  already work.
-                </p>
-              </div>
-            </Reveal>
-
-            {/* 03 — editor inline hint */}
-            <Reveal delay={180}>
-              <div className="panel p-5 h-full flex flex-col gap-4">
-                <div className="flex items-center justify-between gap-3">
-                  <p className="kicker">03 — In the editor</p>
-                  <Chip tone="neutral">planned</Chip>
-                </div>
-                <div className="border border-nline rounded-[3px] bg-night font-mono text-[0.6875rem] leading-[1.9] text-cream-2 px-3.5 py-3 whitespace-pre">
-                  <p className="text-cream-3">{"41  const order = await db.order.findUnique({\"}"}</p>
-                  <p>{"42    where: { id: req.params.id },"}</p>
-                  <p className="text-warn-n">{"      ~~~~~ scope by orgId — finding F-001"}</p>
-                  <p className="text-cream-3">{"43  })"}</p>
-                </div>
-                <p className="text-small muted-2 leading-relaxed mt-auto">
-                  The hint appears where the flaw was written — while the change is still cheap to
-                  fix.
-                </p>
-              </div>
-            </Reveal>
-          </div>
-          <Reveal delay={240}>
-            <p className="mt-8 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
-              Planned delivery surfaces — illustrative only · Meridian is a fictional target
+          <Reveal delay={140}>
+            <DeliverySurfaces />
+          </Reveal>
+          <Reveal delay={220}>
+            <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
+              Planned delivery surfaces — illustrative · Meridian is a fictional target
             </p>
           </Reveal>
         </div>

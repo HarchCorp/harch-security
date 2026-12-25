@@ -148,7 +148,7 @@ const TOUR: TourItem[] = [
     h3: "The attack run.",
     blurb:
       "Then it attacks — like a user first, then past the user. Every candidate is replayed end to end inside the harness; the one that survives becomes a case file: severity, a reproduction a human can follow step by step, and the proof attached.",
-    explore: "/guides/ai-penetration-testing",
+    explore: "/report",
     chip: "PENTEST — LIVE RUN",
     mock: <FindingDetail />,
   },

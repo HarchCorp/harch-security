@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { PageHero, SectionHead, FeatureRow, FeatureGrid, HonestyNote, FaqBlock, ClosingCta } from "@/components/page";
-import { Btn, Chip } from "@/components/ui";
+import { Btn } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { ScopeCard } from "@/components/scope-card";
+import { DealDesk } from "@/components/mocks/deal-desk";
 
 export const metadata: Metadata = {
   title: "For startups",
@@ -112,83 +113,22 @@ export default function StartupsPage() {
         </div>
       </section>
 
-      {/* C — what you hold at the end */}
+      {/* C — what you hold at the end — the review, answered by artifacts */}
       <section className="night bg-night bg-dots-night">
         <div className="container-h py-section">
           <SectionHead
             night
             kicker="What you hold at the end"
-            title="A story your buyer can verify."
+            title="A questionnaire answered by objects."
             accent="Attached to the deal thread, not framed on a wall."
+            sub="Step through a real vendor security review: every answer Harch is being built to give is an artifact from the engagement — a run, a proof, a retest — not an adjective you have to take on faith."
           />
-          <Reveal delay={140} className="max-w-3xl">
-            <div className="panel rounded-[4px] overflow-hidden">
-              {/* attachment header */}
-              <div className="px-5 sm:px-7 py-5 border-b border-nline flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <p className="font-mono text-[0.625rem] tracking-[0.14em] uppercase text-cream-3">
-                    Attachment — harch-report
-                  </p>
-                  <p className="font-display text-[1.0625rem] text-cream mt-1">
-                    checkout.meridian.shop — week 12
-                  </p>
-                </div>
-                <Chip tone="neutral">generated from run history</Chip>
-              </div>
-
-              {/* row 1 — fixed and verified */}
-              <div className="px-5 sm:px-7 py-5 border-t border-nline flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
-                <div className="min-w-0">
-                  <p className="font-mono text-[0.8125rem] text-cream truncate">
-                    IDOR on /api/v1/orders/:id
-                  </p>
-                  <p className="font-mono text-[0.6875rem] text-cream-3 mt-1">
-                    src/api/orders.ts:41 · PR #482
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  <Chip tone="proof">proof attached</Chip>
-                  <Chip tone="ok">fixed — retest verified</Chip>
-                </div>
-              </div>
-
-              {/* row 2 — open, being fixed */}
-              <div className="px-5 sm:px-7 py-5 border-t border-nline flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
-                <div className="min-w-0">
-                  <p className="font-mono text-[0.8125rem] text-cream truncate">
-                    Exports bucket public by policy
-                  </p>
-                  <p className="font-mono text-[0.6875rem] text-cream-3 mt-1">
-                    fix drafted · retest scheduled
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  <Chip tone="proof">proof attached</Chip>
-                </div>
-              </div>
-
-              {/* row 3 — dropped */}
-              <div className="px-5 sm:px-7 py-5 border-t border-nline flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
-                <p className="font-mono text-[0.8125rem] text-cream-3 line-through decoration-cream-3/50">
-                  coupon applied twice at checkout
-                </p>
-                <Chip tone="dropped" dot={false}>dropped — didn&apos;t reproduce</Chip>
-              </div>
-
-              <div className="px-5 sm:px-7 py-4 border-t border-nline flex flex-wrap items-center justify-between gap-3">
-                <p className="font-mono text-[0.6875rem] text-cream-2">
-                  02 findings with proof · 01 closed by verified retest
-                </p>
-                <p className="font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
-                  Illustrative — Meridian is a fictional target
-                </p>
-              </div>
-            </div>
+          <Reveal delay={140}>
+            <DealDesk />
           </Reveal>
           <Reveal delay={220}>
-            <p className="mt-8 font-mono text-[0.75rem] text-cream-2 max-w-2xl leading-relaxed">
-              The report is generated from the run history — findings, proofs, retests — not
-              written by hand. Every claim in it traces back to a request you can replay.
+            <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
+              Illustrative — Meridian is a fictional target · auto-advances; click a question to take over
             </p>
           </Reveal>
         </div>

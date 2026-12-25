@@ -271,3 +271,65 @@ the particle field on 15 pages.
   traveling dot — skip it there or use true coordinates.
 - Site canon ledger (keep IDs consistent everywhere): flaw introduced in PR #482
   ("relax order lookup"), fixed by PR #512, PR #491 = the separate invoices finding.
+
+## 14. Ship record — chantier 129
+
+Commit 84ecf79 (GPG Good signature, Vitalcheffe), pushed, both Vercel projects
+success, verified LIVE on https://harchsecurity.tech (wizard + tabs + 06→01 chip +
+MCP hub present, 0 console errors). QA: tsc 0, build 0 (39/39 static), 25/25
+interaction checks, 16/16 mobile spill-clean (ancestor-aware probe), VLM rounds:
+wizard 8.5→fixed, finding window 9/10, scanners 9/10, orbit 9/10 after fixes;
+mobile finding window mechanically verified (swipeable pre/tabs, wrapped chips).
+
+## 15. Chantier 130 — the three flagship experiences
+
+**The canon module** (`components/canon.ts`): one source of truth for the Meridian
+engagement — FINDINGS (F-001 IDOR came-back canon + F-002 exports bucket + F-003 invoices
+PR #491 + F-004 login rate limit + F-005 verbose errors), DROPPED (C-017, C-021), ENGAGEMENT
+(HR-041, 214 endpoints, run 041→061), DAYS (5 scrub states: 01/03/12/21/68). Every mock
+imports from it — one story, many surfaces. Extend the canon, never fork it.
+
+**Shipped:**
+1. `/report` — the flagship report reader. Toolbar (print via @media-print token flip,
+   copy-as-JSON → clipboard), reading progress bar, sticky contents rail with scroll-spy
+   (findings win the batch over sections), severity/status filters that filter rail + flow,
+   FindingCase: 5 tabs (Repro/Evidence/Path/Solution/History), EXPANDABLE request/response
+   pairs (wrap, don't scroll), attack-path chain, code diff + remediation, custody timeline,
+   prev/next + global arrow-key walking (guarded: only when target is not a button/tab —
+   `t instanceof Element && t.closest(...)`; document has no .closest!).
+2. `/how-it-works` — EngagementConsole: 5-day scrubber (useAutoAdvance 8s, click pins),
+   agent roster (sdot states), findings ledger rows re-pop per day, remediation segments,
+   run log types line-by-line (useFeed: setInterval 750ms, gated on inView+motionOK).
+   Ends at "day 68 — came back": the honesty beat.
+3. Solutions pages each got a DISTINCT demo (no shared illustration):
+   startups=DealDesk (questionnaire answered by artifacts, answers link /report anchors),
+   security-teams=RedTeamOps (triage: real filters, row→case panel, dropped visible),
+   engineering-teams=DeliverySurfaces (3 MockTabs: PR comment+diff+merge gate / CLI command
+   chips that swap output / editor inline hint), enterprise=EstateMap (unit cards auto-rotate,
+   rollup panel drills, per-unit findings link the report).
+4. Coherence: mega-menu Platform item + context art → /report, footer tree, sitemap,
+   homepage proof card → /report, black-box tour explore → /report, report → story strip
+   (console/triage/finding). Engagement console footer → /report#findings.
+
+**New traps learned (130):**
+- IntersectionObserver batch order is UNDEFINED: when a section and its child finding
+  intersect in the same batch, collect ids first, then apply (finding wins; section still
+  updates). Sequential setActive calls inside the loop lose to the last random entry.
+- `e.target` of keydown can be `document` (no .closest) — guard with `instanceof Element`.
+- Absolutely-positioned copy buttons over code blocks collide with content on narrow
+  viewports — put the action in a row, not an overlay.
+- `.mtab` on mobile: 0.625rem + px .45rem fits 5 tabs in 390px minus page paddings;
+  overflow hint = class-toggled CSS mask (`mtab-more`), removed when scrolled to end.
+- A 5-item strip in `grid-cols-3` on mobile leaves a holey 6th cell — count items so
+  rows fill (6 stats), or span the last.
+- Evidence JSON in half-width pre: use whitespace-pre-wrap + break-all (wrap > scroll
+  for report evidence); code that users copy verbatim keeps horizontal scroll.
+- VLM flags sticky-header overlap on every `scrollIntoView({block:'start'})` capture —
+  test artifact, not a defect; add scroll-mt for real anchors only.
+- Hydration races make click() tests lie — wait ≥2.5s after load before interaction
+  assertions in prod builds.
+
+QA record (130): tsc 0, build 40/40 static, e2e 33/38+5 vercel-only/0 fail, sweep 14 route×viewport
+= 0 console errors, 0 spill (ancestor-aware probe), interactions live-verified (filters,
+tabs, expand, arrows, scrubbers, pins, clipboard, print), VLM rounds: report 7.5/10 ship,
+console 7→ship, estate 9/10 ship, dealdesk 8/10 ship, mobile re-reviews confirmed fixes.
