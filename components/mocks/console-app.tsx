@@ -1,0 +1,354 @@
+"use client";
+
+/* ConsoleApp — the full simulated product window: browser chrome, dark
+   operations sidebar with live runs, light paper main panel with the findings
+   queue, a self-drawing trend sparkline, a CVSS dial and floating stat cards.
+   This is the hero centerpiece — the "product you can almost touch" moment.
+   All data is illustrative; Meridian is a fictional target. */
+
+import { useEffect, useRef, useState } from "react";
+import { Corners } from "@/components/fx/corners";
+import { useTypewriter, useMotionOK } from "@/components/fx/typewriter";
+
+const AGENT_LOG = [
+  "agent: enumerating checkout.meridian.shop → 214 endpoints mapped",
+  "agent: session B reads order 1043 → 200 OK (not owner)",
+  "proof: replayed with two sessions — object-level authz missing",
+  "chain: public exports bucket reachable via deploy role",
+  "fix drafted: scope query by orgId → src/api/orders.ts:41",
+];
+
+/* sidebar nav rows */
+const NAV_ROWS: [string, string | null, boolean][] = [
+  ["Overview", null, false],
+  ["Kill chain", "05", true],
+  ["Surface", null, false],
+  ["Findings", "02", false],
+  ["Code", "12", false],
+  ["Cloud", "03", false],
+  ["Scope", null, false],
+];
+
+function Sparkbar({ segments, tone }: { segments: number[]; tone: string }) {
+  return (
+    <span className="inline-flex items-end gap-[2px] h-[10px]" aria-hidden="true">
+      {segments.map((h, i) => (
+        <i key={i} className="w-[3px] rounded-[1px]" style={{ height: `${h}%`, background: tone, opacity: 0.35 + (i === segments.length - 1 ? 0.65 : i * 0.12) }} />
+      ))}
+    </span>
+  );
+}
+
+/* the trend sparkline — self-draws when scrolled into view */
+function Trend() {
+  const ref = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => e.isIntersecting && el.classList.add("is-in")),
+      { threshold: 0.4 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const pts = "0,6 26,10 52,8 78,16 104,13 130,22 156,19 182,28 208,26 234,34 260,31 286,38";
+  return (
+    <div ref={ref} className="relative">
+      <svg viewBox="0 0 300 46" className="w-full h-auto" role="img" aria-label="Open findings trend, declining over the last 30 days">
+        {[10, 24, 38].map((y) => (
+          <line key={y} x1="0" y1={y} x2="300" y2={y} stroke="var(--color-hairline)" strokeWidth="1" />
+        ))}
+        <polyline
+          points={pts}
+          fill="none"
+          stroke="var(--color-ink)"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          className="draw-line"
+          style={{ "--len": 420 } as React.CSSProperties}
+        />
+        {/* the moment the IDOR was found — annotated */}
+        <circle cx="130" cy="22" r="3" fill="var(--color-acid-2)" />
+        <text x="136" y="18" fontSize="8" fill="var(--color-ink-3)" fontFamily="var(--font-mono)">IDOR found</text>
+      </svg>
+      <div className="flex justify-between mt-1.5 font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-3">
+        <span>30 days ago</span>
+        <span>14 open</span>
+        <span>today · 02</span>
+      </div>
+    </div>
+  );
+}
+
+/* CVSS dial — the ring draws on view */
+function CvssDial() {
+  const ref = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => e.isIntersecting && el.classList.add("is-in")),
+      { threshold: 0.5 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const C = 2 * Math.PI * 26; // r=26
+  return (
+    <div ref={ref} className="relative w-[72px] h-[72px] shrink-0">
+      <svg viewBox="0 0 64 64" className="w-full h-full" role="img" aria-label="CVSS 8.2 of 10">
+        <circle cx="32" cy="32" r="26" fill="none" stroke="var(--color-nline-2)" strokeWidth="4" />
+        <circle
+          cx="32" cy="32" r="26" fill="none"
+          stroke="#e0a35c" strokeWidth="4" strokeLinecap="butt"
+          strokeDasharray={C} strokeDashoffset={C}
+          className="draw-line"
+          style={{ "--len": C, transform: "rotate(-90deg)", transformOrigin: "center", strokeDashoffset: undefined } as React.CSSProperties}
+        />
+      </svg>
+      <span className="absolute inset-0 grid place-items-center">
+        <span className="text-center">
+          <span className="block font-display font-medium text-[1.0625rem] text-cream leading-none">8.2</span>
+          <span className="block font-mono text-[0.5rem] tracking-[0.1em] uppercase text-cream-3 mt-1">CVSS</span>
+        </span>
+      </span>
+    </div>
+  );
+}
+
+export function ConsoleApp() {
+  const motionOK = useMotionOK();
+  const typed = useTypewriter(AGENT_LOG, motionOK);
+  const [showMore, setShowMore] = useState(false);
+
+  return (
+    <div className="relative">
+      {/* ---------------------------------------------------- the window */}
+      <div className="night relative rounded-[5px] border border-nline bg-night-2 overflow-hidden shadow-[0_48px_90px_-36px_rgba(21,20,18,0.55)]">
+        <Corners />
+        {/* chrome */}
+        <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-nline bg-night">
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="flex gap-[5px] shrink-0" aria-hidden="true">
+              <i className="w-2 h-2 rounded-full bg-err-n/70" />
+              <i className="w-2 h-2 rounded-full bg-warn-n/70" />
+              <i className="w-2 h-2 rounded-full bg-ok-n/70" />
+            </span>
+            <span className="font-mono text-[0.625rem] sm:text-[0.6875rem] tracking-[0.1em] text-cream-3 bg-night-3 border border-nline rounded-[2px] px-2.5 py-1 truncate min-w-0 lg:max-w-[62%]">
+              console.harchsecurity.tech<span className="text-nline-2">/</span><span className="text-cream-2">meridian</span><span className="text-nline-2">/</span><span className="text-cream-2">findings</span>
+            </span>
+          </div>
+          <span className="chip chip-proof !text-[0.5625rem] !py-0.5 !px-1.5 shrink-0">demo</span>
+        </div>
+
+        <div className="flex">
+          {/* -------------------------------------------------- sidebar */}
+          <div className="hidden sm:flex w-[184px] shrink-0 flex-col border-r border-nline bg-night px-3 py-4">
+            <div className="flex items-center justify-between px-1 mb-3">
+              <span className="font-mono text-[0.625rem] tracking-[0.16em] uppercase text-cream-2">Meridian</span>
+              <span className="font-mono text-[0.5rem] tracking-[0.1em] uppercase text-cream-3 border border-nline-2 rounded-[2px] px-1 py-px">demo</span>
+            </div>
+
+            <div className="flex flex-col gap-px">
+              {NAV_ROWS.map(([label, count, active]) => (
+                <div
+                  key={label}
+                  className={`flex items-center justify-between px-2 py-[7px] font-mono text-[0.6875rem] rounded-[2px] ${
+                    active ? "bg-night-3 text-acid-night" : "text-cream-3"
+                  }`}
+                >
+                  <span>{label}</span>
+                  {count && (
+                    <span className={`text-[0.5625rem] rounded-[2px] px-1 py-px border ${active ? "border-acid-night/40 text-acid-night" : "border-nline-2 text-cream-3"}`}>
+                      {count}
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            {/* in-flight runs */}
+            <p className="mt-5 mb-2 px-1 font-mono text-[0.5625rem] tracking-[0.16em] uppercase text-cream-3">In flight — 02</p>
+            <div className="flex flex-col gap-1.5">
+              <div className="border border-nline rounded-[2px] bg-night-2 px-2.5 py-2">
+                <p className="flex items-center justify-between font-mono text-[0.625rem] text-cream-2">
+                  <span className="truncate">checkout-web</span>
+                  <span className="text-cream-3 shrink-0">12m</span>
+                </p>
+                <div className="mt-1.5 h-[3px] rounded-[2px] bg-night-3 overflow-hidden">
+                  <div className="h-full h-segfill rounded-[2px]" style={{ background: "var(--color-acid-night)", "--sdur": "4.6s" } as React.CSSProperties} />
+                </div>
+                <p className="mt-1.5 font-mono text-[0.5625rem] text-cream-3 flex items-center justify-between">
+                  <span>attacking</span>
+                  <span className="text-err-n flex items-center gap-1">
+                    03 found
+                    <Sparkbar segments={[35, 55, 75, 100]} tone="var(--color-err-n)" />
+                  </span>
+                </p>
+              </div>
+              <div className="border border-nline rounded-[2px] bg-night-2 px-2.5 py-2">
+                <p className="font-mono text-[0.625rem] text-cream-2 truncate">retest · IDOR orders</p>
+                <p className="mt-1 font-mono text-[0.5625rem] text-acid-night flex items-center gap-1.5">
+                  <i className="w-1.5 h-1.5 rounded-full bg-acid-night h-blink" aria-hidden="true" />
+                  replaying the proof · 2m
+                </p>
+              </div>
+              <button
+                onClick={() => setShowMore((v) => !v)}
+                className="text-left font-mono text-[0.5625rem] text-cream-3 hover:text-cream-2 transition-colors px-1 py-0.5"
+                aria-expanded={showMore}
+              >
+                {showMore ? "− hide" : "+ show 1 more"}
+              </button>
+              {showMore && (
+                <div className="border border-nline rounded-[2px] bg-night-2 px-2.5 py-2 h-pop">
+                  <p className="font-mono text-[0.625rem] text-cream-2 truncate">api-gateway</p>
+                  <p className="mt-1 font-mono text-[0.5625rem] text-cream-3">done · 01 found · 1h</p>
+                </div>
+              )}
+            </div>
+
+            {/* inventory */}
+            <div className="mt-auto pt-4 border-t border-nline">
+              <p className="font-mono text-[0.5625rem] tracking-[0.16em] uppercase text-cream-3 mb-2">Inventory</p>
+              <ul className="font-mono text-[0.625rem] text-cream-3 leading-[2]">
+                <li className="flex justify-between"><span>Domains</span><span className="text-cream-2">03</span></li>
+                <li className="flex justify-between"><span>Repositories</span><span className="text-cream-2">04</span></li>
+                <li className="flex justify-between"><span>Cloud accounts</span><span className="text-cream-2">03</span></li>
+              </ul>
+              <p className="mt-3 flex items-center gap-1.5 font-mono text-[0.5rem] tracking-[0.1em] uppercase text-ok-n">
+                <i className="w-1.5 h-1.5 rounded-full bg-ok-n" aria-hidden="true" />
+                cloud: read-only
+              </p>
+            </div>
+
+            <div className="mt-3 border border-nline rounded-[2px] px-2.5 py-2 flex items-center justify-between">
+              <span className="font-mono text-[0.625rem] text-cream-2">Ask the agent</span>
+              <span className="font-mono text-[0.5625rem] text-cream-3 border border-nline-2 rounded-[2px] px-1">⌘J</span>
+            </div>
+          </div>
+
+          {/* ------------------------------------------------- main panel */}
+          <div className="flex-1 min-w-0 bg-paper text-ink flex flex-col">
+            {/* panel header */}
+            <div className="flex items-center justify-between gap-3 px-4 sm:px-5 pt-4 pb-3 border-b border-hairline">
+              <p className="font-mono text-[0.625rem] tracking-[0.12em] uppercase text-ink-3 truncate">
+                Surface <span className="text-hairline-2">›</span> <span className="text-ink">Findings</span>
+                <span className="text-hairline-2 mx-1.5">·</span>
+                <span className="hidden sm:inline">last swept 2h ago</span>
+              </p>
+              <span className="chip chip-ok !text-[0.5625rem] !py-0.5 !px-1.5 !gap-1 shrink-0">live</span>
+            </div>
+
+            <div className="px-4 sm:px-5 py-4 grid gap-5 lg:grid-cols-[1.5fr_1fr]">
+              {/* findings block */}
+              <div className="min-w-0">
+                <div className="flex items-end justify-between gap-3 flex-wrap">
+                  <div>
+                    <p className="font-mono text-[0.625rem] tracking-[0.14em] uppercase text-ink-3">Open findings</p>
+                    <p className="font-display font-medium text-[2.25rem] leading-none mt-1.5">
+                      02 <span className="font-mono text-[0.6875rem] text-ink-3 font-normal tracking-[0.08em] uppercase ml-1">across 05 assets</span>
+                    </p>
+                  </div>
+                  <p className="font-mono text-[0.625rem] text-ink-3">↓ 12 closed / 30 days</p>
+                </div>
+
+                {/* stacked severity bar */}
+                <div className="mt-3 flex h-[8px] rounded-[2px] overflow-hidden border border-hairline">
+                  <span className="bg-err" style={{ flex: 1 }} />
+                  <span className="bg-warn" style={{ flex: 1 }} />
+                  <span className="bg-paper-3" style={{ flex: 2 }} title="no medium or low open" />
+                </div>
+                <div className="mt-2 flex gap-4 font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-3">
+                  <span className="flex items-center gap-1.5"><i className="w-1.5 h-1.5 rounded-full bg-err" />Critical 01</span>
+                  <span className="flex items-center gap-1.5"><i className="w-1.5 h-1.5 rounded-full bg-warn" />High 01</span>
+                  <span className="hidden sm:inline">Medium 00 · Low 00</span>
+                </div>
+
+                <div className="mt-5">
+                  <Trend />
+                </div>
+              </div>
+
+              {/* fix-first list */}
+              <div className="min-w-0">
+                <p className="font-mono text-[0.625rem] tracking-[0.14em] uppercase text-ink-3 mb-2.5">
+                  Fix these first <span className="text-ink-2">— closes 02</span>
+                </p>
+                <ol className="flex flex-col gap-1.5">
+                  {[
+                    { title: "IDOR on /api/v1/orders/:id", note: "any session reads any tenant's order", sev: "err", meta: "Web app · 68d" },
+                    { title: "Exports bucket grants public read", note: "reachable via the deploy role", sev: "err", meta: "Cloud · 34d" },
+                  ].map((f, i) => (
+                    <li key={f.title} className="border border-hairline rounded-[2px] bg-paper-2/60 px-3 py-2.5 flex gap-3">
+                      <span className="font-mono text-[0.625rem] text-ink-3 pt-0.5">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="min-w-0">
+                        <span className="block font-mono text-[0.6875rem] text-ink truncate">{f.title}</span>
+                        <span className="block font-mono text-[0.5625rem] text-ink-3 mt-0.5 truncate">{f.note}</span>
+                        <span className="block font-mono text-[0.5625rem] text-ink-3 mt-1">
+                          <span className="inline-flex items-center gap-1.5">
+                            <Sparkbar segments={f.sev === "err" ? [45, 70, 88, 100] : [45, 70, 88, 100]} tone={f.sev === "err" ? "var(--color-err)" : "var(--color-warn)"} />
+                            {f.meta}
+                          </span>
+                        </span>
+                      </span>
+                    </li>
+                  ))}
+                  <li className="border border-hairline-2 border-dashed rounded-[2px] px-3 py-2.5 flex items-center gap-3">
+                    <span className="font-mono text-[0.625rem] text-ink-3">03</span>
+                    <span className="font-mono text-[0.6875rem] text-ink-3 line-through decoration-ink-3/50 truncate">coupon applied twice at checkout</span>
+                    <span className="ml-auto font-mono text-[0.5rem] tracking-[0.08em] uppercase text-ink-3 border border-hairline-2 rounded-[2px] px-1 py-px shrink-0">dropped</span>
+                  </li>
+                </ol>
+                <p className="mt-2.5 font-mono text-[0.5625rem] text-ink-3 leading-relaxed">
+                  The coupon never reproduced — dropped, not reported.
+                </p>
+              </div>
+            </div>
+
+            {/* typing agent line */}
+            <div className="night bg-night border-t border-nline px-4 sm:px-5 py-3 mt-auto">
+              <p className="font-mono text-[0.6875rem] text-cream-2 leading-relaxed min-h-[2.4em] break-words">
+                <span className="text-acid-night">▸ </span>
+                {typed}
+                <span className="caret" aria-hidden="true" />
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ---------------------------------------------- floating stat cards */}
+      <div className="hidden lg:block absolute -top-6 -right-5 z-10 h-float" aria-hidden="true">
+        <div className="night relative rounded-[3px] border border-nline bg-night-2 px-4 py-3 shadow-[0_20px_44px_-20px_rgba(21,20,18,0.6)]">
+          <Corners />
+          <p className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-cream-3">Open findings</p>
+          <p className="font-display font-medium text-[1.75rem] text-cream leading-none mt-1">
+            02 <span className="font-mono text-[0.5625rem] text-cream-3 font-normal tracking-[0.1em] uppercase">↓12 / 30d</span>
+          </p>
+          <div className="mt-2 flex h-[5px] rounded-[2px] overflow-hidden w-[120px]">
+            <span className="bg-err" style={{ flex: 1 }} />
+            <span className="bg-warn" style={{ flex: 1 }} />
+          </div>
+        </div>
+      </div>
+
+      <div className="hidden lg:block absolute -bottom-8 -left-6 z-10 h-float" style={{ animationDelay: "-3.5s" }} aria-hidden="true">
+        <div className="night relative rounded-[3px] border border-nline bg-night-2 p-4 shadow-[0_20px_44px_-20px_rgba(21,20,18,0.6)] w-[290px]">
+          <Corners />
+          <div className="flex items-center gap-4">
+            <CvssDial />
+            <div className="min-w-0">
+              <p className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-cream-3">Finding 001</p>
+              <p className="font-mono text-[0.75rem] text-cream mt-1 truncate">IDOR on /api/v1/orders/:id</p>
+              <p className="mt-2 inline-flex items-center gap-1.5 font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-acid-night">
+                <i className="w-1.5 h-1.5 rounded-full bg-acid-night" /> reproduced with proof
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

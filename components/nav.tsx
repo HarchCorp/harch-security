@@ -1,38 +1,57 @@
 "use client";
 
+/* The chrome: announcement ticker, mega-menu navigation, mobile drawer.
+   The mega-menu opens with hover intent (80ms) and closes with grace (150ms),
+   carries a two-pane layout — item rows with signal-dot glyphs and a context
+   card — full keyboard support (Esc, focus) and stepped underlines. */
+
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { NAV } from "@/lib/site";
+import { NAV, SITE } from "@/lib/site";
 import { Lockup, Signal, ArrowRight } from "@/components/ui";
+import { Corners } from "@/components/fx/corners";
+import { Scramble } from "@/components/fx/scramble";
 
-/* ------------------------------------------------------------------ bar -- */
+/* ------------------------------------------------------------- ticker -- */
+
+const TICKER = [
+  "Pilot cohort 01 opens early 2027",
+  "Proof, or it isn't reported",
+  "Read-only by design",
+  "Scope in writing",
+  "No invented numbers",
+  "Every finding reproduces",
+];
 
 export function AnnouncementBar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(true);
   // The letter does not need to announce itself (chantier 126 r5).
   if (!open || pathname === "/writing/the-offensive-turn") return null;
+  const strip = TICKER.join("  ·  ") + "  ·  ";
   return (
-    <div className="bg-night text-cream relative z-[60]">
-      <div className="container-h flex items-center justify-center gap-3 py-2 pr-10 text-center">
-        <Signal size={12} tone="acid" className="shrink-0 hidden lg:block" pulse />
-        <p className="font-mono text-[0.6875rem] tracking-[0.14em] uppercase text-cream-2">
-          The offensive turn
-          <span className="hidden lg:inline"> — Harch is building autonomous offensive security agents</span>
-        </p>
+    <div className="bg-night text-cream relative z-[60] overflow-hidden group">
+      <div className="flex items-center h-[34px]">
+        <Signal size={13} tone="acid" className="shrink-0 ml-4 sm:ml-6 h-blink" pulse />
+        <div className="flex-1 overflow-hidden relative" aria-hidden="true">
+          <div className="h-marquee absolute whitespace-nowrap font-mono text-[0.625rem] tracking-[0.14em] uppercase text-cream-3 top-1/2 -translate-y-1/2" style={{ "--mdur": "48s" } as React.CSSProperties}>
+            <span>{strip}</span>
+            <span>{strip}</span>
+          </div>
+        </div>
         <Link
           href="/writing/the-offensive-turn"
-          className="font-mono text-[0.6875rem] tracking-[0.14em] uppercase text-cream-2 underline decoration-cream-3 underline-offset-4 hover:text-cream hover:decoration-cream transition-colors"
+          className="shrink-0 font-mono text-[0.625rem] tracking-[0.14em] uppercase text-cream-2 underline decoration-cream-3/60 underline-offset-4 hover:text-cream hover:decoration-cream transition-colors mr-8 sm:mr-10"
         >
-          Read <span className="hidden lg:inline">the letter</span> <span aria-hidden="true">→</span>
+          Read the letter →
         </Link>
         <button
           onClick={() => setOpen(false)}
           aria-label="Dismiss announcement"
-          className="absolute right-4 top-1/2 -translate-y-1/2 text-cream-3 hover:text-cream transition-colors"
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-cream-3 hover:text-cream transition-colors"
         >
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
             <path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" strokeWidth="1.3" />
           </svg>
         </button>
@@ -41,13 +60,136 @@ export function AnnouncementBar() {
   );
 }
 
+/* -------------------------------------------------------------- glyphs -- */
+
+/* 3×3 signal-dot glyphs — the mark's own vocabulary, one pattern per item. */
+const GLYPHS: Record<string, string> = {
+  overview: "110111011",
+  blackbox: "111101111",
+  whitebox: "010111010",
+  review: "101011101",
+  cloud: "011110110",
+  agents: "101010101",
+  all: "111111111",
+  startups: "001011100",
+  security: "010010111",
+  engineering: "101101000",
+  enterprise: "110111111",
+  guides: "011110100",
+  writing: "100110001",
+  how: "111000111",
+  about: "110110110",
+  status: "010111010",
+  trust: "101110101",
+  contact: "111010111",
+};
+
+function Glyph({ name }: { name: string }) {
+  const p = GLYPHS[name] ?? GLYPHS.overview;
+  return (
+    <span className="grid grid-cols-3 gap-[2.5px] shrink-0" aria-hidden="true">
+      {p.split("").map((c, i) => (
+        <i
+          key={i}
+          className="w-[3.5px] h-[3.5px] rounded-full"
+          style={{ background: "var(--color-ink)", opacity: c === "1" ? 0.92 : 0.22 }}
+        />
+      ))}
+    </span>
+  );
+}
+
+/* ------------------------------------------------------------ mega menu -- */
+
+type Item = { label: string; href: string; note?: string; glyph?: string };
+
+const CONTEXT: Record<string, { kicker: string; body: React.ReactNode; cta: string; href: string }> = {
+  Platform: {
+    kicker: "The proof standard",
+    href: "/platform/black-box",
+    cta: "See how a finding reads",
+    body: (
+      <div className="night rounded-[3px] border border-nline bg-night-2 p-3.5">
+        <p className="font-mono text-[0.5625rem] tracking-[0.12em] uppercase text-cream-3">Finding 001 · checkout-web</p>
+        <p className="font-mono text-[0.75rem] text-cream mt-1.5">IDOR on /api/v1/orders/:id</p>
+        <p className="mt-2 flex gap-1.5 flex-wrap">
+          <span className="chip chip-proof !text-[0.5rem] !py-0 !px-1.5">reproduced with proof</span>
+          <span className="chip chip-high !text-[0.5rem] !py-0 !px-1.5">cvss 8.2</span>
+        </p>
+      </div>
+    ),
+  },
+  Solutions: {
+    kicker: "Pilot cohort 01",
+    href: "/contact",
+    cta: "Talk to the founder",
+    body: (
+      <p className="text-[0.8125rem] text-ink-2 leading-relaxed">
+        The first cohort opens early 2027, scoped directly with the founder — your feedback, our
+        attention, no lock-in.
+      </p>
+    ),
+  },
+  Learn: {
+    kicker: "Latest from the lab",
+    href: "/writing",
+    cta: "Read the writing",
+    body: (
+      <p className="text-[0.8125rem] text-ink-2 leading-relaxed">
+        Essays and field guides on the offense we are encoding — with sources, not slogans.
+      </p>
+    ),
+  },
+  Company: {
+    kicker: "Where the build stands",
+    href: "/status",
+    cta: "Platform status",
+    body: (
+      <p className="text-[0.8125rem] text-ink-2 leading-relaxed">
+        What exists, what is next, what is planned — updated as the work moves, honestly.
+      </p>
+    ),
+  },
+};
+
+const GROUP_ITEMS: Record<string, Item[]> = {
+  Platform: [
+    { label: "Overview", href: "/platform", note: "One platform, four ways in", glyph: "overview" },
+    { label: "Black-box pentest", href: "/platform/black-box", note: "Your live app, attacked from the outside", glyph: "blackbox" },
+    { label: "White-box analysis", href: "/platform/white-box", note: "Your code, read like an attacker", glyph: "whitebox" },
+    { label: "Continuous code review", href: "/platform/code-review", note: "Every merge, checked before it ships", glyph: "review" },
+    { label: "Cloud attack paths", href: "/platform/cloud", note: "The routes that reach your data", glyph: "cloud" },
+    { label: "Agents & integrations", href: "/platform/agents", note: "Findings land where you fix code", glyph: "agents" },
+  ],
+  Solutions: [
+    { label: "All solutions", href: "/solutions", note: "Where Harch fits", glyph: "all" },
+    { label: "For startups", href: "/solutions/startups", note: "Your first enterprise deal wants a pentest", glyph: "startups" },
+    { label: "For security teams", href: "/solutions/security-teams", note: "An always-on red team, not a queue", glyph: "security" },
+    { label: "For engineering teams", href: "/solutions/engineering-teams", note: "Findings that arrive as code", glyph: "engineering" },
+    { label: "Enterprise", href: "/solutions/enterprise", note: "Nobody can draw the estate anymore", glyph: "enterprise" },
+  ],
+  Learn: [
+    { label: "Field guides", href: "/guides", note: "Pentesting and cloud security, explained with sources", glyph: "guides" },
+    { label: "Writing", href: "/writing", note: "Essays from the team building Harch", glyph: "writing" },
+    { label: "How it works", href: "/how-it-works", note: "From a URL to a verified fix", glyph: "how" },
+  ],
+  Company: [
+    { label: "About", href: "/about", note: "Why Harch exists", glyph: "about" },
+    { label: "Platform status", href: "/status", note: "What exists, what's next — honestly", glyph: "status" },
+    { label: "Security & trust", href: "/security", note: "What Harch touches, stores, and never does", glyph: "trust" },
+    { label: "Contact", href: "/contact", note: "Talk to the founders", glyph: "contact" },
+  ],
+};
+
 /* ----------------------------------------------------------------- nav -- */
 
 export function Navbar() {
   const pathname = usePathname();
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const openTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const headerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -61,13 +203,30 @@ export function Navbar() {
     };
   }, [mobileOpen]);
 
+  /* Esc + outside click close the mega-menu */
+  useEffect(() => {
+    if (!openMenu) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpenMenu(null);
+    };
+    const onPointer = (e: PointerEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) setOpenMenu(null);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [openMenu]);
+
   const open = (label: string) => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
-    setOpenMenu(label);
+    openTimer.current = setTimeout(() => setOpenMenu(label), 80);
   };
   const scheduleClose = () => {
-    if (closeTimer.current) clearTimeout(closeTimer.current);
-    closeTimer.current = setTimeout(() => setOpenMenu(null), 140);
+    if (openTimer.current) clearTimeout(openTimer.current);
+    closeTimer.current = setTimeout(() => setOpenMenu(null), 150);
   };
 
   const isActive = (href: string) =>
@@ -75,114 +234,144 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-paper/95 backdrop-blur-sm hairline-b">
+      <header ref={headerRef} className="sticky top-0 z-50 bg-paper/95 backdrop-blur-sm hairline-b">
         <div className="container-h flex h-[68px] items-center justify-between gap-6">
-        <Link href="/" aria-label="Harch Security — home" className="flex items-center gap-3 shrink-0">
-          <Lockup height={26} />
-        </Link>
+          <Link href="/" aria-label="Harch Security — home" className="flex items-center gap-3 shrink-0">
+            <Lockup height={26} />
+          </Link>
 
-        {/* desktop nav */}
-        <nav aria-label="Primary" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
-            {NAV.map((group) => (
-              <li key={group.label} className="relative" onMouseEnter={() => open(group.label)} onMouseLeave={scheduleClose}>
-                <div className="flex items-center">
-                  <Link
-                    href={group.href}
-                    aria-expanded={openMenu === group.label}
-                    aria-haspopup="true"
-                    onClick={(e) => {
-                      if (openMenu === group.label) {
-                        setOpenMenu(null);
-                      } else {
-                        e.preventDefault();
-                        open(group.label);
-                      }
-                    }}
-                    onFocus={() => open(group.label)}
-                    className={`flex items-center gap-2 px-3.5 py-2.5 font-mono text-[0.8125rem] tracking-[0.08em] uppercase transition-colors ${
-                      isActive(group.href) || openMenu === group.label ? "text-ink" : "text-ink-2 hover:text-ink"
-                    }`}
-                  >
-                    {group.label}
-                    {group.items && (
-                      <svg
-                        width="9"
-                        height="6"
-                        viewBox="0 0 9 6"
-                        fill="none"
-                        aria-hidden="true"
-                        className={`transition-transform duration-200 ${openMenu === group.label ? "rotate-180" : ""}`}
-                      >
-                        <path d="M1 1l3.5 3.5L8 1" stroke="currentColor" strokeWidth="1.2" />
-                      </svg>
-                    )}
-                  </Link>
-                  {isActive(group.href) && (
-                    <span className="absolute left-3 top-1.5 h-1.5 w-1.5 rounded-full bg-acid" aria-hidden="true" />
-                  )}
-                </div>
-
-                {group.items && openMenu === group.label && (
-                  <div
-                    className="absolute left-0 top-full pt-2.5"
-                    onMouseEnter={() => open(group.label)}
+          {/* desktop nav */}
+          <nav aria-label="Primary" className="hidden lg:block">
+            <ul className="flex items-center gap-1">
+              {NAV.map((group, gi) => {
+                const items = GROUP_ITEMS[group.label] ?? [];
+                const ctx = CONTEXT[group.label];
+                const anchorRight = gi >= NAV.length - 2;
+                return (
+                  <li
+                    key={group.label}
+                    className="relative"
+                    onMouseEnter={() => items.length && open(group.label)}
                     onMouseLeave={scheduleClose}
                   >
-                    <div className="w-[340px] border border-hairline-2 bg-paper shadow-[0_24px_48px_-16px_rgba(26,24,21,0.18)] rounded-[3px]">
-                      <div className="hairline-b px-5 pt-3.5 pb-2.5">
-                        <span className="kicker">{group.label}</span>
-                      </div>
-                      <ul className="py-2">
-                        {group.items.map((item) => (
-                          <li key={item.href + item.label}>
-                            <Link
-                              href={item.href}
-                              className="group flex items-start justify-between gap-3 px-5 py-2.5 hover:bg-paper-2 transition-colors"
-                            >
-                              <span>
-                                <span className={`block text-[0.9375rem] ${isActive(item.href) ? "text-ink" : "text-ink"}`}>
-                                  {item.label}
-                                  {isActive(item.href) && (
-                                    <span className="ml-2 inline-block h-1.5 w-1.5 rounded-full bg-acid align-middle" aria-hidden="true" />
-                                  )}
-                                </span>
-                                {item.note && (
-                                  <span className="block text-[0.8125rem] text-ink-3 leading-snug mt-0.5">{item.note}</span>
-                                )}
-                              </span>
-                              <ArrowRight className="mt-1.5 text-ink-3 opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0 shrink-0" />
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
+                    <div className="flex items-center">
+                      <Link
+                        href={group.href}
+                        aria-expanded={openMenu === group.label}
+                        aria-haspopup="true"
+                        aria-current={isActive(group.href) ? "page" : undefined}
+                        onClick={(e) => {
+                          if (openMenu === group.label) {
+                            setOpenMenu(null);
+                          } else if (items.length) {
+                            e.preventDefault();
+                            setOpenMenu(group.label);
+                          }
+                        }}
+                        onFocus={() => items.length && open(group.label)}
+                        className={`nav-ul flex items-center gap-2 px-3.5 py-2.5 font-mono text-[0.8125rem] tracking-[0.08em] uppercase transition-colors ${
+                          isActive(group.href) || openMenu === group.label ? "text-ink" : "text-ink-2 hover:text-ink"
+                        }`}
+                      >
+                        {group.label}
+                        {items.length > 0 && (
+                          <svg
+                            width="9"
+                            height="6"
+                            viewBox="0 0 9 6"
+                            fill="none"
+                            aria-hidden="true"
+                            className={`transition-transform duration-200 ${openMenu === group.label ? "rotate-180" : ""}`}
+                          >
+                            <path d="M1 1l3.5 3.5L8 1" stroke="currentColor" strokeWidth="1.2" />
+                          </svg>
+                        )}
+                      </Link>
+                      {isActive(group.href) && (
+                        <span className="absolute left-3 top-1.5 h-1.5 w-1.5 rounded-full bg-acid" aria-hidden="true" />
+                      )}
                     </div>
-                  </div>
-                )}
-              </li>
-            ))}
-          </ul>
-        </nav>
 
-        <div className="flex items-center gap-3">
-          <Link
-            href="/contact"
-            className="btn btn-primary hidden sm:inline-flex !py-2.5 !px-4 !text-[0.75rem]"
-          >
-            Request access
-          </Link>
-          {/* mobile toggle */}
-          <button
-            className="lg:hidden flex flex-col items-center justify-center gap-[5px] w-10 h-10 -mr-2"
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileOpen}
-            onClick={() => setMobileOpen((v) => !v)}
-          >
-            <span className={`h-[1.5px] w-5 bg-ink transition-transform ${mobileOpen ? "translate-y-[6.5px] rotate-45" : ""}`} />
-            <span className={`h-[1.5px] w-5 bg-ink transition-opacity ${mobileOpen ? "opacity-0" : ""}`} />
-            <span className={`h-[1.5px] w-5 bg-ink transition-transform ${mobileOpen ? "-translate-y-[6.5px] -rotate-45" : ""}`} />
-          </button>
-        </div>
+                    {items.length > 0 && openMenu === group.label && (
+                      <div
+                        className={`absolute top-full pt-2.5 ${anchorRight ? "right-0" : "left-1/2 -translate-x-1/2"}`}
+                        onMouseEnter={() => open(group.label)}
+                        onMouseLeave={scheduleClose}
+                      >
+                        <div className="h-rise-sm relative w-[680px] max-w-[calc(100vw-2rem)] border border-hairline-2 bg-paper shadow-[0_32px_64px_-20px_rgba(26,24,21,0.22)] rounded-[3px] overflow-hidden" style={{ "--d": "0ms" } as React.CSSProperties}>
+                          <Corners color="var(--color-acid-2)" />
+                          <div className="grid grid-cols-[1.25fr_1fr]">
+                            {/* items */}
+                            <div className="border-r border-hairline py-3">
+                              <p className="px-5 pb-2 pt-1 kicker">{group.label}</p>
+                              <ul>
+                                {items.map((item) => (
+                                  <li key={item.href + item.label}>
+                                    <Link
+                                      href={item.href}
+                                      className="group flex items-center gap-3.5 px-5 py-2.5 hover:bg-paper-2 transition-colors"
+                                    >
+                                      <Glyph name={item.glyph ?? "overview"} />
+                                      <span className="min-w-0 flex-1">
+                                        <span className="flex items-center gap-2 text-[0.9375rem] text-ink">
+                                          {item.label}
+                                          {isActive(item.href) && (
+                                            <span className="h-1.5 w-1.5 rounded-full bg-acid" aria-hidden="true" />
+                                          )}
+                                        </span>
+                                        {item.note && (
+                                          <span className="block text-[0.75rem] text-ink-3 leading-snug mt-0.5">{item.note}</span>
+                                        )}
+                                      </span>
+                                      <ArrowRight className="text-ink-3 opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0 shrink-0" />
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                            {/* context card */}
+                            {ctx && (
+                              <div className="bg-paper-2/60 p-5 flex flex-col">
+                                <p className="kicker kicker-acid mb-3">{ctx.kicker}</p>
+                                <div className="flex-1">{ctx.body}</div>
+                                <Link
+                                  href={ctx.href}
+                                  className="mt-auto pt-4 kicker hover:underline underline-offset-4 text-ink-2 hover:text-ink transition-colors flex items-center gap-1.5"
+                                >
+                                  {ctx.cta} <ArrowRight />
+                                </Link>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <Link
+              href="/contact"
+              className="btn btn-primary hidden sm:inline-flex !py-2.5 !px-4 !text-[0.75rem] group/mega"
+            >
+              <Scramble text="Request access" trigger="view" duration={420} />
+              <span className="btn-arrow" aria-hidden="true">→</span>
+            </Link>
+            {/* mobile toggle */}
+            <button
+              className="lg:hidden flex flex-col items-center justify-center gap-[5px] w-10 h-10 -mr-2"
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
+              onClick={() => setMobileOpen((v) => !v)}
+            >
+              <span className={`h-[1.5px] w-5 bg-ink transition-transform ${mobileOpen ? "translate-y-[6.5px] rotate-45" : ""}`} />
+              <span className={`h-[1.5px] w-5 bg-ink transition-opacity ${mobileOpen ? "opacity-0" : ""}`} />
+              <span className={`h-[1.5px] w-5 bg-ink transition-transform ${mobileOpen ? "-translate-y-[6.5px] -rotate-45" : ""}`} />
+            </button>
+          </div>
         </div>
       </header>
 
@@ -205,7 +394,7 @@ export function Navbar() {
                     {group.label} overview
                   </Link>
                 </li>
-                {group.items?.map((item) => (
+                {(GROUP_ITEMS[group.label] ?? []).map((item) => (
                   <li key={item.href + item.label}>
                     <Link href={item.href} className="block text-[1.0625rem] text-ink-2 py-1.5">
                       {item.label}

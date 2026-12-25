@@ -1,6 +1,7 @@
 import { Hero, PositioningStrip } from "@/components/home/hero";
 import { KillChain } from "@/components/home/kill-chain";
-import { WaysIn, ShippingSteps } from "@/components/home/ways";
+import { WaysIn } from "@/components/home/ways";
+import { RunsSection } from "@/components/home/runs";
 import { ProofSection } from "@/components/home/proof";
 import { StatusStrip, LabNotes, TrustBar, Faq, FinalCta } from "@/components/home/sections";
 
@@ -11,7 +12,7 @@ export default function Home() {
       <PositioningStrip />
       <KillChain />
       <WaysIn />
-      <ShippingSteps />
+      <RunsSection />
       <ProofSection />
       <StatusStrip />
       <LabNotes />

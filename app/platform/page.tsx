@@ -8,12 +8,13 @@ import {
   ClosingCta,
   FaqBlock,
 } from "@/components/page";
-import { Btn, Chip, ArrowRight } from "@/components/ui";
+import { FourWays } from "@/components/platform/four-ways";
+import { Btn, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 
 /* ============================================================================
    /platform — overview. One platform, four ways in.
-   Every mock below is illustrative; Meridian is a fictional target.
+   Every simulated interface on this page is illustrative; Meridian is a fictional target.
    ========================================================================== */
 
 export const metadata: Metadata = {
@@ -22,114 +23,6 @@ export const metadata: Metadata = {
     "One platform, four ways in: black-box pentest, white-box analysis, continuous code review and cloud attack paths — every finding with the proof behind it.",
   alternates: { canonical: "/platform" },
 };
-
-/* ------------------------------------------------- mock: findings queue -- */
-
-function QueueMock() {
-  return (
-    <div className="night rounded-[3px] border border-nline bg-night overflow-hidden font-mono text-[0.6875rem]">
-      <div className="px-3.5 py-2 border-b border-nline flex items-center justify-between gap-3 text-[0.5625rem] tracking-[0.12em] uppercase text-cream-3">
-        <span>queue · checkout.meridian.shop</span>
-        <span className="text-acid-night">run #12 live</span>
-      </div>
-      <div className="px-3.5 py-3.5 flex flex-col gap-3">
-        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
-          <span className="text-cream">IDOR on /api/v1/orders/:id</span>
-          <Chip tone="proof" className="!text-[0.625rem] !px-1.5 !py-0.5">reproduced with proof</Chip>
-        </div>
-        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-t border-nline pt-3">
-          <span className="text-cream-3 line-through decoration-cream-3/50">
-            coupon applied twice at checkout
-          </span>
-          <Chip tone="dropped" dot={false} className="!text-[0.625rem] !px-1.5 !py-0.5">
-            dropped — didn&apos;t reproduce
-          </Chip>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* --------------------------------------------------- mock: cloud path -- */
-
-function PathMock() {
-  return (
-    <div className="rounded-[3px] border border-nline bg-night overflow-hidden">
-      <div className="px-3 py-1.5 border-b border-nline font-mono text-[0.5625rem] text-cream-3">
-        internet → data · 3 hops
-      </div>
-      <svg
-        viewBox="0 0 240 64"
-        className="w-full block"
-        role="img"
-        aria-label="Cloud attack path from the internet, through a workload and a role, to data — with a choke point on the role"
-      >
-        <path
-          d="M 24 38 C 52 38 64 20 92 20 C 120 20 132 38 160 38 C 176 38 188 20 216 20"
-          stroke="#333028"
-          strokeWidth="1.5"
-          fill="none"
-        />
-        <circle cx="24" cy="38" r="5" fill="#1b1917" stroke="#d4f34a" strokeWidth="1.2" />
-        <circle cx="92" cy="20" r="5" fill="#1b1917" stroke="#4a453d" strokeWidth="1.2" />
-        <circle cx="160" cy="38" r="5" fill="#1b1917" stroke="#e0a35c" strokeWidth="1.4" />
-        <circle cx="216" cy="20" r="5" fill="#1b1917" stroke="#e08585" strokeWidth="1.2" />
-        <line x1="160" y1="18" x2="160" y2="29" stroke="#e0a35c" strokeWidth="1" strokeDasharray="2 3" opacity=".6" />
-        <text x="160" y="12" textAnchor="middle" fontSize="8.5" fill="#e0a35c" fontFamily="var(--font-mono)">
-          choke point
-        </text>
-        <text x="24" y="57" textAnchor="middle" fontSize="9" fill="#948e83" fontFamily="var(--font-mono)">
-          internet
-        </text>
-        <text x="92" y="9" textAnchor="middle" fontSize="9" fill="#948e83" fontFamily="var(--font-mono)">
-          workload
-        </text>
-        <text x="160" y="57" textAnchor="middle" fontSize="9" fill="#948e83" fontFamily="var(--font-mono)">
-          role
-        </text>
-        <text x="216" y="9" textAnchor="middle" fontSize="9" fill="#948e83" fontFamily="var(--font-mono)">
-          data
-        </text>
-      </svg>
-    </div>
-  );
-}
-
-/* ---------------------------------------------------- mock: PR review -- */
-
-function DiffMock() {
-  return (
-    <div className="rounded-[3px] border border-nline bg-night overflow-hidden font-mono text-[0.625rem] leading-[1.9]">
-      <div className="px-3 py-1.5 border-b border-nline text-cream-3">PR #488 — fix order lookup</div>
-      <p className="px-3 text-err-n bg-err-n/10">- where: {"{ id: req.params.id }"}</p>
-      <p className="px-3 text-ok-n bg-ok-n/10">+ where: {"{ id, orgId: req.org.id }"}</p>
-      <p className="px-3 py-1.5 text-acid-night border-t border-nline">✓ gate: proof replayed</p>
-    </div>
-  );
-}
-
-/* ------------------------------------------------------- surfaces data -- */
-
-const SURFACES = [
-  {
-    href: "/platform/black-box",
-    label: "Web app — pentest",
-    mock: <QueueMock />,
-    text: "The agent walks the live app like a user. Only what reproduces reaches your queue — the rest is dropped on the floor.",
-  },
-  {
-    href: "/platform/cloud",
-    label: "Cloud — attack path",
-    mock: <PathMock />,
-    text: "Misconfigurations stop being alert counts. Exposure, identities and permissions join into the routes that reach your data.",
-  },
-  {
-    href: "/platform/code-review",
-    label: "Code — PR review",
-    mock: <DiffMock />,
-    text: "The same offensive rules, applied to every pull request before it merges — with the retest built in.",
-  },
-];
 
 /* ------------------------------------------------------------- guides -- */
 
@@ -231,34 +124,20 @@ export default function PlatformPage() {
       <section id="surfaces" className="bg-paper hairline-b">
         <div className="container-h py-section">
           <SectionHead
-            kicker="Every surface, one queue"
-            title="Findings from every way in,"
-            accent="ranked by what they reach."
-            sub="One queue instead of four tools: each finding carries its proof, its origin and its retest status."
+            kicker="Four ways in"
+            title="Every way in, one queue —"
+            accent="each finding with the proof behind it."
+            sub="From the outside in: the running app, its source, each pull request and the cloud underneath. One standard of proof for all four."
           />
-          <div className="grid lg:grid-cols-3 gap-5">
-            {SURFACES.map((s, i) => (
-              <Reveal key={s.href} delay={i * 90}>
-                <Link
-                  href={s.href}
-                  className="group panel p-5 h-full flex flex-col gap-5 hover:border-hairline-2 transition-colors"
-                >
-                  <p className="kicker">{s.label}</p>
-                  {s.mock}
-                  <div className="mt-auto">
-                    <p className="text-small muted-2 leading-relaxed">{s.text}</p>
-                    <p className="kicker kicker-acid mt-4 flex items-center gap-2">
-                      Explore
-                      <ArrowRight className="transition-transform group-hover:translate-x-1" />
-                    </p>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
+          <Reveal delay={100}>
+            <FourWays />
+          </Reveal>
           <Reveal delay={260}>
-            <p className="mt-6 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
-              Illustrative — Meridian is a fictional target
+            <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
+              <span>Reproduced</span>
+              <span>Traced through source</span>
+              <span>Held at the merge</span>
+              <span>Ranked by reach</span>
             </p>
           </Reveal>
         </div>

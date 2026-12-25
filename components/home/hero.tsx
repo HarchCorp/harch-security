@@ -1,43 +1,45 @@
 import { Btn, Signal } from "@/components/ui";
-import { AgentConsole } from "@/components/mocks/console";
-import { Reveal } from "@/components/reveal";
+import { ConsoleApp } from "@/components/mocks/console-app";
+import { Corners } from "@/components/fx/corners";
 import Link from "next/link";
 
 export function Hero() {
   return (
     <section className="relative overflow-hidden bg-dots-paper hairline-b">
-      <div className="container-h pt-14 lg:pt-20 pb-16 lg:pb-20">
-        <Reveal>
-          <p className="kicker flex items-center gap-3 mb-7">
-            <Signal size={14} tone="ink-3" />
-            An HarchCorp company — pilot cohort 01 opens early 2027
-          </p>
-        </Reveal>
-        <Reveal delay={60}>
-          <h1 className="display-1 text-balance">
-            Prove your security
-            <br />
-            <span className="text-[#44403a]">the way an attacker would.</span>
-          </h1>
-        </Reveal>
+      {/* soft vignette to focus the eye */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{ background: "radial-gradient(120% 70% at 50% 0%, transparent 55%, color-mix(in srgb, var(--color-paper) 82%, transparent) 100%)" }}
+      />
+      <div className="container-h relative pt-14 lg:pt-20 pb-20 lg:pb-24">
+        <p className="kicker flex items-center gap-3 mb-7 h-rise" style={{ "--d": "40ms" } as React.CSSProperties}>
+          <Signal size={14} tone="ink-3" className="h-blink" />
+          An HarchCorp company — pilot cohort 01 opens early 2027
+        </p>
 
-        <div className="mt-12 lg:mt-16 grid lg:grid-cols-[1fr_1.25fr] gap-12 lg:gap-14 items-center">
+        <h1 className="display-1 text-balance">
+          <span className="block h-rise" style={{ "--d": "120ms" } as React.CSSProperties}>
+            Prove your security
+          </span>
+          <span className="block h-rise text-[#44403a]" style={{ "--d": "220ms" } as React.CSSProperties}>
+            the way an attacker would.
+          </span>
+        </h1>
+
+        <div className="mt-12 lg:mt-16 grid lg:grid-cols-[1fr_1.35fr] gap-12 lg:gap-14 items-center">
           <div>
-            <Reveal delay={140}>
-              <p className="text-[1.125rem] leading-[1.65] text-ink-2 max-w-xl">
-                Harch builds autonomous offensive security agents. They attack your applications,
-                APIs, code and cloud like a real adversary, chain what they find into attack paths —
-                and prove every finding with evidence you can replay yourself.
-              </p>
-            </Reveal>
-            <Reveal delay={220}>
-              <div className="mt-9 flex flex-wrap gap-4">
-                <Btn href="/contact" dots>Request access</Btn>
-                <Btn href="/how-it-works" variant="ghost">How it works</Btn>
-              </div>
-            </Reveal>
-            <Reveal delay={300}>
-              <p className="mt-7 font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink-3 leading-relaxed">
+            <p className="text-[1.125rem] leading-[1.65] text-ink-2 max-w-xl h-rise" style={{ "--d": "320ms" } as React.CSSProperties}>
+              Harch builds autonomous offensive security agents. They attack your applications,
+              APIs, code and cloud like a real adversary, chain what they find into attack paths —
+              and prove every finding with evidence you can replay yourself.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-4 h-rise" style={{ "--d": "420ms" } as React.CSSProperties}>
+              <Btn href="/contact" dots>Request access</Btn>
+              <Btn href="/how-it-works" variant="ghost">How it works</Btn>
+            </div>
+            <div className="mt-7 h-rise" style={{ "--d": "520ms" } as React.CSSProperties}>
+              <p className="font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink-3 leading-relaxed">
                 Every finding reproduces · read-only by design · scope in writing
               </p>
               <p className="mt-4">
@@ -48,30 +50,16 @@ export function Hero() {
                   Read the letter — why we turned to offense →
                 </Link>
               </p>
-            </Reveal>
+            </div>
           </div>
 
-          <Reveal delay={180} className="min-w-0">
-            <div className="relative">
-              <AgentConsole />
-              {/* attached annotation: finding of the run */}
-              <div className="mt-4 flex items-start gap-4">
-                <span className="flex items-center gap-2.5 mt-1.5 shrink-0" aria-hidden="true">
-                  <span className="w-2 h-2 rounded-full bg-acid-2" />
-                  <span className="w-10 h-px bg-hairline-2" />
-                </span>
-                <div className="min-w-0">
-                  <p className="kicker">Finding 001 — headline result</p>
-                  <p className="font-mono text-[0.8125rem] text-ink mt-1.5">
-                    IDOR on /api/v1/orders/:id — reproduced with proof · cvss 8.2
-                  </p>
-                  <p className="mt-1.5 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
-                    Illustrative — Meridian is a fictional target
-                  </p>
-                </div>
-              </div>
-            </div>
-          </Reveal>
+          {/* the console — the product you can almost touch */}
+          <div className="min-w-0 relative pb-10 lg:pb-6 h-rise" style={{ "--d": "260ms" } as React.CSSProperties}>
+            <ConsoleApp />
+            <p className="mt-7 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3 text-right">
+              Illustrative — the Harch console on Meridian, a fictional target
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -107,17 +95,17 @@ export function PositioningStrip() {
     <section className="bg-paper-2 hairline-b">
       <div className="container-h grid md:grid-cols-3">
         {items.map((it, i) => (
-          <Reveal
+          <div
             key={it.n}
-            delay={i * 90}
-            className={`py-8 md:py-10 px-0 md:px-8 ${i > 0 ? "hairline-t md:hairline-t-0 md:border-l border-hairline" : ""}`}
+            className={`relative py-8 md:py-10 px-0 md:px-8 ${i > 0 ? "hairline-t md:hairline-t-0 md:border-l border-hairline" : ""}`}
           >
+            <Corners color={i === 0 ? "var(--color-acid-2)" : "var(--color-hairline-2)"} className="hidden md:block" />
             <p className="kicker mb-3">{it.n} — {it.title}</p>
             <p className="text-small text-ink-2 leading-relaxed mb-3">{it.text}</p>
             <a href={it.href} className="kicker kicker-acid hover:underline underline-offset-4">
               {it.link} →
             </a>
-          </Reveal>
+          </div>
         ))}
       </div>
     </section>

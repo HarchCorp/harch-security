@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { FOOTER_TREE, SITE } from "@/lib/site";
 import { Lockup, Signal } from "@/components/ui";
+import { Corners } from "@/components/fx/corners";
+import { Scramble } from "@/components/fx/scramble";
 
 type Leaf = { label: string; href: string; note?: string };
 
@@ -17,7 +19,7 @@ function TreeColumn({ dir, leaves }: { dir: string; leaves: Leaf[] }) {
           const row = (
             <>
               <span className="tree-glyph" aria-hidden="true">{glyph}</span>
-              <span>{leaf.label}</span>
+              <Scramble text={leaf.label} trigger="hover" duration={320} />
             </>
           );
           return (
@@ -59,8 +61,11 @@ export function Footer() {
       <div className="container-h relative">
         {/* brand row */}
         <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end py-14 lg:py-16 hairline-b">
-          <div>
-            <Lockup tone="cream" height={34} />
+          <div className="pl-3">
+            <span className="relative inline-block">
+              <Corners color="var(--color-acid-night)" />
+              <Lockup tone="cream" height={34} />
+            </span>
             <p className="mt-5 text-[1.0625rem] text-cream-2 max-w-md">
               {SITE.tagline}
             </p>

@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef } from "react";
 import { Reveal } from "@/components/reveal";
+import { useAutoAdvance, AdvanceBar } from "@/components/fx/auto-advance";
 
 /* ---------------------------------------------------------------- data -- */
 
@@ -22,6 +23,7 @@ type Step = {
   text: string;
   active: number[]; // highlighted nodes
   artifact: "curl" | "fix" | "impact" | null;
+  callouts: [string, string][]; // swapping chips under the map
 };
 
 const STEPS: Step[] = [
@@ -31,6 +33,11 @@ const STEPS: Step[] = [
     text: "The agent tries your application from the outside, exactly like a real attacker — no credentials, no inside knowledge. It walks the checkout flow and finds a door the team forgot to close.",
     active: [0, 1, 2],
     artifact: null,
+    callouts: [
+      ["target", "checkout.meridian.shop"],
+      ["entry", "the checkout flow"],
+      ["credentials", "a normal user account"],
+    ],
   },
   {
     n: "02",
@@ -38,6 +45,11 @@ const STEPS: Step[] = [
     text: "Any logged-in user could read any tenant's order history. The agent proves it with two sessions and records the exact requests — the finding lands with evidence, not a hunch.",
     active: [2],
     artifact: "curl",
+    callouts: [
+      ["request", "GET /api/v1/orders/1043"],
+      ["result", "200 OK — not the owner"],
+      ["reported", "with a proof of concept"],
+    ],
   },
   {
     n: "03",
@@ -45,6 +57,11 @@ const STEPS: Step[] = [
     text: "That open door reaches every customer's order — names, addresses, payment history. Reach decides priority: this one goes to the top of the queue, not into a backlog of counters.",
     active: [3, 4],
     artifact: "impact",
+    callouts: [
+      ["reaches", "every tenant's order history"],
+      ["data", "names · addresses · payment refs"],
+      ["priority", "ranked by reach, not by count"],
+    ],
   },
   {
     n: "04",
@@ -52,14 +69,24 @@ const STEPS: Step[] = [
     text: "The missing check was written in src/api/orders.ts:41 and merged in PR #482. The fix names the line, the change that introduced it — and the retest that closes the finding once merged.",
     active: [3],
     artifact: "fix",
+    callouts: [
+      ["written in", "src/api/orders.ts:41"],
+      ["merged in", "PR #482"],
+      ["served by", "ECS task checkout-7f3b"],
+      ["declared in", "terraform/checkout.tf"],
+    ],
   },
 ];
+
+const STEP_MS = 7000;
 
 /* -------------------------------------------------------------- pieces -- */
 
 function Diagram({ step }: { step: number }) {
   const active = STEPS[step].active;
   const on = (i: number) => active.includes(i);
+  const glowOn = step >= 1;
+  const vaultOn = step >= 2;
   return (
     <svg
       viewBox="0 0 1020 300"
@@ -67,13 +94,36 @@ function Diagram({ step }: { step: number }) {
       role="img"
       aria-label="Attack path from the internet, through the web application and API, to code, cloud and customer data"
     >
-      {/* path */}
-      <path id="kc-path" d={PATH_D} fill="none" stroke="#333028" strokeWidth="1.5" />
+      <defs>
+        <radialGradient id="kc-breach" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#e08585" stopOpacity=".55" />
+          <stop offset="100%" stopColor="#e08585" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="kc-vault" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#d4f34a" stopOpacity=".5" />
+          <stop offset="100%" stopColor="#d4f34a" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+
+      {/* base path */}
+      <path d={PATH_D} fill="none" stroke="#333028" strokeWidth="1.5" />
       <path d={PATH_D} fill="none" stroke="#4a453d" strokeWidth="1.5" strokeDasharray="2 5" opacity={0.6} />
 
-      {/* probe */}
+      {/* breach glow at the API node — the moment the flaw pays off */}
+      <circle cx={520} cy={168} r="74" fill="url(#kc-breach)" opacity={glowOn ? 1 : 0} style={{ transition: "opacity .6s" }} />
+
+      {/* vault breathing at the data node */}
+      <circle cx={940} cy={168} r="70" fill="url(#kc-vault)" opacity={vaultOn ? undefined : 0} style={{ transition: "opacity .6s" }} className={vaultOn ? "h-breathe" : ""} />
+
+      {/* packets — lead with glow + two trails */}
       <circle r="4.5" fill="#d4f34a" className="probe">
         <animateMotion dur="7.5s" repeatCount="indefinite" path={PATH_D} />
+      </circle>
+      <circle r="3" fill="#c9d6a0" opacity=".55" className="probe">
+        <animateMotion dur="7.5s" begin="-0.28s" repeatCount="indefinite" path={PATH_D} />
+      </circle>
+      <circle r="2.2" fill="#949e6a" opacity=".35">
+        <animateMotion dur="7.5s" begin="-0.56s" repeatCount="indefinite" path={PATH_D} />
       </circle>
       <circle r="10" fill="none" stroke="#d4f34a" strokeWidth="1" opacity="0.35">
         <animateMotion dur="7.5s" repeatCount="indefinite" path={PATH_D} />
@@ -83,16 +133,19 @@ function Diagram({ step }: { step: number }) {
         const below = nd.y > 137;
         const labelY = below ? nd.y + 48 : nd.y - 40;
         const noteY = below ? nd.y + 66 : nd.y - 22;
+        const activeNow = on(nd.id);
         return (
-          <g key={nd.id} style={{ transition: "opacity .45s cubic-bezier(.32,.72,0,1)", opacity: on(nd.id) ? 1 : 0.8 }}>
-            {/* node */}
+          <g key={nd.id} style={{ transition: "opacity .45s cubic-bezier(.32,.72,0,1)", opacity: activeNow ? 1 : 0.8 }}>
+            {activeNow && (
+              <circle cx={nd.x} cy={nd.y} r="30" fill="none" stroke="#d4f34a" strokeWidth="1" opacity=".5" className="h-ping" />
+            )}
             <circle
               cx={nd.x}
               cy={nd.y}
               r="26"
               fill="#1b1917"
-              stroke={on(nd.id) ? "#d4f34a" : "#7a756b"}
-              strokeWidth={on(nd.id) ? "1.6" : "1.1"}
+              stroke={activeNow ? "#d4f34a" : "#7a756b"}
+              strokeWidth={activeNow ? "1.6" : "1.1"}
               style={{ transition: "stroke .45s cubic-bezier(.32,.72,0,1)" }}
             />
             <text
@@ -100,31 +153,29 @@ function Diagram({ step }: { step: number }) {
               y={nd.y + 4}
               textAnchor="middle"
               fontSize="13"
-              fill={on(nd.id) ? "#f3f1ec" : "#c9c4b8"}
+              fill={activeNow ? "#f3f1ec" : "#c9c4b8"}
               fontFamily="var(--font-mono)"
               style={{ transition: "fill .45s" }}
             >
               {String(nd.id + 1).padStart(2, "0")}
             </text>
-            {/* label */}
             <text
               x={nd.x}
               y={labelY}
               textAnchor="middle"
               fontSize="13.5"
-              fill={on(nd.id) ? "#f3f1ec" : "#c9c4b8"}
+              fill={activeNow ? "#f3f1ec" : "#c9c4b8"}
               fontFamily="var(--font-display)"
               fontWeight="500"
             >
               {nd.label}
             </text>
-            {/* note */}
             <text
               x={nd.x}
               y={noteY}
               textAnchor="middle"
               fontSize="11"
-              fill={on(nd.id) ? "#d4f34a" : "#948e83"}
+              fill={activeNow ? "#d4f34a" : "#948e83"}
               fontFamily="var(--font-mono)"
               style={{ transition: "fill .45s" }}
             >
@@ -195,6 +246,25 @@ function DiagramMobile({ step }: { step: number }) {
   );
 }
 
+/* swapping callout chips under the map */
+function Callouts({ step }: { step: number }) {
+  const chips = STEPS[step].callouts;
+  return (
+    <div className="flex flex-wrap gap-2 min-h-[30px] mt-1" aria-hidden="true">
+      {chips.map(([label, value], i) => (
+        <span
+          key={`${step}-${label}`}
+          className="h-pop inline-flex items-center gap-2 border border-nline bg-night rounded-[2px] px-2.5 py-1.5"
+          style={{ "--d": `${i * 110}ms` } as React.CSSProperties}
+        >
+          <span className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-cream-3">{label}</span>
+          <span className="font-mono text-[0.6875rem] text-acid-night">{value}</span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
 function Artifact({ kind }: { kind: Step["artifact"] }) {
   if (kind === "curl") {
     return (
@@ -247,10 +317,12 @@ HTTP/1.1 200 OK
 /* ------------------------------------------------------------ section -- */
 
 export function KillChain() {
-  const [step, setStep] = useState(0);
+  const hostRef = useRef<HTMLDivElement | null>(null);
+  const { index: step, select, pinned, inView } = useAutoAdvance(STEPS.length, STEP_MS, hostRef);
+
   return (
     <section className="night bg-night bg-grid-night relative">
-      <div className="container-h py-section">
+      <div className="container-h py-section" ref={hostRef}>
         <Reveal className="max-w-3xl mb-12">
           <p className="kicker kicker-acid mb-5">The kill chain</p>
           <h2 className="display-2 text-cream">
@@ -273,6 +345,10 @@ export function KillChain() {
             <div className="md:hidden">
               <DiagramMobile step={step} />
             </div>
+            {/* swapping callouts */}
+            <div className="mt-4 pt-4 border-t border-nline hidden md:flex md:justify-center">
+              <Callouts step={step} />
+            </div>
           </div>
         </Reveal>
 
@@ -284,11 +360,11 @@ export function KillChain() {
                 key={s.n}
                 role="tab"
                 aria-selected={step === i}
-                onClick={() => setStep(i)}
-                className={`flex items-start gap-4 text-left px-4 sm:px-5 py-4 border rounded-[3px] transition-all duration-300 ${
+                onClick={() => select(i)}
+                className={`relative flex items-start gap-4 text-left px-4 sm:px-5 py-4 border rounded-[3px] transition-all duration-300 overflow-hidden ${
                   step === i
                     ? "border-acid-night/60 bg-night-2"
-                    : "border-nline bg-transparent hover:border-nline-2"
+                    : "border-nline bg-night/40 hover:border-nline-2"
                 }`}
               >
                 <span
@@ -308,25 +384,31 @@ export function KillChain() {
                     {s.text}
                   </span>
                 </span>
+                <AdvanceBar active={step === i} pinned={pinned} inView={inView} interval={STEP_MS} color="var(--color-acid-night)" />
               </button>
             ))}
+            <p className="pl-4 font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-cream-3/70">
+              {pinned ? "auto-play paused — click another step to keep it pinned" : "advancing on its own — click a step to pin it"}
+            </p>
           </div>
 
-          <div className="panel !bg-night-2 !border-nline rounded-[3px] p-6 sm:p-8 min-h-[240px]">
-            <Artifact kind={STEPS[step].artifact} />
-            {STEPS[step].artifact === null && (
-              <div>
-                <p className="kicker mb-2.5">Outside, like an attacker</p>
-                <ul className="!my-0 text-cream-2">
-                  <li>No credentials, no inside knowledge, no source to start from</li>
-                  <li>Walks the real application: pages, forms, API calls, redirects</li>
-                  <li>Stays inside the scope you authorized — enforced in code, not policy</li>
-                </ul>
-              </div>
-            )}
-            <p className="mt-6 pt-4 border-t border-nline font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
-              Illustrative run — Meridian is a fictional target
-            </p>
+          <div className="panel !bg-night-2 !border-nline rounded-[3px] p-6 sm:p-8 min-h-[240px]" key={step}>
+            <span className="h-pop block">
+              <Artifact kind={STEPS[step].artifact} />
+              {STEPS[step].artifact === null && (
+                <div>
+                  <p className="kicker mb-2.5">Outside, like an attacker</p>
+                  <ul className="!my-0 text-cream-2">
+                    <li>No credentials, no inside knowledge, no source to start from</li>
+                    <li>Walks the real application: pages, forms, API calls, redirects</li>
+                    <li>Stays inside the scope you authorized — enforced in code, not policy</li>
+                  </ul>
+                </div>
+              )}
+              <p className="mt-6 pt-4 border-t border-nline font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
+                Illustrative run — Meridian is a fictional target
+              </p>
+            </span>
           </div>
         </Reveal>
       </div>

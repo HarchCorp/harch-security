@@ -354,4 +354,94 @@
   .night .muted{color:var(--color-cream-3)}
   .muted-2{color:var(--color-ink-2)}
   .night .muted-2{color:var(--color-cream-2)}
+
+  /* corner pixels — the framing motif (chantier 127) */
+  .px-corner{position:absolute;width:4px;height:4px;background:var(--pxc,var(--color-acid-2));pointer-events:none}
+  .px-corner.tl{top:-2px;left:-2px}
+  .px-corner.tr{top:-2px;right:-2px}
+  .px-corner.bl{bottom:-2px;left:-2px}
+  .px-corner.br{bottom:-2px;right:-2px}
+
+  /* grow-underline (featured titles) */
+  .h-underline{
+    background-image:linear-gradient(var(--ulc,var(--color-acid-night)),var(--ulc,var(--color-acid-night)));
+    background-size:0% 2px;background-repeat:no-repeat;background-position:0 100%;
+    transition:background-size 1.1s var(--ease-harch) .25s;
+  }
+  .is-in .h-underline,.h-underline.is-in{background-size:100% 2px}
+  @media (prefers-reduced-motion:reduce){.h-underline{background-size:100% 2px}}
+
+  /* stepped underline for nav */
+  .nav-ul{position:relative}
+  .nav-ul::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;background:currentColor;
+    transform:scaleX(0);transform-origin:left;transition:transform .22s steps(6,end)}
+  .nav-ul:hover::after,.nav-ul[aria-current="page"]::after{transform:scaleX(1)}
+  .nav-ul[aria-current="page"]::after{opacity:.4}
+
+  /* wipe fill button — ink slides in, label inverts */
+  .fx-wipe{position:relative;overflow:hidden;isolation:isolate}
+  .fx-wipe::before{content:"";position:absolute;inset:0;background:var(--wipe,var(--color-ink));
+    transform:translateX(-101%);transition:transform .26s steps(6,start);z-index:-1}
+  .fx-wipe:hover::before{transform:translateX(0)}
+  .night .fx-wipe::before{background:var(--wipe-n,var(--color-cream))}
+
+  /* segmented funnel bars — grow to their share when revealed */
+  .segbar{width:0;transition:width .9s var(--ease-harch)}
+  .is-in .segbar{width:var(--w)}
+  @media (prefers-reduced-motion:reduce){.segbar{width:var(--w)!important}}
+  .segfill-segments{background-image:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 8px)}
+}
+
+/* --------------------------------------------------------------------------
+   4. MOTION LIBRARY (chantier 127 — the Trident-parity experience layer)
+      All keyframes hand-rolled CSS; gated on html.js + prefers-reduced-motion.
+   -------------------------------------------------------------------------- */
+@keyframes h-rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes h-rise-sm{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes h-pop{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes h-swap-in{from{opacity:0;transform:translateX(var(--dx,10px))}to{opacity:1;transform:none}}
+@keyframes h-comet{from{stroke-dashoffset:var(--cfrom,140)}to{stroke-dashoffset:var(--cto,-60)}}
+@keyframes h-ripple{from{transform:scale(.42);opacity:.5}to{transform:scale(1.75);opacity:0}}
+@keyframes h-ping{0%{transform:scale(.55);opacity:.75}100%{transform:scale(2);opacity:0}}
+@keyframes h-blink{0%,100%{opacity:.22}50%{opacity:1}}
+@keyframes h-shake{0%,100%{transform:rotate(0)}18%{transform:rotate(-9deg)}38%{transform:rotate(7deg)}58%{transform:rotate(-4deg)}78%{transform:rotate(2deg)}}
+@keyframes h-glint{from{transform:translateX(-130%) skewX(-18deg)}to{transform:translateX(260%) skewX(-18deg)}}
+@keyframes h-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes h-advance{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes h-breathe{0%,100%{opacity:.32;transform:scale(.9)}50%{opacity:.85;transform:scale(1.07)}}
+@keyframes h-segfill{0%{width:14%}70%{width:78%}100%{width:92%}}
+@keyframes h-type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes h-dashmove{from{stroke-dashoffset:180}to{stroke-dashoffset:0}}
+@keyframes h-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes h-spin{to{transform:rotate(360deg)}}
+
+html.js .h-rise{opacity:0;animation:h-rise .75s var(--ease-harch) forwards;animation-delay:var(--d,0ms)}
+html.js .h-rise-sm{opacity:0;animation:h-rise-sm .55s var(--ease-harch) forwards;animation-delay:var(--d,0ms)}
+html.js .h-pop{opacity:0;animation:h-pop .5s var(--ease-harch) forwards;animation-delay:var(--d,0ms)}
+html.js .h-swap{animation:h-swap-in .5s var(--ease-harch) both;animation-delay:var(--d,0ms)}
+.h-ripple{animation:h-ripple 2.4s var(--ease-harch) infinite;transform-origin:center;transform-box:fill-box}
+.h-ping{animation:h-ping 1.9s var(--ease-harch) infinite;transform-origin:center;transform-box:fill-box}
+.h-blink{animation:h-blink 2.2s var(--ease-harch) infinite}
+.h-shake-hover:hover .h-shake-target{animation:h-shake .6s var(--ease-harch)}
+.h-breathe{animation:h-breathe 2.6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.h-float{animation:h-float 7s ease-in-out infinite}
+.h-spin{animation:h-spin 1.6s linear infinite}
+.h-comet{animation:h-comet var(--cdur,2.6s) linear infinite;animation-delay:var(--cdel,0ms)}
+.h-segfill{animation:h-segfill var(--sdur,4.2s) var(--ease-harch) infinite}
+.h-marquee{animation:h-marquee var(--mdur,34s) linear infinite}
+.h-marquee:hover{animation-play-state:paused}
+/* typing clip — one shot, started by .is-in (reveal) so it plays in view */
+html.js .h-type{clip-path:inset(0 100% 0 0)}
+html.js .is-in .h-type{animation:h-type var(--tdur,1.1s) steps(20,end) forwards;animation-delay:var(--d,0ms)}
+html.js .h-type-loop{clip-path:inset(0 100% 0 0);animation:h-type var(--tdur,1.1s) steps(20,end) forwards,h-rise-sm .4s var(--ease-harch) backwards;animation-delay:var(--d,0ms)}
+/* glint sweep layer — parent needs .h-glint-host + in-view */
+html.js .h-glint{opacity:0}
+html.js .is-in .h-glint{opacity:1;animation:h-glint 5.4s var(--ease-harch) .8s 2}
+/* advance bar — re-mounts per step via key prop */
+.h-advance{transform-origin:left;animation:h-advance var(--adur,7s) linear forwards}
+@media (prefers-reduced-motion:reduce){
+  .h-rise,.h-rise-sm,.h-pop,.h-swap,.h-ripple,.h-ping,.h-blink,.h-breathe,.h-float,.h-comet,
+  .h-segfill,.h-marquee,.h-spin,.h-glint,.h-advance{animation:none!important;opacity:1!important;transform:none!important}
+  html.js .h-type,html.js .h-type-loop{clip-path:inset(0 0 0 0);animation:none!important}
+  .h-segfill{width:92%!important}
 }

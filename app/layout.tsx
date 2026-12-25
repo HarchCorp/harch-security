@@ -92,7 +92,7 @@ const siteJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" id="top">
+    <html lang="en" id="top" suppressHydrationWarning>
       <head>
         {/* Flags JavaScript before first paint so [data-reveal] can hide content
             only when the animation layer is actually available (see globals.css). */}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { Btn, Chip, ArrowRight } from "@/components/ui";
+import { Corners } from "@/components/fx/corners";
 import { WRITING } from "@/lib/content/articles";
 import { SITE } from "@/lib/site";
 
@@ -57,7 +58,8 @@ export function StatusStrip() {
         <div className="grid md:grid-cols-3 gap-5">
           {STATUS_COLS.map((col, i) => (
             <Reveal key={col.chip} delay={i * 90}>
-              <div className="panel p-6 h-full flex flex-col gap-5">
+              <div className="panel relative p-6 h-full flex flex-col gap-5">
+                <Corners color={i === 0 ? "var(--color-acid-2)" : "var(--color-hairline-2)"} />
                 <Chip tone={col.tone}>{col.chip}</Chip>
                 <ul className="flex flex-col gap-4">
                   {col.items.map(([k, v]) => (
@@ -88,9 +90,81 @@ export function StatusStrip() {
 
 /* ---------------------------------------------------------- lab notes -- */
 
+/* tiny terminal covers for the compact cards — two typed lines each */
+function MiniTermCover({ lines, label }: { lines: [string, string]; label: string }) {
+  return (
+    <div className="night rounded-[3px] border border-nline bg-night overflow-hidden mb-4">
+      <div className="flex items-center justify-between px-3 py-1.5 border-b border-nline">
+        <span className="flex gap-1.5" aria-hidden="true">
+          <i className="w-1.5 h-1.5 rounded-full bg-nline-2" />
+          <i className="w-1.5 h-1.5 rounded-full bg-nline-2" />
+          <i className="w-1.5 h-1.5 rounded-full bg-acid-night/70" />
+        </span>
+        <span className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-cream-2">{label}</span>
+      </div>
+      <div className="px-3 py-2.5 font-mono text-[0.5625rem] leading-[2]">
+        <p className="h-type-loop text-acid-night" style={{ "--d": "200ms", "--tdur": "0.8s" } as React.CSSProperties}>
+          ▸ {lines[0]}
+        </p>
+        <p className="h-type-loop text-cream-2" style={{ "--d": "640ms", "--tdur": "0.8s" } as React.CSSProperties}>
+          {"  "}{lines[1]}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/* the honest bar — a diagram of the standard, not a scoreboard */
+const FUNNEL = [
+  { label: "Candidates the agents observe", w: "100%", tone: "text-cream-3", note: "every odd behavior, every open door candidate" },
+  { label: "Replayed from a clean session", w: "56%", tone: "text-cream-2", note: "no finding rides on a hunch or a stale session" },
+  { label: "Reproduced with a proof of concept", w: "22%", tone: "text-acid-night", note: "the exact requests, recorded" },
+  { label: "Reported to you", w: "18%", tone: "text-acid-night", note: "the rest is dropped — not padded into your queue" },
+];
+
+function TheBar() {
+  return (
+    <div className="panel !bg-night-2 !border-nline relative rounded-[4px] p-6 sm:p-7">
+      <Corners />
+      <p className="kicker kicker-acid mb-1">The bar — what a candidate must survive</p>
+      <p className="font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-cream-3 mb-6">
+        Diagram of the standard, not a scoreboard
+      </p>
+      <div className="flex flex-col gap-5">
+        {FUNNEL.map((f, i) => (
+          <div key={f.label}>
+            <p className="flex flex-wrap items-baseline justify-between gap-x-4 mb-2">
+              <span className={`font-mono text-[0.6875rem] ${i === FUNNEL.length - 1 ? "text-acid-night" : "text-cream-2"}`}>
+                {String(i + 1).padStart(2, "0")} · {f.label}
+              </span>
+              <span className="font-mono text-[0.5625rem] text-cream-3">{f.note}</span>
+            </p>
+            <div className="h-[10px] rounded-[2px] bg-night-3 border border-nline overflow-hidden">
+              <div
+                className={`segbar segfill-segments h-full ${f.tone}`}
+                style={{ "--w": f.w, transitionDelay: `${i * 140}ms`, color: i >= 2 ? "var(--color-acid-night)" : "var(--color-cream-3)" } as React.CSSProperties}
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+      <p className="mt-6 pt-5 border-t border-nline font-mono text-[0.625rem] leading-[1.9] text-cream-3">
+        No comparative benchmarks until we can defend them in public. When we publish numbers,
+        they will carry the method, the harness and the failures — the way our field guides ask
+        of every vendor, us included.
+      </p>
+    </div>
+  );
+}
+
 export function LabNotes() {
   const featured = WRITING[0];
   const rest = WRITING.slice(1, 4);
+  const covers: [string, string, string][] = [
+    ["pkg install looks almost right", "one letter off — the script still runs", "supply chain"],
+    ["the metadata endpoint answered", "from your public app, not from your cloud", "ssrf"],
+    ["same object, two sessions", "the check that should have been there", "idor"],
+  ];
   return (
     <section className="night bg-night hairline-b-0">
       <div className="container-h py-section">
@@ -111,15 +185,16 @@ export function LabNotes() {
           <Reveal>
             <Link
               href={`/writing/${featured.slug}`}
-              className="group panel !bg-night-2 !border-nline p-7 sm:p-9 flex flex-col h-full hover:!border-nline-2 transition-colors"
+              className="group panel !bg-night-2 !border-nline relative p-7 sm:p-9 flex flex-col h-full hover:!border-nline-2 transition-colors"
             >
+              <Corners color="var(--color-acid-night)" />
               <p className="kicker kicker-acid mb-4">{featured.category} · {featured.date}</p>
               <p className="font-display text-[1.5rem] sm:text-[1.75rem] text-cream leading-tight max-w-lg">
-                {featured.title}
+                <span className="h-underline">{featured.title}</span>
               </p>
               <p className="text-body muted-2 mt-4 max-w-xl">{featured.dek}</p>
               <ul className="mt-8 border-t border-nline pt-6 font-mono text-[0.75rem] text-cream-2 leading-[2]">
-                {featured.keyPoints.slice(0, 3).map((kp) => (
+                {featured.keyPoints.slice(0, 5).map((kp) => (
                   <li key={kp} className="flex gap-3"><span className="text-acid-night">·</span> {kp}</li>
                 ))}
               </ul>
@@ -130,32 +205,31 @@ export function LabNotes() {
           </Reveal>
 
           <div className="flex flex-col gap-5">
+            {/* the honest bar */}
+            <Reveal delay={80}>
+              <TheBar />
+            </Reveal>
+
+            {/* compact research cards with terminal covers */}
             {rest.map((a, i) => (
-              <Reveal key={a.slug} delay={80 * (i + 1)}>
+              <Reveal key={a.slug} delay={120 * (i + 1)}>
                 <Link
                   href={`/writing/${a.slug}`}
-                  className="group panel !bg-night-2 !border-nline p-5 sm:p-6 flex items-start justify-between gap-6 hover:!border-nline-2 transition-colors"
+                  className="group panel !bg-night-2 !border-nline p-5 sm:p-6 hover:!border-nline-2 transition-colors"
                 >
-                  <span>
-                    <span className="kicker block mb-2.5">{a.category} · {a.date}</span>
-                    <span className="font-display text-[1.0625rem] text-cream leading-snug block">
-                      {a.title}
+                  <MiniTermCover lines={[covers[i][0], covers[i][1]]} label={covers[i][2]} />
+                  <span className="flex items-start justify-between gap-4">
+                    <span>
+                      <span className="kicker block mb-2.5">{a.category} · {a.date}</span>
+                      <span className="font-display text-[1.0625rem] text-cream leading-snug block">
+                        {a.title}
+                      </span>
                     </span>
+                    <ArrowRight className="mt-1 shrink-0 text-cream-3 group-hover:text-acid-night transition-all group-hover:translate-x-1" />
                   </span>
-                  <ArrowRight className="mt-1 shrink-0 text-cream-3 group-hover:text-acid-night transition-all group-hover:translate-x-1" />
                 </Link>
               </Reveal>
             ))}
-            <Reveal delay={320}>
-              <div className="panel !bg-transparent !border-nline border-dashed p-5 sm:p-6">
-                <p className="kicker kicker-acid mb-3">How we stay honest</p>
-                <ul className="font-mono text-[0.75rem] text-cream-2 leading-[2]">
-                  <li>· a finding counts only when reproduced end to end</li>
-                  <li>· we publish standards, not invented numbers</li>
-                  <li>· the pilot is small on purpose — scale is earned</li>
-                </ul>
-              </div>
-            </Reveal>
           </div>
         </div>
       </div>
@@ -183,6 +257,65 @@ const TRUST = [
   },
 ];
 
+/* the trust scene — line-art objects that draw themselves in, with a glint
+   sweep across the proof seal. Ink on paper, mono labels. */
+function TrustScene() {
+  return (
+    <svg
+      viewBox="0 0 340 300"
+      className="w-full h-auto"
+      role="img"
+      aria-label="A scope sheet with checked lines, a read-only key, and a proof seal swept by a glint"
+    >
+      {/* scope sheet */}
+      <g>
+        <rect x="26" y="40" width="130" height="170" rx="3" fill="var(--color-paper)" stroke="var(--color-ink-2)" strokeWidth="1.2" className="h-shake-target" />
+        <text x="38" y="62" fontSize="9" fill="var(--color-ink-3)" fontFamily="var(--font-mono)" letterSpacing="1.5">SCOPE — IN WRITING</text>
+        {[84, 106, 128, 150, 172].map((y, i) => (
+          <g key={y}>
+            <path
+              d={`M 38 ${y - 4} l 4 4 l 7 -8`}
+              fill="none"
+              stroke="var(--color-acid-2)"
+              strokeWidth="1.6"
+              className="draw-line"
+              style={{ "--len": 20, transitionDelay: `${400 + i * 160}ms` } as React.CSSProperties}
+            />
+            <line x1="56" y1={y} x2="140" y2={y} stroke="var(--color-hairline-2)" strokeWidth="1.4" className="draw-line" style={{ "--len": 90, transitionDelay: `${480 + i * 160}ms` } as React.CSSProperties} />
+          </g>
+        ))}
+        {/* the glint sweep host sits on the sheet */}
+        <rect x="26" y="40" width="130" height="170" rx="3" fill="none" />
+      </g>
+
+      {/* read-only key */}
+      <g>
+        <circle cx="236" cy="96" r="22" fill="var(--color-paper)" stroke="var(--color-ink-2)" strokeWidth="1.2" />
+        <circle cx="236" cy="96" r="9" fill="none" stroke="var(--color-ink-2)" strokeWidth="1.4" className="draw-line" style={{ "--len": 60 } as React.CSSProperties} />
+        <line x1="252" y1="112" x2="306" y2="166" stroke="var(--color-ink-2)" strokeWidth="3" strokeLinecap="round" />
+        <line x1="292" y1="152" x2="300" y2="160" stroke="var(--color-ink-2)" strokeWidth="3" strokeLinecap="round" />
+        <line x1="302" y1="162" x2="310" y2="170" stroke="var(--color-ink-2)" strokeWidth="3" strokeLinecap="round" />
+        <text x="236" y="62" textAnchor="middle" fontSize="9" fill="var(--color-ink-3)" fontFamily="var(--font-mono)" letterSpacing="1.5">READ-ONLY</text>
+      </g>
+
+      {/* proof seal */}
+      <g>
+        <circle cx="180" cy="212" r="34" fill="var(--color-paper)" stroke="var(--color-ink)" strokeWidth="1.6" />
+        <circle cx="180" cy="212" r="28" fill="none" stroke="var(--color-acid-2)" strokeWidth="1" strokeDasharray="2 2" className="draw-line" style={{ "--len": 180, transitionDelay: "200ms" } as React.CSSProperties} />
+        <path d="M 168 212 l 8 8 l 16 -16" fill="none" stroke="var(--color-ink)" strokeWidth="2.4" strokeLinecap="round" className="draw-line" style={{ "--len": 40, transitionDelay: "600ms" } as React.CSSProperties} />
+        <text x="180" y="266" textAnchor="middle" fontSize="9" fill="var(--color-ink-3)" fontFamily="var(--font-mono)" letterSpacing="1.5">PROOF, NOT PROMISES</text>
+        {/* glint */}
+        <clipPath id="seal-clip">
+          <circle cx="180" cy="212" r="34" />
+        </clipPath>
+        <g clipPath="url(#seal-clip)">
+          <rect x="-40" y="176" width="26" height="72" fill="var(--color-acid)" opacity=".5" className="h-glint" />
+        </g>
+      </g>
+    </svg>
+  );
+}
+
 export function TrustBar() {
   return (
     <section className="bg-paper-2 hairline-b">
@@ -195,14 +328,25 @@ export function TrustBar() {
             <span className="muted">a defensible guest.</span>
           </h2>
         </Reveal>
-        <div className="grid md:grid-cols-3 gap-x-8 gap-y-10">
-          {TRUST.map((t, i) => (
-            <Reveal key={t.n} delay={i * 90}>
-              <p className="font-mono text-[0.75rem] text-ink-3 mb-3">{t.n}</p>
-              <p className="font-display text-[1.0625rem] text-ink mb-2">{t.title}</p>
-              <p className="text-small muted-2 leading-relaxed">{t.text}</p>
-            </Reveal>
-          ))}
+        <div className="grid md:grid-cols-[1.1fr_1fr] gap-12 items-start">
+          <div className="grid gap-10">
+            {TRUST.map((t, i) => (
+              <Reveal key={t.n} delay={i * 90}>
+                <p className="font-mono text-[0.75rem] text-ink-3 mb-3">{t.n}</p>
+                <p className="font-display text-[1.0625rem] text-ink mb-2">{t.title}</p>
+                <p className="text-small muted-2 leading-relaxed">{t.text}</p>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal delay={140}>
+            <div className="panel relative p-6 sm:p-8 overflow-hidden">
+              <Corners color="var(--color-acid-2)" />
+              <TrustScene />
+              <p className="mt-4 font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-ink-3 text-center">
+                Scope in writing · read-only access · evidence that proves reach, never copies data
+              </p>
+            </div>
+          </Reveal>
         </div>
         <Reveal delay={220} className="mt-12 hairline-t pt-8 flex flex-wrap items-center justify-between gap-4">
           <p className="font-mono text-[0.75rem] text-ink-2 max-w-xl leading-relaxed">
@@ -266,16 +410,18 @@ export function Faq() {
       <div className="container-h py-section">
         <div className="grid lg:grid-cols-[1fr_1.6fr] gap-10">
           <Reveal>
-            <p className="kicker mb-5">Questions, answered</p>
-            <h2 className="display-2">
-              Ask us anything.
-              <br />
-              <span className="muted">We prefer it.</span>
-            </h2>
-            <p className="mt-5 text-small muted-2 max-w-sm">
-              The skeptical questions are the useful ones — half of this site exists because we
-              asked them of ourselves first.
-            </p>
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <p className="kicker mb-5">Questions, answered</p>
+              <h2 className="display-2">
+                Ask us anything.
+                <br />
+                <span className="muted">We prefer it.</span>
+              </h2>
+              <p className="mt-5 text-small muted-2 max-w-sm">
+                The skeptical questions are the useful ones — half of this site exists because we
+                asked them of ourselves first.
+              </p>
+            </div>
           </Reveal>
           <Reveal delay={120}>
             <div className="hairline-t">
