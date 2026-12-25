@@ -13,6 +13,7 @@ import { HeroPair, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { McpOrbit } from "@/components/mocks/mcp-orbit";
 import { AgentIde } from "@/components/mocks/agent-ide";
+import { PixelBand } from "@/components/fx/pixel-band";
 import choosingAnAiPentestVendor from "@/lib/content/articles/choosing-an-ai-pentest-vendor";
 import continuousPentesting from "@/lib/content/articles/continuous-pentesting";
 import theOffensiveTurn from "@/lib/content/articles/the-offensive-turn";
@@ -135,6 +136,8 @@ export default function AgentsPage() {
         </div>
       </section>
 
+      <PixelBand size="page" brick="var(--color-paper-2)" ground="var(--color-night)" />
+
       {/* C — why last */}
       <section className="night bg-night bg-grid-night hairline-b-0">
         <div className="container-h py-section">
@@ -191,6 +194,8 @@ export default function AgentsPage() {
           </Reveal>
         </div>
       </section>
+
+      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper-2)" />
 
       <CrossLinker current="/platform/agents" />
 

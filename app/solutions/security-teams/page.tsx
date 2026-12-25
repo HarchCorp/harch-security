@@ -7,6 +7,7 @@ import { Reveal } from "@/components/reveal";
 import { ScopeCard } from "@/components/scope-card";
 import { RedTeamOps } from "@/components/mocks/redteam-ops";
 import { PathSection } from "@/components/solutions/path-section";
+import { PixelBand } from "@/components/fx/pixel-band";
 
 export const metadata: Metadata = {
   title: "For security teams",
@@ -126,6 +127,8 @@ export default function SecurityTeamsPage() {
         </div>
       </section>
 
+      <PixelBand size="page" brick="var(--color-paper-2)" ground="var(--color-night)" />
+
       {/* C — metrics */}
       <section className="night bg-night bg-dots-night">
         <div className="container-h py-section">
@@ -157,6 +160,8 @@ export default function SecurityTeamsPage() {
           </Reveal>
         </div>
       </section>
+
+      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper)" />
 
       <HonestyNote text="No certifications to lean on yet — we say so, and we built the evaluation guide to be used against us." />
 

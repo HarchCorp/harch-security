@@ -22,6 +22,10 @@ export type PixelBandProps = {
   flip?: boolean;
   /** omit the solid 40px row (for seams where only the dither reads) */
   solid?: boolean;
+  /** "page" — the interior-route variant: 64px tall, 32px cells, no solid
+      row (the reference's own how-it-works/integrations dividers, viewBox
+      0 0 4096 64); default "home": the 160px homepage seam */
+  size?: "home" | "page";
 };
 
 /* row 0 (y=0..40) — 29 blocks, measured widths */
@@ -50,7 +54,49 @@ function d(rows: [number, number][], y: number) {
     .join("");
 }
 
-export function PixelBand({ brick, ground, flip = false, solid = true }: PixelBandProps) {
+/* ---- the "page" divider — the interior-route 64px variant, transcribed
+   from the reference's how-it-works dividers (viewBox 0 0 4096 64, two
+   32px rows, 32px grid, no solid row) ---- */
+const PAGE_ROW_0: [number, number][] = [
+  [64, 32], [384, 96], [512, 32], [576, 128], [832, 32], [896, 224],
+  [1152, 320], [1504, 96], [1632, 256], [1952, 224], [2368, 32],
+  [2496, 32], [2560, 32], [2688, 736], [3456, 32], [3552, 32],
+  [3680, 96], [3808, 160], [4064, 32],
+];
+const PAGE_ROW_1: [number, number][] = [
+  [608, 64], [992, 32], [1056, 32], [1216, 32], [1280, 64], [1728, 96],
+  [2016, 128], [2752, 32], [2816, 32], [2880, 64], [2976, 32], [3136, 96],
+  [3328, 64], [3872, 64],
+];
+
+function dPage(rows: [number, number][], y: number) {
+  return rows
+    .map(([x, w]) => `M${x} ${y}h${w}v32h-${w}z`)
+    .join("");
+}
+
+export function PixelBand({ brick, ground, flip = false, solid = true, size = "home" }: PixelBandProps) {
+  if (size === "page") {
+    return (
+      <div
+        aria-hidden="true"
+        className="relative h-16 w-full overflow-hidden"
+        style={{ background: ground, transform: flip ? "scaleY(-1)" : undefined }}
+      >
+        <svg
+          className="absolute top-0 h-16 max-w-none"
+          height={64}
+          shapeRendering="crispEdges"
+          style={{ left: "calc(50% - 2048px)" }}
+          viewBox="0 0 4096 64"
+          width={4096}
+        >
+          <path d={dPage(PAGE_ROW_0, 0)} fill={brick} />
+          <path d={dPage(PAGE_ROW_1, 32)} fill={brick} />
+        </svg>
+      </div>
+    );
+  }
   return (
     <div
       aria-hidden="true"

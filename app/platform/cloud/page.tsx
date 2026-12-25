@@ -16,6 +16,7 @@ import { CloudGraph } from "@/components/mocks/cloud-graph";
 import { AttackPath } from "@/components/mocks/attack-path";
 import { ScannersOneList } from "@/components/mocks/scanners-one-list";
 import { Terminal } from "@/components/mocks/terminal";
+import { PixelBand } from "@/components/fx/pixel-band";
 import cloudAttackPaths from "@/lib/content/articles/cloud-attack-paths";
 import choosingAnAiPentestVendor from "@/lib/content/articles/choosing-an-ai-pentest-vendor";
 import ssrfTheDoorToYourCloud from "@/lib/content/articles/ssrf-the-door-to-your-cloud";
@@ -237,6 +238,8 @@ export default function CloudPage() {
         </div>
       </section>
 
+      <PixelBand size="page" brick="var(--color-paper-2)" ground="var(--color-night)" />
+
       {/* C — coverage */}
       <section className="night bg-night bg-grid-night hairline-b-0">
         <div className="container-h py-section">
@@ -250,6 +253,8 @@ export default function CloudPage() {
           <FeatureGrid night items={COVERAGE} />
         </div>
       </section>
+
+      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper-2)" />
 
       <CrossLinker current="/platform/cloud" />
 

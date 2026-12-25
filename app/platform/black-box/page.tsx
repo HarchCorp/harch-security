@@ -17,6 +17,7 @@ import { Terminal } from "@/components/mocks/terminal";
 import { FindingDetail } from "@/components/mocks/finding-detail";
 import { SetupWizard } from "@/components/mocks/setup-wizard";
 import { ExploitProof } from "@/components/mocks/exploit-proof";
+import { PixelBand } from "@/components/fx/pixel-band";
 
 /* ============================================================================
    /platform/black-box — the live application, attacked from the outside.
@@ -195,6 +196,9 @@ export default function BlackBoxPage() {
         visual={<ConsoleApp compact />}
       />
 
+      {/* the night hero exits through the page divider into the light body */}
+      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper-2)" />
+
       {/* the window — the console the run lands in */}
 
       {/* the tour — three stops through one run */}
@@ -257,6 +261,8 @@ export default function BlackBoxPage() {
         </div>
       </section>
 
+      <PixelBand size="page" brick="var(--color-paper-2)" ground="var(--color-night)" />
+
       {/* C — the classes scanners can't reach */}
       <section className="night bg-night bg-dots-night">
         <div className="container-h py-section">
@@ -275,6 +281,8 @@ export default function BlackBoxPage() {
           </Reveal>
         </div>
       </section>
+
+      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper-2)" />
 
       <CrossLinker current="/platform/black-box" />
 

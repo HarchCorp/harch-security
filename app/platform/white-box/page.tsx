@@ -16,6 +16,7 @@ import { ScanReport } from "@/components/mocks/scan-report";
 import { CodeToCloud } from "@/components/mocks/code-to-cloud";
 import { Terminal } from "@/components/mocks/terminal";
 import { FindingDetail } from "@/components/mocks/finding-detail";
+import { PixelBand } from "@/components/fx/pixel-band";
 
 /* ============================================================================
    /platform/white-box — the repository, read like an attacker.
@@ -274,6 +275,8 @@ export default function WhiteBoxPage() {
         </div>
       </section>
 
+      <PixelBand size="page" brick="var(--color-paper-2)" ground="var(--color-night)" />
+
       {/* C — provenance */}
       <section className="night bg-night bg-grid-night">
         <div className="container-h py-section">
@@ -296,6 +299,8 @@ export default function WhiteBoxPage() {
           <CodeToCloud className="mt-12" />
         </div>
       </section>
+
+      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper-2)" />
 
       <CrossLinker current="/platform/white-box" />
 

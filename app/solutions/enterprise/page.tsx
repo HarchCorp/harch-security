@@ -6,6 +6,7 @@ import { Reveal } from "@/components/reveal";
 import { ScopeCard } from "@/components/scope-card";
 import { EstateMap } from "@/components/mocks/estate-map";
 import { PathSection } from "@/components/solutions/path-section";
+import { PixelBand } from "@/components/fx/pixel-band";
 
 export const metadata: Metadata = {
   title: "For enterprise",
@@ -166,6 +167,8 @@ export default function EnterprisePage() {
         </div>
       </section>
 
+      <PixelBand size="page" brick="var(--color-paper-2)" ground="var(--color-night)" />
+
       {/* B2 — the estate, drawn from reality — the map, operable */}
       <section className="night bg-night bg-dots-night">
         <div className="container-h py-section">
@@ -219,6 +222,8 @@ export default function EnterprisePage() {
           </Reveal>
         </div>
       </section>
+
+      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper)" />
 
       <HonestyNote text="When we hold a certification, you will read it here the same day." />
 

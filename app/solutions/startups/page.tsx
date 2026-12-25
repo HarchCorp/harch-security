@@ -6,6 +6,7 @@ import { Reveal } from "@/components/reveal";
 import { ScopeCard } from "@/components/scope-card";
 import { DealDesk } from "@/components/mocks/deal-desk";
 import { PathSection } from "@/components/solutions/path-section";
+import { PixelBand } from "@/components/fx/pixel-band";
 
 export const metadata: Metadata = {
   title: "For startups",
@@ -125,6 +126,8 @@ export default function StartupsPage() {
         </div>
       </section>
 
+      <PixelBand size="page" brick="var(--color-paper-2)" ground="var(--color-night)" />
+
       {/* C — what you hold at the end — the review, answered by artifacts */}
       <section className="night bg-night bg-dots-night">
         <div className="container-h py-section">
@@ -145,6 +148,8 @@ export default function StartupsPage() {
           </Reveal>
         </div>
       </section>
+
+      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper)" />
 
       <HonestyNote text="Harch is pre-launch — pilot terms are scoped directly with the founder. No self-serve pricing yet." />
 

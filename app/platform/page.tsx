@@ -9,6 +9,7 @@ import {
   FaqBlock,
 } from "@/components/page";
 import { FourWays } from "@/components/platform/four-ways";
+import { PixelBand } from "@/components/fx/pixel-band";
 import { Btn, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 
@@ -119,6 +120,10 @@ export default function PlatformPage() {
         }
       />
 
+      {/* the night hero exits through the page divider (the reference's
+          64px brick dither) into the light page body */}
+      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper)" />
+
       {/* A — every surface, one queue */}
       <section id="surfaces" className="bg-paper hairline-b">
         <div className="container-h py-section">
@@ -182,6 +187,9 @@ export default function PlatformPage() {
         </div>
       </section>
 
+      {/* the light body breaks into the night delivery band */}
+      <PixelBand size="page" brick="var(--color-paper-2)" ground="var(--color-night)" />
+
       {/* C — delivery (planned) */}
       <section className="night bg-night bg-grid-night">
         <div className="container-h py-section">
@@ -214,6 +222,9 @@ export default function PlatformPage() {
           />
         </div>
       </section>
+
+      {/* the night band hands back to the light page */}
+      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper-2)" />
 
       <CrossLinker />
       <GuidesStrip />

@@ -1,3 +1,4 @@
+import { PixelBand } from "@/components/fx/pixel-band";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Btn, Chip, ArrowRight } from "@/components/ui";
@@ -538,7 +539,11 @@ export function ClosingCta({
   /* No Reveal here — the money section renders unconditionally (chantier 126:
      a missed observer transition left it as an empty dark band). */
   return (
-    <section className="night bg-night relative overflow-hidden">
+    <>
+      {/* the light page hands into the night closing band through the
+          reference's 64px brick divider (chantier 139) */}
+      <PixelBand size="page" brick="var(--color-paper)" ground="var(--color-night)" />
+      <section className="night bg-night relative overflow-hidden">
       {/* the particle field — every closing band breathes (chantier 129) */}
       <ScatterField tone="night" />
       <div className="container-h py-20 lg:py-28 text-center relative">
@@ -561,6 +566,7 @@ export function ClosingCta({
           </p>
       </div>
     </section>
+    </>
   );
 }
 

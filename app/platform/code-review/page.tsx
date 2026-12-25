@@ -15,6 +15,7 @@ import { Reveal } from "@/components/reveal";
 import { PrReview } from "@/components/mocks/pr-review";
 import { PrPage } from "@/components/mocks/pr-page";
 import { Terminal } from "@/components/mocks/terminal";
+import { PixelBand } from "@/components/fx/pixel-band";
 import continuousPentesting from "@/lib/content/articles/continuous-pentesting";
 import aiPenetrationTesting from "@/lib/content/articles/ai-penetration-testing";
 import dependencyConfusion from "@/lib/content/articles/dependency-confusion";
@@ -262,6 +263,8 @@ export default function CodeReviewPage() {
         </div>
       </section>
 
+      <PixelBand size="page" brick="var(--color-paper-2)" ground="var(--color-night)" />
+
       {/* C — dependencies, planned */}
       <section className="night bg-night bg-grid-night hairline-b-0">
         <div className="container-h py-section">
@@ -290,6 +293,8 @@ export default function CodeReviewPage() {
           </Reveal>
         </div>
       </section>
+
+      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper-2)" />
 
       <CrossLinker current="/platform/code-review" />
 

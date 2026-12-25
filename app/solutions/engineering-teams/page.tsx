@@ -6,6 +6,7 @@ import { Reveal } from "@/components/reveal";
 import { ScopeCard } from "@/components/scope-card";
 import { PathSection } from "@/components/solutions/path-section";
 import { DeliverySurfaces } from "@/components/mocks/delivery-surfaces";
+import { PixelBand } from "@/components/fx/pixel-band";
 
 export const metadata: Metadata = {
   title: "For engineering teams",
@@ -125,6 +126,8 @@ export default function EngineeringTeamsPage() {
         </div>
       </section>
 
+      <PixelBand size="page" brick="var(--color-paper-2)" ground="var(--color-night)" />
+
       {/* C — where it lands (planned) — the delivery surfaces, operable */}
       <section className="night bg-night bg-dots-night">
         <div className="container-h py-section">
@@ -144,6 +147,8 @@ export default function EngineeringTeamsPage() {
           </Reveal>
         </div>
       </section>
+
+      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper)" />
 
       <HonestyNote text="Honest about sequencing: the core loop — findings, proofs, retests — ships first. Merge review and editor delivery are planned, not live." />
 
