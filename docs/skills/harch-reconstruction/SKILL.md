@@ -227,3 +227,47 @@ HTTP 200). E2E 32/37 (0 fail), 0 console/hydration errors, 0 overflow, both view
   benchmark scoreboard, pre-pilot status chips everywhere, Ask-AI prompts that ask for
   what exists vs planned.
 - Header/nav legibility (VLM-judged better than the reference's blue-on-blue).
+
+## 12. Chantier 129 — the operable machine (the second deep investigation)
+
+Investigation upgrade: scripted `r129_probe` (Playwright, saved in workspace scripts/) —
+scroll-through + hover/click captures + JSON behavior profile per page (keyframes,
+:hover-transform rules, sticky, canvases, SMIL, tab/accordion census). Verified with
+VLM reviews of BOTH sites at matching viewports.
+
+**The decisive insight:** the reference is quiet AT REST (0–1 running animations on
+product pages) — its motion is SCROLL-ARMED one-shot choreography ([data-armed] →
+bespoke keyframe families) plus 20–30 operable tab controls per page. Harch had zero
+tabs/canvas/SMIL on product pages. The gap was OPERABILITY + ARMED SEQUENCES, not
+ambient loops.
+
+**Shipped:** `Arm` + arm-* choreography CSS (pop/rise/slide/settle/grow/wipe/dot/lit/
+join/dash, --ai×--astep stagger), `CountUp`, `MockTabs` (ARIA + arrows), `ScatterField`
+canvas, `.mtab/.dchip/.sdot/.lift`. Mocks: FindingDetail 2.0 (delta ledger + 4 tabs),
+SetupWizard (operable 4 steps), ExploitProof (request→verdict pairs), ScanReport 2.0
+(Report/Trace + blame popover), CodeToCloud (armed 4-card chain, PR canon #482→#512),
+PrReview 2.0 (comment thread + checks + SMIL pipeline), AttackPath (swimlanes, wires
+draw hop by hop, PR card slide-in), ScannersOneList (VLM 9/10), AgentIde (generic
+editor, sequenced MCP calls), McpOrbit (honest, no-vendor-chrome). ClosingCta gained
+the particle field on 15 pages.
+
+## 13. New traps learned (129)
+
+- **CSS layer war**: rules in `@layer components` LOSE to Tailwind utilities
+  regardless of specificity — the tone-aware header bg was silently dead. Fix at the
+  component (swap utility per state), or use unlayered/!important for state overrides.
+- **Masked mobile spill**: nowrap buttons + `min-width:auto` grid items widen implicit
+  mobile tracks (574px!); `overflow-x: clip` on html hides it from scrollWidth checks.
+  Fix: `grid-cols-1` explicit + `min-w-0` on items. PROBE with an ancestor-aware
+  right-edge sweep (contained = has an overflow ancestor that fits the viewport),
+  never trust document.scrollWidth alone.
+- Chips can exceed the viewport: `.chip{max-width:100%}` + wrap under 420px;
+  keep status labels short (the note span carries detail).
+- A chip > its row, a label > its node, a caption > its curve: VLM catches these
+  when section captures miss them — VLM every new mock region BEFORE shipping.
+- VLM reads scrollable containers (code blocks, tab strips) as "clipped" in static
+  shots — verify with scrollWidth vs clientWidth probes before "fixing".
+- animateMotion in a stretched viewBox (preserveAspectRatio="none") distorts the
+  traveling dot — skip it there or use true coordinates.
+- Site canon ledger (keep IDs consistent everywhere): flaw introduced in PR #482
+  ("relax order lookup"), fixed by PR #512, PR #491 = the separate invoices finding.
