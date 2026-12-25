@@ -4,6 +4,7 @@ import { Btn, Chip } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { ScopeCard } from "@/components/scope-card";
 import { EstateMap } from "@/components/mocks/estate-map";
+import { PathSection } from "@/components/solutions/path-section";
 
 export const metadata: Metadata = {
   title: "For enterprise",
@@ -98,6 +99,7 @@ export default function EnterprisePage() {
   return (
     <>
       <PageHero
+        paired
         kicker="Solutions — for enterprise"
         title="Nobody can draw the estate anymore."
         titleAccent="Paths across a hundred accounts, drawn by proof."
@@ -114,6 +116,21 @@ export default function EnterprisePage() {
           </>
         }
         aside={<ScopeCard label="How an engagement runs" />}
+      />
+
+      {/* THE PATH — scope to cut */}
+      <PathSection
+        eyebrow="The path — from scope to the cut"
+        title="The estate re-enters the map one hop at a time,"
+        accent="and exits it one path at a time."
+        steps={[
+          { label: "The scope", sub: "in writing" },
+          { label: "The attach", sub: "read-only" },
+          { label: "The graph", sub: "live policy" },
+          { label: "The paths", sub: "ranked, multi-hop" },
+          { label: "The cut", sub: "verified hop by hop" },
+        ]}
+        foot="Illustrative — the estate sequence. Read-only by construction, verified hop by hop."
       />
 
       {/* A — the situation */}

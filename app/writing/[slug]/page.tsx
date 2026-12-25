@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Article } from "@/components/article";
+import { EssayReader } from "@/components/reading/essay";
 import { WRITING, getArticle } from "@/lib/content/articles";
 import { SITE } from "@/lib/site";
 
@@ -34,6 +34,7 @@ export default async function WritingPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const article = getArticle("writing", slug);
   if (!article) notFound();
+  const index = WRITING.findIndex((a) => a.slug === slug);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -54,7 +55,7 @@ export default async function WritingPage({ params }: { params: Promise<{ slug: 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Article data={article} />
+      <EssayReader data={article} index={index} total={WRITING.length} />
     </>
   );
 }

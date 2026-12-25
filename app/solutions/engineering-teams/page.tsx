@@ -3,6 +3,7 @@ import { PageHero, SectionHead, FeatureRow, FeatureGrid, HonestyNote, FaqBlock, 
 import { Btn } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { ScopeCard } from "@/components/scope-card";
+import { PathSection } from "@/components/solutions/path-section";
 import { DeliverySurfaces } from "@/components/mocks/delivery-surfaces";
 
 export const metadata: Metadata = {
@@ -67,6 +68,7 @@ export default function EngineeringTeamsPage() {
   return (
     <>
       <PageHero
+        paired
         kicker="Solutions — for engineering teams"
         title="Findings that arrive as code."
         titleAccent="Security that speaks your review process."
@@ -83,6 +85,20 @@ export default function EngineeringTeamsPage() {
           </>
         }
         aside={<ScopeCard label="What lands in your repo" />}
+      />
+
+      {/* THE PATH — commit to retest */}
+      <PathSection
+        eyebrow="The path — from the commit to the retest"
+        title="A finding rides the same rail"
+        accent="as every other change: the diff."
+        steps={[
+          { label: "The commit", sub: "your cadence" },
+          { label: "The finding", sub: "the line" },
+          { label: "The diff", sub: "in your repo" },
+          { label: "The retest", sub: "holds" },
+        ]}
+        foot="Illustrative — the review sequence. Findings are objects, not prose."
       />
 
       {/* A — the situation */}

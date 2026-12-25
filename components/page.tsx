@@ -17,6 +17,7 @@ export function PageHero({
   status,
   aside,
   visual,
+  paired = false,
 }: {
   kicker: string;
   title: string;
@@ -27,6 +28,8 @@ export function PageHero({
   aside?: ReactNode;
   /** optional hero mock rendered beside the headline (stacks on mobile) */
   visual?: ReactNode;
+  /** chantier 133 — the 56px paired scale for solutions subpage heroes */
+  paired?: boolean;
 }) {
   if (visual) {
     return (
@@ -77,15 +80,15 @@ export function PageHero({
     );
   }
   return (
-    <section className="bg-dots-paper hairline-b">
-      <div className="container-h pt-16 lg:pt-24 pb-14 lg:pb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_360px] gap-12 lg:gap-16 items-start">
+    <section className={`${paired ? "bg-dots-paper-wide" : "bg-dots-paper"} hairline-b`}>
+      <div className={`container-h ${paired ? "pt-20 lg:pt-28" : "pt-16 lg:pt-24"} pb-12 lg:pb-16`}>
+        <div className={`grid grid-cols-1 ${paired ? "lg:grid-cols-[minmax(0,1fr)_400px]" : "lg:grid-cols-[minmax(0,1fr)_360px]"} gap-12 lg:gap-16 items-start`}>
           <div className="max-w-3xl min-w-0">
             <Reveal>
               <p className="kicker mb-6">{kicker}</p>
             </Reveal>
             <Reveal delay={60}>
-              <h1 className="display-1">
+              <h1 className={paired ? "display-1-paired !text-[clamp(2.4rem,4.1vw,3.75rem)]" : "display-1"}>
                 {title}
                 {titleAccent && (
                   <>

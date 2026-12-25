@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHero, SectionHead, FeatureGrid, FaqBlock, ClosingCta } from "@/components/page";
+import { FaqBlock, ClosingCta } from "@/components/page";
 import { Reveal } from "@/components/reveal";
-import { Chip } from "@/components/ui";
+import { Btn, Chip } from "@/components/ui";
+import { ScatterField } from "@/components/fx/scatter-field";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -12,54 +13,217 @@ export const metadata: Metadata = {
   alternates: { canonical: "/security" },
 };
 
+/* ============================================================================
+   THE COVENANT — security & trust with its own art direction.
+   The honesty plaque states the certifications we do not hold · the covenant
+   ledger: what Harch does (paper) beside what Harch never does (night),
+   one hairline rule at a time · the not-yet list keeps its plaque chips ·
+   the ScatterField dissolves the paper into the night section.
+   ========================================================================== */
+
+const DOES: { n: string; t: string; d: string }[] = [
+  {
+    n: "01",
+    t: "Authorization, in writing",
+    d: "No probe fires before scope is confirmed in writing: targets, environments, ceilings, windows. The run harness refuses targets not on the list — enforcement lives in code, not policy.",
+  },
+  {
+    n: "02",
+    t: "Read-only cloud access",
+    d: "Cloud accounts connect through one scoped, read-only role per account. Nothing shared, nothing standing, no write access — ever. The graph is drawn from live policy, not interviews.",
+  },
+  {
+    n: "03",
+    t: "Ceilings and kill switches",
+    d: "Every run carries request-rate ceilings, forbidden-action lists and a kill switch that stops the run cold. A scope breach stops the attack, not a debate.",
+  },
+  {
+    n: "04",
+    t: "Evidence shows reach",
+    d: "A record count, a name field, a truncated ID — enough to prove impact, never a bulk copy of customer data.",
+  },
+  {
+    n: "05",
+    t: "Secrets: reported, never stored",
+    d: "Credentials discovered during a run are flagged in place — the value is never persisted, transmitted, or reused after the run ends.",
+  },
+  {
+    n: "06",
+    t: "Retention, short and stated",
+    d: "Run artifacts are retained for the life of the engagement plus a stated window, then deleted.",
+  },
+  {
+    n: "07",
+    t: "No tracking, anywhere",
+    d: "This site sets no tracking cookies, embeds no third-party analytics, and runs no ad scripts. Our contact form stores what you type, and nothing else.",
+  },
+];
+
+const NEVER: { n: string; t: string; d: string }[] = [
+  {
+    n: "01",
+    t: "No probe before authorization",
+    d: "A target that is not in the written scope is not touched — the harness refuses it before a request is built.",
+  },
+  {
+    n: "02",
+    t: "No write access, ever",
+    d: "Not in your cloud, not in your source, not in your data. Read-only is a construction, not a promise.",
+  },
+  {
+    n: "03",
+    t: "No destructive actions",
+    d: "Deletion, mass modification, encryption — forbidden actions, blocked by the harness, not by a policy document.",
+  },
+  {
+    n: "04",
+    t: "No secrets kept",
+    d: "Discovered credentials are flagged in place and never persisted, transmitted, or reused.",
+  },
+  {
+    n: "05",
+    t: "No bulk data copies",
+    d: "Proof shows reachability, not exfiltration — the point of a proof is that a human could do it again.",
+  },
+  {
+    n: "06",
+    t: "No dark copies",
+    d: "When the retention window closes, the artifacts are deleted. There is no second copy somewhere else.",
+  },
+  {
+    n: "07",
+    t: "No certifications sold",
+    d: "We are not an audit firm and will not sell you an attestation. Human pentest attestations come from accredited providers — we complement them.",
+  },
+];
+
+function Sq({ tone = "acid" }: { tone?: "acid" | "acid-night" }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`inline-block w-[7px] h-[7px] shrink-0 ${tone === "acid-night" ? "bg-acid-night" : "bg-acid"}`}
+    />
+  );
+}
+
 export default function Security() {
   return (
     <>
-      <PageHero
-        kicker="Security & trust"
-        title="What Harch touches, stores,"
-        titleAccent="and never does."
-        sub="An offensive security tool is a guest with sharp tools. Guests earn trust with rules, written down and enforced — not with adjectives. This page is our rules of engagement, and our honest limits."
-        status={{ tone: "neutral", label: "No certifications — yet", note: "When we hold one, you will read it here the same day." }}
-      />
+      {/* ---------- the hero — clean paper, the rules in writing ---------- */}
+      <section className="bg-paper hairline-b relative overflow-hidden">
+        <span aria-hidden="true" className="absolute bottom-[-3px] left-0 w-[7px] h-[7px] bg-acid-2 z-[1]" />
+        <span aria-hidden="true" className="absolute bottom-[-3px] right-0 w-[7px] h-[7px] bg-acid-2 z-[1]" />
+        <div className="container-h pt-16 lg:pt-24 pb-12 lg:pb-16">
+          <div className="max-w-3xl">
+            <Reveal>
+              <p className="kicker kicker-acid mb-6 flex items-center gap-2.5">
+                <Sq />
+                Security &amp; trust — the rules of engagement, in writing
+              </p>
+            </Reveal>
+            <Reveal delay={60}>
+              <h1 className="font-display font-medium text-[clamp(2.4rem,3.6vw,3.4rem)] leading-[1.05] tracking-[-0.02em] text-ink">
+                What Harch touches,
+                <br />
+                <span className="text-[#44403a]">stores, and never does.</span>
+              </h1>
+            </Reveal>
+            <Reveal delay={140}>
+              <p className="mt-8 text-[1.125rem] leading-[1.6] text-ink-2 max-w-none lg:max-w-[44rem]">
+                An offensive security tool is a guest with sharp tools. Guests earn trust with
+                rules, written down and enforced — not with adjectives. This page is our rules
+                of engagement, and our honest limits.
+              </p>
+            </Reveal>
 
-      <section className="bg-paper hairline-b">
-        <div className="container-h py-section">
-          <SectionHead
-            kicker="Rules of engagement"
-            title="Written authorization. Enforced scope."
-            accent="Read-only, everywhere."
-          />
-          <FeatureGrid
-            items={[
-              {
-                n: "01",
-                title: "Authorization, in writing",
-                text: "No probe fires before scope is confirmed in writing: targets, environments, ceilings, windows. The run harness refuses targets that aren't on the list — enforcement lives in code, not policy.",
-              },
-              {
-                n: "02",
-                title: "Read-only cloud access",
-                text: "Cloud accounts connect through one scoped, read-only role per account. Nothing shared, nothing standing, no write access — ever. The graph is drawn from live policy, not from interviews.",
-              },
-              {
-                n: "03",
-                title: "Ceilings and kill switches",
-                text: "Every run carries request-rate ceilings, forbidden-action lists (no deletion, no mass modification, no encryption) and a kill switch that stops the run cold. A scope breach stops the attack, not a debate.",
-              },
-            ]}
-          />
+            {/* the honesty plaque */}
+            <Reveal delay={200}>
+              <div className="mt-9 border border-hairline bg-paper-2 px-6 py-5 max-w-none lg:max-w-[38rem]">
+                <p className="flex items-center gap-2.5 font-mono text-[0.75rem] tracking-[0.12em] uppercase text-ink font-medium">
+                  <span aria-hidden="true" className="inline-block w-[7px] h-[7px] bg-warn shrink-0" />
+                  No certifications — yet
+                </p>
+                <p className="mt-2 font-mono text-[0.625rem] tracking-[0.12em] uppercase text-ink-3 leading-[1.8]">
+                  When we hold one, you read it here the same day.
+                </p>
+              </div>
+            </Reveal>
+
+            <Reveal delay={240}>
+              <div className="mt-9 flex flex-wrap gap-4">
+                <Btn href={`mailto:${SITE.email}`} dots>Ask us the hard questions</Btn>
+                <Btn href="/legal/responsible-disclosure" variant="ghost">Responsible disclosure</Btn>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
+      {/* ---------- the covenant ledger — does (paper) vs never (night) ---------- */}
+      <section className="bg-paper hairline-b">
+        <div className="container-h py-14 lg:py-16">
+          <Reveal className="max-w-3xl mb-10">
+            <p className="kicker mb-6">The ledger</p>
+            <h2 className="display-2">
+              What Harch does.
+              <br />
+              <span className="muted">What Harch never does.</span>
+            </h2>
+          </Reveal>
+          <Reveal delay={100}>
+            <div className="grid lg:grid-cols-2 border border-hairline">
+              {/* DOES — paper */}
+              <div className="bg-paper min-w-0 lg:border-r lg:border-hairline">
+                <div className="covenant-head bg-paper-2 text-ink border-hairline">
+                  <Sq />
+                  Does — the paper column
+                </div>
+                {DOES.map((r) => (
+                  <div key={r.n} className="covenant-row">
+                    <span className="font-mono text-[0.6875rem] text-ink-3">{r.n}</span>
+                    <span>
+                      <span className="block font-display text-[1.0625rem] text-ink mb-1">{r.t}</span>
+                      <span className="block text-[0.875rem] leading-[1.6] muted-2">{r.d}</span>
+                    </span>
+                  </div>
+                ))}
+              </div>
+              {/* NEVER — night */}
+              <div className="night bg-night min-w-0">
+                <div className="covenant-head bg-night-2 !text-cream-2 border-nline">
+                  <Sq tone="acid-night" />
+                  Never — the night column
+                </div>
+                {NEVER.map((r) => (
+                  <div key={r.n} className="covenant-row !text-cream-2 border-nline">
+                    <span className="font-mono text-[0.6875rem] text-cream-3">{r.n}</span>
+                    <span>
+                      <span className="block font-display text-[1.0625rem] text-cream mb-1">{r.t}</span>
+                      <span className="block text-[0.875rem] leading-[1.6] text-cream-2/80">{r.d}</span>
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ---------- evidence handling — the four rules ---------- */}
       <section className="bg-paper-2 hairline-b">
         <div className="container-h py-section">
-          <SectionHead
-            kicker="Evidence handling"
-            title="Proof without exfiltration."
-            accent="Reachability, not copies."
-            sub="The point of a proof is that a human could do it again — not that we took your customers' data for a walk."
-          />
+          <Reveal className="max-w-3xl mb-10">
+            <p className="kicker mb-5">Evidence handling</p>
+            <h2 className="display-2">
+              Proof without exfiltration.
+              <br />
+              <span className="muted">Reachability, not copies.</span>
+            </h2>
+            <p className="mt-5 text-body muted-2 max-w-2xl">
+              The point of a proof is that a human could do it again — not that we took your
+              customers&apos; data for a walk.
+            </p>
+          </Reveal>
           <div className="grid md:grid-cols-2 gap-5">
             {[
               ["Evidence shows reach", "A record count, a name field, a truncated ID — enough to prove impact, never a bulk copy of customer data."],
@@ -78,15 +242,22 @@ export default function Security() {
         </div>
       </section>
 
-      <section className="night bg-night hairline-b-0">
-        <div className="container-h py-section">
-          <SectionHead
-            night
-            kicker="Honesty, itemized"
-            title="What we don't offer —"
-            accent="yet. Said in writing."
-            sub="Most vendors bury their limits in an FAQ nobody reads. We put ours on the security page, in the first person."
-          />
+      {/* ---------- the not-yet list — the ScatterField dissolves into night ---------- */}
+      <section className="night bg-night bg-dots-night hairline-b-0 relative overflow-hidden">
+        <ScatterField tone="night" />
+        <div className="container-h py-section relative">
+          <Reveal className="max-w-3xl mb-10">
+            <p className="kicker kicker-acid mb-5">Honesty, itemized</p>
+            <h2 className="display-2 text-cream">
+              What we don&apos;t offer —
+              <br />
+              <span className="text-cream-3">yet. Said in writing.</span>
+            </h2>
+            <p className="mt-5 text-body muted-2 max-w-2xl">
+              Most vendors bury their limits in an FAQ nobody reads. We put ours on the
+              security page, in the first person.
+            </p>
+          </Reveal>
           <div className="grid md:grid-cols-3 gap-5">
             {[
               ["SOC 2 / ISO 27001", "Not held today. It is on the plan, and this page changes the day an audit passes — not the day we schedule one."],

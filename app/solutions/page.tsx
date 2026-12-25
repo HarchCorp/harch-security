@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHero, SectionHead, HonestyNote, ClosingCta } from "@/components/page";
+import { HonestyNote, ClosingCta } from "@/components/page";
 import { Btn, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
+import { Corners } from "@/components/fx/corners";
+import { FINDINGS } from "@/components/canon";
 
 export const metadata: Metadata = {
   title: "Solutions",
@@ -11,36 +13,39 @@ export const metadata: Metadata = {
   alternates: { canonical: "/solutions" },
 };
 
-/* ------------------------------------------------------------ the four -- */
+/* ============================================================================
+   THE OPERATIONS ATLAS — the solutions hub with its own art direction.
+   One-punch hero ("How would they get in?") · the standard of proof card —
+   the F-001 canon finding, labeled as the fictional demo target it is ·
+   the four situations as a numbered index panel · the chooser rows.
+   ========================================================================== */
 
 const SOLUTIONS = [
   {
     href: "/solutions/startups",
-    kicker: "01 — For startups",
+    kicker: "For startups",
     title: "Your first enterprise deal wants a pentest.",
     text: "The security questionnaire arrives with the deal attached — and nobody on the team owns it. Harch is being built so a team of ten answers with continuous, reproduced findings instead of a rushed annual audit.",
   },
   {
     href: "/solutions/security-teams",
-    kicker: "02 — For security teams",
+    kicker: "For security teams",
     title: "An always-on red team, not a longer queue.",
     text: "You already know the open-finding count is a bad metric. Harch is being built to give your program continuous offensive coverage where every finding survives the question: prove it.",
   },
   {
     href: "/solutions/engineering-teams",
-    kicker: "03 — For engineering teams",
+    kicker: "For engineering teams",
     title: "Findings that arrive as code.",
     text: "A ticket that says “possible vulnerability in auth” costs an afternoon of archaeology. Harch is being built so findings arrive as the line, the why, the diff and the test — objects, not prose.",
   },
   {
     href: "/solutions/enterprise",
-    kicker: "04 — For enterprise",
+    kicker: "For enterprise",
     title: "Nobody can draw the estate anymore.",
     text: "After the fifth acquisition, the map of who-can-reach-what lives in nobody's head. Harch is being built to redraw it — read-only, cross-cloud, verified hop by hop.",
   },
 ];
-
-/* ---------------------------------------------------------- the chooser -- */
 
 const CHOOSER = [
   {
@@ -61,45 +66,128 @@ const CHOOSER = [
 ];
 
 export default function SolutionsPage() {
+  const f001 = FINDINGS[0];
+
   return (
     <>
-      <PageHero
-        kicker="Solutions"
-        title="One question: how would they get in?"
-        titleAccent="Different teams. Same standard of proof."
-        sub="Harch is being built for teams that ship and need to know — continuously, with evidence — what an attacker would reach today."
-        ctas={
-          <>
-            <Btn href="/contact" dots>Request access</Btn>
-            <Btn href="/how-it-works" variant="ghost">How it works</Btn>
-          </>
-        }
-      />
+      {/* ---------- the one-punch hero + the standard of proof ---------- */}
+      <section className="bg-dots-paper hairline-b relative overflow-hidden">
+        <div className="container-h pt-16 lg:pt-20 pb-16 lg:pb-20">
+          <div className="grid lg:grid-cols-[minmax(0,1fr)_460px] gap-12 lg:gap-14 items-center">
+            <div className="min-w-0">
+              <Reveal>
+                <p className="kicker kicker-acid mb-9 flex items-center gap-3">
+                  <span aria-hidden="true" className="inline-block w-[7px] h-[7px] bg-acid shrink-0" />
+                  Solutions — four situations, one standard
+                </p>
+              </Reveal>
+              <Reveal delay={60}>
+                <h1 className="font-display font-medium text-[clamp(3.1rem,6.8vw,5.75rem)] leading-[1.0] tracking-[-0.03em] text-ink">
+                  How would
+                  <br />
+                  they get in?
+                </h1>
+              </Reveal>
+              <Reveal delay={120}>
+                <p className="mt-9 font-mono text-[0.75rem] tracking-[0.18em] uppercase text-ink">
+                  Different teams. Same standard of proof.
+                </p>
+              </Reveal>
+              <Reveal delay={160}>
+                <p className="mt-5 text-[1.0625rem] leading-[1.6] text-ink-2 max-w-none">
+                  Harch is being built for teams that ship and need to know — continuously, with
+                  evidence — what an attacker would reach today.
+                </p>
+              </Reveal>
+              <Reveal delay={200}>
+                <div className="mt-9 flex flex-wrap gap-4">
+                  <Btn href="/contact" dots>Request access</Btn>
+                  <Btn href="/how-it-works" variant="ghost">How it works</Btn>
+                </div>
+              </Reveal>
+            </div>
 
-      {/* the four audiences */}
+            {/* the standard of proof — night card */}
+            <Reveal delay={180} className="min-w-0">
+              <figure className="relative m-0 night bg-night-2 border border-nline p-6 not-prose">
+                <Corners color="var(--color-acid-night)" />
+                <div className="flex items-center justify-between gap-4 mb-5">
+                  <span className="font-mono text-[0.625rem] tracking-[0.16em] uppercase text-cream-3">
+                    The standard of proof
+                  </span>
+                  <span className="font-mono text-[0.625rem] tracking-[0.12em] uppercase text-cream-3/70">
+                    Meridian — fictional target
+                  </span>
+                </div>
+                <div className="border border-nline bg-night-3 px-4 py-4">
+                  <div className="flex items-baseline justify-between gap-4 font-mono text-[0.75rem] tracking-[0.06em] uppercase leading-[1.6]">
+                    <span className="text-cream-2">
+                      F-001 · IDOR on /api/v1/orders/:id
+                    </span>
+                    <span className="text-cream-3 shrink-0">CVSS {f001.cvss}</span>
+                  </div>
+                  <div className="mt-3 flex items-center gap-2.5">
+                    <span aria-hidden="true" className="inline-block w-[7px] h-[7px] bg-acid-night shrink-0" />
+                    <span className="font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-acid-night">
+                      Proven — reproduced end to end
+                    </span>
+                  </div>
+                </div>
+                <div className="mt-5 grid grid-cols-3 gap-2.5">
+                  {[
+                    ["The line", true],
+                    ["The path", false],
+                    ["The replay", false],
+                  ].map(([c, hi]) => (
+                    <span
+                      key={c as string}
+                      className={`font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-center py-3 border ${
+                        hi
+                          ? "border-nline-2 text-cream-2"
+                          : "border-nline text-cream-3"
+                      }`}
+                    >
+                      {c as string}
+                    </span>
+                  ))}
+                </div>
+                <p className="mt-5 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-cream-3/70 leading-[1.7]">
+                  No proof. No finding — what doesn&apos;t reproduce is dropped.
+                </p>
+              </figure>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- the index — the atlas rows ---------- */}
       <section className="bg-paper hairline-b">
         <div className="container-h py-section">
-          <SectionHead
-            kicker="Four situations, one standard"
-            title="Where Harch fits."
-            accent="Not by industry. By the problem on your desk."
-          />
-          <div className="grid sm:grid-cols-2 gap-5">
+          <Reveal className="max-w-3xl mb-12">
+            <p className="kicker mb-6">The index</p>
+            <h2 className="display-2">
+              Where Harch fits.
+              <br />
+              <span className="muted">Not by industry. By the problem.</span>
+            </h2>
+          </Reveal>
+          <div className="hairline-t">
             {SOLUTIONS.map((s, i) => (
-              <Reveal key={s.href} delay={i * 80}>
-                <Link
-                  href={s.href}
-                  className="group panel p-7 h-full flex flex-col hover:border-hairline-2 hover:-translate-y-1 transition-all duration-300"
-                >
-                  <p className="kicker mb-4">{s.kicker}</p>
-                  <p className="font-display text-[1.25rem] leading-[1.2] text-ink max-w-md">
-                    {s.title}
-                  </p>
-                  <p className="text-small muted-2 leading-relaxed mt-3 max-w-lg">{s.text}</p>
-                  <p className="mt-auto pt-7 kicker kicker-acid flex items-center gap-2 group-hover:underline underline-offset-4">
-                    Explore
-                    <ArrowRight className="transition-transform group-hover:translate-x-1" />
-                  </p>
+              <Reveal key={s.href} delay={i * 60}>
+                <Link href={s.href} className="atlas-row group no-underline">
+                  <span className="row-num">0{i + 1}</span>
+                  <span className="min-w-0 block">
+                    <span className="font-mono text-[0.625rem] tracking-[0.14em] uppercase text-ink-3 block mb-3">
+                      {s.kicker}
+                    </span>
+                    <span className="block font-display text-[1.375rem] leading-[1.2] text-ink max-w-lg group-hover:underline underline-offset-4 decoration-1">
+                      {s.title}
+                    </span>
+                    <span className="block mt-3 text-[0.9375rem] leading-[1.6] text-ink-2 max-w-xl">
+                      {s.text}
+                    </span>
+                  </span>
+                  <ArrowRight className="row-arrow shrink-0 text-ink" />
                 </Link>
               </Reveal>
             ))}
@@ -107,7 +195,7 @@ export default function SolutionsPage() {
         </div>
       </section>
 
-      {/* the chooser */}
+      {/* ---------- the chooser ---------- */}
       <section className="bg-paper-2 hairline-b">
         <div className="container-h py-16 lg:py-20">
           <Reveal className="max-w-3xl mb-10">

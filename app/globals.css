@@ -571,3 +571,188 @@ html.js [data-armed] .arm-pre{opacity:1}
   .rp-shell article{page-break-inside:avoid}
   .rp-shell section{page-break-inside:auto}
 }
+
+/* ==========================================================================
+   5. CHANTIER 133 — per-page art direction, one brand.
+      the reading room (essays) · the field manual (guides) · the manual cover
+      (guides index) · the ledger (about) · the atlas (solutions hub) · the
+      situation path (solutions subpages) · the covenant (security) · the
+      instrument (status). Acid stays reserved for proof, action, live states.
+   ========================================================================== */
+@layer components {
+  /* ---- reading progress (essays) ------------------------------------- */
+  .read-progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:80;
+    background:var(--color-acid);transform:scaleX(0);transform-origin:left;pointer-events:none}
+
+  /* ---- TOC scroll-spy (essays + guides) -------------------------------- */
+  .toc-link{position:relative;display:flex;gap:1rem;align-items:baseline;
+    padding:.72rem 0;border-bottom:1px solid var(--color-hairline)}
+  .toc-link:last-child{border-bottom:0}
+  .toc-dot{position:absolute;left:-1.05rem;top:calc(50% - 2.5px);width:5px;height:5px;
+    background:var(--color-acid);opacity:0;transition:opacity 180ms var(--ease-harch)}
+  .toc-link[data-active="true"] .toc-dot{opacity:1}
+  .toc-label{color:var(--color-ink-3);transition:color 180ms var(--ease-harch)}
+  .toc-link:hover .toc-label{color:var(--color-ink)}
+  .toc-link[data-active="true"] .toc-label{color:var(--color-ink);font-weight:500}
+  .night .toc-link{border-color:var(--color-nline)}
+
+  /* ---- the specimen — an essay filed as an artifact -------------------- */
+  .specimen-grid{display:grid;grid-template-columns:1fr 1fr;background:var(--color-night-3);
+    border:1px solid var(--color-nline)}
+  .specimen-grid>div{min-width:0;padding:.8rem .9rem;display:flex;flex-direction:column;gap:.4rem}
+  .specimen-grid>div:nth-child(odd){border-right:1px solid var(--color-nline)}
+  .specimen-grid>div:nth-child(-n+2){border-bottom:1px solid var(--color-nline)}
+  .spec-label{font-family:var(--font-mono);font-size:.625rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--color-cream-3)}
+  .spec-value{font-family:var(--font-mono);font-size:.8125rem;color:var(--color-cream)}
+
+  /* ---- numbered section head with rule --------------------------------- */
+  .sec-head{display:flex;align-items:center;gap:1.1rem;margin:3.4em 0 1.1em;scroll-margin-top:7.5rem}
+  .sec-head:first-child{margin-top:.2em}
+  .sec-num{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.12em;color:#5f7a10;flex:none}
+  .sec-title{font-family:var(--font-display);font-weight:500;font-size:var(--text-h2);
+    line-height:1.12;letter-spacing:-.015em;color:var(--color-ink);margin:0!important}
+  .sec-rule{flex:1;height:1px;background:var(--color-hairline);min-width:2rem}
+  .night .sec-rule{background:var(--color-nline)}
+
+  /* ---- drop cap --------------------------------------------------------- */
+  .dropcap::first-letter{font-family:var(--font-display);font-weight:500;color:var(--color-ink);
+    font-size:3.35em;line-height:.8;float:left;padding:.08em .14em 0 0}
+
+  /* ---- TL;DR panel ------------------------------------------------------ */
+  .tldr{border:1px solid var(--color-hairline);background:var(--color-paper)}
+  .tldr-band{display:flex;align-items:center;gap:.65rem;background:var(--color-paper-2);
+    border-bottom:1px solid var(--color-hairline);padding:.68rem 1.25rem;
+    font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--color-ink)}
+  .tldr-row{display:grid;grid-template-columns:2.2rem 1fr;gap:.9rem;padding:.85rem 1.25rem;
+    border-bottom:1px solid var(--color-hairline);font-size:.9688rem;line-height:1.58;color:var(--color-ink-2)}
+  .tldr-row:last-child{border-bottom:0}
+  .tldr-num{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.08em;color:#5f7a10;padding-top:.2em}
+
+  /* ---- the exhibit — code & tables framed as numbered plates ------------- */
+  .exhibit{border:1px solid var(--color-hairline);background:var(--color-paper);margin-block:2.1em}
+  .exhibit-cap{display:flex;justify-content:space-between;align-items:center;gap:1rem;
+    background:var(--color-paper-2);border-bottom:1px solid var(--color-hairline);padding:.62rem 1.25rem;
+    font-family:var(--font-mono);font-size:.625rem;letter-spacing:.12em;text-transform:uppercase;color:var(--color-ink-3)}
+  .exhibit-cap .ex-n{color:#5f7a10}
+  .exhibit .code-block{border:0;border-radius:0;margin:0;border-top:0}
+  .exhibit table{margin:0;width:100%;font-size:.875rem}
+  .exhibit td:first-child,.exhibit th:first-child{padding-left:1.25rem}
+  .exhibit td:last-child,.exhibit th:last-child{padding-right:1.25rem}
+  .exhibit-foot{border-top:1px solid var(--color-hairline);padding:.5rem 1.25rem;
+    font-family:var(--font-mono);font-size:.5625rem;letter-spacing:.1em;text-transform:uppercase;color:var(--color-ink-3)}
+
+  /* ---- callout — the header-strip box ------------------------------------ */
+  .callout-box{border:1px solid var(--color-hairline);background:var(--color-paper);margin-block:2.1em}
+  .callout-band{display:flex;align-items:center;gap:.65rem;background:var(--color-paper-2);
+    border-bottom:1px solid var(--color-hairline);padding:.62rem 1.25rem;
+    font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--color-ink)}
+  .callout-body{padding:1.05rem 1.25rem;font-size:.9688rem;line-height:1.65;color:var(--color-ink-2)}
+
+  /* ---- sources ledger ----------------------------------------------------- */
+  .src-row{display:grid;grid-template-columns:2.1rem minmax(0,1fr);gap:1rem;align-items:baseline;
+    padding:.8rem 0;border-bottom:1px solid var(--color-hairline)}
+  .src-row:last-child{border-bottom:0}
+
+  /* ---- the atlas rows (solutions hub index) ------------------------------- */
+  .atlas-row{position:relative;display:grid;grid-template-columns:3.6rem minmax(0,1fr) auto;
+    gap:1.5rem;align-items:center;padding:2rem 0;border-bottom:1px solid var(--color-hairline)}
+  .atlas-row .row-num{font-family:var(--font-mono);font-size:.8125rem;letter-spacing:.1em;
+    color:var(--color-ink-3);transition:color 180ms var(--ease-harch)}
+  .atlas-row .row-arrow{opacity:.35;transition:opacity 180ms,transform 220ms var(--ease-harch)}
+  .atlas-row::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;
+    background:var(--color-ink);transition:width .5s var(--ease-harch)}
+  .atlas-row:hover::after{width:100%}
+  .atlas-row:hover .row-num{color:#5f7a10}
+  .atlas-row:hover .row-arrow{opacity:1;transform:translateX(4px)}
+
+  /* ---- the covenant ledger (security) -------------------------------------- */
+  .covenant{display:grid;border:1px solid var(--color-hairline)}
+  .covenant-head{display:flex;align-items:center;gap:.65rem;padding:.85rem 1.35rem;border-bottom:1px solid var(--color-hairline);
+    font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase}
+  .covenant-row{display:grid;grid-template-columns:1.9rem minmax(0,1fr);gap:.9rem;padding:1.05rem 1.35rem;
+    border-bottom:1px solid var(--color-hairline);font-size:.9375rem;line-height:1.6}
+  .covenant-row:last-child{border-bottom:0}
+
+  /* ---- the stat rail -------------------------------------------------------- */
+  .stat-rail{display:flex;border-top:1px solid var(--color-hairline);border-bottom:1px solid var(--color-hairline)}
+  .stat-rail>div{flex:1;min-width:0;padding:.95rem 0}
+  .stat-rail>div+div{border-left:1px solid var(--color-hairline);padding-left:1.6rem}
+
+  /* ---- the manual rows (guides index) --------------------------------------- */
+  .manual-row{display:grid;grid-template-columns:5.2rem minmax(0,1fr) auto;gap:1.25rem 2rem;align-items:center;
+    border:1px solid var(--color-hairline);background:var(--color-paper);padding:1.9rem 2.1rem;
+    transition:transform 200ms var(--ease-harch),box-shadow 200ms,border-color 160ms}
+  .manual-row:hover{border-color:var(--color-hairline-2);transform:translateY(-2px);
+    box-shadow:0 3px 0 0 var(--color-hairline)}
+  .m-num{font-family:var(--font-display);font-weight:500;font-size:2.75rem;line-height:1;
+    letter-spacing:-.02em;color:var(--color-ink-3)}
+  @media (max-width:640px){.manual-row{grid-template-columns:1fr;padding:1.5rem 1.4rem}.m-num{font-size:2.1rem}}
+
+  /* ---- the ledger frame (about) — spec-sheet device -------------------------- */
+  .frame-page{position:relative}
+  .frame-page::before,.frame-page::after{content:"";position:absolute;top:0;bottom:0;width:1px;
+    background:var(--color-hairline);pointer-events:none}
+  .frame-page::before{left:0}
+  .frame-page::after{right:0}
+  .plus-mark{position:absolute;width:15px;height:15px;pointer-events:none;z-index:1}
+  .plus-mark::before,.plus-mark::after{content:"";position:absolute;background:var(--color-acid-2)}
+  .plus-mark::before{left:7px;top:0;width:1px;height:15px}
+  .plus-mark::after{top:7px;left:0;width:15px;height:1px}
+  .plus-mark.pm-tl{top:-8px;left:-8px}
+  .plus-mark.pm-tr{top:-8px;right:-8px}
+  .plus-mark.pm-bl{bottom:-8px;left:-8px}
+  .plus-mark.pm-br{bottom:-8px;right:-8px}
+
+  /* ---- the situation path (solutions subpages) -------------------------------- */
+  .path-node-label{font-family:var(--font-mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;
+    fill:var(--color-ink)}
+  .path-node-sub{font-family:var(--font-mono);font-size:8.5px;letter-spacing:.05em;fill:var(--color-ink-3)}
+  .path-meta{font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;fill:var(--color-ink-3)}
+  .path-wire{stroke:var(--color-hairline-2);stroke-width:1.5;fill:none}
+  .path-wire-lit{stroke:#5f7a10;stroke-width:1.5;fill:none}
+  .path-packet{fill:var(--color-acid)}
+  @media (prefers-reduced-motion:reduce){.path-packet{visibility:hidden}}
+
+  /* ---- the instrument (status hero legend) ------------------------------------- */
+  .legend-card{border:1px solid var(--color-hairline);background:var(--color-paper)}
+  .legend-head{display:flex;align-items:center;gap:.65rem;background:var(--color-paper-2);
+    border-bottom:1px solid var(--color-hairline);padding:.7rem 1.25rem;
+    font-family:var(--font-mono);font-size:.625rem;letter-spacing:.14em;text-transform:uppercase;color:var(--color-ink)}
+  .legend-row{display:flex;align-items:center;gap:.7rem;padding:.8rem 1.25rem;
+    font-family:var(--font-mono);font-size:.625rem;letter-spacing:.12em;text-transform:uppercase;color:var(--color-ink-2)}
+  .legend-row+.legend-row{border-top:1px solid var(--color-hairline)}
+  .legend-dot{width:7px;height:7px;flex:none}
+  .legend-count{margin-left:auto;color:var(--color-ink-3)}
+
+  /* ---- two-tone display, hand-set (ledger/about hero) --------------------------- */
+  .display-ledger{font-family:var(--font-display);font-weight:500;
+    font-size:clamp(2.3rem,3.4vw,3.1rem);line-height:1.05;letter-spacing:-.02em;color:var(--color-ink)}
+
+  /* ---- dot-grid densities (chantier 133 r2) -------------------------------------- */
+  .bg-dots-paper-wide{ /* calmer field for the paired solution heroes */
+    background-image:radial-gradient(color-mix(in srgb,var(--color-ink) 10%,transparent) 1.1px, transparent 1.1px);
+    background-size:36px 36px;
+  }
+  .bg-dots-paper-dense{
+    background-image:radial-gradient(color-mix(in srgb,var(--color-ink) 13%,transparent) 1.1px, transparent 1.1px);
+    background-size:18px 18px;
+  }
+
+  /* ---- the reading-room body ---------------------------------------------------- */
+  .read-body{font-size:1.0625rem;line-height:1.78;color:var(--color-ink-2)}
+  .read-body p{margin-block:1.15em}
+  .read-body strong{color:var(--color-ink);font-weight:500}
+  .read-body ul{margin-block:1.05em;padding-left:0;list-style:none}
+  .read-body li{position:relative;padding-left:1.5em;margin-block:.5em}
+  .read-body li::before{content:"";position:absolute;left:.2em;top:.62em;width:6px;height:6px;
+    border-radius:50%;background:var(--color-acid-2)}
+  .read-body a{color:var(--color-ink);text-decoration:underline;text-decoration-color:var(--color-acid-2);
+    text-decoration-thickness:2px;text-underline-offset:3px}
+  .read-body a:hover{background:color-mix(in srgb,var(--color-ink) 6%,transparent)}
+  .read-body h3{font-family:var(--font-display);font-weight:500;font-size:1.25rem;color:var(--color-ink);margin-block:1.8em .5em}
+  .read-body blockquote{margin-block:1.5em;padding:1rem 1.25rem;border-left:2px solid var(--color-acid-2);background:var(--color-paper-2)}
+
+  /* signed line — essays close like letters */
+  .signed-line{font-family:var(--font-mono);font-size:.8125rem;letter-spacing:.06em;color:var(--color-ink-3)}
+}

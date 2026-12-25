@@ -4,6 +4,7 @@ import { Btn } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { ScopeCard } from "@/components/scope-card";
 import { DealDesk } from "@/components/mocks/deal-desk";
+import { PathSection } from "@/components/solutions/path-section";
 
 export const metadata: Metadata = {
   title: "For startups",
@@ -67,6 +68,7 @@ export default function StartupsPage() {
   return (
     <>
       <PageHero
+        paired
         kicker="Solutions — for startups"
         title="Your first enterprise deal wants a pentest."
         titleAccent="Answer with evidence, not a panic audit."
@@ -83,6 +85,20 @@ export default function StartupsPage() {
           </>
         }
         aside={<ScopeCard label="What a pilot looks like" />}
+      />
+
+      {/* THE PATH — from the deal thread to the closed retest */}
+      <PathSection
+        eyebrow="The path — from the deal thread to the closed retest"
+        title="One sequence,"
+        accent="from the thread to the retest."
+        steps={[
+          { label: "The deal", sub: "the thread" },
+          { label: "The run", sub: "on the pilot scope" },
+          { label: "The finding", sub: "proof attached" },
+          { label: "The retest", sub: "the fix holds" },
+        ]}
+        foot="Illustrative — the pilot sequence. Cohort 01 opens early 2027."
       />
 
       {/* A — the situation */}

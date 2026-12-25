@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
-import { PageHero, SectionHead, ClosingCta } from "@/components/page";
+import { SectionHead, ClosingCta } from "@/components/page";
 import { Reveal } from "@/components/reveal";
 import { Btn, Chip } from "@/components/ui";
-
 export const metadata: Metadata = {
   title: "Platform status",
   description:
     "What exists, what's next, and what's planned — the honest state of the Harch build. Updated as the work moves.",
   alternates: { canonical: "/status" },
 };
+
+/* ============================================================================
+   THE INSTRUMENT — status with its own art direction.
+   The display is the ledger statement · the instrument band reads out the
+   three states with dots and real item counts · the three-track panel grid
+   stays (pre-133 pattern, kept honest) · the reading key and changelog stay.
+   ========================================================================== */
 
 const TRACKS: {
   phase: "now" | "next" | "planned";
@@ -61,23 +67,85 @@ const CHANGELOG: [string, string][] = [
   ["2027 — early", "Pilot cohort 01 opens. Pilot terms are scoped directly with the founder; there is no self-serve flow yet, and we won't pretend otherwise."],
 ];
 
+const LEGEND: { label: string; dot: string; tone: "ok" | "high" | "neutral" }[] = [
+  { label: "In the lab — working code", dot: "#2e7d4f", tone: "ok" },
+  { label: "Next — cohort 01", dot: "#a8681f", tone: "high" },
+  { label: "Planned — designed, honest enough to be cut", dot: "#6f6a60", tone: "neutral" },
+];
+
 export default function Status() {
   return (
     <>
-      <PageHero
-        kicker="Platform status — last reviewed 2026-12-25"
-        title="The state of the build,"
-        titleAccent="not roadmap theater."
-        sub="Most roadmap pages are marketing. This one is a ledger: what exists as working code, what ships next, and what we are only designing. When something moves, this page moves with it."
-        status={{ tone: "ok", label: "Pre-pilot", note: "First cohort opens early 2027 — scoped directly with the founder." }}
-        ctas={
-          <>
-            <Btn href="/contact" dots>Request access</Btn>
-            <Btn href="/writing/the-offensive-turn" variant="ghost">Read the letter</Btn>
-          </>
-        }
-      />
+      {/* ---------- the instrument hero ---------- */}
+      <section className="bg-dots-paper hairline-b relative overflow-hidden">
+        <div className="container-h pt-16 lg:pt-24 pb-10 lg:pb-12">
+          <div className="max-w-3xl">
+            <Reveal>
+              <p className="kicker mb-8">Platform status — last reviewed 2026-12-25</p>
+            </Reveal>
+            <Reveal delay={60}>
+              <h1 className="font-display font-medium text-[clamp(2.8rem,5.6vw,5.4rem)] leading-[0.98] tracking-[-0.025em] text-ink">
+                The state of
+                <br />
+                the build,
+                <br />
+                <span className="text-[#44403a]">not roadmap</span>
+                <br />
+                <span className="text-[#44403a]">theater.</span>
+              </h1>
+            </Reveal>
+            <Reveal delay={140}>
+              <p className="mt-7 text-[1.125rem] leading-[1.65] text-ink-2 max-w-2xl">
+                Most roadmap pages are marketing. This one is a ledger: what exists as working
+                code, what ships next, and what we are only designing. When something moves,
+                this page moves with it.
+              </p>
+            </Reveal>
+            <Reveal delay={200}>
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <span className="inline-flex items-center gap-2.5 border border-hairline-2 px-3.5 py-2 font-mono text-[0.6875rem] tracking-[0.15em] uppercase text-[#5f7a10]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-acid-2" aria-hidden="true" />
+                  Pre-pilot
+                </span>
+                <span className="text-small muted">
+                  First cohort opens early 2027 — scoped directly with the founder.
+                </span>
+              </div>
+            </Reveal>
+            <Reveal delay={240}>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <Btn href="/contact" dots>Request access</Btn>
+                <Btn href="/writing/the-offensive-turn" variant="ghost">Read the letter</Btn>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
 
+      {/* ---------- the instrument band — state dots, real counts ---------- */}
+      <section className="bg-paper hairline-b">
+        <div className="container-h py-10 lg:py-12">
+          <Reveal>
+            <figure className="legend-card m-0 not-prose max-w-3xl">
+              <figcaption className="legend-head">
+                <span aria-hidden="true" className="inline-block w-[7px] h-[7px] bg-acid shrink-0" />
+                The instrument — how to read what follows
+              </figcaption>
+              {LEGEND.map((l, li) => (
+                <div key={l.label} className="legend-row">
+                  <span className="legend-dot" style={{ background: l.dot }} aria-hidden="true" />
+                  <span className="truncate">{l.label}</span>
+                  <span className="legend-count">
+                    {String(TRACKS[li].items.length).padStart(2, "0")} items
+                  </span>
+                </div>
+              ))}
+            </figure>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ---------- the three tracks (kept honest) ---------- */}
       <section className="bg-paper hairline-b">
         <div className="container-h py-section grid lg:grid-cols-3 gap-5">
           {TRACKS.map((t, ti) => (

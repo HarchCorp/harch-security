@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Article } from "@/components/article";
+import { GuideReader } from "@/components/reading/guide";
 import { GUIDES, getArticle } from "@/lib/content/articles";
 import { SITE } from "@/lib/site";
 
@@ -34,6 +34,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const { slug } = await params;
   const article = getArticle("guide", slug);
   if (!article) notFound();
+  const index = GUIDES.findIndex((a) => a.slug === slug);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -54,7 +55,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Article data={article} />
+      <GuideReader data={article} index={index} total={GUIDES.length} />
     </>
   );
 }

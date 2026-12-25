@@ -5,6 +5,7 @@ import { Btn } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { ScopeCard } from "@/components/scope-card";
 import { RedTeamOps } from "@/components/mocks/redteam-ops";
+import { PathSection } from "@/components/solutions/path-section";
 
 export const metadata: Metadata = {
   title: "For security teams",
@@ -68,6 +69,7 @@ export default function SecurityTeamsPage() {
   return (
     <>
       <PageHero
+        paired
         kicker="Solutions — for security teams"
         title="An always-on red team,"
         titleAccent="not a longer queue."
@@ -84,6 +86,20 @@ export default function SecurityTeamsPage() {
           </>
         }
         aside={<ScopeCard label="The engagement, in four lines" />}
+      />
+
+      {/* THE PATH — runs to retest */}
+      <PathSection
+        eyebrow="The path — runs, triage, case, retest"
+        title="Every run leaves a case,"
+        accent="every case closes on a retest."
+        steps={[
+          { label: "Runs", sub: "continuous" },
+          { label: "Triage", sub: "with proof" },
+          { label: "The case", sub: "history kept" },
+          { label: "The retest", sub: "closes it" },
+        ]}
+        foot="Illustrative — the operating sequence. Every finding keeps its history."
       />
 
       {/* A — the situation */}
