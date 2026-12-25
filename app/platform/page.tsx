@@ -170,6 +170,16 @@ export default function PlatformPage() {
               },
             ]}
           />
+          <Reveal delay={140}>
+            <p className="mt-8 font-mono text-[0.75rem]">
+              <a
+                href="/report"
+                className="text-acid-2 underline decoration-acid-2/40 underline-offset-4 hover:decoration-acid-2 transition-colors"
+              >
+                See the standard held, finding by finding, in the sample report →
+              </a>
+            </p>
+          </Reveal>
         </div>
       </section>
 
