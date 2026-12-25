@@ -1,3 +1,4 @@
+import { HeroCanvas } from "@/components/fx/hero-canvas";
 import { PixelBand } from "@/components/fx/pixel-band";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -174,6 +175,23 @@ export function PageHero({
               </div>
               <Reveal delay={160} className="min-w-0 lg:pt-10 pb-10 lg:pb-14">
                 {visual}
+                {/* the living hero field — chantier 140: the reference's
+                    solutions-subpage canvas (a stepping route scene, not a
+                    static illustration) as the band under the product card */}
+                <div className="relative mt-6 h-[180px] sm:h-[220px] lg:h-[260px] border border-hairline-2 bg-paper overflow-hidden">
+                  <HeroCanvas height={260} />
+                  {/* the frame's corner ticks — the ways-card crop grammar */}
+                  {["tl", "tr", "bl", "br"].map((pos) => {
+                    const posCls =
+                      pos === "tl" ? "top-2 left-2 border-t border-l"
+                      : pos === "tr" ? "top-2 right-2 border-t border-r"
+                      : pos === "bl" ? "bottom-2 left-2 border-b border-l"
+                      : "bottom-2 right-2 border-b border-r";
+                    return (
+                      <span key={pos} aria-hidden="true" className={`pointer-events-none absolute w-[14px] h-[14px] border-ink-2 opacity-60 ${posCls}`} />
+                    );
+                  })}
+                </div>
               </Reveal>
             </div>
           </div>
