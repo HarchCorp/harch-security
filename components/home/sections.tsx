@@ -302,31 +302,30 @@ export function FinalCta() {
         }}
       />
       <div className="container-h relative py-section text-center">
-        <Reveal>
-          <p className="kicker mb-6">Pilot cohort 01 — early 2027</p>
-          <h2 className="display-2 max-w-5xl mx-auto !text-[clamp(1.9rem,3.5vw,3rem)]">
-            Could an agent break into your app?
-            <br />
-            <span className="text-ink-2">Be among the first to know.</span>
-          </h2>
-          <p className="mt-6 text-[1.125rem] text-ink-2 max-w-xl mx-auto">
-            Tell us about your application. If you&apos;re a fit for the first cohort, we&apos;ll
-            show you what an attacker could reach — before anyone else tries.
-          </p>
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Btn href="/contact" variant="inverse" dots>Request access</Btn>
-            <a
-              href={`mailto:${SITE.email}`}
-              className="btn"
-              style={{ background: "transparent", border: "1.5px solid rgba(26,24,21,.55)", color: "#1a1815", fontWeight: 500 }}
-            >
-              or email the founder
-            </a>
-          </div>
-          <p className="mt-8 font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-ink">
-            Read-only access · scope in writing · no lock-in · no invented numbers
-          </p>
-        </Reveal>
+        {/* No Reveal — the final CTA renders unconditionally (chantier 126). */}
+        <p className="kicker mb-6">Pilot cohort 01 — early 2027</p>
+        <h2 className="display-2 max-w-5xl mx-auto !text-[clamp(1.9rem,3.5vw,3rem)]">
+          Could an agent break into your app?
+          <br />
+          <span className="text-ink-2">Be among the first to know.</span>
+        </h2>
+        <p className="mt-6 text-[1.125rem] text-ink-2 max-w-xl mx-auto">
+          Tell us about your application. If you&apos;re a fit for the first cohort, we&apos;ll
+          show you what an attacker could reach — before anyone else tries.
+        </p>
+        <div className="mt-10 flex flex-wrap justify-center gap-4">
+          <Btn href="/contact" variant="inverse" dots>Request access</Btn>
+          <a
+            href={`mailto:${SITE.email}`}
+            className="btn"
+            style={{ background: "transparent", border: "1.5px solid rgba(26,24,21,.55)", color: "#1a1815", fontWeight: 500 }}
+          >
+            or email the founder
+          </a>
+        </div>
+        <p className="mt-8 font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-ink">
+          Read-only access · scope in writing · no lock-in · no invented numbers
+        </p>
       </div>
     </section>
   );

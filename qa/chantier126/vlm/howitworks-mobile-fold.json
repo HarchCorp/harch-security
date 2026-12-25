@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit — harchsecurity.tech (mobile viewport, hero + \"The Loop\" section)\n\n## 1. VISUAL DEFECTS\n\n1. **Headline truncated/clipped at top** — \"One loop, run on every change.\" is cut off mid-line by the sticky header; the first line is unreadable. Blocking.\n2. **Sticky header overlaps hero content** — the header band visually collides with the headline rather than the content scrolling beneath it cleanly.\n3. **\"Five steps. No faith required.\" line runs to edge** — \"No\" touches the right viewport edge with no safe margin; looks like overflow, not intent.\n4. **Contrast failure on sub-headline** — \"Every step leaves evidence behind.\" is light gray on light gray background; fails WCAG AA (~3:1). Large text might scrape AA-large, but it reads as disabled/placeholder.\n5. **Empty dead zone** — large blank band between \"THE PLATFORM →\" button and the section divider (~100px of nothing); then another large gap before \"THE LOOP\" eyebrow. Rhythm is inconsistent.\n6. **Hero background dot-grid is inconsistent** — visible dot pattern in hero, absent in \"Five steps\" section; two competing background treatments back-to-back.\n7. **Divider line is orphaned** — a full-width hairline appears above the fold cut with nothing following it; it looks like a broken/sentinel element.\n8. **Button icon mismatch** — the primary \"REQUEST ACCESS →\" button contains a small grid-dots glyph that looks like a second logo, not an icon; reads as a rendering artifact.\n9. **Eyebrow \"THE LOOP\" has awkward letter-spacing** — the final \"P\" collides visually with the following gap; tracking is inconsistent across the word.\n10. **Two-tone headline treatment** (\"faith required.\" black, next lines gray) creates a hierarchy where the gray half looks de-emphasized/unimportant rather than styled.\n\n## 2. CREDIBILITY\n\n11. **\"No step is skipped, and none is taken on faith\" / \"No faith required\"** — the religious framing repeated twice in one screen is gimmicky; a CISO reads it as marketing filler. One instance max.\n12. **\"attack it like a real adversary\"** — overclaiming without evidence; no SOC 2, CVE references, customer logos, or researcher names anywhere on-screen to back offensive capability claims.\n13. **\"hand you the fix\"** — vague, casual wording. Competitors say \"remediation guidance with fix PRs.\" Concreteness is what sells here.\n14. **\"retest until the door is actually shut\"** — metaphor-heavy; buyers want \"verified remediation with re-test evidence attached to every finding.\"\n15. **\"REQUEST ACCESS\"** — implies closed beta/stealth mode; for an international-company bar this signals \"not production-ready\" unless intentionally gated.\n16. **No compliance/trust signals visible** — no SOC 2 / ISO 27001 badge, no \"used by X teams,\" nothing. For a company claiming to *attack* your systems, trust signaling is mandatory.\n\n## 3. UX\n\n17. **No navigation visible beyond a hamburger** — no inline links (Platform, Docs, Pricing, Blog); mobile users must open a menu to do anything.\n18. **\"THE PLATFORM →\" CTA destination unclear** — button label doesn't say what happens (product page? docs? demo?).\n19. **No secondary conversion path** — no \"Book a demo,\" no email input; \"Request access\" is the only funnel.\n20. **\"Five steps\" promises structure then delivers nothing above the fold** — the five steps themselves aren't visible; users can't confirm the promise. Steps should peek above the fold.\n21. **Wasted vertical space** — two large empty zones push actual content (the loop diagram/steps) far down on mobile.\n22. **Likely tap-target/scroll issue** — if the header is sticky and overlaps the headline, anchor scrolling will hide section titles under the header (scroll-margin-top missing).\n\n## 4. WORLD-CLASS GAP (vs. Snyk / Semgrep / trident.security)\n\n23. **No social proof** — competitor pages lead with customer logos, \"trusted by,\" or named Fortune-500 users. None here.\n24. **No product visual** — Snyk/Semgrep show IDE/PR screenshots, findings UIs, attack-path graphs. This page is 100% text; a company selling *proof* shows no proof.\n25. **No quantitative claim** — \"10x coverage,\" \"findings in minutes,\" CVE benchmarks. Nothing measurable.\n26. **No security-industry credibility markers** — researcher names, conference talks, CVE IDs, bug-bounty track record. Trident-style competitors weaponize this.\n27. **No docs/dev-portal link** — dev-first buyers expect \"Read the docs\" alongside the primary CTA.\n28. **No compliance footer strip** (SOC 2 Type II, GDPR) anywhere on screen.\n29. **Generic type treatment** — competitors use distinctive typographic systems; this reads as a default grotesque with letter-spaced eyebrows.\n\n---\n\n**VERDICT: FIX** — Blocking items: (1) truncated/overlapped headline, (3) edge-touching headline, (4) contrast failure, (5) dead zones pushing content below fold, (15) reframe \"Request access\" or add demo path, (24) add product visual/proof, (23) add social proof, (26) add security credibility markers, (20) surface the five steps above the fold.",
+        "reasoning_content": "List findings.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798168182,
+  "id": "202612251109153cc050721c3c46cd",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612251109153cc050721c3c46cd",
+  "usage": {
+    "completion_tokens": 1190,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4
+    },
+    "prompt_tokens": 675,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1865
+  }
+}

@@ -138,6 +138,9 @@ export function Article({ data }: { data: ArticleData }) {
           <p className="mt-6 font-mono text-[0.6875rem] tracking-[0.14em] uppercase text-ink-3">
             {dateFmt} · {data.readingMinutes} min read
           </p>
+          <p className="mt-3 text-[0.875rem] text-ink-2">
+            By <span className="text-ink font-medium">Amine Harchelkorane</span> — founder, Harch Security
+          </p>
         </Reveal>
       </header>
 

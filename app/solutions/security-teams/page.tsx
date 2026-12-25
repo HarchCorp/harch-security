@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PageHero, SectionHead, FeatureRow, FeatureGrid, HonestyNote, FaqBlock, ClosingCta } from "@/components/page";
 import { Btn, Chip } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
+import { ScopeCard } from "@/components/scope-card";
 
 export const metadata: Metadata = {
   title: "For security teams",
@@ -99,6 +100,7 @@ export default function SecurityTeamsPage() {
             <Btn href="/how-it-works" variant="ghost">How it works</Btn>
           </>
         }
+        aside={<ScopeCard label="The engagement, in four lines" />}
       />
 
       {/* A — the situation */}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit: harchsecurity.tech — Mobile Hero Page\n\n## 1. VISUAL DEFECTS\n\n1. **Headline wraps awkwardly**: \"Prove your / security / the way an / attacker would.\" — a 4-line ragged stack on mobile with no intentional break control. \"the way an\" starting a line is weak typography; world-class pages use `<br>` or `text-wrap: balance` to control the rag.\n2. **Terminal widget truncation**: \"OPERATIO…\" is visibly ellipsized and \"MERIDIAN — DE…\" is cut mid-token at the right edge. A terminal that can't render its own line without truncating reads as unfinished.\n3. **Ambiguous terminal status dots**: three gray dots followed by one green — are the first three dead sessions? If intentional, it's unlabeled; if not, it looks like broken indicators.\n4. **Dead zone**: large whitespace gap between the \"READ THE LETTER\" link and the terminal card (~80–100px) with nothing in it — reads as a missing component.\n5. **Body copy measures too wide relative to rhythm**: the paragraph is near full-width with no max-width constraint below the headline's visual width, so text and headline have inconsistent left/right boundaries.\n6. **Contrast risk on muted links**: \"READ THE LETTER…\" in low-saturation green on off-white — likely fails WCAG AA at small mono size.\n7. **Inconsistent CTA visual weight**: primary (lime) and secondary (outline) buttons differ in height/border treatment slightly; the secondary's arrow sits inside the box with uneven internal padding.\n8. **Nav is icon-only hamburger** — no wordmark links or section cues; header feels empty on the right half.\n9. **Dot-grid background** continues under the headline creating slight visual noise behind large text — acceptable stylistically, but at this scale it slightly muddies the type edges.\n\n## 2. CREDIBILITY\n\n10. **\"NO MAYBES\"** — informal, almost gimmicky. A CISO reads this as marketing slang. Replace with \"No false positives. Evidence-backed findings.\"\n11. **\"READ-ONLY BY DESIGN\"** — read-only offensive testing? \"Read-only\" contradicts \"attack your applications.\" Confusing claim; needs one clarifying phrase (e.g., \"no data exfiltration, no persistence\").\n12. **\"GLOBAL FROM DAY ONE\"** — meaningless without a fact. What does it mean operationally? Buyers will skip it as filler.\n13. **\"REQUEST ACCESS\"** on a hero implies the product is closed-beta — for a company claiming enterprise readiness this signals \"not production.\" If intentional, fine; if not, it undercuts positioning.\n14. **No trust anchors whatsoever**: no customer logos, no SOC 2 / ISO mention, no team names, no office/entity location, no \"trusted by.\" A global CTO has zero signals to anchor trust.\n15. **Overclaiming adjacency**: \"attack your code and cloud like a real adversary\" with no safety/scope/authorization framing — enterprise legal teams will flag this instantly. One line on authorization boundaries is mandatory.\n16. **\"READ THE LETTER — WHY WE TURNED TO OFFENSE\"** — introspective founder-letter framing reads as a startup blog, not a security vendor page. Tone mismatch for the buyer audience.\n\n## 3. UX\n\n17. **\"HOW IT WORKS\" CTA has no visible target/section indicator** — user can't tell if it scrolls or navigates.\n18. **Primary CTA below 2 full viewport-heights of text** — on smaller phones, \"REQUEST ACCESS\" may require scrolling; headline occupies ~40% of first viewport with no supporting proof above the fold.\n19. **No indication of what \"REQUEST ACCESS\" requires** — form? email? Waitlist? Uncertainty reduces clicks.\n20. **Terminal widget at bottom is cut off** — partially visible, no affordance to expand/interact; wasted component.\n21. **Hamburger-only nav with no persistent secondary CTA in header** — best practice on mobile: compact \"Request Access\" button in top bar.\n22. **Truncated microcopy tags** (\"READ-ONLY BY DESIGN · GLOBAL FROM DAY ONE\") wrap to two lines awkwardly, breaking the scannable tag pattern.\n\n## 4. WORLD-CLASS GAP\n\n23. **No customer proof**: Snyk/Semgrep equivalents lead with logos, case numbers, or analyst recognition. Nothing here.\n24. **No product visual**: competitors show a real screenshot/demo of the agent finding something. The terminal strip is decorative, not demonstrative — show an actual finding with exploit path.\n25. **No metrics**: \"found X critical paths in Y minutes\" — the category leader quantifies.\n26. **No secondary nav/anchor structure**: no \"Product / Platform / Docs / Blog\" even in collapsed form preview.\n27. **No compliance/security footer signals** (SOC 2, GDPR, responsible disclosure).\n28. **No demo video or interactive element** — for an \"autonomous agent\" product, static text is a positioning failure; the product's proof is motion.\n\n---\n\n**VERDICT: FIX** — Blocking items: (2) terminal truncation; (10–13) credibility copy rewrites (\"NO MAYBES,\" \"READ-ONLY,\" \"GLOBAL FROM DAY ONE,\" \"REQUEST ACCESS\" framing); (14/23) absence of any trust anchors or proof; (15) authorization/scope safety statement; (24) no product demonstration visual; (17/19) CTA clarity.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798167678,
+  "id": "2026122511005007ed327e04464af5",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026122511005007ed327e04464af5",
+  "usage": {
+    "completion_tokens": 1169,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 675,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1844
+  }
+}

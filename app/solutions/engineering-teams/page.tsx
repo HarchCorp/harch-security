@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHero, SectionHead, FeatureRow, FeatureGrid, HonestyNote, FaqBlock, ClosingCta } from "@/components/page";
 import { Btn, Chip } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
+import { ScopeCard } from "@/components/scope-card";
 
 export const metadata: Metadata = {
   title: "For engineering teams",
@@ -80,6 +81,7 @@ export default function EngineeringTeamsPage() {
             <Btn href="/how-it-works" variant="ghost">How it works</Btn>
           </>
         }
+        aside={<ScopeCard label="What lands in your repo" />}
       />
 
       {/* A — the situation */}

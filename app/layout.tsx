@@ -93,6 +93,11 @@ const siteJsonLd = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" id="top">
+      <head>
+        {/* Flags JavaScript before first paint so [data-reveal] can hide content
+            only when the animation layer is actually available (see globals.css). */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body>
         <script
           type="application/ld+json"

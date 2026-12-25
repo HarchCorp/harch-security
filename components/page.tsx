@@ -14,6 +14,7 @@ export function PageHero({
   sub,
   ctas,
   status,
+  aside,
 }: {
   kicker: string;
   title: string;
@@ -21,40 +22,46 @@ export function PageHero({
   sub: string;
   ctas?: ReactNode;
   status?: { tone: "ok" | "high" | "neutral"; label: string; note: string };
+  aside?: ReactNode;
 }) {
   return (
     <section className="bg-dots-paper hairline-b">
-      <div className="container-h pt-16 lg:pt-24 pb-14 lg:pb-20 max-w-4xl">
-        <Reveal>
-          <p className="kicker mb-6">{kicker}</p>
-        </Reveal>
-        <Reveal delay={60}>
-          <h1 className="display-1">
-            {title}
-            {titleAccent && (
-              <>
-                <br />
-                <span className="text-[#44403a]">{titleAccent}</span>
-              </>
+      <div className="container-h pt-16 lg:pt-24 pb-14 lg:pb-20">
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_360px] gap-12 lg:gap-16 items-start">
+          <div className="max-w-3xl">
+            <Reveal>
+              <p className="kicker mb-6">{kicker}</p>
+            </Reveal>
+            <Reveal delay={60}>
+              <h1 className="display-1">
+                {title}
+                {titleAccent && (
+                  <>
+                    <br />
+                    <span className="text-[#44403a]">{titleAccent}</span>
+                  </>
+                )}
+              </h1>
+            </Reveal>
+            <Reveal delay={140}>
+              <p className="mt-7 text-[1.125rem] leading-[1.65] text-ink-2 max-w-2xl">{sub}</p>
+            </Reveal>
+            {status && (
+              <Reveal delay={200}>
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <Chip tone={status.tone}>{status.label}</Chip>
+                  <span className="text-small muted">{status.note}</span>
+                </div>
+              </Reveal>
             )}
-          </h1>
-        </Reveal>
-        <Reveal delay={140}>
-          <p className="mt-7 text-[1.125rem] leading-[1.65] text-ink-2 max-w-2xl">{sub}</p>
-        </Reveal>
-        {status && (
-          <Reveal delay={200}>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Chip tone={status.tone}>{status.label}</Chip>
-              <span className="text-small muted">{status.note}</span>
-            </div>
-          </Reveal>
-        )}
-        {ctas && (
-          <Reveal delay={220}>
-            <div className="mt-9 flex flex-wrap gap-4">{ctas}</div>
-          </Reveal>
-        )}
+            {ctas && (
+              <Reveal delay={220}>
+                <div className="mt-9 flex flex-wrap gap-4">{ctas}</div>
+              </Reveal>
+            )}
+          </div>
+          {aside && <div className="hidden lg:block">{aside}</div>}
+        </div>
       </div>
     </section>
   );
@@ -206,10 +213,11 @@ export function ClosingCta({
   accent?: string;
   sub?: string;
 }) {
+  /* No Reveal here — the money section renders unconditionally (chantier 126:
+     a missed observer transition left it as an empty dark band). */
   return (
     <section className="night bg-night relative overflow-hidden">
       <div className="container-h py-20 lg:py-28 text-center relative">
-        <Reveal>
           <h2 className="display-2 text-cream max-w-3xl mx-auto">
             {title}
             {accent && (
@@ -227,7 +235,6 @@ export function ClosingCta({
           <p className="mt-8 font-mono text-[0.625rem] tracking-[0.12em] uppercase text-cream-3">
             Pilot cohort 01 — early 2027 · read-only by design
           </p>
-        </Reveal>
       </div>
     </section>
   );

@@ -263,12 +263,16 @@
   }
 
   /* Reveal on scroll ------------------------------------------------------- */
-  [data-reveal]{
+  /* Gated on html.js: without JavaScript every element stays visible — the
+     animation is a progressive enhancement, never a visibility dependency.
+     (chantier 126: no-JS visitors and jumped-past sections previously saw
+     empty bands; the money sections no longer use data-reveal at all.) */
+  html.js [data-reveal]{
     opacity:0;transform:translateY(18px);
     transition:opacity .65s var(--ease-harch),transform .65s var(--ease-harch);
     transition-delay:var(--reveal-delay,0ms);
   }
-  [data-reveal].is-in{opacity:1;transform:none}
+  html.js [data-reveal].is-in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){
     [data-reveal]{opacity:1;transform:none;transition:none}
   }
@@ -295,7 +299,7 @@
   @media (prefers-reduced-motion:reduce){.draw-line{stroke-dashoffset:0}}
 
   /* Footer file tree --------------------------------------------------------- */
-  .tree{font-family:var(--font-mono);font-size:var(--text-micro);letter-spacing:.05em}
+  .tree{font-family:var(--font-mono);font-size:0.75rem;letter-spacing:.05em}
   .tree-row{display:flex;align-items:center;gap:.5rem;color:var(--color-cream-3);
     padding:.1875rem 0;transition:color 140ms var(--ease-harch)}
   .tree-row .tree-glyph{opacity:.55;flex:none;transition:opacity 140ms var(--ease-harch)}

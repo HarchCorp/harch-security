@@ -14,6 +14,12 @@ function TreeColumn({ dir, leaves }: { dir: string; leaves: Leaf[] }) {
         {leaves.map((leaf, i) => {
           const glyph = i === leaves.length - 1 ? "└─" : "├─";
           const external = leaf.note === "external" || leaf.href.startsWith("http") || leaf.href.startsWith("mailto:");
+          const row = (
+            <>
+              <span className="tree-glyph" aria-hidden="true">{glyph}</span>
+              <span>{leaf.label}</span>
+            </>
+          );
           return (
             <li key={dir + leaf.label}>
               {external ? (
@@ -23,15 +29,11 @@ function TreeColumn({ dir, leaves }: { dir: string; leaves: Leaf[] }) {
                   rel={leaf.href.startsWith("http") ? "noopener noreferrer" : undefined}
                   className="tree-row"
                 >
-                  <span className="tree-glyph" aria-hidden="true">{glyph}</span>
-                  <span>{leaf.label}</span>
-                  <span className="tree-arrow" aria-hidden="true">→</span>
+                  {row}
                 </a>
               ) : (
                 <Link href={leaf.href} className="tree-row">
-                  <span className="tree-glyph" aria-hidden="true">{glyph}</span>
-                  <span>{leaf.label}</span>
-                  <span className="tree-arrow" aria-hidden="true">→</span>
+                  {row}
                 </Link>
               )}
             </li>
@@ -45,45 +47,46 @@ function TreeColumn({ dir, leaves }: { dir: string; leaves: Leaf[] }) {
 export function Footer() {
   return (
     <footer className="night bg-night text-cream relative overflow-hidden">
-      {/* giant watermark */}
+      {/* giant watermark — sits behind the link tree, ends above the bottom bar
+          (chantier 126: it previously crossed the legal-links row) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none absolute -bottom-[4.5vw] left-1/2 -translate-x-1/2 font-display font-medium leading-none text-cream text-[18vw] opacity-[0.045] tracking-[-0.03em]"
+        className="pointer-events-none select-none absolute bottom-[240px] left-1/2 -translate-x-1/2 font-display font-medium leading-none text-cream text-[18vw] opacity-[0.045] tracking-[-0.03em]"
       >
         HARCH
       </div>
 
       <div className="container-h relative">
-        {/* top */}
-        <div className="grid gap-12 lg:grid-cols-[1.1fr_1.6fr] py-14 lg:py-16 hairline-b">
+        {/* brand row */}
+        <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end py-14 lg:py-16 hairline-b">
           <div>
             <Lockup tone="cream" height={34} />
-            <p className="mt-5 text-[1.0625rem] text-cream-2 max-w-sm">
+            <p className="mt-5 text-[1.0625rem] text-cream-2 max-w-md">
               {SITE.tagline}
             </p>
-            <div className="mt-8">
-              <p className="kicker kicker-acid mb-3">Get the writing</p>
-              <p className="text-small text-cream-3 max-w-sm mb-4">
-                New essays and field guides from the Harch team, as they publish. No tracking, no noise.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <Link href="/writing" className="btn btn-ghost">
-                  Read the writing <span className="btn-arrow" aria-hidden="true">→</span>
-                </Link>
-                <a href="/writing/feed.xml" className="btn btn-ghost">
-                  RSS feed
-                </a>
-              </div>
+          </div>
+          <div className="lg:text-right">
+            <p className="kicker kicker-acid mb-3">Get the writing</p>
+            <p className="text-small text-cream-3 max-w-sm mb-4 lg:ml-auto">
+              New essays and field guides from the Harch team, as they publish. No tracking, no noise.
+            </p>
+            <div className="flex flex-wrap gap-3 lg:justify-end">
+              <Link href="/writing" className="btn btn-ghost">
+                Read the writing <span className="btn-arrow" aria-hidden="true">→</span>
+              </Link>
+              <a href="/writing/feed.xml" className="btn btn-ghost">
+                RSS feed
+              </a>
             </div>
           </div>
-
-          {/* file tree */}
-          <nav aria-label="Site map" className="tree grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-8 self-start">
-            {FOOTER_TREE.map((col) => (
-              <TreeColumn key={col.dir} dir={col.dir} leaves={col.leaves} />
-            ))}
-          </nav>
         </div>
+
+        {/* full-width file tree — every label fits on one line at lg */}
+        <nav aria-label="Site map" className="tree grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-10 gap-y-8 py-12 lg:py-14 hairline-b">
+          {FOOTER_TREE.map((col) => (
+            <TreeColumn key={col.dir} dir={col.dir} leaves={col.leaves} />
+          ))}
+        </nav>
 
         {/* bottom */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 py-8">

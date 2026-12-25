@@ -1,0 +1,460 @@
+{
+ "console_errors": {
+  "home-d": [],
+  "how-it-works-d": [],
+  "platform-d": [],
+  "platform-black-box-d": [],
+  "platform-agents-d": [],
+  "solutions-d": [],
+  "solutions-enterprise-d": [],
+  "writing-d": [],
+  "writing-offensive-turn-d": [],
+  "about-d": [],
+  "status-d": [],
+  "security-d": [],
+  "contact-d": [],
+  "guides-d": [],
+  "notfound-d": [
+   "Failed to load resource: the server responded with a status of 404 ()"
+  ],
+  "home-m": [],
+  "how-it-works-m": [],
+  "platform-m": [],
+  "platform-black-box-m": [],
+  "platform-agents-m": [],
+  "solutions-m": [],
+  "solutions-enterprise-m": [],
+  "writing-m": [],
+  "writing-offensive-turn-m": [],
+  "about-m": [],
+  "status-m": [],
+  "security-m": [],
+  "contact-m": [],
+  "guides-m": [],
+  "notfound-m": [
+   "Failed to load resource: the server responded with a status of 404 ()"
+  ]
+ },
+ "facts": {
+  "home-d": {
+   "h1": "Prove your securitythe way an attacker would.",
+   "title": "Harch Security \u2014 Autonomous offensive security agents",
+   "headerLinks": [
+    "Platform",
+    "Solutions",
+    "Learn",
+    "Company",
+    "Request access"
+   ],
+   "pageHeight": 10346,
+   "sections": 20,
+   "buttons": 25
+  },
+  "how-it-works-d": {
+   "h1": "From a URL to a verified fix.One loop, run on every change.",
+   "title": "How it works \u2014 Harch Security",
+   "headerLinks": [
+    "Platform",
+    "Solutions",
+    "Learn",
+    "Company",
+    "Request access"
+   ],
+   "pageHeight": 4493,
+   "sections": 7,
+   "buttons": 11
+  },
+  "platform-d": {
+   "h1": "One platform. Four ways in.Outside, inside, at every merge \u2014 and across the estate.",
+   "title": "Platform \u2014 Harch Security",
+   "headerLinks": [
+    "Platform",
+    "Solutions",
+    "Learn",
+    "Company",
+    "Request access"
+   ],
+   "pageHeight": 5718,
+   "sections": 11,
+   "buttons": 11
+  },
+  "platform-black-box-d": {
+   "h1": "Your live application, under real attack.From the outside, like a real adversary.",
+   "title": "Black-box pentest \u2014 Harch Security",
+   "headerLinks": [
+    "Platform",
+    "Solutions",
+    "Learn",
+    "Company",
+    "Request access"
+   ],
+   "pageHeight": 6797,
+   "sections": 13,
+   "buttons": 11
+  },
+  "platform-agents-d": {
+   "h1": "Findings land where you fix code.From proof to a merged pull request.",
+   "title": "Agents & integrations \u2014 Harch Security",
+   "headerLinks": [
+    "Platform",
+    "Solutions",
+    "Learn",
+    "Company",
+    "Request access"
+   ],
+   "pageHeight": 5426,
+   "sections": 11,
+   "buttons": 9
+  },
+  "solutions-d": {
+   "h1": "One question: how would they get in?Different teams. Same standard of proof.",
+   "title": "Solutions \u2014 Harch Security",
+   "headerLinks": [
+    "Platform",
+    "Solutions",
+    "Learn",
+    "Company",
+    "Request access"
+   ],
+   "pageHeight": 3639,
+   "sections": 5,
+   "buttons": 11
+  },
+  "solutions-enterprise-d": {
+   "h1": "Nobody can draw the estate anymore.Paths across a hundred accounts, drawn by proof.",
+   "title": "For enterprise \u2014 Harch Security",
+   "headerLinks": [
+    "Platform",
+    "Solutions",
+    "Learn",
+    "Company",
+    "Request access"
+   ],
+   "pageHeight": 5564,
+   "sections": 9,
+   "buttons": 11
+  },
+  "writing-d": {
+   "h1": "Notes from the lab.The offense we are encoding.",
+   "title": "Writing \u2014 Harch Security",
+   "headerLinks": [
+    "Platform",
+    "Solutions",
+    "Learn",
+    "Company",
+    "Request access"
+   ],
+   "pageHeight": 2253,
+   "sections": 3,
+   "buttons": 7
+  },
+  "writing-offensive-turn-d": {
+   "h1": "The offensive turn.",
+   "title": "The offensive turn. \u2014 Harch Security",
+   "headerLinks": [
+    "Platform",
+    "Solutions",
+    "Learn",
+    "Company",
+    "Request access"
+   ],
+   "pageHeight": 4396,
+   "sections": 0,
+   "buttons": 8
+  },
+  "about-d": {
+   "h1": "Security signals make more sense under attack.So we built a company that attacks.",
+   "title": "About \u2014 Harch Security",
+   "headerLinks": [
+    "Platform",
+    "Solutions",
+    "Learn",
+    "Company",
+    "Request access"
+   ],
+   "pageHeight": 4606,
+   "sections": 8,
+   "buttons": 14
+  },
+  "status-d": {
+   "h1": "The state of the build,not roadmap theater.",
+   "title": "Platform status \u2014 Harch Security",
+   "headerLinks": [
+    "Platform",
+    "Solutions",
+    "Learn",
+    "Company",
+    "Request access"
+   ],
+   "pageHeight": 3666,
+   "sections": 6,
+   "buttons": 11
+  },
+  "security-d": {
+   "h1": "What Harch touches, stores,and never does.",
+   "title": "Security & trust \u2014 Harch Security",
+   "headerLinks": [
+    "Platform",
+    "Solutions",
+    "Learn",
+    "Company",
+    "Request access"
+   ],
+   "pageHeight": 4616,
+   "sections": 9,
+   "buttons": 9
+  },
+  "contact-d": {
+   "h1": "Tell us what you're defending.We'll tell you how we'd attack it.",
+   "title": "Contact \u2014 Harch Security",
+   "headerLinks": [
+    "Platform",
+    "Solutions",
+    "Learn",
+    "Company",
+    "Request access"
+   ],
+   "pageHeight": 2176,
+   "sections": 3,
+   "buttons": 8
+  },
+  "guides-d": {
+   "h1": "The methods, withoutthe magic tricks.",
+   "title": "Field guides \u2014 Harch Security",
+   "headerLinks": [
+    "Platform",
+    "Solutions",
+    "Learn",
+    "Company",
+    "Request access"
+   ],
+   "pageHeight": 2188,
+   "sections": 3,
+   "buttons": 9
+  },
+  "notfound-d": {
+   "h1": "Not even a vulnerability.Just a missing page.",
+   "title": "Harch Security \u2014 Autonomous offensive security agents",
+   "headerLinks": [
+    "Platform",
+    "Solutions",
+    "Learn",
+    "Company",
+    "Request access"
+   ],
+   "pageHeight": 1413,
+   "sections": 2,
+   "buttons": 10
+  },
+  "home-m": {
+   "h1": "Prove your securitythe way an attacker would.",
+   "title": "Harch Security \u2014 Autonomous offensive security agents",
+   "headerLinks": [
+    "Platform",
+    "Solutions",
+    "Learn",
+    "Company",
+    "Request access"
+   ],
+   "pageHeight": 15917,
+   "sections": 20,
+   "buttons": 25
+  },
+  "how-it-works-m": {
+   "h1": "From a URL to a verified fix.One loop, run on every change.",
+   "title": "How it works \u2014 Harch Security",
+   "headerLinks": [
+    "Platform",
+    "Solutions",
+    "Learn",
+    "Company",
+    "Request access"
+   ],
+   "pageHeight": 6239,
+   "sections": 7,
+   "buttons": 11
+  },
+  "platform-m": {
+   "h1": "One platform. Four ways in.Outside, inside, at every merge \u2014 and across the estate.",
+   "title": "Platform \u2014 Harch Security",
+   "headerLinks": [
+    "Platform",
+    "Solutions",
+    "Learn",
+    "Company",
+    "Request access"
+   ],
+   "pageHeight": 8534,
+   "sections": 11,
+   "buttons": 11
+  },
+  "platform-black-box-m": {
+   "h1": "Your live application, under real attack.From the outside, like a real adversary.",
+   "title": "Black-box pentest \u2014 Harch Security",
+   "headerLinks": [
+    "Platform",
+    "Solutions",
+    "Learn",
+    "Company",
+    "Request access"
+   ],
+   "pageHeight": 9934,
+   "sections": 13,
+   "buttons": 11
+  },
+  "platform-agents-m": {
+   "h1": "Findings land where you fix code.From proof to a merged pull request.",
+   "title": "Agents & integrations \u2014 Harch Security",
+   "headerLinks": [
+    "Platform",
+    "Solutions",
+    "Learn",
+    "Company",
+    "Request access"
+   ],
+   "pageHeight": 7247,
+   "sections": 11,
+   "buttons": 9
+  },
+  "solutions-m": {
+   "h1": "One question: how would they get in?Different teams. Same standard of proof.",
+   "title": "Solutions \u2014 Harch Security",
+   "headerLinks": [
+    "Platform",
+    "Solutions",
+    "Learn",
+    "Company",
+    "Request access"
+   ],
+   "pageHeight": 5266,
+   "sections": 5,
+   "buttons": 11
+  },
+  "solutions-enterprise-m": {
+   "h1": "Nobody can draw the estate anymore.Paths across a hundred accounts, drawn by proof.",
+   "title": "For enterprise \u2014 Harch Security",
+   "headerLinks": [
+    "Platform",
+    "Solutions",
+    "Learn",
+    "Company",
+    "Request access"
+   ],
+   "pageHeight": 7098,
+   "sections": 9,
+   "buttons": 11
+  },
+  "writing-m": {
+   "h1": "Notes from the lab.The offense we are encoding.",
+   "title": "Writing \u2014 Harch Security",
+   "headerLinks": [
+    "Platform",
+    "Solutions",
+    "Learn",
+    "Company",
+    "Request access"
+   ],
+   "pageHeight": 3736,
+   "sections": 3,
+   "buttons": 7
+  },
+  "writing-offensive-turn-m": {
+   "h1": "The offensive turn.",
+   "title": "The offensive turn. \u2014 Harch Security",
+   "headerLinks": [
+    "Platform",
+    "Solutions",
+    "Learn",
+    "Company",
+    "Request access"
+   ],
+   "pageHeight": 6917,
+   "sections": 0,
+   "buttons": 8
+  },
+  "about-m": {
+   "h1": "Security signals make more sense under attack.So we built a company that attacks.",
+   "title": "About \u2014 Harch Security",
+   "headerLinks": [
+    "Platform",
+    "Solutions",
+    "Learn",
+    "Company",
+    "Request access"
+   ],
+   "pageHeight": 6307,
+   "sections": 8,
+   "buttons": 14
+  },
+  "status-m": {
+   "h1": "The state of the build,not roadmap theater.",
+   "title": "Platform status \u2014 Harch Security",
+   "headerLinks": [
+    "Platform",
+    "Solutions",
+    "Learn",
+    "Company",
+    "Request access"
+   ],
+   "pageHeight": 5776,
+   "sections": 6,
+   "buttons": 11
+  },
+  "security-m": {
+   "h1": "What Harch touches, stores,and never does.",
+   "title": "Security & trust \u2014 Harch Security",
+   "headerLinks": [
+    "Platform",
+    "Solutions",
+    "Learn",
+    "Company",
+    "Request access"
+   ],
+   "pageHeight": 6573,
+   "sections": 9,
+   "buttons": 9
+  },
+  "contact-m": {
+   "h1": "Tell us what you're defending.We'll tell you how we'd attack it.",
+   "title": "Contact \u2014 Harch Security",
+   "headerLinks": [
+    "Platform",
+    "Solutions",
+    "Learn",
+    "Company",
+    "Request access"
+   ],
+   "pageHeight": 3615,
+   "sections": 3,
+   "buttons": 8
+  },
+  "guides-m": {
+   "h1": "The methods, withoutthe magic tricks.",
+   "title": "Field guides \u2014 Harch Security",
+   "headerLinks": [
+    "Platform",
+    "Solutions",
+    "Learn",
+    "Company",
+    "Request access"
+   ],
+   "pageHeight": 3576,
+   "sections": 3,
+   "buttons": 9
+  },
+  "notfound-m": {
+   "h1": "Not even a vulnerability.Just a missing page.",
+   "title": "Harch Security \u2014 Autonomous offensive security agents",
+   "headerLinks": [
+    "Platform",
+    "Solutions",
+    "Learn",
+    "Company",
+    "Request access"
+   ],
+   "pageHeight": 2141,
+   "sections": 2,
+   "buttons": 10
+  }
+ }
+}
