@@ -3,8 +3,14 @@ import { FOOTER_TREE, SITE } from "@/lib/site";
 import { Lockup, Signal } from "@/components/ui";
 import { Corners } from "@/components/fx/corners";
 import { Scramble } from "@/components/fx/scramble";
+import { AsciiWordmark } from "@/components/fx/ascii-wordmark";
 
 type Leaf = { label: string; href: string; note?: string };
+
+/* The prefilled prompt for the Ask-AI tiles — honest by construction: it asks
+   what exists vs what is planned, so an AI reading the site tells the truth. */
+const ASK_AI_PROMPT =
+  "What is Harch Security (harchsecurity.tech)? Explain how its autonomous offensive security agents and its proof standard are meant to work, and what exists today versus what is planned.";
 
 function TreeColumn({ dir, leaves }: { dir: string; leaves: Leaf[] }) {
   return (
@@ -49,15 +55,6 @@ function TreeColumn({ dir, leaves }: { dir: string; leaves: Leaf[] }) {
 export function Footer() {
   return (
     <footer className="night bg-night text-cream relative overflow-hidden">
-      {/* giant watermark — sits behind the link tree, ends above the bottom bar
-          (chantier 126: it previously crossed the legal-links row) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none select-none absolute bottom-[240px] left-1/2 -translate-x-1/2 font-display font-medium leading-none text-cream text-[18vw] opacity-[0.03] tracking-[-0.03em]"
-      >
-        HARCH
-      </div>
-
       <div className="container-h relative">
         {/* brand row */}
         <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end py-14 lg:py-16 hairline-b">
@@ -114,7 +111,34 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.8125rem] text-cream-3">
+          {/* ask an AI about Harch — prefilled, honest prompts */}
+          <div className="lg:text-right">
+            <p className="kicker kicker-acid mb-3">Ask an AI about Harch</p>
+            <p className="text-small text-cream-3 max-w-sm mb-4 lg:ml-auto">
+              We publish for machines too — llms.txt, sources, honest status. Get an independent read:
+            </p>
+            <div className="flex flex-wrap gap-3 lg:justify-end">
+              {[
+                { label: "ChatGPT", href: `https://chatgpt.com/?q=${encodeURIComponent(ASK_AI_PROMPT)}` },
+                { label: "Claude", href: `https://claude.ai/new?q=${encodeURIComponent(ASK_AI_PROMPT)}` },
+                { label: "Perplexity", href: `https://www.perplexity.ai/search?q=${encodeURIComponent(ASK_AI_PROMPT)}` },
+              ].map((t) => (
+                <a
+                  key={t.label}
+                  href={t.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-ghost !py-2.5 !px-4 !text-[0.75rem]"
+                >
+                  {t.label} <span aria-hidden="true" className="btn-arrow">↗</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 py-8">
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
             <span>Operated by {SITE.operator}</span>
             <span aria-hidden="true" className="text-nline-2">·</span>
             <Link href="/legal/privacy" className="hover:text-cream transition-colors">Privacy</Link>
@@ -122,6 +146,13 @@ export function Footer() {
             <Link href="/legal/responsible-disclosure" className="hover:text-cream transition-colors">Responsible disclosure</Link>
             <span aria-hidden="true" className="text-nline-2">·</span>
             <span>© {new Date().getFullYear()} {SITE.operator}</span>
+          </div>
+        </div>
+
+        {/* the wordmark — rendered as a density-ramped character field */}
+        <div className="hairline-t pt-10 pb-2 overflow-hidden">
+          <div className="flex justify-center">
+            <AsciiWordmark />
           </div>
         </div>
 

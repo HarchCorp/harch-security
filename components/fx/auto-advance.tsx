@@ -97,7 +97,8 @@ export function AdvanceBar({
           {
             "--adur": `${interval}ms`,
             background: color ?? "var(--color-acid-2)",
-            transform: animate ? undefined : "scaleX(0)",
+            transform: animate ? undefined : "scaleX(1)",
+            transition: "transform .3s var(--ease-harch)",
           } as React.CSSProperties
         }
       />

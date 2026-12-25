@@ -1,16 +1,19 @@
 import { Btn, Signal } from "@/components/ui";
 import { ConsoleApp } from "@/components/mocks/console-app";
 import { Corners } from "@/components/fx/corners";
+import { SignalField } from "@/components/fx/signal-field";
 import Link from "next/link";
 
 export function Hero() {
   return (
     <section className="relative overflow-hidden bg-dots-paper hairline-b">
-      {/* soft vignette to focus the eye */}
+      {/* the signal field — ambient ink-halftone waves with acid live cells */}
+      <SignalField />
+      {/* soft top fade — keeps the headline crisp without washing the waves */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
-        style={{ background: "radial-gradient(120% 70% at 50% 0%, transparent 55%, color-mix(in srgb, var(--color-paper) 82%, transparent) 100%)" }}
+        style={{ background: "linear-gradient(to bottom, color-mix(in srgb, var(--color-paper) 92%, transparent) 0%, color-mix(in srgb, var(--color-paper) 55%, transparent) 26%, transparent 48%)" }}
       />
       <div className="container-h relative pt-14 lg:pt-20 pb-20 lg:pb-24">
         <p className="kicker flex items-center gap-3 mb-7 h-rise" style={{ "--d": "40ms" } as React.CSSProperties}>

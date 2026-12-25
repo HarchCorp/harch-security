@@ -348,6 +348,8 @@
 
   /* big display helpers */
   .display-1{font-family:var(--font-display);font-weight:500;font-size:var(--text-hero);line-height:1.02;letter-spacing:-0.025em;text-wrap:balance}
+  /* product-hero scale for the visual variant (headline beside a machine) */
+  .display-1-paired{font-family:var(--font-display);font-weight:500;font-size:clamp(2.2rem,3.6vw,3.4rem);line-height:1.06;letter-spacing:-0.02em;text-wrap:balance}
   .display-2{font-family:var(--font-display);font-weight:500;font-size:var(--text-h1);line-height:1.06;letter-spacing:-0.02em;text-wrap:balance}
   .display-3{font-family:var(--font-display);font-weight:500;font-size:var(--text-h2);line-height:1.12;letter-spacing:-0.015em;text-wrap:balance}
   .muted{color:var(--color-ink-3)}
@@ -390,6 +392,20 @@
   .is-in .segbar{width:var(--w)}
   @media (prefers-reduced-motion:reduce){.segbar{width:var(--w)!important}}
   .segfill-segments{background-image:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 8px)}
+
+  /* tone-aware header (chantier 128) — flips to night over dark sections */
+  .site-header{transition:background-color .35s var(--ease-harch),border-color .35s var(--ease-harch),color .35s var(--ease-harch)}
+  .site-header[data-tone="night"]{background:color-mix(in srgb,var(--color-night) 94%,transparent);border-color:var(--color-nline)}
+  .site-header[data-tone="night"] .nav-link{color:var(--color-cream-2)}
+  .site-header[data-tone="night"] .nav-link:hover,
+  .site-header[data-tone="night"] .nav-link[aria-current="page"]{color:var(--color-cream)}
+  .site-header[data-tone="night"] .nav-dot{background:var(--color-acid-night)}
+  .site-header[data-tone="night"] .nav-bar{background:var(--color-cream)}
+  @media (prefers-reduced-motion:reduce){.site-header{transition:none}}
+
+  /* live mark — the 9 cells sweep once on mount */
+  html.js .live-mark .lm-cell{animation:h-blink 1.3s var(--ease-harch) 2;animation-delay:var(--sd,0ms)}
+  @media (prefers-reduced-motion:reduce){html.js .live-mark .lm-cell{animation:none}}
 }
 
 /* --------------------------------------------------------------------------

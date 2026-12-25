@@ -4,6 +4,13 @@ import { useRef } from "react";
 import { Reveal } from "@/components/reveal";
 import { useAutoAdvance, AdvanceBar } from "@/components/fx/auto-advance";
 
+/* The kill chain — how one flaw becomes a story.
+   The route is a stepped circuit (pixel-trace aesthetic); probes travel it
+   continuously; per step the corner brackets MOVE to the node that matters,
+   the flaw at the API ignites into a red pixel-scatter, and the callout chips
+   swap. A four-column stepper (desktop) auto-advances with a progress bar.
+   Illustrative; Meridian is a fictional target. */
+
 /* ---------------------------------------------------------------- data -- */
 
 const NODES = [
@@ -14,16 +21,17 @@ const NODES = [
   { id: 4, label: "Data", x: 940, y: 168, note: "customer orders — PII" },
 ];
 
-const PATH_D =
-  "M 80 168 C 150 168 230 106 300 106 C 370 106 450 168 520 168 C 590 168 670 106 740 106 C 810 106 890 168 940 168";
+/* stepped circuit route — the trace an attacker's packets follow */
+const PATH_D = "M 80 168 H 190 V 106 H 410 V 168 H 630 V 106 H 840 V 168 H 940";
 
 type Step = {
   n: string;
   title: string;
   text: string;
   active: number[]; // highlighted nodes
+  bracket: number; // node the corner brackets frame
   artifact: "curl" | "fix" | "impact" | null;
-  callouts: [string, string][]; // swapping chips under the map
+  callouts: [string, string][];
 };
 
 const STEPS: Step[] = [
@@ -32,6 +40,7 @@ const STEPS: Step[] = [
     title: "The way in",
     text: "The agent tries your application from the outside, exactly like a real attacker — no credentials, no inside knowledge. It walks the checkout flow and finds a door the team forgot to close.",
     active: [0, 1, 2],
+    bracket: 1,
     artifact: null,
     callouts: [
       ["target", "checkout.meridian.shop"],
@@ -44,6 +53,7 @@ const STEPS: Step[] = [
     title: "The proof",
     text: "Any logged-in user could read any tenant's order history. The agent proves it with two sessions and records the exact requests — the finding lands with evidence, not a hunch.",
     active: [2],
+    bracket: 2,
     artifact: "curl",
     callouts: [
       ["request", "GET /api/v1/orders/1043"],
@@ -56,6 +66,7 @@ const STEPS: Step[] = [
     title: "What's at risk",
     text: "That open door reaches every customer's order — names, addresses, payment history. Reach decides priority: this one goes to the top of the queue, not into a backlog of counters.",
     active: [3, 4],
+    bracket: 4,
     artifact: "impact",
     callouts: [
       ["reaches", "every tenant's order history"],
@@ -68,12 +79,12 @@ const STEPS: Step[] = [
     title: "Where to fix it",
     text: "The missing check was written in src/api/orders.ts:41 and merged in PR #482. The fix names the line, the change that introduced it — and the retest that closes the finding once merged.",
     active: [3],
+    bracket: 3,
     artifact: "fix",
     callouts: [
       ["written in", "src/api/orders.ts:41"],
       ["merged in", "PR #482"],
-      ["served by", "ECS task checkout-7f3b"],
-      ["declared in", "terraform/checkout.tf"],
+      ["closed by", "the retest, not a word"],
     ],
   },
 ];
@@ -81,6 +92,53 @@ const STEPS: Step[] = [
 const STEP_MS = 7000;
 
 /* -------------------------------------------------------------- pieces -- */
+
+/* the moving corner brackets — four L-marks framing the node that matters */
+function Brackets({ target }: { target: number }) {
+  const nd = NODES[target];
+  const h = 34;
+  const arm = 12;
+  const corners = [
+    `M ${-h} ${-h + arm} V ${-h} H ${-h + arm}`,
+    `M ${h - arm} ${-h} H ${h} V ${-h + arm}`,
+    `M ${h} ${h - arm} V ${h} H ${h - arm}`,
+    `M ${-h + arm} ${h} H ${-h} V ${h - arm}`,
+  ];
+  return (
+    <g
+      style={{
+        transform: `translate(${nd.x}px, ${nd.y}px)`,
+        transition: "transform .6s cubic-bezier(.32,.72,0,1)",
+      }}
+    >
+      {corners.map((d, i) => (
+        <path key={i} d={d} fill="none" stroke="#d4f34a" strokeWidth="1.6" strokeLinecap="square" />
+      ))}
+    </g>
+  );
+}
+
+/* the flaw ignition — red pixel-scatter around the API node */
+function FlawScatter({ on }: { on: boolean }) {
+  const pts: [number, number, number][] = [
+    [12, -28, 5], [-20, -16, 4], [26, -10, 5], [-28, 14, 4], [18, 26, 5], [-8, 32, 4],
+  ];
+  return (
+    <g opacity={on ? 1 : 0} style={{ transition: "opacity .5s" }}>
+      {pts.map(([dx, dy, s], i) => (
+        <rect
+          key={i}
+          x={520 + dx}
+          y={168 + dy}
+          width={s}
+          height={s}
+          fill="#e08585"
+          opacity=".92"
+        />
+      ))}
+    </g>
+  );
+}
 
 function Diagram({ step }: { step: number }) {
   const active = STEPS[step].active;
@@ -96,26 +154,26 @@ function Diagram({ step }: { step: number }) {
     >
       <defs>
         <radialGradient id="kc-breach" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#e08585" stopOpacity=".55" />
+          <stop offset="0%" stopColor="#e08585" stopOpacity=".5" />
           <stop offset="100%" stopColor="#e08585" stopOpacity="0" />
         </radialGradient>
         <radialGradient id="kc-vault" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#d4f34a" stopOpacity=".5" />
+          <stop offset="0%" stopColor="#d4f34a" stopOpacity=".45" />
           <stop offset="100%" stopColor="#d4f34a" stopOpacity="0" />
         </radialGradient>
       </defs>
 
-      {/* base path */}
+      {/* base trace */}
       <path d={PATH_D} fill="none" stroke="#333028" strokeWidth="1.5" />
-      <path d={PATH_D} fill="none" stroke="#4a453d" strokeWidth="1.5" strokeDasharray="2 5" opacity={0.6} />
 
-      {/* breach glow at the API node — the moment the flaw pays off */}
-      <circle cx={520} cy={168} r="74" fill="url(#kc-breach)" opacity={glowOn ? 1 : 0} style={{ transition: "opacity .6s" }} />
+      {/* breach glow + flaw ignition at the API node */}
+      <circle cx={520} cy={168} r="72" fill="url(#kc-breach)" opacity={glowOn ? 1 : 0} style={{ transition: "opacity .6s" }} />
+      <FlawScatter on={glowOn} />
 
       {/* vault breathing at the data node */}
-      <circle cx={940} cy={168} r="70" fill="url(#kc-vault)" opacity={vaultOn ? undefined : 0} style={{ transition: "opacity .6s" }} className={vaultOn ? "h-breathe" : ""} />
+      <circle cx={940} cy={168} r="66" fill="url(#kc-vault)" opacity={vaultOn ? undefined : 0} style={{ transition: "opacity .6s" }} className={vaultOn ? "h-breathe" : ""} />
 
-      {/* packets — lead with glow + two trails */}
+      {/* probes — lead with glow + two trailing packets */}
       <circle r="4.5" fill="#d4f34a" className="probe">
         <animateMotion dur="7.5s" repeatCount="indefinite" path={PATH_D} />
       </circle>
@@ -128,6 +186,9 @@ function Diagram({ step }: { step: number }) {
       <circle r="10" fill="none" stroke="#d4f34a" strokeWidth="1" opacity="0.35">
         <animateMotion dur="7.5s" repeatCount="indefinite" path={PATH_D} />
       </circle>
+
+      {/* the moving brackets — they follow the story */}
+      <Brackets target={STEPS[step].bracket} />
 
       {NODES.map((nd) => {
         const below = nd.y > 137;
@@ -144,7 +205,7 @@ function Diagram({ step }: { step: number }) {
               cy={nd.y}
               r="26"
               fill="#1b1917"
-              stroke={activeNow ? "#d4f34a" : "#7a756b"}
+              stroke={activeNow ? "#d4f34a" : "#8a8478"}
               strokeWidth={activeNow ? "1.6" : "1.1"}
               style={{ transition: "stroke .45s cubic-bezier(.32,.72,0,1)" }}
             />
@@ -250,7 +311,7 @@ function DiagramMobile({ step }: { step: number }) {
 function Callouts({ step }: { step: number }) {
   const chips = STEPS[step].callouts;
   return (
-    <div className="flex flex-wrap gap-2 min-h-[30px] mt-1" aria-hidden="true">
+    <div className="flex flex-wrap gap-2 min-h-[30px] mt-1 justify-center" aria-hidden="true">
       {chips.map(([label, value], i) => (
         <span
           key={`${step}-${label}`}
@@ -346,14 +407,47 @@ export function KillChain() {
               <DiagramMobile step={step} />
             </div>
             {/* swapping callouts */}
-            <div className="mt-4 pt-4 border-t border-nline hidden md:flex md:justify-center">
+            <div className="mt-4 pt-4 border-t border-nline hidden md:block">
               <Callouts step={step} />
             </div>
           </div>
         </Reveal>
 
-        {/* stepper */}
-        <Reveal delay={200} className="mt-10 grid lg:grid-cols-[1fr_1.1fr] gap-8 items-start">
+        {/* four-column stepper — desktop */}
+        <Reveal delay={180} className="mt-10 hidden md:block">
+          <div role="tablist" aria-label="Finding story steps" className="grid grid-cols-4 gap-px bg-nline border border-nline rounded-[3px] overflow-hidden">
+            {STEPS.map((s, i) => (
+              <button
+                key={s.n}
+                role="tab"
+                aria-selected={step === i}
+                onClick={() => select(i)}
+                className={`relative text-left px-5 py-4 transition-colors duration-300 overflow-hidden ${
+                  step === i ? "bg-night-2" : "bg-night hover:bg-night-2/60"
+                }`}
+              >
+                <AdvanceBar active={step === i} pinned={pinned} inView={inView} interval={STEP_MS} color="var(--color-acid-night)" className="top-0" />
+                <span className={`font-mono text-[0.75rem] ${step === i ? "text-acid-night" : "text-cream-3"}`}>{s.n}</span>
+                <span className={`block font-display text-[1.0625rem] mt-1.5 ${step === i ? "text-cream" : "text-cream-2"}`}>
+                  {s.title}
+                </span>
+                <span
+                  className={`block text-[0.8125rem] mt-1 leading-relaxed transition-all duration-300 ${
+                    step === i ? "text-cream-2 max-h-40" : "text-cream-3/70 max-h-0 overflow-hidden"
+                  }`}
+                >
+                  {s.text}
+                </span>
+              </button>
+            ))}
+          </div>
+          <p className="mt-3 font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-cream-3/70">
+            {pinned ? "auto-play paused — click another step to keep it pinned" : "advancing on its own — click a step to pin it"}
+          </p>
+        </Reveal>
+
+        {/* vertical stepper — mobile */}
+        <Reveal delay={180} className="mt-10 md:hidden">
           <div role="tablist" aria-label="Finding story steps" className="flex flex-col gap-1.5">
             {STEPS.map((s, i) => (
               <button
@@ -361,15 +455,13 @@ export function KillChain() {
                 role="tab"
                 aria-selected={step === i}
                 onClick={() => select(i)}
-                className={`relative flex items-start gap-4 text-left px-4 sm:px-5 py-4 border rounded-[3px] transition-all duration-300 overflow-hidden ${
+                className={`relative flex items-start gap-4 text-left px-4 py-4 border rounded-[3px] transition-all duration-300 overflow-hidden ${
                   step === i
                     ? "border-acid-night/60 bg-night-2"
                     : "border-nline bg-night/40 hover:border-nline-2"
                 }`}
               >
-                <span
-                  className={`font-mono text-[0.8125rem] mt-0.5 ${step === i ? "text-acid-night" : "text-cream-3"}`}
-                >
+                <span className={`font-mono text-[0.8125rem] mt-0.5 ${step === i ? "text-acid-night" : "text-cream-3"}`}>
                   {s.n}
                 </span>
                 <span>
@@ -387,11 +479,11 @@ export function KillChain() {
                 <AdvanceBar active={step === i} pinned={pinned} inView={inView} interval={STEP_MS} color="var(--color-acid-night)" />
               </button>
             ))}
-            <p className="pl-4 font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-cream-3/70">
-              {pinned ? "auto-play paused — click another step to keep it pinned" : "advancing on its own — click a step to pin it"}
-            </p>
           </div>
+        </Reveal>
 
+        {/* the artifact — what the step produces */}
+        <Reveal delay={220} className="mt-10 max-w-4xl">
           <div className="panel !bg-night-2 !border-nline rounded-[3px] p-6 sm:p-8 min-h-[240px]" key={step}>
             <span className="h-pop block">
               <Artifact kind={STEPS[step].artifact} />

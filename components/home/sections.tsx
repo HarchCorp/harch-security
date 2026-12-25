@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { Btn, Chip, ArrowRight } from "@/components/ui";
 import { Corners } from "@/components/fx/corners";
+import { MiniTermCover } from "@/components/mocks/mini-term";
 import { WRITING } from "@/lib/content/articles";
 import { SITE } from "@/lib/site";
 
@@ -89,30 +90,6 @@ export function StatusStrip() {
 }
 
 /* ---------------------------------------------------------- lab notes -- */
-
-/* tiny terminal covers for the compact cards — two typed lines each */
-function MiniTermCover({ lines, label }: { lines: [string, string]; label: string }) {
-  return (
-    <div className="night rounded-[3px] border border-nline bg-night overflow-hidden mb-4">
-      <div className="flex items-center justify-between px-3 py-1.5 border-b border-nline">
-        <span className="flex gap-1.5" aria-hidden="true">
-          <i className="w-1.5 h-1.5 rounded-full bg-nline-2" />
-          <i className="w-1.5 h-1.5 rounded-full bg-nline-2" />
-          <i className="w-1.5 h-1.5 rounded-full bg-acid-night/70" />
-        </span>
-        <span className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-cream-2">{label}</span>
-      </div>
-      <div className="px-3 py-2.5 font-mono text-[0.5625rem] leading-[2]">
-        <p className="h-type-loop text-acid-night" style={{ "--d": "200ms", "--tdur": "0.8s" } as React.CSSProperties}>
-          ▸ {lines[0]}
-        </p>
-        <p className="h-type-loop text-cream-2" style={{ "--d": "640ms", "--tdur": "0.8s" } as React.CSSProperties}>
-          {"  "}{lines[1]}
-        </p>
-      </div>
-    </div>
-  );
-}
 
 /* the honest bar — a diagram of the standard, not a scoreboard */
 const FUNNEL = [

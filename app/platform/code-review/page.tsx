@@ -9,12 +9,22 @@ import {
   ClosingCta,
   FaqBlock,
 } from "@/components/page";
+import { Tour, type TourItem } from "@/components/platform/tour";
 import { Chip, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
+import { PrReview } from "@/components/mocks/pr-review";
+import { Terminal } from "@/components/mocks/terminal";
 import continuousPentesting from "@/lib/content/articles/continuous-pentesting";
 import aiPenetrationTesting from "@/lib/content/articles/ai-penetration-testing";
 import dependencyConfusion from "@/lib/content/articles/dependency-confusion";
 import type { ArticleData } from "@/lib/types";
+
+/* ============================================================================
+   /platform/code-review — every pull request, read like an attacker.
+   Hero: the pull-request window with the comment on the line. Then the tour:
+   three stops from the diff to the gate. Every mock below is illustrative;
+   Meridian is a fictional target.
+   ========================================================================== */
 
 export const metadata: Metadata = {
   title: "Continuous code review",
@@ -93,6 +103,66 @@ const FAQ = [
   },
 ];
 
+/* ------------------------------------------------- the tour — three stops -- */
+
+const TOUR: TourItem[] = [
+  {
+    id: "review-pr",
+    label: "Every merge, checked",
+    h3: "Every merge, checked.",
+    blurb:
+      "The review is designed to run on open and on every push — the same offensive rules that drive the pentests, pointed at the diff. Findings don't survive stale reviews.",
+    explore: "/guides/continuous-pentesting",
+    chip: "REVIEW — PR #491",
+    mock: <PrReview />,
+  },
+  {
+    id: "review-comment",
+    label: "The comment on the line",
+    h3: "The comment on the line.",
+    blurb:
+      "Not at the file, not at the repo — at the line that opens the door, with the why in plain words and the fix drafted beside it. Your engineer reviews the suggestion in seconds.",
+    explore: "/platform/white-box",
+    chip: "REVIEW — LINE COMMENT",
+    mock: (
+      <Terminal
+        title="harch review — meridian/billing #491"
+        lines={[
+          { t: "cmd", text: "harch review --pr meridian/billing#491" },
+          { t: "out", text: "diff parsed — src/routes/invoices.ts · +12 −4" },
+          { t: "out", text: "new route traced: getInvoicePdf(req, res) → db.invoice.findUnique" },
+          { t: "err", text: "line 42 — invoice fetched by id alone · orgId never checked" },
+          { t: "dim", text: "any signed-in tenant can download another tenant's invoice" },
+          { t: "ok", text: "comment placed on line 42 · fix drafted · merge held" },
+        ]}
+      />
+    ),
+  },
+  {
+    id: "review-gate",
+    label: "Held until fixed",
+    h3: "Held until fixed.",
+    blurb:
+      "The gate re-runs the finding against the staged build. It passes when the wrong tenant gets a 403 — not when someone clicks resolved. Waivers need a written reason and stay visible forever.",
+    explore: "/contact",
+    chip: "REVIEW — GATE REPLAY",
+    mock: (
+      <Terminal
+        title="harch gate — meridian/billing #491"
+        lines={[
+          { t: "cmd", text: "harch gate status --pr meridian/billing#491" },
+          { t: "err", text: "gate: HOLD — 01 finding open on src/routes/invoices.ts:42" },
+          { t: "dim", text: "fix pushed — where: { id: req.params.id, orgId: req.org.id }" },
+          { t: "cmd", text: "harch gate replay --pr meridian/billing#491" },
+          { t: "out", text: "replaying the finding against the staged build…" },
+          { t: "ok", text: "wrong tenant now gets 403 — the check holds" },
+          { t: "ok", text: "gate: PASS · merge allowed · waiver: none" },
+        ]}
+      />
+    ),
+  },
+];
+
 /* ----------------------------------------------------------------- page -- */
 
 export default function CodeReviewPage() {
@@ -108,7 +178,31 @@ export default function CodeReviewPage() {
           label: "Planned",
           note: "Merge review ships after the attack engine and white-box correlation.",
         }}
+        visual={<PrReview />}
       />
+
+      {/* the window — the review as it lands on the pull request */}
+
+      {/* the tour — three stops from diff to gate */}
+      <section className="bg-paper-2 hairline-b">
+        <div className="container-h py-section">
+          <SectionHead
+            kicker="The review — diff to gate"
+            title="One pull request,"
+            accent="held stop by stop."
+            sub="Planned once the core loop proves out — the review as it is designed: the diff read like an attacker, the comment on the line, the gate that waits."
+          />
+          <Reveal className="mb-10 -mt-4">
+            <p className="flex flex-wrap items-center gap-3">
+              <Chip tone="neutral">Planned — cohort 01</Chip>
+              <span className="font-mono text-[0.6875rem] tracking-[0.08em] uppercase text-ink-3">
+                every window below illustrates the design — Meridian is a fictional target
+              </span>
+            </p>
+          </Reveal>
+          <Tour items={TOUR} />
+        </div>
+      </section>
 
       {/* A — how review works */}
       <section className="bg-paper hairline-b">

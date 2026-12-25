@@ -15,6 +15,7 @@ export function PageHero({
   ctas,
   status,
   aside,
+  visual,
 }: {
   kicker: string;
   title: string;
@@ -23,7 +24,57 @@ export function PageHero({
   ctas?: ReactNode;
   status?: { tone: "ok" | "high" | "neutral"; label: string; note: string };
   aside?: ReactNode;
+  /** optional hero mock rendered beside the headline (stacks on mobile) */
+  visual?: ReactNode;
 }) {
+  if (visual) {
+    return (
+      <section className="bg-dots-paper hairline-b relative overflow-hidden">
+        <div className="container-h relative pt-12 lg:pt-16 pb-10 lg:pb-12">
+          <div className="grid lg:grid-cols-[1fr_1.35fr] gap-12 lg:gap-14 items-center">
+            <div className="max-w-3xl">
+              <Reveal>
+                <p className="kicker mb-6">{kicker}</p>
+              </Reveal>
+              <Reveal delay={60}>
+                <h1 className="display-1-paired">
+                  {title}
+                  {titleAccent && (
+                    <>
+                      <br />
+                      <span className="text-[#44403a]">{titleAccent}</span>
+                    </>
+                  )}
+                </h1>
+              </Reveal>
+              <Reveal delay={140}>
+                <p className="mt-7 text-[1.0625rem] leading-[1.65] text-ink-2 max-w-2xl">{sub}</p>
+              </Reveal>
+              {status && (
+                <Reveal delay={200}>
+                  <div className="mt-8 flex flex-wrap items-center gap-3">
+                    <Chip tone={status.tone}>{status.label}</Chip>
+                    <span className="text-small muted">{status.note}</span>
+                  </div>
+                </Reveal>
+              )}
+              {ctas && (
+                <Reveal delay={220}>
+                  <div className="mt-9 flex flex-wrap gap-4">{ctas}</div>
+                </Reveal>
+              )}
+            </div>
+            <Reveal delay={180} className="min-w-0">
+              {visual}
+              <p className="mt-3 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3 text-right">
+                Illustrative — Meridian is a fictional target
+              </p>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+    );
+  }
   return (
     <section className="bg-dots-paper hairline-b">
       <div className="container-h pt-16 lg:pt-24 pb-14 lg:pb-20">

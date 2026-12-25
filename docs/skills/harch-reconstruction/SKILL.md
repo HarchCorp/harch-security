@@ -1,0 +1,175 @@
+---
+name: harch-reconstruction
+description: The permanent mission skill for reconstructing a world-class security-company frontend experience for Harch Security (harchsecurity.tech), reverse-engineering behavioral references with a real browser, and shipping signed, verified releases. Use for ANY work on the Harch v2 site: design, components, motion, QA, deployment.
+---
+
+# Harch Frontend Reconstruction — Mission Skill
+
+This skill preserves everything learned on the mission to bring Harch's frontend to the
+experience level of the best security-company sites on the web. Read it before touching
+`harch-security-repo`. Keep it updated with every finding.
+
+## 1. The mission
+
+Reference class: trident.security (studied live, with a real browser, behaviorally).
+Goal: Harch must deliver the same class of visual excitement, interface realism, motion
+quality and interaction craft — while remaining 100% Harch.
+
+**Non-negotiables:**
+- Harch logo, paper/ink/acid palette, Archivo / Space Grotesk / IBM Plex Mono type system.
+- Honesty: no invented customers, benchmarks, certifications, integrations or numbers.
+  All product interfaces are ILLUSTRATIVE, labeled "Meridian is a fictional target".
+  Comparative charts are forbidden until defensible in public — use protocol diagrams
+  ("The Bar") instead of scoreboards.
+- No copying of reference assets, copy, or branding. Patterns yes; pixels and words no.
+- Accessibility floor: keyboard operable, focus-visible, prefers-reduced-motion paths,
+  no-JS visibility, contrast, aria roles on all tabs/accordions/menus.
+
+## 2. Brand tokens (from globals.css — source of truth)
+
+Paper `#f6f4ef` / paper-2 `#efede6` / paper-3 `#e7e4db` · Ink `#1a1815` / ink-2 `#4a453d` /
+ink-3 `#6f6a60` · Hairline `#d8d4c8` / hairline-2 `#c4bfaf` · Acid `#b5e02e` (acid-2 hover
+`#a4cf28`, acid-night `#d4f34a`) · Night `#151412` / night-2 `#1b1917` / night-3 `#222019` /
+nline `#333028` · Cream `#f3f1ec` / cream-2 `#c9c4b8` / cream-3 `#948e83` ·
+ok `#2e7d4f`/`#7dcaa1` · warn `#a8681f`/`#e0a35c` · err `#b03a2e`/`#e08585`.
+Ease: `--ease-harch: cubic-bezier(.32,.72,0,1)`. Display: Space Grotesk. Body: Archivo.
+Labels/UI: IBM Plex Mono (uppercase, tracking .08–.14em).
+
+## 3. Tooling (this environment — do not install redundant tools)
+
+- **Real browser**: `agent-browser` (playwright-backed CLI) — open/hover/click/scroll/
+  screenshot/set viewport/record video/eval JS. Already installed. This replaces
+  Playwright-MCP (a desktop-MCP product) and browser-use (needs LLM keys).
+- **REA-Web skills** studied from https://github.com/Atharvsinh-codez/REA-Web — methodology
+  adopted (below). Its Context.dev capture step is NOT needed here: agent-browser + DOM
+  extraction + VLM covers it with strictly more capability (real interaction, not snapshots).
+- **VLM review**: `z-ai vision -p "<prompt>" -i <img>` for design QA of captures.
+- **Video analysis** (optional): record with `agent-browser record`, analyze via
+  video-understand skill.
+- Dev server: `cd harch-security-repo && npm run dev` (port 3000, detached with setsid).
+  Preview check: `node skills/fullstack-dev/scripts/preview-check.mjs --log <log>`.
+
+## 4. Methodology (from REA-Web + anthropic frontend-design, adapted)
+
+### 4.1 Investigation — discover BEHAVIOR, not looks
+For every page of a reference: open at 1440×900 AND 390×844. Scroll in ~700px steps,
+capturing each state. Hover every nav item, button, card. Click every tab, stepper,
+accordion. Screenshot every state change. Extract computed reality with
+`agent-browser eval`:
+- All `@keyframes` + animation names in use: walk `document.styleSheets`.
+- `:root` custom properties (design tokens).
+- Elements with `animation`/`transition` inline + their computed timing.
+Record a table per page: `Showcase | Pattern | States | Trigger | Auto-plays | Source`.
+
+### 4.2 Motion spec — one row per distinct animation
+`Animation | Elements | Trigger | From→To | Duration | Stagger | Easing | Repeats | Source`
+Rules: cheapest tool that works (CSS keyframes > IO class toggle > rAF); visible by
+default (gate on `html.js`); reveals fire once; end state = resting layout; animate
+transform/opacity only; stagger 30–110ms; loops pause when offscreen (IO); every row has
+a reduced-motion path.
+
+### 4.3 Micro-interaction state table — per element type
+`Element | Rest | Hover | Press | Focus-visible | Source`. CSS transitions only (retarget),
+never `transition: all`, never animate layout props; hover gated on
+`@media (hover:hover) and (pointer:fine)`; focus rings instant.
+
+### 4.4 Showcase rule
+If a visitor can operate it on the reference, it must operate on Harch (real DOM, ARIA,
+keyboard). Product "screens" are simulated interfaces built from real DOM (never images,
+never videos): window chrome, sidebars, rows, chips, dials, diffs, terminals.
+
+### 4.5 Design discipline (frontend-design skill)
+Spend boldness in ONE place per page. Motion that answers action beats ambient noise.
+Copy: active voice, CTAs name the action, one vocabulary everywhere. Self-critique from
+screenshots ("remove one accessory"). Numbered markers only for true sequences.
+Note: Harch's paper/ink/acid + mono-label system predates this mission and is pinned by
+the client — it stays even where it resembles a "default look".
+
+## 5. Harch component library (chantier 127+ — reuse before building)
+
+- `components/fx/`: `Corners` (4 corner pixels, --pxc color), `Scramble` (hover/view
+  resolve), `useAutoAdvance` + `AdvanceBar` (step machine with pin-on-click, progress bar),
+  `useTypewriter`, `useMotionOK`.
+- `components/mocks/`: `ConsoleApp` (full simulated product window), `Terminal`,
+  `FindingDetail`, `ScanReport`, `PrReview`, `CloudGraph` — all "real software" DOM mocks.
+- CSS motion helpers in globals.css: `.h-rise/.h-pop/.h-swap/.h-ripple/.h-ping/.h-blink/
+  .h-breathe/.h-float/.h-comet/.h-marquee/.h-type(-loop)/.h-glint/.h-advance/.h-segfill`,
+  `.segbar`, `.h-underline`, `.nav-ul`, `.fx-wipe`, `.px-corner`, `.draw-line`.
+- Shared layout: `PageHero/SectionHead/FeatureGrid/CrossLinker/ClosingCta/FaqBlock` in
+  `components/page.tsx`; `Reveal` in components/reveal.tsx.
+
+## 6. QA gates (all must pass before any commit)
+
+1. `npx tsc --noEmit` — zero errors.
+2. `npm run build` — zero errors, all routes static.
+3. `python3 scripts/e2e_v2_production.py http://127.0.0.1:3100` after `next start -p 3100`
+   — 0 failures (Vercel-only redirects exempt).
+4. Browser QA on BOTH viewports (1440×900, 390×844): console errors, hydration errors
+   (fresh console count = 0), no horizontal overflow, mega-menu + accordions operable.
+5. VLM design review of key-region captures; findings classified blocking/should-fix/note;
+   each finding needs location + evidence. Fix and re-capture until clean.
+6. Compare against reference captures at matching viewports; list gaps; fix top gaps.
+
+## 7. Deployment workflow (never change it)
+
+Git identity: `Vitalcheffe <amineharchelkorane5@gmail.com>`, 100% commits GPG-signed.
+Signing: `export GNUPGHOME=/home/z/my-project/.gnupg` and
+`git config gpg.program ".../scripts/gpg-wrapper.sh"` (key 61036C13AF34C84F, verify
+"Good signature"). Push:
+`git push https://<PAT>@github.com/HarchCorp/harch-security.git main`
+Then poll `api.github.com/repos/HarchCorp/harch-security/commits/<sha>/status` until both
+Vercel projects report success; verify the new build live (marker grep on the deployment
+URL). Prod domain harchsecurity.tech must be attached in Vercel project settings by the
+owner (external action — remind if still 404).
+
+## 8. Reference behavior notes (live-browser findings)
+
+Homepage behavior, confirmed live at 1440×900 (Dec 2026 session):
+- Announcement bar: two mirrored canvas waves scroll pixel-dither bands in 6 blues; center
+  text + "READ THE LAUNCH" mono CTA. Marquee-free — the wave IS the motion.
+- Nav: hover opens a two-column mega panel after ~80ms intent; underline animates with
+  steps(); panel has pixel icon rows (7×7 bitmaps) + right context column (sample-report
+  doc art with pop-in rows + blinking cursor); footer link inside panel.
+- Hero: pixel-art ocean canvas (2560px art, dither bands at per-band speeds, glint sprite
+  every 8s) + FULL simulated SaaS window (navy sidebar: active item highlight, in-flight
+  runs with 4-segment progress bars, "3 found" red signal bars; light main: greeting,
+  coverage chips, open-findings card with stacked severity bar + self-drawing SVG
+  sparkline + date axis; right rail: scans/PRs/fixes cards; "Fix these first" list with
+  severity sparkbars) + floating stat cards with corner pixels + CVSS ring.
+- Kill chain: isometric pixel route image; lit-flaw mask fades in; breach glow radial;
+  breathing vault; 3 offset-path packets (lead+2 trails, 4.6s); callout chips pop per step;
+  4-step stepper auto-advances (~7s) and drives phases.
+- Runs: 5-row accordion auto-advances with bottom progress bar; right pipeline SVG:
+  actors→hub (ripple rings)→surface trays; per-step path draw + comet + outcome card rows
+  staggering 90ms apart; terminal variant types an MCP transcript.
+- Bench chart: segmented 6px/8px repeating-gradient bars; winner row inset accent.
+- Trust: certificate SVG with dashed strokes self-drawing (900ms), glint sweep ×2,
+  blink/shake micro-anims on data points.
+- Footer: terminal-tree link columns with scramble-on-hover; giant pixel wordmark at base;
+  "Ask AI about Trident" tiles with prefilled prompts; SOC 2 chip; BACK TO TOP.
+- Motion system: NO animation libraries at all — CSS keyframes + IO + rAF canvas + SMIL.
+  Workhorse easing cubic-bezier(.32,.72,0,1) (identical philosophy to --ease-harch).
+  Reveal = opacity 0 + 16px rise, once, staggered 80–180ms.
+- /attack page: 4-row accordion with 7s top advance bar auto-cycling; each row opens a
+  full mock (finding detail w/ CVSS dial + reproduction steps + curl; scan report w/ delta
+  tiles New/Fixed/Still there/Came back; GitHub PR diff w/ bot comment + commit buttons;
+  cloud node graph w/ active borders + hop chips); 01/04 pager with prev/next.
+- Mobile (390): hero app mock collapses sidebar; kill chain becomes vertical numbered
+  timeline; menus become sheet with grouped accordions.
+
+(This section is extended as new investigation rounds happen. Full page-by-page data in
+docs/design/trident-behavior-notes.md in the repo.)
+
+## 9. Known traps (do not re-learn these)
+
+- Hydration: never read `document`/`window` during render in client components (AdvanceBar
+  learned this). `<html>` needs `suppressHydrationWarning` (js-class injection script).
+- agent-browser `eval` dispatchEvent does NOT trigger React hover handlers — use
+  `agent-browser hover @ref` from a snapshot, or real `find text X hover`.
+- Smooth-scroll (CSS `scroll-behavior`) breaks programmatic scrollIntoView captures —
+  set `document.documentElement.style.scrollBehavior='auto'` before scripted scrolls.
+- VLM sometimes answers with code instead of analysis — re-prompt or simplify the image.
+- Screenshots of the reference live in `/home/z/my-project/qa-trident-ref/` (NOT in the
+  public repo — no competitor imagery on GitHub). Text notes only in the repo.
+- Console buffer accumulates across reloads: `agent-browser console --clear` before
+  counting fresh errors.

@@ -9,12 +9,22 @@ import {
   ClosingCta,
   FaqBlock,
 } from "@/components/page";
+import { Tour, type TourItem } from "@/components/platform/tour";
 import { Chip, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
+import { CloudGraph } from "@/components/mocks/cloud-graph";
+import { Terminal } from "@/components/mocks/terminal";
 import cloudAttackPaths from "@/lib/content/articles/cloud-attack-paths";
 import choosingAnAiPentestVendor from "@/lib/content/articles/choosing-an-ai-pentest-vendor";
 import ssrfTheDoorToYourCloud from "@/lib/content/articles/ssrf-the-door-to-your-cloud";
 import type { ArticleData } from "@/lib/types";
+
+/* ============================================================================
+   /platform/cloud — the paths that reach your data.
+   Hero: the attack-path graph. Then the tour: three stops — the graph, the
+   ranking, the cut. Every mock below is illustrative; Meridian is a fictional
+   target.
+   ========================================================================== */
 
 export const metadata: Metadata = {
   title: "Cloud attack paths",
@@ -107,6 +117,65 @@ const NODE_H = 62;
 const NODE_Y = 56;
 const MID_Y = NODE_Y + NODE_H / 2;
 
+/* ------------------------------------------------- the tour — three stops -- */
+
+const TOUR: TourItem[] = [
+  {
+    id: "graph-map",
+    label: "One graph",
+    h3: "One graph.",
+    blurb:
+      "Attach one read-only role per account and the estate draws itself: exposure, identities, permissions and trusts, joined from live policy — not interviews. No agents deployed, no write access, ever.",
+    explore: "/guides/cloud-attack-paths",
+    chip: "CLOUD — ATTACK PATH",
+    mock: <CloudGraph />,
+  },
+  {
+    id: "graph-rank",
+    label: "Ranked by reach",
+    h3: "Ranked by reach.",
+    blurb:
+      "Alert counts change no decisions. Paths are ranked by what they actually reach — and the ones that pass through a proven finding from a live run move to the top of the queue.",
+    explore: "/platform/black-box",
+    chip: "CLOUD — RANKED PATHS",
+    mock: (
+      <Terminal
+        title="harch cloud — paths · meridian-prod"
+        lines={[
+          { t: "cmd", text: "harch cloud paths --rank --account meridian-prod" },
+          { t: "out", text: "03 paths reach sensitive data · drawn from live policy" },
+          { t: "err", text: "01 · internet → checkout-web → orders-api → deploy-role → exports bucket" },
+          { t: "dim", text: "     4 hops · crosses prod and ci · choke point: deploy-role" },
+          { t: "out", text: "02 · ci-runner → deploy-role → exports bucket · 3 hops" },
+          { t: "dim", text: "03 · internet → api.meridian.shop → orders-db · 3 hops" },
+          { t: "ok", text: "ranked by reach — one cut at deploy-role kills 02 of 03" },
+        ]}
+      />
+    ),
+  },
+  {
+    id: "graph-cut",
+    label: "Cut at the choke point",
+    h3: "Cut at the choke point.",
+    blurb:
+      "The cheapest cut that kills the route — that's the fix you're handed: an IAM or terraform diff your engineers merge. Harch proposes; you dispose. Nothing is ever applied to your cloud.",
+    explore: "/contact",
+    chip: "CLOUD — PROPOSED CUT",
+    mock: (
+      <Terminal
+        title="harch cloud — proposed cut · read-only"
+        lines={[
+          { t: "cmd", text: "harch cloud cut --path 01 --propose" },
+          { t: "out", text: "cheapest cut: deploy-role — one hop, kills 02 of 03 paths" },
+          { t: "out", text: "propose: scope the role to the ci account · drop the prod trust" },
+          { t: "out", text: "terraform/iam_roles.tf · +2 −6 — a diff your engineers merge" },
+          { t: "ok", text: "fix drafted, nothing applied — harch never writes to your cloud" },
+        ]}
+      />
+    ),
+  },
+];
+
 /* ----------------------------------------------------------------- page -- */
 
 export default function CloudPage() {
@@ -122,7 +191,31 @@ export default function CloudPage() {
           label: "Planned",
           note: "The cloud graph is designed; it ships after the core attack loop proves out.",
         }}
+        visual={<CloudGraph />}
       />
+
+      {/* the window — the graph as the console holds it */}
+
+      {/* the tour — three stops across the estate */}
+      <section className="bg-paper-2 hairline-b">
+        <div className="container-h py-section">
+          <SectionHead
+            kicker="The graph — three stops"
+            title="The estate, drawn as routes —"
+            accent="read-only, ranked, cut."
+            sub="Planned after the core attack loop proves out. Three stops through the design: the graph, the ranking, the cut."
+          />
+          <Reveal className="mb-10 -mt-4">
+            <p className="flex flex-wrap items-center gap-3">
+              <Chip tone="neutral">Planned — cohort 01</Chip>
+              <span className="font-mono text-[0.6875rem] tracking-[0.08em] uppercase text-ink-3">
+                every window below illustrates the design — Meridian is a fictional target
+              </span>
+            </p>
+          </Reveal>
+          <Tour items={TOUR} />
+        </div>
+      </section>
 
       {/* A — why paths */}
       <section className="bg-paper hairline-b">

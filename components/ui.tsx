@@ -44,8 +44,14 @@ export function Signal({
   );
 }
 
-/* Full lockup — mark + wordmark drawn from the brand SVG */
-export function Lockup({ tone = "ink", height = 30, className = "" }: { tone?: "ink" | "cream"; height?: number; className?: string }) {
+/* Full lockup — mark + wordmark drawn from the brand SVG.
+   `live`: the 9 cells sweep once on mount (nav only — not ambient). */
+export function Lockup({ tone = "ink", height = 30, className = "", live = false }: { tone?: "ink" | "cream"; height?: number; className?: string; live?: boolean }) {
+  const cells: [number, number][] = [
+    [7, 7], [16, 7], [25, 7],
+    [7, 16], [16, 16], [25, 16],
+    [7, 25], [16, 25], [25, 25],
+  ];
   return (
     <svg
       viewBox="0 0 156.3 32"
@@ -59,14 +65,18 @@ export function Lockup({ tone = "ink", height = 30, className = "" }: { tone?: "
         <circle cx="16" cy="7" r="1.7" />
         <circle cx="16" cy="25" r="1.7" />
       </g>
-      <g fill={tone === "cream" ? "#f3f1ec" : "#1a1815"}>
-        <circle cx="7" cy="7" r="2.8" />
-        <circle cx="25" cy="7" r="2.8" />
-        <circle cx="7" cy="16" r="2.8" />
-        <circle cx="16" cy="16" r="2.8" />
-        <circle cx="25" cy="16" r="2.8" />
-        <circle cx="7" cy="25" r="2.8" />
-        <circle cx="25" cy="25" r="2.8" />
+      <g fill={tone === "cream" ? "#f3f1ec" : "#1a1815"} className={live ? "live-mark" : undefined}>
+        {cells.map(([cx, cy], i) => (
+          <circle
+            key={`${cx}-${cy}`}
+            className={cx === 16 && (cy === 7 || cy === 25) ? undefined : "lm-cell"}
+            cx={cx}
+            cy={cy}
+            r={cx === 16 && (cy === 7 || cy === 25) ? 1.7 : 2.8}
+            fillOpacity={cx === 16 && (cy === 7 || cy === 25) ? 0.3 : 1}
+            style={live ? ({ "--sd": `${(Math.floor(i / 3) + (i % 3)) * 150}ms` } as React.CSSProperties) : undefined}
+          />
+        ))}
       </g>
       <g transform="translate(43.00,22.20) scale(0.017714,-0.017714)">
         <g fill={tone === "cream" ? "#f3f1ec" : "#1a1815"}>

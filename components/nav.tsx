@@ -105,17 +105,35 @@ type Item = { label: string; href: string; note?: string; glyph?: string };
 
 const CONTEXT: Record<string, { kicker: string; body: React.ReactNode; cta: string; href: string }> = {
   Platform: {
-    kicker: "The proof standard",
+    kicker: "How a finding reads",
     href: "/platform/black-box",
     cta: "See how a finding reads",
     body: (
-      <div className="night rounded-[3px] border border-nline bg-night-2 p-3.5">
-        <p className="font-mono text-[0.5625rem] tracking-[0.12em] uppercase text-cream-3">Finding 001 · checkout-web</p>
-        <p className="font-mono text-[0.75rem] text-cream mt-1.5">IDOR on /api/v1/orders/:id</p>
-        <p className="mt-2 flex gap-1.5 flex-wrap">
-          <span className="chip chip-proof !text-[0.5rem] !py-0 !px-1.5">reproduced with proof</span>
-          <span className="chip chip-high !text-[0.5rem] !py-0 !px-1.5">cvss 8.2</span>
-        </p>
+      /* the proof sheet — what every finding carries, rows draw in on open */
+      <div className="relative rounded-[3px] border border-hairline bg-paper-2/70 p-3.5">
+        <p className="font-mono text-[0.5625rem] tracking-[0.12em] uppercase text-ink-3 mb-2.5">Finding 001 — what it carries</p>
+        <div className="flex flex-col">
+          {[
+            ["the requests", true],
+            ["the impact", true],
+            ["the origin line", true],
+            ["the fix, scoped", true],
+            ["the retest", false],
+          ].map(([label, done], i) => (
+            <span key={label as string} className="flex items-center gap-2.5 py-1 h-pop" style={{ "--d": `${80 + i * 90}ms` } as React.CSSProperties}>
+              {done ? (
+                <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" className="shrink-0">
+                  <path d="M2 6.5 5 9.5 10 3" stroke="var(--color-acid-2)" strokeWidth="1.6" fill="none" />
+                </svg>
+              ) : (
+                <span className="w-[11px] h-[11px] rounded-full border border-hairline-2 grid place-items-center shrink-0">
+                  <i className="w-1.5 h-1.5 rounded-full bg-acid-2 h-blink" />
+                </span>
+              )}
+              <span className={`font-mono text-[0.625rem] ${done ? "text-ink-2" : "text-ink-3"}`}>{label as string}</span>
+            </span>
+          ))}
+        </div>
       </div>
     ),
   },
@@ -187,6 +205,7 @@ export function Navbar() {
   const pathname = usePathname();
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [tone, setTone] = useState<"day" | "night">("day");
   const openTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const headerRef = useRef<HTMLElement | null>(null);
@@ -195,6 +214,35 @@ export function Navbar() {
     setMobileOpen(false);
     setOpenMenu(null);
   }, [pathname]);
+
+  /* tone-aware header: flips to night when a dark section passes under it */
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    let ticking = false;
+    const check = () => {
+      ticking = false;
+      const hr = el.getBoundingClientRect();
+      let night = false;
+      document.querySelectorAll("main section.night").forEach((s) => {
+        const sr = s.getBoundingClientRect();
+        if (sr.top <= hr.bottom - 4 && sr.bottom >= hr.top + 4) night = true;
+      });
+      setTone(night ? "night" : "day");
+    };
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(check);
+    };
+    check();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
@@ -234,10 +282,10 @@ export function Navbar() {
 
   return (
     <>
-      <header ref={headerRef} className="sticky top-0 z-50 bg-paper/95 backdrop-blur-sm hairline-b">
+      <header ref={headerRef} data-tone={tone} className="site-header sticky top-0 z-50 bg-paper/95 backdrop-blur-sm hairline-b">
         <div className="container-h flex h-[68px] items-center justify-between gap-6">
           <Link href="/" aria-label="Harch Security — home" className="flex items-center gap-3 shrink-0">
-            <Lockup height={26} />
+            <Lockup height={26} tone={tone === "night" ? "cream" : "ink"} live />
           </Link>
 
           {/* desktop nav */}
@@ -269,8 +317,8 @@ export function Navbar() {
                           }
                         }}
                         onFocus={() => items.length && open(group.label)}
-                        className={`nav-ul flex items-center gap-2 px-3.5 py-2.5 font-mono text-[0.8125rem] tracking-[0.08em] uppercase transition-colors ${
-                          isActive(group.href) || openMenu === group.label ? "text-ink" : "text-ink-2 hover:text-ink"
+                        className={`nav-ul nav-link flex items-center gap-2 px-3.5 py-2.5 font-mono text-[0.8125rem] tracking-[0.08em] uppercase transition-colors ${
+                          isActive(group.href) || openMenu === group.label ? (tone === "night" ? "text-cream" : "text-ink") : tone === "night" ? "" : "text-ink-2 hover:text-ink"
                         }`}
                       >
                         {group.label}
@@ -288,7 +336,7 @@ export function Navbar() {
                         )}
                       </Link>
                       {isActive(group.href) && (
-                        <span className="absolute left-3 top-1.5 h-1.5 w-1.5 rounded-full bg-acid" aria-hidden="true" />
+                        <span className="nav-dot absolute left-3 top-1.5 h-1.5 w-1.5 rounded-full bg-acid" aria-hidden="true" />
                       )}
                     </div>
 
@@ -367,9 +415,9 @@ export function Navbar() {
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((v) => !v)}
             >
-              <span className={`h-[1.5px] w-5 bg-ink transition-transform ${mobileOpen ? "translate-y-[6.5px] rotate-45" : ""}`} />
-              <span className={`h-[1.5px] w-5 bg-ink transition-opacity ${mobileOpen ? "opacity-0" : ""}`} />
-              <span className={`h-[1.5px] w-5 bg-ink transition-transform ${mobileOpen ? "-translate-y-[6.5px] -rotate-45" : ""}`} />
+              <span className={`nav-bar h-[1.5px] w-5 bg-ink transition-transform ${mobileOpen ? "translate-y-[6.5px] rotate-45" : ""}`} />
+              <span className={`nav-bar h-[1.5px] w-5 bg-ink transition-opacity ${mobileOpen ? "opacity-0" : ""}`} />
+              <span className={`nav-bar h-[1.5px] w-5 bg-ink transition-transform ${mobileOpen ? "-translate-y-[6.5px] -rotate-45" : ""}`} />
             </button>
           </div>
         </div>

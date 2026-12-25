@@ -1,7 +1,18 @@
 import type { Metadata } from "next";
-import { PageHero, SectionHead, FeatureRow, FaqBlock, ClosingCta } from "@/components/page";
+import { PageHero, SectionHead, CrossLinker, ClosingCta, FaqBlock } from "@/components/page";
 import { Reveal } from "@/components/reveal";
 import { Btn, Chip } from "@/components/ui";
+import { Journey, type Station } from "@/components/how-it-works/journey";
+import { Terminal } from "@/components/mocks/terminal";
+import { FindingDetail } from "@/components/mocks/finding-detail";
+import { PrReview } from "@/components/mocks/pr-review";
+import { RetestLedger } from "@/components/mocks/retest-ledger";
+
+/* ============================================================================
+   /how-it-works — the run as a sticky scroll journey: connect, map, prove,
+   fix, retest. Every simulated interface is illustrative; Meridian is a
+   fictional target. The claims stay honest: pre-pilot, in active development.
+   ========================================================================== */
 
 export const metadata: Metadata = {
   title: "How it works",
@@ -10,33 +21,100 @@ export const metadata: Metadata = {
   alternates: { canonical: "/how-it-works" },
 };
 
-const STEPS = [
+/* ------------------------------------------------------- the stations -- */
+
+const STATIONS: Station[] = [
   {
     n: "01",
-    title: "Map",
-    text: "Before the first probe, the agent knows what you own: hosts, endpoints, repos, cloud accounts — and the scope that authorizes the run, in writing.",
+    word: "Connect",
+    domain: "checkout.meridian.shop",
+    crumb: "Harch console › meridian › connect",
+    paras: [
+      "Give Harch a URL you own and a scope in writing. The harness holds the line you draw — production, staging or both — and the first probe never fires before authorization is confirmed.",
+      "Cloud accounts attach through a read-only role; write access is never requested, never implied. Rate ceilings, forbidden actions and a kill switch come with the connection — not with a policy PDF.",
+    ],
+    mock: (
+      <Terminal
+        title="harch — connect"
+        lines={[
+          { t: "cmd", text: "harch connect --target checkout.meridian.shop" },
+          { t: "out", text: "ownership   verified — DNS + written scope on file" },
+          { t: "out", text: "in scope    checkout.meridian.shop · prod, staging off" },
+          { t: "out", text: "limits      60 req/min · destructive actions forbidden" },
+          { t: "ok", text: "scope enforced — authorized targets only" },
+          { t: "accent", text: "cloud: read-only role attached" },
+        ]}
+      />
+    ),
   },
   {
     n: "02",
-    title: "Attack",
-    text: "The agent walks your application like a real adversary: registers, logs in, follows flows, tampers, chains. Candidates that don't reproduce are dropped on the spot.",
+    word: "Map",
+    domain: "214 endpoints · 03 flows",
+    crumb: "Harch console › meridian › surface map",
+    paras: [
+      "Before the first probe, the agent walks the application the way a curious user would: it registers, logs in, follows the real flows and enumerates every route it can reach.",
+      "Endpoints, flows, repos and cloud accounts land in one map — scope drawn from what is actually deployed, not from a spreadsheet that went stale last quarter.",
+    ],
+    mock: (
+      <Terminal
+        title="harch — surface map"
+        lines={[
+          { t: "cmd", text: "harch surface map --org meridian" },
+          { t: "out", text: "domains    checkout.meridian.shop · api.meridian.shop" },
+          { t: "out", text: "endpoints  214 mapped · 03 flows walked" },
+          { t: "out", text: "repos      04 watched · cloud 03 accounts, read-only" },
+          { t: "ok", text: "scope verified — authorized targets only" },
+          { t: "accent", text: "surface drawn from reality, not a spreadsheet" },
+        ]}
+      />
+    ),
   },
   {
     n: "03",
-    title: "Prove",
-    text: "Every finding lands with its reproduction — the exact requests, the impact in plain words, the origin line and the change that introduced it.",
+    word: "Prove",
+    domain: "finding 001 · checkout.meridian.shop",
+    crumb: "Harch console › meridian › findings › 001",
+    paras: [
+      "Two sessions, one order. The agent proves the flaw end to end — tenant B reading tenant A's order history — and records the exact requests, so the proof replays for anyone who doubts it.",
+      "Impact is written in plain words and severity is marked honestly. Candidates that don't reproduce from a clean session are dropped on the spot — nothing reaches your queue on a maybe.",
+    ],
+    mock: <FindingDetail />,
   },
   {
     n: "04",
-    title: "Fix",
-    text: "A scoped diff points at the line. Your engineer reviews it, or your coding agent drafts the patch in its own context — the finding object carries everything either needs.",
+    word: "Fix",
+    domain: "meridian/billing · PR #491",
+    crumb: "Harch console › meridian › pr 491 › review",
+    paras: [
+      "The comment lands on the exact line that opened the door, with a scoped diff ready to commit. Your engineer reviews it — or your coding agent drafts the patch in its own context.",
+      "The finding object carries everything either needs: the proof, the origin line, the change that introduced it. And at the merge, the gate holds until the flaw is actually fixed.",
+    ],
+    mock: <PrReview />,
   },
   {
     n: "05",
-    title: "Retest",
-    text: "The proof replays after every fix attempt. The finding closes when the replay fails — never because someone clicked resolved.",
+    word: "Retest",
+    domain: "finding 001 · retest ledger",
+    crumb: "Harch console › meridian › findings › 001 › retests",
+    paras: [
+      "The proof replays after every fix attempt — the same requests, the same expectations. A fix that doesn't hold is called out in plain text, not forgiven.",
+      "A finding closes when the replay fails, never because someone clicked resolved. The door counts as shut when the machine can no longer open it.",
+    ],
+    mock: <RetestLedger />,
   },
 ];
+
+/* ------------------------------------------------ what one bug can reach -- */
+
+const REACH: [string, string][] = [
+  ["the door", "IDOR on /api/v1/orders/:id — reachable by any registered account, no privilege required"],
+  ["the reach", "every tenant's order history — names, addresses, payment references"],
+  ["the origin", "written in src/api/orders.ts:41 · merged in PR #482"],
+  ["the close", "the retest, not a human's word"],
+];
+
+/* --------------------------------------------------------------- page -- */
 
 export default function HowItWorks() {
   return (
@@ -59,39 +137,49 @@ export default function HowItWorks() {
         }
       />
 
-      <section className="bg-paper hairline-b">
-        <div className="container-h py-section">
-          <SectionHead
-            kicker="The loop"
-            title="Five steps. No faith required."
-            accent="Every step leaves evidence behind."
-          />
-          <div className="grid lg:grid-cols-[1.1fr_1fr] gap-10 items-start">
-            <div className="hairline-t">
-              {STEPS.map((s) => (
-                <FeatureRow key={s.n} n={s.n} title={s.title} text={s.text} />
-              ))}
-            </div>
-            <Reveal delay={120} className="lg:sticky lg:top-24">
-              <div className="night rounded-[4px] border border-nline bg-night-2 p-6">
-                <p className="kicker kicker-acid mb-4">The run, annotated</p>
-                <div className="font-mono text-[0.75rem] leading-[2.1] text-cream-2 flex flex-col">
-                  <p><span className="text-cream-3">01</span> <span>surface: checkout.meridian.shop — 214 endpoints</span></p>
-                  <p><span className="text-cream-3">02</span> <span className="text-acid-night">walk: guest → register → checkout → orders</span></p>
-                  <p><span className="text-cream-3">03</span> <span>chain: order lookup scoped by id alone</span></p>
-                  <p><span className="text-cream-3">04</span> <span className="text-acid-night">prove: session B reads tenant A&apos;s order — 200</span></p>
-                  <p><span className="text-cream-3">05</span> <span>fix: + orgId scope → src/api/orders.ts:41</span></p>
-                  <p><span className="text-cream-3">06</span> <span>retest: replay fails on fix #2 → closed</span></p>
+      {/* the journey — connect, map, prove, fix, retest */}
+      <Journey
+        stations={STATIONS}
+        intro={{
+          kicker: "The loop",
+          title: "Five stations. No faith required.",
+          accent: "Every one leaves evidence behind.",
+        }}
+      />
+
+      {/* what one bug can reach — the impact ledger */}
+      <section className="night bg-night bg-dots-night">
+        <div className="container-h py-16 lg:py-20">
+          <Reveal className="mb-10 max-w-3xl">
+            <p className="kicker kicker-acid mb-4">What one bug can reach</p>
+            <h2 className="display-3 text-cream">
+              One open door is a story, <span className="text-cream-2">not a count.</span>
+            </h2>
+            <p className="mt-5 text-body muted-2 max-w-2xl">
+              Finding 001 is one flaw on one endpoint. Followed to the end, it reaches every
+              tenant&apos;s order history — and reach decides priority: the top of the queue,
+              not a backlog of counters.
+            </p>
+          </Reveal>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px border border-nline bg-nline rounded-[3px] overflow-hidden">
+            {REACH.map(([k, v], i) => (
+              <Reveal key={k} delay={i * 70} className="h-full">
+                <div className="bg-night-2 px-5 py-5 h-full">
+                  <p className="font-mono text-[0.625rem] tracking-[0.12em] uppercase text-cream-3 mb-2">{k}</p>
+                  <p className="font-mono text-[0.8125rem] text-acid-night leading-relaxed break-words">{v}</p>
                 </div>
-                <p className="mt-4 pt-4 border-t border-nline font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
-                  Illustrative — Meridian is a fictional target
-                </p>
-              </div>
-            </Reveal>
+              </Reveal>
+            ))}
           </div>
+          <Reveal delay={300}>
+            <p className="mt-6 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
+              Illustrative — Meridian is a fictional target
+            </p>
+          </Reveal>
         </div>
       </section>
 
+      {/* safety, by construction — kept: the rules of engagement */}
       <section className="bg-paper-2 hairline-b">
         <div className="container-h py-section">
           <SectionHead
@@ -157,6 +245,8 @@ export default function HowItWorks() {
           },
         ]}
       />
+
+      <CrossLinker />
 
       <ClosingCta
         title="See the loop on something you own."

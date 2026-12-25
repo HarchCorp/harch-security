@@ -9,12 +9,18 @@ import {
   ClosingCta,
   FaqBlock,
 } from "@/components/page";
+import { Tour, type TourItem } from "@/components/platform/tour";
 import { Btn, Chip, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
+import { ScanReport } from "@/components/mocks/scan-report";
+import { Terminal } from "@/components/mocks/terminal";
+import { FindingDetail } from "@/components/mocks/finding-detail";
 
 /* ============================================================================
    /platform/white-box — the repository, read like an attacker.
-   Every mock below is illustrative; Meridian is a fictional target.
+   Hero: the scan report as the queue holds it. Then the tour: three stops
+   through one scan — trace, report, line. Every mock below is illustrative;
+   Meridian is a fictional target.
    ========================================================================== */
 
 export const metadata: Metadata = {
@@ -122,6 +128,65 @@ const FAQ = [
   },
 ];
 
+/* ------------------------------------------------- the tour — three stops -- */
+
+const TOUR: TourItem[] = [
+  {
+    id: "read-trace",
+    label: "Read like an attacker",
+    h3: "Read like an attacker.",
+    blurb:
+      "The agent walks your source the way an attacker reconnoitres it: from the routes inward, hunting the missing check and the dangerous default — then makes the source prove the path is real.",
+    explore: "/guides/ai-penetration-testing",
+    chip: "WHITE-BOX — CODE TRACE",
+    mock: (
+      <Terminal
+        title="harch trace — meridian/payments-api"
+        lines={[
+          { t: "cmd", text: 'harch trace --repo meridian/payments-api --suspect "order lookup"' },
+          { t: "out", text: "walking the routes that reach src/api/orders.ts…" },
+          { t: "out", text: "GET /api/v1/orders/:id → requireSession → findFirst({ id })" },
+          { t: "dim", text: "40 routes traced · 03 reach the lookup without an owner check" },
+          { t: "err", text: "candidate: where: { id: req.params.id } — orgId never consulted" },
+          { t: "ok", text: "candidate held — reachable by any signed-in tenant, live-checked" },
+        ]}
+      />
+    ),
+  },
+  {
+    id: "read-report",
+    label: "One report, traced",
+    h3: "One report, traced.",
+    blurb:
+      "Candidates become findings only when the trace through the source makes them real — file, line, and what the line fails to check. New, fixed, still there, came back: the delta since the last scan, no archaeology.",
+    explore: "/platform/black-box",
+    chip: "WHITE-BOX — SCAN REPORT",
+    mock: (
+      <Terminal
+        title="harch scan — meridian/payments-api · scan #14"
+        lines={[
+          { t: "cmd", text: "harch scan --repo meridian/payments-api" },
+          { t: "out", text: "1,204 files read · routes traced from handler to query" },
+          { t: "err", text: "critical — SQL built from the raw query string · src/search/orders.ts:88" },
+          { t: "err", text: "high — IDOR on /api/v1/orders/:id · src/api/orders.ts:41" },
+          { t: "dim", text: "medium — verbose stack traces on unhandled errors · middleware/error.ts:19" },
+          { t: "ok", text: "03 confirmed, each replayed before it counted · 28m" },
+        ]}
+      />
+    ),
+  },
+  {
+    id: "read-line",
+    label: "From finding to line",
+    h3: "From finding to line.",
+    blurb:
+      "What survives lands as a case file — the line it was written on, the requests that prove it on the live app, and a fix to commit. The repository alone never has the final word.",
+    explore: "/platform/code-review",
+    chip: "WHITE-BOX — FINDING 001",
+    mock: <FindingDetail />,
+  },
+];
+
 /* --------------------------------------------------------------- page -- */
 
 export default function WhiteBoxPage() {
@@ -143,7 +208,31 @@ export default function WhiteBoxPage() {
             <Btn href="/status" variant="ghost">Platform status</Btn>
           </>
         }
+        visual={<ScanReport />}
       />
+
+      {/* the window — the report as the queue holds it */}
+
+      {/* the tour — three stops through one scan */}
+      <section className="bg-paper-2 hairline-b">
+        <div className="container-h py-section">
+          <SectionHead
+            kicker="The read — route to line"
+            title="One scan,"
+            accent="traced stop by stop."
+            sub="The agent is being built to read the repository the way an attacker would — three stops through the same scan, from the route to the line."
+          />
+          <Reveal className="mb-10 -mt-4">
+            <p className="flex flex-wrap items-center gap-3">
+              <Chip tone="neutral">Next — cohort 01</Chip>
+              <span className="font-mono text-[0.6875rem] tracking-[0.08em] uppercase text-ink-3">
+                every window below illustrates the design — Meridian is a fictional target
+              </span>
+            </p>
+          </Reveal>
+          <Tour items={TOUR} />
+        </div>
+      </section>
 
       {/* A — the difference */}
       <section className="bg-paper hairline-b">

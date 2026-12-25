@@ -9,12 +9,18 @@ import {
   ClosingCta,
   FaqBlock,
 } from "@/components/page";
+import { Tour, type TourItem } from "@/components/platform/tour";
 import { Btn, Chip, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
+import { ConsoleApp } from "@/components/mocks/console-app";
+import { Terminal } from "@/components/mocks/terminal";
+import { FindingDetail } from "@/components/mocks/finding-detail";
 
 /* ============================================================================
    /platform/black-box — the live application, attacked from the outside.
-   Every mock below is illustrative; Meridian is a fictional target.
+   Hero: the full simulated console. Then the tour: three stops through one
+   run — surface, attack, proof. Every mock below is illustrative; Meridian is
+   a fictional target.
    ========================================================================== */
 
 export const metadata: Metadata = {
@@ -106,22 +112,6 @@ const EXPLOIT_CLASSES = [
   },
 ];
 
-const CURL_PROOF = `# two sessions, one order — the object-level check is missing
-$ curl -H "Authorization: Bearer $TENANT_A" \\
-    https://checkout.meridian.shop/api/v1/orders/1043
-HTTP/1.1 200 OK
-
-$ curl -H "Authorization: Bearer $TENANT_B" \\
-    https://checkout.meridian.shop/api/v1/orders/1043
-HTTP/1.1 200 OK        # tenant B reads tenant A's order`;
-
-const ORIGIN: [string, string][] = [
-  ["Written in", "src/api/orders.ts:41"],
-  ["Merged in", "PR #482"],
-  ["Served by", "ECS task checkout-7f3b"],
-  ["Closed by", "the retest, not a human's word"],
-];
-
 const GUIDES = [
   {
     href: "/guides/ai-penetration-testing",
@@ -162,6 +152,66 @@ const FAQ = [
   },
 ];
 
+/* ------------------------------------------------- the tour — three stops -- */
+
+const TOUR: TourItem[] = [
+  {
+    id: "run-surface",
+    label: "Map the surface",
+    h3: "Map the surface.",
+    blurb:
+      "Before anything is attacked, it is enumerated. The agent resolves the scope you authorized in writing, walks the real routes — signup, reset, checkout — and counts every endpoint it can reach. Nothing destructive leaves the harness.",
+    explore: "/how-it-works",
+    chip: "PENTEST — SURFACE MAP",
+    mock: (
+      <Terminal
+        title="harch surface — meridian · run 041"
+        lines={[
+          { t: "cmd", text: "harch surface map --target meridian.shop" },
+          { t: "out", text: "resolving scope… 03 hosts authorized in writing" },
+          { t: "out", text: "checkout.meridian.shop   214 endpoints · signup, reset, checkout walked" },
+          { t: "out", text: "api.meridian.shop         96 endpoints · session flows registered" },
+          { t: "out", text: "static.meridian.shop      12 endpoints · read-only assets" },
+          { t: "ok", text: "surface mapped — 322 endpoints, 0 destructive actions sent" },
+        ]}
+      />
+    ),
+  },
+  {
+    id: "run-attack",
+    label: "The attack run",
+    h3: "The attack run.",
+    blurb:
+      "Then it attacks — like a user first, then past the user. Every candidate is replayed end to end inside the harness; the one that survives becomes a case file: severity, a reproduction a human can follow step by step, and the proof attached.",
+    explore: "/guides/ai-penetration-testing",
+    chip: "PENTEST — LIVE RUN",
+    mock: <FindingDetail />,
+  },
+  {
+    id: "run-proof",
+    label: "Proof, replayable",
+    h3: "Proof, replayable.",
+    blurb:
+      "A finding you can't replay is a rumor. The proof ships as the exact requests — two sessions, one order — so your engineers reproduce it in a terminal before they believe it, and the retest closes the finding the same way.",
+    explore: "/contact",
+    chip: "PENTEST — PROOF REPLAY",
+    mock: (
+      <Terminal
+        title="harch proof — finding 001 · replay"
+        lines={[
+          { t: "cmd", text: "harch proof replay --finding 001" },
+          { t: "dim", text: "# two sessions, one order — the object-level check is missing" },
+          { t: "cmd", text: 'curl -H "Authorization: Bearer $TENANT_A" https://checkout.meridian.shop/api/v1/orders/1043' },
+          { t: "out", text: "HTTP/1.1 200 OK" },
+          { t: "cmd", text: 'curl -H "Authorization: Bearer $TENANT_B" https://checkout.meridian.shop/api/v1/orders/1043' },
+          { t: "err", text: "HTTP/1.1 200 OK — tenant B reads tenant A's order" },
+          { t: "ok", text: "replayed from a clean session · finding 001 confirmed" },
+        ]}
+      />
+    ),
+  },
+];
+
 /* --------------------------------------------------------------- page -- */
 
 export default function BlackBoxPage() {
@@ -183,7 +233,31 @@ export default function BlackBoxPage() {
             <Btn href="/status" variant="ghost">Platform status</Btn>
           </>
         }
+        visual={<ConsoleApp compact />}
       />
+
+      {/* the window — the console the run lands in */}
+
+      {/* the tour — three stops through one run */}
+      <section className="bg-paper-2 hairline-b">
+        <div className="container-h py-section">
+          <SectionHead
+            kicker="The run — end to end"
+            title="Walk one run,"
+            accent="stop by stop."
+            sub="From the first probe to the replayable proof — three stops through the run as the harness records it."
+          />
+          <Reveal className="mb-10 -mt-4">
+            <p className="flex flex-wrap items-center gap-3">
+              <Chip tone="neutral">In the lab — first capability</Chip>
+              <span className="font-mono text-[0.6875rem] tracking-[0.08em] uppercase text-ink-3">
+                every window below illustrates the design — Meridian is a fictional target
+              </span>
+            </p>
+          </Reveal>
+          <Tour items={TOUR} />
+        </div>
+      </section>
 
       {/* A — how it attacks */}
       <section className="bg-paper hairline-b">
@@ -254,53 +328,6 @@ export default function BlackBoxPage() {
             </p>
             <p className="mt-4 text-body muted-2 max-w-2xl">
               Signatures find these after someone writes them down. Intent finds them the day they ship.
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* D — inside one finding */}
-      <section className="bg-paper hairline-b">
-        <div className="container-h py-section">
-          <SectionHead
-            kicker="Inside one finding"
-            title="What a finding holds."
-            sub="The same anatomy from any way in: the requests that prove it, the trail back to where it was written, and the retest that closes it."
-          />
-          <Reveal delay={100} className="max-w-5xl">
-            <div className="night">
-              <div className="rounded-t-[4px] border border-nline bg-night-2 px-5 sm:px-7 py-5 flex flex-wrap items-center justify-between gap-4">
-                <div>
-                  <p className="font-mono text-[0.625rem] tracking-[0.14em] uppercase text-cream-3 mb-1.5">
-                    Finding 001 — checkout-web
-                  </p>
-                  <p className="font-display text-[1.1875rem] text-cream">IDOR on /api/v1/orders/:id</p>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  <Chip tone="critical">cvss 8.2</Chip>
-                  <Chip tone="proof">reproduced with proof</Chip>
-                </div>
-              </div>
-              <div className="grid md:grid-cols-2 gap-5 rounded-b-[4px] border border-t-0 border-nline bg-night-2 p-5 sm:p-7">
-                <div>
-                  <p className="kicker kicker-acid mb-3">The proof — replayable</p>
-                  <pre className="code-block text-[0.75rem]">{CURL_PROOF}</pre>
-                </div>
-                <div>
-                  <p className="kicker kicker-acid mb-3">The origin — full lineage</p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-nline border border-nline rounded-[3px] overflow-hidden">
-                    {ORIGIN.map(([k, v]) => (
-                      <div key={k} className="bg-night px-4 py-3.5">
-                        <p className="font-mono text-[0.625rem] tracking-[0.12em] uppercase text-cream-3">{k}</p>
-                        <p className="font-mono text-[0.75rem] text-cream mt-1.5 break-words">{v}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-            <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
-              Illustrative — Meridian is a fictional target
             </p>
           </Reveal>
         </div>

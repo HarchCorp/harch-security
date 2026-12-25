@@ -117,7 +117,7 @@ function CvssDial() {
   );
 }
 
-export function ConsoleApp() {
+export function ConsoleApp({ compact = false }: { compact?: boolean }) {
   const motionOK = useMotionOK();
   const typed = useTypewriter(AGENT_LOG, motionOK);
   const [showMore, setShowMore] = useState(false);
@@ -128,7 +128,7 @@ export function ConsoleApp() {
       <div className="night relative rounded-[5px] border border-nline bg-night-2 overflow-hidden shadow-[0_48px_90px_-36px_rgba(21,20,18,0.55)]">
         <Corners />
         {/* chrome */}
-        <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-nline bg-night">
+        <div className={`flex items-center justify-between gap-3 px-4 ${compact ? "py-1.5" : "py-2.5"} border-b border-nline bg-night`}>
           <div className="flex items-center gap-3 min-w-0">
             <span className="flex gap-[5px] shrink-0" aria-hidden="true">
               <i className="w-2 h-2 rounded-full bg-err-n/70" />
@@ -144,7 +144,7 @@ export function ConsoleApp() {
 
         <div className="flex">
           {/* -------------------------------------------------- sidebar */}
-          <div className="hidden sm:flex w-[184px] shrink-0 flex-col border-r border-nline bg-night px-3 py-4">
+          <div className={`hidden sm:flex w-[184px] shrink-0 flex-col border-r border-nline bg-night px-3 ${compact ? "py-3" : "py-4"}`}>
             <div className="flex items-center justify-between px-1 mb-3">
               <span className="font-mono text-[0.625rem] tracking-[0.16em] uppercase text-cream-2">Meridian</span>
               <span className="font-mono text-[0.5rem] tracking-[0.1em] uppercase text-cream-3 border border-nline-2 rounded-[2px] px-1 py-px">demo</span>
@@ -230,9 +230,9 @@ export function ConsoleApp() {
           </div>
 
           {/* ------------------------------------------------- main panel */}
-          <div className="flex-1 min-w-0 bg-paper text-ink flex flex-col">
+          <div className={`flex-1 min-w-0 bg-paper text-ink flex flex-col ${compact ? "" : ""}`}>
             {/* panel header */}
-            <div className="flex items-center justify-between gap-3 px-4 sm:px-5 pt-4 pb-3 border-b border-hairline">
+            <div className={`flex items-center justify-between gap-3 px-4 sm:px-5 ${compact ? "pt-2.5 pb-2" : "pt-4 pb-3"} border-b border-hairline`}>
               <p className="font-mono text-[0.625rem] tracking-[0.12em] uppercase text-ink-3 truncate">
                 Surface <span className="text-hairline-2">›</span> <span className="text-ink">Findings</span>
                 <span className="text-hairline-2 mx-1.5">·</span>
@@ -241,13 +241,13 @@ export function ConsoleApp() {
               <span className="chip chip-ok !text-[0.5625rem] !py-0.5 !px-1.5 !gap-1 shrink-0">live</span>
             </div>
 
-            <div className="px-4 sm:px-5 py-4 grid gap-5 lg:grid-cols-[1.5fr_1fr]">
+            <div className={`${compact ? "px-3.5 sm:px-4 py-3 gap-4" : "px-4 sm:px-5 py-4 gap-5"} grid lg:grid-cols-[1.5fr_1fr]`}>
               {/* findings block */}
               <div className="min-w-0">
                 <div className="flex items-end justify-between gap-3 flex-wrap">
                   <div>
                     <p className="font-mono text-[0.625rem] tracking-[0.14em] uppercase text-ink-3">Open findings</p>
-                    <p className="font-display font-medium text-[2.25rem] leading-none mt-1.5">
+                    <p className={`font-display font-medium ${compact ? "text-[1.75rem]" : "text-[2.25rem]"} leading-none mt-1.5`}>
                       02 <span className="font-mono text-[0.6875rem] text-ink-3 font-normal tracking-[0.08em] uppercase ml-1">across 05 assets</span>
                     </p>
                   </div>
@@ -308,7 +308,7 @@ export function ConsoleApp() {
             </div>
 
             {/* typing agent line */}
-            <div className="night bg-night border-t border-nline px-4 sm:px-5 py-3 mt-auto">
+            <div className={`night bg-night border-t border-nline px-4 sm:px-5 ${compact ? "py-2.5" : "py-3"} mt-auto`}>
               <p className="font-mono text-[0.6875rem] text-cream-2 leading-relaxed min-h-[2.4em] break-words">
                 <span className="text-acid-night">▸ </span>
                 {typed}
@@ -320,6 +320,8 @@ export function ConsoleApp() {
       </div>
 
       {/* ---------------------------------------------- floating stat cards */}
+      {!compact && (
+      <>
       <div className="hidden lg:block absolute -top-6 -right-5 z-10 h-float" aria-hidden="true">
         <div className="night relative rounded-[3px] border border-nline bg-night-2 px-4 py-3 shadow-[0_20px_44px_-20px_rgba(21,20,18,0.6)]">
           <Corners />
@@ -349,6 +351,8 @@ export function ConsoleApp() {
           </div>
         </div>
       </div>
+      </>
+      )}
     </div>
   );
 }
