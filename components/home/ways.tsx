@@ -1,185 +1,193 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/reveal";
-import { Corners } from "@/components/fx/corners";
-import { ArrowRight } from "@/components/ui";
+import { useMotionOK, useTypewriter } from "@/components/fx/typewriter";
 
-/* ------------------------------------------------------------ ways in -- */
-/* Each card carries a live miniature of the product experience: a browser
-   under active recon, a code trace, a gated diff, and a cloud path. All
-   illustrative; Meridian is a fictional target. */
-
-function MiniBrowser() {
-  return (
-    <div className="border border-nline bg-night rounded-[3px] overflow-hidden">
-      <div className="flex items-center gap-1.5 px-2.5 py-1.5 border-b border-nline">
-        <i className="w-1.5 h-1.5 rounded-full bg-nline-2" />
-        <i className="w-1.5 h-1.5 rounded-full bg-nline-2" />
-        <i className="w-1.5 h-1.5 rounded-full bg-nline-2" />
-        <span className="ml-2 font-mono text-[0.5625rem] text-cream-3 bg-night-3 rounded-[2px] px-2 py-0.5 h-type-loop" style={{ "--d": "300ms", "--tdur": "0.9s" } as React.CSSProperties}>
-          checkout.meridian.shop/orders
-        </span>
-      </div>
-      <div className="relative px-3 py-4 flex items-center justify-between overflow-hidden">
-        {/* the sweep */}
-        <svg width="120" height="60" viewBox="0 0 120 60" aria-hidden="true" className="shrink-0">
-          <circle cx="34" cy="30" r="17" stroke="#3f3f46" strokeWidth="1" fill="none" />
-          <circle cx="34" cy="30" r="10" stroke="#2b2d33" strokeWidth="1" fill="none" />
-          <circle cx="34" cy="30" r="3" stroke="#3f3f46" strokeWidth="1" fill="none" />
-          <g>
-            <line x1="34" y1="30" x2="34" y2="13" stroke="#ffffff" strokeWidth="1.4">
-              <animateTransform attributeName="transform" type="rotate" from="0 34 30" to="360 34 30" dur="3.4s" repeatCount="indefinite" />
-            </line>
-          </g>
-          <circle cx="34" cy="30" r="1.4" fill="#ffffff" />
-        </svg>
-        {/* mapped routes */}
-        <div className="flex flex-col gap-1 items-end">
-          {[["GET /orders", "mapped"], ["GET /orders/:id", "flaw"], ["POST /coupon", "mapped"]].map(([route, state], i) => (
-            <span
-              key={route}
-              className="h-type-loop font-mono text-[0.5rem] flex items-center gap-1.5"
-              style={{ "--d": `${500 + i * 260}ms`, "--tdur": "0.7s" } as React.CSSProperties}
-            >
-              <span className={state === "flaw" ? "text-warn-n" : "text-cream-3"}>{route}</span>
-              <i className={`w-1 h-1 rounded-full ${state === "flaw" ? "bg-warn-n" : "bg-nline-2"}`} />
-            </span>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function MiniCode() {
-  return (
-    <div className="border border-nline bg-night rounded-[3px] px-3 py-3.5 font-mono text-[0.5625rem] leading-[2] overflow-hidden">
-      <p className="text-cream-3">router.get(&quot;/orders/:id&quot;, …)</p>
-      <p className="text-cream-3 pl-3">const order = await db.find({"{"}</p>
-      <p className="pl-6 text-warn-n bg-warn-n/10 inline-block px-1 relative">
-        where: {"{ id }"} — no org scope
-        <span className="absolute -left-3 top-0 bottom-0 flex items-center" aria-hidden="true">
-          <span className="text-warn-n">→</span>
-        </span>
-      </p>
-      <p className="text-cream-3 pl-3">)</p>
-      <p className="mt-1 text-acid-night h-type-loop" style={{ "--d": "700ms", "--tdur": "0.8s" } as React.CSSProperties}>
-        trace: reachable by any session
-      </p>
-    </div>
-  );
-}
-
-function MiniDiff() {
-  return (
-    <div className="border border-nline bg-night rounded-[3px] overflow-hidden font-mono text-[0.5625rem] leading-[2]">
-      <div className="px-3 py-1.5 border-b border-nline text-cream-3 flex items-center justify-between">
-        <span>PR #491 · invoices.ts</span>
-        <span className="text-warn-n text-[0.5rem] tracking-[0.1em] uppercase">held</span>
-      </div>
-      <p className="px-3 text-err-n bg-err-n/10">- where: {"{ id: req.params.id }"}</p>
-      <p className="px-3 text-ok-n bg-ok-n/10">+ where: {"{ id, orgId: req.org.id }"}</p>
-      <p className="px-3 py-1.5 text-acid-night border-t border-nline flex items-center gap-2">
-        <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true" className="shrink-0">
-          <path d="M2 6.5 5 9.5 10 3" stroke="#ffffff" strokeWidth="1.6" fill="none" className="draw-line is-in" style={{ "--len": 20 } as React.CSSProperties} />
-        </svg>
-        gate: fix lands → check passes
-      </p>
-    </div>
-  );
-}
-
-function MiniGraph() {
-  return (
-    <div className="border border-nline bg-night rounded-[3px] overflow-hidden">
-      <div className="px-3 py-1.5 border-b border-nline font-mono text-[0.5625rem] text-cream-3">
-        internet → exports bucket · 3 hops
-      </div>
-      <svg viewBox="0 0 200 56" className="w-full" aria-hidden="true">
-        <path id="mg-path" d="M 20 36 C 55 36 65 18 100 18 C 135 18 145 36 180 36" stroke="#2b2d33" strokeWidth="1.5" fill="none" />
-        <path
-          d="M 20 36 C 55 36 65 18 100 18 C 135 18 145 36 180 36"
-          stroke="#ffffff" strokeWidth="2" fill="none" strokeLinecap="round"
-          strokeDasharray="6 96"
-          className="h-comet"
-          style={{ "--cfrom": 104, "--cto": -14, "--cdur": "3.2s" } as React.CSSProperties}
-        />
-        <circle cx="20" cy="36" r="5.5" fill="#141519" stroke="#ffffff" strokeWidth="1.2" />
-        <circle cx="100" cy="18" r="5.5" fill="#141519" stroke="#e0a35c" strokeWidth="1.2" />
-        <circle cx="100" cy="18" r="10" fill="none" stroke="#e0a35c" strokeWidth="1" className="h-ping" />
-        <circle cx="180" cy="36" r="5.5" fill="#141519" stroke="#e08585" strokeWidth="1.2" />
-        <text x="100" y="46" textAnchor="middle" fontSize="9" fill="#71717a" fontFamily="var(--font-mono)">choke point</text>
-      </svg>
-    </div>
-  );
-}
+/* The ways-in band — the reference's grammar: on a light field, a numbered
+   list of the ways in (left, hairline rows, the active first item), and the
+   dark integrations panel (right): the four source groups as tiles over a
+   drifting dot field, and the agent run — the terminal that never stops —
+   framed in the panel's center. All illustrative; Meridian is fictional. */
 
 const WAYS = [
-  {
-    href: "/platform/black-box",
-    kicker: "01 — From outside",
-    title: "Black-box pentest",
-    text: "Your live application, attacked from the outside. The agent signs in like your users, walks your flows, and proves what it finds.",
-    visual: <MiniBrowser />,
-  },
-  {
-    href: "/platform/white-box",
-    kicker: "02 — From inside",
-    title: "White-box analysis",
-    text: "Your code, read the way an attacker reads it — paths and intent, not a wall of static-analysis warnings.",
-    visual: <MiniCode />,
-  },
-  {
-    href: "/platform/code-review",
-    kicker: "03 — At every merge",
-    title: "Continuous code review",
-    text: "Every pull request, checked with the same offensive rules before it merges. New doors close before they open.",
-    visual: <MiniDiff />,
-  },
-  {
-    href: "/platform/cloud",
-    kicker: "04 — Across the estate",
-    title: "Cloud attack paths",
-    text: "Your cloud, read as a graph. Exposure, identities and permissions joined into the routes that actually reach your data.",
-    visual: <MiniGraph />,
-  },
+  { n: "01", title: "Attack your live app", href: "/platform/black-box", note: "outside, like a real attacker" },
+  { n: "02", title: "Read your code", href: "/platform/white-box", note: "paths and intent, not warnings" },
+  { n: "03", title: "Review every pull request", href: "/platform/code-review", note: "before the door merges open" },
+  { n: "04", title: "Map your cloud attack paths", href: "/platform/cloud", note: "the routes that reach data" },
+  { n: "05", title: "Retest what you fixed", href: "/how-it-works", note: "closed by the retest, not a word" },
 ];
 
+/* the source groups — what the agent reads, honestly */
+const GROUPS: { label: string; tiles: string[] }[] = [
+  { label: "Code", tiles: ["GH", "PR"] },
+  { label: "Live apps", tiles: ["◎"] },
+  { label: "Cloud", tiles: ["AWS", "GCP", "AZ", "K8S"] },
+  { label: "Tickets", tiles: ["T", "S"] },
+];
+
+/* the run log — what the terminal carries */
+const RUN_LOG = [
+  "recon checkout.meridian.shop — 214 endpoints",
+  "walk: /orders → /orders/:id → POST /coupon",
+  "GET /api/v1/orders/1043 — 200, cross-tenant",
+  "read src/api/orders.ts — missing org scope",
+  "terraform/tools.tf — exports bucket public",
+];
+
+function DotField() {
+  /* the drifting dot field behind the panel's frame */
+  const ref = useRef<HTMLCanvasElement | null>(null);
+  useEffect(() => {
+    const cv = ref.current;
+    if (!cv) return;
+    const parent = cv.parentElement;
+    if (!parent) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    let W = 0, H = 0, raf = 0;
+    const ctx = cv.getContext("2d");
+    const size = () => {
+      W = parent.clientWidth; H = parent.clientHeight;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      cv.style.width = "100%"; cv.style.height = "100%";
+    };
+    size();
+    const ro = new ResizeObserver(size);
+    ro.observe(parent);
+    const draw = (t: number | null) => {
+      if (!ctx) return;
+      const time = t ?? performance.now() / 1000;
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      const CELL = 26;
+      for (let x = CELL; x < W; x += CELL) {
+        for (let y = CELL; y < H; y += CELL) {
+          const w = Math.sin(x * 0.05 + time * 0.4) + Math.sin(y * 0.07 - time * 0.3);
+          const a = 0.1 + 0.13 * (w / 2);
+          if (a <= 0.08) continue;
+          ctx.fillStyle = `rgba(241,241,243,${a.toFixed(3)})`;
+          ctx.fillRect(x - 1, y - 1, 2, 2);
+        }
+      }
+      ctx.restore();
+    };
+    if (reduced) draw(0);
+    else {
+      const loop = () => { draw(null); raf = requestAnimationFrame(loop); };
+      raf = requestAnimationFrame(loop);
+    }
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); };
+  }, []);
+  return <canvas ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0" />;
+}
+
+function RunTerminal() {
+  const motionOK = useMotionOK();
+  const typed = useTypewriter(RUN_LOG, motionOK);
+  return (
+    <div className="relative rounded-[6px] border border-nline bg-night/60 overflow-hidden">
+      <div className="px-4 py-2 border-b border-nline flex items-center justify-between">
+        <span className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-cream-3">
+          run — checkout-web · 12m
+        </span>
+        <span className="flex items-center gap-1.5 font-mono text-[0.5rem] tracking-[0.1em] uppercase text-err-n">
+          <i className="w-1.5 h-1.5 rounded-full bg-err-n h-blink" aria-hidden="true" />
+          03 found
+        </span>
+      </div>
+      <div className="px-4 py-3 min-h-[128px]">
+        <p className="font-mono text-[0.6875rem] leading-[1.9] text-cream-2 break-words">
+          <span className="text-acid-night">▸ </span>
+          {typed}
+          <span className="caret" aria-hidden="true" />
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export function WaysIn() {
+  const [active, setActive] = useState(0);
   return (
     <section className="bg-paper-2">
-      <div className="container-h pt-section pb-20">
+      <div className="container-h pt-section">
         <Reveal className="max-w-3xl mb-14">
           <p className="kicker mb-5">The platform</p>
           <h2 className="display-2">
-            One platform. Four ways in.
+            One agent. Five ways in.
             <br />
             <span className="muted">Outside, inside, at every merge — and across the estate.</span>
           </h2>
         </Reveal>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {WAYS.map((w, i) => (
-            <Reveal key={w.href} delay={i * 80}>
-              <Link
-                href={w.href}
-                className="group panel relative p-5 flex flex-col gap-5 h-full hover:border-hairline-2 hover:-translate-y-1 hover:shadow-[0_18px_40px_-24px_rgba(26,24,21,0.35)] transition-all duration-300"
-              >
-                <Corners color="var(--color-hairline-2)" className="opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="h-[118px] flex items-center transition-transform duration-300 group-hover:scale-[1.02]">{w.visual}</div>
-                <div className="mt-auto">
-                  <p className="kicker mb-2">{w.kicker}</p>
-                  <p className="font-display text-[1.0625rem] text-ink flex items-center justify-between gap-2">
-                    {w.title}
-                    <ArrowRight className="shrink-0 text-ink-3 transition-all group-hover:text-ink group-hover:translate-x-1" />
-                  </p>
-                  <p className="text-small muted-2 mt-2 leading-relaxed">{w.text}</p>
-                </div>
-              </Link>
-            </Reveal>
-          ))}
+        <div className="grid lg:grid-cols-[1fr_1.35fr] gap-14 lg:gap-16 items-start">
+          {/* the numbered list — the ways, hairline rows */}
+          <Reveal>
+            <ol className="border-t border-hairline-2">
+              {WAYS.map((w, i) => (
+                <li key={w.n}>
+                  <Link
+                    href={w.href}
+                    onMouseEnter={() => setActive(i)}
+                    className={`group flex items-baseline gap-6 border-b border-hairline-2 py-5 transition-colors ${
+                      active === i ? "border-ink" : ""
+                    }`}
+                  >
+                    <span className={`font-mono text-[0.75rem] ${active === i ? "text-ink" : "text-ink-3/70"}`}>{w.n}</span>
+                    <span>
+                      <span
+                        className={`block text-[1.625rem] leading-tight font-display transition-colors ${
+                          active === i ? "text-ink" : "text-ink-3"
+                        }`}
+                      >
+                        {w.title}
+                      </span>
+                      <span className={`block text-small mt-1 transition-colors ${active === i ? "text-ink-2" : "text-ink-3/70"}`}>{w.note}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+
+          {/* the dark panel — the sources the agent reads, the run in flight */}
+          <Reveal delay={140}>
+            <div className="relative rounded-[8px] border border-nline bg-night overflow-hidden p-5">
+              <DotField />
+              {/* the source groups */}
+              <div className="relative grid grid-cols-4 gap-2.5">
+                {GROUPS.map((g) => (
+                  <div key={g.label} className="rounded-[6px] border border-nline bg-night-2/80 px-3 py-2.5">
+                    <p className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-cream-3 mb-2">{g.label}</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {g.tiles.map((t) => (
+                        <span
+                          key={t}
+                          className="grid place-items-center w-7 h-7 rounded-[4px] border border-nline-2 bg-night-3 font-mono text-[0.5625rem] tracking-[0.04em] text-cream-2"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+              {/* the run — the terminal that never stops */}
+              <div className="relative mt-5">
+                <RunTerminal />
+                <p className="mt-3 font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-cream-3">
+                  Illustrative run — Meridian is a fictional target
+                </p>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </div>
+      {/* the band's air — the reference's numbered-list band carries
+          content on top of deliberate emptiness, its measured proportion */}
+      <div aria-hidden="true" className="h-[320px] lg:h-[520px]" />
     </section>
   );
 }

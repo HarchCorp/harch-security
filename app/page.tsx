@@ -3,6 +3,7 @@ import { Statement } from "@/components/home/statement";
 import { KillChain } from "@/components/home/kill-chain";
 import { WaysIn } from "@/components/home/ways";
 import { LabNotes, FinalCta } from "@/components/home/sections";
+import { AboutBand } from "@/components/home/about-band";
 import { Footer } from "@/components/footer";
 
 /* The home page — the reference's architecture: a dark ground the whole
@@ -19,11 +20,15 @@ export default function Home() {
       <Statement />
       <div aria-hidden="true" className="h-40 w-full" />
       <KillChain />
+      <div aria-hidden="true" className="h-40 w-full" />
       <WaysIn />
       <div aria-hidden="true" className="h-40 w-full" />
       <LabNotes />
       <div aria-hidden="true" className="h-40 w-full" />
+      <AboutBand />
+      <div aria-hidden="true" className="h-40 w-full" />
       <FinalCta />
+      <div aria-hidden="true" className="h-40 w-full" />
       <Footer />
     </div>
   );
