@@ -14,7 +14,7 @@ export function Hero() {
           </p>
         </Reveal>
         <Reveal delay={60}>
-          <h1 className="display-1">
+          <h1 className="display-1 text-balance">
             Prove your security
             <br />
             <span className="text-[#44403a]">the way an attacker would.</span>

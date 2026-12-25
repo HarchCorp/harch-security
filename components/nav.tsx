@@ -16,15 +16,16 @@ export function AnnouncementBar() {
   return (
     <div className="bg-night text-cream relative z-[60]">
       <div className="container-h flex items-center justify-center gap-3 py-2 pr-10 text-center">
-        <Signal size={12} tone="acid" className="shrink-0" pulse />
+        <Signal size={12} tone="acid" className="shrink-0 hidden lg:block" pulse />
         <p className="font-mono text-[0.6875rem] tracking-[0.14em] uppercase text-cream-2">
-          The offensive turn — Harch is building autonomous offensive security agents
+          The offensive turn
+          <span className="hidden lg:inline"> — Harch is building autonomous offensive security agents</span>
         </p>
         <Link
           href="/writing/the-offensive-turn"
           className="font-mono text-[0.6875rem] tracking-[0.14em] uppercase text-cream-2 underline decoration-cream-3 underline-offset-4 hover:text-cream hover:decoration-cream transition-colors"
         >
-          Read the letter <span aria-hidden="true">→</span>
+          Read <span className="hidden lg:inline">the letter</span> <span aria-hidden="true">→</span>
         </Link>
         <button
           onClick={() => setOpen(false)}

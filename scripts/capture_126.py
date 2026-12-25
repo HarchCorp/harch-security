@@ -17,14 +17,9 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 PAGES = [
     ("home", "/"),
-    ("platform", "/platform"),
-    ("solutions-enterprise", "/solutions/enterprise"),
     ("status", "/status"),
-    ("writing", "/writing"),
-    ("writing-offensive-turn", "/writing/the-offensive-turn"),
-    ("security", "/security"),
     ("contact", "/contact"),
-    ("how-it-works", "/how-it-works"),
+    ("writing-offensive-turn", "/writing/the-offensive-turn"),
 ]
 
 report = {"console_errors": {}, "facts": {}}

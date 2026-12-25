@@ -1,23 +1,13 @@
 {
  "console_errors": {
   "home-d": [],
-  "platform-d": [],
-  "solutions-enterprise-d": [],
   "status-d": [],
-  "writing-d": [],
-  "writing-offensive-turn-d": [],
-  "security-d": [],
   "contact-d": [],
-  "how-it-works-d": [],
+  "writing-offensive-turn-d": [],
   "home-m": [],
-  "platform-m": [],
-  "solutions-enterprise-m": [],
   "status-m": [],
-  "writing-m": [],
-  "writing-offensive-turn-m": [],
-  "security-m": [],
   "contact-m": [],
-  "how-it-works-m": []
+  "writing-offensive-turn-m": []
  },
  "facts": {
   "home-d": {
@@ -34,34 +24,6 @@
    "sections": 20,
    "buttons": 25
   },
-  "platform-d": {
-   "h1": "One platform. Four ways in.Outside, inside, at every merge \u2014 and across the estate.",
-   "title": "Platform \u2014 Harch Security",
-   "headerLinks": [
-    "Platform",
-    "Solutions",
-    "Learn",
-    "Company",
-    "Request access"
-   ],
-   "pageHeight": 5890,
-   "sections": 11,
-   "buttons": 11
-  },
-  "solutions-enterprise-d": {
-   "h1": "Nobody can draw the estate anymore.Paths across a hundred accounts, drawn by proof.",
-   "title": "For enterprise \u2014 Harch Security",
-   "headerLinks": [
-    "Platform",
-    "Solutions",
-    "Learn",
-    "Company",
-    "Request access"
-   ],
-   "pageHeight": 5788,
-   "sections": 9,
-   "buttons": 11
-  },
   "status-d": {
    "h1": "The state of the build,not roadmap theater.",
    "title": "Platform status \u2014 Harch Security",
@@ -72,51 +34,9 @@
     "Company",
     "Request access"
    ],
-   "pageHeight": 3890,
+   "pageHeight": 3918,
    "sections": 6,
    "buttons": 11
-  },
-  "writing-d": {
-   "h1": "Notes from the lab.The offense we are encoding.",
-   "title": "Writing \u2014 Harch Security",
-   "headerLinks": [
-    "Platform",
-    "Solutions",
-    "Learn",
-    "Company",
-    "Request access"
-   ],
-   "pageHeight": 2395,
-   "sections": 3,
-   "buttons": 7
-  },
-  "writing-offensive-turn-d": {
-   "h1": "The offensive turn.",
-   "title": "The offensive turn. \u2014 Harch Security",
-   "headerLinks": [
-    "Platform",
-    "Solutions",
-    "Learn",
-    "Company",
-    "Request access"
-   ],
-   "pageHeight": 4572,
-   "sections": 0,
-   "buttons": 8
-  },
-  "security-d": {
-   "h1": "What Harch touches, stores,and never does.",
-   "title": "Security & trust \u2014 Harch Security",
-   "headerLinks": [
-    "Platform",
-    "Solutions",
-    "Learn",
-    "Company",
-    "Request access"
-   ],
-   "pageHeight": 4758,
-   "sections": 9,
-   "buttons": 9
   },
   "contact-d": {
    "h1": "Tell us what you're defending.We'll tell you how we'd attack it.",
@@ -128,13 +48,13 @@
     "Company",
     "Request access"
    ],
-   "pageHeight": 2318,
+   "pageHeight": 2244,
    "sections": 3,
    "buttons": 8
   },
-  "how-it-works-d": {
-   "h1": "From a URL to a verified fix.One loop, run on every change.",
-   "title": "How it works \u2014 Harch Security",
+  "writing-offensive-turn-d": {
+   "h1": "The offensive turn.",
+   "title": "The offensive turn. \u2014 Harch Security",
    "headerLinks": [
     "Platform",
     "Solutions",
@@ -142,9 +62,9 @@
     "Company",
     "Request access"
    ],
-   "pageHeight": 4730,
-   "sections": 7,
-   "buttons": 11
+   "pageHeight": 4595,
+   "sections": 0,
+   "buttons": 7
   },
   "home-m": {
    "h1": "Prove your securitythe way an attacker would.",
@@ -160,34 +80,6 @@
    "sections": 20,
    "buttons": 25
   },
-  "platform-m": {
-   "h1": "One platform. Four ways in.Outside, inside, at every merge \u2014 and across the estate.",
-   "title": "Platform \u2014 Harch Security",
-   "headerLinks": [
-    "Platform",
-    "Solutions",
-    "Learn",
-    "Company",
-    "Request access"
-   ],
-   "pageHeight": 8617,
-   "sections": 11,
-   "buttons": 11
-  },
-  "solutions-enterprise-m": {
-   "h1": "Nobody can draw the estate anymore.Paths across a hundred accounts, drawn by proof.",
-   "title": "For enterprise \u2014 Harch Security",
-   "headerLinks": [
-    "Platform",
-    "Solutions",
-    "Learn",
-    "Company",
-    "Request access"
-   ],
-   "pageHeight": 6972,
-   "sections": 9,
-   "buttons": 11
-  },
   "status-m": {
    "h1": "The state of the build,not roadmap theater.",
    "title": "Platform status \u2014 Harch Security",
@@ -198,51 +90,9 @@
     "Company",
     "Request access"
    ],
-   "pageHeight": 5829,
+   "pageHeight": 5884,
    "sections": 6,
    "buttons": 11
-  },
-  "writing-m": {
-   "h1": "Notes from the lab.The offense we are encoding.",
-   "title": "Writing \u2014 Harch Security",
-   "headerLinks": [
-    "Platform",
-    "Solutions",
-    "Learn",
-    "Company",
-    "Request access"
-   ],
-   "pageHeight": 3790,
-   "sections": 3,
-   "buttons": 7
-  },
-  "writing-offensive-turn-m": {
-   "h1": "The offensive turn.",
-   "title": "The offensive turn. \u2014 Harch Security",
-   "headerLinks": [
-    "Platform",
-    "Solutions",
-    "Learn",
-    "Company",
-    "Request access"
-   ],
-   "pageHeight": 7005,
-   "sections": 0,
-   "buttons": 8
-  },
-  "security-m": {
-   "h1": "What Harch touches, stores,and never does.",
-   "title": "Security & trust \u2014 Harch Security",
-   "headerLinks": [
-    "Platform",
-    "Solutions",
-    "Learn",
-    "Company",
-    "Request access"
-   ],
-   "pageHeight": 6626,
-   "sections": 9,
-   "buttons": 9
   },
   "contact-m": {
    "h1": "Tell us what you're defending.We'll tell you how we'd attack it.",
@@ -254,13 +104,13 @@
     "Company",
     "Request access"
    ],
-   "pageHeight": 3669,
+   "pageHeight": 3637,
    "sections": 3,
    "buttons": 8
   },
-  "how-it-works-m": {
-   "h1": "From a URL to a verified fix.One loop, run on every change.",
-   "title": "How it works \u2014 Harch Security",
+  "writing-offensive-turn-m": {
+   "h1": "The offensive turn.",
+   "title": "The offensive turn. \u2014 Harch Security",
    "headerLinks": [
     "Platform",
     "Solutions",
@@ -268,9 +118,9 @@
     "Company",
     "Request access"
    ],
-   "pageHeight": 6411,
-   "sections": 7,
-   "buttons": 11
+   "pageHeight": 6975,
+   "sections": 0,
+   "buttons": 7
   }
  }
 }
