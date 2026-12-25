@@ -102,7 +102,7 @@ export default function CodeReviewPage() {
         kicker="Platform — code review"
         title="Caught before it merges."
         titleAccent="Every pull request, read like an attacker."
-        sub="New code is where new doors come from. Harch's review runs the same offensive rules as its pentests on every pull request — flagging on the exact line, before the change ships."
+        sub="New code is where new doors come from. Harch's review — planned, once the core loop proves out — will run the same offensive rules as its pentests on every pull request, flagging the exact line before the change ships."
         status={{
           tone: "neutral",
           label: "Planned",

@@ -119,7 +119,7 @@ export default function Security() {
         items={[
           {
             q: "Where does the agent run from?",
-            a: "Harch's agents run from our own infrastructure against the targets you authorize. Attack traffic is attributable, rate-limited, and logged — you'll never wonder whether a spike was us.",
+            a: "Harch's agents run from our own infrastructure against the targets you authorize — never from shared or anonymized egress. The harness is designed so every request carries an x-harch-request-id header, and pilot runs will originate from published, fixed addresses you can allowlist: a spike in your logs will never be a mystery.",
           },
           {
             q: "Who can see our findings?",

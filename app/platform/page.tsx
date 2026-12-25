@@ -213,7 +213,7 @@ export default function PlatformPage() {
         kicker="Platform — overview"
         title="One platform. Four ways in."
         titleAccent="Outside, inside, at every merge — and across the estate."
-        sub="Connect a URL, a repository or a cloud account. Harch attacks what you ship, chains findings into paths, and every result lands in one queue with the proof behind it."
+        sub="Connect a URL, a repository or a cloud account. Harch is being built to attack what you ship, chain what it finds into paths, and land every result in one queue — proof attached."
         status={{
           tone: "neutral",
           label: "Pre-pilot — cohort 01 opens early 2027",

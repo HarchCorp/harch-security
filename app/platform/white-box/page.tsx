@@ -131,7 +131,7 @@ export default function WhiteBoxPage() {
         kicker="Platform — white-box"
         title="Your code, read like an attacker."
         titleAccent="Paths and intent, not warning walls."
-        sub="The agent reads your repository hunting for the missing check, the dangerous default, the path from input to impact — and tests what it finds against the live app before it counts."
+        sub="The agent is being built to read your repository hunting for the missing check, the dangerous default, the path from input to impact — and to test what it finds against the live app before it counts."
         status={{
           tone: "high",
           label: "Next — cohort 01",

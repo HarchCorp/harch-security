@@ -57,12 +57,15 @@ with sync_playwright() as p:
             time.sleep(1.2)
             # trigger reveal animations
             page.evaluate("""async () => {
-                const steps = 12;
-                for (let i = 0; i < steps; i++) {
-                    window.scrollBy(0, document.body.scrollHeight / steps);
-                    await new Promise(r => setTimeout(r, 120));
+                const step = 260;
+                for (let y = 0; y < document.body.scrollHeight; y += step) {
+                    window.scrollTo(0, y);
+                    await new Promise(r => setTimeout(r, 70));
                 }
+                window.scrollTo(0, document.body.scrollHeight);
+                await new Promise(r => setTimeout(r, 250));
                 window.scrollTo(0, 0);
+                await new Promise(r => setTimeout(r, 250));
             }""")
             time.sleep(0.6)
             page.screenshot(path=str(OUT / f"{label}-{name}-fold.png"))

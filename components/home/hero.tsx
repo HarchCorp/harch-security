@@ -38,7 +38,7 @@ export function Hero() {
             </Reveal>
             <Reveal delay={300}>
               <p className="mt-7 font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink-3 leading-relaxed">
-                No maybes · read-only by design · global from day one
+                Every finding reproduces · read-only by design · scope in writing
               </p>
               <p className="mt-4">
                 <Link
