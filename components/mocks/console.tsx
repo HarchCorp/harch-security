@@ -95,11 +95,12 @@ export function AgentConsole() {
               <i className="w-2 h-2 rounded-full bg-nline-2" />
               <i className="w-2 h-2 rounded-full bg-acid-night" />
             </span>
-            <span className="font-mono text-[0.6875rem] tracking-[0.14em] uppercase text-cream-2 truncate">
-              Harch // Operations
+            <span className="font-mono text-[0.6875rem] tracking-[0.14em] uppercase text-cream-2 truncate min-w-0">
+              <span className="sm:hidden">Harch // Ops</span>
+              <span className="hidden sm:inline">Harch // Operations</span>
             </span>
           </div>
-          <span className="font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3 truncate">
+          <span className="font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3 truncate min-w-0 shrink-0">
             meridian — <span className="text-acid-night">demo</span>
           </span>
         </div>
@@ -154,7 +155,7 @@ export function AgentConsole() {
                 {[
                   ["checkout-web", "12m", "attacking", "03 found", "neutral"],
                   ["api-gateway", "1h", "done", "01 found", "neutral"],
-                  ["retest · IDOR /api/v1/orders/:id", "2m", "replaying proof", "", "neutral"],
+                  ["retest · IDOR orders", "2m", "replaying proof", "", "neutral"],
                 ].map(([name, time, state, found, tone]) => (
                   <div
                     key={name as string}
@@ -187,20 +188,20 @@ export function AgentConsole() {
               <div className="flex flex-col gap-1.5">
                 {[
                   ["IDOR on /api/v1/orders/:id", "8.2", "proof", "PROOF", "high"],
-                  ["Exports bucket public by policy", "9.1", "critical", "PROOF", "critical"],
-                  ["Coupon applied twice at checkout", "—", "dropped", "DROPPED", "dropped"],
+                  ["Exports bucket public", "9.1", "critical", "PROOF", "critical"],
+                  ["Coupon applied twice", "—", "dropped", "DROPPED", "dropped"],
                 ].map(([name, score, tone, label, sev]) => (
                   <div
                     key={name as string}
                     className="flex items-center justify-between gap-3 border border-nline rounded-[2px] bg-night px-2.5 py-2"
                   >
-                    <span className="font-mono text-[0.6875rem] text-cream-2 truncate flex items-center gap-2.5">
+                    <span className="font-mono text-[0.6875rem] text-cream-2 truncate min-w-0 flex items-center gap-2.5">
                       {(tone as string) !== "dropped" ? (
                         <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: sev === "critical" ? "#e08585" : "#e0a35c" }} />
                       ) : (
                         <span className="w-1.5 h-1.5 rounded-full bg-nline-2 shrink-0" />
                       )}
-                      <span className={(tone as string) === "dropped" ? "line-through decoration-cream-3/60" : ""}>
+                      <span className={`truncate ${(tone as string) === "dropped" ? "line-through decoration-cream-3/60" : ""}`}>
                         {name as string}
                       </span>
                     </span>
