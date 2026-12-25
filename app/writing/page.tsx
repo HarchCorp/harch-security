@@ -1,0 +1,129 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Reveal } from "@/components/reveal";
+import { ArrowRight } from "@/components/ui";
+import { WRITING } from "@/lib/content/articles";
+
+export const metadata: Metadata = {
+  title: "Writing",
+  description:
+    "Essays and notes from the lab: the vulnerability classes, methods and honesty standards behind Harch's autonomous offensive security agents.",
+  alternates: { canonical: "/writing" },
+};
+
+function dateFmt(iso: string) {
+  return new Date(iso + "T00:00:00Z").toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+export default function WritingIndex() {
+  const featured = WRITING[0];
+  const rest = WRITING.slice(1);
+
+  return (
+    <>
+      <section className="bg-dots-paper hairline-b">
+        <div className="container-h pt-16 lg:pt-24 pb-14 max-w-4xl">
+          <Reveal>
+            <p className="kicker mb-6">Writing — essays from the team building Harch</p>
+            <h1 className="display-1">
+              Notes from the lab.
+              <br />
+              <span className="text-[#44403a]">The offense we are encoding.</span>
+            </h1>
+            <p className="mt-7 text-[1.125rem] leading-[1.65] text-ink-2 max-w-2xl">
+              The vulnerability classes our agents are taught to reason about, the methods we
+              hold ourselves to, and the occasional strong opinion — written to be read
+              critically, with sources.
+            </p>
+            <p className="mt-6 font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-ink-3">
+              Essays {WRITING.length} · Latest {dateFmt(WRITING[0].date)} ·{" "}
+              <a href="/writing/feed.xml" className="link-h">RSS feed</a>
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="bg-paper hairline-b">
+        <div className="container-h py-section">
+          {/* featured */}
+          <Reveal>
+            <Link
+              href={`/writing/${featured.slug}`}
+              className="group panel-raised p-8 lg:p-12 grid lg:grid-cols-[1.6fr_1fr] gap-8 hover:border-hairline-2 transition-colors"
+            >
+              <div>
+                <p className="kicker kicker-acid mb-4">
+                  {featured.category} · {dateFmt(featured.date)}
+                </p>
+                <p className="font-display text-[1.75rem] lg:text-[2.25rem] text-ink leading-tight">
+                  {featured.title}
+                </p>
+                <p className="mt-4 text-body muted-2 max-w-xl">{featured.dek}</p>
+              </div>
+              <div className="flex lg:flex-col justify-between lg:justify-end gap-4">
+                <p className="font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
+                  {featured.readingMinutes} min read
+                </p>
+                <p className="kicker kicker-acid flex items-center gap-2">
+                  Read the essay <ArrowRight className="transition-transform group-hover:translate-x-1" />
+                </p>
+              </div>
+            </Link>
+          </Reveal>
+
+          <div className="mt-6 grid md:grid-cols-3 gap-5">
+            {rest.map((a, i) => (
+              <Reveal key={a.slug} delay={i * 80}>
+                <Link
+                  href={`/writing/${a.slug}`}
+                  className="group panel p-6 h-full flex flex-col hover:border-hairline-2 hover:-translate-y-1 transition-all duration-300"
+                >
+                  <p className="kicker mb-3">{a.category}</p>
+                  <p className="font-display text-[1.0625rem] text-ink leading-snug">{a.title}</p>
+                  <p className="mt-2.5 text-[0.8125rem] muted-2 leading-relaxed">{a.dek}</p>
+                  <p className="mt-auto pt-5 flex items-center justify-between gap-3">
+                    <span className="font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
+                      {dateFmt(a.date)} · {a.readingMinutes} min
+                    </span>
+                    <ArrowRight className="text-ink-3 group-hover:text-ink transition-all group-hover:translate-x-1 shrink-0" />
+                  </p>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal delay={200} className="mt-14 hairline-t pt-10">
+            <div className="grid sm:grid-cols-3 gap-8">
+              <div>
+                <p className="kicker kicker-acid mb-3">How we stay honest</p>
+                <p className="text-small muted-2 leading-relaxed">
+                  A finding counts only when reproduced end to end. We publish standards, not
+                  invented numbers. The pilot is small on purpose.
+                </p>
+              </div>
+              <div>
+                <p className="kicker kicker-acid mb-3">Why essays, not research claims</p>
+                <p className="text-small muted-2 leading-relaxed">
+                  We write about well-known vulnerability classes — public knowledge, cited
+                  properly. Novel research claims will come with proofs, when we have them.
+                </p>
+              </div>
+              <div>
+                <p className="kicker kicker-acid mb-3">Follow along</p>
+                <p className="text-small muted-2 leading-relaxed">
+                  New essays land in the RSS feed as they publish. No newsletter, no tracking,
+                  no noise.
+                </p>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    </>
+  );
+}

@@ -1,0 +1,335 @@
+"use client";
+
+import { useState } from "react";
+import { Reveal } from "@/components/reveal";
+
+/* ---------------------------------------------------------------- data -- */
+
+const NODES = [
+  { id: 0, label: "Internet", x: 80, y: 168, note: "the open web" },
+  { id: 1, label: "Web app", x: 300, y: 106, note: "checkout.meridian.shop" },
+  { id: 2, label: "API", x: 520, y: 168, note: "POST /api/v1/orders" },
+  { id: 3, label: "Code + cloud", x: 740, y: 106, note: "src/api/orders.ts:41 · PR #482" },
+  { id: 4, label: "Data", x: 940, y: 168, note: "customer orders — PII" },
+];
+
+const PATH_D =
+  "M 80 168 C 150 168 230 106 300 106 C 370 106 450 168 520 168 C 590 168 670 106 740 106 C 810 106 890 168 940 168";
+
+type Step = {
+  n: string;
+  title: string;
+  text: string;
+  active: number[]; // highlighted nodes
+  artifact: "curl" | "fix" | "impact" | null;
+};
+
+const STEPS: Step[] = [
+  {
+    n: "01",
+    title: "The way in",
+    text: "The agent tries your application from the outside, exactly like a real attacker — no credentials, no inside knowledge. It walks the checkout flow and finds a door the team forgot to close.",
+    active: [0, 1, 2],
+    artifact: null,
+  },
+  {
+    n: "02",
+    title: "The proof",
+    text: "Any logged-in user could read any tenant's order history. The agent proves it with two sessions and records the exact requests — the finding lands with evidence, not a hunch.",
+    active: [2],
+    artifact: "curl",
+  },
+  {
+    n: "03",
+    title: "What's at risk",
+    text: "That open door reaches every customer's order — names, addresses, payment history. Reach decides priority: this one goes to the top of the queue, not into a backlog of counters.",
+    active: [3, 4],
+    artifact: "impact",
+  },
+  {
+    n: "04",
+    title: "Where to fix it",
+    text: "The missing check was written in src/api/orders.ts:41 and merged in PR #482. The fix names the line, the change that introduced it — and the retest that closes the finding once merged.",
+    active: [3],
+    artifact: "fix",
+  },
+];
+
+/* -------------------------------------------------------------- pieces -- */
+
+function Diagram({ step }: { step: number }) {
+  const active = STEPS[step].active;
+  const on = (i: number) => active.includes(i);
+  return (
+    <svg
+      viewBox="0 0 1020 300"
+      className="w-full h-auto"
+      role="img"
+      aria-label="Attack path from the internet, through the web application and API, to code, cloud and customer data"
+    >
+      {/* path */}
+      <path id="kc-path" d={PATH_D} fill="none" stroke="#333028" strokeWidth="1.5" />
+      <path d={PATH_D} fill="none" stroke="#4a453d" strokeWidth="1.5" strokeDasharray="2 5" opacity={0.6} />
+
+      {/* probe */}
+      <circle r="4.5" fill="#d4f34a" className="probe">
+        <animateMotion dur="7.5s" repeatCount="indefinite" path={PATH_D} />
+      </circle>
+      <circle r="10" fill="none" stroke="#d4f34a" strokeWidth="1" opacity="0.35">
+        <animateMotion dur="7.5s" repeatCount="indefinite" path={PATH_D} />
+      </circle>
+
+      {NODES.map((nd) => {
+        const below = nd.y > 137;
+        const labelY = below ? nd.y + 48 : nd.y - 40;
+        const noteY = below ? nd.y + 66 : nd.y - 22;
+        return (
+          <g key={nd.id} style={{ transition: "opacity .45s cubic-bezier(.32,.72,0,1)", opacity: on(nd.id) ? 1 : 0.8 }}>
+            {/* node */}
+            <circle
+              cx={nd.x}
+              cy={nd.y}
+              r="26"
+              fill="#1b1917"
+              stroke={on(nd.id) ? "#d4f34a" : "#7a756b"}
+              strokeWidth={on(nd.id) ? "1.6" : "1.1"}
+              style={{ transition: "stroke .45s cubic-bezier(.32,.72,0,1)" }}
+            />
+            <text
+              x={nd.x}
+              y={nd.y + 4}
+              textAnchor="middle"
+              fontSize="13"
+              fill={on(nd.id) ? "#f3f1ec" : "#c9c4b8"}
+              fontFamily="var(--font-mono)"
+              style={{ transition: "fill .45s" }}
+            >
+              {String(nd.id + 1).padStart(2, "0")}
+            </text>
+            {/* label */}
+            <text
+              x={nd.x}
+              y={labelY}
+              textAnchor="middle"
+              fontSize="13.5"
+              fill={on(nd.id) ? "#f3f1ec" : "#c9c4b8"}
+              fontFamily="var(--font-display)"
+              fontWeight="500"
+            >
+              {nd.label}
+            </text>
+            {/* note */}
+            <text
+              x={nd.x}
+              y={noteY}
+              textAnchor="middle"
+              fontSize="11"
+              fill={on(nd.id) ? "#d4f34a" : "#948e83"}
+              fontFamily="var(--font-mono)"
+              style={{ transition: "fill .45s" }}
+            >
+              {nd.note}
+            </text>
+          </g>
+        );
+      })}
+
+      {/* proof chip under the API node — clear of all labels */}
+      <g opacity={step === 1 ? 1 : 0.5} style={{ transition: "opacity .45s" }}>
+        <rect
+          x={438}
+          y={256}
+          width="164"
+          height="26"
+          rx="2"
+          fill="#151412"
+          stroke={step === 1 ? "#d4f34a" : "#333028"}
+          strokeWidth="1"
+        />
+        <text x={520} y={273} textAnchor="middle" fontSize="10.5" fill="#d4f34a" fontFamily="var(--font-mono)">
+          REPRODUCED WITH PROOF
+        </text>
+        <line x1={520} y1={234} x2={520} y2={256} stroke={step === 1 ? "#d4f34a" : "#333028"} strokeWidth="1" strokeDasharray="2 3" opacity={step === 1 ? 0.7 : 0.3} />
+      </g>
+    </svg>
+  );
+}
+
+/* mobile vertical version */
+function DiagramMobile({ step }: { step: number }) {
+  const active = STEPS[step].active;
+  return (
+    <div className="flex flex-col md:hidden" aria-hidden="true">
+      {NODES.map((nd, i) => (
+        <div key={nd.id} className="flex items-stretch gap-4">
+          <div className="flex flex-col items-center">
+            <div
+              className={`w-11 h-11 rounded-full border flex items-center justify-center font-mono text-[0.75rem] transition-colors duration-500 ${
+                active.includes(nd.id)
+                  ? "border-acid-night text-acid-night bg-night-2"
+                  : "border-nline-2 text-cream-3 bg-night"
+              }`}
+            >
+              {String(nd.id + 1).padStart(2, "0")}
+            </div>
+            {i < NODES.length - 1 && (
+              <div className={`w-px flex-1 min-h-[26px] my-1 transition-colors duration-500 ${active.includes(nd.id) && active.includes(nd.id + 1) ? "bg-acid-night" : "bg-nline"}`} />
+            )}
+          </div>
+          <div className="pt-2 pb-6">
+            <p className={`font-display text-[0.9375rem] transition-colors duration-500 ${active.includes(nd.id) ? "text-cream" : "text-cream-3"}`}>
+              {nd.label}
+            </p>
+            <p
+              className={`font-mono text-[0.6875rem] mt-1 transition-colors duration-500 ${active.includes(nd.id) ? "text-acid-night" : "text-cream-3/70"}`}
+            >
+              {nd.note}
+            </p>
+            {nd.id === 2 && (
+              <span className="inline-flex mt-2 chip chip-proof">reproduced with proof</span>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Artifact({ kind }: { kind: Step["artifact"] }) {
+  if (kind === "curl") {
+    return (
+      <div>
+        <p className="kicker mb-2.5">The proof, replayable</p>
+        <pre className="code-block !bg-night-3 text-[0.75rem]">{`# session B (attacker) reads order 1043 — owned by tenant A
+$ curl -H "Authorization: Bearer $B" \\
+  https://checkout.meridian.shop/api/v1/orders/1043
+
+HTTP/1.1 200 OK
+{ "id": 1043, "items": [...], "customer_email": "…" }`}</pre>
+      </div>
+    );
+  }
+  if (kind === "impact") {
+    return (
+      <div>
+        <p className="kicker mb-2.5">What the door reaches</p>
+        <ul className="!my-0 text-cream-2">
+          <li>Every tenant&apos;s order history — names, addresses, payment references</li>
+          <li>Reachable by any registered account, no privilege required</li>
+          <li>Ranked first in the queue: reach decides priority</li>
+        </ul>
+      </div>
+    );
+  }
+  if (kind === "fix") {
+    return (
+      <div>
+        <p className="kicker mb-2.5">Where to fix it</p>
+        <div className="grid grid-cols-2 gap-px bg-nline border border-nline rounded-[3px] overflow-hidden text-[0.8125rem]">
+          {[
+            ["Written in", "src/api/orders.ts:41"],
+            ["Merged in", "PR #482"],
+            ["Served by", "ECS task checkout-7f3b"],
+            ["Closed by", "the retest, not a human's word"],
+          ].map(([k, v]) => (
+            <div key={k} className="bg-night-2 px-4 py-3">
+              <p className="font-mono text-[0.625rem] tracking-[0.12em] uppercase text-cream-3">{k}</p>
+              <p className="font-mono text-[0.8125rem] text-cream mt-1 break-words">{v}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+  return null;
+}
+
+/* ------------------------------------------------------------ section -- */
+
+export function KillChain() {
+  const [step, setStep] = useState(0);
+  return (
+    <section className="night bg-night bg-grid-night relative">
+      <div className="container-h py-section">
+        <Reveal className="max-w-3xl mb-12">
+          <p className="kicker kicker-acid mb-5">The kill chain</p>
+          <h2 className="display-2 text-cream">
+            A list tells you what&apos;s broken.
+            <br />
+            <span className="text-cream-2">A story tells you how.</span>
+          </h2>
+          <p className="mt-6 text-body muted-2 max-w-2xl">
+            Most tools hand you a count. Harch shows the narrative of a real intrusion: how the
+            agent got in, what it reached once inside, and the exact line of code that opened the
+            door — so the fix goes to the right engineer, first time.
+          </p>
+        </Reveal>
+
+        <Reveal delay={120} className="mt-10">
+          <div className="panel !bg-night-2/60 !border-nline rounded-[4px] p-4 sm:p-8 overflow-hidden">
+            <div className="hidden md:block">
+              <Diagram step={step} />
+            </div>
+            <div className="md:hidden">
+              <DiagramMobile step={step} />
+            </div>
+          </div>
+        </Reveal>
+
+        {/* stepper */}
+        <Reveal delay={200} className="mt-10 grid lg:grid-cols-[1fr_1.1fr] gap-8 items-start">
+          <div role="tablist" aria-label="Finding story steps" className="flex flex-col gap-1.5">
+            {STEPS.map((s, i) => (
+              <button
+                key={s.n}
+                role="tab"
+                aria-selected={step === i}
+                onClick={() => setStep(i)}
+                className={`flex items-start gap-4 text-left px-4 sm:px-5 py-4 border rounded-[3px] transition-all duration-300 ${
+                  step === i
+                    ? "border-acid-night/60 bg-night-2"
+                    : "border-nline bg-transparent hover:border-nline-2"
+                }`}
+              >
+                <span
+                  className={`font-mono text-[0.8125rem] mt-0.5 ${step === i ? "text-acid-night" : "text-cream-3"}`}
+                >
+                  {s.n}
+                </span>
+                <span>
+                  <span className={`block font-display text-[1.0625rem] ${step === i ? "text-cream" : "text-cream-2"}`}>
+                    {s.title}
+                  </span>
+                  <span
+                    className={`block text-small mt-1 leading-relaxed transition-all duration-300 ${
+                      step === i ? "text-cream-2 max-h-40" : "text-cream-3/80 max-h-0 overflow-hidden"
+                    }`}
+                  >
+                    {s.text}
+                  </span>
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <div className="panel !bg-night-2 !border-nline rounded-[3px] p-6 sm:p-8 min-h-[240px]">
+            <Artifact kind={STEPS[step].artifact} />
+            {STEPS[step].artifact === null && (
+              <div>
+                <p className="kicker mb-2.5">Outside, like an attacker</p>
+                <ul className="!my-0 text-cream-2">
+                  <li>No credentials, no inside knowledge, no source to start from</li>
+                  <li>Walks the real application: pages, forms, API calls, redirects</li>
+                  <li>Stays inside the scope you authorized — enforced in code, not policy</li>
+                </ul>
+              </div>
+            )}
+            <p className="mt-6 pt-4 border-t border-nline font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
+              Illustrative run — Meridian is a fictional target
+            </p>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}

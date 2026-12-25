@@ -1,18 +1,42 @@
 # Harch Security
 
-> AI-native cybersecurity company built by **HarchCorp**.
-> **Status:** resumed from the pre-reset checkpoint by founder mandate ("continue what already exist"), then driven through Chantiers 106–108 — the VLM perfection loop, the « Go copy all of this » Palantir references, and the global evaluation (996 page-loads measured, 5 functional ruptures repaired, verdict live PASS). Chantier 109 (« delete every old thing ») removed the accumulated legacy the build no longer needs; the deployed artifact is ~23 MB lighter and every page stayed byte-identical (sha256 verified against production). Production deploys from `main` on push.
+> Autonomous offensive security company, built by **HarchCorp**. The pivot from
+> cryptography-first security to autonomous offensive security agents — "the offensive turn" —
+> is documented in the founder's letter: [`/writing/the-offensive-turn`](https://harchsecurity.tech/writing/the-offensive-turn).
 
-## What this repository contains (post-109)
+## What this repository contains
 
-- **`site/`** — the deterministic bilingual (EN/FR) 336-page site generator; `build_v4.py` imports the content modules from the canonical `content/` location (no duplication). Build: `python3 site/src/harch/build_v4.py && python3 scripts/fingerprint_assets_65.py` → `dist/`. The 5 pinned product artifacts (assessment, cbom, migration, orchestration, ecnull_case) live canonically in `site/src/harch/data/`, sha256-verified at load time by `build_modules.py`.
-- **`api/`** — the product serverless functions: `lead.py` (contact intake, anti-spam, privacy-first), `scan.py` (post-quantum readiness scan), `report.py` (report delivery). Live on the existing Vercel deployment; 43/43 local tests pass.
-- **`content/`** — `site_data_*.py`: 14 modules of verified EN/FR business and technical content — the canonical content source.
-- **`brand/`** — the Signal logo marks and lockups, favicons, icons, og image and self-hosted fonts (Archivo, Space Grotesk, IBM Plex Mono).
-- **`docs/`** — the governing documentation: `clone_protocol_v22.md` (the permanent execution prompt), design systems v23 «Harmattan» / v24 «Direction» / v25 «Parcours», `architecture.md`, ADRs, the v25 design manifests and tokens, the EN/FR dictionary (generated).
-- **`scripts/`** — the active toolchain: `fingerprint_assets_65.py` (post-build asset pipeline — part of the Vercel buildCommand — now also purges unreferenced media), `test_build.sh` (battery), the eval108 measurement harness (capture/VLM/measure), the three API test suites, serve/audit tools, `screenshot_intake.py` (v22 caliper), `gpg-wrapper.sh` (signing).
-- **`qa/chantier65/`** — the fingerprint report, regenerated at every build; **`qa/chantier108/`** — the global-evaluation QA evidence (current record); **`qa/chantier109/`** — this chantier's report.
-- **`HARCH_SECURITY_STATE.md`** — the project memory (every chantier's status entry, batteries, findings, next steps).
+- **`app/` + `components/` + `lib/`** — the harchsecurity.tech website: a Next.js 16 (App Router,
+  TypeScript, Tailwind CSS v4) application. Marketing pages, guides, essays, the lead intake API
+  and the SEO infrastructure (sitemap, robots, RSS, JSON-LD, dynamic OG images) all live here.
+  Build: `npm install && npm run dev` (port 3000) — production: `npm run build && npm start`.
+- **`brand/`** — the Harch signal marks and lockups, favicons, icons, OG baseline and the
+  self-hosted fonts (Archivo, Space Grotesk, IBM Plex Mono). Canonical — never edit casually.
+- **`content/` + `site/` + `api/*.py`** — the retired v1 site (bilingual post-quantum generator)
+  and its content modules. Kept for history and reference; not part of the current deployment.
+- **`scripts/` + `qa/`** — the historical toolchain and QA evidence (chantiers 65–123).
+- **`docs/`** — governing documentation of the v1 era (clone protocol, design systems v23–v25, ADRs).
+
+## Design system (v2 « Papier / Offensive »)
+
+Warm paper `#f6f4ef`, near-black ink `#1a1815`, hairline 1px rules, one acid accent `#b5e02e`
+reserved for actions, proof and live states — never decoration. Space Grotesk display, Archivo
+body, IBM Plex Mono labels. Dark "night" sections `#151412` alternate with paper. The tokens live
+in `app/globals.css` (`@theme`); shared primitives in `components/ui.tsx` and `components/page.tsx`.
+
+## Honesty rules
+
+The site describes a platform in development: status chips mark what is **in the lab**, **next**
+(cohort 01, early 2027) and **planned**. No invented customers, benchmarks, certifications or
+integrations. All product mocks are labeled illustrative (Meridian is a fictional target).
+`/status` is the source of truth for the state of the build.
+
+## Deployment
+
+Vercel auto-deploys from `main` (Next.js is auto-detected; `vercel.json` carries security headers
+and legacy `/en/*`, `/fr/*` redirects to `/`). Leads from `/contact` POST to `/api/lead`
+(honeypot + time-trap + caps), stored in Vercel Blob when `BLOB_READ_WRITE_TOKEN` is set —
+otherwise recorded in function logs, stated honestly in the response.
 
 ## Reset references — do not delete
 
@@ -20,8 +44,4 @@
 - Branch `archive/chantier91-state-02651a8` — the Chantier-91-era state referenced by the founder, with its 188-commit ancestry.
 - Branch `feature/foundation-r1` — the original product foundation (2026-11-27).
 
-Everything removed by Chantier 109 (old research captures, superseded QA evidence, one-off chantier scripts, legacy docs, dead media) remains recoverable through git history. Nothing was force-pushed.
-
-## Deployment
-
-Vercel auto-deploys from `main`; the build command runs `build_v4.py` then `fingerprint_assets_65.py`, so pushes to `main` deploy deliberately-verified builds (local dist is byte-verified against what production serves before pushing).
+Everything removed by Chantier 109 remains recoverable through git history. Nothing was force-pushed.

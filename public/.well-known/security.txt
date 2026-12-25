@@ -1,0 +1,6 @@
+Contact: mailto:amine@harchcorp.com
+Expires: 2027-12-31T23:59:00.000Z
+Acknowledgments: https://harchsecurity.tech/legal/responsible-disclosure
+Preferred-Languages: en, fr
+Policy: https://harchsecurity.tech/legal/responsible-disclosure
+Canonical: https://harchsecurity.tech/.well-known/security.txt
