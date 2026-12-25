@@ -541,32 +541,6 @@ export function Faq() {
    edge rails, one notched accent button, one line of sub. No kicker, no
    disclaimer wall — the reference's economy. */
 
-const STAIRS = [
-  { x: 0, w: 96, h: 8 }, { x: 96, w: 42, h: 16 }, { x: 138, w: 70, h: 8 },
-  { x: 208, w: 30, h: 20 }, { x: 238, w: 88, h: 10 }, { x: 326, w: 54, h: 14 },
-  { x: 380, w: 26, h: 22 }, { x: 406, w: 112, h: 8 }, { x: 518, w: 46, h: 18 },
-  { x: 564, w: 78, h: 10 }, { x: 642, w: 34, h: 24 }, { x: 676, w: 90, h: 8 },
-  { x: 766, w: 40, h: 16 }, { x: 806, w: 66, h: 10 }, { x: 872, w: 28, h: 20 },
-  { x: 900, w: 104, h: 8 }, { x: 1004, w: 48, h: 14 }, { x: 1052, w: 84, h: 10 },
-  { x: 1136, w: 32, h: 22 }, { x: 1168, w: 72, h: 8 }, { x: 1240, w: 44, h: 16 },
-  { x: 1284, w: 68, h: 10 }, { x: 1352, w: 30, h: 18 }, { x: 1382, w: 58, h: 8 },
-];
-
-function StairEdge() {
-  return (
-    <svg
-      viewBox="0 0 1440 24"
-      preserveAspectRatio="none"
-      aria-hidden="true"
-      className="pointer-events-none absolute -top-[23px] left-0 w-full h-6 block"
-    >
-      {STAIRS.map((s) => (
-        <rect key={s.x} x={s.x} y={24 - s.h} width={s.w} height={s.h} fill="var(--color-cream)" />
-      ))}
-    </svg>
-  );
-}
-
 /* the band's ground — the strip pops against the dark page the way the
    reference's saturated blue strip pops against its night ground: the
    graphite translation is the cream band with ink type, the pixel
@@ -589,15 +563,16 @@ function BandGround() {
 export function FinalCta() {
   return (
     <section className="relative bg-[var(--color-cream)] text-ink">
-      {/* the pixel staircase — the strip's top edge, rising out of the night
-          gap above it (the section must not clip it: no overflow-hidden) */}
-      <StairEdge />
+      {/* the top edge is the page's PixelBand seam (chantier 139: the
+          two-row brick dither lives in page.tsx, above this section) */}
       {/* the edge rails — the reference's vertical hairlines at the margins */}
       <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-5 w-px bg-[rgba(16,16,20,.2)]" />
       <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-5 w-px bg-[rgba(16,16,20,.2)]" />
       <BandGround />
-      <div className="container-h relative py-[clamp(4.5rem,5.6vw,5.5rem)] text-center">
-        {/* No Reveal — the final CTA renders unconditionally (chantier 126). */}
+      <div className="container-h relative py-[clamp(5.25rem,6.4vw,6.25rem)] text-center">
+        {/* No Reveal — the final CTA renders unconditionally (chantier 126).
+           chantier 139: the band's measured height is 464px at 1440 — the
+           reference's own proportion for its one loud strip. */}
         <h2 className="display-2 max-w-4xl mx-auto !text-[clamp(2.2rem,4.2vw,3rem)]">
           Could an agent break into your app?
           <br />
@@ -606,12 +581,12 @@ export function FinalCta() {
         <p className="mt-5 text-[1.125rem] text-ink-2 max-w-[42rem] mx-auto">
           Tell us about your application — we&apos;ll show you what an attacker could reach.
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-4">
+        <div className="mt-9 flex flex-wrap justify-center gap-4">
           <Btn href="/contact" dots className="btn-notch">
             Request access
           </Btn>
         </div>
-        <p className="mt-6 font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-ink-3">
+        <p className="mt-7 font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-ink-3">
           Read-only access · scope in writing · no invented numbers
         </p>
       </div>

@@ -5,30 +5,40 @@ import { WaysIn } from "@/components/home/ways";
 import { LabNotes, FinalCta } from "@/components/home/sections";
 import { AboutBand } from "@/components/home/about-band";
 import { Footer } from "@/components/footer";
+import { PixelBand } from "@/components/fx/pixel-band";
 
 /* The home page — the reference's architecture: a dark ground the whole
-   page stands on, the light bands arriving as full-bleed islands framed
-   by the ground's own breathing room (the 160px gaps), the dark bands
-   continuous with the ground. Section order held to the reference's
-   economy: hero, statement, kill chain, the ways in, the research,
+   page stands on, the light bands arriving as full-bleed islands, and every
+   seam bridged by the reference's OWN gap grammar (chantier 139): a 160px
+   band of the quiet side's color carrying the dark side's color out through
+   a two-row brick dither — the solid 40px flush against the dark side, the
+   chunky pixel blocks scattering into the light. Section order held to the
+   reference's economy: hero, the ways in, kill chain, the runs, the research,
    the about band, the CTA, the footer. */
 
 export default function Home() {
   return (
     <div className="bg-night">
       <Hero />
+      {/* night exits into the light field (normal: solid flush below hero) */}
+      <PixelBand brick="var(--color-night)" ground="var(--color-paper-2)" />
       <Statement />
-      <div aria-hidden="true" className="h-40 w-full" />
+      {/* night arrives from below (flip): the solid rides the bottom */}
+      <PixelBand brick="var(--color-night)" ground="var(--color-paper-2)" flip />
       <KillChain />
-      <div aria-hidden="true" className="h-40 w-full" />
+      <PixelBand brick="var(--color-night)" ground="var(--color-paper-2)" />
       <WaysIn />
-      <div aria-hidden="true" className="h-40 w-full" />
+      <PixelBand brick="var(--color-night)" ground="var(--color-paper-2)" flip />
       <LabNotes />
-      <div aria-hidden="true" className="h-40 w-full" />
+      <PixelBand brick="var(--color-night)" ground="var(--color-paper)" />
       <AboutBand />
-      <div aria-hidden="true" className="h-40 w-full" />
+      {/* the accent announces itself — the reference's saturated blue grows
+          up through the paper seam; Harch's accent is the action-ink, so the
+          ink bricks rise ahead of the cream band (flip: solid rides bottom) */}
+      <PixelBand brick="var(--color-ink)" ground="var(--color-paper)" flip />
       <FinalCta />
-      <div aria-hidden="true" className="h-40 w-full" />
+      {/* the cream exits through bricks into the night footer */}
+      <PixelBand brick="var(--color-cream)" ground="var(--color-night)" />
       <Footer />
     </div>
   );

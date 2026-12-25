@@ -68,11 +68,17 @@ export function PixelField({ variant = "hero", className = "", beamDeg = 24, ink
       const cols = Math.ceil(W / CELL) + 1;
       const rows = Math.ceil(H / CELL) + 1;
 
-      /* the beam — travels along its own diagonal, wraps around */
+      /* the beam — travels along its own diagonal, wraps around.
+         chantier 139: base alpha ~2× (full-coverage halftone). */
       const span = W + H;
-      const baseA = variant === "hero" ? 0.075 : 0.13;
-      const ampA = variant === "hero" ? 0.075 : 0.13;
+      const baseA = variant === "hero" ? 0.16 : 0.13;
+      const ampA = variant === "hero" ? 0.11 : 0.13;
       const pulsePos = anchorProj + (((time * 0.11) % 2) - 0.5) * span * 0.8;
+
+      /* two secondary streaks — the reference sweeps a fan of diagonals
+         off its top-right corner; fainter, thinner, slower */
+      const s2 = anchorProj - 300;
+      const s3 = anchorProj - 640;
 
       for (let i = 0; i < cols; i++) {
         for (let j = 0; j < rows; j++) {
@@ -85,8 +91,17 @@ export function PixelField({ variant = "hero", className = "", beamDeg = 24, ink
           /* the density gradient — the field gathers toward the lower left,
              thinning as it rises right (the reference's product-page field) */
           const depth = variant === "hero" ? (0.35 + 0.65 * (y / H)) * (1 - 0.45 * (x / W)) : 1;
-          let a = (baseA + ampA * (w1 + w2 + w3) / 3) * depth;
-          let sz = 2;
+          /* the center lift — the halo that follows the light behind the
+             headline (upper-center): the texture brightens inside it */
+          let lift = 0;
+          if (variant === "hero") {
+            const dx = (x - W * 0.5) / (W * 0.42);
+            const dy = (y - H * 0.3) / (H * 0.5);
+            const r = Math.sqrt(dx * dx + dy * dy);
+            lift = r < 1 ? 0.5 * (1 - r) * (1 - r) : 0;
+          }
+          let a = (baseA + ampA * (w1 + w2 + w3) / 3) * depth + lift * 0.22;
+          let sz = variant === "hero" ? 2.4 : 2;
           /* the left rail — faint vertical code-like dashes down the far
              left edge (the reference's left-edge texture) */
           if (variant === "hero" && x < W * 0.14) {
@@ -112,7 +127,23 @@ export function PixelField({ variant = "hero", className = "", beamDeg = 24, ink
               a += (variant === "hero" ? 0.4 : 0.36) * k * k;
               sz += 1.4 * k;
             }
+            /* secondary streaks — the fan off the top-right corner */
+            if (variant === "hero") {
+              const d2 = Math.abs(proj - s2);
+              if (d2 < 40) {
+                const k = 1 - d2 / 40;
+                a += 0.3 * k * k;
+                sz += 1.2 * k;
+              }
+              const d3 = Math.abs(proj - s3);
+              if (d3 < 26) {
+                const k = 1 - d3 / 26;
+                a += 0.2 * k * k;
+                sz += 0.8 * k;
+              }
+            }
           }
+          if (a > 0.75) a = 0.75;
           if (a <= 0.04) continue;
           ctx.fillStyle = `rgba(${inkR},${inkG},${inkB},${a.toFixed(3)})`;
           ctx.fillRect(x - sz / 2, y - sz / 2, sz, sz);

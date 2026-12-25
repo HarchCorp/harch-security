@@ -84,6 +84,56 @@ const SURFACES = [
 const HUB = { x: 280, y: 208 };
 const SURFACE_Y = 356;
 
+/* per-step tool strips — the reference's icon row under each expanded
+   accordion body: the tools that surface rides on, mono-chipped */
+const STEP_TOOLS: string[][] = [
+  ["crawler", "dns", "cert log", "repo index"],
+  ["browser", "api client", "session pool", "replayer"],
+  ["github", "gitlab", "bitbucket", "self-hosted git"],
+  ["aws", "azure", "gcp", "kubernetes"],
+  ["tracker", "editor", "mcp", "cli"],
+];
+
+/* the incident strip — the reference's alert panel grammar: one line of
+   key/value structure + the severity tag, connected to the hub by the red
+   branch (the err red reserved for evidence states) */
+const INCIDENTS: { keys: [string, string][]; sev: string }[] = [
+  { keys: [["source", "the crawl"], ["result", "214 endpoints in scope"]], sev: "info" },
+  { keys: [["source", "session B"], ["why", "not the owner"], ["result", "IDOR reproduced"]], sev: "high" },
+  { keys: [["source", "PR #482"], ["why", "shell string built"], ["result", "merge held"]], sev: "high" },
+  { keys: [["source", "deploy role"], ["why", "read-only, 4 hops"], ["result", "path to data"]], sev: "critical" },
+  { keys: [["source", "the retest"], ["result", "proof fails — closed"]], sev: "ok" },
+];
+
+function IncidentStrip({ step }: { step: number }) {
+  const inc = INCIDENTS[step];
+  const sevTone =
+    inc.sev === "critical" ? "text-[var(--color-err)] border-[var(--color-err)]"
+    : inc.sev === "high" ? "text-[var(--color-err)] border-[var(--color-err)]"
+    : inc.sev === "ok" ? "text-[var(--color-ok-n)] border-[var(--color-ok-n)]"
+    : "text-cream-2 border-nline-2";
+  return (
+    <div className="mt-4 border border-nline rounded-[3px] bg-night px-3.5 py-3">
+      <div className="flex items-center justify-between gap-3 flex-wrap">
+        <p className="font-mono text-[0.5625rem] tracking-[0.16em] uppercase text-cream-3">
+          The incident, structured
+        </p>
+        <span className={`font-mono text-[0.5rem] tracking-[0.1em] uppercase border rounded-[2px] px-1.5 py-px ${sevTone}`}>
+          severity · {inc.sev}
+        </span>
+      </div>
+      <dl className="mt-2.5 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 font-mono text-[0.625rem]">
+        {inc.keys.map(([k, v]) => (
+          <div key={k} className="contents">
+            <dt className="text-cream-3 tracking-[0.08em] uppercase">{k}</dt>
+            <dd className="text-cream">{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
 function Pipeline({ step }: { step: number }) {
   const activeSurface = STEPS[step].surface;
   return (
@@ -212,6 +262,19 @@ function Pipeline({ step }: { step: number }) {
           </g>
         );
       })}
+
+      {/* the red branch — from the hub's right edge down and out toward
+          the incident strip below: the reference's link from detection to
+          the blocked event (dashed, err tone, evidence semantics) */}
+      <path
+        d={`M ${HUB.x + 27} ${HUB.y} H 508 V 396`}
+        fill="none"
+        stroke="var(--color-err-n)"
+        strokeWidth="1.2"
+        strokeDasharray="3 5"
+        opacity="0.6"
+      />
+      <circle cx="508" cy="396" r="2.4" fill="var(--color-err-n)" opacity="0.8" />
     </svg>
   );
 }
@@ -270,6 +333,17 @@ export function RunsSection() {
                     <p className="pl-[52px] sm:pl-[68px] pr-4 pb-5 text-small muted-2 leading-relaxed max-w-xl">
                       {s.text}
                     </p>
+                    {/* the tool strip — the reference's icon row under the body */}
+                    <p className="pl-[52px] sm:pl-[68px] pr-4 pb-4 flex flex-wrap gap-1.5">
+                      {STEP_TOOLS[i].map((tool) => (
+                        <span
+                          key={tool}
+                          className="font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-2 border border-hairline rounded-[2px] px-1.5 py-[3px] bg-paper-2/60"
+                        >
+                          {tool}
+                        </span>
+                      ))}
+                    </p>
                     <p className="pl-[52px] sm:pl-[68px] pr-4 pb-6">
                       <span className="chip chip-proof">{s.chip}</span>
                     </p>
@@ -288,6 +362,7 @@ export function RunsSection() {
               <Corners color="var(--color-acid-night)" />
               <p className="kicker kicker-acid mb-2">The loop, mapped</p>
               <Pipeline step={step} />
+              <IncidentStrip step={step} />
             </div>
 
             <div key={step} className="h-pop">

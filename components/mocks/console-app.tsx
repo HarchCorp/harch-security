@@ -255,6 +255,29 @@ export function ConsoleApp({ compact = false, hero = false }: { compact?: boolea
               <span className="chip chip-ok !text-[0.5625rem] !py-0.5 !px-1.5 !gap-1 shrink-0">live</span>
             </div>
 
+            {/* the integration banner — the reference's connected-tracker
+                moment (its "Linear is connected" card): one honest sentence,
+                a filled action and a plain opt-out, on a paper-2 card */}
+            {hero && (
+              <div className="mx-4 sm:mx-5 mt-3 rounded-[3px] border border-hairline bg-paper-2/70 px-3.5 py-2.5 flex flex-wrap items-center gap-x-3 gap-y-2">
+                <span className="font-mono text-[0.5625rem] tracking-[0.12em] uppercase text-ink-3 border border-hairline-2 rounded-full px-1.5 py-px shrink-0">
+                  linked
+                </span>
+                <p className="min-w-0 flex-1 text-[0.6875rem] leading-snug text-ink-2">
+                  The tracker is connected. The 02 open findings (one critical, one high) can
+                  land as issues your team starts fixing today.
+                </p>
+                <span className="flex items-center gap-2 shrink-0">
+                  <span className="font-mono text-[0.5625rem] tracking-[0.06em] uppercase text-ink bg-ink text-paper rounded-[3px] px-2.5 py-1.5 border border-ink">
+                    review and file
+                  </span>
+                  <span className="font-mono text-[0.5625rem] tracking-[0.06em] uppercase text-ink-3 hover:text-ink-2 transition-colors">
+                    don&apos;t offer again
+                  </span>
+                </span>
+              </div>
+            )}
+
             <div className={`${compact ? "px-3.5 sm:px-4 py-3 gap-4" : "px-4 sm:px-5 py-4 gap-5"} grid lg:grid-cols-[1.5fr_1fr]`}>
               {/* findings block */}
               <div className="min-w-0">

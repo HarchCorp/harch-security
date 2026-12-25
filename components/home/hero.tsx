@@ -17,14 +17,17 @@ export function Hero() {
     <section className="night relative overflow-hidden bg-night">
       {/* the living field — drifting halftone waves + the travelling beam */}
       <PixelField variant="hero" beamDeg={30} />
-      {/* depth — the bright lower-left glow, the soft center lift, the
-          edge vignette: the field lives inside a lit room */}
+      {/* depth — chantier 139: the reference's lit-room depth measured from
+          the live fold — a bright halo behind the headline (the text sits in
+          light), the lower-left glow carrying the window, and true corner
+          vignette (each corner pulled to black, the field reads inside a
+          lit sphere, not on flat ground) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(820px 560px at 12% 92%, rgba(255,255,255,0.16), transparent 64%), radial-gradient(1000px 640px at 55% 36%, rgba(255,255,255,0.08), transparent 58%), radial-gradient(1600px 1000px at 50% 46%, transparent 58%, rgba(0,0,0,0.4) 100%)",
+            "radial-gradient(760px 420px at 50% 26%, rgba(255,255,255,0.13), transparent 62%), radial-gradient(820px 560px at 12% 92%, rgba(255,255,255,0.17), transparent 64%), radial-gradient(900px 600px at 88% 80%, rgba(255,255,255,0.06), transparent 58%), radial-gradient(1400px 900px at 50% 46%, transparent 52%, rgba(0,0,0,0.5) 100%)",
         }}
       />
       {/* the haze — a broad soft band along the streak's diagonal */}
@@ -54,7 +57,7 @@ export function Hero() {
           <span className="block h-rise text-cream !font-medium" style={{ "--d": "120ms" } as React.CSSProperties}>
             Prove your security
           </span>
-          <span className="block h-rise !font-normal text-[#c5c7cd]" style={{ "--d": "220ms" } as React.CSSProperties}>
+          <span className="block h-rise !font-normal text-[#dcdfe4]" style={{ "--d": "220ms" } as React.CSSProperties}>
             the way an attacker would.
           </span>
         </h1>
@@ -85,9 +88,8 @@ export function Hero() {
         </div>
       </div>
 
-      {/* the run-out — the hero breathes out over the page's dark ground
-          before the light statement band begins (the reference's 160px gap) */}
-      <div aria-hidden="true" className="h-40 w-full" />
+      {/* the hero's exit is the page's first PixelBand seam (chantier 139 —
+          the 160px dither band lives in page.tsx, not inside the hero) */}
     </section>
   );
 }
