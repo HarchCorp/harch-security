@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. FIRST SCREEN: Light paper hero with mono kicker \"SOLUTIONS — FOR STARTUPS\", a two-tone headline \"Your first enterprise deal wants a pentest. Answer with evidence, not a panic audit.\", a \"PRE-PILOT — COHORT 01\" status chip, supporting paragraph, and two CTAs (acid-green \"REQUEST ACCESS →\" and outlined \"HOW IT WORKS →\").\n\n2. SECTIONS (top to bottom): dark announcement bar + cream sticky navbar; light paper hero; light paper \"THE SITUATION / The deal waits on evidence. The vendor questionnaire never does.\" with 3 numbered rows (01–03); slightly darker paper section \"THE GATE EVERY RELEASE RUNS / Security that ships when you ship.\" with 3 numbered feature columns (01 Continuous not quarterly, 02 Proof you can forward, 03 No security team required); dark night section \"WHAT YOU HOLD AT THE END / A story your buyer can verify. Attached to the deal thread, not framed on a wall.\" containing the report mock panel; light paper FAQ \"QUESTIONS, ANSWERED / The honest answers.\" with 3 accordion questions; dark night closing CTA \"Close the deal with evidence in hand.\" with REQUEST ACCESS and PLATFORM STATUS buttons; dark footer.\n\n3. MOCKS/PANELS: One attachment-style mock panel \"ATTACHMENT — HARCH REPORT / checkout.meridian.shop — week 12\" with a \"GENERATED FROM RUN HISTORY\" chip and 3 findings rows: \"IDOR on /api/v1/orders/:id\" (PROOF ATTACHED + FIXED — RETEST VERIFIED chips), \"Exports bucket public by policy\" (PROOF ATTACHED), \"coupon-applied-twice-at-checkout\" (DROPPED — DIDN'T REPRODUCE), plus a summary footer \"02 findings with proof · 01 closed by verified retest\" and an \"ILLUSTRATIVE — MERIDIAN IS A FICTIONAL TARGET\" note. Panel is clean, hairline-aligned, chips fully readable.\n\n4. INTEGRITY: \n- The pre-launch notice bar (\"HARCH IS PRE-LAUNCH — PILOT TERMS ARE SCOPED DIRECTLY WITH THE FOUNDER...\") sits straddling the dark-section/paper-section boundary; text and box render fully and readably — ACCEPTABLE.\n- FAQ items are collapsed (answers hidden behind + icons) — intentional accordion, ACCEPTABLE.\n- Otherwise NONE (no truncation, overlap of content, broken columns, or contrast failures).\n\n5. VERDICT: PASS",
+        "reasoning_content": "Describe capture. Note the annotation bar mid-page (\"HARCH IS PRE-LAUNCH...\") sits partially overlapping dark/paper boundary — that's likely a floating banner, acceptable/intentional? It appears to straddle section boundary oddly; it's a notice bar. Could flag as acceptable or fix? It appears to straddle section boundary oddly; it's a notice bar. I'll flag as ACCEPTABLE or FIX. It looks like a banner bridging sections — seems designed. Fine.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798161331,
+  "id": "202612250915188ee8590431614f98",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612250915188ee8590431614f98",
+  "usage": {
+    "completion_tokens": 630,
+    "completion_tokens_details": {
+      "reasoning_tokens": 100
+    },
+    "prompt_tokens": 8207,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 8837
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. FIRST SCREEN: Hero on warm paper with mono kicker \"SOLUTIONS — FOR ENTERPRISE\", two-tone headline \"Nobody can draw the estate anymore. / Paths across a hundred accounts, drawn by proof.\", a PRE-PILOT chip, explanatory paragraph, and two CTAs (acid-green \"REQUEST ACCESS →\" and outlined \"HOW IT WORKS →\") under a sticky navbar and announcement bar.\n\n2. SECTIONS (top to bottom): dark announcement bar + navbar (light); light hero; light \"THE SITUATION\" two-tone section with numbered items 01–03; light/gray \"HOW AN ENGAGEMENT RUNS\" section with 5-step list (01 Scope and authorize, 02 Attach read-only roles, 03 Draw the graph, 04 Walk the paths, 05 Cut and retest) plus mono footer line; dark night \"HONESTY, ENTERPRISE-SIZED\" — \"What we are not — yet.\" with 3 honesty cards each carrying a \"NOT YET\" chip, closing mono note and a certification promise chip; light FAQ \"The honest answers.\" (3 accordion rows); dark closing CTA \"Redraw the estate. / Then defend it with proof.\" with two CTAs; dark footer with link columns, open-source bar, and \"Back to top\".\n\n3. MOCKS/PANELS: No dashboards or code panels; the only card panels are the three dark honesty cards (chip top-right, number top-left, title, body — clean, aligned, chips readable) and the footer link columns, all legible and well-aligned.\n\n4. INTEGRITY:\n- The \"WHEN WE HOLD A CERTIFICATION...\" chip at the dark/light boundary appears to straddle the section edge and reads against the light background just below the dark section — ACCEPTABLE (appears to be a deliberate overlap treatment).\n- No other anomalies: no overlap, truncation, broken columns, orphans, or contrast failures. Otherwise NONE.\n\nVERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798161258,
+  "id": "202612250914099a1d74d0817a4fcb",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612250914099a1d74d0817a4fcb",
+  "usage": {
+    "completion_tokens": 415,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 8299,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 8714
+  }
+}

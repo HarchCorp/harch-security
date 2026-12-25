@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. FIRST SCREEN: Light paper page with dark announcement bar and sticky navbar, kicker \"SOLUTIONS — FOR SECURITY TEAMS\", two-tone hero \"An always-on red team, / not a longer queue.\" with supporting copy, a PRE-PILOT — COHORT 01 chip, and a green REQUEST ACCESS CTA plus \"HOW IT WORKS →\" secondary button.\n\n2. SECTIONS (top to bottom): dark announcement bar; light sticky navbar; light hero (\"An always-on red team\"); light \"THE SITUATION\" section with two-tone headline and three numbered rows (01–03); slightly darker light section \"HOW HARCH FITS YOUR PROGRAM — Complement, not replacement.\" with three feature columns; dark \"night\" section \"METRICS THAT MATTER\" with dashboard mock, evaluation-guide link line, and a strip chip \"NO CERTIFICATIONS...\"; light FAQ (\"The honest answers.\" with 3 expandable questions); dark closing CTA (\"Put the standard to the test.\") with green REQUEST ACCESS; dark footer with link columns, newsletter CTAs and oversized \"HARCH\" watermark.\n\n3. MOCKS/PANELS: One dark panel \"PROGRAM DASHBOARD — METRIC DESIGN\" with chip \"DASHBOARD MOCK — ILLUSTRATIVE ONLY\"; three aligned columns (TIME-TO-PROOF · MEDIAN 6h 40m; REPRODUCTION RATE 100% by construction; REOPEN RATE · 90 DAYS 0 of 24) with mono micro-labels, readable small explanation text, and a disclaimer line below; all clean, no misalignment.\n\n4. INTEGRITY: ACCEPTABLE — headline line 2 \"not a longer queue.\" appears slightly clipped at the glyph tops (rendering artifact of the capture, not layout breakage); ACCEPTABLE — oversized \"HARCH\" watermark text at footer bottom edge is intentionally decorative and cropped. Otherwise NONE.\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798161241,
+  "id": "202612250913512622886ccbde469d",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612250913512622886ccbde469d",
+  "usage": {
+    "completion_tokens": 398,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 8338,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 8736
+  }
+}

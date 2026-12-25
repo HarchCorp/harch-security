@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **First screen:** Warm paper hero with mono kicker \"SOLUTIONS — FOR ENGINEERING TEAMS\", a large two-tone headline \"Findings that arrive as code.\" (strong) / \"Security that speaks your review process.\" (muted), a PRE-PILOT — COHORT 01 chip, and a primary acid-green \"REQUEST ACCESS →\" CTA plus \"HOW IT WORKS →\" secondary button, under a dark announcement bar and cream sticky navbar.\n\n2. **Sections (top to bottom):** Dark announcement bar (sticky) → paper hero → paper \"THE SITUATION\" numbered rows section \"The archaeology tax. / Paid by your best engineers, every sprint.\" → slightly darker beige \"HOW FINDINGS ARRIVE\" 3-column section \"The line. The why. The diff. The test.\" → dark night section \"In the review. In the editor. In the shell.\" with 3 mock panels + honesty note strip → paper FAQ (\"The honest answers.\") → dark closing CTA \"Security your engineers won't hate.\" → dark footer.\n\n3. **Mocks/panels:** Three dark cards in the night section, each tagged with a readable \"● PLANNED\" chip: (01 IN THE REVIEW) a PR comment mock with PR #488 / src/api/orders.ts line metadata and highlighted \"harch:\" finding text; (02 IN THE SHELL) a CLI panel showing `$ harch findings list` with F-001/F-002 rows (open/closed statuses, \"02 findings · 01 dropped in last run\"); (03 IN THE EDITOR) a code panel with lines 41–43 and an inline \"scope by orgId ← finding F-001\" hint. All are clean, aligned, mono text readable, with captions below each panel and a mono disclaimer footnote.\n\n4. **Integrity:**\n- FAQ questions sit in the right column while \"The honest answers.\" heading is far left, creating a wide empty middle gap on paper background — layout reads as intentional split-column but the horizontal gap is unusually large: ACCEPTABLE.\n- CLI panel row \"F-001 IDOR /api/v1/orde…\" shows text truncated with ellipsis inside the mock — appears intentional mock content styling: ACCEPTABLE.\n- Otherwise NONE (no overlap, broken columns, orphan glyphs, or text cut at viewport edge).\n\n5. **Verdict:** VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798161342,
+  "id": "2026122509153160339270b0d147f6",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026122509153160339270b0d147f6",
+  "usage": {
+    "completion_tokens": 498,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 8153,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 8651
+  }
+}
