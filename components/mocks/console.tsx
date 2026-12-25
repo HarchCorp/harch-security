@@ -111,7 +111,7 @@ export function AgentConsole() {
             {[
               ["Kill chain", "05", true],
               ["Surface", "", false],
-              ["Findings", "07", false],
+              ["Findings", "02", false],
               ["Cloud", "02", false],
               ["Scope", "", false],
               ["Reports", "", false],
@@ -180,10 +180,10 @@ export function AgentConsole() {
             <div>
               <div className="flex items-center justify-between mb-2">
                 <p className="font-mono text-[0.625rem] tracking-[0.14em] uppercase text-cream-3">
-                  Open findings — 07
+                  Open findings — 02
                   <span className="hidden lg:inline"> · across 05 assets</span>
                 </p>
-                <span className="font-mono text-[0.625rem] text-cream-3 hidden sm:inline">↓ 12 / 30d</span>
+                <span className="font-mono text-[0.625rem] text-cream-3 hidden sm:inline">12 fixed / 30d</span>
               </div>
               <div className="flex flex-col gap-1.5">
                 {[

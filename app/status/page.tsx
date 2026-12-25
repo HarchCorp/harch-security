@@ -105,7 +105,7 @@ export default function Status() {
             kicker="How to read this page"
             title="In the lab means it runs."
             accent="Planned means it might not."
-            sub="We deliberately use three words, not five shades of soon. 'In the lab' is working code behind a door. 'Next' is committed, scoped to cohort 01. 'Planned' is designed — and honest enough to be cut. Ask us about any line on this page; if we can't defend it, we'll change it."
+            sub="We deliberately use three words, not five shades of soon. 'In the lab' is working code behind a door. 'Next' is committed, scoped to cohort 01. 'Planned' is designed — and honest enough to be cut. When a page elsewhere says 'pre-pilot', it means exactly this page: the lab is running, cohort 01 has not opened. Ask us about any line; if we can't defend it, we'll change it."
           />
           <Reveal delay={120}>
             <div className="panel-raised p-6 lg:p-8">
@@ -124,6 +124,7 @@ export default function Status() {
       </section>
 
       <ClosingCta
+        secondary={{ label: "How it works", href: "/how-it-works" }}
         title="Hold us to this page."
         accent="Every line of it."
         sub="If what we ship in 2027 doesn't match what this page promised in 2026, quote us. We'll have earned the embarrassment."

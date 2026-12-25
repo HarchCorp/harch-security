@@ -148,7 +148,7 @@ export function Article({ data }: { data: ArticleData }) {
       <Reveal className="max-w-3xl mx-auto">
         <div className="panel-raised p-6 lg:p-8">
           <p className="kicker mb-4">Key points</p>
-          <ul className="!my-0">
+          <ul className="!my-0 [&_li]:mt-3.5">
             {data.keyPoints.map((k, i) => (
               <li key={i}>{inline(k)}</li>
             ))}

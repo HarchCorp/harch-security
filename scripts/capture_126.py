@@ -17,20 +17,14 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 PAGES = [
     ("home", "/"),
-    ("how-it-works", "/how-it-works"),
     ("platform", "/platform"),
-    ("platform-black-box", "/platform/black-box"),
-    ("platform-agents", "/platform/agents"),
-    ("solutions", "/solutions"),
     ("solutions-enterprise", "/solutions/enterprise"),
+    ("status", "/status"),
     ("writing", "/writing"),
     ("writing-offensive-turn", "/writing/the-offensive-turn"),
-    ("about", "/about"),
-    ("status", "/status"),
     ("security", "/security"),
     ("contact", "/contact"),
-    ("guides", "/guides"),
-    ("notfound", "/this-page-does-not-exist"),
+    ("how-it-works", "/how-it-works"),
 ]
 
 report = {"console_errors": {}, "facts": {}}
@@ -65,7 +59,7 @@ with sync_playwright() as p:
                 window.scrollTo(0, document.body.scrollHeight);
                 await new Promise(r => setTimeout(r, 250));
                 window.scrollTo(0, 0);
-                await new Promise(r => setTimeout(r, 250));
+                await new Promise(r => setTimeout(r, 900));
             }""")
             time.sleep(0.6)
             page.screenshot(path=str(OUT / f"{label}-{name}-fold.png"))

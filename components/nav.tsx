@@ -9,8 +9,10 @@ import { Lockup, Signal, ArrowRight } from "@/components/ui";
 /* ------------------------------------------------------------------ bar -- */
 
 export function AnnouncementBar() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(true);
-  if (!open) return null;
+  // The letter does not need to announce itself (chantier 126 r5).
+  if (!open || pathname === "/writing/the-offensive-turn") return null;
   return (
     <div className="bg-night text-cream relative z-[60]">
       <div className="container-h flex items-center justify-center gap-3 py-2 pr-10 text-center">

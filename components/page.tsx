@@ -208,10 +208,12 @@ export function ClosingCta({
   title,
   accent,
   sub,
+  secondary,
 }: {
   title: string;
   accent?: string;
   sub?: string;
+  secondary?: { label: string; href: string };
 }) {
   /* No Reveal here — the money section renders unconditionally (chantier 126:
      a missed observer transition left it as an empty dark band). */
@@ -230,7 +232,7 @@ export function ClosingCta({
           {sub && <p className="mt-5 text-body muted-2 max-w-xl mx-auto">{sub}</p>}
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <Btn href="/contact" dots>Request access</Btn>
-            <Btn href="/status" variant="ghost">Platform status</Btn>
+            <Btn href={secondary?.href ?? "/status"} variant="ghost">{secondary?.label ?? "Platform status"}</Btn>
           </div>
           <p className="mt-8 font-mono text-[0.625rem] tracking-[0.12em] uppercase text-cream-3">
             Pilot cohort 01 — early 2027 · read-only by design

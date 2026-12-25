@@ -51,7 +51,7 @@ export function Footer() {
           (chantier 126: it previously crossed the legal-links row) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none absolute bottom-[240px] left-1/2 -translate-x-1/2 font-display font-medium leading-none text-cream text-[18vw] opacity-[0.045] tracking-[-0.03em]"
+        className="pointer-events-none select-none absolute bottom-[240px] left-1/2 -translate-x-1/2 font-display font-medium leading-none text-cream text-[18vw] opacity-[0.03] tracking-[-0.03em]"
       >
         HARCH
       </div>

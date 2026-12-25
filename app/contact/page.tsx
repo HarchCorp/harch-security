@@ -35,7 +35,7 @@ export default function Contact() {
       </section>
 
       <section className="bg-paper hairline-b">
-        <div className="container-h py-section grid lg:grid-cols-[1.5fr_1fr] gap-12 items-start">
+        <div className="container-h pt-10 lg:pt-14 pb-section grid lg:grid-cols-[1.5fr_1fr] gap-12 items-start">
           <Reveal>
             <ContactForm />
           </Reveal>

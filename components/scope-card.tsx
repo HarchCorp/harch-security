@@ -17,7 +17,7 @@ export function ScopeCard({ label = "The engagement, in four lines" }: { label?:
     <aside className="panel p-6 flex flex-col gap-5">
       <div className="flex items-center justify-between gap-3">
         <p className="kicker">{label}</p>
-        <Chip tone="ok">Pre-pilot</Chip>
+        <Chip tone="neutral">Pre-pilot</Chip>
       </div>
       <ul className="flex flex-col gap-4">
         {LINES.map((l) => (
