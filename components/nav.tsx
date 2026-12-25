@@ -28,8 +28,9 @@ void TICKER;
 
 export function AnnouncementBar() {
   const pathname = usePathname();
-  // The letter does not need to announce itself (chantier 126 r5).
-  if (pathname === "/writing/the-offensive-turn") return null;
+  // The band is the home page's chrome only — the reference carries it on
+  // its home alone; every other route opens directly on its field.
+  if (pathname !== "/") return null;
   return (
     /* The reference's announcement grammar: a light 40px band, animated
        pixel-wave fields flanking it and fading toward a centered sentence

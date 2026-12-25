@@ -103,14 +103,13 @@ export default function PlatformPage() {
   return (
     <>
       <PageHero
-        kicker="Platform — overview"
         title="One platform."
         titleAccent="Four ways in."
         sub="Connect a URL, a repository or a cloud account. Harch is being built to attack what you ship, chain what it finds into paths, and land every result in one queue — proof attached."
         status={{
           tone: "neutral",
           label: "Pre-pilot — cohort 01 opens early 2027",
-          note: "This page describes the platform being built; the status page tracks what exists today.",
+          note: "Being built — the status page tracks what exists today.",
         }}
         ctas={
           <>

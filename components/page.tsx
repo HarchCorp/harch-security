@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Btn, Chip, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { ScatterField } from "@/components/fx/scatter-field";
+import { PixelField } from "@/components/fx/pixel-field";
 
 /* Shared building blocks for marketing pages. */
 
@@ -22,7 +23,7 @@ export function PageHero({
   scale = "xl",
   layout = "stack",
 }: {
-  kicker: string;
+  kicker?: string;
   title: string;
   titleAccent?: string;
   sub: string;
@@ -138,7 +139,11 @@ export function PageHero({
             }}
           />
         ) : (
-          /* depth — the twin radial glows, concentrated under the window */
+          <>
+          {/* the living field — the reference's product pages carry the
+              same animated halftone mosaic as the home, page-wide */}
+          <PixelField variant="hero" beamDeg={24} />
+          {/* depth — the twin radial glows, concentrated under the window */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
@@ -147,18 +152,21 @@ export function PageHero({
                 "radial-gradient(880px 460px at 50% 78%, rgba(255,255,255,0.075), transparent 60%), radial-gradient(640px 380px at 12% 24%, rgba(255,255,255,0.045), transparent 58%)",
             }}
           />
+          </>
         )}
         <div className="container-h relative pt-8 lg:pt-12 text-center">
-          <Reveal>
-            <p className="kicker mb-5">{kicker}</p>
-          </Reveal>
+          {kicker && (
+            <Reveal>
+              <p className="kicker mb-5">{kicker}</p>
+            </Reveal>
+          )}
           <Reveal delay={60}>
             <h1 className={`${h1cls} ${light ? "text-ink" : "text-cream"} text-balance mx-auto`}>
               {title}
               {titleAccent && (
                 <>
                   <br />
-                  <span className={light ? "text-ink-3" : "text-cream-2"}>{titleAccent}</span>
+                  <span className={light ? "text-ink-3" : "text-[#c5c7cd]"}>{titleAccent}</span>
                 </>
               )}
             </h1>
@@ -255,8 +263,9 @@ export function PageHero({
     <section
       className={`${lightStd ? "bg-paper" : "night bg-night"} relative overflow-hidden hairline-b`}
     >
-      {/* the particle dissolve field — the reference's hero texture band */}
-      <ScatterField tone={lightStd ? "paper" : "night"} />
+      {/* the living field — the animated halftone mosaic, gathering dense
+          toward the lower left exactly as the reference's field page does */}
+      {!lightStd && <PixelField variant="hero" beamDeg={24} />}
       {!lightStd && (
         <div
           aria-hidden="true"
@@ -278,17 +287,19 @@ export function PageHero({
           }}
         />
       )}
-      <div className="container-h relative pt-12 lg:pt-16 pb-14 lg:pb-20 text-center">
-        <Reveal>
-          <p className="kicker mb-6">{kicker}</p>
-        </Reveal>
+      <div className="container-h relative pt-12 lg:pt-16 pb-[300px] lg:pb-[380px] text-center">
+        {kicker && (
+          <Reveal>
+            <p className="kicker mb-6">{kicker}</p>
+          </Reveal>
+        )}
         <Reveal delay={60}>
           <h1 className={`display-xl ${lightStd ? "text-ink" : "text-cream"} text-balance mx-auto`}>
             {title}
             {titleAccent && (
               <>
                 <br />
-                <span className={lightStd ? "text-ink-3" : "text-cream-2"}>{titleAccent}</span>
+                <span className={lightStd ? "text-ink-3" : "text-[#c5c7cd]"}>{titleAccent}</span>
               </>
             )}
           </h1>

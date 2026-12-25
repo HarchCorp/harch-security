@@ -82,7 +82,10 @@ export function PixelField({ variant = "hero", className = "", beamDeg = 24, ink
           const w1 = Math.sin(x * 0.012 + time * 0.21 + j * 0.06);
           const w2 = Math.sin(y * 0.014 - time * 0.16 + i * 0.05);
           const w3 = Math.sin((x + y) * 0.008 + time * 0.11);
-          let a = baseA + ampA * (w1 + w2 + w3) / 3;
+          /* the density gradient — the field gathers toward the lower left,
+             thinning as it rises right (the reference's product-page field) */
+          const depth = variant === "hero" ? (0.35 + 0.65 * (y / H)) * (1 - 0.45 * (x / W)) : 1;
+          let a = (baseA + ampA * (w1 + w2 + w3) / 3) * depth;
           let sz = 2;
           /* the left rail — faint vertical code-like dashes down the far
              left edge (the reference's left-edge texture) */
