@@ -481,3 +481,22 @@ New traps learned (137):
 Ship record: tsc 0, build 40/40, e2e 0 fails / 0 console / 0 spill (both
 viewports), VLM stacked montages: research 94, code-review 88, how 88,
 startups 78, FinalCta staircase + rails confirmed. Evidence: qa/chantier137/.
+
+## 19. Chantier 138 — the empty-air discovery (band one carries cards)
+
+The cycle's probe of the reference's band one found the largest single gap
+of the chantier: the "One team. Three ways in." band (h 900) is NOT a
+statement band — under its headline sit three 384×480 illustration cards
+(Black-box / White-box / PR review): a bordered square frame of dithered
+isometric pixel art, the 30px title row with the arrow at the right edge,
+the one-line sub. Harch had shipped that band as two lines of text over
+640px of "deliberate air". **Lesson: measure what the band CONTAINS at
+every scroll position, not only its height** — a height-matched band with
+missing content is still an empty band.
+
+Shipped: `ways-cards.tsx` — the three cards with Harch's own dithered SVG
+pixel art (Bayer 4×4 ordered dither clipped to iso polygons; patterns from
+the reference, pixels ours: cube-with-door / open-wireframe-with-layers /
+two-lines-through-one-gate), the statement band rebuilt to carry them, the
+runs band re-titled to the reference's grammar. Montage 92/100, mobile
+clean, e2e 0.

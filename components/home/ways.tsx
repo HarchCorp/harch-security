@@ -117,9 +117,9 @@ export function WaysIn() {
         <Reveal className="max-w-3xl mb-14">
           <p className="kicker mb-5">The platform</p>
           <h2 className="display-2">
-            One agent. Five ways in.
+            The agent runs at every step
             <br />
-            <span className="muted">Outside, inside, at every merge — and across the estate.</span>
+            <span className="muted">of shipping.</span>
           </h2>
         </Reveal>
         <div className="grid lg:grid-cols-[1fr_1.35fr] gap-14 lg:gap-16 items-start">

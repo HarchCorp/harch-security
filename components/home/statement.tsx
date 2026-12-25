@@ -1,15 +1,17 @@
 import { Reveal } from "@/components/reveal";
+import { WaysCards } from "@/components/home/ways-cards";
 
-/* The statement band — the reference's light band: one two-line statement
-   in its measured 48px/600 scale, left-aligned on a near-white field,
-   framed by the page's vertical hairlines, with deliberate whitespace
-   carrying the rest of the band. The grammar of the reference's
-   \"One team. Three ways in.\" band, held to it. */
+/* The statement band — chantier 138, rebuilt to the reference's own
+   band-one grammar (measured live): the two-line 48px statement riding
+   the top of the light band, then the three equal illustration cards —
+   a bordered square frame of grayscale pixel art, the 30px title with
+   the arrow at the right edge, the one-line sub. The band is full of
+   product, not air. */
 
 export function Statement() {
   return (
     <section className="bg-paper-2 relative">
-      <div className="container-h pt-24 md:pt-28">
+      <div className="container-h pt-16 md:pt-24">
         <Reveal>
           <h2 className="display-2 !text-[clamp(1.75rem,3.33vw,3rem)] !tracking-[-0.0271em] !leading-[1.125] text-ink">
             One agent. Three ways in.
@@ -17,10 +19,10 @@ export function Statement() {
             <span className="text-ink-3">Outside, inside, and at every merge.</span>
           </h2>
         </Reveal>
+        <div className="mt-10 md:mt-12 pb-16 md:pb-24">
+          <WaysCards />
+        </div>
       </div>
-      {/* the band's own weight — the reference's deliberate air, measured:
-          the statement band stands ~900px tall, the words riding its top */}
-      <div aria-hidden="true" className="h-[300px] md:h-[430px] lg:h-[640px]" />
     </section>
   );
 }

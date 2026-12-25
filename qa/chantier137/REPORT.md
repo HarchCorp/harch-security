@@ -106,3 +106,31 @@ security-teams clean.
   reference's tick-strip rail density.
 - A final full-site route-by-route matrix re-run at the new grammar (the
   hub pages' hero scales after the HeroPair change).
+
+---
+
+## Chantier 138 (same session) — the empty-air band found and filled
+
+The comparison cycle's next probe found the biggest single gap yet: the
+reference's band one ("One team. Three ways in.", h 900) carries THREE
+384×480 illustration cards — Black-box / White-box / PR review, each a
+bordered square frame of dithered isometric pixel art, a 30px title row
+with the arrow at the right edge, a one-line sub. Harch had rendered that
+band as a statement and 640px of deliberate empty air.
+
+**Rebuilt** (`ways-cards.tsx` + the statement band rebuilt): the headline
+riding the top, then the three cards — Harch's own grayscale pixel
+illustrations drawn as dithered SVG (a Bayer-ordered dither clipped to the
+iso faces):
+
+1. **Black-box** — an isometric cube in three dither densities, the solid
+   dark doorway on its face, the probe ray from off-frame.
+2. **White-box** — the open wireframe cube holding three dithered code
+   layers on pins, the reader cell dropped in from the top.
+3. **PR review** — two branch bands of commits converging through one
+   solid gate square, one merged line out, one held-dropped at the gate.
+
+The runs band re-titled to the reference's own grammar ("The agent runs at
+every step of shipping."). VLM stacked montage vs the reference band:
+**92/100** — "all structural anchors land correctly". Mobile stacked clean,
+e2e 0 fails, spill 0.
