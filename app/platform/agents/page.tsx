@@ -100,6 +100,7 @@ export default function AgentsPage() {
           label: "Planned",
           note: "Delivery ships after the core loop: findings first, delivery next.",
         }}
+        visual={<AgentIde />}
       />
 
       {/* A — the loop */}

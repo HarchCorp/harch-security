@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { ArrowRight } from "@/components/ui";
-import { Corners } from "@/components/fx/corners";
 import { MiniTermCover } from "@/components/mocks/mini-term";
 import { WRITING } from "@/lib/content/articles";
 
@@ -44,62 +43,84 @@ export default function WritingIndex() {
 
   return (
     <>
-      <section className="bg-dots-paper hairline-b">
-        <div className="container-h pt-16 lg:pt-24 pb-14">
+      <section className="bg-paper hairline-b">
+        <div className="container-h pt-12 lg:pt-14 pb-10">
           <Reveal>
-            <p className="kicker mb-6">Writing — essays from the team building Harch</p>
-            <h1 className="display-1">
-              Notes from the lab.
-              <br />
-              <span className="text-[#3f3f46]">The offense we are encoding.</span>
+            <h1 className="display-1 !text-[clamp(2.5rem,5.2vw,4.75rem)] !font-normal">
+              Writing
             </h1>
-            <p className="mt-7 text-[1.125rem] leading-[1.65] text-ink-2 max-w-2xl">
-              The vulnerability classes our agents are taught to reason about, the methods we
-              hold ourselves to, and the occasional strong opinion — written to be read
+            <p className="mt-4 text-[1.0625rem] leading-[1.6] text-ink-2 max-w-xl">
+              Essays and notes from the team building Harch — written to be read
               critically, with sources.
             </p>
-            <p className="mt-6 font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-ink-3">
-              Essays {String(WRITING.length).padStart(2, "0")} · Latest {dateFmt(WRITING[0].date)} ·{" "}
-              <a href="/writing/feed.xml" className="link-h">RSS feed</a>
-            </p>
+          </Reveal>
+          {/* the stats ledger — rules top and bottom, three label/value pairs */}
+          <Reveal delay={80}>
+            <div className="mt-8 border-t border-hairline pt-3 pb-3 border-b flex flex-wrap gap-x-10 gap-y-2">
+              {[
+                ["Essays", String(WRITING.length).padStart(2, "0")],
+                ["Series", "the offensive turn"],
+                ["Latest", dateFmt(WRITING[0].date)],
+                ["Feed", <a key="f" href="/writing/feed.xml" className="link-h">RSS</a>],
+              ].map(([k, v]) => (
+                <span key={k as string} className="flex items-baseline gap-2.5 font-mono text-[0.6875rem] tracking-[0.12em] uppercase">
+                  <span className="text-ink-3">{k}</span>
+                  <span className="text-ink">{v}</span>
+                </span>
+              ))}
+            </div>
           </Reveal>
         </div>
       </section>
 
       <section className="bg-paper hairline-b">
         <div className="container-h py-section">
-          {/* featured — the letter, with its terminal cover */}
+          {/* featured — the reference's split plate: left text block on the
+              paper, right a large dithered halftone panel bleeding right */}
           <Reveal>
             <Link
               href={`/writing/${featured.slug}`}
-              className="group night panel !bg-night-2 !border-nline relative p-7 lg:p-10 grid lg:grid-cols-[1.4fr_1fr] gap-8 hover:!border-nline-2 transition-colors"
+              className="group relative grid lg:grid-cols-[1.1fr_1.15fr] gap-10 items-center not-prose"
             >
-              <Corners color="var(--color-acid-night)" />
-              <div>
-                <p className="kicker kicker-acid mb-4">
+              <div className="min-w-0">
+                <p className="flex items-center gap-2.5 font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-ink-3 mb-4">
+                  <span aria-hidden="true" className="inline-block w-[7px] h-[7px] bg-ink" />
                   {featured.category} · {dateFmt(featured.date)}
                 </p>
-                <p className="font-display text-[1.75rem] lg:text-[2.25rem] text-cream leading-tight">
+                <p className="font-display font-medium text-[2.25rem] lg:text-[2.75rem] leading-[1.08] tracking-[-0.02em] text-ink">
                   <span className="h-underline">{featured.title}</span>
                 </p>
-                <p className="mt-4 text-body muted-2 max-w-xl">{featured.dek}</p>
-                <p className="mt-8 kicker text-cream-2 group-hover:text-acid-night transition-colors flex items-center gap-2">
+                <p className="mt-4 text-[1.0625rem] leading-[1.65] text-ink-2 max-w-xl">{featured.dek}</p>
+                <p className="mt-7 kicker text-ink-2 group-hover:text-ink transition-colors flex items-center gap-2">
                   Read the letter <ArrowRight className="transition-transform group-hover:translate-x-1" />
                 </p>
-              </div>
-              <div className="flex flex-col gap-4 justify-center min-w-0">
-                <MiniTermCover
-                  wide
-                  label="the letter"
-                  lines={[
-                    "teams do not lack dashboards",
-                    "they lack evidence that survives",
-                    "contact with a real attacker",
-                  ]}
-                />
-                <p className="font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
-                  {featured.readingMinutes} min read · the standard, stated plainly
+                <p className="mt-3 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
+                  {featured.readingMinutes} min read
                 </p>
+              </div>
+              {/* the dither plate — the paper-world halftone, bleeding right */}
+              <div className="relative min-w-0 h-[300px] sm:h-[360px] lg:h-[420px] lg:-mr-14 overflow-hidden" aria-hidden="true">
+                <div
+                  className="absolute inset-0 bg-dots-paper-dense"
+                  style={{
+                    maskImage:
+                      "radial-gradient(120% 140% at 78% 30%, black 12%, rgba(0,0,0,.72) 46%, transparent 78%)",
+                    WebkitMaskImage:
+                      "radial-gradient(120% 140% at 78% 30%, black 12%, rgba(0,0,0,.72) 46%, transparent 78%)",
+                  }}
+                />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      "radial-gradient(60% 70% at 70% 34%, rgba(16,16,20,0.05), transparent 70%), radial-gradient(45% 55% at 82% 62%, rgba(16,16,20,0.09), transparent 72%), linear-gradient(160deg, transparent 30%, rgba(16,16,20,0.03) 90%)",
+                  }}
+                />
+                {/* the plate's tag — the reference's small overlay chip */}
+                <div className="absolute bottom-4 left-4 flex items-center gap-2 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-2 bg-paper/85 border border-hairline px-2.5 py-1.5">
+                  <span aria-hidden="true" className="inline-block w-[5px] h-[5px] bg-ink" />
+                  Harch — writing · plate 01
+                </div>
               </div>
             </Link>
           </Reveal>

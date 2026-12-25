@@ -72,11 +72,11 @@ export default function SolutionsPage() {
     <>
       {/* ---------- the one-punch hero + the standard of proof ---------- */}
       <section className="bg-dots-paper hairline-b relative overflow-hidden">
-        <div className="container-h pt-16 lg:pt-20 pb-16 lg:pb-20">
+        <div className="container-h pt-12 lg:pt-14 pb-12 lg:pb-14">
           <div className="grid lg:grid-cols-[minmax(0,1fr)_460px] gap-12 lg:gap-14 items-center">
             <div className="min-w-0">
               <Reveal>
-                <p className="kicker kicker-acid mb-9 flex items-center gap-3">
+                <p className="kicker kicker-acid mb-6 flex items-center gap-3">
                   <span aria-hidden="true" className="inline-block w-[7px] h-[7px] bg-acid shrink-0" />
                   Solutions — four situations, one standard
                 </p>
@@ -89,7 +89,7 @@ export default function SolutionsPage() {
                 </h1>
               </Reveal>
               <Reveal delay={120}>
-                <p className="mt-9 font-mono text-[0.75rem] tracking-[0.18em] uppercase text-ink">
+                <p className="mt-6 font-mono text-[0.75rem] tracking-[0.18em] uppercase text-ink">
                   Different teams. Same standard of proof.
                 </p>
               </Reveal>
@@ -100,7 +100,7 @@ export default function SolutionsPage() {
                 </p>
               </Reveal>
               <Reveal delay={200}>
-                <div className="mt-9 flex flex-wrap gap-4">
+                <div className="mt-7 flex flex-wrap gap-4">
                   <Btn href="/contact" dots>Request access</Btn>
                   <Btn href="/how-it-works" variant="ghost">How it works</Btn>
                 </div>
@@ -109,26 +109,26 @@ export default function SolutionsPage() {
 
             {/* the standard of proof — night card */}
             <Reveal delay={180} className="min-w-0">
-              <figure className="relative m-0 night bg-night-2 border border-nline p-6 not-prose">
-                <Corners color="var(--color-acid-night)" />
+              <figure className="relative m-0 bg-paper border border-hairline-2 p-6 not-prose shadow-[0_18px_44px_-24px_rgba(16,16,20,0.25)]">
+                <Corners color="var(--color-ink)" />
                 <div className="flex items-center justify-between gap-4 mb-5">
-                  <span className="font-mono text-[0.625rem] tracking-[0.16em] uppercase text-cream-3">
+                  <span className="font-mono text-[0.625rem] tracking-[0.16em] uppercase text-ink-3">
                     The standard of proof
                   </span>
-                  <span className="font-mono text-[0.625rem] tracking-[0.12em] uppercase text-cream-3/70">
+                  <span className="font-mono text-[0.625rem] tracking-[0.12em] uppercase text-ink-3/70">
                     Meridian — fictional target
                   </span>
                 </div>
-                <div className="border border-nline bg-night-3 px-4 py-4">
+                <div className="border border-hairline bg-paper-2 px-4 py-4">
                   <div className="flex items-baseline justify-between gap-4 font-mono text-[0.75rem] tracking-[0.06em] uppercase leading-[1.6]">
-                    <span className="text-cream-2">
+                    <span className="text-ink">
                       F-001 · IDOR on /api/v1/orders/:id
                     </span>
-                    <span className="text-cream-3 shrink-0">CVSS {f001.cvss}</span>
+                    <span className="text-ink-3 shrink-0">CVSS {f001.cvss}</span>
                   </div>
                   <div className="mt-3 flex items-center gap-2.5">
-                    <span aria-hidden="true" className="inline-block w-[7px] h-[7px] bg-acid-night shrink-0" />
-                    <span className="font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-acid-night">
+                    <span aria-hidden="true" className="inline-block w-[7px] h-[7px] bg-ink shrink-0" />
+                    <span className="font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink">
                       Proven — reproduced end to end
                     </span>
                   </div>
@@ -143,15 +143,15 @@ export default function SolutionsPage() {
                       key={c as string}
                       className={`font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-center py-3 border ${
                         hi
-                          ? "border-nline-2 text-cream-2"
-                          : "border-nline text-cream-3"
+                          ? "border-hairline-2 text-ink"
+                          : "border-hairline text-ink-3"
                       }`}
                     >
                       {c as string}
                     </span>
                   ))}
                 </div>
-                <p className="mt-5 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-cream-3/70 leading-[1.7]">
+                <p className="mt-5 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-3/70 leading-[1.7]">
                   No proof. No finding — what doesn&apos;t reproduce is dropped.
                 </p>
               </figure>
