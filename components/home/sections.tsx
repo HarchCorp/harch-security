@@ -2,9 +2,7 @@ import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { Btn, Chip, ArrowRight } from "@/components/ui";
 import { Corners } from "@/components/fx/corners";
-import { MiniTermCover } from "@/components/mocks/mini-term";
 import { WRITING } from "@/lib/content/articles";
-import { SITE } from "@/lib/site";
 
 /* ------------------------------------------------------------- status -- */
 
@@ -91,44 +89,146 @@ export function StatusStrip() {
 
 /* ---------------------------------------------------------- lab notes -- */
 
-/* the honest bar — a diagram of the standard, not a scoreboard */
-const FUNNEL = [
-  { label: "Candidates the agents observe", w: "100%", tone: "text-cream-3", note: "every odd behavior, every open door candidate" },
-  { label: "Replayed from a clean session", w: "56%", tone: "text-cream-2", note: "no finding rides on a hunch or a stale session" },
-  { label: "Reproduced with a proof of concept", w: "22%", tone: "text-acid-night", note: "the exact requests, recorded" },
-  { label: "Reported to you", w: "18%", tone: "text-acid-night", note: "the rest is dropped — not padded into your queue" },
+/* Chantier 137 — the research band rebuilt to the reference's own table
+   grammar (measured live): one featured card carrying the essay on the
+   left and the data panel on the right behind a divider, then the
+   three-card row of chips over a hairline. The ledger is the honest
+   translation of the reference's bench table — the Meridian canon in
+   barcode rows, severity as the bar, the came-back finding as the
+   highlighted winner. Nothing is a comparative claim. */
+
+const LEDGER = [
+  { id: "F-001", name: "IDOR on orders", sub: "checkout-web", sev: 82, score: "8.2", state: "came back · d68", winner: true },
+  { id: "F-002", name: "Exports bucket", sub: "cloud · data platform", sev: 53, score: "5.3", state: "fixed · d21", winner: false },
+  { id: "F-003", name: "Invoice download", sub: "billing", sev: 74, score: "7.4", state: "fixed · PR #491", winner: false },
+  { id: "F-004", name: "Sign-in rate limit", sub: "identity", sev: 65, score: "6.5", state: "fixed · d12", winner: false },
+  { id: "F-005", name: "Verbose errors", sub: "checkout-web", sev: 31, score: "3.1", state: "fixed · d9", winner: false },
 ];
 
-function TheBar() {
+/* the crosshair corner marks on the ledger panel — the reference's
+   "+" registration ticks at the four corners of its bench frame */
+function CrossMarks() {
+  const base = "absolute font-mono text-[0.75rem] leading-none text-cream-3 select-none";
   return (
-    <div className="panel !bg-night-2 !border-nline relative rounded-[4px] p-6 sm:p-7">
-      <Corners />
-      <p className="kicker kicker-acid mb-1">The bar — what a candidate must survive</p>
-      <p className="font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-cream-3 mb-6">
-        Diagram of the standard, not a scoreboard
-      </p>
-      <div className="flex flex-col gap-5">
-        {FUNNEL.map((f, i) => (
-          <div key={f.label}>
-            <p className="flex flex-wrap items-baseline justify-between gap-x-4 mb-2">
-              <span className={`font-mono text-[0.6875rem] ${i === FUNNEL.length - 1 ? "text-acid-night" : "text-cream-2"}`}>
-                {String(i + 1).padStart(2, "0")} · {f.label}
-              </span>
-              <span className="font-mono text-[0.5625rem] text-cream-3">{f.note}</span>
-            </p>
-            <div className="h-[10px] rounded-[2px] bg-night-3 border border-nline overflow-hidden">
+    <span aria-hidden="true">
+      <span className={`${base} -top-2.5 -left-1.5`}>+</span>
+      <span className={`${base} -top-2.5 -right-1.5`}>+</span>
+      <span className={`${base} -bottom-3 -left-1.5`}>+</span>
+      <span className={`${base} -bottom-3 -right-1.5`}>+</span>
+    </span>
+  );
+}
+
+/* the faint scattered-pixel strip beneath the essay — the reference's
+   static glitch noise, deterministic, grayscale */
+function GlitchStrip() {
+  const dots: { x: number; y: number; s: number; o: number }[] = [];
+  let seed = 7;
+  const rnd = () => {
+    seed = (seed * 48271) % 2147483647;
+    return seed / 2147483647;
+  };
+  for (let i = 0; i < 46; i++) {
+    dots.push({ x: Math.round(rnd() * 92), y: Math.round(rnd() * 8), s: 2 + Math.round(rnd() * 2), o: 0.1 + rnd() * 0.22 });
+  }
+  return (
+    <div aria-hidden="true" className="relative h-[12px] w-full max-w-[240px]">
+      {dots.map((d, i) => (
+        <span
+          key={i}
+          className="absolute bg-[#f1f1f3]"
+          style={{ left: `${d.x}%`, top: `${d.y}px`, width: `${d.s}px`, height: `${d.s}px`, opacity: d.o }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function TheLedger() {
+  return (
+    <div className="relative !bg-night !border-nline rounded-[2px] p-6 sm:p-7">
+      <CrossMarks />
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-5">
+        <p className="font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-acid-night">
+          The engagement ledger
+        </p>
+        <p className="font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-cream-3">
+          findings that survived the bar, of 214 endpoints walked
+        </p>
+      </div>
+      <div className="flex flex-col">
+        {LEDGER.map((r, i) => {
+          const rowCls = `py-[9px] border-t border-nline ${
+            r.winner ? "bg-[rgba(255,255,255,.05)] -mx-2.5 px-2.5 border-l-2" : ""
+          }`;
+          const rowStyle = r.winner ? { borderLeftColor: "var(--color-acid-night)" } : undefined;
+          const nameCls = `font-mono text-[0.6875rem] tracking-[0.05em] ${r.winner ? "text-acid-night" : "text-cream-2"}`;
+          const scoreCls = `font-mono text-[0.6875rem] ${r.winner ? "text-acid-night" : "text-cream-2"}`;
+          const bar = (w: string) => (
+            <div className="h-[7px] bg-night-3 border border-nline overflow-hidden rounded-[1px]">
               <div
-                className={`segbar segfill-segments h-full ${f.tone}`}
-                style={{ "--w": f.w, transitionDelay: `${i * 140}ms`, color: i >= 2 ? "var(--color-acid-night)" : "var(--color-cream-3)" } as React.CSSProperties}
+                className="segbar segfill-segments h-full"
+                style={
+                  {
+                    "--w": `${r.sev}%`,
+                    transitionDelay: `${i * 130}ms`,
+                    color: r.winner ? "var(--color-acid-night)" : "var(--color-cream-3)",
+                  } as React.CSSProperties
+                }
               />
             </div>
-          </div>
-        ))}
+          );
+          return (
+            <div key={r.id}>
+              {/* mobile — the row stacks: name + score, sub, the full-width bar */}
+              <div className="sm:hidden" style={rowStyle}>
+                <div className={rowCls}>
+                  <p className="flex items-baseline justify-between gap-3 mb-1">
+                    <span className={`min-w-0 truncate ${nameCls}`}>
+                      {r.id} · {r.name}
+                    </span>
+                    <span className={`shrink-0 ${scoreCls}`}>{r.score}</span>
+                  </p>
+                  <p className="font-mono text-[0.5625rem] tracking-[0.06em] uppercase text-cream-3 mb-1.5">{r.sub}</p>
+                  {bar("full")}
+                </div>
+              </div>
+              {/* sm+ — the reference's table row: name+sub | barcode bar | score | state */}
+              <div
+                className={`hidden lg:grid grid-cols-[1fr_84px_44px_92px] items-center gap-3 ${rowCls}`}
+                style={rowStyle}
+              >
+                <p className="min-w-0 leading-tight">
+                  <span className={`block ${nameCls}`}>
+                    {r.id} · {r.name}
+                  </span>
+                  <span className="block font-mono text-[0.5625rem] tracking-[0.06em] uppercase text-cream-3 mt-0.5">{r.sub}</span>
+                </p>
+                {bar("84")}
+                <p className={`text-right ${scoreCls}`}>{r.score}</p>
+                <p className="text-right font-mono text-[0.5625rem] uppercase tracking-[0.04em] text-cream-3">{r.state}</p>
+              </div>
+              {/* md — the three-column variant without the state column */}
+              <div
+                className={`hidden sm:grid lg:hidden grid-cols-[1fr_96px_52px] items-center gap-3 sm:gap-4 ${rowCls}`}
+                style={rowStyle}
+              >
+                <p className="min-w-0 leading-tight">
+                  <span className={`block ${nameCls}`}>
+                    {r.id} · {r.name}
+                  </span>
+                  <span className="block font-mono text-[0.5625rem] tracking-[0.06em] uppercase text-cream-3 mt-0.5">{r.sub}</span>
+                </p>
+                {bar("96")}
+                <p className={`text-right ${scoreCls}`}>{r.score}</p>
+              </div>
+            </div>
+          );
+        })}
       </div>
-      <p className="mt-6 pt-5 border-t border-nline font-mono text-[0.625rem] leading-[1.9] text-cream-3">
-        No comparative benchmarks until we can defend them in public. When we publish numbers,
-        they will carry the method, the harness and the failures — the way our field guides ask
-        of every vendor, us included.
+      <p className="mt-5 pt-4 border-t border-nline font-mono text-[0.5625rem] leading-[1.9] tracking-[0.06em] text-cream-3">
+        Meridian is a fictional target · the engagement, reconstructed · severity bars are
+        illustrative, the honesty lives in the format
       </p>
     </div>
   );
@@ -137,10 +237,10 @@ function TheBar() {
 export function LabNotes() {
   const featured = WRITING[0];
   const rest = WRITING.slice(1, 4);
-  const covers: [string, string, string][] = [
-    ["pkg install looks almost right", "one letter off — the script still runs", "supply chain"],
-    ["the metadata endpoint answered", "from your public app, not from your cloud", "ssrf"],
-    ["same object, two sessions", "the check that should have been there", "idor"],
+  const cards = [
+    { slug: rest[0].slug, kick: ["IDOR", "ACCESS CONTROL"], title: "Anatomy of an IDOR.", date: rest[0].date },
+    { slug: rest[1].slug, kick: ["SSRF", "CLOUD DOORS"], title: "SSRF: the door onto your cloud.", date: rest[1].date },
+    { slug: rest[2].slug, kick: ["SUPPLY CHAIN", "PACKAGES"], title: "Dependency confusion.", date: rest[2].date },
   ];
   return (
     <section className="night bg-night bg-dots-night hairline-b-0 relative overflow-hidden">
@@ -148,72 +248,77 @@ export function LabNotes() {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
-        style={{ background: "radial-gradient(700px 360px at 84% 12%, rgba(212,243,74,.05), transparent 70%), radial-gradient(560px 300px at 10% 88%, rgba(243,241,236,.04), transparent 70%)" }}
+        style={{ background: "radial-gradient(700px 360px at 84% 12%, rgba(241,241,243,.06), transparent 70%), radial-gradient(560px 300px at 10% 88%, rgba(241,241,243,.04), transparent 70%)" }}
       />
-      <div className="container-h py-section">
+      <div className="container-h py-[clamp(4.5rem,9vw,8.5rem)]">
+        {/* the header row — the reference's measured grammar: one line,
+            two tones, the filled accent button on the right */}
         <Reveal className="flex flex-wrap items-end justify-between gap-6 mb-12">
-          <div className="max-w-2xl">
-            <p className="kicker kicker-acid mb-5">Notes from the lab</p>
-            <h2 className="display-2 text-cream">
-              Essays on the offense
-              <br />
-              <span className="text-cream-2">we are encoding.</span>
-            </h2>
-          </div>
-          <Link href="/writing" className="btn btn-ghost">All writing</Link>
+          <h2 className="display-2 text-cream">
+            Notes <span className="text-[#c5c7cd]">from the lab.</span>
+          </h2>
+          <Link
+            href="/writing"
+            className="btn btn-notch !bg-[var(--color-acid-night)] !text-[var(--color-night)] !border-transparent hover:!bg-white"
+          >
+            All writing
+          </Link>
         </Reveal>
 
-        <div className="grid lg:grid-cols-[1.35fr_1fr] gap-5">
-          {/* featured: the letter */}
-          <Reveal>
-            <Link
-              href={`/writing/${featured.slug}`}
-              className="group panel !bg-night-2 !border-nline relative p-7 sm:p-9 flex flex-col h-full hover:!border-nline-2 transition-colors"
-            >
-              <Corners color="var(--color-acid-night)" />
-              <p className="kicker kicker-acid mb-4">{featured.category} · {featured.date}</p>
-              <p className="font-display text-[1.625rem] sm:text-[2rem] text-cream leading-tight max-w-lg">
-                <span className="h-underline">{featured.title}</span>
+        {/* the featured card — one frame, the essay left, the ledger right */}
+        <Reveal>
+          <div className="panel !bg-night-2 !border-nline relative rounded-[2px] grid lg:grid-cols-[1fr_1.15fr]">
+            <div className="p-7 sm:p-9 flex flex-col">
+              <p className="mb-5">
+                <span className="inline-flex items-center gap-2 border border-nline rounded-[2px] px-2.5 py-1 font-mono text-[0.625rem] tracking-[0.1em] uppercase">
+                  <span className="w-[6px] h-[6px] bg-[var(--color-acid-night)] inline-block" aria-hidden="true" />
+                  <span className="text-acid-night">ESSAY</span>
+                  <span className="text-cream-3">/ THE PIVOT · 2026-12-22</span>
+                </span>
               </p>
-              <p className="text-body muted-2 mt-4 max-w-xl">{featured.dek}</p>
-              <ul className="mt-8 border-t border-nline pt-6 font-mono text-[0.75rem] text-cream-2 leading-[2]">
-                {featured.keyPoints.slice(0, 5).map((kp) => (
-                  <li key={kp} className="flex gap-3"><span className="text-acid-night">·</span> {kp}</li>
-                ))}
-              </ul>
-              <p className="mt-auto pt-8 kicker text-cream-2 group-hover:text-acid-night transition-colors flex items-center gap-2">
+              <p className="font-display text-[1.75rem] sm:text-[2rem] leading-[1.1]">
+                <span className="text-[#c5c7cd]">The offensive</span>
+                <br />
+                <span className="text-cream">turn.</span>
+              </p>
+              <p className="text-[0.9375rem] muted-2 leading-[1.7] mt-4 max-w-[30rem]">
+                Why Harch is becoming an autonomous offensive security company — and why we
+                would rather prove things than promise them.
+              </p>
+              <Link
+                href={`/writing/${featured.slug}`}
+                className="mt-7 kicker text-cream-2 hover:text-acid-night transition-colors inline-flex items-center gap-2 w-fit"
+              >
                 Read the letter <ArrowRight className="transition-transform group-hover:translate-x-1" />
-              </p>
-            </Link>
-          </Reveal>
-
-          <div className="flex flex-col gap-5">
-            {/* the honest bar */}
-            <Reveal delay={80}>
-              <TheBar />
-            </Reveal>
-
-            {/* compact research cards with terminal covers */}
-            {rest.map((a, i) => (
-              <Reveal key={a.slug} delay={120 * (i + 1)}>
-                <Link
-                  href={`/writing/${a.slug}`}
-                  className="group panel !bg-night-2 !border-nline p-5 sm:p-6 hover:!border-nline-2 transition-colors"
-                >
-                  <MiniTermCover lines={[covers[i][0], covers[i][1]]} label={covers[i][2]} />
-                  <span className="flex items-start justify-between gap-4">
-                    <span className="min-w-0 flex-1">
-                      <span className="kicker block mb-2.5">{a.category} · {a.date}</span>
-                      <span className="font-display text-[1.0625rem] text-cream leading-snug block">
-                        {a.title}
-                      </span>
-                    </span>
-                    <ArrowRight className="mt-1 shrink-0 text-cream-3 group-hover:text-acid-night transition-all group-hover:translate-x-1" />
-                  </span>
-                </Link>
-              </Reveal>
-            ))}
+              </Link>
+              <div className="mt-auto pt-6">
+                <GlitchStrip />
+              </div>
+            </div>
+            <div className="lg:border-l lg:border-nline p-6 sm:p-7 lg:pl-8">
+              <TheLedger />
+            </div>
           </div>
+        </Reveal>
+
+        {/* the three-card row — the reference's table row: chips over the
+            hairline, two-line titles, the arrow at the right edge */}
+        <div className="mt-6 grid sm:grid-cols-3 border-t border-nline">
+          {cards.map((c, i) => (
+            <Reveal key={c.slug} delay={i * 90} className={`border-nline ${i > 0 ? "sm:border-l" : ""}`}>
+              <Link href={`/writing/${c.slug}`} className="group flex flex-col gap-3 p-5 sm:p-6 h-full hover:bg-[rgba(255,255,255,.03)] transition-colors">
+                <p className="font-mono text-[0.625rem] tracking-[0.1em] uppercase">
+                  <span className="text-acid-night">{c.kick[0]}</span>
+                  <span className="text-cream-3"> / {c.kick[1]}</span>
+                </p>
+                <p className="font-display text-[1.125rem] text-cream leading-snug">{c.title}</p>
+                <p className="mt-auto flex items-center justify-between gap-3">
+                  <span className="font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-cream-3">{c.date}</span>
+                  <ArrowRight className="text-cream-3 group-hover:text-acid-night transition-all group-hover:translate-x-1" />
+                </p>
+              </Link>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
@@ -431,52 +536,83 @@ export function Faq() {
 
 /* ----------------------------------------------------------- final cta -- */
 
-export function FinalCta() {
+/* Chantier 137 — the CTA strip at the reference's measured proportions:
+   464px tall, the pixel-staircase edge rising out of the night ground,
+   edge rails, one notched accent button, one line of sub. No kicker, no
+   disclaimer wall — the reference's economy. */
+
+const STAIRS = [
+  { x: 0, w: 96, h: 8 }, { x: 96, w: 42, h: 16 }, { x: 138, w: 70, h: 8 },
+  { x: 208, w: 30, h: 20 }, { x: 238, w: 88, h: 10 }, { x: 326, w: 54, h: 14 },
+  { x: 380, w: 26, h: 22 }, { x: 406, w: 112, h: 8 }, { x: 518, w: 46, h: 18 },
+  { x: 564, w: 78, h: 10 }, { x: 642, w: 34, h: 24 }, { x: 676, w: 90, h: 8 },
+  { x: 766, w: 40, h: 16 }, { x: 806, w: 66, h: 10 }, { x: 872, w: 28, h: 20 },
+  { x: 900, w: 104, h: 8 }, { x: 1004, w: 48, h: 14 }, { x: 1052, w: 84, h: 10 },
+  { x: 1136, w: 32, h: 22 }, { x: 1168, w: 72, h: 8 }, { x: 1240, w: 44, h: 16 },
+  { x: 1284, w: 68, h: 10 }, { x: 1352, w: 30, h: 18 }, { x: 1382, w: 58, h: 8 },
+];
+
+function StairEdge() {
   return (
-    /* Chantier 135 — the charcoal band: the reference's saturated CTA band
-       translated to the loudest grayscale tone between light and dark. */
-    <section className="night bg-band text-cream relative overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 opacity-100"
+    <svg
+      viewBox="0 0 1440 24"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      className="pointer-events-none absolute -top-[23px] left-0 w-full h-6 block"
+    >
+      {STAIRS.map((s) => (
+        <rect key={s.x} x={s.x} y={24 - s.h} width={s.w} height={s.h} fill="var(--color-cream)" />
+      ))}
+    </svg>
+  );
+}
+
+/* the band's ground — the strip pops against the dark page the way the
+   reference's saturated blue strip pops against its night ground: the
+   graphite translation is the cream band with ink type, the pixel
+   staircase rising out of the night gap above it. */
+function BandGround() {
+  return (
+    <span aria-hidden="true" className="absolute inset-0 overflow-hidden block">
+      <span
+        className="absolute inset-0 block"
         style={{
           backgroundImage:
-            "linear-gradient(to right, rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.07) 1px, transparent 1px)",
+            "linear-gradient(to right, rgba(16,16,20,.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(16,16,20,.05) 1px, transparent 1px)",
           backgroundSize: "56px 56px",
         }}
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(760px 380px at 50% 118%, rgba(255,255,255,0.10), transparent 60%)",
-        }}
-      />
-      <div className="container-h relative py-section text-center">
+    </span>
+  );
+}
+
+export function FinalCta() {
+  return (
+    <section className="relative bg-[var(--color-cream)] text-ink">
+      {/* the pixel staircase — the strip's top edge, rising out of the night
+          gap above it (the section must not clip it: no overflow-hidden) */}
+      <StairEdge />
+      {/* the edge rails — the reference's vertical hairlines at the margins */}
+      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-5 w-px bg-[rgba(16,16,20,.2)]" />
+      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-5 w-px bg-[rgba(16,16,20,.2)]" />
+      <BandGround />
+      <div className="container-h relative py-[clamp(4.5rem,5.6vw,5.5rem)] text-center">
         {/* No Reveal — the final CTA renders unconditionally (chantier 126). */}
-        <p className="kicker mb-6">Pilot cohort 01 — early 2027</p>
-        <h2 className="display-2 max-w-5xl mx-auto !text-[clamp(2.3rem,4.6vw,3.75rem)]">
+        <h2 className="display-2 max-w-4xl mx-auto !text-[clamp(2.2rem,4.2vw,3rem)]">
           Could an agent break into your app?
           <br />
-          <span className="text-cream-2">Be among the first to know.</span>
+          <span className="text-ink-3">Be among the first to know.</span>
         </h2>
-        <p className="mt-6 text-[1.125rem] text-cream-2 max-w-xl mx-auto">
-          Tell us about your application. If you&apos;re a fit for the first cohort, we&apos;ll
-          show you what an attacker could reach — before anyone else tries.
+        <p className="mt-5 text-[1.125rem] text-ink-2 max-w-[42rem] mx-auto">
+          Tell us about your application — we&apos;ll show you what an attacker could reach.
         </p>
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
-          <Btn href="/contact" dots>Request access</Btn>
-          <a
-            href={`mailto:${SITE.email}`}
-            className="btn"
-            style={{ background: "transparent", border: "1.5px solid rgba(255,255,255,.32)", color: "#fff", fontWeight: 500 }}
-          >
-            or email the founder
-          </a>
+        <div className="mt-8 flex flex-wrap justify-center gap-4">
+          <Btn href="/contact" dots className="btn-notch">
+            Request access
+          </Btn>
         </div>
-        <p className="mt-8 font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-cream-3">
-          Read-only access · scope in writing · no lock-in · no invented numbers
+        <p className="mt-6 font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-ink-3">
+          Read-only access · scope in writing · no invented numbers
         </p>
       </div>
     </section>

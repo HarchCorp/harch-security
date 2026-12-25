@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero, SectionHead, FeatureRow, FeatureGrid, HonestyNote, FaqBlock, ClosingCta } from "@/components/page";
-import { Btn } from "@/components/ui";
+import { HeroPair } from "@/components/ui";
+import { LineCommentCard } from "@/components/mocks/hero-cards";
 import { Reveal } from "@/components/reveal";
 import { ScopeCard } from "@/components/scope-card";
 import { PathSection } from "@/components/solutions/path-section";
@@ -72,19 +73,14 @@ export default function EngineeringTeamsPage() {
         kicker="Solutions — for engineering teams"
         title="Findings that arrive as code."
         titleAccent="Security that speaks your review process."
-        sub="A ticket that says “possible vulnerability in auth” costs an afternoon of archaeology. Harch is being built so findings arrive the way engineers accept work: the line, the why, the diff, the test."
+        sub="A ticket that says “possible vulnerability in auth” costs an afternoon of archaeology. Findings should arrive the way engineers accept work: the line, the why, the diff, the test."
         status={{
           tone: "neutral",
           label: "Pre-pilot — cohort 01",
-          note: "Designed by and for engineers — findings are objects, not prose.",
+          note: "findings are objects, not prose",
         }}
-        ctas={
-          <>
-            <Btn href="/contact" dots>Request access</Btn>
-            <Btn href="/how-it-works" variant="ghost">How it works</Btn>
-          </>
-        }
-        aside={<ScopeCard label="What lands in your repo" />}
+        ctas={<HeroPair />}
+        visual={<LineCommentCard />}
       />
 
       {/* THE PATH — commit to retest */}

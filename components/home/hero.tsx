@@ -1,4 +1,4 @@
-import { Btn, Signal } from "@/components/ui";
+import { HeroPair, Signal } from "@/components/ui";
 import { Corners } from "@/components/fx/corners";
 import { ConsoleApp } from "@/components/mocks/console-app";
 import { PixelField } from "@/components/fx/pixel-field";
@@ -68,11 +68,10 @@ export function Hero() {
         </p>
 
         <div
-          className="mt-7 flex flex-wrap justify-center gap-4 h-rise"
+          className="mt-7 flex flex-wrap justify-center gap-3 h-rise"
           style={{ "--d": "420ms" } as React.CSSProperties}
         >
-          <Btn href="/contact" variant="primary" className="btn-notch">Request access</Btn>
-          <Btn href="/contact" variant="ghost" className="btn-notch">Book a demo</Btn>
+          <HeroPair primary="Request access" secondary="See how it works" secondaryHref="/how-it-works" />
         </div>
       </div>
 

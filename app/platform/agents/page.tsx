@@ -9,7 +9,7 @@ import {
   ClosingCta,
   FaqBlock,
 } from "@/components/page";
-import { ArrowRight } from "@/components/ui";
+import { HeroPair, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { McpOrbit } from "@/components/mocks/mcp-orbit";
 import { AgentIde } from "@/components/mocks/agent-ide";
@@ -91,15 +91,15 @@ export default function AgentsPage() {
     <>
       <PageHero
         heroTone="light"
-        kicker="Platform — agents & integrations"
         title="Findings land"
         titleAccent="where you fix code."
-        sub="A finding proven and then pasted into a ticket is a finding half-served. Harch's delivery layer — the planned last mile of the pipeline — hands findings to the tools that act on them, with the proof attached."
+        sub="A finding proven and pasted into a ticket is a finding half-served. The delivery layer — the pipeline's planned last mile — hands findings to the tools that act on them."
         status={{
           tone: "neutral",
           label: "Planned",
-          note: "Delivery ships after the core loop: findings first, delivery next.",
+          note: "findings first, delivery next",
         }}
+        ctas={<HeroPair />}
         visual={<AgentIde />}
       />
 

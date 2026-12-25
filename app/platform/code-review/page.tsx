@@ -10,9 +10,10 @@ import {
   FaqBlock,
 } from "@/components/page";
 import { Tour, type TourItem } from "@/components/platform/tour";
-import { Chip, ArrowRight } from "@/components/ui";
+import { HeroPair, Chip, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { PrReview } from "@/components/mocks/pr-review";
+import { PrPage } from "@/components/mocks/pr-page";
 import { Terminal } from "@/components/mocks/terminal";
 import continuousPentesting from "@/lib/content/articles/continuous-pentesting";
 import aiPenetrationTesting from "@/lib/content/articles/ai-penetration-testing";
@@ -170,16 +171,17 @@ export default function CodeReviewPage() {
     <>
       <PageHero
         heroTone="light"
-        kicker="Platform — code review"
         title="Caught before"
         titleAccent="it merges."
-        sub="New code is where new doors come from. Harch's review — planned, once the core loop proves out — will run the same offensive rules as its pentests on every pull request, flagging the exact line before the change ships."
+        accentInline
+        sub="Every pull request, read as it opens and on each push. Findings land on the line — and the check can hold the merge."
         status={{
           tone: "neutral",
           label: "Planned",
-          note: "Merge review ships after the attack engine and white-box correlation.",
+          note: "merge review ships after the attack engine",
         }}
-        visual={<PrReview />}
+        ctas={<HeroPair />}
+        visual={<PrPage />}
       />
 
       {/* the window — the review as it lands on the pull request */}

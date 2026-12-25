@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero, SectionHead, FeatureRow, FeatureGrid, HonestyNote, FaqBlock, ClosingCta } from "@/components/page";
-import { Btn } from "@/components/ui";
+import { HeroPair } from "@/components/ui";
+import { LedgerCard } from "@/components/mocks/hero-cards";
 import { Reveal } from "@/components/reveal";
 import { ScopeCard } from "@/components/scope-card";
 import { RedTeamOps } from "@/components/mocks/redteam-ops";
@@ -73,19 +74,14 @@ export default function SecurityTeamsPage() {
         kicker="Solutions — for security teams"
         title="An always-on red team,"
         titleAccent="not a longer queue."
-        sub="You already know the open-finding count is a bad metric. Harch is being built to give security teams continuous offensive coverage where every finding survives the question: prove it."
+        sub="The open-finding count is a bad metric. Continuous offensive coverage where every finding survives the question: prove it."
         status={{
           tone: "neutral",
           label: "Pre-pilot — cohort 01",
-          note: "Built to be auditable: every finding, proof and retest keeps its history.",
+          note: "every finding, proof and retest keeps its history",
         }}
-        ctas={
-          <>
-            <Btn href="/contact" dots>Request access</Btn>
-            <Btn href="/how-it-works" variant="ghost">How it works</Btn>
-          </>
-        }
-        aside={<ScopeCard label="The engagement, in four lines" />}
+        ctas={<HeroPair />}
+        visual={<LedgerCard />}
       />
 
       {/* THE PATH — runs to retest */}

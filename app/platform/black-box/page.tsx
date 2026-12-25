@@ -10,7 +10,7 @@ import {
   FaqBlock,
 } from "@/components/page";
 import { Tour, type TourItem } from "@/components/platform/tour";
-import { Btn, Chip, ArrowRight } from "@/components/ui";
+import { HeroPair, Btn, Chip, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { ConsoleApp } from "@/components/mocks/console-app";
 import { Terminal } from "@/components/mocks/terminal";
@@ -183,21 +183,15 @@ export default function BlackBoxPage() {
   return (
     <>
       <PageHero
-        kicker="Platform — black-box"
         title="Your live application,"
         titleAccent="attacked from the outside."
         sub="Point Harch at a URL. The agent walks your app like a real attacker — and lands every finding with the requests that prove it."
         status={{
           tone: "ok",
-          label: "In the lab — first capability",
-          note: "The attack engine for live web apps is in active development.",
+          label: "In the lab",
+          note: "the attack engine for live web apps is in active development",
         }}
-        ctas={
-          <>
-            <Btn href="/contact" dots>Request access</Btn>
-            <Btn href="/status" variant="ghost">Platform status</Btn>
-          </>
-        }
+        ctas={<HeroPair />}
         visual={<ConsoleApp compact />}
       />
 

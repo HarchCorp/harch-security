@@ -10,7 +10,7 @@ import {
   FaqBlock,
 } from "@/components/page";
 import { Tour, type TourItem } from "@/components/platform/tour";
-import { Chip, ArrowRight } from "@/components/ui";
+import { HeroPair, Chip, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { CloudGraph } from "@/components/mocks/cloud-graph";
 import { AttackPath } from "@/components/mocks/attack-path";
@@ -170,15 +170,15 @@ export default function CloudPage() {
     <>
       <PageHero
         layout="split"
-        kicker="Platform — cloud"
         title="The paths that reach"
         titleAccent="your data."
-        sub="A public bucket means nothing until you know what can reach it. Harch's cloud graph — planned — joins exposure, identities and permissions into ordered, multi-hop routes, ranked by what they actually reach."
+        sub="A public bucket means nothing until you know what can reach it. The cloud graph — planned — joins exposure, identities and permissions into ranked, multi-hop routes."
         status={{
           tone: "neutral",
           label: "Planned",
-          note: "The cloud graph is designed; it ships after the core attack loop proves out.",
+          note: "ships after the core attack loop proves out",
         }}
+        ctas={<HeroPair />}
         visual={<AttackPath />}
       />
 

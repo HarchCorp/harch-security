@@ -429,3 +429,55 @@ New traps learned (135):
   hero grid for two chantiers — grep for malformed arbitrary-value classes.
 - getPropertyValue with camelCase (fontSize) returns the empty string — always use
   kebab-case (font-size) in probe scripts.
+
+## 18. Chantier 137 — the reference's own two-button system, the cream CTA strip, the fold cards
+
+Fresh behavioral probe of every weak queue item, then six rebuild rounds. What
+the probe found (all measured on the live reference):
+
+- The reference runs TWO button languages: the **hero CTA pair is 16px
+  sentence-case sans PILLS** (radius 20px, h 56, filled primary + bordered
+  transparent secondary); the mono uppercase button is chrome only (nav,
+  announcement bars, the final CTA strip). Harch now mirrors the split:
+  `.btn-hero`/`.btn-hero-fill`/`.btn-hero-line` in globals.css + `HeroPair`
+  in ui.tsx for heroes; the notched mono button stays the chrome CTA.
+- The reference's CTA strip is h 464, and its staircase rises over the DARK
+  night gap (not the light section) — it works because the saturated blue
+  contrasts the dark ground. The graphite translation that keeps that pop:
+  the **cream band (#f1f1f3) with ink type** and a cream staircase. The
+  charcoal #1f1f24 band is INVISIBLE as a staircase over the night ground.
+- The reference's research band (803px): header row with filled accent
+  button → ONE featured card split essay-left / bench-table-right (the row
+  grammar: name+sub | segmented barcode bar | score | second numeric,
+  tinted winner) → 3-card row of CATEGORY/SUBCATEGORY chips over a
+  hairline. Harch's honest bench: the Meridian engagement ledger (severity
+  barcode bars, the came-back finding as the winner row, fiction footer).
+- The pr-review hero mock is a LIGHT GitHub PR page replica (chrome bar,
+  repo tabs with counts, PR header + Open pill + merge line, tab row with
+  diff stats, file tree rail, unified diff, inline bot comment) — PrPage.
+- The how-it-works hero = a loud band asymmetric split; solutions folds
+  carry framed product cards (cadence diagram / ledger / line-comment /
+  estate map — `hero-cards.tsx`).
+
+New traps learned (137):
+
+- **A staircase only exists where its color contrasts BOTH neighbors** —
+  paint a band edge treatment only after checking what actually sits above
+  and below it at that scroll position (the 160px gaps are the page's ground
+  color, not the neighboring band's).
+- **Branch order in a multi-grammar hero component is load-bearing**:
+  `if (visual)` must come AFTER `if (paired)` or paired+visual pages render
+  the dark stack hero. The bug is invisible in the code and loud in the
+  capture.
+- The hero CTA pair being pills (not mono notched) survived three VLM
+  comparisons at 78-94 — when the reference's own grammar contradicts the
+  site's established button identity, the reference wins on heroes; the
+  chrome grammar stays mono.
+- A tiny mono caption at cream-3 on the band tone is below the legibility
+  floor — cream-2 minimum for any mono caption on charcoal bands.
+- agent-browser eval returning "" on a fresh page = the page had not
+  finished loading; re-open or sleep before probing.
+
+Ship record: tsc 0, build 40/40, e2e 0 fails / 0 console / 0 spill (both
+viewports), VLM stacked montages: research 94, code-review 88, how 88,
+startups 78, FinalCta staircase + rails confirmed. Evidence: qa/chantier137/.

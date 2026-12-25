@@ -206,3 +206,34 @@ export function StepNum({ n, tone = "paper" }: { n: string; tone?: "paper" | "ni
     </span>
   );
 }
+
+/* ------------------------------------------------------ hero cta pair -- */
+
+/* Chantier 137 — the reference's hero CTA pair, measured live: 16px
+   sentence-case sans pills (radius 20px, 56px tall) — the filled primary
+   plus the bordered transparent secondary. The mono notched button
+   remains the chrome CTA (nav, final strips); this is the product-hero
+   pair. Default copy is Harch-honest: access is by request, the how is
+   one click away. */
+export function HeroPair({
+  primary = "Request access",
+  primaryHref = "/contact",
+  secondary = "See how it works",
+  secondaryHref = "/how-it-works",
+}: {
+  primary?: string;
+  primaryHref?: string;
+  secondary?: string;
+  secondaryHref?: string;
+} = {}) {
+  return (
+    <>
+      <Link href={primaryHref} className="btn-hero btn-hero-fill">
+        {primary}
+      </Link>
+      <Link href={secondaryHref} className="btn-hero btn-hero-line">
+        {secondary}
+      </Link>
+    </>
+  );
+}

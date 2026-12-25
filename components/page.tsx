@@ -13,6 +13,7 @@ export function PageHero({
   kicker,
   title,
   titleAccent,
+  accentInline = false,
   sub,
   ctas,
   status,
@@ -26,6 +27,9 @@ export function PageHero({
   kicker?: string;
   title: string;
   titleAccent?: string;
+  /** chantier 137 — single-line two-tone titles (the reference's pr-review
+      headline carries the muted half inside the same line) */
+  accentInline?: boolean;
   sub: string;
   ctas?: ReactNode;
   status?: { tone: "ok" | "high" | "neutral"; label: string; note: string };
@@ -76,9 +80,6 @@ export function PageHero({
           </Reveal>
           <div className="relative z-10 grid gap-8 lg:max-w-[52%] lg:pt-2">
             <div className="min-w-0 max-w-[44rem]">
-              <Reveal>
-                <p className="kicker mb-5">{kicker}</p>
-              </Reveal>
               <Reveal delay={60}>
                 <h1 className="display-xl text-ink text-balance">
                   {title}
@@ -95,15 +96,15 @@ export function PageHero({
               </Reveal>
               {ctas && (
                 <Reveal delay={200}>
-                  <div className="mt-6 flex flex-wrap gap-4">{ctas}</div>
+                  <div className="mt-6 flex flex-wrap gap-3">{ctas}</div>
                 </Reveal>
               )}
               <Reveal delay={240}>
-                <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3 max-w-[26rem]">
+                <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3 max-w-[26rem]">
                   {status && (
                     <span className="flex items-center gap-2.5">
-                      <Chip tone={status.tone}>{status.label}</Chip>
-                      <span className="hidden md:inline">{status.note}</span>
+                      <span className={`inline-block w-[6px] h-[6px] ${status.tone === "ok" ? "bg-[var(--color-ok)]" : "bg-[var(--color-ink-3)]"}`} aria-hidden="true" />
+                      <span>{status.label} — {status.note}</span>
                     </span>
                   )}
                   <span>Illustrative — Meridian is a fictional target</span>
@@ -111,6 +112,116 @@ export function PageHero({
               </Reveal>
             </div>
           </div>
+        </div>
+      </section>
+    );
+  }
+  if (paired) {
+    /* Chantier 137 — the paired hero with a visual: the reference's
+       solutions-subpage grammar — text column left (the 64px display),
+       the framed product card right, the pixel band under both. Without
+       a visual it stays the compact light hub hero. */
+    if (visual) {
+      return (
+        <section className="bg-paper hairline-b relative overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute right-0 top-0 h-full w-[46%] bg-dots-paper hidden lg:block"
+            style={{
+              maskImage: "linear-gradient(to top right, black 8%, transparent 58%)",
+              WebkitMaskImage: "linear-gradient(to top right, black 8%, transparent 58%)",
+              opacity: 0.55,
+            }}
+          />
+          <div className="container-h relative pt-12 lg:pt-16 pb-0">
+            <div className="grid lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-14 items-start">
+              <div className="min-w-0 pb-12 lg:pb-16">
+                <Reveal>
+                  <p className="kicker mb-5 flex items-center gap-2">
+                    <span className="w-[7px] h-[7px] bg-ink inline-block" aria-hidden="true" />
+                    {kicker}
+                  </p>
+                </Reveal>
+                <Reveal delay={60}>
+                  <h1 className="display-1 text-ink text-balance max-w-[36rem]">
+                    {title}
+                    {titleAccent && (
+                      <>
+                        {" "}
+                        <span className="text-ink-3">{titleAccent}</span>
+                      </>
+                    )}
+                  </h1>
+                </Reveal>
+                <Reveal delay={140}>
+                  <p className="mt-6 text-[1.0625rem] leading-[1.65] text-ink-2 max-w-[34rem]">{sub}</p>
+                </Reveal>
+                {ctas && (
+                  <Reveal delay={200}>
+                    <div className="mt-7 flex flex-wrap gap-3">{ctas}</div>
+                  </Reveal>
+                )}
+                {status && (
+                  <Reveal delay={240}>
+                    <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
+                      <span className="inline-block w-[6px] h-[6px] bg-ink-3" aria-hidden="true" />
+                      <span>{status.label}</span>
+                      <span>{status.note}</span>
+                    </div>
+                  </Reveal>
+                )}
+              </div>
+              <Reveal delay={160} className="min-w-0 lg:pt-10 pb-10 lg:pb-14">
+                {visual}
+              </Reveal>
+            </div>
+          </div>
+        </section>
+      );
+    }
+    return (
+      <section className="bg-paper hairline-b relative overflow-hidden">
+        {/* the dither ridge — the light hero's floating object */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-0 top-0 h-full w-[46%] bg-dots-paper hidden lg:block"
+          style={{
+            maskImage: "linear-gradient(to top right, black 8%, transparent 58%)",
+            WebkitMaskImage: "linear-gradient(to top right, black 8%, transparent 58%)",
+            opacity: 0.55,
+          }}
+        />
+        <div className="container-h relative pt-12 lg:pt-16 pb-10 lg:pb-12">
+          <Reveal>
+            <p className="kicker mb-5">{kicker}</p>
+          </Reveal>
+          <Reveal delay={60}>
+            <h1 className="display-1 text-ink text-balance max-w-4xl">
+              {title}
+              {titleAccent && (
+                <>
+                  {" "}
+                  <span className="text-ink-3">{titleAccent}</span>
+                </>
+              )}
+            </h1>
+          </Reveal>
+          <Reveal delay={140}>
+            <p className="mt-6 text-[1.0625rem] leading-[1.65] text-ink-2 max-w-xl">{sub}</p>
+          </Reveal>
+          {status && (
+            <Reveal delay={200}>
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <Chip tone={status.tone}>{status.label}</Chip>
+                <span className="text-small muted">{status.note}</span>
+              </div>
+            </Reveal>
+          )}
+          {ctas && (
+            <Reveal delay={220}>
+              <div className="mt-8 flex flex-wrap gap-4">{ctas}</div>
+            </Reveal>
+          )}
         </div>
       </section>
     );
@@ -155,15 +266,13 @@ export function PageHero({
           </>
         )}
         <div className="container-h relative pt-8 lg:pt-12 text-center">
-          {kicker && (
-            <Reveal>
-              <p className="kicker mb-5">{kicker}</p>
-            </Reveal>
-          )}
           <Reveal delay={60}>
             <h1 className={`${h1cls} ${light ? "text-ink" : "text-cream"} text-balance mx-auto`}>
               {title}
-              {titleAccent && (
+              {titleAccent && accentInline && (
+                <> <span className={light ? "text-ink-3" : "text-[#c5c7cd]"}>{titleAccent}</span></>
+              )}
+              {titleAccent && !accentInline && (
                 <>
                   <br />
                   <span className={light ? "text-ink-3" : "text-[#c5c7cd]"}>{titleAccent}</span>
@@ -172,86 +281,39 @@ export function PageHero({
             </h1>
           </Reveal>
           <Reveal delay={140}>
-            <p className={`mt-5 text-[1.0625rem] leading-[1.6] ${light ? "text-ink-2" : "text-cream-2"} max-w-[44rem] mx-auto`}>{sub}</p>
+            <p className={`mt-5 text-[1.0625rem] leading-[1.6] ${light ? "text-ink-2" : "text-cream-2"} max-w-[40rem] mx-auto`}>{sub}</p>
           </Reveal>
           {ctas && (
             <Reveal delay={200}>
-              <div className="mt-6 flex flex-wrap justify-center gap-4">{ctas}</div>
+              <div className="mt-6 flex flex-wrap justify-center gap-3">{ctas}</div>
             </Reveal>
           )}
-          {/* the meta line — honesty chips + the illustrative caption, one
-              compact row above the window so the fold shows the window */}
+          {/* the meta line — chantier 137: the reference's product heroes carry
+              no eyebrow and no chip row; Harch's honesty rides as one quiet
+              mono line (status note + the illustrative caption) */}
           <Reveal delay={240}>
-            <div className={`mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-mono text-[0.625rem] tracking-[0.1em] uppercase ${light ? "text-ink-3" : "text-cream-3"}`}>
+            <div className={`mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-[0.625rem] tracking-[0.1em] uppercase ${light ? "text-ink-3" : "text-cream-3"}`}>
               {status && (
                 <span className="flex items-center gap-2.5">
-                  <Chip tone={status.tone}>{status.label}</Chip>
-                  <span className="hidden md:inline">{status.note}</span>
+                  <span className={`inline-block w-[6px] h-[6px] ${status.tone === "ok" ? "bg-[var(--color-ok)]" : "bg-[var(--color-ink-3)]"}`} aria-hidden="true" />
+                  <span>{status.label} — {status.note}</span>
                 </span>
               )}
               <span>Illustrative — Meridian is a fictional target</span>
             </div>
           </Reveal>
-          {/* the window — ~77% of the viewport, cropped mid-window at the
-              section floor, exactly the reference's bottom-cropped frame */}
+          {/* the window — the reference's measured geometry: the mock rides
+              a light-gray frame card (its heroCenterStage), ~1240px wide,
+              cropped mid-window at the section floor */}
           <Reveal delay={260} className="min-w-0">
-            <div className="mx-auto mt-4 w-full max-w-[1000px]">
-              <div className="h-[420px] sm:h-[480px] lg:h-[520px] overflow-hidden">
-                {visual}
+            <div className="mx-auto mt-4 w-full max-w-[1240px]">
+              <div className={`${light ? "bg-paper-2" : "bg-night-2/60"} rounded-[8px] p-2 sm:p-2.5 shadow-[0_18px_50px_-30px_rgba(16,16,20,0.4)]`}>
+                <div className="h-[420px] sm:h-[480px] lg:h-[520px] overflow-hidden rounded-[6px]">
+                  {visual}
+                </div>
               </div>
             </div>
           </Reveal>
-        </div>
-      </section>
-    );
-  }
-  /* Chantier 135 — hub pages (solutions subpages): the reference's light
-     compact hero — left-aligned 64px/500 display, short subtext, a dither
-     ridge on the right edge, a hairline floor. */
-  if (paired) {
-    return (
-      <section className="bg-paper hairline-b relative overflow-hidden">
-        {/* the dither ridge — the light hero's floating object */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-0 h-full w-[46%] bg-dots-paper hidden lg:block"
-          style={{
-            maskImage: "linear-gradient(to top right, black 8%, transparent 58%)",
-            WebkitMaskImage: "linear-gradient(to top right, black 8%, transparent 58%)",
-            opacity: 0.55,
-          }}
-        />
-        <div className="container-h relative pt-12 lg:pt-16 pb-10 lg:pb-12">
-          <Reveal>
-            <p className="kicker mb-5">{kicker}</p>
-          </Reveal>
-          <Reveal delay={60}>
-            <h1 className="display-1 text-ink text-balance max-w-4xl">
-              {title}
-              {titleAccent && (
-                <>
-                  {" "}
-                  <span className="text-ink-3">{titleAccent}</span>
-                </>
-              )}
-            </h1>
-          </Reveal>
-          <Reveal delay={140}>
-            <p className="mt-6 text-[1.0625rem] leading-[1.65] text-ink-2 max-w-xl">{sub}</p>
-          </Reveal>
-          {status && (
-            <Reveal delay={200}>
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                <Chip tone={status.tone}>{status.label}</Chip>
-                <span className="text-small muted">{status.note}</span>
-              </div>
-            </Reveal>
-          )}
-          {ctas && (
-            <Reveal delay={220}>
-              <div className="mt-8 flex flex-wrap gap-4">{ctas}</div>
-            </Reveal>
-          )}
         </div>
       </section>
     );

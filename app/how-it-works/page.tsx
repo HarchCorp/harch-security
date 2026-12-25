@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageHero, SectionHead, CrossLinker, ClosingCta, FaqBlock } from "@/components/page";
 import { Reveal } from "@/components/reveal";
-import { Btn, Chip } from "@/components/ui";
+import { Chip } from "@/components/ui";
 import { Journey, type Station } from "@/components/how-it-works/journey";
 import { Terminal } from "@/components/mocks/terminal";
 import { FindingDetail } from "@/components/mocks/finding-detail";
@@ -120,23 +121,78 @@ const REACH: [string, string][] = [
 export default function HowItWorks() {
   return (
     <>
-      <PageHero
-        kicker="How it works"
-        title="From a URL"
-        titleAccent="to a verified fix."
-        sub="Harch's agents are being built to map what you own, attack it like a real adversary, prove what they find, hand you the fix, and retest until the door is actually shut. No step is skipped, and none is taken on faith."
-        status={{
-          tone: "neutral",
-          label: "Pre-pilot — in active development",
-          note: "This page describes how every engagement will run; the status page tracks what exists today.",
-        }}
-        ctas={
-          <>
-            <Btn href="/contact" dots>Request access</Btn>
-            <Btn href="/platform" variant="ghost">The platform</Btn>
-          </>
-        }
-      />
+      {/* Chantier 137 — the hero at the reference's how-it-works grammar:
+          the loud band, the left-aligned two-line display, the right
+          column of sub + one pill CTA, the bracket eyebrow, the dashed
+          process ruler strip under the fold. */}
+      <section className="night bg-band text-cream relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.06) 1px, transparent 1px)",
+            backgroundSize: "56px 56px",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(900px 480px at 78% 30%, rgba(255,255,255,0.08), transparent 62%)",
+          }}
+        />
+        <div className="container-h relative pt-10 lg:pt-14 pb-12 lg:pb-16">
+          <div className="grid lg:grid-cols-[1.25fr_1fr] gap-10 lg:gap-16 items-start">
+            <div className="min-w-0">
+              <Reveal>
+                <p className="font-mono text-[0.6875rem] tracking-[0.16em] uppercase text-cream-2">
+                  [ How it works ]
+                </p>
+              </Reveal>
+              <Reveal delay={60}>
+                <h1 className="display-xl text-cream text-balance mt-5">
+                  From a URL
+                  <br />
+                  <span className="text-[#c5c7cd]">to a verified fix.</span>
+                </h1>
+              </Reveal>
+            </div>
+            <div className="min-w-0 lg:pt-9">
+              <Reveal delay={140}>
+                <p className="text-[1.0625rem] leading-[1.65] text-cream-2 max-w-[27rem]">
+                  Agents map what you own, attack it like a real adversary, prove what they
+                  find, hand you the fix — and retest until the door is actually shut.
+                </p>
+              </Reveal>
+              <Reveal delay={200}>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Link href="/contact" className="btn-hero btn-hero-fill">
+                    Request access
+                  </Link>
+                </div>
+              </Reveal>
+              <Reveal delay={240}>
+                <p className="mt-6 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-2 leading-relaxed">
+                  Pre-pilot · how every engagement will run
+                </p>
+              </Reveal>
+            </div>
+          </div>
+        </div>
+        {/* the process ruler — the reference's dashed tick strip, inset to
+            the container margins so it reads as a ruler, not a torn edge */}
+        <div aria-hidden="true" className="relative pb-0">
+          <div
+            className="mx-auto h-[2px] w-[calc(100%-3rem)] max-w-[1280px]"
+            style={{
+              backgroundImage:
+                "repeating-linear-gradient(to right, rgba(255,255,255,.5) 0 12px, transparent 12px 30px)",
+            }}
+          />
+        </div>
+      </section>
 
       {/* the journey — connect, map, prove, fix, retest */}
       <Journey

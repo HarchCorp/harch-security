@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero, SectionHead, FeatureRow, HonestyNote, FaqBlock, ClosingCta } from "@/components/page";
-import { Btn, Chip } from "@/components/ui";
+import { HeroPair, Chip } from "@/components/ui";
+import { EstateCard } from "@/components/mocks/hero-cards";
 import { Reveal } from "@/components/reveal";
 import { ScopeCard } from "@/components/scope-card";
 import { EstateMap } from "@/components/mocks/estate-map";
@@ -103,19 +104,14 @@ export default function EnterprisePage() {
         kicker="Solutions — for enterprise"
         title="Nobody can draw the estate anymore."
         titleAccent="Paths across a hundred accounts, drawn by proof."
-        sub="After the fifth acquisition, the map of who-can-reach-what lives in nobody's head. Harch is being built to redraw it continuously — read-only, cross-cloud, and verified hop by hop."
+        sub="After the fifth acquisition, the map of who-can-reach-what lives in nobody's head. The estate, redrawn continuously — read-only, cross-cloud, verified hop by hop."
         status={{
           tone: "neutral",
-          label: "Pre-pilot — enterprise engagements follow cohort 01",
-          note: "We will not pretend to be what we are not: no certifications yet, and we say so.",
+          label: "Pre-pilot — enterprise follows cohort 01",
+          note: "no certifications yet — stated plainly, not hidden",
         }}
-        ctas={
-          <>
-            <Btn href="/contact" dots>Request access</Btn>
-            <Btn href="/how-it-works" variant="ghost">How it works</Btn>
-          </>
-        }
-        aside={<ScopeCard label="How an engagement runs" />}
+        ctas={<HeroPair />}
+        visual={<EstateCard />}
       />
 
       {/* THE PATH — scope to cut */}

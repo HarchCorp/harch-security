@@ -10,7 +10,7 @@ import {
   FaqBlock,
 } from "@/components/page";
 import { Tour, type TourItem } from "@/components/platform/tour";
-import { Btn, Chip, ArrowRight } from "@/components/ui";
+import { HeroPair, Btn, Chip, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { ScanReport } from "@/components/mocks/scan-report";
 import { CodeToCloud } from "@/components/mocks/code-to-cloud";
@@ -194,21 +194,15 @@ export default function WhiteBoxPage() {
     <>
       <PageHero
         layout="split"
-        kicker="Platform — white-box"
         title="Your code, read"
         titleAccent="like an attacker."
-        sub="The agent reads your repository like an attacker — the missing check, the dangerous default, the path from input to impact — and tests what it finds live before it counts."
+        sub="The agent reads your repository like an attacker — the missing check, the dangerous default, the path from input to impact."
         status={{
           tone: "high",
           label: "Next — cohort 01",
-          note: "Correlation of code paths with live findings ships with the first cohort.",
+          note: "code-path correlation ships with the first cohort",
         }}
-        ctas={
-          <>
-            <Btn href="/contact" dots>Request access</Btn>
-            <Btn href="/status" variant="ghost">Platform status</Btn>
-          </>
-        }
+        ctas={<HeroPair />}
         visual={<ScanReport />}
       />
 

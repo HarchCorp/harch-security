@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero, SectionHead, FeatureRow, FeatureGrid, HonestyNote, FaqBlock, ClosingCta } from "@/components/page";
-import { Btn } from "@/components/ui";
+import { HeroPair } from "@/components/ui";
+import { CadenceCard } from "@/components/mocks/hero-cards";
 import { Reveal } from "@/components/reveal";
 import { ScopeCard } from "@/components/scope-card";
 import { DealDesk } from "@/components/mocks/deal-desk";
@@ -72,19 +73,14 @@ export default function StartupsPage() {
         kicker="Solutions — for startups"
         title="Your first enterprise deal wants a pentest."
         titleAccent="Answer with evidence, not a panic audit."
-        sub="The security questionnaire arrives with the deal attached. Harch is being built so a team of ten answers it with continuous, reproduced findings — not a rushed annual audit and a prayer."
+        sub="The security questionnaire arrives with the deal attached. A team of ten answers it with continuous, reproduced findings — not a rushed annual audit and a prayer."
         status={{
           tone: "neutral",
           label: "Pre-pilot — cohort 01",
-          note: "Designed for small teams first: one URL, one repo, no security staff required.",
+          note: "one URL, one repo, no security staff required",
         }}
-        ctas={
-          <>
-            <Btn href="/contact" dots>Request access</Btn>
-            <Btn href="/how-it-works" variant="ghost">How it works</Btn>
-          </>
-        }
-        aside={<ScopeCard label="What a pilot looks like" />}
+        ctas={<HeroPair />}
+        visual={<CadenceCard />}
       />
 
       {/* THE PATH — from the deal thread to the closed retest */}

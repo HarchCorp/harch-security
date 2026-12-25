@@ -804,3 +804,47 @@ html.js [data-armed] .arm-pre{opacity:1}
     50%{translate:0 -9px}
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* chantier 137 — the reference's hero CTA pair: measured live as
+   16px sentence-case sans pills (radius 20px, 56px tall, 0 18px
+   padding): the dark filled primary + the bordered transparent
+   secondary. The mono notched button remains the chrome CTA (nav,
+   final strips) — the reference runs the same two-system split. */
+
+@layer components {
+  .btn-hero{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+    font-family:var(--font-display);font-weight:500;font-size:1rem;
+    line-height:1;letter-spacing:0;text-transform:none;text-decoration:none;
+    padding:0 1.125rem;height:3.5rem;border-radius:1.25rem;border:1px solid transparent;
+    cursor:pointer;white-space:nowrap;
+    transition:transform 120ms var(--ease-harch),box-shadow 120ms var(--ease-harch),
+      background-color 160ms var(--ease-harch),border-color 160ms var(--ease-harch);
+  }
+  .btn-hero:hover{transform:translateY(-1px);box-shadow:0 6px 18px -8px rgba(16,16,20,.45)}
+  .btn-hero:active{transform:translateY(0);box-shadow:none}
+  .btn-hero:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+  /* the filled primary — ink on light, white on night */
+  .btn-hero-fill{background:var(--color-ink);color:var(--color-paper)}
+  .btn-hero-fill:hover{background:#000}
+  .night .btn-hero-fill{background:var(--color-paper);color:var(--color-ink)}
+  .night .btn-hero-fill:hover{background:#fff}
+
+  /* the bordered secondary — hairline ring, page-tone text */
+  .btn-hero-line{background:transparent;color:var(--color-ink);border-color:rgba(16,16,20,.35)}
+  .btn-hero-line:hover{border-color:rgba(16,16,20,.8)}
+  .night .btn-hero-line{color:var(--color-cream);border-color:rgba(255,255,255,.35)}
+  .night .btn-hero-line:hover{border-color:rgba(255,255,255,.8)}
+
+  @media (max-width:640px){
+    .btn-hero{height:3rem;padding:0 1rem;font-size:.9375rem;border-radius:1.5rem}
+  }
+}
+
+@layer components {
+  /* chantier 137 — thin scrollbar suppression for the mock strip rows */
+  .no-scrollbar{scrollbar-width:none;-ms-overflow-style:none}
+  .no-scrollbar::-webkit-scrollbar{display:none}
+}
