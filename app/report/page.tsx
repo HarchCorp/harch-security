@@ -3,6 +3,7 @@ import { Reveal } from "@/components/reveal";
 import { Chip } from "@/components/ui";
 import { ReportShell } from "@/components/report/report-shell";
 import { ClosingCta } from "@/components/page";
+import { Glyph, type GlyphName } from "@/components/fx/glyphs";
 
 /* ============================================================================
    /report — the sample report. The flagship product demonstration: a full
@@ -78,22 +79,28 @@ export default function ReportPage() {
               {
                 href: "/how-it-works",
                 k: "the run",
+                glyph: "terminal" as GlyphName,
                 v: "Watch the engagement evolve day by day — the mission console scrubs the same HR-041.",
               },
               {
                 href: "/solutions/security-teams",
                 k: "the triage",
+                glyph: "endpoint" as GlyphName,
                 v: "These findings in a queue that arrives pre-verified — the surface your security team works.",
               },
               {
                 href: "/platform/black-box",
                 k: "the finding",
+                glyph: "probe" as GlyphName,
                 v: "How a finding reads inside the attack run — from probe to proof to retest.",
               },
             ].map((c, i) => (
               <Reveal key={c.href} delay={i * 80} className="h-full">
                 <a href={c.href} className="group block bg-paper px-5 py-6 h-full hover:bg-paper-2 transition-colors">
-                  <p className="font-mono text-[0.5625rem] tracking-[0.12em] uppercase text-ink-3 mb-2">{c.k}</p>
+                  <p className="flex items-center gap-2 font-mono text-[0.5625rem] tracking-[0.12em] uppercase text-ink-3 mb-2">
+                    <Glyph name={c.glyph} size={12} className="text-ink-3 shrink-0 group-hover:text-acid-2 transition-colors" />
+                    {c.k}
+                  </p>
                   <p className="text-[0.875rem] text-ink-2 leading-relaxed">{c.v}</p>
                   <p className="mt-4 font-mono text-[0.625rem] text-ink group-hover:text-acid-2 transition-colors">
                     open →

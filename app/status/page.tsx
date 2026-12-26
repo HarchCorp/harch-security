@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SectionHead, ClosingCta } from "@/components/page";
 import { Reveal } from "@/components/reveal";
 import { Btn, Chip } from "@/components/ui";
+import { Glyph, type GlyphName } from "@/components/fx/glyphs";
 export const metadata: Metadata = {
   title: "Platform status",
   description:
@@ -21,7 +22,7 @@ const TRACKS: {
   chip: string;
   tone: "ok" | "high" | "neutral";
   note: string;
-  items: [string, string][];
+  items: [string, string, GlyphName][];
 }[] = [
   {
     phase: "now",
@@ -29,10 +30,10 @@ const TRACKS: {
     tone: "ok",
     note: "Under active development — exists as working code, not slideware.",
     items: [
-      ["Attack engine", "The offensive core for live web apps and APIs: walk flows, tamper inputs, chain findings. Recon → attack → chain, in the harness."],
-      ["Proof format", "The finding object as we intend it to ship: replayable requests, impact in plain words, origin file:line, suggested fix, retest plan."],
-      ["Scope enforcement harness", "Authorized targets checked in code on every probe; rate ceilings and kill switches on every run."],
-      ["This site, open source", "The site you are reading — design, copy, code — lives in public at github.com/HarchCorp/harch-security."],
+      ["Attack engine", "The offensive core for live web apps and APIs: walk flows, tamper inputs, chain findings. Recon → attack → chain, in the harness.", "probe"],
+      ["Proof format", "The finding object as we intend it to ship: replayable requests, impact in plain words, origin file:line, suggested fix, retest plan.", "key"],
+      ["Scope enforcement harness", "Authorized targets checked in code on every probe; rate ceilings and kill switches on every run.", "scope"],
+      ["This site, open source", "The site you are reading — design, copy, code — lives in public at github.com/HarchCorp/harch-security.", "git"],
     ],
   },
   {
@@ -41,10 +42,10 @@ const TRACKS: {
     tone: "high",
     note: "Ships with the first pilot cohort, opening early 2027.",
     items: [
-      ["Pilot deployments", "Continuous runs on real applications with the first cohort — small on purpose, founder-led."],
-      ["Change triggers", "Runs that fire on deploy and merge, not on a calendar."],
-      ["Findings dashboard", "One queue: findings, proofs, retest status, run history — the console this site illustrates."],
-      ["White-box correlation", "Code paths joined with live findings: the line, the change that introduced it, the workload that serves it."],
+      ["Pilot deployments", "Continuous runs on real applications with the first cohort — small on purpose, founder-led.", "users"],
+      ["Change triggers", "Runs that fire on deploy and merge, not on a calendar.", "git"],
+      ["Findings dashboard", "One queue: findings, proofs, retest status, run history — the console this site illustrates.", "window"],
+      ["White-box correlation", "Code paths joined with live findings: the line, the change that introduced it, the workload that serves it.", "branch"],
     ],
   },
   {
@@ -53,10 +54,10 @@ const TRACKS: {
     tone: "neutral",
     note: "Designed, sequenced after the core loop proves out. No dates we can't defend.",
     items: [
-      ["Cloud attack-path graph", "AWS, Azure, GCP and Kubernetes joined into ranked, multi-hop routes — read-only, verified hop by hop."],
-      ["Merge gate", "Offensive review on every pull request: the exact line, suggested fix, hold-the-merge mode."],
-      ["Dependency guard", "Coding-agent installs checked against near-miss package names before they reach your build."],
-      ["Delivery integrations", "Findings to tickets, chat, editors and coding agents over MCP — the last mile, built last."],
+      ["Cloud attack-path graph", "AWS, Azure, GCP and Kubernetes joined into ranked, multi-hop routes — read-only, verified hop by hop.", "cloud"],
+      ["Merge gate", "Offensive review on every pull request: the exact line, suggested fix, hold-the-merge mode.", "branch"],
+      ["Dependency guard", "Coding-agent installs checked against near-miss package names before they reach your build.", "hex"],
+      ["Delivery integrations", "Findings to tickets, chat, editors and coding agents over MCP — the last mile, built last.", "route"],
     ],
   },
 ];
@@ -154,10 +155,13 @@ export default function Status() {
                 <Chip tone={t.tone} className="mb-2 self-start">{t.chip}</Chip>
                 <p className="text-[0.8125rem] muted-2 leading-relaxed mb-6">{t.note}</p>
                 <div className="flex flex-col gap-5">
-                  {t.items.map(([k, v]) => (
-                    <div key={k} className="hairline-t pt-4 first:pt-0 first:border-t-0">
-                      <p className="font-display text-[0.9375rem] text-ink mb-1.5">{k}</p>
-                      <p className="text-[0.8125rem] muted-2 leading-relaxed">{v}</p>
+                  {t.items.map(([k, v, g]) => (
+                    <div key={k} className="hairline-t pt-4 first:pt-0 first:border-t-0 flex gap-3">
+                      <Glyph name={g} size={14} className={`shrink-0 mt-1 ${ti === 0 ? "text-ink-2" : "text-ink-3"}`} />
+                      <span>
+                        <p className="font-display text-[0.9375rem] text-ink mb-1.5">{k}</p>
+                        <p className="text-[0.8125rem] muted-2 leading-relaxed">{v}</p>
+                      </span>
                     </div>
                   ))}
                 </div>

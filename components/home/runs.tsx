@@ -20,6 +20,7 @@ import { FindingDetail } from "@/components/mocks/finding-detail";
 import { PrReview } from "@/components/mocks/pr-review";
 import { CloudGraph } from "@/components/mocks/cloud-graph";
 import { RetestLedger } from "@/components/mocks/retest-ledger";
+import { Glyph, TOOL_GLYPHS } from "@/components/fx/glyphs";
 
 /* ---------------------------------------------------------------- data -- */
 
@@ -27,6 +28,10 @@ type RunStep = {
   n: string;
   title: string;
   text: string;
+  /* the mobile caption — the reference's mobile band is diagram-first and
+     quiet; below lg the open body carries this one line instead of the
+     paragraph, and the artifact tells the rest (chantier 143) */
+  short: string;
   chip: string;
   surface: 0 | 1 | 2 | 3; // CODE / LIVE APPS / CLOUD / TICKETS
 };
@@ -36,6 +41,7 @@ const STEPS: RunStep[] = [
     n: "01",
     title: "Map the surface",
     text: "Before the first probe, the agent knows what you own: domains, endpoints, repos, cloud accounts. Scope is drawn from reality, not from a spreadsheet.",
+    short: "Scope drawn from reality — domains, endpoints, repos, cloud.",
     chip: "214 endpoints · 03 flows",
     surface: 1,
   },
@@ -43,6 +49,7 @@ const STEPS: RunStep[] = [
     n: "02",
     title: "Attack like an adversary",
     text: "Runs are triggered by change — a deploy, a new domain, a merged PR — and every candidate finding is replayed from a clean session before it is allowed to count.",
+    short: "Runs trigger on change; findings replay before they count.",
     chip: "reproduced with proof",
     surface: 1,
   },
@@ -50,6 +57,7 @@ const STEPS: RunStep[] = [
     n: "03",
     title: "Review every merge",
     text: "The same offensive rules that drive pentests read every pull request — on the exact line, before it merges, not in next quarter's audit.",
+    short: "The same rules, on the line, before it merges.",
     chip: "merge held until fixed",
     surface: 0,
   },
@@ -57,6 +65,7 @@ const STEPS: RunStep[] = [
     n: "04",
     title: "Trace cloud paths",
     text: "Cloud findings are joined into multi-hop routes — exposure to identity to permission to data — and ranked by what they reach, so you cut at choke points.",
+    short: "Exposure joined into routes, ranked by reach.",
     chip: "internet → data · 4 hops",
     surface: 2,
   },
@@ -64,6 +73,7 @@ const STEPS: RunStep[] = [
     n: "05",
     title: "Retest until closed",
     text: "A finding is never closed by a human's word. The proof replays on every fix until it fails — only then does the door count as shut.",
+    short: "Closed only when the proof fails to replay.",
     chip: "closed by the retest",
     surface: 3,
   },
@@ -88,6 +98,17 @@ const SURFACES = [
 
 const HUB = { x: 280, y: 208 };
 const SURFACE_Y = 356;
+
+/* the provider row — the reference's destination cards carry their own
+   provider lists (its GitHub/Bitbucket, its AWS/Azure/GCP/K8s rows);
+   ours ride under the ACTIVE card only, in the same canon the tool strips
+   carry (chantier 143) */
+const PROVIDERS = [
+  "github · gitlab · bitbucket",
+  "web · api · flows",
+  "aws · azure · gcp · k8s",
+  "tracker · editor · mcp",
+];
 
 /* per-step tool strips — the reference's icon row under each expanded
    accordion body: the tools that surface rides on, mono-chipped */
@@ -136,6 +157,29 @@ function IncidentStrip({ step }: { step: number }) {
         ))}
       </dl>
     </div>
+  );
+}
+
+/* the incident as ONE line — the mobile body's quiet grammar (chantier
+   143): the severity mark and the result — the punchline of source ·
+   why · result — on a single ruled row; the structured box the sm+
+   plane carries holds the full chain */
+function IncidentLine({ step }: { step: number }) {
+  const inc = INCIDENTS[step];
+  const tone =
+    inc.sev === "critical" || inc.sev === "high"
+      ? "var(--color-err)"
+      : inc.sev === "ok"
+      ? "var(--color-ok)"
+      : "var(--color-acid)";
+  const [k, v] = inc.keys[inc.keys.length - 1];
+  return (
+    <p className="flex items-center gap-2 font-mono text-[0.5625rem] tracking-[0.06em] uppercase min-w-0">
+      <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: tone }} aria-hidden="true" />
+      <span className="text-ink-3 truncate">
+        {k} · {v}
+      </span>
+    </p>
   );
 }
 
@@ -262,6 +306,18 @@ function Pipeline({ step }: { step: number }) {
                 style={{ transition: "opacity .45s" }}
               >
                 {STEPS[step].chip}
+              </text>
+            )}
+            {active && (
+              <text
+                x={s.x} y={SURFACE_Y + 44} textAnchor="middle"
+                fontSize="8" letterSpacing="0.4"
+                fill="#b9bcc4"
+                fontFamily="var(--font-mono)"
+                opacity="0.8"
+                style={{ transition: "opacity .45s" }}
+              >
+                {PROVIDERS[i]}
               </text>
             )}
           </g>
@@ -440,8 +496,9 @@ export function RunsSection() {
                             {STEP_TOOLS[i].map((tool) => (
                               <span
                                 key={tool}
-                                className="font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-2 border border-hairline rounded-[2px] px-1.5 py-[3px] bg-paper-2/60"
+                                className="inline-flex items-center gap-1.5 font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-2 border border-hairline rounded-[2px] px-1.5 py-[3px] bg-paper-2/60"
                               >
+                                <Glyph name={TOOL_GLYPHS[tool] ?? "probe"} size={11} className="text-ink-3 shrink-0" />
                                 {tool}
                               </span>
                             ))}
@@ -491,16 +548,25 @@ export function RunsSection() {
                   </button>
                   <div className="acc-panel" data-open={step === i}>
                     <div>
-                      <p className="pl-[50px] sm:pl-[68px] pr-4 pb-5 text-small muted-2 leading-relaxed max-w-xl">
+                      {/* the body text — full paragraph on sm+, the one-line
+                          caption below sm: the reference's mobile band is
+                          diagram-first and quiet, the artifact tells the rest
+                          (chantier 143) */}
+                      <p className="pl-[50px] sm:pl-[68px] pr-4 pb-5 text-small muted-2 leading-relaxed max-w-xl hidden sm:block">
                         {s.text}
                       </p>
-                      {/* the tool strip — the reference's icon row under the body */}
+                      <p className="pl-[50px] sm:pl-[68px] pr-4 pb-4 sm:hidden text-small muted-2">
+                        {s.short}
+                      </p>
+                      {/* the tool strip — the reference's icon row under the body;
+                          every chip carries its mark (chantier 143) */}
                       <p className="pl-[50px] sm:pl-[68px] pr-4 pb-4 flex flex-wrap gap-1.5">
                         {STEP_TOOLS[i].map((tool) => (
                           <span
                             key={tool}
-                            className="font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-2 border border-hairline rounded-[2px] px-1.5 py-[3px] bg-paper-2/60"
+                            className="inline-flex items-center gap-1.5 font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-2 border border-hairline rounded-[2px] px-1.5 py-[3px] bg-paper-2/60"
                           >
+                            <Glyph name={TOOL_GLYPHS[tool] ?? "probe"} size={11} className="text-ink-3 shrink-0" />
                             {tool}
                           </span>
                         ))}
@@ -510,9 +576,15 @@ export function RunsSection() {
                       </p>
                       {/* mobile: the step's incident + outcome artifact live
                           INSIDE the open body (the reference's expanded-body
-                          grammar) */}
+                          grammar) — the incident as the single ruled line
+                          below sm, the structured strip above (chantier 143) */}
                       <div className="lg:hidden pl-[50px] sm:pl-[68px] pr-4 pb-6">
-                        <IncidentStrip step={i} />
+                        <div className="sm:hidden pb-4">
+                          <IncidentLine step={i} />
+                        </div>
+                        <div className="hidden sm:block">
+                          <IncidentStrip step={i} />
+                        </div>
                         <div className="mt-4">
                           <StepArtifact step={i} />
                         </div>

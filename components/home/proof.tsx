@@ -3,31 +3,36 @@
 import { useState } from "react";
 import { Reveal } from "@/components/reveal";
 import { Chip } from "@/components/ui";
+import { Glyph, type GlyphName } from "@/components/fx/glyphs";
 
 /* The finding-detail mock: an accordion of proof artifacts. */
 
-const ROWS = [
+const ROWS: { title: string; body: string; text: string; glyph: GlyphName }[] = [
   {
     title: "See the reproduction",
     body: "panel-curl",
+    glyph: "probe",
     text: "The exact requests that make this real — replayable with two sessions, copyable as a script. If it can't be replayed, it isn't in your queue.",
   },
   {
     title: "Where it was written",
     body: "panel-origin",
+    glyph: "git",
     text: "The line that introduced the flaw, the commit that merged it, the infrastructure that serves it, and the infrastructure-as-code file that declared it.",
   },
   {
     title: "The fix, ready to hand off",
     body: "panel-fix",
+    glyph: "branch",
     text: "A scoped diff your engineer can review — or a draft prompt for the coding agent that made the change in the first place.",
   },
   {
     title: "Retest in one click",
     body: "panel-retest",
+    glyph: "retest",
     text: "The proof replays after every fix attempt. The finding closes when the replay fails — never because someone clicked 'resolved'.",
   },
-] as const;
+];
 
 function Panel({ kind }: { kind: (typeof ROWS)[number]["body"] }) {
   if (kind === "panel-curl") {
@@ -140,6 +145,7 @@ export function ProofSection() {
                 >
                   <span className="flex items-center gap-4">
                     <span className="font-mono text-[0.75rem] text-cream-3">{String(i + 1).padStart(2, "0")}</span>
+                    <Glyph name={r.glyph} size={14} className={`shrink-0 transition-colors ${open === i ? "text-acid-night" : "text-cream-3/70"}`} />
                     <span className="font-display text-[1rem] text-cream">{r.title}</span>
                   </span>
                   <span
@@ -164,19 +170,22 @@ export function ProofSection() {
           </div>
           </div>
 
-          {/* what every finding carries */}
+          {/* what every finding carries — each row its own technical mark
+              (chantier 143): the requests are probed, the impact is the
+              vault it reaches, the origin is the git commit, the fix the
+              branch, the retest the loop that closes */}
           <div className="panel !bg-night-2/60 !border-nline rounded-[4px] p-6 lg:sticky lg:top-24">
             <p className="kicker kicker-acid mb-4">What every finding carries</p>
             <div className="flex flex-col">
               {[
-                ["The requests", "replayable — two sessions, one order"],
-                ["The impact", "in plain words, with reach"],
-                ["The origin", "file:line · PR # · workload"],
-                ["The fix", "a scoped diff, ready to review"],
-                ["The retest", "closes it — or it stays open"],
-              ].map(([k, v], j) => (
+                ["The requests", "replayable — two sessions, one order", "probe"],
+                ["The impact", "in plain words, with reach", "vault"],
+                ["The origin", "file:line · PR # · workload", "git"],
+                ["The fix", "a scoped diff, ready to review", "branch"],
+                ["The retest", "closes it — or it stays open", "retest"],
+              ].map(([k, v, g], j) => (
                 <div key={k} className={`flex gap-4 py-3 ${j > 0 ? "border-t border-nline" : ""}`}>
-                  <span className="font-mono text-[0.6875rem] text-cream-3 shrink-0 pt-0.5">{String(j + 1).padStart(2, "0")}</span>
+                  <Glyph name={g as GlyphName} size={15} className="text-acid-night/80 shrink-0 mt-0.5" />
                   <span>
                     <span className="block font-mono text-[0.8125rem] text-cream">{k}</span>
                     <span className="block font-mono text-[0.6875rem] text-cream-3 mt-1">{v}</span>

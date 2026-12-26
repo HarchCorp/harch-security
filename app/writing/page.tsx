@@ -4,6 +4,7 @@ import { Reveal } from "@/components/reveal";
 import { ArrowRight } from "@/components/ui";
 import { MiniTermCover } from "@/components/mocks/mini-term";
 import { WRITING } from "@/lib/content/articles";
+import { Glyph, type GlyphName } from "@/components/fx/glyphs";
 
 export const metadata: Metadata = {
   title: "Writing",
@@ -35,6 +36,20 @@ const COVERS: Record<string, { lines: string[]; label: string }> = {
     lines: ["pkg install looks almost right", "one letter off — the script still runs"],
     label: "supply chain",
   },
+};
+
+/* each article's own technical mark (chantier 143) — the same per-article
+   glyph grammar the homepage's lab notes carry, on the index: the mark
+   names the vulnerability class (or the field) the piece dissects */
+const KICK_GLYPH: Record<string, GlyphName> = {
+  "anatomy-of-an-idor": "users",
+  "ssrf-the-door-to-your-cloud": "key",
+  "dependency-confusion": "git",
+  "the-offensive-turn": "route",
+  "cloud-attack-paths": "cloud",
+  "continuous-pentesting": "retest",
+  "ai-penetration-testing": "probe",
+  "choosing-an-ai-pentest-vendor": "scope",
 };
 
 export default function WritingIndex() {
@@ -138,7 +153,10 @@ export default function WritingIndex() {
                     className="group panel p-5 h-full flex flex-col hover:border-hairline-2 hover:-translate-y-1 transition-all duration-300"
                   >
                     <MiniTermCover lines={cover.lines} label={cover.label} />
-                    <p className="kicker mb-3 mt-4">{a.category}</p>
+                    <p className="kicker mb-3 mt-4 flex items-center gap-2">
+                      <Glyph name={KICK_GLYPH[a.slug] ?? "probe"} size={13} className="text-acid-2 shrink-0" />
+                      {a.category}
+                    </p>
                     <p className="font-display text-[1.0625rem] text-ink leading-snug">{a.title}</p>
                     <p className="mt-2.5 text-[0.8125rem] muted-2 leading-relaxed">{a.dek}</p>
                     <p className="mt-auto pt-5 flex items-center justify-between gap-3">

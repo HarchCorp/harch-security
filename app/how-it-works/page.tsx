@@ -31,6 +31,7 @@ const STATIONS: Station[] = [
     n: "01",
     word: "Connect",
     domain: "checkout.meridian.shop",
+    glyph: "key",
     crumb: "Harch console › meridian › connect",
     paras: [
       "Give Harch a URL you own and a scope in writing. The harness holds the line you draw — production, staging or both — and the first probe never fires before authorization is confirmed.",
@@ -54,6 +55,7 @@ const STATIONS: Station[] = [
     n: "02",
     word: "Map",
     domain: "214 endpoints · 03 flows",
+    glyph: "map",
     crumb: "Harch console › meridian › surface map",
     paras: [
       "Before the first probe, the agent walks the application the way a curious user would: it registers, logs in, follows the real flows and enumerates every route it can reach.",
@@ -77,6 +79,7 @@ const STATIONS: Station[] = [
     n: "03",
     word: "Prove",
     domain: "finding 001 · checkout.meridian.shop",
+    glyph: "probe",
     crumb: "Harch console › meridian › findings › 001",
     paras: [
       "Two sessions, one order. The agent proves the flaw end to end — tenant B reading tenant A's order history — and records the exact requests, so the proof replays for anyone who doubts it.",
@@ -88,6 +91,7 @@ const STATIONS: Station[] = [
     n: "04",
     word: "Fix",
     domain: "meridian/billing · PR #491",
+    glyph: "branch",
     crumb: "Harch console › meridian › pr 491 › review",
     paras: [
       "The comment lands on the exact line that opened the door, with a scoped diff ready to commit. Your engineer reviews it — or your coding agent drafts the patch in its own context.",
@@ -99,6 +103,7 @@ const STATIONS: Station[] = [
     n: "05",
     word: "Retest",
     domain: "finding 001 · retest ledger",
+    glyph: "retest",
     crumb: "Harch console › meridian › findings › 001 › retests",
     paras: [
       "The proof replays after every fix attempt — the same requests, the same expectations. A fix that doesn't hold is called out in plain text, not forgiven.",

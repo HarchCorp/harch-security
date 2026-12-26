@@ -1,0 +1,51 @@
+{
+  "chantier": 143,
+  "date": "2026-12-27",
+  "reference_material": ["IMG_2195.png", "IMG_2196.png", "IMG_2197.png", "IMG_2198.png", "IMG_2199.png", "IMG_2200.png", "IMG_2201.png", "IMG_2202.png"],
+  "svg_counts": {
+    "home": {"before": 44, "after": 78},
+    "status": 19,
+    "how-it-works": 30,
+    "platform": 31,
+    "report": 15,
+    "writing": 13,
+    "guides": 14,
+    "solutions": 14,
+    "security": 11,
+    "contact": 7,
+    "about": 7
+  },
+  "runs_band_heights_px": {
+    "mobile_390": {"before": 1734, "after": 1604, "reference": 1378},
+    "desktop_1440": {"before": 2549, "after": 2549, "reference": 2402}
+  },
+  "stage_rail_1440": {
+    "cells": 5,
+    "cell_width_px": [239, 240, 240, 240, 240],
+    "cell_height_px": 40,
+    "labels": ["internet", "web app", "api", "code+cloud", "data"],
+    "truncation": false
+  },
+  "incident_line_390": {
+    "step0_text": "result · 214 endpoints in scope",
+    "clipped": false
+  },
+  "provider_row": {"under_active_card": "web · api · flows", "step": 1, "surface": "LIVE APPS"},
+  "routes": {"sitemap_urls": 31, "http_200": 31, "console_errors_checked": 19, "console_errors": 0},
+  "bench_canon_check": {
+    "bar": {"candidates": 7, "reported": 5, "dropped": 2, "reported_pct": 71, "dropped_pct": 29},
+    "five_reported": {"closed": 3, "reopened": 1, "open": 1},
+    "retests": "12 run · 11 passed",
+    "sources": ["components/canon.ts ENGAGEMENT (L33-36)", "components/canon.ts L702"]
+  },
+  "glyph_alphabet": {
+    "file": "components/fx/glyphs.tsx",
+    "marks": 18,
+    "names": ["map", "probe", "window", "endpoint", "branch", "cloud", "retest", "vault", "packet", "scope", "key", "git", "globe", "hex", "terminal", "users", "route", "lock"]
+  },
+  "signing": {
+    "identity": "Vitalcheffe <amineharchelkorane5@gmail.com>",
+    "key": "6B0C32919F1F6EEA",
+    "head_verified_before_commit": "Good signature"
+  }
+}

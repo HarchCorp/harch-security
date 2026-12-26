@@ -11,16 +11,18 @@ import { FindingDetail } from "@/components/mocks/finding-detail";
 import { ScanReport } from "@/components/mocks/scan-report";
 import { PrReview } from "@/components/mocks/pr-review";
 import { CloudGraph } from "@/components/mocks/cloud-graph";
+import { Glyph, type GlyphName } from "@/components/fx/glyphs";
 
 const STEP_MS = 9000;
 
-const WAYS = [
+const WAYS: { n: string; title: string; clause: string; text: string; chip: string; glyph: GlyphName; mock: React.ReactNode }[] = [
   {
     n: "01",
     title: "Black-box pentest",
     clause: "signs in like a real user",
     text: "The agent walks your live application from the outside — no credentials, no source. Every finding arrives with the requests that reproduce it.",
     chip: "reproduced with proof",
+    glyph: "probe",
     mock: <FindingDetail />,
   },
   {
@@ -29,6 +31,7 @@ const WAYS = [
     clause: "traces each flaw through your code",
     text: "Your repository, read the way an attacker reads it. Candidates become findings only when the trace through the source makes them real.",
     chip: "03 confirmed · traced through source",
+    glyph: "window",
     mock: <ScanReport />,
   },
   {
@@ -37,6 +40,7 @@ const WAYS = [
     clause: "holds the merge until it is fixed",
     text: "Every pull request, checked with the same offensive rules. The comment lands on the exact line, with the fix ready to commit.",
     chip: "merge held until fixed",
+    glyph: "branch",
     mock: <PrReview />,
   },
   {
@@ -45,6 +49,7 @@ const WAYS = [
     clause: "one graph, ranked by reach",
     text: "Exposure, identities and permissions joined into multi-hop routes — ranked by what an attacker can actually reach, cut at the choke point.",
     chip: "internet → data · 4 hops",
+    glyph: "cloud",
     mock: <CloudGraph />,
   },
 ];
@@ -76,6 +81,7 @@ export function FourWays() {
               }`}
             >
               <span className={`font-mono text-[0.8125rem] pl-1 ${index === i ? "text-ink" : "text-ink-3"}`}>{w.n}</span>
+              <Glyph name={w.glyph} size={15} className={`shrink-0 transition-colors ${index === i ? "text-ink" : "text-ink-3/60"}`} />
               <span className="flex-1 min-w-0">
                 <span className="block font-display text-[1.0625rem] sm:text-[1.1875rem] text-ink">
                   {w.title}

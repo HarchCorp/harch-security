@@ -21,11 +21,13 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Corners } from "@/components/fx/corners";
 import { SectionHead } from "@/components/page";
+import { Glyph, type GlyphName } from "@/components/fx/glyphs";
 
 export type Station = {
   n: string;
   word: string;
   domain: string;
+  glyph: GlyphName;
   paras: string[];
   crumb: string;
   mock: ReactNode;
@@ -126,7 +128,11 @@ function StationText({
       >
         {station.n} <span className="text-ink-3/50">/ {last}</span>
       </p>
-      <p className={`mt-2 kicker kicker-acid${pop(animate)}`} style={d(0)}>
+      <p
+        className={`mt-2 flex items-center gap-2 kicker kicker-acid${pop(animate)}`}
+        style={d(0)}
+      >
+        <Glyph name={station.glyph} size={13} className="shrink-0 opacity-80" />
         {station.domain}
       </p>
       {/* the giant step word — inline clamp because Tailwind v4 refuses to

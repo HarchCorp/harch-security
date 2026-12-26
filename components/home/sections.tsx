@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { Btn, Chip, ArrowRight } from "@/components/ui";
 import { Corners } from "@/components/fx/corners";
+import { Glyph, type GlyphName } from "@/components/fx/glyphs";
+import { TheBench } from "@/components/home/bench";
 import { WRITING } from "@/lib/content/articles";
 
 /* ------------------------------------------------------------- status -- */
@@ -11,27 +13,27 @@ const STATUS_COLS = [
     chip: "In the lab today",
     tone: "ok" as const,
     items: [
-      ["Attack engine", "recon → walk → chain → prove, against live web apps and APIs"],
-      ["Proof format", "replayable evidence: requests, impact, origin line, fix, retest"],
-      ["Scope enforcement", "authorized targets enforced in code, kill switch on every run"],
+      ["Attack engine", "recon → walk → chain → prove, against live web apps and APIs", "probe"],
+      ["Proof format", "replayable evidence: requests, impact, origin line, fix, retest", "key"],
+      ["Scope enforcement", "authorized targets enforced in code, kill switch on every run", "scope"],
     ],
   },
   {
     chip: "Next — cohort 01",
     tone: "high" as const,
     items: [
-      ["Pilot deployments", "continuous runs with the first cohort, early 2027"],
-      ["Change triggers", "runs on deploy and merge, not on a calendar"],
-      ["Findings dashboard", "one queue: findings, proofs, retests, history"],
+      ["Pilot deployments", "continuous runs with the first cohort, early 2027", "users"],
+      ["Change triggers", "runs on deploy and merge, not on a calendar", "git"],
+      ["Findings dashboard", "one queue: findings, proofs, retests, history", "window"],
     ],
   },
   {
     chip: "Planned",
     tone: "neutral" as const,
     items: [
-      ["Cloud attack-path graph", "AWS, Azure, GCP — exposure joined into ranked routes"],
-      ["Merge gate", "offensive review that holds the pull request"],
-      ["Agent integrations", "findings delivered to editors and coding agents"],
+      ["Cloud attack-path graph", "AWS, Azure, GCP — exposure joined into ranked routes", "cloud"],
+      ["Merge gate", "offensive review that holds the pull request", "branch"],
+      ["Agent integrations", "findings delivered to editors and coding agents", "route"],
     ],
   },
 ];
@@ -61,10 +63,13 @@ export function StatusStrip() {
                 <Corners color={i === 0 ? "var(--color-acid-2)" : "var(--color-hairline-2)"} />
                 <Chip tone={col.tone}>{col.chip}</Chip>
                 <ul className="flex flex-col gap-4">
-                  {col.items.map(([k, v]) => (
-                    <li key={k}>
-                      <p className="font-display text-[0.9375rem] text-ink">{k}</p>
-                      <p className="text-[0.8125rem] muted-2 leading-relaxed mt-1">{v}</p>
+                  {col.items.map(([k, v, g]) => (
+                    <li key={k} className="flex gap-3">
+                      <Glyph name={g as GlyphName} size={14} className={`shrink-0 mt-1 ${i === 0 ? "text-ink-2" : "text-ink-3"}`} />
+                      <span>
+                        <p className="font-display text-[0.9375rem] text-ink">{k}</p>
+                        <p className="text-[0.8125rem] muted-2 leading-relaxed mt-1">{v}</p>
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -241,10 +246,13 @@ function TheLedger() {
 export function LabNotes() {
   const featured = WRITING[0];
   const rest = WRITING.slice(1, 4);
-  const cards = [
-    { slug: rest[0].slug, kick: ["IDOR", "ACCESS CONTROL"], title: "Anatomy of an IDOR.", date: rest[0].date },
-    { slug: rest[1].slug, kick: ["SSRF", "CLOUD DOORS"], title: "SSRF: the door onto your cloud.", date: rest[1].date },
-    { slug: rest[2].slug, kick: ["SUPPLY CHAIN", "PACKAGES"], title: "Dependency confusion.", date: rest[2].date },
+  /* each card's own technical mark — the reference's research rows carry
+      a per-article glyph; ours name the vulnerability class each essay
+      dissects (chantier 143) */
+  const cards: { slug: string; kick: [string, string]; title: string; date: string; glyph: GlyphName }[] = [
+    { slug: rest[0].slug, kick: ["IDOR", "ACCESS CONTROL"], title: "Anatomy of an IDOR.", date: rest[0].date, glyph: "users" },
+    { slug: rest[1].slug, kick: ["SSRF", "CLOUD DOORS"], title: "SSRF: the door onto your cloud.", date: rest[1].date, glyph: "key" },
+    { slug: rest[2].slug, kick: ["SUPPLY CHAIN", "PACKAGES"], title: "Dependency confusion.", date: rest[2].date, glyph: "git" },
   ];
   return (
     <section className="night bg-night bg-dots-night hairline-b-0 relative overflow-hidden">
@@ -299,8 +307,12 @@ export function LabNotes() {
                 <GlitchStrip />
               </div>
             </div>
-            <div className="lg:border-l lg:border-nline p-6 sm:p-7 lg:pl-8">
+            <div className="lg:border-l lg:border-nline p-6 sm:p-7 lg:pl-8 flex flex-col gap-4">
               <TheLedger />
+              {/* the bench — the lab's second instrument, stacked under the
+                  ledger: what the findings passed, not just where they stand
+                  (chantier 143 — the reference's bench grammar, honest) */}
+              <TheBench />
             </div>
           </div>
         </Reveal>
@@ -311,7 +323,8 @@ export function LabNotes() {
           {cards.map((c, i) => (
             <Reveal key={c.slug} delay={i * 90} className={`border-nline ${i > 0 ? "sm:border-l" : ""}`}>
               <Link href={`/writing/${c.slug}`} className="group flex flex-col gap-3 p-5 sm:p-6 h-full hover:bg-[rgba(255,255,255,.03)] transition-colors">
-                <p className="font-mono text-[0.625rem] tracking-[0.1em] uppercase">
+                <p className="font-mono text-[0.625rem] tracking-[0.1em] uppercase flex items-center gap-2">
+                  <Glyph name={c.glyph} size={13} className="text-acid-night shrink-0" />
                   <span className="text-acid-night">{c.kick[0]}</span>
                   <span className="text-cream-3"> / {c.kick[1]}</span>
                 </p>

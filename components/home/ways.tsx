@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/reveal";
 import { useMotionOK, useTypewriter } from "@/components/fx/typewriter";
+import { Glyph, type GlyphName } from "@/components/fx/glyphs";
 
 /* The ways-in band — the reference's grammar: on a light field, a numbered
    list of the ways in (left, hairline rows, the active first item), and the
@@ -11,12 +12,12 @@ import { useMotionOK, useTypewriter } from "@/components/fx/typewriter";
    drifting dot field, and the agent run — the terminal that never stops —
    framed in the panel's center. All illustrative; Meridian is fictional. */
 
-const WAYS = [
-  { n: "01", title: "Attack your live app", href: "/platform/black-box", note: "outside, like a real attacker" },
-  { n: "02", title: "Read your code", href: "/platform/white-box", note: "paths and intent, not warnings" },
-  { n: "03", title: "Review every pull request", href: "/platform/code-review", note: "before the door merges open" },
-  { n: "04", title: "Map your cloud attack paths", href: "/platform/cloud", note: "the routes that reach data" },
-  { n: "05", title: "Retest what you fixed", href: "/how-it-works", note: "closed by the retest, not a word" },
+const WAYS: { n: string; title: string; href: string; note: string; glyph: GlyphName }[] = [
+  { n: "01", title: "Attack your live app", href: "/platform/black-box", note: "outside, like a real attacker", glyph: "probe" },
+  { n: "02", title: "Read your code", href: "/platform/white-box", note: "paths and intent, not warnings", glyph: "window" },
+  { n: "03", title: "Review every pull request", href: "/platform/code-review", note: "before the door merges open", glyph: "branch" },
+  { n: "04", title: "Map your cloud attack paths", href: "/platform/cloud", note: "the routes that reach data", glyph: "cloud" },
+  { n: "05", title: "Retest what you fixed", href: "/how-it-works", note: "closed by the retest, not a word", glyph: "retest" },
 ];
 
 /* the source groups — what the agent reads, honestly */
@@ -138,10 +139,11 @@ export function WaysIn() {
                     <span className={`font-mono text-[0.75rem] ${active === i ? "text-ink" : "text-ink-3/70"}`}>{w.n}</span>
                     <span>
                       <span
-                        className={`block text-[1.625rem] leading-tight font-display transition-colors ${
+                        className={`flex items-center gap-2.5 text-[1.625rem] leading-tight font-display transition-colors ${
                           active === i ? "text-ink" : "text-ink-3"
                         }`}
                       >
+                        <Glyph name={w.glyph} size={15} className={`shrink-0 transition-colors ${active === i ? "text-ink" : "text-ink-3/60"}`} />
                         {w.title}
                       </span>
                       <span className={`block text-small mt-1 transition-colors ${active === i ? "text-ink-2" : "text-ink-3/70"}`}>{w.note}</span>

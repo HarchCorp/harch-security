@@ -4,6 +4,17 @@ import { Reveal } from "@/components/reveal";
 import { ArrowRight, Btn } from "@/components/ui";
 import { GUIDES } from "@/lib/content/articles";
 import { categoryTail, dateLong, exhibitTotal, headings, pad2 } from "@/lib/reading";
+import { Glyph, type GlyphName } from "@/components/fx/glyphs";
+
+/* each guide's own technical mark (chantier 143) — the mark names the
+   field the guide covers */
+const GUIDE_GLYPH: Record<string, GlyphName> = {
+  "ai-penetration-testing": "probe",
+  "continuous-pentesting": "retest",
+  "cloud-attack-paths": "cloud",
+  "choosing-an-ai-pentest-vendor": "scope",
+  "source-code-assisted-pentest": "git",
+};
 
 export const metadata: Metadata = {
   title: "Field guides",
@@ -95,6 +106,7 @@ export default function GuidesIndex() {
                   <span className="m-num">{pad2(i + 1)}</span>
                   <span className="min-w-0">
                     <span className="font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-ink mb-3 flex items-center gap-2">
+                      <Glyph name={GUIDE_GLYPH[g.slug] ?? "map"} size={13} className="text-acid-2 shrink-0" />
                       Field guide
                       <span aria-hidden="true" className="text-ink-3">/</span>
                       <span className="text-[#52525b]">{categoryTail(g.category)}</span>

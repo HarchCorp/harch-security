@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { Reveal } from "@/components/reveal";
 import { useAutoAdvance, AdvanceBar } from "@/components/fx/auto-advance";
+import { Glyph, type GlyphName } from "@/components/fx/glyphs";
 
 /* The kill chain — how one flaw becomes a story.
    The route is a stepped circuit (pixel-trace aesthetic); probes travel it
@@ -94,6 +95,119 @@ const STEPS: Step[] = [
 ];
 
 const STEP_MS = 7000;
+
+/* ------------------------------------------------------- node glyphs -- */
+
+/* each node's own technical mark (chantier 143) — the mark rides the
+   label line: dim when the node is quiet, bright when the story touches
+   it. The mark names the stage the way an engineering drawing names a
+   part: globe = the open web, window = the app, brackets = the route,
+   branch = the code that owns it, vault = the data. */
+const NODE_GLYPH: GlyphName[] = ["globe", "window", "endpoint", "branch", "vault"];
+
+/* label half-widths (display 13.5px) — measured, so the mark clears the
+   label's left edge instead of guessing */
+const LABEL_HALF = [34, 33, 18, 52, 24];
+
+/* the in-diagram node marks — the same alphabet as the Glyph library,
+   drawn as raw SVG groups so they live inside the circuit's own svg.
+   12×12 drawing space, stroke = the passed tone, one pixel accent each. */
+function NODE_MARK({ id, tone }: { id: number; tone: string }) {
+  const st = { stroke: tone, strokeWidth: 1.2, fill: "none" } as const;
+  switch (id) {
+    case 0: /* globe — the open web */
+      return (
+        <g>
+          <circle cx="6" cy="6" r="5" {...st} />
+          <ellipse cx="6" cy="6" rx="5" ry="2" stroke={tone} strokeWidth=".8" fill="none" opacity=".7" />
+          <line x1="6" y1="1" x2="6" y2="11" stroke={tone} strokeWidth=".8" opacity=".7" />
+          <rect x="5.4" y="5.4" width="1.2" height="1.2" fill={tone} />
+        </g>
+      );
+    case 1: /* window — the app */
+      return (
+        <g>
+          <rect x="1" y="1.5" width="10" height="9" rx="1" {...st} />
+          <line x1="1" y1="4" x2="11" y2="4" stroke={tone} strokeWidth=".8" opacity=".7" />
+          <circle cx="2.6" cy="2.8" r=".6" fill={tone} />
+          <circle cx="4.2" cy="2.8" r=".6" fill={tone} opacity=".6" />
+          <rect x="2.6" y="5.4" width="3.4" height="1.1" fill={tone} opacity=".5" />
+          <rect x="2.6" y="7.4" width="5.4" height="1.1" fill={tone} opacity=".25" />
+        </g>
+      );
+    case 2: /* endpoint — the route */
+      return (
+        <g>
+          <path d="M4 2 H1.8 V10 H4" {...st} />
+          <path d="M8 2 H10.2 V10 H8" {...st} />
+          <rect x="5" y="5.2" width="2.2" height="1.6" fill={tone} />
+          <line x1="5" y1="8.4" x2="7.2" y2="8.4" stroke={tone} strokeWidth=".9" opacity=".5" />
+        </g>
+      );
+    case 3: /* branch — the code that owns it */
+      return (
+        <g>
+          <path d="M1.5 3 H4.4 C7 3 6.2 6 8.8 6 H10.6" {...st} />
+          <path d="M1.5 9 H4.4 C7 9 6.2 6 8.8 6" stroke={tone} strokeWidth="1.2" fill="none" opacity=".6" />
+          <circle cx="1.5" cy="3" r="1.1" fill={tone} />
+          <circle cx="1.5" cy="9" r="1.1" fill={tone} opacity=".55" />
+          <circle cx="10.6" cy="6" r="1.1" fill={tone} />
+        </g>
+      );
+    default: /* vault — the data */
+      return (
+        <g>
+          <rect x="1.5" y="1.5" width="9" height="9" rx="1" {...st} />
+          <rect x="4" y="4" width="4" height="4" fill={tone} opacity=".85" />
+          <rect x="5.1" y="5.1" width="1.8" height="1.8" fill="#0c0d10" opacity=".4" />
+        </g>
+      );
+  }
+}
+
+/* ------------------------------------------------------------ stage rail -- */
+
+/* The stage rail — the reference's own numbered band (its 01 INTERNET →
+   02 WEBSITE → 03 API → 04 CODE+CLOUD → 05 DATA strip), in Harch's
+   grammar: one hairline row, five cells, each its glyph; the nodes the
+   active story-step touches carry the acid mark. A mini-map for the
+   whole circuit — the diagram below is the zoom-in. (chantier 143) */
+function StageRail({ step }: { step: number }) {
+  const active = STEPS[step].active;
+  return (
+    <div
+      className="flex border-t border-nline"
+      aria-label="The five stages of the chain: internet, website, API, code and cloud, data"
+    >
+      {NODES.map((nd, i) => {
+        const lit = active.includes(nd.id);
+        return (
+          <div
+            key={nd.id}
+            className={`relative flex-1 min-w-0 flex items-center gap-2 sm:gap-2.5 py-3 px-2 sm:px-3 border-l border-nline first:border-l-0 transition-colors duration-500 ${
+              lit ? "bg-white/[0.03]" : ""
+            }`}
+          >
+            {lit && <span aria-hidden="true" className="absolute left-0 right-0 top-0 h-[2px] bg-acid-night" />}
+            <span className={`font-mono text-[0.5625rem] sm:text-[0.625rem] shrink-0 ${lit ? "text-acid-night" : "text-cream-3/70"}`}>
+              {String(nd.id + 1).padStart(2, "0")}
+            </span>
+            <Glyph
+              name={NODE_GLYPH[i]}
+              size={13}
+              className={`shrink-0 transition-colors duration-500 ${lit ? "text-acid-night" : "text-cream-3/60"}`}
+            />
+            <span className={`font-mono text-[0.5625rem] sm:text-[0.625rem] tracking-[0.1em] uppercase truncate transition-colors duration-500 ${
+              lit ? "text-cream" : "text-cream-3"
+            }`}>
+              {nd.id === 3 ? "code+cloud" : nd.label.toLowerCase()}
+            </span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 /* -------------------------------------------------------------- pieces -- */
 
@@ -249,7 +363,7 @@ function Diagram({ step }: { step: number }) {
         </text>
       </g>
 
-      {NODES.map((nd) => {
+      {NODES.map((nd, i) => {
         const below = nd.y > 137;
         /* chantier 141 (X009/X010): above-midline notes cleared the node-box top
            by −5px (text clipped into the box border) — label/note lifted */
@@ -317,6 +431,15 @@ function Diagram({ step }: { step: number }) {
             >
               {nd.label}
             </text>
+            {/* the node's technical mark — rides the label line, lights with
+                the story (chantier 143) */}
+            <g
+              transform={`translate(${nd.x - LABEL_HALF[i] - 18}, ${labelY - 10})`}
+              style={{ transition: "opacity .45s" }}
+              opacity={activeNow ? 1 : 0.4}
+            >
+              <NODE_MARK id={i} tone={activeNow ? "#f1f1f3" : "#71717a"} />
+            </g>
             <text
               x={nd.x}
               y={noteY}
@@ -510,7 +633,10 @@ export function KillChain() {
 
         {/* the map — full-bleed to the viewport edges. The route enters from
             outside the frame and exits the other side: the story continues. */}
-        <Reveal delay={120} className="mt-12 hidden md:block">
+        <Reveal delay={90} className="mt-8">
+          <StageRail step={step} />
+        </Reveal>
+        <Reveal delay={120} className="mt-6 hidden md:block">
           <div style={{ width: "100vw", marginLeft: "calc(50% - 50vw)" }}>
             <Diagram step={step} />
           </div>
