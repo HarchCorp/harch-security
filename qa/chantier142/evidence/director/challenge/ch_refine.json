@@ -1,0 +1,123 @@
+{
+ "ways_in": {
+  "wrapperPaddingBottom": 128,
+  "wrapperPaddingTop": 0,
+  "containerPaddingTop": 128
+ },
+ "standards_grid": {
+  "found": true,
+  "cols": "773.328px 386.656px",
+  "colWidths": [
+   773,
+   387
+  ],
+  "ratio": 1.997
+ },
+ "kc_callouts": {
+  "stageBottom": 3352,
+  "calloutTop": null,
+  "gap": null,
+  "calloutW": null,
+  "calloutChildren": null,
+  "calloutSample": null
+ },
+ "shadows": [
+  {
+   "sample": "",
+   "y": -995,
+   "h": 2755,
+   "boxShadow": "none"
+  },
+  {
+   "sample": "",
+   "y": 105,
+   "h": 1255,
+   "boxShadow": "none"
+  },
+  {
+   "sample": "",
+   "y": 105,
+   "h": 1255,
+   "boxShadow": "none"
+  },
+  {
+   "sample": "",
+   "y": 105,
+   "h": 1255,
+   "boxShadow": "none"
+  },
+  {
+   "sample": "",
+   "y": 105,
+   "h": 1255,
+   "boxShadow": "none"
+  },
+  {
+   "sample": "",
+   "y": 105,
+   "h": 1255,
+   "boxShadow": "none"
+  },
+  {
+   "sample": "",
+   "y": 189,
+   "h": 19,
+   "boxShadow": "none"
+  },
+  {
+   "sample": "",
+   "y": 649,
+   "h": 709,
+   "boxShadow": "none"
+  },
+  {
+   "sample": "8.2CVSSFinding \u2014 repro",
+   "y": 594,
+   "h": 108,
+   "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(241, 241, 243, 0.05) 0px 0px 0px 2px, rgba(0, 0, 0, 0.38) 0px 18px 40px -8px"
+  },
+  {
+   "sample": "Open findings02\u2193 12 \u00b7 ",
+   "y": 717,
+   "h": 125,
+   "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(241, 241, 243, 0.05) 0px 0px 0px 2px, rgba(0, 0, 0, 0.38) 0px 18px 40px -8px"
+  },
+  {
+   "sample": "9.1critical \u00b7 cloud",
+   "y": 607,
+   "h": 74,
+   "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(241, 241, 243, 0.05) 0px 0px 0px 2px, rgba(0, 0, 0, 0.38) 0px 18px 40px -8px"
+  },
+  {
+   "sample": "",
+   "y": 1294,
+   "h": 128,
+   "boxShadow": "none"
+  },
+  {
+   "sample": "\u25cf agent \u00b7 live",
+   "y": 344,
+   "h": 32,
+   "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.4) 0px 1px 2px -1px, rgba(0, 0, 0, 0.16) 0px 1px 1px 0px"
+  },
+  {
+   "sample": "authz \u00b7 probing",
+   "y": 387,
+   "h": 32,
+   "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.4) 0px 1px 2px -1px, rgba(0, 0, 0, 0.16) 0px 1px 1px 0px"
+  }
+ ],
+ "console_queue": [
+  "Open findings",
+  "14 open",
+  "Exports bucket grants public read"
+ ],
+ "canon_markers": {
+  "arrow12": [
+   "\u2193 12 closed / 30 days",
+   "\u2193 12 \u00b7 30 days"
+  ],
+  "has_orders": true,
+  "has_1043": true
+ }
+}

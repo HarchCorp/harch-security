@@ -1,0 +1,52 @@
+{
+ "routes": {
+  "/@d": {
+   "errors": [],
+   "badResponses": []
+  },
+  "/how-it-works@d": {
+   "errors": [],
+   "badResponses": []
+  },
+  "/solutions/enterprise@d": {
+   "errors": [],
+   "badResponses": []
+  },
+  "/writing@d": {
+   "errors": [],
+   "badResponses": []
+  },
+  "/platform@d": {
+   "errors": [],
+   "badResponses": []
+  },
+  "/about@d": {
+   "errors": [],
+   "badResponses": []
+  },
+  "/@m": {
+   "errors": [],
+   "badResponses": []
+  },
+  "/how-it-works@m": {
+   "errors": [],
+   "badResponses": []
+  },
+  "/solutions/enterprise@m": {
+   "errors": [],
+   "badResponses": []
+  },
+  "/writing@m": {
+   "errors": [],
+   "badResponses": []
+  },
+  "/platform@m": {
+   "errors": [],
+   "badResponses": []
+  },
+  "/about@m": {
+   "errors": [],
+   "badResponses": []
+  }
+ }
+}

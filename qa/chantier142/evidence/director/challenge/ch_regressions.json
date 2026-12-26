@@ -1,0 +1,456 @@
+{
+ "kc_1280": {
+  "h2W": 728,
+  "h2Lines": 2,
+  "paraW": 416,
+  "horizOverlap": -56,
+  "stageH": 396,
+  "stageW": 1280,
+  "stageInViewport": true
+ },
+ "runs_1280": {
+  "stickyH": 684,
+  "stickyTop": 96,
+  "stickyBottom": 780,
+  "vh": 800,
+  "clippedBelowFold": 0,
+  "lastRowVisibleWhileStuck": 134,
+  "trackH": 2100
+ },
+ "runs_overlap_1280": {
+  "leaves": 70,
+  "hits": [
+   {
+    "a": "why",
+    "b": "8.2",
+    "ox": 40.8,
+    "oy": 16
+   },
+   {
+    "a": "not the owner",
+    "b": "Finding 001 \u00b7 checkout-web",
+    "ox": 423,
+    "oy": 11.7
+   },
+   {
+    "a": "result",
+    "b": "8.2",
+    "ox": 40.8,
+    "oy": 16
+   },
+   {
+    "a": "IDOR reproduced",
+    "b": "IDOR on /api/v1/orders/:id",
+    "ox": 423,
+    "oy": 16
+   },
+   {
+    "a": "A later run found it open again: the",
+    "b": "Illustrative \u2014 Meridian is a fiction",
+    "ox": 518,
+    "oy": 15.1
+   }
+  ]
+ },
+ "kc_overlap_1280": {
+  "leaves": 45,
+  "hits": []
+ },
+ "glimpse_320": {
+  "found": true,
+  "h": 216,
+  "w": 220,
+  "x": 50,
+  "right": 270,
+  "h1FS": "38px",
+  "h1Lines": 4,
+  "cards": [
+   {
+    "w": 186,
+    "x": 74,
+    "r": 260
+   }
+  ],
+  "hScroll": false
+ },
+ "card_vs_console_320": {
+  "cardW": 186,
+  "cardX": 74,
+  "hits": [
+   {
+    "text": "Harch console",
+    "ox": 89,
+    "oy": 34
+   },
+   {
+    "text": "demo",
+    "ox": 37,
+    "oy": 20
+   },
+   {
+    "text": "Good afternoon",
+    "ox": 129,
+    "oy": 21
+   }
+  ]
+ },
+ "chips_1920": {
+  "h1Box": {
+   "x": 640,
+   "w": 640,
+   "y": 232
+  },
+  "chips": [
+   {
+    "t": "\u25cf agent \u00b7 live",
+    "x": 315,
+    "y": 344,
+    "w": 110,
+    "h": 32,
+    "right": 425,
+    "bottom": 377
+   },
+   {
+    "t": "authz \u00b7 probin",
+    "x": 1489,
+    "y": 387,
+    "w": 116,
+    "h": 32,
+    "right": 1605,
+    "bottom": 419
+   }
+  ],
+  "collisions": []
+ },
+ "clipped_d1440": [
+  {
+   "t": "Skip to content",
+   "sw": 115,
+   "cw": 1,
+   "decor": false
+  },
+  {
+   "t": "Request access",
+   "sw": 116,
+   "cw": 1,
+   "decor": false
+  },
+  {
+   "t": "EVIDENCE \u2014 READ-ONLY",
+   "sw": 407,
+   "cw": 387,
+   "decor": false
+  },
+  {
+   "t": "Overview",
+   "sw": 61,
+   "cw": 1,
+   "decor": false
+  },
+  {
+   "t": "Black-box pentest",
+   "sw": 129,
+   "cw": 1,
+   "decor": false
+  },
+  {
+   "t": "White-box analysis",
+   "sw": 137,
+   "cw": 1,
+   "decor": false
+  },
+  {
+   "t": "Continuous code review",
+   "sw": 167,
+   "cw": 1,
+   "decor": false
+  },
+  {
+   "t": "Cloud attack paths",
+   "sw": 137,
+   "cw": 1,
+   "decor": false
+  },
+  {
+   "t": "Agents & integrations",
+   "sw": 160,
+   "cw": 1,
+   "decor": false
+  },
+  {
+   "t": "Sample report",
+   "sw": 99,
+   "cw": 1,
+   "decor": false
+  },
+  {
+   "t": "All solutions",
+   "sw": 99,
+   "cw": 1,
+   "decor": false
+  },
+  {
+   "t": "For startups",
+   "sw": 91,
+   "cw": 1,
+   "decor": false
+  },
+  {
+   "t": "For security teams",
+   "sw": 137,
+   "cw": 1,
+   "decor": false
+  },
+  {
+   "t": "For engineering teams",
+   "sw": 160,
+   "cw": 1,
+   "decor": false
+  },
+  {
+   "t": "Enterprise",
+   "sw": 76,
+   "cw": 1,
+   "decor": false
+  },
+  {
+   "t": "Field guides",
+   "sw": 91,
+   "cw": 1,
+   "decor": false
+  },
+  {
+   "t": "Writing",
+   "sw": 53,
+   "cw": 1,
+   "decor": false
+  },
+  {
+   "t": "How it works",
+   "sw": 91,
+   "cw": 1,
+   "decor": false
+  },
+  {
+   "t": "About",
+   "sw": 38,
+   "cw": 1,
+   "decor": false
+  },
+  {
+   "t": "Platform status",
+   "sw": 114,
+   "cw": 1,
+   "decor": false
+  }
+ ],
+ "interactive_overlap_d1440": [],
+ "clipped_m390": [
+  {
+   "t": "Skip to content",
+   "sw": 106,
+   "cw": 1,
+   "decor": false
+  },
+  {
+   "t": "Exports bucket grants public read",
+   "sw": 231,
+   "cw": 204,
+   "decor": false
+  },
+  {
+   "t": "coupon applied twice at checkout",
+   "sw": 224,
+   "cw": 142,
+   "decor": false
+  },
+  {
+   "t": "harch \u2014 surface map \u00b7 meridian",
+   "sw": 216,
+   "cw": 206,
+   "decor": false
+  },
+  {
+   "t": "# replayable \u2014 two sessions, one o",
+   "sw": 399,
+   "cw": 248,
+   "decor": false
+  },
+  {
+   "t": "meridian/billing \u203a Add invoice PDF",
+   "sw": 336,
+   "cw": 167,
+   "decor": false
+  },
+  {
+   "t": "harch-agent [bot] \u00b7 on line 42",
+   "sw": 180,
+   "cw": 147,
+   "decor": false
+  },
+  {
+   "t": "tenant-boundary retest",
+   "sw": 132,
+   "cw": 66,
+   "decor": false
+  },
+  {
+   "t": "harch gate",
+   "sw": 60,
+   "cw": 30,
+   "decor": false
+  },
+  {
+   "t": "Flaw proven",
+   "sw": 393,
+   "cw": 250,
+   "decor": false
+  },
+  {
+   "t": "session replay",
+   "sw": 401,
+   "cw": 250,
+   "decor": false
+  },
+  {
+   "t": "Fix pushed",
+   "sw": 560,
+   "cw": 250,
+   "decor": false
+  },
+  {
+   "t": "line comment",
+   "sw": 566,
+   "cw": 250,
+   "decor": false
+  },
+  {
+   "t": "Retest",
+   "sw": 718,
+   "cw": 250,
+   "decor": false
+  },
+  {
+   "t": "gate decides",
+   "sw": 736,
+   "cw": 250,
+   "decor": false
+  },
+  {
+   "t": "Retest \u00b7 IDOR on /api/v1/orders/:i",
+   "sw": 245,
+   "cw": 150,
+   "decor": false
+  },
+  {
+   "t": "CODING AGENTS",
+   "sw": 322,
+   "cw": 308,
+   "decor": false
+  },
+  {
+   "t": "PACKAGES",
+   "sw": 486,
+   "cw": 308,
+   "decor": false
+  },
+  {
+   "t": "CLOUD",
+   "sw": 363,
+   "cw": 308,
+   "decor": false
+  },
+  {
+   "t": "TICKETS",
+   "sw": 502,
+   "cw": 308,
+   "decor": false
+  }
+ ],
+ "interactive_overlap_m390": [
+  {
+   "a": "Harch Security \u2014 home",
+   "b": "For security teamsAn alw",
+   "ox": 127,
+   "oy": 26
+  },
+  {
+   "a": "Open menu",
+   "b": "For security teamsAn alw",
+   "ox": 36,
+   "oy": 44
+  },
+  {
+   "a": "Black-box pentestYour li",
+   "b": "Request access",
+   "ox": 151,
+   "oy": 11
+  },
+  {
+   "a": "Black-box pentestYour li",
+   "b": "See how it works",
+   "ox": 157,
+   "oy": 11
+  },
+  {
+   "a": "White-box analysisYour c",
+   "b": "Request access",
+   "ox": 151,
+   "oy": 37
+  },
+  {
+   "a": "White-box analysisYour c",
+   "b": "See how it works",
+   "ox": 157,
+   "oy": 37
+  },
+  {
+   "a": "EnterpriseNobody can dra",
+   "b": "Black-boxYour live app, ",
+   "ox": 350,
+   "oy": 49
+  },
+  {
+   "a": "Research overview",
+   "b": "Black-boxYour live app, ",
+   "ox": 350,
+   "oy": 49
+  },
+  {
+   "a": "WritingEssays from the t",
+   "b": "Black-boxYour live app, ",
+   "ox": 350,
+   "oy": 63
+  },
+  {
+   "a": "Field guidesPentesting a",
+   "b": "Black-boxYour live app, ",
+   "ox": 350,
+   "oy": 79
+  },
+  {
+   "a": "How it worksFrom a URL t",
+   "b": "Black-boxYour live app, ",
+   "ox": 350,
+   "oy": 63
+  },
+  {
+   "a": "AboutWhy Harch exists",
+   "b": "Black-boxYour live app, ",
+   "ox": 350,
+   "oy": 63
+  },
+  {
+   "a": "Platform statusWhat exis",
+   "b": "Black-boxYour live app, ",
+   "ox": 350,
+   "oy": 17
+  },
+  {
+   "a": "Platform statusWhat exis",
+   "b": "White-boxYour code, read",
+   "ox": 350,
+   "oy": 22
+  }
+ ]
+}

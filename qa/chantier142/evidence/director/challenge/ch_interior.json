@@ -1,0 +1,138 @@
+{
+ "solution_heroes": {
+  "/solutions/enterprise": {
+   "found": true,
+   "fs": "48px",
+   "lines": 4,
+   "twoTone": false,
+   "w": 576,
+   "text": "Nobody can draw the estate anymore.Paths across a hundred ac"
+  },
+  "/solutions/startups": {
+   "found": true,
+   "fs": "48px",
+   "lines": 4,
+   "twoTone": false,
+   "w": 576,
+   "text": "Your first enterprise deal wants a pentest.Answer with evide"
+  },
+  "/solutions/security-teams": {
+   "found": true,
+   "fs": "48px",
+   "lines": 2,
+   "twoTone": false,
+   "w": 576,
+   "text": "An always-on red team,not a longer queue."
+  },
+  "/solutions/engineering-teams": {
+   "found": true,
+   "fs": "48px",
+   "lines": 4,
+   "twoTone": false,
+   "w": 576,
+   "text": "Findings that arrive as code.Security that speaks your revie"
+  }
+ },
+ "article": {
+  "found": true,
+  "bodyFS": "15.5008px",
+  "bodyMeasure": 580,
+  "bodyLH": "24.4913px",
+  "h1FS": "54.72px",
+  "h2FS": "31.68px",
+  "h3FS": null,
+  "paraSample": "The lesson that forced the turn: teams d"
+ },
+ "how_it_works": {
+  "candidateBands": 5,
+  "svgTotal": 20,
+  "viewBoxes": []
+ },
+ "how_it_works_bands": [],
+ "accordion": {
+  "rows": 1,
+  "withTransition": 0,
+  "anyRotate": 0
+ },
+ "nav_link_grammar": {
+  "count": 28,
+  "sample": [
+   {
+    "text": "",
+    "dur": "0s",
+    "prop": "all",
+    "ul": "none",
+    "ulColor": "rgb(16, 16, 20)"
+   },
+   {
+    "text": "Platform",
+    "dur": "0.15s",
+    "prop": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+    "ul": "none",
+    "ulColor": "rgb(63, 63, 70)"
+   },
+   {
+    "text": "Solutions",
+    "dur": "0.15s",
+    "prop": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+    "ul": "none",
+    "ulColor": "rgb(63, 63, 70)"
+   },
+   {
+    "text": "Research",
+    "dur": "0.15s",
+    "prop": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+    "ul": "none",
+    "ulColor": "rgb(63, 63, 70)"
+   },
+   {
+    "text": "View the report",
+    "dur": "0.15s",
+    "prop": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+    "ul": "none",
+    "ulColor": "rgb(63, 63, 70)"
+   },
+   {
+    "text": "Request accessRequ",
+    "dur": "0.09s, 0.09s, 0.16s, 0.16s, 0.16s",
+    "prop": "transform, box-shadow, background-color, color, border-color",
+    "ul": "none",
+    "ulColor": "rgb(255, 255, 255)"
+   }
+  ]
+ },
+ "press_states": {
+  "active_rules": 8,
+  "scale_rules": 12,
+  "duration_500": 8
+ },
+ "nav_mobile": {
+  "toggleH": 44
+ },
+ "drawer": {
+  "rows": 0,
+  "sample": [],
+  "noteEls": 0,
+  "rowsH": []
+ },
+ "canon_routes": {
+  "/platform": {
+   "code": null,
+   "nineone": false,
+   "findings": null,
+   "down12": false
+  },
+  "/solutions/enterprise": {
+   "code": null,
+   "nineone": false,
+   "findings": null,
+   "down12": false
+  },
+  "/how-it-works": {
+   "code": null,
+   "nineone": false,
+   "findings": null,
+   "down12": false
+  }
+ }
+}

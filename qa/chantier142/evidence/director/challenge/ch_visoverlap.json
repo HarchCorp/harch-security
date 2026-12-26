@@ -1,0 +1,20 @@
+{
+ "runs_vis_overlap_d1440": {
+  "leaves": 54,
+  "hits": []
+ },
+ "kc_vis_overlap_d1440": {
+  "leaves": 45,
+  "hits": []
+ },
+ "hero_vis_overlap_d1440": null,
+ "runs_vis_overlap_d1280": {
+  "leaves": 46,
+  "hits": []
+ },
+ "kc_vis_overlap_d1280": {
+  "leaves": 45,
+  "hits": []
+ },
+ "hero_vis_overlap_d1280": null
+}

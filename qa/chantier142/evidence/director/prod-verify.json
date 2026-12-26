@@ -1,0 +1,43 @@
+{
+ "base": "https://harchsecurity.tech",
+ "desktop": {
+  "footers": 1,
+  "h1w": 640,
+  "heroPlanes": 5,
+  "heroFloaters": 6,
+  "runsSectionH": 2549,
+  "runsTrackH": 2548,
+  "runsStickyH": 784,
+  "kcSectionH": 1504,
+  "kcStageH": 446,
+  "kcH2W": 728,
+  "docH": 10820,
+  "trust": true,
+  "code04": true,
+  "errors": []
+ },
+ "walk": [
+  [
+   10,
+   "01Map the surfaceB"
+  ],
+  [
+   50,
+   "03Review every mer"
+  ],
+  [
+   85,
+   "05Retest until clo"
+  ]
+ ],
+ "mobile": {
+  "docH": 12029,
+  "hScroll": false,
+  "footers": 1,
+  "heroH": 649,
+  "glimpseH": 216,
+  "navToggleH": 44,
+  "h1w": 350,
+  "errors": []
+ }
+}

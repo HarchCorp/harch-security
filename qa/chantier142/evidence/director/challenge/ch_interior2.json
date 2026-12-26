@@ -1,0 +1,143 @@
+{
+ "solution_heroes": {
+  "/solutions/enterprise": {
+   "fs": "48px",
+   "lines": 4,
+   "w": 576,
+   "mainColor": "rgb(16, 16, 20)",
+   "accentColor": "rgb(82, 82, 91)",
+   "twoTone": true
+  },
+  "/solutions/startups": {
+   "fs": "48px",
+   "lines": 4,
+   "w": 576,
+   "mainColor": "rgb(16, 16, 20)",
+   "accentColor": "rgb(82, 82, 91)",
+   "twoTone": true
+  },
+  "/solutions/security-teams": {
+   "fs": "48px",
+   "lines": 2,
+   "w": 576,
+   "mainColor": "rgb(16, 16, 20)",
+   "accentColor": "rgb(82, 82, 91)",
+   "twoTone": true
+  },
+  "/solutions/engineering-teams": {
+   "fs": "48px",
+   "lines": 4,
+   "w": 576,
+   "mainColor": "rgb(16, 16, 20)",
+   "accentColor": "rgb(82, 82, 91)",
+   "twoTone": true
+  }
+ },
+ "reading": {
+  "readBodyFS": "19px",
+  "readBodyLH": "31.35px",
+  "readBodyMeasure": 600,
+  "readBodyMaxW": "600px",
+  "h1FS": "54.72px",
+  "secTitleFS": "31.68px",
+  "h3FS": null
+ },
+ "writing_cards": [
+  {
+   "t": "Read the letter",
+   "dur": "0.09s, 0.09s, 0.16s, 0.16s, 0.16s",
+   "prop": "transform, box-shadow, background-color, color, border-color"
+  },
+  {
+   "t": "RSS",
+   "dur": "0.14s, 0.14s",
+   "prop": "text-decoration-color, background-color"
+  },
+  {
+   "t": "ESSAY / THE PIVOT \u00b7 Dece",
+   "dur": "0s",
+   "prop": "all"
+  },
+  {
+   "t": "idor\u25b8 same object, two s",
+   "dur": "0.3s",
+   "prop": "all"
+  },
+  {
+   "t": "ssrf\u25b8 the metadata endpo",
+   "dur": "0.3s",
+   "prop": "all"
+  },
+  {
+   "t": "supply chain\u25b8 pkg instal",
+   "dur": "0.3s",
+   "prop": "all"
+  }
+ ],
+ "hiw_bands": {
+  "count": 4,
+  "bands": [
+   {
+    "vb": "0 0 4096 64",
+    "w": 4096,
+    "h": 64
+   },
+   {
+    "vb": "0 0 4096 64",
+    "w": 4096,
+    "h": 64
+   },
+   {
+    "vb": "0 0 4096 64",
+    "w": 4096,
+    "h": 64
+   },
+   {
+    "vb": "0 0 4096 64",
+    "w": 4096,
+    "h": 64
+   }
+  ]
+ },
+ "accordion_m": {
+  "rows": 5,
+  "rowTransition": "0.3s / opacity",
+  "rowHoverOpacity": "1",
+  "iconRotateTransition": "0.3s / transform, translate, scale, rotate",
+  "iconRotateClass": "text-ink-3 transition-transform duration-300 rotate-45"
+ },
+ "accordion_d": {
+  "rows": 5,
+  "rowTransition": "0.3s / opacity",
+  "rowHoverOpacity": "1",
+  "iconRotateTransition": "0.3s / transform, translate, scale, rotate",
+  "iconRotateClass": "text-ink-3 transition-transform duration-300 rotate-45"
+ },
+ "drawer_error": "Error(\"Page.evaluate: SyntaxError: Failed to execute 'querySelector' on 'Document': 'div.lg:hidden.fixed' is not a valid selector.\\n    at eval (eval at evaluate (:290:30), <anonymous>:2:39)\\n    at U",
+ "canon_routes": {
+  "/": {
+   "nine_one": true,
+   "exports": "reads any tenant's orderWeb app \u00b7 68d02Exports bucket grants public readreachable via the deploy ro",
+   "code04": true,
+   "findings02": true,
+   "down12": true,
+   "orders": true
+  },
+  "/solutions/engineering-teams": {
+   "nine_one": false,
+   "exports": null,
+   "code04": false,
+   "findings02": false,
+   "down12": false,
+   "orders": false
+  },
+  "/solutions/enterprise": {
+   "nine_one": false,
+   "exports": null,
+   "code04": true,
+   "findings02": false,
+   "down12": false,
+   "orders": false
+  }
+ }
+}

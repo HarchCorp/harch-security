@@ -1,0 +1,18 @@
+{
+ "/guides/anatomy-of-an-idor": {
+  "route": "/guides/anatomy-of-an-idor",
+  "h3count": 0,
+  "h3FS": null,
+  "secFS": null,
+  "bodyFS": null,
+  "bodyW": null
+ },
+ "/guides/cloud-attack-paths": {
+  "route": "/guides/cloud-attack-paths",
+  "h3count": 1,
+  "h3FS": "22px",
+  "secFS": "31.68px",
+  "bodyFS": "19px",
+  "bodyW": 576
+ }
+}

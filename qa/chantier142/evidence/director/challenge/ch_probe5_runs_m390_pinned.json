@@ -1,0 +1,65 @@
+{
+ "leaves": 193,
+ "hits": [
+  {
+   "a": "Before the first probe, the agen",
+   "b": "02",
+   "ox": 16,
+   "oy": 20.1
+  },
+  {
+   "a": "Before the first probe, the agen",
+   "b": "Attack like an adversary",
+   "ox": 277,
+   "oy": 29.4
+  },
+  {
+   "a": "Before the first probe, the agen",
+   "b": "Runs are triggered by change \u2014 a",
+   "ox": 350,
+   "oy": 47.1
+  },
+  {
+   "a": "crawler",
+   "b": "Runs are triggered by change \u2014 a",
+   "ox": 54,
+   "oy": 21.9
+  },
+  {
+   "a": "dns",
+   "b": "Runs are triggered by change \u2014 a",
+   "ox": 31.2,
+   "oy": 21.9
+  },
+  {
+   "a": "cert log",
+   "b": "Runs are triggered by change \u2014 a",
+   "ox": 59.8,
+   "oy": 21.9
+  },
+  {
+   "a": "repo index",
+   "b": "Runs are triggered by change \u2014 a",
+   "ox": 71.2,
+   "oy": 21.9
+  },
+  {
+   "a": "214 endpoints \u00b7 03 flows",
+   "b": "Runs are triggered by change \u2014 a",
+   "ox": 207.1,
+   "oy": 26.5
+  },
+  {
+   "a": "severity \u00b7 info",
+   "b": "reproduced with proof",
+   "ox": 102.5,
+   "oy": 17.9
+  },
+  {
+   "a": "harch \u2014 surface map \u00b7 meridian",
+   "b": "severity \u00b7 high",
+   "ox": 54.5,
+   "oy": 13.4
+  }
+ ]
+}

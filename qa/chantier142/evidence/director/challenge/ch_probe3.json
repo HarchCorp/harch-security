@@ -1,0 +1,77 @@
+{
+ "drawer": {
+  "found": true,
+  "rowTotal": 22,
+  "noteEls": 18,
+  "rows44": 22,
+  "rows": [
+   {
+    "t": "Platform overview",
+    "h": 49,
+    "note": null
+   },
+   {
+    "t": "OverviewOne platform, ",
+    "h": 63,
+    "note": "One platform, four ways in"
+   },
+   {
+    "t": "Black-box pentestYour ",
+    "h": 63,
+    "note": "Your live app, attacked from the out"
+   },
+   {
+    "t": "White-box analysisYour",
+    "h": 63,
+    "note": "Your code, read like an attacker"
+   },
+   {
+    "t": "Continuous code review",
+    "h": 63,
+    "note": "Every merge, checked before it ships"
+   },
+   {
+    "t": "Cloud attack pathsThe ",
+    "h": 63,
+    "note": "The routes that reach your data"
+   },
+   {
+    "t": "Agents & integrationsF",
+    "h": 63,
+    "note": "Findings land where you fix code"
+   },
+   {
+    "t": "Sample reportThe engag",
+    "h": 63,
+    "note": "The engagement report, operable"
+   },
+   {
+    "t": "Solutions overview",
+    "h": 49,
+    "note": null
+   },
+   {
+    "t": "All solutionsWhere Har",
+    "h": 63,
+    "note": "Where Harch fits"
+   }
+  ]
+ },
+ "delivery": {
+  "has_9_1": false,
+  "has_82": false,
+  "has_exports": false,
+  "has_open": false,
+  "has_orders": false,
+  "shellText": null
+ },
+ "delivery_tabs": [
+  "In the review",
+  "In the shell",
+  "In the editor"
+ ],
+ "delivery_after_click": {
+  "has_9_1": true,
+  "f002_ctx": "est armed F-002 exports bucket policy crit 9.1 open \u00b7 proof held F-"
+ }
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chantier 142 — le tableau de bord</title>
+<style>
+  :root{--ink:#101014;--ink2:#3f3f46;--ink3:#71717a;--paper:#fff;--p2:#f4f4f5;--acid:#d4f34a;--night:#0c0d10;--night2:#141519;--hair:#e4e4e7}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 "Archivo",system-ui,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:48px 24px 80px}
+  .kick{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+  h1{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:500;font-size:clamp(28px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:8px 0 6px}
+  h2{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:20px;margin:40px 0 14px}
+  .lede{color:var(--ink2);max-width:60ch}
+  .band{background:var(--night);color:#f1f1f3;border-radius:6px;padding:20px 22px;margin:26px 0}
+  .band .kick{color:#a1a1aa}
+  .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+  .card{border:1px solid var(--hair);border-radius:6px;padding:16px 18px;background:var(--paper);box-shadow:0 6px 0 0 #e4e4e7,0 14px 24px rgba(16,16,20,.14)}
+  .num{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:34px;line-height:1;letter-spacing:-.02em}
+  .num small{font-size:16px;font-weight:400;color:var(--ink3)}
+  .lbl{margin-top:8px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+  th{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);text-align:left;font-weight:400;padding:8px 10px;border-bottom:1px solid var(--ink)}
+  td{padding:9px 10px;border-bottom:1px solid var(--hair);vertical-align:top}
+  td.mono{font-family:"IBM Plex Mono",monospace;font-size:12.5px}
+  .bar{display:inline-block;height:8px;border-radius:2px;background:var(--ink);vertical-align:middle}
+  .was{color:var(--ink3)}
+  .ok{color:#2e6b47;font-family:"IBM Plex Mono",monospace;font-size:12px}
+  .note{color:var(--ink3);font-size:13px;margin-top:6px}
+  .chart{display:flex;gap:6px;align-items:flex-end;height:120px;margin:14px 0 4px}
+  .chart .col{flex:1;background:var(--night2);border:1px solid var(--ink);border-radius:3px;position:relative}
+  .chart .ref{background:none;border:1px dashed var(--ink3)}
+  .chart .v{position:absolute;bottom:calc(100% + 6px);left:0;font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--ink2)}
+  .chart .t{position:absolute;top:calc(100% + 6px);left:0;font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--ink3);white-space:nowrap}
+  footer{margin-top:60px;border-top:1px solid var(--hair);padding-top:16px;color:var(--ink3);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kick">Harch Security — QA · chantier 142 · 2026-12-26</p>
+  <h1>La profondeur visuelle, la composition<br>et la fidélité à la référence.</h1>
+  <p class="lede">Neuf agents d'inspection indépendants sur les deux domaines vivants, un registre-maître d'écarts, trois rondes de corrections signées, et une vérification indépendante post-déploiement : 23/23 affirmations confirmées, zéro réfutée, zéro régression trouvée.</p>
+
+  <div class="band">
+    <p class="kick">Le dépôt</p>
+    <p style="font-family:'IBM Plex Mono',monospace;font-size:13px;margin:8px 0 0">
+      34c1c6b — r1 · 27 corrections &nbsp;·&nbsp; 604bef3 — la documentation &nbsp;·&nbsp; 6e0ef25 — r2 · les deux reconstructions amirales &nbsp;·&nbsp; 41cc9f1 — r3 · les deux micro-fermetures<br>
+      quatre commits GPG-signés · GitHub vérifié · Vercel déployé · harchsecurity.tech vivant
+    </p>
+  </div>
+
+  <h2>Les mesures avant / après (production vérifiée)</h2>
+  <div class="grid">
+    <div class="card"><div class="num">12029<small>px</small></div><div class="lbl">page d'accueil mobile (était 14512 · réf. 11834)</div></div>
+    <div class="card"><div class="num">2549<small>px</small></div><div class="lbl">section runs — la promenade (était 1360 · réf. 2402)</div></div>
+    <div class="card"><div class="num">1<small> footer</small></div><div class="lbl">le pied double supprimé (était 2 · +1821px mobile)</div></div>
+    <div class="card"><div class="num">649<small>px</small></div><div class="lbl">héros mobile — l'aperçu (était 1383 · réf. 922)</div></div>
+    <div class="card"><div class="num">5<small> plans</small></div><div class="lbl">profondeur du héros + 6 objets flottants (était 3 / 2)</div></div>
+    <div class="card"><div class="num">6<small> familles</small></div><div class="lbl">l'échelle d'ombres tonale, α≈.15 (était 1 · α .52)</div></div>
+  </div>
+
+  <h2>La hauteur de la page d'accueil mobile</h2>
+  <div class="chart">
+    <div class="col" style="height:100%"></div><div class="t" style="position:static;flex:1">avant · 14512</div>
+    <div class="col" style="height:83%"></div><div class="t" style="position:static;flex:1">après · 12029</div>
+    <div class="col ref" style="height:81.6%"></div><div class="t" style="position:static;flex:1">référence · 11834</div>
+  </div>
+  <p class="note">L'excès mobile passe de +2678px à +195px (+1,6&nbsp;%) sans jamais sacrifier une fonction : la compaction supprime, ne rogne pas.</p>
+
+  <h2>Les registres</h2>
+  <table>
+    <tr><th>registre</th><th>entrées</th><th>statut</th></tr>
+    <tr><td class="mono">A1 composition bureau</td><td class="mono">12</td><td>10 fermées r1–r2 · A1-10 récusée avec règle (métrique de fonte) · 1 différée</td></tr>
+    <tr><td class="mono">A2 composition mobile</td><td class="mono">10</td><td>9 fermées · A2-09/10 différées (pages intérieures)</td></tr>
+    <tr><td class="mono">A3 éditorial</td><td class="mono">8</td><td>3 fermées (lecture 19px, coutures, rampe) · 4 différées (V3) · règle enregistrée</td></tr>
+    <tr><td class="mono">B1 profondeur bureau</td><td class="mono">12</td><td>8 fermées · B1-05/10/11 différées (programme d'objets)</td></tr>
+    <tr><td class="mono">B2 profondeur mobile</td><td class="mono">9</td><td>7 fermées · 2 différées</td></tr>
+    <tr><td class="mono">B3 récit &amp; données</td><td class="mono">6</td><td>5 fermées (canon Meridian compris) · B3-03 parallaxe différée</td></tr>
+    <tr><td class="mono">C1 interactions bureau</td><td class="mono">8</td><td>6 fermées · C1-05 RÉFUTÉE par preuve live · 2 différées (V3)</td></tr>
+    <tr><td class="mono">C2 interactions mobile</td><td class="mono">7</td><td>5 fermées · 2 différées</td></tr>
+    <tr><td class="mono">C3 le contrôleur</td><td class="mono">6+5</td><td>les tokens · 5 confirmés / 0 réfutés / 1 affiné (A1-06÷2)</td></tr>
+  </table>
+  <p class="note">Le contrôleur post-déploiement indépendant : <span class="ok">23/23 confirmées · 0 réfutées · 0 régression</span> — les deux micro-états V3 qu'il a trouvés sont fermés en r3.</p>
+
+  <h2>Le canon des données d'illustration (§10)</h2>
+  <table>
+    <tr><th>surface</th><th>avant</th><th>après (canon)</th></tr>
+    <tr><td class="mono">findings ouverts</td><td class="mono was">14 / 02 / 37 · incohérent</td><td class="mono">02 · ↓12/30j partout</td></tr>
+    <tr><td class="mono">Exports bucket</td><td class="mono was">OUVERT ↔ FERMÉ (d21)</td><td class="mono">OUVERT · crit 9.1 · d34</td></tr>
+    <tr><td class="mono">badge Code</td><td class="mono was">12</td><td class="mono">04 (les repos de l'inventaire)</td></tr>
+    <tr><td class="mono">endpoint IDOR</td><td class="mono was">/api/orgs/:id/members</td><td class="mono">/api/v1/orders/:id</td></tr>
+  </table>
+
+  <footer>
+    qa/chantier142/ — BASELINE.md · REPORT.md · VISUAL_GAP_REGISTER.md · evidence/ (≈2900 fichiers, les captures brutes restent locales) · dashboard/index.html.<br>
+    L'environnement de vérification : https://harchsecurity.tech, jamais localhost. Aucun jeton n'apparaît dans le dépôt.
+  </footer>
+</div>
+</body>
+</html>

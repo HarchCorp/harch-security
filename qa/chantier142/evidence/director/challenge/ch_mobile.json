@@ -1,0 +1,71 @@
+{
+ "glimpse": {
+  "found": true,
+  "h": 216,
+  "w": 290,
+  "fadeH": "104px",
+  "fadeGrad": "linear-gradient(rgba(0, 0, 0, 0) 0%, oklab(0.15932 0.000119478 -0.00655104 / 0.85) 50%, rg",
+  "cardsVisible": [
+   {
+    "sample": "Open findings02\u2193 12 \u00b7 30",
+    "w": 186,
+    "x": 144,
+    "y": 507,
+    "h": 125,
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, "
+   }
+  ],
+  "consoleTextOverlaps": [
+   {
+    "card": "Open findings02\u2193 12 \u00b7 30",
+    "text": "Harch console",
+    "ox": 75,
+    "oy": 17
+   },
+   {
+    "card": "Open findings02\u2193 12 \u00b7 30",
+    "text": "demo",
+    "ox": 37,
+    "oy": 20
+   },
+   {
+    "card": "Open findings02\u2193 12 \u00b7 30",
+    "text": "Good afternoon",
+    "ox": 129,
+    "oy": 28
+   }
+  ]
+ },
+ "runs_mobile": {
+  "found": true,
+  "trackHidden": true,
+  "pipelineSvgs": 5,
+  "accordionRows": 5,
+  "openRow": "01Map the ",
+  "openPanelHasIncident": true,
+  "openPanelHasArtifact": true,
+  "openPanelH": 692,
+  "runsSectionH": 1755
+ },
+ "runs_mobile_open": {
+  "openRow": "01Map the su",
+  "openPanelHasIncident": true,
+  "openPanelArtifactMarker": "harch \u2014 surface map",
+  "openPanelH": 692
+ },
+ "trust_mobile": {
+  "found": true,
+  "w": 384,
+  "h": 230,
+  "x": 20,
+  "inViewportX": false
+ },
+ "nav": {
+  "toggleH": 44,
+  "toggleW": 44
+ },
+ "docH_mobile": 12029,
+ "hScroll_mobile": false,
+ "h1w_mobile": 350,
+ "errors_mobile": []
+}

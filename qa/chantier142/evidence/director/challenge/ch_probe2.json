@@ -1,0 +1,140 @@
+{
+ "kc_callouts": {
+  "found": true,
+  "stageBottom": 3352,
+  "calloutTop": 3362,
+  "gap": 10,
+  "calloutW": 1200,
+  "calloutH": 32,
+  "chips": 1,
+  "sample": "targetcheckout.meridian.shopentrythe checkout flowcredentialsa normal user account"
+ },
+ "floaters_vs_console_text": {
+  "windowTop": 647,
+  "cards": 5,
+  "hits": [
+   {
+    "card": "8.2CVSSFinding \u2014 rep",
+    "text": "demo",
+    "ox": 25,
+    "oy": 20
+   },
+   {
+    "card": "Open findings02\u2193 12 ",
+    "text": "Meridian",
+    "ox": 61,
+    "oy": 7
+   },
+   {
+    "card": "Open findings02\u2193 12 ",
+    "text": "demo",
+    "ox": 34,
+    "oy": 8
+   },
+   {
+    "card": "Open findings02\u2193 12 ",
+    "text": "Overview",
+    "ox": 56,
+    "oy": 18
+   },
+   {
+    "card": "Open findings02\u2193 12 ",
+    "text": "Kill chain",
+    "ox": 70,
+    "oy": 18
+   },
+   {
+    "card": "Open findings02\u2193 12 ",
+    "text": "05",
+    "ox": 20,
+    "oy": 18
+   },
+   {
+    "card": "Open findings02\u2193 12 ",
+    "text": "Surface",
+    "ox": 49,
+    "oy": 18
+   },
+   {
+    "card": "9.1critical \u00b7 cloud",
+    "text": "Harch console",
+    "ox": 105,
+    "oy": 18
+   }
+  ]
+ },
+ "trust_ancestors": {
+  "svg": {
+   "x": 20,
+   "w": 384,
+   "right": 404
+  },
+  "docScrollW": 390,
+  "viewportW": 390,
+  "chain": [
+   {
+    "tag": "DIV",
+    "cls": "relative",
+    "x": 20,
+    "w": 384,
+    "right": 404,
+    "overflowX": "visible",
+    "overflow": "visible"
+   },
+   {
+    "tag": "DIV",
+    "cls": "flex flex-col gap-5",
+    "x": 20,
+    "w": 384,
+    "right": 404,
+    "overflowX": "visible",
+    "overflow": "visible"
+   },
+   {
+    "tag": "DIV",
+    "cls": "grid md:grid-cols-[2fr_1fr] gap-6 ",
+    "x": 20,
+    "w": 350,
+    "right": 370,
+    "overflowX": "visible",
+    "overflow": "visible"
+   },
+   {
+    "tag": "DIV",
+    "cls": "is-in",
+    "x": 20,
+    "w": 350,
+    "right": 370,
+    "overflowX": "visible",
+    "overflow": "visible"
+   },
+   {
+    "tag": "DIV",
+    "cls": "container-h pt-section pb-4",
+    "x": 0,
+    "w": 390,
+    "right": 390,
+    "overflowX": "visible",
+    "overflow": "visible"
+   },
+   {
+    "tag": "SECTION",
+    "cls": "bg-paper relative",
+    "x": 0,
+    "w": 390,
+    "right": 390,
+    "overflowX": "visible",
+    "overflow": "visible"
+   },
+   {
+    "tag": "DIV",
+    "cls": "bg-night",
+    "x": 0,
+    "w": 390,
+    "right": 390,
+    "overflowX": "visible",
+    "overflow": "visible"
+   }
+  ]
+ }
+}
