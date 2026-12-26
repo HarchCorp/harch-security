@@ -8,10 +8,8 @@ export type PathStep = { label: string; sub?: string };
 
 export function SituationPath({
   steps,
-  meta,
 }: {
   steps: PathStep[];
-  meta: string;
 }) {
   const n = steps.length;
   const last = n - 1;
@@ -73,10 +71,6 @@ export function SituationPath({
             </g>
           );
         })}
-
-        <text x={W - 70} y={20} textAnchor="end" className="path-meta">
-          {meta}
-        </text>
       </svg>
 
       <svg

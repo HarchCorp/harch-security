@@ -81,3 +81,23 @@ core
 qa/chantier112/research/raw/
 qa/chantier112/research/raw-video/
 .env*
+
+# Chantier 141 — nine-agent inspection raw captures stay local (bulky);
+# the registry JSONs, probes, scripts and curated key images are committed
+qa/chantier141/evidence/A1/
+qa/chantier141/evidence/A2/
+qa/chantier141/evidence/A3/
+qa/chantier141/evidence/B1/
+qa/chantier141/evidence/B2/
+qa/chantier141/evidence/B3/
+qa/chantier141/evidence/c1probes/
+qa/chantier141/evidence/c2/
+qa/chantier141/evidence/geometry/
+qa/chantier141/evidence/pixel/
+qa/chantier141/evidence/selftest/
+qa/chantier141/evidence/tokens/
+qa/chantier141/evidence/typo/
+qa/chantier141/evidence/vlm-c3/
+qa/chantier141/evidence/zindex/
+qa/chantier141/evidence/verify/
+qa/chantier141/evidence/fixcheck/

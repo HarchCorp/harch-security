@@ -1,0 +1,43 @@
+{
+ "mobile_windows": {
+  "/platform/white-box": {
+   "clippedChildren": 2,
+   "worst": 17,
+   "worstText": "Next \u2014 cohort 01 \u2014 code-path correlation"
+  },
+  "/platform/black-box": {
+   "clippedChildren": 0,
+   "worst": 0,
+   "worstText": null
+  },
+  "/platform/code-review": {
+   "clippedChildren": 0,
+   "worst": 0,
+   "worstText": null
+  },
+  "/platform/agents": {
+   "clippedChildren": 1,
+   "worst": 7,
+   "worstText": ""
+  }
+ },
+ "sequence_labels": {
+  "/solutions/enterprise": [
+   {
+    "t": "sequence \u00b7 05 steps",
+    "fs": "10px"
+   }
+  ],
+  "/solutions/security-teams": [
+   {
+    "t": "sequence \u00b7 04 steps",
+    "fs": "10px"
+   }
+  ]
+ },
+ "contact": {
+  "selectAppearance": "none",
+  "selectBg": "none",
+  "selectFs": "15px"
+ }
+}

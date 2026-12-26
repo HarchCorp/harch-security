@@ -98,10 +98,13 @@ export default function WritingIndex() {
                   {featured.readingMinutes} min read
                 </p>
               </div>
-              {/* the dither plate — the paper-world halftone, bleeding right */}
-              <div className="relative min-w-0 h-[300px] sm:h-[360px] lg:h-[420px] lg:-mr-14 overflow-hidden" aria-hidden="true">
+              {/* the dither plate — the paper-world halftone, bleeding right.
+                  chantier 141: below lg the grid is single-column, so the plate
+                  gets full width — mask re-centered + shorter so it doesn't read
+                  as a blank panel (A3 tablet finding) */}
+              <div className="plate-wrap relative min-w-0 h-[180px] sm:h-[260px] lg:h-[420px] lg:-mr-14 overflow-hidden" aria-hidden="true">
                 <div
-                  className="absolute inset-0 bg-dots-paper-dense"
+                  className="plate-mask absolute inset-0 bg-dots-paper-dense"
                   style={{
                     maskImage:
                       "radial-gradient(120% 140% at 78% 30%, black 12%, rgba(0,0,0,.72) 46%, transparent 78%)",

@@ -71,7 +71,9 @@ export function PageHero({
               headline baseline at ~x34%, and bleeds off the right viewport edge */}
           <Reveal delay={180} className="lg:absolute lg:top-[390px] lg:left-[40%] lg:right-[-5rem] z-0">
             <div className="relative">
-              <div className="overflow-hidden h-[360px] sm:h-[440px] lg:h-[600px]">{visual}</div>
+              {/* auto height — the window shows the whole mock; the fixed crop
+                  amputated 190–330px of content at mobile (chantier 141 D-01) */}
+              <div className="overflow-hidden">{visual}</div>
               {/* the provenance card — overlapping the window's lower-left */}
               <div className="hidden lg:flex absolute -bottom-5 -left-10 z-10 night rounded-[3px] border border-nline-2 bg-night-3 px-4 py-3 shadow-[0_24px_56px_-16px_rgba(0,0,0,0.65)] font-mono text-[0.5625rem] tracking-[0.12em] uppercase text-cream-3" aria-hidden="true">
                 <span className="text-cream-2">meridian/payments-api</span>
@@ -327,9 +329,9 @@ export function PageHero({
           <Reveal delay={260} className="min-w-0">
             <div className="mx-auto mt-4 w-full max-w-[1240px]">
               <div className={`${light ? "bg-paper-2" : "bg-night-2/60"} rounded-[8px] p-2 sm:p-2.5 shadow-[0_18px_50px_-30px_rgba(16,16,20,0.4)]`}>
-                <div className="h-[420px] sm:h-[480px] lg:h-[520px] overflow-hidden rounded-[6px]">
-                  {visual}
-                </div>
+                {/* auto height — the window fits its mock (chantier 141 D-01);
+                    the fixed 420/480/520 crop cut 73–331px of console content */}
+                <div className="overflow-hidden rounded-[6px]">{visual}</div>
               </div>
             </div>
           </Reveal>

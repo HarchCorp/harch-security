@@ -1,0 +1,88 @@
+{
+ "mobile": {
+  "/platform/white-box": [
+   {
+    "winCls": "overflow-hidden h-[360px] sm:h-[440px] lg:h-[600px]",
+    "winH": 360,
+    "innerH": 551,
+    "clip": 191
+   }
+  ],
+  "/platform/black-box": [
+   {
+    "winCls": "h-[420px] sm:h-[480px] lg:h-[520px] overflow-hidden roun",
+    "winH": 420,
+    "innerH": 710,
+    "clip": 290
+   }
+  ],
+  "/platform/code-review": [
+   {
+    "winCls": "h-[420px] sm:h-[480px] lg:h-[520px] overflow-hidden roun",
+    "winH": 420,
+    "innerH": 726,
+    "clip": 306
+   }
+  ],
+  "/platform/agents": [
+   {
+    "winCls": "h-[420px] sm:h-[480px] lg:h-[520px] overflow-hidden roun",
+    "winH": 420,
+    "innerH": 751,
+    "clip": 331
+   }
+  ],
+  "/platform/cloud": [
+   {
+    "winCls": "overflow-hidden h-[360px] sm:h-[440px] lg:h-[600px]",
+    "winH": 360,
+    "innerH": 255,
+    "clip": -105
+   }
+  ],
+  "/": []
+ },
+ "desktop": {
+  "/platform/white-box": [
+   {
+    "winCls": "overflow-hidden h-[360px] sm:h-[440px] lg:h-[600px]",
+    "winH": 600,
+    "innerH": 473,
+    "clip": -127
+   }
+  ],
+  "/platform/black-box": [
+   {
+    "winCls": "h-[420px] sm:h-[480px] lg:h-[520px] overflow-hidden roun",
+    "winH": 520,
+    "innerH": 685,
+    "clip": 165
+   }
+  ],
+  "/platform/code-review": [
+   {
+    "winCls": "h-[420px] sm:h-[480px] lg:h-[520px] overflow-hidden roun",
+    "winH": 520,
+    "innerH": 593,
+    "clip": 73
+   }
+  ],
+  "/platform/agents": [
+   {
+    "winCls": "h-[420px] sm:h-[480px] lg:h-[520px] overflow-hidden roun",
+    "winH": 520,
+    "innerH": 487,
+    "clip": -33
+   }
+  ],
+  "/platform/cloud": [
+   {
+    "winCls": "overflow-hidden h-[360px] sm:h-[440px] lg:h-[600px]",
+    "winH": 600,
+    "innerH": 454,
+    "clip": -146
+   }
+  ],
+  "/": []
+ }
+}

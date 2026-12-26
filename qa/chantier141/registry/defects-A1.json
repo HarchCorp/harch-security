@@ -1,0 +1,60 @@
+{
+ "defects": [
+  {
+   "id": "D001",
+   "url": "/platform/white-box",
+   "section": "hero console card",
+   "viewport": "mobile",
+   "repro": "open /platform/white-box at 390x844, observe hero console card bottom edge",
+   "evidence": "qa/chantier141/evidence/A1/wb.card2x.png + wb.hero2x.png + /tmp/A1-clipping.json (cutY=191, scrollHeight 551 vs clientHeight 360)",
+   "description": "Hero console card (.overflow-hidden h-[360px] sm:h-[440px] lg:h-[600px]) is clipped mid-glyph at its bottom edge on mobile: content is 551px tall but the fixed 360px window cuts 191px (35%), slicing the last visible text row horizontally through the glyphs (VLM-verified broken cut, no bottom padding). ~6 finding rows of the mock are invisible.",
+   "severity": "P1",
+   "root_cause": "Fixed height breakpoints (360/440/600px) sized for desktop do not account for rows wrapping taller at 390px width",
+   "correction": null,
+   "agent": "A1",
+   "verification": "OPEN"
+  },
+  {
+   "id": "D002",
+   "url": "/platform/black-box",
+   "section": "hero console card",
+   "viewport": "mobile",
+   "repro": "open /platform/black-box at 390x844, observe hero console card bottom edge",
+   "evidence": "qa/chantier141/evidence/A1/bb.card2x.png + /tmp/A1-clipping.json (cutY=308, content 728px in 420px)",
+   "description": "Hero console card (h-[420px] sm:h-[480px] lg:h-[520px] overflow-hidden) bottom row (30 DAYS AGO / 14 OPEN / TODAY / 03) is sliced mid-glyph by the panel edge at mobile: 308px of the 728px-tall content is clipped, letters visibly cut in half horizontally at the boundary.",
+   "severity": "P1",
+   "root_cause": "Fixed height container too short for wrapped mobile content",
+   "correction": null,
+   "agent": "A1",
+   "verification": "OPEN"
+  },
+  {
+   "id": "D003",
+   "url": "/platform/code-review",
+   "section": "hero console card",
+   "viewport": "mobile",
+   "repro": "open /platform/code-review at 390x844, observe hero PR-diff card bottom edge",
+   "evidence": "qa/chantier141/evidence/A1/cr.card2x.png + /tmp/A1-clipping.json (cutY=306, content 726px in 420px)",
+   "description": "Hero PR-diff console card (h-[420px] overflow-hidden) last visible diff line (+ export async function getInvoicePdf(req, _ is cut mid-glyph horizontally AND vertically at the panel bottom edge on mobile: 306px of 726px content clipped; no bottom padding. Also the hunk header row @@ -0,0 +1,6 @@ runs nearly edge-to-edge with little padding.",
+   "severity": "P1",
+   "root_cause": "Fixed height container too short for wrapped mobile content",
+   "correction": null,
+   "agent": "A1",
+   "verification": "OPEN"
+  },
+  {
+   "id": "D004",
+   "url": "/platform/agents",
+   "section": "hero editor card",
+   "viewport": "mobile",
+   "repro": "open /platform/agents at 390x844, observe hero editor card bottom edge",
+   "evidence": "qa/chantier141/evidence/A1/ag.card2x.png + /tmp/A1-clipping.json (cutY=331, content 751px in 420px)",
+   "description": "Hero editor card (h-[420px] overflow-hidden) caption row AGENT \u2014 FIX FINDING 001 is cut mid-glyph at the panel bottom edge on mobile: 331px of 751px content clipped; bottom half of the caption line-box sliced by the boundary.",
+   "severity": "P1",
+   "root_cause": "Fixed height container too short for wrapped mobile content",
+   "correction": null,
+   "agent": "A1",
+   "verification": "OPEN"
+  }
+ ]
+}

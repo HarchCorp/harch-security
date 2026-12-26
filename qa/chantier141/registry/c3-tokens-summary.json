@@ -1,0 +1,7258 @@
+{
+ "h1s": [
+  {
+   "route": "/",
+   "fs": 64.0,
+   "fw": "500",
+   "ls_px": -1.7984,
+   "ls_em": -0.0281,
+   "lh": 70.016,
+   "w": 800,
+   "h": 140
+  },
+  {
+   "route": "/platform",
+   "fs": 90.0,
+   "fw": "400",
+   "ls_px": -4.05,
+   "ls_em": -0.045,
+   "lh": 93.6,
+   "w": 1200,
+   "h": 187
+  },
+  {
+   "route": "/platform/agents",
+   "fs": 90.0,
+   "fw": "400",
+   "ls_px": -4.05,
+   "ls_em": -0.045,
+   "lh": 93.6,
+   "w": 1200,
+   "h": 187
+  },
+  {
+   "route": "/platform/black-box",
+   "fs": 90.0,
+   "fw": "400",
+   "ls_px": -4.05,
+   "ls_em": -0.045,
+   "lh": 93.6,
+   "w": 1200,
+   "h": 187
+  },
+  {
+   "route": "/platform/cloud",
+   "fs": 90.0,
+   "fw": "400",
+   "ls_px": -4.05,
+   "ls_em": -0.045,
+   "lh": 93.6,
+   "w": 624,
+   "h": 281
+  },
+  {
+   "route": "/platform/code-review",
+   "fs": 90.0,
+   "fw": "400",
+   "ls_px": -4.05,
+   "ls_em": -0.045,
+   "lh": 93.6,
+   "w": 1200,
+   "h": 94
+  },
+  {
+   "route": "/platform/white-box",
+   "fs": 90.0,
+   "fw": "400",
+   "ls_px": -4.05,
+   "ls_em": -0.045,
+   "lh": 93.6,
+   "w": 624,
+   "h": 187
+  },
+  {
+   "route": "/solutions",
+   "fs": 64.0,
+   "fw": "500",
+   "ls_px": -2.24,
+   "ls_em": -0.035,
+   "lh": 68.48,
+   "w": 684,
+   "h": 137
+  },
+  {
+   "route": "/solutions/engineering-teams",
+   "fs": 64.0,
+   "fw": "500",
+   "ls_px": -2.24,
+   "ls_em": -0.035,
+   "lh": 68.48,
+   "w": 576,
+   "h": 274
+  },
+  {
+   "route": "/solutions/enterprise",
+   "fs": 64.0,
+   "fw": "500",
+   "ls_px": -2.24,
+   "ls_em": -0.035,
+   "lh": 68.48,
+   "w": 576,
+   "h": 411
+  },
+  {
+   "route": "/solutions/security-teams",
+   "fs": 64.0,
+   "fw": "500",
+   "ls_px": -2.24,
+   "ls_em": -0.035,
+   "lh": 68.48,
+   "w": 576,
+   "h": 205
+  },
+  {
+   "route": "/solutions/startups",
+   "fs": 64.0,
+   "fw": "500",
+   "ls_px": -2.24,
+   "ls_em": -0.035,
+   "lh": 68.48,
+   "w": 576,
+   "h": 342
+  },
+  {
+   "route": "/writing",
+   "fs": 74.88,
+   "fw": "400",
+   "ls_px": -2.6208,
+   "ls_em": -0.035,
+   "lh": 80.1216,
+   "w": 1200,
+   "h": 80
+  },
+  {
+   "route": "/writing/anatomy-of-an-idor",
+   "fs": 54.4,
+   "fw": "500",
+   "ls_px": -1.36,
+   "ls_em": -0.025,
+   "lh": 55.488,
+   "w": 724,
+   "h": 166
+  },
+  {
+   "route": "/writing/dependency-confusion",
+   "fs": 54.4,
+   "fw": "500",
+   "ls_px": -1.36,
+   "ls_em": -0.025,
+   "lh": 55.488,
+   "w": 724,
+   "h": 166
+  },
+  {
+   "route": "/writing/ssrf-the-door-to-your-cloud",
+   "fs": 54.4,
+   "fw": "500",
+   "ls_px": -1.36,
+   "ls_em": -0.025,
+   "lh": 55.488,
+   "w": 724,
+   "h": 111
+  },
+  {
+   "route": "/writing/the-offensive-turn",
+   "fs": 54.4,
+   "fw": "500",
+   "ls_px": -1.36,
+   "ls_em": -0.025,
+   "lh": 55.488,
+   "w": 724,
+   "h": 55
+  },
+  {
+   "route": "/guides",
+   "fs": 64.0,
+   "fw": "500",
+   "ls_px": -2.24,
+   "ls_em": -0.035,
+   "lh": 68.48,
+   "w": 1090,
+   "h": 137
+  },
+  {
+   "route": "/guides/ai-penetration-testing",
+   "fs": 54.4,
+   "fw": "500",
+   "ls_px": -1.088,
+   "ls_em": -0.02,
+   "lh": 56.576,
+   "w": 744,
+   "h": 113
+  },
+  {
+   "route": "/guides/choosing-an-ai-pentest-vendor",
+   "fs": 54.4,
+   "fw": "500",
+   "ls_px": -1.088,
+   "ls_em": -0.02,
+   "lh": 56.576,
+   "w": 744,
+   "h": 170
+  },
+  {
+   "route": "/guides/cloud-attack-paths",
+   "fs": 54.4,
+   "fw": "500",
+   "ls_px": -1.088,
+   "ls_em": -0.02,
+   "lh": 56.576,
+   "w": 744,
+   "h": 170
+  },
+  {
+   "route": "/guides/continuous-pentesting",
+   "fs": 54.4,
+   "fw": "500",
+   "ls_px": -1.088,
+   "ls_em": -0.02,
+   "lh": 56.576,
+   "w": 744,
+   "h": 113
+  },
+  {
+   "route": "/legal/privacy",
+   "fs": 48.96,
+   "fw": "500",
+   "ls_px": -0.9792,
+   "ls_em": -0.02,
+   "lh": 51.8976,
+   "w": 816,
+   "h": 156
+  },
+  {
+   "route": "/legal/responsible-disclosure",
+   "fs": 48.96,
+   "fw": "500",
+   "ls_px": -0.9792,
+   "ls_em": -0.02,
+   "lh": 51.8976,
+   "w": 816,
+   "h": 208
+  },
+  {
+   "route": "/legal/terms",
+   "fs": 48.96,
+   "fw": "500",
+   "ls_px": -0.9792,
+   "ls_em": -0.02,
+   "lh": 51.8976,
+   "w": 816,
+   "h": 156
+  },
+  {
+   "route": "/about",
+   "fs": 64.0,
+   "fw": "500",
+   "ls_px": -2.24,
+   "ls_em": -0.035,
+   "lh": 68.48,
+   "w": 896,
+   "h": 205
+  },
+  {
+   "route": "/contact",
+   "fs": 64.0,
+   "fw": "500",
+   "ls_px": -2.24,
+   "ls_em": -0.035,
+   "lh": 68.48,
+   "w": 816,
+   "h": 274
+  },
+  {
+   "route": "/security",
+   "fs": 51.84,
+   "fw": "500",
+   "ls_px": -1.0368,
+   "ls_em": -0.02,
+   "lh": 54.432,
+   "w": 768,
+   "h": 109
+  },
+  {
+   "route": "/status",
+   "fs": 63.2,
+   "fw": "500",
+   "ls_px": -2.212,
+   "ls_em": -0.035,
+   "lh": 66.36,
+   "w": 768,
+   "h": 265
+  },
+  {
+   "route": "/how-it-works",
+   "fs": 90.0,
+   "fw": "400",
+   "ls_px": -4.05,
+   "ls_em": -0.045,
+   "lh": 93.6,
+   "w": 631,
+   "h": 187
+  },
+  {
+   "route": "/report",
+   "fs": 51.84,
+   "fw": "400",
+   "ls_px": -1.0368,
+   "ls_em": -0.02,
+   "lh": 54.9504,
+   "w": 768,
+   "h": 220
+  }
+ ],
+ "report": {
+  "families": {
+   "home": {
+    "button padTop": {
+     "label": "button padTop",
+     "median": 13.0,
+     "spread": 13.0,
+     "values": [
+      [
+       "/",
+       10.0
+      ],
+      [
+       "/",
+       13.0
+      ],
+      [
+       "/",
+       13.0
+      ],
+      [
+       "/",
+       0.0
+      ],
+      [
+       "/",
+       0.0
+      ],
+      [
+       "/",
+       13.0
+      ],
+      [
+       "/",
+       13.0
+      ],
+      [
+       "/",
+       13.0
+      ]
+     ],
+     "outliers": [
+      {
+       "route": "/",
+       "value": 0.0,
+       "deviation": -13.0
+      },
+      {
+       "route": "/",
+       "value": 0.0,
+       "deviation": -13.0
+      }
+     ]
+    },
+    "button padLeft": {
+     "label": "button padLeft",
+     "median": 22.0,
+     "spread": 6.0,
+     "values": [
+      [
+       "/",
+       16.0
+      ],
+      [
+       "/",
+       22.0
+      ],
+      [
+       "/",
+       22.0
+      ],
+      [
+       "/",
+       18.0
+      ],
+      [
+       "/",
+       18.0
+      ],
+      [
+       "/",
+       22.0
+      ],
+      [
+       "/",
+       22.0
+      ],
+      [
+       "/",
+       22.0
+      ]
+     ],
+     "outliers": [
+      {
+       "route": "/",
+       "value": 16.0,
+       "deviation": -6.0
+      }
+     ]
+    },
+    "button fontSize": {
+     "label": "button fontSize",
+     "median": 13.0,
+     "spread": 4.0,
+     "values": [
+      [
+       "/",
+       12.0
+      ],
+      [
+       "/",
+       13.0
+      ],
+      [
+       "/",
+       13.0
+      ],
+      [
+       "/",
+       16.0
+      ],
+      [
+       "/",
+       16.0
+      ],
+      [
+       "/",
+       13.0
+      ],
+      [
+       "/",
+       13.0
+      ],
+      [
+       "/",
+       13.0
+      ]
+     ],
+     "outliers": [
+      {
+       "route": "/",
+       "value": 16.0,
+       "deviation": 3.0
+      },
+      {
+       "route": "/",
+       "value": 16.0,
+       "deviation": 3.0
+      }
+     ]
+    },
+    "button radius": {
+     "label": "button radius",
+     "median": 2.0,
+     "spread": 18.0,
+     "values": [
+      [
+       "/",
+       2.0
+      ],
+      [
+       "/",
+       2.0
+      ],
+      [
+       "/",
+       2.0
+      ],
+      [
+       "/",
+       20.0
+      ],
+      [
+       "/",
+       20.0
+      ],
+      [
+       "/",
+       2.0
+      ],
+      [
+       "/",
+       2.0
+      ],
+      [
+       "/",
+       2.0
+      ]
+     ],
+     "outliers": [
+      {
+       "route": "/",
+       "value": 20.0,
+       "deviation": 18.0
+      },
+      {
+       "route": "/",
+       "value": 20.0,
+       "deviation": 18.0
+      }
+     ]
+    },
+    "container width": {
+     "label": "container width",
+     "median": 1440,
+     "spread": 0,
+     "values": [
+      [
+       "/",
+       1440
+      ]
+     ],
+     "outliers": []
+    },
+    "header height": {
+     "label": "header height",
+     "median": 65.0,
+     "spread": 0.0,
+     "values": [
+      [
+       "/",
+       65.0
+      ]
+     ],
+     "outliers": []
+    }
+   },
+   "platform": {
+    "button padTop": {
+     "label": "button padTop",
+     "median": 13.0,
+     "spread": 13.0,
+     "values": [
+      [
+       "/platform",
+       10.0
+      ],
+      [
+       "/platform",
+       13.0
+      ],
+      [
+       "/platform",
+       13.0
+      ],
+      [
+       "/platform",
+       13.0
+      ],
+      [
+       "/platform",
+       13.0
+      ],
+      [
+       "/platform",
+       13.0
+      ],
+      [
+       "/platform",
+       13.0
+      ],
+      [
+       "/platform",
+       13.0
+      ],
+      [
+       "/platform/agents",
+       10.0
+      ],
+      [
+       "/platform/agents",
+       13.0
+      ],
+      [
+       "/platform/agents",
+       13.0
+      ],
+      [
+       "/platform/agents",
+       0.0
+      ],
+      [
+       "/platform/agents",
+       0.0
+      ],
+      [
+       "/platform/agents",
+       13.0
+      ],
+      [
+       "/platform/agents",
+       13.0
+      ],
+      [
+       "/platform/agents",
+       13.0
+      ],
+      [
+       "/platform/black-box",
+       10.0
+      ],
+      [
+       "/platform/black-box",
+       13.0
+      ],
+      [
+       "/platform/black-box",
+       13.0
+      ],
+      [
+       "/platform/black-box",
+       0.0
+      ],
+      [
+       "/platform/black-box",
+       0.0
+      ],
+      [
+       "/platform/black-box",
+       13.0
+      ],
+      [
+       "/platform/black-box",
+       13.0
+      ],
+      [
+       "/platform/black-box",
+       13.0
+      ],
+      [
+       "/platform/cloud",
+       10.0
+      ],
+      [
+       "/platform/cloud",
+       13.0
+      ],
+      [
+       "/platform/cloud",
+       13.0
+      ],
+      [
+       "/platform/cloud",
+       0.0
+      ],
+      [
+       "/platform/cloud",
+       0.0
+      ],
+      [
+       "/platform/cloud",
+       13.0
+      ],
+      [
+       "/platform/cloud",
+       13.0
+      ],
+      [
+       "/platform/cloud",
+       13.0
+      ],
+      [
+       "/platform/code-review",
+       10.0
+      ],
+      [
+       "/platform/code-review",
+       13.0
+      ],
+      [
+       "/platform/code-review",
+       13.0
+      ],
+      [
+       "/platform/code-review",
+       0.0
+      ],
+      [
+       "/platform/code-review",
+       0.0
+      ],
+      [
+       "/platform/code-review",
+       13.0
+      ],
+      [
+       "/platform/code-review",
+       13.0
+      ],
+      [
+       "/platform/code-review",
+       13.0
+      ],
+      [
+       "/platform/white-box",
+       10.0
+      ],
+      [
+       "/platform/white-box",
+       13.0
+      ],
+      [
+       "/platform/white-box",
+       13.0
+      ],
+      [
+       "/platform/white-box",
+       0.0
+      ],
+      [
+       "/platform/white-box",
+       0.0
+      ],
+      [
+       "/platform/white-box",
+       13.0
+      ],
+      [
+       "/platform/white-box",
+       13.0
+      ],
+      [
+       "/platform/white-box",
+       13.0
+      ]
+     ],
+     "outliers": [
+      {
+       "route": "/platform/agents",
+       "value": 0.0,
+       "deviation": -13.0
+      },
+      {
+       "route": "/platform/agents",
+       "value": 0.0,
+       "deviation": -13.0
+      },
+      {
+       "route": "/platform/black-box",
+       "value": 0.0,
+       "deviation": -13.0
+      },
+      {
+       "route": "/platform/black-box",
+       "value": 0.0,
+       "deviation": -13.0
+      },
+      {
+       "route": "/platform/cloud",
+       "value": 0.0,
+       "deviation": -13.0
+      },
+      {
+       "route": "/platform/cloud",
+       "value": 0.0,
+       "deviation": -13.0
+      },
+      {
+       "route": "/platform/code-review",
+       "value": 0.0,
+       "deviation": -13.0
+      },
+      {
+       "route": "/platform/code-review",
+       "value": 0.0,
+       "deviation": -13.0
+      },
+      {
+       "route": "/platform/white-box",
+       "value": 0.0,
+       "deviation": -13.0
+      },
+      {
+       "route": "/platform/white-box",
+       "value": 0.0,
+       "deviation": -13.0
+      }
+     ]
+    },
+    "button padLeft": {
+     "label": "button padLeft",
+     "median": 22.0,
+     "spread": 6.0,
+     "values": [
+      [
+       "/platform",
+       16.0
+      ],
+      [
+       "/platform",
+       22.0
+      ],
+      [
+       "/platform",
+       22.0
+      ],
+      [
+       "/platform",
+       22.0
+      ],
+      [
+       "/platform",
+       22.0
+      ],
+      [
+       "/platform",
+       22.0
+      ],
+      [
+       "/platform",
+       22.0
+      ],
+      [
+       "/platform",
+       22.0
+      ],
+      [
+       "/platform/agents",
+       16.0
+      ],
+      [
+       "/platform/agents",
+       22.0
+      ],
+      [
+       "/platform/agents",
+       22.0
+      ],
+      [
+       "/platform/agents",
+       18.0
+      ],
+      [
+       "/platform/agents",
+       18.0
+      ],
+      [
+       "/platform/agents",
+       22.0
+      ],
+      [
+       "/platform/agents",
+       22.0
+      ],
+      [
+       "/platform/agents",
+       22.0
+      ],
+      [
+       "/platform/black-box",
+       16.0
+      ],
+      [
+       "/platform/black-box",
+       22.0
+      ],
+      [
+       "/platform/black-box",
+       22.0
+      ],
+      [
+       "/platform/black-box",
+       18.0
+      ],
+      [
+       "/platform/black-box",
+       18.0
+      ],
+      [
+       "/platform/black-box",
+       22.0
+      ],
+      [
+       "/platform/black-box",
+       22.0
+      ],
+      [
+       "/platform/black-box",
+       22.0
+      ],
+      [
+       "/platform/cloud",
+       16.0
+      ],
+      [
+       "/platform/cloud",
+       22.0
+      ],
+      [
+       "/platform/cloud",
+       22.0
+      ],
+      [
+       "/platform/cloud",
+       18.0
+      ],
+      [
+       "/platform/cloud",
+       18.0
+      ],
+      [
+       "/platform/cloud",
+       22.0
+      ],
+      [
+       "/platform/cloud",
+       22.0
+      ],
+      [
+       "/platform/cloud",
+       22.0
+      ],
+      [
+       "/platform/code-review",
+       16.0
+      ],
+      [
+       "/platform/code-review",
+       22.0
+      ],
+      [
+       "/platform/code-review",
+       22.0
+      ],
+      [
+       "/platform/code-review",
+       18.0
+      ],
+      [
+       "/platform/code-review",
+       18.0
+      ],
+      [
+       "/platform/code-review",
+       22.0
+      ],
+      [
+       "/platform/code-review",
+       22.0
+      ],
+      [
+       "/platform/code-review",
+       22.0
+      ],
+      [
+       "/platform/white-box",
+       16.0
+      ],
+      [
+       "/platform/white-box",
+       22.0
+      ],
+      [
+       "/platform/white-box",
+       22.0
+      ],
+      [
+       "/platform/white-box",
+       18.0
+      ],
+      [
+       "/platform/white-box",
+       18.0
+      ],
+      [
+       "/platform/white-box",
+       22.0
+      ],
+      [
+       "/platform/white-box",
+       22.0
+      ],
+      [
+       "/platform/white-box",
+       22.0
+      ]
+     ],
+     "outliers": [
+      {
+       "route": "/platform",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/platform/agents",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/platform/black-box",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/platform/cloud",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/platform/code-review",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/platform/white-box",
+       "value": 16.0,
+       "deviation": -6.0
+      }
+     ]
+    },
+    "button fontSize": {
+     "label": "button fontSize",
+     "median": 13.0,
+     "spread": 4.0,
+     "values": [
+      [
+       "/platform",
+       12.0
+      ],
+      [
+       "/platform",
+       13.0
+      ],
+      [
+       "/platform",
+       13.0
+      ],
+      [
+       "/platform",
+       13.0
+      ],
+      [
+       "/platform",
+       13.0
+      ],
+      [
+       "/platform",
+       13.0
+      ],
+      [
+       "/platform",
+       13.0
+      ],
+      [
+       "/platform",
+       13.0
+      ],
+      [
+       "/platform/agents",
+       12.0
+      ],
+      [
+       "/platform/agents",
+       13.0
+      ],
+      [
+       "/platform/agents",
+       13.0
+      ],
+      [
+       "/platform/agents",
+       16.0
+      ],
+      [
+       "/platform/agents",
+       16.0
+      ],
+      [
+       "/platform/agents",
+       13.0
+      ],
+      [
+       "/platform/agents",
+       13.0
+      ],
+      [
+       "/platform/agents",
+       13.0
+      ],
+      [
+       "/platform/black-box",
+       12.0
+      ],
+      [
+       "/platform/black-box",
+       13.0
+      ],
+      [
+       "/platform/black-box",
+       13.0
+      ],
+      [
+       "/platform/black-box",
+       16.0
+      ],
+      [
+       "/platform/black-box",
+       16.0
+      ],
+      [
+       "/platform/black-box",
+       13.0
+      ],
+      [
+       "/platform/black-box",
+       13.0
+      ],
+      [
+       "/platform/black-box",
+       13.0
+      ],
+      [
+       "/platform/cloud",
+       12.0
+      ],
+      [
+       "/platform/cloud",
+       13.0
+      ],
+      [
+       "/platform/cloud",
+       13.0
+      ],
+      [
+       "/platform/cloud",
+       16.0
+      ],
+      [
+       "/platform/cloud",
+       16.0
+      ],
+      [
+       "/platform/cloud",
+       13.0
+      ],
+      [
+       "/platform/cloud",
+       13.0
+      ],
+      [
+       "/platform/cloud",
+       13.0
+      ],
+      [
+       "/platform/code-review",
+       12.0
+      ],
+      [
+       "/platform/code-review",
+       13.0
+      ],
+      [
+       "/platform/code-review",
+       13.0
+      ],
+      [
+       "/platform/code-review",
+       16.0
+      ],
+      [
+       "/platform/code-review",
+       16.0
+      ],
+      [
+       "/platform/code-review",
+       13.0
+      ],
+      [
+       "/platform/code-review",
+       13.0
+      ],
+      [
+       "/platform/code-review",
+       13.0
+      ],
+      [
+       "/platform/white-box",
+       12.0
+      ],
+      [
+       "/platform/white-box",
+       13.0
+      ],
+      [
+       "/platform/white-box",
+       13.0
+      ],
+      [
+       "/platform/white-box",
+       16.0
+      ],
+      [
+       "/platform/white-box",
+       16.0
+      ],
+      [
+       "/platform/white-box",
+       13.0
+      ],
+      [
+       "/platform/white-box",
+       13.0
+      ],
+      [
+       "/platform/white-box",
+       13.0
+      ]
+     ],
+     "outliers": [
+      {
+       "route": "/platform/agents",
+       "value": 16.0,
+       "deviation": 3.0
+      },
+      {
+       "route": "/platform/agents",
+       "value": 16.0,
+       "deviation": 3.0
+      },
+      {
+       "route": "/platform/black-box",
+       "value": 16.0,
+       "deviation": 3.0
+      },
+      {
+       "route": "/platform/black-box",
+       "value": 16.0,
+       "deviation": 3.0
+      },
+      {
+       "route": "/platform/cloud",
+       "value": 16.0,
+       "deviation": 3.0
+      },
+      {
+       "route": "/platform/cloud",
+       "value": 16.0,
+       "deviation": 3.0
+      },
+      {
+       "route": "/platform/code-review",
+       "value": 16.0,
+       "deviation": 3.0
+      },
+      {
+       "route": "/platform/code-review",
+       "value": 16.0,
+       "deviation": 3.0
+      },
+      {
+       "route": "/platform/white-box",
+       "value": 16.0,
+       "deviation": 3.0
+      },
+      {
+       "route": "/platform/white-box",
+       "value": 16.0,
+       "deviation": 3.0
+      }
+     ]
+    },
+    "button radius": {
+     "label": "button radius",
+     "median": 2.0,
+     "spread": 18.0,
+     "values": [
+      [
+       "/platform",
+       2.0
+      ],
+      [
+       "/platform",
+       2.0
+      ],
+      [
+       "/platform",
+       2.0
+      ],
+      [
+       "/platform",
+       2.0
+      ],
+      [
+       "/platform",
+       2.0
+      ],
+      [
+       "/platform",
+       2.0
+      ],
+      [
+       "/platform",
+       2.0
+      ],
+      [
+       "/platform",
+       2.0
+      ],
+      [
+       "/platform/agents",
+       2.0
+      ],
+      [
+       "/platform/agents",
+       2.0
+      ],
+      [
+       "/platform/agents",
+       2.0
+      ],
+      [
+       "/platform/agents",
+       20.0
+      ],
+      [
+       "/platform/agents",
+       20.0
+      ],
+      [
+       "/platform/agents",
+       2.0
+      ],
+      [
+       "/platform/agents",
+       2.0
+      ],
+      [
+       "/platform/agents",
+       2.0
+      ],
+      [
+       "/platform/black-box",
+       2.0
+      ],
+      [
+       "/platform/black-box",
+       2.0
+      ],
+      [
+       "/platform/black-box",
+       2.0
+      ],
+      [
+       "/platform/black-box",
+       20.0
+      ],
+      [
+       "/platform/black-box",
+       20.0
+      ],
+      [
+       "/platform/black-box",
+       2.0
+      ],
+      [
+       "/platform/black-box",
+       2.0
+      ],
+      [
+       "/platform/black-box",
+       2.0
+      ],
+      [
+       "/platform/cloud",
+       2.0
+      ],
+      [
+       "/platform/cloud",
+       2.0
+      ],
+      [
+       "/platform/cloud",
+       2.0
+      ],
+      [
+       "/platform/cloud",
+       20.0
+      ],
+      [
+       "/platform/cloud",
+       20.0
+      ],
+      [
+       "/platform/cloud",
+       2.0
+      ],
+      [
+       "/platform/cloud",
+       2.0
+      ],
+      [
+       "/platform/cloud",
+       2.0
+      ],
+      [
+       "/platform/code-review",
+       2.0
+      ],
+      [
+       "/platform/code-review",
+       2.0
+      ],
+      [
+       "/platform/code-review",
+       2.0
+      ],
+      [
+       "/platform/code-review",
+       20.0
+      ],
+      [
+       "/platform/code-review",
+       20.0
+      ],
+      [
+       "/platform/code-review",
+       2.0
+      ],
+      [
+       "/platform/code-review",
+       2.0
+      ],
+      [
+       "/platform/code-review",
+       2.0
+      ],
+      [
+       "/platform/white-box",
+       2.0
+      ],
+      [
+       "/platform/white-box",
+       2.0
+      ],
+      [
+       "/platform/white-box",
+       2.0
+      ],
+      [
+       "/platform/white-box",
+       20.0
+      ],
+      [
+       "/platform/white-box",
+       20.0
+      ],
+      [
+       "/platform/white-box",
+       2.0
+      ],
+      [
+       "/platform/white-box",
+       2.0
+      ],
+      [
+       "/platform/white-box",
+       2.0
+      ]
+     ],
+     "outliers": [
+      {
+       "route": "/platform/agents",
+       "value": 20.0,
+       "deviation": 18.0
+      },
+      {
+       "route": "/platform/agents",
+       "value": 20.0,
+       "deviation": 18.0
+      },
+      {
+       "route": "/platform/black-box",
+       "value": 20.0,
+       "deviation": 18.0
+      },
+      {
+       "route": "/platform/black-box",
+       "value": 20.0,
+       "deviation": 18.0
+      },
+      {
+       "route": "/platform/cloud",
+       "value": 20.0,
+       "deviation": 18.0
+      },
+      {
+       "route": "/platform/cloud",
+       "value": 20.0,
+       "deviation": 18.0
+      },
+      {
+       "route": "/platform/code-review",
+       "value": 20.0,
+       "deviation": 18.0
+      },
+      {
+       "route": "/platform/code-review",
+       "value": 20.0,
+       "deviation": 18.0
+      },
+      {
+       "route": "/platform/white-box",
+       "value": 20.0,
+       "deviation": 18.0
+      },
+      {
+       "route": "/platform/white-box",
+       "value": 20.0,
+       "deviation": 18.0
+      }
+     ]
+    },
+    "container width": {
+     "label": "container width",
+     "median": 864.0,
+     "spread": 806,
+     "values": [
+      [
+       "/platform",
+       1440
+      ],
+      [
+       "/platform/agents",
+       634
+      ],
+      [
+       "/platform/black-box",
+       1440
+      ],
+      [
+       "/platform/cloud",
+       864
+      ],
+      [
+       "/platform/code-review",
+       634
+      ],
+      [
+       "/platform/white-box",
+       864
+      ]
+     ],
+     "outliers": [
+      {
+       "route": "/platform",
+       "value": 1440,
+       "deviation": 576.0
+      },
+      {
+       "route": "/platform/agents",
+       "value": 634,
+       "deviation": -230.0
+      },
+      {
+       "route": "/platform/black-box",
+       "value": 1440,
+       "deviation": 576.0
+      },
+      {
+       "route": "/platform/code-review",
+       "value": 634,
+       "deviation": -230.0
+      }
+     ]
+    },
+    "header height": {
+     "label": "header height",
+     "median": 65.0,
+     "spread": 0.0,
+     "values": [
+      [
+       "/platform",
+       65.0
+      ],
+      [
+       "/platform/agents",
+       65.0
+      ],
+      [
+       "/platform/black-box",
+       65.0
+      ],
+      [
+       "/platform/cloud",
+       65.0
+      ],
+      [
+       "/platform/code-review",
+       65.0
+      ],
+      [
+       "/platform/white-box",
+       65.0
+      ]
+     ],
+     "outliers": []
+    }
+   },
+   "solutions": {
+    "button padTop": {
+     "label": "button padTop",
+     "median": 13.0,
+     "spread": 13.0,
+     "values": [
+      [
+       "/solutions",
+       10.0
+      ],
+      [
+       "/solutions",
+       13.0
+      ],
+      [
+       "/solutions",
+       13.0
+      ],
+      [
+       "/solutions",
+       13.0
+      ],
+      [
+       "/solutions",
+       13.0
+      ],
+      [
+       "/solutions",
+       13.0
+      ],
+      [
+       "/solutions",
+       13.0
+      ],
+      [
+       "/solutions",
+       13.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       10.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       13.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       13.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       0.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       0.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       13.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       13.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       13.0
+      ],
+      [
+       "/solutions/enterprise",
+       10.0
+      ],
+      [
+       "/solutions/enterprise",
+       13.0
+      ],
+      [
+       "/solutions/enterprise",
+       13.0
+      ],
+      [
+       "/solutions/enterprise",
+       0.0
+      ],
+      [
+       "/solutions/enterprise",
+       0.0
+      ],
+      [
+       "/solutions/enterprise",
+       13.0
+      ],
+      [
+       "/solutions/enterprise",
+       13.0
+      ],
+      [
+       "/solutions/enterprise",
+       13.0
+      ],
+      [
+       "/solutions/security-teams",
+       10.0
+      ],
+      [
+       "/solutions/security-teams",
+       13.0
+      ],
+      [
+       "/solutions/security-teams",
+       13.0
+      ],
+      [
+       "/solutions/security-teams",
+       0.0
+      ],
+      [
+       "/solutions/security-teams",
+       0.0
+      ],
+      [
+       "/solutions/security-teams",
+       13.0
+      ],
+      [
+       "/solutions/security-teams",
+       13.0
+      ],
+      [
+       "/solutions/security-teams",
+       13.0
+      ],
+      [
+       "/solutions/startups",
+       10.0
+      ],
+      [
+       "/solutions/startups",
+       13.0
+      ],
+      [
+       "/solutions/startups",
+       13.0
+      ],
+      [
+       "/solutions/startups",
+       0.0
+      ],
+      [
+       "/solutions/startups",
+       0.0
+      ],
+      [
+       "/solutions/startups",
+       13.0
+      ],
+      [
+       "/solutions/startups",
+       13.0
+      ],
+      [
+       "/solutions/startups",
+       13.0
+      ]
+     ],
+     "outliers": [
+      {
+       "route": "/solutions/engineering-teams",
+       "value": 0.0,
+       "deviation": -13.0
+      },
+      {
+       "route": "/solutions/engineering-teams",
+       "value": 0.0,
+       "deviation": -13.0
+      },
+      {
+       "route": "/solutions/enterprise",
+       "value": 0.0,
+       "deviation": -13.0
+      },
+      {
+       "route": "/solutions/enterprise",
+       "value": 0.0,
+       "deviation": -13.0
+      },
+      {
+       "route": "/solutions/security-teams",
+       "value": 0.0,
+       "deviation": -13.0
+      },
+      {
+       "route": "/solutions/security-teams",
+       "value": 0.0,
+       "deviation": -13.0
+      },
+      {
+       "route": "/solutions/startups",
+       "value": 0.0,
+       "deviation": -13.0
+      },
+      {
+       "route": "/solutions/startups",
+       "value": 0.0,
+       "deviation": -13.0
+      }
+     ]
+    },
+    "button padLeft": {
+     "label": "button padLeft",
+     "median": 22.0,
+     "spread": 6.0,
+     "values": [
+      [
+       "/solutions",
+       16.0
+      ],
+      [
+       "/solutions",
+       22.0
+      ],
+      [
+       "/solutions",
+       22.0
+      ],
+      [
+       "/solutions",
+       22.0
+      ],
+      [
+       "/solutions",
+       22.0
+      ],
+      [
+       "/solutions",
+       22.0
+      ],
+      [
+       "/solutions",
+       22.0
+      ],
+      [
+       "/solutions",
+       22.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       16.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       22.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       22.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       18.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       18.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       22.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       22.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       22.0
+      ],
+      [
+       "/solutions/enterprise",
+       16.0
+      ],
+      [
+       "/solutions/enterprise",
+       22.0
+      ],
+      [
+       "/solutions/enterprise",
+       22.0
+      ],
+      [
+       "/solutions/enterprise",
+       18.0
+      ],
+      [
+       "/solutions/enterprise",
+       18.0
+      ],
+      [
+       "/solutions/enterprise",
+       22.0
+      ],
+      [
+       "/solutions/enterprise",
+       22.0
+      ],
+      [
+       "/solutions/enterprise",
+       22.0
+      ],
+      [
+       "/solutions/security-teams",
+       16.0
+      ],
+      [
+       "/solutions/security-teams",
+       22.0
+      ],
+      [
+       "/solutions/security-teams",
+       22.0
+      ],
+      [
+       "/solutions/security-teams",
+       18.0
+      ],
+      [
+       "/solutions/security-teams",
+       18.0
+      ],
+      [
+       "/solutions/security-teams",
+       22.0
+      ],
+      [
+       "/solutions/security-teams",
+       22.0
+      ],
+      [
+       "/solutions/security-teams",
+       22.0
+      ],
+      [
+       "/solutions/startups",
+       16.0
+      ],
+      [
+       "/solutions/startups",
+       22.0
+      ],
+      [
+       "/solutions/startups",
+       22.0
+      ],
+      [
+       "/solutions/startups",
+       18.0
+      ],
+      [
+       "/solutions/startups",
+       18.0
+      ],
+      [
+       "/solutions/startups",
+       22.0
+      ],
+      [
+       "/solutions/startups",
+       22.0
+      ],
+      [
+       "/solutions/startups",
+       22.0
+      ]
+     ],
+     "outliers": [
+      {
+       "route": "/solutions",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/solutions/engineering-teams",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/solutions/enterprise",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/solutions/security-teams",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/solutions/startups",
+       "value": 16.0,
+       "deviation": -6.0
+      }
+     ]
+    },
+    "button fontSize": {
+     "label": "button fontSize",
+     "median": 13.0,
+     "spread": 4.0,
+     "values": [
+      [
+       "/solutions",
+       12.0
+      ],
+      [
+       "/solutions",
+       13.0
+      ],
+      [
+       "/solutions",
+       13.0
+      ],
+      [
+       "/solutions",
+       13.0
+      ],
+      [
+       "/solutions",
+       13.0
+      ],
+      [
+       "/solutions",
+       13.0
+      ],
+      [
+       "/solutions",
+       13.0
+      ],
+      [
+       "/solutions",
+       13.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       12.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       13.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       13.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       16.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       16.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       13.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       13.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       13.0
+      ],
+      [
+       "/solutions/enterprise",
+       12.0
+      ],
+      [
+       "/solutions/enterprise",
+       13.0
+      ],
+      [
+       "/solutions/enterprise",
+       13.0
+      ],
+      [
+       "/solutions/enterprise",
+       16.0
+      ],
+      [
+       "/solutions/enterprise",
+       16.0
+      ],
+      [
+       "/solutions/enterprise",
+       13.0
+      ],
+      [
+       "/solutions/enterprise",
+       13.0
+      ],
+      [
+       "/solutions/enterprise",
+       13.0
+      ],
+      [
+       "/solutions/security-teams",
+       12.0
+      ],
+      [
+       "/solutions/security-teams",
+       13.0
+      ],
+      [
+       "/solutions/security-teams",
+       13.0
+      ],
+      [
+       "/solutions/security-teams",
+       16.0
+      ],
+      [
+       "/solutions/security-teams",
+       16.0
+      ],
+      [
+       "/solutions/security-teams",
+       13.0
+      ],
+      [
+       "/solutions/security-teams",
+       13.0
+      ],
+      [
+       "/solutions/security-teams",
+       13.0
+      ],
+      [
+       "/solutions/startups",
+       12.0
+      ],
+      [
+       "/solutions/startups",
+       13.0
+      ],
+      [
+       "/solutions/startups",
+       13.0
+      ],
+      [
+       "/solutions/startups",
+       16.0
+      ],
+      [
+       "/solutions/startups",
+       16.0
+      ],
+      [
+       "/solutions/startups",
+       13.0
+      ],
+      [
+       "/solutions/startups",
+       13.0
+      ],
+      [
+       "/solutions/startups",
+       13.0
+      ]
+     ],
+     "outliers": [
+      {
+       "route": "/solutions/engineering-teams",
+       "value": 16.0,
+       "deviation": 3.0
+      },
+      {
+       "route": "/solutions/engineering-teams",
+       "value": 16.0,
+       "deviation": 3.0
+      },
+      {
+       "route": "/solutions/enterprise",
+       "value": 16.0,
+       "deviation": 3.0
+      },
+      {
+       "route": "/solutions/enterprise",
+       "value": 16.0,
+       "deviation": 3.0
+      },
+      {
+       "route": "/solutions/security-teams",
+       "value": 16.0,
+       "deviation": 3.0
+      },
+      {
+       "route": "/solutions/security-teams",
+       "value": 16.0,
+       "deviation": 3.0
+      },
+      {
+       "route": "/solutions/startups",
+       "value": 16.0,
+       "deviation": 3.0
+      },
+      {
+       "route": "/solutions/startups",
+       "value": 16.0,
+       "deviation": 3.0
+      }
+     ]
+    },
+    "button radius": {
+     "label": "button radius",
+     "median": 2.0,
+     "spread": 18.0,
+     "values": [
+      [
+       "/solutions",
+       2.0
+      ],
+      [
+       "/solutions",
+       2.0
+      ],
+      [
+       "/solutions",
+       2.0
+      ],
+      [
+       "/solutions",
+       2.0
+      ],
+      [
+       "/solutions",
+       2.0
+      ],
+      [
+       "/solutions",
+       2.0
+      ],
+      [
+       "/solutions",
+       2.0
+      ],
+      [
+       "/solutions",
+       2.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       2.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       2.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       2.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       20.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       20.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       2.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       2.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       2.0
+      ],
+      [
+       "/solutions/enterprise",
+       2.0
+      ],
+      [
+       "/solutions/enterprise",
+       2.0
+      ],
+      [
+       "/solutions/enterprise",
+       2.0
+      ],
+      [
+       "/solutions/enterprise",
+       20.0
+      ],
+      [
+       "/solutions/enterprise",
+       20.0
+      ],
+      [
+       "/solutions/enterprise",
+       2.0
+      ],
+      [
+       "/solutions/enterprise",
+       2.0
+      ],
+      [
+       "/solutions/enterprise",
+       2.0
+      ],
+      [
+       "/solutions/security-teams",
+       2.0
+      ],
+      [
+       "/solutions/security-teams",
+       2.0
+      ],
+      [
+       "/solutions/security-teams",
+       2.0
+      ],
+      [
+       "/solutions/security-teams",
+       20.0
+      ],
+      [
+       "/solutions/security-teams",
+       20.0
+      ],
+      [
+       "/solutions/security-teams",
+       2.0
+      ],
+      [
+       "/solutions/security-teams",
+       2.0
+      ],
+      [
+       "/solutions/security-teams",
+       2.0
+      ],
+      [
+       "/solutions/startups",
+       2.0
+      ],
+      [
+       "/solutions/startups",
+       2.0
+      ],
+      [
+       "/solutions/startups",
+       2.0
+      ],
+      [
+       "/solutions/startups",
+       20.0
+      ],
+      [
+       "/solutions/startups",
+       20.0
+      ],
+      [
+       "/solutions/startups",
+       2.0
+      ],
+      [
+       "/solutions/startups",
+       2.0
+      ],
+      [
+       "/solutions/startups",
+       2.0
+      ]
+     ],
+     "outliers": [
+      {
+       "route": "/solutions/engineering-teams",
+       "value": 20.0,
+       "deviation": 18.0
+      },
+      {
+       "route": "/solutions/engineering-teams",
+       "value": 20.0,
+       "deviation": 18.0
+      },
+      {
+       "route": "/solutions/enterprise",
+       "value": 20.0,
+       "deviation": 18.0
+      },
+      {
+       "route": "/solutions/enterprise",
+       "value": 20.0,
+       "deviation": 18.0
+      },
+      {
+       "route": "/solutions/security-teams",
+       "value": 20.0,
+       "deviation": 18.0
+      },
+      {
+       "route": "/solutions/security-teams",
+       "value": 20.0,
+       "deviation": 18.0
+      },
+      {
+       "route": "/solutions/startups",
+       "value": 20.0,
+       "deviation": 18.0
+      },
+      {
+       "route": "/solutions/startups",
+       "value": 20.0,
+       "deviation": 18.0
+      }
+     ]
+    },
+    "container width": {
+     "label": "container width",
+     "median": 662,
+     "spread": 618,
+     "values": [
+      [
+       "/solutions",
+       1280
+      ],
+      [
+       "/solutions/engineering-teams",
+       662
+      ],
+      [
+       "/solutions/enterprise",
+       662
+      ],
+      [
+       "/solutions/security-teams",
+       662
+      ],
+      [
+       "/solutions/startups",
+       662
+      ]
+     ],
+     "outliers": [
+      {
+       "route": "/solutions",
+       "value": 1280,
+       "deviation": 618
+      }
+     ]
+    },
+    "header height": {
+     "label": "header height",
+     "median": 65.0,
+     "spread": 0.0,
+     "values": [
+      [
+       "/solutions",
+       65.0
+      ],
+      [
+       "/solutions/engineering-teams",
+       65.0
+      ],
+      [
+       "/solutions/enterprise",
+       65.0
+      ],
+      [
+       "/solutions/security-teams",
+       65.0
+      ],
+      [
+       "/solutions/startups",
+       65.0
+      ]
+     ],
+     "outliers": []
+    }
+   },
+   "writing": {
+    "button padTop": {
+     "label": "button padTop",
+     "median": 13.0,
+     "spread": 3.0,
+     "values": [
+      [
+       "/writing",
+       10.0
+      ],
+      [
+       "/writing",
+       13.0
+      ],
+      [
+       "/writing",
+       13.0
+      ],
+      [
+       "/writing",
+       13.0
+      ],
+      [
+       "/writing",
+       13.0
+      ],
+      [
+       "/writing",
+       10.0
+      ],
+      [
+       "/writing",
+       10.0
+      ],
+      [
+       "/writing",
+       10.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       10.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       13.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       13.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       13.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       13.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       13.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       10.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       10.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       10.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       13.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       13.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       13.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       13.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       13.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       10.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       10.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       10.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       13.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       13.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       13.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       13.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       13.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       10.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       10.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       10.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       13.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       13.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       13.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       13.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       13.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       10.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       10.0
+      ]
+     ],
+     "outliers": []
+    },
+    "button padLeft": {
+     "label": "button padLeft",
+     "median": 22.0,
+     "spread": 6.0,
+     "values": [
+      [
+       "/writing",
+       16.0
+      ],
+      [
+       "/writing",
+       22.0
+      ],
+      [
+       "/writing",
+       22.0
+      ],
+      [
+       "/writing",
+       22.0
+      ],
+      [
+       "/writing",
+       22.0
+      ],
+      [
+       "/writing",
+       16.0
+      ],
+      [
+       "/writing",
+       16.0
+      ],
+      [
+       "/writing",
+       16.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       16.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       22.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       22.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       22.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       22.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       22.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       16.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       16.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       16.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       22.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       22.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       22.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       22.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       22.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       16.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       16.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       16.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       22.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       22.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       22.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       22.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       22.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       16.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       16.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       16.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       22.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       22.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       22.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       22.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       22.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       16.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       16.0
+      ]
+     ],
+     "outliers": [
+      {
+       "route": "/writing",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/writing",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/writing",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/writing",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/writing/anatomy-of-an-idor",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/writing/anatomy-of-an-idor",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/writing/anatomy-of-an-idor",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/writing/dependency-confusion",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/writing/dependency-confusion",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/writing/dependency-confusion",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/writing/ssrf-the-door-to-your-cloud",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/writing/ssrf-the-door-to-your-cloud",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/writing/ssrf-the-door-to-your-cloud",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/writing/the-offensive-turn",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/writing/the-offensive-turn",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/writing/the-offensive-turn",
+       "value": 16.0,
+       "deviation": -6.0
+      }
+     ]
+    },
+    "button fontSize": {
+     "label": "button fontSize",
+     "median": 13.0,
+     "spread": 1.0,
+     "values": [
+      [
+       "/writing",
+       12.0
+      ],
+      [
+       "/writing",
+       13.0
+      ],
+      [
+       "/writing",
+       13.0
+      ],
+      [
+       "/writing",
+       13.0
+      ],
+      [
+       "/writing",
+       13.0
+      ],
+      [
+       "/writing",
+       12.0
+      ],
+      [
+       "/writing",
+       12.0
+      ],
+      [
+       "/writing",
+       12.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       12.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       13.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       13.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       13.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       13.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       13.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       12.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       12.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       12.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       13.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       13.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       13.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       13.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       13.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       12.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       12.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       12.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       13.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       13.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       13.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       13.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       13.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       12.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       12.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       12.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       13.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       13.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       13.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       13.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       13.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       12.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       12.0
+      ]
+     ],
+     "outliers": []
+    },
+    "button radius": {
+     "label": "button radius",
+     "median": 2.0,
+     "spread": 0.0,
+     "values": [
+      [
+       "/writing",
+       2.0
+      ],
+      [
+       "/writing",
+       2.0
+      ],
+      [
+       "/writing",
+       2.0
+      ],
+      [
+       "/writing",
+       2.0
+      ],
+      [
+       "/writing",
+       2.0
+      ],
+      [
+       "/writing",
+       2.0
+      ],
+      [
+       "/writing",
+       2.0
+      ],
+      [
+       "/writing",
+       2.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       2.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       2.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       2.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       2.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       2.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       2.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       2.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       2.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       2.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       2.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       2.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       2.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       2.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       2.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       2.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       2.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       2.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       2.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       2.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       2.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       2.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       2.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       2.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       2.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       2.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       2.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       2.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       2.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       2.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       2.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       2.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       2.0
+      ]
+     ],
+     "outliers": []
+    },
+    "container width": {
+     "label": "container width",
+     "median": 670,
+     "spread": 610,
+     "values": [
+      [
+       "/writing",
+       1280
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       670
+      ],
+      [
+       "/writing/dependency-confusion",
+       670
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       670
+      ],
+      [
+       "/writing/the-offensive-turn",
+       670
+      ]
+     ],
+     "outliers": [
+      {
+       "route": "/writing",
+       "value": 1280,
+       "deviation": 610
+      }
+     ]
+    },
+    "header height": {
+     "label": "header height",
+     "median": 65.0,
+     "spread": 0.0,
+     "values": [
+      [
+       "/writing",
+       65.0
+      ],
+      [
+       "/writing/anatomy-of-an-idor",
+       65.0
+      ],
+      [
+       "/writing/dependency-confusion",
+       65.0
+      ],
+      [
+       "/writing/ssrf-the-door-to-your-cloud",
+       65.0
+      ],
+      [
+       "/writing/the-offensive-turn",
+       65.0
+      ]
+     ],
+     "outliers": []
+    }
+   },
+   "guides": {
+    "button padTop": {
+     "label": "button padTop",
+     "median": 13.0,
+     "spread": 3.0,
+     "values": [
+      [
+       "/guides",
+       10.0
+      ],
+      [
+       "/guides",
+       13.0
+      ],
+      [
+       "/guides",
+       13.0
+      ],
+      [
+       "/guides",
+       13.0
+      ],
+      [
+       "/guides",
+       13.0
+      ],
+      [
+       "/guides",
+       13.0
+      ],
+      [
+       "/guides",
+       13.0
+      ],
+      [
+       "/guides",
+       10.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       10.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       13.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       13.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       13.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       13.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       13.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       10.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       10.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       10.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       13.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       13.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       13.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       13.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       13.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       10.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       10.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       10.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       13.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       13.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       13.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       13.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       13.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       10.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       10.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       10.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       13.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       13.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       13.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       13.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       13.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       10.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       10.0
+      ]
+     ],
+     "outliers": []
+    },
+    "button padLeft": {
+     "label": "button padLeft",
+     "median": 22.0,
+     "spread": 6.0,
+     "values": [
+      [
+       "/guides",
+       16.0
+      ],
+      [
+       "/guides",
+       22.0
+      ],
+      [
+       "/guides",
+       22.0
+      ],
+      [
+       "/guides",
+       22.0
+      ],
+      [
+       "/guides",
+       22.0
+      ],
+      [
+       "/guides",
+       22.0
+      ],
+      [
+       "/guides",
+       22.0
+      ],
+      [
+       "/guides",
+       16.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       16.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       22.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       22.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       22.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       22.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       22.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       16.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       16.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       16.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       22.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       22.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       22.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       22.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       22.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       16.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       16.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       16.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       22.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       22.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       22.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       22.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       22.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       16.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       16.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       16.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       22.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       22.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       22.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       22.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       22.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       16.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       16.0
+      ]
+     ],
+     "outliers": [
+      {
+       "route": "/guides",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/guides",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/guides/ai-penetration-testing",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/guides/ai-penetration-testing",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/guides/ai-penetration-testing",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/guides/choosing-an-ai-pentest-vendor",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/guides/choosing-an-ai-pentest-vendor",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/guides/choosing-an-ai-pentest-vendor",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/guides/cloud-attack-paths",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/guides/cloud-attack-paths",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/guides/cloud-attack-paths",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/guides/continuous-pentesting",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/guides/continuous-pentesting",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/guides/continuous-pentesting",
+       "value": 16.0,
+       "deviation": -6.0
+      }
+     ]
+    },
+    "button fontSize": {
+     "label": "button fontSize",
+     "median": 13.0,
+     "spread": 1.0,
+     "values": [
+      [
+       "/guides",
+       12.0
+      ],
+      [
+       "/guides",
+       13.0
+      ],
+      [
+       "/guides",
+       13.0
+      ],
+      [
+       "/guides",
+       13.0
+      ],
+      [
+       "/guides",
+       13.0
+      ],
+      [
+       "/guides",
+       13.0
+      ],
+      [
+       "/guides",
+       13.0
+      ],
+      [
+       "/guides",
+       12.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       12.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       13.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       13.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       13.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       13.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       13.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       12.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       12.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       12.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       13.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       13.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       13.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       13.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       13.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       12.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       12.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       12.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       13.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       13.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       13.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       13.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       13.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       12.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       12.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       12.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       13.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       13.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       13.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       13.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       13.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       12.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       12.0
+      ]
+     ],
+     "outliers": []
+    },
+    "button radius": {
+     "label": "button radius",
+     "median": 2.0,
+     "spread": 0.0,
+     "values": [
+      [
+       "/guides",
+       2.0
+      ],
+      [
+       "/guides",
+       2.0
+      ],
+      [
+       "/guides",
+       2.0
+      ],
+      [
+       "/guides",
+       2.0
+      ],
+      [
+       "/guides",
+       2.0
+      ],
+      [
+       "/guides",
+       2.0
+      ],
+      [
+       "/guides",
+       2.0
+      ],
+      [
+       "/guides",
+       2.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       2.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       2.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       2.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       2.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       2.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       2.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       2.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       2.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       2.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       2.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       2.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       2.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       2.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       2.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       2.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       2.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       2.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       2.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       2.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       2.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       2.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       2.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       2.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       2.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       2.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       2.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       2.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       2.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       2.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       2.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       2.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       2.0
+      ]
+     ],
+     "outliers": []
+    },
+    "container width": {
+     "label": "container width",
+     "median": 638,
+     "spread": 642,
+     "values": [
+      [
+       "/guides",
+       1280
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       638
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       638
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       638
+      ],
+      [
+       "/guides/continuous-pentesting",
+       638
+      ]
+     ],
+     "outliers": [
+      {
+       "route": "/guides",
+       "value": 1280,
+       "deviation": 642
+      }
+     ]
+    },
+    "header height": {
+     "label": "header height",
+     "median": 65.0,
+     "spread": 0.0,
+     "values": [
+      [
+       "/guides",
+       65.0
+      ],
+      [
+       "/guides/ai-penetration-testing",
+       65.0
+      ],
+      [
+       "/guides/choosing-an-ai-pentest-vendor",
+       65.0
+      ],
+      [
+       "/guides/cloud-attack-paths",
+       65.0
+      ],
+      [
+       "/guides/continuous-pentesting",
+       65.0
+      ]
+     ],
+     "outliers": []
+    }
+   },
+   "legal": {
+    "button padTop": {
+     "label": "button padTop",
+     "median": 11.5,
+     "spread": 3.0,
+     "values": [
+      [
+       "/legal/privacy",
+       10.0
+      ],
+      [
+       "/legal/privacy",
+       13.0
+      ],
+      [
+       "/legal/privacy",
+       13.0
+      ],
+      [
+       "/legal/privacy",
+       13.0
+      ],
+      [
+       "/legal/privacy",
+       13.0
+      ],
+      [
+       "/legal/privacy",
+       10.0
+      ],
+      [
+       "/legal/privacy",
+       10.0
+      ],
+      [
+       "/legal/privacy",
+       10.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       10.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       13.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       13.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       13.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       13.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       10.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       10.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       10.0
+      ],
+      [
+       "/legal/terms",
+       10.0
+      ],
+      [
+       "/legal/terms",
+       13.0
+      ],
+      [
+       "/legal/terms",
+       13.0
+      ],
+      [
+       "/legal/terms",
+       13.0
+      ],
+      [
+       "/legal/terms",
+       13.0
+      ],
+      [
+       "/legal/terms",
+       10.0
+      ],
+      [
+       "/legal/terms",
+       10.0
+      ],
+      [
+       "/legal/terms",
+       10.0
+      ]
+     ],
+     "outliers": []
+    },
+    "button padLeft": {
+     "label": "button padLeft",
+     "median": 19.0,
+     "spread": 6.0,
+     "values": [
+      [
+       "/legal/privacy",
+       16.0
+      ],
+      [
+       "/legal/privacy",
+       22.0
+      ],
+      [
+       "/legal/privacy",
+       22.0
+      ],
+      [
+       "/legal/privacy",
+       22.0
+      ],
+      [
+       "/legal/privacy",
+       22.0
+      ],
+      [
+       "/legal/privacy",
+       16.0
+      ],
+      [
+       "/legal/privacy",
+       16.0
+      ],
+      [
+       "/legal/privacy",
+       16.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       16.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       22.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       22.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       22.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       22.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       16.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       16.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       16.0
+      ],
+      [
+       "/legal/terms",
+       16.0
+      ],
+      [
+       "/legal/terms",
+       22.0
+      ],
+      [
+       "/legal/terms",
+       22.0
+      ],
+      [
+       "/legal/terms",
+       22.0
+      ],
+      [
+       "/legal/terms",
+       22.0
+      ],
+      [
+       "/legal/terms",
+       16.0
+      ],
+      [
+       "/legal/terms",
+       16.0
+      ],
+      [
+       "/legal/terms",
+       16.0
+      ]
+     ],
+     "outliers": []
+    },
+    "button fontSize": {
+     "label": "button fontSize",
+     "median": 12.5,
+     "spread": 1.0,
+     "values": [
+      [
+       "/legal/privacy",
+       12.0
+      ],
+      [
+       "/legal/privacy",
+       13.0
+      ],
+      [
+       "/legal/privacy",
+       13.0
+      ],
+      [
+       "/legal/privacy",
+       13.0
+      ],
+      [
+       "/legal/privacy",
+       13.0
+      ],
+      [
+       "/legal/privacy",
+       12.0
+      ],
+      [
+       "/legal/privacy",
+       12.0
+      ],
+      [
+       "/legal/privacy",
+       12.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       12.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       13.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       13.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       13.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       13.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       12.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       12.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       12.0
+      ],
+      [
+       "/legal/terms",
+       12.0
+      ],
+      [
+       "/legal/terms",
+       13.0
+      ],
+      [
+       "/legal/terms",
+       13.0
+      ],
+      [
+       "/legal/terms",
+       13.0
+      ],
+      [
+       "/legal/terms",
+       13.0
+      ],
+      [
+       "/legal/terms",
+       12.0
+      ],
+      [
+       "/legal/terms",
+       12.0
+      ],
+      [
+       "/legal/terms",
+       12.0
+      ]
+     ],
+     "outliers": []
+    },
+    "button radius": {
+     "label": "button radius",
+     "median": 2.0,
+     "spread": 0.0,
+     "values": [
+      [
+       "/legal/privacy",
+       2.0
+      ],
+      [
+       "/legal/privacy",
+       2.0
+      ],
+      [
+       "/legal/privacy",
+       2.0
+      ],
+      [
+       "/legal/privacy",
+       2.0
+      ],
+      [
+       "/legal/privacy",
+       2.0
+      ],
+      [
+       "/legal/privacy",
+       2.0
+      ],
+      [
+       "/legal/privacy",
+       2.0
+      ],
+      [
+       "/legal/privacy",
+       2.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       2.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       2.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       2.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       2.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       2.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       2.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       2.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       2.0
+      ],
+      [
+       "/legal/terms",
+       2.0
+      ],
+      [
+       "/legal/terms",
+       2.0
+      ],
+      [
+       "/legal/terms",
+       2.0
+      ],
+      [
+       "/legal/terms",
+       2.0
+      ],
+      [
+       "/legal/terms",
+       2.0
+      ],
+      [
+       "/legal/terms",
+       2.0
+      ],
+      [
+       "/legal/terms",
+       2.0
+      ],
+      [
+       "/legal/terms",
+       2.0
+      ]
+     ],
+     "outliers": []
+    },
+    "container width": {
+     "label": "container width",
+     "median": 896,
+     "spread": 0,
+     "values": [
+      [
+       "/legal/privacy",
+       896
+      ],
+      [
+       "/legal/responsible-disclosure",
+       896
+      ],
+      [
+       "/legal/terms",
+       896
+      ]
+     ],
+     "outliers": []
+    },
+    "header height": {
+     "label": "header height",
+     "median": 65.0,
+     "spread": 0.0,
+     "values": [
+      [
+       "/legal/privacy",
+       65.0
+      ],
+      [
+       "/legal/responsible-disclosure",
+       65.0
+      ],
+      [
+       "/legal/terms",
+       65.0
+      ]
+     ],
+     "outliers": []
+    }
+   },
+   "other": {
+    "button padTop": {
+     "label": "button padTop",
+     "median": 13.0,
+     "spread": 13.0,
+     "values": [
+      [
+       "/about",
+       10.0
+      ],
+      [
+       "/about",
+       13.0
+      ],
+      [
+       "/about",
+       13.0
+      ],
+      [
+       "/about",
+       13.0
+      ],
+      [
+       "/about",
+       13.0
+      ],
+      [
+       "/about",
+       13.0
+      ],
+      [
+       "/about",
+       13.0
+      ],
+      [
+       "/about",
+       13.0
+      ],
+      [
+       "/contact",
+       10.0
+      ],
+      [
+       "/contact",
+       13.0
+      ],
+      [
+       "/contact",
+       13.0
+      ],
+      [
+       "/contact",
+       13.0
+      ],
+      [
+       "/contact",
+       13.0
+      ],
+      [
+       "/contact",
+       13.0
+      ],
+      [
+       "/contact",
+       10.0
+      ],
+      [
+       "/contact",
+       10.0
+      ],
+      [
+       "/security",
+       10.0
+      ],
+      [
+       "/security",
+       13.0
+      ],
+      [
+       "/security",
+       13.0
+      ],
+      [
+       "/security",
+       13.0
+      ],
+      [
+       "/security",
+       13.0
+      ],
+      [
+       "/security",
+       13.0
+      ],
+      [
+       "/security",
+       13.0
+      ],
+      [
+       "/security",
+       13.0
+      ],
+      [
+       "/status",
+       10.0
+      ],
+      [
+       "/status",
+       13.0
+      ],
+      [
+       "/status",
+       13.0
+      ],
+      [
+       "/status",
+       13.0
+      ],
+      [
+       "/status",
+       13.0
+      ],
+      [
+       "/status",
+       13.0
+      ],
+      [
+       "/status",
+       13.0
+      ],
+      [
+       "/status",
+       13.0
+      ],
+      [
+       "/how-it-works",
+       10.0
+      ],
+      [
+       "/how-it-works",
+       13.0
+      ],
+      [
+       "/how-it-works",
+       13.0
+      ],
+      [
+       "/how-it-works",
+       0.0
+      ],
+      [
+       "/how-it-works",
+       13.0
+      ],
+      [
+       "/how-it-works",
+       13.0
+      ],
+      [
+       "/how-it-works",
+       13.0
+      ],
+      [
+       "/how-it-works",
+       13.0
+      ],
+      [
+       "/report",
+       10.0
+      ],
+      [
+       "/report",
+       13.0
+      ],
+      [
+       "/report",
+       13.0
+      ],
+      [
+       "/report",
+       4.0
+      ],
+      [
+       "/report",
+       4.0
+      ],
+      [
+       "/report",
+       4.0
+      ],
+      [
+       "/report",
+       4.0
+      ],
+      [
+       "/report",
+       4.0
+      ]
+     ],
+     "outliers": [
+      {
+       "route": "/how-it-works",
+       "value": 0.0,
+       "deviation": -13.0
+      },
+      {
+       "route": "/report",
+       "value": 4.0,
+       "deviation": -9.0
+      },
+      {
+       "route": "/report",
+       "value": 4.0,
+       "deviation": -9.0
+      },
+      {
+       "route": "/report",
+       "value": 4.0,
+       "deviation": -9.0
+      },
+      {
+       "route": "/report",
+       "value": 4.0,
+       "deviation": -9.0
+      },
+      {
+       "route": "/report",
+       "value": 4.0,
+       "deviation": -9.0
+      }
+     ]
+    },
+    "button padLeft": {
+     "label": "button padLeft",
+     "median": 22.0,
+     "spread": 14.0,
+     "values": [
+      [
+       "/about",
+       16.0
+      ],
+      [
+       "/about",
+       22.0
+      ],
+      [
+       "/about",
+       22.0
+      ],
+      [
+       "/about",
+       22.0
+      ],
+      [
+       "/about",
+       22.0
+      ],
+      [
+       "/about",
+       22.0
+      ],
+      [
+       "/about",
+       22.0
+      ],
+      [
+       "/about",
+       22.0
+      ],
+      [
+       "/contact",
+       16.0
+      ],
+      [
+       "/contact",
+       22.0
+      ],
+      [
+       "/contact",
+       22.0
+      ],
+      [
+       "/contact",
+       22.0
+      ],
+      [
+       "/contact",
+       22.0
+      ],
+      [
+       "/contact",
+       22.0
+      ],
+      [
+       "/contact",
+       16.0
+      ],
+      [
+       "/contact",
+       16.0
+      ],
+      [
+       "/security",
+       16.0
+      ],
+      [
+       "/security",
+       22.0
+      ],
+      [
+       "/security",
+       22.0
+      ],
+      [
+       "/security",
+       22.0
+      ],
+      [
+       "/security",
+       22.0
+      ],
+      [
+       "/security",
+       22.0
+      ],
+      [
+       "/security",
+       22.0
+      ],
+      [
+       "/security",
+       22.0
+      ],
+      [
+       "/status",
+       16.0
+      ],
+      [
+       "/status",
+       22.0
+      ],
+      [
+       "/status",
+       22.0
+      ],
+      [
+       "/status",
+       22.0
+      ],
+      [
+       "/status",
+       22.0
+      ],
+      [
+       "/status",
+       22.0
+      ],
+      [
+       "/status",
+       22.0
+      ],
+      [
+       "/status",
+       22.0
+      ],
+      [
+       "/how-it-works",
+       16.0
+      ],
+      [
+       "/how-it-works",
+       22.0
+      ],
+      [
+       "/how-it-works",
+       22.0
+      ],
+      [
+       "/how-it-works",
+       18.0
+      ],
+      [
+       "/how-it-works",
+       22.0
+      ],
+      [
+       "/how-it-works",
+       22.0
+      ],
+      [
+       "/how-it-works",
+       22.0
+      ],
+      [
+       "/how-it-works",
+       22.0
+      ],
+      [
+       "/report",
+       16.0
+      ],
+      [
+       "/report",
+       22.0
+      ],
+      [
+       "/report",
+       22.0
+      ],
+      [
+       "/report",
+       10.0
+      ],
+      [
+       "/report",
+       10.0
+      ],
+      [
+       "/report",
+       8.0
+      ],
+      [
+       "/report",
+       8.0
+      ],
+      [
+       "/report",
+       8.0
+      ]
+     ],
+     "outliers": [
+      {
+       "route": "/about",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/contact",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/contact",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/contact",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/security",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/status",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/how-it-works",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/report",
+       "value": 16.0,
+       "deviation": -6.0
+      },
+      {
+       "route": "/report",
+       "value": 10.0,
+       "deviation": -12.0
+      },
+      {
+       "route": "/report",
+       "value": 10.0,
+       "deviation": -12.0
+      },
+      {
+       "route": "/report",
+       "value": 8.0,
+       "deviation": -14.0
+      },
+      {
+       "route": "/report",
+       "value": 8.0,
+       "deviation": -14.0
+      },
+      {
+       "route": "/report",
+       "value": 8.0,
+       "deviation": -14.0
+      }
+     ]
+    },
+    "button fontSize": {
+     "label": "button fontSize",
+     "median": 13.0,
+     "spread": 7.0,
+     "values": [
+      [
+       "/about",
+       12.0
+      ],
+      [
+       "/about",
+       13.0
+      ],
+      [
+       "/about",
+       13.0
+      ],
+      [
+       "/about",
+       13.0
+      ],
+      [
+       "/about",
+       13.0
+      ],
+      [
+       "/about",
+       13.0
+      ],
+      [
+       "/about",
+       13.0
+      ],
+      [
+       "/about",
+       13.0
+      ],
+      [
+       "/contact",
+       12.0
+      ],
+      [
+       "/contact",
+       13.0
+      ],
+      [
+       "/contact",
+       13.0
+      ],
+      [
+       "/contact",
+       13.0
+      ],
+      [
+       "/contact",
+       13.0
+      ],
+      [
+       "/contact",
+       13.0
+      ],
+      [
+       "/contact",
+       12.0
+      ],
+      [
+       "/contact",
+       12.0
+      ],
+      [
+       "/security",
+       12.0
+      ],
+      [
+       "/security",
+       13.0
+      ],
+      [
+       "/security",
+       13.0
+      ],
+      [
+       "/security",
+       13.0
+      ],
+      [
+       "/security",
+       13.0
+      ],
+      [
+       "/security",
+       13.0
+      ],
+      [
+       "/security",
+       13.0
+      ],
+      [
+       "/security",
+       13.0
+      ],
+      [
+       "/status",
+       12.0
+      ],
+      [
+       "/status",
+       13.0
+      ],
+      [
+       "/status",
+       13.0
+      ],
+      [
+       "/status",
+       13.0
+      ],
+      [
+       "/status",
+       13.0
+      ],
+      [
+       "/status",
+       13.0
+      ],
+      [
+       "/status",
+       13.0
+      ],
+      [
+       "/status",
+       13.0
+      ],
+      [
+       "/how-it-works",
+       12.0
+      ],
+      [
+       "/how-it-works",
+       13.0
+      ],
+      [
+       "/how-it-works",
+       13.0
+      ],
+      [
+       "/how-it-works",
+       16.0
+      ],
+      [
+       "/how-it-works",
+       13.0
+      ],
+      [
+       "/how-it-works",
+       13.0
+      ],
+      [
+       "/how-it-works",
+       13.0
+      ],
+      [
+       "/how-it-works",
+       13.0
+      ],
+      [
+       "/report",
+       12.0
+      ],
+      [
+       "/report",
+       13.0
+      ],
+      [
+       "/report",
+       13.0
+      ],
+      [
+       "/report",
+       9.0
+      ],
+      [
+       "/report",
+       9.0
+      ],
+      [
+       "/report",
+       9.0
+      ],
+      [
+       "/report",
+       9.0
+      ],
+      [
+       "/report",
+       9.0
+      ]
+     ],
+     "outliers": [
+      {
+       "route": "/how-it-works",
+       "value": 16.0,
+       "deviation": 3.0
+      },
+      {
+       "route": "/report",
+       "value": 9.0,
+       "deviation": -4.0
+      },
+      {
+       "route": "/report",
+       "value": 9.0,
+       "deviation": -4.0
+      },
+      {
+       "route": "/report",
+       "value": 9.0,
+       "deviation": -4.0
+      },
+      {
+       "route": "/report",
+       "value": 9.0,
+       "deviation": -4.0
+      },
+      {
+       "route": "/report",
+       "value": 9.0,
+       "deviation": -4.0
+      }
+     ]
+    },
+    "button radius": {
+     "label": "button radius",
+     "median": 2.0,
+     "spread": 18.0,
+     "values": [
+      [
+       "/about",
+       2.0
+      ],
+      [
+       "/about",
+       2.0
+      ],
+      [
+       "/about",
+       2.0
+      ],
+      [
+       "/about",
+       2.0
+      ],
+      [
+       "/about",
+       2.0
+      ],
+      [
+       "/about",
+       2.0
+      ],
+      [
+       "/about",
+       2.0
+      ],
+      [
+       "/about",
+       2.0
+      ],
+      [
+       "/contact",
+       2.0
+      ],
+      [
+       "/contact",
+       2.0
+      ],
+      [
+       "/contact",
+       2.0
+      ],
+      [
+       "/contact",
+       2.0
+      ],
+      [
+       "/contact",
+       2.0
+      ],
+      [
+       "/contact",
+       2.0
+      ],
+      [
+       "/contact",
+       2.0
+      ],
+      [
+       "/contact",
+       2.0
+      ],
+      [
+       "/security",
+       2.0
+      ],
+      [
+       "/security",
+       2.0
+      ],
+      [
+       "/security",
+       2.0
+      ],
+      [
+       "/security",
+       2.0
+      ],
+      [
+       "/security",
+       2.0
+      ],
+      [
+       "/security",
+       2.0
+      ],
+      [
+       "/security",
+       2.0
+      ],
+      [
+       "/security",
+       2.0
+      ],
+      [
+       "/status",
+       2.0
+      ],
+      [
+       "/status",
+       2.0
+      ],
+      [
+       "/status",
+       2.0
+      ],
+      [
+       "/status",
+       2.0
+      ],
+      [
+       "/status",
+       2.0
+      ],
+      [
+       "/status",
+       2.0
+      ],
+      [
+       "/status",
+       2.0
+      ],
+      [
+       "/status",
+       2.0
+      ],
+      [
+       "/how-it-works",
+       2.0
+      ],
+      [
+       "/how-it-works",
+       2.0
+      ],
+      [
+       "/how-it-works",
+       2.0
+      ],
+      [
+       "/how-it-works",
+       20.0
+      ],
+      [
+       "/how-it-works",
+       2.0
+      ],
+      [
+       "/how-it-works",
+       2.0
+      ],
+      [
+       "/how-it-works",
+       2.0
+      ],
+      [
+       "/how-it-works",
+       2.0
+      ],
+      [
+       "/report",
+       2.0
+      ],
+      [
+       "/report",
+       2.0
+      ],
+      [
+       "/report",
+       2.0
+      ],
+      [
+       "/report",
+       2.0
+      ],
+      [
+       "/report",
+       2.0
+      ],
+      [
+       "/report",
+       2.0
+      ],
+      [
+       "/report",
+       2.0
+      ],
+      [
+       "/report",
+       2.0
+      ]
+     ],
+     "outliers": [
+      {
+       "route": "/how-it-works",
+       "value": 20.0,
+       "deviation": 18.0
+      }
+     ]
+    },
+    "container width": {
+     "label": "container width",
+     "median": 1280.0,
+     "spread": 544,
+     "values": [
+      [
+       "/about",
+       1280
+      ],
+      [
+       "/contact",
+       896
+      ],
+      [
+       "/security",
+       1280
+      ],
+      [
+       "/status",
+       1280
+      ],
+      [
+       "/how-it-works",
+       1440
+      ],
+      [
+       "/report",
+       1280
+      ]
+     ],
+     "outliers": [
+      {
+       "route": "/contact",
+       "value": 896,
+       "deviation": -384.0
+      },
+      {
+       "route": "/how-it-works",
+       "value": 1440,
+       "deviation": 160.0
+      }
+     ]
+    },
+    "header height": {
+     "label": "header height",
+     "median": 65.0,
+     "spread": 0.0,
+     "values": [
+      [
+       "/about",
+       65.0
+      ],
+      [
+       "/contact",
+       65.0
+      ],
+      [
+       "/security",
+       65.0
+      ],
+      [
+       "/status",
+       65.0
+      ],
+      [
+       "/how-it-works",
+       65.0
+      ],
+      [
+       "/report",
+       65.0
+      ]
+     ],
+     "outliers": []
+    }
+   }
+  },
+  "h1_all": [],
+  "bg_sequences": {
+   "home": {
+    "/": [
+     "rgb(12, 13, 16)",
+     "rgb(244, 244, 245)",
+     "rgb(12, 13, 16)",
+     "rgb(244, 244, 245)",
+     "rgb(12, 13, 16)",
+     "rgb(250, 250, 250)",
+     "rgb(241, 241, 243)"
+    ]
+   },
+   "platform": {
+    "/platform": [
+     "rgb(12, 13, 16)",
+     "rgb(250, 250, 250)",
+     "rgb(244, 244, 245)",
+     "rgb(12, 13, 16)",
+     "rgb(244, 244, 245)",
+     "rgb(244, 244, 245)",
+     "rgb(250, 250, 250)",
+     "rgb(12, 13, 16)"
+    ],
+    "/platform/agents": [
+     "rgb(250, 250, 250)",
+     "rgb(250, 250, 250)",
+     "rgb(244, 244, 245)",
+     "rgb(12, 13, 16)",
+     "rgb(244, 244, 245)",
+     "rgb(244, 244, 245)",
+     "rgb(250, 250, 250)",
+     "rgb(12, 13, 16)"
+    ],
+    "/platform/black-box": [
+     "rgb(12, 13, 16)",
+     "rgb(244, 244, 245)",
+     "rgba(0, 0, 0, 0)",
+     "rgba(0, 0, 0, 0)",
+     "rgba(0, 0, 0, 0)",
+     "rgb(250, 250, 250)",
+     "rgb(244, 244, 245)",
+     "rgb(12, 13, 16)"
+    ],
+    "/platform/cloud": [
+     "rgb(250, 250, 250)",
+     "rgb(244, 244, 245)",
+     "rgba(0, 0, 0, 0)",
+     "rgba(0, 0, 0, 0)",
+     "rgba(0, 0, 0, 0)",
+     "rgb(250, 250, 250)",
+     "rgb(244, 244, 245)",
+     "rgb(12, 13, 16)"
+    ],
+    "/platform/code-review": [
+     "rgb(250, 250, 250)",
+     "rgb(244, 244, 245)",
+     "rgba(0, 0, 0, 0)",
+     "rgba(0, 0, 0, 0)",
+     "rgba(0, 0, 0, 0)",
+     "rgb(250, 250, 250)",
+     "rgb(244, 244, 245)",
+     "rgb(12, 13, 16)"
+    ],
+    "/platform/white-box": [
+     "rgb(250, 250, 250)",
+     "rgb(244, 244, 245)",
+     "rgba(0, 0, 0, 0)",
+     "rgba(0, 0, 0, 0)",
+     "rgba(0, 0, 0, 0)",
+     "rgb(250, 250, 250)",
+     "rgb(244, 244, 245)",
+     "rgb(12, 13, 16)"
+    ]
+   },
+   "solutions": {
+    "/solutions": [
+     "rgba(0, 0, 0, 0)",
+     "rgb(250, 250, 250)",
+     "rgb(244, 244, 245)",
+     "rgb(12, 13, 16)"
+    ],
+    "/solutions/engineering-teams": [
+     "rgb(250, 250, 250)",
+     "rgb(250, 250, 250)",
+     "rgb(250, 250, 250)",
+     "rgb(244, 244, 245)",
+     "rgb(12, 13, 16)",
+     "rgb(250, 250, 250)",
+     "rgb(12, 13, 16)"
+    ],
+    "/solutions/enterprise": [
+     "rgb(250, 250, 250)",
+     "rgb(250, 250, 250)",
+     "rgb(250, 250, 250)",
+     "rgb(244, 244, 245)",
+     "rgb(12, 13, 16)",
+     "rgb(12, 13, 16)",
+     "rgb(250, 250, 250)",
+     "rgb(12, 13, 16)"
+    ],
+    "/solutions/security-teams": [
+     "rgb(250, 250, 250)",
+     "rgb(250, 250, 250)",
+     "rgb(250, 250, 250)",
+     "rgb(244, 244, 245)",
+     "rgb(12, 13, 16)",
+     "rgb(250, 250, 250)",
+     "rgb(12, 13, 16)"
+    ],
+    "/solutions/startups": [
+     "rgb(250, 250, 250)",
+     "rgb(250, 250, 250)",
+     "rgb(250, 250, 250)",
+     "rgb(244, 244, 245)",
+     "rgb(12, 13, 16)",
+     "rgb(250, 250, 250)",
+     "rgb(12, 13, 16)"
+    ]
+   },
+   "writing": {
+    "/writing": [
+     "rgb(250, 250, 250)",
+     "rgb(250, 250, 250)"
+    ],
+    "/writing/anatomy-of-an-idor": [
+     "rgb(250, 250, 250)"
+    ],
+    "/writing/dependency-confusion": [
+     "rgb(250, 250, 250)"
+    ],
+    "/writing/ssrf-the-door-to-your-cloud": [
+     "rgb(250, 250, 250)"
+    ],
+    "/writing/the-offensive-turn": [
+     "rgb(250, 250, 250)"
+    ]
+   },
+   "guides": {
+    "/guides": [
+     "rgba(0, 0, 0, 0)",
+     "rgb(250, 250, 250)"
+    ],
+    "/guides/ai-penetration-testing": [
+     "rgb(250, 250, 250)"
+    ],
+    "/guides/choosing-an-ai-pentest-vendor": [
+     "rgb(250, 250, 250)"
+    ],
+    "/guides/cloud-attack-paths": [
+     "rgb(250, 250, 250)"
+    ],
+    "/guides/continuous-pentesting": [
+     "rgb(250, 250, 250)"
+    ]
+   },
+   "legal": {
+    "/legal/privacy": [
+     "rgba(0, 0, 0, 0)",
+     "rgb(250, 250, 250)"
+    ],
+    "/legal/responsible-disclosure": [
+     "rgba(0, 0, 0, 0)",
+     "rgb(250, 250, 250)"
+    ],
+    "/legal/terms": [
+     "rgba(0, 0, 0, 0)",
+     "rgb(250, 250, 250)"
+    ]
+   },
+   "other": {
+    "/about": [
+     "rgb(250, 250, 250)",
+     "rgb(250, 250, 250)",
+     "rgb(250, 250, 250)",
+     "rgb(250, 250, 250)",
+     "rgb(244, 244, 245)",
+     "rgb(250, 250, 250)",
+     "rgb(12, 13, 16)"
+    ],
+    "/contact": [
+     "rgba(0, 0, 0, 0)",
+     "rgb(250, 250, 250)"
+    ],
+    "/security": [
+     "rgb(250, 250, 250)",
+     "rgb(250, 250, 250)",
+     "rgb(244, 244, 245)",
+     "rgb(12, 13, 16)",
+     "rgb(250, 250, 250)",
+     "rgb(12, 13, 16)"
+    ],
+    "/status": [
+     "rgba(0, 0, 0, 0)",
+     "rgb(250, 250, 250)",
+     "rgb(250, 250, 250)",
+     "rgb(244, 244, 245)",
+     "rgb(12, 13, 16)"
+    ],
+    "/how-it-works": [
+     "rgb(31, 31, 36)",
+     "rgb(250, 250, 250)",
+     "rgba(0, 0, 0, 0)",
+     "rgba(0, 0, 0, 0)",
+     "rgba(0, 0, 0, 0)",
+     "rgba(0, 0, 0, 0)",
+     "rgba(0, 0, 0, 0)",
+     "rgb(244, 244, 245)"
+    ],
+    "/report": [
+     "rgba(0, 0, 0, 0)",
+     "rgb(244, 244, 245)",
+     "rgba(0, 0, 0, 0)",
+     "rgba(0, 0, 0, 0)",
+     "rgba(0, 0, 0, 0)",
+     "rgb(12, 13, 16)",
+     "rgba(0, 0, 0, 0)",
+     "rgba(0, 0, 0, 0)"
+    ]
+   }
+  },
+  "findings": [
+   {
+    "family": "global",
+    "metric": "h1.fontSize",
+    "route": "/platform",
+    "value": 90.0,
+    "site_median": 64.0,
+    "tolerance": 8,
+    "severity": "P2",
+    "note": "h1 90.0px vs site median 64.0px"
+   },
+   {
+    "family": "global",
+    "metric": "h1.fontSize",
+    "route": "/platform/agents",
+    "value": 90.0,
+    "site_median": 64.0,
+    "tolerance": 8,
+    "severity": "P2",
+    "note": "h1 90.0px vs site median 64.0px"
+   },
+   {
+    "family": "global",
+    "metric": "h1.fontSize",
+    "route": "/platform/black-box",
+    "value": 90.0,
+    "site_median": 64.0,
+    "tolerance": 8,
+    "severity": "P2",
+    "note": "h1 90.0px vs site median 64.0px"
+   },
+   {
+    "family": "global",
+    "metric": "h1.fontSize",
+    "route": "/platform/cloud",
+    "value": 90.0,
+    "site_median": 64.0,
+    "tolerance": 8,
+    "severity": "P2",
+    "note": "h1 90.0px vs site median 64.0px"
+   },
+   {
+    "family": "global",
+    "metric": "h1.fontSize",
+    "route": "/platform/code-review",
+    "value": 90.0,
+    "site_median": 64.0,
+    "tolerance": 8,
+    "severity": "P2",
+    "note": "h1 90.0px vs site median 64.0px"
+   },
+   {
+    "family": "global",
+    "metric": "h1.fontSize",
+    "route": "/platform/white-box",
+    "value": 90.0,
+    "site_median": 64.0,
+    "tolerance": 8,
+    "severity": "P2",
+    "note": "h1 90.0px vs site median 64.0px"
+   },
+   {
+    "family": "global",
+    "metric": "h1.fontSize",
+    "route": "/writing",
+    "value": 74.88,
+    "site_median": 64.0,
+    "tolerance": 8,
+    "severity": "P2",
+    "note": "h1 74.88px vs site median 64.0px"
+   },
+   {
+    "family": "global",
+    "metric": "h1.fontSize",
+    "route": "/writing/anatomy-of-an-idor",
+    "value": 54.4,
+    "site_median": 64.0,
+    "tolerance": 8,
+    "severity": "P2",
+    "note": "h1 54.4px vs site median 64.0px"
+   },
+   {
+    "family": "global",
+    "metric": "h1.fontSize",
+    "route": "/writing/dependency-confusion",
+    "value": 54.4,
+    "site_median": 64.0,
+    "tolerance": 8,
+    "severity": "P2",
+    "note": "h1 54.4px vs site median 64.0px"
+   },
+   {
+    "family": "global",
+    "metric": "h1.fontSize",
+    "route": "/writing/ssrf-the-door-to-your-cloud",
+    "value": 54.4,
+    "site_median": 64.0,
+    "tolerance": 8,
+    "severity": "P2",
+    "note": "h1 54.4px vs site median 64.0px"
+   },
+   {
+    "family": "global",
+    "metric": "h1.fontSize",
+    "route": "/writing/the-offensive-turn",
+    "value": 54.4,
+    "site_median": 64.0,
+    "tolerance": 8,
+    "severity": "P2",
+    "note": "h1 54.4px vs site median 64.0px"
+   },
+   {
+    "family": "global",
+    "metric": "h1.fontSize",
+    "route": "/guides/ai-penetration-testing",
+    "value": 54.4,
+    "site_median": 64.0,
+    "tolerance": 8,
+    "severity": "P2",
+    "note": "h1 54.4px vs site median 64.0px"
+   },
+   {
+    "family": "global",
+    "metric": "h1.fontSize",
+    "route": "/guides/choosing-an-ai-pentest-vendor",
+    "value": 54.4,
+    "site_median": 64.0,
+    "tolerance": 8,
+    "severity": "P2",
+    "note": "h1 54.4px vs site median 64.0px"
+   },
+   {
+    "family": "global",
+    "metric": "h1.fontSize",
+    "route": "/guides/cloud-attack-paths",
+    "value": 54.4,
+    "site_median": 64.0,
+    "tolerance": 8,
+    "severity": "P2",
+    "note": "h1 54.4px vs site median 64.0px"
+   },
+   {
+    "family": "global",
+    "metric": "h1.fontSize",
+    "route": "/guides/continuous-pentesting",
+    "value": 54.4,
+    "site_median": 64.0,
+    "tolerance": 8,
+    "severity": "P2",
+    "note": "h1 54.4px vs site median 64.0px"
+   },
+   {
+    "family": "global",
+    "metric": "h1.fontSize",
+    "route": "/legal/privacy",
+    "value": 48.96,
+    "site_median": 64.0,
+    "tolerance": 8,
+    "severity": "P2",
+    "note": "h1 48.96px vs site median 64.0px"
+   },
+   {
+    "family": "global",
+    "metric": "h1.fontSize",
+    "route": "/legal/responsible-disclosure",
+    "value": 48.96,
+    "site_median": 64.0,
+    "tolerance": 8,
+    "severity": "P2",
+    "note": "h1 48.96px vs site median 64.0px"
+   },
+   {
+    "family": "global",
+    "metric": "h1.fontSize",
+    "route": "/legal/terms",
+    "value": 48.96,
+    "site_median": 64.0,
+    "tolerance": 8,
+    "severity": "P2",
+    "note": "h1 48.96px vs site median 64.0px"
+   },
+   {
+    "family": "global",
+    "metric": "h1.fontSize",
+    "route": "/security",
+    "value": 51.84,
+    "site_median": 64.0,
+    "tolerance": 8,
+    "severity": "P2",
+    "note": "h1 51.84px vs site median 64.0px"
+   },
+   {
+    "family": "global",
+    "metric": "h1.fontSize",
+    "route": "/how-it-works",
+    "value": 90.0,
+    "site_median": 64.0,
+    "tolerance": 8,
+    "severity": "P2",
+    "note": "h1 90.0px vs site median 64.0px"
+   },
+   {
+    "family": "global",
+    "metric": "h1.fontSize",
+    "route": "/report",
+    "value": 51.84,
+    "site_median": 64.0,
+    "tolerance": 8,
+    "severity": "P2",
+    "note": "h1 51.84px vs site median 64.0px"
+   },
+   {
+    "family": "home",
+    "metric": "button padTop",
+    "route": "/",
+    "value": 0.0,
+    "family_median": 13.0,
+    "tolerance": 4,
+    "deviation": -13.0
+   },
+   {
+    "family": "home",
+    "metric": "button padTop",
+    "route": "/",
+    "value": 0.0,
+    "family_median": 13.0,
+    "tolerance": 4,
+    "deviation": -13.0
+   },
+   {
+    "family": "home",
+    "metric": "button padLeft",
+    "route": "/",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "home",
+    "metric": "button fontSize",
+    "route": "/",
+    "value": 16.0,
+    "family_median": 13.0,
+    "tolerance": 2,
+    "deviation": 3.0
+   },
+   {
+    "family": "home",
+    "metric": "button fontSize",
+    "route": "/",
+    "value": 16.0,
+    "family_median": 13.0,
+    "tolerance": 2,
+    "deviation": 3.0
+   },
+   {
+    "family": "home",
+    "metric": "button radius",
+    "route": "/",
+    "value": 20.0,
+    "family_median": 2.0,
+    "tolerance": 2,
+    "deviation": 18.0
+   },
+   {
+    "family": "home",
+    "metric": "button radius",
+    "route": "/",
+    "value": 20.0,
+    "family_median": 2.0,
+    "tolerance": 2,
+    "deviation": 18.0
+   },
+   {
+    "family": "platform",
+    "metric": "button padTop",
+    "route": "/platform/agents",
+    "value": 0.0,
+    "family_median": 13.0,
+    "tolerance": 4,
+    "deviation": -13.0
+   },
+   {
+    "family": "platform",
+    "metric": "button padTop",
+    "route": "/platform/agents",
+    "value": 0.0,
+    "family_median": 13.0,
+    "tolerance": 4,
+    "deviation": -13.0
+   },
+   {
+    "family": "platform",
+    "metric": "button padTop",
+    "route": "/platform/black-box",
+    "value": 0.0,
+    "family_median": 13.0,
+    "tolerance": 4,
+    "deviation": -13.0
+   },
+   {
+    "family": "platform",
+    "metric": "button padTop",
+    "route": "/platform/black-box",
+    "value": 0.0,
+    "family_median": 13.0,
+    "tolerance": 4,
+    "deviation": -13.0
+   },
+   {
+    "family": "platform",
+    "metric": "button padTop",
+    "route": "/platform/cloud",
+    "value": 0.0,
+    "family_median": 13.0,
+    "tolerance": 4,
+    "deviation": -13.0
+   },
+   {
+    "family": "platform",
+    "metric": "button padTop",
+    "route": "/platform/cloud",
+    "value": 0.0,
+    "family_median": 13.0,
+    "tolerance": 4,
+    "deviation": -13.0
+   },
+   {
+    "family": "platform",
+    "metric": "button padTop",
+    "route": "/platform/code-review",
+    "value": 0.0,
+    "family_median": 13.0,
+    "tolerance": 4,
+    "deviation": -13.0
+   },
+   {
+    "family": "platform",
+    "metric": "button padTop",
+    "route": "/platform/code-review",
+    "value": 0.0,
+    "family_median": 13.0,
+    "tolerance": 4,
+    "deviation": -13.0
+   },
+   {
+    "family": "platform",
+    "metric": "button padTop",
+    "route": "/platform/white-box",
+    "value": 0.0,
+    "family_median": 13.0,
+    "tolerance": 4,
+    "deviation": -13.0
+   },
+   {
+    "family": "platform",
+    "metric": "button padTop",
+    "route": "/platform/white-box",
+    "value": 0.0,
+    "family_median": 13.0,
+    "tolerance": 4,
+    "deviation": -13.0
+   },
+   {
+    "family": "platform",
+    "metric": "button padLeft",
+    "route": "/platform",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "platform",
+    "metric": "button padLeft",
+    "route": "/platform/agents",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "platform",
+    "metric": "button padLeft",
+    "route": "/platform/black-box",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "platform",
+    "metric": "button padLeft",
+    "route": "/platform/cloud",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "platform",
+    "metric": "button padLeft",
+    "route": "/platform/code-review",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "platform",
+    "metric": "button padLeft",
+    "route": "/platform/white-box",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "platform",
+    "metric": "button fontSize",
+    "route": "/platform/agents",
+    "value": 16.0,
+    "family_median": 13.0,
+    "tolerance": 2,
+    "deviation": 3.0
+   },
+   {
+    "family": "platform",
+    "metric": "button fontSize",
+    "route": "/platform/agents",
+    "value": 16.0,
+    "family_median": 13.0,
+    "tolerance": 2,
+    "deviation": 3.0
+   },
+   {
+    "family": "platform",
+    "metric": "button fontSize",
+    "route": "/platform/black-box",
+    "value": 16.0,
+    "family_median": 13.0,
+    "tolerance": 2,
+    "deviation": 3.0
+   },
+   {
+    "family": "platform",
+    "metric": "button fontSize",
+    "route": "/platform/black-box",
+    "value": 16.0,
+    "family_median": 13.0,
+    "tolerance": 2,
+    "deviation": 3.0
+   },
+   {
+    "family": "platform",
+    "metric": "button fontSize",
+    "route": "/platform/cloud",
+    "value": 16.0,
+    "family_median": 13.0,
+    "tolerance": 2,
+    "deviation": 3.0
+   },
+   {
+    "family": "platform",
+    "metric": "button fontSize",
+    "route": "/platform/cloud",
+    "value": 16.0,
+    "family_median": 13.0,
+    "tolerance": 2,
+    "deviation": 3.0
+   },
+   {
+    "family": "platform",
+    "metric": "button fontSize",
+    "route": "/platform/code-review",
+    "value": 16.0,
+    "family_median": 13.0,
+    "tolerance": 2,
+    "deviation": 3.0
+   },
+   {
+    "family": "platform",
+    "metric": "button fontSize",
+    "route": "/platform/code-review",
+    "value": 16.0,
+    "family_median": 13.0,
+    "tolerance": 2,
+    "deviation": 3.0
+   },
+   {
+    "family": "platform",
+    "metric": "button fontSize",
+    "route": "/platform/white-box",
+    "value": 16.0,
+    "family_median": 13.0,
+    "tolerance": 2,
+    "deviation": 3.0
+   },
+   {
+    "family": "platform",
+    "metric": "button fontSize",
+    "route": "/platform/white-box",
+    "value": 16.0,
+    "family_median": 13.0,
+    "tolerance": 2,
+    "deviation": 3.0
+   },
+   {
+    "family": "platform",
+    "metric": "button radius",
+    "route": "/platform/agents",
+    "value": 20.0,
+    "family_median": 2.0,
+    "tolerance": 2,
+    "deviation": 18.0
+   },
+   {
+    "family": "platform",
+    "metric": "button radius",
+    "route": "/platform/agents",
+    "value": 20.0,
+    "family_median": 2.0,
+    "tolerance": 2,
+    "deviation": 18.0
+   },
+   {
+    "family": "platform",
+    "metric": "button radius",
+    "route": "/platform/black-box",
+    "value": 20.0,
+    "family_median": 2.0,
+    "tolerance": 2,
+    "deviation": 18.0
+   },
+   {
+    "family": "platform",
+    "metric": "button radius",
+    "route": "/platform/black-box",
+    "value": 20.0,
+    "family_median": 2.0,
+    "tolerance": 2,
+    "deviation": 18.0
+   },
+   {
+    "family": "platform",
+    "metric": "button radius",
+    "route": "/platform/cloud",
+    "value": 20.0,
+    "family_median": 2.0,
+    "tolerance": 2,
+    "deviation": 18.0
+   },
+   {
+    "family": "platform",
+    "metric": "button radius",
+    "route": "/platform/cloud",
+    "value": 20.0,
+    "family_median": 2.0,
+    "tolerance": 2,
+    "deviation": 18.0
+   },
+   {
+    "family": "platform",
+    "metric": "button radius",
+    "route": "/platform/code-review",
+    "value": 20.0,
+    "family_median": 2.0,
+    "tolerance": 2,
+    "deviation": 18.0
+   },
+   {
+    "family": "platform",
+    "metric": "button radius",
+    "route": "/platform/code-review",
+    "value": 20.0,
+    "family_median": 2.0,
+    "tolerance": 2,
+    "deviation": 18.0
+   },
+   {
+    "family": "platform",
+    "metric": "button radius",
+    "route": "/platform/white-box",
+    "value": 20.0,
+    "family_median": 2.0,
+    "tolerance": 2,
+    "deviation": 18.0
+   },
+   {
+    "family": "platform",
+    "metric": "button radius",
+    "route": "/platform/white-box",
+    "value": 20.0,
+    "family_median": 2.0,
+    "tolerance": 2,
+    "deviation": 18.0
+   },
+   {
+    "family": "platform",
+    "metric": "container width",
+    "route": "/platform",
+    "value": 1440,
+    "family_median": 864.0,
+    "tolerance": 16,
+    "deviation": 576.0
+   },
+   {
+    "family": "platform",
+    "metric": "container width",
+    "route": "/platform/agents",
+    "value": 634,
+    "family_median": 864.0,
+    "tolerance": 16,
+    "deviation": -230.0
+   },
+   {
+    "family": "platform",
+    "metric": "container width",
+    "route": "/platform/black-box",
+    "value": 1440,
+    "family_median": 864.0,
+    "tolerance": 16,
+    "deviation": 576.0
+   },
+   {
+    "family": "platform",
+    "metric": "container width",
+    "route": "/platform/code-review",
+    "value": 634,
+    "family_median": 864.0,
+    "tolerance": 16,
+    "deviation": -230.0
+   },
+   {
+    "family": "solutions",
+    "metric": "button padTop",
+    "route": "/solutions/engineering-teams",
+    "value": 0.0,
+    "family_median": 13.0,
+    "tolerance": 4,
+    "deviation": -13.0
+   },
+   {
+    "family": "solutions",
+    "metric": "button padTop",
+    "route": "/solutions/engineering-teams",
+    "value": 0.0,
+    "family_median": 13.0,
+    "tolerance": 4,
+    "deviation": -13.0
+   },
+   {
+    "family": "solutions",
+    "metric": "button padTop",
+    "route": "/solutions/enterprise",
+    "value": 0.0,
+    "family_median": 13.0,
+    "tolerance": 4,
+    "deviation": -13.0
+   },
+   {
+    "family": "solutions",
+    "metric": "button padTop",
+    "route": "/solutions/enterprise",
+    "value": 0.0,
+    "family_median": 13.0,
+    "tolerance": 4,
+    "deviation": -13.0
+   },
+   {
+    "family": "solutions",
+    "metric": "button padTop",
+    "route": "/solutions/security-teams",
+    "value": 0.0,
+    "family_median": 13.0,
+    "tolerance": 4,
+    "deviation": -13.0
+   },
+   {
+    "family": "solutions",
+    "metric": "button padTop",
+    "route": "/solutions/security-teams",
+    "value": 0.0,
+    "family_median": 13.0,
+    "tolerance": 4,
+    "deviation": -13.0
+   },
+   {
+    "family": "solutions",
+    "metric": "button padTop",
+    "route": "/solutions/startups",
+    "value": 0.0,
+    "family_median": 13.0,
+    "tolerance": 4,
+    "deviation": -13.0
+   },
+   {
+    "family": "solutions",
+    "metric": "button padTop",
+    "route": "/solutions/startups",
+    "value": 0.0,
+    "family_median": 13.0,
+    "tolerance": 4,
+    "deviation": -13.0
+   },
+   {
+    "family": "solutions",
+    "metric": "button padLeft",
+    "route": "/solutions",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "solutions",
+    "metric": "button padLeft",
+    "route": "/solutions/engineering-teams",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "solutions",
+    "metric": "button padLeft",
+    "route": "/solutions/enterprise",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "solutions",
+    "metric": "button padLeft",
+    "route": "/solutions/security-teams",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "solutions",
+    "metric": "button padLeft",
+    "route": "/solutions/startups",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "solutions",
+    "metric": "button fontSize",
+    "route": "/solutions/engineering-teams",
+    "value": 16.0,
+    "family_median": 13.0,
+    "tolerance": 2,
+    "deviation": 3.0
+   },
+   {
+    "family": "solutions",
+    "metric": "button fontSize",
+    "route": "/solutions/engineering-teams",
+    "value": 16.0,
+    "family_median": 13.0,
+    "tolerance": 2,
+    "deviation": 3.0
+   },
+   {
+    "family": "solutions",
+    "metric": "button fontSize",
+    "route": "/solutions/enterprise",
+    "value": 16.0,
+    "family_median": 13.0,
+    "tolerance": 2,
+    "deviation": 3.0
+   },
+   {
+    "family": "solutions",
+    "metric": "button fontSize",
+    "route": "/solutions/enterprise",
+    "value": 16.0,
+    "family_median": 13.0,
+    "tolerance": 2,
+    "deviation": 3.0
+   },
+   {
+    "family": "solutions",
+    "metric": "button fontSize",
+    "route": "/solutions/security-teams",
+    "value": 16.0,
+    "family_median": 13.0,
+    "tolerance": 2,
+    "deviation": 3.0
+   },
+   {
+    "family": "solutions",
+    "metric": "button fontSize",
+    "route": "/solutions/security-teams",
+    "value": 16.0,
+    "family_median": 13.0,
+    "tolerance": 2,
+    "deviation": 3.0
+   },
+   {
+    "family": "solutions",
+    "metric": "button fontSize",
+    "route": "/solutions/startups",
+    "value": 16.0,
+    "family_median": 13.0,
+    "tolerance": 2,
+    "deviation": 3.0
+   },
+   {
+    "family": "solutions",
+    "metric": "button fontSize",
+    "route": "/solutions/startups",
+    "value": 16.0,
+    "family_median": 13.0,
+    "tolerance": 2,
+    "deviation": 3.0
+   },
+   {
+    "family": "solutions",
+    "metric": "button radius",
+    "route": "/solutions/engineering-teams",
+    "value": 20.0,
+    "family_median": 2.0,
+    "tolerance": 2,
+    "deviation": 18.0
+   },
+   {
+    "family": "solutions",
+    "metric": "button radius",
+    "route": "/solutions/engineering-teams",
+    "value": 20.0,
+    "family_median": 2.0,
+    "tolerance": 2,
+    "deviation": 18.0
+   },
+   {
+    "family": "solutions",
+    "metric": "button radius",
+    "route": "/solutions/enterprise",
+    "value": 20.0,
+    "family_median": 2.0,
+    "tolerance": 2,
+    "deviation": 18.0
+   },
+   {
+    "family": "solutions",
+    "metric": "button radius",
+    "route": "/solutions/enterprise",
+    "value": 20.0,
+    "family_median": 2.0,
+    "tolerance": 2,
+    "deviation": 18.0
+   },
+   {
+    "family": "solutions",
+    "metric": "button radius",
+    "route": "/solutions/security-teams",
+    "value": 20.0,
+    "family_median": 2.0,
+    "tolerance": 2,
+    "deviation": 18.0
+   },
+   {
+    "family": "solutions",
+    "metric": "button radius",
+    "route": "/solutions/security-teams",
+    "value": 20.0,
+    "family_median": 2.0,
+    "tolerance": 2,
+    "deviation": 18.0
+   },
+   {
+    "family": "solutions",
+    "metric": "button radius",
+    "route": "/solutions/startups",
+    "value": 20.0,
+    "family_median": 2.0,
+    "tolerance": 2,
+    "deviation": 18.0
+   },
+   {
+    "family": "solutions",
+    "metric": "button radius",
+    "route": "/solutions/startups",
+    "value": 20.0,
+    "family_median": 2.0,
+    "tolerance": 2,
+    "deviation": 18.0
+   },
+   {
+    "family": "solutions",
+    "metric": "container width",
+    "route": "/solutions",
+    "value": 1280,
+    "family_median": 662,
+    "tolerance": 16,
+    "deviation": 618
+   },
+   {
+    "family": "writing",
+    "metric": "button padLeft",
+    "route": "/writing",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "writing",
+    "metric": "button padLeft",
+    "route": "/writing",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "writing",
+    "metric": "button padLeft",
+    "route": "/writing",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "writing",
+    "metric": "button padLeft",
+    "route": "/writing",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "writing",
+    "metric": "button padLeft",
+    "route": "/writing/anatomy-of-an-idor",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "writing",
+    "metric": "button padLeft",
+    "route": "/writing/anatomy-of-an-idor",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "writing",
+    "metric": "button padLeft",
+    "route": "/writing/anatomy-of-an-idor",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "writing",
+    "metric": "button padLeft",
+    "route": "/writing/dependency-confusion",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "writing",
+    "metric": "button padLeft",
+    "route": "/writing/dependency-confusion",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "writing",
+    "metric": "button padLeft",
+    "route": "/writing/dependency-confusion",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "writing",
+    "metric": "button padLeft",
+    "route": "/writing/ssrf-the-door-to-your-cloud",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "writing",
+    "metric": "button padLeft",
+    "route": "/writing/ssrf-the-door-to-your-cloud",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "writing",
+    "metric": "button padLeft",
+    "route": "/writing/ssrf-the-door-to-your-cloud",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "writing",
+    "metric": "button padLeft",
+    "route": "/writing/the-offensive-turn",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "writing",
+    "metric": "button padLeft",
+    "route": "/writing/the-offensive-turn",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "writing",
+    "metric": "button padLeft",
+    "route": "/writing/the-offensive-turn",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "writing",
+    "metric": "container width",
+    "route": "/writing",
+    "value": 1280,
+    "family_median": 670,
+    "tolerance": 16,
+    "deviation": 610
+   },
+   {
+    "family": "guides",
+    "metric": "button padLeft",
+    "route": "/guides",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "guides",
+    "metric": "button padLeft",
+    "route": "/guides",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "guides",
+    "metric": "button padLeft",
+    "route": "/guides/ai-penetration-testing",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "guides",
+    "metric": "button padLeft",
+    "route": "/guides/ai-penetration-testing",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "guides",
+    "metric": "button padLeft",
+    "route": "/guides/ai-penetration-testing",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "guides",
+    "metric": "button padLeft",
+    "route": "/guides/choosing-an-ai-pentest-vendor",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "guides",
+    "metric": "button padLeft",
+    "route": "/guides/choosing-an-ai-pentest-vendor",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "guides",
+    "metric": "button padLeft",
+    "route": "/guides/choosing-an-ai-pentest-vendor",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "guides",
+    "metric": "button padLeft",
+    "route": "/guides/cloud-attack-paths",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "guides",
+    "metric": "button padLeft",
+    "route": "/guides/cloud-attack-paths",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "guides",
+    "metric": "button padLeft",
+    "route": "/guides/cloud-attack-paths",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "guides",
+    "metric": "button padLeft",
+    "route": "/guides/continuous-pentesting",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "guides",
+    "metric": "button padLeft",
+    "route": "/guides/continuous-pentesting",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "guides",
+    "metric": "button padLeft",
+    "route": "/guides/continuous-pentesting",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "guides",
+    "metric": "container width",
+    "route": "/guides",
+    "value": 1280,
+    "family_median": 638,
+    "tolerance": 16,
+    "deviation": 642
+   },
+   {
+    "family": "other",
+    "metric": "button padTop",
+    "route": "/how-it-works",
+    "value": 0.0,
+    "family_median": 13.0,
+    "tolerance": 4,
+    "deviation": -13.0
+   },
+   {
+    "family": "other",
+    "metric": "button padTop",
+    "route": "/report",
+    "value": 4.0,
+    "family_median": 13.0,
+    "tolerance": 4,
+    "deviation": -9.0
+   },
+   {
+    "family": "other",
+    "metric": "button padTop",
+    "route": "/report",
+    "value": 4.0,
+    "family_median": 13.0,
+    "tolerance": 4,
+    "deviation": -9.0
+   },
+   {
+    "family": "other",
+    "metric": "button padTop",
+    "route": "/report",
+    "value": 4.0,
+    "family_median": 13.0,
+    "tolerance": 4,
+    "deviation": -9.0
+   },
+   {
+    "family": "other",
+    "metric": "button padTop",
+    "route": "/report",
+    "value": 4.0,
+    "family_median": 13.0,
+    "tolerance": 4,
+    "deviation": -9.0
+   },
+   {
+    "family": "other",
+    "metric": "button padTop",
+    "route": "/report",
+    "value": 4.0,
+    "family_median": 13.0,
+    "tolerance": 4,
+    "deviation": -9.0
+   },
+   {
+    "family": "other",
+    "metric": "button padLeft",
+    "route": "/about",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "other",
+    "metric": "button padLeft",
+    "route": "/contact",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "other",
+    "metric": "button padLeft",
+    "route": "/contact",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "other",
+    "metric": "button padLeft",
+    "route": "/contact",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "other",
+    "metric": "button padLeft",
+    "route": "/security",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "other",
+    "metric": "button padLeft",
+    "route": "/status",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "other",
+    "metric": "button padLeft",
+    "route": "/how-it-works",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "other",
+    "metric": "button padLeft",
+    "route": "/report",
+    "value": 16.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -6.0
+   },
+   {
+    "family": "other",
+    "metric": "button padLeft",
+    "route": "/report",
+    "value": 10.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -12.0
+   },
+   {
+    "family": "other",
+    "metric": "button padLeft",
+    "route": "/report",
+    "value": 10.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -12.0
+   },
+   {
+    "family": "other",
+    "metric": "button padLeft",
+    "route": "/report",
+    "value": 8.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -14.0
+   },
+   {
+    "family": "other",
+    "metric": "button padLeft",
+    "route": "/report",
+    "value": 8.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -14.0
+   },
+   {
+    "family": "other",
+    "metric": "button padLeft",
+    "route": "/report",
+    "value": 8.0,
+    "family_median": 22.0,
+    "tolerance": 4,
+    "deviation": -14.0
+   },
+   {
+    "family": "other",
+    "metric": "button fontSize",
+    "route": "/how-it-works",
+    "value": 16.0,
+    "family_median": 13.0,
+    "tolerance": 2,
+    "deviation": 3.0
+   },
+   {
+    "family": "other",
+    "metric": "button fontSize",
+    "route": "/report",
+    "value": 9.0,
+    "family_median": 13.0,
+    "tolerance": 2,
+    "deviation": -4.0
+   },
+   {
+    "family": "other",
+    "metric": "button fontSize",
+    "route": "/report",
+    "value": 9.0,
+    "family_median": 13.0,
+    "tolerance": 2,
+    "deviation": -4.0
+   },
+   {
+    "family": "other",
+    "metric": "button fontSize",
+    "route": "/report",
+    "value": 9.0,
+    "family_median": 13.0,
+    "tolerance": 2,
+    "deviation": -4.0
+   },
+   {
+    "family": "other",
+    "metric": "button fontSize",
+    "route": "/report",
+    "value": 9.0,
+    "family_median": 13.0,
+    "tolerance": 2,
+    "deviation": -4.0
+   },
+   {
+    "family": "other",
+    "metric": "button fontSize",
+    "route": "/report",
+    "value": 9.0,
+    "family_median": 13.0,
+    "tolerance": 2,
+    "deviation": -4.0
+   },
+   {
+    "family": "other",
+    "metric": "button radius",
+    "route": "/how-it-works",
+    "value": 20.0,
+    "family_median": 2.0,
+    "tolerance": 2,
+    "deviation": 18.0
+   },
+   {
+    "family": "other",
+    "metric": "container width",
+    "route": "/contact",
+    "value": 896,
+    "family_median": 1280.0,
+    "tolerance": 16,
+    "deviation": -384.0
+   },
+   {
+    "family": "other",
+    "metric": "container width",
+    "route": "/how-it-works",
+    "value": 1440,
+    "family_median": 1280.0,
+    "tolerance": 16,
+    "deviation": 160.0
+   }
+  ]
+ }
+}

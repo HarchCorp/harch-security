@@ -79,7 +79,7 @@ export function CadenceCard() {
             </p>
             <WeekStrip fill="continuous" />
           </div>
-          <p className="flex justify-between font-mono text-[0.5rem] tracking-[0.06em] text-ink-3 select-none" aria-hidden="true">
+          <p className="flex justify-between font-mono text-[0.5625rem] tracking-[0.06em] text-ink-3 select-none" aria-hidden="true">
             {MONTHS.map((m) => (
               <span key={m}>{m}</span>
             ))}
@@ -208,8 +208,8 @@ export function EstateCard() {
             >
               <span className={`block w-[6px] h-[6px] mb-2 ${u.hot ? "bg-ink" : "bg-hairline-2"}`} aria-hidden="true" />
               <p className={`font-mono text-[0.5625rem] ${u.hot ? "text-ink" : "text-ink-3"}`}>{u.name}</p>
-              <p className="font-mono text-[0.5rem] text-ink-3 mt-1 uppercase tracking-[0.06em]">{u.reach}</p>
-              {u.hot && <p className="mt-1.5 font-mono text-[0.5rem] text-ok">route verified</p>}
+              <p className="font-mono text-[0.5625rem] text-ink-3 mt-1 uppercase tracking-[0.06em]">{u.reach}</p>
+              {u.hot && <p className="mt-1.5 font-mono text-[0.5625rem] text-ok">route verified</p>}
             </div>
           ))}
         </div>

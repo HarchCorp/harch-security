@@ -1,0 +1,243 @@
+{
+ "home_action_row": [
+  {
+   "review": "Harch consoledemoMeridiandemoO",
+   "dont": "Harch consoledemoMeridiandemoO",
+   "rRect": [
+    0,
+    577,
+    1440,
+    694
+   ],
+   "dRect": [
+    0,
+    577,
+    1440,
+    694
+   ],
+   "rParent": [
+    0,
+    105,
+    1440,
+    1166
+   ],
+   "dParent": [
+    0,
+    105,
+    1440,
+    1166
+   ]
+  },
+  {
+   "review": "Harch consoledemoMeridiandemoO",
+   "dont": "Harch consoledemoMeridiandemoO",
+   "rRect": [
+    0,
+    577,
+    1440,
+    694
+   ],
+   "dRect": [
+    50,
+    577,
+    1340,
+    694
+   ],
+   "rParent": [
+    0,
+    105,
+    1440,
+    1166
+   ],
+   "dParent": [
+    50,
+    577,
+    1340,
+    694
+   ]
+  },
+  {
+   "review": "Harch consoledemoMeridiandemoO",
+   "dont": "Harch consoledemoMeridiandemoO",
+   "rRect": [
+    50,
+    577,
+    1340,
+    694
+   ],
+   "dRect": [
+    0,
+    577,
+    1440,
+    694
+   ],
+   "rParent": [
+    50,
+    577,
+    1340,
+    694
+   ],
+   "dParent": [
+    0,
+    105,
+    1440,
+    1166
+   ]
+  },
+  {
+   "review": "Harch consoledemoMeridiandemoO",
+   "dont": "Harch consoledemoMeridiandemoO",
+   "rRect": [
+    50,
+    577,
+    1340,
+    694
+   ],
+   "dRect": [
+    50,
+    577,
+    1340,
+    694
+   ],
+   "rParent": [
+    50,
+    577,
+    1340,
+    694
+   ],
+   "dParent": [
+    50,
+    577,
+    1340,
+    694
+   ]
+  }
+ ],
+ "sidebar_structure": {
+  "level": 0,
+  "tag": "DIV",
+  "cls": "flex items-center justify-between px-2 py-[7px] font-mono text-[0.6875rem] round",
+  "rect": [
+   63,
+   730,
+   159,
+   32
+  ],
+  "display": "flex",
+  "pos": "static",
+  "html": "<span>Surface</span>"
+ },
+ "diagrams2": {
+  "/solutions/enterprise": {
+   "nLabels": 0,
+   "nSquares": 16,
+   "coll": [],
+   "labelInfo": []
+  },
+  "/solutions/security-teams": {
+   "nLabels": 0,
+   "nSquares": 12,
+   "coll": [],
+   "labelInfo": []
+  }
+ },
+ "mobile_cards": {
+  "/platform/white-box": [
+   {
+    "cls": "overflow-hidden h-[360px] sm:h-[440px] lg:h-[600px]",
+    "h": 360,
+    "clipped": 8,
+    "worst": {
+     "t": "meridian/payments-apimain completed \u00b7 28",
+     "by": 191
+    }
+   }
+  ],
+  "/platform/black-box": [
+   {
+    "cls": "night bg-night hairline-b relative overflow-hidden",
+    "h": 918,
+    "clipped": 12,
+    "worst": {
+     "t": "console.harchsecurity.tech/meridian/find",
+     "by": 281
+    }
+   },
+   {
+    "cls": "h-[420px] sm:h-[480px] lg:h-[520px] overflow-hidden rounded-",
+    "h": 420,
+    "clipped": 9,
+    "worst": {
+     "t": "console.harchsecurity.tech/meridian/find",
+     "by": 290
+    }
+   }
+  ],
+  "/platform/code-review": [
+   {
+    "cls": "bg-paper hairline-b relative overflow-hidden",
+    "h": 826,
+    "clipped": 10,
+    "worst": {
+     "t": "meridian / billingType / to searchdCodeI",
+     "by": 297
+    }
+   },
+   {
+    "cls": "h-[420px] sm:h-[480px] lg:h-[520px] overflow-hidden rounded-",
+    "h": 420,
+    "clipped": 5,
+    "worst": {
+     "t": "meridian / billingType / to searchdCodeI",
+     "by": 306
+    }
+   }
+  ],
+  "/platform/agents": [
+   {
+    "cls": "bg-paper hairline-b relative overflow-hidden",
+    "h": 883,
+    "clipped": 7,
+    "worst": {
+     "t": "editor \u2014 meridian/checkout \u00b7 mcp: harch ",
+     "by": 322
+    }
+   },
+   {
+    "cls": "h-[420px] sm:h-[480px] lg:h-[520px] overflow-hidden rounded-",
+    "h": 420,
+    "clipped": 8,
+    "worst": {
+     "t": "editor \u2014 meridian/checkout \u00b7 mcp: harch ",
+     "by": 331
+    }
+   }
+  ],
+  "/platform": [],
+  "/how-it-works": [
+   {
+    "cls": "grid sm:grid-cols-2 lg:grid-cols-4 gap-px border border-nlin",
+    "h": 430,
+    "clipped": 2,
+    "worst": {
+     "t": "the closethe retest, not a human's word",
+     "by": 17
+    }
+   }
+  ],
+  "/report": [
+   {
+    "cls": "grid md:grid-cols-3 gap-px border border-hairline bg-hairlin",
+    "h": 448,
+    "clipped": 2,
+    "worst": {
+     "t": "the findingHow a finding reads inside th",
+     "by": 17
+    }
+   }
+  ]
+ },
+ "metrics_crop": "/home/z/my-project/harch-security/qa/chantier141/evidence/verify/enterprise-metrics.png",
+ "tldr_width_tablet": [],
+ "writing_plate_crop": "/home/z/my-project/harch-security/qa/chantier141/evidence/verify/writing-plate-tablet.png"
+}

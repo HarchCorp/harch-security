@@ -46,7 +46,9 @@ export function PathSection({
               <span>sequence · {pad2(steps.length)} steps</span>
             </div>
             <div className="px-4 lg:px-10 py-7 lg:py-9 bg-paper overflow-x-auto">
-              <SituationPath steps={steps} meta={`sequence · ${pad2(steps.length)} steps`} />
+              {/* meta kept in the exhibit-cap only — the in-SVG duplicate read as
+                  a stray debug label on every route (chantier 141 D-03) */}
+              <SituationPath steps={steps} />
             </div>
             <figcaption className="exhibit-foot">{foot}</figcaption>
           </figure>

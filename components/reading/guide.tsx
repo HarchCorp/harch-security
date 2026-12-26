@@ -217,8 +217,8 @@ export function GuideReader({
           <div className="min-w-0">
             <Reveal delay={60}>
               <h1 className="font-display font-medium text-[clamp(2.4rem,3.8vw,3.4rem)] leading-[1.04] tracking-[-0.02em] text-ink">
-                <span className="block">{h1A}</span>
-                {h1B && <span className="block text-ink-3">{h1B}</span>}
+                <span className="block [text-wrap:balance]">{h1A}</span>
+                {h1B && <span className="block text-ink-3 [text-wrap:balance]">{h1B}</span>}
               </h1>
             </Reveal>
             <Reveal delay={120}>

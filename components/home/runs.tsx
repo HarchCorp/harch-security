@@ -309,7 +309,7 @@ export function RunsSection() {
                 <button
                   aria-expanded={step === i}
                   onClick={() => select(i)}
-                  className={`relative w-full flex items-center gap-5 sm:gap-7 py-5 text-left transition-opacity duration-300 overflow-hidden ${
+                  className={`relative w-full flex items-center gap-5 sm:gap-7 pl-1 sm:pl-2 py-5 text-left transition-opacity duration-300 overflow-hidden ${
                     step === i || step === i ? "opacity-100" : "opacity-60 hover:opacity-90"
                   }`}
                 >
@@ -330,11 +330,11 @@ export function RunsSection() {
                 </button>
                 <div className="acc-panel" data-open={step === i}>
                   <div>
-                    <p className="pl-[52px] sm:pl-[68px] pr-4 pb-5 text-small muted-2 leading-relaxed max-w-xl">
+                    <p className="pl-[50px] sm:pl-[68px] pr-4 pb-5 text-small muted-2 leading-relaxed max-w-xl">
                       {s.text}
                     </p>
                     {/* the tool strip — the reference's icon row under the body */}
-                    <p className="pl-[52px] sm:pl-[68px] pr-4 pb-4 flex flex-wrap gap-1.5">
+                    <p className="pl-[50px] sm:pl-[68px] pr-4 pb-4 flex flex-wrap gap-1.5">
                       {STEP_TOOLS[i].map((tool) => (
                         <span
                           key={tool}
@@ -344,7 +344,7 @@ export function RunsSection() {
                         </span>
                       ))}
                     </p>
-                    <p className="pl-[52px] sm:pl-[68px] pr-4 pb-6">
+                    <p className="pl-[50px] sm:pl-[68px] pr-4 pb-6">
                       <span className="chip chip-proof">{s.chip}</span>
                     </p>
                   </div>

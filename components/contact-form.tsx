@@ -23,6 +23,11 @@ const SIZES = [
 const inputCls =
   "w-full bg-paper border border-hairline-2 rounded-[2px] px-4 py-3 text-[0.9375rem] text-ink placeholder:text-ink-3/70 focus:outline-none focus:border-ink transition-colors";
 
+/* chantier 141 — selects styled to the system: appearance-none + inline mono
+   chevron, matching the bordered input grammar (no native OS chrome) */
+const selectCls =
+  inputCls + " select-h appearance-none pr-10 font-mono text-[0.875rem] cursor-pointer";
+
 const labelCls = "block kicker mb-2.5";
 
 export function ContactForm() {
@@ -104,7 +109,7 @@ export function ContactForm() {
         </div>
         <div>
           <label htmlFor="size" className={labelCls}>Team size</label>
-          <select id="size" name="size" className={inputCls} defaultValue="unknown">
+          <select id="size" name="size" className={selectCls} defaultValue="unknown">
             {SIZES.map(([v, l]) => (
               <option key={v} value={v}>{l}</option>
             ))}
@@ -112,7 +117,7 @@ export function ContactForm() {
         </div>
         <div className="sm:col-span-2">
           <label htmlFor="topic" className={labelCls}>What is this about?</label>
-          <select id="topic" name="topic" className={inputCls} defaultValue="pilot">
+          <select id="topic" name="topic" className={selectCls} defaultValue="pilot">
             {TOPICS.map(([v, l]) => (
               <option key={v} value={v}>{l}</option>
             ))}

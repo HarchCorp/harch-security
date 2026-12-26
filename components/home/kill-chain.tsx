@@ -251,8 +251,13 @@ function Diagram({ step }: { step: number }) {
 
       {NODES.map((nd) => {
         const below = nd.y > 137;
-        const labelY = below ? nd.y + 48 : nd.y - 40;
-        const noteY = below ? nd.y + 66 : nd.y - 22;
+        /* chantier 141 (X009/X010): above-midline notes cleared the node-box top
+           by −5px (text clipped into the box border) — label/note lifted */
+        const labelY = below ? nd.y + 48 : nd.y - 44;
+        const noteY = below ? nd.y + 66 : nd.y - 30;
+        /* the cells node's meta sits left of the code branch — the dashed
+           connector crossed it at y≈154 (chantier 141 X010) */
+        const metaX = nd.id === 3 ? nd.x - 92 : nd.x;
         const activeNow = on(nd.id);
         const strokeCol = activeNow ? "#ffffff" : "#8a8478";
         const sw = activeNow ? "1.6" : "1.1";
@@ -325,7 +330,7 @@ function Diagram({ step }: { step: number }) {
             </text>
             {nd.meta && (
               <text
-                x={nd.x}
+                x={metaX}
                 y={nd.y > 137 ? nd.y + 82 : nd.y + 48}
                 textAnchor="middle"
                 fontSize="9.5"

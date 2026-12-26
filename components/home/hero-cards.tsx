@@ -60,7 +60,7 @@ export function HeroCards() {
       {/* the finding card — rides the window's top-right, rising above it */}
       <div
         aria-hidden="true"
-        className="absolute right-[30px] top-[-44px] z-20 hidden xl:block w-[270px] rounded-[4px] border border-[#26262b] bg-[#0a0a0c]/95 backdrop-blur-sm p-4 shadow-[0_38px_80px_-16px_rgba(0,0,0,0.8)]"
+        className="absolute right-[30px] top-[-44px] z-20 hidden xl:block w-[270px] rounded-[4px] border border-[#26262b] bg-[#0a0a0c] backdrop-blur-sm p-4 shadow-[0_38px_80px_-16px_rgba(0,0,0,0.8)]"
         style={bob(0)}
       >
         <div className="flex items-start gap-3.5">
@@ -82,7 +82,7 @@ export function HeroCards() {
       {/* the open-findings card — hangs off the window's left edge */}
       <div
         aria-hidden="true"
-        className="absolute left-[-46px] top-[70px] z-20 hidden xl:block w-[218px] rounded-[4px] border border-[#26262b] bg-[#0a0a0c]/95 backdrop-blur-sm p-4 shadow-[0_32px_70px_-18px_rgba(0,0,0,0.7)]"
+        className="absolute left-[-46px] top-[70px] z-20 hidden xl:block w-[218px] rounded-[4px] border border-[#26262b] bg-[#0a0a0c] backdrop-blur-sm p-4 shadow-[0_32px_70px_-18px_rgba(0,0,0,0.7)]"
         style={bob(2.6)}
       >
         <p className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-[#a1a1aa]">

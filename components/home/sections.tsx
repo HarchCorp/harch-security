@@ -573,7 +573,7 @@ export function FinalCta() {
         {/* No Reveal — the final CTA renders unconditionally (chantier 126).
            chantier 139: the band's measured height is 464px at 1440 — the
            reference's own proportion for its one loud strip. */}
-        <h2 className="display-2 max-w-4xl mx-auto !text-[clamp(2.2rem,4.2vw,3rem)]">
+        <h2 className="display-2 max-w-4xl mx-auto !text-[clamp(1.9rem,4.2vw,3rem)]">
           Could an agent break into your app?
           <br />
           <span className="text-ink-3">Be among the first to know.</span>

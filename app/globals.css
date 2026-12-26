@@ -350,8 +350,27 @@
     overflow-x:auto;white-space:pre;
   }
   .night .code-block{background:var(--color-night-3)}
-  .code-inline{font-family:var(--font-mono);font-size:.9em;background:color-mix(in srgb,var(--color-ink) 7%,transparent);border-radius:2px;padding:.1em .35em}
+  .code-inline{font-family:var(--font-mono);font-size:.9em;background:color-mix(in srgb,var(--color-ink) 7%,transparent);border-radius:2px;padding:.15em .45em}
   .night .code-inline{background:color-mix(in srgb,var(--color-cream) 9%,transparent)}
+
+  /* writing featured plate — below lg the grid is single-column, so the
+     dither mask re-centers and spreads: full-width plate reads composed,
+     not a blank panel with a faint corner blob (chantier 141) */
+  @media (max-width:1023px){
+    .plate-mask{
+      mask-image:radial-gradient(115% 130% at 62% 42%, black 20%, rgba(0,0,0,.7) 52%, transparent 84%) !important;
+      -webkit-mask-image:radial-gradient(115% 130% at 62% 42%, black 20%, rgba(0,0,0,.7) 52%, transparent 84%) !important;
+    }
+  }
+
+  /* selects to the system grammar — mono chevron, no native chrome
+     (chantier 141: the native select broke the grayscale design) */
+  .select-h{
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 5'><path d='M0 0 L4 5 L8 0 Z' fill='%2363636b'/></svg>");
+    background-repeat:no-repeat;
+    background-position:right 1rem center;
+    background-size:8px 5px;
+  }
 
   /* Article typography -------------------------------------------------------------- */
   .prose-harch{font-size:1.0625rem;line-height:1.75;color:var(--color-ink-2)}

@@ -1,0 +1,553 @@
+{
+ "home_console": {
+  "sidebar": [
+   {
+    "text": "Platform overview",
+    "rect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "parentRect": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "text": "Overview",
+    "rect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "parentRect": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "text": "Solutions overview",
+    "rect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "parentRect": [
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "overlap_pairs": [
+   {
+    "a": "Overview",
+    "b": "Open findings",
+    "aRect": [
+     71,
+     671,
+     56,
+     18
+    ],
+    "bRect": [
+     21,
+     661,
+     184,
+     14
+    ],
+    "overlap": [
+     56,
+     4
+    ]
+   },
+   {
+    "a": "Kill chain",
+    "b": "\u2193 37 \u00b7 30 days",
+    "aRect": [
+     71,
+     704,
+     70,
+     18
+    ],
+    "bRect": [
+     60,
+     693,
+     84,
+     16
+    ],
+    "overlap": [
+     70,
+     5
+    ]
+   },
+   {
+    "a": "Surface",
+    "b": "Ranked by reach, not by count",
+    "aRect": [
+     71,
+     737,
+     49,
+     18
+    ],
+    "bRect": [
+     21,
+     737,
+     184,
+     15
+    ],
+    "overlap": [
+     49,
+     14
+    ]
+   },
+   {
+    "a": "Open findings",
+    "b": "Overview",
+    "aRect": [
+     21,
+     661,
+     184,
+     14
+    ],
+    "bRect": [
+     71,
+     671,
+     56,
+     18
+    ],
+    "overlap": [
+     56,
+     4
+    ]
+   },
+   {
+    "a": "\u2193 37 \u00b7 30 days",
+    "b": "Kill chain",
+    "aRect": [
+     60,
+     693,
+     84,
+     16
+    ],
+    "bRect": [
+     71,
+     704,
+     70,
+     18
+    ],
+    "overlap": [
+     70,
+     5
+    ]
+   },
+   {
+    "a": "Ranked by reach, not by count",
+    "b": "Surface",
+    "aRect": [
+     21,
+     737,
+     184,
+     15
+    ],
+    "bRect": [
+     71,
+     737,
+     49,
+     18
+    ],
+    "overlap": [
+     49,
+     14
+    ]
+   }
+  ],
+  "action_row": {
+   "found": false
+  },
+  "truncated": [
+   {
+    "text": "Skip to content",
+    "scrollW": 115,
+    "clientW": 1
+   },
+   {
+    "text": "Request access",
+    "scrollW": 116,
+    "clientW": 1
+   },
+   {
+    "text": "Overview",
+    "scrollW": 61,
+    "clientW": 1
+   },
+   {
+    "text": "Black-box pentest",
+    "scrollW": 129,
+    "clientW": 1
+   },
+   {
+    "text": "White-box analysis",
+    "scrollW": 137,
+    "clientW": 1
+   },
+   {
+    "text": "Continuous code review",
+    "scrollW": 167,
+    "clientW": 1
+   },
+   {
+    "text": "Cloud attack paths",
+    "scrollW": 137,
+    "clientW": 1
+   },
+   {
+    "text": "Agents & integrations",
+    "scrollW": 160,
+    "clientW": 1
+   },
+   {
+    "text": "Sample report",
+    "scrollW": 99,
+    "clientW": 1
+   },
+   {
+    "text": "All solutions",
+    "scrollW": 99,
+    "clientW": 1
+   },
+   {
+    "text": "For startups",
+    "scrollW": 91,
+    "clientW": 1
+   },
+   {
+    "text": "For security teams",
+    "scrollW": 137,
+    "clientW": 1
+   },
+   {
+    "text": "For engineering teams",
+    "scrollW": 160,
+    "clientW": 1
+   },
+   {
+    "text": "Enterprise",
+    "scrollW": 76,
+    "clientW": 1
+   },
+   {
+    "text": "Field guides",
+    "scrollW": 91,
+    "clientW": 1
+   }
+  ],
+  "floating_card": {
+   "found": false
+  }
+ },
+ "platform_cards": {
+  "/platform/white-box": [],
+  "/platform/black-box": [
+   {
+    "cls": "h-[420px] sm:h-[480px] lg:h-[520px] overflow-hidden rounded-[6px]",
+    "h": 520,
+    "clippedCount": 8,
+    "worst": {
+     "tag": "DIV",
+     "text": "console.harchsecurity.tech/meridian/find",
+     "by": 165
+    }
+   }
+  ],
+  "/platform/code-review": [
+   {
+    "cls": "h-[420px] sm:h-[480px] lg:h-[520px] overflow-hidden rounded-[6px]",
+    "h": 520,
+    "clippedCount": 11,
+    "worst": {
+     "tag": "DIV",
+     "text": "meridian / billingType / to searchdCodeI",
+     "by": 73
+    }
+   }
+  ],
+  "/platform/agents": []
+ },
+ "contact": {
+  "chips": [
+   {
+    "text": "Security incident",
+    "rect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "pad": [
+     "0px",
+     "0px",
+     "0px",
+     "0px"
+    ],
+    "font": "Archivo, system-ui, -apple-sys"
+   },
+   {
+    "text": "INCIDENT",
+    "rect": [
+     1000,
+     757,
+     73,
+     21
+    ],
+    "pad": [
+     "1.35px",
+     "4.725px",
+     "1.35px",
+     "4.725px"
+    ],
+    "font": "\"IBM Plex Mono\", ui-monospace,"
+   }
+  ],
+  "select": {
+   "rect": [
+    476,
+    839,
+    299,
+    44
+   ],
+   "appearance": "auto",
+   "className": "w-full bg-paper border border-hairline-2 rounded-[2px] px-4 ",
+   "optionCount": 5
+  }
+ },
+ "diagrams": {
+  "/solutions/enterprise": {
+   "labelCollisions": [],
+   "dotBleed": null,
+   "dupSeq": [
+    {
+     "t": "sequence \u00b7 05 steps",
+     "y": 1177,
+     "fs": "10px",
+     "opacity": "1"
+    },
+    {
+     "t": "sequence \u00b7 05 steps",
+     "y": 1253,
+     "fs": "9px",
+     "opacity": "1"
+    }
+   ]
+  },
+  "/solutions/security-teams": {
+   "labelCollisions": [],
+   "dotBleed": null,
+   "dupSeq": [
+    {
+     "t": "sequence \u00b7 04 steps",
+     "y": 1024,
+     "fs": "10px",
+     "opacity": "1"
+    },
+    {
+     "t": "sequence \u00b7 04 steps",
+     "y": 1100,
+     "fs": "9px",
+     "opacity": "1"
+    }
+   ]
+  },
+  "/solutions/startups": {
+   "labelCollisions": [],
+   "dotBleed": null,
+   "dupSeq": [
+    {
+     "t": "sequence \u00b7 04 steps",
+     "y": 1052,
+     "fs": "10px",
+     "opacity": "1"
+    },
+    {
+     "t": "sequence \u00b7 04 steps",
+     "y": 1128,
+     "fs": "9px",
+     "opacity": "1"
+    }
+   ]
+  },
+  "/solutions/engineering-teams": {
+   "labelCollisions": [],
+   "dotBleed": null,
+   "dupSeq": [
+    {
+     "t": "sequence \u00b7 04 steps",
+     "y": 1005,
+     "fs": "10px",
+     "opacity": "1"
+    },
+    {
+     "t": "sequence \u00b7 04 steps",
+     "y": 1081,
+     "fs": "9px",
+     "opacity": "1"
+    }
+   ]
+  }
+ },
+ "misc": {
+  "split_stat": [],
+  "idor_toc": [
+   {
+    "t": "{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline",
+    "rect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "scrollW": 0,
+    "clientW": 0,
+    "ellipsis": "clip",
+    "nowrap": "normal",
+    "fs": "17px"
+   },
+   {
+    "t": "Anatomy of an IDOR: the vulnerability that hides in plain UR",
+    "rect": [
+     120,
+     163,
+     724,
+     166
+    ],
+    "scrollW": 724,
+    "clientW": 724,
+    "ellipsis": "clip",
+    "nowrap": "normal",
+    "fs": "54.4px"
+   },
+   {
+    "t": "Anatomy of an IDOR: the vulnerability that hides in plain UR",
+    "rect": [
+     924,
+     145,
+     1,
+     1
+    ],
+    "scrollW": 647,
+    "clientW": 1,
+    "ellipsis": "clip",
+    "nowrap": "nowrap",
+    "fs": "17px"
+   },
+   {
+    "t": "Anatomy of an IDOR: the vulnerability that hides in plain UR",
+    "rect": [
+     925,
+     214,
+     370,
+     19
+    ],
+    "scrollW": 441,
+    "clientW": 370,
+    "ellipsis": "ellipsis",
+    "nowrap": "nowrap",
+    "fs": "12px"
+   }
+  ]
+ },
+ "anchors": {
+  "main": {
+   "sel": "main",
+   "scrollMarginTop": "0px"
+  },
+  "top": {
+   "sel": "#top",
+   "scrollMarginTop": "0px"
+  },
+  "body": {
+   "sel": "body",
+   "scrollMarginTop": "0px"
+  },
+  "htmlScrollPadding": "auto"
+ },
+ "tldr_tablet": [
+  {
+   "t": "Working definition",
+   "hostRect": [
+    32,
+    325,
+    705,
+    43
+   ],
+   "hostCls": "flex items-center gap-3 border-b border-hairline px-5 py-3"
+  },
+  {
+   "t": "Working definition",
+   "hostRect": [
+    32,
+    325,
+    705,
+    43
+   ],
+   "hostCls": "flex items-center gap-3 border-b border-hairline px-5 py-3"
+  },
+  {
+   "t": "On this page01THE ALERT TH",
+   "hostRect": [
+    0,
+    633,
+    768,
+    9001
+   ],
+   "hostCls": "container-h"
+  },
+  {
+   "t": "On this page01THE ALERT TH",
+   "hostRect": [
+    31,
+    633,
+    707,
+    9001
+   ],
+   "hostCls": "grid lg:grid-cols-[240px_minmax(0,1fr)] gap-12 lg:gap-16 ite"
+  },
+  {
+   "t": "On this page",
+   "hostRect": [
+    31,
+    633,
+    707,
+    18
+   ],
+   "hostCls": "kicker mb-5 flex items-center gap-3"
+  },
+  {
+   "t": "TL;DR \u2014 05 things this pie",
+   "hostRect": [
+    31,
+    767,
+    640,
+    427
+   ],
+   "hostCls": "is-in"
+  },
+  {
+   "t": "TL;DR \u2014 05 things this pie",
+   "hostRect": [
+    32,
+    768,
+    638,
+    40
+   ],
+   "hostCls": "tldr-band"
+  }
+ ]
+}

@@ -1,0 +1,223 @@
+{
+ "base": "https://harchsecurity.tech",
+ "generated": "2026-12-26T00:21:04Z",
+ "routes": {
+  "/": {
+   "source": "sitemap",
+   "status": 200,
+   "title": "Harch Security \u2014 Autonomous offensive security agents",
+   "h1": "Prove your securitythe way an attacker would.",
+   "html_len": 372828
+  },
+  "/about": {
+   "source": "sitemap",
+   "status": 200,
+   "title": "About \u2014 Harch Security",
+   "h1": "Security signalsmake more senseunder attack.",
+   "html_len": 100498
+  },
+  "/contact": {
+   "source": "sitemap",
+   "status": 200,
+   "title": "Contact \u2014 Harch Security",
+   "h1": "Tell us what you're defending.We'll tell you how we'd attack it.",
+   "html_len": 82576
+  },
+  "/guides": {
+   "source": "sitemap",
+   "status": 200,
+   "title": "Field guides \u2014 Harch Security",
+   "h1": "The methods, withoutthe magic tricks.",
+   "html_len": 89116
+  },
+  "/guides/ai-penetration-testing": {
+   "source": "sitemap",
+   "status": 200,
+   "title": "AI penetration testing, without the magic tricks. \u2014 Harch Security",
+   "h1": "AI penetration testing,without the magic tricks.",
+   "html_len": 164986
+  },
+  "/guides/choosing-an-ai-pentest-vendor": {
+   "source": "sitemap",
+   "status": 200,
+   "title": "How to evaluate an AI pentesting vendor. Ask us, too. \u2014 Harch Security",
+   "h1": "How to evaluate an AI pentesting vendor. Ask us,too.",
+   "html_len": 147533
+  },
+  "/guides/cloud-attack-paths": {
+   "source": "sitemap",
+   "status": 200,
+   "title": "Cloud attack paths: map the route, not the alert count. \u2014 Harch Security",
+   "h1": "Cloud attack paths: map the route,not the alert count.",
+   "html_len": 155961
+  },
+  "/guides/continuous-pentesting": {
+   "source": "sitemap",
+   "status": 200,
+   "title": "Continuous security, proven by retesting. \u2014 Harch Security",
+   "h1": "Continuous security,proven by retesting.",
+   "html_len": 152520
+  },
+  "/how-it-works": {
+   "source": "sitemap",
+   "status": 200,
+   "title": "How it works \u2014 Harch Security",
+   "h1": "From a URLto a verified fix.",
+   "html_len": 167634
+  },
+  "/legal/privacy": {
+   "source": "sitemap",
+   "status": 200,
+   "title": "Privacy policy \u2014 Harch Security",
+   "h1": "Privacy, written to be read.No tracking. No dark patterns. No dark copies.",
+   "html_len": 79170
+  },
+  "/legal/responsible-disclosure": {
+   "source": "sitemap",
+   "status": 200,
+   "title": "Responsible disclosure \u2014 Harch Security",
+   "h1": "Report it. We won't shoot the messenger.A security company should be easy to report to.",
+   "html_len": 77934
+  },
+  "/legal/terms": {
+   "source": "sitemap",
+   "status": 200,
+   "title": "Terms of use \u2014 Harch Security",
+   "h1": "Terms, without the fog.Read this site freely. Engage with us in writing.",
+   "html_len": 78474
+  },
+  "/platform": {
+   "source": "sitemap",
+   "status": 200,
+   "title": "Platform \u2014 Harch Security",
+   "h1": "One platform.Four ways in.",
+   "html_len": 132704
+  },
+  "/platform/agents": {
+   "source": "sitemap",
+   "status": 200,
+   "title": "Agents & integrations \u2014 Harch Security",
+   "h1": "Findings landwhere you fix code.",
+   "html_len": 140037
+  },
+  "/platform/black-box": {
+   "source": "sitemap",
+   "status": 200,
+   "title": "Black-box pentest \u2014 Harch Security",
+   "h1": "Your live application,attacked from the outside.",
+   "html_len": 168193
+  },
+  "/platform/cloud": {
+   "source": "sitemap",
+   "status": 200,
+   "title": "Cloud attack paths \u2014 Harch Security",
+   "h1": "The paths that reachyour data.",
+   "html_len": 160784
+  },
+  "/platform/code-review": {
+   "source": "sitemap",
+   "status": 200,
+   "title": "Continuous code review \u2014 Harch Security",
+   "h1": "Caught beforeit merges.",
+   "html_len": 162146
+  },
+  "/platform/white-box": {
+   "source": "sitemap",
+   "status": 200,
+   "title": "White-box analysis \u2014 Harch Security",
+   "h1": "Your code, readlike an attacker.",
+   "html_len": 158919
+  },
+  "/report": {
+   "source": "sitemap",
+   "status": 200,
+   "title": "Sample report \u2014 how a finding reads \u2014 Harch Security",
+   "h1": "Read a finding like a customer does.Then try to imagine a PDF doing this.",
+   "html_len": 137175
+  },
+  "/security": {
+   "source": "sitemap",
+   "status": 200,
+   "title": "Security & trust \u2014 Harch Security",
+   "h1": "What Harch touches,stores, and never does.",
+   "html_len": 120731
+  },
+  "/solutions": {
+   "source": "sitemap",
+   "status": 200,
+   "title": "Solutions \u2014 Harch Security",
+   "h1": "How wouldthey get in?",
+   "html_len": 103246
+  },
+  "/solutions/engineering-teams": {
+   "source": "sitemap",
+   "status": 200,
+   "title": "For engineering teams \u2014 Harch Security",
+   "h1": "Findings that arrive as code.Security that speaks your review process.",
+   "html_len": 126110
+  },
+  "/solutions/enterprise": {
+   "source": "sitemap",
+   "status": 200,
+   "title": "For enterprise \u2014 Harch Security",
+   "h1": "Nobody can draw the estate anymore.Paths across a hundred accounts, drawn by proof.",
+   "html_len": 143432
+  },
+  "/solutions/security-teams": {
+   "source": "sitemap",
+   "status": 200,
+   "title": "For security teams \u2014 Harch Security",
+   "h1": "An always-on red team,not a longer queue.",
+   "html_len": 134150
+  },
+  "/solutions/startups": {
+   "source": "sitemap",
+   "status": 200,
+   "title": "For startups \u2014 Harch Security",
+   "h1": "Your first enterprise deal wants a pentest.Answer with evidence, not a panic audit.",
+   "html_len": 134968
+  },
+  "/status": {
+   "source": "sitemap",
+   "status": 200,
+   "title": "Platform status \u2014 Harch Security",
+   "h1": "The state ofthe build,not roadmaptheater.",
+   "html_len": 101092
+  },
+  "/writing": {
+   "source": "sitemap",
+   "status": 200,
+   "title": "Writing \u2014 Harch Security",
+   "h1": "Writing",
+   "html_len": 93356
+  },
+  "/writing/anatomy-of-an-idor": {
+   "source": "sitemap",
+   "status": 200,
+   "title": "Anatomy of an IDOR: the vulnerability that hides in plain URLs. \u2014 Harch Security",
+   "h1": "Anatomy of an IDOR: the vulnerability that hides in plain URLs.",
+   "html_len": 146400
+  },
+  "/writing/dependency-confusion": {
+   "source": "sitemap",
+   "status": 200,
+   "title": "Dependency confusion: when your package manager trusts a stranger. \u2014 Harch Security",
+   "h1": "Dependency confusion: when your package manager trusts a stranger.",
+   "html_len": 140060
+  },
+  "/writing/ssrf-the-door-to-your-cloud": {
+   "source": "sitemap",
+   "status": 200,
+   "title": "SSRF: the door that opens onto your cloud. \u2014 Harch Security",
+   "h1": "SSRF: the door that opens onto your cloud.",
+   "html_len": 147073
+  },
+  "/writing/the-offensive-turn": {
+   "source": "sitemap",
+   "status": 200,
+   "title": "The offensive turn. \u2014 Harch Security",
+   "h1": "The offensive turn.",
+   "html_len": 108694
+  }
+ }
+}
