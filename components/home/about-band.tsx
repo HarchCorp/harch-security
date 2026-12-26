@@ -55,7 +55,7 @@ function TrustScope() {
         ))}
         <rect x="276" y="62" width="72" height="72" fill="none" stroke="var(--color-hairline-2)" />
         <line x1="276" y1="138" x2="348" y2="138" stroke="var(--color-ink-3)" strokeWidth="1" strokeDasharray="2 3" />
-        <text x="276" y="154" fontSize="8.5" fontFamily="var(--font-mono)" letterSpacing="1.4" fill="var(--color-ink-3)">EVIDENCE — READ-ONLY</text>
+        <text x="268" y="154" fontSize="8" fontFamily="var(--font-mono)" letterSpacing="1.1" fill="var(--color-ink-3)">EVIDENCE — READ-ONLY</text>
       </g>
       {/* the corner registration ticks on the scope */}
       {[[56, 52], [236, 52], [56, 172], [236, 172]].map(([x, y], i) => (

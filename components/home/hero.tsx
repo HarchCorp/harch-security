@@ -92,9 +92,14 @@ export function Hero() {
           </p>
         </div>
 
-        {/* the headline — measured posture: 620–640px measure at 64px
-            (A1-10: the reference's taller, narrower column) */}
-        <h1 className="display-1 !text-[clamp(2.375rem,4.45vw,4rem)] !tracking-[-0.0281em] !leading-[1.094] text-balance mx-auto max-w-[40rem]">
+        {/* the headline — the two-line grammar at 64px: the second line
+            ("the way an attacker would.") measures 778px in Space Grotesk,
+            so the measure must hold it on ONE line. A1-10's 620px reference
+            posture is a font-metrics difference (their face is narrower);
+            the 640px cap the director tried wrapped the grammar to three
+            lines — reverted with the ruling recorded. text-balance stays
+            off: the breaks are authored. */}
+        <h1 className="display-1 !text-[clamp(2.375rem,4.45vw,4rem)] !tracking-[-0.0281em] !leading-[1.094] mx-auto max-w-[50rem]">
           <span className="block h-rise text-cream !font-medium" style={{ "--d": "120ms" } as React.CSSProperties}>
             Prove your security
           </span>
