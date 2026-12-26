@@ -1,20 +1,52 @@
 {
   "chantier": 144,
-  "pages": ["/demo", "/compare"],
+  "pages": [
+    "/demo",
+    "/compare"
+  ],
   "typecheck": "tsc --noEmit — 0 error",
   "build": "next build — 42/42 static pages, /demo and /compare static (○)",
   "route_sweep_local": {
-    "/": 200, "/demo": 200, "/compare": 200, "/platform": 200, "/report": 200,
-    "/how-it-works": 200, "/status": 200, "/contact": 200, "/writing": 200, "/guides": 200
+    "/": 200,
+    "/demo": 200,
+    "/compare": 200,
+    "/platform": 200,
+    "/report": 200,
+    "/how-it-works": 200,
+    "/status": 200,
+    "/contact": 200,
+    "/writing": 200,
+    "/guides": 200
   },
   "demo_sections_dom": [
-    { "cls": "night hero + ProofReplay", "height": 1119 },
-    { "cls": "The standard (paper)", "height": 691 },
-    { "cls": "The machine room / ConsoleApp (paper-2)", "height": 1338 },
-    { "cls": "The live session (night)", "height": 1100 },
-    { "cls": "Book it / SessionForm (paper)", "height": 834 },
-    { "cls": "CrossLinker (paper-2)", "height": 385 },
-    { "cls": "ClosingCta (night)", "height": 539 }
+    {
+      "cls": "night hero + ProofReplay",
+      "height": 1119
+    },
+    {
+      "cls": "The standard (paper)",
+      "height": 691
+    },
+    {
+      "cls": "The machine room / ConsoleApp (paper-2)",
+      "height": 1338
+    },
+    {
+      "cls": "The live session (night)",
+      "height": 1100
+    },
+    {
+      "cls": "Book it / SessionForm (paper)",
+      "height": 834
+    },
+    {
+      "cls": "CrossLinker (paper-2)",
+      "height": 385
+    },
+    {
+      "cls": "ClosingCta (night)",
+      "height": 539
+    }
   ],
   "proof_replay_interactions": {
     "step1_control": "request typed → response HTTP/1.1 200 OK lands, note 'The owner reads their own order — expected.'",
@@ -26,11 +58,29 @@
     "happy_path": "{\"ok\":true,\"reference\":\"HR-20261226-U8ZBGH\",\"storage\":\"logged\",\"storage_note\":\"Recorded in the submission log. For guaranteed delivery, also email amine@harchcorp.com.\"}",
     "time_trap": "elapsed_ms=100 → 400 'Please fill the form like a human — try again.'"
   },
-  "overflow_390": { "/demo": "scrollWidth 390 = clientWidth 390", "/compare": "scrollWidth 390 = clientWidth 390" },
-  "overflow_1440": { "/compare": "1440 = 1440", "/": "1440 = 1440 (home regression)" },
+  "overflow_390": {
+    "/demo": "scrollWidth 390 = clientWidth 390",
+    "/compare": "scrollWidth 390 = clientWidth 390"
+  },
+  "overflow_1440": {
+    "/compare": "1440 = 1440",
+    "/": "1440 = 1440 (home regression)"
+  },
   "hero_cta_geometry_1440": [
-    { "text": "Book the walkthrough", "top": 521, "left": 539, "w": 209, "h": 56 },
-    { "text": "How it works", "top": 521, "left": 765, "w": 136, "h": 56 }
+    {
+      "text": "Book the walkthrough",
+      "top": 521,
+      "left": 539,
+      "w": 209,
+      "h": 56
+    },
+    {
+      "text": "How it works",
+      "top": 521,
+      "left": 765,
+      "w": 136,
+      "h": 56
+    }
   ],
   "anchor": "/demo#book scrolls to y=4505, #book top ≈ 0, form visible",
   "nav_mega_menu": "Platform → items: Overview / The walkthrough / Black-box pentest / White-box analysis / …",
@@ -39,5 +89,23 @@
     "round2_armed_full_captures": "demo-full PASS · compare-full PASS · demo-mob PASS · compare-mob PASS"
   },
   "console_errors": "none on /demo, /compare, / (dev server)",
-  "git": "signed Vitalcheffe <amineharchelkorane5@gmail.com>, key 81FF5E2F4FCE2E3A"
+  "git": "signed Vitalcheffe <amineharchelkorane5@gmail.com>, key 81FF5E2F4FCE2E3A",
+  "production": {
+    "deploy": "Vercel — build ~10.5 min after push (canary: llms.txt AI-native line live at 630s)",
+    "routes": {
+      "/demo": 200,
+      "/compare": 200,
+      "/": 200,
+      "/status": 200
+    },
+    "titles": {
+      "/demo": "The walkthrough — watch one run, end to end — Harch Security",
+      "/compare": "Four ways to test your security — Harch Security"
+    },
+    "sitemap": "https://harchsecurity.tech/demo + /compare present",
+    "proof_replay_production": "2× 'Next step' → step 3 note ('after PR #512 — the replay fails') + closure strip confirmed in live DOM",
+    "overflow_1440": "none on /demo and /compare",
+    "console_errors": "none",
+    "vlm_production": "prod-demo PASS · prod-compare PASS"
+  }
 }

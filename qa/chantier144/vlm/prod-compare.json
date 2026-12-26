@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : capture pleine page de /compare montrant un hero papier centré « Four ways to test your security. » avec kicker « THE CHOICE », sous-titre, badge « no invented numbers », deux boutons, suivie de l'ensemble de la page.\n\n2. STRUCTURE :\n- Nav header (logo HarchSecurity, menus, Request Access).\n- Hero papier centré « Four ways to test your security. » avec CTA.\n- « The four ways » : 4 panneaux spec-sheet (pentest, bug bounty, scanner, continuous machine — cadre épais + chip « our way » sur le 4e).\n- « The matrix, six questions wide. » : table 5 colonnes avec colonne « The machine » sur fond gris.\n- Bande nuit « Seven questions for any security test. » : 7 rangées numérotées 01–07 + lien choosing guide.\n- Section papier « Where Harch is not the answer yet. » : 3 rangées numérotées + lien platform status.\n- Section « Outside, inside, at every merge — and across the estate. » : 4 cartes (black-box, white-box, continuous code review, cloud attack paths).\n- Closing CTA nuit « Run us against the app your last pentest signed off. » + Request access / sample report.\n- Footer nuit complet (colonnes de liens, contact, AI links, mentions).\n\n3. LISIBILITÉ :\n- Table : 6 lignes de données (cadence, coverage drift, business-logic depth, evidence received, the fix loop, cost shape), toutes cellules remplies, en-têtes lisibles, colonnes alignées — conforme.\n- Panneau 4 : le chip « our way » est bien lisible, sans chevauchement du titre.\n- Aucun texte tronqué ni colonne vide observé.\n\n4. INTÉGRITÉ : AUCUNE.\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798329058,
+  "id": "2026122707505071972c30b6724214",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026122707505071972c30b6724214",
+  "usage": {
+    "completion_tokens": 423,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 8517,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 8940
+  }
+}

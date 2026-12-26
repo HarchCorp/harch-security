@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : capture pleine page de /demo — hero nuit avec titre « Watch one run, end to end. », l'instrument « Proof replay » avec rail 3 marches et cartes requête/réponse, suivi de toutes les sections de la page jusqu'au footer.\n\n2. STRUCTURE :\n- Header : nav HarchSecurity avec menus Platform/Solutions/Research et boutons d'action.\n- Hero nuit : kicker mono, titre Space Grotesk sur deux lignes, paragraphe, deux CTA, méta ligne.\n- Instrument « Proof replay » : rail 3 marches (01 Control / 02 Proof / 03 Close), requête GET et réponse HTTP/1.1 200 OK côte à côte, contrôles Replay step / prev / Next, mention Meridian fictive.\n- Bande de pixels de transition nuit → papier.\n- « The standard » : titre « The proof, made operable. » et 3 colonnes (Prove before prioritizing / Preserve the path / Retest the fix).\n- « The machine room » : fenêtre console (barre de titre, sidebar Meridian, onglets, open findings 02 avec sparkline, bande sévérités CRITICAL/HIGH/MEDIUM/LOW, fix list, badge CVSS 8.2 flottant, carte findings 02 flottante, ligne agent) + 3 liens croisés.\n- Bande de pixels de transition.\n- Bande nuit « The live session — thirty minutes » : titre « Thirty minutes, on your app. » et 4 rangées numérotées 01–04.\n- Bande de pixels de transition.\n- « The session form » : colonne gauche texte + email, colonne droite formulaire nuit (Name, Work email, Company, champ app, textarea, bouton « Book the walkthrough »).\n- Liens croisés : bandeau « Outside, inside, at every merge » avec 4 cartes (Black-box pentest, White-box analysis, Continuous code review, Cloud attack paths).\n- Closing CTA nuit : « Run it on your app. Read-only. Scope in writing. » + deux boutons.\n- Footer : liens multi-colonnes, newsletter, liens IA, mentions légales, back to top.\n\n3. LISIBILITÉ : aucun texte tronqué ni chevauchement gênant ; les badges flottants (CVSS 8.2, carte findings 02) chevauchent volontairement la fenêtre console dans « The machine room », mais lisibilité conservée ; formulaire aligné et utilisable visuellement (labels, champs pleine largeur, bouton visible).\n\n4. INTÉGRITÉ :\n- Zone inférieure de la fenêtre console relativement vide sous la sparkline/listes (mockup avec espace résiduel) — ACCEPTABLE.\n- AUCUNE autre anomalie.\n\n5. VERDICT : VERDICT: PASS",
+        "reasoning_content": "Factual review of the capture. Looks complete. Any anomalies? The console mockup has floating cards overlapping the console (CVSS badge overlaps sidebar, findings 02 card overlaps top right) — these look intentional (decorative overlays). Form fields: dark filled inputs, usable. Text in hero: fine. Console area has large empty space below chart? There's whitespace in the console lower area — acceptable mockup. Verdict: PASS.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798329050,
+  "id": "20261227075036b3b8df924dac4486",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261227075036b3b8df924dac4486",
+  "usage": {
+    "completion_tokens": 713,
+    "completion_tokens_details": {
+      "reasoning_tokens": 90
+    },
+    "prompt_tokens": 8510,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 9223
+  }
+}
