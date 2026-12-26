@@ -279,6 +279,34 @@ function Pipeline({ step }: { step: number }) {
   );
 }
 
+/* the per-step outcome artifact — rendered in the sticky right column at
+   desktop, and inside the OPEN accordion body at mobile (chantier 142,
+   A2-03: one artifact live at a time below lg — the reference's compact
+   mobile grammar instead of stacking all three desktop artifacts) */
+function StepArtifact({ step }: { step: number }) {
+  return (
+    <div key={step} className="h-pop">
+      {step === 0 && (
+        <Terminal
+          title="harch — surface map · meridian"
+          lines={[
+            { t: "cmd", text: "harch surface map --org meridian" },
+            { t: "out", text: "domains    checkout.meridian.shop · api.meridian.shop" },
+            { t: "out", text: "endpoints  214 mapped · 03 flows walked" },
+            { t: "out", text: "repos      04 watched · cloud 03 accounts, read-only" },
+            { t: "ok", text: "scope verified — authorized targets only" },
+            { t: "accent", text: "surface drawn from reality, not a spreadsheet" },
+          ]}
+        />
+      )}
+      {step === 1 && <FindingDetail />}
+      {step === 2 && <PrReview />}
+      {step === 3 && <CloudGraph />}
+      {step === 4 && <RetestLedger />}
+    </div>
+  );
+}
+
 /* ------------------------------------------------------------ section -- */
 
 export function RunsSection() {
@@ -295,7 +323,7 @@ export function RunsSection() {
             <br />
             <span className="muted">of shipping.</span>
           </h2>
-          <p className="mt-5 text-body muted-2 max-w-2xl">
+          <p className="mt-5 text-body muted-2 max-w-2xl hidden lg:block">
             Security that happens once a year is a ritual. Security that happens on every change
             is a habit — and habits are what keep doors closed.
           </p>
@@ -347,6 +375,15 @@ export function RunsSection() {
                     <p className="pl-[50px] sm:pl-[68px] pr-4 pb-6">
                       <span className="chip chip-proof">{s.chip}</span>
                     </p>
+                    {/* mobile: the step's incident + outcome artifact live
+                        INSIDE the open body (the reference's expanded-body
+                        grammar) — desktop keeps them in the sticky column */}
+                    <div className="lg:hidden pl-[50px] sm:pl-[68px] pr-4 pb-6">
+                      <IncidentStrip step={i} />
+                      <div className="mt-4">
+                        <StepArtifact step={i} />
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -356,33 +393,22 @@ export function RunsSection() {
             </p>
           </div>
 
-          {/* live artifacts: pipeline + outcome */}
+          {/* live artifacts: pipeline + outcome. Below lg the column keeps
+              the pipeline map only — the incident strip and the outcome
+              artifact render inside the open accordion body (A2-03), so the
+              flagship section stops stacking three artifacts at 390. */}
           <div className="flex flex-col gap-6 lg:sticky lg:top-24">
             <div className="night relative rounded-[4px] border border-nline bg-night-2 p-5 overflow-hidden">
               <Corners color="var(--color-acid-night)" />
               <p className="kicker kicker-acid mb-2">The loop, mapped</p>
               <Pipeline step={step} />
-              <IncidentStrip step={step} />
+              <div className="hidden lg:block">
+                <IncidentStrip step={step} />
+              </div>
             </div>
 
-            <div key={step} className="h-pop">
-              {step === 0 && (
-                <Terminal
-                  title="harch — surface map · meridian"
-                  lines={[
-                    { t: "cmd", text: "harch surface map --org meridian" },
-                    { t: "out", text: "domains    checkout.meridian.shop · api.meridian.shop" },
-                    { t: "out", text: "endpoints  214 mapped · 03 flows walked" },
-                    { t: "out", text: "repos      04 watched · cloud 03 accounts, read-only" },
-                    { t: "ok", text: "scope verified — authorized targets only" },
-                    { t: "accent", text: "surface drawn from reality, not a spreadsheet" },
-                  ]}
-                />
-              )}
-              {step === 1 && <FindingDetail />}
-              {step === 2 && <PrReview />}
-              {step === 3 && <CloudGraph />}
-              {step === 4 && <RetestLedger />}
+            <div className="hidden lg:block">
+              <StepArtifact step={step} />
             </div>
 
             <p className="font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">

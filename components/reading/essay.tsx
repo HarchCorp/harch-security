@@ -188,7 +188,7 @@ export function EssayReader({
                 </p>
               </Reveal>
               <Reveal delay={60}>
-                <h1 className="font-display font-medium text-[clamp(2.4rem,3.8vw,3.4rem)] leading-[1.02] tracking-[-0.025em] text-ink [text-wrap:balance]">
+                <h1 className="font-display font-medium text-[clamp(2.4rem,3.8vw,3.625rem)] leading-[1.02] tracking-[-0.025em] text-ink [text-wrap:balance]">
                   {data.title}
                 </h1>
               </Reveal>

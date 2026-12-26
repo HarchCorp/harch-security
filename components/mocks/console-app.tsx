@@ -19,13 +19,14 @@ const AGENT_LOG = [
   "fix drafted: scope query by orgId → src/api/orders.ts:41",
 ];
 
-/* sidebar nav rows */
+/* sidebar nav rows — chantier 142 (B3-05): Code = 04, the same count the
+   inventory and coverage strip carry (04 repos) — one canonical story */
 const NAV_ROWS: [string, string | null, boolean][] = [
   ["Overview", null, false],
   ["Kill chain", "05", true],
   ["Surface", null, false],
   ["Findings", "02", false],
-  ["Code", "12", false],
+  ["Code", "04", false],
   ["Cloud", "03", false],
   ["Scope", null, false],
 ];
@@ -125,11 +126,16 @@ export function ConsoleApp({ compact = false, hero = false }: { compact?: boolea
 
   return (
     <div className="relative">
-      {/* ---------------------------------------------------- the window */}
-      <div className="night relative rounded-[5px] border border-nline bg-night-2 overflow-hidden shadow-[0_48px_90px_-36px_rgba(21,20,18,0.55)]">
+      {/* ---------------------------------------------------- the window
+          chantier 142 (B1-03): the chrome grammar — a translucent hairline
+          seam (white at 10%) instead of the hard nline, the 3-step night
+          shell ramp (sidebar night · main night-2 · elevated rows night-3),
+          lit edges on the active row, and the window drop eased to the
+          reference's 0.45 register */}
+      <div className="night relative rounded-[5px] border border-white/10 bg-night-2 overflow-hidden shadow-[0_40px_80px_-32px_rgba(0,0,0,0.45)]">
         <Corners />
         {/* chrome — in hero mode a clean app-window bar, not a terminal strip */}
-        <div className={`flex items-center justify-between gap-3 px-4 ${compact ? "py-1.5" : "py-2.5"} border-b border-nline bg-night`}>
+        <div className={`flex items-center justify-between gap-3 px-4 ${compact ? "py-1.5" : "py-2.5"} border-b border-white/10 bg-night`}>
           <div className="flex items-center gap-3 min-w-0">
             <span className="flex gap-[5px] shrink-0" aria-hidden="true">
               <i className="w-2 h-2 rounded-full bg-err-n/70" />
@@ -149,7 +155,7 @@ export function ConsoleApp({ compact = false, hero = false }: { compact?: boolea
 
         <div className="flex">
           {/* -------------------------------------------------- sidebar */}
-          <div className={`hidden sm:flex w-[184px] shrink-0 flex-col border-r border-nline bg-night px-3 ${compact ? "py-3" : "py-4"}`}>
+          <div className={`hidden sm:flex w-[184px] shrink-0 flex-col border-r border-white/10 bg-night px-3 ${compact ? "py-3" : "py-4"}`}>
             <div className="flex items-center justify-between px-1 mb-3">
               <span className="font-mono text-[0.625rem] tracking-[0.16em] uppercase text-cream-2">Meridian</span>
               <span className="font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-cream-3 border border-nline-2 rounded-[2px] px-1 py-px">demo</span>
@@ -159,8 +165,10 @@ export function ConsoleApp({ compact = false, hero = false }: { compact?: boolea
               {NAV_ROWS.map(([label, count, active]) => (
                 <div
                   key={label}
-                  className={`flex items-center justify-between px-2 py-[7px] font-mono text-[0.6875rem] rounded-[2px] ${
-                    active ? "bg-night-3 text-acid-night" : "text-cream-3"
+                  className={`flex items-center justify-between px-2 py-[7px] font-mono text-[0.6875rem] rounded-[2px] border ${
+                    active
+                      ? "bg-night-3 text-acid-night border-white/10 shadow-[inset_0_1px_0_rgba(241,241,243,0.16)]"
+                      : "text-cream-3 border-transparent"
                   }`}
                 >
                   <span>{label}</span>
@@ -176,7 +184,7 @@ export function ConsoleApp({ compact = false, hero = false }: { compact?: boolea
             {/* in-flight runs */}
             <p className="mt-5 mb-2 px-1 font-mono text-[0.5625rem] tracking-[0.16em] uppercase text-cream-3">In flight — 02</p>
             <div className="flex flex-col gap-1.5">
-              <div className="border border-nline rounded-[2px] bg-night-2 px-2.5 py-2">
+              <div className="border border-white/[0.08] bg-white/[0.03] rounded-[2px] px-2.5 py-2">
                 <p className="flex items-center justify-between font-mono text-[0.625rem] text-cream-2">
                   <span className="truncate">checkout-web</span>
                   <span className="text-cream-3 shrink-0">12m</span>
@@ -192,7 +200,7 @@ export function ConsoleApp({ compact = false, hero = false }: { compact?: boolea
                   </span>
                 </p>
               </div>
-              <div className="border border-nline rounded-[2px] bg-night-2 px-2.5 py-2">
+              <div className="border border-white/[0.08] bg-white/[0.03] rounded-[2px] px-2.5 py-2">
                 <p className="font-mono text-[0.625rem] text-cream-2 truncate">retest · IDOR orders</p>
                 <p className="mt-1 font-mono text-[0.5625rem] text-acid-night flex items-center gap-1.5">
                   <i className="w-1.5 h-1.5 rounded-full bg-acid-night h-blink" aria-hidden="true" />
@@ -207,7 +215,7 @@ export function ConsoleApp({ compact = false, hero = false }: { compact?: boolea
                 {showMore ? "− hide" : "+ show 1 more"}
               </button>
               {showMore && (
-                <div className="border border-nline rounded-[2px] bg-night-2 px-2.5 py-2 h-pop">
+                <div className="border border-white/[0.08] bg-white/[0.03] rounded-[2px] px-2.5 py-2 h-pop">
                   <p className="font-mono text-[0.625rem] text-cream-2 truncate">api-gateway</p>
                   <p className="mt-1 font-mono text-[0.5625rem] text-cream-3">done · 01 found · 1h</p>
                 </div>
@@ -215,7 +223,7 @@ export function ConsoleApp({ compact = false, hero = false }: { compact?: boolea
             </div>
 
             {/* inventory */}
-            <div className="mt-auto pt-4 border-t border-nline">
+            <div className="mt-auto pt-4 border-t border-white/10">
               <p className="font-mono text-[0.5625rem] tracking-[0.16em] uppercase text-cream-3 mb-2">Inventory</p>
               <ul className="font-mono text-[0.625rem] text-cream-3 leading-[2]">
                 <li className="flex justify-between"><span>Domains</span><span className="text-cream-2">03</span></li>
@@ -228,7 +236,7 @@ export function ConsoleApp({ compact = false, hero = false }: { compact?: boolea
               </p>
             </div>
 
-            <div className="mt-3 border border-nline rounded-[2px] px-2.5 py-2 flex items-center justify-between">
+            <div className="mt-3 border border-white/[0.08] bg-white/[0.03] rounded-[2px] px-2.5 py-2 flex items-center justify-between">
               <span className="font-mono text-[0.625rem] text-cream-2">Ask the agent</span>
               <span className="font-mono text-[0.5625rem] text-cream-3 border border-nline-2 rounded-[2px] px-1">⌘J</span>
             </div>
@@ -354,7 +362,7 @@ export function ConsoleApp({ compact = false, hero = false }: { compact?: boolea
             </div>
 
             {/* typing agent line */}
-            <div className={`night bg-night border-t border-nline px-4 sm:px-5 ${compact ? "py-2.5" : "py-3"} mt-auto`}>
+            <div className={`night bg-night border-t border-white/10 px-4 sm:px-5 ${compact ? "py-2.5" : "py-3"} mt-auto`}>
               <p className="font-mono text-[0.6875rem] text-cream-2 leading-relaxed min-h-[2.4em] break-words">
                 <span className="text-acid-night">▸ </span>
                 {typed}
@@ -369,7 +377,7 @@ export function ConsoleApp({ compact = false, hero = false }: { compact?: boolea
       {!compact && !hero && (
       <>
       <div className="hidden lg:block absolute -top-6 -right-5 z-10 h-float" aria-hidden="true">
-        <div className="night relative rounded-[3px] border border-nline-2 bg-night-3 px-4 py-3 shadow-[0_24px_56px_-16px_rgba(0,0,0,0.65)]">
+        <div className="night relative rounded-[3px] border border-nline-2 bg-night-3 px-4 py-3 shadow-[0_0_0_2px_rgba(241,241,243,0.04),0_24px_56px_-16px_rgba(0,0,0,0.5)]">
           <Corners />
           <p className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-cream-3">Open findings</p>
           <p className="font-display font-medium text-[1.75rem] text-cream leading-none mt-1">
@@ -390,7 +398,7 @@ export function ConsoleApp({ compact = false, hero = false }: { compact?: boolea
       </div>
 
       <div className="hidden lg:block absolute top-[188px] -left-14 z-10 h-float" style={{ animationDelay: "-3.5s" }} aria-hidden="true">
-        <div className="night relative rounded-[3px] border border-nline-2 bg-night-3 p-4 shadow-[0_24px_56px_-16px_rgba(0,0,0,0.65)] w-[260px]">
+        <div className="night relative rounded-[3px] border border-nline-2 bg-night-3 p-4 shadow-[0_0_0_2px_rgba(241,241,243,0.04),0_24px_56px_-16px_rgba(0,0,0,0.5)] w-[260px]">
           <Corners />
           <div className="flex items-center gap-4">
             <CvssDial />

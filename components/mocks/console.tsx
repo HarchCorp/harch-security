@@ -112,7 +112,7 @@ export function AgentConsole() {
               ["Kill chain", "05", true],
               ["Surface", "", false],
               ["Findings", "02", false],
-              ["Cloud", "02", false],
+              ["Cloud", "03", false],
               ["Scope", "", false],
               ["Reports", "", false],
               ["Settings", "", false],
@@ -133,7 +133,7 @@ export function AgentConsole() {
               <p className="font-mono text-[0.5625rem] tracking-[0.12em] uppercase text-cream-3 leading-relaxed">
                 Coverage
                 <br />
-                <span className="text-cream-2">12 assets · 03 cloud</span>
+                <span className="text-cream-2">05 assets · 03 cloud</span>
               </p>
             </div>
           </div>

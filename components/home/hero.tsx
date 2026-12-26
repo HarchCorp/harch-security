@@ -12,34 +12,73 @@ export function Hero() {
      the lower-left corner; the bracketless centered badge, the 64px/400
      two-line display with a muted second line, one white CTA and one
      outlined, and the flat product window with two floating evidence
-     cards riding its edges. */
+     cards riding its edges.
+     Chantier 142 — the depth stack rebuilt to the reference's measured
+     five-plane grammar (B1-01): the living canvas, the tone plane (dot
+     grid), the ray sheen, the tall tonal plane the scene sits on, and
+     the z-1 vignette — every plane in the graphite ramp. */
   return (
     <section className="night relative overflow-hidden bg-night">
-      {/* the living field — drifting halftone waves + the travelling beam */}
+      {/* plane 0 — the tall tonal plane: the scene sits on a graphite
+          atmosphere taller than the hero itself (the reference's 2496px
+          color plane, in Harch's night ramp) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 -top-[1100px] h-[calc(100%+1500px)]"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(30,31,38,0.55) 0%, rgba(20,21,26,0.32) 42%, transparent 78%)",
+        }}
+      />
+      {/* plane 1 — the living field — drifting halftone waves + the travelling beam */}
       <PixelField variant="hero" beamDeg={30} />
-      {/* depth — chantier 139: the reference's lit-room depth measured from
-          the live fold — a bright halo behind the headline (the text sits in
-          light), the lower-left glow carrying the window, and true corner
-          vignette (each corner pulled to black, the field reads inside a
-          lit sphere, not on flat ground) */}
+      {/* plane 2 — the tone plane: the reference's texture layer as a
+          quiet dot grid, night-adapted (cream at 4%) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            "radial-gradient(rgba(241,241,243,0.045) 1px, transparent 1.1px)",
+          backgroundSize: "26px 26px",
+          maskImage:
+            "linear-gradient(180deg, transparent 8%, black 30%, black 62%, transparent 88%)",
+          WebkitMaskImage:
+            "linear-gradient(180deg, transparent 8%, black 30%, black 62%, transparent 88%)",
+        }}
+      />
+      {/* plane 3 — the ray sheen: the directional tonal band along the
+          beam's diagonal (the haze, upgraded to the reference's ray
+          grammar — two bands, not one) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(760px 420px at 50% 26%, rgba(255,255,255,0.13), transparent 62%), radial-gradient(820px 560px at 12% 92%, rgba(255,255,255,0.17), transparent 64%), radial-gradient(900px 600px at 88% 80%, rgba(255,255,255,0.06), transparent 58%), radial-gradient(1400px 900px at 50% 46%, transparent 52%, rgba(0,0,0,0.5) 100%)",
+            "linear-gradient(30deg, transparent 38%, rgba(255,255,255,0.055) 48%, transparent 58%), linear-gradient(30deg, transparent 62%, rgba(255,255,255,0.03) 70%, transparent 78%)",
         }}
       />
-      {/* the haze — a broad soft band along the streak's diagonal */}
+      {/* the halo trio — chantier 139: a bright halo behind the headline,
+          the lower-left glow carrying the window, the far-corner lift */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "linear-gradient(30deg, transparent 40%, rgba(255,255,255,0.05) 50%, transparent 60%)",
+            "radial-gradient(760px 420px at 50% 26%, rgba(255,255,255,0.13), transparent 62%), radial-gradient(820px 560px at 12% 92%, rgba(255,255,255,0.17), transparent 64%), radial-gradient(900px 600px at 88% 80%, rgba(255,255,255,0.06), transparent 58%)",
         }}
       />
-      <div className="container-h relative pt-14 lg:pt-20 pb-8 lg:pb-12 text-center">
+      {/* plane 5 — the vignette: the whole scene reads inside a lit sphere
+          (z-1, the reference's framing overlay) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1]"
+        style={{
+          background:
+            "radial-gradient(1200px 640px at 50% 30%, transparent 55%, rgba(10,11,14,0.42) 100%)",
+        }}
+      />
+      <div className="container-h relative z-[2] pt-14 lg:pt-20 pb-8 lg:pb-12 text-center">
         {/* the badge — the reference's trust-badge grammar: bracket-framed
             chip + sentence */}
         <div className="relative inline-flex mb-6 h-rise" style={{ "--d": "40ms" } as React.CSSProperties}>
@@ -53,7 +92,9 @@ export function Hero() {
           </p>
         </div>
 
-        <h1 className="display-1 !text-[clamp(2.375rem,4.45vw,4rem)] !tracking-[-0.0281em] !leading-[1.094] text-balance mx-auto max-w-[50rem]">
+        {/* the headline — measured posture: 620–640px measure at 64px
+            (A1-10: the reference's taller, narrower column) */}
+        <h1 className="display-1 !text-[clamp(2.375rem,4.45vw,4rem)] !tracking-[-0.0281em] !leading-[1.094] text-balance mx-auto max-w-[40rem]">
           <span className="block h-rise text-cream !font-medium" style={{ "--d": "120ms" } as React.CSSProperties}>
             Prove your security
           </span>
@@ -80,10 +121,23 @@ export function Hero() {
 
       {/* the console — the reference's near-full-bleed window: anchored
           ~50px from the left, bleeding to the right edge, cropped flat by
-          the fold, the two evidence cards riding its edges */}
+          the fold, the two evidence cards riding its edges.
+          Chantier 142 (A2-02/B2-01): below lg the full mock never renders
+          — the reference's glimpse grammar instead: a cropped strip with
+          the window's opening region and a bottom fade, one floating card
+          riding its edge; the full window returns at lg. */}
       <div className="relative h-rise" style={{ "--d": "260ms" } as React.CSSProperties}>
         <div className="relative mx-auto w-[calc(100vw-100px)] max-w-[1500px]">
-          <ConsoleApp hero />
+          {/* the glimpse strip — the mock's opening region, cropped with a
+              fade, so the fold reads as a window on a bigger machine */}
+          <div className="relative overflow-hidden rounded-[5px] border border-white/10 shadow-[0_40px_80px_-32px_rgba(0,0,0,0.45)] h-[216px] sm:h-[252px] md:h-[300px] lg:h-auto">
+            <ConsoleApp hero />
+            {/* the bottom fade closes the glimpse below lg only */}
+            <div
+              aria-hidden="true"
+              className="lg:hidden pointer-events-none absolute inset-x-0 bottom-0 h-[104px] bg-gradient-to-b from-transparent via-night/85 to-night"
+            />
+          </div>
           <HeroCards />
         </div>
       </div>

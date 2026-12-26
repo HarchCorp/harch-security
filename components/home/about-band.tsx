@@ -1,11 +1,15 @@
 import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 
-/* The about band — the reference's closing light band: the media block of
-   screenshot panes framed by selection-handle squares (the design-tool
-   framing detail), then the centered four-line about paragraph with its
-   one link. The panes carry the product's own surfaces: the console's
-   findings table and the crosshatch of the kill chain's field. */
+/* The about band — the reference's closing light band, recomposed to its
+   measured grammar (chantier 142, A1-05/A2-06): an ASYMMETRIC 800/400
+   grid — the console's findings table on the wide pane, and a composed
+   technical object on the right (the trust scope: the dashed scope
+   boundary, the crosshair under test, the orbiting assets, the glint)
+   with its 19px heading and 336px of text beneath. Selection handles
+   frame both panes — the design-tool framing detail. Mobile keeps the
+   composed object (the reference invests its mobile height here, not in
+   stacked text). */
 
 function Handle({ x, y }: { x: "l" | "r"; y: "t" | "b" }) {
   const cx = x === "l" ? "-4px" : "calc(100% - 4px)";
@@ -13,13 +17,70 @@ function Handle({ x, y }: { x: "l" | "r"; y: "t" | "b" }) {
   return <i aria-hidden="true" className="absolute w-[9px] h-[9px] bg-ink" style={{ left: cx, top: cy }} />;
 }
 
+/* the trust scope object — Harch's own technical illustration: what the
+   agent is allowed to touch (the dashed boundary), what it watches (the
+   crosshair), what it never crosses (the lock tick), drawn in the
+   graphite ramp with a slow glint across the field. */
+function TrustScope() {
+  return (
+    <svg viewBox="0 0 400 240" className="w-full h-auto block" role="img" aria-label="The trust scope diagram — the dashed boundary the agent operates inside, the crosshair target, and the read-only evidence ledger">
+      <defs>
+        <clipPath id="scope-clip">
+          <rect x="24" y="28" width="352" height="184" rx="2" />
+        </clipPath>
+        <clipPath id="scope-glint">
+          <rect x="24" y="28" width="352" height="184" rx="2" />
+        </clipPath>
+      </defs>
+      <rect x="24" y="28" width="352" height="184" rx="2" fill="var(--color-paper-2)" stroke="var(--color-hairline-2)" />
+      {/* the scope boundary — dashed, the allowed field */}
+      <rect x="56" y="52" width="180" height="120" fill="none" stroke="var(--color-ink-2)" strokeWidth="1" strokeDasharray="5 5" />
+      {/* the crosshair under test, centered in the scope */}
+      <circle cx="146" cy="112" r="26" fill="none" stroke="var(--color-ink-2)" strokeWidth="1" />
+      <circle cx="146" cy="112" r="11" fill="none" stroke="var(--color-ink-3)" strokeWidth="1" />
+      <line x1="146" y1="76" x2="146" y2="148" stroke="var(--color-ink-2)" strokeWidth="1" />
+      <line x1="110" y1="112" x2="182" y2="112" stroke="var(--color-ink-2)" strokeWidth="1" />
+      <circle cx="146" cy="112" r="2.5" fill="var(--color-ink)" />
+      {/* the assets orbiting the scope — watched, not touched */}
+      {[
+        [212, 74, 7], [248, 96, 5], [228, 140, 6], [196, 62, 5], [262, 128, 4],
+      ].map(([cx, cy, r], i) => (
+        <circle key={i} cx={cx} cy={cy} r={r} fill="none" stroke="var(--color-ink-3)" strokeWidth="1" />
+      ))}
+      <path d="M212 74 L248 96 L228 140 L196 62" fill="none" stroke="var(--color-hairline-2)" strokeWidth="1" />
+      {/* the evidence ledger — read-only rows right of the scope */}
+      <g>
+        {[0, 1, 2, 3].map((i) => (
+          <line key={i} x1="276" y1={70 + i * 16} x2={340 - (i % 2) * 22} y2={70 + i * 16} stroke="var(--color-ink-3)" strokeWidth="2" opacity="0.75" />
+        ))}
+        <rect x="276" y="62" width="72" height="72" fill="none" stroke="var(--color-hairline-2)" />
+        <line x1="276" y1="138" x2="348" y2="138" stroke="var(--color-ink-3)" strokeWidth="1" strokeDasharray="2 3" />
+        <text x="276" y="154" fontSize="8.5" fontFamily="var(--font-mono)" letterSpacing="1.4" fill="var(--color-ink-3)">EVIDENCE — READ-ONLY</text>
+      </g>
+      {/* the corner registration ticks on the scope */}
+      {[[56, 52], [236, 52], [56, 172], [236, 172]].map(([x, y], i) => (
+        <path key={i} d={`M${x - 5} ${y} h10 M${x} ${y - 5} v10`} stroke="var(--color-ink)" strokeWidth="1" />
+      ))}
+      {/* the labels */}
+      <text x="56" y="44" fontSize="8.5" fontFamily="var(--font-mono)" letterSpacing="1.4" fill="var(--color-ink-2)">SCOPE — IN WRITING</text>
+      <text x="56" y="196" fontSize="8.5" fontFamily="var(--font-mono)" letterSpacing="1.4" fill="var(--color-ink-3)">TARGET UNDER TEST</text>
+      {/* the glint — the slow diagonal sweep across the field */}
+      <g clipPath="url(#scope-glint)">
+        <rect x="-60" y="18" width="34" height="204" fill="var(--color-acid)" opacity="0.4" className="h-glint" />
+      </g>
+    </svg>
+  );
+}
+
 export function AboutBand() {
   return (
     <section className="bg-paper relative">
       <div className="container-h pt-section pb-4">
-        {/* the media block — two panes, selection handles on each */}
+        {/* the media block — the asymmetric 800/400 grammar: the wide
+            console pane, then the composed trust object with its
+            heading + text beneath */}
         <Reveal>
-          <div className="grid md:grid-cols-[1.9fr_1fr] gap-4 max-w-[76rem] mx-auto">
+          <div className="grid md:grid-cols-[2fr_1fr] gap-6 md:gap-10 items-start max-w-[76rem] mx-auto">
             <div className="relative border border-hairline-2 bg-white">
               <Handle x="l" y="t" /><Handle x="r" y="t" /><Handle x="l" y="b" /><Handle x="r" y="b" />
               {/* the console surface — the product's own findings table */}
@@ -48,21 +109,21 @@ export function AboutBand() {
                 </div>
               </div>
             </div>
-            <div className="flex flex-col gap-4">
-              {/* the lattice pane — the field's crosshatch fading into dots */}
-              <div
-                className="relative h-[132px] border border-hairline-2 bg-paper-2"
-                style={{
-                  backgroundImage:
-                    "repeating-linear-gradient(45deg, transparent 0 9px, var(--color-paper-3) 9px 10px), repeating-linear-gradient(-45deg, transparent 0 9px, var(--color-paper-3) 9px 10px)",
-                  maskImage: "radial-gradient(120% 120% at 70% 20%, black 30%, transparent 92%)",
-                  WebkitMaskImage: "radial-gradient(120% 120% at 70% 20%, black 30%, transparent 92%)",
-                }}
-              />
-              <div className="relative flex-1 border border-hairline-2 bg-white">
+            {/* the right column — the composed trust object, then the
+                19px heading + 336px of text (the reference's
+                illustrated-trust grammar) */}
+            <div className="flex flex-col gap-5">
+              <div className="relative">
                 <Handle x="l" y="t" /><Handle x="r" y="b" />
-                <p className="px-4 py-3 font-mono text-[0.5625rem] tracking-[0.12em] uppercase text-ink-3">
-                  Report — F-001 · CVSS 8.2 · proven
+                <TrustScope />
+              </div>
+              <div className="px-1">
+                <h3 className="font-display text-[1.1875rem] text-ink leading-snug">
+                  A defensible guest, in writing.
+                </h3>
+                <p className="mt-2 text-small muted-2 leading-relaxed max-w-[336px]">
+                  Scope agreed before the run, read-only access to what was named, and every
+                  finding held to the proof that reproduces it.
                 </p>
               </div>
             </div>

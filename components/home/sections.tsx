@@ -97,9 +97,13 @@ export function StatusStrip() {
    barcode rows, severity as the bar, the came-back finding as the
    highlighted winner. Nothing is a comparative claim. */
 
+/* chantier 142 (B3-05, §10): the ledger follows the engagement canon —
+   F-001 (IDOR, 8.2) and F-002 (exports bucket, 9.1) are the 02 OPEN
+   findings the console carries; F-003…005 are among the 12 closed in the
+   last 30 days. No surface may disagree with the console. */
 const LEDGER = [
   { id: "F-001", name: "IDOR on orders", sub: "checkout-web", sev: 82, score: "8.2", state: "came back · d68", winner: true },
-  { id: "F-002", name: "Exports bucket", sub: "cloud · data platform", sev: 53, score: "5.3", state: "fixed · d21", winner: false },
+  { id: "F-002", name: "Exports bucket", sub: "cloud · data platform", sev: 91, score: "9.1", state: "open · d34", winner: false },
   { id: "F-003", name: "Invoice download", sub: "billing", sev: 74, score: "7.4", state: "fixed · PR #491", winner: false },
   { id: "F-004", name: "Sign-in rate limit", sub: "identity", sev: 65, score: "6.5", state: "fixed · d12", winner: false },
   { id: "F-005", name: "Verbose errors", sub: "checkout-web", sev: 31, score: "3.1", state: "fixed · d9", winner: false },
@@ -562,9 +566,12 @@ function BandGround() {
 
 export function FinalCta() {
   return (
-    <section className="relative bg-[var(--color-cream)] text-ink">
+    <section className="relative z-[1] bg-[var(--color-cream)] text-ink shadow-[0_-40px_80px_-52px_rgba(0,0,0,0.35)]">
       {/* the top edge is the page's PixelBand seam (chantier 139: the
           two-row brick dither lives in page.tsx, above this section) */}
+      {/* chantier 142 (B1-09): the closing gesture carries the site's
+          deepest shadow register — the band lifts off the night seam
+          above it (the reference spends its biggest 80px shadow here) */}
       {/* the edge rails — the reference's vertical hairlines at the margins */}
       <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-5 w-px bg-[rgba(16,16,20,.2)]" />
       <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-5 w-px bg-[rgba(16,16,20,.2)]" />

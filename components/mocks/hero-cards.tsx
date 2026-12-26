@@ -25,7 +25,7 @@ function CardShell({
   foot: string;
 }) {
   return (
-    <div className="rounded-[6px] border border-hairline-2 bg-white overflow-hidden text-ink">
+    <div className="rounded-[6px] border border-hairline-2 bg-white overflow-hidden text-ink shadow-[var(--sh-card)]">
       <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-hairline">
         <p className="font-mono text-[0.625rem] tracking-[0.12em] uppercase text-ink">{label}</p>
         <p className="font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-3">{caption}</p>
@@ -98,7 +98,7 @@ export function CadenceCard() {
 
 const ROWS = [
   { id: "F-001", name: "IDOR on orders", sev: 82, state: "came back" },
-  { id: "F-002", name: "Exports bucket", sev: 53, state: "fixed" },
+  { id: "F-002", name: "Exports bucket", sev: 91, state: "open" },
   { id: "F-003", name: "Invoice download", sev: 74, state: "fixed" },
   { id: "F-004", name: "Sign-in rate limit", sev: 65, state: "fixed" },
   { id: "F-005", name: "Verbose errors", sev: 31, state: "fixed" },

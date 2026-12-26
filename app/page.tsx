@@ -4,7 +4,6 @@ import { KillChain } from "@/components/home/kill-chain";
 import { RunsSection } from "@/components/home/runs";
 import { LabNotes, FinalCta } from "@/components/home/sections";
 import { AboutBand } from "@/components/home/about-band";
-import { Footer } from "@/components/footer";
 import { PixelBand } from "@/components/fx/pixel-band";
 
 /* The home page — the reference's architecture: a dark ground the whole
@@ -37,9 +36,10 @@ export default function Home() {
           ink bricks rise ahead of the cream band (flip: solid rides bottom) */}
       <PixelBand brick="var(--color-ink)" ground="var(--color-paper)" flip />
       <FinalCta />
-      {/* the cream exits through bricks into the night footer */}
+      {/* the cream exits through bricks into the night footer — the layout's
+          own <Footer/> closes every route (chantier 142: the page-level copy
+          rendered a SECOND footer on production — +1821px at 390) */}
       <PixelBand brick="var(--color-cream)" ground="var(--color-night)" />
-      <Footer />
     </div>
   );
 }

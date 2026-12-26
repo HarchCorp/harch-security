@@ -197,7 +197,7 @@ export function GuideReader({
   let exNo = 0;
 
   return (
-    <article className="pb-24">
+    <article className="guide pb-24">
       <ReadProgress />
 
       {/* ---------- breadcrumb ---------- */}
@@ -216,7 +216,7 @@ export function GuideReader({
         <div className="grid lg:grid-cols-[minmax(0,1fr)_400px] gap-10 lg:gap-14 items-start">
           <div className="min-w-0">
             <Reveal delay={60}>
-              <h1 className="font-display font-medium text-[clamp(2.4rem,3.8vw,3.4rem)] leading-[1.04] tracking-[-0.02em] text-ink">
+              <h1 className="font-display font-medium text-[clamp(2.4rem,3.8vw,3.625rem)] leading-[1.04] tracking-[-0.02em] text-ink">
                 <span className="block [text-wrap:balance]">{h1A}</span>
                 {h1B && <span className="block text-ink-3 [text-wrap:balance]">{h1B}</span>}
               </h1>

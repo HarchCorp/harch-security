@@ -433,9 +433,9 @@ export function Navbar() {
               <Scramble text="Request access" trigger="view" duration={420} />
               <span className="btn-arrow" aria-hidden="true">→</span>
             </Link>
-            {/* mobile toggle */}
+            {/* mobile toggle — chantier 142 (C2-01): the 44px touch floor */}
             <button
-              className="lg:hidden flex flex-col items-center justify-center gap-[5px] w-10 h-10 -mr-2"
+              className="lg:hidden flex flex-col items-center justify-center gap-[5px] w-11 h-11 -mr-2"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((v) => !v)}
@@ -463,14 +463,22 @@ export function Navbar() {
               <p className="kicker mb-2">{String(gi + 1).padStart(2, "0")} / {group.label}</p>
               <ul>
                 <li>
-                  <Link href={group.href} className="block display-3 py-1.5">
+                  <Link href={group.href} className="block display-3 py-2.5">
                     {group.label} overview
                   </Link>
                 </li>
                 {(GROUP_ITEMS[group.label] ?? []).map((item) => (
                   <li key={item.href + item.label}>
-                    <Link href={item.href} className="block text-[1.0625rem] text-ink-2 py-1.5">
+                    {/* chantier 142 (C2-03): the drawer keeps the desktop
+                        mega-menu's context layer — each row carries its note,
+                        so the mobile menu informs, not just lists */}
+                    <Link href={item.href} className="block text-[1.0625rem] text-ink-2 py-2.5">
                       {item.label}
+                      {item.note && (
+                        <span className="block mt-0.5 font-mono text-[0.6875rem] text-ink-3 leading-snug">
+                          {item.note}
+                        </span>
+                      )}
                     </Link>
                   </li>
                 ))}

@@ -59,7 +59,7 @@ export function PageHero({
         {/* the dotted panel behind the window — the reference's light field */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-16 bottom-0 w-[60%] bg-dots-paper hidden lg:block"
+          className="pointer-events-none absolute right-0 top-16 bottom-0 w-[60%] bg-dots-paper max-lg:top-8 max-lg:w-[52%] max-lg:opacity-50"
           style={{
             maskImage: "linear-gradient(to left, black 55%, transparent 96%)",
             WebkitMaskImage: "linear-gradient(to left, black 55%, transparent 96%)",
@@ -71,9 +71,19 @@ export function PageHero({
               headline baseline at ~x34%, and bleeds off the right viewport edge */}
           <Reveal delay={180} className="lg:absolute lg:top-[390px] lg:left-[40%] lg:right-[-5rem] z-0">
             <div className="relative">
-              {/* auto height — the window shows the whole mock; the fixed crop
-                  amputated 190–330px of content at mobile (chantier 141 D-01) */}
-              <div className="overflow-hidden">{visual}</div>
+              {/* auto height at lg — the window shows the whole mock (the
+                  fixed crop amputated 190–330px at mobile, chantier 141 D-01);
+                  chantier 142 (B2-03): below lg the reference's glimpse
+                  grammar — the mock's opening region in a capped strip with
+                  a bottom fade, never a full reflow */}
+              <div className="relative overflow-hidden max-lg:h-[320px] sm:max-lg:h-[360px]">
+                {visual}
+                <div
+                  aria-hidden="true"
+                  className="lg:hidden pointer-events-none absolute inset-x-0 bottom-0 h-[96px]"
+                  style={{ background: "linear-gradient(to bottom, transparent, rgba(244,244,245,0.96))" }}
+                />
+              </div>
               {/* the provenance card — overlapping the window's lower-left */}
               <div className="hidden lg:flex absolute -bottom-5 -left-10 z-10 night rounded-[3px] border border-nline-2 bg-night-3 px-4 py-3 shadow-[0_24px_56px_-16px_rgba(0,0,0,0.65)] font-mono text-[0.5625rem] tracking-[0.12em] uppercase text-cream-3" aria-hidden="true">
                 <span className="text-cream-2">meridian/payments-api</span>
@@ -130,7 +140,7 @@ export function PageHero({
         <section className="bg-paper hairline-b relative overflow-hidden">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute right-0 top-0 h-full w-[46%] bg-dots-paper hidden lg:block"
+            className="pointer-events-none absolute right-0 top-0 h-full w-[46%] bg-dots-paper max-lg:opacity-45"
             style={{
               maskImage: "linear-gradient(to top right, black 8%, transparent 58%)",
               WebkitMaskImage: "linear-gradient(to top right, black 8%, transparent 58%)",
@@ -147,13 +157,15 @@ export function PageHero({
                   </p>
                 </Reveal>
                 <Reveal delay={60}>
-                  <h1 className="display-1 text-ink text-balance max-w-[36rem]">
+                  {/* chantier 142 (A1-12): the two-tone h1 grammar — the accent
+                      breaks to its own muted line, and the paired heroes run
+                      the reference's solutions display scale (48px in the
+                      ~576px column) so the headline reads as display, not
+                      as a five-line paragraph */}
+                  <h1 className="display-1 !text-[clamp(2rem,3.4vw,3rem)] text-ink text-balance max-w-[36rem]">
                     {title}
                     {titleAccent && (
-                      <>
-                        {" "}
-                        <span className="text-ink-3">{titleAccent}</span>
-                      </>
+                      <span className="block text-ink-3">{titleAccent}</span>
                     )}
                   </h1>
                 </Reveal>
@@ -205,7 +217,7 @@ export function PageHero({
         {/* the dither ridge — the light hero's floating object */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-0 h-full w-[46%] bg-dots-paper hidden lg:block"
+          className="pointer-events-none absolute right-0 top-0 h-full w-[46%] bg-dots-paper max-lg:opacity-45"
           style={{
             maskImage: "linear-gradient(to top right, black 8%, transparent 58%)",
             WebkitMaskImage: "linear-gradient(to top right, black 8%, transparent 58%)",
@@ -263,7 +275,7 @@ export function PageHero({
           /* the light hero's floating object — the dither ridge */
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute right-0 top-0 h-full w-[44%] bg-dots-paper hidden lg:block"
+            className="pointer-events-none absolute right-0 top-0 h-full w-[44%] bg-dots-paper max-lg:opacity-45"
             style={{
               maskImage: "linear-gradient(to top right, black 6%, transparent 60%)",
               WebkitMaskImage: "linear-gradient(to top right, black 6%, transparent 60%)",
@@ -329,9 +341,23 @@ export function PageHero({
           <Reveal delay={260} className="min-w-0">
             <div className="mx-auto mt-4 w-full max-w-[1240px]">
               <div className={`${light ? "bg-paper-2" : "bg-night-2/60"} rounded-[8px] p-2 sm:p-2.5 shadow-[0_18px_50px_-30px_rgba(16,16,20,0.4)]`}>
-                {/* auto height — the window fits its mock (chantier 141 D-01);
-                    the fixed 420/480/520 crop cut 73–331px of console content */}
-                <div className="overflow-hidden rounded-[6px]">{visual}</div>
+                {/* auto height at lg — the window fits its mock (chantier 141
+                    D-01; the fixed 420/480/520 crop cut 73–331px of console
+                    content). chantier 142 (B2-03): below lg the glimpse
+                    grammar — a capped strip with a bottom fade instead of the
+                    full-mock reflow */}
+                <div className={`relative overflow-hidden rounded-[6px] max-lg:h-[300px] sm:max-lg:h-[340px] md:max-lg:h-[380px]`}>
+                  {visual}
+                  <div
+                    aria-hidden="true"
+                    className="lg:hidden pointer-events-none absolute inset-x-0 bottom-0 h-[88px]"
+                    style={{
+                      background: light
+                        ? "linear-gradient(to bottom, transparent, var(--color-paper-2))"
+                        : "linear-gradient(to bottom, transparent, rgba(12,13,16,0.92))",
+                    }}
+                  />
+                </div>
               </div>
             </div>
           </Reveal>
@@ -362,7 +388,7 @@ export function PageHero({
       {lightStd && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-0 h-full w-[44%] bg-dots-paper hidden lg:block"
+          className="pointer-events-none absolute right-0 top-0 h-full w-[44%] bg-dots-paper max-lg:opacity-45"
           style={{
             maskImage: "linear-gradient(to top right, black 6%, transparent 60%)",
             WebkitMaskImage: "linear-gradient(to top right, black 6%, transparent 60%)",

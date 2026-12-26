@@ -9,6 +9,7 @@ import { FindingDetail } from "@/components/mocks/finding-detail";
 import { PrReview } from "@/components/mocks/pr-review";
 import { RetestLedger } from "@/components/mocks/retest-ledger";
 import { EngagementConsole } from "@/components/mocks/engagement-console";
+import { PixelBand } from "@/components/fx/pixel-band";
 
 /* ============================================================================
    /how-it-works — the run as a sticky scroll journey: connect, map, prove,
@@ -194,6 +195,11 @@ export default function HowItWorks() {
         </div>
       </section>
 
+      {/* chantier 142 (A3-02): the tone seams get the estate's own band
+          grammar — the page-size dither at every night↔light transition,
+          exactly like the 12 sibling interiors */}
+      <PixelBand size="page" brick="var(--color-band)" ground="var(--color-paper)" solid={false} />
+
       {/* the journey — connect, map, prove, fix, retest */}
       <Journey
         stations={STATIONS}
@@ -205,6 +211,7 @@ export default function HowItWorks() {
       />
 
       {/* the engagement, live — the mission dashboard, operable */}
+      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper-2)" solid={false} flip />
       <section className="bg-paper-2 hairline-b">
         <div className="container-h py-section">
           <Reveal className="mb-10 max-w-3xl">
@@ -231,6 +238,7 @@ export default function HowItWorks() {
       </section>
 
       {/* what one bug can reach — the impact ledger */}
+      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper-2)" solid={false} />
       <section className="night bg-night bg-dots-night">
         <div className="container-h py-16 lg:py-20">
           <Reveal className="mb-10 max-w-3xl">

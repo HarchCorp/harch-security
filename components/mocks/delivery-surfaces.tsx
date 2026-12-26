@@ -20,7 +20,7 @@ const CMDS = [
     cmd: "harch findings list",
     out: [
       "F-001  IDOR /api/v1/orders/:id        high 8.2   came-back · retest armed",
-      "F-002  exports bucket policy           med  5.3   fixed · retest passed",
+      "F-002  exports bucket policy           crit 9.1   open · proof held",
       "F-003  invoice tenant scope            high 7.4   fixed · retest passed",
       "F-004  sign-in rate limit              med  6.5   fixed · retest passed",
       "F-005  verbose errors                  low  3.1   fixed · retest passed",
