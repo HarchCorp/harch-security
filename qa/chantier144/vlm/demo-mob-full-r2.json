@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : capture pleine page mobile (390px) de /demo montrant un hero nuit « Watch one run, end to end. » avec double CTA et, juste dessous, l'instrument replay pleine largeur.\n\n2. STRUCTURE :\n- Hero nuit : titre 2 lignes, paragraphe, boutons « Book the walkthrough » / « How it works », bandeau mono.\n- Instrument replay : 3 marches (01 Contrôles / 02 Proof / 03 Close) en rangée horizontale courte, requête et réponse empilées verticalement, boutons REPLAY STEP / PREV / NEXT sur une ligne.\n- Bandeau mono « Meridian is a fictional target ».\n- Section papier « The proof, made operable. » avec 3 blocs numérotés (01–03).\n- Section « The console the evidence comes from. » avec capture console (open findings 02, liste items, colonne de liens vers échantillon de rapport).\n- Section nuit « Thirty minutes, on your app. » avec 4 points numérotés 01–04.\n- Formulaire nuit « The session form. The founder replies. » (nom, email, société, textarea, CTA).\n- Section papier « Outside, inside, at every merge — and across the estate. » avec 4 rangées-liens (Black-box pentest, White-box analysis, Continuous code review, Cloud attack paths).\n- Closing CTA nuit « Run it on your app. Read-only. Scope in writing. ».\n- Footer nuit (colonnes de liens, mentions, « this site is open source », back to top).\n\n3. LISIBILITÉ : aucun texte tronqué ni chevauchement repéré ; l'instrument tient sur une ligne pour les marches et les boutons ; sections papier bien contrastées ; rien à signaler.\n\n4. INTÉGRITÉ :\n- Marche 03 « Close / close » du rail : le label répété (statut et libellé identiques) est un peu redondant mais lisible — ACCEPTABLE.\n- Aucune autre anomalie localisée.\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798328058,
+  "id": "20261227073409e9d2ae4d61b04091",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261227073409e9d2ae4d61b04091",
+  "usage": {
+    "completion_tokens": 470,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 5159,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5629
+  }
+}

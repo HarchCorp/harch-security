@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : Capture pleine page de /demo montrant un hero nuit avec le titre « Watch one run, end to end. », le badge « THE DEMO — FIVE MINUTES ALONE · THIRTY WITH THE FOUNDER », deux boutons (Book the walkthrough / How it works) et, juste dessous, l'instrument « Proof replay » intégré dans la même vue nuit.\n\n2. STRUCTURE :\n- Header clair avec logo HarchSecurity, menus Platform/Solutions/Research, Request access.\n- Hero nuit pixel-dither avec titre « Watch one run, end to end. », paragraphe intro et deux CTA.\n- Instrument « Proof replay » : rail à 3 marches (01 Control, 02 Proof, 03 Close) avec STEP 01/03, cartes requête GET /api/v1/orders/1843 et réponse HTTP/1.1 200 OK côte à côte, contrôles REPLAY STEP, PREV, NEXT, note « illustrative · Meridian is a fictional target ».\n- Bande de pixels de transition (damier nuit→papier).\n- Section papier « The standard / The proof, made operable » en 3 colonnes : 01 Prove before prioritizing, 02 Preserve the path, 03 Retest the fix.\n- Section « The machine room / The console the evidence comes from. » avec la console produit complète : sidebar Meridian (Kill chain, in flight, inventory), panneau findings 02 across 05 assets, sparkline de tendance, badges CRITICAL/HIGH/MEDIUM/LOW, badge CVSS 8.2, panneau « Fix these first — closes 02 », et 3 cartes liens en dessous.\n- Bande nuit pixel « Thirty minutes, on your app. » avec 4 rangées numérotées 01–04 (target, one finding, what is real today, questions).\n- Section papier « The session form. The founder replies. » : formulaire nuit (Name, Work email, Company, The app the walkthrough should look at, What should we know?, bouton BOOK THE WALKTHROUGH →).\n- Section liens croisés « Outside, inside, at every merge — and across the estate. » avec 4 cartes (Black-box pentest, White-box analysis, Continuous code review, Cloud attack paths).\n- Closing CTA nuit « Run it on your app. Read-only. Scope in writing. » avec Request access / Platform status.\n- Footer complet (colonnes Platform/Solutions/Learn/Company/Get started, follow, ask-an-AI, mentions légales, Back to top).\n\n3. LISIBILITÉ : Aucun chevauchement ni texte tronqué bloquant constaté ; l'instrument est bien rendu (3 marches visibles, cartes requête/réponse côte à côte) ; le formulaire est lisible et utilisable visuellement (champs à fond nuit contrastés sur carte papier, labels lisibles). Petits textes mono dans la console (badges CRITICAL 01, HIGH 01…) denses mais lisibles.\n\n4. INTÉGRITÉ : ACCEPTABLE — sur le hero nuit, une légère zone de chevauchement visuel entre le mot « replay a recorded finding » du paragraphe intro et le motif pixel de fond, gênant marginalement la lecture d'une ligne — ACCEPTABLE. Le badge CVSS 8.2 et le panneau « OPEN FINDINGS 02 » flottent partiellement sur le bord de la console — ACCEPTABLE (effet voulu de superposition). Sinon AUCUNE anomalie BLOQUANTE ou A_CORRIGER.\n\n5. VERDICT : VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798328037,
+  "id": "20261227073343e6851e3f57634977",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261227073343e6851e3f57634977",
+  "usage": {
+    "completion_tokens": 797,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 8495,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 9292
+  }
+}

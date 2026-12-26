@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : un hero papier centré avec le kicker « THE CHOICE », le display « Four ways to test your security. » et deux CTA (« Request access » / « Read the choosing guide »), sous une nav HarchSecurity.\n\n2. STRUCTURE :\n- Nav : logo HarchSecurity, menus PLATFORM / SOLUTIONS / RESEARCH, « VIEW THE REPORT », bouton « REQUEST ACCESS → ».\n- Hero : kicker « THE CHOICE », display « Four ways to test your security. », paragraphe d'intro, chip « NO INVENTED NUMBERS », deux boutons.\n- Longue zone papier blanche quasi entièrement vide (les 4 panneaux spec-sheet attendus n'y sont pas visibles).\n- Zone gris clair vide, avec seulement la ligne mono « TENDENCIES OF EACH MODEL, NOT ABSOLUTES — EVERY ENGAGEMENT IS NEGOTIABLE, INCLUDING OURS » près du bord.\n- Grande bande nuit à fond sombre avec quelques hairlines et tirets gris, aucun texte lisible (la matrice attendue n'y est pas discernable).\n- Zone papier claire à nouveau, avec quelques fines lignes horizontales isolées sans contenu lisible.\n- Closing CTA nuit : « Run us against the app your last pentest signed off. », paragraphe, deux boutons, ligne mono « PILOT COHORT 01 — EARLY 2027 · READ-ONLY BY DESIGN ».\n- Footer nuit : colonnes de liens (PLATFORM /, SOLUTIONS /, LEARN /, COMPANY /, GET STARTED /), bloc « GET THE WRITING », liens légaux et « © 2026 HarchCorp », art ASCII « HARC », « Back to top ».\n\n3. LISIBILITÉ :\n- Les 4 panneaux « spec-sheet » attendus (scheduled pentest / bug bounty / scanner / continuous machine, chip « our way ») ne sont visibles nulle part — la zone censée les contenir est vide.\n- La matrice (table 5 colonnes, « The machine » sur fond gris) n'est pas lisible : la section nuit ne montre que des hairlines sans aucun texte d'en-tête ni de cellule.\n- « Seven questions » : aucune rangée numérotée lisible, la bande nuit est muette.\n- « Where Harch is not the answer yet » : 3 fines lignes horizontales sans titre ni contenu lisible.\n- Aucun texte tronqué ni chevauchement constaté sur les éléments réellement affichés (hero, CTA, footer).\n\n4. INTÉGRITÉ :\n- Absence des 4 panneaux spec-sheet dans la zone papier : BLOQUANT.\n- Absence de la matrice comparative (aucune table 5 colonnes lisible) : BLOQUANT.\n- Absence des 7 rangées « Seven questions » : BLOQUANT.\n- Absence de la section « Where Harch is not the answer yet » (lignes vides sans contenu) : BLOQUANT.\n- Immenses zones blanches/grises vides entre le hero et la ligne mono « TENDENCIES OF EACH MODEL… » : A_CORRIGER.\n\n5. VERDICT : VERDICT: FAIL (4 BLOQUANT, 1 A_CORRIGER)",
+        "reasoning_content": "The screenshot shows mostly empty sections — paper sections appear blank (no visible text for panels, matrix, seven questions). Only hero, a note, closing CTA and footer visible. Huge empty zones. Report factually.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798327906,
+  "id": "20261227073131a115fc2c42584c43",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261227073131a115fc2c42584c43",
+  "usage": {
+    "completion_tokens": 762,
+    "completion_tokens_details": {
+      "reasoning_tokens": 45
+    },
+    "prompt_tokens": 8502,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 9264
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : la capture montre le haut de la page /demo — hero nuit avec le titre « Watch one run, end to end. » et l'instrument « Proof replay » (rail 3 marches, requête/réponse côte à côte, contrôles replay/prev/next) — mais avec des chevauchements entre la barre de navigation, les boutons CTA et le paragraphe d'intro.\n\n2. STRUCTURE :\n- Hero nuit « The demo — five minutes alone, thirty with the founder » + titre « Watch one run, end to end. ».\n- Barre de navigation HarchSecurity (rendue en chevauchement sur le hero).\n- Instrument « Proof replay » (F-001 · HIGH, rail control/proof/close, cartes requête/réponse, replay step, prev/next, disclaimer Meridian fictif).\n- Bande de pixels de transition nuit → papier.\n- Grande zone blanche/papier quasi entièrement vide (emplacement attendu de « The standard »).\n- Deuxième bande de pixels de transition papier → nuit.\n- Grande zone nuit quadrillée quasi entièrement vide (emplacement attendu de « The machine room » et « The live session »).\n- Nouvelle bande de pixels puis zone claire quasi vide avec seulement la ligne « PREFER EMAIL — AMINE@HARCHCORP.COM — THE FOUNDER READS EVERYTHING » (emplacement attendu de « The session form » / liens croisés).\n- Closing CTA nuit « Run it on your app. Read-only. Scope in writing. » avec boutons REQUEST ACCESS et PLATFORM STATUS.\n- Footer complet (colonnes Platform/Solutions/Learn/Company/Get started, liens IA, mentions légales, back to top).\n\n3. LISIBILITÉ :\n- Hero : le paragraphe d'intro est chevauché par un texte dupliqué/décalé (« replay a recorded finding like » / « read the console it came from » illisibles, superposés).\n- Hero : les deux boutons CTA (« Read the walkthrough » et « Book it — 646 ») sont coupés en deux horizontalement par la barre de navigation qui passe dessus.\n- Sections « The standard », « The machine room », « The live session », « The session form » : contenu totalement absent (zones vides), donc les 3 colonnes, la console produit (sidebar Meridian, findings, sparkline, CVSS), les 4 rangées numérotées et le formulaire ne sont visibles nulle part.\n\n4. INTÉGRITÉ :\n- Chevauchement barre de navigation / boutons CTA du hero — A_CORRIGER.\n- Texte du paragraphe hero superposé/dupliqué, illisible — A_CORRIGER.\n- Section « The standard » (papier, 3 colonnes) entièrement vide — BLOQUANT.\n- Section « The machine room » (console produit : sidebar Meridian, findings 02, sparkline, CVSS) entièrement vide — BLOQUANT.\n- Bande nuit « The live session — thirty minutes » (4 rangées numérotées) absente — BLOQUANT.\n- Section « The session form » (formulaire) absente, seule une ligne mono flotte dans une zone vide — BLOQUANT.\n- Instrument « Proof replay » : correctement rendu (3 marches, cartes requête/réponse côte à côte, contrôles présents) — ACCEPTABLE.\n- Meridian affiché comme cible fictive avec disclaimer — ACCEPTABLE (attendu).\n\n5. VERDICT : VERDICT: FAIL — 4 anomalies BLOQUANTES, 2 A_CORRIGER.",
+        "reasoning_content": "Key issue: huge blank zones — sections \"The standard\", \"The machine room\", \"The live session\", \"The session form\" appear empty/unrendered (white blank zone, dark blank grid zone). Nav bar overlapping hero content mid-page (sticky nav rendered at odd position overlapping CTA buttons). Buttons \"Read the walkthrough\" / \"Book it — 646\" appear cut/overlapped by nav bar. Text overlap \"replay a recorded finding like read the console it came from\" overlapping.\n\nSo FAIL: sections vides, chevauchements nav/hero, texte chevauché.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798327891,
+  "id": "2026122707311590bf50aeca204ef8",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026122707311590bf50aeca204ef8",
+  "usage": {
+    "completion_tokens": 933,
+    "completion_tokens_details": {
+      "reasoning_tokens": 126
+    },
+    "prompt_tokens": 8495,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 9428
+  }
+}

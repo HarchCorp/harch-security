@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : la capture montre la page /compare de HarchSecurity avec un hero papier centré « Four ways to test your security. », kicker « THE CHOICE », chip « NO INVENTED NUMBERS » et deux CTA.\n\n2. STRUCTURE :\n- Header : nav (Platform / Solutions / Research), « View the report », bouton « Request access → ».\n- Hero papier centré : titre « Four ways to test your security. », paragraphe d'intro, chip « no invented numbers », CTA « Request access » + « Read the choosing guide ».\n- « The four ways » : titre « Same goal, four different truths. », 4 panneaux spec-sheet — The scheduled pentest / The bug bounty / The scanner / The continuous machine (cadre épais + chip « our way », blocs CADENCE/EVIDENCE/THE FIX LOOP/COST SHAPE).\n- « Side by side » : titre « The matrix, six questions wide. », table 5 colonnes (The question / The pentest / The bounty / The scanner / The machine — cette dernière sur fond gris), 6 rangées de données + en-tête, note de bas de table.\n- Bande nuit « The interrogation » : « Seven questions for any security test. », 7 rangées numérotées 01–07, lien « The full choosing guide », bords en dents de scie.\n- Section papier « Said plainly » : « Where Harch is not the answer yet. », 3 rangées numérotées 01–03 (Pre-pilot, Delivery is planned, The machine doesn't repeal anything), lien « Platform status ».\n- Bande « One platform, four ways in » : « Outside, inside, at every merge — and across the estate. », 4 cartes (Black-box pentest / White-box analysis / Continuous code review / Cloud attack paths).\n- CTA nuit : « Run us against the app your last pentest signed off. », « Request access → » + « Read a sample report → », mention « pilot cohort 01 — early 2027 · read-only by design ».\n- Footer nuit : navigation en 5 colonnes (Platform / Solutions / Learn / Company / Get started), « Ask an AI about Harch » (ChatGPT/Claude/Perplexity), mentions légales, « Back to top ».\n\n3. LISIBILITÉ : table de la matrice — 6 lignes de données (cadence, coverage drift, business-logic depth, evidence received, the fix loop, cost shape), toutes cellules remplies, en-têtes lisibles, la colonne « The machine » bien distinguée sur fond gris et correctement alignée avec les autres colonnes. Aucun texte tronqué, aucun chevauchement, aucune colonne vide visible sur le reste de la page.\n\n4. INTÉGRITÉ : AUCUNE. (Meridian n'apparaît pas sur cette page ; les mentions « pilot cohort 01 opens early 2027 » sont du contenu éditorial assumé, pas une anomalie.)\n\n5. VERDICT : VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798328049,
+  "id": "2026122707335798a34a3b88014e77",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026122707335798a34a3b88014e77",
+  "usage": {
+    "completion_tokens": 674,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 8502,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 9176
+  }
+}

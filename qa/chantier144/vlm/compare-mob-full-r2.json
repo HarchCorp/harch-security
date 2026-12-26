@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **PREMIER ÉCRAN** : La capture mobile 390px pleine page de /compare montre un hero « papier » avec le kicker « THE CHOICE », le display « Four ways to test your security. », un paragraphe introductif, un badge « NO INVENTED NUMBERS » et les deux CTA « Request access » et « Read the choosing guide ».\n\n2. **STRUCTURE** :\n   - Hero « Four ways to test your security. » avec intro, badge « NO INVENTED NUMBERS » et deux boutons.\n   - Section « THE FOUR WAYS / Same goal, four different truths. » avec les 4 panneaux empilés : 01 The scheduled pentest, 02 The bug bounty, 03 The scanner, 04 The continuous machine (ce dernier avec cadre épais et badge « OUR WAY »), chacun avec BEST AT / WHERE IT STOPS / CADENCE / EVIDENCE / FIX LOOP / COST SHAPE.\n   - Section « SIDE BY SIDE / The matrix, six questions wide. » : 4 cartes empilées (THE PENTEST / THE BOUNTY / THE SCANNER / THE MACHINE — OURS) chacune avec 6 lignes critère/valeur (CADENCE, COVERAGE DRIFT, BUSINESS-LOGIC DEPTH, EVIDENCE RECEIVED, THE FIX LOOP, COST SHAPE), plus la note « TENDENCIES OF EACH MODE, NOT ABSOLUTES… ».\n   - Bande nuit « THE INTERROGATION / Seven questions for any security test. » avec les 7 questions numérotées en cartes sombres, puis un lien « The full choosing guide… ».\n   - Section « SAID PLAINLY / Where Harch is not the answer yet. » avec les 3 rangées de limites : 01 Pre-pilot on purpose, 02 Delivery is planned not shipped, 03 The machine doesn't repeal anything, plus le lien « Platform status — the public list… ».\n   - Section « ONE PLATFORM, FOUR WAYS IN / Outside, inside, at every merge — and across the estate. » avec 4 tuiles liens (Black-box pentest, White-box analysis, Continuous code review, Cloud attack paths).\n   - Closing CTA nuit « Run us against the app your last pentest signed off. » avec « REQUEST ACCESS → » et « READ A SAMPLE REPORT → ».\n   - Footer complet (description, GET THE WRITING, colonnes de liens, ASK AN AI ABOUT HARCH, mentions légales).\n\n3. **LISIBILITÉ** : Aucune troncature repérée — les valeurs des cartes de la matrice tiennent sur 1–2 lignes sans coupure (ex. « continuous, luck-dependent », « the map persists, the run re-walks it »). Aucune table 5 colonnes visible ni débordante : elle est bien remplacée par les cartes empilées en mobile. Aucun chevauchement ni colonne vide constaté.\n\n4. **INTÉGRITÉ** : AUCUNE.\n\n5. **VERDICT** : VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798328069,
+  "id": "20261227073419f895befb5c374d4a",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261227073419f895befb5c374d4a",
+  "usage": {
+    "completion_tokens": 675,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 6252,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 6927
+  }
+}
