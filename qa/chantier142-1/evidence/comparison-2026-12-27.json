@@ -1,0 +1,79 @@
+{
+  "generated": "2026-12-27T00:40:00+01:00",
+  "method": "agent-browser (Chromium) against both live sites, identical viewports, DOM-measured. No pixel-diff decisions; page height recorded as a fact, never as a quality score.",
+  "viewports": ["1440x900", "390x844"],
+  "homepage_1440x900": {
+    "trident": {
+      "pageH": 9941,
+      "words": 1139,
+      "svgs": 109,
+      "imgs_canvas_video": 16,
+      "sections_h_words_media": [
+        [1102, 350, 37],
+        [900, 37, 12],
+        [1160, 179, 2],
+        [2402, 94, 6],
+        [803, 160, 3],
+        [796, 109, 4],
+        [464, 29, 0]
+      ]
+    },
+    "harch": {
+      "pageH": 10791,
+      "words": 1480,
+      "svgs": 44,
+      "imgs_canvas_video": 3,
+      "sections_h_words_media": [
+        [1226, 277, 7],
+        [889, 37, 9],
+        [1504, 298, 1],
+        [2549, 188, 10],
+        [967, 153, 4],
+        [798, 131, 1],
+        [465, 40, 0]
+      ]
+    }
+  },
+  "homepage_390x844": {
+    "trident": {
+      "pageH": 11803,
+      "sections_h_words_media": [
+        [922, 330, 37],
+        [1790, 37, 12],
+        [1425, 151, 2],
+        [1378, 94, 6],
+        [1481, 155, 3],
+        [1471, 109, 4],
+        [468, 29, 0]
+      ]
+    },
+    "harch": {
+      "pageH": 12068,
+      "sections_h_words_media": [
+        [649, 189, 7],
+        [1720, 37, 9],
+        [1665, 261, 1],
+        [1734, 801, 10],
+        [1656, 136, 4],
+        [1071, 131, 1],
+        [519, 40, 0]
+      ],
+      "note": "the runs band's 801 words is innerText including accordion bodies; Trident's mobile runs band carries 94 words. Either way Harch's mobile runs band is the wordier surface."
+    }
+  },
+  "platform_pages_1440x900": {
+    "trident_products": { "pageH": 7140, "sections": [[871, 36, 1], [187, 7, 0], [230, 3, 7], [239, 31, 0], [2783, 344, 5], [529, 75, 1], [529, 69, 1], [529, 75, 2]] },
+    "harch_platform": { "pageH": 6871, "sections": [[877, 62, 1], [1231, 355, 7], [636, 107, 0], [714, 137, 0], [385, 25, 4], [582, 115, 3], [367, 22, 3], [591, 51, 1]] }
+  },
+  "harch_production_claims_verified_live": {
+    "footer_count_on_home": 1,
+    "hero_background_planes": 5,
+    "hero_mobile_390": { "heroH": 649, "glimpse_strip": 216, "bottom_fade": true },
+    "runs_section_1440": { "height": 2549, "sticky_elements": 1, "steps_total": 5, "active_step_at_15pct": 2, "active_step_at_55pct": 3 },
+    "kill_chain": { "tabs": 4, "click_tab3_selected": true, "callout_chips_swapped": true },
+    "nav": { "toggle_height_390": 44, "drawer_opens": true, "drawer_escape_closes": true, "mega_escape_closes": true },
+    "shadow_tokens_in_prod_css": ["--sh-micro", "--sh-ring", "--sh-card", "--sh-lift", "--sh-window", "--sh-lit"]
+  },
+  "routes_checked_200": 27,
+  "sitemap_urls": 31
+}
