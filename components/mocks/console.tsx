@@ -183,7 +183,7 @@ export function AgentConsole() {
                   Open findings — 02
                   <span className="hidden lg:inline"> · across 05 assets</span>
                 </p>
-                <span className="font-mono text-[0.625rem] text-cream-3 hidden sm:inline">12 fixed / 30d</span>
+                <span className="font-mono text-[0.625rem] text-cream-3 hidden sm:inline">12 closed / 30d</span>
               </div>
               <div className="flex flex-col gap-1.5">
                 {[

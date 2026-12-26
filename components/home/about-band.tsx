@@ -90,8 +90,8 @@ export function AboutBand() {
                 </p>
                 <div className="space-y-2.5">
                   {[
-                    ["01", "IDOR on /api/v1/orders/:id", "reproduced with proof", "err"],
-                    ["02", "Exports bucket grants public read", "reproduced with proof", "warn"],
+                    ["01", "IDOR on /api/v1/orders/:id", "reproduced with proof", "warn"],
+                    ["02", "Exports bucket grants public read", "reproduced with proof", "err"],
                     ["03", "coupon applied twice at checkout", "dropped — never reproduced", "mute"],
                   ].map(([n, t, s, tone]) => (
                     <div key={n} className="flex items-center gap-4 border-b border-hairline pb-2.5">

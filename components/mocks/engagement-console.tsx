@@ -175,7 +175,7 @@ export function EngagementConsole({ className = "" }: { className?: string }) {
             {[
               ["requests", day.requests],
               ["endpoints mapped", day.endpoints],
-              ["fixed", `${day.fixed}/5`],
+              ["fixed", `${day.fixed}/${surfaced}`],
               ["retests", day.retests],
             ].map(([k, v]) => (
               <div key={k} className="bg-night-2 px-3.5 py-3">
@@ -239,7 +239,7 @@ export function EngagementConsole({ className = "" }: { className?: string }) {
                   remediation
                 </p>
                 <p className="font-mono text-[0.5625rem] text-cream-3">
-                  {day.fixed} of {surfaced > day.fixed ? surfaced : 5} closed
+                  {day.fixed} of {surfaced} closed
                 </p>
               </div>
               <div className="flex gap-1 h-1.5" aria-hidden="true">

@@ -93,6 +93,7 @@ const STATUS_CHIP: Record<string, { cls: string; label: string }> = {
 };
 
 const SEV_COLOR: Record<string, string> = {
+  critical: "var(--color-err-n)",
   high: "var(--color-warn-n)",
   medium: "var(--color-warn-n)",
   low: "var(--color-cream-3)",
@@ -259,8 +260,10 @@ export function FindingCase({
               + {f.code.after}
             </p>
           </div>
+          {/* chantier 142.1: an open finding has no landed fix to cite — the
+              label follows the status (F-002 fix is drafted, awaiting) */}
           <p className="mt-3.5 font-mono text-[0.5625rem] text-cream-3">
-            fix landed: {f.code.fixedIn}
+            {f.status === "open" ? "fix: " : "fix landed: "}{f.code.fixedIn}
           </p>
           <ol className="mt-4 flex flex-col gap-2.5">
             {f.remediation.map((s, i) => (

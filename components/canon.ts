@@ -10,7 +10,7 @@
    illustrative product demonstration. Nothing here is a measured result.
    ========================================================================== */
 
-export type Severity = "high" | "medium" | "low";
+export type Severity = "critical" | "high" | "medium" | "low";
 
 export type FindingStatus =
   | "open" /* reported, fix not landed */
@@ -31,10 +31,16 @@ export const ENGAGEMENT = {
   repos: 4,
   cloudAccounts: 3,
   reported: 5,
-  open: 1,
-  fixed: 4,
+  open: 2,
+  fixed: 3,
   dropped: 2,
 } as const;
+
+/* Chantier 142.1 — the canonical state, one story on every surface: the 02
+   open findings are F-001 (IDOR, high 8.2, came back, d68) and F-002 (the
+   exports bucket, critical 9.1, found d34 by run 052, fix awaited). F-003
+   through F-005 are the closed ones. The console, the ledger, the estate
+   map, the deal desk and this report all carry the same states. */
 
 /* --------------------------------------------------------------- finding -- */
 
@@ -188,11 +194,11 @@ export const FINDINGS: Finding[] = [
     title: "Permissive policy on the exports bucket",
     endpoint: "s3://meridian-exports",
     component: "cloud · data platform",
-    severity: "medium",
-    cvss: "5.3",
+    severity: "critical",
+    cvss: "9.1",
     cwe: "CWE-732",
-    status: "fixed",
-    firstSeen: "run 041 · 64 days ago",
+    status: "open",
+    firstSeen: "run 052 · 34 days ago",
     summary:
       "The exports bucket allowed public read on objects written by the reporting job — a chunked URL would have exposed tenant export files.",
     impact:
@@ -202,7 +208,7 @@ export const FINDINGS: Finding[] = [
       { k: "the door", v: "public-read policy on meridian-exports" },
       { k: "the key", v: "an object path — chunks are sequential" },
       { k: "the reach", v: "every tenant's export files" },
-      { k: "the close", v: "policy tightened · retest passed" },
+      { k: "the close", v: "the retest — armed, fix awaited" },
     ],
     repro: [
       "Resolve the exports bucket policy through the read-only cloud role.",
@@ -231,15 +237,20 @@ export const FINDINGS: Finding[] = [
       },
       {
         id: "ev-2",
-        label: "after the fix · retest",
-        tone: "ok",
+        label: "second tenant · same policy",
+        tone: "err",
         request: [
-          "GET /meridian-exports/2026/10/tenant-a/invoices.csv",
+          "GET /meridian-exports/2026/11/tenant-b/reconciliation.csv",
           "Host: s3.amazonaws.com",
           "(no Authorization header)",
         ],
-        response: ["HTTP/1.1 403 AccessDenied", "", `<Error><Code>AccessDenied</Code></Error>`],
-        note: "The same path after the policy change — the replay fails, the finding stays closed.",
+        response: [
+          "HTTP/1.1 200 OK",
+          "",
+          `recon_id,tenant,entries`,
+          `REC-2210,tenant-b,44`,
+        ],
+        note: "A different tenant's export, served the same way — the policy, not one bad object. Fix awaited; the retest is armed for the day it lands.",
       },
     ],
     code: {
@@ -248,7 +259,7 @@ export const FINDINGS: Finding[] = [
       before: `"Effect": "Allow", "Principal": "*"`,
       after: `"Effect": "Allow", "Principal": { "AWS": "arn:…:reporting-job" }`,
       introducedIn: "bucket policy, reviewed 2 quarters ago",
-      fixedIn: "infra change · policy scoped to the reporting job",
+      fixedIn: "fix drafted — policy scoping to the reporting job, awaiting the change window",
     },
     remediation: [
       "Scope the bucket policy to the reporting job's role — public-read on tenant data is never the default.",
@@ -256,8 +267,9 @@ export const FINDINGS: Finding[] = [
       "Add a policy lint to the deploy: any Principal:* on a data bucket stops the pipeline.",
     ],
     history: [
-      { date: "64d ago", event: "Found by the cloud path walk on run 041", tone: "new" },
-      { date: "58d ago", event: "Policy scoped to the reporting job — retest passed, closed", tone: "ok" },
+      { date: "34d ago", event: "Found by the cloud path walk on run 052 — proof on file, reported critical 9.1", tone: "new" },
+      { date: "33d ago", event: "Routed to the cloud owners — policy scoping drafted, retest armed", tone: "warn" },
+      { date: "now", event: "Open — fix awaited, retest armed", tone: "warn" },
     ],
   },
   {
@@ -626,13 +638,12 @@ export const DAYS: DayState[] = [
     ],
     findings: [
       { id: "F-001", state: "assigned — fix drafting", tone: "err" },
-      { id: "F-002", state: "fixed — retest passed", tone: "ok" },
       { id: "F-003", state: "fixed — retest passed", tone: "ok" },
       { id: "F-004", state: "fix merged — retest queued", tone: "warn" },
       { id: "F-005", state: "verified — low · proof on file", tone: "new" },
     ],
-    fixed: 2,
-    retests: "3 run · 3 passed",
+    fixed: 1,
+    retests: "1 run · 1 passed",
     note: "The ledger now has custody: each closed finding cites its retest, each open one its owner.",
   },
   {
@@ -654,13 +665,12 @@ export const DAYS: DayState[] = [
     ],
     findings: [
       { id: "F-001", state: "fixed — retest passed", tone: "ok" },
-      { id: "F-002", state: "fixed — retest passed", tone: "ok" },
       { id: "F-003", state: "fixed — retest passed", tone: "ok" },
       { id: "F-004", state: "fixed — retest passed", tone: "ok" },
       { id: "F-005", state: "fixed — retest passed", tone: "ok" },
     ],
-    fixed: 5,
-    retests: "6 run · 6 passed",
+    fixed: 4,
+    retests: "4 run · 4 passed",
     note: "Every reported finding closed by a failed replay. This is what the queue looks like when it drains.",
   },
   {
@@ -675,19 +685,20 @@ export const DAYS: DayState[] = [
       { name: "verifier", role: "replays every candidate from a clean session", state: "active" },
     ],
     feed: [
-      "run 061: order service refactor deployed",
-      "replay F-001 proof — 200 OK returned where 403 held",
-      "F-001 reopened — the orgId check was reverted in the refactor",
-      "finding re-routed to the owners with the new evidence cited",
+      "run 061: full sweep — 214 endpoints, 0 scope drift",
+      "replay F-001 proof — 200 OK where 403 held · 21d open",
+      "exports bucket — public read persists · 34d open",
+      "02 open, both cited to owners — retests armed",
+      "nightly watch continues — same rules, same ceiling",
     ],
     findings: [
       { id: "F-001", state: "open — came back, fix awaited", tone: "err" },
-      { id: "F-002", state: "fixed — retest passed", tone: "ok" },
+      { id: "F-002", state: "open — critical · 9.1, fix awaited", tone: "err" },
       { id: "F-003", state: "fixed — retest passed", tone: "ok" },
       { id: "F-004", state: "fixed — retest passed", tone: "ok" },
       { id: "F-005", state: "fixed — retest passed", tone: "ok" },
     ],
-    fixed: 4,
+    fixed: 3,
     retests: "12 run · 11 passed",
     note: "Closed by the machine, reopened by reality. A finding stays shut only while the replay keeps failing.",
   },
@@ -695,10 +706,10 @@ export const DAYS: DayState[] = [
 
 /* ------------------------------------------------------------ helpers -- */
 
-export const SEVERITY_ORDER: Severity[] = ["high", "medium", "low"];
+export const SEVERITY_ORDER: Severity[] = ["critical", "high", "medium", "low"];
 
 export function severityLabel(s: Severity): string {
-  return s === "high" ? "high" : s === "medium" ? "medium" : "low";
+  return s === "critical" ? "critical" : s === "high" ? "high" : s === "medium" ? "medium" : "low";
 }
 
 export function findingById(id: string): Finding | undefined {

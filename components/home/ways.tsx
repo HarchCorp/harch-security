@@ -33,7 +33,7 @@ const RUN_LOG = [
   "walk: /orders → /orders/:id → POST /coupon",
   "GET /api/v1/orders/1043 — 200, cross-tenant",
   "read src/api/orders.ts — missing org scope",
-  "terraform/tools.tf — exports bucket public",
+  "infra/policies/exports.json — exports bucket public",
 ];
 
 function DotField() {

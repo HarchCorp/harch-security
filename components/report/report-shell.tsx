@@ -29,6 +29,7 @@ const SECTIONS = [
 ] as const;
 
 const SEV_META: Record<Severity, { label: string; color: string }> = {
+  critical: { label: "critical", color: "var(--color-err-n)" },
   high: { label: "high", color: "var(--color-warn-n)" },
   medium: { label: "medium", color: "var(--color-warn-n)" },
   low: { label: "low", color: "var(--color-cream-3)" },
@@ -373,7 +374,7 @@ export function ReportShell() {
             </div>
 
             {/* severity distribution */}
-            <div className="mt-6 grid md:grid-cols-3 gap-px bg-nline border border-nline rounded-[3px] overflow-hidden">
+            <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-px bg-nline border border-nline rounded-[3px] overflow-hidden">
               {sevCount.map(({ s, n, openN }) => (
                 <div key={s} className="bg-night-2 px-4 py-4">
                   <div className="flex items-center justify-between gap-3">
@@ -422,7 +423,7 @@ export function ReportShell() {
                 >
                   F-001
                 </a>{" "}
-                came back: a fix held for forty days, then a refactor quietly reverted it — and the
+                came back: a fix held for twenty-five days, then a refactor quietly reverted it — and the
                 next run reopened the finding without asking anyone. It is the story this whole
                 report tells: doors close when the proof stops working, and not one second before.
               </p>

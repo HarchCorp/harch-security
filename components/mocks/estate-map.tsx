@@ -75,10 +75,10 @@ const UNITS: Unit[] = [
     accounts: "02 read-only",
     coverage: 100,
     findings: [
-      { id: "F-002", state: "closed by retest", tone: "ok", href: "/report#f-002" },
+      { id: "F-002", state: "open — critical 9.1", tone: "err", href: "/report#f-002" },
     ],
     lastRun: "run 061 · today, 06:00",
-    note: "Exports, warehouse, reporting. The bucket-policy finding was cloud, not code — the walk covers both.",
+    note: "Exports, warehouse, reporting. The bucket-policy finding is cloud, not code — the walk covers both; its fix is drafted, retest armed.",
   },
   {
     id: "mobile",

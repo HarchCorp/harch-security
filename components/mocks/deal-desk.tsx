@@ -38,7 +38,7 @@ const QUESTIONS: QA[] = [
         "target      checkout.meridian.shop · api.meridian.shop",
         "surface     214 endpoints · 03 flows · 04 repos",
         "harness     60 req/min ceiling · no destructive actions",
-        "queue       01 open · 04 closed by retest",
+        "queue       02 open · 03 closed by retest",
       ],
       tone: "ok",
     },
@@ -82,12 +82,12 @@ const QUESTIONS: QA[] = [
     q: "What happens if a fix regresses later?",
     asks: "the buyer's security review, item 19",
     answer:
-      "The next run catches it and the finding reopens — with the new evidence cited, no human in the loop. It happened on Meridian: a refactor quietly dropped a tenant check forty days after the fix, and the run re-opened the door the same day.",
+      "The next run catches it and the finding reopens — with the new evidence cited, no human in the loop. It happened on Meridian: a refactor quietly dropped a tenant check twenty-five days after the fix, and the run re-opened the door the same day.",
     artifact: {
-      label: "F-001 · came back · reopened by run 061",
+      label: "F-001 · came back · reopened by the run",
       lines: [
         "day 21   fix merged (PR #512) → retest passed → closed",
-        "day 68   refactor reverts the orgId check",
+        "day 47   refactor reverts the orgId check",
         "         replay: GET /api/v1/orders/1043 → 200 OK",
         "verdict  reopened — evidence cited to the commit",
       ],

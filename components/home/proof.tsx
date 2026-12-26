@@ -47,7 +47,7 @@ HTTP/1.1 200 OK        # tenant B reads tenant A's order`}</pre>
       <div className="grid grid-cols-2 gap-px bg-nline border border-nline rounded-[3px] overflow-hidden font-mono text-[0.75rem]">
         {[
           ["Written in", "src/api/orders.ts:41"],
-          ["Merged in", "PR #482 · 11 days ago"],
+          ["Merged in", "PR #482 · 71 days ago"],
           ["Served by", "ECS task checkout-7f3b"],
           ["Declared in", "terraform/checkout.tf"],
         ].map(([k, v]) => (

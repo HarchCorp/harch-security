@@ -70,9 +70,10 @@ function Trend() {
           className="draw-line"
           style={{ "--len": 420 } as React.CSSProperties}
         />
-        {/* the moment the IDOR was found — annotated */}
-        <circle cx="130" cy="22" r="3" fill="var(--color-acid-2)" />
-        <text x="136" y="18" fontSize="9" fill="var(--color-ink-3)" fontFamily="var(--font-mono)">IDOR found</text>
+        {/* chantier 142.1 — the annotated "IDOR found" dot is retired: the
+            IDOR is 68 days old, outside this 30-day window, and no canonical
+            event sits mid-window. The endpoint labels carry the true story:
+            14 open a month ago, 02 today. */}
       </svg>
       <div className="flex justify-between mt-1.5 font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-3">
         <span>30 days ago</span>

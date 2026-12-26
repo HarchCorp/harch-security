@@ -15,6 +15,7 @@ import { FINDINGS, DROPPED } from "@/components/canon";
 import { Corners } from "@/components/fx/corners";
 
 const SEV_COLOR: Record<string, string> = {
+  critical: "var(--color-err-n)",
   high: "var(--color-warn-n)",
   medium: "var(--color-warn-n)",
   low: "var(--color-cream-3)",
@@ -23,7 +24,7 @@ const SEV_COLOR: Record<string, string> = {
 type Row = {
   id: string;
   title: string;
-  severity: "high" | "medium" | "low";
+  severity: "critical" | "high" | "medium" | "low";
   status: "open" | "fixed" | "came-back" | "dropped";
   endpoint: string;
   state: string;
@@ -38,7 +39,7 @@ const ROWS: Row[] = [
     severity: f.severity,
     status: f.status,
     endpoint: f.endpoint,
-    state: f.status === "fixed" ? "closed by retest" : f.status === "came-back" ? "reopened by run 061" : "open",
+    state: f.status === "fixed" ? "closed by retest" : f.status === "came-back" ? "reopened by the run" : "open",
     note: f.impact,
     link: `/report#${f.id.toLowerCase()}`,
   })),

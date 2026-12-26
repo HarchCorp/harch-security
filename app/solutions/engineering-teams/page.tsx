@@ -29,7 +29,7 @@ const SITUATION = [
   {
     n: "03",
     title: "The fix that reopened",
-    text: "Closed by a human's word, reopened by reality six weeks later. “Resolved” should be a property of the code, not of the ticket.",
+    text: "Closed by a human's word, reopened by reality twenty-five days later. “Resolved” should be a property of the code, not of the ticket.",
   },
 ];
 
@@ -37,7 +37,7 @@ const ARRIVAL = [
   {
     n: "01",
     title: "file:line, with the change that wrote it",
-    text: "PR #482, 11 days ago — the origin is part of the finding. Triage without archaeology: the right engineer, the exact line, first try.",
+    text: "PR #482, 71 days ago — the origin is part of the finding. Triage without archaeology: the right engineer, the exact line, first try.",
   },
   {
     n: "02",

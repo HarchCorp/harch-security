@@ -16,8 +16,8 @@ const LINKS = [
     title: "src/api/orders.ts:41",
     rows: [
       ["File", "scanned at 9d8c7b6"],
-      ["Last changed", "34d ago · A. Harchel"],
-      ["Landed in", "PR #482 · merged 11 days ago"],
+      ["Last changed", "71d ago · A. Harchel"],
+      ["Landed in", "PR #482 · merged 71 days ago"],
     ] as [string, string][],
   },
   {

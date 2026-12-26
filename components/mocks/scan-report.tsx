@@ -163,7 +163,7 @@ export function ScanReport({ className = "" }: { className?: string }) {
           {blame && (
             <div className="mpanel border border-nline rounded-[3px] overflow-hidden">
               <p className="px-3 py-1.5 bg-night border-b border-nline font-mono text-[0.5625rem] text-cream-2">
-                src/api/orders.ts:41 <span className="text-cream-3">· last changed 34d ago</span>
+                src/api/orders.ts:41 <span className="text-cream-3">· last changed 71d ago</span>
               </p>
               {[
                 ["Author", "A. Harchel (git blame) — commit 4f2e9c1"],
