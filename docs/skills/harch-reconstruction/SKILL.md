@@ -500,3 +500,47 @@ the reference, pixels ours: cube-with-door / open-wireframe-with-layers /
 two-lines-through-one-gate), the statement band rebuilt to carry them, the
 runs band re-titled to the reference's grammar. Montage 92/100, mobile
 clean, e2e 0.
+
+## 20. Chantier 142 — the depth/composition grammars (nine agents, live)
+
+The chantier that closed craft, not correctness. New reusable grammars,
+all measured on both live sites and verified on production:
+
+1. **The scroll-walk (runs):** an authored-height track (`lg:h-[2100px]`)
+   holding a STICKY two-plane composition sized to the viewport budget
+   (≤ ~804px at 900: pipeline panel + capped artifact window left, the
+   480px step list right). Progress-mapped activation: step =
+   floor(((0.6vh − trackTop) / (trackH + 0.2vh)) × count). Click pins.
+   Verify the mapping at 10%/50%/85% and the pin-hold at the end.
+2. **The tonal shadow scale:** six families (micro/ring/card/lift/window/lit,
+   avg α≈0.15) replacing all big-drop shadows; night surfaces get cut-line
+   rings (white at 5%) + inset lit edges, not heavier drops.
+3. **The mobile glimpse:** below lg the full mock NEVER renders — a capped
+   strip (h≈216px) with a bottom fade + one floating card over it; the
+   full window returns at lg. Never scale a desktop render down (mock
+   internals are viewport-responsive); crop instead.
+4. **The hero depth stack:** 5 planes (tall tonal plane / living canvas /
+   tone dot-grid / ray sheen / z-1 vignette) + 6 floaters on 3 z-planes
+   (2 flanking micro-chips at headline midline, score badge at window
+   corner, negative-z polygon cluster, 2 evidence cards).
+5. **The asymmetric heading row:** display h2 ≈728px left + muted para
+   ≈416px right, baseline-aligned (`items-end`) — the reference's section
+   header grammar, not the symmetric stack.
+6. **Two-tone h1 discipline:** the accent breaks to its own muted BLOCK
+   line; paired solution heroes run 48px (the reference's solutions
+   scale) while hubs keep 64px. Font-metrics trap: Space Grotesk at 64px
+   needs 778px for "the way an attacker would." — do NOT import the
+   reference's 620px measure across fonts; measure the natural line width
+   (clone with `white-space:nowrap; display:inline; font:inherit`) first.
+7. **The data canon (§10):** one Meridian story everywhere — 02 open
+   (IDOR 8.2/68d + Exports 9.1/34d OPEN), 12 closed/30d, Code 04, the
+   endpoint /api/v1/orders/:id; the trend label "14 open" is the
+   30-days-ago point (14−12=02), not a contradiction.
+8. **Editorial register:** 19px/1.65 at a 600px measure (576 guides),
+   ramp 58/32/22; `text-balance` stays OFF on authored two-tone h1s.
+
+New traps: the tool-output display can EAT BRACKET CHARACTERS (a
+`const [mobileOpen…]` line "corrupted" only in the terminal echo — hexdump
+before believing a syntax error); a footer rendered by BOTH page.tsx and
+layout.tsx survives four chantiers of geometry sweeps — diff the DOM count
+(`<footer>` ×2), not the CSS.
