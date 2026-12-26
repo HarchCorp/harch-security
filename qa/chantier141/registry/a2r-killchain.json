@@ -1,0 +1,468 @@
+{
+ "found": true,
+ "svgRect": {
+  "x": 0,
+  "y": 439,
+  "w": 1440,
+  "h": 376
+ },
+ "nodes": [
+  {
+   "kind": "rect54",
+   "x": 430,
+   "y": 537,
+   "w": 68,
+   "h": 68,
+   "top": 537,
+   "bottom": 605,
+   "cx": 463,
+   "cy": 571
+  },
+  {
+   "kind": "rect54",
+   "x": 705,
+   "y": 615,
+   "w": 68,
+   "h": 68,
+   "top": 615,
+   "bottom": 683,
+   "cx": 739,
+   "cy": 649
+  },
+  {
+   "kind": "rect54",
+   "x": 980,
+   "y": 537,
+   "w": 68,
+   "h": 68,
+   "top": 537,
+   "bottom": 605,
+   "cx": 1014,
+   "cy": 571
+  },
+  {
+   "kind": "circle26",
+   "x": 155,
+   "y": 616,
+   "w": 65,
+   "h": 65,
+   "top": 616,
+   "bottom": 681,
+   "cx": 188,
+   "cy": 649
+  },
+  {
+   "kind": "circle30",
+   "x": 1227,
+   "y": 611,
+   "w": 75,
+   "h": 75,
+   "top": 611,
+   "bottom": 686,
+   "cx": 1265,
+   "cy": 649
+  }
+ ],
+ "gaps": [
+  {
+   "node": "02",
+   "label": "Web app",
+   "kind": "rect54",
+   "gapAbove": 16,
+   "gapBelow": -106,
+   "textTop": 499,
+   "textBottom": 521,
+   "boxTop": 537,
+   "boxBottom": 605
+  },
+  {
+   "node": "02",
+   "label": "checkout.meridian.shop",
+   "kind": "rect54",
+   "gapAbove": -1,
+   "gapBelow": -85,
+   "textTop": 520,
+   "textBottom": 538,
+   "boxTop": 537,
+   "boxBottom": 605
+  },
+  {
+   "node": "02",
+   "label": "swept 2h ago",
+   "kind": "rect54",
+   "gapAbove": -97,
+   "gapBelow": 14,
+   "textTop": 619,
+   "textBottom": 634,
+   "boxTop": 537,
+   "boxBottom": 605
+  },
+  {
+   "node": "03",
+   "label": "POST /api/v1/orders",
+   "kind": "rect54",
+   "gapAbove": -121,
+   "gapBelow": 35,
+   "textTop": 718,
+   "textBottom": 736,
+   "boxTop": 615,
+   "boxBottom": 683
+  },
+  {
+   "node": "03",
+   "label": "REPRODUCED WITH PROOF",
+   "kind": "rect54",
+   "gapAbove": -169,
+   "gapBelow": 84,
+   "textTop": 767,
+   "textBottom": 784,
+   "boxTop": 615,
+   "boxBottom": 683
+  },
+  {
+   "node": "04",
+   "label": "PR #482 \u2014 THE FIX",
+   "kind": "rect54",
+   "gapAbove": -217,
+   "gapBelow": 132,
+   "textTop": 737,
+   "textBottom": 754,
+   "boxTop": 537,
+   "boxBottom": 605
+  },
+  {
+   "node": "04",
+   "label": "Code + cloud",
+   "kind": "rect54",
+   "gapAbove": 16,
+   "gapBelow": -106,
+   "textTop": 499,
+   "textBottom": 521,
+   "boxTop": 537,
+   "boxBottom": 605
+  },
+  {
+   "node": "04",
+   "label": "src/api/orders.ts:41 \u00b7 PR #482",
+   "kind": "rect54",
+   "gapAbove": -1,
+   "gapBelow": -85,
+   "textTop": 520,
+   "textBottom": 538,
+   "boxTop": 537,
+   "boxBottom": 605
+  },
+  {
+   "node": "04",
+   "label": "served by ECS checkout-7f3b",
+   "kind": "rect54",
+   "gapAbove": -97,
+   "gapBelow": 14,
+   "textTop": 619,
+   "textBottom": 634,
+   "boxTop": 537,
+   "boxBottom": 605
+  },
+  {
+   "node": "01",
+   "label": "Internet",
+   "kind": "circle26",
+   "gapAbove": -98,
+   "gapBelow": 11,
+   "textTop": 692,
+   "textBottom": 714,
+   "boxTop": 616,
+   "boxBottom": 681
+  },
+  {
+   "node": "01",
+   "label": "the open web",
+   "kind": "circle26",
+   "gapAbove": -120,
+   "gapBelow": 37,
+   "textTop": 718,
+   "textBottom": 736,
+   "boxTop": 616,
+   "boxBottom": 681
+  },
+  {
+   "node": "05",
+   "label": "Data",
+   "kind": "circle30",
+   "gapAbove": -103,
+   "gapBelow": 6,
+   "textTop": 692,
+   "textBottom": 714,
+   "boxTop": 611,
+   "boxBottom": 686
+  },
+  {
+   "node": "05",
+   "label": "customer orders \u2014 PII",
+   "kind": "circle30",
+   "gapAbove": -125,
+   "gapBelow": 32,
+   "textTop": 718,
+   "textBottom": 736,
+   "boxTop": 611,
+   "boxBottom": 686
+  },
+  {
+   "node": "05",
+   "label": "readable across tenants",
+   "kind": "circle30",
+   "gapAbove": -144,
+   "gapBelow": 54,
+   "textTop": 740,
+   "textBottom": 755,
+   "boxTop": 611,
+   "boxBottom": 686
+  }
+ ],
+ "branch": {
+  "x": 1014,
+  "y": 609,
+  "w": 43,
+  "h": 120,
+  "right": 1057
+ },
+ "meta": {
+  "t": "served by ECS checkout-7f3b",
+  "x": 805,
+  "y": 619,
+  "w": 189,
+  "h": 15,
+  "top": 619,
+  "bottom": 634,
+  "right": 994,
+  "cx": 899
+ },
+ "texts": [
+  {
+   "t": "PR #482 \u2014 THE FIX",
+   "x": 946,
+   "y": 737,
+   "w": 136,
+   "h": 17,
+   "top": 737,
+   "bottom": 754,
+   "right": 1082,
+   "cx": 1014
+  },
+  {
+   "t": "01",
+   "x": 178,
+   "y": 637,
+   "w": 20,
+   "h": 21,
+   "top": 637,
+   "bottom": 658,
+   "right": 198,
+   "cx": 188
+  },
+  {
+   "t": "Internet",
+   "x": 154,
+   "y": 692,
+   "w": 67,
+   "h": 22,
+   "top": 692,
+   "bottom": 714,
+   "right": 221,
+   "cx": 188
+  },
+  {
+   "t": "the open web",
+   "x": 140,
+   "y": 718,
+   "w": 96,
+   "h": 18,
+   "top": 718,
+   "bottom": 736,
+   "right": 236,
+   "cx": 188
+  },
+  {
+   "t": "02",
+   "x": 453,
+   "y": 559,
+   "w": 20,
+   "h": 21,
+   "top": 559,
+   "bottom": 580,
+   "right": 473,
+   "cx": 463
+  },
+  {
+   "t": "Web app",
+   "x": 427,
+   "y": 499,
+   "w": 72,
+   "h": 22,
+   "top": 499,
+   "bottom": 521,
+   "right": 499,
+   "cx": 463
+  },
+  {
+   "t": "checkout.meridian.shop",
+   "x": 375,
+   "y": 520,
+   "w": 176,
+   "h": 18,
+   "top": 520,
+   "bottom": 538,
+   "right": 551,
+   "cx": 463
+  },
+  {
+   "t": "swept 2h ago",
+   "x": 421,
+   "y": 619,
+   "w": 84,
+   "h": 15,
+   "top": 619,
+   "bottom": 634,
+   "right": 505,
+   "cx": 463
+  },
+  {
+   "t": "03",
+   "x": 729,
+   "y": 637,
+   "w": 20,
+   "h": 21,
+   "top": 637,
+   "bottom": 658,
+   "right": 749,
+   "cx": 739
+  },
+  {
+   "t": "API",
+   "x": 726,
+   "y": 692,
+   "w": 25,
+   "h": 22,
+   "top": 692,
+   "bottom": 714,
+   "right": 751,
+   "cx": 739
+  },
+  {
+   "t": "POST /api/v1/orders",
+   "x": 663,
+   "y": 718,
+   "w": 152,
+   "h": 18,
+   "top": 718,
+   "bottom": 736,
+   "right": 815,
+   "cx": 739
+  },
+  {
+   "t": "04",
+   "x": 1004,
+   "y": 559,
+   "w": 20,
+   "h": 21,
+   "top": 559,
+   "bottom": 580,
+   "right": 1024,
+   "cx": 1014
+  },
+  {
+   "t": "Code + cloud",
+   "x": 962,
+   "y": 499,
+   "w": 105,
+   "h": 22,
+   "top": 499,
+   "bottom": 521,
+   "right": 1067,
+   "cx": 1014
+  },
+  {
+   "t": "src/api/orders.ts:41 \u00b7 PR #482",
+   "x": 894,
+   "y": 520,
+   "w": 240,
+   "h": 18,
+   "top": 520,
+   "bottom": 538,
+   "right": 1134,
+   "cx": 1014
+  },
+  {
+   "t": "served by ECS checkout-7f3b",
+   "x": 805,
+   "y": 619,
+   "w": 189,
+   "h": 15,
+   "top": 619,
+   "bottom": 634,
+   "right": 994,
+   "cx": 899
+  },
+  {
+   "t": "05",
+   "x": 1255,
+   "y": 637,
+   "w": 20,
+   "h": 21,
+   "top": 637,
+   "bottom": 658,
+   "right": 1275,
+   "cx": 1265
+  },
+  {
+   "t": "Data",
+   "x": 1246,
+   "y": 692,
+   "w": 38,
+   "h": 22,
+   "top": 692,
+   "bottom": 714,
+   "right": 1284,
+   "cx": 1265
+  },
+  {
+   "t": "customer orders \u2014 PII",
+   "x": 1181,
+   "y": 718,
+   "w": 168,
+   "h": 18,
+   "top": 718,
+   "bottom": 736,
+   "right": 1349,
+   "cx": 1265
+  },
+  {
+   "t": "readable across tenants",
+   "x": 1184,
+   "y": 740,
+   "w": 161,
+   "h": 15,
+   "top": 740,
+   "bottom": 755,
+   "right": 1345,
+   "cx": 1265
+  },
+  {
+   "t": "REPRODUCED WITH PROOF",
+   "x": 655,
+   "y": 767,
+   "w": 168,
+   "h": 17,
+   "top": 767,
+   "bottom": 784,
+   "right": 823,
+   "cx": 739
+  }
+ ],
+ "clip": {
+  "x": 115,
+  "y": 475,
+  "w": 1227,
+  "h": 333
+ }
+}

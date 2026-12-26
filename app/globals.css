@@ -750,7 +750,7 @@ html.js [data-armed] .arm-pre{opacity:1}
   /* ---- the situation path (solutions subpages) -------------------------------- */
   .path-node-label{font-family:var(--font-mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;
     fill:var(--color-ink)}
-  .path-node-sub{font-family:var(--font-mono);font-size:8.5px;letter-spacing:.05em;fill:var(--color-ink-3)}
+  .path-node-sub{font-family:var(--font-mono);font-size:9px;letter-spacing:.05em;fill:var(--color-ink-3)}
   .path-meta{font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;fill:var(--color-ink-3)}
   .path-wire{stroke:var(--color-hairline-2);stroke-width:1.5;fill:none}
   .path-wire-lit{stroke:var(--color-ink);stroke-width:1.5;fill:none}

@@ -1,0 +1,63 @@
+{
+ "mobile_windows": {
+  "/platform/white-box": {
+   "clipped": 2,
+   "worst": 17
+  },
+  "/platform/black-box": {
+   "clipped": 0,
+   "worst": 0
+  },
+  "/platform/code-review": {
+   "clipped": 0,
+   "worst": 0
+  },
+  "/platform/agents": {
+   "clipped": 1,
+   "worst": 13
+  }
+ },
+ "desktop_windows": {
+  "/platform/black-box": {
+   "clipped": 0,
+   "worst": 0
+  },
+  "/platform/code-review": {
+   "clipped": 0,
+   "worst": 0
+  }
+ },
+ "sequence_label_count": {
+  "/solutions/enterprise": 1,
+  "/solutions/security-teams": 1,
+  "/solutions/startups": 1,
+  "/solutions/engineering-teams": 1
+ },
+ "contact_select": {
+  "appearance": "none",
+  "hasChevron": true,
+  "ff": "\"IBM Plex Mono\", ui-"
+ },
+ "incident_chip": {
+  "pad": [
+   "2.025px",
+   "6.075px"
+  ]
+ },
+ "killchain": {
+  "labelBoxOverlaps": []
+ },
+ "floating_cards": [
+  "rgb(10, 10, 12)",
+  "rgb(10, 10, 12)"
+ ],
+ "hero_card_min_fs": 8.5,
+ "console_errors": {
+  "/": 0,
+  "/platform/black-box": 0,
+  "/solutions/enterprise": 0,
+  "/contact": 0,
+  "/writing": 0,
+  "/guides/cloud-attack-paths": 0
+ }
+}

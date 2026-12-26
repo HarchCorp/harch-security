@@ -1,0 +1,878 @@
+{
+ "base": "https://harchsecurity.tech",
+ "commit": "c4aa9d5",
+ "viewports": [
+  "desktop",
+  "wide"
+ ],
+ "windows": {
+  "desktop": {
+   "/platform/black-box": {
+    "clippedChildren": 0,
+    "worst": 0,
+    "worstText": null,
+    "windows": [
+     {
+      "cls": "night bg-night hairline-b relative overflow-hidden",
+      "h": 1151,
+      "scrollH": 1150,
+      "clipped": 0
+     },
+     {
+      "cls": "overflow-hidden rounded-[6px]",
+      "h": 685,
+      "scrollH": 685,
+      "clipped": 0
+     },
+     {
+      "cls": "night relative rounded-[5px] border border-nline bg-night-2 ",
+      "h": 685,
+      "scrollH": 685,
+      "clipped": 0
+     }
+    ]
+   },
+   "/platform/code-review": {
+    "clippedChildren": 0,
+    "worst": 0,
+    "worstText": null,
+    "windows": [
+     {
+      "cls": "bg-paper hairline-b relative overflow-hidden",
+      "h": 966,
+      "scrollH": 965,
+      "clipped": 0
+     },
+     {
+      "cls": "overflow-hidden rounded-[6px]",
+      "h": 593,
+      "scrollH": 593,
+      "clipped": 0
+     },
+     {
+      "cls": "relative rounded-[6px] border border-hairline bg-white overf",
+      "h": 593,
+      "scrollH": 591,
+      "clipped": 0
+     },
+     {
+      "cls": "border border-hairline rounded-[4px] bg-white overflow-hidde",
+      "h": 132,
+      "scrollH": 130,
+      "clipped": 0
+     }
+    ]
+   },
+   "/platform/agents": {
+    "clippedChildren": 0,
+    "worst": 0,
+    "worstText": null,
+    "windows": [
+     {
+      "cls": "bg-paper hairline-b relative overflow-hidden",
+      "h": 953,
+      "scrollH": 952,
+      "clipped": 0
+     },
+     {
+      "cls": "overflow-hidden rounded-[6px]",
+      "h": 487,
+      "scrollH": 487,
+      "clipped": 0
+     },
+     {
+      "cls": "night relative rounded-[4px] border border-nline bg-night-2 ",
+      "h": 487,
+      "scrollH": 487,
+      "clipped": 0
+     }
+    ]
+   },
+   "/platform/white-box": {
+    "clippedChildren": 0,
+    "worst": 0,
+    "worstText": null,
+    "windows": [
+     {
+      "cls": "bg-paper hairline-b relative overflow-hidden",
+      "h": 1101,
+      "scrollH": 1100,
+      "clipped": 0
+     },
+     {
+      "cls": "overflow-hidden",
+      "h": 473,
+      "scrollH": 473,
+      "clipped": 0
+     },
+     {
+      "cls": "night relative rounded-[4px] border border-nline bg-night-2 ",
+      "h": 473,
+      "scrollH": 473,
+      "clipped": 0
+     },
+     {
+      "cls": "border border-nline rounded-[3px] overflow-hidden",
+      "h": 166,
+      "scrollH": 164,
+      "clipped": 0
+     }
+    ]
+   }
+  },
+  "wide": {
+   "/platform/black-box": {
+    "clippedChildren": 0,
+    "worst": 0,
+    "worstText": null,
+    "windows": [
+     {
+      "cls": "night bg-night hairline-b relative overflow-hidden",
+      "h": 1151,
+      "scrollH": 1150,
+      "clipped": 0
+     },
+     {
+      "cls": "overflow-hidden rounded-[6px]",
+      "h": 685,
+      "scrollH": 685,
+      "clipped": 0
+     },
+     {
+      "cls": "night relative rounded-[5px] border border-nline bg-night-2 ",
+      "h": 685,
+      "scrollH": 685,
+      "clipped": 0
+     }
+    ]
+   },
+   "/platform/code-review": {
+    "clippedChildren": 0,
+    "worst": 0,
+    "worstText": null,
+    "windows": [
+     {
+      "cls": "bg-paper hairline-b relative overflow-hidden",
+      "h": 966,
+      "scrollH": 965,
+      "clipped": 0
+     },
+     {
+      "cls": "overflow-hidden rounded-[6px]",
+      "h": 593,
+      "scrollH": 593,
+      "clipped": 0
+     },
+     {
+      "cls": "relative rounded-[6px] border border-hairline bg-white overf",
+      "h": 593,
+      "scrollH": 591,
+      "clipped": 0
+     },
+     {
+      "cls": "border border-hairline rounded-[4px] bg-white overflow-hidde",
+      "h": 132,
+      "scrollH": 130,
+      "clipped": 0
+     }
+    ]
+   },
+   "/platform/agents": {
+    "clippedChildren": 0,
+    "worst": 0,
+    "worstText": null,
+    "windows": [
+     {
+      "cls": "bg-paper hairline-b relative overflow-hidden",
+      "h": 953,
+      "scrollH": 952,
+      "clipped": 0
+     },
+     {
+      "cls": "overflow-hidden rounded-[6px]",
+      "h": 487,
+      "scrollH": 487,
+      "clipped": 0
+     },
+     {
+      "cls": "night relative rounded-[4px] border border-nline bg-night-2 ",
+      "h": 487,
+      "scrollH": 487,
+      "clipped": 0
+     }
+    ]
+   },
+   "/platform/white-box": {
+    "clippedChildren": 0,
+    "worst": 0,
+    "worstText": null,
+    "windows": [
+     {
+      "cls": "bg-paper hairline-b relative overflow-hidden",
+      "h": 1101,
+      "scrollH": 1100,
+      "clipped": 0
+     },
+     {
+      "cls": "overflow-hidden",
+      "h": 473,
+      "scrollH": 473,
+      "clipped": 0
+     },
+     {
+      "cls": "night relative rounded-[4px] border border-nline bg-night-2 ",
+      "h": 473,
+      "scrollH": 473,
+      "clipped": 0
+     },
+     {
+      "cls": "border border-nline rounded-[3px] overflow-hidden",
+      "h": 166,
+      "scrollH": 164,
+      "clipped": 0
+     }
+    ]
+   }
+  }
+ },
+ "sequence": {
+  "desktop": {
+   "/solutions/startups": {
+    "count": 1,
+    "hits": [
+     {
+      "t": "sequence \u00b7 04 steps",
+      "fs": "10px",
+      "inside": "html",
+      "parentCls": "exhibit-cap"
+     }
+    ]
+   },
+   "/solutions/security-teams": {
+    "count": 1,
+    "hits": [
+     {
+      "t": "sequence \u00b7 04 steps",
+      "fs": "10px",
+      "inside": "html",
+      "parentCls": "exhibit-cap"
+     }
+    ]
+   },
+   "/solutions/enterprise": {
+    "count": 1,
+    "hits": [
+     {
+      "t": "sequence \u00b7 05 steps",
+      "fs": "10px",
+      "inside": "html",
+      "parentCls": "exhibit-cap"
+     }
+    ]
+   },
+   "/solutions/engineering-teams": {
+    "count": 1,
+    "hits": [
+     {
+      "t": "sequence \u00b7 04 steps",
+      "fs": "10px",
+      "inside": "html",
+      "parentCls": "exhibit-cap"
+     }
+    ]
+   }
+  },
+  "wide": {
+   "/solutions/startups": {
+    "count": 1,
+    "hits": [
+     {
+      "t": "sequence \u00b7 04 steps",
+      "fs": "10px",
+      "inside": "html",
+      "parentCls": "exhibit-cap"
+     }
+    ]
+   },
+   "/solutions/security-teams": {
+    "count": 1,
+    "hits": [
+     {
+      "t": "sequence \u00b7 04 steps",
+      "fs": "10px",
+      "inside": "html",
+      "parentCls": "exhibit-cap"
+     }
+    ]
+   },
+   "/solutions/enterprise": {
+    "count": 1,
+    "hits": [
+     {
+      "t": "sequence \u00b7 05 steps",
+      "fs": "10px",
+      "inside": "html",
+      "parentCls": "exhibit-cap"
+     }
+    ]
+   },
+   "/solutions/engineering-teams": {
+    "count": 1,
+    "hits": [
+     {
+      "t": "sequence \u00b7 04 steps",
+      "fs": "10px",
+      "inside": "html",
+      "parentCls": "exhibit-cap"
+     }
+    ]
+   }
+  }
+ },
+ "contact": {
+  "desktop": {
+   "size": {
+    "appearance": "none",
+    "webkitAppearance": "none",
+    "bgImg": "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 ",
+    "bgPos": "calc(100% - 16px) 50%",
+    "fontFamily": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "paddingRight": "40px",
+    "cursor": "pointer",
+    "border": "1px rgb(212, 212, 216)",
+    "h": 50
+   },
+   "topic": {
+    "appearance": "none",
+    "webkitAppearance": "none",
+    "bgImg": "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 ",
+    "bgPos": "calc(100% - 16px) 50%",
+    "fontFamily": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "paddingRight": "40px",
+    "cursor": "pointer",
+    "border": "1px rgb(212, 212, 216)",
+    "h": 50
+   },
+   "incidentChip": {
+    "fs": "13.5px",
+    "padV": "2.025px/2.025px",
+    "padH": "6.075px/6.075px",
+    "borderRadius": "2px",
+    "bg": "color(srgb 0.0627451 0.0627451 0.0784314 / 0.07)",
+    "rect": {
+     "w": 76,
+     "h": 22
+    }
+   }
+  },
+  "wide": {
+   "size": {
+    "appearance": "none",
+    "webkitAppearance": "none",
+    "bgImg": "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 ",
+    "bgPos": "calc(100% - 16px) 50%",
+    "fontFamily": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "paddingRight": "40px",
+    "cursor": "pointer",
+    "border": "1px rgb(212, 212, 216)",
+    "h": 50
+   },
+   "topic": {
+    "appearance": "none",
+    "webkitAppearance": "none",
+    "bgImg": "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 ",
+    "bgPos": "calc(100% - 16px) 50%",
+    "fontFamily": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "paddingRight": "40px",
+    "cursor": "pointer",
+    "border": "1px rgb(212, 212, 216)",
+    "h": 50
+   },
+   "incidentChip": {
+    "fs": "13.5px",
+    "padV": "2.025px/2.025px",
+    "padH": "6.075px/6.075px",
+    "borderRadius": "2px",
+    "bg": "color(srgb 0.0627451 0.0627451 0.0784314 / 0.07)",
+    "rect": {
+     "w": 76,
+     "h": 22
+    }
+   }
+  }
+ },
+ "killchain": {
+  "desktop": {
+   "found": true,
+   "svgRect": {
+    "w": 1440,
+    "h": 376
+   },
+   "boxes": [
+    {
+     "kind": "node-circle",
+     "x": 155,
+     "y": 3036,
+     "w": 65,
+     "h": 65,
+     "bottom": 3101,
+     "right": 220,
+     "top": 3036
+    },
+    {
+     "kind": "node-circle",
+     "x": 1227,
+     "y": 3031,
+     "w": 75,
+     "h": 75,
+     "bottom": 3106,
+     "right": 1302,
+     "top": 3031
+    }
+   ],
+   "texts": [
+    {
+     "t": "PR #482 \u2014 THE FIX",
+     "x": 946,
+     "y": 3157,
+     "w": 136,
+     "h": 17,
+     "bottom": 3174,
+     "top": 3157,
+     "right": 1082
+    },
+    {
+     "t": "01",
+     "x": 178,
+     "y": 3057,
+     "w": 20,
+     "h": 21,
+     "bottom": 3078,
+     "top": 3057,
+     "right": 198
+    },
+    {
+     "t": "Internet",
+     "x": 154,
+     "y": 3112,
+     "w": 67,
+     "h": 22,
+     "bottom": 3134,
+     "top": 3112,
+     "right": 221
+    },
+    {
+     "t": "the open web",
+     "x": 140,
+     "y": 3138,
+     "w": 96,
+     "h": 18,
+     "bottom": 3156,
+     "top": 3138,
+     "right": 236
+    },
+    {
+     "t": "02",
+     "x": 453,
+     "y": 2979,
+     "w": 20,
+     "h": 21,
+     "bottom": 3000,
+     "top": 2979,
+     "right": 473
+    },
+    {
+     "t": "Web app",
+     "x": 427,
+     "y": 2919,
+     "w": 72,
+     "h": 22,
+     "bottom": 2941,
+     "top": 2919,
+     "right": 499
+    },
+    {
+     "t": "checkout.meridian.shop",
+     "x": 375,
+     "y": 2940,
+     "w": 176,
+     "h": 18,
+     "bottom": 2958,
+     "top": 2940,
+     "right": 551
+    },
+    {
+     "t": "swept 2h ago",
+     "x": 421,
+     "y": 3039,
+     "w": 84,
+     "h": 15,
+     "bottom": 3054,
+     "top": 3039,
+     "right": 505
+    },
+    {
+     "t": "03",
+     "x": 729,
+     "y": 3057,
+     "w": 20,
+     "h": 21,
+     "bottom": 3078,
+     "top": 3057,
+     "right": 749
+    },
+    {
+     "t": "API",
+     "x": 726,
+     "y": 3112,
+     "w": 25,
+     "h": 22,
+     "bottom": 3134,
+     "top": 3112,
+     "right": 751
+    },
+    {
+     "t": "POST /api/v1/orders",
+     "x": 663,
+     "y": 3138,
+     "w": 152,
+     "h": 18,
+     "bottom": 3156,
+     "top": 3138,
+     "right": 815
+    },
+    {
+     "t": "04",
+     "x": 1004,
+     "y": 2979,
+     "w": 20,
+     "h": 21,
+     "bottom": 3000,
+     "top": 2979,
+     "right": 1024
+    },
+    {
+     "t": "Code + cloud",
+     "x": 962,
+     "y": 2919,
+     "w": 105,
+     "h": 22,
+     "bottom": 2941,
+     "top": 2919,
+     "right": 1067
+    },
+    {
+     "t": "src/api/orders.ts:41 \u00b7 PR #482",
+     "x": 894,
+     "y": 2940,
+     "w": 240,
+     "h": 18,
+     "bottom": 2958,
+     "top": 2940,
+     "right": 1134
+    },
+    {
+     "t": "served by ECS checkout-7f3b",
+     "x": 805,
+     "y": 3039,
+     "w": 189,
+     "h": 15,
+     "bottom": 3054,
+     "top": 3039,
+     "right": 994
+    },
+    {
+     "t": "05",
+     "x": 1255,
+     "y": 3057,
+     "w": 20,
+     "h": 21,
+     "bottom": 3078,
+     "top": 3057,
+     "right": 1275
+    },
+    {
+     "t": "Data",
+     "x": 1246,
+     "y": 3112,
+     "w": 38,
+     "h": 22,
+     "bottom": 3134,
+     "top": 3112,
+     "right": 1284
+    },
+    {
+     "t": "customer orders \u2014 PII",
+     "x": 1181,
+     "y": 3138,
+     "w": 168,
+     "h": 18,
+     "bottom": 3156,
+     "top": 3138,
+     "right": 1349
+    },
+    {
+     "t": "readable across tenants",
+     "x": 1184,
+     "y": 3160,
+     "w": 161,
+     "h": 15,
+     "bottom": 3175,
+     "top": 3160,
+     "right": 1345
+    },
+    {
+     "t": "REPRODUCED WITH PROOF",
+     "x": 655,
+     "y": 3187,
+     "w": 168,
+     "h": 17,
+     "bottom": 3204,
+     "top": 3187,
+     "right": 823
+    }
+   ],
+   "branch": []
+  },
+  "wide": {
+   "found": true,
+   "svgRect": {
+    "w": 1920,
+    "h": 501
+   },
+   "boxes": [
+    {
+     "kind": "node-circle",
+     "x": 207,
+     "y": 3104,
+     "w": 87,
+     "h": 87,
+     "bottom": 3190,
+     "right": 294,
+     "top": 3104
+    },
+    {
+     "kind": "node-circle",
+     "x": 1636,
+     "y": 3097,
+     "w": 100,
+     "h": 100,
+     "bottom": 3197,
+     "right": 1736,
+     "top": 3097
+    }
+   ],
+   "texts": [
+    {
+     "t": "PR #482 \u2014 THE FIX",
+     "x": 1259,
+     "y": 3264,
+     "w": 187,
+     "h": 23,
+     "bottom": 3287,
+     "top": 3264,
+     "right": 1446
+    },
+    {
+     "t": "01",
+     "x": 237,
+     "y": 3132,
+     "w": 26,
+     "h": 28,
+     "bottom": 3160,
+     "top": 3132,
+     "right": 263
+    },
+    {
+     "t": "Internet",
+     "x": 206,
+     "y": 3205,
+     "w": 89,
+     "h": 29,
+     "bottom": 3234,
+     "top": 3205,
+     "right": 295
+    },
+    {
+     "t": "the open web",
+     "x": 184,
+     "y": 3238,
+     "w": 132,
+     "h": 24,
+     "bottom": 3262,
+     "top": 3238,
+     "right": 316
+    },
+    {
+     "t": "02",
+     "x": 605,
+     "y": 3028,
+     "w": 26,
+     "h": 28,
+     "bottom": 3056,
+     "top": 3028,
+     "right": 631
+    },
+    {
+     "t": "Web app",
+     "x": 571,
+     "y": 2948,
+     "w": 94,
+     "h": 29,
+     "bottom": 2977,
+     "top": 2948,
+     "right": 665
+    },
+    {
+     "t": "checkout.meridian.shop",
+     "x": 497,
+     "y": 2974,
+     "w": 242,
+     "h": 24,
+     "bottom": 2998,
+     "top": 2974,
+     "right": 739
+    },
+    {
+     "t": "swept 2h ago",
+     "x": 558,
+     "y": 3108,
+     "w": 120,
+     "h": 20,
+     "bottom": 3128,
+     "top": 3108,
+     "right": 678
+    },
+    {
+     "t": "03",
+     "x": 972,
+     "y": 3132,
+     "w": 26,
+     "h": 28,
+     "bottom": 3160,
+     "top": 3132,
+     "right": 998
+    },
+    {
+     "t": "API",
+     "x": 968,
+     "y": 3205,
+     "w": 34,
+     "h": 29,
+     "bottom": 3234,
+     "top": 3205,
+     "right": 1002
+    },
+    {
+     "t": "POST /api/v1/orders",
+     "x": 881,
+     "y": 3238,
+     "w": 209,
+     "h": 24,
+     "bottom": 3262,
+     "top": 3238,
+     "right": 1090
+    },
+    {
+     "t": "04",
+     "x": 1339,
+     "y": 3028,
+     "w": 26,
+     "h": 28,
+     "bottom": 3056,
+     "top": 3028,
+     "right": 1365
+    },
+    {
+     "t": "Code + cloud",
+     "x": 1281,
+     "y": 2948,
+     "w": 142,
+     "h": 29,
+     "bottom": 2977,
+     "top": 2948,
+     "right": 1423
+    },
+    {
+     "t": "src/api/orders.ts:41 \u00b7 PR #482",
+     "x": 1187,
+     "y": 2974,
+     "w": 330,
+     "h": 24,
+     "bottom": 2998,
+     "top": 2974,
+     "right": 1517
+    },
+    {
+     "t": "served by ECS checkout-7f3b",
+     "x": 1064,
+     "y": 3108,
+     "w": 270,
+     "h": 20,
+     "bottom": 3128,
+     "top": 3108,
+     "right": 1334
+    },
+    {
+     "t": "05",
+     "x": 1673,
+     "y": 3132,
+     "w": 26,
+     "h": 28,
+     "bottom": 3160,
+     "top": 3132,
+     "right": 1699
+    },
+    {
+     "t": "Data",
+     "x": 1661,
+     "y": 3205,
+     "w": 50,
+     "h": 29,
+     "bottom": 3234,
+     "top": 3205,
+     "right": 1711
+    },
+    {
+     "t": "customer orders \u2014 PII",
+     "x": 1571,
+     "y": 3238,
+     "w": 231,
+     "h": 24,
+     "bottom": 3262,
+     "top": 3238,
+     "right": 1802
+    },
+    {
+     "t": "readable across tenants",
+     "x": 1571,
+     "y": 3268,
+     "w": 230,
+     "h": 20,
+     "bottom": 3288,
+     "top": 3268,
+     "right": 1801
+    },
+    {
+     "t": "REPRODUCED WITH PROOF",
+     "x": 870,
+     "y": 3304,
+     "w": 231,
+     "h": 23,
+     "bottom": 3327,
+     "top": 3304,
+     "right": 1101
+    }
+   ],
+   "branch": []
+  }
+ }
+}

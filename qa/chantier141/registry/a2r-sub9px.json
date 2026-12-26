@@ -1,0 +1,684 @@
+{
+ "home": {
+  "desktop": {
+   "bannerRow": {
+    "btn": {
+     "x": 1147,
+     "y": 721,
+     "w": 105,
+     "h": 28,
+     "fs": "9px"
+    },
+    "ghost": {
+     "x": 1260,
+     "y": 728,
+     "w": 94,
+     "h": 14,
+     "fs": "9px"
+    },
+    "gap": 8,
+    "sameRow": true
+   },
+   "cvss": {
+    "fs": "6.5px",
+    "rect": {
+     "x": 1119,
+     "y": 566
+    }
+   },
+   "demo": [
+    {
+     "fs": "9px",
+     "x": 1336,
+     "y": 588,
+     "cls": "chip chip-proof !text-[0.5625rem] !py-0.5 !px-1.5 shrink-0"
+    },
+    {
+     "fs": "8px",
+     "x": 185,
+     "y": 635,
+     "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-cream-3 border"
+    }
+   ]
+  },
+  "wide": {
+   "bannerRow": {
+    "btn": {
+     "x": 1467,
+     "y": 721,
+     "w": 105,
+     "h": 28,
+     "fs": "9px"
+    },
+    "ghost": {
+     "x": 1580,
+     "y": 728,
+     "w": 94,
+     "h": 14,
+     "fs": "9px"
+    },
+    "gap": 8,
+    "sameRow": true
+   },
+   "cvss": {
+    "fs": "6.5px",
+    "rect": {
+     "x": 1439,
+     "y": 566
+    }
+   },
+   "demo": [
+    {
+     "fs": "9px",
+     "x": 1656,
+     "y": 588,
+     "cls": "chip chip-proof !text-[0.5625rem] !py-0.5 !px-1.5 shrink-0"
+    },
+    {
+     "fs": "8px",
+     "x": 345,
+     "y": 635,
+     "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-cream-3 border"
+    }
+   ]
+  }
+ },
+ "sub9": {
+  "desktop": {
+   "/": [
+    {
+     "fs": 8,
+     "t": "demo",
+     "x": 185,
+     "y": 635,
+     "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea"
+    },
+    {
+     "fs": 6.5,
+     "t": "CVSS",
+     "x": 1119,
+     "y": 566,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8,
+     "t": "IDOR found",
+     "x": 553,
+     "y": 331,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8,
+     "t": "dropped",
+     "x": 1307,
+     "y": 392,
+     "cls": "ml-auto font-mono text-[0.5rem] tracking-[0.08em] uppercase "
+    },
+    {
+     "fs": 8,
+     "t": "severity \u00b7 info",
+     "x": 1183,
+     "y": 737,
+     "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase border ro"
+    }
+   ],
+   "/solutions": [],
+   "/solutions/startups": [
+    {
+     "fs": 8.5,
+     "t": "the thread",
+     "x": 213,
+     "y": 597,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8.5,
+     "t": "on the pilot scope",
+     "x": 503,
+     "y": 597,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8.5,
+     "t": "proof attached",
+     "x": 832,
+     "y": 597,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8.5,
+     "t": "the fix holds",
+     "x": 1152,
+     "y": 597,
+     "cls": "[object SVGAnimatedString]"
+    }
+   ],
+   "/solutions/security-teams": [
+    {
+     "fs": 8.5,
+     "t": "continuous",
+     "x": 213,
+     "y": 567,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8.5,
+     "t": "with proof",
+     "x": 529,
+     "y": 567,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8.5,
+     "t": "history kept",
+     "x": 839,
+     "y": 567,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8.5,
+     "t": "closes it",
+     "x": 1165,
+     "y": 567,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8,
+     "t": "time-to-proof",
+     "x": 137,
+     "y": 652,
+     "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea"
+    },
+    {
+     "fs": 8,
+     "t": "candidates verified the run they appear ",
+     "x": 137,
+     "y": 699,
+     "cls": "font-mono text-[0.5rem] text-cream-3 leading-snug mt-1 line-"
+    },
+    {
+     "fs": 8,
+     "t": "reproduction rate",
+     "x": 537,
+     "y": 652,
+     "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea"
+    },
+    {
+     "fs": 8,
+     "t": "of what reaches your queue \u2014 or it's dro",
+     "x": 537,
+     "y": 699,
+     "cls": "font-mono text-[0.5rem] text-cream-3 leading-snug mt-1 line-"
+    },
+    {
+     "fs": 8,
+     "t": "reopen rate",
+     "x": 936,
+     "y": 652,
+     "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea"
+    },
+    {
+     "fs": 8,
+     "t": "F-001 \u2014 reopened by the run, evidence ci",
+     "x": 936,
+     "y": 699,
+     "cls": "font-mono text-[0.5rem] text-cream-3 leading-snug mt-1 line-"
+    },
+    {
+     "fs": 8,
+     "t": "reopened by run 061",
+     "x": 210,
+     "y": 787,
+     "cls": "font-mono text-[0.5rem] tracking-[0.08em] uppercase shrink-0"
+    },
+    {
+     "fs": 8,
+     "t": "closed by retest",
+     "x": 210,
+     "y": 853,
+     "cls": "font-mono text-[0.5rem] tracking-[0.08em] uppercase shrink-0"
+    },
+    {
+     "fs": 8,
+     "t": "dropped",
+     "x": 210,
+     "y": 382,
+     "cls": "font-mono text-[0.5rem] tracking-[0.08em] uppercase shrink-0"
+    }
+   ],
+   "/solutions/enterprise": [
+    {
+     "fs": 8.5,
+     "t": "in writing",
+     "x": 213,
+     "y": 722,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8.5,
+     "t": "read-only",
+     "x": 454,
+     "y": 722,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8.5,
+     "t": "live policy",
+     "x": 684,
+     "y": 722,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8.5,
+     "t": "ranked, multi-hop",
+     "x": 902,
+     "y": 722,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8.5,
+     "t": "verified hop by hop",
+     "x": 1132,
+     "y": 722,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8,
+     "t": "endpoints",
+     "x": 135,
+     "y": 824,
+     "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea"
+    },
+    {
+     "fs": 8,
+     "t": "flows",
+     "x": 335,
+     "y": 824,
+     "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea"
+    },
+    {
+     "fs": 8,
+     "t": "repos watched",
+     "x": 535,
+     "y": 824,
+     "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea"
+    },
+    {
+     "fs": 8,
+     "t": "cloud accounts",
+     "x": 734,
+     "y": 824,
+     "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea"
+    },
+    {
+     "fs": 8,
+     "t": "findings",
+     "x": 934,
+     "y": 824,
+     "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea"
+    },
+    {
+     "fs": 8,
+     "t": "units",
+     "x": 1134,
+     "y": 824,
+     "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea"
+    }
+   ],
+   "/solutions/engineering-teams": [
+    {
+     "fs": 8,
+     "t": "bot",
+     "x": 900,
+     "y": 299,
+     "cls": "bg-paper-3 rounded-[2px] px-1 text-[0.5rem] text-ink-2"
+    },
+    {
+     "fs": 8,
+     "t": "high",
+     "x": 991,
+     "y": 297,
+     "cls": "chip chip-high !text-[0.5rem] !py-0 !px-1.5 shrink-0"
+    },
+    {
+     "fs": 8.5,
+     "t": "your cadence",
+     "x": 207,
+     "y": 534,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8.5,
+     "t": "the line",
+     "x": 536,
+     "y": 534,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8.5,
+     "t": "in your repo",
+     "x": 839,
+     "y": 534,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8.5,
+     "t": "holds",
+     "x": 1178,
+     "y": 534,
+     "cls": "[object SVGAnimatedString]"
+    }
+   ],
+   "/about": [],
+   "/contact": [],
+   "/security": [],
+   "/report": [
+    {
+     "fs": 8,
+     "t": "1 open",
+     "x": 606,
+     "y": 386,
+     "cls": "font-mono text-[0.5rem] tracking-[0.08em] uppercase text-war"
+    }
+   ]
+  },
+  "wide": {
+   "/": [
+    {
+     "fs": 8,
+     "t": "demo",
+     "x": 345,
+     "y": 635,
+     "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea"
+    },
+    {
+     "fs": 8,
+     "t": "IDOR found",
+     "x": 756,
+     "y": 921,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8,
+     "t": "dropped",
+     "x": 1627,
+     "y": 979,
+     "cls": "ml-auto font-mono text-[0.5rem] tracking-[0.08em] uppercase "
+    },
+    {
+     "fs": 6.5,
+     "t": "CVSS",
+     "x": 1439,
+     "y": 566,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8,
+     "t": "severity \u00b7 info",
+     "x": 1423,
+     "y": 292,
+     "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase border ro"
+    }
+   ],
+   "/solutions": [],
+   "/solutions/startups": [
+    {
+     "fs": 8.5,
+     "t": "the thread",
+     "x": 453,
+     "y": 1251,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8.5,
+     "t": "on the pilot scope",
+     "x": 743,
+     "y": 1251,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8.5,
+     "t": "proof attached",
+     "x": 1072,
+     "y": 1251,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8.5,
+     "t": "the fix holds",
+     "x": 1392,
+     "y": 1251,
+     "cls": "[object SVGAnimatedString]"
+    }
+   ],
+   "/solutions/security-teams": [
+    {
+     "fs": 8.5,
+     "t": "continuous",
+     "x": 453,
+     "y": 1222,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8.5,
+     "t": "with proof",
+     "x": 769,
+     "y": 1222,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8.5,
+     "t": "history kept",
+     "x": 1079,
+     "y": 1222,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8.5,
+     "t": "closes it",
+     "x": 1405,
+     "y": 1222,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8,
+     "t": "time-to-proof",
+     "x": 377,
+     "y": 606,
+     "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea"
+    },
+    {
+     "fs": 8,
+     "t": "candidates verified the run they appear ",
+     "x": 377,
+     "y": 652,
+     "cls": "font-mono text-[0.5rem] text-cream-3 leading-snug mt-1 line-"
+    },
+    {
+     "fs": 8,
+     "t": "reproduction rate",
+     "x": 777,
+     "y": 606,
+     "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea"
+    },
+    {
+     "fs": 8,
+     "t": "of what reaches your queue \u2014 or it's dro",
+     "x": 777,
+     "y": 652,
+     "cls": "font-mono text-[0.5rem] text-cream-3 leading-snug mt-1 line-"
+    },
+    {
+     "fs": 8,
+     "t": "reopen rate",
+     "x": 1176,
+     "y": 606,
+     "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea"
+    },
+    {
+     "fs": 8,
+     "t": "F-001 \u2014 reopened by the run, evidence ci",
+     "x": 1176,
+     "y": 652,
+     "cls": "font-mono text-[0.5rem] text-cream-3 leading-snug mt-1 line-"
+    },
+    {
+     "fs": 8,
+     "t": "reopened by run 061",
+     "x": 450,
+     "y": 741,
+     "cls": "font-mono text-[0.5rem] tracking-[0.08em] uppercase shrink-0"
+    },
+    {
+     "fs": 8,
+     "t": "closed by retest",
+     "x": 450,
+     "y": 806,
+     "cls": "font-mono text-[0.5rem] tracking-[0.08em] uppercase shrink-0"
+    },
+    {
+     "fs": 8,
+     "t": "dropped",
+     "x": 450,
+     "y": 1069,
+     "cls": "font-mono text-[0.5rem] tracking-[0.08em] uppercase shrink-0"
+    }
+   ],
+   "/solutions/enterprise": [
+    {
+     "fs": 8.5,
+     "t": "in writing",
+     "x": 453,
+     "y": 564,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8.5,
+     "t": "read-only",
+     "x": 694,
+     "y": 564,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8.5,
+     "t": "live policy",
+     "x": 924,
+     "y": 564,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8.5,
+     "t": "ranked, multi-hop",
+     "x": 1142,
+     "y": 564,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8.5,
+     "t": "verified hop by hop",
+     "x": 1372,
+     "y": 564,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8,
+     "t": "endpoints",
+     "x": 375,
+     "y": 567,
+     "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea"
+    },
+    {
+     "fs": 8,
+     "t": "flows",
+     "x": 575,
+     "y": 567,
+     "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea"
+    },
+    {
+     "fs": 8,
+     "t": "repos watched",
+     "x": 775,
+     "y": 567,
+     "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea"
+    },
+    {
+     "fs": 8,
+     "t": "cloud accounts",
+     "x": 974,
+     "y": 567,
+     "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea"
+    },
+    {
+     "fs": 8,
+     "t": "findings",
+     "x": 1174,
+     "y": 567,
+     "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea"
+    },
+    {
+     "fs": 8,
+     "t": "units",
+     "x": 1374,
+     "y": 567,
+     "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea"
+    }
+   ],
+   "/solutions/engineering-teams": [
+    {
+     "fs": 8,
+     "t": "bot",
+     "x": 1140,
+     "y": 299,
+     "cls": "bg-paper-3 rounded-[2px] px-1 text-[0.5rem] text-ink-2"
+    },
+    {
+     "fs": 8,
+     "t": "high",
+     "x": 1231,
+     "y": 297,
+     "cls": "chip chip-high !text-[0.5rem] !py-0 !px-1.5 shrink-0"
+    },
+    {
+     "fs": 8.5,
+     "t": "your cadence",
+     "x": 447,
+     "y": 1256,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8.5,
+     "t": "the line",
+     "x": 776,
+     "y": 1256,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8.5,
+     "t": "in your repo",
+     "x": 1079,
+     "y": 1256,
+     "cls": "[object SVGAnimatedString]"
+    },
+    {
+     "fs": 8.5,
+     "t": "holds",
+     "x": 1418,
+     "y": 1256,
+     "cls": "[object SVGAnimatedString]"
+    }
+   ],
+   "/about": [],
+   "/contact": [],
+   "/security": [],
+   "/report": [
+    {
+     "fs": 8,
+     "t": "1 open",
+     "x": 846,
+     "y": 1082,
+     "cls": "font-mono text-[0.5rem] tracking-[0.08em] uppercase text-war"
+    }
+   ]
+  }
+ }
+}

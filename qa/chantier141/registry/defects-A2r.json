@@ -1,0 +1,102 @@
+{
+ "defects": [
+  {
+   "id": "D001",
+   "url": "/",
+   "section": "hero-console (mock + finding card)",
+   "viewport": "desktop+wide",
+   "repro": "open / at 1440x900 or 1920x1280, inspect hero console micro-labels",
+   "evidence": "qa/chantier141/registry/a2r-sub9px.json; qa/chantier141/evidence/A2r/home.desktop.json (geometry font-too-small)",
+   "description": "Hero console micro-labels remain below the site 9px floor (X013/X019 family, round-1 fix covered only solutions hero cards): CVSS donut label 6.5px (svg fontSize=6.5, components/home/hero-cards.tsx:28), window-bar demo chip 8px (text-[0.5rem], console-app.tsx:155), IDOR found 8px (svg), dropped chip 8px (console-app.tsx:347), severity \u00b7 info strip 8px (console-app.tsx:384). Measured computed font-size on production at desktop and wide.",
+   "severity": "P3",
+   "root_cause": null,
+   "correction": null,
+   "agent": "A2r",
+   "verification": "OPEN"
+  },
+  {
+   "id": "D002",
+   "url": "/solutions/startups, /solutions/security-teams, /solutions/enterprise, /solutions/engineering-teams",
+   "section": "path-exhibit (SituationPath svg)",
+   "viewport": "desktop+wide",
+   "repro": "open any solutions subpage, inspect the path exhibit step sub-labels under the wire",
+   "evidence": "qa/chantier141/registry/a2r-sub9px.json; production CSS .path-node-sub{font-size:8.5px} vs local source 9px",
+   "description": "SituationPath step sub-labels render at 8.5px on production (computed font-size measured on all 4 solutions routes, desktop+wide; 4 labels per route: the thread / on the pilot scope / proof attached / the fix holds etc). Production stylesheet still carries .path-node-sub{font-size:8.5px} \u2014 below the 9px floor round-1 set in X019. NOTE: local working tree has an UNCOMMITTED 9px fix in app/globals.css that is NOT deployed (production CSS verified via _next chunk fetch).",
+   "severity": "P3",
+   "root_cause": null,
+   "correction": null,
+   "agent": "A2r",
+   "verification": "OPEN"
+  },
+  {
+   "id": "D003",
+   "url": "/solutions/security-teams",
+   "section": "night metrics panel (Time-to-proof. Reproduction rate. Reopen rate.)",
+   "viewport": "desktop+wide",
+   "repro": "open /solutions/security-teams, scroll to the night metrics band",
+   "evidence": "qa/chantier141/registry/a2r-sub9px.json (13 unique sub-9px hits)",
+   "description": "Metrics panel micro-labels at 8px (text-[0.5rem]): time-to-proof, reproduction rate, reopen rate, reopened by run 061, closed by retest, dropped, plus three 8px body lines (candidates verified the run they attack, of what reaches your queue, F-001 \u2014 reopened by the run). All below the 9px floor \u2014 same class as round-1 X019 but in this panel it was never raised.",
+   "severity": "P3",
+   "root_cause": null,
+   "correction": null,
+   "agent": "A2r",
+   "verification": "OPEN"
+  },
+  {
+   "id": "D004",
+   "url": "/solutions/enterprise",
+   "section": "estate map metrics strip",
+   "viewport": "desktop+wide",
+   "repro": "open /solutions/enterprise, scroll to the night estate-map band",
+   "evidence": "qa/chantier141/registry/a2r-sub9px.json (11 unique sub-9px hits)",
+   "description": "Estate-map metrics strip labels at 8px (text-[0.5rem]): endpoints, flows, repos watched, cloud accounts, findings, units \u2014 six stat labels below the 9px floor (X019 class, unraised here).",
+   "severity": "P3",
+   "root_cause": null,
+   "correction": null,
+   "agent": "A2r",
+   "verification": "OPEN"
+  },
+  {
+   "id": "D005",
+   "url": "/solutions/engineering-teams",
+   "section": "review diff exhibit (In the review band)",
+   "viewport": "desktop+wide",
+   "repro": "open /solutions/engineering-teams, inspect the PR diff mock",
+   "evidence": "qa/chantier141/registry/a2r-sub9px.json (6 unique sub-9px hits)",
+   "description": "Diff-mock chips at 8px: the bot badge (bg-paper-3 rounded-[2px] px-1 text-[0.5rem]) and the high severity chip (chip chip-high !text-[0.5rem]) \u2014 below the 9px floor (X019 class).",
+   "severity": "P3",
+   "root_cause": null,
+   "correction": null,
+   "agent": "A2r",
+   "verification": "OPEN"
+  },
+  {
+   "id": "D006",
+   "url": "/report",
+   "section": "report shell case files",
+   "viewport": "wide (also present desktop)",
+   "repro": "open /report, scroll the case-file ledger chips",
+   "evidence": "qa/chantier141/registry/a2r-sub9px.json (/report 1 open 8px)",
+   "description": "Case-file status chip 1 open renders at 8px (font-mono text-[0.5rem] tracking-[0.08em] uppercase) \u2014 below the 9px floor (X019 class); the other chips in the same row sit at 9px so the row mixes 8px/9px micro-labels.",
+   "severity": "P3",
+   "root_cause": null,
+   "correction": null,
+   "agent": "A2r",
+   "verification": "OPEN"
+  },
+  {
+   "id": "D007",
+   "url": "/",
+   "section": "hero-console banner row",
+   "viewport": "desktop+wide",
+   "repro": "open / at 1440 or 1920, look at the console banner row right side",
+   "evidence": "qa/chantier141/registry/a2r-fixcheck.json (home.bannerRow gap=8 both viewports); evidence/A2r/home.desktop.viewport.png",
+   "description": "REVIEW AND FILE button and DONT OFFER AGAIN ghost link now keep an 8px horizontal gap at desktop and wide (btn rect x1147 w105, ghost x1260 w94 at desktop) \u2014 improved over round-1 X007 (essentially zero gap) but still below the 12-16px separation round-1 recommended; both 9px mono text, so the pair reads cramped at 100% zoom.",
+   "severity": "P3",
+   "root_cause": null,
+   "correction": null,
+   "agent": "A2r",
+   "verification": "OPEN"
+  }
+ ]
+}
