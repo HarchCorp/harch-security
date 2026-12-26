@@ -275,6 +275,17 @@ export function Navbar() {
     };
   }, [openMenu]);
 
+  /* chantier 142.1 — the drawer answers Esc the same way the mega-menu does:
+     one dismissal grammar for every surface that opens */
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
+
   const open = (label: string) => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
     openTimer.current = setTimeout(() => setOpenMenu(label), 80);
