@@ -1,12 +1,17 @@
 "use client";
 
 /* The operating loop — Harch runs at every step of shipping.
-   A five-row auto-advancing accordion; the active row drives two live
-   artifacts: the outcome panel (a real interface mock per step) and the
-   pipeline map (actors → the Harch hub → surfaces, with the active route
-   carrying a comet). Illustrative; Meridian is a fictional target. */
+   Chantier 142 (A1-01/B3-02): the section is now the reference's staged
+   walk at desktop — a ~2100px scroll track holding a STICKY two-plane
+   composition: the left plane carries the pipeline map with its incident
+   strip and the active step's live artifact; the right plane is the 480px
+   step list whose rows light as the walk advances (scroll-linked; a click
+   pins). Below lg the section keeps the compact mobile grammar: the
+   pipeline map, and the accordion whose OPEN body carries the step's
+   incident + artifact (A2-03). Illustrative; Meridian is a fictional
+   target. */
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/reveal";
 import { useAutoAdvance, AdvanceBar } from "@/components/fx/auto-advance";
 import { Corners } from "@/components/fx/corners";
@@ -113,7 +118,7 @@ function IncidentStrip({ step }: { step: number }) {
     : inc.sev === "ok" ? "text-[var(--color-ok-n)] border-[var(--color-ok-n)]"
     : "text-cream-2 border-nline-2";
   return (
-    <div className="mt-4 border border-nline rounded-[3px] bg-night px-3.5 py-3">
+    <div className="mt-4 border border-white/10 rounded-[3px] bg-white/[0.03] px-3.5 py-3">
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <p className="font-mono text-[0.5625rem] tracking-[0.16em] uppercase text-cream-3">
           The incident, structured
@@ -279,10 +284,9 @@ function Pipeline({ step }: { step: number }) {
   );
 }
 
-/* the per-step outcome artifact — rendered in the sticky right column at
-   desktop, and inside the OPEN accordion body at mobile (chantier 142,
-   A2-03: one artifact live at a time below lg — the reference's compact
-   mobile grammar instead of stacking all three desktop artifacts) */
+/* the per-step outcome artifact — rendered under the pipeline map in the
+   sticky left plane at desktop, and inside the OPEN accordion body at
+   mobile (one artifact live at a time, always the active step's) */
 function StepArtifact({ step }: { step: number }) {
   return (
     <div key={step} className="h-pop">
@@ -307,21 +311,62 @@ function StepArtifact({ step }: { step: number }) {
   );
 }
 
+/* ------------------------------------------------- scroll-linked walk -- */
+
+/* The desktop engine: the walk's progress maps linearly onto the five
+   steps — 0 when the track's top passes 60% of the viewport, complete
+   when its bottom reaches 40%. A click pins; reduced motion changes
+   nothing positional (the CSS transitions are what it disables). */
+function useScrollSteps(trackRef: React.RefObject<HTMLDivElement | null>, count: number) {
+  const [index, setIndex] = useState(0);
+  const [pinned, setPinned] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      if (pinned) return;
+      const el = trackRef.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const start = vh * 0.6;
+      const end = -(r.height - vh * 0.4);
+      const t = (start - r.top) / (start - end);
+      const idx = Math.max(0, Math.min(count - 1, Math.floor(t * count)));
+      setIndex((cur) => (cur === idx ? cur : idx));
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [pinned, trackRef]);
+
+  const select = (i: number) => {
+    setIndex(i);
+    setPinned(true);
+  };
+  return { index, select, pinned };
+}
+
 /* ------------------------------------------------------------ section -- */
 
 export function RunsSection() {
   const hostRef = useRef<HTMLDivElement | null>(null);
+  const trackRef = useRef<HTMLDivElement | null>(null);
   const { index: step, select, pinned, inView } = useAutoAdvance(STEPS.length, STEP_MS, hostRef);
+  const walk = useScrollSteps(trackRef, STEPS.length);
+
+  /* below lg the time-based engine drives the accordion; at lg+ the
+     scroll-linked walk owns the active step */
+  const active = typeof window !== "undefined" && window.innerWidth >= 1024 ? walk.index : step;
 
   return (
     <section className="bg-paper-2 hairline-b bg-dots-paper">
       <div className="container-h py-section" ref={hostRef}>
-        <Reveal className="max-w-3xl mb-12">
+        <Reveal className="max-w-3xl mb-10">
           <p className="kicker mb-5">The operating loop</p>
-          <h2 className="display-2">
-            Harch runs at every step
-            <br />
-            <span className="muted">of shipping.</span>
+          {/* chantier 142 (A1-01): the h2 drops to the reference's one-line
+              32px register — the walk itself carries the weight now */}
+          <h2 className="display-2 !text-[clamp(1.75rem,3.1vw,2rem)] !leading-[1.15] !tracking-[-0.02em]">
+            Harch runs at every step of shipping.
           </h2>
           <p className="mt-5 text-body muted-2 max-w-2xl hidden lg:block">
             Security that happens once a year is a ritual. Security that happens on every change
@@ -329,93 +374,170 @@ export function RunsSection() {
           </p>
         </Reveal>
 
-        <Reveal delay={100} className="grid lg:grid-cols-[1.15fr_1fr] gap-10 items-start">
-          {/* accordion */}
-          <div className="hairline-t">
-            {STEPS.map((s, i) => (
-              <div key={s.n} className="hairline-b">
-                <button
-                  aria-expanded={step === i}
-                  onClick={() => select(i)}
-                  className={`relative w-full flex items-center gap-5 sm:gap-7 pl-1 sm:pl-2 py-5 text-left transition-opacity duration-300 overflow-hidden ${
-                    step === i || step === i ? "opacity-100" : "opacity-60 hover:opacity-90"
-                  }`}
-                >
-                  <span className={`font-mono text-[0.8125rem] ${step === i ? "text-ink" : "text-ink-3"}`}>{s.n}</span>
-                  {step === i && (
-                    <span aria-hidden="true" className="absolute left-0 top-4 bottom-4 w-[2px] bg-acid" />
-                  )}
-                  <span className="font-display text-[1.1875rem] sm:text-[1.25rem] text-ink flex-1">{s.title}</span>
-                  <span
-                    className={`text-ink-3 transition-transform duration-300 ${step === i ? "rotate-45" : ""}`}
-                    aria-hidden="true"
-                  >
-                    <svg width="13" height="13" viewBox="0 0 12 12" fill="none">
-                      <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.3" />
-                    </svg>
-                  </span>
-                  <AdvanceBar active={step === i} pinned={pinned} inView={inView} interval={STEP_MS} />
-                </button>
-                <div className="acc-panel" data-open={step === i}>
-                  <div>
-                    <p className="pl-[50px] sm:pl-[68px] pr-4 pb-5 text-small muted-2 leading-relaxed max-w-xl">
-                      {s.text}
-                    </p>
-                    {/* the tool strip — the reference's icon row under the body */}
-                    <p className="pl-[50px] sm:pl-[68px] pr-4 pb-4 flex flex-wrap gap-1.5">
-                      {STEP_TOOLS[i].map((tool) => (
-                        <span
-                          key={tool}
-                          className="font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-2 border border-hairline rounded-[2px] px-1.5 py-[3px] bg-paper-2/60"
-                        >
-                          {tool}
+        {/* ------------------------------------------ the desktop walk --
+            The reference's staged composition (measured: a ~2060px scroll
+            track holding a sticky two-plane 780px composition): the track
+            height is authored, the sticky planes fit the viewport, and the
+            step rows light as the walk advances. */}
+        <div ref={trackRef} className="hidden lg:block relative lg:h-[2100px]">
+          <div className="lg:sticky lg:top-24 grid lg:grid-cols-[1fr_480px] gap-10 items-start">
+            {/* the left plane — the pipeline map + the incident + the active
+                step's live artifact, all sized to the viewport budget */}
+            <div className="lg:max-w-[560px] flex flex-col gap-4 lg:max-h-[calc(100vh-116px)] lg:overflow-hidden">
+              <div className="night relative rounded-[4px] border border-nline bg-night-2 p-5 overflow-hidden">
+                <Corners color="var(--color-acid-night)" />
+                <p className="kicker kicker-acid mb-2">The loop, mapped</p>
+                <Pipeline step={active} />
+                <IncidentStrip step={active} />
+              </div>
+              {/* the artifact window — the active step's live mock, capped
+                  with a fade so the sticky plane always fits the viewport */}
+              <div className="relative h-[196px] overflow-hidden rounded-[4px]">
+                <StepArtifact step={active} />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent via-paper-2/90 to-paper-2"
+                />
+              </div>
+              <p className="font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
+                Illustrative — Meridian is a fictional target
+              </p>
+            </div>
+
+            {/* the right plane — the 480px step list, the reference's ol
+                grammar: number + title rows; the ACTIVE row opens its
+                caption + tool strip; rows light as the walk advances */}
+            <ol className="hairline-t">
+              {STEPS.map((s, i) => {
+                const isActive = i === active;
+                return (
+                  <li key={s.n} className="hairline-b">
+                    <button
+                      aria-current={isActive ? "step" : undefined}
+                      onClick={() => {
+                        walk.select(i);
+                        select(i);
+                      }}
+                      className={`group relative w-full flex items-baseline gap-6 pl-2 py-6 text-left transition-opacity duration-300 ${
+                        isActive ? "opacity-100" : "opacity-55 hover:opacity-85"
+                      }`}
+                    >
+                      {isActive && (
+                        <span aria-hidden="true" className="absolute left-0 top-5 bottom-5 w-[2px] bg-acid" />
+                      )}
+                      <span className={`font-mono text-[0.8125rem] ${isActive ? "text-ink" : "text-ink-3"}`}>{s.n}</span>
+                      <span className="flex-1 min-w-0">
+                        <span className={`block font-display text-[1.25rem] ${isActive ? "text-ink" : "text-ink-2"} leading-tight`}>
+                          {s.title}
                         </span>
-                      ))}
-                    </p>
-                    <p className="pl-[50px] sm:pl-[68px] pr-4 pb-6">
-                      <span className="chip chip-proof">{s.chip}</span>
-                    </p>
-                    {/* mobile: the step's incident + outcome artifact live
-                        INSIDE the open body (the reference's expanded-body
-                        grammar) — desktop keeps them in the sticky column */}
-                    <div className="lg:hidden pl-[50px] sm:pl-[68px] pr-4 pb-6">
-                      <IncidentStrip step={i} />
-                      <div className="mt-4">
-                        <StepArtifact step={i} />
+                        {isActive && (
+                          <span className="mt-2 block text-small muted-2 leading-relaxed">
+                            {s.text}
+                          </span>
+                        )}
+                        {isActive && (
+                          <span className="mt-3 flex flex-wrap items-center gap-1.5">
+                            {STEP_TOOLS[i].map((tool) => (
+                              <span
+                                key={tool}
+                                className="font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-2 border border-hairline rounded-[2px] px-1.5 py-[3px] bg-paper-2/60"
+                              >
+                                {tool}
+                              </span>
+                            ))}
+                            <span className="chip chip-proof ml-1">{s.chip}</span>
+                          </span>
+                        )}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+              <li className="py-4 font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-ink-3">
+                {walk.pinned ? "pinned — scroll or click to keep walking" : "the walk follows your scroll — click a step to pin it"}
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        {/* ---------------------------------------- the mobile section -- */}
+        <div className="lg:hidden">
+          <Reveal className="grid gap-8 items-start">
+            {/* accordion */}
+            <div className="hairline-t">
+              {STEPS.map((s, i) => (
+                <div key={s.n} className="hairline-b">
+                  <button
+                    aria-expanded={step === i}
+                    onClick={() => select(i)}
+                    className={`relative w-full flex items-center gap-5 sm:gap-7 pl-1 sm:pl-2 py-5 text-left transition-opacity duration-300 overflow-hidden ${
+                      step === i ? "opacity-100" : "opacity-60 hover:opacity-90"
+                    }`}
+                  >
+                    <span className={`font-mono text-[0.8125rem] ${step === i ? "text-ink" : "text-ink-3"}`}>{s.n}</span>
+                    {step === i && (
+                      <span aria-hidden="true" className="absolute left-0 top-4 bottom-4 w-[2px] bg-acid" />
+                    )}
+                    <span className="font-display text-[1.1875rem] sm:text-[1.25rem] text-ink flex-1">{s.title}</span>
+                    <span
+                      className={`text-ink-3 transition-transform duration-300 ${step === i ? "rotate-45" : ""}`}
+                      aria-hidden="true"
+                    >
+                      <svg width="13" height="13" viewBox="0 0 12 12" fill="none">
+                        <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.3" />
+                      </svg>
+                    </span>
+                    <AdvanceBar active={step === i} pinned={pinned} inView={inView} interval={STEP_MS} />
+                  </button>
+                  <div className="acc-panel" data-open={step === i}>
+                    <div>
+                      <p className="pl-[50px] sm:pl-[68px] pr-4 pb-5 text-small muted-2 leading-relaxed max-w-xl">
+                        {s.text}
+                      </p>
+                      {/* the tool strip — the reference's icon row under the body */}
+                      <p className="pl-[50px] sm:pl-[68px] pr-4 pb-4 flex flex-wrap gap-1.5">
+                        {STEP_TOOLS[i].map((tool) => (
+                          <span
+                            key={tool}
+                            className="font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-2 border border-hairline rounded-[2px] px-1.5 py-[3px] bg-paper-2/60"
+                          >
+                            {tool}
+                          </span>
+                        ))}
+                      </p>
+                      <p className="pl-[50px] sm:pl-[68px] pr-4 pb-6">
+                        <span className="chip chip-proof">{s.chip}</span>
+                      </p>
+                      {/* mobile: the step's incident + outcome artifact live
+                          INSIDE the open body (the reference's expanded-body
+                          grammar) */}
+                      <div className="lg:hidden pl-[50px] sm:pl-[68px] pr-4 pb-6">
+                        <IncidentStrip step={i} />
+                        <div className="mt-4">
+                          <StepArtifact step={i} />
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            ))}
-            <p className="py-4 font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-ink-3">
-              {pinned ? "auto-play paused — click a step to pin it" : "click a step to pin it"}
-            </p>
-          </div>
+              ))}
+              <p className="py-4 font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-ink-3">
+                {pinned ? "auto-play paused — click a step to pin it" : "click a step to pin it"}
+              </p>
+            </div>
 
-          {/* live artifacts: pipeline + outcome. Below lg the column keeps
-              the pipeline map only — the incident strip and the outcome
-              artifact render inside the open accordion body (A2-03), so the
-              flagship section stops stacking three artifacts at 390. */}
-          <div className="flex flex-col gap-6 lg:sticky lg:top-24">
+            {/* the pipeline map rides below the accordion at mobile */}
             <div className="night relative rounded-[4px] border border-nline bg-night-2 p-5 overflow-hidden">
               <Corners color="var(--color-acid-night)" />
               <p className="kicker kicker-acid mb-2">The loop, mapped</p>
               <Pipeline step={step} />
-              <div className="hidden lg:block">
-                <IncidentStrip step={step} />
-              </div>
-            </div>
-
-            <div className="hidden lg:block">
-              <StepArtifact step={step} />
             </div>
 
             <p className="font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
               Illustrative — Meridian is a fictional target
             </p>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

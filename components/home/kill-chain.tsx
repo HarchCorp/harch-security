@@ -152,7 +152,7 @@ function Diagram({ step }: { step: number }) {
   const lit = CUM[Math.max(...STEPS[step].active)];
   return (
     <svg
-      viewBox="-70 0 1150 300"
+      viewBox="-70 -56 1150 356"
       className="w-full h-auto"
       role="img"
       aria-label="Attack path from the internet, through the web application and API, to code, cloud and customer data"
@@ -489,17 +489,22 @@ export function KillChain() {
         style={{ background: "radial-gradient(560px 300px at 22% 26%, rgba(212,243,74,.08), transparent 70%), radial-gradient(820px 460px at 74% 66%, rgba(243,241,236,.075), transparent 70%)" }}
       />
       <div className="container-h py-section" ref={hostRef}>
-        <Reveal className="max-w-3xl mb-12">
-          <p className="kicker kicker-acid mb-5">The kill chain</p>
-          <h2 className="display-2 text-cream">
-            A list tells you what&apos;s broken.
-            <br />
-            <span className="text-cream-2">A story tells you how.</span>
-          </h2>
-          <p className="mt-6 text-body muted-2 max-w-2xl">
-            Most tools hand you a count. Harch shows the narrative of a real intrusion: how the
-            agent got in, what it reached once inside, and the exact line of code that opened the
-            door — so the fix goes to the right engineer, first time.
+        {/* chantier 142 (A1-03): the reference's asymmetric heading row —
+            the two-line display left, the muted supporting paragraph right,
+            baseline-aligned — instead of the symmetric stacked header */}
+        <Reveal className="grid lg:grid-cols-[1.75fr_1fr] gap-8 lg:gap-14 items-end mb-10">
+          <div>
+            <p className="kicker kicker-acid mb-5">The kill chain</p>
+            <h2 className="display-2 text-cream">
+              A list tells you what&apos;s broken.
+              <br />
+              <span className="text-cream-2">A story tells you how.</span>
+            </h2>
+          </div>
+          <p className="lg:pb-1.5 text-body muted-2 max-w-[26rem]">
+            Most tools hand you a count. Harch shows the narrative of a real
+            intrusion — how the agent got in, what it reached, and the exact
+            line of code that opened the door.
           </p>
         </Reveal>
 
