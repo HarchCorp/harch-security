@@ -110,3 +110,19 @@ qa/chantier141/evidence/B3r/
 qa/chantier141/evidence/C1r/
 qa/chantier141/evidence/C2r/
 qa/chantier141/evidence/C3r2/
+
+# Chantier 142 — nine-agent visual-reconstruction raw captures stay local
+# (225MB, bulky); the registers, briefings, baselines, scripts, dashboard
+# and curated key images are committed
+qa/chantier142/evidence/A1/
+qa/chantier142/evidence/A2/
+qa/chantier142/evidence/A3/
+qa/chantier142/evidence/B1/
+qa/chantier142/evidence/B2/
+qa/chantier142/evidence/B3/
+qa/chantier142/evidence/C1/
+qa/chantier142/evidence/C2/
+qa/chantier142/evidence/C3/
+qa/chantier142/evidence/trident/
+qa/chantier142/baseline/trident-*/
+qa/chantier142/baseline/harch-*/

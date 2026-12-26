@@ -1,0 +1,32 @@
+{
+ "desktop": {
+  "footers": 1,
+  "h1": {
+   "w": 640,
+   "txt": "Prove your securitythe way an attacker w"
+  },
+  "docH": 9666,
+  "heroH": 1254.78125,
+  "heroDivs": 5,
+  "trustObject": true,
+  "incidentStrips": true,
+  "stripH": 712.859375,
+  "floaters": 0,
+  "consoleErrors": []
+ },
+ "mobile": {
+  "footers": 1,
+  "h1": {
+   "w": 350,
+   "txt": "Prove your securitythe way an attacker w"
+  },
+  "docH": 12106,
+  "heroH": 648.65625,
+  "heroDivs": 5,
+  "trustObject": true,
+  "incidentStrips": true,
+  "stripH": 216,
+  "floaters": 0,
+  "consoleErrors": []
+ }
+}

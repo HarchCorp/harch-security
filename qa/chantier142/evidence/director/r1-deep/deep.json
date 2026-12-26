@@ -1,0 +1,172 @@
+{
+ "floaters": [
+  {
+   "cls": "pointer-events-none absolute inset-x-0 -top-[1100px] h-[calc",
+   "x": 0,
+   "y": -995,
+   "w": 1440,
+   "h": 2755
+  },
+  {
+   "cls": "pointer-events-none absolute inset-0 ",
+   "x": 0,
+   "y": 105,
+   "w": 1440,
+   "h": 1255
+  },
+  {
+   "cls": "pointer-events-none absolute inset-0",
+   "x": 0,
+   "y": 105,
+   "w": 1440,
+   "h": 1255
+  },
+  {
+   "cls": "pointer-events-none absolute inset-0",
+   "x": 0,
+   "y": 105,
+   "w": 1440,
+   "h": 1255
+  },
+  {
+   "cls": "pointer-events-none absolute inset-0",
+   "x": 0,
+   "y": 105,
+   "w": 1440,
+   "h": 1255
+  },
+  {
+   "cls": "pointer-events-none absolute inset-0 z-[1]",
+   "x": 0,
+   "y": 105,
+   "w": 1440,
+   "h": 1255
+  },
+  {
+   "cls": "pointer-events-none absolute inset-0 ",
+   "x": 52,
+   "y": 649,
+   "w": 1336,
+   "h": 709
+  },
+  {
+   "cls": "absolute right-[30px] top-[-44px] z-20 hidden xl:block w-[27",
+   "x": 1090,
+   "y": 596,
+   "w": 270,
+   "h": 108
+  },
+  {
+   "cls": "absolute z-20 right-[10px] -top-[30px] w-[186px] xl:right-au",
+   "x": 4,
+   "y": 717,
+   "w": 218,
+   "h": 125
+  },
+  {
+   "cls": "absolute left-[2%] -top-[38px] z-20 hidden lg:block rounded-",
+   "x": 77,
+   "y": 608,
+   "w": 195,
+   "h": 74
+  },
+  {
+   "cls": "absolute left-[2%] bottom-[-62px] -z-10 hidden md:block",
+   "x": 77,
+   "y": 1294,
+   "w": 172,
+   "h": 128
+  },
+  {
+   "cls": "absolute -top-[300px] left-[7%] z-20 hidden xl:block rounded",
+   "x": 144,
+   "y": 345,
+   "w": 110,
+   "h": 32
+  },
+  {
+   "cls": "absolute -top-[260px] right-[7%] z-20 hidden xl:block rounde",
+   "x": 1180,
+   "y": 387,
+   "w": 116,
+   "h": 32
+  }
+ ],
+ "heroTextOverlaps": [],
+ "standardsBand": {
+  "w": 387,
+  "h": 232,
+  "colW": 387
+ },
+ "mobileRuns": {
+  "h": 1806,
+  "words": 1,
+  "incidents": 6
+ },
+ "routes": {
+  "/": {
+   "docH": 9666,
+   "errs": []
+  },
+  "/solutions": {
+   "docH": 4247,
+   "errs": []
+  },
+  "/solutions/startups": {
+   "docH": 6495,
+   "errs": []
+  },
+  "/platform": {
+   "docH": 6871,
+   "errs": []
+  },
+  "/platform/black-box": {
+   "docH": 9923,
+   "errs": []
+  },
+  "/platform/agents": {
+   "docH": 7590,
+   "errs": []
+  },
+  "/how-it-works": {
+   "docH": 10283,
+   "errs": []
+  },
+  "/writing": {
+   "docH": 2791,
+   "errs": []
+  },
+  "/writing/anatomy-of-an-idor": {
+   "docH": 10337,
+   "errs": []
+  },
+  "/guides": {
+   "docH": 2865,
+   "errs": []
+  },
+  "/guides/ai-penetration-testing": {
+   "docH": 13076,
+   "errs": []
+  },
+  "/about": {
+   "docH": 5316,
+   "errs": []
+  },
+  "/contact": {
+   "docH": 2601,
+   "errs": []
+  },
+  "/status": {
+   "docH": 4565,
+   "errs": []
+  },
+  "/report": {
+   "docH": 8566,
+   "errs": []
+  },
+  "/security": {
+   "docH": 5722,
+   "errs": []
+  }
+ }
+}

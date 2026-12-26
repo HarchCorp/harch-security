@@ -1,0 +1,210 @@
+{
+ "generated": "2026-12-26T04:57:34Z",
+ "base": "https://harchsecurity.tech",
+ "ref": "https://trident.security",
+ "routes": {
+  "/": {
+   "status": 200,
+   "title": "Harch Security — Autonomous offensive security agents",
+   "html_len": 372907
+  },
+  "/about": {
+   "status": 200,
+   "title": "About — Harch Security",
+   "html_len": 100498
+  },
+  "/contact": {
+   "status": 200,
+   "title": "Contact — Harch Security",
+   "html_len": 82720
+  },
+  "/guides": {
+   "status": 200,
+   "title": "Field guides — Harch Security",
+   "html_len": 89116
+  },
+  "/guides/ai-penetration-testing": {
+   "status": 200,
+   "title": "AI penetration testing, without the magic tricks. — Harch Security",
+   "html_len": 165066
+  },
+  "/guides/choosing-an-ai-pentest-vendor": {
+   "status": 200,
+   "title": "How to evaluate an AI pentesting vendor. Ask us, too. — Harch Security",
+   "html_len": 147626
+  },
+  "/guides/cloud-attack-paths": {
+   "status": 200,
+   "title": "Cloud attack paths: map the route, not the alert count. — Harch Security",
+   "html_len": 156054
+  },
+  "/guides/continuous-pentesting": {
+   "status": 200,
+   "title": "Continuous security, proven by retesting. — Harch Security",
+   "html_len": 152613
+  },
+  "/how-it-works": {
+   "status": 200,
+   "title": "How it works — Harch Security",
+   "html_len": 167688
+  },
+  "/legal/privacy": {
+   "status": 200,
+   "title": "Privacy policy — Harch Security",
+   "html_len": 79170
+  },
+  "/legal/responsible-disclosure": {
+   "status": 200,
+   "title": "Responsible disclosure — Harch Security",
+   "html_len": 77934
+  },
+  "/legal/terms": {
+   "status": 200,
+   "title": "Terms of use — Harch Security",
+   "html_len": 78474
+  },
+  "/platform": {
+   "status": 200,
+   "title": "Platform — Harch Security",
+   "html_len": 132707
+  },
+  "/platform/agents": {
+   "status": 200,
+   "title": "Agents &amp; integrations — Harch Security",
+   "html_len": 139976
+  },
+  "/platform/black-box": {
+   "status": 200,
+   "title": "Black-box pentest — Harch Security",
+   "html_len": 168136
+  },
+  "/platform/cloud": {
+   "status": 200,
+   "title": "Cloud attack paths — Harch Security",
+   "html_len": 160767
+  },
+  "/platform/code-review": {
+   "status": 200,
+   "title": "Continuous code review — Harch Security",
+   "html_len": 162033
+  },
+  "/platform/white-box": {
+   "status": 200,
+   "title": "White-box analysis — Harch Security",
+   "html_len": 158907
+  },
+  "/report": {
+   "status": 200,
+   "title": "Sample report — how a finding reads — Harch Security",
+   "html_len": 137178
+  },
+  "/security": {
+   "status": 200,
+   "title": "Security &amp; trust — Harch Security",
+   "html_len": 120731
+  },
+  "/solutions": {
+   "status": 200,
+   "title": "Solutions — Harch Security",
+   "html_len": 103246
+  },
+  "/solutions/engineering-teams": {
+   "status": 200,
+   "title": "For engineering teams — Harch Security",
+   "html_len": 125902
+  },
+  "/solutions/enterprise": {
+   "status": 200,
+   "title": "For enterprise — Harch Security",
+   "html_len": 143289
+  },
+  "/solutions/security-teams": {
+   "status": 200,
+   "title": "For security teams — Harch Security",
+   "html_len": 133962
+  },
+  "/solutions/startups": {
+   "status": 200,
+   "title": "For startups — Harch Security",
+   "html_len": 134757
+  },
+  "/status": {
+   "status": 200,
+   "title": "Platform status — Harch Security",
+   "html_len": 101092
+  },
+  "/writing": {
+   "status": 200,
+   "title": "Writing — Harch Security",
+   "html_len": 93400
+  },
+  "/writing/anatomy-of-an-idor": {
+   "status": 200,
+   "title": "Anatomy of an IDOR: the vulnerability that hides in plain URLs. — Harch Security",
+   "html_len": 146440
+  },
+  "/writing/dependency-confusion": {
+   "status": 200,
+   "title": "Dependency confusion: when your package manager trusts a stranger. — Harch Security",
+   "html_len": 140100
+  },
+  "/writing/ssrf-the-door-to-your-cloud": {
+   "status": 200,
+   "title": "SSRF: the door that opens onto your cloud. — Harch Security",
+   "html_len": 147113
+  },
+  "/writing/the-offensive-turn": {
+   "status": 200,
+   "title": "The offensive turn. — Harch Security",
+   "html_len": 108734
+  }
+ },
+ "reference": {
+  "/": {
+   "status": 200,
+   "title": "Trident Security | AI Pentesting &amp; Cloud Security Platform",
+   "html_len": 423276
+  },
+  "/platform": {
+   "status": 200,
+   "title": "Trident Security | AI Pentesting &amp; Cloud Security Platform",
+   "html_len": 42100
+  },
+  "/solutions": {
+   "status": 200,
+   "title": "Security Solutions by Team &amp; Industry | Trident",
+   "html_len": 88859
+  },
+  "/research": {
+   "status": 0,
+   "title": "ERR:'utf-8' codec can't decode byte 0x9c in position 72: invalid start byte",
+   "html_len": 0
+  },
+  "/company": {
+   "status": 200,
+   "title": "Trident Security | AI Pentesting &amp; Cloud Security Platform",
+   "html_len": 42100
+  },
+  "/how-it-works": {
+   "status": 200,
+   "title": "How Trident Works | AI Pentesting From Connect to Retest",
+   "html_len": 414986
+  },
+  "/careers": {
+   "status": 200,
+   "title": "Trident Security | AI Pentesting &amp; Cloud Security Platform",
+   "html_len": 42100
+  },
+  "/contact": {
+   "status": 200,
+   "title": "Trident Security | AI Pentesting &amp; Cloud Security Platform",
+   "html_len": 42100
+  }
+ },
+ "summary": {
+  "routes_total": 31,
+  "routes_200": 31,
+  "ref_routes_total": 8,
+  "ref_routes_200": 7
+ }
+}
