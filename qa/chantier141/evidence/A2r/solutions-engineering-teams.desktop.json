@@ -1,0 +1,130 @@
+{
+ "route": "/solutions/engineering-teams",
+ "viewport": "desktop",
+ "meta": {
+  "status": 200,
+  "console": [],
+  "pageerrors": [],
+  "requestfailed": []
+ },
+ "doc": {
+  "h": 6311,
+  "w": 1440,
+  "title": "For engineering teams \u2014 Harch Security"
+ },
+ "sections": [
+  {
+   "i": 0,
+   "tag": "section",
+   "y": 65,
+   "h": 707,
+   "w": 1440,
+   "heading": "Findings that arrive as code. Security that speaks your review process.",
+   "cls": "bg-paper hairline-b relative overflow-hidden"
+  },
+  {
+   "i": 1,
+   "tag": "section",
+   "y": 772,
+   "h": 595,
+   "w": 1440,
+   "heading": "A finding rides the same railas every other change: the diff.",
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 2,
+   "tag": "section",
+   "y": 1367,
+   "h": 932,
+   "w": 1440,
+   "heading": "The archaeology tax.Paid by your best engineers, every sprint.",
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 3,
+   "tag": "section",
+   "y": 2299,
+   "h": 663,
+   "w": 1440,
+   "heading": "The line. The why. The diff. The test.",
+   "cls": "bg-paper-2 hairline-b"
+  },
+  {
+   "i": 4,
+   "tag": "section",
+   "y": 3027,
+   "h": 1007,
+   "w": 1440,
+   "heading": "In the review. In the shell. In the editor.",
+   "cls": "night bg-night bg-dots-night"
+  },
+  {
+   "i": 5,
+   "tag": "section",
+   "y": 4173,
+   "h": 367,
+   "w": 1440,
+   "heading": "The honest answers.",
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 6,
+   "tag": "section",
+   "y": 4603,
+   "h": 539,
+   "w": 1440,
+   "heading": "Security your engineers won't hate.",
+   "cls": "night bg-night relative overflow-hidden"
+  }
+ ],
+ "geometry": [
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "font-too-small",
+   "text": "PR #491 \u00b7 invoices.ts",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "@@ -0,0 +1,6 @@ getInvoicePdf",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "bot",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "\u00b7 on line 5",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "high",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Findings arrive as reviewable ",
+   "fs": 9
+  }
+ ]
+}

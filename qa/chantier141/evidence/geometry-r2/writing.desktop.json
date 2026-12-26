@@ -1,0 +1,918 @@
+{
+ "route": "/writing",
+ "viewport": "desktop",
+ "status": 200,
+ "issues": [
+  {
+   "kind": "interactive-overlap",
+   "a": "DIV",
+   "b": "DIV",
+   "rect": [
+    727,
+    518,
+    649,
+    420
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "DIV",
+   "b": "Harch \u2014 writing \u00b7 plate 01",
+   "rect": [
+    727,
+    518,
+    198,
+    28
+   ]
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "ESSAY / THE PIVOT \u00b7 Dece",
+   "dx": -458,
+   "dy": 77
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "idor\u25b8 same object, two s",
+   "dx": 164,
+   "dy": 136
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "ssrf\u25b8 the metadata endpo",
+   "dx": 164,
+   "dy": 136
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "supply chain\u25b8 pkg instal",
+   "dx": 164,
+   "dy": 136
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    120,
+    738,
+    127,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Why Harch is becoming an auton",
+   "rect": [
+    120,
+    738,
+    127,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    120,
+    738,
+    127,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Why Harch is becoming an auton",
+   "rect": [
+    120,
+    738,
+    127,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    123,
+    741,
+    19,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Why Harch is becoming an auton",
+   "rect": [
+    123,
+    741,
+    19,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    123,
+    741,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Why Harch is becoming an auton",
+   "rect": [
+    123,
+    741,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    138,
+    741,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Why Harch is becoming an auton",
+   "rect": [
+    138,
+    741,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    123,
+    749,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Why Harch is becoming an auton",
+   "rect": [
+    123,
+    749,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    131,
+    749,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Why Harch is becoming an auton",
+   "rect": [
+    131,
+    749,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    138,
+    749,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Why Harch is becoming an auton",
+   "rect": [
+    138,
+    749,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    123,
+    756,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Why Harch is becoming an auton",
+   "rect": [
+    123,
+    756,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    138,
+    756,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Why Harch is becoming an auton",
+   "rect": [
+    138,
+    756,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    156,
+    746,
+    90,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Why Harch is becoming an auton",
+   "rect": [
+    156,
+    746,
+    90,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    156,
+    746,
+    36,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Why Harch is becoming an auton",
+   "rect": [
+    156,
+    746,
+    36,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    156,
+    746,
+    8,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Why Harch is becoming an auton",
+   "rect": [
+    156,
+    746,
+    8,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    166,
+    749,
+    6,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Why Harch is becoming an auton",
+   "rect": [
+    166,
+    749,
+    6,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    178,
+    749,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Why Harch is becoming an auton",
+   "rect": [
+    178,
+    749,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    186,
+    746,
+    6,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Why Harch is becoming an auton",
+   "rect": [
+    186,
+    746,
+    6,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    194,
+    746,
+    52,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Why Harch is becoming an auton",
+   "rect": [
+    194,
+    746,
+    52,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    194,
+    746,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Why Harch is becoming an auton",
+   "rect": [
+    194,
+    746,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    203,
+    749,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Why Harch is becoming an auton",
+   "rect": [
+    203,
+    749,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    211,
+    749,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Why Harch is becoming an auton",
+   "rect": [
+    211,
+    749,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    219,
+    749,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Why Harch is becoming an auton",
+   "rect": [
+    219,
+    749,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    234,
+    747,
+    5,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Why Harch is becoming an auton",
+   "rect": [
+    234,
+    747,
+    5,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    239,
+    749,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Why Harch is becoming an auton",
+   "rect": [
+    239,
+    749,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    454,
+    731,
+    113,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "Why Harch is becoming an auton",
+   "rect": [
+    454,
+    731,
+    113,
+    36
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    544,
+    748,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "Why Harch is becoming an auton",
+   "rect": [
+    544,
+    748,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    571,
+    731,
+    121,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    571,
+    731,
+    116,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "Why Harch is becoming an auton",
+   "rect": [
+    571,
+    731,
+    116,
+    36
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    669,
+    748,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "Why Harch is becoming an auton",
+   "rect": [
+    669,
+    748,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    696,
+    731,
+    113,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "Harch \u2014 writing \u00b7 plate 01",
+   "rect": [
+    696,
+    731,
+    81,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "DIV",
+   "rect": [
+    696,
+    731,
+    81,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    785,
+    748,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "Harch \u2014 writing \u00b7 plate 01",
+   "rect": [
+    785,
+    748,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "DIV",
+   "rect": [
+    785,
+    748,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    1016,
+    741,
+    123,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "Harch \u2014 writing \u00b7 plate 01",
+   "rect": [
+    1016,
+    741,
+    123,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "DIV",
+   "rect": [
+    1016,
+    741,
+    123,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    1151,
+    730,
+    169,
+    41
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "Harch \u2014 writing \u00b7 plate 01",
+   "rect": [
+    1151,
+    730,
+    169,
+    41
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "DIV",
+   "rect": [
+    1151,
+    730,
+    169,
+    41
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    1168,
+    741,
+    116,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access",
+   "b": "Harch \u2014 writing \u00b7 plate 01",
+   "rect": [
+    1168,
+    741,
+    116,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access",
+   "b": "DIV",
+   "rect": [
+    1168,
+    741,
+    116,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request access",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    1168,
+    743,
+    116,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request access",
+   "b": "Harch \u2014 writing \u00b7 plate 01",
+   "rect": [
+    1168,
+    743,
+    116,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request access",
+   "b": "DIV",
+   "rect": [
+    1168,
+    743,
+    116,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "\u2192",
+   "b": "ESSAY / THE PIVOT \u00b7 December 2",
+   "rect": [
+    1294,
+    741,
+    9,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "\u2192",
+   "b": "Harch \u2014 writing \u00b7 plate 01",
+   "rect": [
+    1294,
+    741,
+    9,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "\u2192",
+   "b": "DIV",
+   "rect": [
+    1294,
+    741,
+    9,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "DIV",
+   "b": "SPAN",
+   "rect": [
+    727,
+    518,
+    5,
+    5
+   ]
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "mock0": [
+  "THE RUN \u2014 END TO END\n\nWalk one run,\nstop by stop.\n\nFrom the first probe to the replayable proof \u2014 three stops through th",
+  "THE TOUR\n\n01MAP THE SURFACE\n02THE ATTACK RUN\n03PROOF, REPLAYABLE\nMap the surface.\n\nBefore anything is attacked, it is en",
+  "Map the surface.\n\nBefore anything is attacked, it is enumerated. The agent resolves the scope you authorized in writing,"
+ ],
+ "mock1": [
+  "THE RUN \u2014 END TO END\n\nWalk one run,\nstop by stop.\n\nFrom the first probe to the replayable proof \u2014 three stops through th",
+  "THE TOUR\n\n01MAP THE SURFACE\n02THE ATTACK RUN\n03PROOF, REPLAYABLE\nMap the surface.\n\nBefore anything is attacked, it is en",
+  "Map the surface.\n\nBefore anything is attacked, it is enumerated. The agent resolves the scope you authorized in writing,"
+ ],
+ "html_changed": true,
+ "html_diff_n": 8,
+ "html_diff_sample": [
+  "-button type=\"button\" aria-current=\"true\" class=\"w-full text-left whitespace-nowrap border-l-2 pl-3 pr-4 py-2 font-mono text-[0.75rem] tracking-[0.1em] uppercase transition-colors duration-200 border-acid text-ink\"",
+  "+button type=\"button\" class=\"w-full text-left whitespace-nowrap border-l-2 pl-3 pr-4 py-2 font-mono text-[0.75rem] tracking-[0.1em] uppercase transition-colors duration-200 border-transparent text-ink-3 hover:text-ink-2\"",
+  "-button type=\"button\" class=\"w-full text-left whitespace-nowrap border-l-2 pl-3 pr-4 py-2 font-mono text-[0.75rem] tracking-[0.1em] uppercase transition-colors duration-200 border-transparent text-ink-3 hover:text-ink-2\"",
+  "+button type=\"button\" class=\"w-full text-left whitespace-nowrap border-l-2 pl-3 pr-4 py-2 font-mono text-[0.75rem] tracking-[0.1em] uppercase transition-colors duration-200 border-acid text-ink\" aria-current=\"true\"",
+  "-div data-reveal=\"\" style=\"--reveal-delay:90ms\" class=\"\"",
+  "+div data-reveal=\"\" style=\"--reveal-delay:90ms\" class=\"is-in\"",
+  "-div class=\"relative shrink-0 grid place-items-center\" style=\"width:64px;height:64px\"",
+  "+div class=\"relative shrink-0 grid place-items-center is-in\" style=\"width:64px;height:64px\""
+ ]
+}

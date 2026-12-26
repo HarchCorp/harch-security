@@ -1,0 +1,354 @@
+{
+ "/": {
+  "header": {
+   "y": 40,
+   "h": 65
+  },
+  "navlinks": [
+   {
+    "t": "Platform",
+    "top": 52.4,
+    "bottom": 91.6,
+    "h": 39.2
+   },
+   {
+    "t": "Solutions",
+    "top": 52.4,
+    "bottom": 91.6,
+    "h": 39.2
+   },
+   {
+    "t": "Research",
+    "top": 52.4,
+    "bottom": 91.6,
+    "h": 39.2
+   }
+  ],
+  "h1": {
+   "x": 320,
+   "y": 232.1,
+   "w": 800,
+   "h": 140
+  },
+  "pre_h1": {
+   "tag": "div",
+   "text": "An HarchCorp company \u2014 pilot c",
+   "x": 540.8
+  },
+  "seam_bands": [
+   {
+    "y": 1271,
+    "h": 160,
+    "ground": "rgb(244, 244, 245)"
+   },
+   {
+    "y": 2256,
+    "h": 160,
+    "ground": "rgb(244, 244, 245)"
+   },
+   {
+    "y": 3956,
+    "h": 160,
+    "ground": "rgb(244, 244, 245)"
+   },
+   {
+    "y": 5474,
+    "h": 160,
+    "ground": "rgb(244, 244, 245)"
+   },
+   {
+    "y": 6600,
+    "h": 160,
+    "ground": "rgb(250, 250, 250)"
+   },
+   {
+    "y": 7387,
+    "h": 160,
+    "ground": "rgb(250, 250, 250)"
+   },
+   {
+    "y": 8012,
+    "h": 160,
+    "ground": "rgb(12, 13, 16)"
+   }
+  ],
+  "cta_section": {
+   "heading": "Could an agent break into your app?Be among the fi"
+  },
+  "cta_buttons": [
+   {
+    "t": "Request access\u2192",
+    "h": 48.8,
+    "w": 220.3,
+    "radius": "2px",
+    "padT": 13,
+    "padB": 13,
+    "padL": 22,
+    "padR": 22
+   }
+  ],
+  "footer": {
+   "y": 8172,
+   "h": 1168
+  },
+  "section_tops": [
+   {
+    "y": 105,
+    "h": 1166,
+    "bg": "rgb(12, 13, 16)"
+   },
+   {
+    "y": 1431,
+    "h": 825,
+    "bg": "rgb(244, 244, 245)"
+   },
+   {
+    "y": 2416,
+    "h": 1540,
+    "bg": "rgb(12, 13, 16)"
+   },
+   {
+    "y": 4116,
+    "h": 1358,
+    "bg": "rgb(244, 244, 245)"
+   },
+   {
+    "y": 5634,
+    "h": 967,
+    "bg": "rgb(12, 13, 16)"
+   }
+  ]
+ },
+ "/platform": {
+  "header": {
+   "y": 0,
+   "h": 65
+  },
+  "navlinks": [
+   {
+    "t": "Platform",
+    "top": 12.4,
+    "bottom": 51.6,
+    "h": 39.2
+   },
+   {
+    "t": "Solutions",
+    "top": 12.4,
+    "bottom": 51.6,
+    "h": 39.2
+   },
+   {
+    "t": "Research",
+    "top": 12.4,
+    "bottom": 51.6,
+    "h": 39.2
+   }
+  ],
+  "h1": {
+   "x": 120,
+   "y": 129,
+   "w": 1200,
+   "h": 187.2
+  },
+  "seam_bands": [
+   {
+    "y": 942,
+    "h": 64,
+    "ground": "rgb(250, 250, 250)"
+   },
+   {
+    "y": 2871,
+    "h": 64,
+    "ground": "rgb(12, 13, 16)"
+   },
+   {
+    "y": 3649,
+    "h": 64,
+    "ground": "rgb(244, 244, 245)"
+   },
+   {
+    "y": 5047,
+    "h": 64,
+    "ground": "rgb(12, 13, 16)"
+   }
+  ],
+  "cta_section": {
+   "heading": "Point it at something you own.See what an attacker"
+  },
+  "cta_buttons": [
+   {
+    "t": "Request access\u2192",
+    "h": 48.8,
+    "w": 220.3,
+    "radius": "2px",
+    "padT": 13,
+    "padB": 13,
+    "padL": 22,
+    "padR": 22
+   },
+   {
+    "t": "Platform status\u2192",
+    "h": 48.8,
+    "w": 206.7,
+    "radius": "2px",
+    "padT": 13,
+    "padB": 13,
+    "padL": 22,
+    "padR": 22
+   }
+  ],
+  "footer": {
+   "y": 5701,
+   "h": 1168
+  },
+  "section_tops": [
+   {
+    "y": 65,
+    "h": 877,
+    "bg": "rgb(12, 13, 16)"
+   },
+   {
+    "y": 1006,
+    "h": 1230,
+    "bg": "rgb(250, 250, 250)"
+   },
+   {
+    "y": 2235,
+    "h": 636,
+    "bg": "rgb(244, 244, 245)"
+   },
+   {
+    "y": 2935,
+    "h": 714,
+    "bg": "rgb(12, 13, 16)"
+   },
+   {
+    "y": 3713,
+    "h": 385,
+    "bg": "rgb(244, 244, 245)"
+   }
+  ]
+ },
+ "/solutions": {
+  "header": {
+   "y": 0,
+   "h": 65
+  },
+  "navlinks": [
+   {
+    "t": "Platform",
+    "top": 12.4,
+    "bottom": 51.6,
+    "h": 39.2
+   },
+   {
+    "t": "Solutions",
+    "top": 12.4,
+    "bottom": 51.6,
+    "h": 39.2
+   },
+   {
+    "t": "Research",
+    "top": 12.4,
+    "bottom": 51.6,
+    "h": 39.2
+   }
+  ],
+  "h1": {
+   "x": 120,
+   "y": 162.6,
+   "w": 684,
+   "h": 136.9
+  },
+  "seam_bands": [
+   {
+    "y": 2528,
+    "h": 64,
+    "ground": "rgb(12, 13, 16)"
+   }
+  ],
+  "cta_section": {
+   "heading": "Tell us what you're defending."
+  },
+  "cta_buttons": [
+   {
+    "t": "Request access\u2192",
+    "h": 48.8,
+    "w": 220.3,
+    "radius": "2px",
+    "padT": 13,
+    "padB": 13,
+    "padL": 22,
+    "padR": 22
+   },
+   {
+    "t": "Platform status\u2192",
+    "h": 48.8,
+    "w": 206.7,
+    "radius": "2px",
+    "padT": 13,
+    "padB": 13,
+    "padL": 22,
+    "padR": 22
+   }
+  ],
+  "footer": {
+   "y": 3079,
+   "h": 1168
+  },
+  "section_tops": [
+   {
+    "y": 65,
+    "h": 486,
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "y": 551,
+    "h": 1244,
+    "bg": "rgb(250, 250, 250)"
+   },
+   {
+    "y": 1795,
+    "h": 657,
+    "bg": "rgb(244, 244, 245)"
+   },
+   {
+    "y": 2592,
+    "h": 487,
+    "bg": "rgb(12, 13, 16)"
+   }
+  ]
+ },
+ "/coupon": [
+  {
+   "t": "coupon applied twice at checkout",
+   "rect": [
+    968,
+    978,
+    224,
+    18
+   ],
+   "scrollW": 224,
+   "clientW": 224,
+   "fs": "11px",
+   "cls": "font-mono text-[0.6875rem] text-ink-3 line-through decoration-ink-3/50 truncate",
+   "ariaHidden": false,
+   "sectionH": null
+  },
+  {
+   "t": "coupon applied twice at checkout",
+   "rect": [
+    173,
+    7041,
+    224,
+    19
+   ],
+   "scrollW": 224,
+   "clientW": 224,
+   "fs": "12px",
+   "cls": "font-mono text-[0.75rem] text-ink truncate",
+   "ariaHidden": false,
+   "sectionH": null
+  }
+ ]
+}

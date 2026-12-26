@@ -1,0 +1,292 @@
+{
+ "shots": [
+  {
+   "scrollY": 0,
+   "rail": {
+    "chip": {
+     "tag": "SPAN",
+     "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors duration-300 text-i",
+     "pos": "static",
+     "top": "auto",
+     "z": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "backdrop": "none",
+     "border": "0px rgb(16, 16, 20)",
+     "x": 20,
+     "yv": 528,
+     "w": 16,
+     "h": 19
+    },
+    "sticky": {
+     "tag": "DIV",
+     "cls": "lg:hidden sticky top-[68px] z-10 bg-paper py-2 border-b border-hairline",
+     "pos": "sticky",
+     "top": "68px",
+     "z": "10",
+     "bg": "rgb(250, 250, 250)",
+     "backdrop": "none",
+     "border": "0px rgb(228, 228, 231)",
+     "x": 0,
+     "yv": 520,
+     "w": 390,
+     "h": 46
+    },
+    "stickyParent": {
+     "tag": "SECTION",
+     "cls": "bg-paper hairline-b",
+     "pos": "static",
+     "top": "auto",
+     "z": "auto",
+     "bg": "rgb(250, 250, 250)",
+     "backdrop": "none",
+     "border": "0px rgb(16, 16, 20)",
+     "x": 0,
+     "yv": 520,
+     "w": 390,
+     "h": 6282
+    },
+    "scrollY": 0
+   }
+  },
+  {
+   "scrollY": 300,
+   "rail": {
+    "chip": {
+     "tag": "SPAN",
+     "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors duration-300 text-i",
+     "pos": "static",
+     "top": "auto",
+     "z": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "backdrop": "none",
+     "border": "0px rgb(16, 16, 20)",
+     "x": 20,
+     "yv": 228,
+     "w": 16,
+     "h": 19
+    },
+    "sticky": {
+     "tag": "DIV",
+     "cls": "lg:hidden sticky top-[68px] z-10 bg-paper py-2 border-b border-hairline",
+     "pos": "sticky",
+     "top": "68px",
+     "z": "10",
+     "bg": "rgb(250, 250, 250)",
+     "backdrop": "none",
+     "border": "0px rgb(228, 228, 231)",
+     "x": 0,
+     "yv": 220,
+     "w": 390,
+     "h": 46
+    },
+    "stickyParent": {
+     "tag": "SECTION",
+     "cls": "bg-paper hairline-b",
+     "pos": "static",
+     "top": "auto",
+     "z": "auto",
+     "bg": "rgb(250, 250, 250)",
+     "backdrop": "none",
+     "border": "0px rgb(16, 16, 20)",
+     "x": 0,
+     "yv": 220,
+     "w": 390,
+     "h": 6282
+    },
+    "scrollY": 300
+   }
+  },
+  {
+   "scrollY": 675,
+   "rail": {
+    "chip": {
+     "tag": "SPAN",
+     "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors duration-300 text-i",
+     "pos": "static",
+     "top": "auto",
+     "z": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "backdrop": "none",
+     "border": "0px rgb(16, 16, 20)",
+     "x": 20,
+     "yv": 76,
+     "w": 16,
+     "h": 19
+    },
+    "sticky": {
+     "tag": "DIV",
+     "cls": "lg:hidden sticky top-[68px] z-10 bg-paper py-2 border-b border-hairline",
+     "pos": "sticky",
+     "top": "68px",
+     "z": "10",
+     "bg": "rgb(250, 250, 250)",
+     "backdrop": "none",
+     "border": "0px rgb(228, 228, 231)",
+     "x": 0,
+     "yv": 68,
+     "w": 390,
+     "h": 46
+    },
+    "stickyParent": {
+     "tag": "SECTION",
+     "cls": "bg-paper hairline-b",
+     "pos": "static",
+     "top": "auto",
+     "z": "auto",
+     "bg": "rgb(250, 250, 250)",
+     "backdrop": "none",
+     "border": "0px rgb(16, 16, 20)",
+     "x": 0,
+     "yv": -155,
+     "w": 390,
+     "h": 6282
+    },
+    "scrollY": 675
+   }
+  },
+  {
+   "scrollY": 900,
+   "rail": {
+    "chip": {
+     "tag": "SPAN",
+     "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors duration-300 text-i",
+     "pos": "static",
+     "top": "auto",
+     "z": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "backdrop": "none",
+     "border": "0px rgb(16, 16, 20)",
+     "x": 20,
+     "yv": 76,
+     "w": 16,
+     "h": 19
+    },
+    "sticky": {
+     "tag": "DIV",
+     "cls": "lg:hidden sticky top-[68px] z-10 bg-paper py-2 border-b border-hairline",
+     "pos": "sticky",
+     "top": "68px",
+     "z": "10",
+     "bg": "rgb(250, 250, 250)",
+     "backdrop": "none",
+     "border": "0px rgb(228, 228, 231)",
+     "x": 0,
+     "yv": 68,
+     "w": 390,
+     "h": 46
+    },
+    "stickyParent": {
+     "tag": "SECTION",
+     "cls": "bg-paper hairline-b",
+     "pos": "static",
+     "top": "auto",
+     "z": "auto",
+     "bg": "rgb(250, 250, 250)",
+     "backdrop": "none",
+     "border": "0px rgb(16, 16, 20)",
+     "x": 0,
+     "yv": -380,
+     "w": 390,
+     "h": 6282
+    },
+    "scrollY": 900
+   }
+  },
+  {
+   "scrollY": 1350,
+   "rail": {
+    "chip": {
+     "tag": "SPAN",
+     "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors duration-300 text-i",
+     "pos": "static",
+     "top": "auto",
+     "z": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "backdrop": "none",
+     "border": "0px rgb(16, 16, 20)",
+     "x": 20,
+     "yv": 76,
+     "w": 16,
+     "h": 19
+    },
+    "sticky": {
+     "tag": "DIV",
+     "cls": "lg:hidden sticky top-[68px] z-10 bg-paper py-2 border-b border-hairline",
+     "pos": "sticky",
+     "top": "68px",
+     "z": "10",
+     "bg": "rgb(250, 250, 250)",
+     "backdrop": "none",
+     "border": "0px rgb(228, 228, 231)",
+     "x": 0,
+     "yv": 68,
+     "w": 390,
+     "h": 46
+    },
+    "stickyParent": {
+     "tag": "SECTION",
+     "cls": "bg-paper hairline-b",
+     "pos": "static",
+     "top": "auto",
+     "z": "auto",
+     "bg": "rgb(250, 250, 250)",
+     "backdrop": "none",
+     "border": "0px rgb(16, 16, 20)",
+     "x": 0,
+     "yv": -830,
+     "w": 390,
+     "h": 6282
+    },
+    "scrollY": 1350
+   }
+  },
+  {
+   "scrollY": 2000,
+   "rail": {
+    "chip": {
+     "tag": "SPAN",
+     "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors duration-300 text-i",
+     "pos": "static",
+     "top": "auto",
+     "z": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "backdrop": "none",
+     "border": "0px rgb(16, 16, 20)",
+     "x": 20,
+     "yv": 76,
+     "w": 16,
+     "h": 19
+    },
+    "sticky": {
+     "tag": "DIV",
+     "cls": "lg:hidden sticky top-[68px] z-10 bg-paper py-2 border-b border-hairline",
+     "pos": "sticky",
+     "top": "68px",
+     "z": "10",
+     "bg": "rgb(250, 250, 250)",
+     "backdrop": "none",
+     "border": "0px rgb(228, 228, 231)",
+     "x": 0,
+     "yv": 68,
+     "w": 390,
+     "h": 46
+    },
+    "stickyParent": {
+     "tag": "SECTION",
+     "cls": "bg-paper hairline-b",
+     "pos": "static",
+     "top": "auto",
+     "z": "auto",
+     "bg": "rgb(250, 250, 250)",
+     "backdrop": "none",
+     "border": "0px rgb(16, 16, 20)",
+     "x": 0,
+     "yv": -1480,
+     "w": 390,
+     "h": 6282
+    },
+    "scrollY": 2000
+   }
+  }
+ ]
+}

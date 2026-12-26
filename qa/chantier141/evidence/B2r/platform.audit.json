@@ -1,0 +1,285 @@
+{
+ "route": "/platform",
+ "console": [],
+ "inventory": {
+  "interactive": 93,
+  "tabs": 4,
+  "buttons": 16,
+  "links": 74
+ },
+ "dead_styled_buttons": [],
+ "tabs": {
+  "count": 4,
+  "dead": [],
+  "switched": 4,
+  "content_changed": true
+ },
+ "toggle_buttons_error": "toggle_buttons() takes 2 positional arguments but 3 were given",
+ "dropdowns": {
+  "Platform": {
+   "hover_open": true,
+   "attempts": 1,
+   "items": [
+    {
+     "l": "OverviewOne platform, four ways in",
+     "h": "/platform"
+    },
+    {
+     "l": "Black-box pentestYour live app, at",
+     "h": "/platform/black-box"
+    },
+    {
+     "l": "White-box analysisYour code, read ",
+     "h": "/platform/white-box"
+    },
+    {
+     "l": "Continuous code reviewEvery merge,",
+     "h": "/platform/code-review"
+    },
+    {
+     "l": "Cloud attack pathsThe routes that ",
+     "h": "/platform/cloud"
+    },
+    {
+     "l": "Agents & integrationsFindings land",
+     "h": "/platform/agents"
+    },
+    {
+     "l": "Sample reportThe engagement report",
+     "h": "/report"
+    },
+    {
+     "l": "Open the sample report",
+     "h": "/report"
+    }
+   ],
+   "clips_viewport": false,
+   "box": {
+    "l": 171,
+    "r": 851,
+    "t": 52,
+    "b": 555
+   },
+   "closes_mouseout": true,
+   "closes_esc": true
+  },
+  "Solutions": {
+   "hover_open": true,
+   "attempts": 1,
+   "items": [
+    {
+     "l": "All solutionsWhere Harch fits",
+     "h": "/solutions"
+    },
+    {
+     "l": "For startupsYour first enterprise ",
+     "h": "/solutions/startups"
+    },
+    {
+     "l": "For security teamsAn always-on red",
+     "h": "/solutions/security-teams"
+    },
+    {
+     "l": "For engineering teamsFindings that",
+     "h": "/solutions/engineering-teams"
+    },
+    {
+     "l": "EnterpriseNobody can draw the esta",
+     "h": "/solutions/enterprise"
+    },
+    {
+     "l": "Talk to the founder",
+     "h": "/contact"
+    }
+   ],
+   "clips_viewport": false,
+   "box": {
+    "l": 12,
+    "r": 692,
+    "t": 52,
+    "b": 430
+   },
+   "closes_mouseout": true,
+   "closes_esc": true
+  },
+  "Research": {
+   "hover_open": true,
+   "attempts": 1,
+   "items": [
+    {
+     "l": "WritingEssays from the team buildi",
+     "h": "/writing"
+    },
+    {
+     "l": "Field guidesPentesting and cloud s",
+     "h": "/guides"
+    },
+    {
+     "l": "How it worksFrom a URL to a verifi",
+     "h": "/how-it-works"
+    },
+    {
+     "l": "AboutWhy Harch exists",
+     "h": "/about"
+    },
+    {
+     "l": "Platform statusWhat exists, what's",
+     "h": "/status"
+    },
+    {
+     "l": "Read the writing",
+     "h": "/writing"
+    }
+   ],
+   "clips_viewport": false,
+   "box": {
+    "l": 128,
+    "r": 808,
+    "t": 52,
+    "b": 446
+   },
+   "closes_mouseout": true,
+   "closes_esc": true
+  }
+ },
+ "dropdown_nav_back_forward": {
+  "item_clicked": "/platform/black-box",
+  "landed_ok": true,
+  "back_ok": true,
+  "back_url": "https://harchsecurity.tech/platform",
+  "menu_closed_after_back": true,
+  "forward_url": "https://harchsecurity.tech/platform/black-box",
+  "forward_ok": true
+ },
+ "dropdown_keyboard_open": {
+  "trigger_focused": "true",
+  "enter_opens_menu": true
+ },
+ "four_ways": {
+  "numbered_buttons": 4,
+  "content_changed": true
+ },
+ "keyboard_chain": [
+  {
+   "step": 1,
+   "tag": "button",
+   "text": "",
+   "href": null,
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 559,
+   "y": 1829
+  },
+  {
+   "step": 2,
+   "tag": "button",
+   "text": "",
+   "href": null,
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 603,
+   "y": 990
+  },
+  {
+   "step": 3,
+   "tag": "a",
+   "text": "See the standard held, fin",
+   "href": "/report",
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 120,
+   "y": 1523
+  },
+  {
+   "step": 4,
+   "tag": "a",
+   "text": "Black-box pentest",
+   "href": "/platform/black-box",
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 120,
+   "y": 2546
+  },
+  {
+   "step": 5,
+   "tag": "a",
+   "text": "White-box analysis",
+   "href": "/platform/white-box",
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 424,
+   "y": 1196
+  },
+  {
+   "step": 6,
+   "tag": "a",
+   "text": "Continuous code review",
+   "href": "/platform/code-review",
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 728,
+   "y": 744
+  },
+  {
+   "step": 7,
+   "tag": "a",
+   "text": "Cloud attack paths",
+   "href": "/platform/cloud",
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 1032,
+   "y": 476
+  },
+  {
+   "step": 8,
+   "tag": "a",
+   "text": "Field guide \u00b7 methodologyA",
+   "href": "/guides/ai-penetration-testing",
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 120,
+   "y": 848
+  },
+  {
+   "step": 9,
+   "tag": "a",
+   "text": "Field guide \u00b7 operating mo",
+   "href": "/guides/continuous-pentesting",
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 525,
+   "y": 653
+  },
+  {
+   "step": 10,
+   "tag": "a",
+   "text": "Field guide \u00b7 cloudCloud a",
+   "href": "/guides/cloud-attack-paths",
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 931,
+   "y": 650
+  },
+  {
+   "step": 11,
+   "tag": "summary",
+   "text": "Does this replace my curre",
+   "href": null,
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 606,
+   "y": 1000
+  },
+  {
+   "step": 12,
+   "tag": "summary",
+   "text": "What do you need to get st",
+   "href": null,
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 606,
+   "y": 667
+  }
+ ],
+ "keyboard_focus_indicators": "12/12 steps :focus-visible"
+}

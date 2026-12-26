@@ -1,0 +1,86 @@
+{
+ "blocks": [
+  {
+   "tag": "DIV",
+   "cls": "read-progress",
+   "text": "",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 2,
+   "pos": "fixed",
+   "display": "block",
+   "overflow": "visible",
+   "z": "80"
+  },
+  {
+   "tag": "DIV",
+   "cls": "container-h pt-8",
+   "text": "Home/Guides/METHODOLOGY",
+   "x": 0,
+   "y": 65,
+   "w": 768,
+   "h": 50,
+   "pos": "static",
+   "display": "block",
+   "overflow": "visible",
+   "z": "auto"
+  },
+  {
+   "tag": "HEADER",
+   "cls": "container-h pt-10 lg:pt-14 pb-10 lg:pb-12 bg-paper hairline-b",
+   "text": "AI penetration testing, without the ",
+   "x": 0,
+   "y": 115,
+   "w": 768,
+   "h": 519,
+   "pos": "static",
+   "display": "block",
+   "overflow": "visible",
+   "z": "auto"
+  },
+  {
+   "tag": "DIV",
+   "cls": "container-h",
+   "text": "On this page01START WITH WHAT A PENE",
+   "x": 0,
+   "y": 633,
+   "w": 768,
+   "h": 10174,
+   "pos": "static",
+   "display": "block",
+   "overflow": "visible",
+   "z": "auto"
+  }
+ ],
+ "tocInfo": {
+  "cls": "pb-3 pt-1",
+  "tag": "DIV",
+  "x": 48,
+  "y": 714,
+  "w": 673,
+  "h": 304,
+  "pos": "static",
+  "display": "block",
+  "overflowY": "visible",
+  "sticky": "static/auto",
+  "childCount": 1
+ },
+ "parentCls": "pb-24",
+ "tldrInfo": {
+  "pos": "static",
+  "display": "block",
+  "transform": "none",
+  "x": 31,
+  "y": 767,
+  "w": 640,
+  "h": 602
+ },
+ "tldrParent": [
+  "DIV.is-in y=767 h=602",
+  "DIV.min-w-0 max-w-[40rem] y=767 h=10041",
+  "DIV.grid lg:grid-cols-[240px_minmax(0,1fr)] gap-12 lg: y=633 h=10174",
+  "DIV.container-h y=633 h=10174",
+  "ARTICLE.pb-24 y=65 h=10838"
+ ]
+}

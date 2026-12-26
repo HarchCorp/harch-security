@@ -1,0 +1,8962 @@
+[
+ {
+  "route": "/",
+  "vp": "desktop",
+  "phase": "A",
+  "docH": 10509,
+  "total": 19,
+  "isInCount": 19,
+  "stuck": [],
+  "below_fold_unrevealed_n": 0,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "One agent. Three ways in.Outside, inside, and at every merge",
+    "top": 1527,
+    "h": 108
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Black-boxYour live app, attacked from the outside.",
+    "top": 1682,
+    "h": 478
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.09s",
+    "text": "White-boxYour code, read the way an attacker would.",
+    "top": 1682,
+    "h": 478
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "PR reviewEvery pull request, checked before it merges.",
+    "top": 1682,
+    "h": 478
+   },
+   {
+    "i": 4,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The kill chainA list tells you what's broken.A story tells y",
+    "top": 2546,
+    "h": 247
+   },
+   {
+    "i": 5,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.12s",
+    "text": "PR #482 \u2014 THE FIX01Internetthe open web02Web appcheckout.mer",
+    "top": 2841,
+    "h": 376
+   },
+   {
+    "i": 6,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.12s",
+    "text": "01Internetthe open web02Web appcheckout.meridian.shop03APIPO",
+    "top": 9609,
+    "h": 0
+   },
+   {
+    "i": 7,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "01The way inThe agent tries your application from the outsid",
+    "top": 3316,
+    "h": 230
+   },
+   {
+    "i": 8,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "01The way inThe agent tries your application from the outsid",
+    "top": 9609,
+    "h": 0
+   },
+   {
+    "i": 9,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.22s",
+    "text": "Outside, like an attackerNo credentials, no inside knowledge",
+    "top": 3586,
+    "h": 240
+   },
+   {
+    "i": 10,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The operating loopHarch runs at every stepof shipping.Securi",
+    "top": 4245,
+    "h": 216
+   },
+   {
+    "i": 11,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.1s",
+    "text": "01Map the surfaceBefore the first probe, the agent knows wha",
+    "top": 4509,
+    "h": 834
+   },
+   {
+    "i": 12,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Notes from the lab.All writing",
+    "top": 5763,
+    "h": 52
+   },
+   {
+    "i": 13,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "ESSAY/ THE PIVOT \u00b7 2026-12-22The offensiveturn.Why Harch is ",
+    "top": 5863,
+    "h": 453
+   },
+   {
+    "i": 14,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "IDOR / ACCESS CONTROLAnatomy of an IDOR.2026-12-10",
+    "top": 6341,
+    "h": 130
+   },
+   {
+    "i": 15,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.09s",
+    "text": "SSRF / CLOUD DOORSSSRF: the door onto your cloud.2026-12-15",
+    "top": 6341,
+    "h": 130
+   },
+   {
+    "i": 16,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "SUPPLY CHAIN / PACKAGESDependency confusion.2026-12-19",
+    "top": 6341,
+    "h": 130
+   },
+   {
+    "i": 17,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Surface \u203a Findings \u00b7 last swept 2h ago01IDOR on /api/v1/orde",
+    "top": 6890,
+    "h": 188
+   },
+   {
+    "i": 18,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.12s",
+    "text": "Harch Security (harchsecurity.tech) builds autonomous offens",
+    "top": 7134,
+    "h": 109
+   }
+  ]
+ },
+ {
+  "route": "/",
+  "vp": "desktop",
+  "phase": "B",
+  "docH": 10509,
+  "total": 19,
+  "isInCount": 19,
+  "stuck": [],
+  "below_fold_unrevealed_n": 0,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "One agent. Three ways in.Outside, inside, and at every merge",
+    "top": 1527,
+    "h": 108
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Black-boxYour live app, attacked from the outside.",
+    "top": 1682,
+    "h": 478
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.09s",
+    "text": "White-boxYour code, read the way an attacker would.",
+    "top": 1682,
+    "h": 478
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "PR reviewEvery pull request, checked before it merges.",
+    "top": 1682,
+    "h": 478
+   },
+   {
+    "i": 4,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The kill chainA list tells you what's broken.A story tells y",
+    "top": 2546,
+    "h": 247
+   },
+   {
+    "i": 5,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.12s",
+    "text": "PR #482 \u2014 THE FIX01Internetthe open web02Web appcheckout.mer",
+    "top": 2841,
+    "h": 376
+   },
+   {
+    "i": 6,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.12s",
+    "text": "01Internetthe open web02Web appcheckout.meridian.shop03APIPO",
+    "top": 9609,
+    "h": 0
+   },
+   {
+    "i": 7,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "01The way inThe agent tries your application from the outsid",
+    "top": 3316,
+    "h": 230
+   },
+   {
+    "i": 8,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "01The way inThe agent tries your application from the outsid",
+    "top": 9609,
+    "h": 0
+   },
+   {
+    "i": 9,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.22s",
+    "text": "Outside, like an attackerNo credentials, no inside knowledge",
+    "top": 3586,
+    "h": 240
+   },
+   {
+    "i": 10,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The operating loopHarch runs at every stepof shipping.Securi",
+    "top": 4245,
+    "h": 216
+   },
+   {
+    "i": 11,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.1s",
+    "text": "01Map the surfaceBefore the first probe, the agent knows wha",
+    "top": 4509,
+    "h": 834
+   },
+   {
+    "i": 12,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Notes from the lab.All writing",
+    "top": 5763,
+    "h": 52
+   },
+   {
+    "i": 13,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "ESSAY/ THE PIVOT \u00b7 2026-12-22The offensiveturn.Why Harch is ",
+    "top": 5863,
+    "h": 453
+   },
+   {
+    "i": 14,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "IDOR / ACCESS CONTROLAnatomy of an IDOR.2026-12-10",
+    "top": 6341,
+    "h": 130
+   },
+   {
+    "i": 15,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.09s",
+    "text": "SSRF / CLOUD DOORSSSRF: the door onto your cloud.2026-12-15",
+    "top": 6341,
+    "h": 130
+   },
+   {
+    "i": 16,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "SUPPLY CHAIN / PACKAGESDependency confusion.2026-12-19",
+    "top": 6341,
+    "h": 130
+   },
+   {
+    "i": 17,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Surface \u203a Findings \u00b7 last swept 2h ago01IDOR on /api/v1/orde",
+    "top": 6890,
+    "h": 188
+   },
+   {
+    "i": 18,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.12s",
+    "text": "Harch Security (harchsecurity.tech) builds autonomous offens",
+    "top": 7134,
+    "h": 109
+   }
+  ],
+  "wait_ms": 2200
+ },
+ {
+  "route": "/",
+  "vp": "desktop",
+  "phase": "C",
+  "docH": 10509,
+  "total": 19,
+  "isInCount": 2,
+  "stuck": [
+   {
+    "i": 0,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "One agent. Three ways in.Outside, inside, and at every merge",
+    "top": 1545,
+    "h": 108
+   },
+   {
+    "i": 1,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Black-boxYour live app, attacked from the outside.",
+    "top": 1700,
+    "h": 478
+   },
+   {
+    "i": 2,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.09s",
+    "text": "White-boxYour code, read the way an attacker would.",
+    "top": 1700,
+    "h": 478
+   },
+   {
+    "i": 3,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.18s",
+    "text": "PR reviewEvery pull request, checked before it merges.",
+    "top": 1700,
+    "h": 478
+   },
+   {
+    "i": 4,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "The kill chainA list tells you what's broken.A story tells y",
+    "top": 2564,
+    "h": 247
+   },
+   {
+    "i": 5,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.12s",
+    "text": "PR #482 \u2014 THE FIX01Internetthe open web02Web appcheckout.mer",
+    "top": 2859,
+    "h": 376
+   },
+   {
+    "i": 7,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.18s",
+    "text": "01The way inThe agent tries your application from the outsid",
+    "top": 3334,
+    "h": 230
+   },
+   {
+    "i": 9,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.22s",
+    "text": "Outside, like an attackerNo credentials, no inside knowledge",
+    "top": 3604,
+    "h": 240
+   },
+   {
+    "i": 10,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "The operating loopHarch runs at every stepof shipping.Securi",
+    "top": 4263,
+    "h": 216
+   },
+   {
+    "i": 11,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.1s",
+    "text": "01Map the surfaceBefore the first probe, the agent knows wha",
+    "top": 4527,
+    "h": 834
+   },
+   {
+    "i": 12,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Notes from the lab.All writing",
+    "top": 5781,
+    "h": 52
+   },
+   {
+    "i": 13,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "ESSAY/ THE PIVOT \u00b7 2026-12-22The offensiveturn.Why Harch is ",
+    "top": 5881,
+    "h": 453
+   },
+   {
+    "i": 14,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "IDOR / ACCESS CONTROLAnatomy of an IDOR.2026-12-10",
+    "top": 6359,
+    "h": 130
+   },
+   {
+    "i": 15,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.09s",
+    "text": "SSRF / CLOUD DOORSSSRF: the door onto your cloud.2026-12-15",
+    "top": 6359,
+    "h": 130
+   },
+   {
+    "i": 16,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.18s",
+    "text": "SUPPLY CHAIN / PACKAGESDependency confusion.2026-12-19",
+    "top": 6359,
+    "h": 130
+   },
+   {
+    "i": 17,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Surface \u203a Findings \u00b7 last swept 2h ago01IDOR on /api/v1/orde",
+    "top": 6908,
+    "h": 188
+   },
+   {
+    "i": 18,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.12s",
+    "text": "Harch Security (harchsecurity.tech) builds autonomous offens",
+    "top": 7152,
+    "h": 109
+   }
+  ],
+  "below_fold_unrevealed_n": 17,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "One agent. Three ways in.Outside, inside, and at every merge",
+    "top": 1545,
+    "h": 108
+   },
+   {
+    "i": 1,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Black-boxYour live app, attacked from the outside.",
+    "top": 1700,
+    "h": 478
+   },
+   {
+    "i": 2,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.09s",
+    "text": "White-boxYour code, read the way an attacker would.",
+    "top": 1700,
+    "h": 478
+   },
+   {
+    "i": 3,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.18s",
+    "text": "PR reviewEvery pull request, checked before it merges.",
+    "top": 1700,
+    "h": 478
+   },
+   {
+    "i": 4,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "The kill chainA list tells you what's broken.A story tells y",
+    "top": 2564,
+    "h": 247
+   },
+   {
+    "i": 5,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.12s",
+    "text": "PR #482 \u2014 THE FIX01Internetthe open web02Web appcheckout.mer",
+    "top": 2859,
+    "h": 376
+   },
+   {
+    "i": 6,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.12s",
+    "text": "01Internetthe open web02Web appcheckout.meridian.shop03APIPO",
+    "top": 0,
+    "h": 0
+   },
+   {
+    "i": 7,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.18s",
+    "text": "01The way inThe agent tries your application from the outsid",
+    "top": 3334,
+    "h": 230
+   },
+   {
+    "i": 8,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "01The way inThe agent tries your application from the outsid",
+    "top": 0,
+    "h": 0
+   },
+   {
+    "i": 9,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.22s",
+    "text": "Outside, like an attackerNo credentials, no inside knowledge",
+    "top": 3604,
+    "h": 240
+   },
+   {
+    "i": 10,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "The operating loopHarch runs at every stepof shipping.Securi",
+    "top": 4263,
+    "h": 216
+   },
+   {
+    "i": 11,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.1s",
+    "text": "01Map the surfaceBefore the first probe, the agent knows wha",
+    "top": 4527,
+    "h": 834
+   },
+   {
+    "i": 12,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Notes from the lab.All writing",
+    "top": 5781,
+    "h": 52
+   },
+   {
+    "i": 13,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "ESSAY/ THE PIVOT \u00b7 2026-12-22The offensiveturn.Why Harch is ",
+    "top": 5881,
+    "h": 453
+   },
+   {
+    "i": 14,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "IDOR / ACCESS CONTROLAnatomy of an IDOR.2026-12-10",
+    "top": 6359,
+    "h": 130
+   },
+   {
+    "i": 15,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.09s",
+    "text": "SSRF / CLOUD DOORSSSRF: the door onto your cloud.2026-12-15",
+    "top": 6359,
+    "h": 130
+   },
+   {
+    "i": 16,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.18s",
+    "text": "SUPPLY CHAIN / PACKAGESDependency confusion.2026-12-19",
+    "top": 6359,
+    "h": 130
+   },
+   {
+    "i": 17,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Surface \u203a Findings \u00b7 last swept 2h ago01IDOR on /api/v1/orde",
+    "top": 6908,
+    "h": 188
+   },
+   {
+    "i": 18,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.12s",
+    "text": "Harch Security (harchsecurity.tech) builds autonomous offens",
+    "top": 7152,
+    "h": 109
+   }
+  ]
+ },
+ {
+  "route": "/solutions",
+  "vp": "desktop",
+  "phase": "A",
+  "docH": 4247,
+  "total": 15,
+  "isInCount": 15,
+  "stuck": [],
+  "below_fold_unrevealed_n": 0,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Solutions \u2014 four situations, one standard",
+    "top": 121,
+    "h": 18
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.06s",
+    "text": "How wouldthey get in?",
+    "top": 163,
+    "h": 137
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.12s",
+    "text": "Different teams. Same standard of proof.",
+    "top": 324,
+    "h": 19
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.16s",
+    "text": "Harch is being built for teams that ship and need to know \u2014 ",
+    "top": 363,
+    "h": 54
+   },
+   {
+    "i": 4,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.2s",
+    "text": "Request access\u2192How it works\u2192",
+    "top": 445,
+    "h": 49
+   },
+   {
+    "i": 5,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "The standard of proofMeridian \u2014 fictional targetF-001 \u00b7 IDOR",
+    "top": 174,
+    "h": 268
+   },
+   {
+    "i": 6,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The indexWhere Harch fits.Not by industry. By the problem.",
+    "top": 680,
+    "h": 145
+   },
+   {
+    "i": 7,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "01For startupsYour first enterprise deal wants a pentest.The",
+    "top": 875,
+    "h": 203
+   },
+   {
+    "i": 8,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.06s",
+    "text": "02For security teamsAn always-on red team, not a longer queu",
+    "top": 1078,
+    "h": 203
+   },
+   {
+    "i": 9,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.12s",
+    "text": "03For engineering teamsFindings that arrive as code.A ticket",
+    "top": 1282,
+    "h": 203
+   },
+   {
+    "i": 10,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "04For enterpriseNobody can draw the estate anymore.After the",
+    "top": 1485,
+    "h": 179
+   },
+   {
+    "i": 11,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "A quicker way inNot sure which one you are?Start from the se",
+    "top": 1875,
+    "h": 193
+   },
+   {
+    "i": 12,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "An enterprise questionnaire just landed on your deskstart wi",
+    "top": 2109,
+    "h": 87
+   },
+   {
+    "i": 13,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.08s",
+    "text": "You own security for a fleet of servicesstart with continuou",
+    "top": 2197,
+    "h": 87
+   },
+   {
+    "i": 14,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.16s",
+    "text": "You just want to know what an attacker reaches before Friday",
+    "top": 2284,
+    "h": 87
+   }
+  ]
+ },
+ {
+  "route": "/solutions",
+  "vp": "desktop",
+  "phase": "B",
+  "docH": 4247,
+  "total": 15,
+  "isInCount": 15,
+  "stuck": [],
+  "below_fold_unrevealed_n": 0,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Solutions \u2014 four situations, one standard",
+    "top": 121,
+    "h": 18
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.06s",
+    "text": "How wouldthey get in?",
+    "top": 163,
+    "h": 137
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.12s",
+    "text": "Different teams. Same standard of proof.",
+    "top": 324,
+    "h": 19
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.16s",
+    "text": "Harch is being built for teams that ship and need to know \u2014 ",
+    "top": 363,
+    "h": 54
+   },
+   {
+    "i": 4,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.2s",
+    "text": "Request access\u2192How it works\u2192",
+    "top": 445,
+    "h": 49
+   },
+   {
+    "i": 5,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "The standard of proofMeridian \u2014 fictional targetF-001 \u00b7 IDOR",
+    "top": 174,
+    "h": 268
+   },
+   {
+    "i": 6,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The indexWhere Harch fits.Not by industry. By the problem.",
+    "top": 680,
+    "h": 145
+   },
+   {
+    "i": 7,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "01For startupsYour first enterprise deal wants a pentest.The",
+    "top": 875,
+    "h": 203
+   },
+   {
+    "i": 8,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.06s",
+    "text": "02For security teamsAn always-on red team, not a longer queu",
+    "top": 1078,
+    "h": 203
+   },
+   {
+    "i": 9,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.12s",
+    "text": "03For engineering teamsFindings that arrive as code.A ticket",
+    "top": 1282,
+    "h": 203
+   },
+   {
+    "i": 10,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "04For enterpriseNobody can draw the estate anymore.After the",
+    "top": 1485,
+    "h": 179
+   },
+   {
+    "i": 11,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "A quicker way inNot sure which one you are?Start from the se",
+    "top": 1875,
+    "h": 193
+   },
+   {
+    "i": 12,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "An enterprise questionnaire just landed on your deskstart wi",
+    "top": 2109,
+    "h": 87
+   },
+   {
+    "i": 13,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.08s",
+    "text": "You own security for a fleet of servicesstart with continuou",
+    "top": 2197,
+    "h": 87
+   },
+   {
+    "i": 14,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.16s",
+    "text": "You just want to know what an attacker reaches before Friday",
+    "top": 2284,
+    "h": 87
+   }
+  ],
+  "wait_ms": 2200
+ },
+ {
+  "route": "/solutions",
+  "vp": "desktop",
+  "phase": "C",
+  "docH": 4247,
+  "total": 15,
+  "isInCount": 7,
+  "stuck": [
+   {
+    "i": 7,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "01For startupsYour first enterprise deal wants a pentest.The",
+    "top": 893,
+    "h": 203
+   },
+   {
+    "i": 8,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.06s",
+    "text": "02For security teamsAn always-on red team, not a longer queu",
+    "top": 1096,
+    "h": 203
+   },
+   {
+    "i": 9,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.12s",
+    "text": "03For engineering teamsFindings that arrive as code.A ticket",
+    "top": 1300,
+    "h": 203
+   },
+   {
+    "i": 10,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.18s",
+    "text": "04For enterpriseNobody can draw the estate anymore.After the",
+    "top": 1503,
+    "h": 179
+   },
+   {
+    "i": 11,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "A quicker way inNot sure which one you are?Start from the se",
+    "top": 1893,
+    "h": 193
+   },
+   {
+    "i": 12,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "An enterprise questionnaire just landed on your deskstart wi",
+    "top": 2127,
+    "h": 87
+   },
+   {
+    "i": 13,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.08s",
+    "text": "You own security for a fleet of servicesstart with continuou",
+    "top": 2215,
+    "h": 87
+   },
+   {
+    "i": 14,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.16s",
+    "text": "You just want to know what an attacker reaches before Friday",
+    "top": 2302,
+    "h": 87
+   }
+  ],
+  "below_fold_unrevealed_n": 7,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Solutions \u2014 four situations, one standard",
+    "top": 121,
+    "h": 18
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.06s",
+    "text": "How wouldthey get in?",
+    "top": 163,
+    "h": 137
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.12s",
+    "text": "Different teams. Same standard of proof.",
+    "top": 324,
+    "h": 19
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.16s",
+    "text": "Harch is being built for teams that ship and need to know \u2014 ",
+    "top": 363,
+    "h": 54
+   },
+   {
+    "i": 4,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.2s",
+    "text": "Request access\u2192How it works\u2192",
+    "top": 445,
+    "h": 49
+   },
+   {
+    "i": 5,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "The standard of proofMeridian \u2014 fictional targetF-001 \u00b7 IDOR",
+    "top": 174,
+    "h": 268
+   },
+   {
+    "i": 6,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The indexWhere Harch fits.Not by industry. By the problem.",
+    "top": 680,
+    "h": 145
+   },
+   {
+    "i": 7,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "01For startupsYour first enterprise deal wants a pentest.The",
+    "top": 893,
+    "h": 203
+   },
+   {
+    "i": 8,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.06s",
+    "text": "02For security teamsAn always-on red team, not a longer queu",
+    "top": 1096,
+    "h": 203
+   },
+   {
+    "i": 9,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.12s",
+    "text": "03For engineering teamsFindings that arrive as code.A ticket",
+    "top": 1300,
+    "h": 203
+   },
+   {
+    "i": 10,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.18s",
+    "text": "04For enterpriseNobody can draw the estate anymore.After the",
+    "top": 1503,
+    "h": 179
+   },
+   {
+    "i": 11,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "A quicker way inNot sure which one you are?Start from the se",
+    "top": 1893,
+    "h": 193
+   },
+   {
+    "i": 12,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "An enterprise questionnaire just landed on your deskstart wi",
+    "top": 2127,
+    "h": 87
+   },
+   {
+    "i": 13,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.08s",
+    "text": "You own security for a fleet of servicesstart with continuou",
+    "top": 2215,
+    "h": 87
+   },
+   {
+    "i": 14,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.16s",
+    "text": "You just want to know what an attacker reaches before Friday",
+    "top": 2302,
+    "h": 87
+   }
+  ]
+ },
+ {
+  "route": "/solutions/startups",
+  "vp": "desktop",
+  "phase": "A",
+  "docH": 6495,
+  "total": 21,
+  "isInCount": 21,
+  "stuck": [],
+  "below_fold_unrevealed_n": 0,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Solutions \u2014 for startups",
+    "top": 129,
+    "h": 18
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.06s",
+    "text": "Your first enterprise deal wants a pentest. Answer with evid",
+    "top": 167,
+    "h": 342
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "The security questionnaire arrives with the deal attached. A",
+    "top": 533,
+    "h": 84
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.2s",
+    "text": "Request accessSee how it works",
+    "top": 645,
+    "h": 56
+   },
+   {
+    "i": 4,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.24s",
+    "text": "Pre-pilot \u2014 cohort 01one URL, one repo, no security staff re",
+    "top": 725,
+    "h": 16
+   },
+   {
+    "i": 5,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.16s",
+    "text": "Testing cadenceOne year, by weekAnnual pentestHarch on every",
+    "top": 129,
+    "h": 691
+   },
+   {
+    "i": 6,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The path \u2014 from the deal thread to the closed retestOne sequ",
+    "top": 869,
+    "h": 138
+   },
+   {
+    "i": 7,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.11s",
+    "text": "The situation pathsequence \u00b7 04 stepsThe dealthe thread01The",
+    "top": 1043,
+    "h": 324
+   },
+   {
+    "i": 8,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The situationThe deal waits on evidence.The vendor questionn",
+    "top": 1546,
+    "h": 193
+   },
+   {
+    "i": 9,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "01The questionnaireIt arrives with the deal attached: 180 qu",
+    "top": 1788,
+    "h": 143
+   },
+   {
+    "i": 10,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "02The annual audit trapYou buy a pentest, you get a PDF \u2014 an",
+    "top": 1931,
+    "h": 143
+   },
+   {
+    "i": 11,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "03What the buyer actually wantsNot a badge on your wall. Rep",
+    "top": 2074,
+    "h": 143
+   },
+   {
+    "i": 12,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The gate every release runsSecurity that ships when you ship",
+    "top": 2477,
+    "h": 216
+   },
+   {
+    "i": 13,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "01Continuous, not quarterlyRuns triggered by deploys and mer",
+    "top": 2741,
+    "h": 140
+   },
+   {
+    "i": 14,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.09s",
+    "text": "02Proof you can forwardEvery finding carries its reproductio",
+    "top": 2741,
+    "h": 140
+   },
+   {
+    "i": 15,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "03No security team requiredThe agent explains impact in plai",
+    "top": 2741,
+    "h": 140
+   },
+   {
+    "i": 16,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "What you hold at the endA questionnaire answered by objects.",
+    "top": 3205,
+    "h": 347
+   },
+   {
+    "i": 17,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "meridian \u2014 vendor security review \u00b7 answeredillustrative dem",
+    "top": 3599,
+    "h": 457
+   },
+   {
+    "i": 18,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.22s",
+    "text": "Illustrative \u2014 Meridian is a fictional target \u00b7 auto-advance",
+    "top": 4072,
+    "h": 16
+   },
+   {
+    "i": 19,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Questions, answeredThe honest answers.",
+    "top": 4438,
+    "h": 206
+   },
+   {
+    "i": 20,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.1s",
+    "text": "Do we still need a human pentest for the deal?Maybe \u2014 and we",
+    "top": 4438,
+    "h": 206
+   }
+  ]
+ },
+ {
+  "route": "/solutions/startups",
+  "vp": "desktop",
+  "phase": "B",
+  "docH": 6495,
+  "total": 21,
+  "isInCount": 21,
+  "stuck": [],
+  "below_fold_unrevealed_n": 0,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Solutions \u2014 for startups",
+    "top": 129,
+    "h": 18
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.06s",
+    "text": "Your first enterprise deal wants a pentest. Answer with evid",
+    "top": 167,
+    "h": 342
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "The security questionnaire arrives with the deal attached. A",
+    "top": 533,
+    "h": 84
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.2s",
+    "text": "Request accessSee how it works",
+    "top": 645,
+    "h": 56
+   },
+   {
+    "i": 4,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.24s",
+    "text": "Pre-pilot \u2014 cohort 01one URL, one repo, no security staff re",
+    "top": 725,
+    "h": 16
+   },
+   {
+    "i": 5,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.16s",
+    "text": "Testing cadenceOne year, by weekAnnual pentestHarch on every",
+    "top": 129,
+    "h": 691
+   },
+   {
+    "i": 6,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The path \u2014 from the deal thread to the closed retestOne sequ",
+    "top": 869,
+    "h": 138
+   },
+   {
+    "i": 7,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.11s",
+    "text": "The situation pathsequence \u00b7 04 stepsThe dealthe thread01The",
+    "top": 1043,
+    "h": 324
+   },
+   {
+    "i": 8,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The situationThe deal waits on evidence.The vendor questionn",
+    "top": 1546,
+    "h": 193
+   },
+   {
+    "i": 9,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "01The questionnaireIt arrives with the deal attached: 180 qu",
+    "top": 1788,
+    "h": 143
+   },
+   {
+    "i": 10,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "02The annual audit trapYou buy a pentest, you get a PDF \u2014 an",
+    "top": 1931,
+    "h": 143
+   },
+   {
+    "i": 11,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "03What the buyer actually wantsNot a badge on your wall. Rep",
+    "top": 2074,
+    "h": 143
+   },
+   {
+    "i": 12,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The gate every release runsSecurity that ships when you ship",
+    "top": 2477,
+    "h": 216
+   },
+   {
+    "i": 13,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "01Continuous, not quarterlyRuns triggered by deploys and mer",
+    "top": 2741,
+    "h": 140
+   },
+   {
+    "i": 14,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.09s",
+    "text": "02Proof you can forwardEvery finding carries its reproductio",
+    "top": 2741,
+    "h": 140
+   },
+   {
+    "i": 15,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "03No security team requiredThe agent explains impact in plai",
+    "top": 2741,
+    "h": 140
+   },
+   {
+    "i": 16,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "What you hold at the endA questionnaire answered by objects.",
+    "top": 3205,
+    "h": 347
+   },
+   {
+    "i": 17,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "meridian \u2014 vendor security review \u00b7 answeredillustrative dem",
+    "top": 3599,
+    "h": 457
+   },
+   {
+    "i": 18,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.22s",
+    "text": "Illustrative \u2014 Meridian is a fictional target \u00b7 auto-advance",
+    "top": 4072,
+    "h": 16
+   },
+   {
+    "i": 19,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Questions, answeredThe honest answers.",
+    "top": 4438,
+    "h": 206
+   },
+   {
+    "i": 20,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.1s",
+    "text": "Do we still need a human pentest for the deal?Maybe \u2014 and we",
+    "top": 4438,
+    "h": 206
+   }
+  ],
+  "wait_ms": 2200
+ },
+ {
+  "route": "/solutions/startups",
+  "vp": "desktop",
+  "phase": "C",
+  "docH": 6495,
+  "total": 21,
+  "isInCount": 6,
+  "stuck": [
+   {
+    "i": 6,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "The path \u2014 from the deal thread to the closed retestOne sequ",
+    "top": 887,
+    "h": 138
+   },
+   {
+    "i": 7,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.11s",
+    "text": "The situation pathsequence \u00b7 04 stepsThe dealthe thread01The",
+    "top": 1061,
+    "h": 324
+   },
+   {
+    "i": 8,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "The situationThe deal waits on evidence.The vendor questionn",
+    "top": 1564,
+    "h": 193
+   },
+   {
+    "i": 9,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "01The questionnaireIt arrives with the deal attached: 180 qu",
+    "top": 1806,
+    "h": 143
+   },
+   {
+    "i": 10,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "02The annual audit trapYou buy a pentest, you get a PDF \u2014 an",
+    "top": 1949,
+    "h": 143
+   },
+   {
+    "i": 11,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "03What the buyer actually wantsNot a badge on your wall. Rep",
+    "top": 2092,
+    "h": 143
+   },
+   {
+    "i": 12,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "The gate every release runsSecurity that ships when you ship",
+    "top": 2495,
+    "h": 216
+   },
+   {
+    "i": 13,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "01Continuous, not quarterlyRuns triggered by deploys and mer",
+    "top": 2759,
+    "h": 140
+   },
+   {
+    "i": 14,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.09s",
+    "text": "02Proof you can forwardEvery finding carries its reproductio",
+    "top": 2759,
+    "h": 140
+   },
+   {
+    "i": 15,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.18s",
+    "text": "03No security team requiredThe agent explains impact in plai",
+    "top": 2759,
+    "h": 140
+   },
+   {
+    "i": 16,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "What you hold at the endA questionnaire answered by objects.",
+    "top": 3223,
+    "h": 347
+   },
+   {
+    "i": 17,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.14s",
+    "text": "meridian \u2014 vendor security review \u00b7 answeredillustrative dem",
+    "top": 3617,
+    "h": 457
+   },
+   {
+    "i": 18,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.22s",
+    "text": "Illustrative \u2014 Meridian is a fictional target \u00b7 auto-advance",
+    "top": 4090,
+    "h": 16
+   },
+   {
+    "i": 19,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Questions, answeredThe honest answers.",
+    "top": 4456,
+    "h": 206
+   },
+   {
+    "i": 20,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.1s",
+    "text": "Do we still need a human pentest for the deal?Maybe \u2014 and we",
+    "top": 4456,
+    "h": 206
+   }
+  ],
+  "below_fold_unrevealed_n": 14,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Solutions \u2014 for startups",
+    "top": 129,
+    "h": 18
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.06s",
+    "text": "Your first enterprise deal wants a pentest. Answer with evid",
+    "top": 167,
+    "h": 342
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "The security questionnaire arrives with the deal attached. A",
+    "top": 533,
+    "h": 84
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.2s",
+    "text": "Request accessSee how it works",
+    "top": 645,
+    "h": 56
+   },
+   {
+    "i": 4,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.24s",
+    "text": "Pre-pilot \u2014 cohort 01one URL, one repo, no security staff re",
+    "top": 725,
+    "h": 16
+   },
+   {
+    "i": 5,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.16s",
+    "text": "Testing cadenceOne year, by weekAnnual pentestHarch on every",
+    "top": 129,
+    "h": 691
+   },
+   {
+    "i": 6,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "The path \u2014 from the deal thread to the closed retestOne sequ",
+    "top": 887,
+    "h": 138
+   },
+   {
+    "i": 7,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.11s",
+    "text": "The situation pathsequence \u00b7 04 stepsThe dealthe thread01The",
+    "top": 1061,
+    "h": 324
+   },
+   {
+    "i": 8,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "The situationThe deal waits on evidence.The vendor questionn",
+    "top": 1564,
+    "h": 193
+   },
+   {
+    "i": 9,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "01The questionnaireIt arrives with the deal attached: 180 qu",
+    "top": 1806,
+    "h": 143
+   },
+   {
+    "i": 10,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "02The annual audit trapYou buy a pentest, you get a PDF \u2014 an",
+    "top": 1949,
+    "h": 143
+   },
+   {
+    "i": 11,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "03What the buyer actually wantsNot a badge on your wall. Rep",
+    "top": 2092,
+    "h": 143
+   },
+   {
+    "i": 12,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "The gate every release runsSecurity that ships when you ship",
+    "top": 2495,
+    "h": 216
+   },
+   {
+    "i": 13,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "01Continuous, not quarterlyRuns triggered by deploys and mer",
+    "top": 2759,
+    "h": 140
+   },
+   {
+    "i": 14,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.09s",
+    "text": "02Proof you can forwardEvery finding carries its reproductio",
+    "top": 2759,
+    "h": 140
+   },
+   {
+    "i": 15,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.18s",
+    "text": "03No security team requiredThe agent explains impact in plai",
+    "top": 2759,
+    "h": 140
+   },
+   {
+    "i": 16,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "What you hold at the endA questionnaire answered by objects.",
+    "top": 3223,
+    "h": 347
+   },
+   {
+    "i": 17,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.14s",
+    "text": "meridian \u2014 vendor security review \u00b7 answeredillustrative dem",
+    "top": 3617,
+    "h": 457
+   },
+   {
+    "i": 18,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.22s",
+    "text": "Illustrative \u2014 Meridian is a fictional target \u00b7 auto-advance",
+    "top": 4090,
+    "h": 16
+   },
+   {
+    "i": 19,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Questions, answeredThe honest answers.",
+    "top": 4456,
+    "h": 206
+   },
+   {
+    "i": 20,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.1s",
+    "text": "Do we still need a human pentest for the deal?Maybe \u2014 and we",
+    "top": 4456,
+    "h": 206
+   }
+  ]
+ },
+ {
+  "route": "/solutions/security-teams",
+  "vp": "desktop",
+  "phase": "A",
+  "docH": 6593,
+  "total": 22,
+  "isInCount": 22,
+  "stuck": [],
+  "below_fold_unrevealed_n": 0,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Solutions \u2014 for security teams",
+    "top": 129,
+    "h": 18
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.06s",
+    "text": "An always-on red team, not a longer queue.",
+    "top": 167,
+    "h": 205
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "The open-finding count is a bad metric. Continuous offensive",
+    "top": 396,
+    "h": 56
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.2s",
+    "text": "Request accessSee how it works",
+    "top": 480,
+    "h": 56
+   },
+   {
+    "i": 4,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.24s",
+    "text": "Pre-pilot \u2014 cohort 01every finding, proof and retest keeps i",
+    "top": 560,
+    "h": 16
+   },
+   {
+    "i": 5,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.16s",
+    "text": "The finding queueEvery row keeps its proofF-001 \u00b7 IDOR on or",
+    "top": 129,
+    "h": 661
+   },
+   {
+    "i": 6,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The path \u2014 runs, triage, case, retestEvery run leaves a case",
+    "top": 839,
+    "h": 138
+   },
+   {
+    "i": 7,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.11s",
+    "text": "The situation pathsequence \u00b7 04 stepsRunscontinuous01Triagew",
+    "top": 1013,
+    "h": 324
+   },
+   {
+    "i": 8,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The situationCoverage you can defend in the review.Not dashb",
+    "top": 1516,
+    "h": 193
+   },
+   {
+    "i": 9,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "01The queue liesRaw open-finding counts punish teams that te",
+    "top": 1758,
+    "h": 168
+   },
+   {
+    "i": 10,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "02The annual test forgetsTwelve months of deploys between re",
+    "top": 1926,
+    "h": 143
+   },
+   {
+    "i": 11,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "03The board asks one questionCould someone actually get in? ",
+    "top": 2069,
+    "h": 143
+   },
+   {
+    "i": 12,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "How Harch fits your programComplement, not replacement.Harch",
+    "top": 2472,
+    "h": 164
+   },
+   {
+    "i": 13,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "01With your human pentestsContinuous coverage between engage",
+    "top": 2684,
+    "h": 140
+   },
+   {
+    "i": 14,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.09s",
+    "text": "02With your ASVM pipelineFindings arrive deduplicated, chain",
+    "top": 2684,
+    "h": 140
+   },
+   {
+    "i": 15,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "03With your auditorsEvery finding keeps a verifiable history",
+    "top": 2684,
+    "h": 140
+   },
+   {
+    "i": 16,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Metrics that matterTime-to-proof. Reproduction rate. Reopen ",
+    "top": 3148,
+    "h": 193
+   },
+   {
+    "i": 17,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "meridian \u2014 findings \u00b7 triage \u00b7 verified before you see themi",
+    "top": 3389,
+    "h": 694
+   },
+   {
+    "i": 18,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.2s",
+    "text": "Illustrative \u2014 Meridian is a fictional target \u00b7 the triage s",
+    "top": 4099,
+    "h": 16
+   },
+   {
+    "i": 19,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.26s",
+    "text": "We published the questions we would ask any AI pentesting ve",
+    "top": 4147,
+    "h": 39
+   },
+   {
+    "i": 20,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Questions, answeredThe honest answers.",
+    "top": 4535,
+    "h": 206
+   },
+   {
+    "i": 21,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.1s",
+    "text": "Will this replace our pentest vendor?No \u2014 and anyone who tel",
+    "top": 4535,
+    "h": 206
+   }
+  ]
+ },
+ {
+  "route": "/solutions/security-teams",
+  "vp": "desktop",
+  "phase": "B",
+  "docH": 6593,
+  "total": 22,
+  "isInCount": 22,
+  "stuck": [],
+  "below_fold_unrevealed_n": 0,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Solutions \u2014 for security teams",
+    "top": 129,
+    "h": 18
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.06s",
+    "text": "An always-on red team, not a longer queue.",
+    "top": 167,
+    "h": 205
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "The open-finding count is a bad metric. Continuous offensive",
+    "top": 396,
+    "h": 56
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.2s",
+    "text": "Request accessSee how it works",
+    "top": 480,
+    "h": 56
+   },
+   {
+    "i": 4,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.24s",
+    "text": "Pre-pilot \u2014 cohort 01every finding, proof and retest keeps i",
+    "top": 560,
+    "h": 16
+   },
+   {
+    "i": 5,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.16s",
+    "text": "The finding queueEvery row keeps its proofF-001 \u00b7 IDOR on or",
+    "top": 129,
+    "h": 661
+   },
+   {
+    "i": 6,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The path \u2014 runs, triage, case, retestEvery run leaves a case",
+    "top": 839,
+    "h": 138
+   },
+   {
+    "i": 7,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.11s",
+    "text": "The situation pathsequence \u00b7 04 stepsRunscontinuous01Triagew",
+    "top": 1013,
+    "h": 324
+   },
+   {
+    "i": 8,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The situationCoverage you can defend in the review.Not dashb",
+    "top": 1516,
+    "h": 193
+   },
+   {
+    "i": 9,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "01The queue liesRaw open-finding counts punish teams that te",
+    "top": 1758,
+    "h": 168
+   },
+   {
+    "i": 10,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "02The annual test forgetsTwelve months of deploys between re",
+    "top": 1926,
+    "h": 143
+   },
+   {
+    "i": 11,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "03The board asks one questionCould someone actually get in? ",
+    "top": 2069,
+    "h": 143
+   },
+   {
+    "i": 12,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "How Harch fits your programComplement, not replacement.Harch",
+    "top": 2472,
+    "h": 164
+   },
+   {
+    "i": 13,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "01With your human pentestsContinuous coverage between engage",
+    "top": 2684,
+    "h": 140
+   },
+   {
+    "i": 14,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.09s",
+    "text": "02With your ASVM pipelineFindings arrive deduplicated, chain",
+    "top": 2684,
+    "h": 140
+   },
+   {
+    "i": 15,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "03With your auditorsEvery finding keeps a verifiable history",
+    "top": 2684,
+    "h": 140
+   },
+   {
+    "i": 16,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Metrics that matterTime-to-proof. Reproduction rate. Reopen ",
+    "top": 3148,
+    "h": 193
+   },
+   {
+    "i": 17,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "meridian \u2014 findings \u00b7 triage \u00b7 verified before you see themi",
+    "top": 3389,
+    "h": 694
+   },
+   {
+    "i": 18,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.2s",
+    "text": "Illustrative \u2014 Meridian is a fictional target \u00b7 the triage s",
+    "top": 4099,
+    "h": 16
+   },
+   {
+    "i": 19,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.26s",
+    "text": "We published the questions we would ask any AI pentesting ve",
+    "top": 4147,
+    "h": 39
+   },
+   {
+    "i": 20,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Questions, answeredThe honest answers.",
+    "top": 4535,
+    "h": 206
+   },
+   {
+    "i": 21,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.1s",
+    "text": "Will this replace our pentest vendor?No \u2014 and anyone who tel",
+    "top": 4535,
+    "h": 206
+   }
+  ],
+  "wait_ms": 2200
+ },
+ {
+  "route": "/solutions/security-teams",
+  "vp": "desktop",
+  "phase": "C",
+  "docH": 6593,
+  "total": 22,
+  "isInCount": 6,
+  "stuck": [
+   {
+    "i": 6,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "The path \u2014 runs, triage, case, retestEvery run leaves a case",
+    "top": 857,
+    "h": 138
+   },
+   {
+    "i": 7,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.11s",
+    "text": "The situation pathsequence \u00b7 04 stepsRunscontinuous01Triagew",
+    "top": 1031,
+    "h": 324
+   },
+   {
+    "i": 8,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "The situationCoverage you can defend in the review.Not dashb",
+    "top": 1534,
+    "h": 193
+   },
+   {
+    "i": 9,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "01The queue liesRaw open-finding counts punish teams that te",
+    "top": 1776,
+    "h": 168
+   },
+   {
+    "i": 10,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "02The annual test forgetsTwelve months of deploys between re",
+    "top": 1944,
+    "h": 143
+   },
+   {
+    "i": 11,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "03The board asks one questionCould someone actually get in? ",
+    "top": 2087,
+    "h": 143
+   },
+   {
+    "i": 12,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "How Harch fits your programComplement, not replacement.Harch",
+    "top": 2490,
+    "h": 164
+   },
+   {
+    "i": 13,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "01With your human pentestsContinuous coverage between engage",
+    "top": 2702,
+    "h": 140
+   },
+   {
+    "i": 14,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.09s",
+    "text": "02With your ASVM pipelineFindings arrive deduplicated, chain",
+    "top": 2702,
+    "h": 140
+   },
+   {
+    "i": 15,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.18s",
+    "text": "03With your auditorsEvery finding keeps a verifiable history",
+    "top": 2702,
+    "h": 140
+   },
+   {
+    "i": 16,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Metrics that matterTime-to-proof. Reproduction rate. Reopen ",
+    "top": 3166,
+    "h": 193
+   },
+   {
+    "i": 17,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.14s",
+    "text": "meridian \u2014 findings \u00b7 triage \u00b7 verified before you see themi",
+    "top": 3407,
+    "h": 694
+   },
+   {
+    "i": 18,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.2s",
+    "text": "Illustrative \u2014 Meridian is a fictional target \u00b7 the triage s",
+    "top": 4117,
+    "h": 16
+   },
+   {
+    "i": 19,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.26s",
+    "text": "We published the questions we would ask any AI pentesting ve",
+    "top": 4165,
+    "h": 39
+   },
+   {
+    "i": 20,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Questions, answeredThe honest answers.",
+    "top": 4553,
+    "h": 206
+   },
+   {
+    "i": 21,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.1s",
+    "text": "Will this replace our pentest vendor?No \u2014 and anyone who tel",
+    "top": 4553,
+    "h": 206
+   }
+  ],
+  "below_fold_unrevealed_n": 15,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Solutions \u2014 for security teams",
+    "top": 129,
+    "h": 18
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.06s",
+    "text": "An always-on red team, not a longer queue.",
+    "top": 167,
+    "h": 205
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "The open-finding count is a bad metric. Continuous offensive",
+    "top": 396,
+    "h": 56
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.2s",
+    "text": "Request accessSee how it works",
+    "top": 480,
+    "h": 56
+   },
+   {
+    "i": 4,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.24s",
+    "text": "Pre-pilot \u2014 cohort 01every finding, proof and retest keeps i",
+    "top": 560,
+    "h": 16
+   },
+   {
+    "i": 5,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.16s",
+    "text": "The finding queueEvery row keeps its proofF-001 \u00b7 IDOR on or",
+    "top": 129,
+    "h": 661
+   },
+   {
+    "i": 6,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "The path \u2014 runs, triage, case, retestEvery run leaves a case",
+    "top": 857,
+    "h": 138
+   },
+   {
+    "i": 7,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.11s",
+    "text": "The situation pathsequence \u00b7 04 stepsRunscontinuous01Triagew",
+    "top": 1031,
+    "h": 324
+   },
+   {
+    "i": 8,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "The situationCoverage you can defend in the review.Not dashb",
+    "top": 1534,
+    "h": 193
+   },
+   {
+    "i": 9,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "01The queue liesRaw open-finding counts punish teams that te",
+    "top": 1776,
+    "h": 168
+   },
+   {
+    "i": 10,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "02The annual test forgetsTwelve months of deploys between re",
+    "top": 1944,
+    "h": 143
+   },
+   {
+    "i": 11,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "03The board asks one questionCould someone actually get in? ",
+    "top": 2087,
+    "h": 143
+   },
+   {
+    "i": 12,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "How Harch fits your programComplement, not replacement.Harch",
+    "top": 2490,
+    "h": 164
+   },
+   {
+    "i": 13,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "01With your human pentestsContinuous coverage between engage",
+    "top": 2702,
+    "h": 140
+   },
+   {
+    "i": 14,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.09s",
+    "text": "02With your ASVM pipelineFindings arrive deduplicated, chain",
+    "top": 2702,
+    "h": 140
+   },
+   {
+    "i": 15,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.18s",
+    "text": "03With your auditorsEvery finding keeps a verifiable history",
+    "top": 2702,
+    "h": 140
+   },
+   {
+    "i": 16,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Metrics that matterTime-to-proof. Reproduction rate. Reopen ",
+    "top": 3166,
+    "h": 193
+   },
+   {
+    "i": 17,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.14s",
+    "text": "meridian \u2014 findings \u00b7 triage \u00b7 verified before you see themi",
+    "top": 3407,
+    "h": 694
+   },
+   {
+    "i": 18,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.2s",
+    "text": "Illustrative \u2014 Meridian is a fictional target \u00b7 the triage s",
+    "top": 4117,
+    "h": 16
+   },
+   {
+    "i": 19,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.26s",
+    "text": "We published the questions we would ask any AI pentesting ve",
+    "top": 4165,
+    "h": 39
+   },
+   {
+    "i": 20,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Questions, answeredThe honest answers.",
+    "top": 4553,
+    "h": 206
+   },
+   {
+    "i": 21,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.1s",
+    "text": "Will this replace our pentest vendor?No \u2014 and anyone who tel",
+    "top": 4553,
+    "h": 206
+   }
+  ]
+ },
+ {
+  "route": "/solutions/engineering-teams",
+  "vp": "desktop",
+  "phase": "A",
+  "docH": 6311,
+  "total": 21,
+  "isInCount": 21,
+  "stuck": [],
+  "below_fold_unrevealed_n": 0,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Solutions \u2014 for engineering teams",
+    "top": 129,
+    "h": 18
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.06s",
+    "text": "Findings that arrive as code. Security that speaks your revi",
+    "top": 167,
+    "h": 274
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "A ticket that says \u201cpossible vulnerability in auth\u201d costs an",
+    "top": 464,
+    "h": 84
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.2s",
+    "text": "Request accessSee how it works",
+    "top": 577,
+    "h": 56
+   },
+   {
+    "i": 4,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.24s",
+    "text": "Pre-pilot \u2014 cohort 01findings are objects, not prose",
+    "top": 657,
+    "h": 16
+   },
+   {
+    "i": 5,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.16s",
+    "text": "On the linePR #491 \u00b7 invoices.ts@@ -0,0 +1,6 @@ getInvoicePd",
+    "top": 129,
+    "h": 642
+   },
+   {
+    "i": 6,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The path \u2014 from the commit to the retestA finding rides the ",
+    "top": 820,
+    "h": 138
+   },
+   {
+    "i": 7,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.11s",
+    "text": "The situation pathsequence \u00b7 04 stepsThe commityour cadence0",
+    "top": 994,
+    "h": 324
+   },
+   {
+    "i": 8,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The situationThe archaeology tax.Paid by your best engineers",
+    "top": 1497,
+    "h": 193
+   },
+   {
+    "i": 9,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "01The vague ticket\u201cSomething in auth\u201d \u2014 three hours of grep ",
+    "top": 1739,
+    "h": 143
+   },
+   {
+    "i": 10,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "02The scanner floodFour hundred alerts, no ordering, no proo",
+    "top": 1882,
+    "h": 143
+   },
+   {
+    "i": 11,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "03The fix that reopenedClosed by a human's word, reopened by",
+    "top": 2025,
+    "h": 143
+   },
+   {
+    "i": 12,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "How findings arriveThe line. The why. The diff. The test.Eve",
+    "top": 2429,
+    "h": 216
+   },
+   {
+    "i": 13,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "01file:line, with the change that wrote itPR #482, 11 days a",
+    "top": 2692,
+    "h": 140
+   },
+   {
+    "i": 14,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.09s",
+    "text": "02A scoped diff to reviewwhere: { id, orgId } \u2014 a suggestion",
+    "top": 2692,
+    "h": 140
+   },
+   {
+    "i": 15,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "03A retest that closes itThe finding closes when the replaye",
+    "top": 2692,
+    "h": 140
+   },
+   {
+    "i": 16,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Where it lands \u2014 plannedIn the review. In the shell. In the ",
+    "top": 3156,
+    "h": 243
+   },
+   {
+    "i": 17,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "F-001 \u2014 delivered where your team already worksplanned surfa",
+    "top": 3447,
+    "h": 425
+   },
+   {
+    "i": 18,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.22s",
+    "text": "Planned delivery surfaces \u2014 illustrative \u00b7 Meridian is a fic",
+    "top": 3888,
+    "h": 16
+   },
+   {
+    "i": 19,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Questions, answeredThe honest answers.",
+    "top": 4253,
+    "h": 206
+   },
+   {
+    "i": 20,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.1s",
+    "text": "Do findings become PR comments?That is the plan, stated plai",
+    "top": 4253,
+    "h": 206
+   }
+  ]
+ },
+ {
+  "route": "/solutions/engineering-teams",
+  "vp": "desktop",
+  "phase": "B",
+  "docH": 6311,
+  "total": 21,
+  "isInCount": 21,
+  "stuck": [],
+  "below_fold_unrevealed_n": 0,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Solutions \u2014 for engineering teams",
+    "top": 129,
+    "h": 18
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.06s",
+    "text": "Findings that arrive as code. Security that speaks your revi",
+    "top": 167,
+    "h": 274
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "A ticket that says \u201cpossible vulnerability in auth\u201d costs an",
+    "top": 464,
+    "h": 84
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.2s",
+    "text": "Request accessSee how it works",
+    "top": 577,
+    "h": 56
+   },
+   {
+    "i": 4,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.24s",
+    "text": "Pre-pilot \u2014 cohort 01findings are objects, not prose",
+    "top": 657,
+    "h": 16
+   },
+   {
+    "i": 5,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.16s",
+    "text": "On the linePR #491 \u00b7 invoices.ts@@ -0,0 +1,6 @@ getInvoicePd",
+    "top": 129,
+    "h": 642
+   },
+   {
+    "i": 6,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The path \u2014 from the commit to the retestA finding rides the ",
+    "top": 820,
+    "h": 138
+   },
+   {
+    "i": 7,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.11s",
+    "text": "The situation pathsequence \u00b7 04 stepsThe commityour cadence0",
+    "top": 994,
+    "h": 324
+   },
+   {
+    "i": 8,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The situationThe archaeology tax.Paid by your best engineers",
+    "top": 1497,
+    "h": 193
+   },
+   {
+    "i": 9,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "01The vague ticket\u201cSomething in auth\u201d \u2014 three hours of grep ",
+    "top": 1739,
+    "h": 143
+   },
+   {
+    "i": 10,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "02The scanner floodFour hundred alerts, no ordering, no proo",
+    "top": 1882,
+    "h": 143
+   },
+   {
+    "i": 11,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "03The fix that reopenedClosed by a human's word, reopened by",
+    "top": 2025,
+    "h": 143
+   },
+   {
+    "i": 12,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "How findings arriveThe line. The why. The diff. The test.Eve",
+    "top": 2429,
+    "h": 216
+   },
+   {
+    "i": 13,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "01file:line, with the change that wrote itPR #482, 11 days a",
+    "top": 2692,
+    "h": 140
+   },
+   {
+    "i": 14,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.09s",
+    "text": "02A scoped diff to reviewwhere: { id, orgId } \u2014 a suggestion",
+    "top": 2692,
+    "h": 140
+   },
+   {
+    "i": 15,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "03A retest that closes itThe finding closes when the replaye",
+    "top": 2692,
+    "h": 140
+   },
+   {
+    "i": 16,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Where it lands \u2014 plannedIn the review. In the shell. In the ",
+    "top": 3156,
+    "h": 243
+   },
+   {
+    "i": 17,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "F-001 \u2014 delivered where your team already worksplanned surfa",
+    "top": 3447,
+    "h": 425
+   },
+   {
+    "i": 18,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.22s",
+    "text": "Planned delivery surfaces \u2014 illustrative \u00b7 Meridian is a fic",
+    "top": 3888,
+    "h": 16
+   },
+   {
+    "i": 19,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Questions, answeredThe honest answers.",
+    "top": 4253,
+    "h": 206
+   },
+   {
+    "i": 20,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.1s",
+    "text": "Do findings become PR comments?That is the plan, stated plai",
+    "top": 4253,
+    "h": 206
+   }
+  ],
+  "wait_ms": 2200
+ },
+ {
+  "route": "/solutions/engineering-teams",
+  "vp": "desktop",
+  "phase": "C",
+  "docH": 6311,
+  "total": 21,
+  "isInCount": 6,
+  "stuck": [
+   {
+    "i": 6,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "The path \u2014 from the commit to the retestA finding rides the ",
+    "top": 838,
+    "h": 138
+   },
+   {
+    "i": 7,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.11s",
+    "text": "The situation pathsequence \u00b7 04 stepsThe commityour cadence0",
+    "top": 1012,
+    "h": 324
+   },
+   {
+    "i": 8,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "The situationThe archaeology tax.Paid by your best engineers",
+    "top": 1515,
+    "h": 193
+   },
+   {
+    "i": 9,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "01The vague ticket\u201cSomething in auth\u201d \u2014 three hours of grep ",
+    "top": 1757,
+    "h": 143
+   },
+   {
+    "i": 10,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "02The scanner floodFour hundred alerts, no ordering, no proo",
+    "top": 1900,
+    "h": 143
+   },
+   {
+    "i": 11,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "03The fix that reopenedClosed by a human's word, reopened by",
+    "top": 2043,
+    "h": 143
+   },
+   {
+    "i": 12,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "How findings arriveThe line. The why. The diff. The test.Eve",
+    "top": 2447,
+    "h": 216
+   },
+   {
+    "i": 13,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "01file:line, with the change that wrote itPR #482, 11 days a",
+    "top": 2710,
+    "h": 140
+   },
+   {
+    "i": 14,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.09s",
+    "text": "02A scoped diff to reviewwhere: { id, orgId } \u2014 a suggestion",
+    "top": 2710,
+    "h": 140
+   },
+   {
+    "i": 15,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.18s",
+    "text": "03A retest that closes itThe finding closes when the replaye",
+    "top": 2710,
+    "h": 140
+   },
+   {
+    "i": 16,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Where it lands \u2014 plannedIn the review. In the shell. In the ",
+    "top": 3174,
+    "h": 243
+   },
+   {
+    "i": 17,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.14s",
+    "text": "F-001 \u2014 delivered where your team already worksplanned surfa",
+    "top": 3465,
+    "h": 425
+   },
+   {
+    "i": 18,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.22s",
+    "text": "Planned delivery surfaces \u2014 illustrative \u00b7 Meridian is a fic",
+    "top": 3906,
+    "h": 16
+   },
+   {
+    "i": 19,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Questions, answeredThe honest answers.",
+    "top": 4271,
+    "h": 206
+   },
+   {
+    "i": 20,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.1s",
+    "text": "Do findings become PR comments?That is the plan, stated plai",
+    "top": 4271,
+    "h": 206
+   }
+  ],
+  "below_fold_unrevealed_n": 14,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Solutions \u2014 for engineering teams",
+    "top": 129,
+    "h": 18
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.06s",
+    "text": "Findings that arrive as code. Security that speaks your revi",
+    "top": 167,
+    "h": 274
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "A ticket that says \u201cpossible vulnerability in auth\u201d costs an",
+    "top": 464,
+    "h": 84
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.2s",
+    "text": "Request accessSee how it works",
+    "top": 577,
+    "h": 56
+   },
+   {
+    "i": 4,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.24s",
+    "text": "Pre-pilot \u2014 cohort 01findings are objects, not prose",
+    "top": 657,
+    "h": 16
+   },
+   {
+    "i": 5,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.16s",
+    "text": "On the linePR #491 \u00b7 invoices.ts@@ -0,0 +1,6 @@ getInvoicePd",
+    "top": 129,
+    "h": 642
+   },
+   {
+    "i": 6,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "The path \u2014 from the commit to the retestA finding rides the ",
+    "top": 838,
+    "h": 138
+   },
+   {
+    "i": 7,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.11s",
+    "text": "The situation pathsequence \u00b7 04 stepsThe commityour cadence0",
+    "top": 1012,
+    "h": 324
+   },
+   {
+    "i": 8,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "The situationThe archaeology tax.Paid by your best engineers",
+    "top": 1515,
+    "h": 193
+   },
+   {
+    "i": 9,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "01The vague ticket\u201cSomething in auth\u201d \u2014 three hours of grep ",
+    "top": 1757,
+    "h": 143
+   },
+   {
+    "i": 10,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "02The scanner floodFour hundred alerts, no ordering, no proo",
+    "top": 1900,
+    "h": 143
+   },
+   {
+    "i": 11,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "03The fix that reopenedClosed by a human's word, reopened by",
+    "top": 2043,
+    "h": 143
+   },
+   {
+    "i": 12,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "How findings arriveThe line. The why. The diff. The test.Eve",
+    "top": 2447,
+    "h": 216
+   },
+   {
+    "i": 13,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "01file:line, with the change that wrote itPR #482, 11 days a",
+    "top": 2710,
+    "h": 140
+   },
+   {
+    "i": 14,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.09s",
+    "text": "02A scoped diff to reviewwhere: { id, orgId } \u2014 a suggestion",
+    "top": 2710,
+    "h": 140
+   },
+   {
+    "i": 15,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.18s",
+    "text": "03A retest that closes itThe finding closes when the replaye",
+    "top": 2710,
+    "h": 140
+   },
+   {
+    "i": 16,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Where it lands \u2014 plannedIn the review. In the shell. In the ",
+    "top": 3174,
+    "h": 243
+   },
+   {
+    "i": 17,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.14s",
+    "text": "F-001 \u2014 delivered where your team already worksplanned surfa",
+    "top": 3465,
+    "h": 425
+   },
+   {
+    "i": 18,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.22s",
+    "text": "Planned delivery surfaces \u2014 illustrative \u00b7 Meridian is a fic",
+    "top": 3906,
+    "h": 16
+   },
+   {
+    "i": 19,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Questions, answeredThe honest answers.",
+    "top": 4271,
+    "h": 206
+   },
+   {
+    "i": 20,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.1s",
+    "text": "Do findings become PR comments?That is the plan, stated plai",
+    "top": 4271,
+    "h": 206
+   }
+  ]
+ },
+ {
+  "route": "/solutions/enterprise",
+  "vp": "desktop",
+  "phase": "A",
+  "docH": 7954,
+  "total": 29,
+  "isInCount": 29,
+  "stuck": [],
+  "below_fold_unrevealed_n": 0,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Solutions \u2014 for enterprise",
+    "top": 129,
+    "h": 18
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.06s",
+    "text": "Nobody can draw the estate anymore. Paths across a hundred a",
+    "top": 167,
+    "h": 411
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "After the fifth acquisition, the map of who-can-reach-what l",
+    "top": 601,
+    "h": 84
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.2s",
+    "text": "Request accessSee how it works",
+    "top": 714,
+    "h": 56
+   },
+   {
+    "i": 4,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.24s",
+    "text": "Pre-pilot \u2014 enterprise follows cohort 01no certifications ye",
+    "top": 794,
+    "h": 36
+   },
+   {
+    "i": 5,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.16s",
+    "text": "The estate, redrawnReach, verified hop by hoppayments2 tenan",
+    "top": 129,
+    "h": 707
+   },
+   {
+    "i": 6,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The path \u2014 from scope to the cutThe estate re-enters the map",
+    "top": 943,
+    "h": 188
+   },
+   {
+    "i": 7,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.11s",
+    "text": "The situation pathsequence \u00b7 05 stepsThe scopein writing01Th",
+    "top": 1166,
+    "h": 324
+   },
+   {
+    "i": 8,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The situationThe map died; the risk didn't.The acquisitions ",
+    "top": 1669,
+    "h": 245
+   },
+   {
+    "i": 9,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "01The forgotten accountA production role assumable by a work",
+    "top": 1963,
+    "h": 143
+   },
+   {
+    "i": 10,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "02The trust edgeThe path that matters crosses an org boundar",
+    "top": 2106,
+    "h": 143
+   },
+   {
+    "i": 11,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "03The evidence gapWhen the board asks what an attacker would",
+    "top": 2250,
+    "h": 143
+   },
+   {
+    "i": 12,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "How an engagement runsRead-only. Authorized in writing. Veri",
+    "top": 2653,
+    "h": 216
+   },
+   {
+    "i": 13,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "01Scope and authorizeWritten scope, legal sign-off, named sy",
+    "top": 2918,
+    "h": 119
+   },
+   {
+    "i": 14,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "02Attach read-only rolesOne scoped role per account, nothing",
+    "top": 3036,
+    "h": 143
+   },
+   {
+    "i": 15,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "03Draw the graphLive policy and configuration, not interview",
+    "top": 3180,
+    "h": 143
+   },
+   {
+    "i": 16,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "04Walk the pathsVerified hops with proofs attached \u2014 every e",
+    "top": 3323,
+    "h": 143
+   },
+   {
+    "i": 17,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "05Cut and retestChoke-point fixes first \u2014 the cheapest cut t",
+    "top": 3466,
+    "h": 143
+   },
+   {
+    "i": 18,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.16s",
+    "text": "Every hop verified \u00b7 every account read-only \u00b7 every step be",
+    "top": 3633,
+    "h": 18
+   },
+   {
+    "i": 19,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The estate, drawn from realityNobody can draw it anymore.So ",
+    "top": 3975,
+    "h": 243
+   },
+   {
+    "i": 20,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "meridian \u2014 estate map \u00b7 drawn from what's deployedillustrati",
+    "top": 4266,
+    "h": 520
+   },
+   {
+    "i": 21,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.22s",
+    "text": "Illustrative \u2014 Meridian is a fictional target \u00b7 auto-advance",
+    "top": 4802,
+    "h": 16
+   },
+   {
+    "i": 22,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Honesty, enterprise-sizedWhat we are not \u2014 yet.Said here fir",
+    "top": 5077,
+    "h": 141
+   },
+   {
+    "i": 23,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "01Not yet \u2014 earnedNo SOC 2 todayEarned, then announced. When",
+    "top": 5266,
+    "h": 210
+   },
+   {
+    "i": 24,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.09s",
+    "text": "02Not yet \u2014 plannedNo on-prem or air-gapped deploymentPilot ",
+    "top": 5266,
+    "h": 210
+   },
+   {
+    "i": 25,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "03Not yet \u2014 with permissionNo named-logo wallOur first enter",
+    "top": 5266,
+    "h": 210
+   },
+   {
+    "i": 26,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.24s",
+    "text": "Enterprise buyers are sold the most polished fiction in this",
+    "top": 5508,
+    "h": 39
+   },
+   {
+    "i": 27,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Questions, answeredThe honest answers.",
+    "top": 5896,
+    "h": 206
+   },
+   {
+    "i": 28,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.1s",
+    "text": "Can you support our procurement process?We can walk procurem",
+    "top": 5896,
+    "h": 206
+   }
+  ]
+ },
+ {
+  "route": "/solutions/enterprise",
+  "vp": "desktop",
+  "phase": "B",
+  "docH": 7954,
+  "total": 29,
+  "isInCount": 29,
+  "stuck": [],
+  "below_fold_unrevealed_n": 0,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Solutions \u2014 for enterprise",
+    "top": 129,
+    "h": 18
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.06s",
+    "text": "Nobody can draw the estate anymore. Paths across a hundred a",
+    "top": 167,
+    "h": 411
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "After the fifth acquisition, the map of who-can-reach-what l",
+    "top": 601,
+    "h": 84
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.2s",
+    "text": "Request accessSee how it works",
+    "top": 714,
+    "h": 56
+   },
+   {
+    "i": 4,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.24s",
+    "text": "Pre-pilot \u2014 enterprise follows cohort 01no certifications ye",
+    "top": 794,
+    "h": 36
+   },
+   {
+    "i": 5,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.16s",
+    "text": "The estate, redrawnReach, verified hop by hoppayments2 tenan",
+    "top": 129,
+    "h": 707
+   },
+   {
+    "i": 6,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The path \u2014 from scope to the cutThe estate re-enters the map",
+    "top": 943,
+    "h": 188
+   },
+   {
+    "i": 7,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.11s",
+    "text": "The situation pathsequence \u00b7 05 stepsThe scopein writing01Th",
+    "top": 1166,
+    "h": 324
+   },
+   {
+    "i": 8,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The situationThe map died; the risk didn't.The acquisitions ",
+    "top": 1669,
+    "h": 245
+   },
+   {
+    "i": 9,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "01The forgotten accountA production role assumable by a work",
+    "top": 1963,
+    "h": 143
+   },
+   {
+    "i": 10,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "02The trust edgeThe path that matters crosses an org boundar",
+    "top": 2106,
+    "h": 143
+   },
+   {
+    "i": 11,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "03The evidence gapWhen the board asks what an attacker would",
+    "top": 2250,
+    "h": 143
+   },
+   {
+    "i": 12,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "How an engagement runsRead-only. Authorized in writing. Veri",
+    "top": 2653,
+    "h": 216
+   },
+   {
+    "i": 13,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "01Scope and authorizeWritten scope, legal sign-off, named sy",
+    "top": 2918,
+    "h": 119
+   },
+   {
+    "i": 14,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "02Attach read-only rolesOne scoped role per account, nothing",
+    "top": 3036,
+    "h": 143
+   },
+   {
+    "i": 15,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "03Draw the graphLive policy and configuration, not interview",
+    "top": 3180,
+    "h": 143
+   },
+   {
+    "i": 16,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "04Walk the pathsVerified hops with proofs attached \u2014 every e",
+    "top": 3323,
+    "h": 143
+   },
+   {
+    "i": 17,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "05Cut and retestChoke-point fixes first \u2014 the cheapest cut t",
+    "top": 3466,
+    "h": 143
+   },
+   {
+    "i": 18,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.16s",
+    "text": "Every hop verified \u00b7 every account read-only \u00b7 every step be",
+    "top": 3633,
+    "h": 18
+   },
+   {
+    "i": 19,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The estate, drawn from realityNobody can draw it anymore.So ",
+    "top": 3975,
+    "h": 243
+   },
+   {
+    "i": 20,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "meridian \u2014 estate map \u00b7 drawn from what's deployedillustrati",
+    "top": 4266,
+    "h": 520
+   },
+   {
+    "i": 21,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.22s",
+    "text": "Illustrative \u2014 Meridian is a fictional target \u00b7 auto-advance",
+    "top": 4802,
+    "h": 16
+   },
+   {
+    "i": 22,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Honesty, enterprise-sizedWhat we are not \u2014 yet.Said here fir",
+    "top": 5077,
+    "h": 141
+   },
+   {
+    "i": 23,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "01Not yet \u2014 earnedNo SOC 2 todayEarned, then announced. When",
+    "top": 5266,
+    "h": 210
+   },
+   {
+    "i": 24,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.09s",
+    "text": "02Not yet \u2014 plannedNo on-prem or air-gapped deploymentPilot ",
+    "top": 5266,
+    "h": 210
+   },
+   {
+    "i": 25,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "03Not yet \u2014 with permissionNo named-logo wallOur first enter",
+    "top": 5266,
+    "h": 210
+   },
+   {
+    "i": 26,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.24s",
+    "text": "Enterprise buyers are sold the most polished fiction in this",
+    "top": 5508,
+    "h": 39
+   },
+   {
+    "i": 27,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Questions, answeredThe honest answers.",
+    "top": 5896,
+    "h": 206
+   },
+   {
+    "i": 28,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.1s",
+    "text": "Can you support our procurement process?We can walk procurem",
+    "top": 5896,
+    "h": 206
+   }
+  ],
+  "wait_ms": 2200
+ },
+ {
+  "route": "/solutions/enterprise",
+  "vp": "desktop",
+  "phase": "C",
+  "docH": 7954,
+  "total": 29,
+  "isInCount": 6,
+  "stuck": [
+   {
+    "i": 6,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "The path \u2014 from scope to the cutThe estate re-enters the map",
+    "top": 961,
+    "h": 188
+   },
+   {
+    "i": 7,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.11s",
+    "text": "The situation pathsequence \u00b7 05 stepsThe scopein writing01Th",
+    "top": 1184,
+    "h": 324
+   },
+   {
+    "i": 8,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "The situationThe map died; the risk didn't.The acquisitions ",
+    "top": 1687,
+    "h": 245
+   },
+   {
+    "i": 9,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "01The forgotten accountA production role assumable by a work",
+    "top": 1981,
+    "h": 143
+   },
+   {
+    "i": 10,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "02The trust edgeThe path that matters crosses an org boundar",
+    "top": 2124,
+    "h": 143
+   },
+   {
+    "i": 11,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "03The evidence gapWhen the board asks what an attacker would",
+    "top": 2268,
+    "h": 143
+   },
+   {
+    "i": 12,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "How an engagement runsRead-only. Authorized in writing. Veri",
+    "top": 2671,
+    "h": 216
+   },
+   {
+    "i": 13,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "01Scope and authorizeWritten scope, legal sign-off, named sy",
+    "top": 2936,
+    "h": 119
+   },
+   {
+    "i": 14,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "02Attach read-only rolesOne scoped role per account, nothing",
+    "top": 3054,
+    "h": 143
+   },
+   {
+    "i": 15,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "03Draw the graphLive policy and configuration, not interview",
+    "top": 3198,
+    "h": 143
+   },
+   {
+    "i": 16,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "04Walk the pathsVerified hops with proofs attached \u2014 every e",
+    "top": 3341,
+    "h": 143
+   },
+   {
+    "i": 17,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "05Cut and retestChoke-point fixes first \u2014 the cheapest cut t",
+    "top": 3484,
+    "h": 143
+   },
+   {
+    "i": 18,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.16s",
+    "text": "Every hop verified \u00b7 every account read-only \u00b7 every step be",
+    "top": 3651,
+    "h": 18
+   },
+   {
+    "i": 19,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "The estate, drawn from realityNobody can draw it anymore.So ",
+    "top": 3993,
+    "h": 243
+   },
+   {
+    "i": 20,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.14s",
+    "text": "meridian \u2014 estate map \u00b7 drawn from what's deployedillustrati",
+    "top": 4284,
+    "h": 520
+   },
+   {
+    "i": 21,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.22s",
+    "text": "Illustrative \u2014 Meridian is a fictional target \u00b7 auto-advance",
+    "top": 4820,
+    "h": 16
+   },
+   {
+    "i": 22,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Honesty, enterprise-sizedWhat we are not \u2014 yet.Said here fir",
+    "top": 5095,
+    "h": 141
+   },
+   {
+    "i": 23,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "01Not yet \u2014 earnedNo SOC 2 todayEarned, then announced. When",
+    "top": 5284,
+    "h": 210
+   },
+   {
+    "i": 24,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.09s",
+    "text": "02Not yet \u2014 plannedNo on-prem or air-gapped deploymentPilot ",
+    "top": 5284,
+    "h": 210
+   },
+   {
+    "i": 25,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.18s",
+    "text": "03Not yet \u2014 with permissionNo named-logo wallOur first enter",
+    "top": 5284,
+    "h": 210
+   },
+   {
+    "i": 26,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.24s",
+    "text": "Enterprise buyers are sold the most polished fiction in this",
+    "top": 5526,
+    "h": 39
+   },
+   {
+    "i": 27,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Questions, answeredThe honest answers.",
+    "top": 5914,
+    "h": 206
+   },
+   {
+    "i": 28,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.1s",
+    "text": "Can you support our procurement process?We can walk procurem",
+    "top": 5914,
+    "h": 206
+   }
+  ],
+  "below_fold_unrevealed_n": 23,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Solutions \u2014 for enterprise",
+    "top": 129,
+    "h": 18
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.06s",
+    "text": "Nobody can draw the estate anymore. Paths across a hundred a",
+    "top": 167,
+    "h": 411
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "After the fifth acquisition, the map of who-can-reach-what l",
+    "top": 601,
+    "h": 84
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.2s",
+    "text": "Request accessSee how it works",
+    "top": 714,
+    "h": 56
+   },
+   {
+    "i": 4,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.24s",
+    "text": "Pre-pilot \u2014 enterprise follows cohort 01no certifications ye",
+    "top": 794,
+    "h": 36
+   },
+   {
+    "i": 5,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.16s",
+    "text": "The estate, redrawnReach, verified hop by hoppayments2 tenan",
+    "top": 129,
+    "h": 707
+   },
+   {
+    "i": 6,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "The path \u2014 from scope to the cutThe estate re-enters the map",
+    "top": 961,
+    "h": 188
+   },
+   {
+    "i": 7,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.11s",
+    "text": "The situation pathsequence \u00b7 05 stepsThe scopein writing01Th",
+    "top": 1184,
+    "h": 324
+   },
+   {
+    "i": 8,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "The situationThe map died; the risk didn't.The acquisitions ",
+    "top": 1687,
+    "h": 245
+   },
+   {
+    "i": 9,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "01The forgotten accountA production role assumable by a work",
+    "top": 1981,
+    "h": 143
+   },
+   {
+    "i": 10,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "02The trust edgeThe path that matters crosses an org boundar",
+    "top": 2124,
+    "h": 143
+   },
+   {
+    "i": 11,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "03The evidence gapWhen the board asks what an attacker would",
+    "top": 2268,
+    "h": 143
+   },
+   {
+    "i": 12,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "How an engagement runsRead-only. Authorized in writing. Veri",
+    "top": 2671,
+    "h": 216
+   },
+   {
+    "i": 13,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "01Scope and authorizeWritten scope, legal sign-off, named sy",
+    "top": 2936,
+    "h": 119
+   },
+   {
+    "i": 14,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "02Attach read-only rolesOne scoped role per account, nothing",
+    "top": 3054,
+    "h": 143
+   },
+   {
+    "i": 15,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "03Draw the graphLive policy and configuration, not interview",
+    "top": 3198,
+    "h": 143
+   },
+   {
+    "i": 16,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "04Walk the pathsVerified hops with proofs attached \u2014 every e",
+    "top": 3341,
+    "h": 143
+   },
+   {
+    "i": 17,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "05Cut and retestChoke-point fixes first \u2014 the cheapest cut t",
+    "top": 3484,
+    "h": 143
+   },
+   {
+    "i": 18,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.16s",
+    "text": "Every hop verified \u00b7 every account read-only \u00b7 every step be",
+    "top": 3651,
+    "h": 18
+   },
+   {
+    "i": 19,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "The estate, drawn from realityNobody can draw it anymore.So ",
+    "top": 3993,
+    "h": 243
+   },
+   {
+    "i": 20,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.14s",
+    "text": "meridian \u2014 estate map \u00b7 drawn from what's deployedillustrati",
+    "top": 4284,
+    "h": 520
+   },
+   {
+    "i": 21,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.22s",
+    "text": "Illustrative \u2014 Meridian is a fictional target \u00b7 auto-advance",
+    "top": 4820,
+    "h": 16
+   },
+   {
+    "i": 22,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Honesty, enterprise-sizedWhat we are not \u2014 yet.Said here fir",
+    "top": 5095,
+    "h": 141
+   },
+   {
+    "i": 23,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "01Not yet \u2014 earnedNo SOC 2 todayEarned, then announced. When",
+    "top": 5284,
+    "h": 210
+   },
+   {
+    "i": 24,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.09s",
+    "text": "02Not yet \u2014 plannedNo on-prem or air-gapped deploymentPilot ",
+    "top": 5284,
+    "h": 210
+   },
+   {
+    "i": 25,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.18s",
+    "text": "03Not yet \u2014 with permissionNo named-logo wallOur first enter",
+    "top": 5284,
+    "h": 210
+   },
+   {
+    "i": 26,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.24s",
+    "text": "Enterprise buyers are sold the most polished fiction in this",
+    "top": 5526,
+    "h": 39
+   },
+   {
+    "i": 27,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Questions, answeredThe honest answers.",
+    "top": 5914,
+    "h": 206
+   },
+   {
+    "i": 28,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.1s",
+    "text": "Can you support our procurement process?We can walk procurem",
+    "top": 5914,
+    "h": 206
+   }
+  ]
+ },
+ {
+  "route": "/how-it-works",
+  "vp": "desktop",
+  "phase": "A",
+  "docH": 10086,
+  "total": 27,
+  "isInCount": 27,
+  "stuck": [],
+  "below_fold_unrevealed_n": 0,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "[ How it works ]",
+    "top": 121,
+    "h": 18
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.06s",
+    "text": "From a URLto a verified fix.",
+    "top": 159,
+    "h": 187
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "Agents map what you own, attack it like a real adversary, pr",
+    "top": 157,
+    "h": 84
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.2s",
+    "text": "Request access",
+    "top": 265,
+    "h": 56
+   },
+   {
+    "i": 4,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.24s",
+    "text": "Pre-pilot \u00b7 how every engagement will run",
+    "top": 345,
+    "h": 16
+   },
+   {
+    "i": 5,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The loopFive stations. No faith required.Every one leaves ev",
+    "top": 557,
+    "h": 193
+   },
+   {
+    "i": 6,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The engagement, liveAfter the run starts, you watch it work.",
+    "top": 4826,
+    "h": 262
+   },
+   {
+    "i": 7,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.12s",
+    "text": "meridian \u2014 engagement HR-041 \u00b7 continuousillustrative demod0",
+    "top": 5128,
+    "h": 732
+   },
+   {
+    "i": 8,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.2s",
+    "text": "Illustrative \u2014 Meridian is a fictional target \u00b7 auto-advance",
+    "top": 5877,
+    "h": 16
+   },
+   {
+    "i": 9,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "What one bug can reachOne open door is a story, not a count.",
+    "top": 6103,
+    "h": 235
+   },
+   {
+    "i": 10,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "the doorIDOR on /api/v1/orders/:id \u2014 reachable by any regist",
+    "top": 6379,
+    "h": 127
+   },
+   {
+    "i": 11,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.07s",
+    "text": "the reachevery tenant's order history \u2014 names, addresses, pa",
+    "top": 6379,
+    "h": 127
+   },
+   {
+    "i": 12,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "the originwritten in src/api/orders.ts:41 \u00b7 merged in PR #48",
+    "top": 6379,
+    "h": 127
+   },
+   {
+    "i": 13,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.21s",
+    "text": "the closethe retest, not a human's word",
+    "top": 6379,
+    "h": 127
+   },
+   {
+    "i": 14,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.3s",
+    "text": "Illustrative \u2014 Meridian is a fictional target",
+    "top": 6532,
+    "h": 16
+   },
+   {
+    "i": 15,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Safety, by constructionAn attack on your sidestill needs rul",
+    "top": 6757,
+    "h": 216
+   },
+   {
+    "i": 16,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "scopeAuthorized in writingScope is confirmed in writing befo",
+    "top": 7021,
+    "h": 205
+   },
+   {
+    "i": 17,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.09s",
+    "text": "limitsRate ceilings and stop conditionsRequest ceilings, for",
+    "top": 7021,
+    "h": 205
+   },
+   {
+    "i": 18,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "evidenceProof without exfiltrationEvidence shows reachabilit",
+    "top": 7021,
+    "h": 205
+   },
+   {
+    "i": 19,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.22s",
+    "text": "The full rules of engagement \u2014 what Harch touches, what it s",
+    "top": 7266,
+    "h": 47
+   },
+   {
+    "i": 20,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Questions, answeredThe honest answers.",
+    "top": 7523,
+    "h": 274
+   },
+   {
+    "i": 21,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.1s",
+    "text": "Does the agent need credentials?By default, no \u2014 production ",
+    "top": 7523,
+    "h": 274
+   },
+   {
+    "i": 22,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "One platform, four ways inOutside, inside, at every merge \u2014 ",
+    "top": 7958,
+    "h": 84
+   },
+   {
+    "i": 23,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Black-box pentest",
+    "top": 8081,
+    "h": 101
+   },
+   {
+    "i": 24,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.07s",
+    "text": "White-box analysis",
+    "top": 8081,
+    "h": 101
+   },
+   {
+    "i": 25,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "Continuous code review",
+    "top": 8081,
+    "h": 101
+   },
+   {
+    "i": 26,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.21s",
+    "text": "Cloud attack paths",
+    "top": 8081,
+    "h": 101
+   }
+  ]
+ },
+ {
+  "route": "/how-it-works",
+  "vp": "desktop",
+  "phase": "B",
+  "docH": 10086,
+  "total": 27,
+  "isInCount": 27,
+  "stuck": [],
+  "below_fold_unrevealed_n": 0,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "[ How it works ]",
+    "top": 121,
+    "h": 18
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.06s",
+    "text": "From a URLto a verified fix.",
+    "top": 159,
+    "h": 187
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "Agents map what you own, attack it like a real adversary, pr",
+    "top": 157,
+    "h": 84
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.2s",
+    "text": "Request access",
+    "top": 265,
+    "h": 56
+   },
+   {
+    "i": 4,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.24s",
+    "text": "Pre-pilot \u00b7 how every engagement will run",
+    "top": 345,
+    "h": 16
+   },
+   {
+    "i": 5,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The loopFive stations. No faith required.Every one leaves ev",
+    "top": 557,
+    "h": 193
+   },
+   {
+    "i": 6,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The engagement, liveAfter the run starts, you watch it work.",
+    "top": 4826,
+    "h": 262
+   },
+   {
+    "i": 7,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.12s",
+    "text": "meridian \u2014 engagement HR-041 \u00b7 continuousillustrative demod0",
+    "top": 5128,
+    "h": 732
+   },
+   {
+    "i": 8,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.2s",
+    "text": "Illustrative \u2014 Meridian is a fictional target \u00b7 auto-advance",
+    "top": 5877,
+    "h": 16
+   },
+   {
+    "i": 9,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "What one bug can reachOne open door is a story, not a count.",
+    "top": 6103,
+    "h": 235
+   },
+   {
+    "i": 10,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "the doorIDOR on /api/v1/orders/:id \u2014 reachable by any regist",
+    "top": 6379,
+    "h": 127
+   },
+   {
+    "i": 11,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.07s",
+    "text": "the reachevery tenant's order history \u2014 names, addresses, pa",
+    "top": 6379,
+    "h": 127
+   },
+   {
+    "i": 12,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "the originwritten in src/api/orders.ts:41 \u00b7 merged in PR #48",
+    "top": 6379,
+    "h": 127
+   },
+   {
+    "i": 13,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.21s",
+    "text": "the closethe retest, not a human's word",
+    "top": 6379,
+    "h": 127
+   },
+   {
+    "i": 14,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.3s",
+    "text": "Illustrative \u2014 Meridian is a fictional target",
+    "top": 6532,
+    "h": 16
+   },
+   {
+    "i": 15,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Safety, by constructionAn attack on your sidestill needs rul",
+    "top": 6757,
+    "h": 216
+   },
+   {
+    "i": 16,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "scopeAuthorized in writingScope is confirmed in writing befo",
+    "top": 7021,
+    "h": 205
+   },
+   {
+    "i": 17,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.09s",
+    "text": "limitsRate ceilings and stop conditionsRequest ceilings, for",
+    "top": 7021,
+    "h": 205
+   },
+   {
+    "i": 18,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "evidenceProof without exfiltrationEvidence shows reachabilit",
+    "top": 7021,
+    "h": 205
+   },
+   {
+    "i": 19,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.22s",
+    "text": "The full rules of engagement \u2014 what Harch touches, what it s",
+    "top": 7266,
+    "h": 47
+   },
+   {
+    "i": 20,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Questions, answeredThe honest answers.",
+    "top": 7523,
+    "h": 274
+   },
+   {
+    "i": 21,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.1s",
+    "text": "Does the agent need credentials?By default, no \u2014 production ",
+    "top": 7523,
+    "h": 274
+   },
+   {
+    "i": 22,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "One platform, four ways inOutside, inside, at every merge \u2014 ",
+    "top": 7958,
+    "h": 84
+   },
+   {
+    "i": 23,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Black-box pentest",
+    "top": 8081,
+    "h": 101
+   },
+   {
+    "i": 24,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.07s",
+    "text": "White-box analysis",
+    "top": 8081,
+    "h": 101
+   },
+   {
+    "i": 25,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "Continuous code review",
+    "top": 8081,
+    "h": 101
+   },
+   {
+    "i": 26,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.21s",
+    "text": "Cloud attack paths",
+    "top": 8081,
+    "h": 101
+   }
+  ],
+  "wait_ms": 2200
+ },
+ {
+  "route": "/how-it-works",
+  "vp": "desktop",
+  "phase": "C",
+  "docH": 10086,
+  "total": 27,
+  "isInCount": 6,
+  "stuck": [
+   {
+    "i": 6,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "The engagement, liveAfter the run starts, you watch it work.",
+    "top": 4844,
+    "h": 262
+   },
+   {
+    "i": 7,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.12s",
+    "text": "meridian \u2014 engagement HR-041 \u00b7 continuousillustrative demod0",
+    "top": 5146,
+    "h": 732
+   },
+   {
+    "i": 8,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.2s",
+    "text": "Illustrative \u2014 Meridian is a fictional target \u00b7 auto-advance",
+    "top": 5895,
+    "h": 16
+   },
+   {
+    "i": 9,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "What one bug can reachOne open door is a story, not a count.",
+    "top": 6121,
+    "h": 235
+   },
+   {
+    "i": 10,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "the doorIDOR on /api/v1/orders/:id \u2014 reachable by any regist",
+    "top": 6397,
+    "h": 127
+   },
+   {
+    "i": 11,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.07s",
+    "text": "the reachevery tenant's order history \u2014 names, addresses, pa",
+    "top": 6397,
+    "h": 127
+   },
+   {
+    "i": 12,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.14s",
+    "text": "the originwritten in src/api/orders.ts:41 \u00b7 merged in PR #48",
+    "top": 6397,
+    "h": 127
+   },
+   {
+    "i": 13,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.21s",
+    "text": "the closethe retest, not a human's word",
+    "top": 6397,
+    "h": 127
+   },
+   {
+    "i": 14,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.3s",
+    "text": "Illustrative \u2014 Meridian is a fictional target",
+    "top": 6550,
+    "h": 16
+   },
+   {
+    "i": 15,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Safety, by constructionAn attack on your sidestill needs rul",
+    "top": 6775,
+    "h": 216
+   },
+   {
+    "i": 16,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "scopeAuthorized in writingScope is confirmed in writing befo",
+    "top": 7039,
+    "h": 205
+   },
+   {
+    "i": 17,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.09s",
+    "text": "limitsRate ceilings and stop conditionsRequest ceilings, for",
+    "top": 7039,
+    "h": 205
+   },
+   {
+    "i": 18,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.18s",
+    "text": "evidenceProof without exfiltrationEvidence shows reachabilit",
+    "top": 7039,
+    "h": 205
+   },
+   {
+    "i": 19,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.22s",
+    "text": "The full rules of engagement \u2014 what Harch touches, what it s",
+    "top": 7284,
+    "h": 47
+   },
+   {
+    "i": 20,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Questions, answeredThe honest answers.",
+    "top": 7541,
+    "h": 274
+   },
+   {
+    "i": 21,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.1s",
+    "text": "Does the agent need credentials?By default, no \u2014 production ",
+    "top": 7541,
+    "h": 274
+   },
+   {
+    "i": 22,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "One platform, four ways inOutside, inside, at every merge \u2014 ",
+    "top": 7976,
+    "h": 84
+   },
+   {
+    "i": 23,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Black-box pentest",
+    "top": 8099,
+    "h": 101
+   },
+   {
+    "i": 24,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.07s",
+    "text": "White-box analysis",
+    "top": 8099,
+    "h": 101
+   },
+   {
+    "i": 25,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.14s",
+    "text": "Continuous code review",
+    "top": 8099,
+    "h": 101
+   },
+   {
+    "i": 26,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.21s",
+    "text": "Cloud attack paths",
+    "top": 8099,
+    "h": 101
+   }
+  ],
+  "below_fold_unrevealed_n": 21,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "[ How it works ]",
+    "top": 121,
+    "h": 18
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.06s",
+    "text": "From a URLto a verified fix.",
+    "top": 159,
+    "h": 187
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "Agents map what you own, attack it like a real adversary, pr",
+    "top": 157,
+    "h": 84
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.2s",
+    "text": "Request access",
+    "top": 265,
+    "h": 56
+   },
+   {
+    "i": 4,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.24s",
+    "text": "Pre-pilot \u00b7 how every engagement will run",
+    "top": 345,
+    "h": 16
+   },
+   {
+    "i": 5,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The loopFive stations. No faith required.Every one leaves ev",
+    "top": 557,
+    "h": 193
+   },
+   {
+    "i": 6,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "The engagement, liveAfter the run starts, you watch it work.",
+    "top": 4844,
+    "h": 262
+   },
+   {
+    "i": 7,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.12s",
+    "text": "meridian \u2014 engagement HR-041 \u00b7 continuousillustrative demod0",
+    "top": 5146,
+    "h": 732
+   },
+   {
+    "i": 8,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.2s",
+    "text": "Illustrative \u2014 Meridian is a fictional target \u00b7 auto-advance",
+    "top": 5895,
+    "h": 16
+   },
+   {
+    "i": 9,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "What one bug can reachOne open door is a story, not a count.",
+    "top": 6121,
+    "h": 235
+   },
+   {
+    "i": 10,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "the doorIDOR on /api/v1/orders/:id \u2014 reachable by any regist",
+    "top": 6397,
+    "h": 127
+   },
+   {
+    "i": 11,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.07s",
+    "text": "the reachevery tenant's order history \u2014 names, addresses, pa",
+    "top": 6397,
+    "h": 127
+   },
+   {
+    "i": 12,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.14s",
+    "text": "the originwritten in src/api/orders.ts:41 \u00b7 merged in PR #48",
+    "top": 6397,
+    "h": 127
+   },
+   {
+    "i": 13,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.21s",
+    "text": "the closethe retest, not a human's word",
+    "top": 6397,
+    "h": 127
+   },
+   {
+    "i": 14,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.3s",
+    "text": "Illustrative \u2014 Meridian is a fictional target",
+    "top": 6550,
+    "h": 16
+   },
+   {
+    "i": 15,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Safety, by constructionAn attack on your sidestill needs rul",
+    "top": 6775,
+    "h": 216
+   },
+   {
+    "i": 16,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "scopeAuthorized in writingScope is confirmed in writing befo",
+    "top": 7039,
+    "h": 205
+   },
+   {
+    "i": 17,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.09s",
+    "text": "limitsRate ceilings and stop conditionsRequest ceilings, for",
+    "top": 7039,
+    "h": 205
+   },
+   {
+    "i": 18,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.18s",
+    "text": "evidenceProof without exfiltrationEvidence shows reachabilit",
+    "top": 7039,
+    "h": 205
+   },
+   {
+    "i": 19,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.22s",
+    "text": "The full rules of engagement \u2014 what Harch touches, what it s",
+    "top": 7284,
+    "h": 47
+   },
+   {
+    "i": 20,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Questions, answeredThe honest answers.",
+    "top": 7541,
+    "h": 274
+   },
+   {
+    "i": 21,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.1s",
+    "text": "Does the agent need credentials?By default, no \u2014 production ",
+    "top": 7541,
+    "h": 274
+   },
+   {
+    "i": 22,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "One platform, four ways inOutside, inside, at every merge \u2014 ",
+    "top": 7976,
+    "h": 84
+   },
+   {
+    "i": 23,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Black-box pentest",
+    "top": 8099,
+    "h": 101
+   },
+   {
+    "i": 24,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.07s",
+    "text": "White-box analysis",
+    "top": 8099,
+    "h": 101
+   },
+   {
+    "i": 25,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.14s",
+    "text": "Continuous code review",
+    "top": 8099,
+    "h": 101
+   },
+   {
+    "i": 26,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.21s",
+    "text": "Cloud attack paths",
+    "top": 8099,
+    "h": 101
+   }
+  ]
+ },
+ {
+  "route": "/report",
+  "vp": "desktop",
+  "phase": "A",
+  "docH": 8566,
+  "total": 9,
+  "isInCount": 9,
+  "stuck": [],
+  "below_fold_unrevealed_n": 0,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Sample report \u00b7 illustrative demo",
+    "top": 121,
+    "h": 18
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.06s",
+    "text": "Read a finding like a customer does.Then try to imagine a PD",
+    "top": 159,
+    "h": 220
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "This is the report format Harch is being built to deliver: e",
+    "top": 406,
+    "h": 112
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.2s",
+    "text": "Meridian is a fictional targetThe data is a demonstration; t",
+    "top": 547,
+    "h": 63
+   },
+   {
+    "i": 4,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "HARCH-041Meridian Commerce \u00b7 run 041 \u2192 061 \u00b7 day 68illustrat",
+    "top": 690,
+    "h": 5517
+   },
+   {
+    "i": 5,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "One story, several surfaces",
+    "top": 6434,
+    "h": 18
+   },
+   {
+    "i": 6,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "the runWatch the engagement evolve day by day \u2014 the mission ",
+    "top": 6477,
+    "h": 148
+   },
+   {
+    "i": 7,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.08s",
+    "text": "the triageThese findings in a queue that arrives pre-verifie",
+    "top": 6477,
+    "h": 148
+   },
+   {
+    "i": 8,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.16s",
+    "text": "the findingHow a finding reads inside the attack run \u2014 from ",
+    "top": 6477,
+    "h": 148
+   }
+  ]
+ },
+ {
+  "route": "/report",
+  "vp": "desktop",
+  "phase": "B",
+  "docH": 8566,
+  "total": 9,
+  "isInCount": 9,
+  "stuck": [],
+  "below_fold_unrevealed_n": 0,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Sample report \u00b7 illustrative demo",
+    "top": 121,
+    "h": 18
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.06s",
+    "text": "Read a finding like a customer does.Then try to imagine a PD",
+    "top": 159,
+    "h": 220
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "This is the report format Harch is being built to deliver: e",
+    "top": 406,
+    "h": 112
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.2s",
+    "text": "Meridian is a fictional targetThe data is a demonstration; t",
+    "top": 547,
+    "h": 63
+   },
+   {
+    "i": 4,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "HARCH-041Meridian Commerce \u00b7 run 041 \u2192 061 \u00b7 day 68illustrat",
+    "top": 690,
+    "h": 5517
+   },
+   {
+    "i": 5,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "One story, several surfaces",
+    "top": 6434,
+    "h": 18
+   },
+   {
+    "i": 6,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "the runWatch the engagement evolve day by day \u2014 the mission ",
+    "top": 6477,
+    "h": 148
+   },
+   {
+    "i": 7,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.08s",
+    "text": "the triageThese findings in a queue that arrives pre-verifie",
+    "top": 6477,
+    "h": 148
+   },
+   {
+    "i": 8,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.16s",
+    "text": "the findingHow a finding reads inside the attack run \u2014 from ",
+    "top": 6477,
+    "h": 148
+   }
+  ],
+  "wait_ms": 2200
+ },
+ {
+  "route": "/report",
+  "vp": "desktop",
+  "phase": "C",
+  "docH": 8566,
+  "total": 9,
+  "isInCount": 5,
+  "stuck": [
+   {
+    "i": 5,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "One story, several surfaces",
+    "top": 6452,
+    "h": 18
+   },
+   {
+    "i": 6,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "the runWatch the engagement evolve day by day \u2014 the mission ",
+    "top": 6495,
+    "h": 148
+   },
+   {
+    "i": 7,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.08s",
+    "text": "the triageThese findings in a queue that arrives pre-verifie",
+    "top": 6495,
+    "h": 148
+   },
+   {
+    "i": 8,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.16s",
+    "text": "the findingHow a finding reads inside the attack run \u2014 from ",
+    "top": 6495,
+    "h": 148
+   }
+  ],
+  "below_fold_unrevealed_n": 4,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Sample report \u00b7 illustrative demo",
+    "top": 121,
+    "h": 18
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.06s",
+    "text": "Read a finding like a customer does.Then try to imagine a PD",
+    "top": 159,
+    "h": 220
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "This is the report format Harch is being built to deliver: e",
+    "top": 406,
+    "h": 112
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.2s",
+    "text": "Meridian is a fictional targetThe data is a demonstration; t",
+    "top": 547,
+    "h": 63
+   },
+   {
+    "i": 4,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "HARCH-041Meridian Commerce \u00b7 run 041 \u2192 061 \u00b7 day 68illustrat",
+    "top": 690,
+    "h": 5517
+   },
+   {
+    "i": 5,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "One story, several surfaces",
+    "top": 6452,
+    "h": 18
+   },
+   {
+    "i": 6,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "the runWatch the engagement evolve day by day \u2014 the mission ",
+    "top": 6495,
+    "h": 148
+   },
+   {
+    "i": 7,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.08s",
+    "text": "the triageThese findings in a queue that arrives pre-verifie",
+    "top": 6495,
+    "h": 148
+   },
+   {
+    "i": 8,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.16s",
+    "text": "the findingHow a finding reads inside the attack run \u2014 from ",
+    "top": 6495,
+    "h": 148
+   }
+  ]
+ },
+ {
+  "route": "/writing",
+  "vp": "desktop",
+  "phase": "A",
+  "docH": 2791,
+  "total": 7,
+  "isInCount": 7,
+  "stuck": [],
+  "below_fold_unrevealed_n": 0,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "WritingEssays and notes from the team building Harch \u2014 writt",
+    "top": 121,
+    "h": 150
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.08s",
+    "text": "Essays04Seriesthe offensive turnLatestDecember 22, 2026FeedR",
+    "top": 303,
+    "h": 44
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "ESSAY / THE PIVOT \u00b7 December 22, 2026The offensive turn.Why ",
+    "top": 518,
+    "h": 420
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "idor\u25b8 same object, two sessions the check that should have b",
+    "top": 962,
+    "h": 330
+   },
+   {
+    "i": 4,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.08s",
+    "text": "ssrf\u25b8 the metadata endpoint answered from your public app, n",
+    "top": 962,
+    "h": 330
+   },
+   {
+    "i": 5,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.16s",
+    "text": "supply chain\u25b8 pkg install looks almost right one letter off ",
+    "top": 962,
+    "h": 330
+   },
+   {
+    "i": 6,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.2s",
+    "text": "How we stay honestA finding counts only when reproduced end ",
+    "top": 1348,
+    "h": 144
+   }
+  ]
+ },
+ {
+  "route": "/writing",
+  "vp": "desktop",
+  "phase": "B",
+  "docH": 2791,
+  "total": 7,
+  "isInCount": 7,
+  "stuck": [],
+  "below_fold_unrevealed_n": 0,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "WritingEssays and notes from the team building Harch \u2014 writt",
+    "top": 121,
+    "h": 150
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.08s",
+    "text": "Essays04Seriesthe offensive turnLatestDecember 22, 2026FeedR",
+    "top": 303,
+    "h": 44
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "ESSAY / THE PIVOT \u00b7 December 22, 2026The offensive turn.Why ",
+    "top": 518,
+    "h": 420
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "idor\u25b8 same object, two sessions the check that should have b",
+    "top": 962,
+    "h": 330
+   },
+   {
+    "i": 4,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.08s",
+    "text": "ssrf\u25b8 the metadata endpoint answered from your public app, n",
+    "top": 962,
+    "h": 330
+   },
+   {
+    "i": 5,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.16s",
+    "text": "supply chain\u25b8 pkg install looks almost right one letter off ",
+    "top": 962,
+    "h": 330
+   },
+   {
+    "i": 6,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.2s",
+    "text": "How we stay honestA finding counts only when reproduced end ",
+    "top": 1348,
+    "h": 144
+   }
+  ],
+  "wait_ms": 2200
+ },
+ {
+  "route": "/writing",
+  "vp": "desktop",
+  "phase": "C",
+  "docH": 2791,
+  "total": 7,
+  "isInCount": 3,
+  "stuck": [
+   {
+    "i": 3,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "idor\u25b8 same object, two sessions the check that should have b",
+    "top": 980,
+    "h": 330
+   },
+   {
+    "i": 4,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.08s",
+    "text": "ssrf\u25b8 the metadata endpoint answered from your public app, n",
+    "top": 980,
+    "h": 330
+   },
+   {
+    "i": 5,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.16s",
+    "text": "supply chain\u25b8 pkg install looks almost right one letter off ",
+    "top": 980,
+    "h": 330
+   },
+   {
+    "i": 6,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.2s",
+    "text": "How we stay honestA finding counts only when reproduced end ",
+    "top": 1366,
+    "h": 144
+   }
+  ],
+  "below_fold_unrevealed_n": 4,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "WritingEssays and notes from the team building Harch \u2014 writt",
+    "top": 121,
+    "h": 150
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.08s",
+    "text": "Essays04Seriesthe offensive turnLatestDecember 22, 2026FeedR",
+    "top": 303,
+    "h": 44
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "ESSAY / THE PIVOT \u00b7 December 22, 2026The offensive turn.Why ",
+    "top": 518,
+    "h": 420
+   },
+   {
+    "i": 3,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "idor\u25b8 same object, two sessions the check that should have b",
+    "top": 980,
+    "h": 330
+   },
+   {
+    "i": 4,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.08s",
+    "text": "ssrf\u25b8 the metadata endpoint answered from your public app, n",
+    "top": 980,
+    "h": 330
+   },
+   {
+    "i": 5,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.16s",
+    "text": "supply chain\u25b8 pkg install looks almost right one letter off ",
+    "top": 980,
+    "h": 330
+   },
+   {
+    "i": 6,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.2s",
+    "text": "How we stay honestA finding counts only when reproduced end ",
+    "top": 1366,
+    "h": 144
+   }
+  ]
+ },
+ {
+  "route": "/guides/ai-penetration-testing",
+  "vp": "desktop",
+  "phase": "A",
+  "docH": 12327,
+  "total": 4,
+  "isInCount": 4,
+  "stuck": [],
+  "below_fold_unrevealed_n": 0,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.06s",
+    "text": "AI penetration testing, without the magic tricks.",
+    "top": 171,
+    "h": 113
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.12s",
+    "text": "A field guide \u2014 the working definition, the method, the trap",
+    "top": 316,
+    "h": 18
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "Working definitionWhat the term should actually mean \u2014 what ",
+    "top": 171,
+    "h": 321
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "TL;DR \u2014 06 things this piece settles01A penetration test is ",
+    "top": 541,
+    "h": 602
+   }
+  ]
+ },
+ {
+  "route": "/guides/ai-penetration-testing",
+  "vp": "desktop",
+  "phase": "B",
+  "docH": 12327,
+  "total": 4,
+  "isInCount": 4,
+  "stuck": [],
+  "below_fold_unrevealed_n": 0,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.06s",
+    "text": "AI penetration testing, without the magic tricks.",
+    "top": 171,
+    "h": 113
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.12s",
+    "text": "A field guide \u2014 the working definition, the method, the trap",
+    "top": 316,
+    "h": 18
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "Working definitionWhat the term should actually mean \u2014 what ",
+    "top": 171,
+    "h": 321
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "TL;DR \u2014 06 things this piece settles01A penetration test is ",
+    "top": 541,
+    "h": 602
+   }
+  ],
+  "wait_ms": 2200
+ },
+ {
+  "route": "/guides/ai-penetration-testing",
+  "vp": "desktop",
+  "phase": "C",
+  "docH": 12327,
+  "total": 4,
+  "isInCount": 4,
+  "stuck": [],
+  "below_fold_unrevealed_n": 0,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.06s",
+    "text": "AI penetration testing, without the magic tricks.",
+    "top": 171,
+    "h": 113
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.12s",
+    "text": "A field guide \u2014 the working definition, the method, the trap",
+    "top": 316,
+    "h": 18
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "Working definitionWhat the term should actually mean \u2014 what ",
+    "top": 171,
+    "h": 321
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "TL;DR \u2014 06 things this piece settles01A penetration test is ",
+    "top": 541,
+    "h": 602
+   }
+  ]
+ },
+ {
+  "route": "/contact",
+  "vp": "desktop",
+  "phase": "A",
+  "docH": 2601,
+  "total": 3,
+  "isInCount": 3,
+  "stuck": [],
+  "below_fold_unrevealed_n": 0,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Contact \u2014 pilot cohort 01 opens early 2027Tell us what you'r",
+    "top": 161,
+    "h": 403
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Name *Work email *CompanyTeam size1\u2013910\u20134950\u2013249250+Rather n",
+    "top": 677,
+    "h": 625
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.12s",
+    "text": "Direct linesEmail \u2014 amine@harchcorp.comFor incidents, put IN",
+    "top": 677,
+    "h": 566
+   }
+  ]
+ },
+ {
+  "route": "/contact",
+  "vp": "desktop",
+  "phase": "B",
+  "docH": 2601,
+  "total": 3,
+  "isInCount": 3,
+  "stuck": [],
+  "below_fold_unrevealed_n": 0,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Contact \u2014 pilot cohort 01 opens early 2027Tell us what you'r",
+    "top": 161,
+    "h": 403
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Name *Work email *CompanyTeam size1\u2013910\u20134950\u2013249250+Rather n",
+    "top": 677,
+    "h": 625
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.12s",
+    "text": "Direct linesEmail \u2014 amine@harchcorp.comFor incidents, put IN",
+    "top": 677,
+    "h": 566
+   }
+  ],
+  "wait_ms": 2200
+ },
+ {
+  "route": "/contact",
+  "vp": "desktop",
+  "phase": "C",
+  "docH": 2601,
+  "total": 3,
+  "isInCount": 3,
+  "stuck": [],
+  "below_fold_unrevealed_n": 0,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Contact \u2014 pilot cohort 01 opens early 2027Tell us what you'r",
+    "top": 161,
+    "h": 403
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Name *Work email *CompanyTeam size1\u2013910\u20134950\u2013249250+Rather n",
+    "top": 677,
+    "h": 625
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.12s",
+    "text": "Direct linesEmail \u2014 amine@harchcorp.comFor incidents, put IN",
+    "top": 677,
+    "h": 566
+   }
+  ]
+ },
+ {
+  "route": "/",
+  "vp": "mobile",
+  "phase": "A",
+  "docH": 14509,
+  "total": 19,
+  "isInCount": 19,
+  "stuck": [],
+  "below_fold_unrevealed_n": 0,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "One agent. Three ways in.Outside, inside, and at every merge",
+    "top": 1693,
+    "h": 95
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Black-boxYour live app, attacked from the outside.",
+    "top": 1828,
+    "h": 444
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.09s",
+    "text": "White-boxYour code, read the way an attacker would.",
+    "top": 2295,
+    "h": 444
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "PR reviewEvery pull request, checked before it merges.",
+    "top": 2763,
+    "h": 444
+   },
+   {
+    "i": 4,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The kill chainA list tells you what's broken.A story tells y",
+    "top": 3503,
+    "h": 304
+   },
+   {
+    "i": 5,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.12s",
+    "text": "PR #482 \u2014 THE FIX01Internetthe open web02Web appcheckout.mer",
+    "top": 13647,
+    "h": 0
+   },
+   {
+    "i": 6,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.12s",
+    "text": "01Internetthe open web02Web appcheckout.meridian.shop03APIPO",
+    "top": 3855,
+    "h": 424
+   },
+   {
+    "i": 7,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "01The way inThe agent tries your application from the outsid",
+    "top": 13647,
+    "h": 0
+   },
+   {
+    "i": 8,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "01The way inThe agent tries your application from the outsid",
+    "top": 4319,
+    "h": 401
+   },
+   {
+    "i": 9,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.22s",
+    "text": "Outside, like an attackerNo credentials, no inside knowledge",
+    "top": 4759,
+    "h": 314
+   },
+   {
+    "i": 10,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The operating loopHarch runs at every stepof shipping.Securi",
+    "top": 5377,
+    "h": 273
+   },
+   {
+    "i": 11,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.1s",
+    "text": "01Map the surfaceBefore the first probe, the agent knows wha",
+    "top": 5698,
+    "h": 1373
+   },
+   {
+    "i": 12,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Notes from the lab.All writing",
+    "top": 7376,
+    "h": 108
+   },
+   {
+    "i": 13,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "ESSAY/ THE PIVOT \u00b7 2026-12-22The offensiveturn.Why Harch is ",
+    "top": 7533,
+    "h": 963
+   },
+   {
+    "i": 14,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "IDOR / ACCESS CONTROLAnatomy of an IDOR.2026-12-10",
+    "top": 8521,
+    "h": 122
+   },
+   {
+    "i": 15,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.09s",
+    "text": "SSRF / CLOUD DOORSSSRF: the door onto your cloud.2026-12-15",
+    "top": 8642,
+    "h": 122
+   },
+   {
+    "i": 16,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "SUPPLY CHAIN / PACKAGESDependency confusion.2026-12-19",
+    "top": 8764,
+    "h": 122
+   },
+   {
+    "i": 17,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Surface \u203a Findings \u00b7 last swept 2h ago01IDOR on /api/v1/orde",
+    "top": 9190,
+    "h": 389
+   },
+   {
+    "i": 18,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.12s",
+    "text": "Harch Security (harchsecurity.tech) builds autonomous offens",
+    "top": 9635,
+    "h": 245
+   }
+  ]
+ },
+ {
+  "route": "/",
+  "vp": "mobile",
+  "phase": "B",
+  "docH": 14509,
+  "total": 19,
+  "isInCount": 19,
+  "stuck": [],
+  "below_fold_unrevealed_n": 0,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "One agent. Three ways in.Outside, inside, and at every merge",
+    "top": 1711,
+    "h": 95
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Black-boxYour live app, attacked from the outside.",
+    "top": 1846,
+    "h": 444
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.09s",
+    "text": "White-boxYour code, read the way an attacker would.",
+    "top": 2313,
+    "h": 444
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "PR reviewEvery pull request, checked before it merges.",
+    "top": 2781,
+    "h": 444
+   },
+   {
+    "i": 4,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The kill chainA list tells you what's broken.A story tells y",
+    "top": 3521,
+    "h": 304
+   },
+   {
+    "i": 5,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.12s",
+    "text": "PR #482 \u2014 THE FIX01Internetthe open web02Web appcheckout.mer",
+    "top": 13665,
+    "h": 0
+   },
+   {
+    "i": 6,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.12s",
+    "text": "01Internetthe open web02Web appcheckout.meridian.shop03APIPO",
+    "top": 3873,
+    "h": 424
+   },
+   {
+    "i": 7,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "01The way inThe agent tries your application from the outsid",
+    "top": 13665,
+    "h": 0
+   },
+   {
+    "i": 8,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "01The way inThe agent tries your application from the outsid",
+    "top": 4337,
+    "h": 401
+   },
+   {
+    "i": 9,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.22s",
+    "text": "Outside, like an attackerNo credentials, no inside knowledge",
+    "top": 4777,
+    "h": 314
+   },
+   {
+    "i": 10,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The operating loopHarch runs at every stepof shipping.Securi",
+    "top": 5395,
+    "h": 273
+   },
+   {
+    "i": 11,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.1s",
+    "text": "01Map the surfaceBefore the first probe, the agent knows wha",
+    "top": 5716,
+    "h": 1373
+   },
+   {
+    "i": 12,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Notes from the lab.All writing",
+    "top": 7394,
+    "h": 108
+   },
+   {
+    "i": 13,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "ESSAY/ THE PIVOT \u00b7 2026-12-22The offensiveturn.Why Harch is ",
+    "top": 7551,
+    "h": 963
+   },
+   {
+    "i": 14,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "IDOR / ACCESS CONTROLAnatomy of an IDOR.2026-12-10",
+    "top": 8538,
+    "h": 122
+   },
+   {
+    "i": 15,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.09s",
+    "text": "SSRF / CLOUD DOORSSSRF: the door onto your cloud.2026-12-15",
+    "top": 8660,
+    "h": 122
+   },
+   {
+    "i": 16,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "SUPPLY CHAIN / PACKAGESDependency confusion.2026-12-19",
+    "top": 8782,
+    "h": 122
+   },
+   {
+    "i": 17,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Surface \u203a Findings \u00b7 last swept 2h ago01IDOR on /api/v1/orde",
+    "top": 9208,
+    "h": 389
+   },
+   {
+    "i": 18,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.12s",
+    "text": "Harch Security (harchsecurity.tech) builds autonomous offens",
+    "top": 9653,
+    "h": 245
+   }
+  ],
+  "wait_ms": 2200
+ },
+ {
+  "route": "/",
+  "vp": "mobile",
+  "phase": "C",
+  "docH": 14509,
+  "total": 19,
+  "isInCount": 2,
+  "stuck": [
+   {
+    "i": 0,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "One agent. Three ways in.Outside, inside, and at every merge",
+    "top": 1729,
+    "h": 95
+   },
+   {
+    "i": 1,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Black-boxYour live app, attacked from the outside.",
+    "top": 1864,
+    "h": 444
+   },
+   {
+    "i": 2,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.09s",
+    "text": "White-boxYour code, read the way an attacker would.",
+    "top": 2331,
+    "h": 444
+   },
+   {
+    "i": 3,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.18s",
+    "text": "PR reviewEvery pull request, checked before it merges.",
+    "top": 2799,
+    "h": 444
+   },
+   {
+    "i": 4,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "The kill chainA list tells you what's broken.A story tells y",
+    "top": 3539,
+    "h": 304
+   },
+   {
+    "i": 6,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.12s",
+    "text": "01Internetthe open web02Web appcheckout.meridian.shop03APIPO",
+    "top": 3891,
+    "h": 424
+   },
+   {
+    "i": 8,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.18s",
+    "text": "01The way inThe agent tries your application from the outsid",
+    "top": 4355,
+    "h": 401
+   },
+   {
+    "i": 9,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.22s",
+    "text": "Outside, like an attackerNo credentials, no inside knowledge",
+    "top": 4795,
+    "h": 314
+   },
+   {
+    "i": 10,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "The operating loopHarch runs at every stepof shipping.Securi",
+    "top": 5413,
+    "h": 273
+   },
+   {
+    "i": 11,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.1s",
+    "text": "01Map the surfaceBefore the first probe, the agent knows wha",
+    "top": 5734,
+    "h": 1373
+   },
+   {
+    "i": 12,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Notes from the lab.All writing",
+    "top": 7412,
+    "h": 108
+   },
+   {
+    "i": 13,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "ESSAY/ THE PIVOT \u00b7 2026-12-22The offensiveturn.Why Harch is ",
+    "top": 7569,
+    "h": 963
+   },
+   {
+    "i": 14,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "IDOR / ACCESS CONTROLAnatomy of an IDOR.2026-12-10",
+    "top": 8556,
+    "h": 122
+   },
+   {
+    "i": 15,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.09s",
+    "text": "SSRF / CLOUD DOORSSSRF: the door onto your cloud.2026-12-15",
+    "top": 8678,
+    "h": 122
+   },
+   {
+    "i": 16,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.18s",
+    "text": "SUPPLY CHAIN / PACKAGESDependency confusion.2026-12-19",
+    "top": 8800,
+    "h": 122
+   },
+   {
+    "i": 17,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Surface \u203a Findings \u00b7 last swept 2h ago01IDOR on /api/v1/orde",
+    "top": 9226,
+    "h": 389
+   },
+   {
+    "i": 18,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.12s",
+    "text": "Harch Security (harchsecurity.tech) builds autonomous offens",
+    "top": 9671,
+    "h": 245
+   }
+  ],
+  "below_fold_unrevealed_n": 17,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "One agent. Three ways in.Outside, inside, and at every merge",
+    "top": 1729,
+    "h": 95
+   },
+   {
+    "i": 1,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Black-boxYour live app, attacked from the outside.",
+    "top": 1864,
+    "h": 444
+   },
+   {
+    "i": 2,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.09s",
+    "text": "White-boxYour code, read the way an attacker would.",
+    "top": 2331,
+    "h": 444
+   },
+   {
+    "i": 3,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.18s",
+    "text": "PR reviewEvery pull request, checked before it merges.",
+    "top": 2799,
+    "h": 444
+   },
+   {
+    "i": 4,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "The kill chainA list tells you what's broken.A story tells y",
+    "top": 3539,
+    "h": 304
+   },
+   {
+    "i": 5,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.12s",
+    "text": "PR #482 \u2014 THE FIX01Internetthe open web02Web appcheckout.mer",
+    "top": 0,
+    "h": 0
+   },
+   {
+    "i": 6,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.12s",
+    "text": "01Internetthe open web02Web appcheckout.meridian.shop03APIPO",
+    "top": 3891,
+    "h": 424
+   },
+   {
+    "i": 7,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "01The way inThe agent tries your application from the outsid",
+    "top": 0,
+    "h": 0
+   },
+   {
+    "i": 8,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.18s",
+    "text": "01The way inThe agent tries your application from the outsid",
+    "top": 4355,
+    "h": 401
+   },
+   {
+    "i": 9,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.22s",
+    "text": "Outside, like an attackerNo credentials, no inside knowledge",
+    "top": 4795,
+    "h": 314
+   },
+   {
+    "i": 10,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "The operating loopHarch runs at every stepof shipping.Securi",
+    "top": 5413,
+    "h": 273
+   },
+   {
+    "i": 11,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.1s",
+    "text": "01Map the surfaceBefore the first probe, the agent knows wha",
+    "top": 5734,
+    "h": 1373
+   },
+   {
+    "i": 12,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Notes from the lab.All writing",
+    "top": 7412,
+    "h": 108
+   },
+   {
+    "i": 13,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "ESSAY/ THE PIVOT \u00b7 2026-12-22The offensiveturn.Why Harch is ",
+    "top": 7569,
+    "h": 963
+   },
+   {
+    "i": 14,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "IDOR / ACCESS CONTROLAnatomy of an IDOR.2026-12-10",
+    "top": 8556,
+    "h": 122
+   },
+   {
+    "i": 15,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.09s",
+    "text": "SSRF / CLOUD DOORSSSRF: the door onto your cloud.2026-12-15",
+    "top": 8678,
+    "h": 122
+   },
+   {
+    "i": 16,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.18s",
+    "text": "SUPPLY CHAIN / PACKAGESDependency confusion.2026-12-19",
+    "top": 8800,
+    "h": 122
+   },
+   {
+    "i": 17,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Surface \u203a Findings \u00b7 last swept 2h ago01IDOR on /api/v1/orde",
+    "top": 9226,
+    "h": 389
+   },
+   {
+    "i": 18,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.12s",
+    "text": "Harch Security (harchsecurity.tech) builds autonomous offens",
+    "top": 9671,
+    "h": 245
+   }
+  ]
+ },
+ {
+  "route": "/how-it-works",
+  "vp": "mobile",
+  "phase": "A",
+  "docH": 14208,
+  "total": 27,
+  "isInCount": 27,
+  "stuck": [],
+  "below_fold_unrevealed_n": 0,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "[ How it works ]",
+    "top": 105,
+    "h": 18
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.06s",
+    "text": "From a URLto a verified fix.",
+    "top": 143,
+    "h": 92
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "Agents map what you own, attack it like a real adversary, pr",
+    "top": 274,
+    "h": 84
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.2s",
+    "text": "Request access",
+    "top": 382,
+    "h": 48
+   },
+   {
+    "i": 4,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.24s",
+    "text": "Pre-pilot \u00b7 how every engagement will run",
+    "top": 454,
+    "h": 16
+   },
+   {
+    "i": 5,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The loopFive stations. No faith required.Every one leaves ev",
+    "top": 607,
+    "h": 180
+   },
+   {
+    "i": 6,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The engagement, liveAfter the run starts, you watch it work.",
+    "top": 6875,
+    "h": 302
+   },
+   {
+    "i": 7,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.12s",
+    "text": "meridian \u2014 engagement HR-041 \u00b7 continuousillustrative demod0",
+    "top": 7217,
+    "h": 937
+   },
+   {
+    "i": 8,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.2s",
+    "text": "Illustrative \u2014 Meridian is a fictional target \u00b7 auto-advance",
+    "top": 8170,
+    "h": 32
+   },
+   {
+    "i": 9,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "What one bug can reachOne open door is a story, not a count.",
+    "top": 8339,
+    "h": 248
+   },
+   {
+    "i": 10,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "the doorIDOR on /api/v1/orders/:id \u2014 reachable by any regist",
+    "top": 8628,
+    "h": 127
+   },
+   {
+    "i": 11,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.07s",
+    "text": "the reachevery tenant's order history \u2014 names, addresses, pa",
+    "top": 8756,
+    "h": 106
+   },
+   {
+    "i": 12,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "the originwritten in src/api/orders.ts:41 \u00b7 merged in PR #48",
+    "top": 8864,
+    "h": 106
+   },
+   {
+    "i": 13,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.21s",
+    "text": "the closethe retest, not a human's word",
+    "top": 8971,
+    "h": 85
+   },
+   {
+    "i": 14,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.3s",
+    "text": "Illustrative \u2014 Meridian is a fictional target",
+    "top": 9081,
+    "h": 16
+   },
+   {
+    "i": 15,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Safety, by constructionAn attack on your sidestill needs rul",
+    "top": 9233,
+    "h": 309
+   },
+   {
+    "i": 16,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "scopeAuthorized in writingScope is confirmed in writing befo",
+    "top": 9590,
+    "h": 204
+   },
+   {
+    "i": 17,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.09s",
+    "text": "limitsRate ceilings and stop conditionsRequest ceilings, for",
+    "top": 9814,
+    "h": 204
+   },
+   {
+    "i": 18,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "evidenceProof without exfiltrationEvidence shows reachabilit",
+    "top": 10038,
+    "h": 204
+   },
+   {
+    "i": 19,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.22s",
+    "text": "The full rules of engagement \u2014 what Harch touches, what it s",
+    "top": 10282,
+    "h": 70
+   },
+   {
+    "i": 20,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Questions, answeredThe honest answers.",
+    "top": 10489,
+    "h": 67
+   },
+   {
+    "i": 21,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.1s",
+    "text": "Does the agent need credentials?By default, no \u2014 production ",
+    "top": 10595,
+    "h": 301
+   },
+   {
+    "i": 22,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "One platform, four ways inOutside, inside, at every merge \u2014 ",
+    "top": 11025,
+    "h": 121
+   },
+   {
+    "i": 23,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Black-box pentest",
+    "top": 11186,
+    "h": 101
+   },
+   {
+    "i": 24,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.07s",
+    "text": "White-box analysis",
+    "top": 11303,
+    "h": 101
+   },
+   {
+    "i": 25,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "Continuous code review",
+    "top": 11419,
+    "h": 101
+   },
+   {
+    "i": 26,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.21s",
+    "text": "Cloud attack paths",
+    "top": 11536,
+    "h": 101
+   }
+  ]
+ },
+ {
+  "route": "/how-it-works",
+  "vp": "mobile",
+  "phase": "B",
+  "docH": 14208,
+  "total": 27,
+  "isInCount": 27,
+  "stuck": [],
+  "below_fold_unrevealed_n": 0,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "[ How it works ]",
+    "top": 105,
+    "h": 18
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.06s",
+    "text": "From a URLto a verified fix.",
+    "top": 143,
+    "h": 92
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "Agents map what you own, attack it like a real adversary, pr",
+    "top": 274,
+    "h": 84
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.2s",
+    "text": "Request access",
+    "top": 382,
+    "h": 48
+   },
+   {
+    "i": 4,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.24s",
+    "text": "Pre-pilot \u00b7 how every engagement will run",
+    "top": 454,
+    "h": 16
+   },
+   {
+    "i": 5,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The loopFive stations. No faith required.Every one leaves ev",
+    "top": 607,
+    "h": 180
+   },
+   {
+    "i": 6,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The engagement, liveAfter the run starts, you watch it work.",
+    "top": 6875,
+    "h": 302
+   },
+   {
+    "i": 7,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.12s",
+    "text": "meridian \u2014 engagement HR-041 \u00b7 continuousillustrative demod0",
+    "top": 7217,
+    "h": 937
+   },
+   {
+    "i": 8,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.2s",
+    "text": "Illustrative \u2014 Meridian is a fictional target \u00b7 auto-advance",
+    "top": 8170,
+    "h": 32
+   },
+   {
+    "i": 9,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "What one bug can reachOne open door is a story, not a count.",
+    "top": 8339,
+    "h": 248
+   },
+   {
+    "i": 10,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "the doorIDOR on /api/v1/orders/:id \u2014 reachable by any regist",
+    "top": 8628,
+    "h": 127
+   },
+   {
+    "i": 11,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.07s",
+    "text": "the reachevery tenant's order history \u2014 names, addresses, pa",
+    "top": 8756,
+    "h": 106
+   },
+   {
+    "i": 12,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "the originwritten in src/api/orders.ts:41 \u00b7 merged in PR #48",
+    "top": 8864,
+    "h": 106
+   },
+   {
+    "i": 13,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.21s",
+    "text": "the closethe retest, not a human's word",
+    "top": 8971,
+    "h": 85
+   },
+   {
+    "i": 14,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.3s",
+    "text": "Illustrative \u2014 Meridian is a fictional target",
+    "top": 9081,
+    "h": 16
+   },
+   {
+    "i": 15,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Safety, by constructionAn attack on your sidestill needs rul",
+    "top": 9233,
+    "h": 309
+   },
+   {
+    "i": 16,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "scopeAuthorized in writingScope is confirmed in writing befo",
+    "top": 9590,
+    "h": 204
+   },
+   {
+    "i": 17,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.09s",
+    "text": "limitsRate ceilings and stop conditionsRequest ceilings, for",
+    "top": 9814,
+    "h": 204
+   },
+   {
+    "i": 18,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "evidenceProof without exfiltrationEvidence shows reachabilit",
+    "top": 10038,
+    "h": 204
+   },
+   {
+    "i": 19,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.22s",
+    "text": "The full rules of engagement \u2014 what Harch touches, what it s",
+    "top": 10282,
+    "h": 70
+   },
+   {
+    "i": 20,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Questions, answeredThe honest answers.",
+    "top": 10489,
+    "h": 67
+   },
+   {
+    "i": 21,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.1s",
+    "text": "Does the agent need credentials?By default, no \u2014 production ",
+    "top": 10595,
+    "h": 301
+   },
+   {
+    "i": 22,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "One platform, four ways inOutside, inside, at every merge \u2014 ",
+    "top": 11025,
+    "h": 121
+   },
+   {
+    "i": 23,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "Black-box pentest",
+    "top": 11186,
+    "h": 101
+   },
+   {
+    "i": 24,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.07s",
+    "text": "White-box analysis",
+    "top": 11303,
+    "h": 101
+   },
+   {
+    "i": 25,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "Continuous code review",
+    "top": 11419,
+    "h": 101
+   },
+   {
+    "i": 26,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.21s",
+    "text": "Cloud attack paths",
+    "top": 11536,
+    "h": 101
+   }
+  ],
+  "wait_ms": 2200
+ },
+ {
+  "route": "/how-it-works",
+  "vp": "mobile",
+  "phase": "C",
+  "docH": 14208,
+  "total": 27,
+  "isInCount": 6,
+  "stuck": [
+   {
+    "i": 6,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "The engagement, liveAfter the run starts, you watch it work.",
+    "top": 6893,
+    "h": 302
+   },
+   {
+    "i": 7,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.12s",
+    "text": "meridian \u2014 engagement HR-041 \u00b7 continuousillustrative demod0",
+    "top": 7235,
+    "h": 937
+   },
+   {
+    "i": 8,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.2s",
+    "text": "Illustrative \u2014 Meridian is a fictional target \u00b7 auto-advance",
+    "top": 8188,
+    "h": 32
+   },
+   {
+    "i": 9,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "What one bug can reachOne open door is a story, not a count.",
+    "top": 8357,
+    "h": 248
+   },
+   {
+    "i": 10,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "the doorIDOR on /api/v1/orders/:id \u2014 reachable by any regist",
+    "top": 8646,
+    "h": 127
+   },
+   {
+    "i": 11,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.07s",
+    "text": "the reachevery tenant's order history \u2014 names, addresses, pa",
+    "top": 8774,
+    "h": 106
+   },
+   {
+    "i": 12,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.14s",
+    "text": "the originwritten in src/api/orders.ts:41 \u00b7 merged in PR #48",
+    "top": 8882,
+    "h": 106
+   },
+   {
+    "i": 13,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.21s",
+    "text": "the closethe retest, not a human's word",
+    "top": 8989,
+    "h": 85
+   },
+   {
+    "i": 14,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.3s",
+    "text": "Illustrative \u2014 Meridian is a fictional target",
+    "top": 9099,
+    "h": 16
+   },
+   {
+    "i": 15,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Safety, by constructionAn attack on your sidestill needs rul",
+    "top": 9251,
+    "h": 309
+   },
+   {
+    "i": 16,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "scopeAuthorized in writingScope is confirmed in writing befo",
+    "top": 9608,
+    "h": 204
+   },
+   {
+    "i": 17,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.09s",
+    "text": "limitsRate ceilings and stop conditionsRequest ceilings, for",
+    "top": 9832,
+    "h": 204
+   },
+   {
+    "i": 18,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.18s",
+    "text": "evidenceProof without exfiltrationEvidence shows reachabilit",
+    "top": 10056,
+    "h": 204
+   },
+   {
+    "i": 19,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.22s",
+    "text": "The full rules of engagement \u2014 what Harch touches, what it s",
+    "top": 10300,
+    "h": 70
+   },
+   {
+    "i": 20,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Questions, answeredThe honest answers.",
+    "top": 10507,
+    "h": 67
+   },
+   {
+    "i": 21,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.1s",
+    "text": "Does the agent need credentials?By default, no \u2014 production ",
+    "top": 10613,
+    "h": 301
+   },
+   {
+    "i": 22,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "One platform, four ways inOutside, inside, at every merge \u2014 ",
+    "top": 11043,
+    "h": 121
+   },
+   {
+    "i": 23,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Black-box pentest",
+    "top": 11204,
+    "h": 101
+   },
+   {
+    "i": 24,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.07s",
+    "text": "White-box analysis",
+    "top": 11321,
+    "h": 101
+   },
+   {
+    "i": 25,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.14s",
+    "text": "Continuous code review",
+    "top": 11437,
+    "h": 101
+   },
+   {
+    "i": 26,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.21s",
+    "text": "Cloud attack paths",
+    "top": 11554,
+    "h": 101
+   }
+  ],
+  "below_fold_unrevealed_n": 21,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "[ How it works ]",
+    "top": 105,
+    "h": 18
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.06s",
+    "text": "From a URLto a verified fix.",
+    "top": 143,
+    "h": 92
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.14s",
+    "text": "Agents map what you own, attack it like a real adversary, pr",
+    "top": 274,
+    "h": 84
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.2s",
+    "text": "Request access",
+    "top": 382,
+    "h": 48
+   },
+   {
+    "i": 4,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.24s",
+    "text": "Pre-pilot \u00b7 how every engagement will run",
+    "top": 454,
+    "h": 16
+   },
+   {
+    "i": 5,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "The loopFive stations. No faith required.Every one leaves ev",
+    "top": 607,
+    "h": 180
+   },
+   {
+    "i": 6,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "The engagement, liveAfter the run starts, you watch it work.",
+    "top": 6893,
+    "h": 302
+   },
+   {
+    "i": 7,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.12s",
+    "text": "meridian \u2014 engagement HR-041 \u00b7 continuousillustrative demod0",
+    "top": 7235,
+    "h": 937
+   },
+   {
+    "i": 8,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.2s",
+    "text": "Illustrative \u2014 Meridian is a fictional target \u00b7 auto-advance",
+    "top": 8188,
+    "h": 32
+   },
+   {
+    "i": 9,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "What one bug can reachOne open door is a story, not a count.",
+    "top": 8357,
+    "h": 248
+   },
+   {
+    "i": 10,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "the doorIDOR on /api/v1/orders/:id \u2014 reachable by any regist",
+    "top": 8646,
+    "h": 127
+   },
+   {
+    "i": 11,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.07s",
+    "text": "the reachevery tenant's order history \u2014 names, addresses, pa",
+    "top": 8774,
+    "h": 106
+   },
+   {
+    "i": 12,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.14s",
+    "text": "the originwritten in src/api/orders.ts:41 \u00b7 merged in PR #48",
+    "top": 8882,
+    "h": 106
+   },
+   {
+    "i": 13,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.21s",
+    "text": "the closethe retest, not a human's word",
+    "top": 8989,
+    "h": 85
+   },
+   {
+    "i": 14,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.3s",
+    "text": "Illustrative \u2014 Meridian is a fictional target",
+    "top": 9099,
+    "h": 16
+   },
+   {
+    "i": 15,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Safety, by constructionAn attack on your sidestill needs rul",
+    "top": 9251,
+    "h": 309
+   },
+   {
+    "i": 16,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "scopeAuthorized in writingScope is confirmed in writing befo",
+    "top": 9608,
+    "h": 204
+   },
+   {
+    "i": 17,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.09s",
+    "text": "limitsRate ceilings and stop conditionsRequest ceilings, for",
+    "top": 9832,
+    "h": 204
+   },
+   {
+    "i": 18,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.18s",
+    "text": "evidenceProof without exfiltrationEvidence shows reachabilit",
+    "top": 10056,
+    "h": 204
+   },
+   {
+    "i": 19,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.22s",
+    "text": "The full rules of engagement \u2014 what Harch touches, what it s",
+    "top": 10300,
+    "h": 70
+   },
+   {
+    "i": 20,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Questions, answeredThe honest answers.",
+    "top": 10507,
+    "h": 67
+   },
+   {
+    "i": 21,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.1s",
+    "text": "Does the agent need credentials?By default, no \u2014 production ",
+    "top": 10613,
+    "h": 301
+   },
+   {
+    "i": 22,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "One platform, four ways inOutside, inside, at every merge \u2014 ",
+    "top": 11043,
+    "h": 121
+   },
+   {
+    "i": 23,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "Black-box pentest",
+    "top": 11204,
+    "h": 101
+   },
+   {
+    "i": 24,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.07s",
+    "text": "White-box analysis",
+    "top": 11321,
+    "h": 101
+   },
+   {
+    "i": 25,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.14s",
+    "text": "Continuous code review",
+    "top": 11437,
+    "h": 101
+   },
+   {
+    "i": 26,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0.21s",
+    "text": "Cloud attack paths",
+    "top": 11554,
+    "h": 101
+   }
+  ]
+ },
+ {
+  "route": "/guides/ai-penetration-testing",
+  "vp": "mobile",
+  "phase": "A",
+  "docH": 18952,
+  "total": 4,
+  "isInCount": 4,
+  "stuck": [],
+  "below_fold_unrevealed_n": 0,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.06s",
+    "text": "AI penetration testing, without the magic tricks.",
+    "top": 155,
+    "h": 160
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.12s",
+    "text": "A field guide \u2014 the working definition, the method, the trap",
+    "top": 346,
+    "h": 35
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "Working definitionWhat the term should actually mean \u2014 what ",
+    "top": 422,
+    "h": 321
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "TL;DR \u2014 06 things this piece settles01A penetration test is ",
+    "top": 917,
+    "h": 1061
+   }
+  ]
+ },
+ {
+  "route": "/guides/ai-penetration-testing",
+  "vp": "mobile",
+  "phase": "B",
+  "docH": 18952,
+  "total": 4,
+  "isInCount": 4,
+  "stuck": [],
+  "below_fold_unrevealed_n": 0,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.06s",
+    "text": "AI penetration testing, without the magic tricks.",
+    "top": 155,
+    "h": 160
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.12s",
+    "text": "A field guide \u2014 the working definition, the method, the trap",
+    "top": 346,
+    "h": 35
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "Working definitionWhat the term should actually mean \u2014 what ",
+    "top": 422,
+    "h": 321
+   },
+   {
+    "i": 3,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0s",
+    "text": "TL;DR \u2014 06 things this piece settles01A penetration test is ",
+    "top": 917,
+    "h": 1061
+   }
+  ],
+  "wait_ms": 2200
+ },
+ {
+  "route": "/guides/ai-penetration-testing",
+  "vp": "mobile",
+  "phase": "C",
+  "docH": 18952,
+  "total": 4,
+  "isInCount": 3,
+  "stuck": [
+   {
+    "i": 3,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "TL;DR \u2014 06 things this piece settles01A penetration test is ",
+    "top": 935,
+    "h": 1061
+   }
+  ],
+  "below_fold_unrevealed_n": 1,
+  "samples": [
+   {
+    "i": 0,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.06s",
+    "text": "AI penetration testing, without the magic tricks.",
+    "top": 155,
+    "h": 160
+   },
+   {
+    "i": 1,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.12s",
+    "text": "A field guide \u2014 the working definition, the method, the trap",
+    "top": 346,
+    "h": 35
+   },
+   {
+    "i": 2,
+    "isIn": true,
+    "opacity": 1,
+    "transform": null,
+    "delay": "0.18s",
+    "text": "Working definitionWhat the term should actually mean \u2014 what ",
+    "top": 422,
+    "h": 321
+   },
+   {
+    "i": 3,
+    "isIn": false,
+    "opacity": 0,
+    "transform": "matrix(1, 0, 0, 1, 0, 18)",
+    "delay": "0s",
+    "text": "TL;DR \u2014 06 things this piece settles01A penetration test is ",
+    "top": 935,
+    "h": 1061
+   }
+  ]
+ }
+]

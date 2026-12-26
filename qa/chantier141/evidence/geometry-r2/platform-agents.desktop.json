@@ -1,0 +1,312 @@
+{
+ "route": "/platform/agents",
+ "viewport": "desktop",
+ "status": 200,
+ "issues": [
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Black-box pentest",
+   "dx": -114,
+   "dy": 21
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "White-box analysis",
+   "dx": -114,
+   "dy": 21
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Continuous code review",
+   "dx": -114,
+   "dy": 21
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Cloud attack paths",
+   "dx": -114,
+   "dy": 21
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "FIELD GUIDE / BUYINGHow ",
+   "dx": -37,
+   "dy": 96
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "FIELD GUIDE / OPERATING ",
+   "dx": -37,
+   "dy": 96
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "ESSAY / THE PIVOTThe off",
+   "dx": -45,
+   "dy": 96
+  },
+  {
+   "kind": "font-too-small",
+   "text": "src/",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "api/",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "orders.ts",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "invoices.ts",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "auth/",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "session.ts",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "tests/",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "tenant.spec.ts",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "src/api/orders.ts",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "the fix lands where the flaw w",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "agent \u2014 fix finding 001",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "02 open \u00b7 checkout-web",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "IDOR orders \u00b7 proof of concept",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "+4 \u22121 \u00b7 scope lookup by orgId",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "14 passed \u00b7 the boundary holds",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "opened \u00b7 retest attached to th",
+   "fs": 9
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "41",
+   "b": "- db.order.findUnique({ where: { id: req",
+   "rect": [
+    283,
+    1451,
+    24,
+    17
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "42",
+   "b": "+     where: { id: req.params.id, orgId:",
+   "rect": [
+    283,
+    1511,
+    24,
+    17
+   ]
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Open the draft PR",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Copy the run",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Illustrative \u2014 the MCP surface",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "fix in place",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "replay proofs",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "answer with evidence",
+   "fs": 8
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "harch \u00b7 mcp",
+   "decor": "svg",
+   "rect": [
+    686,
+    3051,
+    69,
+    14
+   ]
+  },
+  {
+   "kind": "font-too-small",
+   "text": "harch \u00b7 mcp",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "gate merges",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "draft PRs",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "file findings",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "in the lab \u00b7 no live integrati",
+   "fs": 9
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Yes \u2014 planned. Findings are exposed over",
+   "b": "Because a delivered finding is a promise",
+   "rect": [
+    606,
+    5603,
+    672,
+    29
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Because a delivered finding is a promise",
+   "b": "Designed generic first \u2014 a ticket is a t",
+   "rect": [
+    606,
+    5671,
+    672,
+    29
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Designed generic first \u2014 a ticket is",
+   "decor": "svg",
+   "rect": [
+    606,
+    5739,
+    672,
+    21
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Designed generic first \u2014 a ticket is",
+   "decor": "svg",
+   "rect": [
+    606,
+    5734,
+    672,
+    15
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "The last mile, earned.",
+   "decor": "canvas",
+   "rect": [
+    479,
+    6037,
+    482,
+    62
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Delivery ships after the core loop d",
+   "decor": "canvas",
+   "rect": [
+    432,
+    6115,
+    576,
+    54
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Pilot cohort 01 \u2014 early 2027 \u00b7 read-",
+   "decor": "canvas",
+   "rect": [
+    120,
+    6290,
+    1200,
+    16
+   ]
+  }
+ ]
+}

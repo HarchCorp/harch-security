@@ -1,0 +1,433 @@
+{
+ "route": "/how-it-works",
+ "viewport": "desktop",
+ "status": 200,
+ "issues": [
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Black-box pentest",
+   "dx": -114,
+   "dy": 21
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "White-box analysis",
+   "dx": -114,
+   "dy": 21
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Continuous code review",
+   "dx": -114,
+   "dy": 21
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Cloud attack paths",
+   "dx": -114,
+   "dy": 21
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "/ 05",
+   "b": "/ 05",
+   "rect": [
+    149,
+    1375,
+    39,
+    17
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "/ 05",
+   "b": "/ 05",
+   "rect": [
+    149,
+    1653,
+    39,
+    16
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "/ 05",
+   "b": "/ 05",
+   "rect": [
+    149,
+    2070,
+    39,
+    17
+   ]
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Finding 001 \u00b7 checkout-web",
+   "fs": 9
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "/ 05",
+   "b": "/ 05",
+   "rect": [
+    149,
+    2370,
+    39,
+    17
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "/ 05",
+   "b": "/ 05",
+   "rect": [
+    149,
+    2370,
+    39,
+    16
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "/ 05",
+   "b": "/ 05",
+   "rect": [
+    149,
+    2787,
+    39,
+    17
+   ]
+  },
+  {
+   "kind": "font-too-small",
+   "text": "high \u00b7 8.2",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "reproduced with proof",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "A later run found it open agai",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "How the agent reproduced it",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Illustrative \u2014 Meridian is a f",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "merge held",
+   "fs": 9
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "/ 05",
+   "b": "/ 05",
+   "rect": [
+    149,
+    3093,
+    39,
+    17
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "/ 05",
+   "b": "/ 05",
+   "rect": [
+    149,
+    3093,
+    39,
+    16
+   ]
+  },
+  {
+   "kind": "font-too-small",
+   "text": "high",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Commit suggestion",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Add to batch",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "\u2192 evidence linked: finding 001",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "PR opened",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "#491",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Agent reads",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "diff + context",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Flaw proven",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "session replay",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Fix pushed",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "line comment",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Retest",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "gate decides",
+   "fs": 8
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "/ 05",
+   "b": "/ 05",
+   "rect": [
+    149,
+    3813,
+    39,
+    17
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "/ 05",
+   "b": "/ 05",
+   "rect": [
+    149,
+    3813,
+    39,
+    16
+   ]
+  },
+  {
+   "kind": "font-too-small",
+   "text": "closed by the machine",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "The replay failed \u2014 the door i",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "connect + map",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "first proofs land",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "fixes arrive",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "the queue drains",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "today \u2014 the run keeps watch",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "agents on the estate",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "walks the surface like a curio",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "enumerates every reachable rou",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "probes within the written scop",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "replays every candidate from a",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Every agent works inside the h",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "requests",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "endpoints mapped",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "fixed",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "retests",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "findings ledger",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "3 of 5 surfaced",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "in flight",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "remediation",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "0 of 3 closed",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "run log \u2014 day 01",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "connect + map",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "the same objects the report ca",
+   "fs": 9
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "It proves reachability without exfiltrat",
+   "b": "Yes. Staging-only is a legitimate starti",
+   "rect": [
+    606,
+    7664,
+    672,
+    29
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Then decide if you trust it.",
+   "decor": "canvas",
+   "rect": [
+    415,
+    8536,
+    610,
+    62
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "The pilot is small on purpose. Every",
+   "decor": "canvas",
+   "rect": [
+    432,
+    8614,
+    576,
+    54
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Pilot cohort 01 \u2014 early 2027 \u00b7 read-",
+   "decor": "canvas",
+   "rect": [
+    120,
+    8790,
+    1200,
+    16
+   ]
+  }
+ ]
+}

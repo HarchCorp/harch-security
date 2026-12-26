@@ -1,0 +1,10743 @@
+{
+ "route": "/platform/code-review",
+ "viewport": "mobile",
+ "status": 200,
+ "issues": [
+  {
+   "kind": "clipped-text-x",
+   "text": "export async function getInvoicePdf(req,",
+   "scrollW": 282,
+   "clientW": 248,
+   "rect": [
+    101,
+    823,
+    248,
+    19
+   ]
+  },
+  {
+   "kind": "clipped-text-x",
+   "text": "const invoice = await db.invoice.findUni",
+   "scrollW": 270,
+   "clientW": 248,
+   "rect": [
+    101,
+    842,
+    248,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Writing",
+   "rect": [
+    20,
+    19,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Field guides",
+   "rect": [
+    20,
+    19,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Writing",
+   "rect": [
+    20,
+    19,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Field guides",
+   "rect": [
+    20,
+    19,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    23,
+    22,
+    19,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    23,
+    22,
+    19,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    23,
+    22,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    38,
+    22,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    23,
+    37,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    38,
+    37,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    27,
+    90,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    27,
+    90,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    27,
+    36,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    27,
+    36,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    56,
+    27,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    56,
+    27,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    66,
+    30,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    78,
+    30,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    86,
+    27,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    86,
+    27,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    94,
+    27,
+    52,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    94,
+    27,
+    52,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    94,
+    27,
+    7,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    94,
+    27,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    103,
+    30,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    111,
+    30,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    119,
+    30,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    134,
+    28,
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    139,
+    30,
+    7,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Writing",
+   "rect": [
+    338,
+    12,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Field guides",
+   "rect": [
+    338,
+    12,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Read the letter",
+   "b": "Request access",
+   "rect": [
+    20,
+    290,
+    151,
+    25
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Read the letter",
+   "b": "See how it works",
+   "rect": [
+    20,
+    290,
+    157,
+    25
+   ]
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Black-box pentest",
+   "dx": -145,
+   "dy": 21
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "White-box analysis",
+   "dx": -145,
+   "dy": 21
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Cloud attack paths",
+   "dx": -145,
+   "dy": 21
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "FIELD GUIDE / OPERATING ",
+   "dx": -17,
+   "dy": 108
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "FIELD GUIDE / METHODOLOG",
+   "dx": -17,
+   "dy": 108
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "NOTES FROM THE LAB / SUP",
+   "dx": -25,
+   "dy": 96
+  },
+  {
+   "kind": "font-too-small",
+   "text": "12",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "merge held",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "bot",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "src/routes/invoices.ts",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "+6",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "\u22120",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "@@ -0,0 +1,6 @@ export async f",
+   "fs": 9
+  },
+  {
+   "kind": "clipped-text-x",
+   "text": "if (!invoice) return res.status(404).end",
+   "scrollW": 252,
+   "clientW": 248,
+   "rect": [
+    101,
+    899,
+    248,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Writing",
+   "rect": [
+    20,
+    684,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Field guides",
+   "rect": [
+    20,
+    684,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Writing",
+   "rect": [
+    20,
+    684,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Field guides",
+   "rect": [
+    20,
+    684,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    23,
+    687,
+    19,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    23,
+    687,
+    19,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    23,
+    687,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    38,
+    687,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    23,
+    702,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    38,
+    702,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    692,
+    90,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    692,
+    90,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    692,
+    36,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    692,
+    36,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    56,
+    692,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    56,
+    692,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    66,
+    695,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    78,
+    695,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    86,
+    692,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    86,
+    692,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    94,
+    692,
+    52,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    94,
+    692,
+    52,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    94,
+    692,
+    7,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    94,
+    692,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    103,
+    695,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    111,
+    695,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    119,
+    695,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    134,
+    693,
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    139,
+    695,
+    7,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Writing",
+   "rect": [
+    338,
+    677,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Field guides",
+   "rect": [
+    338,
+    677,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "font-too-small",
+   "text": "high",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Commit suggestion",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Open the finding",
+   "fs": 9
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Add invoice PDF download",
+   "b": "merge held",
+   "rect": [
+    170,
+    2002,
+    56,
+    14
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "#491",
+   "b": "merge held",
+   "rect": [
+    338,
+    2002,
+    15,
+    14
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "40",
+   "b": "export async function getInvoicePdf(req,",
+   "rect": [
+    37,
+    2064,
+    28,
+    18
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "41",
+   "b": "const invoice = await db.invoice.findUni",
+   "rect": [
+    37,
+    2108,
+    28,
+    18
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "42",
+   "b": "+     where: { id: req.params.id, orgId:",
+   "rect": [
+    37,
+    2174,
+    28,
+    18
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Writing",
+   "rect": [
+    20,
+    1359,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Field guides",
+   "rect": [
+    20,
+    1359,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Writing",
+   "rect": [
+    20,
+    1359,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Field guides",
+   "rect": [
+    20,
+    1359,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    23,
+    1362,
+    19,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    23,
+    1362,
+    19,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    23,
+    1362,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    38,
+    1362,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    23,
+    1377,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    38,
+    1377,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    1367,
+    90,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    1367,
+    90,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    1367,
+    36,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    1367,
+    36,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    56,
+    1367,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    56,
+    1367,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    66,
+    1370,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    78,
+    1370,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    86,
+    1367,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    86,
+    1367,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    94,
+    1367,
+    52,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    94,
+    1367,
+    52,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    94,
+    1367,
+    7,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    94,
+    1367,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    103,
+    1370,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    111,
+    1370,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    119,
+    1370,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    134,
+    1368,
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    139,
+    1370,
+    7,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Writing",
+   "rect": [
+    338,
+    1352,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Field guides",
+   "rect": [
+    338,
+    1352,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Read the letter",
+   "b": "01Every merge, checked",
+   "rect": [
+    20,
+    1630,
+    220,
+    27
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Read the letter",
+   "b": "02The comment on the line",
+   "rect": [
+    20,
+    1630,
+    126,
+    27
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Writing",
+   "rect": [
+    20,
+    2038,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Field guides",
+   "rect": [
+    20,
+    2038,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Writing",
+   "rect": [
+    20,
+    2038,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Field guides",
+   "rect": [
+    20,
+    2038,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    23,
+    2041,
+    19,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    23,
+    2041,
+    19,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    23,
+    2041,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    38,
+    2041,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    23,
+    2056,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    38,
+    2056,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    2046,
+    90,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    2046,
+    90,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    2046,
+    36,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    2046,
+    36,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    56,
+    2046,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    56,
+    2046,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    66,
+    2049,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    78,
+    2049,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    86,
+    2046,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    86,
+    2046,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    94,
+    2046,
+    52,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    94,
+    2046,
+    52,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    94,
+    2046,
+    7,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    94,
+    2046,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    103,
+    2049,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    111,
+    2049,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    119,
+    2049,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    134,
+    2047,
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    139,
+    2049,
+    7,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Writing",
+   "rect": [
+    338,
+    2031,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Field guides",
+   "rect": [
+    338,
+    2031,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Add to batch",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "\u2192 evidence linked: finding 001",
+   "fs": 9
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Writing",
+   "rect": [
+    20,
+    2713,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Field guides",
+   "rect": [
+    20,
+    2713,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Writing",
+   "rect": [
+    20,
+    2713,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Field guides",
+   "rect": [
+    20,
+    2713,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    23,
+    2716,
+    19,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    23,
+    2716,
+    19,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    23,
+    2716,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    38,
+    2716,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    23,
+    2731,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    38,
+    2731,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    2721,
+    90,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    2721,
+    90,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    2721,
+    36,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    2721,
+    36,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    56,
+    2721,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    56,
+    2721,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    66,
+    2724,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    78,
+    2724,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    86,
+    2721,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    86,
+    2721,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    94,
+    2721,
+    52,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    94,
+    2721,
+    52,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    94,
+    2721,
+    7,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    94,
+    2721,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    103,
+    2724,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    111,
+    2724,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    119,
+    2724,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    134,
+    2722,
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    139,
+    2724,
+    7,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Writing",
+   "rect": [
+    338,
+    2706,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Field guides",
+   "rect": [
+    338,
+    2706,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "font-too-small",
+   "text": "PR opened",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "#491",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Agent reads",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "diff + context",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Flaw proven",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "session replay",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Fix pushed",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "line comment",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Retest",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "gate decides",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Illustrative \u2014 Meridian is a f",
+   "fs": 8
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Writing",
+   "rect": [
+    20,
+    3384,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Field guides",
+   "rect": [
+    20,
+    3384,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Writing",
+   "rect": [
+    20,
+    3384,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Field guides",
+   "rect": [
+    20,
+    3384,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    23,
+    3387,
+    19,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    23,
+    3387,
+    19,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    23,
+    3387,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    38,
+    3387,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    23,
+    3402,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    38,
+    3402,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    3392,
+    90,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    3392,
+    90,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    3392,
+    36,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    3392,
+    36,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    56,
+    3392,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    56,
+    3392,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    66,
+    3395,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    78,
+    3395,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    86,
+    3392,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    86,
+    3392,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    94,
+    3392,
+    52,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    94,
+    3392,
+    52,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    94,
+    3392,
+    7,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    94,
+    3392,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    103,
+    3395,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    111,
+    3395,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    119,
+    3395,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    134,
+    3393,
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    139,
+    3395,
+    7,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Writing",
+   "rect": [
+    338,
+    3377,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Field guides",
+   "rect": [
+    338,
+    3377,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Writing",
+   "rect": [
+    20,
+    4059,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Field guides",
+   "rect": [
+    20,
+    4059,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Writing",
+   "rect": [
+    20,
+    4059,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Field guides",
+   "rect": [
+    20,
+    4059,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    23,
+    4062,
+    19,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    23,
+    4062,
+    19,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    23,
+    4062,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    38,
+    4062,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    23,
+    4077,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    38,
+    4077,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    4067,
+    90,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    4067,
+    90,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    4067,
+    36,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    4067,
+    36,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    56,
+    4067,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    56,
+    4067,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    66,
+    4070,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    78,
+    4070,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    86,
+    4067,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    86,
+    4067,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    94,
+    4067,
+    52,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    94,
+    4067,
+    52,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    94,
+    4067,
+    7,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    94,
+    4067,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    103,
+    4070,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    111,
+    4070,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    119,
+    4070,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    134,
+    4068,
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    139,
+    4070,
+    7,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Writing",
+   "rect": [
+    338,
+    4052,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Field guides",
+   "rect": [
+    338,
+    4052,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Writing",
+   "rect": [
+    20,
+    4738,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Field guides",
+   "rect": [
+    20,
+    4738,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Writing",
+   "rect": [
+    20,
+    4738,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Field guides",
+   "rect": [
+    20,
+    4738,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    23,
+    4741,
+    19,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    23,
+    4741,
+    19,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    23,
+    4741,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    38,
+    4741,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    23,
+    4756,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    38,
+    4756,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    4746,
+    90,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    4746,
+    90,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    4746,
+    36,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    4746,
+    36,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    56,
+    4746,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    56,
+    4746,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    66,
+    4749,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    78,
+    4749,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    86,
+    4746,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    86,
+    4746,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    94,
+    4746,
+    52,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    94,
+    4746,
+    52,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    94,
+    4746,
+    7,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    94,
+    4746,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    103,
+    4749,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    111,
+    4749,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    119,
+    4749,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    134,
+    4747,
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    139,
+    4749,
+    7,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Writing",
+   "rect": [
+    338,
+    4731,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Field guides",
+   "rect": [
+    338,
+    4731,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Writing",
+   "rect": [
+    20,
+    5413,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Field guides",
+   "rect": [
+    20,
+    5413,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Writing",
+   "rect": [
+    20,
+    5413,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Field guides",
+   "rect": [
+    20,
+    5413,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    23,
+    5416,
+    19,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    23,
+    5416,
+    19,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    23,
+    5416,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    38,
+    5416,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    23,
+    5431,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    38,
+    5431,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    5421,
+    90,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    5421,
+    90,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    5421,
+    36,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    5421,
+    36,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    56,
+    5421,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    56,
+    5421,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    66,
+    5424,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    78,
+    5424,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    86,
+    5421,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    86,
+    5421,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    94,
+    5421,
+    52,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    94,
+    5421,
+    52,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    94,
+    5421,
+    7,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    94,
+    5421,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    103,
+    5424,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    111,
+    5424,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    119,
+    5424,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    134,
+    5422,
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    139,
+    5424,
+    7,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Writing",
+   "rect": [
+    338,
+    5406,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Field guides",
+   "rect": [
+    338,
+    5406,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Writing",
+   "rect": [
+    20,
+    6084,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Field guides",
+   "rect": [
+    20,
+    6084,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Writing",
+   "rect": [
+    20,
+    6084,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Field guides",
+   "rect": [
+    20,
+    6084,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    23,
+    6087,
+    19,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    23,
+    6087,
+    19,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    23,
+    6087,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    38,
+    6087,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    23,
+    6102,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    38,
+    6102,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    6092,
+    90,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    6092,
+    90,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    6092,
+    36,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    6092,
+    36,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    56,
+    6092,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    56,
+    6092,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    66,
+    6095,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    78,
+    6095,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    86,
+    6092,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    86,
+    6092,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    94,
+    6092,
+    52,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    94,
+    6092,
+    52,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    94,
+    6092,
+    7,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    94,
+    6092,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    103,
+    6095,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    111,
+    6095,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    119,
+    6095,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    134,
+    6093,
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    139,
+    6095,
+    7,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Writing",
+   "rect": [
+    338,
+    6077,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Field guides",
+   "rect": [
+    338,
+    6077,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Writing",
+   "rect": [
+    20,
+    6759,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Field guides",
+   "rect": [
+    20,
+    6759,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Writing",
+   "rect": [
+    20,
+    6759,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Field guides",
+   "rect": [
+    20,
+    6759,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    23,
+    6762,
+    19,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    23,
+    6762,
+    19,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    23,
+    6762,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    38,
+    6762,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    23,
+    6777,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    38,
+    6777,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    6767,
+    90,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    6767,
+    90,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    6767,
+    36,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    6767,
+    36,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    56,
+    6767,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    56,
+    6767,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    66,
+    6770,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    78,
+    6770,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    86,
+    6767,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    86,
+    6767,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    94,
+    6767,
+    52,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    94,
+    6767,
+    52,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    94,
+    6767,
+    7,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    94,
+    6767,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    103,
+    6770,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    111,
+    6770,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    119,
+    6770,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    134,
+    6768,
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    139,
+    6770,
+    7,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Writing",
+   "rect": [
+    338,
+    6752,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Field guides",
+   "rect": [
+    338,
+    6752,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Writing",
+   "rect": [
+    20,
+    7434,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Field guides",
+   "rect": [
+    20,
+    7434,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Writing",
+   "rect": [
+    20,
+    7434,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Field guides",
+   "rect": [
+    20,
+    7434,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    23,
+    7437,
+    19,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    23,
+    7437,
+    19,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    23,
+    7437,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    38,
+    7437,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    23,
+    7452,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    38,
+    7452,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    7442,
+    90,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    7442,
+    90,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    7442,
+    36,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    7442,
+    36,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    56,
+    7442,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    56,
+    7442,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    66,
+    7445,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    78,
+    7445,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    86,
+    7442,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    86,
+    7442,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    94,
+    7442,
+    52,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    94,
+    7442,
+    52,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    94,
+    7442,
+    7,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    94,
+    7442,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    103,
+    7445,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    111,
+    7445,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    119,
+    7445,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    134,
+    7443,
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    139,
+    7445,
+    7,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Writing",
+   "rect": [
+    338,
+    7427,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Field guides",
+   "rect": [
+    338,
+    7427,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Writing",
+   "rect": [
+    20,
+    8109,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Field guides",
+   "rect": [
+    20,
+    8109,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "White-box analysis",
+   "rect": [
+    20,
+    8109,
+    127,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "White-box analysis",
+   "rect": [
+    20,
+    8109,
+    106,
+    18
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Writing",
+   "rect": [
+    20,
+    8109,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Field guides",
+   "rect": [
+    20,
+    8109,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "White-box analysis",
+   "rect": [
+    20,
+    8109,
+    127,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "White-box analysis",
+   "rect": [
+    20,
+    8109,
+    106,
+    18
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    23,
+    8112,
+    19,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    23,
+    8112,
+    19,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "White-box analysis",
+   "rect": [
+    23,
+    8112,
+    19,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    23,
+    8112,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "White-box analysis",
+   "rect": [
+    23,
+    8112,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    38,
+    8112,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "White-box analysis",
+   "rect": [
+    38,
+    8112,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "White-box analysis",
+   "rect": [
+    23,
+    8120,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "White-box analysis",
+   "rect": [
+    31,
+    8120,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "White-box analysis",
+   "rect": [
+    38,
+    8120,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    23,
+    8127,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "White-box analysis",
+   "rect": [
+    23,
+    8127,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    38,
+    8127,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "White-box analysis",
+   "rect": [
+    38,
+    8127,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    8117,
+    90,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    8117,
+    90,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "White-box analysis",
+   "rect": [
+    56,
+    8117,
+    90,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "White-box analysis",
+   "rect": [
+    56,
+    8117,
+    90,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    8117,
+    36,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    8117,
+    36,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "White-box analysis",
+   "rect": [
+    56,
+    8117,
+    36,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    56,
+    8117,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    56,
+    8117,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "White-box analysis",
+   "rect": [
+    56,
+    8117,
+    8,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    66,
+    8120,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "White-box analysis",
+   "rect": [
+    66,
+    8120,
+    6,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "White-box analysis",
+   "rect": [
+    66,
+    8120,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    78,
+    8120,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "White-box analysis",
+   "rect": [
+    78,
+    8120,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "White-box analysis",
+   "rect": [
+    78,
+    8120,
+    7,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    86,
+    8117,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    86,
+    8117,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "White-box analysis",
+   "rect": [
+    86,
+    8117,
+    6,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    94,
+    8117,
+    52,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    94,
+    8117,
+    52,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "White-box analysis",
+   "rect": [
+    94,
+    8117,
+    52,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "White-box analysis",
+   "rect": [
+    94,
+    8117,
+    52,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    94,
+    8117,
+    7,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    94,
+    8117,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "White-box analysis",
+   "rect": [
+    94,
+    8117,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    103,
+    8120,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "White-box analysis",
+   "rect": [
+    103,
+    8120,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "White-box analysis",
+   "rect": [
+    103,
+    8120,
+    7,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    111,
+    8120,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "White-box analysis",
+   "rect": [
+    111,
+    8120,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "White-box analysis",
+   "rect": [
+    111,
+    8120,
+    7,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    119,
+    8120,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "White-box analysis",
+   "rect": [
+    119,
+    8120,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    134,
+    8118,
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "White-box analysis",
+   "rect": [
+    134,
+    8118,
+    5,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "White-box analysis",
+   "rect": [
+    134,
+    8118,
+    5,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    139,
+    8120,
+    7,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "White-box analysis",
+   "rect": [
+    139,
+    8120,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "White-box analysis",
+   "rect": [
+    139,
+    8120,
+    7,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Writing",
+   "rect": [
+    338,
+    8102,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Field guides",
+   "rect": [
+    338,
+    8102,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "White-box analysis",
+   "rect": [
+    338,
+    8102,
+    32,
+    40
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "White-box analysis",
+   "rect": [
+    338,
+    8102,
+    11,
+    25
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Writing",
+   "b": "White-box analysis",
+   "rect": [
+    20,
+    8082,
+    350,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Writing",
+   "b": "White-box analysis",
+   "rect": [
+    20,
+    8082,
+    308,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Field guides",
+   "b": "White-box analysis",
+   "rect": [
+    20,
+    8122,
+    350,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Field guides",
+   "b": "White-box analysis",
+   "rect": [
+    20,
+    8122,
+    308,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Field guides",
+   "b": "svg",
+   "rect": [
+    20,
+    8122,
+    17,
+    17
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Field guides",
+   "b": "path",
+   "rect": [
+    20,
+    8122,
+    12,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "How it works",
+   "b": "White-box analysis",
+   "rect": [
+    20,
+    8161,
+    350,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request access \u2192",
+   "b": "Cloud attack paths",
+   "rect": [
+    20,
+    8319,
+    350,
+    12
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Read the letter",
+   "b": "Cloud attack paths",
+   "rect": [
+    20,
+    8380,
+    350,
+    49
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Read the letter",
+   "b": "Cloud attack paths",
+   "rect": [
+    20,
+    8380,
+    308,
+    23
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Read the letter",
+   "b": "svg",
+   "rect": [
+    20,
+    8380,
+    17,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Read the letter",
+   "b": "path",
+   "rect": [
+    20,
+    8380,
+    12,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Writing",
+   "rect": [
+    20,
+    8788,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Field guides",
+   "rect": [
+    20,
+    8788,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    20,
+    8788,
+    127,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Continuous security, proven by",
+   "rect": [
+    20,
+    8788,
+    102,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Writing",
+   "rect": [
+    20,
+    8788,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Field guides",
+   "rect": [
+    20,
+    8788,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    20,
+    8788,
+    127,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    20,
+    8788,
+    102,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Continuous security, proven by",
+   "rect": [
+    20,
+    8788,
+    102,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    23,
+    8791,
+    19,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    23,
+    8791,
+    19,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    23,
+    8791,
+    19,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    23,
+    8791,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    23,
+    8791,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    38,
+    8791,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    38,
+    8791,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    23,
+    8799,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    31,
+    8799,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    38,
+    8799,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    23,
+    8806,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    23,
+    8806,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    38,
+    8806,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    38,
+    8806,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    8796,
+    90,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    8796,
+    90,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    56,
+    8796,
+    90,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Continuous security, proven by",
+   "rect": [
+    56,
+    8796,
+    90,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    8796,
+    36,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    8796,
+    36,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    56,
+    8796,
+    36,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Continuous security, proven by",
+   "rect": [
+    56,
+    8796,
+    36,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    56,
+    8796,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    56,
+    8796,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    56,
+    8796,
+    8,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Continuous security, proven by",
+   "rect": [
+    56,
+    8796,
+    8,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    66,
+    8799,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    66,
+    8799,
+    6,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Continuous security, proven by",
+   "rect": [
+    66,
+    8799,
+    6,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    78,
+    8799,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    78,
+    8799,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Continuous security, proven by",
+   "rect": [
+    78,
+    8799,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    86,
+    8796,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    86,
+    8796,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    86,
+    8796,
+    6,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Continuous security, proven by",
+   "rect": [
+    86,
+    8796,
+    6,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    94,
+    8796,
+    52,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    94,
+    8796,
+    52,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    94,
+    8796,
+    52,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Continuous security, proven by",
+   "rect": [
+    94,
+    8796,
+    52,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    94,
+    8796,
+    7,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    94,
+    8796,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    94,
+    8796,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Continuous security, proven by",
+   "rect": [
+    94,
+    8796,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    103,
+    8799,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    103,
+    8799,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Continuous security, proven by",
+   "rect": [
+    103,
+    8799,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    111,
+    8799,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    111,
+    8799,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Continuous security, proven by",
+   "rect": [
+    111,
+    8799,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    119,
+    8799,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    119,
+    8799,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Continuous security, proven by",
+   "rect": [
+    119,
+    8799,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    134,
+    8797,
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    134,
+    8797,
+    5,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Continuous security, proven by",
+   "rect": [
+    134,
+    8797,
+    5,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    139,
+    8799,
+    7,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    139,
+    8799,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Continuous security, proven by",
+   "rect": [
+    139,
+    8799,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Writing",
+   "rect": [
+    338,
+    8781,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Field guides",
+   "rect": [
+    338,
+    8781,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    338,
+    8781,
+    32,
+    40
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    338,
+    8781,
+    7,
+    40
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Continuous security, proven by",
+   "rect": [
+    338,
+    8781,
+    7,
+    37
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Writing",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    20,
+    8761,
+    350,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Writing",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    20,
+    8761,
+    300,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Writing",
+   "b": "FIELD GUIDE / OPERATING MODEL",
+   "rect": [
+    20,
+    8761,
+    300,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Writing",
+   "b": "Continuous security, proven by",
+   "rect": [
+    20,
+    8761,
+    300,
+    17
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Field guides",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    20,
+    8801,
+    350,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Field guides",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    20,
+    8801,
+    300,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Field guides",
+   "b": "Continuous security, proven by",
+   "rect": [
+    20,
+    8801,
+    300,
+    30
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "How it works",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    20,
+    8840,
+    350,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "How it works",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    20,
+    8840,
+    300,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "How it works",
+   "b": "The annual pentest made sense ",
+   "rect": [
+    20,
+    8840,
+    300,
+    38
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "About",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    20,
+    8879,
+    350,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "About",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    20,
+    8879,
+    300,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "About",
+   "b": "The annual pentest made sense ",
+   "rect": [
+    20,
+    8879,
+    300,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform status",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    20,
+    8918,
+    350,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform status",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    20,
+    8918,
+    300,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform status",
+   "b": "The annual pentest made sense ",
+   "rect": [
+    20,
+    8918,
+    300,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request access \u2192",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    20,
+    8998,
+    350,
+    14
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request access \u2192",
+   "b": "FIELD GUIDE / METHODOLOGYAI pe",
+   "rect": [
+    20,
+    8998,
+    350,
+    14
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Read the letter",
+   "b": "FIELD GUIDE / METHODOLOGYAI pe",
+   "rect": [
+    20,
+    9059,
+    350,
+    49
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Read the letter",
+   "b": "FIELD GUIDE / METHODOLOGYAI pe",
+   "rect": [
+    20,
+    9059,
+    300,
+    49
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Read the letter",
+   "b": "FIELD GUIDE / METHODOLOGY",
+   "rect": [
+    20,
+    9059,
+    300,
+    17
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Read the letter",
+   "b": "AI penetration testing, withou",
+   "rect": [
+    20,
+    9059,
+    300,
+    20
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "The review is designed for GitHub first ",
+   "b": "Yes \u2014 with a written reason, attached to",
+   "rect": [
+    20,
+    9924,
+    350,
+    78
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "The review is designed for GitHub first ",
+   "b": "No. Signature SAST compares your code ag",
+   "rect": [
+    20,
+    9924,
+    350,
+    10
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Yes \u2014 with a written reason, attached to",
+   "b": "No. Signature SAST compares your code ag",
+   "rect": [
+    20,
+    9992,
+    350,
+    53
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Writing",
+   "rect": [
+    20,
+    9463,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Field guides",
+   "rect": [
+    20,
+    9463,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    20,
+    9463,
+    127,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Your build tool resolves names",
+   "rect": [
+    20,
+    9463,
+    102,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Writing",
+   "rect": [
+    20,
+    9463,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Field guides",
+   "rect": [
+    20,
+    9463,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    20,
+    9463,
+    127,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    20,
+    9463,
+    102,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Your build tool resolves names",
+   "rect": [
+    20,
+    9463,
+    102,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    23,
+    9466,
+    19,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    23,
+    9466,
+    19,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    23,
+    9466,
+    19,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    23,
+    9466,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    23,
+    9466,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    38,
+    9466,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    38,
+    9466,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    23,
+    9474,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    31,
+    9474,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    38,
+    9474,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    23,
+    9481,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    23,
+    9481,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    38,
+    9481,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    38,
+    9481,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    9471,
+    90,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    9471,
+    90,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    56,
+    9471,
+    90,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Your build tool resolves names",
+   "rect": [
+    56,
+    9471,
+    90,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    9471,
+    36,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    9471,
+    36,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    56,
+    9471,
+    36,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Your build tool resolves names",
+   "rect": [
+    56,
+    9471,
+    36,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    56,
+    9471,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    56,
+    9471,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    56,
+    9471,
+    8,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Your build tool resolves names",
+   "rect": [
+    56,
+    9471,
+    8,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    66,
+    9474,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    66,
+    9474,
+    6,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Your build tool resolves names",
+   "rect": [
+    66,
+    9474,
+    6,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    78,
+    9474,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    78,
+    9474,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Your build tool resolves names",
+   "rect": [
+    78,
+    9474,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    86,
+    9471,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    86,
+    9471,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    86,
+    9471,
+    6,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Your build tool resolves names",
+   "rect": [
+    86,
+    9471,
+    6,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    94,
+    9471,
+    52,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    94,
+    9471,
+    52,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    94,
+    9471,
+    52,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Your build tool resolves names",
+   "rect": [
+    94,
+    9471,
+    52,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    94,
+    9471,
+    7,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    94,
+    9471,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    94,
+    9471,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Your build tool resolves names",
+   "rect": [
+    94,
+    9471,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    103,
+    9474,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    103,
+    9474,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Your build tool resolves names",
+   "rect": [
+    103,
+    9474,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    111,
+    9474,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    111,
+    9474,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Your build tool resolves names",
+   "rect": [
+    111,
+    9474,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    119,
+    9474,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    119,
+    9474,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Your build tool resolves names",
+   "rect": [
+    119,
+    9474,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    134,
+    9472,
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    134,
+    9472,
+    5,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Your build tool resolves names",
+   "rect": [
+    134,
+    9472,
+    5,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    139,
+    9474,
+    7,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    139,
+    9474,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Your build tool resolves names",
+   "rect": [
+    139,
+    9474,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Writing",
+   "rect": [
+    338,
+    9456,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Field guides",
+   "rect": [
+    338,
+    9456,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    338,
+    9456,
+    32,
+    40
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    338,
+    9456,
+    7,
+    40
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Your build tool resolves names",
+   "rect": [
+    338,
+    9456,
+    7,
+    40
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Writing",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    20,
+    9436,
+    350,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Writing",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    20,
+    9436,
+    300,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Writing",
+   "b": "Your build tool resolves names",
+   "rect": [
+    20,
+    9436,
+    300,
+    36
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Field guides",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    20,
+    9476,
+    350,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Field guides",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    20,
+    9476,
+    300,
+    37
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Field guides",
+   "b": "Your build tool resolves names",
+   "rect": [
+    20,
+    9476,
+    300,
+    37
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "How it works",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    20,
+    9515,
+    350,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "How it works",
+   "b": "Read the note",
+   "rect": [
+    20,
+    9515,
+    300,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "How it works",
+   "b": "svg",
+   "rect": [
+    20,
+    9515,
+    11,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "About",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    20,
+    9554,
+    350,
+    33
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "About",
+   "b": "Read the note",
+   "rect": [
+    20,
+    9554,
+    300,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "About",
+   "b": "svg",
+   "rect": [
+    20,
+    9554,
+    11,
+    5
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "No. Signature SAST compares your cod",
+   "decor": "svg",
+   "rect": [
+    20,
+    10060,
+    350,
+    64
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "No. Signature SAST compares your cod",
+   "decor": "canvas",
+   "rect": [
+    20,
+    10060,
+    350,
+    46
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Writing",
+   "rect": [
+    20,
+    10138,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Field guides",
+   "rect": [
+    20,
+    10138,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Writing",
+   "rect": [
+    20,
+    10138,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Field guides",
+   "rect": [
+    20,
+    10138,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    23,
+    10141,
+    19,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    23,
+    10141,
+    19,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    23,
+    10141,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    38,
+    10141,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    23,
+    10156,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    38,
+    10156,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    10146,
+    90,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    10146,
+    90,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    10146,
+    36,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    10146,
+    36,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    56,
+    10146,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    56,
+    10146,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    66,
+    10149,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    78,
+    10149,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    86,
+    10146,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    86,
+    10146,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    94,
+    10146,
+    52,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    94,
+    10146,
+    52,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    94,
+    10146,
+    7,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    94,
+    10146,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    103,
+    10149,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    111,
+    10149,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    119,
+    10149,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    134,
+    10147,
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    139,
+    10149,
+    7,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Writing",
+   "rect": [
+    338,
+    10131,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Field guides",
+   "rect": [
+    338,
+    10131,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "No. Signature SAST compares your cod",
+   "decor": "svg",
+   "rect": [
+    20,
+    10055,
+    350,
+    64
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "No. Signature SAST compares your cod",
+   "decor": "canvas",
+   "rect": [
+    20,
+    10055,
+    350,
+    40
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Not in next quarter's audit.",
+   "decor": "canvas",
+   "rect": [
+    33,
+    10332,
+    324,
+    79
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Pilot cohort 01 opens early 2027 \u2014 m",
+   "decor": "canvas",
+   "rect": [
+    20,
+    10427,
+    350,
+    82
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Pilot cohort 01 \u2014 early 2027 \u00b7 read-",
+   "decor": "canvas",
+   "rect": [
+    20,
+    10694,
+    350,
+    32
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Writing",
+   "rect": [
+    20,
+    10816,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Field guides",
+   "rect": [
+    20,
+    10816,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Writing",
+   "rect": [
+    20,
+    10816,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Field guides",
+   "rect": [
+    20,
+    10816,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    23,
+    10819,
+    19,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    23,
+    10819,
+    19,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    23,
+    10819,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    38,
+    10819,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    23,
+    10834,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    38,
+    10834,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    10824,
+    90,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    10824,
+    90,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    10824,
+    36,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    10824,
+    36,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    56,
+    10824,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    56,
+    10824,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    66,
+    10827,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    78,
+    10827,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    86,
+    10824,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    86,
+    10824,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    94,
+    10824,
+    52,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    94,
+    10824,
+    52,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    94,
+    10824,
+    7,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    94,
+    10824,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    103,
+    10827,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    111,
+    10827,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    119,
+    10827,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    134,
+    10825,
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    139,
+    10827,
+    7,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Writing",
+   "rect": [
+    338,
+    10809,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Field guides",
+   "rect": [
+    338,
+    10809,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Read the letter",
+   "b": "Read the writing \u2192",
+   "rect": [
+    20,
+    11087,
+    216,
+    25
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Read the letter",
+   "b": "\u2192",
+   "rect": [
+    20,
+    11087,
+    9,
+    11
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Read the letter",
+   "b": "RSS feed",
+   "rect": [
+    20,
+    11087,
+    121,
+    25
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Writing",
+   "rect": [
+    20,
+    11488,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Field guides",
+   "rect": [
+    20,
+    11488,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    20,
+    11488,
+    127,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "\u251c\u2500",
+   "rect": [
+    20,
+    11488,
+    16,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Agents & integrationsAgents & ",
+   "rect": [
+    20,
+    11488,
+    103,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Agents & integrations",
+   "rect": [
+    20,
+    11488,
+    91,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Writing",
+   "rect": [
+    20,
+    11488,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Field guides",
+   "rect": [
+    20,
+    11488,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    20,
+    11488,
+    127,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "\u251c\u2500",
+   "rect": [
+    20,
+    11488,
+    16,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Agents & integrationsAgents & ",
+   "rect": [
+    20,
+    11488,
+    103,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Agents & integrations",
+   "rect": [
+    20,
+    11488,
+    91,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    23,
+    11491,
+    19,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    23,
+    11491,
+    19,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    23,
+    11491,
+    19,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "\u251c\u2500",
+   "rect": [
+    23,
+    11491,
+    12,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    23,
+    11491,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    23,
+    11491,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "\u251c\u2500",
+   "rect": [
+    23,
+    11491,
+    5,
+    4
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    38,
+    11491,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    38,
+    11491,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    23,
+    11499,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "\u251c\u2500",
+   "rect": [
+    23,
+    11499,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    31,
+    11499,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "\u251c\u2500",
+   "rect": [
+    31,
+    11499,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    38,
+    11499,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    23,
+    11506,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    23,
+    11506,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "\u251c\u2500",
+   "rect": [
+    23,
+    11506,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    38,
+    11506,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    38,
+    11506,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    11496,
+    90,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    11496,
+    90,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    56,
+    11496,
+    90,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Agents & integrationsAgents & ",
+   "rect": [
+    56,
+    11496,
+    90,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Agents & integrations",
+   "rect": [
+    56,
+    11496,
+    78,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    11496,
+    36,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    11496,
+    36,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    56,
+    11496,
+    36,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Agents & integrationsAgents & ",
+   "rect": [
+    56,
+    11496,
+    36,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Agents & integrations",
+   "rect": [
+    56,
+    11496,
+    36,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    56,
+    11496,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    56,
+    11496,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    56,
+    11496,
+    8,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrationsAgents & ",
+   "rect": [
+    56,
+    11496,
+    8,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrations",
+   "rect": [
+    56,
+    11496,
+    8,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    66,
+    11499,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    66,
+    11499,
+    6,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrationsAgents & ",
+   "rect": [
+    66,
+    11499,
+    6,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrations",
+   "rect": [
+    66,
+    11499,
+    6,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    78,
+    11499,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    78,
+    11499,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrationsAgents & ",
+   "rect": [
+    78,
+    11499,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrations",
+   "rect": [
+    78,
+    11499,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    86,
+    11496,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    86,
+    11496,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    86,
+    11496,
+    6,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrationsAgents & ",
+   "rect": [
+    86,
+    11496,
+    6,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrations",
+   "rect": [
+    86,
+    11496,
+    6,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    94,
+    11496,
+    52,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    94,
+    11496,
+    52,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    94,
+    11496,
+    52,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Agents & integrationsAgents & ",
+   "rect": [
+    94,
+    11496,
+    52,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Agents & integrations",
+   "rect": [
+    94,
+    11496,
+    41,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    94,
+    11496,
+    7,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    94,
+    11496,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    94,
+    11496,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrationsAgents & ",
+   "rect": [
+    94,
+    11496,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrations",
+   "rect": [
+    94,
+    11496,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    103,
+    11499,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    103,
+    11499,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrationsAgents & ",
+   "rect": [
+    103,
+    11499,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrations",
+   "rect": [
+    103,
+    11499,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    111,
+    11499,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    111,
+    11499,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrationsAgents & ",
+   "rect": [
+    111,
+    11499,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrations",
+   "rect": [
+    111,
+    11499,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    119,
+    11499,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    119,
+    11499,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrationsAgents & ",
+   "rect": [
+    119,
+    11499,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrations",
+   "rect": [
+    119,
+    11499,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    134,
+    11497,
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    134,
+    11497,
+    5,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrationsAgents & ",
+   "rect": [
+    134,
+    11497,
+    5,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    139,
+    11499,
+    7,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    139,
+    11499,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrationsAgents & ",
+   "rect": [
+    139,
+    11499,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Writing",
+   "rect": [
+    338,
+    11481,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Field guides",
+   "rect": [
+    338,
+    11481,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Writing",
+   "b": "\u251c\u2500Cloud attack pathsCloud atta",
+   "rect": [
+    20,
+    11461,
+    155,
+    18
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Writing",
+   "b": "Cloud attack pathsCloud attack",
+   "rect": [
+    20,
+    11461,
+    131,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Writing",
+   "b": "Cloud attack paths",
+   "rect": [
+    20,
+    11461,
+    91,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Writing",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    20,
+    11461,
+    155,
+    21
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Writing",
+   "b": "\u251c\u2500",
+   "rect": [
+    20,
+    11461,
+    16,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Writing",
+   "b": "Agents & integrationsAgents & ",
+   "rect": [
+    20,
+    11461,
+    131,
+    18
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Writing",
+   "b": "Agents & integrations",
+   "rect": [
+    20,
+    11461,
+    91,
+    16
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Field guides",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    20,
+    11501,
+    155,
+    23
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Field guides",
+   "b": "\u251c\u2500",
+   "rect": [
+    20,
+    11501,
+    16,
+    11
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Field guides",
+   "b": "Agents & integrationsAgents & ",
+   "rect": [
+    20,
+    11501,
+    131,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Field guides",
+   "b": "Agents & integrations",
+   "rect": [
+    20,
+    11501,
+    91,
+    18
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Field guides",
+   "b": "\u2514\u2500Sample reportSample report",
+   "rect": [
+    20,
+    11501,
+    155,
+    16
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Field guides",
+   "b": "\u2514\u2500",
+   "rect": [
+    20,
+    11501,
+    16,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Field guides",
+   "b": "Sample reportSample report",
+   "rect": [
+    20,
+    11501,
+    99,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Field guides",
+   "b": "Sample report",
+   "rect": [
+    20,
+    11501,
+    99,
+    11
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "How it works",
+   "b": "\u2514\u2500Sample reportSample report",
+   "rect": [
+    20,
+    11540,
+    155,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "How it works",
+   "b": "\u2514\u2500",
+   "rect": [
+    20,
+    11540,
+    16,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "How it works",
+   "b": "Sample reportSample report",
+   "rect": [
+    20,
+    11540,
+    99,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "About",
+   "b": "\u251c\u2500Field guidesField guides",
+   "rect": [
+    20,
+    11579,
+    155,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "About",
+   "b": "\u251c\u2500AboutAbout",
+   "rect": [
+    20,
+    11579,
+    155,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform status",
+   "b": "\u251c\u2500Field guidesField guides",
+   "rect": [
+    20,
+    11618,
+    155,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform status",
+   "b": "\u251c\u2500",
+   "rect": [
+    20,
+    11618,
+    16,
+    16
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform status",
+   "b": "Field guidesField guides",
+   "rect": [
+    20,
+    11618,
+    91,
+    16
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform status",
+   "b": "Field guides",
+   "rect": [
+    20,
+    11618,
+    91,
+    14
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform status",
+   "b": "\u251c\u2500WritingWriting",
+   "rect": [
+    20,
+    11618,
+    155,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform status",
+   "b": "\u251c\u2500",
+   "rect": [
+    20,
+    11618,
+    16,
+    17
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform status",
+   "b": "WritingWriting",
+   "rect": [
+    20,
+    11618,
+    53,
+    17
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform status",
+   "b": "Writing",
+   "rect": [
+    20,
+    11618,
+    53,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform status",
+   "b": "\u251c\u2500AboutAbout",
+   "rect": [
+    20,
+    11618,
+    155,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform status",
+   "b": "AboutAbout",
+   "rect": [
+    20,
+    11618,
+    38,
+    16
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform status",
+   "b": "About",
+   "rect": [
+    20,
+    11618,
+    38,
+    14
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform status",
+   "b": "\u251c\u2500Platform statusPlatform stat",
+   "rect": [
+    20,
+    11618,
+    155,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform status",
+   "b": "Platform statusPlatform status",
+   "rect": [
+    20,
+    11618,
+    114,
+    17
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform status",
+   "b": "Platform status",
+   "rect": [
+    20,
+    11618,
+    114,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request access \u2192",
+   "b": "\u2514\u2500ContactContact",
+   "rect": [
+    20,
+    11698,
+    155,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request access \u2192",
+   "b": "\u2514\u2500",
+   "rect": [
+    20,
+    11698,
+    16,
+    12
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request access \u2192",
+   "b": "ContactContact",
+   "rect": [
+    20,
+    11698,
+    53,
+    12
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request access \u2192",
+   "b": "Contact",
+   "rect": [
+    20,
+    11698,
+    53,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Read the letter",
+   "b": "\u251c\u2500Request accessRequest access",
+   "rect": [
+    20,
+    11759,
+    155,
+    25
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Read the letter",
+   "b": "\u251c\u2500",
+   "rect": [
+    20,
+    11759,
+    16,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Read the letter",
+   "b": "Request accessRequest access",
+   "rect": [
+    20,
+    11759,
+    106,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Read the letter",
+   "b": "Request access",
+   "rect": [
+    20,
+    11759,
+    106,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Read the letter",
+   "b": "\u251c\u2500Email the founderEmail the f",
+   "rect": [
+    20,
+    11759,
+    155,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Writing",
+   "rect": [
+    20,
+    11802,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Field guides",
+   "rect": [
+    20,
+    11802,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "\u251c\u2500Email the founderEmail the f",
+   "rect": [
+    20,
+    11802,
+    127,
+    24
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "\u251c\u2500",
+   "rect": [
+    20,
+    11802,
+    16,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Email the founderEmail the fou",
+   "rect": [
+    20,
+    11802,
+    103,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Email the founder",
+   "rect": [
+    20,
+    11802,
+    103,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Writing",
+   "rect": [
+    20,
+    11802,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Field guides",
+   "rect": [
+    20,
+    11802,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "\u251c\u2500Email the founderEmail the f",
+   "rect": [
+    20,
+    11802,
+    127,
+    24
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "\u251c\u2500",
+   "rect": [
+    20,
+    11802,
+    16,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Email the founderEmail the fou",
+   "rect": [
+    20,
+    11802,
+    103,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Email the founder",
+   "rect": [
+    20,
+    11802,
+    103,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    23,
+    11805,
+    19,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    23,
+    11805,
+    19,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "\u251c\u2500Email the founderEmail the f",
+   "rect": [
+    23,
+    11805,
+    19,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "\u251c\u2500",
+   "rect": [
+    23,
+    11805,
+    12,
+    18
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    23,
+    11805,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "\u251c\u2500Email the founderEmail the f",
+   "rect": [
+    23,
+    11805,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "\u251c\u2500",
+   "rect": [
+    23,
+    11805,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    38,
+    11805,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "\u251c\u2500Email the founderEmail the f",
+   "rect": [
+    38,
+    11805,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "\u251c\u2500Email the founderEmail the f",
+   "rect": [
+    23,
+    11813,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "\u251c\u2500",
+   "rect": [
+    23,
+    11813,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "\u251c\u2500Email the founderEmail the f",
+   "rect": [
+    31,
+    11813,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "\u251c\u2500",
+   "rect": [
+    31,
+    11813,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "\u251c\u2500Email the founderEmail the f",
+   "rect": [
+    38,
+    11813,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    23,
+    11820,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "\u251c\u2500Email the founderEmail the f",
+   "rect": [
+    23,
+    11820,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    38,
+    11820,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "\u251c\u2500Email the founderEmail the f",
+   "rect": [
+    38,
+    11820,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    11810,
+    90,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    11810,
+    90,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "\u251c\u2500Email the founderEmail the f",
+   "rect": [
+    56,
+    11810,
+    90,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Email the founderEmail the fou",
+   "rect": [
+    56,
+    11810,
+    90,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Email the founder",
+   "rect": [
+    56,
+    11810,
+    90,
+    11
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    11810,
+    36,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    11810,
+    36,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "\u251c\u2500Email the founderEmail the f",
+   "rect": [
+    56,
+    11810,
+    36,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Email the founderEmail the fou",
+   "rect": [
+    56,
+    11810,
+    36,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Email the founder",
+   "rect": [
+    56,
+    11810,
+    36,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    56,
+    11810,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    56,
+    11810,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "\u251c\u2500Email the founderEmail the f",
+   "rect": [
+    56,
+    11810,
+    8,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Email the founderEmail the fou",
+   "rect": [
+    56,
+    11810,
+    8,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Email the founder",
+   "rect": [
+    56,
+    11810,
+    8,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    66,
+    11813,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "\u251c\u2500Email the founderEmail the f",
+   "rect": [
+    66,
+    11813,
+    6,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Email the founderEmail the fou",
+   "rect": [
+    66,
+    11813,
+    6,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Email the founder",
+   "rect": [
+    66,
+    11813,
+    6,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    78,
+    11813,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "\u251c\u2500Email the founderEmail the f",
+   "rect": [
+    78,
+    11813,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Email the founderEmail the fou",
+   "rect": [
+    78,
+    11813,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Email the founder",
+   "rect": [
+    78,
+    11813,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    86,
+    11810,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    86,
+    11810,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "\u251c\u2500Email the founderEmail the f",
+   "rect": [
+    86,
+    11810,
+    6,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Email the founderEmail the fou",
+   "rect": [
+    86,
+    11810,
+    6,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Email the founder",
+   "rect": [
+    86,
+    11810,
+    6,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    94,
+    11810,
+    52,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    94,
+    11810,
+    52,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "\u251c\u2500Email the founderEmail the f",
+   "rect": [
+    94,
+    11810,
+    52,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Email the founderEmail the fou",
+   "rect": [
+    94,
+    11810,
+    52,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Email the founder",
+   "rect": [
+    94,
+    11810,
+    52,
+    11
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    94,
+    11810,
+    7,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    94,
+    11810,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "\u251c\u2500Email the founderEmail the f",
+   "rect": [
+    94,
+    11810,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Email the founderEmail the fou",
+   "rect": [
+    94,
+    11810,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Email the founder",
+   "rect": [
+    94,
+    11810,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    103,
+    11813,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "\u251c\u2500Email the founderEmail the f",
+   "rect": [
+    103,
+    11813,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Email the founderEmail the fou",
+   "rect": [
+    103,
+    11813,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Email the founder",
+   "rect": [
+    103,
+    11813,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    111,
+    11813,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "\u251c\u2500Email the founderEmail the f",
+   "rect": [
+    111,
+    11813,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Email the founderEmail the fou",
+   "rect": [
+    111,
+    11813,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Email the founder",
+   "rect": [
+    111,
+    11813,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    119,
+    11813,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "\u251c\u2500Email the founderEmail the f",
+   "rect": [
+    119,
+    11813,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Email the founderEmail the fou",
+   "rect": [
+    119,
+    11813,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Email the founder",
+   "rect": [
+    119,
+    11813,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    134,
+    11811,
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "\u251c\u2500Email the founderEmail the f",
+   "rect": [
+    134,
+    11811,
+    5,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Email the founderEmail the fou",
+   "rect": [
+    134,
+    11811,
+    5,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Email the founder",
+   "rect": [
+    134,
+    11811,
+    5,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    139,
+    11813,
+    7,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "\u251c\u2500Email the founderEmail the f",
+   "rect": [
+    139,
+    11813,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Email the founderEmail the fou",
+   "rect": [
+    139,
+    11813,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Email the founder",
+   "rect": [
+    139,
+    11813,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Writing",
+   "rect": [
+    338,
+    11795,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Field guides",
+   "rect": [
+    338,
+    11795,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Writing",
+   "b": "\u251c\u2500Request accessRequest access",
+   "rect": [
+    20,
+    11775,
+    155,
+    25
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Writing",
+   "b": "\u251c\u2500",
+   "rect": [
+    20,
+    11775,
+    16,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Writing",
+   "b": "Request accessRequest access",
+   "rect": [
+    20,
+    11775,
+    106,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Writing",
+   "b": "Request access",
+   "rect": [
+    20,
+    11775,
+    106,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Writing",
+   "b": "\u251c\u2500Email the founderEmail the f",
+   "rect": [
+    20,
+    11775,
+    155,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Writing",
+   "b": "\u251c\u2500",
+   "rect": [
+    20,
+    11775,
+    16,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Writing",
+   "b": "Email the founderEmail the fou",
+   "rect": [
+    20,
+    11775,
+    129,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Writing",
+   "b": "Email the founder",
+   "rect": [
+    20,
+    11775,
+    129,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Field guides",
+   "b": "\u251c\u2500Email the founderEmail the f",
+   "rect": [
+    20,
+    11815,
+    155,
+    12
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Field guides",
+   "b": "\u251c\u2500",
+   "rect": [
+    20,
+    11815,
+    16,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Field guides",
+   "b": "Email the founderEmail the fou",
+   "rect": [
+    20,
+    11815,
+    129,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Field guides",
+   "b": "Email the founder",
+   "rect": [
+    20,
+    11815,
+    129,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Field guides",
+   "b": "\u2514\u2500GitHubGitHub",
+   "rect": [
+    20,
+    11815,
+    155,
+    25
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Field guides",
+   "b": "\u2514\u2500",
+   "rect": [
+    20,
+    11815,
+    16,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Field guides",
+   "b": "GitHubGitHub",
+   "rect": [
+    20,
+    11815,
+    46,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Field guides",
+   "b": "GitHub",
+   "rect": [
+    20,
+    11815,
+    46,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform status",
+   "b": "\u251c\u2500 GitHub\u2192",
+   "rect": [
+    20,
+    11932,
+    107,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform status",
+   "b": "\u251c\u2500",
+   "rect": [
+    20,
+    11932,
+    20,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform status",
+   "b": "\u2514\u2500 amine@harchcorp.com\u2192",
+   "rect": [
+    20,
+    11932,
+    219,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform status",
+   "b": "\u2514\u2500",
+   "rect": [
+    20,
+    11932,
+    20,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Read the letter",
+   "b": "ChatGPT \u2197",
+   "rect": [
+    20,
+    12073,
+    111,
+    16
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Read the letter",
+   "b": "\u2197",
+   "rect": [
+    20,
+    12073,
+    9,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Read the letter",
+   "b": "Claude \u2197",
+   "rect": [
+    20,
+    12073,
+    102,
+    16
+   ]
+  }
+ ]
+}

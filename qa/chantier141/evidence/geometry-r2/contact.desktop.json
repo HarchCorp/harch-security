@@ -1,0 +1,267 @@
+{
+ "route": "/contact",
+ "viewport": "desktop",
+ "status": 200,
+ "issues": [
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "INPUT",
+   "rect": [
+    120,
+    736,
+    90,
+    21
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "INPUT",
+   "rect": [
+    120,
+    736,
+    90,
+    21
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "INPUT",
+   "rect": [
+    156,
+    744,
+    89,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "INPUT",
+   "rect": [
+    156,
+    744,
+    35,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "INPUT",
+   "rect": [
+    156,
+    744,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "INPUT",
+   "rect": [
+    166,
+    747,
+    6,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "INPUT",
+   "rect": [
+    178,
+    747,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "INPUT",
+   "rect": [
+    186,
+    744,
+    6,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "INPUT",
+   "rect": [
+    194,
+    744,
+    52,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "INPUT",
+   "rect": [
+    194,
+    744,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "INPUT",
+   "rect": [
+    203,
+    747,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "INPUT",
+   "rect": [
+    211,
+    747,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "INPUT",
+   "rect": [
+    219,
+    747,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "INPUT",
+   "rect": [
+    234,
+    745,
+    5,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "INPUT",
+   "rect": [
+    239,
+    747,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "INPUT",
+   "rect": [
+    454,
+    729,
+    91,
+    27
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "INPUT",
+   "rect": [
+    544,
+    746,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "INPUT",
+   "rect": [
+    571,
+    729,
+    121,
+    27
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "INPUT",
+   "rect": [
+    669,
+    746,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "INPUT",
+   "rect": [
+    696,
+    729,
+    78,
+    27
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "amine@harchcorp.com",
+   "rect": [
+    1016,
+    739,
+    83,
+    12
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "what actually exists today",
+   "b": "how to evaluate any vendor \u2014 u",
+   "rect": [
+    884,
+    1153,
+    262,
+    15
+   ]
+  }
+ ]
+}

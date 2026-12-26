@@ -1,0 +1,482 @@
+{
+ "route": "/platform/code-review",
+ "viewport": "narrow",
+ "meta": {
+  "status": 200,
+  "console": [],
+  "pageerrors": [],
+  "requestfailed": []
+ },
+ "doc": {
+  "h": 14264,
+  "w": 320,
+  "title": "Continuous code review \u2014 Harch Security"
+ },
+ "sections": [
+  {
+   "i": 0,
+   "tag": "section",
+   "y": 65,
+   "h": 1346,
+   "w": 320,
+   "heading": "Caught before it merges.",
+   "cls": "bg-paper hairline-b relative overflow-hidden"
+  },
+  {
+   "i": 1,
+   "tag": "section",
+   "y": 1411,
+   "h": 3819,
+   "w": 320,
+   "heading": "One pull request,held stop by stop.",
+   "cls": "bg-paper-2 hairline-b"
+  },
+  {
+   "i": 2,
+   "tag": "section",
+   "y": 2030,
+   "h": 1558,
+   "w": 280,
+   "heading": "Every merge, checked.",
+   "cls": "scroll-mt-24"
+  },
+  {
+   "i": 3,
+   "tag": "section",
+   "y": 3652,
+   "h": 713,
+   "w": 280,
+   "heading": "The comment on the line.",
+   "cls": "scroll-mt-24"
+  },
+  {
+   "i": 4,
+   "tag": "section",
+   "y": 4428,
+   "h": 728,
+   "w": 280,
+   "heading": "Held until fixed.",
+   "cls": "scroll-mt-24"
+  },
+  {
+   "i": 5,
+   "tag": "section",
+   "y": 5230,
+   "h": 812,
+   "w": 320,
+   "heading": "On open. On every push.On the exact line.",
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 6,
+   "tag": "section",
+   "y": 6041,
+   "h": 1402,
+   "w": 320,
+   "heading": "A finding,not just a comment.",
+   "cls": "bg-paper-2 hairline-b"
+  },
+  {
+   "i": 7,
+   "tag": "section",
+   "y": 7508,
+   "h": 1339,
+   "w": 320,
+   "heading": "Your coding agents write code too.The same rules, applied to what they install.",
+   "cls": "night bg-night bg-grid-night hairline-b-0"
+  },
+  {
+   "i": 8,
+   "tag": "section",
+   "y": 8910,
+   "h": 766,
+   "w": 320,
+   "heading": "Outside, inside, at every merge \u2014 and across the estate.",
+   "cls": "bg-paper-2 hairline-b"
+  },
+  {
+   "i": 9,
+   "tag": "section",
+   "y": 9676,
+   "h": 1280,
+   "w": 320,
+   "heading": "Read the field guides.The method behind the rules.",
+   "cls": "bg-paper-2 hairline-b"
+  },
+  {
+   "i": 10,
+   "tag": "section",
+   "y": 10956,
+   "h": 496,
+   "w": 320,
+   "heading": "The honest answers.",
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 11,
+   "tag": "section",
+   "y": 11516,
+   "h": 649,
+   "w": 320,
+   "heading": "Hold the merge until it's fixed.Not in next quarter's audit.",
+   "cls": "night bg-night relative overflow-hidden"
+  }
+ ],
+ "geometry": [
+  {
+   "kind": "text-overlap-text",
+   "a": "03 / Research",
+   "b": "Every pull request, read as it opens and",
+   "rect": [
+    20,
+    202,
+    280,
+    11
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "For startups",
+   "rect": [
+    20,
+    19,
+    127,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "For startups",
+   "rect": [
+    20,
+    19,
+    127,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "For startups",
+   "rect": [
+    23,
+    22,
+    19,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "For startups",
+   "rect": [
+    23,
+    22,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "For startups",
+   "rect": [
+    38,
+    22,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "For startups",
+   "rect": [
+    23,
+    30,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "For startups",
+   "rect": [
+    31,
+    30,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "For startups",
+   "rect": [
+    38,
+    30,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "For startups",
+   "rect": [
+    23,
+    37,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "For startups",
+   "rect": [
+    38,
+    37,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "For startups",
+   "rect": [
+    56,
+    27,
+    90,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "For startups",
+   "rect": [
+    56,
+    27,
+    36,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "For startups",
+   "rect": [
+    56,
+    27,
+    8,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "For startups",
+   "rect": [
+    66,
+    30,
+    6,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "For startups",
+   "rect": [
+    78,
+    30,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "For startups",
+   "rect": [
+    86,
+    27,
+    6,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "For startups",
+   "rect": [
+    94,
+    27,
+    52,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "For startups",
+   "rect": [
+    94,
+    27,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "For startups",
+   "rect": [
+    103,
+    30,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "For startups",
+   "rect": [
+    111,
+    30,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "For startups",
+   "rect": [
+    119,
+    30,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "For startups",
+   "rect": [
+    134,
+    28,
+    5,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "For startups",
+   "rect": [
+    139,
+    30,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "For startups",
+   "rect": [
+    268,
+    12,
+    32,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Field guides",
+   "b": "Request access",
+   "rect": [
+    20,
+    308,
+    151,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "How it works",
+   "b": "Request access",
+   "rect": [
+    20,
+    347,
+    151,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "About",
+   "b": "See how it works",
+   "rect": [
+    20,
+    386,
+    157,
+    24
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform status",
+   "b": "See how it works",
+   "rect": [
+    20,
+    425,
+    157,
+    24
+   ]
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Black-box pentest",
+   "dx": -110,
+   "dy": 21
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "White-box analysis",
+   "dx": -110,
+   "dy": 21
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Cloud attack paths",
+   "dx": -110,
+   "dy": 21
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "FIELD GUIDE / OPERATING ",
+   "dx": 18,
+   "dy": 129
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "FIELD GUIDE / METHODOLOG",
+   "dx": 18,
+   "dy": 120
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "NOTES FROM THE LAB / SUP",
+   "dx": 10,
+   "dy": 128
+  }
+ ]
+}

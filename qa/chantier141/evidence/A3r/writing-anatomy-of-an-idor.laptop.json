@@ -1,0 +1,81 @@
+{
+ "route": "/writing/anatomy-of-an-idor",
+ "viewport": "laptop",
+ "meta": {
+  "status": 200,
+  "console": [],
+  "pageerrors": [],
+  "requestfailed": []
+ },
+ "doc": {
+  "h": 9629,
+  "w": 1280,
+  "title": "Anatomy of an IDOR: the vulnerability that hides in plain URLs. \u2014 Harch Security"
+ },
+ "sections": [
+  {
+   "i": 0,
+   "tag": "section",
+   "y": 601,
+   "h": 501,
+   "w": 672,
+   "heading": null,
+   "cls": "tldr not-prose"
+  }
+ ],
+ "geometry": [
+  {
+   "kind": "clipped-text-x",
+   "text": "Anatomy of an IDOR: the vulnerability th",
+   "scrollW": 441,
+   "clientW": 370,
+   "rect": [
+    845,
+    214,
+    370,
+    19
+   ]
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "SSRF: the door that open",
+   "dx": 328,
+   "dy": -0.0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Dependency confusionWhen",
+   "dx": 328,
+   "dy": -0.0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Harch black-box testingH",
+   "dx": 328,
+   "dy": -0.0
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Harch Security \u2014 the writing",
+   "fs": 9
+  }
+ ]
+}

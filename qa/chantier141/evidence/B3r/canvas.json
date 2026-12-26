@@ -1,0 +1,508 @@
+[
+ {
+  "route": "/",
+  "vp": "desktop",
+  "reduce": false,
+  "docH": 10509,
+  "canvases": [
+   {
+    "i": 0,
+    "x": 0,
+    "y": 0,
+    "w": 518,
+    "h": 40,
+    "visible": true,
+    "cls": "pointer-events-none absolute inset-0 ",
+    "changed_px": 2922,
+    "total_px": 20760,
+    "changed_pct": 14.075,
+    "verdict": "ANIMATING",
+    "shots": [
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/home.desktop.cv0a.png",
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/home.desktop.cv0b.png"
+    ]
+   },
+   {
+    "i": 1,
+    "x": 922,
+    "y": 0,
+    "w": 518,
+    "h": 40,
+    "visible": true,
+    "cls": "pointer-events-none absolute inset-0 ",
+    "changed_px": 922,
+    "total_px": 20760,
+    "changed_pct": 4.441,
+    "verdict": "ANIMATING",
+    "shots": [
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/home.desktop.cv1a.png",
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/home.desktop.cv1b.png"
+    ]
+   },
+   {
+    "i": 2,
+    "x": 0,
+    "y": 105,
+    "w": 1440,
+    "h": 1166,
+    "visible": true,
+    "cls": "pointer-events-none absolute inset-0 ",
+    "changed_px": 1827,
+    "total_px": 1679040,
+    "changed_pct": 0.109,
+    "verdict": "ANIMATING",
+    "shots": [
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/home.desktop.cv2a.png",
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/home.desktop.cv2b.png"
+    ]
+   }
+  ]
+ },
+ {
+  "route": "/",
+  "vp": "desktop",
+  "reduce": true,
+  "docH": 10509,
+  "canvases": [
+   {
+    "i": 0,
+    "x": 0,
+    "y": 0,
+    "w": 518,
+    "h": 40,
+    "visible": true,
+    "cls": "pointer-events-none absolute inset-0 ",
+    "changed_px": 0,
+    "total_px": 20760,
+    "changed_pct": 0.0,
+    "verdict": "STATIC",
+    "shots": [
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/home.desktop-rm.cv0a.png",
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/home.desktop-rm.cv0b.png"
+    ]
+   },
+   {
+    "i": 1,
+    "x": 922,
+    "y": 0,
+    "w": 518,
+    "h": 40,
+    "visible": true,
+    "cls": "pointer-events-none absolute inset-0 ",
+    "changed_px": 0,
+    "total_px": 20760,
+    "changed_pct": 0.0,
+    "verdict": "STATIC",
+    "shots": [
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/home.desktop-rm.cv1a.png",
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/home.desktop-rm.cv1b.png"
+    ]
+   },
+   {
+    "i": 2,
+    "x": 0,
+    "y": 105,
+    "w": 1440,
+    "h": 1166,
+    "visible": true,
+    "cls": "pointer-events-none absolute inset-0 ",
+    "changed_px": 0,
+    "total_px": 1679040,
+    "changed_pct": 0.0,
+    "verdict": "STATIC",
+    "shots": [
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/home.desktop-rm.cv2a.png",
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/home.desktop-rm.cv2b.png"
+    ]
+   }
+  ]
+ },
+ {
+  "route": "/solutions",
+  "vp": "desktop",
+  "reduce": false,
+  "docH": 4247,
+  "canvases": [
+   {
+    "i": 0,
+    "x": 0,
+    "y": 2592,
+    "w": 1440,
+    "h": 487,
+    "visible": true,
+    "cls": "pointer-events-none absolute inset-0 h-f",
+    "changed_px": 2108,
+    "total_px": 704160,
+    "changed_pct": 0.299,
+    "verdict": "ANIMATING",
+    "shots": [
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/solutions.desktop.cv0a.png",
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/solutions.desktop.cv0b.png"
+    ]
+   }
+  ]
+ },
+ {
+  "route": "/solutions/startups",
+  "vp": "desktop",
+  "reduce": false,
+  "docH": 6495,
+  "canvases": [
+   {
+    "i": 0,
+    "x": 789,
+    "y": 505,
+    "w": 530,
+    "h": 258,
+    "visible": true,
+    "cls": "pointer-events-none absolute inset-0 h-f",
+    "changed_px": 3376,
+    "total_px": 137529,
+    "changed_pct": 2.455,
+    "verdict": "ANIMATING",
+    "shots": [
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/solutions-startups.desktop.cv0a.png",
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/solutions-startups.desktop.cv0b.png"
+    ]
+   },
+   {
+    "i": 1,
+    "x": 0,
+    "y": 4788,
+    "w": 1440,
+    "h": 539,
+    "visible": true,
+    "cls": "pointer-events-none absolute inset-0 h-f",
+    "changed_px": 2366,
+    "total_px": 777600,
+    "changed_pct": 0.304,
+    "verdict": "ANIMATING",
+    "shots": [
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/solutions-startups.desktop.cv1a.png",
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/solutions-startups.desktop.cv1b.png"
+    ]
+   }
+  ]
+ },
+ {
+  "route": "/solutions/security-teams",
+  "vp": "desktop",
+  "reduce": false,
+  "docH": 6593,
+  "canvases": [
+   {
+    "i": 0,
+    "x": 789,
+    "y": 475,
+    "w": 530,
+    "h": 258,
+    "visible": true,
+    "cls": "pointer-events-none absolute inset-0 h-f",
+    "changed_px": 3288,
+    "total_px": 137529,
+    "changed_pct": 2.391,
+    "verdict": "ANIMATING",
+    "shots": [
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/solutions-security-teams.desktop.cv0a.png",
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/solutions-security-teams.desktop.cv0b.png"
+    ]
+   },
+   {
+    "i": 1,
+    "x": 0,
+    "y": 4886,
+    "w": 1440,
+    "h": 539,
+    "visible": true,
+    "cls": "pointer-events-none absolute inset-0 h-f",
+    "changed_px": 2377,
+    "total_px": 776160,
+    "changed_pct": 0.306,
+    "verdict": "ANIMATING",
+    "shots": [
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/solutions-security-teams.desktop.cv1a.png",
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/solutions-security-teams.desktop.cv1b.png"
+    ]
+   }
+  ]
+ },
+ {
+  "route": "/solutions/engineering-teams",
+  "vp": "desktop",
+  "reduce": false,
+  "docH": 6311,
+  "canvases": [
+   {
+    "i": 0,
+    "x": 789,
+    "y": 456,
+    "w": 530,
+    "h": 258,
+    "visible": true,
+    "cls": "pointer-events-none absolute inset-0 h-f",
+    "changed_px": 2370,
+    "total_px": 137529,
+    "changed_pct": 1.723,
+    "verdict": "ANIMATING",
+    "shots": [
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/solutions-engineering-teams.desktop.cv0a.png",
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/solutions-engineering-teams.desktop.cv0b.png"
+    ]
+   },
+   {
+    "i": 1,
+    "x": 0,
+    "y": 4603,
+    "w": 1440,
+    "h": 539,
+    "visible": true,
+    "cls": "pointer-events-none absolute inset-0 h-f",
+    "changed_px": 2438,
+    "total_px": 777600,
+    "changed_pct": 0.314,
+    "verdict": "ANIMATING",
+    "shots": [
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/solutions-engineering-teams.desktop.cv1a.png",
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/solutions-engineering-teams.desktop.cv1b.png"
+    ]
+   }
+  ]
+ },
+ {
+  "route": "/solutions/enterprise",
+  "vp": "desktop",
+  "reduce": false,
+  "docH": 7954,
+  "canvases": [
+   {
+    "i": 0,
+    "x": 789,
+    "y": 521,
+    "w": 530,
+    "h": 258,
+    "visible": true,
+    "cls": "pointer-events-none absolute inset-0 h-f",
+    "changed_px": 1298,
+    "total_px": 137529,
+    "changed_pct": 0.944,
+    "verdict": "ANIMATING",
+    "shots": [
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/solutions-enterprise.desktop.cv0a.png",
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/solutions-enterprise.desktop.cv0b.png"
+    ]
+   },
+   {
+    "i": 1,
+    "x": 0,
+    "y": 6247,
+    "w": 1440,
+    "h": 539,
+    "visible": true,
+    "cls": "pointer-events-none absolute inset-0 h-f",
+    "changed_px": 2347,
+    "total_px": 776160,
+    "changed_pct": 0.302,
+    "verdict": "ANIMATING",
+    "shots": [
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/solutions-enterprise.desktop.cv1a.png",
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/solutions-enterprise.desktop.cv1b.png"
+    ]
+   }
+  ]
+ },
+ {
+  "route": "/solutions/enterprise",
+  "vp": "desktop",
+  "reduce": true,
+  "docH": 7954,
+  "canvases": [
+   {
+    "i": 0,
+    "x": 789,
+    "y": 521,
+    "w": 530,
+    "h": 258,
+    "visible": true,
+    "cls": "pointer-events-none absolute inset-0 h-f",
+    "changed_px": 0,
+    "total_px": 137529,
+    "changed_pct": 0.0,
+    "verdict": "STATIC",
+    "shots": [
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/solutions-enterprise.desktop-rm.cv0a.png",
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/solutions-enterprise.desktop-rm.cv0b.png"
+    ]
+   },
+   {
+    "i": 1,
+    "x": 0,
+    "y": 6247,
+    "w": 1440,
+    "h": 539,
+    "visible": true,
+    "cls": "pointer-events-none absolute inset-0 h-f",
+    "changed_px": 0,
+    "total_px": 776160,
+    "changed_pct": 0.0,
+    "verdict": "STATIC",
+    "shots": [
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/solutions-enterprise.desktop-rm.cv1a.png",
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/solutions-enterprise.desktop-rm.cv1b.png"
+    ]
+   }
+  ]
+ },
+ {
+  "route": "/how-it-works",
+  "vp": "desktop",
+  "reduce": false,
+  "docH": 10086,
+  "canvases": [
+   {
+    "i": 0,
+    "x": 0,
+    "y": 8327,
+    "w": 1440,
+    "h": 591,
+    "visible": true,
+    "cls": "pointer-events-none absolute inset-0 h-f",
+    "changed_px": 2614,
+    "total_px": 852480,
+    "changed_pct": 0.307,
+    "verdict": "ANIMATING",
+    "shots": [
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/how-it-works.desktop.cv0a.png",
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/how-it-works.desktop.cv0b.png"
+    ]
+   }
+  ]
+ },
+ {
+  "route": "/report",
+  "vp": "desktop",
+  "reduce": false,
+  "docH": 8566,
+  "canvases": [
+   {
+    "i": 0,
+    "x": 0,
+    "y": 6755,
+    "w": 1440,
+    "h": 643,
+    "visible": true,
+    "cls": "pointer-events-none absolute inset-0 h-f",
+    "changed_px": 2803,
+    "total_px": 927360,
+    "changed_pct": 0.302,
+    "verdict": "ANIMATING",
+    "shots": [
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/report.desktop.cv0a.png",
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/report.desktop.cv0b.png"
+    ]
+   }
+  ]
+ },
+ {
+  "route": "/report",
+  "vp": "desktop",
+  "reduce": true,
+  "docH": 8566,
+  "canvases": [
+   {
+    "i": 0,
+    "x": 0,
+    "y": 6755,
+    "w": 1440,
+    "h": 643,
+    "visible": true,
+    "cls": "pointer-events-none absolute inset-0 h-f",
+    "changed_px": 0,
+    "total_px": 927360,
+    "changed_pct": 0.0,
+    "verdict": "STATIC",
+    "shots": [
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/report.desktop-rm.cv0a.png",
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/report.desktop-rm.cv0b.png"
+    ]
+   }
+  ]
+ },
+ {
+  "route": "/writing",
+  "vp": "desktop",
+  "reduce": false,
+  "docH": 2791,
+  "canvases": []
+ },
+ {
+  "route": "/guides/ai-penetration-testing",
+  "vp": "desktop",
+  "reduce": false,
+  "docH": 12327,
+  "canvases": []
+ },
+ {
+  "route": "/contact",
+  "vp": "desktop",
+  "reduce": false,
+  "docH": 2601,
+  "canvases": []
+ },
+ {
+  "route": "/how-it-works",
+  "vp": "mobile",
+  "reduce": false,
+  "docH": 14208,
+  "canvases": [
+   {
+    "i": 0,
+    "x": 0,
+    "y": 11766,
+    "w": 390,
+    "h": 622,
+    "visible": true,
+    "cls": "pointer-events-none absolute inset-0 h-f",
+    "changed_px": 764,
+    "total_px": 242970,
+    "changed_pct": 0.314,
+    "verdict": "ANIMATING",
+    "shots": [
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/how-it-works.mobile.cv0a.png",
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/how-it-works.mobile.cv0b.png"
+    ]
+   }
+  ]
+ },
+ {
+  "route": "/guides/ai-penetration-testing",
+  "vp": "mobile",
+  "reduce": false,
+  "docH": 18952,
+  "canvases": []
+ },
+ {
+  "route": "/",
+  "vp": "mobile",
+  "reduce": false,
+  "docH": 14509,
+  "canvases": [
+   {
+    "i": 2,
+    "x": 0,
+    "y": 105,
+    "w": 390,
+    "h": 1382,
+    "visible": true,
+    "cls": "pointer-events-none absolute inset-0 ",
+    "changed_px": 175931,
+    "total_px": 539370,
+    "changed_pct": 32.618,
+    "verdict": "ANIMATING",
+    "shots": [
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/home.mobile.cv2a.png",
+     "/home/z/my-project/harch-security/qa/chantier141/evidence/B3r/home.mobile.cv2b.png"
+    ]
+   }
+  ]
+ }
+]

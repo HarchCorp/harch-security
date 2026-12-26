@@ -1,0 +1,354 @@
+{
+ "route": "/platform/white-box",
+ "viewport": "desktop",
+ "status": 200,
+ "issues": [
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Black-box pentest",
+   "dx": -114,
+   "dy": 34
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Continuous code review",
+   "dx": -114,
+   "dy": 34
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Cloud attack paths",
+   "dx": -114,
+   "dy": 34
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Field guide \u00b7 methodolog",
+   "dx": -37,
+   "dy": 90
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Field guide \u00b7 operating ",
+   "dx": -37,
+   "dy": 90
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Field guide \u00b7 cloudCloud",
+   "dx": -37,
+   "dy": 90
+  },
+  {
+   "kind": "font-too-small",
+   "text": "main",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "findable \u00b7 03",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "critical 01 \u00b7 high 01 \u00b7 medium",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Since the last scan",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "New",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Fixed",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Still there",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Came back",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "src/search/orders.ts:88",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "src/api/orders.ts:41",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "middleware/error.ts:19",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Every candidate was replayed b",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "meridian/payments-api",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "introduced in PR #482",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Finding 001 \u00b7 checkout-web",
+   "fs": 9
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "Explore\u2192",
+   "rect": [
+    454,
+    2889,
+    105,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "\u2192",
+   "rect": [
+    454,
+    2889,
+    9,
+    12
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "Explore\u2192",
+   "rect": [
+    544,
+    2906,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "font-too-small",
+   "text": "high \u00b7 8.2",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "reproduced with proof",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "A later run found it open agai",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "How the agent reproduced it",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Illustrative \u2014 Meridian is a f",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "The line",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "01",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "File",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Last changed",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Landed in",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "The change",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "02",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "The hunk",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "The reason",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "The cost",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "The workload",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "03",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Runs on",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Reachable",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Serves",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Where it's declared",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "04",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Resource",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Declared",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Fix lands",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Link the repository and each s",
+   "fs": 9
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "No. SAST flags patterns and ranks them b",
+   "b": "The initial focus is TypeScript/JavaScri",
+   "rect": [
+    606,
+    7791,
+    672,
+    29
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "The initial focus is TypeScript/JavaScri",
+   "b": "No \u2014 white-box is one way in, not a requ",
+   "rect": [
+    606,
+    7859,
+    672,
+    29
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Before an attacker does.",
+   "decor": "canvas",
+   "rect": [
+    443,
+    8221,
+    554,
+    62
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Connect a repository and a live URL ",
+   "decor": "canvas",
+   "rect": [
+    432,
+    8299,
+    576,
+    54
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Pilot cohort 01 \u2014 early 2027 \u00b7 read-",
+   "decor": "canvas",
+   "rect": [
+    120,
+    8474,
+    1200,
+    16
+   ]
+  }
+ ]
+}

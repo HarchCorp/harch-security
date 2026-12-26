@@ -1,0 +1,81 @@
+{
+ "route": "/writing/dependency-confusion",
+ "viewport": "laptop",
+ "meta": {
+  "status": 200,
+  "console": [],
+  "pageerrors": [],
+  "requestfailed": []
+ },
+ "doc": {
+  "h": 8836,
+  "w": 1280,
+  "title": "Dependency confusion: when your package manager trusts a stranger. \u2014 Harch Security"
+ },
+ "sections": [
+  {
+   "i": 0,
+   "tag": "section",
+   "y": 601,
+   "h": 525,
+   "w": 672,
+   "heading": null,
+   "cls": "tldr not-prose"
+  }
+ ],
+ "geometry": [
+  {
+   "kind": "clipped-text-x",
+   "text": "Dependency confusion: when your package ",
+   "scrollW": 462,
+   "clientW": 370,
+   "rect": [
+    845,
+    214,
+    370,
+    19
+   ]
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "SSRF: the door that open",
+   "dx": 328,
+   "dy": -0.0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Anatomy of an IDORTrust ",
+   "dx": 328,
+   "dy": -0.0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Harch code reviewWhere d",
+   "dx": 328,
+   "dy": -0.0
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Harch Security \u2014 the writing",
+   "fs": 9
+  }
+ ]
+}

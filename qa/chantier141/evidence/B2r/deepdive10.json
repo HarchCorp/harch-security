@@ -1,0 +1,136 @@
+{
+ "chips_at_load": [
+  {
+   "t": "New 01",
+   "aria_exp": null,
+   "aria_prs": "false",
+   "cls": "dchip",
+   "x": 692,
+   "y": 1609,
+   "w": 55
+  },
+  {
+   "t": "Fixed 01",
+   "aria_exp": null,
+   "aria_prs": "false",
+   "cls": "dchip",
+   "x": 749,
+   "y": 1609,
+   "w": 66
+  },
+  {
+   "t": "Still there 00",
+   "aria_exp": null,
+   "aria_prs": "false",
+   "cls": "dchip",
+   "x": 817,
+   "y": 1609,
+   "w": 100
+  },
+  {
+   "t": "Came back 01",
+   "aria_exp": null,
+   "aria_prs": "true",
+   "cls": "dchip",
+   "x": 919,
+   "y": 1609,
+   "w": 89
+  },
+  {
+   "t": "Dropped 02",
+   "aria_exp": null,
+   "aria_prs": "false",
+   "cls": "dchip",
+   "x": 1010,
+   "y": 1609,
+   "w": 77
+  }
+ ],
+ "chips_after_each_click": [
+  {
+   "clicked": "New",
+   "chips": [
+    {
+     "t": "New 01",
+     "aria_exp": null,
+     "aria_prs": "true",
+     "cls": "dchip",
+     "x": 692,
+     "y": 1591,
+     "w": 55
+    },
+    {
+     "t": "Fixed 01",
+     "aria_exp": null,
+     "aria_prs": "false",
+     "cls": "dchip",
+     "x": 749,
+     "y": 1591,
+     "w": 66
+    },
+    {
+     "t": "Still there 00",
+     "aria_exp": null,
+     "aria_prs": "false",
+     "cls": "dchip",
+     "x": 817,
+     "y": 1591,
+     "w": 100
+    },
+    {
+     "t": "Came back 01",
+     "aria_exp": null,
+     "aria_prs": "false",
+     "cls": "dchip",
+     "x": 919,
+     "y": 1591,
+     "w": 89
+    },
+    {
+     "t": "Dropped 02",
+     "aria_exp": null,
+     "aria_prs": "false",
+     "cls": "dchip",
+     "x": 1010,
+     "y": 1591,
+     "w": 77
+    }
+   ]
+  },
+  {
+   "clicked": "Fixed",
+   "chips": []
+  },
+  {
+   "clicked": "Still",
+   "error": "Locator.scroll_into_view_if_needed: Timeout 3000ms exceeded.\nCall log:\n  - waiti"
+  },
+  {
+   "clicked": "Came",
+   "error": "Locator.scroll_into_view_if_needed: Timeout 3000ms exceeded.\nCall log:\n  - waiti"
+  },
+  {
+   "clicked": "Dropped",
+   "error": "Locator.scroll_into_view_if_needed: Timeout 3000ms exceeded.\nCall log:\n  - waiti"
+  }
+ ],
+ "checkout_at_load": {
+  "t": "Checkout2 findings61 endpoints \u00b7 01 watc",
+  "aria_exp": null,
+  "cls": "relative text-left border rounded-[3px] px-3.5 py-3 transition-colors overflow-hidden border-acid-ni",
+  "x": 141,
+  "y": 4414
+ },
+ "checkout_after_click": {
+  "t": "Checkout2 findings61 endpoints \u00b7 01 watc",
+  "aria_exp": null,
+  "cls": "relative text-left border rounded-[3px] px-3.5 py-3 transition-colors overflow-hidden border-acid-ni",
+  "x": 141,
+  "y": 4396
+ },
+ "checkout_html_diff_n": 2,
+ "checkout_html_diff_sample": [
+  "-span class=\"block h-full h-advance\" style=\"--adur: 7000ms; background: var(--color-acid-night); transition: transform .3s var(--ease-harch);\"",
+  "+span class=\"block h-full \" style=\"--adur: 7000ms; background: var(--color-acid-night); transform: scaleX(1); transition: transform .3s var(--ease-harch);\""
+ ]
+}

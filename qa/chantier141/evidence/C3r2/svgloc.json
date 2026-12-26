@@ -1,0 +1,379 @@
+{
+ "/solutions/enterprise@tablet": [
+  {
+   "t": "in writing",
+   "fs": 8.5,
+   "scale": 0.731,
+   "eff": 6.21,
+   "y": 1538,
+   "x": 77,
+   "rectH": 8,
+   "section": "The estate re-enters the map one hop at ",
+   "svgCls": "hidden md:block w-full h-auto"
+  },
+  {
+   "t": "read-only",
+   "fs": 8.5,
+   "scale": 0.731,
+   "eff": 6.21,
+   "y": 1538,
+   "x": 222,
+   "rectH": 8,
+   "section": "The estate re-enters the map one hop at ",
+   "svgCls": "hidden md:block w-full h-auto"
+  },
+  {
+   "t": "live policy",
+   "fs": 8.5,
+   "scale": 0.731,
+   "eff": 6.21,
+   "y": 1538,
+   "x": 360,
+   "rectH": 8,
+   "section": "The estate re-enters the map one hop at ",
+   "svgCls": "hidden md:block w-full h-auto"
+  },
+  {
+   "t": "ranked, multi-hop",
+   "fs": 8.5,
+   "scale": 0.731,
+   "eff": 6.21,
+   "y": 1538,
+   "x": 490,
+   "rectH": 8,
+   "section": "The estate re-enters the map one hop at ",
+   "svgCls": "hidden md:block w-full h-auto"
+  },
+  {
+   "t": "verified hop by hop",
+   "fs": 8.5,
+   "scale": 0.731,
+   "eff": 6.21,
+   "y": 1538,
+   "x": 628,
+   "rectH": 8,
+   "section": "The estate re-enters the map one hop at ",
+   "svgCls": "hidden md:block w-full h-auto"
+  },
+  {
+   "t": "in writing",
+   "fs": 8.5,
+   "scale": 0,
+   "eff": 0,
+   "y": 0,
+   "x": 0,
+   "rectH": 0,
+   "section": "The estate re-enters the map one hop at ",
+   "svgCls": "md:hidden w-full h-auto"
+  },
+  {
+   "t": "read-only",
+   "fs": 8.5,
+   "scale": 0,
+   "eff": 0,
+   "y": 0,
+   "x": 0,
+   "rectH": 0,
+   "section": "The estate re-enters the map one hop at ",
+   "svgCls": "md:hidden w-full h-auto"
+  },
+  {
+   "t": "live policy",
+   "fs": 8.5,
+   "scale": 0,
+   "eff": 0,
+   "y": 0,
+   "x": 0,
+   "rectH": 0,
+   "section": "The estate re-enters the map one hop at ",
+   "svgCls": "md:hidden w-full h-auto"
+  },
+  {
+   "t": "ranked, multi-hop",
+   "fs": 8.5,
+   "scale": 0,
+   "eff": 0,
+   "y": 0,
+   "x": 0,
+   "rectH": 0,
+   "section": "The estate re-enters the map one hop at ",
+   "svgCls": "md:hidden w-full h-auto"
+  },
+  {
+   "t": "verified hop by hop",
+   "fs": 8.5,
+   "scale": 0,
+   "eff": 0,
+   "y": 0,
+   "x": 0,
+   "rectH": 0,
+   "section": "The estate re-enters the map one hop at ",
+   "svgCls": "md:hidden w-full h-auto"
+  }
+ ],
+ "/platform/cloud@tablet": [
+  {
+   "t": "12 resources",
+   "fs": 8,
+   "scale": 0.927,
+   "eff": 7.42,
+   "y": 435,
+   "x": 193,
+   "rectH": 10,
+   "section": "The paths that reachyour data.",
+   "svgCls": "w-full h-auto"
+  },
+  {
+   "t": "the open web",
+   "fs": 8.5,
+   "scale": 0.927,
+   "eff": 7.88,
+   "y": 188,
+   "x": 63,
+   "rectH": 10,
+   "section": "The paths that reachyour data.",
+   "svgCls": "w-full h-auto"
+  },
+  {
+   "t": "load balancer \u00b7 prod",
+   "fs": 8.5,
+   "scale": 0.927,
+   "eff": 7.88,
+   "y": 247,
+   "x": 167,
+   "rectH": 10,
+   "section": "The paths that reachyour data.",
+   "svgCls": "w-full h-auto"
+  },
+  {
+   "t": "CHOKE POINT",
+   "fs": 8.5,
+   "scale": 0.927,
+   "eff": 7.88,
+   "y": 239,
+   "x": 384,
+   "rectH": 10,
+   "section": "The paths that reachyour data.",
+   "svgCls": "w-full h-auto"
+  },
+  {
+   "t": "the open web",
+   "fs": 8,
+   "scale": 0.884,
+   "eff": 7.07,
+   "y": 1693,
+   "x": 82,
+   "rectH": 9,
+   "section": "One graph.",
+   "svgCls": "w-full h-auto"
+  },
+  {
+   "t": "CHOKE POINT",
+   "fs": 8.5,
+   "scale": 0.884,
+   "eff": 7.51,
+   "y": 1609,
+   "x": 506,
+   "rectH": 10,
+   "section": "One graph.",
+   "svgCls": "w-full h-auto"
+  }
+ ],
+ "/solutions/enterprise@desktop": [
+  {
+   "t": "in writing",
+   "fs": 8.5,
+   "scale": 1.215,
+   "eff": 10.33,
+   "y": 1385,
+   "x": 213,
+   "rectH": 14,
+   "section": "The estate re-enters the map one hop at ",
+   "svgCls": "hidden md:block w-full h-auto"
+  },
+  {
+   "t": "read-only",
+   "fs": 8.5,
+   "scale": 1.215,
+   "eff": 10.33,
+   "y": 1385,
+   "x": 454,
+   "rectH": 14,
+   "section": "The estate re-enters the map one hop at ",
+   "svgCls": "hidden md:block w-full h-auto"
+  },
+  {
+   "t": "live policy",
+   "fs": 8.5,
+   "scale": 1.215,
+   "eff": 10.33,
+   "y": 1385,
+   "x": 684,
+   "rectH": 14,
+   "section": "The estate re-enters the map one hop at ",
+   "svgCls": "hidden md:block w-full h-auto"
+  },
+  {
+   "t": "ranked, multi-hop",
+   "fs": 8.5,
+   "scale": 1.215,
+   "eff": 10.33,
+   "y": 1385,
+   "x": 902,
+   "rectH": 14,
+   "section": "The estate re-enters the map one hop at ",
+   "svgCls": "hidden md:block w-full h-auto"
+  },
+  {
+   "t": "verified hop by hop",
+   "fs": 8.5,
+   "scale": 1.215,
+   "eff": 10.33,
+   "y": 1385,
+   "x": 1132,
+   "rectH": 14,
+   "section": "The estate re-enters the map one hop at ",
+   "svgCls": "hidden md:block w-full h-auto"
+  },
+  {
+   "t": "in writing",
+   "fs": 8.5,
+   "scale": 0,
+   "eff": 0,
+   "y": 0,
+   "x": 0,
+   "rectH": 0,
+   "section": "The estate re-enters the map one hop at ",
+   "svgCls": "md:hidden w-full h-auto"
+  },
+  {
+   "t": "read-only",
+   "fs": 8.5,
+   "scale": 0,
+   "eff": 0,
+   "y": 0,
+   "x": 0,
+   "rectH": 0,
+   "section": "The estate re-enters the map one hop at ",
+   "svgCls": "md:hidden w-full h-auto"
+  },
+  {
+   "t": "live policy",
+   "fs": 8.5,
+   "scale": 0,
+   "eff": 0,
+   "y": 0,
+   "x": 0,
+   "rectH": 0,
+   "section": "The estate re-enters the map one hop at ",
+   "svgCls": "md:hidden w-full h-auto"
+  },
+  {
+   "t": "ranked, multi-hop",
+   "fs": 8.5,
+   "scale": 0,
+   "eff": 0,
+   "y": 0,
+   "x": 0,
+   "rectH": 0,
+   "section": "The estate re-enters the map one hop at ",
+   "svgCls": "md:hidden w-full h-auto"
+  },
+  {
+   "t": "verified hop by hop",
+   "fs": 8.5,
+   "scale": 0,
+   "eff": 0,
+   "y": 0,
+   "x": 0,
+   "rectH": 0,
+   "section": "The estate re-enters the map one hop at ",
+   "svgCls": "md:hidden w-full h-auto"
+  }
+ ],
+ "/platform/cloud@desktop": [
+  {
+   "t": "12 resources",
+   "fs": 8,
+   "scale": 1.113,
+   "eff": 8.91,
+   "y": 844,
+   "x": 786,
+   "rectH": 11,
+   "section": "The paths that reachyour data.",
+   "svgCls": "w-full h-auto"
+  },
+  {
+   "t": "the open web",
+   "fs": 8.5,
+   "scale": 1.113,
+   "eff": 9.46,
+   "y": 546,
+   "x": 636,
+   "rectH": 13,
+   "section": "The paths that reachyour data.",
+   "svgCls": "w-full h-auto"
+  },
+  {
+   "t": "load balancer \u00b7 prod",
+   "fs": 8.5,
+   "scale": 1.113,
+   "eff": 9.46,
+   "y": 617,
+   "x": 766,
+   "rectH": 13,
+   "section": "The paths that reachyour data.",
+   "svgCls": "w-full h-auto"
+  },
+  {
+   "t": "CHOKE POINT",
+   "fs": 8.5,
+   "scale": 1.113,
+   "eff": 9.46,
+   "y": 607,
+   "x": 1022,
+   "rectH": 13,
+   "section": "The paths that reachyour data.",
+   "svgCls": "w-full h-auto"
+  },
+  {
+   "t": "the open web",
+   "fs": 8,
+   "scale": 1.125,
+   "eff": 9,
+   "y": 2030,
+   "x": 490,
+   "rectH": 11,
+   "section": "One graph.",
+   "svgCls": "w-full h-auto"
+  },
+  {
+   "t": "CHOKE POINT",
+   "fs": 8.5,
+   "scale": 1.125,
+   "eff": 9.56,
+   "y": 1924,
+   "x": 1032,
+   "rectH": 13,
+   "section": "One graph.",
+   "svgCls": "w-full h-auto"
+  }
+ ],
+ "hiw_clip": [
+  {
+   "t": "today \u2014 the run keeps watch",
+   "rect": [
+    608,
+    6476,
+    116,
+    13
+   ],
+   "scrollW": 148,
+   "clientW": 116,
+   "fs": "8px",
+   "cls": "hidden sm:block font-mono text-[0.5rem] tracking-[0.06em] uppercase truncate tex",
+   "ariaHidden": false,
+   "parentCls": "relative px-2 sm:px-3 py-2.5 text-left border-l transition-colors border-nline h"
+  }
+ ]
+}

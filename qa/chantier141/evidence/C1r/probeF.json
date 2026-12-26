@@ -1,0 +1,109 @@
+{
+ "F1_diff_rows": [],
+ "F2_shot_err": "'JSHandle' object has no attribute 'screenshot'",
+ "F2_decor": [],
+ "F3_home": [
+  {
+   "tag": "canvas",
+   "x": 0,
+   "y": 105,
+   "w": 390,
+   "h": 1382,
+   "op": "1",
+   "zIndex": "auto",
+   "cls": "pointer-events-none absolute inset-0 "
+  },
+  {
+   "tag": "svg",
+   "x": -2445,
+   "y": 1527,
+   "w": 5280,
+   "h": 80,
+   "op": "1",
+   "zIndex": "auto",
+   "cls": "absolute top-10 h-20 max-w-none"
+  },
+  {
+   "tag": "svg",
+   "x": 21,
+   "y": 1865,
+   "w": 348,
+   "h": 348,
+   "op": "1",
+   "zIndex": "auto",
+   "cls": "absolute inset-0 w-full h-full"
+  },
+  {
+   "tag": "svg",
+   "x": 21,
+   "y": 2332,
+   "w": 348,
+   "h": 348,
+   "op": "1",
+   "zIndex": "auto",
+   "cls": "absolute inset-0 w-full h-full"
+  },
+  {
+   "tag": "svg",
+   "x": 21,
+   "y": 2800,
+   "w": 348,
+   "h": 348,
+   "op": "1",
+   "zIndex": "auto",
+   "cls": "absolute inset-0 w-full h-full"
+  },
+  {
+   "tag": "svg",
+   "x": -2445,
+   "y": 3329,
+   "w": 5280,
+   "h": 80,
+   "op": "1",
+   "zIndex": "auto",
+   "cls": "absolute top-10 h-20 max-w-none"
+  }
+ ],
+ "F3_whitebox": [
+  {
+   "tag": "svg",
+   "x": -1853,
+   "y": 6316,
+   "w": 4096,
+   "h": 64,
+   "op": "1",
+   "zIndex": "auto",
+   "cls": "absolute top-0 h-16 max-w-none"
+  },
+  {
+   "tag": "svg",
+   "x": -1853,
+   "y": 8452,
+   "w": 4096,
+   "h": 64,
+   "op": "1",
+   "zIndex": "auto",
+   "cls": "absolute top-0 h-16 max-w-none"
+  },
+  {
+   "tag": "svg",
+   "x": -1853,
+   "y": 10761,
+   "w": 4096,
+   "h": 64,
+   "op": "1",
+   "zIndex": "auto",
+   "cls": "absolute top-0 h-16 max-w-none"
+  },
+  {
+   "tag": "canvas",
+   "x": 0,
+   "y": 10825,
+   "w": 390,
+   "h": 594,
+   "op": "1",
+   "zIndex": "auto",
+   "cls": "pointer-events-none absolute inset-0 h-full w-full"
+  }
+ ]
+}

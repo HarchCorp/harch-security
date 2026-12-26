@@ -1,0 +1,160 @@
+{
+ "route": "/how-it-works",
+ "console": [],
+ "inventory": {
+  "interactive": 99,
+  "tabs": 4,
+  "buttons": 25,
+  "links": 70
+ },
+ "dead_styled_buttons": [
+  {
+   "tag": "span",
+   "text": "Commit suggestion",
+   "x": 597,
+   "y": 3271
+  },
+  {
+   "tag": "span",
+   "text": "Add to batch",
+   "x": 729,
+   "y": 3271
+  }
+ ],
+ "tabs": {
+  "count": 4,
+  "dead": [
+   {
+    "text": "Solution",
+    "reason": "aria-selected=false"
+   }
+  ],
+  "switched": 3,
+  "content_changed": true
+ },
+ "toggle_buttons_error": "toggle_buttons() takes 2 positional arguments but 3 were given",
+ "route_specific_error": "ElementHandle.click: Timeout 30000ms exceeded.\nCall log:\n  - attempting click action\n    2 \u00d7 waiting for element to be visible, enabled and stable\n   ",
+ "keyboard_chain": [
+  {
+   "step": 1,
+   "tag": "div",
+   "text": "Why it counts \u2014 the reason",
+   "href": null,
+   "outline": "none 0px",
+   "focusVisible": true,
+   "x": 586,
+   "y": 2134
+  },
+  {
+   "step": 2,
+   "tag": "button",
+   "text": "d01connect + map",
+   "href": null,
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 121,
+   "y": 4642
+  },
+  {
+   "step": 3,
+   "tag": "button",
+   "text": "d03first proofs land",
+   "href": null,
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 361,
+   "y": 4052
+  },
+  {
+   "step": 4,
+   "tag": "button",
+   "text": "d12fixes arrive",
+   "href": null,
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 600,
+   "y": 2567
+  },
+  {
+   "step": 5,
+   "tag": "button",
+   "text": "d21the queue drains",
+   "href": null,
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 840,
+   "y": 1305
+  },
+  {
+   "step": 6,
+   "tag": "button",
+   "text": "d68today \u2014 the run keeps w",
+   "href": null,
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 1079,
+   "y": 764
+  },
+  {
+   "step": 7,
+   "tag": "a",
+   "text": "open the sample report \u2192",
+   "href": "/report#findings",
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 1155,
+   "y": 1335
+  },
+  {
+   "step": 8,
+   "tag": "summary",
+   "text": "Does the agent need creden",
+   "href": null,
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 606,
+   "y": 2939
+  },
+  {
+   "step": 9,
+   "tag": "summary",
+   "text": "What happens if the agent ",
+   "href": null,
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 606,
+   "y": 2934
+  },
+  {
+   "step": 10,
+   "tag": "summary",
+   "text": "Can we run it against stag",
+   "href": null,
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 606,
+   "y": 2795
+  },
+  {
+   "step": 11,
+   "tag": "summary",
+   "text": "When can we actually run t",
+   "href": null,
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 606,
+   "y": 2818
+  },
+  {
+   "step": 12,
+   "tag": "a",
+   "text": "Black-box pentest",
+   "href": "/platform/black-box",
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 120,
+   "y": 3040
+  }
+ ],
+ "keyboard_focus_indicators": "12/12 steps :focus-visible"
+}

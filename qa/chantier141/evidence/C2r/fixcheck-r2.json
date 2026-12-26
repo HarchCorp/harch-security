@@ -1,0 +1,295 @@
+{
+ "x014/platform/black-box": [
+  {
+   "cls": "overflow-hidden rounded-[6px]",
+   "rect": [
+    130,
+    521,
+    1180,
+    685
+   ],
+   "scrollH": 685,
+   "clientH": 685,
+   "clippedY": 0,
+   "clippedX": 0
+  },
+  {
+   "cls": "night relative rounded-[5px] border border-nline bg-night-2 overflow-hidden shad",
+   "rect": [
+    130,
+    521,
+    1180,
+    685
+   ],
+   "scrollH": 685,
+   "clientH": 683,
+   "clippedY": 2,
+   "clippedX": 2
+  }
+ ],
+ "x014/platform/code-review": [
+  {
+   "cls": "overflow-hidden rounded-[6px]",
+   "rect": [
+    130,
+    427,
+    1180,
+    593
+   ],
+   "scrollH": 593,
+   "clientH": 593,
+   "clippedY": 0,
+   "clippedX": 0
+  },
+  {
+   "cls": "relative rounded-[6px] border border-hairline bg-white overflow-hidden shadow-[0",
+   "rect": [
+    130,
+    427,
+    1180,
+    593
+   ],
+   "scrollH": 591,
+   "clientH": 591,
+   "clippedY": 0,
+   "clippedX": 0
+  }
+ ],
+ "x014/platform/white-box": [],
+ "x014/platform/agents": [],
+ "x015/solutions": {
+  "count": 0,
+  "hits": []
+ },
+ "x015/solutions/enterprise": {
+  "count": 1,
+  "hits": [
+   {
+    "text": "sequence \u00b7 05 steps",
+    "rect": [
+     1162,
+     1195,
+     137,
+     16
+    ],
+    "fs": "10px",
+    "tag": "span",
+    "inSvg": false
+   }
+  ]
+ },
+ "x015/solutions/security-teams": {
+  "count": 1,
+  "hits": [
+   {
+    "text": "sequence \u00b7 04 steps",
+    "rect": [
+     1162,
+     1042,
+     137,
+     16
+    ],
+    "fs": "10px",
+    "tag": "span",
+    "inSvg": false
+   }
+  ]
+ },
+ "x015/solutions/startups": {
+  "count": 1,
+  "hits": [
+   {
+    "text": "sequence \u00b7 04 steps",
+    "rect": [
+     1162,
+     1071,
+     137,
+     16
+    ],
+    "fs": "10px",
+    "tag": "span",
+    "inSvg": false
+   }
+  ]
+ },
+ "x015/solutions/engineering-teams": {
+  "count": 1,
+  "hits": [
+   {
+    "text": "sequence \u00b7 04 steps",
+    "rect": [
+     1162,
+     1023,
+     137,
+     16
+    ],
+    "fs": "10px",
+    "tag": "span",
+    "inSvg": false
+   }
+  ]
+ },
+ "x019-enterprise": {
+  "count": 6,
+  "items": [
+   {
+    "text": "endpoints",
+    "fs": 8,
+    "rect": [
+     135,
+     3468,
+     171,
+     13
+    ]
+   },
+   {
+    "text": "flows",
+    "fs": 8,
+    "rect": [
+     335,
+     3468,
+     171,
+     13
+    ]
+   },
+   {
+    "text": "repos watched",
+    "fs": 8,
+    "rect": [
+     535,
+     3468,
+     171,
+     13
+    ]
+   },
+   {
+    "text": "cloud accounts",
+    "fs": 8,
+    "rect": [
+     734,
+     3468,
+     171,
+     13
+    ]
+   },
+   {
+    "text": "findings",
+    "fs": 8,
+    "rect": [
+     934,
+     3468,
+     171,
+     13
+    ]
+   },
+   {
+    "text": "units",
+    "fs": 8,
+    "rect": [
+     1134,
+     3468,
+     171,
+     13
+    ]
+   }
+  ]
+ },
+ "x019-startups": {
+  "count": 0,
+  "items": []
+ },
+ "x016-contact": [
+  {
+   "tag": "span",
+   "text": "INCIDENT",
+   "rect": [
+    1000,
+    757,
+    76,
+    22
+   ],
+   "pad": {
+    "t": "2.025px",
+    "b": "2.025px",
+    "l": "6.075px",
+    "r": "6.075px"
+   },
+   "fs": "13.5px"
+  }
+ ],
+ "x021-cloudpaths-laptop": {
+  "found": true,
+  "rect": [
+   40,
+   171,
+   744,
+   152
+  ],
+  "fs": "48.64px",
+  "lineRects": [
+   [
+    40,
+    171,
+    744,
+    101
+   ],
+   [
+    40,
+    165,
+    434,
+    62
+   ],
+   [
+    40,
+    215,
+    331,
+    62
+   ],
+   [
+    40,
+    272,
+    744,
+    51
+   ],
+   [
+    40,
+    266,
+    440,
+    62
+   ]
+  ],
+  "text": "Cloud attack paths: map the route, not the alert count."
+ },
+ "clipcode/guides/ai-penetration-testing": [
+  {
+   "tag": "pre",
+   "cls": "code-block",
+   "rect": [
+    425,
+    503,
+    638,
+    208
+   ],
+   "scrollW": 648,
+   "clientW": 638,
+   "overflowX": "auto",
+   "text": "GET /api/v1/orders/8f3a2 HTTP/1.1\nHost: "
+  }
+ ],
+ "clipcode/guides/cloud-attack-paths": [
+  {
+   "tag": "pre",
+   "cls": "code-block",
+   "rect": [
+    425,
+    -1013,
+    638,
+    143
+   ],
+   "scrollW": 824,
+   "clientW": 638,
+   "overflowX": "auto",
+   "text": "POST /api/v1/webhooks HTTP/1.1\nHost: che"
+  }
+ ]
+}

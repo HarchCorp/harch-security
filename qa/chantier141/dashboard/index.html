@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>Harch — precision QA dashboard · chantier 141</title>
+<style>
+  :root{--ink:#101014;--ink3:#52525b;--paper:#fafafa;--hair:#e4e4e7;--ok:#2e7d4f}
+  body{margin:0;font:14px/1.5 'IBM Plex Mono',ui-monospace,monospace;background:var(--paper);color:var(--ink)}
+  header{padding:28px 40px;border-bottom:1px solid var(--hair);display:flex;justify-content:space-between;align-items:baseline}
+  h1{font-size:18px;margin:0;letter-spacing:.02em}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--hair);border-block:1px solid var(--hair)}
+  .cell{background:var(--paper);padding:18px 22px}
+  .k{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+  .v{font-size:26px;margin-top:6px}
+  .n{font-size:10px;color:var(--ink3)}
+  section{padding:24px 40px}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--hair)}
+  th{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+  .bar{height:8px;background:linear-gradient(90deg,var(--ink) 0%,var(--ink) 0%,var(--hair) 0%);margin-top:8px}
+  footer{padding:20px 40px;font-size:10px;color:var(--ink3);border-top:1px solid var(--hair)}
+</style></head><body>
+<header><h1>harchsecurity.tech — precision QA dashboard</h1><span>chantier 141 · round 1+2</span></header>
+<div class="grid">
+  <div class="cell"><div class="k">Inspection coverage — routes</div>
+    <div class="v">31/31</div><div class="n">routes returning 200 / routes discovered (sitemap+nav+links+probe)</div></div>
+  <div class="cell"><div class="k">Defects discovered</div>
+    <div class="v">34</div><div class="n">master registry entries (all severities, incl. dismissed/info)</div></div>
+  <div class="cell"><div class="k">Round-1 fixes verified on production</div>
+    <div class="v">0</div><div class="n">DOM-verified on the live domain after deploy c4aa9d5</div></div>
+  <div class="cell"><div class="k">Console errors (production)</div>
+    <div class="v">0</div><div class="n">across 6 key routes post-deploy</div></div>
+</div>
+<section><h2 style="font-size:13px;letter-spacing:.1em;text-transform:uppercase">Resolution by severity</h2>
+<table><tr><th>severity</th><th>count</th></tr>
+<tr><td>INFO</td><td>3</td></tr><tr><td>P1</td><td>8</td></tr><tr><td>P2</td><td>11</td></tr><tr><td>P3</td><td>11</td></tr><tr><td>PASS</td><td>1</td></tr></table>
+<div class="bar"></div></section>
+<section><h2 style="font-size:13px;letter-spacing:.1em;text-transform:uppercase">Verification states</h2>
+<table><tr><th>state</th><th>count</th></tr>
+<tr><td>DISMISSED</td><td>7</td></tr><tr><td>OPEN</td><td>9</td></tr><tr><td>VERIFIED-DOM</td><td>1</td></tr><tr><td>VERIFIED-PROD</td><td>17</td></tr></table></section>
+<section><h2 style="font-size:13px;letter-spacing:.1em;text-transform:uppercase">Per-inspector records</h2>
+<table><tr><th>inspector file</th><th>total</th><th>P1</th><th>P2</th><th>P3</th></tr><tr><td>A1</td><td>4</td><td>4</td><td>0</td><td>0</td></tr><tr><td>A2</td><td>9</td><td>3</td><td>4</td><td>2</td></tr><tr><td>A2r</td><td>7</td><td>0</td><td>0</td><td>7</td></tr></table></section>
+<section><h2 style="font-size:13px;letter-spacing:.1em;text-transform:uppercase">Visual-quality breakdown (working defects)</h2>
+<table><tr><th>class</th><th>count</th></tr>
+<tr><td>Alignment</td><td>1</td></tr><tr><td>Other</td><td>17</td></tr><tr><td>Overlap</td><td>7</td></tr><tr><td>Spacing</td><td>1</td></tr></table></section>
+<section><h2 style="font-size:13px;letter-spacing:.1em;text-transform:uppercase">Production probes (post-deploy)</h2>
+<table><tr><th>probe</th><th>result</th></tr>
+<tr><td>hero windows clipped (mobile worst)</td><td>13px (was 331)</td></tr>
+<tr><td>sequence labels per solutions route</td><td>1 (was 2)</td></tr>
+<tr><td>contact select appearance</td><td>none · chevron True</td></tr>
+<tr><td>kill-chain label-box overlaps</td><td>0</td></tr>
+<tr><td>floating-card opacity</td><td>"opaque"</td></tr>
+</table></section>
+<footer>Generated from qa/chantier141/registry — every number has its source JSON. Never edit numbers by hand; regenerate.</footer>
+</body></html>

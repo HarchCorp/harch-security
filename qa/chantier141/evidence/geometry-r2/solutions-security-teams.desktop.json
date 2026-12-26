@@ -1,0 +1,464 @@
+{
+ "route": "/solutions/security-teams",
+ "viewport": "desktop",
+ "status": 200,
+ "issues": [
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Every row keeps its proof",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "came back",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "fixed",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Prove it is the only bar that ",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "continuous",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "01",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "with proof",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "02",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "history kept",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "03",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "closes it",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "04",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Illustrative \u2014 the operating s",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "time-to-proof",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "candidates verified the run th",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "reproduction rate",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "of what reaches your queue \u2014 o",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "reopen rate",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "F-001 \u2014 reopened by the run, e",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "reopened by run 061",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "closed by retest",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "F-001 \u00b7 case summary",
+   "fs": 9
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "F-001reopened by run 061/api/v",
+   "rect": [
+    120,
+    3613,
+    106,
+    16
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "F-001reopened by run 061/api/v",
+   "rect": [
+    120,
+    3613,
+    106,
+    16
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "F-001reopened by run 061/api/v",
+   "rect": [
+    156,
+    3621,
+    90,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "F-001reopened by run 061/api/v",
+   "rect": [
+    156,
+    3621,
+    36,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "F-001reopened by run 061/api/v",
+   "rect": [
+    156,
+    3621,
+    8,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "F-001reopened by run 061/api/v",
+   "rect": [
+    166,
+    3624,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "F-001reopened by run 061/api/v",
+   "rect": [
+    178,
+    3624,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "F-001reopened by run 061/api/v",
+   "rect": [
+    186,
+    3621,
+    6,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "F-001reopened by run 061/api/v",
+   "rect": [
+    194,
+    3621,
+    52,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "F-001reopened by run 061/api/v",
+   "rect": [
+    194,
+    3621,
+    7,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "F-001reopened by run 061/api/v",
+   "rect": [
+    203,
+    3624,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "F-001reopened by run 061/api/v",
+   "rect": [
+    211,
+    3624,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "F-001reopened by run 061/api/v",
+   "rect": [
+    219,
+    3624,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "F-001reopened by run 061/api/v",
+   "rect": [
+    234,
+    3622,
+    5,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "F-001reopened by run 061/api/v",
+   "rect": [
+    239,
+    3624,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "F-001reopened by run 061/api/v",
+   "rect": [
+    454,
+    3606,
+    113,
+    23
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "F-002closed by retests3://meri",
+   "rect": [
+    454,
+    3606,
+    113,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "F-001reopened by run 061/api/v",
+   "rect": [
+    544,
+    3623,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "F-001reopened by run 061/api/v",
+   "rect": [
+    571,
+    3606,
+    121,
+    23
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "F-002closed by retests3://meri",
+   "rect": [
+    571,
+    3606,
+    121,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "F-001reopened by run 061/api/v",
+   "rect": [
+    669,
+    3623,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "F-001reopened by run 061/api/v",
+   "rect": [
+    696,
+    3606,
+    71,
+    23
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "F-002closed by retests3://meri",
+   "rect": [
+    696,
+    3606,
+    71,
+    10
+   ]
+  },
+  {
+   "kind": "font-too-small",
+   "text": "dropped",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "triage is for priorities, not ",
+   "fs": 9
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "No \u2014 and anyone who tells you otherwise ",
+   "b": "Findings are being designed as objects w",
+   "rect": [
+    606,
+    4607,
+    672,
+    29
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Findings are being designed as objects w",
+   "b": "The way we would want to be evaluated: r",
+   "rect": [
+    606,
+    4676,
+    672,
+    29
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "The way we would want to be evaluate",
+   "decor": "svg",
+   "rect": [
+    606,
+    4744,
+    672,
+    19
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Ask it of us first.",
+   "decor": "canvas",
+   "rect": [
+    534,
+    5044,
+    371,
+    62
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Bring the hardest question your boar",
+   "decor": "canvas",
+   "rect": [
+    432,
+    5122,
+    576,
+    54
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Pilot cohort 01 \u2014 early 2027 \u00b7 read-",
+   "decor": "canvas",
+   "rect": [
+    120,
+    5297,
+    1200,
+    16
+   ]
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "K_platform_ledger_chips": [
+  {
+   "chip": "Came back",
+   "before": "true",
+   "after": "true",
+   "flipped": false,
+   "context": "NEW\n01\nFIXED\n01\nSTILL THERE\n00\nCAME BACK\n01\nDROPPED\n02"
+  },
+  {
+   "chip": "New",
+   "before": "false",
+   "after": "true",
+   "flipped": true,
+   "context": "NEW\n01\nFIXED\n01\nSTILL THERE\n00\nCAME BACK\n01\nDROPPED\n02"
+  },
+  {
+   "chip": "Fixed",
+   "before": "false",
+   "after": "true",
+   "flipped": true,
+   "context": null
+  }
+ ],
+ "L_enterprise_checkout": {
+  "before": "true",
+  "after": "true",
+  "mainLenDelta": 0
+ },
+ "M_trigger_click": {
+  "/": {
+   "url_after": "https://harchsecurity.tech/",
+   "menu_open": true
+  },
+  "/solutions": {
+   "url_after": "https://harchsecurity.tech/solutions",
+   "menu_open": true
+  }
+ }
+}

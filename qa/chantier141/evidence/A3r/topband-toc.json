@@ -1,0 +1,336 @@
+{
+ "top@ai-pentest@tablet": [
+  {
+   "tag": "MAIN",
+   "cls": "",
+   "text": "{\"@context\":\"https://schem",
+   "x": 0,
+   "y": 65,
+   "w": 768,
+   "h": 10838,
+   "pos": "static",
+   "z": "auto",
+   "opacity": "1"
+  },
+  {
+   "tag": "ARTICLE",
+   "cls": "pb-24",
+   "text": "Home/Guides/METHODOLOGYAI ",
+   "x": 0,
+   "y": 65,
+   "w": 768,
+   "h": 10838,
+   "pos": "static",
+   "z": "auto",
+   "opacity": "1"
+  },
+  {
+   "tag": "DIV",
+   "cls": "container-h pt-8",
+   "text": "Home/Guides/METHODOLOGY",
+   "x": 0,
+   "y": 65,
+   "w": 768,
+   "h": 50,
+   "pos": "static",
+   "z": "auto",
+   "opacity": "1"
+  },
+  {
+   "tag": "P",
+   "cls": "font-mono text-[0.6875rem] tracking-[0.14em] uppercase text-ink-3 flex items-cen",
+   "text": "Home/Guides/METHODOLOGY",
+   "x": 31,
+   "y": 97,
+   "w": 707,
+   "h": 18,
+   "pos": "static",
+   "z": "auto",
+   "opacity": "1"
+  },
+  {
+   "tag": "A",
+   "cls": "hover:text-ink transition-colors",
+   "text": "Home",
+   "x": 31,
+   "y": 97,
+   "w": 34,
+   "h": 18,
+   "pos": "static",
+   "z": "auto",
+   "opacity": "1"
+  },
+  {
+   "tag": "A",
+   "cls": "hover:text-ink transition-colors",
+   "text": "Guides",
+   "x": 89,
+   "y": 97,
+   "w": 51,
+   "h": 18,
+   "pos": "static",
+   "z": "auto",
+   "opacity": "1"
+  },
+  {
+   "tag": "SPAN",
+   "cls": "text-ink",
+   "text": "METHODOLOGY",
+   "x": 165,
+   "y": 97,
+   "w": 94,
+   "h": 18,
+   "pos": "static",
+   "z": "auto",
+   "opacity": "1"
+  },
+  {
+   "tag": "A",
+   "cls": "btn btn-ghost justify-center",
+   "text": "Read the letter",
+   "x": 31,
+   "y": 110,
+   "w": 707,
+   "h": 49,
+   "pos": "relative",
+   "z": "auto",
+   "opacity": "1"
+  },
+  {
+   "tag": "HEADER",
+   "cls": "container-h pt-10 lg:pt-14 pb-10 lg:pb-12 bg-paper hairline-b",
+   "text": "AI penetration testing, wi",
+   "x": 0,
+   "y": 115,
+   "w": 768,
+   "h": 519,
+   "pos": "static",
+   "z": "auto",
+   "opacity": "1"
+  },
+  {
+   "tag": "DIV",
+   "cls": "grid lg:grid-cols-[minmax(0,1fr)_400px] gap-10 lg:gap-14 items-start",
+   "text": "AI penetration testing, wi",
+   "x": 31,
+   "y": 155,
+   "w": 707,
+   "h": 438,
+   "pos": "static",
+   "z": "auto",
+   "opacity": "1"
+  },
+  {
+   "tag": "DIV",
+   "cls": "min-w-0",
+   "text": "AI penetration testing, wi",
+   "x": 31,
+   "y": 155,
+   "w": 707,
+   "h": 129,
+   "pos": "static",
+   "z": "auto",
+   "opacity": "1"
+  },
+  {
+   "tag": "DIV",
+   "cls": "is-in",
+   "text": "AI penetration testing, wi",
+   "x": 31,
+   "y": 155,
+   "w": 707,
+   "h": 80,
+   "pos": "static",
+   "z": "auto",
+   "opacity": "1"
+  },
+  {
+   "tag": "H1",
+   "cls": "font-display font-medium text-[clamp(2.4rem,3.8vw,3.4rem)] leading-[1.04] tracki",
+   "text": "AI penetration testing, wi",
+   "x": 31,
+   "y": 155,
+   "w": 707,
+   "h": 80,
+   "pos": "static",
+   "z": "auto",
+   "opacity": "1"
+  },
+  {
+   "tag": "SPAN",
+   "cls": "block [text-wrap:balance]",
+   "text": "AI penetration testing,",
+   "x": 31,
+   "y": 155,
+   "w": 707,
+   "h": 40,
+   "pos": "static",
+   "z": "auto",
+   "opacity": "1"
+  }
+ ],
+ "rel@ai-pentest@tablet": {
+  "tocLinks": [
+   {
+    "text": "01START WITH WHAT A PENETRATION TEST IS",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "labelY": 0,
+    "labelH": 0,
+    "cs": "11.52px 0px"
+   },
+   {
+    "text": "02TWO TESTS THAT SHARE ONE NAME",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "labelY": 0,
+    "labelH": 0,
+    "cs": "11.52px 0px"
+   },
+   {
+    "text": "03A WORKFLOW YOU CAN DEFEND",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "labelY": 0,
+    "labelH": 0,
+    "cs": "11.52px 0px"
+   },
+   {
+    "text": "04WHAT YOU ARE ACTUALLY COMPARING",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "labelY": 0,
+    "labelH": 0,
+    "cs": "11.52px 0px"
+   },
+   {
+    "text": "05WHERE AI HELPS, AND WHERE IT STOPS",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "labelY": 0,
+    "labelH": 0,
+    "cs": "11.52px 0px"
+   },
+   {
+    "text": "06SAFEGUARDS: WHAT THE MACHINE MUST NOT ",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "labelY": 0,
+    "labelH": 0,
+    "cs": "11.52px 0px"
+   },
+   {
+    "text": "07THE EVIDENCE CHECKLIST FOR BUYERS",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "labelY": 0,
+    "labelH": 0,
+    "cs": "11.52px 0px"
+   },
+   {
+    "text": "01START WITH WHAT A PENETRATION TEST IS",
+    "x": 48,
+    "y": 718,
+    "w": 673,
+    "h": 41,
+    "labelY": 730,
+    "labelH": 17,
+    "cs": "11.52px 0px"
+   },
+   {
+    "text": "02TWO TESTS THAT SHARE ONE NAME",
+    "x": 48,
+    "y": 759,
+    "w": 673,
+    "h": 41,
+    "labelY": 771,
+    "labelH": 17,
+    "cs": "11.52px 0px"
+   },
+   {
+    "text": "03A WORKFLOW YOU CAN DEFEND",
+    "x": 48,
+    "y": 800,
+    "w": 673,
+    "h": 41,
+    "labelY": 812,
+    "labelH": 17,
+    "cs": "11.52px 0px"
+   },
+   {
+    "text": "04WHAT YOU ARE ACTUALLY COMPARING",
+    "x": 48,
+    "y": 841,
+    "w": 673,
+    "h": 41,
+    "labelY": 853,
+    "labelH": 17,
+    "cs": "11.52px 0px"
+   },
+   {
+    "text": "05WHERE AI HELPS, AND WHERE IT STOPS",
+    "x": 48,
+    "y": 882,
+    "w": 673,
+    "h": 41,
+    "labelY": 894,
+    "labelH": 17,
+    "cs": "11.52px 0px"
+   },
+   {
+    "text": "06SAFEGUARDS: WHAT THE MACHINE MUST NOT ",
+    "x": 48,
+    "y": 923,
+    "w": 673,
+    "h": 41,
+    "labelY": 935,
+    "labelH": 17,
+    "cs": "11.52px 0px"
+   },
+   {
+    "text": "07THE EVIDENCE CHECKLIST FOR BUYERS",
+    "x": 48,
+    "y": 964,
+    "w": 673,
+    "h": 41,
+    "labelY": 977,
+    "labelH": 17,
+    "cs": "11.52px 0px"
+   }
+  ],
+  "tocContainer": {
+   "cls": "toc-link group",
+   "y": 0,
+   "h": 0,
+   "w": 0
+  },
+  "tldr": {
+   "cls": "tldr not-prose",
+   "x": 31,
+   "y": 767,
+   "w": 640,
+   "h": 602
+  },
+  "domOrder": {
+   "tocLinkIndex": 47,
+   "tldrIndex": 123,
+   "tldrAfterToc": true
+  },
+  "elementAt_500_830": "A.link-h :: NIST SP 800-115",
+  "elementAt_500_836": "A.link-h"
+ }
+}

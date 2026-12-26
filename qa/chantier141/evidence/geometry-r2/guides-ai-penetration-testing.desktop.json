@@ -1,0 +1,478 @@
+{
+ "route": "/guides/ai-penetration-testing",
+ "viewport": "desktop",
+ "status": 200,
+ "issues": [
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Continuous pentesting, p",
+   "dx": 312,
+   "dy": -0.0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "How to evaluate an AI pe",
+   "dx": 312,
+   "dy": -0.0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Black-box pentestHow Har",
+   "dx": 312,
+   "dy": -0.0
+  },
+  {
+   "kind": "clipped-text-x",
+   "text": "GET /api/v1/orders/8f3a2 HTTP/1.1\nHost: ",
+   "scrollW": 648,
+   "clientW": 638,
+   "rect": [
+    425,
+    5103,
+    638,
+    208
+   ]
+  },
+  {
+   "kind": "font-too-small",
+   "text": "06 steps \u00b7 the loop re-enters ",
+   "fs": 9
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "No. A scanner matches known signatures a",
+   "b": "It replaces human hours on the automatab",
+   "rect": [
+    424,
+    10267,
+    640,
+    53
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "It replaces human hours on the automatab",
+   "b": "Any pentest touches data \u2014 that is the p",
+   "rect": [
+    424,
+    10327,
+    640,
+    53
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Any pentest touches data \u2014 that is the p",
+   "b": "AI pentesting attacks your application w",
+   "rect": [
+    424,
+    10388,
+    640,
+    53
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "OWASP \u2014 Top 10 for LLM Applica",
+   "rect": [
+    454,
+    10083,
+    93,
+    17
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "OWASP \u2014 Top 10 for LLM Applica",
+   "rect": [
+    571,
+    10083,
+    121,
+    17
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "OWASP \u2014 Top 10 for LLM Applica",
+   "rect": [
+    696,
+    10083,
+    58,
+    17
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "04WHAT YOU ARE ACTUALLY COMPAR",
+   "rect": [
+    120,
+    10810,
+    127,
+    23
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "04",
+   "rect": [
+    120,
+    10810,
+    14,
+    11
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "WHAT YOU ARE ACTUALLY COMPARIN",
+   "rect": [
+    120,
+    10810,
+    97,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "04WHAT YOU ARE ACTUALLY COMPAR",
+   "rect": [
+    120,
+    10810,
+    127,
+    23
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "04",
+   "rect": [
+    120,
+    10810,
+    14,
+    11
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "WHAT YOU ARE ACTUALLY COMPARIN",
+   "rect": [
+    120,
+    10810,
+    97,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "04WHAT YOU ARE ACTUALLY COMPAR",
+   "rect": [
+    123,
+    10813,
+    19,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "04",
+   "rect": [
+    123,
+    10813,
+    10,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "04WHAT YOU ARE ACTUALLY COMPAR",
+   "rect": [
+    123,
+    10813,
+    5,
+    4
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "04WHAT YOU ARE ACTUALLY COMPAR",
+   "rect": [
+    138,
+    10813,
+    5,
+    4
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "04WHAT YOU ARE ACTUALLY COMPAR",
+   "rect": [
+    123,
+    10821,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "04WHAT YOU ARE ACTUALLY COMPAR",
+   "rect": [
+    131,
+    10821,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "04WHAT YOU ARE ACTUALLY COMPAR",
+   "rect": [
+    138,
+    10821,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "04WHAT YOU ARE ACTUALLY COMPAR",
+   "rect": [
+    123,
+    10828,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "04",
+   "rect": [
+    123,
+    10828,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "04WHAT YOU ARE ACTUALLY COMPAR",
+   "rect": [
+    138,
+    10828,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "04WHAT YOU ARE ACTUALLY COMPAR",
+   "rect": [
+    156,
+    10818,
+    90,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "WHAT YOU ARE ACTUALLY COMPARIN",
+   "rect": [
+    156,
+    10818,
+    90,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "04WHAT YOU ARE ACTUALLY COMPAR",
+   "rect": [
+    156,
+    10818,
+    36,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "04WHAT YOU ARE ACTUALLY COMPAR",
+   "rect": [
+    156,
+    10818,
+    8,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "04WHAT YOU ARE ACTUALLY COMPAR",
+   "rect": [
+    166,
+    10821,
+    6,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "04WHAT YOU ARE ACTUALLY COMPAR",
+   "rect": [
+    178,
+    10821,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "04WHAT YOU ARE ACTUALLY COMPAR",
+   "rect": [
+    186,
+    10818,
+    6,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "04WHAT YOU ARE ACTUALLY COMPAR",
+   "rect": [
+    194,
+    10818,
+    52,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "WHAT YOU ARE ACTUALLY COMPARIN",
+   "rect": [
+    194,
+    10818,
+    52,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "04WHAT YOU ARE ACTUALLY COMPAR",
+   "rect": [
+    194,
+    10818,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "04WHAT YOU ARE ACTUALLY COMPAR",
+   "rect": [
+    203,
+    10821,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "04WHAT YOU ARE ACTUALLY COMPAR",
+   "rect": [
+    211,
+    10821,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "04WHAT YOU ARE ACTUALLY COMPAR",
+   "rect": [
+    219,
+    10821,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "04WHAT YOU ARE ACTUALLY COMPAR",
+   "rect": [
+    234,
+    10819,
+    5,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "04WHAT YOU ARE ACTUALLY COMPAR",
+   "rect": [
+    239,
+    10821,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "WHAT YOU ARE ACTUALLY COMPARIN",
+   "rect": [
+    239,
+    10821,
+    7,
+    5
+   ]
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "route": "/platform/cloud",
+ "console": [],
+ "inventory": {
+  "interactive": 82,
+  "tabs": 0,
+  "buttons": 4,
+  "links": 75
+ },
+ "dead_styled_buttons": [],
+ "tabs": {
+  "count": 0,
+  "dead": [],
+  "switched": 0,
+  "content_changed": false
+ },
+ "toggle_buttons_error": "toggle_buttons() takes 2 positional arguments but 3 were given"
+}

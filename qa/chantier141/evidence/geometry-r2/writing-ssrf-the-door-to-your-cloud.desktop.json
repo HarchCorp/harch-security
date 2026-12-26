@@ -1,0 +1,334 @@
+{
+ "route": "/writing/ssrf-the-door-to-your-cloud",
+ "viewport": "desktop",
+ "status": 200,
+ "issues": [
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Anatomy of an IDORThe ot",
+   "dx": 328,
+   "dy": -0.0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Dependency confusionTrus",
+   "dx": 328,
+   "dy": -0.0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Harch cloud attack paths",
+   "dx": 328,
+   "dy": -0.0
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Harch Security \u2014 the writing",
+   "fs": 9
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "will users abuse this",
+   "b": "what does the fetching box sit next to",
+   "rect": [
+    612,
+    1525,
+    152,
+    19
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "checkout.meridian.shop",
+   "b": "POST /api/v1/webhooks",
+   "rect": [
+    416,
+    1740,
+    212,
+    25
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "POST /api/v1/webhooks",
+   "b": "url",
+   "rect": [
+    416,
+    1740,
+    41,
+    25
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "OWASP SSRF Prevention Cheat Sh",
+   "b": "PortSwigger's SSRF materials",
+   "rect": [
+    449,
+    7001,
+    293,
+    19
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "No. It removes the metadata service as a",
+   "b": "169.254.169.254",
+   "rect": [
+    416,
+    7988,
+    132,
+    6
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "169.254.169.254",
+   "b": "Yes. Blind SSRF still touches interior e",
+   "rect": [
+    710,
+    8094,
+    132,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "01Does IMDSv2 fix SSRF?No. It ",
+   "rect": [
+    454,
+    7927,
+    113,
+    38
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "01Does IMDSv2 fix SSRF?",
+   "rect": [
+    454,
+    7927,
+    113,
+    38
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "01Does IMDSv2 fix SSRF?",
+   "rect": [
+    454,
+    7927,
+    113,
+    22
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "01Does IMDSv2 fix SSRF?No. It ",
+   "rect": [
+    544,
+    7944,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "01Does IMDSv2 fix SSRF?",
+   "rect": [
+    544,
+    7944,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "01Does IMDSv2 fix SSRF?No. It ",
+   "rect": [
+    571,
+    7927,
+    121,
+    38
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "01Does IMDSv2 fix SSRF?",
+   "rect": [
+    571,
+    7927,
+    121,
+    38
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "01Does IMDSv2 fix SSRF?",
+   "rect": [
+    571,
+    7927,
+    58,
+    22
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "01Does IMDSv2 fix SSRF?No. It ",
+   "rect": [
+    669,
+    7944,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "01Does IMDSv2 fix SSRF?",
+   "rect": [
+    669,
+    7944,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "01Does IMDSv2 fix SSRF?No. It ",
+   "rect": [
+    696,
+    7927,
+    113,
+    38
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "01Does IMDSv2 fix SSRF?",
+   "rect": [
+    696,
+    7927,
+    113,
+    38
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "01Does IMDSv2 fix SSRF?No. It ",
+   "rect": [
+    785,
+    7944,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "01Does IMDSv2 fix SSRF?",
+   "rect": [
+    785,
+    7944,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "01Does IMDSv2 fix SSRF?No. It ",
+   "rect": [
+    1016,
+    7937,
+    72,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "01Does IMDSv2 fix SSRF?",
+   "rect": [
+    1016,
+    7937,
+    72,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "SPAN",
+   "rect": [
+    1016,
+    7937,
+    12,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "svg",
+   "rect": [
+    1016,
+    7937,
+    12,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "Request access\u2192",
+   "rect": [
+    1016,
+    8657,
+    31,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "\u2192",
+   "rect": [
+    1016,
+    8657,
+    8,
+    11
+   ]
+  }
+ ]
+}

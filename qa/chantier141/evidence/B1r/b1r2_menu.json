@@ -1,0 +1,1529 @@
+{
+ "routes": [
+  {
+   "route": "/",
+   "steps": [
+    {
+     "step": "open",
+     "ariaHidden": "false",
+     "inert": false,
+     "transform": "none",
+     "links": 22,
+     "scrollY_after_forced_scroll": 369,
+     "body_overflow": "hidden",
+     "scroll_lock_ok": false
+    },
+    {
+     "step": "drawer-scroll",
+     "last_link": "Read the letter",
+     "inViewport": true
+    },
+    {
+     "step": "close",
+     "ariaHidden": "true",
+     "inert": true,
+     "transform": "none",
+     "scrollY_after_close": 273,
+     "close_ok": true
+    }
+   ],
+   "menu_links": [
+    {
+     "text": "Platform overview",
+     "href": "/platform"
+    },
+    {
+     "text": "Overview",
+     "href": "/platform"
+    },
+    {
+     "text": "Black-box pentest",
+     "href": "/platform/black-box"
+    },
+    {
+     "text": "White-box analysis",
+     "href": "/platform/white-box"
+    },
+    {
+     "text": "Continuous code review",
+     "href": "/platform/code-review"
+    },
+    {
+     "text": "Cloud attack paths",
+     "href": "/platform/cloud"
+    },
+    {
+     "text": "Agents & integrations",
+     "href": "/platform/agents"
+    },
+    {
+     "text": "Sample report",
+     "href": "/report"
+    },
+    {
+     "text": "Solutions overview",
+     "href": "/solutions"
+    },
+    {
+     "text": "All solutions",
+     "href": "/solutions"
+    },
+    {
+     "text": "For startups",
+     "href": "/solutions/startups"
+    },
+    {
+     "text": "For security teams",
+     "href": "/solutions/security-teams"
+    },
+    {
+     "text": "For engineering teams",
+     "href": "/solutions/engineering-teams"
+    },
+    {
+     "text": "Enterprise",
+     "href": "/solutions/enterprise"
+    },
+    {
+     "text": "Research overview",
+     "href": "/writing"
+    },
+    {
+     "text": "Writing",
+     "href": "/writing"
+    },
+    {
+     "text": "Field guides",
+     "href": "/guides"
+    },
+    {
+     "text": "How it works",
+     "href": "/how-it-works"
+    },
+    {
+     "text": "About",
+     "href": "/about"
+    },
+    {
+     "text": "Platform status",
+     "href": "/status"
+    },
+    {
+     "text": "Request access \u2192",
+     "href": "/contact"
+    },
+    {
+     "text": "Read the letter",
+     "href": "/writing/the-offensive-turn"
+    }
+   ],
+   "console": [],
+   "pageerrors": []
+  },
+  {
+   "route": "/platform",
+   "steps": [
+    {
+     "step": "open",
+     "ariaHidden": "false",
+     "inert": false,
+     "transform": "none",
+     "links": 22,
+     "scrollY_after_forced_scroll": 384,
+     "body_overflow": "hidden",
+     "scroll_lock_ok": false
+    },
+    {
+     "step": "drawer-scroll",
+     "last_link": "Read the letter",
+     "inViewport": true
+    },
+    {
+     "step": "close",
+     "ariaHidden": "true",
+     "inert": true,
+     "transform": "none",
+     "scrollY_after_close": 273,
+     "close_ok": true
+    }
+   ],
+   "menu_links": [
+    {
+     "text": "Platform overview",
+     "href": "/platform"
+    },
+    {
+     "text": "Overview",
+     "href": "/platform"
+    },
+    {
+     "text": "Black-box pentest",
+     "href": "/platform/black-box"
+    },
+    {
+     "text": "White-box analysis",
+     "href": "/platform/white-box"
+    },
+    {
+     "text": "Continuous code review",
+     "href": "/platform/code-review"
+    },
+    {
+     "text": "Cloud attack paths",
+     "href": "/platform/cloud"
+    },
+    {
+     "text": "Agents & integrations",
+     "href": "/platform/agents"
+    },
+    {
+     "text": "Sample report",
+     "href": "/report"
+    },
+    {
+     "text": "Solutions overview",
+     "href": "/solutions"
+    },
+    {
+     "text": "All solutions",
+     "href": "/solutions"
+    },
+    {
+     "text": "For startups",
+     "href": "/solutions/startups"
+    },
+    {
+     "text": "For security teams",
+     "href": "/solutions/security-teams"
+    },
+    {
+     "text": "For engineering teams",
+     "href": "/solutions/engineering-teams"
+    },
+    {
+     "text": "Enterprise",
+     "href": "/solutions/enterprise"
+    },
+    {
+     "text": "Research overview",
+     "href": "/writing"
+    },
+    {
+     "text": "Writing",
+     "href": "/writing"
+    },
+    {
+     "text": "Field guides",
+     "href": "/guides"
+    },
+    {
+     "text": "How it works",
+     "href": "/how-it-works"
+    },
+    {
+     "text": "About",
+     "href": "/about"
+    },
+    {
+     "text": "Platform status",
+     "href": "/status"
+    },
+    {
+     "text": "Request access \u2192",
+     "href": "/contact"
+    },
+    {
+     "text": "Read the letter",
+     "href": "/writing/the-offensive-turn"
+    }
+   ],
+   "console": [],
+   "pageerrors": []
+  },
+  {
+   "route": "/platform/black-box",
+   "steps": [
+    {
+     "step": "open",
+     "ariaHidden": "false",
+     "inert": false,
+     "transform": "none",
+     "links": 22,
+     "scrollY_after_forced_scroll": 369,
+     "body_overflow": "hidden",
+     "scroll_lock_ok": false
+    },
+    {
+     "step": "drawer-scroll",
+     "last_link": "Read the letter",
+     "inViewport": true
+    },
+    {
+     "step": "close",
+     "ariaHidden": "true",
+     "inert": true,
+     "transform": "none",
+     "scrollY_after_close": 273,
+     "close_ok": true
+    }
+   ],
+   "menu_links": [
+    {
+     "text": "Platform overview",
+     "href": "/platform"
+    },
+    {
+     "text": "Overview",
+     "href": "/platform"
+    },
+    {
+     "text": "Black-box pentest",
+     "href": "/platform/black-box"
+    },
+    {
+     "text": "White-box analysis",
+     "href": "/platform/white-box"
+    },
+    {
+     "text": "Continuous code review",
+     "href": "/platform/code-review"
+    },
+    {
+     "text": "Cloud attack paths",
+     "href": "/platform/cloud"
+    },
+    {
+     "text": "Agents & integrations",
+     "href": "/platform/agents"
+    },
+    {
+     "text": "Sample report",
+     "href": "/report"
+    },
+    {
+     "text": "Solutions overview",
+     "href": "/solutions"
+    },
+    {
+     "text": "All solutions",
+     "href": "/solutions"
+    },
+    {
+     "text": "For startups",
+     "href": "/solutions/startups"
+    },
+    {
+     "text": "For security teams",
+     "href": "/solutions/security-teams"
+    },
+    {
+     "text": "For engineering teams",
+     "href": "/solutions/engineering-teams"
+    },
+    {
+     "text": "Enterprise",
+     "href": "/solutions/enterprise"
+    },
+    {
+     "text": "Research overview",
+     "href": "/writing"
+    },
+    {
+     "text": "Writing",
+     "href": "/writing"
+    },
+    {
+     "text": "Field guides",
+     "href": "/guides"
+    },
+    {
+     "text": "How it works",
+     "href": "/how-it-works"
+    },
+    {
+     "text": "About",
+     "href": "/about"
+    },
+    {
+     "text": "Platform status",
+     "href": "/status"
+    },
+    {
+     "text": "Request access \u2192",
+     "href": "/contact"
+    },
+    {
+     "text": "Read the letter",
+     "href": "/writing/the-offensive-turn"
+    }
+   ],
+   "console": [],
+   "pageerrors": []
+  },
+  {
+   "route": "/platform/white-box",
+   "steps": [
+    {
+     "step": "open",
+     "ariaHidden": "false",
+     "inert": false,
+     "transform": "none",
+     "links": 22,
+     "scrollY_after_forced_scroll": 384,
+     "body_overflow": "hidden",
+     "scroll_lock_ok": false
+    },
+    {
+     "step": "drawer-scroll",
+     "last_link": "Read the letter",
+     "inViewport": true
+    },
+    {
+     "step": "close",
+     "ariaHidden": "true",
+     "inert": true,
+     "transform": "none",
+     "scrollY_after_close": 282,
+     "close_ok": true
+    }
+   ],
+   "menu_links": [
+    {
+     "text": "Platform overview",
+     "href": "/platform"
+    },
+    {
+     "text": "Overview",
+     "href": "/platform"
+    },
+    {
+     "text": "Black-box pentest",
+     "href": "/platform/black-box"
+    },
+    {
+     "text": "White-box analysis",
+     "href": "/platform/white-box"
+    },
+    {
+     "text": "Continuous code review",
+     "href": "/platform/code-review"
+    },
+    {
+     "text": "Cloud attack paths",
+     "href": "/platform/cloud"
+    },
+    {
+     "text": "Agents & integrations",
+     "href": "/platform/agents"
+    },
+    {
+     "text": "Sample report",
+     "href": "/report"
+    },
+    {
+     "text": "Solutions overview",
+     "href": "/solutions"
+    },
+    {
+     "text": "All solutions",
+     "href": "/solutions"
+    },
+    {
+     "text": "For startups",
+     "href": "/solutions/startups"
+    },
+    {
+     "text": "For security teams",
+     "href": "/solutions/security-teams"
+    },
+    {
+     "text": "For engineering teams",
+     "href": "/solutions/engineering-teams"
+    },
+    {
+     "text": "Enterprise",
+     "href": "/solutions/enterprise"
+    },
+    {
+     "text": "Research overview",
+     "href": "/writing"
+    },
+    {
+     "text": "Writing",
+     "href": "/writing"
+    },
+    {
+     "text": "Field guides",
+     "href": "/guides"
+    },
+    {
+     "text": "How it works",
+     "href": "/how-it-works"
+    },
+    {
+     "text": "About",
+     "href": "/about"
+    },
+    {
+     "text": "Platform status",
+     "href": "/status"
+    },
+    {
+     "text": "Request access \u2192",
+     "href": "/contact"
+    },
+    {
+     "text": "Read the letter",
+     "href": "/writing/the-offensive-turn"
+    }
+   ],
+   "console": [],
+   "pageerrors": []
+  },
+  {
+   "route": "/how-it-works",
+   "steps": [
+    {
+     "step": "open",
+     "ariaHidden": "false",
+     "inert": false,
+     "transform": "none",
+     "links": 22,
+     "scrollY_after_forced_scroll": 390,
+     "body_overflow": "hidden",
+     "scroll_lock_ok": false
+    },
+    {
+     "step": "drawer-scroll",
+     "last_link": "Read the letter",
+     "inViewport": true
+    },
+    {
+     "step": "close",
+     "ariaHidden": "true",
+     "inert": true,
+     "transform": "none",
+     "scrollY_after_close": 288,
+     "close_ok": true
+    }
+   ],
+   "menu_links": [
+    {
+     "text": "Platform overview",
+     "href": "/platform"
+    },
+    {
+     "text": "Overview",
+     "href": "/platform"
+    },
+    {
+     "text": "Black-box pentest",
+     "href": "/platform/black-box"
+    },
+    {
+     "text": "White-box analysis",
+     "href": "/platform/white-box"
+    },
+    {
+     "text": "Continuous code review",
+     "href": "/platform/code-review"
+    },
+    {
+     "text": "Cloud attack paths",
+     "href": "/platform/cloud"
+    },
+    {
+     "text": "Agents & integrations",
+     "href": "/platform/agents"
+    },
+    {
+     "text": "Sample report",
+     "href": "/report"
+    },
+    {
+     "text": "Solutions overview",
+     "href": "/solutions"
+    },
+    {
+     "text": "All solutions",
+     "href": "/solutions"
+    },
+    {
+     "text": "For startups",
+     "href": "/solutions/startups"
+    },
+    {
+     "text": "For security teams",
+     "href": "/solutions/security-teams"
+    },
+    {
+     "text": "For engineering teams",
+     "href": "/solutions/engineering-teams"
+    },
+    {
+     "text": "Enterprise",
+     "href": "/solutions/enterprise"
+    },
+    {
+     "text": "Research overview",
+     "href": "/writing"
+    },
+    {
+     "text": "Writing",
+     "href": "/writing"
+    },
+    {
+     "text": "Field guides",
+     "href": "/guides"
+    },
+    {
+     "text": "How it works",
+     "href": "/how-it-works"
+    },
+    {
+     "text": "About",
+     "href": "/about"
+    },
+    {
+     "text": "Platform status",
+     "href": "/status"
+    },
+    {
+     "text": "Request access \u2192",
+     "href": "/contact"
+    },
+    {
+     "text": "Read the letter",
+     "href": "/writing/the-offensive-turn"
+    }
+   ],
+   "console": [],
+   "pageerrors": []
+  },
+  {
+   "route": "/report",
+   "steps": [
+    {
+     "step": "open",
+     "ariaHidden": "false",
+     "inert": false,
+     "transform": "none",
+     "links": 22,
+     "scrollY_after_forced_scroll": 390,
+     "body_overflow": "hidden",
+     "scroll_lock_ok": false
+    },
+    {
+     "step": "drawer-scroll",
+     "last_link": "Read the letter",
+     "inViewport": true
+    },
+    {
+     "step": "close",
+     "ariaHidden": "true",
+     "inert": true,
+     "transform": "none",
+     "scrollY_after_close": 288,
+     "close_ok": true
+    }
+   ],
+   "menu_links": [
+    {
+     "text": "Platform overview",
+     "href": "/platform"
+    },
+    {
+     "text": "Overview",
+     "href": "/platform"
+    },
+    {
+     "text": "Black-box pentest",
+     "href": "/platform/black-box"
+    },
+    {
+     "text": "White-box analysis",
+     "href": "/platform/white-box"
+    },
+    {
+     "text": "Continuous code review",
+     "href": "/platform/code-review"
+    },
+    {
+     "text": "Cloud attack paths",
+     "href": "/platform/cloud"
+    },
+    {
+     "text": "Agents & integrations",
+     "href": "/platform/agents"
+    },
+    {
+     "text": "Sample report",
+     "href": "/report"
+    },
+    {
+     "text": "Solutions overview",
+     "href": "/solutions"
+    },
+    {
+     "text": "All solutions",
+     "href": "/solutions"
+    },
+    {
+     "text": "For startups",
+     "href": "/solutions/startups"
+    },
+    {
+     "text": "For security teams",
+     "href": "/solutions/security-teams"
+    },
+    {
+     "text": "For engineering teams",
+     "href": "/solutions/engineering-teams"
+    },
+    {
+     "text": "Enterprise",
+     "href": "/solutions/enterprise"
+    },
+    {
+     "text": "Research overview",
+     "href": "/writing"
+    },
+    {
+     "text": "Writing",
+     "href": "/writing"
+    },
+    {
+     "text": "Field guides",
+     "href": "/guides"
+    },
+    {
+     "text": "How it works",
+     "href": "/how-it-works"
+    },
+    {
+     "text": "About",
+     "href": "/about"
+    },
+    {
+     "text": "Platform status",
+     "href": "/status"
+    },
+    {
+     "text": "Request access \u2192",
+     "href": "/contact"
+    },
+    {
+     "text": "Read the letter",
+     "href": "/writing/the-offensive-turn"
+    }
+   ],
+   "console": [],
+   "pageerrors": []
+  },
+  {
+   "route": "/contact",
+   "steps": [
+    {
+     "step": "open",
+     "ariaHidden": "false",
+     "inert": false,
+     "transform": "none",
+     "links": 22,
+     "scrollY_after_forced_scroll": 384,
+     "body_overflow": "hidden",
+     "scroll_lock_ok": false
+    },
+    {
+     "step": "drawer-scroll",
+     "last_link": "Read the letter",
+     "inViewport": true
+    },
+    {
+     "step": "close",
+     "ariaHidden": "true",
+     "inert": true,
+     "transform": "none",
+     "scrollY_after_close": 288,
+     "close_ok": true
+    }
+   ],
+   "menu_links": [
+    {
+     "text": "Platform overview",
+     "href": "/platform"
+    },
+    {
+     "text": "Overview",
+     "href": "/platform"
+    },
+    {
+     "text": "Black-box pentest",
+     "href": "/platform/black-box"
+    },
+    {
+     "text": "White-box analysis",
+     "href": "/platform/white-box"
+    },
+    {
+     "text": "Continuous code review",
+     "href": "/platform/code-review"
+    },
+    {
+     "text": "Cloud attack paths",
+     "href": "/platform/cloud"
+    },
+    {
+     "text": "Agents & integrations",
+     "href": "/platform/agents"
+    },
+    {
+     "text": "Sample report",
+     "href": "/report"
+    },
+    {
+     "text": "Solutions overview",
+     "href": "/solutions"
+    },
+    {
+     "text": "All solutions",
+     "href": "/solutions"
+    },
+    {
+     "text": "For startups",
+     "href": "/solutions/startups"
+    },
+    {
+     "text": "For security teams",
+     "href": "/solutions/security-teams"
+    },
+    {
+     "text": "For engineering teams",
+     "href": "/solutions/engineering-teams"
+    },
+    {
+     "text": "Enterprise",
+     "href": "/solutions/enterprise"
+    },
+    {
+     "text": "Research overview",
+     "href": "/writing"
+    },
+    {
+     "text": "Writing",
+     "href": "/writing"
+    },
+    {
+     "text": "Field guides",
+     "href": "/guides"
+    },
+    {
+     "text": "How it works",
+     "href": "/how-it-works"
+    },
+    {
+     "text": "About",
+     "href": "/about"
+    },
+    {
+     "text": "Platform status",
+     "href": "/status"
+    },
+    {
+     "text": "Request access \u2192",
+     "href": "/contact"
+    },
+    {
+     "text": "Read the letter",
+     "href": "/writing/the-offensive-turn"
+    }
+   ],
+   "console": [],
+   "pageerrors": []
+  },
+  {
+   "route": "/writing/anatomy-of-an-idor",
+   "steps": [
+    {
+     "step": "open",
+     "ariaHidden": "false",
+     "inert": false,
+     "transform": "none",
+     "links": 22,
+     "scrollY_after_forced_scroll": 390,
+     "body_overflow": "hidden",
+     "scroll_lock_ok": false
+    },
+    {
+     "step": "drawer-scroll",
+     "last_link": "Read the letter",
+     "inViewport": true
+    },
+    {
+     "step": "close",
+     "ariaHidden": "true",
+     "inert": true,
+     "transform": "none",
+     "scrollY_after_close": 288,
+     "close_ok": true
+    }
+   ],
+   "menu_links": [
+    {
+     "text": "Platform overview",
+     "href": "/platform"
+    },
+    {
+     "text": "Overview",
+     "href": "/platform"
+    },
+    {
+     "text": "Black-box pentest",
+     "href": "/platform/black-box"
+    },
+    {
+     "text": "White-box analysis",
+     "href": "/platform/white-box"
+    },
+    {
+     "text": "Continuous code review",
+     "href": "/platform/code-review"
+    },
+    {
+     "text": "Cloud attack paths",
+     "href": "/platform/cloud"
+    },
+    {
+     "text": "Agents & integrations",
+     "href": "/platform/agents"
+    },
+    {
+     "text": "Sample report",
+     "href": "/report"
+    },
+    {
+     "text": "Solutions overview",
+     "href": "/solutions"
+    },
+    {
+     "text": "All solutions",
+     "href": "/solutions"
+    },
+    {
+     "text": "For startups",
+     "href": "/solutions/startups"
+    },
+    {
+     "text": "For security teams",
+     "href": "/solutions/security-teams"
+    },
+    {
+     "text": "For engineering teams",
+     "href": "/solutions/engineering-teams"
+    },
+    {
+     "text": "Enterprise",
+     "href": "/solutions/enterprise"
+    },
+    {
+     "text": "Research overview",
+     "href": "/writing"
+    },
+    {
+     "text": "Writing",
+     "href": "/writing"
+    },
+    {
+     "text": "Field guides",
+     "href": "/guides"
+    },
+    {
+     "text": "How it works",
+     "href": "/how-it-works"
+    },
+    {
+     "text": "About",
+     "href": "/about"
+    },
+    {
+     "text": "Platform status",
+     "href": "/status"
+    },
+    {
+     "text": "Request access \u2192",
+     "href": "/contact"
+    },
+    {
+     "text": "Read the letter",
+     "href": "/writing/the-offensive-turn"
+    }
+   ],
+   "console": [],
+   "pageerrors": []
+  },
+  {
+   "route": "/guides/continuous-pentesting",
+   "steps": [
+    {
+     "step": "open",
+     "ariaHidden": "false",
+     "inert": false,
+     "transform": "none",
+     "links": 22,
+     "scrollY_after_forced_scroll": 384,
+     "body_overflow": "hidden",
+     "scroll_lock_ok": false
+    },
+    {
+     "step": "drawer-scroll",
+     "last_link": "Read the letter",
+     "inViewport": true
+    },
+    {
+     "step": "close",
+     "ariaHidden": "true",
+     "inert": true,
+     "transform": "none",
+     "scrollY_after_close": 288,
+     "close_ok": true
+    }
+   ],
+   "menu_links": [
+    {
+     "text": "Platform overview",
+     "href": "/platform"
+    },
+    {
+     "text": "Overview",
+     "href": "/platform"
+    },
+    {
+     "text": "Black-box pentest",
+     "href": "/platform/black-box"
+    },
+    {
+     "text": "White-box analysis",
+     "href": "/platform/white-box"
+    },
+    {
+     "text": "Continuous code review",
+     "href": "/platform/code-review"
+    },
+    {
+     "text": "Cloud attack paths",
+     "href": "/platform/cloud"
+    },
+    {
+     "text": "Agents & integrations",
+     "href": "/platform/agents"
+    },
+    {
+     "text": "Sample report",
+     "href": "/report"
+    },
+    {
+     "text": "Solutions overview",
+     "href": "/solutions"
+    },
+    {
+     "text": "All solutions",
+     "href": "/solutions"
+    },
+    {
+     "text": "For startups",
+     "href": "/solutions/startups"
+    },
+    {
+     "text": "For security teams",
+     "href": "/solutions/security-teams"
+    },
+    {
+     "text": "For engineering teams",
+     "href": "/solutions/engineering-teams"
+    },
+    {
+     "text": "Enterprise",
+     "href": "/solutions/enterprise"
+    },
+    {
+     "text": "Research overview",
+     "href": "/writing"
+    },
+    {
+     "text": "Writing",
+     "href": "/writing"
+    },
+    {
+     "text": "Field guides",
+     "href": "/guides"
+    },
+    {
+     "text": "How it works",
+     "href": "/how-it-works"
+    },
+    {
+     "text": "About",
+     "href": "/about"
+    },
+    {
+     "text": "Platform status",
+     "href": "/status"
+    },
+    {
+     "text": "Request access \u2192",
+     "href": "/contact"
+    },
+    {
+     "text": "Read the letter",
+     "href": "/writing/the-offensive-turn"
+    }
+   ],
+   "console": [],
+   "pageerrors": []
+  },
+  {
+   "route": "/status",
+   "steps": [
+    {
+     "step": "open",
+     "ariaHidden": "false",
+     "inert": false,
+     "transform": "none",
+     "links": 22,
+     "scrollY_after_forced_scroll": 390,
+     "body_overflow": "hidden",
+     "scroll_lock_ok": false
+    },
+    {
+     "step": "drawer-scroll",
+     "last_link": "Read the letter",
+     "inViewport": true
+    },
+    {
+     "step": "close",
+     "ariaHidden": "true",
+     "inert": true,
+     "transform": "none",
+     "scrollY_after_close": 288,
+     "close_ok": true
+    }
+   ],
+   "menu_links": [
+    {
+     "text": "Platform overview",
+     "href": "/platform"
+    },
+    {
+     "text": "Overview",
+     "href": "/platform"
+    },
+    {
+     "text": "Black-box pentest",
+     "href": "/platform/black-box"
+    },
+    {
+     "text": "White-box analysis",
+     "href": "/platform/white-box"
+    },
+    {
+     "text": "Continuous code review",
+     "href": "/platform/code-review"
+    },
+    {
+     "text": "Cloud attack paths",
+     "href": "/platform/cloud"
+    },
+    {
+     "text": "Agents & integrations",
+     "href": "/platform/agents"
+    },
+    {
+     "text": "Sample report",
+     "href": "/report"
+    },
+    {
+     "text": "Solutions overview",
+     "href": "/solutions"
+    },
+    {
+     "text": "All solutions",
+     "href": "/solutions"
+    },
+    {
+     "text": "For startups",
+     "href": "/solutions/startups"
+    },
+    {
+     "text": "For security teams",
+     "href": "/solutions/security-teams"
+    },
+    {
+     "text": "For engineering teams",
+     "href": "/solutions/engineering-teams"
+    },
+    {
+     "text": "Enterprise",
+     "href": "/solutions/enterprise"
+    },
+    {
+     "text": "Research overview",
+     "href": "/writing"
+    },
+    {
+     "text": "Writing",
+     "href": "/writing"
+    },
+    {
+     "text": "Field guides",
+     "href": "/guides"
+    },
+    {
+     "text": "How it works",
+     "href": "/how-it-works"
+    },
+    {
+     "text": "About",
+     "href": "/about"
+    },
+    {
+     "text": "Platform status",
+     "href": "/status"
+    },
+    {
+     "text": "Request access \u2192",
+     "href": "/contact"
+    },
+    {
+     "text": "Read the letter",
+     "href": "/writing/the-offensive-turn"
+    }
+   ],
+   "console": [],
+   "pageerrors": []
+  },
+  {
+   "route": "/security",
+   "steps": [
+    {
+     "step": "open",
+     "ariaHidden": "false",
+     "inert": false,
+     "transform": "none",
+     "links": 22,
+     "scrollY_after_forced_scroll": 390,
+     "body_overflow": "hidden",
+     "scroll_lock_ok": false
+    },
+    {
+     "step": "drawer-scroll",
+     "last_link": "Read the letter",
+     "inViewport": true
+    },
+    {
+     "step": "close",
+     "ariaHidden": "true",
+     "inert": true,
+     "transform": "none",
+     "scrollY_after_close": 288,
+     "close_ok": true
+    }
+   ],
+   "menu_links": [
+    {
+     "text": "Platform overview",
+     "href": "/platform"
+    },
+    {
+     "text": "Overview",
+     "href": "/platform"
+    },
+    {
+     "text": "Black-box pentest",
+     "href": "/platform/black-box"
+    },
+    {
+     "text": "White-box analysis",
+     "href": "/platform/white-box"
+    },
+    {
+     "text": "Continuous code review",
+     "href": "/platform/code-review"
+    },
+    {
+     "text": "Cloud attack paths",
+     "href": "/platform/cloud"
+    },
+    {
+     "text": "Agents & integrations",
+     "href": "/platform/agents"
+    },
+    {
+     "text": "Sample report",
+     "href": "/report"
+    },
+    {
+     "text": "Solutions overview",
+     "href": "/solutions"
+    },
+    {
+     "text": "All solutions",
+     "href": "/solutions"
+    },
+    {
+     "text": "For startups",
+     "href": "/solutions/startups"
+    },
+    {
+     "text": "For security teams",
+     "href": "/solutions/security-teams"
+    },
+    {
+     "text": "For engineering teams",
+     "href": "/solutions/engineering-teams"
+    },
+    {
+     "text": "Enterprise",
+     "href": "/solutions/enterprise"
+    },
+    {
+     "text": "Research overview",
+     "href": "/writing"
+    },
+    {
+     "text": "Writing",
+     "href": "/writing"
+    },
+    {
+     "text": "Field guides",
+     "href": "/guides"
+    },
+    {
+     "text": "How it works",
+     "href": "/how-it-works"
+    },
+    {
+     "text": "About",
+     "href": "/about"
+    },
+    {
+     "text": "Platform status",
+     "href": "/status"
+    },
+    {
+     "text": "Request access \u2192",
+     "href": "/contact"
+    },
+    {
+     "text": "Read the letter",
+     "href": "/writing/the-offensive-turn"
+    }
+   ],
+   "console": [],
+   "pageerrors": []
+  }
+ ],
+ "link_destinations": {
+  "from": "/",
+  "checks": [
+   {
+    "i": 0,
+    "text": "Platform overview",
+    "href": "/platform",
+    "final": "/platform",
+    "match": true,
+    "title": "Platform \u2014 Harch Security",
+    "drawer_state_after": "true"
+   },
+   {
+    "i": 1,
+    "text": "Overview",
+    "href": "/platform",
+    "final": "/platform",
+    "match": true,
+    "title": "Platform \u2014 Harch Security",
+    "drawer_state_after": "true"
+   },
+   {
+    "i": 2,
+    "text": "Black-box pentest",
+    "href": "/platform/black-box",
+    "final": "/platform/black-box",
+    "match": true,
+    "title": "Black-box pentest \u2014 Harch Security",
+    "drawer_state_after": "true"
+   },
+   {
+    "i": 3,
+    "text": "White-box analysis",
+    "href": "/platform/white-box",
+    "final": "/platform/white-box",
+    "match": true,
+    "title": "White-box analysis \u2014 Harch Security",
+    "drawer_state_after": "true"
+   },
+   {
+    "i": 4,
+    "text": "Continuous code review",
+    "href": "/platform/code-review",
+    "final": "/platform/code-review",
+    "match": true,
+    "title": "Continuous code review \u2014 Harch Security",
+    "drawer_state_after": "true"
+   },
+   {
+    "i": 5,
+    "text": "Cloud attack paths",
+    "href": "/platform/cloud",
+    "final": "/platform/cloud",
+    "match": true,
+    "title": "Cloud attack paths \u2014 Harch Security",
+    "drawer_state_after": "true"
+   },
+   {
+    "i": 6,
+    "text": "Agents & integrations",
+    "href": "/platform/agents",
+    "final": "/platform/agents",
+    "match": true,
+    "title": "Agents & integrations \u2014 Harch Security",
+    "drawer_state_after": "true"
+   },
+   {
+    "i": 7,
+    "text": "Sample report",
+    "href": "/report",
+    "final": "/report",
+    "match": true,
+    "title": "Sample report \u2014 how a finding reads \u2014 Harch Security",
+    "drawer_state_after": "true"
+   },
+   {
+    "i": 8,
+    "text": "Solutions overview",
+    "href": "/solutions",
+    "final": "/solutions",
+    "match": true,
+    "title": "Solutions \u2014 Harch Security",
+    "drawer_state_after": "true"
+   },
+   {
+    "i": 9,
+    "text": "All solutions",
+    "href": "/solutions",
+    "final": "/solutions",
+    "match": true,
+    "title": "Solutions \u2014 Harch Security",
+    "drawer_state_after": "true"
+   },
+   {
+    "i": 10,
+    "text": "For startups",
+    "href": "/solutions/startups",
+    "final": "/solutions/startups",
+    "match": true,
+    "title": "For startups \u2014 Harch Security",
+    "drawer_state_after": "true"
+   },
+   {
+    "i": 11,
+    "text": "For security teams",
+    "href": "/solutions/security-teams",
+    "final": "/solutions/security-teams",
+    "match": true,
+    "title": "For security teams \u2014 Harch Security",
+    "drawer_state_after": "true"
+   },
+   {
+    "i": 12,
+    "text": "For engineering teams",
+    "href": "/solutions/engineering-teams",
+    "final": "/solutions/engineering-teams",
+    "match": true,
+    "title": "For engineering teams \u2014 Harch Security",
+    "drawer_state_after": "true"
+   },
+   {
+    "i": 13,
+    "text": "Enterprise",
+    "href": "/solutions/enterprise",
+    "final": "/solutions/enterprise",
+    "match": true,
+    "title": "For enterprise \u2014 Harch Security",
+    "drawer_state_after": "true"
+   },
+   {
+    "i": 14,
+    "text": "Research overview",
+    "href": "/writing",
+    "final": "/writing",
+    "match": true,
+    "title": "Writing \u2014 Harch Security",
+    "drawer_state_after": "true"
+   },
+   {
+    "i": 15,
+    "text": "Writing",
+    "href": "/writing",
+    "final": "/writing",
+    "match": true,
+    "title": "Writing \u2014 Harch Security",
+    "drawer_state_after": "true"
+   },
+   {
+    "i": 16,
+    "text": "Field guides",
+    "href": "/guides",
+    "final": "/guides",
+    "match": true,
+    "title": "Field guides \u2014 Harch Security",
+    "drawer_state_after": "true"
+   },
+   {
+    "i": 17,
+    "text": "How it works",
+    "href": "/how-it-works",
+    "final": "/how-it-works",
+    "match": true,
+    "title": "How it works \u2014 Harch Security",
+    "drawer_state_after": "true"
+   },
+   {
+    "i": 18,
+    "text": "About",
+    "href": "/about",
+    "final": "/about",
+    "match": true,
+    "title": "About \u2014 Harch Security",
+    "drawer_state_after": "true"
+   },
+   {
+    "i": 19,
+    "text": "Platform status",
+    "href": "/status",
+    "final": "/status",
+    "match": true,
+    "title": "Platform status \u2014 Harch Security",
+    "drawer_state_after": "true"
+   },
+   {
+    "i": 20,
+    "text": "Request access \u2192",
+    "href": "/contact",
+    "final": "/contact",
+    "match": true,
+    "title": "Contact \u2014 Harch Security",
+    "drawer_state_after": "true"
+   },
+   {
+    "i": 21,
+    "text": "Read the letter",
+    "href": "/writing/the-offensive-turn",
+    "final": "/writing/the-offensive-turn",
+    "match": true,
+    "title": "The offensive turn. \u2014 Harch Security",
+    "drawer_state_after": "true"
+   }
+  ],
+  "console": [],
+  "pageerrors": []
+ }
+}

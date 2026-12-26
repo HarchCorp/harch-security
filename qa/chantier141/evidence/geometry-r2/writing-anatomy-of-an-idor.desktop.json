@@ -1,0 +1,159 @@
+{
+ "route": "/writing/anatomy-of-an-idor",
+ "viewport": "desktop",
+ "status": 200,
+ "issues": [
+  {
+   "kind": "clipped-text-x",
+   "text": "Anatomy of an IDOR: the vulnerability th",
+   "scrollW": 441,
+   "clientW": 370,
+   "rect": [
+    925,
+    214,
+    370,
+    19
+   ]
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "SSRF: the door that open",
+   "dx": 328,
+   "dy": -0.0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Dependency confusionWhen",
+   "dx": 328,
+   "dy": -0.0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Harch black-box testingH",
+   "dx": 328,
+   "dy": -0.0
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Harch Security \u2014 the writing",
+   "fs": 9
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "CWE-639, Authorization Bypass ",
+   "rect": [
+    454,
+    1449,
+    113,
+    36
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "CWE-639, Authorization Bypass ",
+   "rect": [
+    544,
+    1466,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "CWE-639, Authorization Bypass ",
+   "rect": [
+    571,
+    1449,
+    121,
+    36
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "CWE-639, Authorization Bypass ",
+   "rect": [
+    669,
+    1466,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "CWE-639, Authorization Bypass ",
+   "rect": [
+    696,
+    1449,
+    113,
+    36
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "CWE-639, Authorization Bypass ",
+   "rect": [
+    785,
+    1466,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "CWE-639, Authorization Bypass ",
+   "rect": [
+    1016,
+    1459,
+    36,
+    19
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "where: { id, orgId }",
+   "b": "You test with two accounts you own. Crea",
+   "rect": [
+    577,
+    7854,
+    172,
+    22
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "You test with two accounts you own. Crea",
+   "b": "They are the same defect class under dif",
+   "rect": [
+    416,
+    7845,
+    672,
+    53
+   ]
+  }
+ ]
+}

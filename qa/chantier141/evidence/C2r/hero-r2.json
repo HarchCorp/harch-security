@@ -1,0 +1,313 @@
+{
+ "floatingCards": [
+  {
+   "text": "Finding \u2014 reproducedIDOR on /api/orgs/:i",
+   "rect": {
+    "x": 1165,
+    "y": 542,
+    "w": 178,
+    "h": 91
+   },
+   "style": {
+    "opacity": "1",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "backdropFilter": "none",
+    "position": "static",
+    "zIndex": "auto"
+   }
+  }
+ ],
+ "statCards": [
+  {
+   "text": "Open findings02 across 05 assets\u2193 12 clo",
+   "rect": {
+    "x": 235,
+    "y": 760,
+    "w": 1154,
+    "h": 314
+   },
+   "style": {
+    "opacity": "1",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "position": "static",
+    "zIndex": "auto"
+   }
+  },
+  {
+   "text": "Open findings02 across 05 assets\u2193 12 clo",
+   "rect": {
+    "x": 255,
+    "y": 776,
+    "w": 656,
+    "h": 282
+   },
+   "style": {
+    "opacity": "1",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "position": "static",
+    "zIndex": "auto"
+   }
+  },
+  {
+   "text": "Open findings02 across 05 assets\u2193 12 clo",
+   "rect": {
+    "x": 255,
+    "y": 776,
+    "w": 656,
+    "h": 58
+   },
+   "style": {
+    "opacity": "1",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "position": "static",
+    "zIndex": "auto"
+   }
+  }
+ ],
+ "demoChips": [
+  {
+   "tag": "SPAN",
+   "text": "demo",
+   "rect": {
+    "x": 1336,
+    "y": 588,
+    "w": 37,
+    "h": 20
+   },
+   "fs": "9px"
+  },
+  {
+   "tag": "SPAN",
+   "text": "demo",
+   "rect": {
+    "x": 185,
+    "y": 635,
+    "w": 33,
+    "h": 17
+   },
+   "fs": "8px"
+  }
+ ],
+ "sidebarRows": [
+  {
+   "text": "Overview",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  },
+  {
+   "text": "Open findings",
+   "rect": {
+    "x": 235,
+    "y": 760,
+    "w": 1154,
+    "h": 314
+   }
+  },
+  {
+   "text": "Kill chain",
+   "rect": {
+    "x": 63,
+    "y": 697,
+    "w": 159,
+    "h": 32
+   }
+  },
+  {
+   "text": "Surface",
+   "rect": {
+    "x": 63,
+    "y": 730,
+    "w": 159,
+    "h": 32
+   }
+  },
+  {
+   "text": "Ranked by reach",
+   "rect": {
+    "x": 21,
+    "y": 740,
+    "w": 184,
+    "h": 15
+   }
+  }
+ ],
+ "x007": {
+  "btn": false,
+  "ghost": true
+ },
+ "cvss": [
+  {
+   "text": "CVSS",
+   "fs": "6.5px",
+   "rect": {
+    "x": 1119,
+    "y": 567,
+    "w": 20,
+    "h": 9
+   }
+  }
+ ],
+ "stepNumbers": [
+  {
+   "num": "01",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "marginLeft": "0px",
+   "paddingLeft": "0px",
+   "parentRect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  },
+  {
+   "num": "02",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "marginLeft": "0px",
+   "paddingLeft": "0px",
+   "parentRect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  },
+  {
+   "num": "03",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "marginLeft": "0px",
+   "paddingLeft": "0px",
+   "parentRect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  },
+  {
+   "num": "04",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "marginLeft": "0px",
+   "paddingLeft": "0px",
+   "parentRect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  }
+ ],
+ "ledger": {
+  "row": {
+   "x": 739,
+   "y": 5976,
+   "w": 524,
+   "h": 230
+  },
+  "panel": {
+   "x": 711,
+   "y": 5910,
+   "w": 580,
+   "h": 395
+  },
+  "rightGap": 28
+ },
+ "ledgerRows": [
+  {
+   "text": "F-001 \u00b7 IDOR on orders8.2checkout-webF-001 \u00b7 IDOR on ordersc",
+   "rect": {
+    "x": 739,
+    "y": 5976,
+    "w": 524,
+    "h": 230
+   }
+  },
+  {
+   "text": "F-001 \u00b7 IDOR on orders8.2checkout-webF-001 \u00b7 IDOR on ordersc",
+   "rect": {
+    "x": 739,
+    "y": 5976,
+    "w": 524,
+    "h": 46
+   }
+  },
+  {
+   "text": "F-001 \u00b7 IDOR on orders8.2checkout-web",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  },
+  {
+   "text": "F-001 \u00b7 IDOR on orders8.2checkout-web",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  },
+  {
+   "text": "F-001 \u00b7 IDOR on orderscheckout-web8.2came back \u00b7 d68",
+   "rect": {
+    "x": 729,
+    "y": 5976,
+    "w": 544,
+    "h": 46
+   }
+  },
+  {
+   "text": "F-001 \u00b7 IDOR on orderscheckout-web8.2",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  },
+  {
+   "text": "F-002 \u00b7 Exports bucket5.3cloud \u00b7 data platformF-002 \u00b7 Export",
+   "rect": {
+    "x": 739,
+    "y": 6022,
+    "w": 524,
+    "h": 46
+   }
+  },
+  {
+   "text": "F-002 \u00b7 Exports bucket5.3cloud \u00b7 data platform",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  }
+ ]
+}

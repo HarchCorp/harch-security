@@ -1,0 +1,131 @@
+{
+ "wizard": {
+  "step0_head": [
+   "SETUP",
+   "",
+   "Point it at a URL.",
+   "Authorized in minutes, in writing.",
+   "",
+   "Scope, access, rules, check \u2014 four steps, all of them enforced by the harness, none of them a PDF."
+  ],
+  "next_count": 1,
+  "step1_head": [
+   "SETUP",
+   "",
+   "Point it at a URL.",
+   "Authorized in minutes, in writing.",
+   "",
+   "Scope, access, rules, check \u2014 four steps, all of them enforced by the harness, none of them a PDF."
+  ],
+  "step2_head": [
+   "SETUP",
+   "",
+   "Point it at a URL.",
+   "Authorized in minutes, in writing.",
+   "",
+   "Scope, access, rules, check \u2014 four steps, all of them enforced by the harness, none of them a PDF."
+  ],
+  "back_head": [
+   "SETUP",
+   "",
+   "Point it at a URL.",
+   "Authorized in minutes, in writing.",
+   "",
+   "Scope, access, rules, check \u2014 four steps, all of them enforced by the harness, none of them a PDF."
+  ]
+ },
+ "numbered_steps": {
+  "n": 3,
+  "states0": [
+   {
+    "t": "01Map the surface",
+    "exp": null
+   },
+   {
+    "t": "02The attack run",
+    "exp": null
+   },
+   {
+    "t": "03Proof, replayable",
+    "exp": null
+   }
+  ],
+  "states1": [
+   {
+    "t": "01Map the surface",
+    "exp": null
+   },
+   {
+    "t": "02The attack run",
+    "exp": null
+   },
+   {
+    "t": "03Proof, replayable",
+    "exp": null
+   }
+  ]
+ },
+ "report_reader": {
+  "nav_buttons": [
+   {
+    "i": 32,
+    "t": "next \u2192F-002 \u00b7 s3://meridian-ex",
+    "sec": "Five case files, each carrying its own p",
+    "aria_exp": null,
+    "y": 2282
+   },
+   {
+    "i": 39,
+    "t": "\u2190 previousF-001 \u00b7 /api/v1/orde",
+    "sec": "Five case files, each carrying its own p",
+    "aria_exp": null,
+    "y": 2872
+   },
+   {
+    "i": 40,
+    "t": "next \u2192F-003 \u00b7 /api/v1/invoices",
+    "sec": "Five case files, each carrying its own p",
+    "aria_exp": null,
+    "y": 2872
+   },
+   {
+    "i": 47,
+    "t": "\u2190 previousF-002 \u00b7 s3://meridia",
+    "sec": "Five case files, each carrying its own p",
+    "aria_exp": null,
+    "y": 3463
+   },
+   {
+    "i": 48,
+    "t": "next \u2192F-004 \u00b7 /api/v1/auth/log",
+    "sec": "Five case files, each carrying its own p",
+    "aria_exp": null,
+    "y": 3463
+   },
+   {
+    "i": 55,
+    "t": "\u2190 previousF-003 \u00b7 /api/v1/invo",
+    "sec": "Five case files, each carrying its own p",
+    "aria_exp": null,
+    "y": 4072
+   },
+   {
+    "i": 56,
+    "t": "next \u2192F-005 \u00b7 api.meridian.sho",
+    "sec": "Five case files, each carrying its own p",
+    "aria_exp": null,
+    "y": 4072
+   },
+   {
+    "i": 63,
+    "t": "\u2190 previousF-004 \u00b7 /api/v1/auth",
+    "sec": "Five case files, each carrying its own p",
+    "aria_exp": null,
+    "y": 4662
+   }
+  ],
+  "finding_before": null,
+  "finding_after_next": null,
+  "finding_after_prev": null
+ }
+}

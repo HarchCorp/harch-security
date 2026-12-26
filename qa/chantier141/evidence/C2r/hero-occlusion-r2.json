@@ -1,0 +1,712 @@
+{
+ "demoChip": {
+  "tag": "span",
+  "cls": "chip chip-proof !text-[0.5625rem] !py-0.5 !px-1.5 shrink-0",
+  "text": "demo",
+  "rect": {
+   "x": 1336,
+   "y": 588,
+   "w": 37,
+   "h": 20
+  },
+  "pos": "static",
+  "zi": "auto",
+  "opacity": "1",
+  "bg": "color(srgb 1 1 1 / 0.14)"
+ },
+ "demoChip_topAt": [
+  {
+   "pt": [
+    1337,
+    598
+   ],
+   "top": {
+    "tag": "div",
+    "cls": "min-w-0",
+    "text": "Finding \u2014 reproducedIDOR on /api/orgs/:id/membersA",
+    "rect": {
+     "x": 1165,
+     "y": 542,
+     "w": 178,
+     "h": 91
+    },
+    "pos": "static",
+    "zi": "auto",
+    "opacity": "1",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "same": false,
+   "contains": false
+  },
+  {
+   "pt": [
+    1355,
+    598
+   ],
+   "top": {
+    "tag": "div",
+    "cls": "absolute right-[30px] top-[-44px] z-20 hidden xl:block w-[27",
+    "text": "8.2CVSSFinding \u2014 reproducedIDOR on /api/orgs/:id/m",
+    "rect": {
+     "x": 1090,
+     "y": 525,
+     "w": 270,
+     "h": 125
+    },
+    "pos": "absolute",
+    "zi": "20",
+    "opacity": "1",
+    "bg": "rgb(10, 10, 12)"
+   },
+   "same": false,
+   "contains": false
+  },
+  {
+   "pt": [
+    1372,
+    598
+   ],
+   "top": "demoChip(top)",
+   "same": true,
+   "contains": true
+  }
+ ],
+ "findingCards": [
+  {
+   "text": "Finding \u2014 reproducedIDOR on /api/orgs/:id/membersAny session",
+   "rect": {
+    "x": 1165,
+    "y": 542,
+    "w": 178,
+    "h": 91
+   },
+   "pos": "static",
+   "zi": "auto",
+   "opacity": "1",
+   "bg": "rgba(0, 0, 0, 0)",
+   "border": "0px solid rgb(16, 16, 20)"
+  }
+ ],
+ "consoleSidebarLeaves": [
+  {
+   "text": "Overview",
+   "rect": {
+    "x": 71,
+    "y": 671,
+    "w": 56,
+    "h": 18
+   },
+   "fs": "11px"
+  },
+  {
+   "text": "Kill chain",
+   "rect": {
+    "x": 71,
+    "y": 704,
+    "w": 70,
+    "h": 18
+   },
+   "fs": "11px"
+  },
+  {
+   "text": "05",
+   "rect": {
+    "x": 194,
+    "y": 704,
+    "w": 20,
+    "h": 18
+   },
+   "fs": "9px"
+  },
+  {
+   "text": "Surface",
+   "rect": {
+    "x": 71,
+    "y": 737,
+    "w": 49,
+    "h": 18
+   },
+   "fs": "11px"
+  },
+  {
+   "text": "Findings",
+   "rect": {
+    "x": 71,
+    "y": 770,
+    "w": 56,
+    "h": 18
+   },
+   "fs": "11px"
+  },
+  {
+   "text": "02",
+   "rect": {
+    "x": 194,
+    "y": 770,
+    "w": 20,
+    "h": 18
+   },
+   "fs": "9px"
+  },
+  {
+   "text": "Open findings",
+   "rect": {
+    "x": 21,
+    "y": 664,
+    "w": 184,
+    "h": 14
+   },
+   "fs": "9px"
+  },
+  {
+   "text": "14",
+   "rect": {
+    "x": 21,
+    "y": 684,
+    "w": 31,
+    "h": 28
+   },
+   "fs": "28px"
+  },
+  {
+   "text": "\u2193 37 \u00b7 30 days",
+   "rect": {
+    "x": 60,
+    "y": 696,
+    "w": 84,
+    "h": 16
+   },
+   "fs": "10px"
+  },
+  {
+   "text": "Ranked by reach, not by count",
+   "rect": {
+    "x": 21,
+    "y": 740,
+    "w": 184,
+    "h": 15
+   },
+   "fs": "9px"
+  }
+ ],
+ "statCard": null,
+ "idorText": {
+  "tag": "p",
+  "cls": "mt-1.5 text-[0.8125rem] leading-snug font-medium text-[#f1f1",
+  "text": "IDOR on /api/orgs/:id/members",
+  "rect": {
+   "x": 1165,
+   "y": 562,
+   "w": 178,
+   "h": 36
+  },
+  "pos": "static",
+  "zi": "auto",
+  "opacity": "1",
+  "bg": "rgba(0, 0, 0, 0)"
+ },
+ "reviewBtns": [
+  {
+   "tag": "span",
+   "cls": "font-mono text-[0.5625rem] tracking-[0.06em] uppercase text-",
+   "text": "review and file",
+   "rect": {
+    "x": 1147,
+    "y": 721,
+    "w": 105,
+    "h": 28
+   },
+   "pos": "static",
+   "zi": "auto",
+   "opacity": "1",
+   "bg": "rgb(16, 16, 20)"
+  }
+ ],
+ "ghostLinks": [
+  {
+   "tag": "span",
+   "cls": "font-mono text-[0.5625rem] tracking-[0.06em] uppercase text-",
+   "text": "don't offer again",
+   "rect": {
+    "x": 1260,
+    "y": 728,
+    "w": 94,
+    "h": 14
+   },
+   "pos": "static",
+   "zi": "auto",
+   "opacity": "1",
+   "bg": "rgba(0, 0, 0, 0)"
+  }
+ ],
+ "x007gap": {
+  "btn": [
+   1147,
+   721,
+   105,
+   28
+  ],
+  "ghost": [
+   1260,
+   728,
+   94,
+   14
+  ],
+  "hGap": 8,
+  "vGap": -21,
+  "overlap": {
+   "x": -8,
+   "y": 14
+  }
+ },
+ "x011": {
+  "steps": [
+   {
+    "num": "05",
+    "numRect": {
+     "x": 194,
+     "y": -3696,
+     "w": 20,
+     "h": 18
+    },
+    "rule": "parent-border-left",
+    "ruleGap": 144
+   },
+   {
+    "num": "02",
+    "numRect": {
+     "x": 194,
+     "y": -3630,
+     "w": 20,
+     "h": 18
+    },
+    "rule": "parent-border-left",
+    "ruleGap": 144
+   },
+   {
+    "num": "03",
+    "numRect": {
+     "x": 194,
+     "y": -3564,
+     "w": 20,
+     "h": 18
+    },
+    "rule": "parent-border-left",
+    "ruleGap": 144
+   },
+   {
+    "num": "03",
+    "numRect": {
+     "x": 210,
+     "y": -3278,
+     "w": 12,
+     "h": 20
+    },
+    "rule": "parent-border-left",
+    "ruleGap": 160
+   },
+   {
+    "num": "04",
+    "numRect": {
+     "x": 210,
+     "y": -3258,
+     "w": 12,
+     "h": 20
+    },
+    "rule": "parent-border-left",
+    "ruleGap": 160
+   },
+   {
+    "num": "03",
+    "numRect": {
+     "x": 210,
+     "y": -3238,
+     "w": 12,
+     "h": 20
+    },
+    "rule": "parent-border-left",
+    "ruleGap": 160
+   },
+   {
+    "num": "02",
+    "numRect": {
+     "x": 255,
+     "y": -3607,
+     "w": 45,
+     "h": 46
+    },
+    "rule": "parent-border-left",
+    "ruleGap": 205
+   },
+   {
+    "num": "01",
+    "numRect": {
+     "x": 944,
+     "y": -3587,
+     "w": 12,
+     "h": 55
+    },
+    "rule": "parent-border-left",
+    "ruleGap": 13
+   },
+   {
+    "num": "02",
+    "numRect": {
+     "x": 944,
+     "y": -3504,
+     "w": 12,
+     "h": 55
+    },
+    "rule": "parent-border-left",
+    "ruleGap": 13
+   },
+   {
+    "num": "03",
+    "numRect": {
+     "x": 944,
+     "y": -3421,
+     "w": 12,
+     "h": 16
+    },
+    "rule": "parent-border-left",
+    "ruleGap": 13
+   },
+   {
+    "num": "01",
+    "numRect": {
+     "x": 141,
+     "y": -1060,
+     "w": 14,
+     "h": 15
+    },
+    "rule": "parent-border-left",
+    "ruleGap": 21
+   },
+   {
+    "num": "02",
+    "numRect": {
+     "x": 441,
+     "y": -1007,
+     "w": 14,
+     "h": 15
+    },
+    "rule": "parent-border-left",
+    "ruleGap": 321
+   },
+   {
+    "num": "03",
+    "numRect": {
+     "x": 741,
+     "y": -1007,
+     "w": 14,
+     "h": 15
+    },
+    "rule": "parent-border-left",
+    "ruleGap": 621
+   },
+   {
+    "num": "04",
+    "numRect": {
+     "x": 1040,
+     "y": -1007,
+     "w": 14,
+     "h": 15
+    },
+    "rule": "parent-border-left",
+    "ruleGap": 920
+   },
+   {
+    "num": "01",
+    "numRect": {
+     "x": 128,
+     "y": 136,
+     "w": 16,
+     "h": 21
+    },
+    "rule": null,
+    "ruleGap": null
+   },
+   {
+    "num": "02",
+    "numRect": {
+     "x": 128,
+     "y": 394,
+     "w": 16,
+     "h": 21
+    },
+    "rule": null,
+    "ruleGap": null
+   },
+   {
+    "num": "03",
+    "numRect": {
+     "x": 128,
+     "y": 467,
+     "w": 16,
+     "h": 21
+    },
+    "rule": null,
+    "ruleGap": null
+   },
+   {
+    "num": "04",
+    "numRect": {
+     "x": 128,
+     "y": 540,
+     "w": 16,
+     "h": 21
+    },
+    "rule": null,
+    "ruleGap": null
+   },
+   {
+    "num": "05",
+    "numRect": {
+     "x": 128,
+     "y": 613,
+     "w": 16,
+     "h": 21
+    },
+    "rule": null,
+    "ruleGap": null
+   },
+   {
+    "num": "01",
+    "numRect": {
+     "x": 145,
+     "y": 2563,
+     "w": 12,
+     "h": 16
+    },
+    "rule": "parent-border-left",
+    "ruleGap": 25
+   },
+   {
+    "num": "02",
+    "numRect": {
+     "x": 145,
+     "y": 2603,
+     "w": 12,
+     "h": 16
+    },
+    "rule": "parent-border-left",
+    "ruleGap": 25
+   },
+   {
+    "num": "03",
+    "numRect": {
+     "x": 145,
+     "y": 2643,
+     "w": 12,
+     "h": 16
+    },
+    "rule": "parent-border-left",
+    "ruleGap": 25
+   }
+  ]
+ },
+ "x012": {
+  "rows": [
+   {
+    "text": "F-001 \u00b7 IDOR on orders8.2checkout-webF-001 \u00b7 IDOR ",
+    "row": {
+     "x": 739,
+     "y": 358,
+     "w": 524,
+     "h": 46
+    },
+    "rightLeaf": {
+     "text": "came back \u00b7 d68",
+     "right": 1263,
+     "rect": {
+      "x": 1171,
+      "y": 374,
+      "w": 92,
+      "h": 14
+     }
+    },
+    "rowRight": 1263
+   },
+   {
+    "text": "F-001 \u00b7 IDOR on orderscheckout-web8.2came back \u00b7 d",
+    "row": {
+     "x": 729,
+     "y": 358,
+     "w": 544,
+     "h": 46
+    },
+    "rightLeaf": {
+     "text": "came back \u00b7 d68",
+     "right": 1263,
+     "rect": {
+      "x": 1171,
+      "y": 374,
+      "w": 92,
+      "h": 14
+     }
+    },
+    "rowRight": 1273
+   },
+   {
+    "text": "F-002 \u00b7 Exports bucket5.3cloud \u00b7 data platformF-00",
+    "row": {
+     "x": 739,
+     "y": 404,
+     "w": 524,
+     "h": 46
+    },
+    "rightLeaf": {
+     "text": "fixed \u00b7 d21",
+     "right": 1263,
+     "rect": {
+      "x": 1171,
+      "y": 420,
+      "w": 92,
+      "h": 14
+     }
+    },
+    "rowRight": 1263
+   },
+   {
+    "text": "F-002 \u00b7 Exports bucketcloud \u00b7 data platform5.3fixe",
+    "row": {
+     "x": 739,
+     "y": 404,
+     "w": 524,
+     "h": 46
+    },
+    "rightLeaf": {
+     "text": "fixed \u00b7 d21",
+     "right": 1263,
+     "rect": {
+      "x": 1171,
+      "y": 420,
+      "w": 92,
+      "h": 14
+     }
+    },
+    "rowRight": 1263
+   },
+   {
+    "text": "F-003 \u00b7 Invoice download7.4billingF-003 \u00b7 Invoice ",
+    "row": {
+     "x": 739,
+     "y": 450,
+     "w": 524,
+     "h": 46
+    },
+    "rightLeaf": {
+     "text": "fixed \u00b7 PR #491",
+     "right": 1263,
+     "rect": {
+      "x": 1171,
+      "y": 466,
+      "w": 92,
+      "h": 14
+     }
+    },
+    "rowRight": 1263
+   },
+   {
+    "text": "F-003 \u00b7 Invoice downloadbilling7.4fixed \u00b7 PR #491",
+    "row": {
+     "x": 739,
+     "y": 450,
+     "w": 524,
+     "h": 46
+    },
+    "rightLeaf": {
+     "text": "fixed \u00b7 PR #491",
+     "right": 1263,
+     "rect": {
+      "x": 1171,
+      "y": 466,
+      "w": 92,
+      "h": 14
+     }
+    },
+    "rowRight": 1263
+   },
+   {
+    "text": "F-004 \u00b7 Sign-in rate limit6.5identityF-004 \u00b7 Sign-",
+    "row": {
+     "x": 739,
+     "y": 496,
+     "w": 524,
+     "h": 46
+    },
+    "rightLeaf": {
+     "text": "fixed \u00b7 d12",
+     "right": 1263,
+     "rect": {
+      "x": 1171,
+      "y": 512,
+      "w": 92,
+      "h": 14
+     }
+    },
+    "rowRight": 1263
+   },
+   {
+    "text": "F-004 \u00b7 Sign-in rate limitidentity6.5fixed \u00b7 d12",
+    "row": {
+     "x": 739,
+     "y": 496,
+     "w": 524,
+     "h": 46
+    },
+    "rightLeaf": {
+     "text": "fixed \u00b7 d12",
+     "right": 1263,
+     "rect": {
+      "x": 1171,
+      "y": 512,
+      "w": 92,
+      "h": 14
+     }
+    },
+    "rowRight": 1263
+   },
+   {
+    "text": "F-005 \u00b7 Verbose errors3.1checkout-webF-005 \u00b7 Verbo",
+    "row": {
+     "x": 739,
+     "y": 542,
+     "w": 524,
+     "h": 46
+    },
+    "rightLeaf": {
+     "text": "fixed \u00b7 d9",
+     "right": 1263,
+     "rect": {
+      "x": 1171,
+      "y": 558,
+      "w": 92,
+      "h": 14
+     }
+    },
+    "rowRight": 1263
+   },
+   {
+    "text": "F-005 \u00b7 Verbose errorscheckout-web3.1fixed \u00b7 d9",
+    "row": {
+     "x": 739,
+     "y": 542,
+     "w": 524,
+     "h": 46
+    },
+    "rightLeaf": {
+     "text": "fixed \u00b7 d9",
+     "right": 1263,
+     "rect": {
+      "x": 1171,
+      "y": 558,
+      "w": 92,
+      "h": 14
+     }
+    },
+    "rowRight": 1263
+   }
+  ]
+ }
+}

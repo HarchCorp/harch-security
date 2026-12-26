@@ -1,0 +1,1223 @@
+{
+ "P1_hiw": [
+  {
+   "num": "40",
+   "x": 48,
+   "w": 28,
+   "h": 22,
+   "cls": "inline-block w-7 text-right mr-3 select-none",
+   "parentCls": "px-4 text-cream-3/60",
+   "nextX": [
+    48,
+    184
+   ],
+   "nextText": "export async function getInvoi",
+   "y": 4726
+  },
+  {
+   "num": "41",
+   "x": 48,
+   "w": 28,
+   "h": 22,
+   "cls": "inline-block w-7 text-right mr-3 select-none",
+   "parentCls": "px-4 text-cream-3/60",
+   "nextX": [
+    48,
+    191
+   ],
+   "nextText": "const invoice = await db.invoi",
+   "y": 4769
+  },
+  {
+   "num": "42",
+   "x": 48,
+   "w": 28,
+   "h": 22,
+   "cls": "inline-block w-7 text-right mr-3 select-none text-cream-3/60",
+   "parentCls": "px-4 bg-err-n/10 text-err-n",
+   "nextX": [
+    88,
+    221
+   ],
+   "nextText": "-     where: { id: req.params.",
+   "y": 4812
+  },
+  {
+   "num": "42",
+   "x": 48,
+   "w": 28,
+   "h": 22,
+   "cls": "inline-block w-7 text-right mr-3 select-none text-cream-3/60",
+   "parentCls": "px-4 bg-ok-n/10 text-ok-n",
+   "nextX": [
+    48,
+    288
+   ],
+   "nextText": "+     where: { id: req.params.",
+   "y": 4834
+  },
+  {
+   "num": "43",
+   "x": 48,
+   "w": 28,
+   "h": 22,
+   "cls": "inline-block w-7 text-right mr-3 select-none",
+   "parentCls": "px-4 text-cream-3/60",
+   "nextX": [
+    88,
+    14
+   ],
+   "nextText": ")",
+   "y": 4877
+  }
+ ],
+ "P1_agents": [
+  {
+   "num": "39",
+   "x": 73,
+   "w": 24,
+   "h": 20,
+   "cls": "inline-block w-6 text-right mr-2.5 select-none",
+   "parentCls": "px-3 text-cream-3/60",
+   "nextX": [
+    107,
+    210
+   ],
+   "nextText": "async function getOrder(req, r",
+   "y": 592
+  },
+  {
+   "num": "40",
+   "x": 103,
+   "w": 24,
+   "h": 20,
+   "cls": "inline-block w-6 text-right mr-2.5 select-none",
+   "parentCls": "px-3 text-cream-3/60",
+   "nextX": [
+    137,
+    150
+   ],
+   "nextText": "const id = req.params.id",
+   "y": 612
+  },
+  {
+   "num": "41",
+   "x": 70,
+   "w": 24,
+   "h": 20,
+   "cls": "inline-block w-6 text-right mr-2.5 select-none text-cream-3/60",
+   "parentCls": "px-3 bg-err-n/10 text-err-n",
+   "nextX": [
+    104,
+    216
+   ],
+   "nextText": "- db.order.findUnique({ where:",
+   "y": 632
+  },
+  {
+   "num": "41",
+   "x": 112,
+   "w": 24,
+   "h": 20,
+   "cls": "inline-block w-6 text-right mr-2.5 select-none text-cream-3/60",
+   "parentCls": "px-3 bg-ok-n/10 text-ok-n",
+   "nextX": [
+    146,
+    132
+   ],
+   "nextText": "+ db.order.findFirst({",
+   "y": 672
+  },
+  {
+   "num": "42",
+   "x": 70,
+   "w": 24,
+   "h": 20,
+   "cls": "inline-block w-6 text-right mr-2.5 select-none",
+   "parentCls": "px-3 bg-ok-n/10 text-ok-n",
+   "nextX": [
+    104,
+    216
+   ],
+   "nextText": "+     where: { id: req.params.",
+   "y": 692
+  },
+  {
+   "num": "43",
+   "x": 172,
+   "w": 24,
+   "h": 20,
+   "cls": "inline-block w-6 text-right mr-2.5 select-none",
+   "parentCls": "px-3 text-cream-3/60",
+   "nextX": [
+    206,
+    12
+   ],
+   "nextText": ")",
+   "y": 732
+  },
+  {
+   "num": "39",
+   "x": 33,
+   "w": 24,
+   "h": 20,
+   "cls": "inline-block w-6 text-right mr-2.5 select-none",
+   "parentCls": "px-3 text-cream-3/60",
+   "nextX": [
+    67,
+    210
+   ],
+   "nextText": "async function getOrder(req, r",
+   "y": 1580
+  },
+  {
+   "num": "40",
+   "x": 33,
+   "w": 24,
+   "h": 20,
+   "cls": "inline-block w-6 text-right mr-2.5 select-none",
+   "parentCls": "px-3 text-cream-3/60",
+   "nextX": [
+    67,
+    150
+   ],
+   "nextText": "const id = req.params.id",
+   "y": 1600
+  },
+  {
+   "num": "41",
+   "x": 33,
+   "w": 24,
+   "h": 20,
+   "cls": "inline-block w-6 text-right mr-2.5 select-none text-cream-3/60",
+   "parentCls": "px-3 bg-err-n/10 text-err-n",
+   "nextX": [
+    33,
+    250
+   ],
+   "nextText": "- db.order.findUnique({ where:",
+   "y": 1620
+  },
+  {
+   "num": "41",
+   "x": 33,
+   "w": 24,
+   "h": 20,
+   "cls": "inline-block w-6 text-right mr-2.5 select-none text-cream-3/60",
+   "parentCls": "px-3 bg-ok-n/10 text-ok-n",
+   "nextX": [
+    67,
+    132
+   ],
+   "nextText": "+ db.order.findFirst({",
+   "y": 1660
+  },
+  {
+   "num": "42",
+   "x": 33,
+   "w": 24,
+   "h": 20,
+   "cls": "inline-block w-6 text-right mr-2.5 select-none",
+   "parentCls": "px-3 bg-ok-n/10 text-ok-n",
+   "nextX": [
+    33,
+    316
+   ],
+   "nextText": "+     where: { id: req.params.",
+   "y": 1680
+  },
+  {
+   "num": "43",
+   "x": 33,
+   "w": 24,
+   "h": 20,
+   "cls": "inline-block w-6 text-right mr-2.5 select-none",
+   "parentCls": "px-3 text-cream-3/60",
+   "nextX": [
+    67,
+    12
+   ],
+   "nextText": ")",
+   "y": 1720
+  }
+ ],
+ "P2_hiw_hero": {
+  "chips": [
+   {
+    "t": "01",
+    "x": 20,
+    "y": 528,
+    "w": 16,
+    "h": 19,
+    "fs": "12px",
+    "color": "rgb(16, 16, 20)",
+    "opacity": "1",
+    "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors duration-"
+   },
+   {
+    "t": "02",
+    "x": 76,
+    "y": 528,
+    "w": 16,
+    "h": 19,
+    "fs": "12px",
+    "color": "rgb(82, 82, 91)",
+    "opacity": "1",
+    "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors duration-"
+   },
+   {
+    "t": "03",
+    "x": 132,
+    "y": 528,
+    "w": 16,
+    "h": 19,
+    "fs": "12px",
+    "color": "rgb(82, 82, 91)",
+    "opacity": "1",
+    "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors duration-"
+   },
+   {
+    "t": "04",
+    "x": 188,
+    "y": 528,
+    "w": 16,
+    "h": 19,
+    "fs": "12px",
+    "color": "rgb(82, 82, 91)",
+    "opacity": "1",
+    "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors duration-"
+   },
+   {
+    "t": "05",
+    "x": 244,
+    "y": 528,
+    "w": 16,
+    "h": 19,
+    "fs": "12px",
+    "color": "rgb(82, 82, 91)",
+    "opacity": "1",
+    "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors duration-"
+   },
+   {
+    "t": "01",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "fs": "12px",
+    "color": "rgb(16, 16, 20)",
+    "opacity": "1",
+    "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors duration-"
+   },
+   {
+    "t": "02",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "fs": "12px",
+    "color": "rgb(82, 82, 91)",
+    "opacity": "1",
+    "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors duration-"
+   },
+   {
+    "t": "03",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "fs": "12px",
+    "color": "rgb(82, 82, 91)",
+    "opacity": "1",
+    "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors duration-"
+   },
+   {
+    "t": "04",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "fs": "12px",
+    "color": "rgb(82, 82, 91)",
+    "opacity": "1",
+    "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors duration-"
+   },
+   {
+    "t": "05",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "fs": "12px",
+    "color": "rgb(82, 82, 91)",
+    "opacity": "1",
+    "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors duration-"
+   }
+  ],
+  "ghosts": [
+   {
+    "t": "Five stations. No faith required.Every o",
+    "x": 20,
+    "y": 644,
+    "w": 350,
+    "h": 142,
+    "fs": "33.6px",
+    "color": "rgb(16, 16, 20)",
+    "opacity": "1",
+    "cls": "display-2 "
+   },
+   {
+    "t": "Every one leaves evidence behind.",
+    "x": 20,
+    "y": 711,
+    "w": 271,
+    "h": 79,
+    "fs": "33.6px",
+    "color": "rgb(82, 82, 91)",
+    "opacity": "1",
+    "cls": "muted"
+   },
+   {
+    "t": "Before the first probe, the agent walks ",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "fs": "17px",
+    "color": "rgb(63, 63, 70)",
+    "opacity": "1",
+    "cls": "text-body muted-2 leading-relaxed"
+   },
+   {
+    "t": "A finding closes when the replay fails, ",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "fs": "17px",
+    "color": "rgb(63, 63, 70)",
+    "opacity": "1",
+    "cls": "text-body muted-2 leading-relaxed"
+   },
+   {
+    "t": "Before the first probe, the agent walks ",
+    "x": 20,
+    "y": 2006,
+    "w": 350,
+    "h": 111,
+    "fs": "17px",
+    "color": "rgb(63, 63, 70)",
+    "opacity": "1",
+    "cls": "text-body muted-2 leading-relaxed"
+   },
+   {
+    "t": "A finding closes when the replay fails, ",
+    "x": 20,
+    "y": 6118,
+    "w": 350,
+    "h": 111,
+    "fs": "17px",
+    "color": "rgb(63, 63, 70)",
+    "opacity": "1",
+    "cls": "text-body muted-2 leading-relaxed"
+   }
+  ]
+ },
+ "P3_faq": [
+  {
+   "t": "On this page01START WITH WHAT A PENE",
+   "y": 784,
+   "h": 16252,
+   "opacity": "1",
+   "visibility": "visible",
+   "display": "block",
+   "maxHeight": "none",
+   "height": "16251.5px",
+   "cls": "container-h",
+   "acc": null
+  },
+  {
+   "t": "On this page01START WITH WHAT A PENE",
+   "y": 784,
+   "h": 16252,
+   "opacity": "1",
+   "visibility": "visible",
+   "display": "grid",
+   "maxHeight": "none",
+   "height": "16251.5px",
+   "cls": "grid lg:grid-cols-[240px_minmax(0,1fr)] gap-12 lg:gap-16 items-start",
+   "acc": null
+  },
+  {
+   "t": "Questions, answered01Is AI pentestin",
+   "y": 15923,
+   "h": 357,
+   "opacity": "1",
+   "visibility": "visible",
+   "display": "block",
+   "maxHeight": "none",
+   "height": "356.906px",
+   "cls": "mt-14",
+   "acc": null
+  },
+  {
+   "t": "It replaces human hours on the autom",
+   "y": 16104,
+   "h": 183,
+   "opacity": "1",
+   "visibility": "visible",
+   "display": "block",
+   "maxHeight": "none",
+   "height": "182.75px",
+   "cls": "pb-5 !my-0 pl-8 text-small",
+   "acc": "DETAILS"
+  },
+  {
+   "t": "Any pentest touches data \u2014 that is t",
+   "y": 16191,
+   "h": 160,
+   "opacity": "1",
+   "visibility": "visible",
+   "display": "block",
+   "maxHeight": "none",
+   "height": "159.5px",
+   "cls": "pb-5 !my-0 pl-8 text-small",
+   "acc": "DETAILS"
+  }
+ ],
+ "P4": {
+  "/report": [
+   {
+    "t": "F-001 \u00b7 /api/v1/orders/:id",
+    "tag": "SPAN",
+    "cls": "block truncate",
+    "scrollW": 182,
+    "clientW": 121,
+    "overflowX": "hidden",
+    "textOverflow": "ellipsis",
+    "whiteSpace": "nowrap",
+    "ellipsis": false,
+    "scrollAnc": "clip:ARTICLE.relative border border-nline rounded-[4p",
+    "y": 4272
+   },
+   {
+    "t": "F-004 \u00b7 /api/v1/auth/login",
+    "tag": "SPAN",
+    "cls": "block truncate",
+    "scrollW": 182,
+    "clientW": 128,
+    "overflowX": "hidden",
+    "textOverflow": "ellipsis",
+    "whiteSpace": "nowrap",
+    "ellipsis": false,
+    "scrollAnc": "clip:ARTICLE.relative border border-nline rounded-[4p",
+    "y": 5085
+   },
+   {
+    "t": "F-004 \u00b7 /api/v1/auth/login",
+    "tag": "SPAN",
+    "cls": "block truncate",
+    "scrollW": 182,
+    "clientW": 182,
+    "overflowX": "hidden",
+    "textOverflow": "ellipsis",
+    "whiteSpace": "nowrap",
+    "ellipsis": false,
+    "scrollAnc": "clip:ARTICLE.relative border border-nline rounded-[4p",
+    "y": 6726
+   },
+   {
+    "t": "curl -H \"Authorization: Bearer",
+    "tag": "PRE",
+    "cls": "code-block !bg-night !text-[0.6875rem] !p-3.5 overflow-x-aut",
+    "scrollW": 385,
+    "clientW": 280,
+    "overflowX": "auto",
+    "textOverflow": "clip",
+    "whiteSpace": "pre",
+    "ellipsis": false,
+    "scrollAnc": "clip:ARTICLE.relative border border-nline rounded-[4p",
+    "y": 3238
+   },
+   {
+    "t": "curl -H \"Authorization: Bearer",
+    "tag": "PRE",
+    "cls": "code-block !bg-night !text-[0.6875rem] !p-3.5 overflow-x-aut",
+    "scrollW": 420,
+    "clientW": 280,
+    "overflowX": "auto",
+    "textOverflow": "clip",
+    "whiteSpace": "pre",
+    "ellipsis": false,
+    "scrollAnc": "clip:ARTICLE.relative border border-nline rounded-[4p",
+    "y": 4862
+   }
+  ],
+  "/how-it-works": [
+   {
+    "t": "Harch console \u203a meridian \u203a fin",
+    "tag": "P",
+    "cls": "font-mono text-[0.6875rem] text-ink-3 truncate",
+    "scrollW": 238,
+    "clientW": 238,
+    "overflowX": "hidden",
+    "textOverflow": "ellipsis",
+    "whiteSpace": "nowrap",
+    "ellipsis": false,
+    "scrollAnc": "clip:DIV.relative panel bg-paper p-0 overflow-hid",
+    "y": 1376
+   },
+   {
+    "t": "Harch console \u203a meridian \u203a fin",
+    "tag": "P",
+    "cls": "font-mono text-[0.6875rem] text-ink-3 truncate",
+    "scrollW": 266,
+    "clientW": 238,
+    "overflowX": "hidden",
+    "textOverflow": "ellipsis",
+    "whiteSpace": "nowrap",
+    "ellipsis": false,
+    "scrollAnc": "clip:DIV.relative panel bg-paper p-0 overflow-hid",
+    "y": 2287
+   },
+   {
+    "t": "Retest \u00b7 IDOR on /api/v1/order",
+    "tag": "P",
+    "cls": "font-mono text-[0.6875rem] text-cream-2 truncate",
+    "scrollW": 245,
+    "clientW": 183,
+    "overflowX": "hidden",
+    "textOverflow": "ellipsis",
+    "whiteSpace": "nowrap",
+    "ellipsis": false,
+    "scrollAnc": "clip:DIV.night relative rounded-[4px] border bord",
+    "y": 6328
+   },
+   {
+    "t": "tenant-boundary retest",
+    "tag": "SPAN",
+    "cls": "text-cream-2 min-w-0 flex-1 truncate",
+    "scrollW": 132,
+    "clientW": 114,
+    "overflowX": "hidden",
+    "textOverflow": "ellipsis",
+    "whiteSpace": "nowrap",
+    "ellipsis": false,
+    "scrollAnc": "clip:DIV.border border-nline rounded-[3px] overfl",
+    "y": 5480
+   }
+  ],
+  "/platform/white-box": [
+   {
+    "t": "SQL built from the raw query s",
+    "tag": "SPAN",
+    "cls": "block font-mono text-[0.6875rem] text-cream truncate",
+    "scrollW": 357,
+    "clientW": 170,
+    "overflowX": "hidden",
+    "textOverflow": "ellipsis",
+    "whiteSpace": "nowrap",
+    "ellipsis": false,
+    "scrollAnc": "clip:DIV.border border-nline rounded-[3px] overfl",
+    "y": 439
+   },
+   {
+    "t": "harch scan \u2014 meridian/payments",
+    "tag": "SPAN",
+    "cls": "font-mono text-[0.625rem] tracking-[0.12em] uppercase text-c",
+    "scrollW": 324,
+    "clientW": 272,
+    "overflowX": "hidden",
+    "textOverflow": "ellipsis",
+    "whiteSpace": "nowrap",
+    "ellipsis": false,
+    "scrollAnc": "clip:DIV.night relative rounded-[4px] border bord",
+    "y": 2530
+   }
+  ],
+  "/solutions/security-teams": [
+   {
+    "t": "Broken object-level authorizat",
+    "tag": "SPAN",
+    "cls": "block font-mono text-[0.6875rem] mt-1 truncate text-cream",
+    "scrollW": 385,
+    "clientW": 290,
+    "overflowX": "hidden",
+    "textOverflow": "ellipsis",
+    "whiteSpace": "nowrap",
+    "ellipsis": false,
+    "scrollAnc": null,
+    "y": 4598
+   },
+   {
+    "t": "Broken object-level authorizat",
+    "tag": "P",
+    "cls": "font-display text-[1rem] text-cream mt-2 leading-snug",
+    "scrollW": 316,
+    "clientW": 316,
+    "overflowX": "visible",
+    "textOverflow": "clip",
+    "whiteSpace": "normal",
+    "ellipsis": false,
+    "scrollAnc": "clip:DIV.night relative rounded-[4px] border bord",
+    "y": 5083
+   },
+   {
+    "t": "reproduction rate",
+    "tag": "P",
+    "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea",
+    "scrollW": 99,
+    "clientW": 87,
+    "overflowX": "hidden",
+    "textOverflow": "ellipsis",
+    "whiteSpace": "nowrap",
+    "ellipsis": false,
+    "scrollAnc": "clip:DIV.night relative rounded-[4px] border bord",
+    "y": 4440
+   }
+  ],
+  "/status": [
+   {
+    "t": "Planned \u2014 designed, honest eno",
+    "tag": "SPAN",
+    "cls": "truncate",
+    "scrollW": 310,
+    "clientW": 235,
+    "overflowX": "hidden",
+    "textOverflow": "ellipsis",
+    "whiteSpace": "nowrap",
+    "ellipsis": false,
+    "scrollAnc": null,
+    "y": 1033
+   }
+  ],
+  "/": [
+   {
+    "t": "Exports bucket grants public r",
+    "tag": "SPAN",
+    "cls": "block font-mono text-[0.6875rem] text-ink truncate",
+    "scrollW": 231,
+    "clientW": 206,
+    "overflowX": "hidden",
+    "textOverflow": "ellipsis",
+    "whiteSpace": "nowrap",
+    "ellipsis": false,
+    "scrollAnc": null,
+    "y": 1241
+   },
+   {
+    "t": "Exports bucket grants public r",
+    "tag": "SPAN",
+    "cls": "font-mono text-[0.75rem] text-ink truncate",
+    "scrollW": 231,
+    "clientW": 166,
+    "overflowX": "hidden",
+    "textOverflow": "ellipsis",
+    "whiteSpace": "nowrap",
+    "ellipsis": false,
+    "scrollAnc": null,
+    "y": 9319
+   },
+   {
+    "t": "IDOR on /api/v1/orders/:id",
+    "tag": "SPAN",
+    "cls": "block font-mono text-[0.6875rem] text-ink truncate",
+    "scrollW": 182,
+    "clientW": 182,
+    "overflowX": "hidden",
+    "textOverflow": "ellipsis",
+    "whiteSpace": "nowrap",
+    "ellipsis": false,
+    "scrollAnc": null,
+    "y": 1159
+   },
+   {
+    "t": "IDOR on /api/v1/orders/:id",
+    "tag": "SPAN",
+    "cls": "font-mono text-[0.75rem] text-ink truncate",
+    "scrollW": 182,
+    "clientW": 166,
+    "overflowX": "hidden",
+    "textOverflow": "ellipsis",
+    "whiteSpace": "nowrap",
+    "ellipsis": false,
+    "scrollAnc": null,
+    "y": 9279
+   }
+  ]
+ },
+ "P5": {
+  "/": [
+   {
+    "host": "Black-boxYour live app, at",
+    "hostCls": "group block",
+    "svgCls": "[object SVGAnimatedString]",
+    "dx": 0,
+    "dy": -47,
+    "hostW": 350,
+    "hostH": 444,
+    "svgW": 348
+   },
+   {
+    "host": "Black-boxYour live app, at",
+    "hostCls": "group block",
+    "svgCls": "[object SVGAnimatedString]",
+    "dx": 0,
+    "dy": -47,
+    "hostW": 350,
+    "hostH": 444,
+    "svgW": 348
+   },
+   {
+    "host": "Black-boxYour live app, at",
+    "hostCls": "group block",
+    "svgCls": "[object SVGAnimatedString]",
+    "dx": 167,
+    "dy": 170,
+    "hostW": 350,
+    "hostH": 444,
+    "svgW": 17
+   },
+   {
+    "host": "White-boxYour code, read t",
+    "hostCls": "group block",
+    "svgCls": "[object SVGAnimatedString]",
+    "dx": 0,
+    "dy": -47,
+    "hostW": 350,
+    "hostH": 444,
+    "svgW": 348
+   },
+   {
+    "host": "White-boxYour code, read t",
+    "hostCls": "group block",
+    "svgCls": "[object SVGAnimatedString]",
+    "dx": 0,
+    "dy": -47,
+    "hostW": 350,
+    "hostH": 444,
+    "svgW": 348
+   },
+   {
+    "host": "White-boxYour code, read t",
+    "hostCls": "group block",
+    "svgCls": "[object SVGAnimatedString]",
+    "dx": 167,
+    "dy": 170,
+    "hostW": 350,
+    "hostH": 444,
+    "svgW": 17
+   },
+   {
+    "host": "PR reviewEvery pull reques",
+    "hostCls": "group block",
+    "svgCls": "[object SVGAnimatedString]",
+    "dx": 0,
+    "dy": -47,
+    "hostW": 350,
+    "hostH": 444,
+    "svgW": 348
+   },
+   {
+    "host": "PR reviewEvery pull reques",
+    "hostCls": "group block",
+    "svgCls": "[object SVGAnimatedString]",
+    "dx": 0,
+    "dy": -47,
+    "hostW": 350,
+    "hostH": 444,
+    "svgW": 348
+   },
+   {
+    "host": "PR reviewEvery pull reques",
+    "hostCls": "group block",
+    "svgCls": "[object SVGAnimatedString]",
+    "dx": 167,
+    "dy": 170,
+    "hostW": 350,
+    "hostH": 444,
+    "svgW": 17
+   },
+   {
+    "host": "01Map the surface",
+    "hostCls": "relative w-full flex items-center gap-5 sm:gap-7 p",
+    "svgCls": "[object SVGAnimatedString]",
+    "dx": 169,
+    "dy": -0.0,
+    "hostW": 350,
+    "hostH": 70,
+    "svgW": 18
+   },
+   {
+    "host": "02Attack like an adversary",
+    "hostCls": "relative w-full flex items-center gap-5 sm:gap-7 p",
+    "svgCls": "[object SVGAnimatedString]",
+    "dx": 169,
+    "dy": -0.0,
+    "hostW": 350,
+    "hostH": 70,
+    "svgW": 13
+   },
+   {
+    "host": "03Review every merge",
+    "hostCls": "relative w-full flex items-center gap-5 sm:gap-7 p",
+    "svgCls": "[object SVGAnimatedString]",
+    "dx": 169,
+    "dy": -0.0,
+    "hostW": 350,
+    "hostH": 70,
+    "svgW": 13
+   },
+   {
+    "host": "04Trace cloud paths",
+    "hostCls": "relative w-full flex items-center gap-5 sm:gap-7 p",
+    "svgCls": "[object SVGAnimatedString]",
+    "dx": 169,
+    "dy": -0.0,
+    "hostW": 350,
+    "hostH": 70,
+    "svgW": 13
+   },
+   {
+    "host": "05Retest until closed",
+    "hostCls": "relative w-full flex items-center gap-5 sm:gap-7 p",
+    "svgCls": "[object SVGAnimatedString]",
+    "dx": 169,
+    "dy": -0.0,
+    "hostW": 350,
+    "hostH": 70,
+    "svgW": 13
+   },
+   {
+    "host": "Read the letter",
+    "hostCls": "mt-7 kicker text-cream-2 hover:text-acid-night tra",
+    "svgCls": "[object SVGAnimatedString]",
+    "dx": 68,
+    "dy": 0,
+    "hostW": 147,
+    "hostH": 18,
+    "svgW": 11
+   },
+   {
+    "host": "IDOR / ACCESS CONTROLAnato",
+    "hostCls": "group flex flex-col gap-3 p-5 sm:p-6 h-full hover:",
+    "svgCls": "[object SVGAnimatedString]",
+    "dx": 147,
+    "dy": 32,
+    "hostW": 350,
+    "hostH": 122,
+    "svgW": 17
+   },
+   {
+    "host": "SSRF / CLOUD DOORSSSRF: th",
+    "hostCls": "group flex flex-col gap-3 p-5 sm:p-6 h-full hover:",
+    "svgCls": "[object SVGAnimatedString]",
+    "dx": 147,
+    "dy": 32,
+    "hostW": 350,
+    "hostH": 122,
+    "svgW": 17
+   },
+   {
+    "host": "SUPPLY CHAIN / PACKAGESDep",
+    "hostCls": "group flex flex-col gap-3 p-5 sm:p-6 h-full hover:",
+    "svgCls": "[object SVGAnimatedString]",
+    "dx": 147,
+    "dy": 32,
+    "hostW": 350,
+    "hostH": 122,
+    "svgW": 17
+   }
+  ],
+  "/platform/cloud": [
+   {
+    "host": "Black-box pentest",
+    "hostCls": "group panel p-5 h-full flex flex-col justify-betwe",
+    "svgCls": "[object SVGAnimatedString]",
+    "dx": -145,
+    "dy": 21,
+    "hostW": 350,
+    "hostH": 101,
+    "svgW": 17
+   },
+   {
+    "host": "White-box analysis",
+    "hostCls": "group panel p-5 h-full flex flex-col justify-betwe",
+    "svgCls": "[object SVGAnimatedString]",
+    "dx": -145,
+    "dy": 21,
+    "hostW": 350,
+    "hostH": 101,
+    "svgW": 17
+   },
+   {
+    "host": "Continuous code review",
+    "hostCls": "group panel p-5 h-full flex flex-col justify-betwe",
+    "svgCls": "[object SVGAnimatedString]",
+    "dx": -145,
+    "dy": 21,
+    "hostW": 350,
+    "hostH": 101,
+    "svgW": 17
+   },
+   {
+    "host": "FIELD GUIDE / CLOUDCloud a",
+    "hostCls": "group panel p-6 h-full flex flex-col justify-betwe",
+    "svgCls": "[object SVGAnimatedString]",
+    "dx": -17,
+    "dy": 108,
+    "hostW": 350,
+    "hostH": 283,
+    "svgW": 11
+   },
+   {
+    "host": "FIELD GUIDE / BUYINGHow to",
+    "hostCls": "group panel p-6 h-full flex flex-col justify-betwe",
+    "svgCls": "[object SVGAnimatedString]",
+    "dx": -17,
+    "dy": 96,
+    "hostW": 350,
+    "hostH": 259,
+    "svgW": 11
+   },
+   {
+    "host": "NOTES FROM THE LAB / SSRFS",
+    "hostCls": "group panel p-6 h-full flex flex-col justify-betwe",
+    "svgCls": "[object SVGAnimatedString]",
+    "dx": -25,
+    "dy": 96,
+    "hostW": 350,
+    "hostH": 259,
+    "svgW": 11
+   }
+  ],
+  "/platform/white-box": [
+   {
+    "host": "Black-box pentest",
+    "hostCls": "group panel p-5 h-full flex flex-col justify-betwe",
+    "svgCls": "[object SVGAnimatedString]",
+    "dx": -145,
+    "dy": 21,
+    "hostW": 350,
+    "hostH": 101,
+    "svgW": 17
+   },
+   {
+    "host": "Continuous code review",
+    "hostCls": "group panel p-5 h-full flex flex-col justify-betwe",
+    "svgCls": "[object SVGAnimatedString]",
+    "dx": -145,
+    "dy": 21,
+    "hostW": 350,
+    "hostH": 101,
+    "svgW": 17
+   },
+   {
+    "host": "Cloud attack paths",
+    "hostCls": "group panel p-5 h-full flex flex-col justify-betwe",
+    "svgCls": "[object SVGAnimatedString]",
+    "dx": -145,
+    "dy": 21,
+    "hostW": 350,
+    "hostH": 101,
+    "svgW": 17
+   },
+   {
+    "host": "Field guide \u00b7 methodologyA",
+    "hostCls": "group panel p-6 h-full flex flex-col hover:border-",
+    "svgCls": "[object SVGAnimatedString]",
+    "dx": -17,
+    "dy": 90,
+    "hostW": 350,
+    "hostH": 247,
+    "svgW": 11
+   },
+   {
+    "host": "Field guide \u00b7 operating mo",
+    "hostCls": "group panel p-6 h-full flex flex-col hover:border-",
+    "svgCls": "[object SVGAnimatedString]",
+    "dx": -17,
+    "dy": 90,
+    "hostW": 350,
+    "hostH": 247,
+    "svgW": 11
+   },
+   {
+    "host": "Field guide \u00b7 cloudCloud a",
+    "hostCls": "group panel p-6 h-full flex flex-col hover:border-",
+    "svgCls": "[object SVGAnimatedString]",
+    "dx": -17,
+    "dy": 90,
+    "hostW": 350,
+    "hostH": 247,
+    "svgW": 11
+   }
+  ],
+  "/solutions/enterprise": [],
+  "/report": []
+ },
+ "P6_header": {
+  "header": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 65,
+   "pos": "sticky"
+  },
+  "navlinks": [
+   {
+    "t": "Platform",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "display": "flex",
+    "visibility": "visible",
+    "opacity": "1",
+    "navDisplay": "none",
+    "navCls": "hidden lg:block"
+   },
+   {
+    "t": "Solutions",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "display": "flex",
+    "visibility": "visible",
+    "opacity": "1",
+    "navDisplay": "none",
+    "navCls": "hidden lg:block"
+   },
+   {
+    "t": "Research",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "display": "flex",
+    "visibility": "visible",
+    "opacity": "1",
+    "navDisplay": "none",
+    "navCls": "hidden lg:block"
+   },
+   {
+    "t": "\u251c\u2500OverviewOverview",
+    "x": 20,
+    "y": 6407,
+    "w": 155,
+    "h": 25,
+    "display": "flex",
+    "visibility": "visible",
+    "opacity": "1",
+    "navDisplay": "grid",
+    "navCls": "tree grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-10"
+   },
+   {
+    "t": "\u251c\u2500Black-box pentes",
+    "x": 20,
+    "y": 6433,
+    "w": 155,
+    "h": 25,
+    "display": "flex",
+    "visibility": "visible",
+    "opacity": "1",
+    "navDisplay": "grid",
+    "navCls": "tree grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-10"
+   },
+   {
+    "t": "\u251c\u2500White-box analys",
+    "x": 20,
+    "y": 6458,
+    "w": 155,
+    "h": 44,
+    "display": "flex",
+    "visibility": "visible",
+    "opacity": "1",
+    "navDisplay": "grid",
+    "navCls": "tree grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-10"
+   },
+   {
+    "t": "\u251c\u2500Continuous code ",
+    "x": 20,
+    "y": 6502,
+    "w": 155,
+    "h": 44,
+    "display": "flex",
+    "visibility": "visible",
+    "opacity": "1",
+    "navDisplay": "grid",
+    "navCls": "tree grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-10"
+   },
+   {
+    "t": "\u251c\u2500Cloud attack pat",
+    "x": 20,
+    "y": 6546,
+    "w": 155,
+    "h": 44,
+    "display": "flex",
+    "visibility": "visible",
+    "opacity": "1",
+    "navDisplay": "grid",
+    "navCls": "tree grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-10"
+   },
+   {
+    "t": "\u251c\u2500Agents & integra",
+    "x": 20,
+    "y": 6591,
+    "w": 155,
+    "h": 44,
+    "display": "flex",
+    "visibility": "visible",
+    "opacity": "1",
+    "navDisplay": "grid",
+    "navCls": "tree grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-10"
+   },
+   {
+    "t": "\u2514\u2500Sample reportSam",
+    "x": 20,
+    "y": 6635,
+    "w": 155,
+    "h": 25,
+    "display": "flex",
+    "visibility": "visible",
+    "opacity": "1",
+    "navDisplay": "grid",
+    "navCls": "tree grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-10"
+   },
+   {
+    "t": "\u251c\u2500All solutionsAll",
+    "x": 215,
+    "y": 6407,
+    "w": 155,
+    "h": 25,
+    "display": "flex",
+    "visibility": "visible",
+    "opacity": "1",
+    "navDisplay": "grid",
+    "navCls": "tree grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-10"
+   },
+   {
+    "t": "\u251c\u2500For startupsFor ",
+    "x": 215,
+    "y": 6433,
+    "w": 155,
+    "h": 25,
+    "display": "flex",
+    "visibility": "visible",
+    "opacity": "1",
+    "navDisplay": "grid",
+    "navCls": "tree grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-10"
+   }
+  ],
+  "burger": {
+   "x": 338,
+   "y": 12,
+   "w": 40,
+   "h": 40,
+   "display": "flex",
+   "visibility": "visible",
+   "opacity": "1"
+  }
+ }
+}

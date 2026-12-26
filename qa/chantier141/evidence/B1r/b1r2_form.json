@@ -1,0 +1,171 @@
+{
+ "console": [],
+ "pageerrors": [],
+ "network": [
+  "https://harchsecurity.tech/api/lead"
+ ],
+ "inventory": {
+  "fields": [
+   {
+    "id": "name",
+    "tag": "input",
+    "type": "text",
+    "required": true,
+    "label": "Name *",
+    "fontSize": "15px",
+    "fontFamily": "Archivo, system-ui, -apple-system, sans-serif",
+    "appearance": "auto",
+    "rect": [
+     45,
+     647,
+     300,
+     50
+    ],
+    "visible": true
+   },
+   {
+    "id": "email",
+    "tag": "input",
+    "type": "email",
+    "required": true,
+    "label": "Work email *",
+    "fontSize": "15px",
+    "fontFamily": "Archivo, system-ui, -apple-system, sans-serif",
+    "appearance": "auto",
+    "rect": [
+     45,
+     745,
+     300,
+     50
+    ],
+    "visible": true
+   },
+   {
+    "id": "company",
+    "tag": "input",
+    "type": "text",
+    "required": false,
+    "label": "Company",
+    "fontSize": "15px",
+    "fontFamily": "Archivo, system-ui, -apple-system, sans-serif",
+    "appearance": "auto",
+    "rect": [
+     45,
+     842,
+     300,
+     50
+    ],
+    "visible": true
+   },
+   {
+    "id": "size",
+    "tag": "select",
+    "type": "select-one",
+    "required": false,
+    "label": "Team size",
+    "fontSize": "15px",
+    "fontFamily": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+    "appearance": "none",
+    "rect": [
+     45,
+     940,
+     300,
+     50
+    ],
+    "visible": true
+   },
+   {
+    "id": "topic",
+    "tag": "select",
+    "type": "select-one",
+    "required": false,
+    "label": "What is this about?",
+    "fontSize": "15px",
+    "fontFamily": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+    "appearance": "none",
+    "rect": [
+     45,
+     1038,
+     300,
+     50
+    ],
+    "visible": true
+   },
+   {
+    "id": "message",
+    "tag": "textarea",
+    "type": "textarea",
+    "required": true,
+    "label": "What should we look at? *",
+    "fontSize": "15px",
+    "fontFamily": "Archivo, system-ui, -apple-system, sans-serif",
+    "appearance": "auto",
+    "rect": [
+     45,
+     1135,
+     300,
+     146
+    ],
+    "visible": true
+   },
+   {
+    "id": "website",
+    "tag": "input",
+    "type": "text",
+    "required": false,
+    "label": "Website",
+    "fontSize": "17px",
+    "fontFamily": "Archivo, system-ui, -apple-system, sans-serif",
+    "appearance": "auto",
+    "rect": [
+     -9938,
+     1289,
+     195,
+     27
+    ],
+    "visible": true
+   }
+  ],
+  "submitText": "Send",
+  "submitRect": [
+   45,
+   1317,
+   84,
+   49
+  ],
+  "novalidate": false,
+  "honeypot": {
+   "rect": [
+    -9938,
+    1289
+   ],
+   "tabbable": -1
+  }
+ },
+ "empty_submit": {
+  "formValid": false,
+  "invalidFields": [
+   "name",
+   "email",
+   "message"
+  ],
+  "submitStillForm": true
+ },
+ "invalid_email": {
+  "formValid": false,
+  "emailValidity": "invalid",
+  "stillForm": true
+ },
+ "selects": {
+  "topic": "demo",
+  "size": "10-49"
+ },
+ "valid_submit": {
+  "formGone": true,
+  "thanksShown": true,
+  "reference": "HR-20261226-BDQY2Y"
+ },
+ "api_calls": [
+  "https://harchsecurity.tech/api/lead"
+ ]
+}

@@ -1,0 +1,292 @@
+{
+ "mobile_hero_windows": {
+  "/platform/white-box": [
+   {
+    "winH": 551,
+    "winCls": "overflow-hidden",
+    "clippedChildren": 0,
+    "worstClip": 0,
+    "worstClipText": null,
+    "innerOverhang": 0
+   }
+  ],
+  "/platform/black-box": [
+   {
+    "winH": 728,
+    "winCls": "overflow-hidden rounded-[6px]",
+    "clippedChildren": 0,
+    "worstClip": 0,
+    "worstClipText": null,
+    "innerOverhang": 0
+   },
+   {
+    "winH": 728,
+    "winCls": "night relative rounded-[5px] border border-nline bg-night-2 ",
+    "clippedChildren": 0,
+    "worstClip": 0,
+    "worstClipText": null,
+    "innerOverhang": -1
+   }
+  ],
+  "/platform/code-review": [
+   {
+    "winH": 726,
+    "winCls": "overflow-hidden rounded-[6px]",
+    "clippedChildren": 0,
+    "worstClip": 0,
+    "worstClipText": null,
+    "innerOverhang": 0
+   },
+   {
+    "winH": 726,
+    "winCls": "relative rounded-[6px] border border-hairline bg-white overf",
+    "clippedChildren": 0,
+    "worstClip": 0,
+    "worstClipText": null,
+    "innerOverhang": -1
+   }
+  ],
+  "/platform/agents": [
+   {
+    "winH": 751,
+    "winCls": "overflow-hidden rounded-[6px]",
+    "clippedChildren": 0,
+    "worstClip": 0,
+    "worstClipText": null,
+    "innerOverhang": 0
+   }
+  ]
+ },
+ "mobile_home": {
+  "cta": {
+   "fs": "30.4px",
+   "lineHeight": "32.224px",
+   "leftInset": 20,
+   "rightInset": 20,
+   "vw": 390,
+   "rect": [
+    20,
+    4591,
+    350,
+    129
+   ],
+   "edges": [
+    20,
+    20
+   ]
+  },
+  "accordionRows": [
+   {
+    "num": "01",
+    "btnPadL": "4px",
+    "btnLeft": 20,
+    "sectionLeft": 0,
+    "numLeft": 24,
+    "numW": 16
+   },
+   {
+    "num": "02",
+    "btnPadL": "4px",
+    "btnLeft": 20,
+    "sectionLeft": 0,
+    "numLeft": 24,
+    "numW": 16
+   },
+   {
+    "num": "03",
+    "btnPadL": "4px",
+    "btnLeft": 20,
+    "sectionLeft": 0,
+    "numLeft": 24,
+    "numW": 16
+   },
+   {
+    "num": "04",
+    "btnPadL": "4px",
+    "btnLeft": 20,
+    "sectionLeft": 0,
+    "numLeft": 24,
+    "numW": 16
+   },
+   {
+    "num": "05",
+    "btnPadL": "4px",
+    "btnLeft": 20,
+    "sectionLeft": 0,
+    "numLeft": 24,
+    "numW": 16
+   }
+  ],
+  "accPanels": [
+   {
+    "bodyPadL": "50px",
+    "bodyLeft": 20
+   },
+   {
+    "bodyPadL": "50px",
+    "bodyLeft": 20
+   },
+   {
+    "bodyPadL": "50px",
+    "bodyLeft": 20
+   },
+   {
+    "bodyPadL": "50px",
+    "bodyLeft": 20
+   },
+   {
+    "bodyPadL": "50px",
+    "bodyLeft": 20
+   }
+  ]
+ },
+ "narrow_hero_windows": {
+  "/platform/white-box": [
+   {
+    "winH": 566,
+    "winCls": "overflow-hidden",
+    "clippedChildren": 0,
+    "worstClip": 0,
+    "worstClipText": null,
+    "innerOverhang": 0
+   }
+  ],
+  "/platform/black-box": [
+   {
+    "winH": 732,
+    "winCls": "overflow-hidden rounded-[6px]",
+    "clippedChildren": 0,
+    "worstClip": 0,
+    "worstClipText": null,
+    "innerOverhang": 0
+   },
+   {
+    "winH": 732,
+    "winCls": "night relative rounded-[5px] border border-nline bg-night-2 ",
+    "clippedChildren": 0,
+    "worstClip": 0,
+    "worstClipText": null,
+    "innerOverhang": -1
+   }
+  ],
+  "/platform/code-review": [
+   {
+    "winH": 837,
+    "winCls": "overflow-hidden rounded-[6px]",
+    "clippedChildren": 0,
+    "worstClip": 0,
+    "worstClipText": null,
+    "innerOverhang": 0
+   },
+   {
+    "winH": 837,
+    "winCls": "relative rounded-[6px] border border-hairline bg-white overf",
+    "clippedChildren": 0,
+    "worstClip": 0,
+    "worstClipText": null,
+    "innerOverhang": -1
+   },
+   {
+    "winH": 247,
+    "winCls": "border border-hairline rounded-[4px] bg-white overflow-hidde",
+    "clippedChildren": 0,
+    "worstClip": 0,
+    "worstClipText": null,
+    "innerOverhang": -1
+   }
+  ],
+  "/platform/agents": [
+   {
+    "winH": 803,
+    "winCls": "overflow-hidden rounded-[6px]",
+    "clippedChildren": 0,
+    "worstClip": 0,
+    "worstClipText": null,
+    "innerOverhang": 0
+   }
+  ]
+ },
+ "narrow_home": {
+  "cta": {
+   "fs": "30.4px",
+   "lineHeight": "32.224px",
+   "leftInset": 20,
+   "rightInset": 20,
+   "vw": 320,
+   "rect": [
+    20,
+    4468,
+    280,
+    161
+   ],
+   "edges": [
+    20,
+    20
+   ]
+  },
+  "accordionRows": [
+   {
+    "num": "01",
+    "btnPadL": "4px",
+    "btnLeft": 20,
+    "sectionLeft": 0,
+    "numLeft": 24,
+    "numW": 16
+   },
+   {
+    "num": "02",
+    "btnPadL": "4px",
+    "btnLeft": 20,
+    "sectionLeft": 0,
+    "numLeft": 24,
+    "numW": 16
+   },
+   {
+    "num": "03",
+    "btnPadL": "4px",
+    "btnLeft": 20,
+    "sectionLeft": 0,
+    "numLeft": 24,
+    "numW": 16
+   },
+   {
+    "num": "04",
+    "btnPadL": "4px",
+    "btnLeft": 20,
+    "sectionLeft": 0,
+    "numLeft": 24,
+    "numW": 16
+   },
+   {
+    "num": "05",
+    "btnPadL": "4px",
+    "btnLeft": 20,
+    "sectionLeft": 0,
+    "numLeft": 24,
+    "numW": 16
+   }
+  ],
+  "accPanels": [
+   {
+    "bodyPadL": "50px",
+    "bodyLeft": 20
+   },
+   {
+    "bodyPadL": "50px",
+    "bodyLeft": 20
+   },
+   {
+    "bodyPadL": "50px",
+    "bodyLeft": 20
+   },
+   {
+    "bodyPadL": "50px",
+    "bodyLeft": 20
+   },
+   {
+    "bodyPadL": "50px",
+    "bodyLeft": 20
+   }
+  ]
+ }
+}

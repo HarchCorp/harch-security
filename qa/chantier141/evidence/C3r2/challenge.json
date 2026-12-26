@@ -1,0 +1,1157 @@
+{
+ "hero_windows": {
+  "mobile": {
+   "/platform/black-box": [
+    {
+     "cls": "overflow-hidden rounded-[6px]",
+     "rect": [
+      28,
+      -2115,
+      334,
+      728
+     ],
+     "vh_ratio": 0.86,
+     "clippedBottom": 0,
+     "clippedRight": 1,
+     "worstBottom": 0,
+     "worstText": null,
+     "emptyTail": -1,
+     "emptyRight": -48,
+     "childCount": 164
+    }
+   ],
+   "/platform/code-review": [
+    {
+     "cls": "overflow-hidden rounded-[6px]",
+     "rect": [
+      28,
+      -1088,
+      334,
+      726
+     ],
+     "vh_ratio": 0.86,
+     "clippedBottom": 0,
+     "clippedRight": 1,
+     "worstBottom": 0,
+     "worstText": null,
+     "emptyTail": 0,
+     "emptyRight": -153,
+     "childCount": 159
+    }
+   ],
+   "/platform/agents": [
+    {
+     "cls": "overflow-hidden rounded-[6px]",
+     "rect": [
+      28,
+      -727,
+      334,
+      751
+     ],
+     "vh_ratio": 0.89,
+     "clippedBottom": 0,
+     "clippedRight": 0,
+     "worstBottom": 0,
+     "worstText": null,
+     "emptyTail": -1,
+     "emptyRight": -1,
+     "childCount": 84
+    }
+   ],
+   "/platform/white-box": [
+    {
+     "cls": "overflow-hidden",
+     "rect": [
+      20,
+      -2311,
+      350,
+      551
+     ],
+     "vh_ratio": 0.65,
+     "clippedBottom": 0,
+     "clippedRight": 0,
+     "worstBottom": 0,
+     "worstText": null,
+     "emptyTail": -1,
+     "emptyRight": -1,
+     "childCount": 68
+    }
+   ],
+   "/platform/cloud": [
+    {
+     "cls": "overflow-hidden",
+     "rect": [
+      20,
+      -2780,
+      350,
+      255
+     ],
+     "vh_ratio": 0.3,
+     "clippedBottom": 0,
+     "clippedRight": 0,
+     "worstBottom": 0,
+     "worstText": null,
+     "emptyTail": 0,
+     "emptyRight": 0,
+     "childCount": 121
+    }
+   ]
+  },
+  "desktop": {
+   "/platform/black-box": [
+    {
+     "cls": "overflow-hidden rounded-[6px]",
+     "rect": [
+      130,
+      189,
+      1180,
+      685
+     ],
+     "vh_ratio": 0.76,
+     "clippedBottom": 0,
+     "clippedRight": 0,
+     "worstBottom": 0,
+     "worstText": null,
+     "emptyTail": -1,
+     "emptyRight": -1,
+     "childCount": 164
+    }
+   ],
+   "/platform/code-review": [
+    {
+     "cls": "overflow-hidden rounded-[6px]",
+     "rect": [
+      130,
+      -1303,
+      1180,
+      593
+     ],
+     "vh_ratio": 0.66,
+     "clippedBottom": 0,
+     "clippedRight": 0,
+     "worstBottom": 0,
+     "worstText": null,
+     "emptyTail": 0,
+     "emptyRight": 0,
+     "childCount": 159
+    }
+   ],
+   "/platform/agents": [
+    {
+     "cls": "overflow-hidden rounded-[6px]",
+     "rect": [
+      130,
+      -257,
+      1180,
+      487
+     ],
+     "vh_ratio": 0.54,
+     "clippedBottom": 0,
+     "clippedRight": 0,
+     "worstBottom": 0,
+     "worstText": null,
+     "emptyTail": -1,
+     "emptyRight": -1,
+     "childCount": 84
+    }
+   ],
+   "/platform/white-box": [
+    {
+     "cls": "overflow-hidden",
+     "rect": [
+      592,
+      -480,
+      848,
+      473
+     ],
+     "vh_ratio": 0.53,
+     "clippedBottom": 0,
+     "clippedRight": 0,
+     "worstBottom": 0,
+     "worstText": null,
+     "emptyTail": -1,
+     "emptyRight": -1,
+     "childCount": 68
+    }
+   ],
+   "/platform/cloud": [
+    {
+     "cls": "overflow-hidden",
+     "rect": [
+      592,
+      -1222,
+      848,
+      454
+     ],
+     "vh_ratio": 0.5,
+     "clippedBottom": 0,
+     "clippedRight": 0,
+     "worstBottom": 0,
+     "worstText": null,
+     "emptyTail": -1,
+     "emptyRight": -1,
+     "childCount": 121
+    }
+   ]
+  }
+ },
+ "sequence_labels": {
+  "/solutions/enterprise": [
+   {
+    "t": "sequence \u00b7 05 steps",
+    "fs": "10px",
+    "rect": [
+     1162,
+     1195,
+     137,
+     16
+    ],
+    "cls": ""
+   }
+  ],
+  "/solutions/security-teams": [
+   {
+    "t": "sequence \u00b7 04 steps",
+    "fs": "10px",
+    "rect": [
+     1162,
+     1042,
+     137,
+     16
+    ],
+    "cls": ""
+   }
+  ],
+  "/solutions/startups": [
+   {
+    "t": "sequence \u00b7 04 steps",
+    "fs": "10px",
+    "rect": [
+     1162,
+     1071,
+     137,
+     16
+    ],
+    "cls": ""
+   }
+  ],
+  "/solutions/engineering-teams": [
+   {
+    "t": "sequence \u00b7 04 steps",
+    "fs": "10px",
+    "rect": [
+     1162,
+     1023,
+     137,
+     16
+    ],
+    "cls": ""
+   }
+  ]
+ },
+ "contact": {
+  "selects": [
+   {
+    "id": "size",
+    "appearance": "none",
+    "bgImage": "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2",
+    "bgSize": "8px 5px",
+    "bgPos": "calc(100% - 16px) 50%",
+    "fontFamily": "\"IBM Plex Mono\", ui-mono",
+    "fontSize": "15px",
+    "pad": [
+     "12px",
+     "40px",
+     "12px",
+     "16px"
+    ],
+    "h": 50,
+    "w": 299,
+    "radius": "2px",
+    "border": "rgb(212, 212, 216) 1px"
+   },
+   {
+    "id": "topic",
+    "appearance": "none",
+    "bgImage": "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2",
+    "bgSize": "8px 5px",
+    "bgPos": "calc(100% - 16px) 50%",
+    "fontFamily": "\"IBM Plex Mono\", ui-mono",
+    "fontSize": "15px",
+    "pad": [
+     "12px",
+     "40px",
+     "12px",
+     "16px"
+    ],
+    "h": 50,
+    "w": 617,
+    "radius": "2px",
+    "border": "rgb(212, 212, 216) 1px"
+   }
+  ],
+  "input": {
+   "pad": [
+    "12px",
+    "16px"
+   ],
+   "h": "50px",
+   "fontSize": "15px",
+   "radius": "2px"
+  },
+  "chips": [
+   {
+    "t": "INCIDENT",
+    "pad": [
+     "2.025px",
+     "6.075px",
+     "2.025px",
+     "6.075px"
+    ],
+    "fs": "13.5px",
+    "lh": "21.9375px",
+    "h": 22,
+    "w": 76,
+    "cls": "code-inline"
+   }
+  ]
+ },
+ "killchain": {
+  "found": true,
+  "svgRect": [
+   0,
+   241,
+   1440,
+   376
+  ],
+  "texts": [
+   {
+    "t": "PR #482 \u2014 THE FIX",
+    "rect": [
+     946,
+     539,
+     136,
+     17
+    ]
+   },
+   {
+    "t": "01",
+    "rect": [
+     178,
+     439,
+     20,
+     21
+    ]
+   },
+   {
+    "t": "Internet",
+    "rect": [
+     154,
+     494,
+     67,
+     22
+    ]
+   },
+   {
+    "t": "the open web",
+    "rect": [
+     140,
+     520,
+     96,
+     18
+    ]
+   },
+   {
+    "t": "02",
+    "rect": [
+     453,
+     361,
+     20,
+     21
+    ]
+   },
+   {
+    "t": "Web app",
+    "rect": [
+     427,
+     301,
+     72,
+     22
+    ]
+   },
+   {
+    "t": "checkout.meridian.shop",
+    "rect": [
+     375,
+     322,
+     176,
+     18
+    ]
+   },
+   {
+    "t": "swept 2h ago",
+    "rect": [
+     421,
+     421,
+     84,
+     15
+    ]
+   },
+   {
+    "t": "03",
+    "rect": [
+     729,
+     439,
+     20,
+     21
+    ]
+   },
+   {
+    "t": "API",
+    "rect": [
+     726,
+     494,
+     25,
+     22
+    ]
+   },
+   {
+    "t": "POST /api/v1/orders",
+    "rect": [
+     663,
+     520,
+     152,
+     18
+    ]
+   },
+   {
+    "t": "04",
+    "rect": [
+     1004,
+     361,
+     20,
+     21
+    ]
+   },
+   {
+    "t": "Code + cloud",
+    "rect": [
+     962,
+     301,
+     105,
+     22
+    ]
+   },
+   {
+    "t": "src/api/orders.ts:41 \u00b7 PR #482",
+    "rect": [
+     894,
+     322,
+     240,
+     18
+    ]
+   },
+   {
+    "t": "served by ECS checkout-7f3b",
+    "rect": [
+     805,
+     421,
+     189,
+     15
+    ]
+   },
+   {
+    "t": "05",
+    "rect": [
+     1255,
+     439,
+     20,
+     21
+    ]
+   },
+   {
+    "t": "Data",
+    "rect": [
+     1246,
+     494,
+     38,
+     22
+    ]
+   },
+   {
+    "t": "customer orders \u2014 PII",
+    "rect": [
+     1181,
+     520,
+     168,
+     18
+    ]
+   },
+   {
+    "t": "readable across tenants",
+    "rect": [
+     1184,
+     542,
+     161,
+     15
+    ]
+   },
+   {
+    "t": "REPRODUCED WITH PROOF",
+    "rect": [
+     655,
+     569,
+     168,
+     17
+    ]
+   }
+  ],
+  "rects": [
+   {
+    "rect": [
+     914,
+     531,
+     200,
+     33
+    ],
+    "dash": "none"
+   },
+   {
+    "rect": [
+     430,
+     339,
+     68,
+     68
+    ],
+    "dash": "none"
+   },
+   {
+    "rect": [
+     705,
+     417,
+     68,
+     68
+    ],
+    "dash": "none"
+   },
+   {
+    "rect": [
+     717,
+     430,
+     43,
+     43
+    ],
+    "dash": "3px, 4px"
+   },
+   {
+    "rect": [
+     980,
+     339,
+     68,
+     68
+    ],
+    "dash": "none"
+   },
+   {
+    "rect": [
+     636,
+     561,
+     205,
+     33
+    ],
+    "dash": "none"
+   }
+  ],
+  "overlaps": [
+   {
+    "label": "PR #482 \u2014 THE FIX",
+    "box": [
+     914,
+     531,
+     200,
+     33
+    ],
+    "ov": [
+     136,
+     17
+    ]
+   },
+   {
+    "label": "REPRODUCED WITH PROOF",
+    "box": [
+     636,
+     561,
+     205,
+     33
+    ],
+    "ov": [
+     168,
+     17
+    ]
+   }
+  ],
+  "dashedHits": [
+   {
+    "pathRect": [
+     13,
+     373,
+     1427,
+     78
+    ],
+    "texts": [
+     "01",
+     "02",
+     "served by ECS checkout-7f3b",
+     "05"
+    ]
+   },
+   {
+    "pathRect": [
+     13,
+     373,
+     1427,
+     78
+    ],
+    "texts": [
+     "01",
+     "02",
+     "served by ECS checkout-7f3b",
+     "05"
+    ]
+   },
+   {
+    "pathRect": [
+     601,
+     451,
+     138,
+     0
+    ],
+    "texts": [
+     "03"
+    ]
+   },
+   {
+    "pathRect": [
+     739,
+     534,
+     0,
+     28
+    ],
+    "texts": [
+     "POST /api/v1/orders"
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "box": [
+     914,
+     531,
+     200,
+     33
+    ],
+    "label": "03",
+    "gap": 71
+   },
+   {
+    "box": [
+     914,
+     531,
+     200,
+     33
+    ],
+    "label": "API",
+    "gap": 15
+   },
+   {
+    "box": [
+     914,
+     531,
+     200,
+     33
+    ],
+    "label": "served by ECS checkout-7f3b",
+    "gap": 95
+   },
+   {
+    "box": [
+     914,
+     531,
+     200,
+     33
+    ],
+    "label": "05",
+    "gap": 71
+   },
+   {
+    "box": [
+     914,
+     531,
+     200,
+     33
+    ],
+    "label": "Data",
+    "gap": 15
+   },
+   {
+    "box": [
+     430,
+     339,
+     68,
+     68
+    ],
+    "label": "Web app",
+    "gap": 16
+   },
+   {
+    "box": [
+     430,
+     339,
+     68,
+     68
+    ],
+    "label": "checkout.meridian.shop",
+    "gap": -1
+   },
+   {
+    "box": [
+     980,
+     339,
+     68,
+     68
+    ],
+    "label": "Code + cloud",
+    "gap": 16
+   },
+   {
+    "box": [
+     980,
+     339,
+     68,
+     68
+    ],
+    "label": "src/api/orders.ts:41 \u00b7 PR #482",
+    "gap": -1
+   },
+   {
+    "box": [
+     636,
+     561,
+     205,
+     33
+    ],
+    "label": "PR #482 \u2014 THE FIX",
+    "gap": 5
+   },
+   {
+    "box": [
+     636,
+     561,
+     205,
+     33
+    ],
+    "label": "03",
+    "gap": 101
+   },
+   {
+    "box": [
+     636,
+     561,
+     205,
+     33
+    ],
+    "label": "API",
+    "gap": 45
+   },
+   {
+    "box": [
+     636,
+     561,
+     205,
+     33
+    ],
+    "label": "POST /api/v1/orders",
+    "gap": 23
+   }
+  ]
+ },
+ "floating_cards": [
+  {
+   "bg": "rgb(10, 10, 12)",
+   "opacity": "1",
+   "backdrop": "blur(8px)",
+   "cls": "absolute right-[30px] top-[-44px] z-20 hidden xl:block w-[270px] rounded-[4px] border border-[#26262b] bg-[#0a",
+   "rect": [
+    1090,
+    -2074,
+    270,
+    125
+   ],
+   "visible": true
+  },
+  {
+   "bg": "rgb(10, 10, 12)",
+   "opacity": "1",
+   "backdrop": "blur(8px)",
+   "cls": "absolute left-[-46px] top-[70px] z-20 hidden xl:block w-[218px] rounded-[4px] border border-[#26262b] bg-[#0a0",
+   "rect": [
+    4,
+    -1953,
+    218,
+    125
+   ],
+   "visible": true
+  }
+ ],
+ "hero_micro_labels": {
+  "/solutions/enterprise": [
+   {
+    "t": "Reach, verified hop by hop",
+    "fs": 9,
+    "cls": "font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-3"
+   },
+   {
+    "t": "payments",
+    "fs": 9,
+    "cls": "font-mono text-[0.5625rem] text-ink"
+   },
+   {
+    "t": "2 tenants",
+    "fs": 9,
+    "cls": "font-mono text-[0.5625rem] text-ink-3 mt-1 uppercase tracking-[0.06em]"
+   },
+   {
+    "t": "route verified",
+    "fs": 9,
+    "cls": "mt-1.5 font-mono text-[0.5625rem] text-ok"
+   },
+   {
+    "t": "billing",
+    "fs": 9,
+    "cls": "font-mono text-[0.5625rem] text-ink"
+   },
+   {
+    "t": "3 hops",
+    "fs": 9,
+    "cls": "font-mono text-[0.5625rem] text-ink-3 mt-1 uppercase tracking-[0.06em]"
+   },
+   {
+    "t": "route verified",
+    "fs": 9,
+    "cls": "mt-1.5 font-mono text-[0.5625rem] text-ok"
+   },
+   {
+    "t": "identity",
+    "fs": 9,
+    "cls": "font-mono text-[0.5625rem] text-ink-3"
+   },
+   {
+    "t": "read-only",
+    "fs": 9,
+    "cls": "font-mono text-[0.5625rem] text-ink-3 mt-1 uppercase tracking-[0.06em]"
+   },
+   {
+    "t": "exports",
+    "fs": 9,
+    "cls": "font-mono text-[0.5625rem] text-ink"
+   },
+   {
+    "t": "public bucket",
+    "fs": 9,
+    "cls": "font-mono text-[0.5625rem] text-ink-3 mt-1 uppercase tracking-[0.06em]"
+   },
+   {
+    "t": "route verified",
+    "fs": 9,
+    "cls": "mt-1.5 font-mono text-[0.5625rem] text-ok"
+   },
+   {
+    "t": "reports",
+    "fs": 9,
+    "cls": "font-mono text-[0.5625rem] text-ink-3"
+   },
+   {
+    "t": "1 hop",
+    "fs": 9,
+    "cls": "font-mono text-[0.5625rem] text-ink-3 mt-1 uppercase tracking-[0.06em]"
+   },
+   {
+    "t": "mobile",
+    "fs": 9,
+    "cls": "font-mono text-[0.5625rem] text-ink-3"
+   },
+   {
+    "t": "no route",
+    "fs": 9,
+    "cls": "font-mono text-[0.5625rem] text-ink-3 mt-1 uppercase tracking-[0.06em]"
+   }
+  ],
+  "/solutions/security-teams": [
+   {
+    "t": "Every row keeps its proof",
+    "fs": 9,
+    "cls": "font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-3"
+   },
+   {
+    "t": "came back",
+    "fs": 9,
+    "cls": "text-right font-mono text-[0.5625rem] uppercase text-ink"
+   },
+   {
+    "t": "fixed",
+    "fs": 9,
+    "cls": "text-right font-mono text-[0.5625rem] uppercase text-ink-3"
+   },
+   {
+    "t": "fixed",
+    "fs": 9,
+    "cls": "text-right font-mono text-[0.5625rem] uppercase text-ink-3"
+   },
+   {
+    "t": "fixed",
+    "fs": 9,
+    "cls": "text-right font-mono text-[0.5625rem] uppercase text-ink-3"
+   },
+   {
+    "t": "fixed",
+    "fs": 9,
+    "cls": "text-right font-mono text-[0.5625rem] uppercase text-ink-3"
+   }
+  ],
+  "/solutions/startups": [
+   {
+    "t": "One year, by week",
+    "fs": 9,
+    "cls": "font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-3"
+   },
+   {
+    "t": "Annual pentest",
+    "fs": 9,
+    "cls": "font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-3 mb-1"
+   },
+   {
+    "t": "\u00b7 planned",
+    "fs": 9,
+    "cls": "text-ink-3"
+   },
+   {
+    "t": "JAN",
+    "fs": 9,
+    "cls": ""
+   },
+   {
+    "t": "FEB",
+    "fs": 9,
+    "cls": ""
+   },
+   {
+    "t": "MAR",
+    "fs": 9,
+    "cls": ""
+   },
+   {
+    "t": "APR",
+    "fs": 9,
+    "cls": ""
+   },
+   {
+    "t": "MAY",
+    "fs": 9,
+    "cls": ""
+   },
+   {
+    "t": "JUN",
+    "fs": 9,
+    "cls": ""
+   },
+   {
+    "t": "JUL",
+    "fs": 9,
+    "cls": ""
+   },
+   {
+    "t": "AUG",
+    "fs": 9,
+    "cls": ""
+   },
+   {
+    "t": "SEP",
+    "fs": 9,
+    "cls": ""
+   },
+   {
+    "t": "OCT",
+    "fs": 9,
+    "cls": ""
+   },
+   {
+    "t": "NOV",
+    "fs": 9,
+    "cls": ""
+   },
+   {
+    "t": "DEC",
+    "fs": 9,
+    "cls": ""
+   },
+   {
+    "t": "high \u00b7 F-001",
+    "fs": 9,
+    "cls": "chip chip-high !text-[0.5625rem] !py-0.5 !px-2"
+   }
+  ],
+  "/solutions/engineering-teams": [
+   {
+    "t": "PR #491 \u00b7 invoices.ts",
+    "fs": 9,
+    "cls": "font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-3"
+   },
+   {
+    "t": "@@ -0,0 +1,6 @@ getInvoicePdf",
+    "fs": 9,
+    "cls": "px-3 bg-paper-2/70 text-ink-3 text-[0.5625rem]"
+   },
+   {
+    "t": "bot",
+    "fs": 8,
+    "cls": "bg-paper-3 rounded-[2px] px-1 text-[0.5rem] text-ink-2"
+   },
+   {
+    "t": "\u00b7 on line 5",
+    "fs": 9,
+    "cls": "text-ink-3"
+   },
+   {
+    "t": "high",
+    "fs": 8,
+    "cls": "chip chip-high !text-[0.5rem] !py-0 !px-1.5 shrink-0"
+   }
+  ]
+ },
+ "writing_plate_tablet": {
+  "found": true,
+  "wrapRect": [
+   31,
+   673,
+   707,
+   260
+  ],
+  "h": 260,
+  "mask": {
+   "maskImage": "radial-gradient(115% 130% at 62% 42%, rgb(0, 0, 0) 20%, rgba(0, 0, 0, 0.7) 52%, rgba(0, 0, 0, 0) 84%)",
+   "webkit": "radial-gradient(115% 130% at 62% 42%, rgb(0, 0, 0) 20%, rgba(0, 0, 0, 0.7) 52%, rgba(0, 0, 0, 0) 84%)"
+  }
+ },
+ "writing_plate_mobile": {
+  "found": true,
+  "wrapRect": [
+   20,
+   754,
+   350,
+   180
+  ],
+  "h": 180,
+  "mask": {
+   "maskImage": "radial-gradient(115% 130% at 62% 42%, rgb(0, 0, 0) 20%, rgba(0, 0, 0, 0.7) 52%, rgba(0, 0, 0, 0) 84%)",
+   "webkit": "radial-gradient(115% 130% at 62% 42%, rgb(0, 0, 0) 20%, rgba(0, 0, 0, 0.7) 52%, rgba(0, 0, 0, 0) 84%)"
+  }
+ },
+ "guides_h1": {
+  "laptop": {
+   "found": true,
+   "wrap": "wrap",
+   "fs": "48.64px",
+   "spanCount": 2,
+   "spans": [
+    {
+     "text": "Cloud attack paths: map the route,",
+     "lines": [
+      {
+       "x": 40,
+       "w": 434
+      },
+      {
+       "x": 40,
+       "w": 331
+      }
+     ]
+    },
+    {
+     "text": "not the alert count.",
+     "lines": [
+      {
+       "x": 40,
+       "w": 440
+      }
+     ]
+    }
+   ],
+   "h1Lines": [
+    {
+     "x": 40,
+     "w": 744
+    },
+    {
+     "x": 40,
+     "w": 434
+    },
+    {
+     "x": 40,
+     "w": 331
+    },
+    {
+     "x": 40,
+     "w": 744
+    },
+    {
+     "x": 40,
+     "w": 440
+    }
+   ]
+  },
+  "tablet": {
+   "found": true,
+   "wrap": "wrap",
+   "fs": "38.4px",
+   "spanCount": 2,
+   "spans": [
+    {
+     "text": "Cloud attack paths: map the route,",
+     "lines": [
+      {
+       "x": 31,
+       "w": 624
+      }
+     ]
+    },
+    {
+     "text": "not the alert count.",
+     "lines": [
+      {
+       "x": 31,
+       "w": 354
+      }
+     ]
+    }
+   ],
+   "h1Lines": [
+    {
+     "x": 31,
+     "w": 707
+    },
+    {
+     "x": 31,
+     "w": 624
+    },
+    {
+     "x": 31,
+     "w": 707
+    },
+    {
+     "x": 31,
+     "w": 354
+    }
+   ]
+  }
+ }
+}

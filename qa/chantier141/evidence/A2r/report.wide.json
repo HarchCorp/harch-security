@@ -1,0 +1,212 @@
+{
+ "route": "/report",
+ "viewport": "wide",
+ "meta": {
+  "status": 200,
+  "console": [],
+  "pageerrors": [],
+  "requestfailed": []
+ },
+ "doc": {
+  "h": 8586,
+  "w": 1920,
+  "title": "Sample report \u2014 how a finding reads \u2014 Harch Security"
+ },
+ "sections": [
+  {
+   "i": 0,
+   "tag": "section",
+   "y": 65,
+   "h": 596,
+   "w": 1920,
+   "heading": "Read a finding like a customer does.Then try to imagine a PDF doing this.",
+   "cls": "bg-dots-paper hairline-b"
+  },
+  {
+   "i": 1,
+   "tag": "section",
+   "y": 661,
+   "h": 5726,
+   "w": 1920,
+   "heading": "One target, sixty-eight days, five findings that survived the proof standard.",
+   "cls": "bg-paper-2 hairline-b"
+  },
+  {
+   "i": 2,
+   "tag": "section",
+   "y": 754,
+   "h": 525,
+   "w": 958,
+   "heading": "One target, sixty-eight days, five findings that survived the proof standard.",
+   "cls": "px-4 sm:px-8 lg:px-10 py-8 lg:py-10 border-b border-nline scroll-mt-[1"
+  },
+  {
+   "i": 3,
+   "tag": "section",
+   "y": 1278,
+   "h": 357,
+   "w": 958,
+   "heading": "The scope in writing \u2014 and what the run actually touched.",
+   "cls": "px-4 sm:px-8 lg:px-10 py-8 lg:py-10 border-b border-nline scroll-mt-[1"
+  },
+  {
+   "i": 4,
+   "tag": "section",
+   "y": 1636,
+   "h": 3125,
+   "w": 958,
+   "heading": "Five case files, each carrying its own proof.",
+   "cls": "px-4 sm:px-8 lg:px-10 py-8 lg:py-10 border-b border-nline scroll-mt-[1"
+  },
+  {
+   "i": 5,
+   "tag": "section",
+   "y": 4761,
+   "h": 336,
+   "w": 958,
+   "heading": "Two candidates never became findings. On purpose.",
+   "cls": "px-4 sm:px-8 lg:px-10 py-8 lg:py-10 border-b border-nline bg-night scr"
+  },
+  {
+   "i": 6,
+   "tag": "section",
+   "y": 5097,
+   "h": 708,
+   "w": 958,
+   "heading": "Every closure cites the replay that failed.",
+   "cls": "px-4 sm:px-8 lg:px-10 py-8 lg:py-10 border-b border-nline scroll-mt-[1"
+  },
+  {
+   "i": 7,
+   "tag": "section",
+   "y": 5806,
+   "h": 412,
+   "w": 958,
+   "heading": "The rules the harness enforces \u2014 on itself.",
+   "cls": "px-4 sm:px-8 lg:px-10 py-8 lg:py-10 scroll-mt-[100px]"
+  },
+  {
+   "i": 8,
+   "tag": "section",
+   "y": 6388,
+   "h": 320,
+   "w": 1920,
+   "heading": null,
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 9,
+   "tag": "section",
+   "y": 6772,
+   "h": 645,
+   "w": 1920,
+   "heading": "Want this on something you own?The pilot starts where the proof matters.",
+   "cls": "night bg-night relative overflow-hidden"
+  }
+ ],
+ "geometry": [
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "font-too-small",
+   "text": "contents",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "findings \u00b7 5/5",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "/api/v1/orders/:id",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "s3://meridian-exports",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "/api/v1/invoices/:id.pdf",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "01 \u2014 executive summary",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "endpoints",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "flows",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "repos",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "cloud accts",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "findings",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "dropped",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "high",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "1 open",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "medium",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "low",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "read first",
+   "fs": 9
+  }
+ ]
+}

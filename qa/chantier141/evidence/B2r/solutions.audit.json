@@ -1,0 +1,18 @@
+{
+ "route": "/solutions",
+ "console": [],
+ "inventory": {
+  "interactive": 74,
+  "tabs": 0,
+  "buttons": 1,
+  "links": 73
+ },
+ "dead_styled_buttons": [],
+ "tabs": {
+  "count": 0,
+  "dead": [],
+  "switched": 0,
+  "content_changed": false
+ },
+ "toggle_buttons_error": "toggle_buttons() takes 2 positional arguments but 3 were given"
+}

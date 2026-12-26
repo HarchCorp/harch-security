@@ -1,0 +1,117 @@
+{
+ "mobile_overflow": {
+  "/platform/black-box": {
+   "scrollY": 474,
+   "win": [
+    {
+     "cls": "overflow-hidden rounded-[6px]",
+     "rect": [
+      28,
+      80,
+      334,
+      728
+     ],
+     "bad": [
+      {
+       "tag": "span",
+       "cls": "text-cream-2",
+       "text": "findings",
+       "rect": [
+        354,
+        93,
+        56,
+        13
+       ],
+       "overR": 48
+      }
+     ]
+    }
+   ]
+  },
+  "/platform/code-review": {
+   "scrollY": 382,
+   "win": [
+    {
+     "cls": "overflow-hidden rounded-[6px]",
+     "rect": [
+      28,
+      80,
+      334,
+      726
+     ],
+     "bad": [
+      {
+       "tag": "span",
+       "cls": "relative shrink-0 py-2 font-mono text-[0.625rem] text-ink fo",
+       "text": "Files changed 2",
+       "rect": [
+        279,
+        320,
+        90,
+        34
+       ],
+       "overR": 7
+      }
+     ]
+    }
+   ]
+  },
+  "/platform/agents": {
+   "scrollY": 439,
+   "win": [
+    {
+     "cls": "overflow-hidden rounded-[6px]",
+     "rect": [
+      28,
+      80,
+      334,
+      751
+     ],
+     "bad": []
+    }
+   ]
+  },
+  "/platform/white-box": {
+   "scrollY": 25,
+   "win": [
+    {
+     "cls": "overflow-hidden",
+     "rect": [
+      20,
+      80,
+      350,
+      551
+     ],
+     "bad": []
+    }
+   ]
+  }
+ },
+ "kc_meta": {
+  "found": true,
+  "metaRect": [
+   805,
+   421,
+   189,
+   15
+  ],
+  "circuitX": 877,
+  "lineY": [
+   373,
+   451
+  ],
+  "crosses": true
+ },
+ "guides_h1_spans": [
+  {
+   "text": "Cloud attack paths: map the route,",
+   "cls": "block [text-wrap:balance]",
+   "textWrap": "balance"
+  },
+  {
+   "text": "not the alert count.",
+   "cls": "block text-ink-3 [text-wrap:balance]",
+   "textWrap": "balance"
+  }
+ ]
+}

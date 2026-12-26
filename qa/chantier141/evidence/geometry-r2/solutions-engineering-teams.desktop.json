@@ -1,0 +1,422 @@
+{
+ "route": "/solutions/engineering-teams",
+ "viewport": "desktop",
+ "status": 200,
+ "issues": [
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "font-too-small",
+   "text": "PR #491 \u00b7 invoices.ts",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "@@ -0,0 +1,6 @@ getInvoicePdf",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "bot",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "\u00b7 on line 5",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "high",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Findings arrive as reviewable ",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "your cadence",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "01",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "the line",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "02",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "in your repo",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "03",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "holds",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "04",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Illustrative \u2014 the review sequ",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "PR #512 \u00b7 src/api/orders.ts \u00b7 ",
+   "fs": 9
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "That is the plan, stated plainly: merge-",
+   "b": "TypeScript and JavaScript web apps, then",
+   "rect": [
+    606,
+    4335,
+    672,
+    29
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "TypeScript and JavaScript web apps, then",
+   "b": "Not initially \u2014 and we won't pretend a d",
+   "rect": [
+    606,
+    4404,
+    672,
+    29
+   ]
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Merge \u2014 held by the retest",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Request changes",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Copy suggested diff",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "three surfaces, one object \u2014 t",
+   "fs": 9
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "Which languages come first?Typ",
+   "rect": [
+    571,
+    4326,
+    86,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "Which languages come first?",
+   "rect": [
+    571,
+    4326,
+    86,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "Which languages come first?Typ",
+   "rect": [
+    669,
+    4343,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "Which languages come first?",
+   "rect": [
+    669,
+    4343,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "Which languages come first?Typ",
+   "rect": [
+    696,
+    4326,
+    113,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "Which languages come first?",
+   "rect": [
+    696,
+    4326,
+    113,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "Which languages come first?Typ",
+   "rect": [
+    785,
+    4343,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "Which languages come first?",
+   "rect": [
+    785,
+    4343,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "Which languages come first?Typ",
+   "rect": [
+    1016,
+    4336,
+    123,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "Which languages come first?",
+   "rect": [
+    1016,
+    4336,
+    123,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "Which languages come first?Typ",
+   "rect": [
+    1151,
+    4325,
+    169,
+    41
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "Which languages come first?",
+   "rect": [
+    1151,
+    4325,
+    169,
+    41
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "SPAN",
+   "rect": [
+    1151,
+    4325,
+    12,
+    12
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "svg",
+   "rect": [
+    1151,
+    4325,
+    12,
+    12
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "path",
+   "rect": [
+    1151,
+    4325,
+    10,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access",
+   "b": "Which languages come first?Typ",
+   "rect": [
+    1168,
+    4336,
+    116,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access",
+   "b": "Which languages come first?",
+   "rect": [
+    1168,
+    4336,
+    116,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request access",
+   "b": "Which languages come first?Typ",
+   "rect": [
+    1168,
+    4338,
+    116,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request access",
+   "b": "Which languages come first?",
+   "rect": [
+    1168,
+    4338,
+    116,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "\u2192",
+   "b": "Which languages come first?Typ",
+   "rect": [
+    1294,
+    4336,
+    9,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "\u2192",
+   "b": "Which languages come first?",
+   "rect": [
+    1294,
+    4336,
+    9,
+    19
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Not initially \u2014 and we won't pretend",
+   "decor": "svg",
+   "rect": [
+    606,
+    4458,
+    672,
+    15
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Security your engineers won't hate.",
+   "decor": "canvas",
+   "rect": [
+    336,
+    4715,
+    768,
+    104
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "If your team reviews code, they can ",
+   "decor": "canvas",
+   "rect": [
+    432,
+    4839,
+    576,
+    54
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Pilot cohort 01 \u2014 early 2027 \u00b7 read-",
+   "decor": "canvas",
+   "rect": [
+    120,
+    5014,
+    1200,
+    16
+   ]
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "route": "/writing/ssrf-the-door-to-your-cloud",
+ "viewport": "laptop",
+ "meta": {
+  "status": 200,
+  "console": [],
+  "pageerrors": [],
+  "requestfailed": []
+ },
+ "doc": {
+  "h": 9888,
+  "w": 1280,
+  "title": "SSRF: the door that opens onto your cloud. \u2014 Harch Security"
+ },
+ "sections": [
+  {
+   "i": 0,
+   "tag": "section",
+   "y": 601,
+   "h": 452,
+   "w": 672,
+   "heading": null,
+   "cls": "tldr not-prose"
+  }
+ ],
+ "geometry": [
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Anatomy of an IDORThe ot",
+   "dx": 328,
+   "dy": -0.0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Dependency confusionTrus",
+   "dx": 328,
+   "dy": -0.0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Harch cloud attack paths",
+   "dx": 328,
+   "dy": -0.0
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Harch Security \u2014 the writing",
+   "fs": 9
+  }
+ ]
+}

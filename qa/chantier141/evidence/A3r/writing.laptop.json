@@ -1,0 +1,90 @@
+{
+ "route": "/writing",
+ "viewport": "laptop",
+ "meta": {
+  "status": 200,
+  "console": [],
+  "pageerrors": [],
+  "requestfailed": []
+ },
+ "doc": {
+  "h": 2753,
+  "w": 1280,
+  "title": "Writing \u2014 Harch Security"
+ },
+ "sections": [
+  {
+   "i": 0,
+   "tag": "section",
+   "y": 65,
+   "h": 314,
+   "w": 1280,
+   "heading": "Writing",
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 1,
+   "tag": "section",
+   "y": 379,
+   "h": 1205,
+   "w": 1280,
+   "heading": null,
+   "cls": "bg-paper hairline-b"
+  }
+ ],
+ "geometry": [
+  {
+   "kind": "interactive-overlap",
+   "a": "DIV",
+   "b": "DIV",
+   "rect": [
+    647,
+    494,
+    649,
+    420
+   ]
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "ESSAY / THE PIVOT \u00b7 Dece",
+   "dx": -458,
+   "dy": 77
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "idor\u25b8 same object, two s",
+   "dx": 164,
+   "dy": 136
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "ssrf\u25b8 the metadata endpo",
+   "dx": 164,
+   "dy": 136
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "supply chain\u25b8 pkg instal",
+   "dx": 164,
+   "dy": 136
+  }
+ ]
+}

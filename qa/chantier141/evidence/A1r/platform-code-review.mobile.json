@@ -1,0 +1,585 @@
+{
+ "route": "/platform/code-review",
+ "viewport": "mobile",
+ "meta": {
+  "status": 200,
+  "console": [],
+  "pageerrors": [],
+  "requestfailed": []
+ },
+ "doc": {
+  "h": 12627,
+  "w": 390,
+  "title": "Continuous code review \u2014 Harch Security"
+ },
+ "sections": [
+  {
+   "i": 0,
+   "tag": "section",
+   "y": 65,
+   "h": 1132,
+   "w": 390,
+   "heading": "Caught before it merges.",
+   "cls": "bg-paper hairline-b relative overflow-hidden"
+  },
+  {
+   "i": 1,
+   "tag": "section",
+   "y": 1197,
+   "h": 3256,
+   "w": 390,
+   "heading": "One pull request,held stop by stop.",
+   "cls": "bg-paper-2 hairline-b"
+  },
+  {
+   "i": 2,
+   "tag": "section",
+   "y": 1735,
+   "h": 1341,
+   "w": 350,
+   "heading": "Every merge, checked.",
+   "cls": "scroll-mt-24"
+  },
+  {
+   "i": 3,
+   "tag": "section",
+   "y": 3140,
+   "h": 575,
+   "w": 350,
+   "heading": "The comment on the line.",
+   "cls": "scroll-mt-24"
+  },
+  {
+   "i": 4,
+   "tag": "section",
+   "y": 3778,
+   "h": 602,
+   "w": 350,
+   "heading": "Held until fixed.",
+   "cls": "scroll-mt-24"
+  },
+  {
+   "i": 5,
+   "tag": "section",
+   "y": 4453,
+   "h": 763,
+   "w": 390,
+   "heading": "On open. On every push.On the exact line.",
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 6,
+   "tag": "section",
+   "y": 5216,
+   "h": 1209,
+   "w": 390,
+   "heading": "A finding,not just a comment.",
+   "cls": "bg-paper-2 hairline-b"
+  },
+  {
+   "i": 7,
+   "tag": "section",
+   "y": 6489,
+   "h": 1185,
+   "w": 390,
+   "heading": "Your coding agents write code too.The same rules, applied to what they install.",
+   "cls": "night bg-night bg-grid-night hairline-b-0"
+  },
+  {
+   "i": 8,
+   "tag": "section",
+   "y": 7738,
+   "h": 766,
+   "w": 390,
+   "heading": "Outside, inside, at every merge \u2014 and across the estate.",
+   "cls": "bg-paper-2 hairline-b"
+  },
+  {
+   "i": 9,
+   "tag": "section",
+   "y": 8504,
+   "h": 1148,
+   "w": 390,
+   "heading": "Read the field guides.The method behind the rules.",
+   "cls": "bg-paper-2 hairline-b"
+  },
+  {
+   "i": 10,
+   "tag": "section",
+   "y": 9652,
+   "h": 468,
+   "w": 390,
+   "heading": "The honest answers.",
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 11,
+   "tag": "section",
+   "y": 10185,
+   "h": 622,
+   "w": 390,
+   "heading": "Hold the merge until it's fixed.Not in next quarter's audit.",
+   "cls": "night bg-night relative overflow-hidden"
+  }
+ ],
+ "geometry": [
+  {
+   "kind": "clipped-text-x",
+   "text": "export async function getInvoicePdf(req,",
+   "scrollW": 282,
+   "clientW": 248,
+   "rect": [
+    101,
+    823,
+    248,
+    19
+   ]
+  },
+  {
+   "kind": "clipped-text-x",
+   "text": "const invoice = await db.invoice.findUni",
+   "scrollW": 270,
+   "clientW": 248,
+   "rect": [
+    101,
+    842,
+    248,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Writing",
+   "rect": [
+    20,
+    19,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Field guides",
+   "rect": [
+    20,
+    19,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Writing",
+   "rect": [
+    20,
+    19,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Field guides",
+   "rect": [
+    20,
+    19,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    23,
+    22,
+    19,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    23,
+    22,
+    19,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    23,
+    22,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    38,
+    22,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    23,
+    37,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    38,
+    37,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    27,
+    90,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    27,
+    90,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    27,
+    36,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    27,
+    36,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    56,
+    27,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    56,
+    27,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    66,
+    30,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    78,
+    30,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    86,
+    27,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    86,
+    27,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    94,
+    27,
+    52,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    94,
+    27,
+    52,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    94,
+    27,
+    7,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    94,
+    27,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    103,
+    30,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    111,
+    30,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    119,
+    30,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    134,
+    28,
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    139,
+    30,
+    7,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Writing",
+   "rect": [
+    338,
+    12,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Field guides",
+   "rect": [
+    338,
+    12,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Read the letter",
+   "b": "Request access",
+   "rect": [
+    20,
+    290,
+    151,
+    25
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Read the letter",
+   "b": "See how it works",
+   "rect": [
+    20,
+    290,
+    157,
+    25
+   ]
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Black-box pentest",
+   "dx": -145,
+   "dy": 21
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "White-box analysis",
+   "dx": -145,
+   "dy": 21
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Cloud attack paths",
+   "dx": -145,
+   "dy": 21
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "FIELD GUIDE / OPERATING ",
+   "dx": -17,
+   "dy": 108
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "FIELD GUIDE / METHODOLOG",
+   "dx": -17,
+   "dy": 108
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "NOTES FROM THE LAB / SUP",
+   "dx": -25,
+   "dy": 96
+  },
+  {
+   "kind": "font-too-small",
+   "text": "12",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "merge held",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "bot",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "src/routes/invoices.ts",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "+6",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "\u22120",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "@@ -0,0 +1,6 @@ export async f",
+   "fs": 9
+  }
+ ]
+}

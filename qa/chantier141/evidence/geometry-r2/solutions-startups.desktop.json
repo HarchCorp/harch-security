@@ -1,0 +1,230 @@
+{
+ "route": "/solutions/startups",
+ "viewport": "desktop",
+ "status": 200,
+ "issues": [
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "font-too-small",
+   "text": "One year, by week",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Annual pentest",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "\u00b7 planned",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "JAN",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "FEB",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "MAR",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "APR",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "MAY",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "JUN",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "JUL",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "AUG",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "SEP",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "OCT",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "NOV",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "DEC",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "high \u00b7 F-001",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "The design target \u2014 coverage t",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "the thread",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "01",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "on the pilot scope",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "02",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "proof attached",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "03",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "the fix holds",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "04",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Illustrative \u2014 the pilot seque",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "the buyer's security review, i",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "the answer, on record",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "engagement HR-041 \u00b7 run 061 \u00b7 ",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "every answer is an artifact of",
+   "fs": 9
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Maybe \u2014 and we will not pretend otherwis",
+   "b": "The pilot cohort opens in early 2027, an",
+   "rect": [
+    606,
+    4508,
+    672,
+    53
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "The pilot cohort opens in early 2027, an",
+   "b": "There is no self-serve pricing yet, and ",
+   "rect": [
+    606,
+    4577,
+    672,
+    29
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Close the deal with evidence in hand",
+   "decor": "canvas",
+   "rect": [
+    336,
+    4900,
+    768,
+    104
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Tell us about the application behind",
+   "decor": "canvas",
+   "rect": [
+    432,
+    5024,
+    576,
+    54
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Pilot cohort 01 \u2014 early 2027 \u00b7 read-",
+   "decor": "canvas",
+   "rect": [
+    120,
+    5199,
+    1200,
+    16
+   ]
+  }
+ ]
+}

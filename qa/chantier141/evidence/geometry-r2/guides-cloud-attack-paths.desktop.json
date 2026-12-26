@@ -1,0 +1,379 @@
+{
+ "route": "/guides/cloud-attack-paths",
+ "viewport": "desktop",
+ "status": 200,
+ "issues": [
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "How to evaluate an AI pe",
+   "dx": 312,
+   "dy": -0.0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Continuous pentestingWhy",
+   "dx": 312,
+   "dy": -0.0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Cloud attack paths in Ha",
+   "dx": 312,
+   "dy": -0.0
+  },
+  {
+   "kind": "clipped-text-x",
+   "text": "POST /api/v1/webhooks HTTP/1.1\nHost: che",
+   "scrollW": 824,
+   "clientW": 638,
+   "rect": [
+    425,
+    3587,
+    638,
+    143
+   ]
+  },
+  {
+   "kind": "font-too-small",
+   "text": "06 steps \u00b7 the loop re-enters ",
+   "fs": 9
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "One role per workload, scoped to one pre",
+   "b": "app-readonly",
+   "rect": [
+    450,
+    7513,
+    332,
+    19
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "developer",
+   "b": "app-readonly",
+   "rect": [
+    845,
+    7509,
+    95,
+    25
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "app-readonly",
+   "b": "GetObject",
+   "rect": [
+    450,
+    7509,
+    83,
+    25
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Most CSPM products evaluate resources ag",
+   "b": "No. A read-only audit role with view per",
+   "rect": [
+    424,
+    8903,
+    640,
+    53
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "No. A read-only audit role with view per",
+   "b": "No. It removes the metadata service as a",
+   "rect": [
+    424,
+    8963,
+    640,
+    53
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "No. It removes the metadata service as a",
+   "b": "Whenever topology can have changed \u2014 con",
+   "rect": [
+    424,
+    9023,
+    640,
+    53
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "MITRE \u2014 ATT&CK knowledge base",
+   "rect": [
+    454,
+    8646,
+    93,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "MITRE \u2014 ATT&CK knowledge base",
+   "rect": [
+    571,
+    8646,
+    121,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "MITRE \u2014 ATT&CK knowledge base",
+   "rect": [
+    696,
+    8646,
+    10,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "Cloud attack paths in HarchWha",
+   "rect": [
+    454,
+    9367,
+    113,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "Cloud attack paths in Harch",
+   "rect": [
+    454,
+    9367,
+    113,
+    23
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "What we're building toward \u2014 a",
+   "rect": [
+    454,
+    9367,
+    113,
+    12
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "Cloud attack paths in HarchWha",
+   "rect": [
+    544,
+    9384,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "Cloud attack paths in Harch",
+   "rect": [
+    544,
+    9384,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "Cloud attack paths in HarchWha",
+   "rect": [
+    571,
+    9367,
+    121,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "Cloud attack paths in Harch",
+   "rect": [
+    571,
+    9367,
+    121,
+    23
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "What we're building toward \u2014 a",
+   "rect": [
+    571,
+    9367,
+    121,
+    12
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "Cloud attack paths in HarchWha",
+   "rect": [
+    669,
+    9384,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "Cloud attack paths in Harch",
+   "rect": [
+    669,
+    9384,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "Cloud attack paths in HarchWha",
+   "rect": [
+    696,
+    9367,
+    113,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "Cloud attack paths in Harch",
+   "rect": [
+    696,
+    9367,
+    113,
+    23
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "What we're building toward \u2014 a",
+   "rect": [
+    696,
+    9367,
+    113,
+    12
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "Cloud attack paths in HarchWha",
+   "rect": [
+    785,
+    9384,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "Cloud attack paths in Harch",
+   "rect": [
+    785,
+    9384,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "Cloud attack paths in HarchWha",
+   "rect": [
+    1016,
+    9377,
+    48,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "Cloud attack paths in HarchWha",
+   "rect": [
+    1016,
+    9377,
+    15,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "Cloud attack paths in Harch",
+   "rect": [
+    1016,
+    9377,
+    15,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "svg",
+   "rect": [
+    1016,
+    9377,
+    17,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "path",
+   "rect": [
+    1016,
+    9377,
+    12,
+    10
+   ]
+  }
+ ]
+}

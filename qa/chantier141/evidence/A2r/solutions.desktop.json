@@ -1,0 +1,120 @@
+{
+ "route": "/solutions",
+ "viewport": "desktop",
+ "meta": {
+  "status": 200,
+  "console": [],
+  "pageerrors": [],
+  "requestfailed": []
+ },
+ "doc": {
+  "h": 4247,
+  "w": 1440,
+  "title": "Solutions \u2014 Harch Security"
+ },
+ "sections": [
+  {
+   "i": 0,
+   "tag": "section",
+   "y": 65,
+   "h": 486,
+   "w": 1440,
+   "heading": "How wouldthey get in?",
+   "cls": "bg-dots-paper hairline-b relative overflow-hidden"
+  },
+  {
+   "i": 1,
+   "tag": "section",
+   "y": 551,
+   "h": 1244,
+   "w": 1440,
+   "heading": "Where Harch fits.Not by industry. By the problem.",
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 2,
+   "tag": "section",
+   "y": 1795,
+   "h": 657,
+   "w": 1440,
+   "heading": "Not sure which one you are?Start from the sentence that is true today.",
+   "cls": "bg-paper-2 hairline-b"
+  },
+  {
+   "i": 3,
+   "tag": "section",
+   "y": 2592,
+   "h": 487,
+   "w": 1440,
+   "heading": "Tell us what you're defending.",
+   "cls": "night bg-night relative overflow-hidden"
+  }
+ ],
+ "geometry": [
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "01For startupsYour first",
+   "dx": 592,
+   "dy": -1
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "02For security teamsAn a",
+   "dx": 592,
+   "dy": -1
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "03For engineering teamsF",
+   "dx": 592,
+   "dy": -1
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "04For enterpriseNobody c",
+   "dx": 592,
+   "dy": -1
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "An enterprise questionna",
+   "dx": 595,
+   "dy": -1
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "You own security for a f",
+   "dx": 595,
+   "dy": -1
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "You just want to know wh",
+   "dx": 595,
+   "dy": -1
+  },
+  {
+   "kind": "font-too-small",
+   "text": "No proof. No finding \u2014 what do",
+   "fs": 9
+  }
+ ]
+}

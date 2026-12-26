@@ -1,0 +1,139 @@
+[
+ {
+  "docH": 14509,
+  "hero_h": 1382,
+  "mock_h": 947,
+  "tw": [
+   {
+    "h": 54,
+    "len": 66,
+    "text": "\u25b8 agent: enumerating checkout.meridian.shop \u2192 214 endpoints mapped"
+   }
+  ],
+  "t_ms": 619
+ },
+ {
+  "docH": 14482,
+  "hero_h": 1355,
+  "mock_h": 920,
+  "tw": [],
+  "t_ms": 1245
+ },
+ {
+  "docH": 14482,
+  "hero_h": 1355,
+  "mock_h": 920,
+  "tw": [
+   {
+    "h": 26,
+    "len": 23,
+    "text": "\u25b8 agent: enumerating ch"
+   }
+  ],
+  "t_ms": 1891
+ },
+ {
+  "docH": 14491,
+  "hero_h": 1364,
+  "mock_h": 929,
+  "tw": [
+   {
+    "h": 36,
+    "len": 36,
+    "text": "\u25b8 agent: enumerating checkout.meridi"
+   }
+  ],
+  "t_ms": 2521
+ },
+ {
+  "docH": 14491,
+  "hero_h": 1364,
+  "mock_h": 929,
+  "tw": [
+   {
+    "h": 36,
+    "len": 49,
+    "text": "\u25b8 agent: enumerating checkout.meridian.shop \u2192 214"
+   }
+  ],
+  "t_ms": 3153
+ },
+ {
+  "docH": 14509,
+  "hero_h": 1382,
+  "mock_h": 947,
+  "tw": [
+   {
+    "h": 54,
+    "len": 59,
+    "text": "\u25b8 agent: enumerating checkout.meridian.shop \u2192 214 endpoints"
+   }
+  ],
+  "t_ms": 3803
+ },
+ {
+  "docH": 14509,
+  "hero_h": 1382,
+  "mock_h": 947,
+  "tw": [
+   {
+    "h": 54,
+    "len": 66,
+    "text": "\u25b8 agent: enumerating checkout.meridian.shop \u2192 214 endpoints mapped"
+   }
+  ],
+  "t_ms": 4447
+ },
+ {
+  "docH": 14509,
+  "hero_h": 1382,
+  "mock_h": 947,
+  "tw": [
+   {
+    "h": 54,
+    "len": 66,
+    "text": "\u25b8 agent: enumerating checkout.meridian.shop \u2192 214 endpoints mapped"
+   }
+  ],
+  "t_ms": 5084
+ },
+ {
+  "docH": 14509,
+  "hero_h": 1382,
+  "mock_h": 947,
+  "tw": [
+   {
+    "h": 54,
+    "len": 66,
+    "text": "\u25b8 agent: enumerating checkout.meridian.shop \u2192 214 endpoints mapped"
+   }
+  ],
+  "t_ms": 5703
+ },
+ {
+  "docH": 14509,
+  "hero_h": 1382,
+  "mock_h": 947,
+  "tw": [
+   {
+    "h": 54,
+    "len": 66,
+    "text": "\u25b8 agent: enumerating checkout.meridian.shop \u2192 214 endpoints mapped"
+   }
+  ],
+  "t_ms": 6322
+ },
+ {
+  "docH": 14509,
+  "hero_h": 1382,
+  "mock_h": 947,
+  "tw": [
+   {
+    "h": 54,
+    "len": 66,
+    "text": "\u25b8 agent: enumerating checkout.meridian.shop \u2192 214 endpoints mapped"
+   }
+  ],
+  "t_ms": 6950
+ }
+]

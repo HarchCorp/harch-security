@@ -1,0 +1,787 @@
+{
+ "header@/guides/ai-penetration-testing@tablet": {
+  "header": {
+   "h": 65,
+   "w": 768,
+   "y": 0
+  },
+  "rows": [
+   {
+    "tag": "DIV",
+    "cls": "container-h flex h-16 items-center justify-between gap-6",
+    "text": "PlatformSolutionsResearchView ",
+    "x": 0,
+    "y": 0,
+    "w": 768,
+    "h": 64,
+    "pos": "static",
+    "display": "flex",
+    "z": "auto"
+   },
+   {
+    "tag": "A",
+    "cls": "flex items-center gap-3 shrink-0",
+    "text": "",
+    "x": 31,
+    "y": 19,
+    "w": 127,
+    "h": 26,
+    "pos": "static",
+    "display": "flex",
+    "z": "auto"
+   },
+   {
+    "tag": "svg",
+    "cls": "[object SVGAnimatedString]",
+    "text": "",
+    "x": 31,
+    "y": 19,
+    "w": 127,
+    "h": 26,
+    "pos": "static",
+    "display": "block",
+    "z": "auto"
+   },
+   {
+    "tag": "g",
+    "cls": "[object SVGAnimatedString]",
+    "text": "",
+    "x": 67,
+    "y": 27,
+    "w": 90,
+    "h": 13,
+    "pos": "static",
+    "display": "inline",
+    "z": "auto"
+   },
+   {
+    "tag": "g",
+    "cls": "[object SVGAnimatedString]",
+    "text": "",
+    "x": 67,
+    "y": 27,
+    "w": 36,
+    "h": 10,
+    "pos": "static",
+    "display": "inline",
+    "z": "auto"
+   },
+   {
+    "tag": "g",
+    "cls": "[object SVGAnimatedString]",
+    "text": "",
+    "x": 105,
+    "y": 27,
+    "w": 52,
+    "h": 13,
+    "pos": "static",
+    "display": "inline",
+    "z": "auto"
+   },
+   {
+    "tag": "DIV",
+    "cls": "flex items-center gap-3",
+    "text": "View the reportRequest accessR",
+    "x": 389,
+    "y": 11,
+    "w": 348,
+    "h": 41,
+    "pos": "static",
+    "display": "flex",
+    "z": "auto"
+   },
+   {
+    "tag": "A",
+    "cls": "hidden md:inline-flex font-mono text-[0.75rem] font-medium tracking-[0",
+    "text": "View the report",
+    "x": 389,
+    "y": 22,
+    "w": 123,
+    "h": 19,
+    "pos": "static",
+    "display": "flex",
+    "z": "auto"
+   },
+   {
+    "tag": "A",
+    "cls": "btn btn-primary btn-notch hidden sm:inline-flex !py-2.5 !px-4 !text-[0",
+    "text": "Request accessRequest access→",
+    "x": 524,
+    "y": 11,
+    "w": 169,
+    "h": 41,
+    "pos": "relative",
+    "display": "flex",
+    "z": "auto"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "",
+    "text": "Request accessRequest access",
+    "x": 541,
+    "y": 22,
+    "w": 116,
+    "h": 19,
+    "pos": "static",
+    "display": "block",
+    "z": "auto"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "",
+    "text": "Request access",
+    "x": 541,
+    "y": 24,
+    "w": 116,
+    "h": 15,
+    "pos": "static",
+    "display": "inline",
+    "z": "auto"
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "lg:hidden flex flex-col items-center justify-center gap-[5px] w-10 h-1",
+    "text": "",
+    "x": 705,
+    "y": 12,
+    "w": 40,
+    "h": 40,
+    "pos": "static",
+    "display": "flex",
+    "z": "auto"
+   }
+  ]
+ },
+ "header@/writing/anatomy-of-an-idor@tablet": {
+  "header": {
+   "h": 65,
+   "w": 768,
+   "y": 0
+  },
+  "rows": [
+   {
+    "tag": "DIV",
+    "cls": "container-h flex h-16 items-center justify-between gap-6",
+    "text": "PlatformSolutionsResearchView ",
+    "x": 0,
+    "y": 0,
+    "w": 768,
+    "h": 64,
+    "pos": "static",
+    "display": "flex",
+    "z": "auto"
+   },
+   {
+    "tag": "A",
+    "cls": "flex items-center gap-3 shrink-0",
+    "text": "",
+    "x": 31,
+    "y": 19,
+    "w": 127,
+    "h": 26,
+    "pos": "static",
+    "display": "flex",
+    "z": "auto"
+   },
+   {
+    "tag": "svg",
+    "cls": "[object SVGAnimatedString]",
+    "text": "",
+    "x": 31,
+    "y": 19,
+    "w": 127,
+    "h": 26,
+    "pos": "static",
+    "display": "block",
+    "z": "auto"
+   },
+   {
+    "tag": "g",
+    "cls": "[object SVGAnimatedString]",
+    "text": "",
+    "x": 67,
+    "y": 27,
+    "w": 90,
+    "h": 13,
+    "pos": "static",
+    "display": "inline",
+    "z": "auto"
+   },
+   {
+    "tag": "g",
+    "cls": "[object SVGAnimatedString]",
+    "text": "",
+    "x": 67,
+    "y": 27,
+    "w": 36,
+    "h": 10,
+    "pos": "static",
+    "display": "inline",
+    "z": "auto"
+   },
+   {
+    "tag": "g",
+    "cls": "[object SVGAnimatedString]",
+    "text": "",
+    "x": 105,
+    "y": 27,
+    "w": 52,
+    "h": 13,
+    "pos": "static",
+    "display": "inline",
+    "z": "auto"
+   },
+   {
+    "tag": "DIV",
+    "cls": "flex items-center gap-3",
+    "text": "View the reportRequest accessR",
+    "x": 389,
+    "y": 11,
+    "w": 348,
+    "h": 41,
+    "pos": "static",
+    "display": "flex",
+    "z": "auto"
+   },
+   {
+    "tag": "A",
+    "cls": "hidden md:inline-flex font-mono text-[0.75rem] font-medium tracking-[0",
+    "text": "View the report",
+    "x": 389,
+    "y": 22,
+    "w": 123,
+    "h": 19,
+    "pos": "static",
+    "display": "flex",
+    "z": "auto"
+   },
+   {
+    "tag": "A",
+    "cls": "btn btn-primary btn-notch hidden sm:inline-flex !py-2.5 !px-4 !text-[0",
+    "text": "Request accessRequest access→",
+    "x": 524,
+    "y": 11,
+    "w": 169,
+    "h": 41,
+    "pos": "relative",
+    "display": "flex",
+    "z": "auto"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "",
+    "text": "Request accessRequest access",
+    "x": 541,
+    "y": 22,
+    "w": 116,
+    "h": 19,
+    "pos": "static",
+    "display": "block",
+    "z": "auto"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "",
+    "text": "Request access",
+    "x": 541,
+    "y": 24,
+    "w": 116,
+    "h": 15,
+    "pos": "static",
+    "display": "inline",
+    "z": "auto"
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "lg:hidden flex flex-col items-center justify-center gap-[5px] w-10 h-1",
+    "text": "",
+    "x": 705,
+    "y": 12,
+    "w": 40,
+    "h": 40,
+    "pos": "static",
+    "display": "flex",
+    "z": "auto"
+   }
+  ]
+ },
+ "toc@ai-pentest@tablet": {
+  "toc": {
+   "tag": "SPAN",
+   "cls": "toc-label font-mono text-[0.6875rem] tracking-[0.1em] uppercase leading-[1.55]",
+   "x": 77,
+   "y": 812,
+   "w": 203,
+   "h": 17,
+   "pad": "0px",
+   "margin": "0px",
+   "parentCls": "toc-link group",
+   "parentPos": "relative"
+  },
+  "nist": [
+   {
+    "x": 444,
+    "y": 824,
+    "w": 118,
+    "h": 17,
+    "cls": "link-h",
+    "ancestor": "P.!my-0 > DIV.tldr-row > SECTION.tldr not-prose > DIV.is-in"
+   },
+   {
+    "x": 504,
+    "y": 1509,
+    "w": 134,
+    "h": 19,
+    "cls": "link-h",
+    "ancestor": "P. > DIV.read-body mt-14 > DIV.min-w-0 max-w-[40rem] > DIV.grid lg:grid-cols-[240px_minmax(0,1fr)] "
+   }
+  ],
+  "bodyFirstLines": []
+ },
+ "writing-cards@tablet": [
+  {
+   "href": "/writing/anatomy-of-an-idor",
+   "w": 222,
+   "h": 467,
+   "y": 975,
+   "kids": [
+    {
+     "tag": "DIV",
+     "cls": "night rounded-[3px] border border-nline bg-night overflow-hidden",
+     "text": "idor▸ same object, two sessions  the",
+     "x": 52,
+     "y": 996,
+     "w": 180,
+     "h": 103,
+     "fs": "17px"
+    },
+    {
+     "tag": "DIV",
+     "cls": "flex items-center justify-between px-3 py-1.5 border-b border-nline",
+     "text": "idor",
+     "x": 53,
+     "y": 997,
+     "w": 178,
+     "h": 27,
+     "fs": "17px"
+    },
+    {
+     "tag": "SPAN",
+     "cls": "flex gap-1.5",
+     "text": "",
+     "x": 65,
+     "y": 1007,
+     "w": 30,
+     "h": 6,
+     "fs": "17px"
+    },
+    {
+     "tag": "I",
+     "cls": "w-1.5 h-1.5 rounded-full bg-nline-2",
+     "text": "",
+     "x": 65,
+     "y": 1007,
+     "w": 6,
+     "h": 6,
+     "fs": "17px"
+    },
+    {
+     "tag": "I",
+     "cls": "w-1.5 h-1.5 rounded-full bg-nline-2",
+     "text": "",
+     "x": 77,
+     "y": 1007,
+     "w": 6,
+     "h": 6,
+     "fs": "17px"
+    },
+    {
+     "tag": "I",
+     "cls": "w-1.5 h-1.5 rounded-full bg-acid-night/70",
+     "text": "",
+     "x": 89,
+     "y": 1007,
+     "w": 6,
+     "h": 6,
+     "fs": "17px"
+    },
+    {
+     "tag": "SPAN",
+     "cls": "font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-cream-2",
+     "text": "idor",
+     "x": 194,
+     "y": 1003,
+     "w": 25,
+     "h": 14,
+     "fs": "9px"
+    },
+    {
+     "tag": "DIV",
+     "cls": "px-3 py-2.5 font-mono text-[0.5625rem] leading-[2] ",
+     "text": "▸ same object, two sessions  the che",
+     "x": 53,
+     "y": 1024,
+     "w": 178,
+     "h": 74,
+     "fs": "9px"
+    },
+    {
+     "tag": "P",
+     "cls": "h-type-loop break-words",
+     "text": "▸ same object, two sessions",
+     "x": 65,
+     "y": 1034,
+     "w": 154,
+     "h": 18,
+     "fs": "9px"
+    },
+    {
+     "tag": "P",
+     "cls": "h-type-loop break-words",
+     "text": "the check that should have been ther",
+     "x": 65,
+     "y": 1052,
+     "w": 154,
+     "h": 36,
+     "fs": "9px"
+    },
+    {
+     "tag": "P",
+     "cls": "kicker mb-3 mt-4",
+     "text": "NOTES FROM THE LAB / ACCESS CONTROL",
+     "x": 52,
+     "y": 1115,
+     "w": 180,
+     "h": 35,
+     "fs": "11px"
+    },
+    {
+     "tag": "P",
+     "cls": "font-display text-[1.0625rem] text-ink leading-snug",
+     "text": "Anatomy of an IDOR: the vulnerabilit",
+     "x": 52,
+     "y": 1163,
+     "w": 180,
+     "h": 70,
+     "fs": "17px"
+    },
+    {
+     "tag": "P",
+     "cls": "mt-2.5 text-[0.8125rem] muted-2 leading-relaxed",
+     "text": "Why the most expensive bug on your b",
+     "x": 52,
+     "y": 1243,
+     "w": 180,
+     "h": 106,
+     "fs": "13px"
+    },
+    {
+     "tag": "P",
+     "cls": "mt-auto pt-5 flex items-center justify-between gap-3",
+     "text": "December 10, 2026 · 9 min",
+     "x": 52,
+     "y": 1369,
+     "w": 180,
+     "h": 52,
+     "fs": "17px"
+    }
+   ]
+  },
+  {
+   "href": "/writing/ssrf-the-door-to-your-cloud",
+   "w": 222,
+   "h": 467,
+   "y": 975,
+   "kids": [
+    {
+     "tag": "DIV",
+     "cls": "night rounded-[3px] border border-nline bg-night overflow-hidden",
+     "text": "ssrf▸ the metadata endpoint answered",
+     "x": 294,
+     "y": 996,
+     "w": 180,
+     "h": 121,
+     "fs": "17px"
+    },
+    {
+     "tag": "DIV",
+     "cls": "flex items-center justify-between px-3 py-1.5 border-b border-nline",
+     "text": "ssrf",
+     "x": 295,
+     "y": 997,
+     "w": 178,
+     "h": 27,
+     "fs": "17px"
+    },
+    {
+     "tag": "SPAN",
+     "cls": "flex gap-1.5",
+     "text": "",
+     "x": 307,
+     "y": 1007,
+     "w": 30,
+     "h": 6,
+     "fs": "17px"
+    },
+    {
+     "tag": "I",
+     "cls": "w-1.5 h-1.5 rounded-full bg-nline-2",
+     "text": "",
+     "x": 307,
+     "y": 1007,
+     "w": 6,
+     "h": 6,
+     "fs": "17px"
+    },
+    {
+     "tag": "I",
+     "cls": "w-1.5 h-1.5 rounded-full bg-nline-2",
+     "text": "",
+     "x": 319,
+     "y": 1007,
+     "w": 6,
+     "h": 6,
+     "fs": "17px"
+    },
+    {
+     "tag": "I",
+     "cls": "w-1.5 h-1.5 rounded-full bg-acid-night/70",
+     "text": "",
+     "x": 331,
+     "y": 1007,
+     "w": 6,
+     "h": 6,
+     "fs": "17px"
+    },
+    {
+     "tag": "SPAN",
+     "cls": "font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-cream-2",
+     "text": "ssrf",
+     "x": 436,
+     "y": 1003,
+     "w": 25,
+     "h": 14,
+     "fs": "9px"
+    },
+    {
+     "tag": "DIV",
+     "cls": "px-3 py-2.5 font-mono text-[0.5625rem] leading-[2] ",
+     "text": "▸ the metadata endpoint answered  fr",
+     "x": 295,
+     "y": 1024,
+     "w": 178,
+     "h": 92,
+     "fs": "9px"
+    },
+    {
+     "tag": "P",
+     "cls": "h-type-loop break-words",
+     "text": "▸ the metadata endpoint answered",
+     "x": 307,
+     "y": 1034,
+     "w": 154,
+     "h": 36,
+     "fs": "9px"
+    },
+    {
+     "tag": "P",
+     "cls": "h-type-loop break-words",
+     "text": "from your public app, not your cloud",
+     "x": 307,
+     "y": 1070,
+     "w": 154,
+     "h": 36,
+     "fs": "9px"
+    },
+    {
+     "tag": "P",
+     "cls": "kicker mb-3 mt-4",
+     "text": "NOTES FROM THE LAB / SSRF",
+     "x": 294,
+     "y": 1133,
+     "w": 180,
+     "h": 35,
+     "fs": "11px"
+    },
+    {
+     "tag": "P",
+     "cls": "font-display text-[1.0625rem] text-ink leading-snug",
+     "text": "SSRF: the door that opens onto your ",
+     "x": 294,
+     "y": 1181,
+     "w": 180,
+     "h": 70,
+     "fs": "17px"
+    },
+    {
+     "tag": "P",
+     "cls": "mt-2.5 text-[0.8125rem] muted-2 leading-relaxed",
+     "text": "A single unvalidated URL fetch can q",
+     "x": 294,
+     "y": 1261,
+     "w": 180,
+     "h": 85,
+     "fs": "13px"
+    },
+    {
+     "tag": "P",
+     "cls": "mt-auto pt-5 flex items-center justify-between gap-3",
+     "text": "December 15, 2026 · 10 min",
+     "x": 294,
+     "y": 1369,
+     "w": 180,
+     "h": 52,
+     "fs": "17px"
+    }
+   ]
+  },
+  {
+   "href": "/writing/dependency-confusion",
+   "w": 222,
+   "h": 467,
+   "y": 975,
+   "kids": [
+    {
+     "tag": "DIV",
+     "cls": "night rounded-[3px] border border-nline bg-night overflow-hidden",
+     "text": "supply chain▸ pkg install looks almo",
+     "x": 536,
+     "y": 996,
+     "w": 180,
+     "h": 121,
+     "fs": "17px"
+    },
+    {
+     "tag": "DIV",
+     "cls": "flex items-center justify-between px-3 py-1.5 border-b border-nline",
+     "text": "supply chain",
+     "x": 537,
+     "y": 997,
+     "w": 178,
+     "h": 27,
+     "fs": "17px"
+    },
+    {
+     "tag": "SPAN",
+     "cls": "flex gap-1.5",
+     "text": "",
+     "x": 549,
+     "y": 1007,
+     "w": 30,
+     "h": 6,
+     "fs": "17px"
+    },
+    {
+     "tag": "I",
+     "cls": "w-1.5 h-1.5 rounded-full bg-nline-2",
+     "text": "",
+     "x": 549,
+     "y": 1007,
+     "w": 6,
+     "h": 6,
+     "fs": "17px"
+    },
+    {
+     "tag": "I",
+     "cls": "w-1.5 h-1.5 rounded-full bg-nline-2",
+     "text": "",
+     "x": 561,
+     "y": 1007,
+     "w": 6,
+     "h": 6,
+     "fs": "17px"
+    },
+    {
+     "tag": "I",
+     "cls": "w-1.5 h-1.5 rounded-full bg-acid-night/70",
+     "text": "",
+     "x": 573,
+     "y": 1007,
+     "w": 6,
+     "h": 6,
+     "fs": "17px"
+    },
+    {
+     "tag": "SPAN",
+     "cls": "font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-cream-2",
+     "text": "supply chain",
+     "x": 628,
+     "y": 1003,
+     "w": 75,
+     "h": 14,
+     "fs": "9px"
+    },
+    {
+     "tag": "DIV",
+     "cls": "px-3 py-2.5 font-mono text-[0.5625rem] leading-[2] ",
+     "text": "▸ pkg install looks almost right  on",
+     "x": 537,
+     "y": 1024,
+     "w": 178,
+     "h": 92,
+     "fs": "9px"
+    },
+    {
+     "tag": "P",
+     "cls": "h-type-loop break-words",
+     "text": "▸ pkg install looks almost right",
+     "x": 549,
+     "y": 1034,
+     "w": 154,
+     "h": 36,
+     "fs": "9px"
+    },
+    {
+     "tag": "P",
+     "cls": "h-type-loop break-words",
+     "text": "one letter off — the script still ru",
+     "x": 549,
+     "y": 1070,
+     "w": 154,
+     "h": 36,
+     "fs": "9px"
+    },
+    {
+     "tag": "P",
+     "cls": "kicker mb-3 mt-4",
+     "text": "NOTES FROM THE LAB / SUPPLY CHAIN",
+     "x": 536,
+     "y": 1133,
+     "w": 180,
+     "h": 35,
+     "fs": "11px"
+    },
+    {
+     "tag": "P",
+     "cls": "font-display text-[1.0625rem] text-ink leading-snug",
+     "text": "Dependency confusion: when your pack",
+     "x": 536,
+     "y": 1181,
+     "w": 180,
+     "h": 94,
+     "fs": "17px"
+    },
+    {
+     "tag": "P",
+     "cls": "mt-2.5 text-[0.8125rem] muted-2 leading-relaxed",
+     "text": "Your build tool resolves names, not ",
+     "x": 536,
+     "y": 1284,
+     "w": 180,
+     "h": 85,
+     "fs": "13px"
+    },
+    {
+     "tag": "P",
+     "cls": "mt-auto pt-5 flex items-center justify-between gap-3",
+     "text": "December 19, 2026 · 9 min",
+     "x": 536,
+     "y": 1369,
+     "w": 180,
+     "h": 52,
+     "fs": "17px"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,501 @@
+{
+ "route": "/how-it-works",
+ "viewport": "mobile",
+ "meta": {
+  "status": 200,
+  "console": [],
+  "pageerrors": [],
+  "requestfailed": []
+ },
+ "doc": {
+  "h": 14208,
+  "w": 390,
+  "title": "How it works \u2014 Harch Security"
+ },
+ "sections": [
+  {
+   "i": 0,
+   "tag": "section",
+   "y": 65,
+   "h": 455,
+   "w": 390,
+   "heading": "From a URLto a verified fix.",
+   "cls": "night bg-band text-cream relative overflow-hidden"
+  },
+  {
+   "i": 1,
+   "tag": "section",
+   "y": 520,
+   "h": 6282,
+   "w": 390,
+   "heading": "Five stations. No faith required.Every one leaves evidence behind.",
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 2,
+   "tag": "section",
+   "y": 835,
+   "h": 965,
+   "w": 350,
+   "heading": "Connect",
+   "cls": "py-14 lg:py-0 lg:min-h-[78vh] lg:flex lg:items-center scroll-mt-[120px"
+  },
+  {
+   "i": 3,
+   "tag": "section",
+   "y": 1800,
+   "h": 890,
+   "w": 350,
+   "heading": "Map",
+   "cls": "py-14 lg:py-0 lg:min-h-[78vh] lg:flex lg:items-center scroll-mt-[120px"
+  },
+  {
+   "i": 4,
+   "tag": "section",
+   "y": 2689,
+   "h": 1393,
+   "w": 350,
+   "heading": "Prove",
+   "cls": "py-14 lg:py-0 lg:min-h-[78vh] lg:flex lg:items-center scroll-mt-[120px"
+  },
+  {
+   "i": 5,
+   "tag": "section",
+   "y": 4082,
+   "h": 1703,
+   "w": 350,
+   "heading": "Fix",
+   "cls": "py-14 lg:py-0 lg:min-h-[78vh] lg:flex lg:items-center scroll-mt-[120px"
+  },
+  {
+   "i": 6,
+   "tag": "section",
+   "y": 5785,
+   "h": 945,
+   "w": 350,
+   "heading": "Retest",
+   "cls": "py-14 lg:py-0 lg:min-h-[78vh] lg:flex lg:items-center scroll-mt-[120px"
+  },
+  {
+   "i": 7,
+   "tag": "section",
+   "y": 6803,
+   "h": 1473,
+   "w": 390,
+   "heading": "After the run starts, you watch it work.",
+   "cls": "bg-paper-2 hairline-b"
+  },
+  {
+   "i": 8,
+   "tag": "section",
+   "y": 8275,
+   "h": 886,
+   "w": 390,
+   "heading": "One open door is a story, not a count.",
+   "cls": "night bg-night bg-dots-night"
+  },
+  {
+   "i": 9,
+   "tag": "section",
+   "y": 9161,
+   "h": 1264,
+   "w": 390,
+   "heading": "An attack on your sidestill needs rules of engagement.",
+   "cls": "bg-paper-2 hairline-b"
+  },
+  {
+   "i": 10,
+   "tag": "section",
+   "y": 10425,
+   "h": 537,
+   "w": 390,
+   "heading": "The honest answers.",
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 11,
+   "tag": "section",
+   "y": 10961,
+   "h": 740,
+   "w": 390,
+   "heading": "Outside, inside, at every merge \u2014 and across the estate.",
+   "cls": "bg-paper-2 hairline-b"
+  },
+  {
+   "i": 12,
+   "tag": "section",
+   "y": 11766,
+   "h": 622,
+   "w": 390,
+   "heading": "See the loop on something you own.Then decide if you trust it.",
+   "cls": "night bg-night relative overflow-hidden"
+  }
+ ],
+ "geometry": [
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Writing",
+   "rect": [
+    20,
+    19,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Field guides",
+   "rect": [
+    20,
+    19,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Writing",
+   "rect": [
+    20,
+    19,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Field guides",
+   "rect": [
+    20,
+    19,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    23,
+    22,
+    19,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    23,
+    22,
+    19,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    23,
+    22,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    38,
+    22,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    23,
+    37,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    38,
+    37,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    27,
+    90,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    27,
+    90,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    27,
+    36,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    27,
+    36,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    56,
+    27,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    56,
+    27,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    66,
+    30,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    78,
+    30,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    86,
+    27,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    86,
+    27,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    94,
+    27,
+    52,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    94,
+    27,
+    52,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    94,
+    27,
+    7,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    94,
+    27,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    103,
+    30,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    111,
+    30,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    119,
+    30,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    134,
+    28,
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    139,
+    30,
+    7,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Writing",
+   "rect": [
+    338,
+    12,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Field guides",
+   "rect": [
+    338,
+    12,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Black-box pentest",
+   "dx": -145,
+   "dy": 21
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "White-box analysis",
+   "dx": -145,
+   "dy": 21
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Continuous code review",
+   "dx": -145,
+   "dy": 21
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Cloud attack paths",
+   "dx": -145,
+   "dy": 21
+  }
+ ]
+}

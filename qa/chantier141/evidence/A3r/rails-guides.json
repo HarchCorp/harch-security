@@ -1,0 +1,924 @@
+{
+ "guides-index@tablet": {
+  "cards": [
+   {
+    "href": "/guides/ai-penetration-testing",
+    "w": 707,
+    "h": 175,
+    "x": 31,
+    "y": 607,
+    "kids": {
+     "span": [
+      {
+       "cls": "m-num",
+       "w": 83,
+       "h": 44,
+       "x": 65,
+       "y": 672,
+       "text": "01"
+      },
+      {
+       "cls": "min-w-0",
+       "w": 434,
+       "h": 113,
+       "x": 181,
+       "y": 638,
+       "text": "Field guide/METHODOLOGYAI penetration te"
+      },
+      {
+       "cls": "font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-",
+       "w": 434,
+       "h": 18,
+       "x": 181,
+       "y": 638,
+       "text": "Field guide/METHODOLOGY"
+      },
+      {
+       "cls": "text-ink-3",
+       "w": 8,
+       "h": 18,
+       "x": 280,
+       "y": 638,
+       "text": "/"
+      },
+      {
+       "cls": "text-[#52525b]",
+       "w": 92,
+       "h": 18,
+       "x": 296,
+       "y": 638,
+       "text": "METHODOLOGY"
+      },
+      {
+       "cls": "block font-display text-[1.375rem] leading-[1.25] text-ink g",
+       "w": 434,
+       "h": 55,
+       "x": 181,
+       "y": 668,
+       "text": "AI penetration testing, without the magi"
+      }
+     ],
+     "svg": [
+      {
+       "cls": "[object SVGAnimatedString]",
+       "w": 14,
+       "h": 14,
+       "x": 689,
+       "y": 687,
+       "text": ""
+      }
+     ],
+     "path": [
+      {
+       "cls": "[object SVGAnimatedString]",
+       "w": 10,
+       "h": 8,
+       "x": 690,
+       "y": 690,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "href": "/guides/continuous-pentesting",
+    "w": 707,
+    "h": 175,
+    "x": 31,
+    "y": 802,
+    "kids": {
+     "span": [
+      {
+       "cls": "m-num",
+       "w": 83,
+       "h": 44,
+       "x": 65,
+       "y": 868,
+       "text": "02"
+      },
+      {
+       "cls": "min-w-0",
+       "w": 434,
+       "h": 113,
+       "x": 181,
+       "y": 833,
+       "text": "Field guide/OPERATING MODELContinuous se"
+      },
+      {
+       "cls": "font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-",
+       "w": 434,
+       "h": 18,
+       "x": 181,
+       "y": 833,
+       "text": "Field guide/OPERATING MODEL"
+      },
+      {
+       "cls": "text-ink-3",
+       "w": 8,
+       "h": 18,
+       "x": 280,
+       "y": 833,
+       "text": "/"
+      },
+      {
+       "cls": "text-[#52525b]",
+       "w": 125,
+       "h": 18,
+       "x": 296,
+       "y": 833,
+       "text": "OPERATING MODEL"
+      },
+      {
+       "cls": "block font-display text-[1.375rem] leading-[1.25] text-ink g",
+       "w": 434,
+       "h": 55,
+       "x": 181,
+       "y": 863,
+       "text": "Continuous security, proven by retesting"
+      }
+     ],
+     "svg": [
+      {
+       "cls": "[object SVGAnimatedString]",
+       "w": 14,
+       "h": 14,
+       "x": 689,
+       "y": 883,
+       "text": ""
+      }
+     ],
+     "path": [
+      {
+       "cls": "[object SVGAnimatedString]",
+       "w": 10,
+       "h": 8,
+       "x": 690,
+       "y": 886,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "href": "/guides/cloud-attack-paths",
+    "w": 707,
+    "h": 175,
+    "x": 31,
+    "y": 1015,
+    "kids": {
+     "span": [
+      {
+       "cls": "m-num",
+       "w": 83,
+       "h": 44,
+       "x": 65,
+       "y": 1081,
+       "text": "03"
+      },
+      {
+       "cls": "min-w-0",
+       "w": 434,
+       "h": 113,
+       "x": 181,
+       "y": 1047,
+       "text": "Field guide/CLOUDCloud attack paths: map"
+      },
+      {
+       "cls": "font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-",
+       "w": 434,
+       "h": 18,
+       "x": 181,
+       "y": 1047,
+       "text": "Field guide/CLOUD"
+      },
+      {
+       "cls": "text-ink-3",
+       "w": 8,
+       "h": 18,
+       "x": 280,
+       "y": 1047,
+       "text": "/"
+      },
+      {
+       "cls": "text-[#52525b]",
+       "w": 42,
+       "h": 18,
+       "x": 296,
+       "y": 1047,
+       "text": "CLOUD"
+      },
+      {
+       "cls": "block font-display text-[1.375rem] leading-[1.25] text-ink g",
+       "w": 434,
+       "h": 55,
+       "x": 181,
+       "y": 1076,
+       "text": "Cloud attack paths: map the route, not t"
+      }
+     ],
+     "svg": [
+      {
+       "cls": "[object SVGAnimatedString]",
+       "w": 14,
+       "h": 14,
+       "x": 689,
+       "y": 1096,
+       "text": ""
+      }
+     ],
+     "path": [
+      {
+       "cls": "[object SVGAnimatedString]",
+       "w": 10,
+       "h": 8,
+       "x": 690,
+       "y": 1099,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "href": "/guides/choosing-an-ai-pentest-vendor",
+    "w": 707,
+    "h": 175,
+    "x": 31,
+    "y": 1211,
+    "kids": {
+     "span": [
+      {
+       "cls": "m-num",
+       "w": 83,
+       "h": 44,
+       "x": 65,
+       "y": 1276,
+       "text": "04"
+      },
+      {
+       "cls": "min-w-0",
+       "w": 434,
+       "h": 113,
+       "x": 181,
+       "y": 1242,
+       "text": "Field guide/BUYINGHow to evaluate an AI "
+      },
+      {
+       "cls": "font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-",
+       "w": 434,
+       "h": 18,
+       "x": 181,
+       "y": 1242,
+       "text": "Field guide/BUYING"
+      },
+      {
+       "cls": "text-ink-3",
+       "w": 8,
+       "h": 18,
+       "x": 280,
+       "y": 1242,
+       "text": "/"
+      },
+      {
+       "cls": "text-[#52525b]",
+       "w": 50,
+       "h": 18,
+       "x": 296,
+       "y": 1242,
+       "text": "BUYING"
+      },
+      {
+       "cls": "block font-display text-[1.375rem] leading-[1.25] text-ink g",
+       "w": 434,
+       "h": 55,
+       "x": 181,
+       "y": 1272,
+       "text": "How to evaluate an AI pentesting vendor."
+      }
+     ],
+     "svg": [
+      {
+       "cls": "[object SVGAnimatedString]",
+       "w": 14,
+       "h": 14,
+       "x": 689,
+       "y": 1291,
+       "text": ""
+      }
+     ],
+     "path": [
+      {
+       "cls": "[object SVGAnimatedString]",
+       "w": 10,
+       "h": 8,
+       "x": 690,
+       "y": 1295,
+       "text": ""
+      }
+     ]
+    }
+   }
+  ],
+  "metaRows": [],
+  "h2s": [],
+  "chipOverlaps": []
+ },
+ "guides-index@laptop": {
+  "cards": [
+   {
+    "href": "/guides/ai-penetration-testing",
+    "w": 1200,
+    "h": 148,
+    "x": 40,
+    "y": 716,
+    "kids": {
+     "span": [
+      {
+       "cls": "m-num",
+       "w": 83,
+       "h": 44,
+       "x": 75,
+       "y": 768,
+       "text": "01"
+      },
+      {
+       "cls": "min-w-0",
+       "w": 927,
+       "h": 85,
+       "x": 190,
+       "y": 747,
+       "text": "Field guide/METHODOLOGYAI penetration te"
+      },
+      {
+       "cls": "font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-",
+       "w": 927,
+       "h": 18,
+       "x": 190,
+       "y": 747,
+       "text": "Field guide/METHODOLOGY"
+      },
+      {
+       "cls": "text-ink-3",
+       "w": 8,
+       "h": 18,
+       "x": 289,
+       "y": 747,
+       "text": "/"
+      },
+      {
+       "cls": "text-[#52525b]",
+       "w": 92,
+       "h": 18,
+       "x": 306,
+       "y": 747,
+       "text": "METHODOLOGY"
+      },
+      {
+       "cls": "block font-display text-[1.375rem] leading-[1.25] text-ink g",
+       "w": 927,
+       "h": 28,
+       "x": 190,
+       "y": 777,
+       "text": "AI penetration testing, without the magi"
+      }
+     ],
+     "svg": [
+      {
+       "cls": "[object SVGAnimatedString]",
+       "w": 14,
+       "h": 14,
+       "x": 1191,
+       "y": 783,
+       "text": ""
+      }
+     ],
+     "path": [
+      {
+       "cls": "[object SVGAnimatedString]",
+       "w": 10,
+       "h": 8,
+       "x": 1193,
+       "y": 786,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "href": "/guides/continuous-pentesting",
+    "w": 1200,
+    "h": 148,
+    "x": 40,
+    "y": 902,
+    "kids": {
+     "span": [
+      {
+       "cls": "m-num",
+       "w": 83,
+       "h": 44,
+       "x": 75,
+       "y": 954,
+       "text": "02"
+      },
+      {
+       "cls": "min-w-0",
+       "w": 927,
+       "h": 85,
+       "x": 190,
+       "y": 933,
+       "text": "Field guide/OPERATING MODELContinuous se"
+      },
+      {
+       "cls": "font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-",
+       "w": 927,
+       "h": 18,
+       "x": 190,
+       "y": 933,
+       "text": "Field guide/OPERATING MODEL"
+      },
+      {
+       "cls": "text-ink-3",
+       "w": 8,
+       "h": 18,
+       "x": 289,
+       "y": 933,
+       "text": "/"
+      },
+      {
+       "cls": "text-[#52525b]",
+       "w": 125,
+       "h": 18,
+       "x": 306,
+       "y": 933,
+       "text": "OPERATING MODEL"
+      },
+      {
+       "cls": "block font-display text-[1.375rem] leading-[1.25] text-ink g",
+       "w": 927,
+       "h": 28,
+       "x": 190,
+       "y": 963,
+       "text": "Continuous security, proven by retesting"
+      }
+     ],
+     "svg": [
+      {
+       "cls": "[object SVGAnimatedString]",
+       "w": 14,
+       "h": 14,
+       "x": 1191,
+       "y": 969,
+       "text": ""
+      }
+     ],
+     "path": [
+      {
+       "cls": "[object SVGAnimatedString]",
+       "w": 10,
+       "h": 8,
+       "x": 1193,
+       "y": 972,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "href": "/guides/cloud-attack-paths",
+    "w": 1200,
+    "h": 148,
+    "x": 40,
+    "y": 1070,
+    "kids": {
+     "span": [
+      {
+       "cls": "m-num",
+       "w": 83,
+       "h": 44,
+       "x": 75,
+       "y": 1122,
+       "text": "03"
+      },
+      {
+       "cls": "min-w-0",
+       "w": 927,
+       "h": 85,
+       "x": 190,
+       "y": 1101,
+       "text": "Field guide/CLOUDCloud attack paths: map"
+      },
+      {
+       "cls": "font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-",
+       "w": 927,
+       "h": 18,
+       "x": 190,
+       "y": 1101,
+       "text": "Field guide/CLOUD"
+      },
+      {
+       "cls": "text-ink-3",
+       "w": 8,
+       "h": 18,
+       "x": 289,
+       "y": 1101,
+       "text": "/"
+      },
+      {
+       "cls": "text-[#52525b]",
+       "w": 42,
+       "h": 18,
+       "x": 306,
+       "y": 1101,
+       "text": "CLOUD"
+      },
+      {
+       "cls": "block font-display text-[1.375rem] leading-[1.25] text-ink g",
+       "w": 927,
+       "h": 28,
+       "x": 190,
+       "y": 1131,
+       "text": "Cloud attack paths: map the route, not t"
+      }
+     ],
+     "svg": [
+      {
+       "cls": "[object SVGAnimatedString]",
+       "w": 14,
+       "h": 14,
+       "x": 1191,
+       "y": 1137,
+       "text": ""
+      }
+     ],
+     "path": [
+      {
+       "cls": "[object SVGAnimatedString]",
+       "w": 10,
+       "h": 8,
+       "x": 1193,
+       "y": 1140,
+       "text": ""
+      }
+     ]
+    }
+   },
+   {
+    "href": "/guides/choosing-an-ai-pentest-vendor",
+    "w": 1200,
+    "h": 148,
+    "x": 40,
+    "y": 1238,
+    "kids": {
+     "span": [
+      {
+       "cls": "m-num",
+       "w": 83,
+       "h": 44,
+       "x": 75,
+       "y": 1290,
+       "text": "04"
+      },
+      {
+       "cls": "min-w-0",
+       "w": 927,
+       "h": 85,
+       "x": 190,
+       "y": 1269,
+       "text": "Field guide/BUYINGHow to evaluate an AI "
+      },
+      {
+       "cls": "font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-",
+       "w": 927,
+       "h": 18,
+       "x": 190,
+       "y": 1269,
+       "text": "Field guide/BUYING"
+      },
+      {
+       "cls": "text-ink-3",
+       "w": 8,
+       "h": 18,
+       "x": 289,
+       "y": 1269,
+       "text": "/"
+      },
+      {
+       "cls": "text-[#52525b]",
+       "w": 50,
+       "h": 18,
+       "x": 306,
+       "y": 1269,
+       "text": "BUYING"
+      },
+      {
+       "cls": "block font-display text-[1.375rem] leading-[1.25] text-ink g",
+       "w": 927,
+       "h": 28,
+       "x": 190,
+       "y": 1299,
+       "text": "How to evaluate an AI pentesting vendor."
+      }
+     ],
+     "svg": [
+      {
+       "cls": "[object SVGAnimatedString]",
+       "w": 14,
+       "h": 14,
+       "x": 1191,
+       "y": 1305,
+       "text": ""
+      }
+     ],
+     "path": [
+      {
+       "cls": "[object SVGAnimatedString]",
+       "w": 10,
+       "h": 8,
+       "x": 1193,
+       "y": 1308,
+       "text": ""
+      }
+     ]
+    }
+   }
+  ],
+  "metaRows": [],
+  "h2s": [],
+  "chipOverlaps": []
+ },
+ "rail@/writing/anatomy-of-an-idor@laptop": {
+  "rails": [],
+  "clippedCandidates": [
+   {
+    "text": "Anatomy of an IDOR: the vulnerability that hides in plain UR",
+    "tag": "FIGCAPTION",
+    "cls": "sr-only",
+    "scrollW": 647,
+    "clientW": 1,
+    "textOverflow": "clip",
+    "whiteSpace": "nowrap",
+    "overflowX": "hidden",
+    "x": 844,
+    "y": 145,
+    "w": 1,
+    "h": 1
+   },
+   {
+    "text": "Anatomy of an IDOR: the vulnerability that hides in plain UR",
+    "tag": "P",
+    "cls": "font-mono text-[0.75rem] text-cream-3 mb-4 truncate",
+    "scrollW": 441,
+    "clientW": 370,
+    "textOverflow": "ellipsis",
+    "whiteSpace": "nowrap",
+    "overflowX": "hidden",
+    "x": 845,
+    "y": 214,
+    "w": 370,
+    "h": 19
+   }
+  ],
+  "headerArea": [
+   {
+    "text": "Read the letter",
+    "tag": "A",
+    "cls": "btn btn-ghost justify-center",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "href": "/writing/the-offensive-turn"
+   }
+  ]
+ },
+ "rail@/writing/anatomy-of-an-idor@tablet": {
+  "rails": [],
+  "clippedCandidates": [
+   {
+    "text": "Anatomy of an IDOR: the vulnerability that hides in plain UR",
+    "tag": "FIGCAPTION",
+    "cls": "sr-only",
+    "scrollW": 647,
+    "clientW": 1,
+    "textOverflow": "clip",
+    "whiteSpace": "nowrap",
+    "overflowX": "hidden",
+    "x": 55,
+    "y": 397,
+    "w": 1,
+    "h": 1
+   }
+  ],
+  "headerArea": [
+   {
+    "text": "Read the letter",
+    "tag": "A",
+    "cls": "btn btn-ghost justify-center",
+    "x": 31,
+    "y": 110,
+    "w": 707,
+    "h": 49,
+    "href": "/writing/the-offensive-turn"
+   }
+  ]
+ },
+ "rail@/writing/dependency-confusion@laptop": {
+  "rails": [],
+  "clippedCandidates": [
+   {
+    "text": "Dependency confusion: when your package manager trusts a str",
+    "tag": "FIGCAPTION",
+    "cls": "sr-only",
+    "scrollW": 707,
+    "clientW": 1,
+    "textOverflow": "clip",
+    "whiteSpace": "nowrap",
+    "overflowX": "hidden",
+    "x": 844,
+    "y": 145,
+    "w": 1,
+    "h": 1
+   },
+   {
+    "text": "Dependency confusion: when your package manager trusts a str",
+    "tag": "P",
+    "cls": "font-mono text-[0.75rem] text-cream-3 mb-4 truncate",
+    "scrollW": 462,
+    "clientW": 370,
+    "textOverflow": "ellipsis",
+    "whiteSpace": "nowrap",
+    "overflowX": "hidden",
+    "x": 845,
+    "y": 214,
+    "w": 370,
+    "h": 19
+   }
+  ],
+  "headerArea": [
+   {
+    "text": "Read the letter",
+    "tag": "A",
+    "cls": "btn btn-ghost justify-center",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "href": "/writing/the-offensive-turn"
+   }
+  ]
+ },
+ "rail@/writing/dependency-confusion@tablet": {
+  "rails": [],
+  "clippedCandidates": [
+   {
+    "text": "Dependency confusion: when your package manager trusts a str",
+    "tag": "FIGCAPTION",
+    "cls": "sr-only",
+    "scrollW": 707,
+    "clientW": 1,
+    "textOverflow": "clip",
+    "whiteSpace": "nowrap",
+    "overflowX": "hidden",
+    "x": 55,
+    "y": 397,
+    "w": 1,
+    "h": 1
+   }
+  ],
+  "headerArea": [
+   {
+    "text": "Read the letter",
+    "tag": "A",
+    "cls": "btn btn-ghost justify-center",
+    "x": 31,
+    "y": 110,
+    "w": 707,
+    "h": 49,
+    "href": "/writing/the-offensive-turn"
+   }
+  ]
+ },
+ "rail@/guides/ai-penetration-testing@laptop": {
+  "rails": [],
+  "clippedCandidates": [
+   {
+    "text": "GET /api/v1/orders/8f3a2 HTTP/1.1\nHost: checkout.meridian.sh",
+    "tag": "PRE",
+    "cls": "code-block",
+    "scrollW": 648,
+    "clientW": 638,
+    "textOverflow": "clip",
+    "whiteSpace": "pre",
+    "overflowX": "auto",
+    "x": 345,
+    "y": 5025,
+    "w": 638,
+    "h": 208
+   }
+  ],
+  "headerArea": [
+   {
+    "text": "Read the letter",
+    "tag": "A",
+    "cls": "btn btn-ghost justify-center",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "href": "/writing/the-offensive-turn"
+   }
+  ]
+ },
+ "rail@/guides/ai-penetration-testing@tablet": {
+  "rails": [],
+  "clippedCandidates": [
+   {
+    "text": "GET /api/v1/orders/8f3a2 HTTP/1.1\nHost: checkout.meridian.sh",
+    "tag": "PRE",
+    "cls": "code-block",
+    "scrollW": 648,
+    "clientW": 638,
+    "textOverflow": "clip",
+    "whiteSpace": "pre",
+    "overflowX": "auto",
+    "x": 32,
+    "y": 5116,
+    "w": 638,
+    "h": 208
+   }
+  ],
+  "headerArea": [
+   {
+    "text": "Read the letter",
+    "tag": "A",
+    "cls": "btn btn-ghost justify-center",
+    "x": 31,
+    "y": 110,
+    "w": 707,
+    "h": 49,
+    "href": "/writing/the-offensive-turn"
+   }
+  ]
+ },
+ "chip@ai-pentest@tablet": [
+  {
+   "text": "03A WORKFLOW YOU CAN DEFEND",
+   "tag": "LI",
+   "cls": "",
+   "x": 48,
+   "y": 800,
+   "w": 673,
+   "h": 41,
+   "fs": "17px"
+  },
+  {
+   "text": "03A WORKFLOW YOU CAN DEFEND",
+   "tag": "A",
+   "cls": "toc-link group",
+   "x": 48,
+   "y": 800,
+   "w": 673,
+   "h": 41,
+   "fs": "17px"
+  },
+  {
+   "text": "NIST SP 800-115",
+   "tag": "A",
+   "cls": "link-h",
+   "x": 444,
+   "y": 824,
+   "w": 118,
+   "h": 17,
+   "fs": "15.5008px"
+  },
+  {
+   "text": "NIST SP 800-115",
+   "tag": "A",
+   "cls": "link-h",
+   "x": 504,
+   "y": 1509,
+   "w": 134,
+   "h": 19,
+   "fs": "17px"
+  },
+  {
+   "text": "NIST SP 800-115, OWASP WSTG, OWASP API Security To",
+   "tag": "TD",
+   "cls": "",
+   "x": 153,
+   "y": 2997,
+   "w": 268,
+   "h": 75,
+   "fs": "14px"
+  },
+  {
+   "text": "03A workflow you can defend",
+   "tag": "DIV",
+   "cls": "sec-head",
+   "x": 31,
+   "y": 3280,
+   "w": 640,
+   "h": 29,
+   "fs": "17px"
+  }
+ ]
+}

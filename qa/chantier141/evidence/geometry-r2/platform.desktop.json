@@ -1,0 +1,699 @@
+{
+ "route": "/platform",
+ "viewport": "desktop",
+ "status": 200,
+ "issues": [
+  {
+   "kind": "text-over-decor",
+   "text": "Four ways in.",
+   "decor": "canvas",
+   "rect": [
+    465,
+    212,
+    510,
+    115
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Connect a URL, a repository or a clo",
+   "decor": "canvas",
+   "rect": [
+    400,
+    340,
+    640,
+    84
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Being built \u2014 the status page tracks",
+   "decor": "canvas",
+   "rect": [
+    716,
+    455,
+    350,
+    23
+   ]
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "01Black-box pentestsigns",
+   "dx": 253,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "02White-box analysistrac",
+   "dx": 253,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "03Continuous code review",
+   "dx": 253,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "04Cloud attack pathsone ",
+   "dx": 253,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Black-box pentest",
+   "dx": -114,
+   "dy": 21
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "White-box analysis",
+   "dx": -114,
+   "dy": 21
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Continuous code review",
+   "dx": -114,
+   "dy": 21
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Cloud attack paths",
+   "dx": -114,
+   "dy": 21
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Field guide \u00b7 methodolog",
+   "dx": -37,
+   "dy": 90
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Field guide \u00b7 operating ",
+   "dx": -37,
+   "dy": 90
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Field guide \u00b7 cloudCloud",
+   "dx": -37,
+   "dy": 90
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Finding 001 \u00b7 checkout-web",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "high \u00b7 8.2",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "reproduced with proof",
+   "fs": 9
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Your repository, read the way an attacke",
+   "b": "03",
+   "rect": [
+    120,
+    1778,
+    20,
+    21
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Your repository, read the way an attacke",
+   "b": "Continuous code review",
+   "rect": [
+    120,
+    1778,
+    438,
+    30
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Your repository, read the way an attacke",
+   "b": "holds the merge until it is fixed",
+   "rect": [
+    120,
+    1778,
+    438,
+    21
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "03 confirmed \u00b7 traced through source",
+   "b": "Every pull request, checked with the sam",
+   "rect": [
+    180,
+    1869,
+    302,
+    25
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Every pull request, checked with the sam",
+   "b": "04",
+   "rect": [
+    120,
+    1872,
+    20,
+    21
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Every pull request, checked with the sam",
+   "b": "Cloud attack paths",
+   "rect": [
+    120,
+    1872,
+    438,
+    30
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Every pull request, checked with the sam",
+   "b": "one graph, ranked by reach",
+   "rect": [
+    120,
+    1872,
+    438,
+    11
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "merge held until fixed",
+   "b": "one graph, ranked by reach",
+   "rect": [
+    180,
+    1939,
+    191,
+    7
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Exposure, identities and permissions joi",
+   "b": "\u2014 auto",
+   "rect": [
+    120,
+    1967,
+    57,
+    14
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "01Black-box pentestsigns in li",
+   "rect": [
+    120,
+    1453,
+    127,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "01Black-box pentestsigns in li",
+   "rect": [
+    120,
+    1453,
+    127,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "01Black-box pentestsigns in li",
+   "rect": [
+    123,
+    1456,
+    19,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "01Black-box pentestsigns in li",
+   "rect": [
+    123,
+    1456,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "01Black-box pentestsigns in li",
+   "rect": [
+    138,
+    1456,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "01Black-box pentestsigns in li",
+   "rect": [
+    123,
+    1464,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "01Black-box pentestsigns in li",
+   "rect": [
+    131,
+    1464,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "01Black-box pentestsigns in li",
+   "rect": [
+    138,
+    1464,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "01Black-box pentestsigns in li",
+   "rect": [
+    123,
+    1471,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "01Black-box pentestsigns in li",
+   "rect": [
+    138,
+    1471,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "01Black-box pentestsigns in li",
+   "rect": [
+    156,
+    1461,
+    90,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "01Black-box pentestsigns in li",
+   "rect": [
+    156,
+    1461,
+    36,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "01Black-box pentestsigns in li",
+   "rect": [
+    156,
+    1461,
+    8,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "01Black-box pentestsigns in li",
+   "rect": [
+    166,
+    1464,
+    6,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "01Black-box pentestsigns in li",
+   "rect": [
+    178,
+    1464,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "01Black-box pentestsigns in li",
+   "rect": [
+    186,
+    1461,
+    6,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "01Black-box pentestsigns in li",
+   "rect": [
+    194,
+    1461,
+    52,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "01Black-box pentestsigns in li",
+   "rect": [
+    194,
+    1461,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "01Black-box pentestsigns in li",
+   "rect": [
+    203,
+    1464,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "01Black-box pentestsigns in li",
+   "rect": [
+    211,
+    1464,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "01Black-box pentestsigns in li",
+   "rect": [
+    219,
+    1464,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "01Black-box pentestsigns in li",
+   "rect": [
+    234,
+    1462,
+    5,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "01Black-box pentestsigns in li",
+   "rect": [
+    239,
+    1464,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "01Black-box pentestsigns in li",
+   "rect": [
+    454,
+    1446,
+    113,
+    33
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "01Black-box pentestsigns in li",
+   "rect": [
+    544,
+    1463,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "01Black-box pentestsigns in li",
+   "rect": [
+    571,
+    1446,
+    68,
+    33
+   ]
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "01Black-box pentestsigns",
+   "dx": 253,
+   "dy": -0.0
+  },
+  {
+   "kind": "font-too-small",
+   "text": "A later run found it open agai",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "How the agent reproduced it",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Illustrative \u2014 Meridian is a f",
+   "fs": 8
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "No \u2014 it sits between them. Continuous of",
+   "b": "A target you own and written authorizati",
+   "rect": [
+    606,
+    4834,
+    672,
+    29
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "A target you own and written authorizati",
+   "b": "The attack engine and the proof format \u2014",
+   "rect": [
+    606,
+    4902,
+    672,
+    29
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Field guide \u00b7 methodologyAI pe",
+   "rect": [
+    120,
+    4333,
+    127,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Field guide \u00b7 methodologyAI pe",
+   "rect": [
+    120,
+    4333,
+    127,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "Field guide \u00b7 methodologyAI pe",
+   "rect": [
+    454,
+    4326,
+    55,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "Field guide \u00b7 operating modelC",
+   "rect": [
+    454,
+    4326,
+    42,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "Field guide \u00b7 operating modelC",
+   "rect": [
+    571,
+    4326,
+    121,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "Field guide \u00b7 operating modelC",
+   "rect": [
+    696,
+    4326,
+    113,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "Field guide \u00b7 cloudCloud attac",
+   "rect": [
+    1151,
+    4325,
+    169,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "The attack engine and the proof form",
+   "decor": "svg",
+   "rect": [
+    606,
+    4971,
+    672,
+    21
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "The attack engine and the proof form",
+   "decor": "svg",
+   "rect": [
+    606,
+    4965,
+    672,
+    15
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "See what an attacker would reach.",
+   "decor": "canvas",
+   "rect": [
+    407,
+    5269,
+    626,
+    114
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Tell us about your application. If y",
+   "decor": "canvas",
+   "rect": [
+    432,
+    5398,
+    576,
+    54
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Pilot cohort 01 \u2014 early 2027 \u00b7 read-",
+   "decor": "canvas",
+   "rect": [
+    120,
+    5573,
+    1200,
+    16
+   ]
+  }
+ ]
+}

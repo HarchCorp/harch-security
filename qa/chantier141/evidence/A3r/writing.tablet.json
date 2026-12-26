@@ -1,0 +1,116 @@
+{
+ "route": "/writing",
+ "viewport": "tablet",
+ "meta": {
+  "status": 200,
+  "console": [],
+  "pageerrors": [],
+  "requestfailed": []
+ },
+ "doc": {
+  "h": 3251,
+  "w": 768,
+  "title": "Writing \u2014 Harch Security"
+ },
+ "sections": [
+  {
+   "i": 0,
+   "tag": "section",
+   "y": 65,
+   "h": 278,
+   "w": 768,
+   "heading": "Writing",
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 1,
+   "tag": "section",
+   "y": 343,
+   "h": 1420,
+   "w": 768,
+   "heading": null,
+   "cls": "bg-paper hairline-b"
+  }
+ ],
+ "geometry": [
+  {
+   "kind": "interactive-overlap",
+   "a": "DIV",
+   "b": "DIV",
+   "rect": [
+    31,
+    673,
+    707,
+    260
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "DIV",
+   "b": "Harch \u2014 writing \u00b7 plate 01",
+   "rect": [
+    31,
+    673,
+    198,
+    28
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "DIV",
+   "b": "SPAN",
+   "rect": [
+    31,
+    673,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "DIV",
+   "b": "Harch \u2014 writing \u00b7 plate 01",
+   "rect": [
+    31,
+    673,
+    198,
+    28
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "DIV",
+   "b": "SPAN",
+   "rect": [
+    31,
+    673,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "ESSAY / THE PIVOT \u00b7 Dece",
+   "dx": -212,
+   "dy": -78
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "idor\u25b8 same object, two s",
+   "dx": 82,
+   "dy": 196
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "ssrf\u25b8 the metadata endpo",
+   "dx": 82,
+   "dy": 196
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "supply chain\u25b8 pkg instal",
+   "dx": 82,
+   "dy": 196
+  }
+ ]
+}

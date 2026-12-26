@@ -1,0 +1,6793 @@
+{
+ "/@mobile": {
+  "targets": 148,
+  "small_primary": [
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 52,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 687,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 1362,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 2037,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 2712,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 3387,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 4062,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 4737,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 5412,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 6087,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 6762,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 7437,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 8112,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 8787,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 9462,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 10137,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 10812,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 11487,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "ChatGPT \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 12149,
+    "w": 111,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://chatgpt.com/?q=What%20is%20Harch"
+   },
+   {
+    "txt": "Claude \u2197",
+    "tag": "a",
+    "x": 143,
+    "y": 12149,
+    "w": 102,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://claude.ai/new?q=What%20is%20Harc"
+   },
+   {
+    "txt": "Perplexity \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 12202,
+    "w": 136,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://www.perplexity.ai/search?q=What%"
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 12162,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 12837,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 13512,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "ChatGPT \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 13970,
+    "w": 111,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://chatgpt.com/?q=What%20is%20Harch"
+   },
+   {
+    "txt": "Claude \u2197",
+    "tag": "a",
+    "x": 143,
+    "y": 13970,
+    "w": 102,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://claude.ai/new?q=What%20is%20Harc"
+   },
+   {
+    "txt": "Perplexity \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 14023,
+    "w": 136,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://www.perplexity.ai/search?q=What%"
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 13649,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "ChatGPT \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 13961,
+    "w": 111,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://chatgpt.com/?q=What%20is%20Harch"
+   },
+   {
+    "txt": "Claude \u2197",
+    "tag": "a",
+    "x": 143,
+    "y": 13961,
+    "w": 102,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://claude.ai/new?q=What%20is%20Harc"
+   },
+   {
+    "txt": "Perplexity \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 14014,
+    "w": 136,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://www.perplexity.ai/search?q=What%"
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 1139,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   }
+  ],
+  "crowding": [
+   [
+    "All writing",
+    "Harch Security \u2014 h",
+    -150,
+    7436,
+    49,
+    26
+   ],
+   [
+    "\u2514\u2500EnterpriseEnterp",
+    "Open menu",
+    -32,
+    11479,
+    25,
+    40
+   ],
+   [
+    "\u2514\u2500How it worksHow ",
+    "Harch Security \u2014 h",
+    -155,
+    13527,
+    25,
+    26
+   ],
+   [
+    "\u251c\u2500Security & trust",
+    "Open menu",
+    -32,
+    13527,
+    25,
+    40
+   ],
+   [
+    "\u251c\u2500Email the founde",
+    "Harch Security \u2014 h",
+    -155,
+    13666,
+    25,
+    26
+   ],
+   [
+    "Harch Security \u2014 h",
+    "\u251c\u2500Email the founde",
+    -127,
+    13656,
+    26,
+    25
+   ]
+  ]
+ },
+ "/platform@mobile": {
+  "targets": 97,
+  "small_primary": [
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 12,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 687,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 1362,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Previous way in",
+    "tag": "button",
+    "x": 290,
+    "y": 1822,
+    "w": 36,
+    "h": 36,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Next way in",
+    "tag": "button",
+    "x": 334,
+    "y": 1822,
+    "w": 36,
+    "h": 36,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "New 01",
+    "tag": "button",
+    "x": 37,
+    "y": 2089,
+    "w": 55,
+    "h": 26,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Fixed 01",
+    "tag": "button",
+    "x": 94,
+    "y": 2089,
+    "w": 66,
+    "h": 26,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Still there 00",
+    "tag": "button",
+    "x": 162,
+    "y": 2089,
+    "w": 100,
+    "h": 26,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Came back 01",
+    "tag": "button",
+    "x": 264,
+    "y": 2089,
+    "w": 89,
+    "h": 26,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Dropped 02",
+    "tag": "button",
+    "x": 37,
+    "y": 2117,
+    "w": 77,
+    "h": 26,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 2037,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Solution",
+    "tag": "button",
+    "x": 29,
+    "y": 2207,
+    "w": 65,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Reproduction",
+    "tag": "button",
+    "x": 96,
+    "y": 2207,
+    "w": 90,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Network requests4",
+    "tag": "button",
+    "x": 188,
+    "y": 2207,
+    "w": 126,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 2712,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 3387,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 4062,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 4737,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 5412,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 6087,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 6762,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 7437,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 8112,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 8787,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "ChatGPT \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 9148,
+    "w": 111,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://chatgpt.com/?q=What%20is%20Harch"
+   },
+   {
+    "txt": "Claude \u2197",
+    "tag": "a",
+    "x": 143,
+    "y": 9148,
+    "w": 102,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://claude.ai/new?q=What%20is%20Harc"
+   },
+   {
+    "txt": "Perplexity \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 9201,
+    "w": 136,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://www.perplexity.ai/search?q=What%"
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 8837,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 741,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   }
+  ],
+  "crowding": [
+   [
+    "New 01",
+    "Fixed 01",
+    2,
+    2089,
+    26,
+    26
+   ],
+   [
+    "Fixed 01",
+    "Still there 00",
+    2,
+    2089,
+    26,
+    26
+   ],
+   [
+    "Still there 00",
+    "Came back 01",
+    2,
+    2089,
+    26,
+    26
+   ],
+   [
+    "Solution",
+    "Reproduction",
+    2,
+    2207,
+    32,
+    32
+   ],
+   [
+    "Reproduction",
+    "Network requests4",
+    2,
+    2207,
+    32,
+    32
+   ],
+   [
+    "\u251c\u2500Email the founde",
+    "Harch Security \u2014 h",
+    -155,
+    8844,
+    25,
+    26
+   ]
+  ]
+ },
+ "/platform/black-box@mobile": {
+  "targets": 110,
+  "small_primary": [
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 12,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 687,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 1362,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "01Map the surface",
+    "tag": "button",
+    "x": 20,
+    "y": 1782,
+    "w": 179,
+    "h": 35,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 2037,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 2712,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "New 01",
+    "tag": "button",
+    "x": 37,
+    "y": 3070,
+    "w": 55,
+    "h": 26,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Fixed 01",
+    "tag": "button",
+    "x": 94,
+    "y": 3070,
+    "w": 66,
+    "h": 26,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Still there 00",
+    "tag": "button",
+    "x": 162,
+    "y": 3070,
+    "w": 100,
+    "h": 26,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Came back 01",
+    "tag": "button",
+    "x": 264,
+    "y": 3070,
+    "w": 89,
+    "h": 26,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Dropped 02",
+    "tag": "button",
+    "x": 37,
+    "y": 3098,
+    "w": 77,
+    "h": 26,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Solution",
+    "tag": "button",
+    "x": 29,
+    "y": 3188,
+    "w": 65,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Reproduction",
+    "tag": "button",
+    "x": 96,
+    "y": 3188,
+    "w": 90,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Network requests4",
+    "tag": "button",
+    "x": 188,
+    "y": 3188,
+    "w": 126,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 3387,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 4062,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 4746,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 5412,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 6087,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "\u2190 Back",
+    "tag": "button",
+    "x": 37,
+    "y": 6840,
+    "w": 62,
+    "h": 28,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Next: Access \u2192",
+    "tag": "button",
+    "x": 243,
+    "y": 6840,
+    "w": 110,
+    "h": 28,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 6762,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 7437,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 8112,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 8787,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 9462,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 10146,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 10812,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 11487,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 12162,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 12790,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "ChatGPT \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 13101,
+    "w": 111,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://chatgpt.com/?q=What%20is%20Harch"
+   },
+   {
+    "txt": "Claude \u2197",
+    "tag": "a",
+    "x": 143,
+    "y": 13101,
+    "w": 102,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://claude.ai/new?q=What%20is%20Harc"
+   },
+   {
+    "txt": "Perplexity \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 13154,
+    "w": 136,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://www.perplexity.ai/search?q=What%"
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 1068,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "01Map the surface",
+    "tag": "button",
+    "x": 20,
+    "y": 1755,
+    "w": 179,
+    "h": 35,
+    "isBtn": true,
+    "href": null
+   }
+  ],
+  "crowding": [
+   [
+    "New 01",
+    "Fixed 01",
+    2,
+    3070,
+    26,
+    26
+   ],
+   [
+    "Fixed 01",
+    "Still there 00",
+    2,
+    3070,
+    26,
+    26
+   ],
+   [
+    "Still there 00",
+    "Came back 01",
+    2,
+    3070,
+    26,
+    26
+   ],
+   [
+    "Solution",
+    "Reproduction",
+    2,
+    3188,
+    32,
+    32
+   ],
+   [
+    "Reproduction",
+    "Network requests4",
+    2,
+    3188,
+    32,
+    32
+   ],
+   [
+    "\u251c\u2500Email the founde",
+    "Harch Security \u2014 h",
+    -155,
+    12796,
+    25,
+    26
+   ]
+  ]
+ },
+ "/platform/white-box@mobile": {
+  "targets": 105,
+  "small_primary": [
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 12,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Report3",
+    "tag": "button",
+    "x": 29,
+    "y": 160,
+    "w": 63,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Trace",
+    "tag": "button",
+    "x": 94,
+    "y": 160,
+    "w": 46,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "trace \u203a",
+    "tag": "button",
+    "x": 305,
+    "y": 449,
+    "w": 35,
+    "h": 14,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "trace \u203a",
+    "tag": "button",
+    "x": 305,
+    "y": 504,
+    "w": 35,
+    "h": 14,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "trace \u203a",
+    "tag": "button",
+    "x": 305,
+    "y": 559,
+    "w": 35,
+    "h": 14,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 687,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "01Read like an attacker",
+    "tag": "button",
+    "x": 20,
+    "y": 1450,
+    "w": 229,
+    "h": 35,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 1362,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 2037,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 2712,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "New 01",
+    "tag": "button",
+    "x": 37,
+    "y": 3363,
+    "w": 55,
+    "h": 26,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Fixed 01",
+    "tag": "button",
+    "x": 94,
+    "y": 3363,
+    "w": 66,
+    "h": 26,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Still there 00",
+    "tag": "button",
+    "x": 162,
+    "y": 3363,
+    "w": 100,
+    "h": 26,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Came back 01",
+    "tag": "button",
+    "x": 264,
+    "y": 3363,
+    "w": 89,
+    "h": 26,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Dropped 02",
+    "tag": "button",
+    "x": 37,
+    "y": 3391,
+    "w": 77,
+    "h": 26,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Solution",
+    "tag": "button",
+    "x": 29,
+    "y": 3481,
+    "w": 65,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Reproduction",
+    "tag": "button",
+    "x": 96,
+    "y": 3481,
+    "w": 90,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Network requests4",
+    "tag": "button",
+    "x": 188,
+    "y": 3481,
+    "w": 126,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 3387,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 4062,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 4737,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 5412,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 6087,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 6762,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 7437,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 8112,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 8787,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 9462,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 10137,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 10812,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 11487,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 12162,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "ChatGPT \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 12719,
+    "w": 111,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://chatgpt.com/?q=What%20is%20Harch"
+   },
+   {
+    "txt": "Claude \u2197",
+    "tag": "a",
+    "x": 143,
+    "y": 12719,
+    "w": 102,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://claude.ai/new?q=What%20is%20Harc"
+   },
+   {
+    "txt": "Perplexity \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 12772,
+    "w": 136,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://www.perplexity.ai/search?q=What%"
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 12409,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 969,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   }
+  ],
+  "crowding": [
+   [
+    "Report3",
+    "Trace",
+    2,
+    160,
+    32,
+    32
+   ],
+   [
+    "New 01",
+    "Fixed 01",
+    2,
+    3363,
+    26,
+    26
+   ],
+   [
+    "Fixed 01",
+    "Still there 00",
+    2,
+    3363,
+    26,
+    26
+   ],
+   [
+    "Still there 00",
+    "Came back 01",
+    2,
+    3363,
+    26,
+    26
+   ],
+   [
+    "Harch Security \u2014 h",
+    "Dropped 02",
+    -110,
+    3394,
+    26,
+    26
+   ],
+   [
+    "Solution",
+    "Reproduction",
+    2,
+    3481,
+    32,
+    32
+   ],
+   [
+    "Reproduction",
+    "Network requests4",
+    2,
+    3481,
+    32,
+    32
+   ],
+   [
+    "\u251c\u2500Email the founde",
+    "Harch Security \u2014 h",
+    -155,
+    12415,
+    25,
+    26
+   ]
+  ]
+ },
+ "/platform/cloud@mobile": {
+  "targets": 88,
+  "small_primary": [
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 12,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 687,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "01One graph",
+    "tag": "button",
+    "x": 20,
+    "y": 1270,
+    "w": 130,
+    "h": 35,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "02Ranked by reach",
+    "tag": "button",
+    "x": 154,
+    "y": 1270,
+    "w": 179,
+    "h": 35,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 1362,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 2037,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 2712,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 3387,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 4062,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 4737,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 5412,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 6087,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 6762,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 7437,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 8112,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 8787,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 9462,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 10137,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "ChatGPT \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 10708,
+    "w": 111,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://chatgpt.com/?q=What%20is%20Harch"
+   },
+   {
+    "txt": "Claude \u2197",
+    "tag": "a",
+    "x": 143,
+    "y": 10708,
+    "w": 102,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://claude.ai/new?q=What%20is%20Harc"
+   },
+   {
+    "txt": "Perplexity \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 10761,
+    "w": 136,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://www.perplexity.ai/search?q=What%"
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 10397,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 870,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   }
+  ],
+  "crowding": [
+   [
+    "01One graph",
+    "02Ranked by reach",
+    4,
+    1270,
+    35,
+    35
+   ],
+   [
+    "\u251c\u2500Email the founde",
+    "Harch Security \u2014 h",
+    -155,
+    10403,
+    25,
+    26
+   ]
+  ]
+ },
+ "/platform/code-review@mobile": {
+  "targets": 90,
+  "small_primary": [
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 12,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 687,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 1362,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "01Every merge, checked",
+    "tag": "button",
+    "x": 20,
+    "y": 1652,
+    "w": 220,
+    "h": 35,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 2037,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 2712,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 3387,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 4062,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 4737,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 5412,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 6087,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 6762,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 7437,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 8112,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 8787,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 9462,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 10137,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 10812,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 11487,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "ChatGPT \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 12105,
+    "w": 111,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://chatgpt.com/?q=What%20is%20Harch"
+   },
+   {
+    "txt": "Claude \u2197",
+    "tag": "a",
+    "x": 143,
+    "y": 12105,
+    "w": 102,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://claude.ai/new?q=What%20is%20Harc"
+   },
+   {
+    "txt": "Perplexity \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 12159,
+    "w": 136,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://www.perplexity.ai/search?q=What%"
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 11795,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 986,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   }
+  ],
+  "crowding": [
+   [
+    "\u251c\u2500Email the founde",
+    "Harch Security \u2014 h",
+    -155,
+    11801,
+    25,
+    26
+   ]
+  ]
+ },
+ "/platform/agents@mobile": {
+  "targets": 80,
+  "small_primary": [
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 12,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 687,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 1362,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 2037,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 2712,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 3387,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 4062,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 4737,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 5412,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 6087,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 6762,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 7437,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 8112,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 8787,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "ChatGPT \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 9128,
+    "w": 111,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://chatgpt.com/?q=What%20is%20Harch"
+   },
+   {
+    "txt": "Claude \u2197",
+    "tag": "a",
+    "x": 143,
+    "y": 9128,
+    "w": 102,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://claude.ai/new?q=What%20is%20Harc"
+   },
+   {
+    "txt": "Perplexity \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 9181,
+    "w": 136,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://www.perplexity.ai/search?q=What%"
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 8817,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 740,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   }
+  ],
+  "crowding": [
+   [
+    "\u251c\u2500Request accessRe",
+    "Harch Security \u2014 h",
+    -155,
+    8798,
+    25,
+    26
+   ],
+   [
+    "\u251c\u2500Email the founde",
+    "Harch Security \u2014 h",
+    -155,
+    8824,
+    25,
+    26
+   ]
+  ]
+ },
+ "/how-it-works@mobile": {
+  "targets": 163,
+  "small_primary": [
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 12,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "01",
+    "tag": "button",
+    "x": 20,
+    "y": 528,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "02",
+    "tag": "button",
+    "x": 76,
+    "y": 528,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "03",
+    "tag": "button",
+    "x": 132,
+    "y": 528,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "04",
+    "tag": "button",
+    "x": 188,
+    "y": 528,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "05",
+    "tag": "button",
+    "x": 244,
+    "y": 528,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 687,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "01",
+    "tag": "button",
+    "x": 20,
+    "y": 751,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "02",
+    "tag": "button",
+    "x": 76,
+    "y": 751,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "03",
+    "tag": "button",
+    "x": 132,
+    "y": 751,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "04",
+    "tag": "button",
+    "x": 188,
+    "y": 751,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "05",
+    "tag": "button",
+    "x": 244,
+    "y": 751,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 1362,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "01",
+    "tag": "button",
+    "x": 20,
+    "y": 1426,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "02",
+    "tag": "button",
+    "x": 76,
+    "y": 1426,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "03",
+    "tag": "button",
+    "x": 132,
+    "y": 1426,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "04",
+    "tag": "button",
+    "x": 188,
+    "y": 1426,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "05",
+    "tag": "button",
+    "x": 244,
+    "y": 1426,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 2037,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "01",
+    "tag": "button",
+    "x": 20,
+    "y": 2101,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "02",
+    "tag": "button",
+    "x": 76,
+    "y": 2101,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "03",
+    "tag": "button",
+    "x": 132,
+    "y": 2101,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "04",
+    "tag": "button",
+    "x": 188,
+    "y": 2101,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "05",
+    "tag": "button",
+    "x": 244,
+    "y": 2101,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 2712,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "01",
+    "tag": "button",
+    "x": 20,
+    "y": 2776,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "02",
+    "tag": "button",
+    "x": 76,
+    "y": 2776,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "03",
+    "tag": "button",
+    "x": 132,
+    "y": 2776,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "04",
+    "tag": "button",
+    "x": 188,
+    "y": 2776,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "05",
+    "tag": "button",
+    "x": 244,
+    "y": 2776,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "New 01",
+    "tag": "button",
+    "x": 46,
+    "y": 3452,
+    "w": 55,
+    "h": 26,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Fixed 01",
+    "tag": "button",
+    "x": 103,
+    "y": 3452,
+    "w": 66,
+    "h": 26,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Still there 00",
+    "tag": "button",
+    "x": 171,
+    "y": 3452,
+    "w": 100,
+    "h": 26,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Came back 01",
+    "tag": "button",
+    "x": 46,
+    "y": 3480,
+    "w": 89,
+    "h": 26,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Dropped 02",
+    "tag": "button",
+    "x": 137,
+    "y": 3480,
+    "w": 77,
+    "h": 26,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 3387,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "01",
+    "tag": "button",
+    "x": 20,
+    "y": 3451,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "02",
+    "tag": "button",
+    "x": 76,
+    "y": 3451,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "03",
+    "tag": "button",
+    "x": 132,
+    "y": 3451,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "04",
+    "tag": "button",
+    "x": 188,
+    "y": 3451,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "05",
+    "tag": "button",
+    "x": 244,
+    "y": 3451,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Solution",
+    "tag": "button",
+    "x": 38,
+    "y": 3570,
+    "w": 65,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Reproduction",
+    "tag": "button",
+    "x": 105,
+    "y": 3570,
+    "w": 90,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Network requests4",
+    "tag": "button",
+    "x": 197,
+    "y": 3570,
+    "w": 126,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 4062,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "01",
+    "tag": "button",
+    "x": 20,
+    "y": 4126,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "02",
+    "tag": "button",
+    "x": 76,
+    "y": 4126,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "03",
+    "tag": "button",
+    "x": 132,
+    "y": 4126,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "04",
+    "tag": "button",
+    "x": 188,
+    "y": 4126,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "05",
+    "tag": "button",
+    "x": 244,
+    "y": 4126,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 4737,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "01",
+    "tag": "button",
+    "x": 20,
+    "y": 4801,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "02",
+    "tag": "button",
+    "x": 76,
+    "y": 4801,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "03",
+    "tag": "button",
+    "x": 132,
+    "y": 4801,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "04",
+    "tag": "button",
+    "x": 188,
+    "y": 4801,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "05",
+    "tag": "button",
+    "x": 244,
+    "y": 4801,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 5412,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "01",
+    "tag": "button",
+    "x": 20,
+    "y": 5476,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "02",
+    "tag": "button",
+    "x": 76,
+    "y": 5476,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "03",
+    "tag": "button",
+    "x": 132,
+    "y": 5476,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "04",
+    "tag": "button",
+    "x": 188,
+    "y": 5476,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "05",
+    "tag": "button",
+    "x": 244,
+    "y": 5476,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 6087,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "01",
+    "tag": "button",
+    "x": 20,
+    "y": 6151,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "02",
+    "tag": "button",
+    "x": 76,
+    "y": 6151,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "03",
+    "tag": "button",
+    "x": 132,
+    "y": 6151,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "04",
+    "tag": "button",
+    "x": 188,
+    "y": 6151,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "05",
+    "tag": "button",
+    "x": 244,
+    "y": 6151,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 6762,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "01",
+    "tag": "button",
+    "x": 20,
+    "y": 6763,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "02",
+    "tag": "button",
+    "x": 76,
+    "y": 6763,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "03",
+    "tag": "button",
+    "x": 132,
+    "y": 6763,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "04",
+    "tag": "button",
+    "x": 188,
+    "y": 6763,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "05",
+    "tag": "button",
+    "x": 244,
+    "y": 6763,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "d01connect + map",
+    "tag": "button",
+    "x": 21,
+    "y": 7292,
+    "w": 70,
+    "h": 38,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "d03first proofs land",
+    "tag": "button",
+    "x": 91,
+    "y": 7292,
+    "w": 70,
+    "h": 38,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "d12fixes arrive",
+    "tag": "button",
+    "x": 160,
+    "y": 7292,
+    "w": 70,
+    "h": 38,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "d21the queue drains",
+    "tag": "button",
+    "x": 230,
+    "y": 7292,
+    "w": 70,
+    "h": 38,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "d68today \u2014 the run keeps watch",
+    "tag": "button",
+    "x": 299,
+    "y": 7292,
+    "w": 70,
+    "h": 38,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 7437,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 8112,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 8787,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 9462,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 10137,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 10812,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 11487,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 12162,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 12837,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 13376,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "ChatGPT \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 13686,
+    "w": 111,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://chatgpt.com/?q=What%20is%20Harch"
+   },
+   {
+    "txt": "Claude \u2197",
+    "tag": "a",
+    "x": 143,
+    "y": 13686,
+    "w": 102,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://claude.ai/new?q=What%20is%20Harc"
+   },
+   {
+    "txt": "Perplexity \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 13740,
+    "w": 136,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://www.perplexity.ai/search?q=What%"
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 1117,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "01",
+    "tag": "button",
+    "x": 20,
+    "y": 1181,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "02",
+    "tag": "button",
+    "x": 76,
+    "y": 1181,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "03",
+    "tag": "button",
+    "x": 132,
+    "y": 1181,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "04",
+    "tag": "button",
+    "x": 188,
+    "y": 1181,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "05",
+    "tag": "button",
+    "x": 244,
+    "y": 1181,
+    "w": 32,
+    "h": 29,
+    "isBtn": true,
+    "href": null
+   }
+  ],
+  "crowding": [
+   [
+    "01",
+    "New 01",
+    -6,
+    3451,
+    29,
+    26
+   ],
+   [
+    "New 01",
+    "02",
+    -25,
+    3452,
+    26,
+    29
+   ],
+   [
+    "02",
+    "Fixed 01",
+    -5,
+    3451,
+    29,
+    26
+   ],
+   [
+    "Fixed 01",
+    "03",
+    -37,
+    3452,
+    26,
+    29
+   ],
+   [
+    "03",
+    "Still there 00",
+    7,
+    3451,
+    29,
+    26
+   ],
+   [
+    "Still there 00",
+    "04",
+    -83,
+    3452,
+    26,
+    29
+   ],
+   [
+    "Came back 01",
+    "Dropped 02",
+    2,
+    3480,
+    26,
+    26
+   ],
+   [
+    "Solution",
+    "Reproduction",
+    2,
+    3570,
+    32,
+    32
+   ],
+   [
+    "Reproduction",
+    "Network requests4",
+    2,
+    3570,
+    32,
+    32
+   ],
+   [
+    "Harch Security \u2014 h",
+    "01",
+    -127,
+    6769,
+    26,
+    29
+   ],
+   [
+    "d01connect + map",
+    "d03first proofs la",
+    0,
+    7292,
+    38,
+    38
+   ],
+   [
+    "d03first proofs la",
+    "d12fixes arrive",
+    -1,
+    7292,
+    38,
+    38
+   ],
+   [
+    "d12fixes arrive",
+    "d21the queue drain",
+    0,
+    7292,
+    38,
+    38
+   ],
+   [
+    "d21the queue drain",
+    "d68today \u2014 the run",
+    -1,
+    7292,
+    38,
+    38
+   ],
+   [
+    "Harch Security \u2014 h",
+    "open the sample re",
+    -110,
+    8119,
+    26,
+    16
+   ],
+   [
+    "When can we actual",
+    "Harch Security \u2014 h",
+    -350,
+    10828,
+    67,
+    26
+   ],
+   [
+    "\u251c\u2500Email the founde",
+    "Harch Security \u2014 h",
+    -155,
+    13382,
+    25,
+    26
+   ]
+  ]
+ },
+ "/report@mobile": {
+  "targets": 125,
+  "small_primary": [
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 12,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "copy as JSON",
+    "tag": "button",
+    "x": 37,
+    "y": 745,
+    "w": 94,
+    "h": 24,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "print",
+    "tag": "button",
+    "x": 139,
+    "y": 745,
+    "w": 52,
+    "h": 24,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "01 Executive summary",
+    "tag": "button",
+    "x": 37,
+    "y": 794,
+    "w": 136,
+    "h": 16,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "02 Coverage & scope",
+    "tag": "button",
+    "x": 189,
+    "y": 794,
+    "w": 129,
+    "h": 16,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 687,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 1362,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 2037,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "all",
+    "tag": "button",
+    "x": 37,
+    "y": 2639,
+    "w": 17,
+    "h": 27,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "high",
+    "tag": "button",
+    "x": 60,
+    "y": 2639,
+    "w": 33,
+    "h": 27,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "medium",
+    "tag": "button",
+    "x": 99,
+    "y": 2639,
+    "w": 63,
+    "h": 27,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "low",
+    "tag": "button",
+    "x": 168,
+    "y": 2639,
+    "w": 26,
+    "h": 27,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "open",
+    "tag": "button",
+    "x": 223,
+    "y": 2639,
+    "w": 39,
+    "h": 27,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "fixed",
+    "tag": "button",
+    "x": 268,
+    "y": 2639,
+    "w": 37,
+    "h": 27,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 2712,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Repro",
+    "tag": "button",
+    "x": 46,
+    "y": 2939,
+    "w": 46,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Evidence3",
+    "tag": "button",
+    "x": 94,
+    "y": 2939,
+    "w": 75,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Path",
+    "tag": "button",
+    "x": 171,
+    "y": 2939,
+    "w": 40,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Solution",
+    "tag": "button",
+    "x": 213,
+    "y": 2939,
+    "w": 65,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "History",
+    "tag": "button",
+    "x": 279,
+    "y": 2939,
+    "w": 58,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "copy replay",
+    "tag": "button",
+    "x": 54,
+    "y": 3312,
+    "w": 84,
+    "h": 24,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "next \u2192F-002 \u00b7 s3://meridian-ex",
+    "tag": "button",
+    "x": 140,
+    "y": 3445,
+    "w": 196,
+    "h": 34,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 3387,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Repro",
+    "tag": "button",
+    "x": 46,
+    "y": 3750,
+    "w": 46,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Evidence2",
+    "tag": "button",
+    "x": 94,
+    "y": 3750,
+    "w": 75,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Path",
+    "tag": "button",
+    "x": 171,
+    "y": 3750,
+    "w": 40,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Solution",
+    "tag": "button",
+    "x": 213,
+    "y": 3750,
+    "w": 65,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "History",
+    "tag": "button",
+    "x": 279,
+    "y": 3750,
+    "w": 58,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "copy replay",
+    "tag": "button",
+    "x": 54,
+    "y": 4123,
+    "w": 84,
+    "h": 24,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 4062,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "\u2190 previousF-001 \u00b7 /api/v1/orde",
+    "tag": "button",
+    "x": 54,
+    "y": 4256,
+    "w": 121,
+    "h": 34,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "next \u2192F-003 \u00b7 /api/v1/invoices",
+    "tag": "button",
+    "x": 187,
+    "y": 4256,
+    "w": 149,
+    "h": 34,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Repro",
+    "tag": "button",
+    "x": 46,
+    "y": 4584,
+    "w": 46,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Evidence2",
+    "tag": "button",
+    "x": 94,
+    "y": 4584,
+    "w": 75,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Path",
+    "tag": "button",
+    "x": 171,
+    "y": 4584,
+    "w": 40,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Solution",
+    "tag": "button",
+    "x": 213,
+    "y": 4584,
+    "w": 65,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "History",
+    "tag": "button",
+    "x": 279,
+    "y": 4584,
+    "w": 58,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 4737,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "copy replay",
+    "tag": "button",
+    "x": 54,
+    "y": 4936,
+    "w": 84,
+    "h": 24,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "\u2190 previousF-002 \u00b7 s3://meridia",
+    "tag": "button",
+    "x": 54,
+    "y": 5069,
+    "w": 142,
+    "h": 34,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "next \u2192F-004 \u00b7 /api/v1/auth/log",
+    "tag": "button",
+    "x": 208,
+    "y": 5069,
+    "w": 128,
+    "h": 34,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Repro",
+    "tag": "button",
+    "x": 46,
+    "y": 5374,
+    "w": 46,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Evidence3",
+    "tag": "button",
+    "x": 94,
+    "y": 5374,
+    "w": 75,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Path",
+    "tag": "button",
+    "x": 171,
+    "y": 5374,
+    "w": 40,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Solution",
+    "tag": "button",
+    "x": 213,
+    "y": 5374,
+    "w": 65,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "History",
+    "tag": "button",
+    "x": 279,
+    "y": 5374,
+    "w": 58,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 5412,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "copy replay",
+    "tag": "button",
+    "x": 54,
+    "y": 5765,
+    "w": 84,
+    "h": 24,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "\u2190 previousF-003 \u00b7 /api/v1/invo",
+    "tag": "button",
+    "x": 54,
+    "y": 5898,
+    "w": 118,
+    "h": 34,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "next \u2192F-005 \u00b7 api.meridian.sho",
+    "tag": "button",
+    "x": 184,
+    "y": 5898,
+    "w": 152,
+    "h": 34,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Repro",
+    "tag": "button",
+    "x": 46,
+    "y": 6203,
+    "w": 46,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Evidence2",
+    "tag": "button",
+    "x": 94,
+    "y": 6203,
+    "w": 75,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Path",
+    "tag": "button",
+    "x": 171,
+    "y": 6203,
+    "w": 40,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Solution",
+    "tag": "button",
+    "x": 213,
+    "y": 6203,
+    "w": 65,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "History",
+    "tag": "button",
+    "x": 279,
+    "y": 6203,
+    "w": 58,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 6087,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "copy replay",
+    "tag": "button",
+    "x": 54,
+    "y": 6576,
+    "w": 84,
+    "h": 24,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "\u2190 previousF-004 \u00b7 /api/v1/auth",
+    "tag": "button",
+    "x": 54,
+    "y": 6709,
+    "w": 182,
+    "h": 34,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 6762,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 7437,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 8112,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 8787,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 9462,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 10137,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 10812,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 11425,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "ChatGPT \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 11735,
+    "w": 111,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://chatgpt.com/?q=What%20is%20Harch"
+   },
+   {
+    "txt": "Claude \u2197",
+    "tag": "a",
+    "x": 143,
+    "y": 11735,
+    "w": 102,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://claude.ai/new?q=What%20is%20Harc"
+   },
+   {
+    "txt": "Perplexity \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 11789,
+    "w": 136,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://www.perplexity.ai/search?q=What%"
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 893,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   }
+  ],
+  "crowding": [
+   [
+    "all",
+    "high",
+    6,
+    2639,
+    27,
+    27
+   ],
+   [
+    "high",
+    "medium",
+    6,
+    2639,
+    27,
+    27
+   ],
+   [
+    "medium",
+    "low",
+    6,
+    2639,
+    27,
+    27
+   ],
+   [
+    "open",
+    "fixed",
+    6,
+    2639,
+    27,
+    27
+   ],
+   [
+    "Repro",
+    "Evidence3",
+    2,
+    2939,
+    32,
+    32
+   ],
+   [
+    "Evidence3",
+    "Path",
+    2,
+    2939,
+    32,
+    32
+   ],
+   [
+    "Path",
+    "Solution",
+    2,
+    2939,
+    32,
+    32
+   ],
+   [
+    "Solution",
+    "History",
+    1,
+    2939,
+    32,
+    32
+   ],
+   [
+    "Repro",
+    "Evidence2",
+    2,
+    3750,
+    32,
+    32
+   ],
+   [
+    "Evidence2",
+    "Path",
+    2,
+    3750,
+    32,
+    32
+   ],
+   [
+    "Path",
+    "Solution",
+    2,
+    3750,
+    32,
+    32
+   ],
+   [
+    "Solution",
+    "History",
+    1,
+    3750,
+    32,
+    32
+   ],
+   [
+    "Repro",
+    "Evidence2",
+    2,
+    4584,
+    32,
+    32
+   ],
+   [
+    "Evidence2",
+    "Path",
+    2,
+    4584,
+    32,
+    32
+   ],
+   [
+    "Path",
+    "Solution",
+    2,
+    4584,
+    32,
+    32
+   ],
+   [
+    "Solution",
+    "History",
+    1,
+    4584,
+    32,
+    32
+   ],
+   [
+    "Repro",
+    "Evidence3",
+    2,
+    5374,
+    32,
+    32
+   ],
+   [
+    "Evidence3",
+    "Path",
+    2,
+    5374,
+    32,
+    32
+   ],
+   [
+    "Path",
+    "Solution",
+    2,
+    5374,
+    32,
+    32
+   ],
+   [
+    "Solution",
+    "History",
+    1,
+    5374,
+    32,
+    32
+   ],
+   [
+    "Repro",
+    "Evidence2",
+    2,
+    6203,
+    32,
+    32
+   ],
+   [
+    "Evidence2",
+    "Path",
+    2,
+    6203,
+    32,
+    32
+   ],
+   [
+    "Path",
+    "Solution",
+    2,
+    6203,
+    32,
+    32
+   ],
+   [
+    "Solution",
+    "History",
+    1,
+    6203,
+    32,
+    32
+   ],
+   [
+    "\u251c\u2500Email the founde",
+    "Harch Security \u2014 h",
+    -155,
+    11431,
+    25,
+    26
+   ]
+  ]
+ },
+ "/status@mobile": {
+  "targets": 59,
+  "small_primary": [
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 12,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 687,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 1362,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 2037,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 2712,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 3387,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 4062,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 4737,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 5412,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "ChatGPT \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 6073,
+    "w": 111,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://chatgpt.com/?q=What%20is%20Harch"
+   },
+   {
+    "txt": "Claude \u2197",
+    "tag": "a",
+    "x": 143,
+    "y": 6073,
+    "w": 102,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://claude.ai/new?q=What%20is%20Harc"
+   },
+   {
+    "txt": "Perplexity \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 6126,
+    "w": 136,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://www.perplexity.ai/search?q=What%"
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 5763,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 338,
+    "y": 215,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   }
+  ],
+  "crowding": [
+   [
+    "\u251c\u2500Email the founde",
+    "Harch Security \u2014 h",
+    -155,
+    5769,
+    25,
+    26
+   ]
+  ]
+ },
+ "/@narrow": {
+  "targets": 171,
+  "small_primary": [
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 52,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 466,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 920,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 1374,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 1828,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 2282,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 2746,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 3208,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 3644,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 4098,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 4552,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 5006,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 5460,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 5914,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 6377,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 6822,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 7276,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 7730,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 8184,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 8638,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 9092,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 9519,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 10010,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 10454,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 10908,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 11362,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 11816,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 12270,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 12724,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "ChatGPT \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 13049,
+    "w": 111,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://chatgpt.com/?q=What%20is%20Harch"
+   },
+   {
+    "txt": "Claude \u2197",
+    "tag": "a",
+    "x": 143,
+    "y": 13049,
+    "w": 102,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://claude.ai/new?q=What%20is%20Harc"
+   },
+   {
+    "txt": "Perplexity \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 13102,
+    "w": 136,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://www.perplexity.ai/search?q=What%"
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 13150,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 13642,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 14086,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 14558,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 14994,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "ChatGPT \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 15149,
+    "w": 111,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://chatgpt.com/?q=What%20is%20Harch"
+   },
+   {
+    "txt": "Claude \u2197",
+    "tag": "a",
+    "x": 143,
+    "y": 15149,
+    "w": 102,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://claude.ai/new?q=What%20is%20Harc"
+   },
+   {
+    "txt": "Perplexity \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 15202,
+    "w": 136,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://www.perplexity.ai/search?q=What%"
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 15172,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 1265,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   }
+  ],
+  "crowding": [
+   [
+    "02Attack like an a",
+    "Harch Security \u2014 h",
+    -294,
+    6374,
+    70,
+    26
+   ],
+   [
+    "Harch Security \u2014 h",
+    "02Attack like an a",
+    -127,
+    6384,
+    26,
+    70
+   ],
+   [
+    "02Attack like an a",
+    "Open menu",
+    -46,
+    6383,
+    70,
+    40
+   ],
+   [
+    "About Harch",
+    "Open menu",
+    -2,
+    10456,
+    17,
+    40
+   ],
+   [
+    "\u2514\u2500EnterpriseEnterp",
+    "Open menu",
+    -32,
+    12279,
+    25,
+    40
+   ],
+   [
+    "\u2514\u2500GitHubGitHub",
+    "Harch Security \u2014 h",
+    -120,
+    12747,
+    25,
+    26
+   ],
+   [
+    "\u251c\u2500WritingWriting",
+    "Harch Security \u2014 h",
+    -120,
+    14563,
+    25,
+    26
+   ],
+   [
+    "Harch Security \u2014 h",
+    "\u251c\u2500Field guidesFiel",
+    -127,
+    14565,
+    26,
+    25
+   ],
+   [
+    "\u251c\u2500Platform statusP",
+    "\u251c\u2500AboutAbout",
+    -120,
+    14563,
+    44,
+    25
+   ],
+   [
+    "\u251c\u2500AboutAbout",
+    "Open menu",
+    -32,
+    14556,
+    25,
+    40
+   ],
+   [
+    "\u2514\u2500How it worksHow ",
+    "\u251c\u2500WritingWriting",
+    -120,
+    14588,
+    25,
+    25
+   ]
+  ]
+ },
+ "/platform/white-box@narrow": {
+  "targets": 127,
+  "small_primary": [
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 12,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Report3",
+    "tag": "button",
+    "x": 29,
+    "y": 160,
+    "w": 63,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Trace",
+    "tag": "button",
+    "x": 94,
+    "y": 160,
+    "w": 46,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "trace \u203a",
+    "tag": "button",
+    "x": 235,
+    "y": 449,
+    "w": 35,
+    "h": 14,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "trace \u203a",
+    "tag": "button",
+    "x": 235,
+    "y": 504,
+    "w": 35,
+    "h": 14,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "trace \u203a",
+    "tag": "button",
+    "x": 235,
+    "y": 559,
+    "w": 35,
+    "h": 14,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 466,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 920,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 1374,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "01Read like an attacker",
+    "tag": "button",
+    "x": 20,
+    "y": 1728,
+    "w": 229,
+    "h": 35,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 1828,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 2282,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 2736,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 3190,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 3644,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "New 01",
+    "tag": "button",
+    "x": 37,
+    "y": 3997,
+    "w": 55,
+    "h": 26,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Fixed 01",
+    "tag": "button",
+    "x": 94,
+    "y": 3997,
+    "w": 66,
+    "h": 26,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Still there 00",
+    "tag": "button",
+    "x": 162,
+    "y": 3997,
+    "w": 100,
+    "h": 26,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Came back 01",
+    "tag": "button",
+    "x": 37,
+    "y": 4025,
+    "w": 89,
+    "h": 26,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Dropped 02",
+    "tag": "button",
+    "x": 128,
+    "y": 4025,
+    "w": 77,
+    "h": 26,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Solution",
+    "tag": "button",
+    "x": 29,
+    "y": 4115,
+    "w": 65,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Reproduction",
+    "tag": "button",
+    "x": 96,
+    "y": 4115,
+    "w": 90,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 4098,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 4552,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 5006,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 5460,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 5914,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 6368,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 6822,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 7276,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 7730,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 8184,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 8638,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 9092,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 9546,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 10000,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 10454,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 10908,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 11362,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 11816,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 12270,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 12724,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 13178,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 13632,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "ChatGPT \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 14036,
+    "w": 111,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://chatgpt.com/?q=What%20is%20Harch"
+   },
+   {
+    "txt": "Claude \u2197",
+    "tag": "a",
+    "x": 143,
+    "y": 14036,
+    "w": 102,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://claude.ai/new?q=What%20is%20Harc"
+   },
+   {
+    "txt": "Perplexity \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 14090,
+    "w": 136,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://www.perplexity.ai/search?q=What%"
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 14059,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 1173,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   }
+  ],
+  "crowding": [
+   [
+    "Report3",
+    "Trace",
+    2,
+    160,
+    32,
+    32
+   ],
+   [
+    "New 01",
+    "Fixed 01",
+    2,
+    3997,
+    26,
+    26
+   ],
+   [
+    "Fixed 01",
+    "Still there 00",
+    2,
+    3997,
+    26,
+    26
+   ],
+   [
+    "Came back 01",
+    "Dropped 02",
+    2,
+    4025,
+    26,
+    26
+   ],
+   [
+    "Solution",
+    "Reproduction",
+    2,
+    4115,
+    32,
+    32
+   ],
+   [
+    "\u251c\u2500Request accessRe",
+    "Harch Security \u2014 h",
+    -120,
+    13645,
+    44,
+    26
+   ]
+  ]
+ },
+ "/platform/black-box@narrow": {
+  "targets": 143,
+  "small_primary": [
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 12,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 466,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 920,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 1374,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 1828,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "01Map the surface",
+    "tag": "button",
+    "x": 20,
+    "y": 1934,
+    "w": 179,
+    "h": 35,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 2282,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 2745,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 3190,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "New 01",
+    "tag": "button",
+    "x": 37,
+    "y": 3367,
+    "w": 55,
+    "h": 26,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Fixed 01",
+    "tag": "button",
+    "x": 94,
+    "y": 3367,
+    "w": 66,
+    "h": 26,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Still there 00",
+    "tag": "button",
+    "x": 162,
+    "y": 3367,
+    "w": 100,
+    "h": 26,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Came back 01",
+    "tag": "button",
+    "x": 37,
+    "y": 3395,
+    "w": 89,
+    "h": 26,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Dropped 02",
+    "tag": "button",
+    "x": 128,
+    "y": 3395,
+    "w": 77,
+    "h": 26,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Solution",
+    "tag": "button",
+    "x": 29,
+    "y": 3485,
+    "w": 65,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Reproduction",
+    "tag": "button",
+    "x": 96,
+    "y": 3485,
+    "w": 90,
+    "h": 32,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 3644,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 4098,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 4552,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 5006,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 5460,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 5914,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 6377,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 6822,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 7276,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "\u2190 Back",
+    "tag": "button",
+    "x": 37,
+    "y": 7420,
+    "w": 62,
+    "h": 28,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Next: Access \u2192",
+    "tag": "button",
+    "x": 195,
+    "y": 7420,
+    "w": 110,
+    "h": 28,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 7730,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 8184,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 8638,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 9092,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 9519,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 10000,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 10454,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 10908,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 11362,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 11816,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 12270,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 12724,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 13168,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 13632,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "ChatGPT \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 14171,
+    "w": 111,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://chatgpt.com/?q=What%20is%20Harch"
+   },
+   {
+    "txt": "Claude \u2197",
+    "tag": "a",
+    "x": 143,
+    "y": 14171,
+    "w": 102,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://claude.ai/new?q=What%20is%20Harc"
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 14086,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "ChatGPT \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 14180,
+    "w": 111,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://chatgpt.com/?q=What%20is%20Harch"
+   },
+   {
+    "txt": "Claude \u2197",
+    "tag": "a",
+    "x": 143,
+    "y": 14180,
+    "w": 102,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://claude.ai/new?q=What%20is%20Harc"
+   },
+   {
+    "txt": "Perplexity \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 14233,
+    "w": 136,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://www.perplexity.ai/search?q=What%"
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 14203,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 1185,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   }
+  ],
+  "crowding": [
+   [
+    "Explore\u2192",
+    "Harch Security \u2014 h",
+    -131,
+    2272,
+    49,
+    26
+   ],
+   [
+    "New 01",
+    "Fixed 01",
+    2,
+    3367,
+    26,
+    26
+   ],
+   [
+    "Fixed 01",
+    "Still there 00",
+    2,
+    3367,
+    26,
+    26
+   ],
+   [
+    "Came back 01",
+    "Dropped 02",
+    2,
+    3395,
+    26,
+    26
+   ],
+   [
+    "Solution",
+    "Reproduction",
+    2,
+    3485,
+    32,
+    32
+   ],
+   [
+    "\u251c\u2500OverviewOverview",
+    "\u251c\u2500Black-box pentes",
+    -120,
+    13232,
+    25,
+    44
+   ],
+   [
+    "\u251c\u2500Security & trust",
+    "Open menu",
+    -32,
+    13647,
+    44,
+    40
+   ]
+  ]
+ },
+ "/platform/code-review@narrow": {
+  "targets": 116,
+  "small_primary": [
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 12,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 466,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 920,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 1374,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 1828,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "01Every merge, checked",
+    "tag": "button",
+    "x": 20,
+    "y": 1947,
+    "w": 220,
+    "h": 35,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 2282,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 2736,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 3190,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 3644,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 4098,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 4552,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 5006,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 5460,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 5914,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 6368,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 6822,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 7276,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 7730,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 8184,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 8638,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 9092,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 9546,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 10000,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 10454,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 10908,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 11362,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 11816,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 12270,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 12724,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 13178,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "ChatGPT \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 13686,
+    "w": 111,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://chatgpt.com/?q=What%20is%20Harch"
+   },
+   {
+    "txt": "Claude \u2197",
+    "tag": "a",
+    "x": 143,
+    "y": 13686,
+    "w": 102,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://claude.ai/new?q=What%20is%20Harc"
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 13632,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Perplexity \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 13739,
+    "w": 136,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://www.perplexity.ai/search?q=What%"
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 13708,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 1144,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   }
+  ],
+  "crowding": [
+   [
+    "\u251c\u2500OverviewOverview",
+    "Harch Security \u2014 h",
+    -120,
+    12738,
+    25,
+    26
+   ]
+  ]
+ },
+ "/platform/agents@narrow": {
+  "targets": 96,
+  "small_primary": [
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 12,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 466,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 920,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 1374,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 1828,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 2282,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 2736,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 3190,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 3644,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 4098,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 4552,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 5006,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 5460,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 5914,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 6368,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 6822,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 7276,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 7730,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 8184,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 8638,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 9092,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 9546,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "ChatGPT \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 9914,
+    "w": 111,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://chatgpt.com/?q=What%20is%20Harch"
+   },
+   {
+    "txt": "Claude \u2197",
+    "tag": "a",
+    "x": 143,
+    "y": 9914,
+    "w": 102,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://claude.ai/new?q=What%20is%20Harc"
+   },
+   {
+    "txt": "Perplexity \u2197",
+    "tag": "a",
+    "x": 20,
+    "y": 9967,
+    "w": 136,
+    "h": 41,
+    "isBtn": true,
+    "href": "https://www.perplexity.ai/search?q=What%"
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 9936,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   },
+   {
+    "txt": "Open menu",
+    "tag": "button",
+    "x": 268,
+    "y": 832,
+    "w": 40,
+    "h": 40,
+    "isBtn": true,
+    "href": null
+   }
+  ],
+  "crowding": [
+   [
+    "Harch Security \u2014 h",
+    "See how it works",
+    -65,
+    473,
+    26,
+    48
+   ],
+   [
+    "Harch Security \u2014 h",
+    "Platform status\u2192",
+    -90,
+    8191,
+    26,
+    49
+   ],
+   [
+    "\u251c\u2500Email the founde",
+    "Harch Security \u2014 h",
+    -120,
+    9567,
+    44,
+    26
+   ]
+  ]
+ }
+}

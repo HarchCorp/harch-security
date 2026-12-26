@@ -1,0 +1,43 @@
+{
+ "route": "/platform/agents",
+ "console": [],
+ "inventory": {
+  "interactive": 77,
+  "tabs": 0,
+  "buttons": 1,
+  "links": 73
+ },
+ "dead_styled_buttons": [
+  {
+   "tag": "span",
+   "text": "Open the draft PR",
+   "x": 796,
+   "y": 932
+  },
+  {
+   "tag": "span",
+   "text": "Copy the run",
+   "x": 928,
+   "y": 932
+  },
+  {
+   "tag": "span",
+   "text": "Open the draft PR",
+   "x": 648,
+   "y": 1749
+  },
+  {
+   "tag": "span",
+   "text": "Copy the run",
+   "x": 780,
+   "y": 1749
+  }
+ ],
+ "tabs": {
+  "count": 0,
+  "dead": [],
+  "switched": 0,
+  "content_changed": false
+ },
+ "toggle_buttons_error": "toggle_buttons() takes 2 positional arguments but 3 were given"
+}

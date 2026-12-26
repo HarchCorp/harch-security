@@ -1,0 +1,833 @@
+[
+ {
+  "route": "/",
+  "details": [],
+  "tablists": [
+   {
+    "label": "Finding story steps",
+    "tabs": [
+     "01The way inThe agent tries yo",
+     "02The proofAny logged-in user ",
+     "03What's at riskThat open door",
+     "04Where to fix itThe missing c"
+    ],
+    "scrollable_strip": false,
+    "clicks": [
+     {
+      "k": 0,
+      "error": "Locator.scroll_into_view_if_needed: Timeout 4954ms exceeded.\nCall log:\n  - attempting scroll into view action\n    2 \u00d7 waiting for element to be stable"
+     },
+     {
+      "k": 1,
+      "error": "Locator.scroll_into_view_if_needed: Timeout 4990ms exceeded.\nCall log:\n  - attempting scroll into view action\n    2 \u00d7 waiting for element to be stable"
+     },
+     {
+      "k": 2,
+      "error": "Locator.scroll_into_view_if_needed: Timeout 4988ms exceeded.\nCall log:\n  - attempting scroll into view action\n    2 \u00d7 waiting for element to be stable"
+     },
+     {
+      "k": 3,
+      "error": "Locator.scroll_into_view_if_needed: Timeout 4984ms exceeded.\nCall log:\n  - attempting scroll into view action\n    2 \u00d7 waiting for element to be stable"
+     }
+    ]
+   },
+   {
+    "label": "Finding story steps",
+    "tabs": [
+     "01The way inThe agent tries yo",
+     "02The proofAny logged-in user ",
+     "03What's at riskThat open door",
+     "04Where to fix itThe missing c"
+    ],
+    "scrollable_strip": false,
+    "clicks": [
+     {
+      "k": 0,
+      "selected": "true",
+      "panelId": null,
+      "panelVisible": false
+     },
+     {
+      "k": 1,
+      "selected": "true",
+      "panelId": null,
+      "panelVisible": false
+     },
+     {
+      "k": 2,
+      "selected": "true",
+      "panelId": null,
+      "panelVisible": false
+     },
+     {
+      "k": 3,
+      "selected": "true",
+      "panelId": null,
+      "panelVisible": false
+     }
+    ]
+   }
+  ],
+  "rails": [],
+  "console": [],
+  "pageerrors": []
+ },
+ {
+  "route": "/platform",
+  "details": [
+   {
+    "text": "Does this replace my current pentests?",
+    "toggle_works": true,
+    "open_after_tap": true,
+    "open_after_second_tap": false,
+    "height_expanded": 241
+   },
+   {
+    "text": "What do you need to get started?",
+    "toggle_works": true,
+    "open_after_tap": true,
+    "open_after_second_tap": false,
+    "height_expanded": 214
+   },
+   {
+    "text": "What actually exists today?",
+    "toggle_works": true,
+    "open_after_tap": true,
+    "open_after_second_tap": false,
+    "height_expanded": 214
+   }
+  ],
+  "tablists": [
+   {
+    "label": "Finding surfaces",
+    "tabs": [
+     "Solution",
+     "Reproduction",
+     "Network requests4",
+     "Analysis"
+    ],
+    "scrollable_strip": true,
+    "clicks": [
+     {
+      "k": 0,
+      "selected": "true",
+      "panelId": "mp-solution",
+      "panelVisible": true
+     },
+     {
+      "k": 1,
+      "selected": "true",
+      "panelId": "mp-repro",
+      "panelVisible": true
+     },
+     {
+      "k": 2,
+      "selected": "true",
+      "panelId": "mp-net",
+      "panelVisible": true
+     },
+     {
+      "k": 3,
+      "selected": "true",
+      "panelId": "mp-analysis",
+      "panelVisible": true
+     }
+    ]
+   }
+  ],
+  "rails": [],
+  "console": [],
+  "pageerrors": []
+ },
+ {
+  "route": "/platform/black-box",
+  "details": [
+   {
+    "text": "Is this a vulnerability scanner?",
+    "toggle_works": true,
+    "open_after_tap": true,
+    "open_after_second_tap": false,
+    "height_expanded": 238
+   },
+   {
+    "text": "Can it break things?",
+    "toggle_works": true,
+    "open_after_tap": true,
+    "open_after_second_tap": false,
+    "height_expanded": 214
+   },
+   {
+    "text": "What about authenticated areas?",
+    "toggle_works": true,
+    "open_after_tap": true,
+    "open_after_second_tap": false,
+    "height_expanded": 214
+   },
+   {
+    "text": "When can we run it?",
+    "toggle_works": true,
+    "open_after_tap": true,
+    "open_after_second_tap": false,
+    "height_expanded": 214
+   }
+  ],
+  "tablists": [
+   {
+    "label": "Finding surfaces",
+    "tabs": [
+     "Solution",
+     "Reproduction",
+     "Network requests4",
+     "Analysis"
+    ],
+    "scrollable_strip": true,
+    "clicks": [
+     {
+      "k": 0,
+      "selected": "true",
+      "panelId": "mp-solution",
+      "panelVisible": true
+     },
+     {
+      "k": 1,
+      "selected": "true",
+      "panelId": "mp-repro",
+      "panelVisible": true
+     },
+     {
+      "k": 2,
+      "selected": "true",
+      "panelId": "mp-net",
+      "panelVisible": true
+     },
+     {
+      "k": 3,
+      "selected": "true",
+      "panelId": "mp-analysis",
+      "panelVisible": true
+     }
+    ]
+   }
+  ],
+  "rails": [
+   {
+    "kind": "tour-rail",
+    "stops": 3,
+    "clicks": [
+     {
+      "k": 0,
+      "scrollY_before": 2765,
+      "scrollY_after": 1752,
+      "aria_current": "true",
+      "moved": true
+     },
+     {
+      "k": 1,
+      "scrollY_before": 1752,
+      "scrollY_after": 2465,
+      "aria_current": "true",
+      "moved": true
+     },
+     {
+      "k": 2,
+      "scrollY_before": 2465,
+      "scrollY_after": 3599,
+      "aria_current": "true",
+      "moved": true
+     }
+    ]
+   }
+  ],
+  "console": [],
+  "pageerrors": []
+ },
+ {
+  "route": "/platform/white-box",
+  "details": [
+   {
+    "text": "Is this SAST?",
+    "toggle_works": true,
+    "open_after_tap": true,
+    "open_after_second_tap": false,
+    "height_expanded": 214
+   },
+   {
+    "text": "Which languages?",
+    "toggle_works": true,
+    "open_after_tap": true,
+    "open_after_second_tap": false,
+    "height_expanded": 214
+   },
+   {
+    "text": "Do you need my source code?",
+    "toggle_works": true,
+    "open_after_tap": true,
+    "open_after_second_tap": false,
+    "height_expanded": 190
+   }
+  ],
+  "tablists": [
+   {
+    "label": "Scan surfaces",
+    "tabs": [
+     "Report3",
+     "Trace"
+    ],
+    "scrollable_strip": false,
+    "clicks": [
+     {
+      "k": 0,
+      "selected": "true",
+      "panelId": "mp-report",
+      "panelVisible": true
+     },
+     {
+      "k": 1,
+      "selected": "true",
+      "panelId": "mp-trace",
+      "panelVisible": true
+     }
+    ]
+   },
+   {
+    "label": "Finding surfaces",
+    "tabs": [
+     "Solution",
+     "Reproduction",
+     "Network requests4",
+     "Analysis"
+    ],
+    "scrollable_strip": true,
+    "clicks": [
+     {
+      "k": 0,
+      "selected": "true",
+      "panelId": "mp-solution",
+      "panelVisible": true
+     },
+     {
+      "k": 1,
+      "selected": "true",
+      "panelId": "mp-repro",
+      "panelVisible": true
+     },
+     {
+      "k": 2,
+      "selected": "true",
+      "panelId": "mp-net",
+      "panelVisible": true
+     },
+     {
+      "k": 3,
+      "selected": "true",
+      "panelId": "mp-analysis",
+      "panelVisible": true
+     }
+    ]
+   }
+  ],
+  "rails": [
+   {
+    "kind": "tour-rail",
+    "stops": 3,
+    "clicks": [
+     {
+      "k": 0,
+      "scrollY_before": 2966,
+      "scrollY_after": 1327,
+      "aria_current": "true",
+      "moved": true
+     },
+     {
+      "k": 1,
+      "scrollY_before": 1327,
+      "scrollY_after": 2035,
+      "aria_current": "true",
+      "moved": true
+     },
+     {
+      "k": 2,
+      "scrollY_before": 2035,
+      "scrollY_after": 2721,
+      "aria_current": "true",
+      "moved": true
+     }
+    ]
+   }
+  ],
+  "console": [],
+  "pageerrors": []
+ },
+ {
+  "route": "/how-it-works",
+  "details": [
+   {
+    "text": "Does the agent need credentials?",
+    "toggle_works": true,
+    "open_after_tap": true,
+    "open_after_second_tap": false,
+    "height_expanded": 190
+   },
+   {
+    "text": "What happens if the agent finds something catastrophic?",
+    "toggle_works": true,
+    "open_after_tap": true,
+    "open_after_second_tap": false,
+    "height_expanded": 241
+   },
+   {
+    "text": "Can we run it against staging only?",
+    "toggle_works": true,
+    "open_after_tap": true,
+    "open_after_second_tap": false,
+    "height_expanded": 165
+   },
+   {
+    "text": "When can we actually run this?",
+    "toggle_works": true,
+    "open_after_tap": true,
+    "open_after_second_tap": false,
+    "height_expanded": 190
+   }
+  ],
+  "tablists": [
+   {
+    "label": "Finding surfaces",
+    "tabs": [
+     "Solution",
+     "Reproduction",
+     "Network requests4",
+     "Analysis"
+    ],
+    "scrollable_strip": true,
+    "clicks": [
+     {
+      "k": 0,
+      "selected": "true",
+      "panelId": "mp-solution",
+      "panelVisible": true
+     },
+     {
+      "k": 1,
+      "selected": "true",
+      "panelId": "mp-repro",
+      "panelVisible": true
+     },
+     {
+      "k": 2,
+      "selected": "true",
+      "panelId": "mp-net",
+      "panelVisible": true
+     },
+     {
+      "k": 3,
+      "selected": "true",
+      "panelId": "mp-analysis",
+      "panelVisible": true
+     }
+    ]
+   }
+  ],
+  "rails": [
+   {
+    "kind": "journey-stepper",
+    "stops": 10,
+    "clicks": [
+     {
+      "k": 0,
+      "aria_current": "step"
+     },
+     {
+      "k": 1,
+      "aria_current": "step"
+     },
+     {
+      "k": 2,
+      "aria_current": "step"
+     },
+     {
+      "k": 3,
+      "aria_current": "step"
+     },
+     {
+      "k": 4,
+      "aria_current": "step"
+     },
+     {
+      "k": 5,
+      "error": "Locator.scroll_into_view_if_needed: Timeout 3987ms exceeded.\nCall log:\n  - attempting scroll into view action\n    2 \u00d7 waiting for element to be stable"
+     },
+     {
+      "k": 6,
+      "error": "Locator.scroll_into_view_if_needed: Timeout 3994ms exceeded.\nCall log:\n  - attempting scroll into view action\n    2 \u00d7 waiting for element to be stable"
+     },
+     {
+      "k": 7,
+      "error": "Locator.scroll_into_view_if_needed: Timeout 3991ms exceeded.\nCall log:\n  - attempting scroll into view action\n    2 \u00d7 waiting for element to be stable"
+     },
+     {
+      "k": 8,
+      "error": "Locator.scroll_into_view_if_needed: Timeout 3990ms exceeded.\nCall log:\n  - attempting scroll into view action\n    2 \u00d7 waiting for element to be stable"
+     },
+     {
+      "k": 9,
+      "error": "Locator.scroll_into_view_if_needed: Timeout 3939ms exceeded.\nCall log:\n  - attempting scroll into view action\n    2 \u00d7 waiting for element to be stable"
+     }
+    ]
+   }
+  ],
+  "console": [],
+  "pageerrors": []
+ },
+ {
+  "route": "/report",
+  "details": [],
+  "tablists": [
+   {
+    "label": "F-001 surfaces",
+    "tabs": [
+     "Repro",
+     "Evidence3",
+     "Path",
+     "Solution",
+     "History"
+    ],
+    "scrollable_strip": false,
+    "clicks": [
+     {
+      "k": 0,
+      "selected": "true",
+      "panelId": "mp-repro",
+      "panelVisible": true
+     },
+     {
+      "k": 1,
+      "selected": "true",
+      "panelId": "mp-evidence",
+      "panelVisible": true
+     },
+     {
+      "k": 2,
+      "selected": "true",
+      "panelId": "mp-path",
+      "panelVisible": true
+     },
+     {
+      "k": 3,
+      "selected": "true",
+      "panelId": "mp-solution",
+      "panelVisible": true
+     },
+     {
+      "k": 4,
+      "selected": "true",
+      "panelId": "mp-history",
+      "panelVisible": true
+     }
+    ]
+   },
+   {
+    "label": "F-002 surfaces",
+    "tabs": [
+     "Repro",
+     "Evidence2",
+     "Path",
+     "Solution",
+     "History"
+    ],
+    "scrollable_strip": false,
+    "clicks": [
+     {
+      "k": 0,
+      "selected": "true",
+      "panelId": "mp-repro",
+      "panelVisible": true
+     },
+     {
+      "k": 1,
+      "selected": "true",
+      "panelId": "mp-evidence",
+      "panelVisible": true
+     },
+     {
+      "k": 2,
+      "selected": "true",
+      "panelId": "mp-path",
+      "panelVisible": true
+     },
+     {
+      "k": 3,
+      "selected": "true",
+      "panelId": "mp-solution",
+      "panelVisible": true
+     },
+     {
+      "k": 4,
+      "selected": "true",
+      "panelId": "mp-history",
+      "panelVisible": true
+     }
+    ]
+   },
+   {
+    "label": "F-003 surfaces",
+    "tabs": [
+     "Repro",
+     "Evidence2",
+     "Path",
+     "Solution",
+     "History"
+    ],
+    "scrollable_strip": false,
+    "clicks": [
+     {
+      "k": 0,
+      "selected": "true",
+      "panelId": "mp-repro",
+      "panelVisible": true
+     },
+     {
+      "k": 1,
+      "selected": "true",
+      "panelId": "mp-evidence",
+      "panelVisible": true
+     },
+     {
+      "k": 2,
+      "selected": "true",
+      "panelId": "mp-path",
+      "panelVisible": true
+     },
+     {
+      "k": 3,
+      "selected": "true",
+      "panelId": "mp-solution",
+      "panelVisible": true
+     },
+     {
+      "k": 4,
+      "selected": "true",
+      "panelId": "mp-history",
+      "panelVisible": true
+     }
+    ]
+   },
+   {
+    "label": "F-004 surfaces",
+    "tabs": [
+     "Repro",
+     "Evidence3",
+     "Path",
+     "Solution",
+     "History"
+    ],
+    "scrollable_strip": false,
+    "clicks": [
+     {
+      "k": 0,
+      "selected": "true",
+      "panelId": "mp-repro",
+      "panelVisible": true
+     },
+     {
+      "k": 1,
+      "selected": "true",
+      "panelId": "mp-evidence",
+      "panelVisible": true
+     },
+     {
+      "k": 2,
+      "selected": "true",
+      "panelId": "mp-path",
+      "panelVisible": true
+     },
+     {
+      "k": 3,
+      "selected": "true",
+      "panelId": "mp-solution",
+      "panelVisible": true
+     },
+     {
+      "k": 4,
+      "selected": "true",
+      "panelId": "mp-history",
+      "panelVisible": true
+     }
+    ]
+   },
+   {
+    "label": "F-005 surfaces",
+    "tabs": [
+     "Repro",
+     "Evidence2",
+     "Path",
+     "Solution",
+     "History"
+    ],
+    "scrollable_strip": false,
+    "clicks": [
+     {
+      "k": 0,
+      "selected": "true",
+      "panelId": "mp-repro",
+      "panelVisible": true
+     },
+     {
+      "k": 1,
+      "selected": "true",
+      "panelId": "mp-evidence",
+      "panelVisible": true
+     },
+     {
+      "k": 2,
+      "selected": "true",
+      "panelId": "mp-path",
+      "panelVisible": true
+     },
+     {
+      "k": 3,
+      "selected": "true",
+      "panelId": "mp-solution",
+      "panelVisible": true
+     },
+     {
+      "k": 4,
+      "selected": "true",
+      "panelId": "mp-history",
+      "panelVisible": true
+     }
+    ]
+   }
+  ],
+  "rails": [],
+  "console": [],
+  "pageerrors": []
+ },
+ {
+  "route": "/contact",
+  "details": [],
+  "tablists": [],
+  "rails": [],
+  "console": [],
+  "pageerrors": []
+ },
+ {
+  "route": "/writing/anatomy-of-an-idor",
+  "details": [
+   {
+    "text": "01Are UUIDs a mitigation for IDOR?",
+    "toggle_works": true,
+    "open_after_tap": true,
+    "open_after_second_tap": false,
+    "height_expanded": 266
+   },
+   {
+    "text": "02How do you test for IDOR without reading real customers' data?",
+    "toggle_works": true,
+    "open_after_tap": true,
+    "open_after_second_tap": false,
+    "height_expanded": 293
+   },
+   {
+    "text": "03Is IDOR the same thing as BOLA?",
+    "toggle_works": true,
+    "open_after_tap": true,
+    "open_after_second_tap": false,
+    "height_expanded": 266
+   }
+  ],
+  "tablists": [],
+  "rails": [],
+  "console": [],
+  "pageerrors": []
+ },
+ {
+  "route": "/guides/continuous-pentesting",
+  "details": [
+   {
+    "text": "06 sections+",
+    "toggle_works": true,
+    "open_after_tap": true,
+    "open_after_second_tap": false,
+    "height_expanded": 361
+   },
+   {
+    "text": "01Does continuous pentesting replace compliance-mandated annual tests?",
+    "toggle_works": true,
+    "open_after_tap": true,
+    "open_after_second_tap": false,
+    "height_expanded": 390
+   },
+   {
+    "text": "02Isn't this just a scanner on a schedule?",
+    "toggle_works": true,
+    "open_after_tap": true,
+    "open_after_second_tap": false,
+    "height_expanded": 293
+   },
+   {
+    "text": "03How many findings should we expect per week?",
+    "toggle_works": true,
+    "open_after_tap": true,
+    "open_after_second_tap": false,
+    "height_expanded": 270
+   },
+   {
+    "text": "04Does this work for a team of twenty, or is it for big platforms?",
+    "toggle_works": true,
+    "open_after_tap": true,
+    "open_after_second_tap": false,
+    "height_expanded": 247
+   }
+  ],
+  "tablists": [],
+  "rails": [],
+  "console": [],
+  "pageerrors": []
+ },
+ {
+  "route": "/status",
+  "details": [],
+  "tablists": [],
+  "rails": [],
+  "console": [],
+  "pageerrors": []
+ },
+ {
+  "route": "/security",
+  "details": [
+   {
+    "text": "Where does the agent run from?",
+    "toggle_works": true,
+    "open_after_tap": true,
+    "open_after_second_tap": false,
+    "height_expanded": 263
+   },
+   {
+    "text": "Who can see our findings?",
+    "toggle_works": true,
+    "open_after_tap": true,
+    "open_after_second_tap": false,
+    "height_expanded": 190
+   },
+   {
+    "text": "What if the agent breaks something?",
+    "toggle_works": true,
+    "open_after_tap": true,
+    "open_after_second_tap": false,
+    "height_expanded": 190
+   },
+   {
+    "text": "Why should we trust a pre-launch company?",
+    "toggle_works": true,
+    "open_after_tap": true,
+    "open_after_second_tap": false,
+    "height_expanded": 217
+   }
+  ],
+  "tablists": [],
+  "rails": [],
+  "console": [],
+  "pageerrors": []
+ }
+]

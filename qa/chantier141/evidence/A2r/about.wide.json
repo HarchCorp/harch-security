@@ -1,0 +1,111 @@
+{
+ "route": "/about",
+ "viewport": "wide",
+ "meta": {
+  "status": 200,
+  "console": [],
+  "pageerrors": [],
+  "requestfailed": []
+ },
+ "doc": {
+  "h": 5356,
+  "w": 1920,
+  "title": "About \u2014 Harch Security"
+ },
+ "sections": [
+  {
+   "i": 0,
+   "tag": "section",
+   "y": 65,
+   "h": 636,
+   "w": 1920,
+   "heading": "Security signalsmake more senseunder attack.",
+   "cls": "bg-paper hairline-b relative overflow-hidden"
+  },
+  {
+   "i": 1,
+   "tag": "section",
+   "y": 701,
+   "h": 463,
+   "w": 1920,
+   "heading": null,
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 2,
+   "tag": "section",
+   "y": 1165,
+   "h": 675,
+   "w": 1920,
+   "heading": "The industry answersthe wrong question.We answer the right one.",
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 3,
+   "tag": "section",
+   "y": 1840,
+   "h": 544,
+   "w": 1920,
+   "heading": null,
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 4,
+   "tag": "section",
+   "y": 2383,
+   "h": 990,
+   "w": 1920,
+   "heading": "Four principles.No exceptions.",
+   "cls": "bg-paper-2 hairline-b"
+  },
+  {
+   "i": 5,
+   "tag": "section",
+   "y": 3373,
+   "h": 425,
+   "w": 1920,
+   "heading": null,
+   "cls": "bg-paper"
+  },
+  {
+   "i": 6,
+   "tag": "section",
+   "y": 3798,
+   "h": 390,
+   "w": 1920,
+   "heading": null,
+   "cls": "night bg-night relative overflow-hidden"
+  }
+ ],
+ "geometry": [
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Read the letter",
+   "dx": 66,
+   "dy": 0
+  },
+  {
+   "kind": "font-too-small",
+   "text": "No invented facts \u2014 every line",
+   "fs": 9
+  }
+ ]
+}

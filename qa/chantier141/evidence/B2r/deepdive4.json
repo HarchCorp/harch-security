@@ -1,0 +1,1186 @@
+{
+ "E_btn_detail": {
+  "/": [
+   {
+    "i": 0,
+    "text": "",
+    "visible": false,
+    "inViewport": true,
+    "cls": "lg:hidden flex flex-col items-center justify-center gap-[5px",
+    "aria_exp": "false",
+    "aria_prs": null,
+    "topmost": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "closestMock": false
+   },
+   {
+    "i": 1,
+    "text": "+ show 1 more",
+    "visible": true,
+    "inViewport": false,
+    "cls": "text-left font-mono text-[0.5625rem] text-cream-3 hover:text",
+    "aria_exp": "false",
+    "aria_prs": null,
+    "topmost": null,
+    "x": 63,
+    "y": 1065,
+    "w": 159,
+    "h": 18,
+    "closestMock": true
+   },
+   {
+    "i": 2,
+    "text": "01Map the surface",
+    "visible": true,
+    "inViewport": false,
+    "cls": "relative w-full flex items-center gap-5 sm:gap-7 pl-1 sm:pl-",
+    "aria_exp": "true",
+    "aria_prs": null,
+    "topmost": null,
+    "x": 120,
+    "y": 4528,
+    "w": 620,
+    "h": 72,
+    "closestMock": true
+   },
+   {
+    "i": 3,
+    "text": "02Attack like an adversary",
+    "visible": true,
+    "inViewport": false,
+    "cls": "relative w-full flex items-center gap-5 sm:gap-7 pl-1 sm:pl-",
+    "aria_exp": "false",
+    "aria_prs": null,
+    "topmost": null,
+    "x": 120,
+    "y": 4786,
+    "w": 620,
+    "h": 72,
+    "closestMock": true
+   },
+   {
+    "i": 4,
+    "text": "03Review every merge",
+    "visible": true,
+    "inViewport": false,
+    "cls": "relative w-full flex items-center gap-5 sm:gap-7 pl-1 sm:pl-",
+    "aria_exp": "false",
+    "aria_prs": null,
+    "topmost": null,
+    "x": 120,
+    "y": 4859,
+    "w": 620,
+    "h": 72,
+    "closestMock": true
+   },
+   {
+    "i": 5,
+    "text": "04Trace cloud paths",
+    "visible": true,
+    "inViewport": false,
+    "cls": "relative w-full flex items-center gap-5 sm:gap-7 pl-1 sm:pl-",
+    "aria_exp": "false",
+    "aria_prs": null,
+    "topmost": null,
+    "x": 120,
+    "y": 4932,
+    "w": 620,
+    "h": 72,
+    "closestMock": true
+   },
+   {
+    "i": 6,
+    "text": "05Retest until closed",
+    "visible": true,
+    "inViewport": false,
+    "cls": "relative w-full flex items-center gap-5 sm:gap-7 pl-1 sm:pl-",
+    "aria_exp": "false",
+    "aria_prs": null,
+    "topmost": null,
+    "x": 120,
+    "y": 5005,
+    "w": 620,
+    "h": 72,
+    "closestMock": true
+   }
+  ],
+  "/platform": [
+   {
+    "i": 0,
+    "text": "",
+    "visible": false,
+    "inViewport": true,
+    "cls": "lg:hidden flex flex-col items-center justify-center gap-[5px",
+    "aria_exp": "false",
+    "aria_prs": null,
+    "topmost": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "closestMock": false
+   },
+   {
+    "i": 1,
+    "text": "01Black-box pentestsigns in li",
+    "visible": true,
+    "inViewport": false,
+    "cls": "relative w-full flex items-center gap-4 sm:gap-6 py-5 text-l",
+    "aria_exp": "true",
+    "aria_prs": null,
+    "topmost": null,
+    "x": 120,
+    "y": 1470,
+    "w": 519,
+    "h": 93,
+    "closestMock": true
+   },
+   {
+    "i": 2,
+    "text": "02White-box analysistraces eac",
+    "visible": true,
+    "inViewport": false,
+    "cls": "relative w-full flex items-center gap-4 sm:gap-6 py-5 text-l",
+    "aria_exp": "false",
+    "aria_prs": null,
+    "topmost": null,
+    "x": 120,
+    "y": 1703,
+    "w": 519,
+    "h": 93,
+    "closestMock": true
+   },
+   {
+    "i": 3,
+    "text": "03Continuous code reviewholds ",
+    "visible": true,
+    "inViewport": false,
+    "cls": "relative w-full flex items-center gap-4 sm:gap-6 py-5 text-l",
+    "aria_exp": "false",
+    "aria_prs": null,
+    "topmost": null,
+    "x": 120,
+    "y": 1797,
+    "w": 519,
+    "h": 93,
+    "closestMock": true
+   },
+   {
+    "i": 4,
+    "text": "04Cloud attack pathsone graph,",
+    "visible": true,
+    "inViewport": false,
+    "cls": "relative w-full flex items-center gap-4 sm:gap-6 py-5 text-l",
+    "aria_exp": "false",
+    "aria_prs": null,
+    "topmost": null,
+    "x": 120,
+    "y": 1891,
+    "w": 519,
+    "h": 93,
+    "closestMock": true
+   },
+   {
+    "i": 5,
+    "text": "New 01",
+    "visible": true,
+    "inViewport": false,
+    "cls": "dchip",
+    "aria_exp": null,
+    "aria_prs": "false",
+    "topmost": null,
+    "x": 692,
+    "y": 1609,
+    "w": 55,
+    "h": 26,
+    "closestMock": true
+   },
+   {
+    "i": 6,
+    "text": "Fixed 01",
+    "visible": true,
+    "inViewport": false,
+    "cls": "dchip",
+    "aria_exp": null,
+    "aria_prs": "false",
+    "topmost": null,
+    "x": 749,
+    "y": 1609,
+    "w": 66,
+    "h": 26,
+    "closestMock": true
+   },
+   {
+    "i": 7,
+    "text": "Still there 00",
+    "visible": true,
+    "inViewport": false,
+    "cls": "dchip",
+    "aria_exp": null,
+    "aria_prs": "false",
+    "topmost": null,
+    "x": 817,
+    "y": 1609,
+    "w": 100,
+    "h": 26,
+    "closestMock": true
+   },
+   {
+    "i": 8,
+    "text": "Came back 01",
+    "visible": true,
+    "inViewport": false,
+    "cls": "dchip",
+    "aria_exp": null,
+    "aria_prs": "true",
+    "topmost": null,
+    "x": 919,
+    "y": 1609,
+    "w": 89,
+    "h": 26,
+    "closestMock": true
+   },
+   {
+    "i": 9,
+    "text": "Dropped 02",
+    "visible": true,
+    "inViewport": false,
+    "cls": "dchip",
+    "aria_exp": null,
+    "aria_prs": "false",
+    "topmost": null,
+    "x": 1010,
+    "y": 1609,
+    "w": 77,
+    "h": 26,
+    "closestMock": true
+   }
+  ],
+  "/platform/black-box": [
+   {
+    "i": 0,
+    "text": "",
+    "visible": false,
+    "inViewport": true,
+    "cls": "lg:hidden flex flex-col items-center justify-center gap-[5px",
+    "aria_exp": "false",
+    "aria_prs": null,
+    "topmost": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "closestMock": false
+   },
+   {
+    "i": 1,
+    "text": "+ show 1 more",
+    "visible": true,
+    "inViewport": false,
+    "cls": "text-left font-mono text-[0.5625rem] text-cream-3 hover:text",
+    "aria_exp": "false",
+    "aria_prs": null,
+    "topmost": null,
+    "x": 143,
+    "y": 1003,
+    "w": 159,
+    "h": 18,
+    "closestMock": true
+   },
+   {
+    "i": 2,
+    "text": "New 01",
+    "visible": true,
+    "inViewport": false,
+    "cls": "dchip",
+    "aria_exp": null,
+    "aria_prs": "false",
+    "topmost": null,
+    "x": 449,
+    "y": 2720,
+    "w": 55,
+    "h": 26,
+    "closestMock": true
+   },
+   {
+    "i": 3,
+    "text": "Fixed 01",
+    "visible": true,
+    "inViewport": false,
+    "cls": "dchip",
+    "aria_exp": null,
+    "aria_prs": "false",
+    "topmost": null,
+    "x": 506,
+    "y": 2720,
+    "w": 66,
+    "h": 26,
+    "closestMock": true
+   },
+   {
+    "i": 4,
+    "text": "Still there 00",
+    "visible": true,
+    "inViewport": false,
+    "cls": "dchip",
+    "aria_exp": null,
+    "aria_prs": "false",
+    "topmost": null,
+    "x": 574,
+    "y": 2720,
+    "w": 100,
+    "h": 26,
+    "closestMock": true
+   },
+   {
+    "i": 5,
+    "text": "Came back 01",
+    "visible": true,
+    "inViewport": false,
+    "cls": "dchip",
+    "aria_exp": null,
+    "aria_prs": "true",
+    "topmost": null,
+    "x": 676,
+    "y": 2720,
+    "w": 89,
+    "h": 26,
+    "closestMock": true
+   },
+   {
+    "i": 6,
+    "text": "Dropped 02",
+    "visible": true,
+    "inViewport": false,
+    "cls": "dchip",
+    "aria_exp": null,
+    "aria_prs": "false",
+    "topmost": null,
+    "x": 767,
+    "y": 2720,
+    "w": 77,
+    "h": 26,
+    "closestMock": true
+   },
+   {
+    "i": 7,
+    "text": "checkout.meridian.shopswept to",
+    "visible": true,
+    "inViewport": false,
+    "cls": "w-full flex items-center gap-2.5 px-3 py-2 text-left transit",
+    "aria_exp": null,
+    "aria_prs": "true",
+    "topmost": null,
+    "x": 698,
+    "y": 5059,
+    "w": 600,
+    "h": 50,
+    "closestMock": true
+   },
+   {
+    "i": 8,
+    "text": "api.meridian.shopswept oncetes",
+    "visible": true,
+    "inViewport": false,
+    "cls": "w-full flex items-center gap-2.5 px-3 py-2 text-left transit",
+    "aria_exp": null,
+    "aria_prs": "false",
+    "topmost": null,
+    "x": 698,
+    "y": 5109,
+    "w": 600,
+    "h": 51,
+    "closestMock": true
+   },
+   {
+    "i": 9,
+    "text": "staging.meridian.shopimport su",
+    "visible": true,
+    "inViewport": false,
+    "cls": "w-full flex items-center gap-2.5 px-3 py-2 text-left transit",
+    "aria_exp": null,
+    "aria_prs": "false",
+    "topmost": null,
+    "x": 698,
+    "y": 5160,
+    "w": 600,
+    "h": 51,
+    "closestMock": true
+   },
+   {
+    "i": 10,
+    "text": "internal.meridian.shopout of s",
+    "visible": true,
+    "inViewport": false,
+    "cls": "w-full flex items-center gap-2.5 px-3 py-2 text-left transit",
+    "aria_exp": null,
+    "aria_prs": "false",
+    "topmost": null,
+    "x": 698,
+    "y": 5211,
+    "w": 600,
+    "h": 51,
+    "closestMock": true
+   }
+  ],
+  "/report": [
+   {
+    "i": 0,
+    "text": "",
+    "visible": false,
+    "inViewport": true,
+    "cls": "lg:hidden flex flex-col items-center justify-center gap-[5px",
+    "aria_exp": "false",
+    "aria_prs": null,
+    "topmost": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "closestMock": false
+   },
+   {
+    "i": 1,
+    "text": "all",
+    "visible": true,
+    "inViewport": false,
+    "cls": "dchip",
+    "aria_exp": null,
+    "aria_prs": "true",
+    "topmost": null,
+    "x": 996,
+    "y": 1692,
+    "w": 17,
+    "h": 27,
+    "closestMock": true
+   },
+   {
+    "i": 2,
+    "text": "high",
+    "visible": true,
+    "inViewport": false,
+    "cls": "dchip",
+    "aria_exp": null,
+    "aria_prs": "false",
+    "topmost": null,
+    "x": 1019,
+    "y": 1692,
+    "w": 33,
+    "h": 27,
+    "closestMock": true
+   },
+   {
+    "i": 3,
+    "text": "medium",
+    "visible": true,
+    "inViewport": false,
+    "cls": "dchip",
+    "aria_exp": null,
+    "aria_prs": "false",
+    "topmost": null,
+    "x": 1058,
+    "y": 1692,
+    "w": 63,
+    "h": 27,
+    "closestMock": true
+   },
+   {
+    "i": 4,
+    "text": "low",
+    "visible": true,
+    "inViewport": false,
+    "cls": "dchip",
+    "aria_exp": null,
+    "aria_prs": "false",
+    "topmost": null,
+    "x": 1127,
+    "y": 1692,
+    "w": 26,
+    "h": 27,
+    "closestMock": true
+   },
+   {
+    "i": 5,
+    "text": "all",
+    "visible": true,
+    "inViewport": false,
+    "cls": "dchip",
+    "aria_exp": null,
+    "aria_prs": "true",
+    "topmost": null,
+    "x": 1174,
+    "y": 1692,
+    "w": 17,
+    "h": 27,
+    "closestMock": true
+   },
+   {
+    "i": 6,
+    "text": "open",
+    "visible": true,
+    "inViewport": false,
+    "cls": "dchip",
+    "aria_exp": null,
+    "aria_prs": "false",
+    "topmost": null,
+    "x": 1197,
+    "y": 1692,
+    "w": 39,
+    "h": 27,
+    "closestMock": true
+   },
+   {
+    "i": 7,
+    "text": "fixed",
+    "visible": true,
+    "inViewport": false,
+    "cls": "dchip",
+    "aria_exp": null,
+    "aria_prs": "false",
+    "topmost": null,
+    "x": 1242,
+    "y": 1692,
+    "w": 37,
+    "h": 27,
+    "closestMock": true
+   }
+  ],
+  "/how-it-works": [
+   {
+    "i": 0,
+    "text": "",
+    "visible": false,
+    "inViewport": true,
+    "cls": "lg:hidden flex flex-col items-center justify-center gap-[5px",
+    "aria_exp": "false",
+    "aria_prs": null,
+    "topmost": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "closestMock": false
+   },
+   {
+    "i": 1,
+    "text": "New 01",
+    "visible": true,
+    "inViewport": false,
+    "cls": "dchip",
+    "aria_exp": null,
+    "aria_prs": "false",
+    "topmost": null,
+    "x": 586,
+    "y": 2433,
+    "w": 55,
+    "h": 26,
+    "closestMock": true
+   },
+   {
+    "i": 2,
+    "text": "Fixed 01",
+    "visible": true,
+    "inViewport": false,
+    "cls": "dchip",
+    "aria_exp": null,
+    "aria_prs": "false",
+    "topmost": null,
+    "x": 643,
+    "y": 2433,
+    "w": 66,
+    "h": 26,
+    "closestMock": true
+   },
+   {
+    "i": 3,
+    "text": "Still there 00",
+    "visible": true,
+    "inViewport": false,
+    "cls": "dchip",
+    "aria_exp": null,
+    "aria_prs": "false",
+    "topmost": null,
+    "x": 711,
+    "y": 2433,
+    "w": 100,
+    "h": 26,
+    "closestMock": true
+   },
+   {
+    "i": 4,
+    "text": "Came back 01",
+    "visible": true,
+    "inViewport": false,
+    "cls": "dchip",
+    "aria_exp": null,
+    "aria_prs": "true",
+    "topmost": null,
+    "x": 813,
+    "y": 2433,
+    "w": 89,
+    "h": 26,
+    "closestMock": true
+   },
+   {
+    "i": 5,
+    "text": "Dropped 02",
+    "visible": true,
+    "inViewport": false,
+    "cls": "dchip",
+    "aria_exp": null,
+    "aria_prs": "false",
+    "topmost": null,
+    "x": 904,
+    "y": 2433,
+    "w": 77,
+    "h": 26,
+    "closestMock": true
+   },
+   {
+    "i": 6,
+    "text": "d01connect + map",
+    "visible": true,
+    "inViewport": false,
+    "cls": "relative px-2 sm:px-3 py-2.5 text-left border-l transition-c",
+    "aria_exp": null,
+    "aria_prs": "true",
+    "topmost": null,
+    "x": 121,
+    "y": 5193,
+    "w": 240,
+    "h": 52,
+    "closestMock": true
+   },
+   {
+    "i": 7,
+    "text": "d03first proofs land",
+    "visible": true,
+    "inViewport": false,
+    "cls": "relative px-2 sm:px-3 py-2.5 text-left border-l transition-c",
+    "aria_exp": null,
+    "aria_prs": "false",
+    "topmost": null,
+    "x": 361,
+    "y": 5193,
+    "w": 240,
+    "h": 52,
+    "closestMock": true
+   },
+   {
+    "i": 8,
+    "text": "d12fixes arrive",
+    "visible": true,
+    "inViewport": false,
+    "cls": "relative px-2 sm:px-3 py-2.5 text-left border-l transition-c",
+    "aria_exp": null,
+    "aria_prs": "false",
+    "topmost": null,
+    "x": 600,
+    "y": 5193,
+    "w": 240,
+    "h": 52,
+    "closestMock": true
+   },
+   {
+    "i": 9,
+    "text": "d21the queue drains",
+    "visible": true,
+    "inViewport": false,
+    "cls": "relative px-2 sm:px-3 py-2.5 text-left border-l transition-c",
+    "aria_exp": null,
+    "aria_prs": "false",
+    "topmost": null,
+    "x": 840,
+    "y": 5193,
+    "w": 240,
+    "h": 52,
+    "closestMock": true
+   },
+   {
+    "i": 10,
+    "text": "d68today \u2014 the run keeps watch",
+    "visible": true,
+    "inViewport": false,
+    "cls": "relative px-2 sm:px-3 py-2.5 text-left border-l transition-c",
+    "aria_exp": null,
+    "aria_prs": "false",
+    "topmost": null,
+    "x": 1079,
+    "y": 5193,
+    "w": 240,
+    "h": 52,
+    "closestMock": true
+   }
+  ],
+  "/solutions/enterprise": [
+   {
+    "i": 0,
+    "text": "",
+    "visible": false,
+    "inViewport": true,
+    "cls": "lg:hidden flex flex-col items-center justify-center gap-[5px",
+    "aria_exp": "false",
+    "aria_prs": null,
+    "topmost": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "closestMock": false
+   },
+   {
+    "i": 1,
+    "text": "Checkout2 findings61 endpoints",
+    "visible": true,
+    "inViewport": false,
+    "cls": "relative text-left border rounded-[3px] px-3.5 py-3 transiti",
+    "aria_exp": null,
+    "aria_prs": "true",
+    "topmost": null,
+    "x": 141,
+    "y": 4414,
+    "w": 260,
+    "h": 103,
+    "closestMock": true
+   },
+   {
+    "i": 2,
+    "text": "Billing1 finding44 endpoints \u00b7",
+    "visible": true,
+    "inViewport": false,
+    "cls": "relative text-left border rounded-[3px] px-3.5 py-3 transiti",
+    "aria_exp": null,
+    "aria_prs": "false",
+    "topmost": null,
+    "x": 411,
+    "y": 4414,
+    "w": 260,
+    "h": 103,
+    "closestMock": true
+   },
+   {
+    "i": 3,
+    "text": "Identity1 finding27 endpoints ",
+    "visible": true,
+    "inViewport": false,
+    "cls": "relative text-left border rounded-[3px] px-3.5 py-3 transiti",
+    "aria_exp": null,
+    "aria_prs": "false",
+    "topmost": null,
+    "x": 141,
+    "y": 4527,
+    "w": 260,
+    "h": 103,
+    "closestMock": true
+   },
+   {
+    "i": 4,
+    "text": "Data platform1 finding12 endpo",
+    "visible": true,
+    "inViewport": false,
+    "cls": "relative text-left border rounded-[3px] px-3.5 py-3 transiti",
+    "aria_exp": null,
+    "aria_prs": "false",
+    "topmost": null,
+    "x": 411,
+    "y": 4527,
+    "w": 260,
+    "h": 103,
+    "closestMock": true
+   },
+   {
+    "i": 5,
+    "text": "Mobileno findings70 endpoints ",
+    "visible": true,
+    "inViewport": false,
+    "cls": "relative text-left border rounded-[3px] px-3.5 py-3 transiti",
+    "aria_exp": null,
+    "aria_prs": "false",
+    "topmost": null,
+    "x": 141,
+    "y": 4640,
+    "w": 529,
+    "h": 103,
+    "closestMock": true
+   }
+  ]
+ },
+ "F_wizard_dom": {
+  "buttons": [
+   {
+    "t": "New 01",
+    "aria_exp": null,
+    "aria_dis": null,
+    "dis": false,
+    "x": 449,
+    "y": 2720
+   },
+   {
+    "t": "Fixed 01",
+    "aria_exp": null,
+    "aria_dis": null,
+    "dis": false,
+    "x": 506,
+    "y": 2720
+   },
+   {
+    "t": "Still there 00",
+    "aria_exp": null,
+    "aria_dis": null,
+    "dis": false,
+    "x": 574,
+    "y": 2720
+   },
+   {
+    "t": "Came back 01",
+    "aria_exp": null,
+    "aria_dis": null,
+    "dis": false,
+    "x": 676,
+    "y": 2720
+   },
+   {
+    "t": "Dropped 02",
+    "aria_exp": null,
+    "aria_dis": null,
+    "dis": false,
+    "x": 767,
+    "y": 2720
+   },
+   {
+    "t": "Solution",
+    "aria_exp": null,
+    "aria_dis": null,
+    "dis": false,
+    "x": 443,
+    "y": 2780
+   },
+   {
+    "t": "Reproduction",
+    "aria_exp": null,
+    "aria_dis": null,
+    "dis": false,
+    "x": 533,
+    "y": 2780
+   },
+   {
+    "t": "Network requests4",
+    "aria_exp": null,
+    "aria_dis": null,
+    "dis": false,
+    "x": 655,
+    "y": 2780
+   },
+   {
+    "t": "Analysis",
+    "aria_exp": null,
+    "aria_dis": null,
+    "dis": false,
+    "x": 818,
+    "y": 2780
+   }
+  ],
+  "stepMarkers": [
+   {
+    "t": "01",
+    "x": 482,
+    "y": 2725,
+    "opacity": "1",
+    "cls": ""
+   },
+   {
+    "t": "01",
+    "x": 550,
+    "y": 2725,
+    "opacity": "1",
+    "cls": ""
+   },
+   {
+    "t": "01",
+    "x": 744,
+    "y": 2725,
+    "opacity": "1",
+    "cls": ""
+   },
+   {
+    "t": "02",
+    "x": 823,
+    "y": 2725,
+    "opacity": "1",
+    "cls": ""
+   },
+   {
+    "t": "01",
+    "x": 449,
+    "y": 2859,
+    "opacity": "1",
+    "cls": "font-mono text-[0.625rem] text-acid-nigh"
+   },
+   {
+    "t": "02",
+    "x": 449,
+    "y": 2890,
+    "opacity": "1",
+    "cls": "font-mono text-[0.625rem] text-acid-nigh"
+   },
+   {
+    "t": "03",
+    "x": 449,
+    "y": 2921,
+    "opacity": "1",
+    "cls": "font-mono text-[0.625rem] text-acid-nigh"
+   }
+  ],
+  "secText": "The attack run. |  | Then it attacks \u2014 like a user first, then past the user. Every candidate is replayed end to end inside the harness; the one that survives becomes a case file: severity, a reproduction a human can follow step by step, and the proof attached"
+ },
+ "F_wizard_states": [
+  {
+   "markers": [
+    {
+     "t": "01",
+     "x": 482,
+     "y": 2725,
+     "opacity": "1",
+     "cls": ""
+    },
+    {
+     "t": "01",
+     "x": 550,
+     "y": 2725,
+     "opacity": "1",
+     "cls": ""
+    },
+    {
+     "t": "01",
+     "x": 744,
+     "y": 2725,
+     "opacity": "1",
+     "cls": ""
+    },
+    {
+     "t": "02",
+     "x": 823,
+     "y": 2725,
+     "opacity": "1",
+     "cls": ""
+    },
+    {
+     "t": "01",
+     "x": 449,
+     "y": 2859,
+     "opacity": "1",
+     "cls": "font-mono text-[0.625rem] text-acid-nigh"
+    },
+    {
+     "t": "02",
+     "x": 449,
+     "y": 2890,
+     "opacity": "1",
+     "cls": "font-mono text-[0.625rem] text-acid-nigh"
+    },
+    {
+     "t": "03",
+     "x": 449,
+     "y": 2921,
+     "opacity": "1",
+     "cls": "font-mono text-[0.625rem] text-acid-nigh"
+    }
+   ],
+   "head": "The attack run. |  | Then it attacks \u2014 like a user first, then past the user. Every candidate is rep"
+  },
+  {
+   "markers": [
+    {
+     "t": "01",
+     "x": 482,
+     "y": -2154,
+     "opacity": "1",
+     "cls": ""
+    },
+    {
+     "t": "01",
+     "x": 550,
+     "y": -2154,
+     "opacity": "1",
+     "cls": ""
+    },
+    {
+     "t": "01",
+     "x": 744,
+     "y": -2154,
+     "opacity": "1",
+     "cls": ""
+    },
+    {
+     "t": "02",
+     "x": 823,
+     "y": -2154,
+     "opacity": "1",
+     "cls": ""
+    },
+    {
+     "t": "01",
+     "x": 449,
+     "y": -2020,
+     "opacity": "1",
+     "cls": "font-mono text-[0.625rem] text-acid-nigh"
+    },
+    {
+     "t": "02",
+     "x": 449,
+     "y": -1989,
+     "opacity": "1",
+     "cls": "font-mono text-[0.625rem] text-acid-nigh"
+    },
+    {
+     "t": "03",
+     "x": 449,
+     "y": -1958,
+     "opacity": "1",
+     "cls": "font-mono text-[0.625rem] text-acid-nigh"
+    }
+   ],
+   "head": "The attack run. |  | Then it attacks \u2014 like a user first, then past the user. Every candidate is rep"
+  },
+  {
+   "markers": [
+    {
+     "t": "01",
+     "x": 482,
+     "y": -2154,
+     "opacity": "1",
+     "cls": ""
+    },
+    {
+     "t": "01",
+     "x": 550,
+     "y": -2154,
+     "opacity": "1",
+     "cls": ""
+    },
+    {
+     "t": "01",
+     "x": 744,
+     "y": -2154,
+     "opacity": "1",
+     "cls": ""
+    },
+    {
+     "t": "02",
+     "x": 823,
+     "y": -2154,
+     "opacity": "1",
+     "cls": ""
+    },
+    {
+     "t": "01",
+     "x": 449,
+     "y": -2020,
+     "opacity": "1",
+     "cls": "font-mono text-[0.625rem] text-acid-nigh"
+    },
+    {
+     "t": "02",
+     "x": 449,
+     "y": -1989,
+     "opacity": "1",
+     "cls": "font-mono text-[0.625rem] text-acid-nigh"
+    },
+    {
+     "t": "03",
+     "x": 449,
+     "y": -1958,
+     "opacity": "1",
+     "cls": "font-mono text-[0.625rem] text-acid-nigh"
+    }
+   ],
+   "head": "The attack run. |  | Then it attacks \u2014 like a user first, then past the user. Every candidate is rep"
+  },
+  {
+   "markers": [
+    {
+     "t": "01",
+     "x": 482,
+     "y": -2154,
+     "opacity": "1",
+     "cls": ""
+    },
+    {
+     "t": "01",
+     "x": 550,
+     "y": -2154,
+     "opacity": "1",
+     "cls": ""
+    },
+    {
+     "t": "01",
+     "x": 744,
+     "y": -2154,
+     "opacity": "1",
+     "cls": ""
+    },
+    {
+     "t": "02",
+     "x": 823,
+     "y": -2154,
+     "opacity": "1",
+     "cls": ""
+    },
+    {
+     "t": "01",
+     "x": 449,
+     "y": -2020,
+     "opacity": "1",
+     "cls": "font-mono text-[0.625rem] text-acid-nigh"
+    },
+    {
+     "t": "02",
+     "x": 449,
+     "y": -1989,
+     "opacity": "1",
+     "cls": "font-mono text-[0.625rem] text-acid-nigh"
+    },
+    {
+     "t": "03",
+     "x": 449,
+     "y": -1958,
+     "opacity": "1",
+     "cls": "font-mono text-[0.625rem] text-acid-nigh"
+    }
+   ],
+   "head": "The attack run. |  | Then it attacks \u2014 like a user first, then past the user. Every candidate is rep"
+  },
+  {
+   "next_gone": true
+  }
+ ],
+ "G_wb_tabs": [
+  {
+   "t": "Report3",
+   "tabindex": 0,
+   "rect": [
+    601,
+    497,
+    85,
+    35
+   ]
+  },
+  {
+   "t": "Trace",
+   "tabindex": -1,
+   "rect": [
+    688,
+    497,
+    66,
+    35
+   ]
+  }
+ ],
+ "G_tab_reached_after_n_tabs": {
+  "tabsPressed": null,
+  "text": "Report3"
+ }
+}

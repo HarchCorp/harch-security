@@ -1,0 +1,211 @@
+{
+ "ent_small": [
+  {
+   "fs": 8.5,
+   "t": "in writing",
+   "cls": "[object SVGAnimatedString]",
+   "x": 213,
+   "y": 1385,
+   "section": "The estate re-enters the map one hop at "
+  },
+  {
+   "fs": 8.5,
+   "t": "read-only",
+   "cls": "[object SVGAnimatedString]",
+   "x": 454,
+   "y": 1385,
+   "section": "The estate re-enters the map one hop at "
+  },
+  {
+   "fs": 8.5,
+   "t": "live policy",
+   "cls": "[object SVGAnimatedString]",
+   "x": 684,
+   "y": 1385,
+   "section": "The estate re-enters the map one hop at "
+  },
+  {
+   "fs": 8.5,
+   "t": "ranked, multi-hop",
+   "cls": "[object SVGAnimatedString]",
+   "x": 902,
+   "y": 1385,
+   "section": "The estate re-enters the map one hop at "
+  },
+  {
+   "fs": 8.5,
+   "t": "verified hop by hop",
+   "cls": "[object SVGAnimatedString]",
+   "x": 1132,
+   "y": 1385,
+   "section": "The estate re-enters the map one hop at "
+  },
+  {
+   "fs": 8.5,
+   "t": "in writing",
+   "cls": "[object SVGAnimatedString]",
+   "x": 0,
+   "y": 0,
+   "section": "The estate re-enters the map one hop at "
+  },
+  {
+   "fs": 8.5,
+   "t": "read-only",
+   "cls": "[object SVGAnimatedString]",
+   "x": 0,
+   "y": 0,
+   "section": "The estate re-enters the map one hop at "
+  },
+  {
+   "fs": 8.5,
+   "t": "live policy",
+   "cls": "[object SVGAnimatedString]",
+   "x": 0,
+   "y": 0,
+   "section": "The estate re-enters the map one hop at "
+  },
+  {
+   "fs": 8.5,
+   "t": "ranked, multi-hop",
+   "cls": "[object SVGAnimatedString]",
+   "x": 0,
+   "y": 0,
+   "section": "The estate re-enters the map one hop at "
+  },
+  {
+   "fs": 8.5,
+   "t": "verified hop by hop",
+   "cls": "[object SVGAnimatedString]",
+   "x": 0,
+   "y": 0,
+   "section": "The estate re-enters the map one hop at "
+  },
+  {
+   "fs": 8,
+   "t": "endpoints",
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea",
+   "x": 135,
+   "y": 4368,
+   "section": "Nobody can draw it anymore.So the run dr"
+  },
+  {
+   "fs": 8,
+   "t": "flows",
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea",
+   "x": 335,
+   "y": 4368,
+   "section": "Nobody can draw it anymore.So the run dr"
+  },
+  {
+   "fs": 8,
+   "t": "repos watched",
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea",
+   "x": 535,
+   "y": 4368,
+   "section": "Nobody can draw it anymore.So the run dr"
+  },
+  {
+   "fs": 8,
+   "t": "cloud accounts",
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea",
+   "x": 734,
+   "y": 4368,
+   "section": "Nobody can draw it anymore.So the run dr"
+  },
+  {
+   "fs": 8,
+   "t": "findings",
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea",
+   "x": 934,
+   "y": 4368,
+   "section": "Nobody can draw it anymore.So the run dr"
+  },
+  {
+   "fs": 8,
+   "t": "units",
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea",
+   "x": 1134,
+   "y": 4368,
+   "section": "Nobody can draw it anymore.So the run dr"
+  }
+ ],
+ "loop_rows_closed": [
+  {
+   "text": "01Map the surface",
+   "expanded": "true",
+   "paddingLeft": "8px",
+   "x": 120,
+   "w": 620
+  },
+  {
+   "text": "02Attack like an adversary",
+   "expanded": "false",
+   "paddingLeft": "8px",
+   "x": 120,
+   "w": 620
+  },
+  {
+   "text": "03Review every merge",
+   "expanded": "false",
+   "paddingLeft": "8px",
+   "x": 120,
+   "w": 620
+  },
+  {
+   "text": "04Trace cloud paths",
+   "expanded": "false",
+   "paddingLeft": "8px",
+   "x": 120,
+   "w": 620
+  },
+  {
+   "text": "05Retest until closed",
+   "expanded": "false",
+   "paddingLeft": "8px",
+   "x": 120,
+   "w": 620
+  }
+ ],
+ "loop_rows_open": [
+  {
+   "text": "01Map the surface",
+   "expanded": "true",
+   "paddingLeft": "8px",
+   "x": 120,
+   "w": 620
+  },
+  {
+   "text": "02Attack like an adversary",
+   "expanded": "false",
+   "paddingLeft": "8px",
+   "x": 120,
+   "w": 620
+  },
+  {
+   "text": "03Review every merge",
+   "expanded": "false",
+   "paddingLeft": "8px",
+   "x": 120,
+   "w": 620
+  },
+  {
+   "text": "04Trace cloud paths",
+   "expanded": "false",
+   "paddingLeft": "8px",
+   "x": 120,
+   "w": 620
+  },
+  {
+   "text": "05Retest until closed",
+   "expanded": "false",
+   "paddingLeft": "8px",
+   "x": 120,
+   "w": 620
+  }
+ ],
+ "loop_body": {
+  "pl": "0px",
+  "ml": "0px",
+  "x": 0
+ }
+}

@@ -1,0 +1,3085 @@
+{
+ "route": "/",
+ "viewport": "desktop",
+ "status": 200,
+ "issues": [
+  {
+   "kind": "text-overlap-text",
+   "a": "demo",
+   "b": "IDOR on /api/orgs/:id/members",
+   "rect": [
+    1336,
+    588,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Surface",
+   "b": "Ranked by reach, not by count",
+   "rect": [
+    71,
+    737,
+    49,
+    13
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "An HarchCorp company \u2014 pilot cohort ",
+   "decor": "canvas",
+   "rect": [
+    583,
+    189,
+    302,
+    19
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Prove your security",
+   "decor": "canvas",
+   "rect": [
+    320,
+    232,
+    800,
+    70
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "the way an attacker would.",
+   "decor": "canvas",
+   "rect": [
+    320,
+    302,
+    800,
+    70
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Autonomous offensive agents attack y",
+   "decor": "canvas",
+   "rect": [
+    464,
+    392,
+    512,
+    53
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Harch console",
+   "decor": "canvas",
+   "rect": [
+    113,
+    589,
+    105,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "demo",
+   "decor": "canvas",
+   "rect": [
+    1336,
+    588,
+    37,
+    20
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Meridian",
+   "decor": "canvas",
+   "rect": [
+    67,
+    636,
+    61,
+    16
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "demo",
+   "decor": "canvas",
+   "rect": [
+    185,
+    635,
+    33,
+    17
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Overview",
+   "decor": "canvas",
+   "rect": [
+    71,
+    671,
+    56,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Kill chain",
+   "decor": "canvas",
+   "rect": [
+    71,
+    704,
+    70,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Surface",
+   "decor": "canvas",
+   "rect": [
+    71,
+    737,
+    49,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Findings",
+   "decor": "canvas",
+   "rect": [
+    71,
+    770,
+    56,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Code",
+   "decor": "canvas",
+   "rect": [
+    71,
+    803,
+    28,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Cloud",
+   "decor": "canvas",
+   "rect": [
+    71,
+    837,
+    35,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Scope",
+   "decor": "canvas",
+   "rect": [
+    71,
+    870,
+    35,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Good afternoon",
+   "decor": "canvas",
+   "rect": [
+    255,
+    635,
+    281,
+    28
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Thursday \u00b7 Meridian \u2014 last swept 2h ",
+   "decor": "canvas",
+   "rect": [
+    255,
+    667,
+    281,
+    16
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "live",
+   "decor": "canvas",
+   "rect": [
+    1332,
+    662,
+    37,
+    20
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "linked",
+   "decor": "canvas",
+   "rect": [
+    270,
+    726,
+    50,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "The tracker is connected. The 02 ope",
+   "decor": "canvas",
+   "rect": [
+    332,
+    727,
+    802,
+    15
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "review and file",
+   "decor": "canvas",
+   "rect": [
+    1147,
+    721,
+    105,
+    28
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "don't offer again",
+   "decor": "canvas",
+   "rect": [
+    1260,
+    728,
+    94,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Open findings",
+   "decor": "canvas",
+   "rect": [
+    255,
+    776,
+    184,
+    16
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "02",
+   "decor": "canvas",
+   "rect": [
+    255,
+    793,
+    45,
+    46
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "across 05 assets",
+   "decor": "canvas",
+   "rect": [
+    313,
+    817,
+    126,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "\u2193 12 closed / 30 days",
+   "decor": "canvas",
+   "rect": [
+    785,
+    818,
+    126,
+    16
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Medium 00 \u00b7 Low 00",
+   "decor": "canvas",
+   "rect": [
+    414,
+    862,
+    103,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "\u2014 closes 02",
+   "decor": "canvas",
+   "rect": [
+    1050,
+    777,
+    81,
+    13
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "IDOR on /api/v1/orders/:id",
+   "decor": "canvas",
+   "rect": [
+    968,
+    813,
+    182,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "any session reads any tenant's order",
+   "decor": "canvas",
+   "rect": [
+    968,
+    833,
+    182,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Exports bucket grants public read",
+   "decor": "canvas",
+   "rect": [
+    968,
+    896,
+    231,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "8.2",
+   "decor": "canvas",
+   "rect": [
+    1117,
+    550,
+    24,
+    16
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Finding \u2014 reproduced",
+   "decor": "canvas",
+   "rect": [
+    1165,
+    542,
+    178,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "IDOR on /api/orgs/:id/members",
+   "decor": "canvas",
+   "rect": [
+    1165,
+    562,
+    178,
+    36
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Any session reads any tenant \u2014 repla",
+   "decor": "canvas",
+   "rect": [
+    1165,
+    604,
+    178,
+    29
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Open findings",
+   "decor": "canvas",
+   "rect": [
+    21,
+    660,
+    184,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "14",
+   "decor": "canvas",
+   "rect": [
+    21,
+    680,
+    31,
+    28
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "\u2193 37 \u00b7 30 days",
+   "decor": "canvas",
+   "rect": [
+    60,
+    692,
+    84,
+    16
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Ranked by reach, not by count",
+   "decor": "canvas",
+   "rect": [
+    21,
+    736,
+    184,
+    15
+   ]
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Black-boxYour live app, ",
+   "dx": 0,
+   "dy": -47
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Black-boxYour live app, ",
+   "dx": 184,
+   "dy": 187
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "White-boxYour code, read",
+   "dx": 0,
+   "dy": -47
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "White-boxYour code, read",
+   "dx": 184,
+   "dy": 187
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "PR reviewEvery pull requ",
+   "dx": 0,
+   "dy": -47
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "PR reviewEvery pull requ",
+   "dx": 184,
+   "dy": 187
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "01Map the surface",
+   "dx": 304,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "02Attack like an adversa",
+   "dx": 304,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "03Review every merge",
+   "dx": 304,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "04Trace cloud paths",
+   "dx": 304,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "05Retest until closed",
+   "dx": 304,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Read the letter",
+   "dx": 68,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "IDOR / ACCESS CONTROLAna",
+   "dx": 168,
+   "dy": 32
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "SSRF / CLOUD DOORSSSRF: ",
+   "dx": 167,
+   "dy": 32
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "SUPPLY CHAIN / PACKAGESD",
+   "dx": 167,
+   "dy": 32
+  },
+  {
+   "kind": "font-too-small",
+   "text": "demo",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "demo",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "05",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "02",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "12",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "03",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "live",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "linked",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "review and file",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "don't offer again",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Medium 00 \u00b7 Low 00",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "any session reads any tenant's",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "CVSS",
+   "fs": 6.5
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Finding \u2014 reproduced",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Any session reads any tenant \u2014",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Open findings",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Ranked by reach, not by count",
+   "fs": 9
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Surface",
+   "b": "Ranked by reach, not by count",
+   "rect": [
+    71,
+    737,
+    49,
+    11
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "In flight \u2014 02",
+   "decor": "canvas",
+   "rect": [
+    63,
+    914,
+    159,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "checkout-web",
+   "decor": "canvas",
+   "rect": [
+    74,
+    946,
+    72,
+    16
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "attacking",
+   "decor": "canvas",
+   "rect": [
+    74,
+    977,
+    45,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "retest \u00b7 IDOR orders",
+   "decor": "canvas",
+   "rect": [
+    74,
+    1015,
+    137,
+    16
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Inventory",
+   "decor": "canvas",
+   "rect": [
+    63,
+    1100,
+    159,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Domains",
+   "decor": "canvas",
+   "rect": [
+    63,
+    1122,
+    42,
+    20
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Repositories",
+   "decor": "canvas",
+   "rect": [
+    63,
+    1142,
+    72,
+    20
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Cloud accounts",
+   "decor": "canvas",
+   "rect": [
+    63,
+    1162,
+    84,
+    20
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Ask the agent",
+   "decor": "canvas",
+   "rect": [
+    74,
+    1228,
+    78,
+    16
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "\u2318J",
+   "decor": "canvas",
+   "rect": [
+    191,
+    1228,
+    20,
+    16
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "IDOR found",
+   "decor": "canvas",
+   "rect": [
+    553,
+    918,
+    110,
+    23
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "30 days ago",
+   "decor": "canvas",
+   "rect": [
+    255,
+    1003,
+    63,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "14 open",
+   "decor": "canvas",
+   "rect": [
+    566,
+    1003,
+    40,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "today \u00b7 02",
+   "decor": "canvas",
+   "rect": [
+    854,
+    1003,
+    57,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "214 endpoints",
+   "decor": "canvas",
+   "rect": [
+    255,
+    1034,
+    88,
+    24
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "03 flows walked",
+   "decor": "canvas",
+   "rect": [
+    349,
+    1034,
+    100,
+    24
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "04 repos watched",
+   "decor": "canvas",
+   "rect": [
+    455,
+    1034,
+    106,
+    24
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "03 cloud accounts",
+   "decor": "canvas",
+   "rect": [
+    567,
+    1034,
+    111,
+    24
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "reachable via the deploy role",
+   "decor": "canvas",
+   "rect": [
+    968,
+    915,
+    231,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "coupon applied twice at checkout",
+   "decor": "canvas",
+   "rect": [
+    968,
+    978,
+    224,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "dropped",
+   "decor": "canvas",
+   "rect": [
+    1307,
+    979,
+    49,
+    17
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "The coupon never reproduced \u2014 droppe",
+   "decor": "canvas",
+   "rect": [
+    931,
+    1017,
+    438,
+    15
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Ranked by reach, not by count",
+   "decor": "canvas",
+   "rect": [
+    21,
+    734,
+    184,
+    15
+   ]
+  },
+  {
+   "kind": "font-too-small",
+   "text": "In flight \u2014 02",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "attacking",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Inventory",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "\u2318J",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "IDOR found",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "30 days ago",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "14 open",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "today \u00b7 02",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "214 endpoints",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "03 flows walked",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "04 repos watched",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "03 cloud accounts",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "reachable via the deploy role",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "dropped",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "The coupon never reproduced \u2014 ",
+   "fs": 9
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "DIV",
+   "b": "SPAN",
+   "rect": [
+    121,
+    1685,
+    14,
+    14
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "An isometric cube with a dark ",
+   "rect": [
+    121,
+    1685,
+    382,
+    382
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "ellipse",
+   "rect": [
+    121,
+    1685,
+    235,
+    44
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "line",
+   "rect": [
+    121,
+    1685,
+    95,
+    96
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "rect",
+   "rect": [
+    121,
+    1685,
+    16,
+    16
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "polygon",
+   "rect": [
+    121,
+    1685,
+    187,
+    96
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "polygon",
+   "rect": [
+    121,
+    1685,
+    223,
+    111
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "polygon",
+   "rect": [
+    121,
+    1685,
+    111,
+    167
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "g",
+   "rect": [
+    121,
+    1685,
+    223,
+    111
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "g",
+   "rect": [
+    121,
+    1685,
+    111,
+    175
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "polygon",
+   "rect": [
+    121,
+    1685,
+    80,
+    56
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "rect",
+   "rect": [
+    121,
+    1685,
+    36,
+    56
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "rect",
+   "rect": [
+    121,
+    1685,
+    34,
+    34
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "SPAN",
+   "rect": [
+    121,
+    1685,
+    14,
+    14
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "rect",
+   "b": "An isometric cube with a dark ",
+   "rect": [
+    137,
+    1701,
+    350,
+    350
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "rect",
+   "b": "ellipse",
+   "rect": [
+    137,
+    1701,
+    235,
+    44
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "rect",
+   "b": "line",
+   "rect": [
+    137,
+    1701,
+    95,
+    96
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "rect",
+   "b": "rect",
+   "rect": [
+    137,
+    1701,
+    16,
+    16
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "rect",
+   "b": "polygon",
+   "rect": [
+    137,
+    1701,
+    187,
+    96
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "rect",
+   "b": "polygon",
+   "rect": [
+    137,
+    1701,
+    223,
+    111
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "rect",
+   "b": "polygon",
+   "rect": [
+    137,
+    1701,
+    111,
+    167
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "rect",
+   "b": "g",
+   "rect": [
+    137,
+    1701,
+    223,
+    111
+   ]
+  },
+  {
+   "kind": "font-too-small",
+   "text": "swept 2h ago",
+   "fs": 9.5
+  },
+  {
+   "kind": "font-too-small",
+   "text": "served by ECS checkout-7f3b",
+   "fs": 9.5
+  },
+  {
+   "kind": "font-too-small",
+   "text": "readable across tenants",
+   "fs": 9.5
+  },
+  {
+   "kind": "font-too-small",
+   "text": "target",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "entry",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "credentials",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "advancing on its own \u2014 click a",
+   "fs": 9
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Runs are triggered by change \u2014 a deploy,",
+   "b": "03",
+   "rect": [
+    120,
+    4845,
+    16,
+    21
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Runs are triggered by change \u2014 a deploy,",
+   "b": "Review every merge",
+   "rect": [
+    120,
+    4845,
+    524,
+    32
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Runs are triggered by change \u2014 a deploy,",
+   "b": "The same offensive rules that drive pent",
+   "rect": [
+    120,
+    4845,
+    576,
+    20
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "browser",
+   "b": "The same offensive rules that drive pent",
+   "rect": [
+    188,
+    4938,
+    54,
+    22
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "browser",
+   "b": "Trace cloud paths",
+   "rect": [
+    188,
+    4938,
+    54,
+    22
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "api client",
+   "b": "The same offensive rules that drive pent",
+   "rect": [
+    248,
+    4938,
+    71,
+    22
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "api client",
+   "b": "Trace cloud paths",
+   "rect": [
+    248,
+    4938,
+    71,
+    22
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "session pool",
+   "b": "The same offensive rules that drive pent",
+   "rect": [
+    325,
+    4938,
+    83,
+    22
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "session pool",
+   "b": "Trace cloud paths",
+   "rect": [
+    325,
+    4938,
+    83,
+    22
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "replayer",
+   "b": "The same offensive rules that drive pent",
+   "rect": [
+    414,
+    4938,
+    60,
+    22
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "replayer",
+   "b": "Trace cloud paths",
+   "rect": [
+    414,
+    4938,
+    60,
+    22
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "reproduced with proof",
+   "b": "The same offensive rules that drive pent",
+   "rect": [
+    188,
+    4978,
+    183,
+    8
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "reproduced with proof",
+   "b": "github",
+   "rect": [
+    188,
+    4978,
+    48,
+    19
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "reproduced with proof",
+   "b": "gitlab",
+   "rect": [
+    188,
+    4978,
+    48,
+    19
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "reproduced with proof",
+   "b": "bitbucket",
+   "rect": [
+    188,
+    4978,
+    65,
+    19
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "reproduced with proof",
+   "b": "Cloud findings are joined into multi-hop",
+   "rect": [
+    188,
+    4978,
+    183,
+    15
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "The same offensive rules that drive pent",
+   "b": "04",
+   "rect": [
+    120,
+    4918,
+    16,
+    21
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "The same offensive rules that drive pent",
+   "b": "Trace cloud paths",
+   "rect": [
+    120,
+    4918,
+    524,
+    32
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "github",
+   "b": "Cloud findings are joined into multi-hop",
+   "rect": [
+    188,
+    4987,
+    48,
+    18
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "gitlab",
+   "b": "Cloud findings are joined into multi-hop",
+   "rect": [
+    242,
+    4987,
+    48,
+    18
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "bitbucket",
+   "b": "Cloud findings are joined into multi-hop",
+   "rect": [
+    297,
+    4987,
+    65,
+    18
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "self-hosted git",
+   "b": "Cloud findings are joined into multi-hop",
+   "rect": [
+    368,
+    4987,
+    100,
+    18
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "merge held until fixed",
+   "b": "Cloud findings are joined into multi-hop",
+   "rect": [
+    188,
+    5027,
+    191,
+    28
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "merge held until fixed",
+   "b": "Retest until closed",
+   "rect": [
+    188,
+    5027,
+    191,
+    17
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Cloud findings are joined into multi-hop",
+   "b": "05",
+   "rect": [
+    120,
+    4991,
+    16,
+    21
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Cloud findings are joined into multi-hop",
+   "b": "Retest until closed",
+   "rect": [
+    120,
+    4991,
+    524,
+    32
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Cloud findings are joined into multi-hop",
+   "b": "A finding is never closed by a human's w",
+   "rect": [
+    120,
+    4991,
+    576,
+    20
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Cloud findings are joined into multi-hop",
+   "b": "click a step to pin it",
+   "rect": [
+    120,
+    4991,
+    576,
+    19
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "aws",
+   "b": "A finding is never closed by a human's w",
+   "rect": [
+    188,
+    5084,
+    31,
+    22
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "aws",
+   "b": "click a step to pin it",
+   "rect": [
+    188,
+    5084,
+    31,
+    22
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "azure",
+   "b": "A finding is never closed by a human's w",
+   "rect": [
+    225,
+    5084,
+    43,
+    22
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "azure",
+   "b": "click a step to pin it",
+   "rect": [
+    225,
+    5084,
+    43,
+    22
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "gcp",
+   "b": "A finding is never closed by a human's w",
+   "rect": [
+    274,
+    5084,
+    31,
+    22
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "gcp",
+   "b": "click a step to pin it",
+   "rect": [
+    274,
+    5084,
+    31,
+    22
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "kubernetes",
+   "b": "A finding is never closed by a human's w",
+   "rect": [
+    311,
+    5084,
+    71,
+    22
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "kubernetes",
+   "b": "click a step to pin it",
+   "rect": [
+    311,
+    5084,
+    71,
+    22
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "internet \u2192 data \u00b7 4 hops",
+   "b": "A finding is never closed by a human's w",
+   "rect": [
+    188,
+    5124,
+    207,
+    8
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "internet \u2192 data \u00b7 4 hops",
+   "b": "tracker",
+   "rect": [
+    188,
+    5124,
+    54,
+    19
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "internet \u2192 data \u00b7 4 hops",
+   "b": "editor",
+   "rect": [
+    188,
+    5124,
+    48,
+    19
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "internet \u2192 data \u00b7 4 hops",
+   "b": "mcp",
+   "rect": [
+    188,
+    5124,
+    31,
+    19
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "internet \u2192 data \u00b7 4 hops",
+   "b": "cli",
+   "rect": [
+    188,
+    5124,
+    31,
+    19
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "A finding is never closed by a human's w",
+   "b": "click a step to pin it",
+   "rect": [
+    120,
+    5064,
+    576,
+    46
+   ]
+  },
+  {
+   "kind": "font-too-small",
+   "text": "crawler",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "dns",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "cert log",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "repo index",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "browser",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "api client",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "session pool",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "replayer",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "github",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "gitlab",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "bitbucket",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "self-hosted git",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "aws",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "azure",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "gcp",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "kubernetes",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "tracker",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "editor",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "mcp",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "cli",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "click a step to pin it",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "214 endpoints \u00b7 03 flows",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "The incident, structured",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "severity \u00b7 info",
+   "fs": 8
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "merge held until fixed",
+   "b": "Retest until closed",
+   "rect": [
+    188,
+    5022,
+    191,
+    17
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Cloud findings are joined into multi-hop",
+   "b": "05",
+   "rect": [
+    120,
+    4986,
+    16,
+    21
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "aws",
+   "b": "A finding is never closed by a human's w",
+   "rect": [
+    188,
+    5079,
+    31,
+    22
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "aws",
+   "b": "click a step to pin it",
+   "rect": [
+    188,
+    5079,
+    31,
+    22
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "azure",
+   "b": "A finding is never closed by a human's w",
+   "rect": [
+    225,
+    5079,
+    43,
+    22
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "azure",
+   "b": "click a step to pin it",
+   "rect": [
+    225,
+    5079,
+    43,
+    22
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "gcp",
+   "b": "A finding is never closed by a human's w",
+   "rect": [
+    274,
+    5079,
+    31,
+    22
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "gcp",
+   "b": "click a step to pin it",
+   "rect": [
+    274,
+    5079,
+    31,
+    22
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "kubernetes",
+   "b": "A finding is never closed by a human's w",
+   "rect": [
+    311,
+    5079,
+    71,
+    22
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "kubernetes",
+   "b": "click a step to pin it",
+   "rect": [
+    311,
+    5079,
+    71,
+    22
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "internet \u2192 data \u00b7 4 hops",
+   "b": "tracker",
+   "rect": [
+    188,
+    5120,
+    54,
+    19
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "internet \u2192 data \u00b7 4 hops",
+   "b": "editor",
+   "rect": [
+    188,
+    5120,
+    48,
+    19
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "internet \u2192 data \u00b7 4 hops",
+   "b": "mcp",
+   "rect": [
+    188,
+    5120,
+    31,
+    19
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "internet \u2192 data \u00b7 4 hops",
+   "b": "cli",
+   "rect": [
+    188,
+    5120,
+    31,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "05Retest until closed",
+   "rect": [
+    120,
+    5040,
+    127,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "05Retest until closed",
+   "rect": [
+    120,
+    5040,
+    127,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "05Retest until closed",
+   "rect": [
+    123,
+    5043,
+    19,
+    16
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "05Retest until closed",
+   "rect": [
+    123,
+    5043,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "05Retest until closed",
+   "rect": [
+    138,
+    5043,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "05Retest until closed",
+   "rect": [
+    123,
+    5051,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "05Retest until closed",
+   "rect": [
+    131,
+    5051,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "05Retest until closed",
+   "rect": [
+    138,
+    5051,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "05Retest until closed",
+   "rect": [
+    156,
+    5048,
+    90,
+    11
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "05Retest until closed",
+   "rect": [
+    156,
+    5048,
+    36,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "05Retest until closed",
+   "rect": [
+    156,
+    5048,
+    8,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "05Retest until closed",
+   "rect": [
+    166,
+    5051,
+    6,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "05Retest until closed",
+   "rect": [
+    178,
+    5051,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "05Retest until closed",
+   "rect": [
+    186,
+    5048,
+    6,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "05Retest until closed",
+   "rect": [
+    194,
+    5048,
+    52,
+    11
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "05Retest until closed",
+   "rect": [
+    194,
+    5048,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "05Retest until closed",
+   "rect": [
+    203,
+    5051,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "05Retest until closed",
+   "rect": [
+    211,
+    5051,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "05Retest until closed",
+   "rect": [
+    219,
+    5051,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "05Retest until closed",
+   "rect": [
+    234,
+    5049,
+    5,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "05Retest until closed",
+   "rect": [
+    239,
+    5051,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "05Retest until closed",
+   "rect": [
+    454,
+    5033,
+    113,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "05Retest until closed",
+   "rect": [
+    544,
+    5050,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "05Retest until closed",
+   "rect": [
+    571,
+    5033,
+    121,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "05Retest until closed",
+   "rect": [
+    669,
+    5050,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "05Retest until closed",
+   "rect": [
+    696,
+    5033,
+    45,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "All writing",
+   "rect": [
+    1151,
+    5762,
+    150,
+    37
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access",
+   "b": "All writing",
+   "rect": [
+    1168,
+    5773,
+    114,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request access",
+   "b": "All writing",
+   "rect": [
+    1168,
+    5775,
+    114,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "\u2192",
+   "b": "All writing",
+   "rect": [
+    1294,
+    5773,
+    9,
+    19
+   ]
+  },
+  {
+   "kind": "font-too-small",
+   "text": "findings that survived the bar",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "checkout-web",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "came back \u00b7 d68",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "cloud \u00b7 data platform",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "fixed \u00b7 d21",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "billing",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "fixed \u00b7 PR #491",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "identity",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "fixed \u00b7 d12",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "fixed \u00b7 d9",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Meridian is a fictional target",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "reproduced with proof",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "dropped \u2014 never reproduced",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Report \u2014 F-001 \u00b7 CVSS 8.2 \u00b7 pr",
+   "fs": 9
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    120,
+    8654,
+    127,
+    25
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "\u251c\u2500",
+   "rect": [
+    120,
+    8654,
+    16,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Agents & integrationsAgents & ",
+   "rect": [
+    120,
+    8654,
+    103,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Agents & integrations",
+   "rect": [
+    120,
+    8654,
+    103,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    120,
+    8654,
+    127,
+    25
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "\u251c\u2500",
+   "rect": [
+    120,
+    8654,
+    16,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Agents & integrationsAgents & ",
+   "rect": [
+    120,
+    8654,
+    103,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Agents & integrations",
+   "rect": [
+    120,
+    8654,
+    103,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    123,
+    8657,
+    19,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "\u251c\u2500",
+   "rect": [
+    123,
+    8657,
+    12,
+    18
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    123,
+    8657,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    138,
+    8657,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    123,
+    8665,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "\u251c\u2500",
+   "rect": [
+    123,
+    8665,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    131,
+    8665,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "\u251c\u2500",
+   "rect": [
+    131,
+    8665,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    138,
+    8665,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    123,
+    8672,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "\u251c\u2500",
+   "rect": [
+    123,
+    8672,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    138,
+    8672,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    156,
+    8662,
+    90,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Agents & integrationsAgents & ",
+   "rect": [
+    156,
+    8662,
+    90,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Agents & integrations",
+   "rect": [
+    156,
+    8662,
+    90,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    156,
+    8662,
+    36,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Agents & integrationsAgents & ",
+   "rect": [
+    156,
+    8662,
+    36,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Agents & integrations",
+   "rect": [
+    156,
+    8662,
+    36,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    156,
+    8662,
+    8,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrationsAgents & ",
+   "rect": [
+    156,
+    8662,
+    8,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrations",
+   "rect": [
+    156,
+    8662,
+    8,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    166,
+    8665,
+    6,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrationsAgents & ",
+   "rect": [
+    166,
+    8665,
+    6,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrations",
+   "rect": [
+    166,
+    8665,
+    6,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    178,
+    8665,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrationsAgents & ",
+   "rect": [
+    178,
+    8665,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrations",
+   "rect": [
+    178,
+    8665,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    186,
+    8662,
+    6,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrationsAgents & ",
+   "rect": [
+    186,
+    8662,
+    6,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrations",
+   "rect": [
+    186,
+    8662,
+    6,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    194,
+    8662,
+    52,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Agents & integrationsAgents & ",
+   "rect": [
+    194,
+    8662,
+    52,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Agents & integrations",
+   "rect": [
+    194,
+    8662,
+    52,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    194,
+    8662,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrationsAgents & ",
+   "rect": [
+    194,
+    8662,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrations",
+   "rect": [
+    194,
+    8662,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    203,
+    8665,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrationsAgents & ",
+   "rect": [
+    203,
+    8665,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrations",
+   "rect": [
+    203,
+    8665,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    211,
+    8665,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrationsAgents & ",
+   "rect": [
+    211,
+    8665,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrations",
+   "rect": [
+    211,
+    8665,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    219,
+    8665,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrationsAgents & ",
+   "rect": [
+    219,
+    8665,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrations",
+   "rect": [
+    219,
+    8665,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    234,
+    8663,
+    5,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrationsAgents & ",
+   "rect": [
+    234,
+    8663,
+    5,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrations",
+   "rect": [
+    234,
+    8663,
+    5,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "\u251c\u2500Agents & integrationsAgents ",
+   "rect": [
+    239,
+    8665,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrationsAgents & ",
+   "rect": [
+    239,
+    8665,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Agents & integrations",
+   "rect": [
+    239,
+    8665,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "\u2514\u2500EnterpriseEnterprise",
+   "rect": [
+    454,
+    8647,
+    113,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "EnterpriseEnterprise",
+   "rect": [
+    454,
+    8647,
+    13,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "\u2514\u2500EnterpriseEnterprise",
+   "rect": [
+    571,
+    8647,
+    5,
+    8
+   ]
+  }
+ ]
+}

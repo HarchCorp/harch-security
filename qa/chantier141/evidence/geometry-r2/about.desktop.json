@@ -1,0 +1,135 @@
+{
+ "route": "/about",
+ "viewport": "desktop",
+ "status": 200,
+ "issues": [
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Read the letter",
+   "dx": 66,
+   "dy": 0
+  },
+  {
+   "kind": "font-too-small",
+   "text": "No invented facts \u2014 every line",
+   "fs": 9
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "Read the writing \u2192",
+   "rect": [
+    1016,
+    4336,
+    123,
+    16
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "Read the writing \u2192",
+   "rect": [
+    1151,
+    4325,
+    36,
+    27
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "\u2192",
+   "rect": [
+    1151,
+    4325,
+    9,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "RSS feed",
+   "rect": [
+    1151,
+    4325,
+    121,
+    27
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access",
+   "b": "Read the writing \u2192",
+   "rect": [
+    1168,
+    4336,
+    19,
+    16
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access",
+   "b": "RSS feed",
+   "rect": [
+    1168,
+    4336,
+    86,
+    16
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request access",
+   "b": "Read the writing \u2192",
+   "rect": [
+    1168,
+    4338,
+    19,
+    14
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request access",
+   "b": "RSS feed",
+   "rect": [
+    1168,
+    4338,
+    86,
+    14
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "\u2192",
+   "b": "RSS feed",
+   "rect": [
+    1294,
+    4336,
+    9,
+    16
+   ]
+  }
+ ]
+}

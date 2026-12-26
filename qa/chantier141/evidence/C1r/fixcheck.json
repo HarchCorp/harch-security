@@ -1,0 +1,444 @@
+{
+ "V1": {
+  "/platform/white-box": [],
+  "/platform/black-box": [],
+  "/platform/code-review": [],
+  "/platform/agents": []
+ },
+ "V2": {
+  "/solutions/enterprise": [
+   {
+    "t": "sequence \u00b7 05 steps",
+    "tag": "SPAN",
+    "fs": "10px",
+    "op": "1",
+    "y": 1560,
+    "x": 212
+   }
+  ],
+  "/solutions/security-teams": [
+   {
+    "t": "sequence \u00b7 04 steps",
+    "tag": "SPAN",
+    "fs": "10px",
+    "op": "1",
+    "y": 1441,
+    "x": 212
+   }
+  ],
+  "/solutions/startups": [
+   {
+    "t": "sequence \u00b7 04 steps",
+    "tag": "SPAN",
+    "fs": "10px",
+    "op": "1",
+    "y": 1531,
+    "x": 212
+   }
+  ],
+  "/solutions/engineering-teams": [
+   {
+    "t": "sequence \u00b7 04 steps",
+    "tag": "SPAN",
+    "fs": "10px",
+    "op": "1",
+    "y": 1490,
+    "x": 212
+   }
+  ]
+ },
+ "V3": {
+  "nativeSelects": [
+   {
+    "tag": "SELECT",
+    "role": null,
+    "id": "size",
+    "name": "size",
+    "cls": "w-full bg-paper border border-hairline-2 rounded-[2px] px-4 ",
+    "w": 300,
+    "h": 50,
+    "options": 5,
+    "fontFamily": "\"IBM Plex Mono\", ui-monospace, SFMono-Re",
+    "appearance": "none"
+   },
+   {
+    "tag": "SELECT",
+    "role": null,
+    "id": "topic",
+    "name": "topic",
+    "cls": "w-full bg-paper border border-hairline-2 rounded-[2px] px-4 ",
+    "w": 300,
+    "h": 50,
+    "options": 5,
+    "fontFamily": "\"IBM Plex Mono\", ui-monospace, SFMono-Re",
+    "appearance": "none"
+   }
+  ],
+  "customControls": []
+ },
+ "V4": {
+  "/solutions/enterprise": [
+   {
+    "t": "in writing",
+    "fs": 8.5,
+    "cls": "[object SVGAnimatedString]",
+    "y": 1670,
+    "x": 102
+   },
+   {
+    "t": "read-only",
+    "fs": 8.5,
+    "cls": "[object SVGAnimatedString]",
+    "y": 1767,
+    "x": 102
+   },
+   {
+    "t": "live policy",
+    "fs": 8.5,
+    "cls": "[object SVGAnimatedString]",
+    "y": 1863,
+    "x": 102
+   },
+   {
+    "t": "ranked, multi-hop",
+    "fs": 8.5,
+    "cls": "[object SVGAnimatedString]",
+    "y": 1960,
+    "x": 102
+   },
+   {
+    "t": "verified hop by hop",
+    "fs": 8.5,
+    "cls": "[object SVGAnimatedString]",
+    "y": 2057,
+    "x": 102
+   },
+   {
+    "t": "endpoints",
+    "fs": 8,
+    "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-",
+    "y": 5259,
+    "x": 35
+   },
+   {
+    "t": "flows",
+    "fs": 8,
+    "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-",
+    "y": 5259,
+    "x": 151
+   },
+   {
+    "t": "repos watched",
+    "fs": 8,
+    "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-",
+    "y": 5259,
+    "x": 268
+   },
+   {
+    "t": "cloud accounts",
+    "fs": 8,
+    "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-",
+    "y": 5323,
+    "x": 35
+   },
+   {
+    "t": "findings",
+    "fs": 8,
+    "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-",
+    "y": 5323,
+    "x": 151
+   },
+   {
+    "t": "units",
+    "fs": 8,
+    "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-",
+    "y": 5323,
+    "x": 268
+   }
+  ],
+  "/solutions/security-teams": [
+   {
+    "t": "continuous",
+    "fs": 8.5,
+    "cls": "[object SVGAnimatedString]",
+    "y": 1551,
+    "x": 102
+   },
+   {
+    "t": "with proof",
+    "fs": 8.5,
+    "cls": "[object SVGAnimatedString]",
+    "y": 1648,
+    "x": 102
+   },
+   {
+    "t": "history kept",
+    "fs": 8.5,
+    "cls": "[object SVGAnimatedString]",
+    "y": 1745,
+    "x": 102
+   },
+   {
+    "t": "closes it",
+    "fs": 8.5,
+    "cls": "[object SVGAnimatedString]",
+    "y": 1842,
+    "x": 102
+   },
+   {
+    "t": "time-to-proof",
+    "fs": 8,
+    "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-",
+    "y": 4440,
+    "x": 35
+   },
+   {
+    "t": "candidates verified the run th",
+    "fs": 8,
+    "cls": "font-mono text-[0.5rem] text-cream-3 leading-snug mt-1 l",
+    "y": 4480,
+    "x": 35
+   },
+   {
+    "t": "reproduction rate",
+    "fs": 8,
+    "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-",
+    "y": 4440,
+    "x": 151
+   },
+   {
+    "t": "of what reaches your queue \u2014 o",
+    "fs": 8,
+    "cls": "font-mono text-[0.5rem] text-cream-3 leading-snug mt-1 l",
+    "y": 4480,
+    "x": 151
+   },
+   {
+    "t": "reopen rate",
+    "fs": 8,
+    "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-",
+    "y": 4440,
+    "x": 268
+   },
+   {
+    "t": "F-001 \u2014 reopened by the run, e",
+    "fs": 8,
+    "cls": "font-mono text-[0.5rem] text-cream-3 leading-snug mt-1 l",
+    "y": 4480,
+    "x": 268
+   },
+   {
+    "t": "reopened by run 061",
+    "fs": 8,
+    "cls": "font-mono text-[0.5rem] tracking-[0.08em] uppercase shri",
+    "y": 4579,
+    "x": 106
+   },
+   {
+    "t": "closed by retest",
+    "fs": 8,
+    "cls": "font-mono text-[0.5rem] tracking-[0.08em] uppercase shri",
+    "y": 4645,
+    "x": 106
+   },
+   {
+    "t": "closed by retest",
+    "fs": 8,
+    "cls": "font-mono text-[0.5rem] tracking-[0.08em] uppercase shri",
+    "y": 4711,
+    "x": 106
+   },
+   {
+    "t": "closed by retest",
+    "fs": 8,
+    "cls": "font-mono text-[0.5rem] tracking-[0.08em] uppercase shri",
+    "y": 4776,
+    "x": 106
+   },
+   {
+    "t": "closed by retest",
+    "fs": 8,
+    "cls": "font-mono text-[0.5rem] tracking-[0.08em] uppercase shri",
+    "y": 4842,
+    "x": 106
+   },
+   {
+    "t": "dropped",
+    "fs": 8,
+    "cls": "font-mono text-[0.5rem] tracking-[0.08em] uppercase shri",
+    "y": 4907,
+    "x": 106
+   },
+   {
+    "t": "dropped",
+    "fs": 8,
+    "cls": "font-mono text-[0.5rem] tracking-[0.08em] uppercase shri",
+    "y": 4973,
+    "x": 106
+   }
+  ],
+  "/solutions/startups": [
+   {
+    "t": "the thread",
+    "fs": 8.5,
+    "cls": "[object SVGAnimatedString]",
+    "y": 1641,
+    "x": 102
+   },
+   {
+    "t": "on the pilot scope",
+    "fs": 8.5,
+    "cls": "[object SVGAnimatedString]",
+    "y": 1738,
+    "x": 102
+   },
+   {
+    "t": "proof attached",
+    "fs": 8.5,
+    "cls": "[object SVGAnimatedString]",
+    "y": 1835,
+    "x": 102
+   },
+   {
+    "t": "the fix holds",
+    "fs": 8.5,
+    "cls": "[object SVGAnimatedString]",
+    "y": 1932,
+    "x": 102
+   }
+  ],
+  "/solutions/engineering-teams": [
+   {
+    "t": "bot",
+    "fs": 8,
+    "cls": "bg-paper-3 rounded-[2px] px-1 text-[0.5rem] text-ink-2",
+    "y": 832,
+    "x": 132
+   },
+   {
+    "t": "high",
+    "fs": 8,
+    "cls": "chip chip-high !text-[0.5rem] !py-0 !px-1.5 shrink-0",
+    "y": 830,
+    "x": 223
+   },
+   {
+    "t": "your cadence",
+    "fs": 8.5,
+    "cls": "[object SVGAnimatedString]",
+    "y": 1600,
+    "x": 102
+   },
+   {
+    "t": "the line",
+    "fs": 8.5,
+    "cls": "[object SVGAnimatedString]",
+    "y": 1697,
+    "x": 102
+   },
+   {
+    "t": "in your repo",
+    "fs": 8.5,
+    "cls": "[object SVGAnimatedString]",
+    "y": 1794,
+    "x": 102
+   },
+   {
+    "t": "holds",
+    "fs": 8.5,
+    "cls": "[object SVGAnimatedString]",
+    "y": 1891,
+    "x": 102
+   }
+  ]
+ },
+ "V5": [
+  {
+   "tag": "div",
+   "cls": "plate-mask absolute inset-0 bg-dots-paper-dense",
+   "bg": "radial-gradient(color(srgb 0.0627451 0.0627451 0.0784314 / 0",
+   "src": "",
+   "x": 20,
+   "y": 754,
+   "w": 350,
+   "h": 180
+  },
+  {
+   "tag": "div",
+   "cls": "absolute inset-0",
+   "bg": "radial-gradient(60% 70% at 70% 34%, rgba(16, 16, 20, 0.05), ",
+   "src": "",
+   "x": 20,
+   "y": 754,
+   "w": 350,
+   "h": 180
+  }
+ ],
+ "V6": [
+  {
+   "text": "Could an agent break into your app?Be among ",
+   "fs": "30.4px",
+   "lh": "32.224px",
+   "x": 20,
+   "x2": 370,
+   "w": 350,
+   "h": 129,
+   "contX": 0,
+   "contX2": 390,
+   "contW": 390,
+   "padL": "0px",
+   "padR": "0px"
+  }
+ ],
+ "V7": {
+  "rows": [
+   {
+    "num": "01",
+    "x": 80,
+    "w": 12,
+    "rowX": 67,
+    "rowW": 256,
+    "gapLeft": 13,
+    "rowCls": "border border-hairline rounded-[2px] bg-paper-2/60"
+   },
+   {
+    "num": "02",
+    "x": 80,
+    "w": 12,
+    "rowX": 67,
+    "rowW": 256,
+    "gapLeft": 13,
+    "rowCls": "border border-hairline rounded-[2px] bg-paper-2/60"
+   }
+  ]
+ },
+ "V7_open": {
+  "rows": [
+   {
+    "num": "01",
+    "x": 80,
+    "w": 12,
+    "rowX": 67,
+    "rowW": 256,
+    "gapLeft": 13,
+    "rowCls": "border border-hairline rounded-[2px] bg-paper-2/60"
+   },
+   {
+    "num": "02",
+    "x": 80,
+    "w": 12,
+    "rowX": 67,
+    "rowW": 256,
+    "gapLeft": 13,
+    "rowCls": "border border-hairline rounded-[2px] bg-paper-2/60"
+   }
+  ]
+ },
+ "V7_body": {
+  "pX": 20,
+  "numX": 80,
+  "rowX": 20,
+  "indentVsNum": -60,
+  "pCls": "pl-[50px] sm:pl-[68px] pr-4 pb-5 text-small muted-2 leading-"
+ }
+}

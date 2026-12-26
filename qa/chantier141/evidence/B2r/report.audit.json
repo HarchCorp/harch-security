@@ -1,0 +1,145 @@
+{
+ "route": "/report",
+ "console": [],
+ "inventory": {
+  "interactive": 133,
+  "tabs": 25,
+  "buttons": 65,
+  "links": 68
+ },
+ "dead_styled_buttons": [],
+ "tabs": {
+  "count": 25,
+  "dead": [],
+  "switched": 12,
+  "content_changed": true
+ },
+ "toggle_buttons_error": "toggle_buttons() takes 2 positional arguments but 3 were given",
+ "report_reader": {
+  "filter_chips": 5,
+  "filter_changes_content": true
+ },
+ "keyboard_chain": [
+  {
+   "step": 1,
+   "tag": "button",
+   "text": "open",
+   "href": null,
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 1197,
+   "y": 1363
+  },
+  {
+   "step": 2,
+   "tag": "button",
+   "text": "fixed",
+   "href": null,
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 1242,
+   "y": 706
+  },
+  {
+   "step": 3,
+   "tag": "button",
+   "text": "Repro",
+   "href": null,
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 414,
+   "y": 643
+  },
+  {
+   "step": 4,
+   "tag": "div",
+   "text": "How the agent reproduced i",
+   "href": null,
+   "outline": "none 0px",
+   "focusVisible": true,
+   "x": 426,
+   "y": 614
+  },
+  {
+   "step": 5,
+   "tag": "button",
+   "text": "copy replay",
+   "href": null,
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 426,
+   "y": 842
+  },
+  {
+   "step": 6,
+   "tag": "a",
+   "text": "the runWatch the engagemen",
+   "href": "/how-it-works",
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 121,
+   "y": 2611
+  },
+  {
+   "step": 7,
+   "tag": "a",
+   "text": "the triageThese findings i",
+   "href": "/solutions/security-teams",
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 521,
+   "y": 1795
+  },
+  {
+   "step": 8,
+   "tag": "a",
+   "text": "the findingHow a finding r",
+   "href": "/platform/black-box",
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 920,
+   "y": 902
+  },
+  {
+   "step": 9,
+   "tag": "a",
+   "text": "Request access\u2192",
+   "href": "/contact",
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 498,
+   "y": 1506
+  },
+  {
+   "step": 10,
+   "tag": "a",
+   "text": "Platform status\u2192",
+   "href": "/status",
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 735,
+   "y": 769
+  },
+  {
+   "step": 11,
+   "tag": "a",
+   "text": "Read the writing \u2192",
+   "href": "/writing",
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 970,
+   "y": 974
+  },
+  {
+   "step": 12,
+   "tag": "a",
+   "text": "RSS feed",
+   "href": "/writing/feed.xml",
+   "outline": "solid 2px",
+   "focusVisible": true,
+   "x": 1199,
+   "y": 540
+  }
+ ],
+ "keyboard_focus_indicators": "12/12 steps :focus-visible"
+}

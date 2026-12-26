@@ -1,0 +1,1101 @@
+{
+ "route": "/platform/black-box",
+ "viewport": "desktop",
+ "status": 200,
+ "issues": [
+  {
+   "kind": "text-over-decor",
+   "text": "attacked from the outside.",
+   "decor": "canvas",
+   "rect": [
+    194,
+    196,
+    1052,
+    115
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Point Harch at a URL. The agent walk",
+   "decor": "canvas",
+   "rect": [
+    400,
+    320,
+    640,
+    54
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "In the lab \u2014 the attack engine for l",
+   "decor": "canvas",
+   "rect": [
+    309,
+    479,
+    511,
+    16
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Illustrative \u2014 Meridian is a fiction",
+   "decor": "canvas",
+   "rect": [
+    832,
+    479,
+    315,
+    16
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "meridian",
+   "decor": "canvas",
+   "rect": [
+    423,
+    534,
+    65,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "findings",
+   "decor": "canvas",
+   "rect": [
+    496,
+    534,
+    65,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "demo",
+   "decor": "canvas",
+   "rect": [
+    1256,
+    531,
+    37,
+    20
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Meridian",
+   "decor": "canvas",
+   "rect": [
+    147,
+    575,
+    61,
+    16
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "demo",
+   "decor": "canvas",
+   "rect": [
+    265,
+    574,
+    33,
+    17
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Overview",
+   "decor": "canvas",
+   "rect": [
+    151,
+    610,
+    56,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Kill chain",
+   "decor": "canvas",
+   "rect": [
+    151,
+    643,
+    70,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Surface",
+   "decor": "canvas",
+   "rect": [
+    151,
+    676,
+    49,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Findings",
+   "decor": "canvas",
+   "rect": [
+    151,
+    709,
+    56,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Code",
+   "decor": "canvas",
+   "rect": [
+    151,
+    742,
+    28,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Cloud",
+   "decor": "canvas",
+   "rect": [
+    151,
+    776,
+    35,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Scope",
+   "decor": "canvas",
+   "rect": [
+    151,
+    809,
+    35,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "In flight \u2014 02",
+   "decor": "canvas",
+   "rect": [
+    143,
+    853,
+    159,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "checkout-web",
+   "decor": "canvas",
+   "rect": [
+    154,
+    885,
+    72,
+    16
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Findings",
+   "decor": "canvas",
+   "rect": [
+    407,
+    578,
+    58,
+    13
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "last swept 2h ago",
+   "decor": "canvas",
+   "rect": [
+    484,
+    578,
+    122,
+    13
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "live",
+   "decor": "canvas",
+   "rect": [
+    1252,
+    572,
+    37,
+    20
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Open findings",
+   "decor": "canvas",
+   "rect": [
+    331,
+    614,
+    172,
+    16
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "02",
+   "decor": "canvas",
+   "rect": [
+    331,
+    632,
+    35,
+    36
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "across 05 assets",
+   "decor": "canvas",
+   "rect": [
+    377,
+    649,
+    126,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "\u2193 12 closed / 30 days",
+   "decor": "canvas",
+   "rect": [
+    773,
+    648,
+    126,
+    16
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Medium 00 \u00b7 Low 00",
+   "decor": "canvas",
+   "rect": [
+    490,
+    692,
+    103,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "IDOR found",
+   "decor": "canvas",
+   "rect": [
+    588,
+    744,
+    90,
+    20
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "30 days ago",
+   "decor": "canvas",
+   "rect": [
+    331,
+    819,
+    63,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "14 open",
+   "decor": "canvas",
+   "rect": [
+    598,
+    819,
+    40,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "today \u00b7 02",
+   "decor": "canvas",
+   "rect": [
+    841,
+    819,
+    57,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "214 endpoints",
+   "decor": "canvas",
+   "rect": [
+    331,
+    849,
+    88,
+    24
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "03 flows walked",
+   "decor": "canvas",
+   "rect": [
+    425,
+    849,
+    100,
+    24
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "04 repos watched",
+   "decor": "canvas",
+   "rect": [
+    531,
+    849,
+    106,
+    24
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "03 cloud accounts",
+   "decor": "canvas",
+   "rect": [
+    643,
+    849,
+    111,
+    24
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "\u2014 closes 02",
+   "decor": "canvas",
+   "rect": [
+    1122,
+    615,
+    81,
+    13
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "IDOR on /api/v1/orders/:id",
+   "decor": "canvas",
+   "rect": [
+    952,
+    651,
+    182,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "any session reads any tenant's order",
+   "decor": "canvas",
+   "rect": [
+    952,
+    670,
+    182,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Exports bucket grants public read",
+   "decor": "canvas",
+   "rect": [
+    952,
+    733,
+    231,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "reachable via the deploy role",
+   "decor": "canvas",
+   "rect": [
+    952,
+    753,
+    231,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "coupon applied twice at checkout",
+   "decor": "canvas",
+   "rect": [
+    952,
+    816,
+    224,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "dropped",
+   "decor": "canvas",
+   "rect": [
+    1231,
+    816,
+    49,
+    17
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "The coupon never reproduced \u2014 droppe",
+   "decor": "canvas",
+   "rect": [
+    915,
+    854,
+    378,
+    15
+   ]
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "White-box analysis",
+   "dx": -114,
+   "dy": 34
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Continuous code review",
+   "dx": -114,
+   "dy": 34
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Cloud attack paths",
+   "dx": -114,
+   "dy": 34
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Field guide \u00b7 methodolog",
+   "dx": -37,
+   "dy": 90
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Field guide \u00b7 operating ",
+   "dx": -37,
+   "dy": 90
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Field guide \u00b7 cloudCloud",
+   "dx": -37,
+   "dy": 90
+  },
+  {
+   "kind": "font-too-small",
+   "text": "demo",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "demo",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "05",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "02",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "12",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "03",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "In flight \u2014 02",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "live",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Medium 00 \u00b7 Low 00",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "IDOR found",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "30 days ago",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "14 open",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "today \u00b7 02",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "214 endpoints",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "03 flows walked",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "04 repos watched",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "03 cloud accounts",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "any session reads any tenant's",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "reachable via the deploy role",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "dropped",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "The coupon never reproduced \u2014 ",
+   "fs": 9
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "attacking",
+   "decor": "canvas",
+   "rect": [
+    154,
+    916,
+    45,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "retest \u00b7 IDOR orders",
+   "decor": "canvas",
+   "rect": [
+    154,
+    954,
+    137,
+    16
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Inventory",
+   "decor": "canvas",
+   "rect": [
+    143,
+    1039,
+    159,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Domains",
+   "decor": "canvas",
+   "rect": [
+    143,
+    1061,
+    42,
+    20
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Repositories",
+   "decor": "canvas",
+   "rect": [
+    143,
+    1081,
+    72,
+    20
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Cloud accounts",
+   "decor": "canvas",
+   "rect": [
+    143,
+    1101,
+    84,
+    20
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Ask the agent",
+   "decor": "canvas",
+   "rect": [
+    154,
+    1167,
+    78,
+    16
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "\u2318J",
+   "decor": "canvas",
+   "rect": [
+    271,
+    1167,
+    20,
+    16
+   ]
+  },
+  {
+   "kind": "font-too-small",
+   "text": "attacking",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Inventory",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "\u2318J",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Finding 001 \u00b7 checkout-web",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "high \u00b7 8.2",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "reproduced with proof",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "A later run found it open agai",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "How the agent reproduced it",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Illustrative \u2014 Meridian is a f",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "step 1 / 4",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Target",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Access",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Rules",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Check",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Pick from the verified domains",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "01 host in scope",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "two sessions, one order \u2014 the ",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "the boundary lives in the sche",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "the request body carries autho",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "single-use semantics enforced ",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "the price is recomputed by no ",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "fields with no UI route are st",
+   "fs": 9
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "No. A scanner matches signatures and han",
+   "b": "Every run is boxed. Rate ceilings, forbi",
+   "rect": [
+    606,
+    7886,
+    672,
+    29
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Every run is boxed. Rate ceilings, forbi",
+   "b": "Staging credentials can be vaulted so th",
+   "rect": [
+    606,
+    7954,
+    672,
+    29
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Staging credentials can be vaulted so th",
+   "b": "The attack engine for live web apps is i",
+   "rect": [
+    606,
+    8022,
+    672,
+    29
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "Can it break things?Every run ",
+   "rect": [
+    571,
+    7927,
+    86,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "Can it break things?",
+   "rect": [
+    571,
+    7927,
+    86,
+    14
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "What about authenticated areas",
+   "rect": [
+    571,
+    7927,
+    86,
+    24
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "What about authenticated areas",
+   "rect": [
+    669,
+    7944,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "Can it break things?Every run ",
+   "rect": [
+    696,
+    7927,
+    113,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "Can it break things?",
+   "rect": [
+    696,
+    7927,
+    113,
+    14
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "What about authenticated areas",
+   "rect": [
+    696,
+    7927,
+    113,
+    24
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "What about authenticated areas",
+   "rect": [
+    785,
+    7944,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "Can it break things?Every run ",
+   "rect": [
+    1016,
+    7937,
+    123,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "What about authenticated areas",
+   "rect": [
+    1016,
+    7937,
+    123,
+    14
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "Can it break things?Every run ",
+   "rect": [
+    1151,
+    7926,
+    169,
+    16
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "Can it break things?",
+   "rect": [
+    1151,
+    7926,
+    169,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "What about authenticated areas",
+   "rect": [
+    1151,
+    7926,
+    169,
+    25
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access",
+   "b": "Can it break things?Every run ",
+   "rect": [
+    1168,
+    7937,
+    116,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access",
+   "b": "What about authenticated areas",
+   "rect": [
+    1168,
+    7937,
+    116,
+    14
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request access",
+   "b": "What about authenticated areas",
+   "rect": [
+    1168,
+    7939,
+    116,
+    12
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "\u2192",
+   "b": "Can it break things?Every run ",
+   "rect": [
+    1294,
+    7937,
+    9,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "\u2192",
+   "b": "What about authenticated areas",
+   "rect": [
+    1294,
+    7937,
+    9,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "The attack engine for live web apps ",
+   "decor": "svg",
+   "rect": [
+    606,
+    8078,
+    672,
+    15
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Point Harch at a URL you own.",
+   "decor": "canvas",
+   "rect": [
+    381,
+    8382,
+    678,
+    62
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "The attack engine is in the lab toda",
+   "decor": "canvas",
+   "rect": [
+    432,
+    8459,
+    576,
+    27
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Pilot cohort 01 \u2014 early 2027 \u00b7 read-",
+   "decor": "canvas",
+   "rect": [
+    120,
+    8607,
+    1200,
+    16
+   ]
+  }
+ ]
+}

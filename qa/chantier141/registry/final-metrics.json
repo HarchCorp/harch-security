@@ -1,0 +1,16 @@
+{
+ "verification": {
+  "VERIFIED-PROD": 17,
+  "DISMISSED": 7,
+  "OPEN": 9,
+  "VERIFIED-DOM": 1
+ },
+ "severity": {
+  "P1": 8,
+  "P2": 11,
+  "P3": 11,
+  "INFO": 3,
+  "PASS": 1
+ },
+ "total": 34
+}

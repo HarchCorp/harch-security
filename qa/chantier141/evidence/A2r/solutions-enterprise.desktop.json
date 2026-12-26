@@ -1,0 +1,199 @@
+{
+ "route": "/solutions/enterprise",
+ "viewport": "desktop",
+ "meta": {
+  "status": 200,
+  "console": [],
+  "pageerrors": [],
+  "requestfailed": []
+ },
+ "doc": {
+  "h": 7954,
+  "w": 1440,
+  "title": "For enterprise \u2014 Harch Security"
+ },
+ "sections": [
+  {
+   "i": 0,
+   "tag": "section",
+   "y": 65,
+   "h": 830,
+   "w": 1440,
+   "heading": "Nobody can draw the estate anymore. Paths across a hundred accounts, drawn by pr",
+   "cls": "bg-paper hairline-b relative overflow-hidden"
+  },
+  {
+   "i": 1,
+   "tag": "section",
+   "y": 895,
+   "h": 645,
+   "w": 1440,
+   "heading": "The estate re-enters the map one hop at a time,and exits it one path at a time.",
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 2,
+   "tag": "section",
+   "y": 1540,
+   "h": 984,
+   "w": 1440,
+   "heading": "The map died; the risk didn't.The acquisitions kept the accounts. The headcount ",
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 3,
+   "tag": "section",
+   "y": 2523,
+   "h": 1258,
+   "w": 1440,
+   "heading": "Read-only. Authorized in writing. Verified hop by hop.",
+   "cls": "bg-paper-2 hairline-b"
+  },
+  {
+   "i": 4,
+   "tag": "section",
+   "y": 3845,
+   "h": 1102,
+   "w": 1440,
+   "heading": "Nobody can draw it anymore.So the run draws it, every night.",
+   "cls": "night bg-night bg-dots-night"
+  },
+  {
+   "i": 5,
+   "tag": "section",
+   "y": 4947,
+   "h": 729,
+   "w": 1440,
+   "heading": "What we are not \u2014 yet.Said here first, said in writing.",
+   "cls": "night bg-night bg-dots-night"
+  },
+  {
+   "i": 6,
+   "tag": "section",
+   "y": 5816,
+   "h": 367,
+   "w": 1440,
+   "heading": "The honest answers.",
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 7,
+   "tag": "section",
+   "y": 6247,
+   "h": 539,
+   "w": 1440,
+   "heading": "Redraw the estate.Then defend it with proof.",
+   "cls": "night bg-night relative overflow-hidden"
+  }
+ ],
+ "geometry": [
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Reach, verified hop by hop",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "payments",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "2 tenants",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "route verified",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "billing",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "3 hops",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "route verified",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "identity",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "read-only",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "exports",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "public bucket",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "route verified",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "reports",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "1 hop",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "mobile",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "no route",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "3 units reachable from outside",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "One picture for a hundred acco",
+   "fs": 9
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "route": "/guides/ai-penetration-testing",
+ "viewport": "tablet",
+ "meta": {
+  "status": 200,
+  "console": [],
+  "pageerrors": [],
+  "requestfailed": []
+ },
+ "doc": {
+  "h": 12392,
+  "w": 768,
+  "title": "AI penetration testing, without the magic tricks. \u2014 Harch Security"
+ },
+ "sections": [
+  {
+   "i": 0,
+   "tag": "section",
+   "y": 767,
+   "h": 602,
+   "w": 640,
+   "heading": null,
+   "cls": "tldr not-prose"
+  }
+ ],
+ "geometry": [
+  {
+   "kind": "interactive-overlap",
+   "a": "Read the letter",
+   "b": "Home",
+   "rect": [
+    31,
+    110,
+    34,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Read the letter",
+   "b": "Guides",
+   "rect": [
+    31,
+    110,
+    51,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "03A WORKFLOW YOU CAN DEFEND",
+   "b": "NIST SP 800-115",
+   "rect": [
+    48,
+    800,
+    118,
+    16
+   ]
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Continuous pentesting, p",
+   "dx": 312,
+   "dy": -0.0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "How to evaluate an AI pe",
+   "dx": 312,
+   "dy": -0.0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Black-box pentestHow Har",
+   "dx": 312,
+   "dy": -0.0
+  }
+ ]
+}

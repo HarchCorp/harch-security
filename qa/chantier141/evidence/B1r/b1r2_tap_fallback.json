@@ -1,0 +1,65 @@
+{
+ "home_tabs": [
+  {
+   "i": 0,
+   "text": "01The way inThe agent tries yo",
+   "error": "no bounding box",
+   "selected": "true"
+  },
+  {
+   "i": 1,
+   "text": "02The proofAny logged-in user ",
+   "error": "no bounding box",
+   "selected": "false"
+  },
+  {
+   "i": 2,
+   "text": "03What's at riskThat open door",
+   "error": "no bounding box",
+   "selected": "false"
+  },
+  {
+   "i": 3,
+   "text": "04Where to fix itThe missing c",
+   "error": "no bounding box",
+   "selected": "false"
+  }
+ ],
+ "hiw_stepper": [
+  {
+   "i": 5,
+   "label": "Station 01 \u2014 Connect",
+   "error": "no bounding box",
+   "aria_current": "step",
+   "scrollY": 121
+  },
+  {
+   "i": 6,
+   "label": "Station 02 \u2014 Map",
+   "error": "no bounding box",
+   "aria_current": null,
+   "scrollY": 121
+  },
+  {
+   "i": 7,
+   "label": "Station 03 \u2014 Prove",
+   "error": "no bounding box",
+   "aria_current": null,
+   "scrollY": 121
+  },
+  {
+   "i": 8,
+   "label": "Station 04 \u2014 Fix",
+   "error": "no bounding box",
+   "aria_current": null,
+   "scrollY": 121
+  },
+  {
+   "i": 9,
+   "label": "Station 05 \u2014 Retest",
+   "error": "no bounding box",
+   "aria_current": null,
+   "scrollY": 121
+  }
+ ]
+}

@@ -1,0 +1,554 @@
+{
+ "route": "/solutions/enterprise",
+ "viewport": "desktop",
+ "status": 200,
+ "issues": [
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Reach, verified hop by hop",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "payments",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "2 tenants",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "route verified",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "billing",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "3 hops",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "identity",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "read-only",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "exports",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "public bucket",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "reports",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "1 hop",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "mobile",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "no route",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "3 units reachable from outside",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "One picture for a hundred acco",
+   "fs": 9
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Request access",
+   "rect": [
+    120,
+    730,
+    127,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Request access",
+   "rect": [
+    120,
+    730,
+    127,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Request access",
+   "rect": [
+    123,
+    733,
+    19,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Request access",
+   "rect": [
+    123,
+    733,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Request access",
+   "rect": [
+    138,
+    733,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Request access",
+   "rect": [
+    123,
+    741,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Request access",
+   "rect": [
+    131,
+    741,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Request access",
+   "rect": [
+    138,
+    741,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Request access",
+   "rect": [
+    123,
+    748,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Request access",
+   "rect": [
+    138,
+    748,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Request access",
+   "rect": [
+    156,
+    738,
+    90,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Request access",
+   "rect": [
+    156,
+    738,
+    36,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Request access",
+   "rect": [
+    156,
+    738,
+    8,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Request access",
+   "rect": [
+    166,
+    741,
+    6,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Request access",
+   "rect": [
+    178,
+    741,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Request access",
+   "rect": [
+    186,
+    738,
+    6,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Request access",
+   "rect": [
+    194,
+    738,
+    52,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Request access",
+   "rect": [
+    194,
+    738,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Request access",
+   "rect": [
+    203,
+    741,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Request access",
+   "rect": [
+    211,
+    741,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Request access",
+   "rect": [
+    219,
+    741,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Request access",
+   "rect": [
+    234,
+    739,
+    5,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Request access",
+   "rect": [
+    239,
+    741,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "font-too-small",
+   "text": "in writing",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "01",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "02",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "live policy",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "03",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "ranked, multi-hop",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "04",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "verified hop by hop",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "05",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Illustrative \u2014 the estate sequ",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "endpoints",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "flows",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "repos watched",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "cloud accounts",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "findings",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "units",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "2 findings",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "61 endpoints \u00b7 01 watched \u00b7 01",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "1 finding",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "44 endpoints \u00b7 01 watched",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "run 061 \u00b7 today, 06:00",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "27 endpoints \u00b7 01 watched",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "12 endpoints \u00b7 01 watched \u00b7 02",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "no findings",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "70 endpoints \u00b7 attach pending",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "the map is rebuilt from the ru",
+   "fs": 9
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "We can walk procurement through what Har",
+   "b": "Not yet \u2014 and we will not sell a deploym",
+   "rect": [
+    606,
+    5968,
+    672,
+    29
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Not yet \u2014 and we will not sell a deploym",
+   "b": "After cohort 01 proves the core loop in ",
+   "rect": [
+    606,
+    6036,
+    672,
+    29
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "After cohort 01 proves the core loop",
+   "decor": "svg",
+   "rect": [
+    606,
+    6104,
+    672,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Then defend it with proof.",
+   "decor": "canvas",
+   "rect": [
+    424,
+    6405,
+    593,
+    62
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Tell us how many accounts, clouds an",
+   "decor": "canvas",
+   "rect": [
+    432,
+    6483,
+    576,
+    54
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Pilot cohort 01 \u2014 early 2027 \u00b7 read-",
+   "decor": "canvas",
+   "rect": [
+    120,
+    6658,
+    1200,
+    16
+   ]
+  }
+ ]
+}

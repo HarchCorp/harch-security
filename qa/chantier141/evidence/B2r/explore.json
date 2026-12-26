@@ -1,0 +1,41 @@
+[
+ {
+  "cls": "night bg-night hairline-b relative overflow-hidden",
+  "tag": "section",
+  "w": 1440,
+  "h": 1151,
+  "scrollH": 1150,
+  "clientH": 1150,
+  "clippedChildren": {
+   "n": 0,
+   "worst": 0,
+   "worstText": null
+  }
+ },
+ {
+  "cls": "overflow-hidden rounded-[6px]",
+  "tag": "div",
+  "w": 1180,
+  "h": 685,
+  "scrollH": 685,
+  "clientH": 685,
+  "clippedChildren": {
+   "n": 0,
+   "worst": 0,
+   "worstText": null
+  }
+ },
+ {
+  "cls": "night relative rounded-[5px] border border-nline bg-night-2 overflow-hidden shadow-[0_48px_90px_-36px_rgba(21,20,18,0.55",
+  "tag": "div",
+  "w": 1180,
+  "h": 685,
+  "scrollH": 685,
+  "clientH": 683,
+  "clippedChildren": {
+   "n": 0,
+   "worst": 0,
+   "worstText": null
+  }
+ }
+]

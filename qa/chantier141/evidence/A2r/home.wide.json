@@ -1,0 +1,1061 @@
+{
+ "route": "/",
+ "viewport": "wide",
+ "meta": {
+  "status": 200,
+  "console": [],
+  "pageerrors": [],
+  "requestfailed": []
+ },
+ "doc": {
+  "h": 10699,
+  "w": 1920,
+  "title": "Harch Security \u2014 Autonomous offensive security agents"
+ },
+ "sections": [
+  {
+   "i": 0,
+   "tag": "section",
+   "y": 105,
+   "h": 1166,
+   "w": 1920,
+   "heading": "Prove your securitythe way an attacker would.",
+   "cls": "night relative overflow-hidden bg-night"
+  },
+  {
+   "i": 1,
+   "tag": "section",
+   "y": 1431,
+   "h": 826,
+   "w": 1920,
+   "heading": "One agent. Three ways in.Outside, inside, and at every merge.",
+   "cls": "bg-paper-2 relative"
+  },
+  {
+   "i": 2,
+   "tag": "section",
+   "y": 2416,
+   "h": 1679,
+   "w": 1920,
+   "heading": "A list tells you what's broken.A story tells you how.",
+   "cls": "night bg-night bg-grid-night relative overflow-hidden"
+  },
+  {
+   "i": 3,
+   "tag": "section",
+   "y": 4255,
+   "h": 1372,
+   "w": 1920,
+   "heading": "Harch runs at every stepof shipping.",
+   "cls": "bg-paper-2 hairline-b bg-dots-paper"
+  },
+  {
+   "i": 4,
+   "tag": "section",
+   "y": 5788,
+   "h": 980,
+   "w": 1920,
+   "heading": "Notes from the lab.",
+   "cls": "night bg-night bg-dots-night hairline-b-0 relative overflow-hidden"
+  },
+  {
+   "i": 5,
+   "tag": "section",
+   "y": 6928,
+   "h": 633,
+   "w": 1920,
+   "heading": null,
+   "cls": "bg-paper relative"
+  },
+  {
+   "i": 6,
+   "tag": "section",
+   "y": 7721,
+   "h": 481,
+   "w": 1920,
+   "heading": "Could an agent break into your app?Be among the first to know.",
+   "cls": "relative bg-[var(--color-cream)] text-ink"
+  }
+ ],
+ "geometry": [
+  {
+   "kind": "text-overlap-text",
+   "a": "demo",
+   "b": "IDOR on /api/orgs/:id/members",
+   "rect": [
+    1656,
+    588,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Surface",
+   "b": "Ranked by reach, not by count",
+   "rect": [
+    231,
+    737,
+    49,
+    13
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "An HarchCorp company \u2014 pilot cohort ",
+   "decor": "canvas",
+   "rect": [
+    823,
+    189,
+    302,
+    19
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Prove your security",
+   "decor": "canvas",
+   "rect": [
+    560,
+    232,
+    800,
+    70
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "the way an attacker would.",
+   "decor": "canvas",
+   "rect": [
+    560,
+    302,
+    800,
+    70
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Autonomous offensive agents attack y",
+   "decor": "canvas",
+   "rect": [
+    704,
+    392,
+    512,
+    53
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Harch console",
+   "decor": "canvas",
+   "rect": [
+    273,
+    589,
+    105,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "demo",
+   "decor": "canvas",
+   "rect": [
+    1656,
+    588,
+    37,
+    20
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Meridian",
+   "decor": "canvas",
+   "rect": [
+    227,
+    636,
+    61,
+    16
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "demo",
+   "decor": "canvas",
+   "rect": [
+    345,
+    635,
+    33,
+    17
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Overview",
+   "decor": "canvas",
+   "rect": [
+    231,
+    671,
+    56,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Kill chain",
+   "decor": "canvas",
+   "rect": [
+    231,
+    704,
+    70,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Surface",
+   "decor": "canvas",
+   "rect": [
+    231,
+    737,
+    49,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Findings",
+   "decor": "canvas",
+   "rect": [
+    231,
+    770,
+    56,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Code",
+   "decor": "canvas",
+   "rect": [
+    231,
+    803,
+    28,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Cloud",
+   "decor": "canvas",
+   "rect": [
+    231,
+    837,
+    35,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Scope",
+   "decor": "canvas",
+   "rect": [
+    231,
+    870,
+    35,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "In flight \u2014 02",
+   "decor": "canvas",
+   "rect": [
+    223,
+    914,
+    159,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "checkout-web",
+   "decor": "canvas",
+   "rect": [
+    234,
+    946,
+    72,
+    16
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "attacking",
+   "decor": "canvas",
+   "rect": [
+    234,
+    977,
+    45,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "retest \u00b7 IDOR orders",
+   "decor": "canvas",
+   "rect": [
+    234,
+    1015,
+    137,
+    16
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Inventory",
+   "decor": "canvas",
+   "rect": [
+    223,
+    1100,
+    159,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Domains",
+   "decor": "canvas",
+   "rect": [
+    223,
+    1122,
+    42,
+    20
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Repositories",
+   "decor": "canvas",
+   "rect": [
+    223,
+    1142,
+    72,
+    20
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Cloud accounts",
+   "decor": "canvas",
+   "rect": [
+    223,
+    1162,
+    84,
+    20
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Ask the agent",
+   "decor": "canvas",
+   "rect": [
+    234,
+    1228,
+    78,
+    16
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "\u2318J",
+   "decor": "canvas",
+   "rect": [
+    347,
+    1228,
+    24,
+    16
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Good afternoon",
+   "decor": "canvas",
+   "rect": [
+    415,
+    635,
+    281,
+    28
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Thursday \u00b7 Meridian \u2014 last swept 2h ",
+   "decor": "canvas",
+   "rect": [
+    415,
+    667,
+    281,
+    16
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "live",
+   "decor": "canvas",
+   "rect": [
+    1652,
+    662,
+    37,
+    20
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "linked",
+   "decor": "canvas",
+   "rect": [
+    430,
+    726,
+    50,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "The tracker is connected. The 02 ope",
+   "decor": "canvas",
+   "rect": [
+    492,
+    727,
+    962,
+    15
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "review and file",
+   "decor": "canvas",
+   "rect": [
+    1467,
+    721,
+    105,
+    28
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "don't offer again",
+   "decor": "canvas",
+   "rect": [
+    1580,
+    728,
+    94,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Open findings",
+   "decor": "canvas",
+   "rect": [
+    415,
+    776,
+    184,
+    16
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "02",
+   "decor": "canvas",
+   "rect": [
+    415,
+    793,
+    45,
+    46
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "across 05 assets",
+   "decor": "canvas",
+   "rect": [
+    473,
+    817,
+    126,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "\u2193 12 closed / 30 days",
+   "decor": "canvas",
+   "rect": [
+    1041,
+    818,
+    126,
+    16
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Medium 00 \u00b7 Low 00",
+   "decor": "canvas",
+   "rect": [
+    574,
+    862,
+    103,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "IDOR found",
+   "decor": "canvas",
+   "rect": [
+    756,
+    921,
+    120,
+    27
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "30 days ago",
+   "decor": "canvas",
+   "rect": [
+    415,
+    1018,
+    63,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "14 open",
+   "decor": "canvas",
+   "rect": [
+    774,
+    1018,
+    40,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "today \u00b7 02",
+   "decor": "canvas",
+   "rect": [
+    1110,
+    1018,
+    57,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "214 endpoints",
+   "decor": "canvas",
+   "rect": [
+    415,
+    1048,
+    88,
+    24
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "03 flows walked",
+   "decor": "canvas",
+   "rect": [
+    509,
+    1048,
+    100,
+    24
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "04 repos watched",
+   "decor": "canvas",
+   "rect": [
+    615,
+    1048,
+    106,
+    24
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "03 cloud accounts",
+   "decor": "canvas",
+   "rect": [
+    727,
+    1048,
+    111,
+    24
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "\u2014 closes 02",
+   "decor": "canvas",
+   "rect": [
+    1306,
+    777,
+    81,
+    13
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "IDOR on /api/v1/orders/:id",
+   "decor": "canvas",
+   "rect": [
+    1224,
+    813,
+    182,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "any session reads any tenant's order",
+   "decor": "canvas",
+   "rect": [
+    1224,
+    833,
+    182,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Exports bucket grants public read",
+   "decor": "canvas",
+   "rect": [
+    1224,
+    896,
+    231,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "reachable via the deploy role",
+   "decor": "canvas",
+   "rect": [
+    1224,
+    915,
+    231,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "coupon applied twice at checkout",
+   "decor": "canvas",
+   "rect": [
+    1224,
+    978,
+    224,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "dropped",
+   "decor": "canvas",
+   "rect": [
+    1627,
+    979,
+    49,
+    17
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "The coupon never reproduced \u2014 droppe",
+   "decor": "canvas",
+   "rect": [
+    1187,
+    1017,
+    502,
+    15
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "8.2",
+   "decor": "canvas",
+   "rect": [
+    1437,
+    550,
+    24,
+    16
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Finding \u2014 reproduced",
+   "decor": "canvas",
+   "rect": [
+    1485,
+    542,
+    178,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "IDOR on /api/orgs/:id/members",
+   "decor": "canvas",
+   "rect": [
+    1485,
+    563,
+    178,
+    36
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Any session reads any tenant \u2014 repla",
+   "decor": "canvas",
+   "rect": [
+    1485,
+    604,
+    178,
+    29
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Open findings",
+   "decor": "canvas",
+   "rect": [
+    181,
+    659,
+    184,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "14",
+   "decor": "canvas",
+   "rect": [
+    181,
+    680,
+    31,
+    28
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "\u2193 37 \u00b7 30 days",
+   "decor": "canvas",
+   "rect": [
+    220,
+    692,
+    84,
+    16
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Ranked by reach, not by count",
+   "decor": "canvas",
+   "rect": [
+    181,
+    736,
+    184,
+    15
+   ]
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Black-boxYour live app, ",
+   "dx": 0,
+   "dy": -47
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Black-boxYour live app, ",
+   "dx": 0,
+   "dy": -47
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Black-boxYour live app, ",
+   "dx": 184,
+   "dy": 187
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "White-boxYour code, read",
+   "dx": 0,
+   "dy": -47
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "White-boxYour code, read",
+   "dx": 0,
+   "dy": -47
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "White-boxYour code, read",
+   "dx": 184,
+   "dy": 187
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "PR reviewEvery pull requ",
+   "dx": 0,
+   "dy": -47
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "PR reviewEvery pull requ",
+   "dx": 0,
+   "dy": -47
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "PR reviewEvery pull requ",
+   "dx": 184,
+   "dy": 187
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "01Map the surface",
+   "dx": 304,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "02Attack like an adversa",
+   "dx": 304,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "03Review every merge",
+   "dx": 304,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "04Trace cloud paths",
+   "dx": 304,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "05Retest until closed",
+   "dx": 304,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Read the letter",
+   "dx": 68,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "IDOR / ACCESS CONTROLAna",
+   "dx": 168,
+   "dy": 32
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "SSRF / CLOUD DOORSSSRF: ",
+   "dx": 167,
+   "dy": 32
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "SUPPLY CHAIN / PACKAGESD",
+   "dx": 167,
+   "dy": 32
+  },
+  {
+   "kind": "font-too-small",
+   "text": "demo",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "demo",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "05",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "02",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "12",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "03",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "In flight \u2014 02",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "attacking",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Inventory",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "\u2318J",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "live",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "linked",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "review and file",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "don't offer again",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Medium 00 \u00b7 Low 00",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "IDOR found",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "30 days ago",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "14 open",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "today \u00b7 02",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "214 endpoints",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "03 flows walked",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "04 repos watched",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "03 cloud accounts",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "any session reads any tenant's",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "reachable via the deploy role",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "dropped",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "The coupon never reproduced \u2014 ",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "CVSS",
+   "fs": 6.5
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Finding \u2014 reproduced",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Any session reads any tenant \u2014",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Open findings",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Ranked by reach, not by count",
+   "fs": 9
+  }
+ ]
+}

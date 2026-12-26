@@ -1,0 +1,67 @@
+{
+ "before": [
+  {
+   "t": "01",
+   "ariaCurrent": "step",
+   "cls": "group flex flex-col items-start gap-2 shrink-0",
+   "x": 120
+  },
+  {
+   "t": "02",
+   "ariaCurrent": null,
+   "cls": "group flex flex-col items-start gap-2 shrink-0",
+   "x": 176
+  },
+  {
+   "t": "03",
+   "ariaCurrent": null,
+   "cls": "group flex flex-col items-start gap-2 shrink-0",
+   "x": 232
+  },
+  {
+   "t": "04",
+   "ariaCurrent": null,
+   "cls": "group flex flex-col items-start gap-2 shrink-0",
+   "x": 288
+  },
+  {
+   "t": "05",
+   "ariaCurrent": null,
+   "cls": "group flex flex-col items-start gap-2 shrink-0",
+   "x": 344
+  }
+ ],
+ "after": [
+  {
+   "t": "01",
+   "ariaCurrent": null,
+   "cls": "group flex flex-col items-start gap-2 shrink-0",
+   "x": 120
+  },
+  {
+   "t": "02",
+   "ariaCurrent": null,
+   "cls": "group flex flex-col items-start gap-2 shrink-0",
+   "x": 176
+  },
+  {
+   "t": "03",
+   "ariaCurrent": "step",
+   "cls": "group flex flex-col items-start gap-2 shrink-0",
+   "x": 232
+  },
+  {
+   "t": "04",
+   "ariaCurrent": null,
+   "cls": "group flex flex-col items-start gap-2 shrink-0",
+   "x": 288
+  },
+  {
+   "t": "05",
+   "ariaCurrent": null,
+   "cls": "group flex flex-col items-start gap-2 shrink-0",
+   "x": 344
+  }
+ ],
+ "mainLenDelta": 0
+}

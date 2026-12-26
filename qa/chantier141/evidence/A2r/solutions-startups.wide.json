@@ -1,0 +1,225 @@
+{
+ "route": "/solutions/startups",
+ "viewport": "wide",
+ "meta": {
+  "status": 200,
+  "console": [],
+  "pageerrors": [],
+  "requestfailed": []
+ },
+ "doc": {
+  "h": 6549,
+  "w": 1920,
+  "title": "For startups \u2014 Harch Security"
+ },
+ "sections": [
+  {
+   "i": 0,
+   "tag": "section",
+   "y": 65,
+   "h": 756,
+   "w": 1920,
+   "heading": "Your first enterprise deal wants a pentest. Answer with evidence, not a panic au",
+   "cls": "bg-paper hairline-b relative overflow-hidden"
+  },
+  {
+   "i": 1,
+   "tag": "section",
+   "y": 821,
+   "h": 603,
+   "w": 1920,
+   "heading": "One sequence,from the thread to the retest.",
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 2,
+   "tag": "section",
+   "y": 1424,
+   "h": 947,
+   "w": 1920,
+   "heading": "The deal waits on evidence.The vendor questionnaire never does.",
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 3,
+   "tag": "section",
+   "y": 2370,
+   "h": 678,
+   "w": 1920,
+   "heading": "Security that ships when you ship.",
+   "cls": "bg-paper-2 hairline-b"
+  },
+  {
+   "i": 4,
+   "tag": "section",
+   "y": 3112,
+   "h": 1158,
+   "w": 1920,
+   "heading": "A questionnaire answered by objects.Attached to the deal thread, not framed on a",
+   "cls": "night bg-night bg-dots-night"
+  },
+  {
+   "i": 5,
+   "tag": "section",
+   "y": 4410,
+   "h": 367,
+   "w": 1920,
+   "heading": "The honest answers.",
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 6,
+   "tag": "section",
+   "y": 4840,
+   "h": 540,
+   "w": 1920,
+   "heading": "Close the deal with evidence in hand.",
+   "cls": "night bg-night relative overflow-hidden"
+  }
+ ],
+ "geometry": [
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "font-too-small",
+   "text": "One year, by week",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Annual pentest",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "\u00b7 planned",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "JAN",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "FEB",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "MAR",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "APR",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "MAY",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "JUN",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "JUL",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "AUG",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "SEP",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "OCT",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "NOV",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "DEC",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "high \u00b7 F-001",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "The design target \u2014 coverage t",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "the thread",
+   "fs": 8.5
+  },
+  {
+   "kind": "font-too-small",
+   "text": "01",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "on the pilot scope",
+   "fs": 8.5
+  },
+  {
+   "kind": "font-too-small",
+   "text": "02",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "proof attached",
+   "fs": 8.5
+  },
+  {
+   "kind": "font-too-small",
+   "text": "03",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "the fix holds",
+   "fs": 8.5
+  },
+  {
+   "kind": "font-too-small",
+   "text": "04",
+   "fs": 9
+  }
+ ]
+}

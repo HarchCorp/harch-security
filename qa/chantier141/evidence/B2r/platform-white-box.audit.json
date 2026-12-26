@@ -1,0 +1,31 @@
+{
+ "route": "/platform/white-box",
+ "console": [],
+ "inventory": {
+  "interactive": 96,
+  "tabs": 6,
+  "buttons": 18,
+  "links": 75
+ },
+ "dead_styled_buttons": [],
+ "tabs": {
+  "count": 6,
+  "dead": [
+   {
+    "text": "Report3",
+    "error": "Locator.click: Timeout 4000ms exceeded.\nCall log:\n  - waiting for loca"
+   },
+   {
+    "text": "Trace",
+    "error": "Locator.click: Timeout 4000ms exceeded.\nCall log:\n  - waiting for loca"
+   }
+  ],
+  "switched": 4,
+  "content_changed": true
+ },
+ "toggle_buttons_error": "toggle_buttons() takes 2 positional arguments but 3 were given",
+ "whitebox_tabs": {
+  "mtab_count": 6,
+  "click_error": "ElementHandle.click: Timeout 3000ms exceeded.\nCall log:\n  - attempting click action\n    2 \u00d7 waiting "
+ }
+}

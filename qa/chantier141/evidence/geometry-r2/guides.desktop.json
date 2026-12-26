@@ -1,0 +1,407 @@
+{
+ "route": "/guides",
+ "viewport": "desktop",
+ "status": 200,
+ "issues": [
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "01Field guide/METHODOLOG",
+   "dx": 558,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "02Field guide/OPERATING ",
+   "dx": 558,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "03Field guide/CLOUDCloud",
+   "dx": 558,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "04Field guide/BUYINGHow ",
+   "dx": 558,
+   "dy": 0
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "01Field guide/METHODOLOGYAI pe",
+   "rect": [
+    120,
+    736,
+    127,
+    21
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "01Field guide/METHODOLOGYAI pe",
+   "rect": [
+    120,
+    736,
+    127,
+    21
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "01Field guide/METHODOLOGYAI pe",
+   "rect": [
+    123,
+    739,
+    19,
+    18
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "01Field guide/METHODOLOGYAI pe",
+   "rect": [
+    123,
+    747,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "01Field guide/METHODOLOGYAI pe",
+   "rect": [
+    131,
+    747,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "01Field guide/METHODOLOGYAI pe",
+   "rect": [
+    138,
+    747,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "01Field guide/METHODOLOGYAI pe",
+   "rect": [
+    123,
+    754,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "01Field guide/METHODOLOGYAI pe",
+   "rect": [
+    138,
+    754,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "01Field guide/METHODOLOGYAI pe",
+   "rect": [
+    156,
+    744,
+    90,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "01Field guide/METHODOLOGYAI pe",
+   "rect": [
+    156,
+    744,
+    36,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "01Field guide/METHODOLOGYAI pe",
+   "rect": [
+    156,
+    744,
+    8,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "01Field guide/METHODOLOGYAI pe",
+   "rect": [
+    166,
+    747,
+    6,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "01Field guide/METHODOLOGYAI pe",
+   "rect": [
+    178,
+    747,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "01Field guide/METHODOLOGYAI pe",
+   "rect": [
+    186,
+    744,
+    6,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "01Field guide/METHODOLOGYAI pe",
+   "rect": [
+    194,
+    744,
+    52,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "01Field guide/METHODOLOGYAI pe",
+   "rect": [
+    194,
+    744,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "01Field guide/METHODOLOGYAI pe",
+   "rect": [
+    203,
+    747,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "01Field guide/METHODOLOGYAI pe",
+   "rect": [
+    211,
+    747,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "01Field guide/METHODOLOGYAI pe",
+   "rect": [
+    219,
+    747,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "01Field guide/METHODOLOGYAI pe",
+   "rect": [
+    234,
+    745,
+    5,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "01Field guide/METHODOLOGYAI pe",
+   "rect": [
+    239,
+    747,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "01Field guide/METHODOLOGYAI pe",
+   "rect": [
+    454,
+    729,
+    113,
+    28
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "01Field guide/METHODOLOGYAI pe",
+   "rect": [
+    544,
+    746,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "01Field guide/METHODOLOGYAI pe",
+   "rect": [
+    571,
+    729,
+    121,
+    28
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "01Field guide/METHODOLOGYAI pe",
+   "rect": [
+    669,
+    746,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "01Field guide/METHODOLOGYAI pe",
+   "rect": [
+    696,
+    729,
+    113,
+    28
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "01Field guide/METHODOLOGYAI pe",
+   "rect": [
+    785,
+    746,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "01Field guide/METHODOLOGYAI pe",
+   "rect": [
+    1016,
+    739,
+    123,
+    18
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "01Field guide/METHODOLOGYAI pe",
+   "rect": [
+    1151,
+    728,
+    169,
+    29
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access",
+   "b": "01Field guide/METHODOLOGYAI pe",
+   "rect": [
+    1168,
+    739,
+    116,
+    18
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request access",
+   "b": "01Field guide/METHODOLOGYAI pe",
+   "rect": [
+    1168,
+    741,
+    116,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "\u2192",
+   "b": "01Field guide/METHODOLOGYAI pe",
+   "rect": [
+    1294,
+    739,
+    9,
+    18
+   ]
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "02Field guide/OPERATING ",
+   "dx": 558,
+   "dy": -0.0
+  }
+ ]
+}

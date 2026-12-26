@@ -1,0 +1,443 @@
+{
+ "route": "/security",
+ "viewport": "desktop",
+ "status": 200,
+ "issues": [
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Honesty, itemized",
+   "decor": "canvas",
+   "rect": [
+    120,
+    2819,
+    768,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "yet. Said in writing.",
+   "decor": "canvas",
+   "rect": [
+    120,
+    2903,
+    436,
+    62
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Most vendors bury their limits in an",
+   "decor": "canvas",
+   "rect": [
+    120,
+    2980,
+    672,
+    54
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Harch's agents run from our own infrastr",
+   "b": "Your data is scoped to your workspace. P",
+   "rect": [
+    606,
+    3679,
+    672,
+    53
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "yet. Said in writing.",
+   "decor": "canvas",
+   "rect": [
+    120,
+    2900,
+    436,
+    62
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Most vendors bury their limits in an",
+   "decor": "canvas",
+   "rect": [
+    120,
+    2977,
+    672,
+    54
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "not yet",
+   "decor": "canvas",
+   "rect": [
+    145,
+    3100,
+    73,
+    28
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "SOC 2 / ISO 27001",
+   "decor": "canvas",
+   "rect": [
+    145,
+    3143,
+    337,
+    27
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Not held today. It is on the plan, a",
+   "decor": "canvas",
+   "rect": [
+    145,
+    3179,
+    337,
+    73
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "not yet",
+   "decor": "canvas",
+   "rect": [
+    552,
+    3101,
+    73,
+    28
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "On-prem / air-gapped",
+   "decor": "canvas",
+   "rect": [
+    552,
+    3145,
+    337,
+    27
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Not offered. Harch runs in the cloud",
+   "decor": "canvas",
+   "rect": [
+    552,
+    3180,
+    337,
+    98
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "not yet",
+   "decor": "canvas",
+   "rect": [
+    958,
+    3106,
+    73,
+    28
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Compliance attestation",
+   "decor": "canvas",
+   "rect": [
+    958,
+    3150,
+    337,
+    27
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "We are not an audit firm and will no",
+   "decor": "canvas",
+   "rect": [
+    958,
+    3185,
+    337,
+    97
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "Where does the agent run from?",
+   "rect": [
+    571,
+    3609,
+    86,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "Where does the agent run from?",
+   "rect": [
+    669,
+    3626,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "Where does the agent run from?",
+   "rect": [
+    696,
+    3609,
+    113,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "Where does the agent run from?",
+   "rect": [
+    785,
+    3626,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "Where does the agent run from?",
+   "rect": [
+    1016,
+    3619,
+    123,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "Where does the agent run from?",
+   "rect": [
+    1151,
+    3608,
+    169,
+    41
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "SPAN",
+   "rect": [
+    1151,
+    3608,
+    12,
+    12
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "svg",
+   "rect": [
+    1151,
+    3608,
+    12,
+    12
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "path",
+   "rect": [
+    1151,
+    3608,
+    10,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access",
+   "b": "Where does the agent run from?",
+   "rect": [
+    1168,
+    3619,
+    116,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request access",
+   "b": "Where does the agent run from?",
+   "rect": [
+    1168,
+    3621,
+    116,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "\u2192",
+   "b": "Where does the agent run from?",
+   "rect": [
+    1294,
+    3619,
+    9,
+    19
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "That's the whole point.",
+   "decor": "canvas",
+   "rect": [
+    458,
+    4173,
+    523,
+    62
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "The evaluation guide was written to ",
+   "decor": "canvas",
+   "rect": [
+    432,
+    4251,
+    576,
+    54
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Pilot cohort 01 \u2014 early 2027 \u00b7 read-",
+   "decor": "canvas",
+   "rect": [
+    120,
+    4426,
+    1200,
+    16
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "Request access\u2192",
+   "rect": [
+    454,
+    4327,
+    69,
+    22
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "Request access\u2192",
+   "rect": [
+    544,
+    4344,
+    9,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "Request access\u2192",
+   "rect": [
+    571,
+    4327,
+    121,
+    22
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "\u2192",
+   "rect": [
+    571,
+    4327,
+    5,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "Request access\u2192",
+   "rect": [
+    669,
+    4344,
+    9,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "Request access\u2192",
+   "rect": [
+    696,
+    4327,
+    23,
+    22
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "Platform status\u2192",
+   "rect": [
+    696,
+    4327,
+    74,
+    22
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "Platform status\u2192",
+   "rect": [
+    785,
+    4344,
+    9,
+    5
+   ]
+  }
+ ]
+}

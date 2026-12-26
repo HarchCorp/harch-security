@@ -1,0 +1,908 @@
+[
+ {
+  "route": "/",
+  "targets": [
+   {
+    "tag": "a",
+    "text": "(icon)",
+    "onlyIcon": true,
+    "rect": [
+     20,
+     59,
+     127,
+     26
+    ],
+    "cls": "flex items-center gap-3 shrink-0"
+   }
+  ],
+  "hoverGated": [
+   {
+    "cls": "shrink-0 text-ink-3 group-hover:text-ink transition-all group-hover:translate-x-1",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     353,
+     2229,
+     17,
+     17
+    ]
+   },
+   {
+    "cls": "shrink-0 text-ink-3 group-hover:text-ink transition-all group-hover:translate-x-1",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     353,
+     2697,
+     17,
+     17
+    ]
+   },
+   {
+    "cls": "shrink-0 text-ink-3 group-hover:text-ink transition-all group-hover:translate-x-1",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     353,
+     3165,
+     17,
+     17
+    ]
+   },
+   {
+    "cls": "transition-transform group-hover:translate-x-1",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     185,
+     7840,
+     11,
+     11
+    ]
+   },
+   {
+    "cls": "text-cream-3 group-hover:text-acid-night transition-all group-hover:translate-x-1",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     333,
+     8623,
+     17,
+     17
+    ]
+   },
+   {
+    "cls": "text-cream-3 group-hover:text-acid-night transition-all group-hover:translate-x-1",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     333,
+     8745,
+     17,
+     17
+    ]
+   },
+   {
+    "cls": "text-cream-3 group-hover:text-acid-night transition-all group-hover:translate-x-1",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     333,
+     8867,
+     17,
+     17
+    ]
+   }
+  ],
+  "console": [],
+  "pageerrors": [],
+  "navDropdownAtMobile": false,
+  "headerNav": {
+   "display": "none",
+   "w": 0
+  }
+ },
+ {
+  "route": "/platform",
+  "targets": [
+   {
+    "tag": "a",
+    "text": "(icon)",
+    "onlyIcon": true,
+    "rect": [
+     20,
+     19,
+     127,
+     26
+    ],
+    "cls": "flex items-center gap-3 shrink-0"
+   }
+  ],
+  "hoverGated": [
+   {
+    "cls": "mt-4 transition-all text-ink-3 group-hover:text-ink group-hover:translate-x-1",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     41,
+     5197,
+     17,
+     17
+    ]
+   },
+   {
+    "cls": "mt-4 transition-all text-ink-3 group-hover:text-ink group-hover:translate-x-1",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     41,
+     5313,
+     17,
+     17
+    ]
+   },
+   {
+    "cls": "mt-4 transition-all text-ink-3 group-hover:text-ink group-hover:translate-x-1",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     41,
+     5430,
+     17,
+     17
+    ]
+   },
+   {
+    "cls": "mt-4 transition-all text-ink-3 group-hover:text-ink group-hover:translate-x-1",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     41,
+     5546,
+     17,
+     17
+    ]
+   },
+   {
+    "cls": "transition-transform group-hover:translate-x-1",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     173,
+     6082,
+     11,
+     11
+    ]
+   },
+   {
+    "cls": "transition-transform group-hover:translate-x-1",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     173,
+     6345,
+     11,
+     11
+    ]
+   },
+   {
+    "cls": "transition-transform group-hover:translate-x-1",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     173,
+     6608,
+     11,
+     11
+    ]
+   }
+  ],
+  "console": [],
+  "pageerrors": [],
+  "navDropdownAtMobile": false,
+  "headerNav": {
+   "display": "none",
+   "w": 0
+  }
+ },
+ {
+  "route": "/platform/black-box",
+  "targets": [
+   {
+    "tag": "a",
+    "text": "(icon)",
+    "onlyIcon": true,
+    "rect": [
+     20,
+     19,
+     127,
+     26
+    ],
+    "cls": "flex items-center gap-3 shrink-0"
+   }
+  ],
+  "hoverGated": [
+   {
+    "cls": "mt-4 transition-all text-ink-3 group-hover:text-ink group-hover:translate-x-1",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     41,
+     9243,
+     17,
+     17
+    ]
+   },
+   {
+    "cls": "mt-4 transition-all text-ink-3 group-hover:text-ink group-hover:translate-x-1",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     41,
+     9359,
+     17,
+     17
+    ]
+   },
+   {
+    "cls": "mt-4 transition-all text-ink-3 group-hover:text-ink group-hover:translate-x-1",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     41,
+     9476,
+     17,
+     17
+    ]
+   },
+   {
+    "cls": "transition-transform group-hover:translate-x-1",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     173,
+     10012,
+     11,
+     11
+    ]
+   },
+   {
+    "cls": "transition-transform group-hover:translate-x-1",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     173,
+     10275,
+     11,
+     11
+    ]
+   },
+   {
+    "cls": "transition-transform group-hover:translate-x-1",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     173,
+     10538,
+     11,
+     11
+    ]
+   }
+  ],
+  "console": [],
+  "pageerrors": [],
+  "navDropdownAtMobile": false,
+  "headerNav": {
+   "display": "none",
+   "w": 0
+  }
+ },
+ {
+  "route": "/platform/white-box",
+  "targets": [
+   {
+    "tag": "a",
+    "text": "(icon)",
+    "onlyIcon": true,
+    "rect": [
+     20,
+     19,
+     127,
+     26
+    ],
+    "cls": "flex items-center gap-3 shrink-0"
+   },
+   {
+    "tag": "button",
+    "text": "trace \u203a",
+    "onlyIcon": false,
+    "rect": [
+     305,
+     449,
+     35,
+     14
+    ],
+    "cls": "font-mono text-[0.5625rem] text-cream-3 group-hover:text-aci"
+   },
+   {
+    "tag": "button",
+    "text": "trace \u203a",
+    "onlyIcon": false,
+    "rect": [
+     305,
+     504,
+     35,
+     14
+    ],
+    "cls": "font-mono text-[0.5625rem] text-cream-3 group-hover:text-aci"
+   },
+   {
+    "tag": "button",
+    "text": "trace \u203a",
+    "onlyIcon": false,
+    "rect": [
+     305,
+     559,
+     35,
+     14
+    ],
+    "cls": "font-mono text-[0.5625rem] text-cream-3 group-hover:text-aci"
+   }
+  ],
+  "hoverGated": [
+   {
+    "cls": "mt-4 transition-all text-ink-3 group-hover:text-ink group-hover:translate-x-1",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     41,
+     8821,
+     17,
+     17
+    ]
+   },
+   {
+    "cls": "mt-4 transition-all text-ink-3 group-hover:text-ink group-hover:translate-x-1",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     41,
+     9055,
+     17,
+     17
+    ]
+   },
+   {
+    "cls": "mt-4 transition-all text-ink-3 group-hover:text-ink group-hover:translate-x-1",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     41,
+     9172,
+     17,
+     17
+    ]
+   },
+   {
+    "cls": "transition-transform group-hover:translate-x-1",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     173,
+     9708,
+     11,
+     11
+    ]
+   },
+   {
+    "cls": "transition-transform group-hover:translate-x-1",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     173,
+     9971,
+     11,
+     11
+    ]
+   },
+   {
+    "cls": "transition-transform group-hover:translate-x-1",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     173,
+     10234,
+     11,
+     11
+    ]
+   }
+  ],
+  "console": [],
+  "pageerrors": [],
+  "navDropdownAtMobile": false,
+  "headerNav": {
+   "display": "none",
+   "w": 0
+  }
+ },
+ {
+  "route": "/how-it-works",
+  "targets": [
+   {
+    "tag": "a",
+    "text": "(icon)",
+    "onlyIcon": true,
+    "rect": [
+     20,
+     19,
+     127,
+     26
+    ],
+    "cls": "flex items-center gap-3 shrink-0"
+   },
+   {
+    "tag": "button",
+    "text": "01",
+    "onlyIcon": false,
+    "rect": [
+     20,
+     528,
+     32,
+     29
+    ],
+    "cls": "group flex flex-col items-start gap-2 shrink-0"
+   },
+   {
+    "tag": "button",
+    "text": "02",
+    "onlyIcon": false,
+    "rect": [
+     76,
+     528,
+     32,
+     29
+    ],
+    "cls": "group flex flex-col items-start gap-2 shrink-0"
+   },
+   {
+    "tag": "button",
+    "text": "03",
+    "onlyIcon": false,
+    "rect": [
+     132,
+     528,
+     32,
+     29
+    ],
+    "cls": "group flex flex-col items-start gap-2 shrink-0"
+   },
+   {
+    "tag": "button",
+    "text": "04",
+    "onlyIcon": false,
+    "rect": [
+     188,
+     528,
+     32,
+     29
+    ],
+    "cls": "group flex flex-col items-start gap-2 shrink-0"
+   },
+   {
+    "tag": "button",
+    "text": "05",
+    "onlyIcon": false,
+    "rect": [
+     244,
+     528,
+     32,
+     29
+    ],
+    "cls": "group flex flex-col items-start gap-2 shrink-0"
+   }
+  ],
+  "hoverGated": [
+   {
+    "cls": "mt-4 transition-all text-ink-3 group-hover:text-ink group-hover:translate-x-1",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     41,
+     11267,
+     17,
+     17
+    ]
+   },
+   {
+    "cls": "mt-4 transition-all text-ink-3 group-hover:text-ink group-hover:translate-x-1",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     41,
+     11383,
+     17,
+     17
+    ]
+   },
+   {
+    "cls": "mt-4 transition-all text-ink-3 group-hover:text-ink group-hover:translate-x-1",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     41,
+     11500,
+     17,
+     17
+    ]
+   },
+   {
+    "cls": "mt-4 transition-all text-ink-3 group-hover:text-ink group-hover:translate-x-1",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     41,
+     11617,
+     17,
+     17
+    ]
+   }
+  ],
+  "console": [],
+  "pageerrors": [],
+  "navDropdownAtMobile": false,
+  "headerNav": {
+   "display": "none",
+   "w": 0
+  }
+ },
+ {
+  "route": "/report",
+  "targets": [
+   {
+    "tag": "a",
+    "text": "(icon)",
+    "onlyIcon": true,
+    "rect": [
+     20,
+     19,
+     127,
+     26
+    ],
+    "cls": "flex items-center gap-3 shrink-0"
+   },
+   {
+    "tag": "button",
+    "text": "copy as JSON",
+    "onlyIcon": false,
+    "rect": [
+     37,
+     745,
+     94,
+     24
+    ],
+    "cls": "btn btn-ghost !text-[0.5625rem] !py-1 !px-2.5 !text-cream ho"
+   },
+   {
+    "tag": "button",
+    "text": "print",
+    "onlyIcon": false,
+    "rect": [
+     139,
+     745,
+     52,
+     24
+    ],
+    "cls": "btn btn-ghost !text-[0.5625rem] !py-1 !px-2.5 !text-cream ho"
+   },
+   {
+    "tag": "button",
+    "text": "01 Executive summary",
+    "onlyIcon": false,
+    "rect": [
+     37,
+     794,
+     136,
+     16
+    ],
+    "cls": "font-mono text-[0.625rem] tracking-[0.08em] shrink-0 transit"
+   },
+   {
+    "tag": "button",
+    "text": "02 Coverage & scope",
+    "onlyIcon": false,
+    "rect": [
+     189,
+     794,
+     129,
+     16
+    ],
+    "cls": "font-mono text-[0.625rem] tracking-[0.08em] shrink-0 transit"
+   },
+   {
+    "tag": "button",
+    "text": "03 Findings",
+    "onlyIcon": false,
+    "rect": [
+     334,
+     794,
+     75,
+     16
+    ],
+    "cls": "font-mono text-[0.625rem] tracking-[0.08em] shrink-0 transit"
+   },
+   {
+    "tag": "button",
+    "text": "04 Dropped candidates",
+    "onlyIcon": false,
+    "rect": [
+     425,
+     794,
+     143,
+     16
+    ],
+    "cls": "font-mono text-[0.625rem] tracking-[0.08em] shrink-0 transit"
+   },
+   {
+    "tag": "button",
+    "text": "05 Retest ledger",
+    "onlyIcon": false,
+    "rect": [
+     584,
+     794,
+     109,
+     16
+    ],
+    "cls": "font-mono text-[0.625rem] tracking-[0.08em] shrink-0 transit"
+   },
+   {
+    "tag": "button",
+    "text": "06 Method & rules",
+    "onlyIcon": false,
+    "rect": [
+     709,
+     794,
+     116,
+     16
+    ],
+    "cls": "font-mono text-[0.625rem] tracking-[0.08em] shrink-0 transit"
+   }
+  ],
+  "hoverGated": [],
+  "console": [],
+  "pageerrors": [],
+  "navDropdownAtMobile": false,
+  "headerNav": {
+   "display": "none",
+   "w": 0
+  }
+ },
+ {
+  "route": "/contact",
+  "targets": [
+   {
+    "tag": "a",
+    "text": "(icon)",
+    "onlyIcon": true,
+    "rect": [
+     20,
+     19,
+     127,
+     26
+    ],
+    "cls": "flex items-center gap-3 shrink-0"
+   }
+  ],
+  "hoverGated": [],
+  "console": [],
+  "pageerrors": [],
+  "navDropdownAtMobile": false,
+  "headerNav": {
+   "display": "none",
+   "w": 0
+  }
+ },
+ {
+  "route": "/writing/anatomy-of-an-idor",
+  "targets": [
+   {
+    "tag": "a",
+    "text": "(icon)",
+    "onlyIcon": true,
+    "rect": [
+     20,
+     19,
+     127,
+     26
+    ],
+    "cls": "flex items-center gap-3 shrink-0"
+   }
+  ],
+  "hoverGated": [
+   {
+    "cls": "text-ink-3 group-hover:text-ink group-hover:translate-x-1 transition-all",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     353,
+     11581,
+     17,
+     17
+    ]
+   },
+   {
+    "cls": "text-ink-3 group-hover:text-ink group-hover:translate-x-1 transition-all",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     353,
+     11679,
+     17,
+     17
+    ]
+   },
+   {
+    "cls": "text-ink-3 group-hover:text-ink group-hover:translate-x-1 transition-all",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     353,
+     11765,
+     17,
+     17
+    ]
+   }
+  ],
+  "console": [],
+  "pageerrors": [],
+  "navDropdownAtMobile": false,
+  "headerNav": {
+   "display": "none",
+   "w": 0
+  }
+ },
+ {
+  "route": "/guides/continuous-pentesting",
+  "targets": [
+   {
+    "tag": "a",
+    "text": "(icon)",
+    "onlyIcon": true,
+    "rect": [
+     20,
+     19,
+     127,
+     26
+    ],
+    "cls": "flex items-center gap-3 shrink-0"
+   }
+  ],
+  "hoverGated": [
+   {
+    "cls": "text-ink-3 group-hover:text-ink group-hover:translate-x-1 transition-all",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     353,
+     13245,
+     17,
+     17
+    ]
+   },
+   {
+    "cls": "text-ink-3 group-hover:text-ink group-hover:translate-x-1 transition-all",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     353,
+     13343,
+     17,
+     17
+    ]
+   },
+   {
+    "cls": "text-ink-3 group-hover:text-ink group-hover:translate-x-1 transition-all",
+    "text": "",
+    "hasText": false,
+    "isLink": true,
+    "rect": [
+     353,
+     13429,
+     17,
+     17
+    ]
+   }
+  ],
+  "console": [],
+  "pageerrors": [],
+  "navDropdownAtMobile": false,
+  "headerNav": {
+   "display": "none",
+   "w": 0
+  }
+ },
+ {
+  "route": "/status",
+  "targets": [
+   {
+    "tag": "a",
+    "text": "(icon)",
+    "onlyIcon": true,
+    "rect": [
+     20,
+     19,
+     127,
+     26
+    ],
+    "cls": "flex items-center gap-3 shrink-0"
+   }
+  ],
+  "hoverGated": [],
+  "console": [],
+  "pageerrors": [],
+  "navDropdownAtMobile": false,
+  "headerNav": {
+   "display": "none",
+   "w": 0
+  }
+ },
+ {
+  "route": "/security",
+  "targets": [
+   {
+    "tag": "a",
+    "text": "(icon)",
+    "onlyIcon": true,
+    "rect": [
+     20,
+     19,
+     127,
+     26
+    ],
+    "cls": "flex items-center gap-3 shrink-0"
+   }
+  ],
+  "hoverGated": [],
+  "console": [],
+  "pageerrors": [],
+  "navDropdownAtMobile": false,
+  "headerNav": {
+   "display": "none",
+   "w": 0
+  }
+ }
+]

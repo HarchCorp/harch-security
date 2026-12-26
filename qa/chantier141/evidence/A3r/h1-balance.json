@@ -1,0 +1,740 @@
+{
+ "/guides@tablet": {
+  "textWrap": "balance",
+  "textAlign": "start",
+  "fs": "38px",
+  "rect": {
+   "w": 707,
+   "h": 81
+  },
+  "lines": [
+   {
+    "text": "The methods, without",
+    "w": 373,
+    "left": 31,
+    "right": 404
+   },
+   {
+    "text": "the magic tricks.",
+    "w": 286,
+    "left": 31,
+    "right": 317
+   }
+  ],
+  "widowSuspect": null,
+  "lastLine": "the magic tricks."
+ },
+ "/guides/ai-penetration-testing@tablet": {
+  "textWrap": "wrap",
+  "textAlign": "start",
+  "fs": "38.4px",
+  "rect": {
+   "w": 707,
+   "h": 80
+  },
+  "lines": [
+   {
+    "text": "AI penetration testing,",
+    "w": 707,
+    "left": 31,
+    "right": 737
+   },
+   {
+    "text": "without the magic tricks.",
+    "w": 707,
+    "left": 31,
+    "right": 737
+   }
+  ],
+  "widowSuspect": null,
+  "lastLine": "without the magic tricks."
+ },
+ "/guides/choosing-an-ai-pentest-vendor@tablet": {
+  "textWrap": "wrap",
+  "textAlign": "start",
+  "fs": "38.4px",
+  "rect": {
+   "w": 707,
+   "h": 120
+  },
+  "lines": [
+   {
+    "text": "How to evaluate an AI pentesting vendor. Ask us,",
+    "w": 707,
+    "left": 31,
+    "right": 737
+   },
+   {
+    "text": "How to evaluate an AI pentesting vendor. Ask us,",
+    "w": 472,
+    "left": 31,
+    "right": 503
+   },
+   {
+    "text": "too.",
+    "w": 707,
+    "left": 31,
+    "right": 737
+   }
+  ],
+  "widowSuspect": null,
+  "lastLine": "too."
+ },
+ "/guides/cloud-attack-paths@tablet": {
+  "textWrap": "wrap",
+  "textAlign": "start",
+  "fs": "38.4px",
+  "rect": {
+   "w": 707,
+   "h": 80
+  },
+  "lines": [
+   {
+    "text": "Cloud attack paths: map the route,",
+    "w": 707,
+    "left": 31,
+    "right": 737
+   },
+   {
+    "text": "not the alert count.",
+    "w": 707,
+    "left": 31,
+    "right": 737
+   }
+  ],
+  "widowSuspect": null,
+  "lastLine": "not the alert count."
+ },
+ "/guides/continuous-pentesting@tablet": {
+  "textWrap": "wrap",
+  "textAlign": "start",
+  "fs": "38.4px",
+  "rect": {
+   "w": 707,
+   "h": 80
+  },
+  "lines": [
+   {
+    "text": "Continuous security,",
+    "w": 707,
+    "left": 31,
+    "right": 737
+   },
+   {
+    "text": "proven by retesting.",
+    "w": 707,
+    "left": 31,
+    "right": 737
+   }
+  ],
+  "widowSuspect": null,
+  "lastLine": "proven by retesting."
+ },
+ "/writing@tablet": {
+  "textWrap": "balance",
+  "textAlign": "start",
+  "fs": "40px",
+  "rect": {
+   "w": 707,
+   "h": 43
+  },
+  "lines": [
+   {
+    "text": "Writing",
+    "w": 129,
+    "left": 31,
+    "right": 160
+   }
+  ]
+ },
+ "/writing/anatomy-of-an-idor@tablet": {
+  "textWrap": "balance",
+  "textAlign": "start",
+  "fs": "38.4px",
+  "rect": {
+   "w": 707,
+   "h": 78
+  },
+  "lines": [
+   {
+    "text": "Anatomy of an IDOR: the vulnerability that hides in plain URLs.",
+    "w": 431,
+    "left": 31,
+    "right": 462
+   },
+   {
+    "text": "Anatomy of an IDOR: the vulnerability that hides in plain URLs.",
+    "w": 656,
+    "left": 31,
+    "right": 686
+   }
+  ],
+  "widowSuspect": null,
+  "lastLine": "Anatomy of an IDOR: the vulnerability that hides in plain URLs."
+ },
+ "/writing/dependency-confusion@tablet": {
+  "textWrap": "balance",
+  "textAlign": "start",
+  "fs": "38.4px",
+  "rect": {
+   "w": 707,
+   "h": 78
+  },
+  "lines": [
+   {
+    "text": "Dependency confusion: when your package manager trusts a stranger.",
+    "w": 623,
+    "left": 31,
+    "right": 654
+   },
+   {
+    "text": "Dependency confusion: when your package manager trusts a stranger.",
+    "w": 635,
+    "left": 31,
+    "right": 666
+   }
+  ],
+  "widowSuspect": null,
+  "lastLine": "Dependency confusion: when your package manager trusts a stranger."
+ },
+ "/writing/ssrf-the-door-to-your-cloud@tablet": {
+  "textWrap": "balance",
+  "textAlign": "start",
+  "fs": "38.4px",
+  "rect": {
+   "w": 707,
+   "h": 78
+  },
+  "lines": [
+   {
+    "text": "SSRF: the door that opens onto your cloud.",
+    "w": 347,
+    "left": 31,
+    "right": 377
+   },
+   {
+    "text": "SSRF: the door that opens onto your cloud.",
+    "w": 416,
+    "left": 31,
+    "right": 447
+   }
+  ],
+  "widowSuspect": null,
+  "lastLine": "SSRF: the door that opens onto your cloud."
+ },
+ "/writing/the-offensive-turn@tablet": {
+  "textWrap": "balance",
+  "textAlign": "start",
+  "fs": "38.4px",
+  "rect": {
+   "w": 707,
+   "h": 39
+  },
+  "lines": [
+   {
+    "text": "The offensive turn.",
+    "w": 333,
+    "left": 31,
+    "right": 363
+   }
+  ]
+ },
+ "/legal/privacy@tablet": {
+  "textWrap": "balance",
+  "textAlign": "start",
+  "fs": "33.6px",
+  "rect": {
+   "w": 707,
+   "h": 107
+  },
+  "lines": [
+   {
+    "text": "Privacy, written to be read.",
+    "w": 418,
+    "left": 31,
+    "right": 449
+   },
+   {
+    "text": "No tracking. No dark patterns. No dark copies.",
+    "w": 592,
+    "left": 31,
+    "right": 623
+   },
+   {
+    "text": "No tracking. No dark patterns. No dark copies.",
+    "w": 114,
+    "left": 31,
+    "right": 145
+   }
+  ],
+  "widowSuspect": null,
+  "lastLine": "No tracking. No dark patterns. No dark copies."
+ },
+ "/legal/terms@tablet": {
+  "textWrap": "balance",
+  "textAlign": "start",
+  "fs": "33.6px",
+  "rect": {
+   "w": 707,
+   "h": 107
+  },
+  "lines": [
+   {
+    "text": "Terms, without the fog.",
+    "w": 367,
+    "left": 31,
+    "right": 397
+   },
+   {
+    "text": "Read this site freely. Engage with us in writing.",
+    "w": 609,
+    "left": 31,
+    "right": 640
+   },
+   {
+    "text": "Read this site freely. Engage with us in writing.",
+    "w": 119,
+    "left": 31,
+    "right": 149
+   }
+  ],
+  "widowSuspect": null,
+  "lastLine": "Read this site freely. Engage with us in writing."
+ },
+ "/legal/responsible-disclosure@tablet": {
+  "textWrap": "balance",
+  "textAlign": "start",
+  "fs": "33.6px",
+  "rect": {
+   "w": 707,
+   "h": 107
+  },
+  "lines": [
+   {
+    "text": "Report it. We won't shoot the messenger.",
+    "w": 651,
+    "left": 31,
+    "right": 682
+   },
+   {
+    "text": "A security company should be easy to report to.",
+    "w": 608,
+    "left": 31,
+    "right": 639
+   },
+   {
+    "text": "A security company should be easy to report to.",
+    "w": 149,
+    "left": 31,
+    "right": 180
+   }
+  ],
+  "widowSuspect": null,
+  "lastLine": "A security company should be easy to report to."
+ },
+ "/guides@laptop": {
+  "textWrap": "balance",
+  "textAlign": "start",
+  "fs": "56.96px",
+  "rect": {
+   "w": 1090,
+   "h": 122
+  },
+  "lines": [
+   {
+    "text": "The methods, without",
+    "w": 566,
+    "left": 150,
+    "right": 716
+   },
+   {
+    "text": "the magic tricks.",
+    "w": 429,
+    "left": 150,
+    "right": 579
+   }
+  ],
+  "widowSuspect": null,
+  "lastLine": "the magic tricks."
+ },
+ "/guides/ai-penetration-testing@laptop": {
+  "textWrap": "wrap",
+  "textAlign": "start",
+  "fs": "48.64px",
+  "rect": {
+   "w": 744,
+   "h": 101
+  },
+  "lines": [
+   {
+    "text": "AI penetration testing,",
+    "w": 504,
+    "left": 40,
+    "right": 544
+   },
+   {
+    "text": "",
+    "w": 744,
+    "left": 40,
+    "right": 784
+   },
+   {
+    "text": "without the magic tricks.",
+    "w": 565,
+    "left": 40,
+    "right": 605
+   },
+   {
+    "text": "",
+    "w": 744,
+    "left": 40,
+    "right": 784
+   }
+  ],
+  "widowSuspect": null,
+  "lastLine": ""
+ },
+ "/guides/choosing-an-ai-pentest-vendor@laptop": {
+  "textWrap": "wrap",
+  "textAlign": "start",
+  "fs": "48.64px",
+  "rect": {
+   "w": 744,
+   "h": 152
+  },
+  "lines": [
+   {
+    "text": "How to evaluate an AI pentesting vendor. Ask us,",
+    "w": 477,
+    "left": 40,
+    "right": 517
+   },
+   {
+    "text": "",
+    "w": 744,
+    "left": 40,
+    "right": 784
+   },
+   {
+    "text": "How to evaluate an AI pentesting vendor. Ask us,",
+    "w": 591,
+    "left": 40,
+    "right": 631
+   },
+   {
+    "text": "too.",
+    "w": 90,
+    "left": 40,
+    "right": 130
+   },
+   {
+    "text": "",
+    "w": 744,
+    "left": 40,
+    "right": 784
+   }
+  ],
+  "widowSuspect": null,
+  "lastLine": ""
+ },
+ "/guides/cloud-attack-paths@laptop": {
+  "textWrap": "wrap",
+  "textAlign": "start",
+  "fs": "48.64px",
+  "rect": {
+   "w": 744,
+   "h": 152
+  },
+  "lines": [
+   {
+    "text": "Cloud attack paths: map the route,",
+    "w": 434,
+    "left": 40,
+    "right": 474
+   },
+   {
+    "text": "",
+    "w": 744,
+    "left": 40,
+    "right": 784
+   },
+   {
+    "text": "Cloud attack paths: map the route,",
+    "w": 331,
+    "left": 40,
+    "right": 371
+   },
+   {
+    "text": "not the alert count.",
+    "w": 440,
+    "left": 40,
+    "right": 480
+   },
+   {
+    "text": "",
+    "w": 744,
+    "left": 40,
+    "right": 784
+   }
+  ],
+  "widowSuspect": null,
+  "lastLine": ""
+ },
+ "/guides/continuous-pentesting@laptop": {
+  "textWrap": "wrap",
+  "textAlign": "start",
+  "fs": "48.64px",
+  "rect": {
+   "w": 744,
+   "h": 101
+  },
+  "lines": [
+   {
+    "text": "Continuous security,",
+    "w": 472,
+    "left": 40,
+    "right": 512
+   },
+   {
+    "text": "",
+    "w": 744,
+    "left": 40,
+    "right": 784
+   },
+   {
+    "text": "proven by retesting.",
+    "w": 455,
+    "left": 40,
+    "right": 495
+   },
+   {
+    "text": "",
+    "w": 744,
+    "left": 40,
+    "right": 784
+   }
+  ],
+  "widowSuspect": null,
+  "lastLine": ""
+ },
+ "/writing@laptop": {
+  "textWrap": "balance",
+  "textAlign": "start",
+  "fs": "66.56px",
+  "rect": {
+   "w": 1200,
+   "h": 71
+  },
+  "lines": [
+   {
+    "text": "Writing",
+    "w": 214,
+    "left": 40,
+    "right": 254
+   }
+  ]
+ },
+ "/writing/anatomy-of-an-idor@laptop": {
+  "textWrap": "balance",
+  "textAlign": "start",
+  "fs": "48.64px",
+  "rect": {
+   "w": 724,
+   "h": 149
+  },
+  "lines": [
+   {
+    "text": "Anatomy of an IDOR: the vulnerability that hides in plain URLs.",
+    "w": 452,
+    "left": 40,
+    "right": 492
+   },
+   {
+    "text": "Anatomy of an IDOR: the vulnerability that hides in plain URLs.",
+    "w": 468,
+    "left": 40,
+    "right": 508
+   },
+   {
+    "text": "Anatomy of an IDOR: the vulnerability that hides in plain URLs.",
+    "w": 423,
+    "left": 40,
+    "right": 463
+   }
+  ],
+  "widowSuspect": null,
+  "lastLine": "Anatomy of an IDOR: the vulnerability that hides in plain URLs."
+ },
+ "/writing/dependency-confusion@laptop": {
+  "textWrap": "balance",
+  "textAlign": "start",
+  "fs": "48.64px",
+  "rect": {
+   "w": 724,
+   "h": 149
+  },
+  "lines": [
+   {
+    "text": "Dependency confusion: when your package manager trusts a stranger.",
+    "w": 533,
+    "left": 40,
+    "right": 573
+   },
+   {
+    "text": "Dependency confusion: when your package manager trusts a stranger.",
+    "w": 439,
+    "left": 40,
+    "right": 479
+   },
+   {
+    "text": "Dependency confusion: when your package manager trusts a stranger.",
+    "w": 593,
+    "left": 40,
+    "right": 633
+   }
+  ],
+  "widowSuspect": null,
+  "lastLine": "Dependency confusion: when your package manager trusts a stranger."
+ },
+ "/writing/ssrf-the-door-to-your-cloud@laptop": {
+  "textWrap": "balance",
+  "textAlign": "start",
+  "fs": "48.64px",
+  "rect": {
+   "w": 724,
+   "h": 99
+  },
+  "lines": [
+   {
+    "text": "SSRF: the door that opens onto your cloud.",
+    "w": 433,
+    "left": 40,
+    "right": 473
+   },
+   {
+    "text": "SSRF: the door that opens onto your cloud.",
+    "w": 518,
+    "left": 40,
+    "right": 558
+   }
+  ],
+  "widowSuspect": null,
+  "lastLine": "SSRF: the door that opens onto your cloud."
+ },
+ "/writing/the-offensive-turn@laptop": {
+  "textWrap": "balance",
+  "textAlign": "start",
+  "fs": "48.64px",
+  "rect": {
+   "w": 724,
+   "h": 50
+  },
+  "lines": [
+   {
+    "text": "The offensive turn.",
+    "w": 415,
+    "left": 40,
+    "right": 455
+   }
+  ]
+ },
+ "/legal/privacy@laptop": {
+  "textWrap": "balance",
+  "textAlign": "start",
+  "fs": "43.52px",
+  "rect": {
+   "w": 816,
+   "h": 138
+  },
+  "lines": [
+   {
+    "text": "Privacy, written to be read.",
+    "w": 536,
+    "left": 232,
+    "right": 768
+   },
+   {
+    "text": "No tracking. No dark patterns. No dark copies.",
+    "w": 764,
+    "left": 232,
+    "right": 996
+   },
+   {
+    "text": "No tracking. No dark patterns. No dark copies.",
+    "w": 146,
+    "left": 232,
+    "right": 378
+   }
+  ],
+  "widowSuspect": null,
+  "lastLine": "No tracking. No dark patterns. No dark copies."
+ },
+ "/legal/terms@laptop": {
+  "textWrap": "balance",
+  "textAlign": "start",
+  "fs": "43.52px",
+  "rect": {
+   "w": 816,
+   "h": 138
+  },
+  "lines": [
+   {
+    "text": "Terms, without the fog.",
+    "w": 471,
+    "left": 232,
+    "right": 703
+   },
+   {
+    "text": "Read this site freely. Engage with us in writing.",
+    "w": 775,
+    "left": 232,
+    "right": 1007
+   },
+   {
+    "text": "Read this site freely. Engage with us in writing.",
+    "w": 153,
+    "left": 232,
+    "right": 385
+   }
+  ],
+  "widowSuspect": null,
+  "lastLine": "Read this site freely. Engage with us in writing."
+ },
+ "/legal/responsible-disclosure@laptop": {
+  "textWrap": "balance",
+  "textAlign": "start",
+  "fs": "43.52px",
+  "rect": {
+   "w": 816,
+   "h": 185
+  },
+  "lines": [
+   {
+    "text": "Report it. We won't shoot the messenger.",
+    "w": 385,
+    "left": 232,
+    "right": 617
+   },
+   {
+    "text": "Report it. We won't shoot the messenger.",
+    "w": 439,
+    "left": 232,
+    "right": 671
+   },
+   {
+    "text": "A security company should be easy to report to.",
+    "w": 777,
+    "left": 232,
+    "right": 1009
+   },
+   {
+    "text": "A security company should be easy to report to.",
+    "w": 193,
+    "left": 232,
+    "right": 425
+   }
+  ],
+  "widowSuspect": null,
+  "lastLine": "A security company should be easy to report to."
+ }
+}

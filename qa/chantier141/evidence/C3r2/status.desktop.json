@@ -1,0 +1,93 @@
+{
+ "route": "/status",
+ "viewport": "desktop",
+ "meta": {
+  "status": 200,
+  "console": [],
+  "pageerrors": [],
+  "requestfailed": []
+ },
+ "doc": {
+  "h": 4565,
+  "w": 1440,
+  "title": "Platform status \u2014 Harch Security"
+ },
+ "sections": [
+  {
+   "i": 0,
+   "tag": "section",
+   "y": 65,
+   "h": 721,
+   "w": 1440,
+   "heading": "The state ofthe build,not roadmaptheater.",
+   "cls": "bg-dots-paper hairline-b relative overflow-hidden"
+  },
+  {
+   "i": 1,
+   "tag": "section",
+   "y": 786,
+   "h": 265,
+   "w": 1440,
+   "heading": null,
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 2,
+   "tag": "section",
+   "y": 1052,
+   "h": 862,
+   "w": 1440,
+   "heading": null,
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 3,
+   "tag": "section",
+   "y": 1914,
+   "h": 880,
+   "w": 1440,
+   "heading": "In the lab means it runs.Planned means it might not.",
+   "cls": "bg-paper-2 hairline-b"
+  },
+  {
+   "i": 4,
+   "tag": "section",
+   "y": 2858,
+   "h": 539,
+   "w": 1440,
+   "heading": "Hold us to this page.Every line of it.",
+   "cls": "night bg-night relative overflow-hidden"
+  }
+ ],
+ "geometry": [
+  {
+   "kind": "text-overlap-text",
+   "a": "not roadmap",
+   "b": "theater.",
+   "rect": [
+    120,
+    336,
+    222,
+    14
+   ]
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  }
+ ]
+}

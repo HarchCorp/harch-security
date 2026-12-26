@@ -1,0 +1,996 @@
+{
+ "route": "/solutions",
+ "viewport": "desktop",
+ "status": 200,
+ "issues": [
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "01For startupsYour first",
+   "dx": 592,
+   "dy": -1
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "02For security teamsAn a",
+   "dx": 592,
+   "dy": -1
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "03For engineering teamsF",
+   "dx": 592,
+   "dy": -1
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "04For enterpriseNobody c",
+   "dx": 592,
+   "dy": -1
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "An enterprise questionna",
+   "dx": 595,
+   "dy": -1
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "You own security for a f",
+   "dx": 595,
+   "dy": -1
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "You just want to know wh",
+   "dx": 595,
+   "dy": -1
+  },
+  {
+   "kind": "font-too-small",
+   "text": "No proof. No finding \u2014 what do",
+   "fs": 9
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    120,
+    1456,
+    127,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    120,
+    1456,
+    127,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    123,
+    1459,
+    19,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    123,
+    1459,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    138,
+    1459,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    123,
+    1467,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    131,
+    1467,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    138,
+    1467,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    123,
+    1474,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    138,
+    1474,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    156,
+    1464,
+    90,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    156,
+    1464,
+    36,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    156,
+    1464,
+    8,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    166,
+    1467,
+    6,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    178,
+    1467,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    186,
+    1464,
+    6,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    194,
+    1464,
+    52,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    194,
+    1464,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    203,
+    1467,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    211,
+    1467,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    219,
+    1467,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    234,
+    1465,
+    5,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    239,
+    1467,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    454,
+    1449,
+    113,
+    36
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    544,
+    1466,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    571,
+    1449,
+    121,
+    36
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    669,
+    1466,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    696,
+    1449,
+    113,
+    36
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    785,
+    1466,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    1016,
+    1459,
+    123,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    1151,
+    1448,
+    169,
+    37
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    1168,
+    1459,
+    116,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request access",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    1168,
+    1461,
+    116,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "\u2192",
+   "b": "03For engineering teamsFinding",
+   "rect": [
+    1294,
+    1459,
+    9,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    120,
+    2174,
+    127,
+    23
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    120,
+    2174,
+    127,
+    23
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    123,
+    2177,
+    19,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    123,
+    2177,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    138,
+    2177,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    123,
+    2185,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    131,
+    2185,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    138,
+    2185,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    123,
+    2192,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    138,
+    2192,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    156,
+    2182,
+    90,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    156,
+    2182,
+    36,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    156,
+    2182,
+    8,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    166,
+    2185,
+    6,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    178,
+    2185,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    186,
+    2182,
+    6,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    194,
+    2182,
+    52,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    194,
+    2182,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    203,
+    2185,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    211,
+    2185,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    219,
+    2185,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    234,
+    2183,
+    5,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    239,
+    2185,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    454,
+    2167,
+    113,
+    29
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "You own security for a fleet o",
+   "rect": [
+    454,
+    2167,
+    113,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    544,
+    2184,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    571,
+    2167,
+    121,
+    29
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "You own security for a fleet o",
+   "rect": [
+    571,
+    2167,
+    121,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    669,
+    2184,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    696,
+    2167,
+    113,
+    29
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "You own security for a fleet o",
+   "rect": [
+    696,
+    2167,
+    113,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    785,
+    2184,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    1016,
+    2177,
+    123,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    1151,
+    2166,
+    169,
+    30
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "You own security for a fleet o",
+   "rect": [
+    1151,
+    2166,
+    169,
+    11
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    1168,
+    2177,
+    116,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request access",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    1168,
+    2179,
+    116,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "\u2192",
+   "b": "An enterprise questionnaire ju",
+   "rect": [
+    1294,
+    2177,
+    9,
+    19
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Tell us what you're defending.",
+   "decor": "canvas",
+   "rect": [
+    336,
+    2704,
+    768,
+    52
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "One paragraph about your application",
+   "decor": "canvas",
+   "rect": [
+    432,
+    2776,
+    576,
+    54
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Pilot cohort 01 \u2014 early 2027 \u00b7 read-",
+   "decor": "canvas",
+   "rect": [
+    120,
+    2951,
+    1200,
+    16
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "Request access\u2192",
+   "rect": [
+    454,
+    2889,
+    69,
+    30
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "SPAN",
+   "rect": [
+    454,
+    2889,
+    13,
+    12
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "Request access\u2192",
+   "rect": [
+    544,
+    2906,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "Request access\u2192",
+   "rect": [
+    571,
+    2889,
+    121,
+    30
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "\u2192",
+   "rect": [
+    571,
+    2889,
+    5,
+    16
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "Request access\u2192",
+   "rect": [
+    669,
+    2906,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "Request access\u2192",
+   "rect": [
+    696,
+    2889,
+    23,
+    30
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "Platform status\u2192",
+   "rect": [
+    696,
+    2889,
+    74,
+    30
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "Platform status\u2192",
+   "rect": [
+    785,
+    2906,
+    9,
+    6
+   ]
+  }
+ ]
+}

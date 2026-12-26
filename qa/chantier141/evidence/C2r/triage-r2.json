@@ -1,0 +1,295 @@
+{
+ "status-h1": {
+  "h1": {
+   "rect": [
+    120,
+    211,
+    768,
+    265
+   ],
+   "fs": "63.2px",
+   "lh": "66.36px"
+  },
+  "parts": [
+   {
+    "text": "not roadmap",
+    "rect": [
+     120,
+     336,
+     367,
+     80
+    ],
+    "fs": "63.2px",
+    "display": "inline",
+    "pos": "static"
+   },
+   {
+    "text": "theater.",
+    "rect": [
+     120,
+     403,
+     222,
+     80
+    ],
+    "fs": "63.2px",
+    "display": "inline",
+    "pos": "static"
+   }
+  ],
+  "topAt": [
+   {
+    "pt": [
+     150,
+     345
+    ],
+    "topText": "not roadmap",
+    "topCls": "text-[#3f3f46]"
+   },
+   {
+    "pt": [
+     250,
+     343
+    ],
+    "topText": "not roadmap",
+    "topCls": "text-[#3f3f46]"
+   },
+   {
+    "pt": [
+     340,
+     343
+    ],
+    "topText": "not roadmap",
+    "topCls": "text-[#3f3f46]"
+   }
+  ]
+ },
+ "hiw-slash05": {
+  "slashes": [
+   {
+    "cls": "text-ink-3/50",
+    "rect": [
+     149,
+     219,
+     39,
+     17
+    ],
+    "op": "1",
+    "pos": "static",
+    "parentCls": "mt-7 font-mono text-[0.8125rem] tracking-[0.14em] text-ink-3"
+   },
+   {
+    "cls": "text-ink-3/50",
+    "rect": [
+     149,
+     219,
+     39,
+     17
+    ],
+    "op": "1",
+    "pos": "static",
+    "parentCls": "mt-7 font-mono text-[0.8125rem] tracking-[0.14em] text-ink-3"
+   },
+   {
+    "cls": "text-ink-3/50",
+    "rect": [
+     149,
+     636,
+     39,
+     17
+    ],
+    "op": "1",
+    "pos": "static",
+    "parentCls": "mt-7 font-mono text-[0.8125rem] tracking-[0.14em] text-ink-3"
+   },
+   {
+    "cls": "text-ink-3/50",
+    "rect": [
+     149,
+     636,
+     39,
+     17
+    ],
+    "op": "1",
+    "pos": "static",
+    "parentCls": "mt-7 font-mono text-[0.8125rem] tracking-[0.14em] text-ink-3"
+   },
+   {
+    "cls": "text-ink-3/50",
+    "rect": [
+     149,
+     636,
+     39,
+     17
+    ],
+    "op": "1",
+    "pos": "static",
+    "parentCls": "mt-7 font-mono text-[0.8125rem] tracking-[0.14em] text-ink-3"
+   }
+  ],
+  "topAt": [
+   {
+    "at": [
+     149,
+     219
+    ],
+    "topText": "/ 05",
+    "topCls": "text-ink-3/50"
+   },
+   {
+    "at": [
+     149,
+     219
+    ],
+    "topText": "/ 05",
+    "topCls": "text-ink-3/50"
+   }
+  ]
+ },
+ "cloudpath-iam": {
+  "parts": [
+   {
+    "text": "developer",
+    "rect": [
+     845,
+     560,
+     95,
+     25
+    ],
+    "fs": "15.3px",
+    "op": "1",
+    "vis": "visible"
+   },
+   {
+    "text": "app-readonly",
+    "rect": [
+     450,
+     560,
+     570,
+     55
+    ],
+    "fs": "15.3px",
+    "op": "1",
+    "vis": "visible"
+   },
+   {
+    "text": "GetObject",
+    "rect": [
+     936,
+     591,
+     95,
+     25
+    ],
+    "fs": "15.3px",
+    "op": "1",
+    "vis": "visible"
+   }
+  ],
+  "topAt": [
+   {
+    "part": "developer",
+    "topText": "developer",
+    "topCls": "code-inline"
+   },
+   {
+    "part": "app-readonly",
+    "topText": "One role per workload, scoped ",
+    "topCls": ""
+   },
+   {
+    "part": "GetObject",
+    "topText": "GetObject",
+    "topCls": "code-inline"
+   }
+  ]
+ },
+ "faq-overlap": {
+  "found": true,
+  "e1": {
+   "rect": [
+    606,
+    429,
+    672,
+    97
+   ],
+   "chain": [
+    "pb-6 text-small muted-2 leading-relaxed max-w-2xl",
+    "hairline-b group",
+    "hairline-t",
+    "is-in",
+    "grid lg:grid-cols-[1fr_1.6fr] gap-10"
+   ]
+  },
+  "e2": {
+   "rect": [
+    606,
+    497,
+    672,
+    97
+   ],
+   "chain": [
+    "pb-6 text-small muted-2 leading-relaxed max-w-2xl",
+    "hairline-b group",
+    "hairline-t",
+    "is-in",
+    "grid lg:grid-cols-[1fr_1.6fr] gap-10"
+   ]
+  },
+  "overlap": {
+   "x": 672,
+   "y": 29
+  },
+  "transform": "none",
+  "opacity": "1",
+  "opacity2": "1"
+ },
+ "idor-rail-clip": {
+  "targets": [
+   {
+    "tag": "FIGCAPTION",
+    "text": "Anatomy of an IDOR: the vulnerability that hides i",
+    "rect": [
+     924,
+     145,
+     1,
+     1
+    ],
+    "scrollW": 647,
+    "clientW": 1,
+    "overflow": "hidden",
+    "whiteSpace": "nowrap",
+    "textOverflow": "clip",
+    "chain": [
+     "figure.relative m-0 bg-night-2 border border-nline ",
+     "div.min-w-0 is-in",
+     "div.grid lg:grid-cols-[minmax(0,1fr)_420px] gap-",
+     "div.container-h pt-10 lg:pt-14 pb-8 lg:pb-10",
+     "header.bg-dots-paper-wide hairline-b relative overf",
+     "article.pb-24"
+    ]
+   },
+   {
+    "tag": "P",
+    "text": "Anatomy of an IDOR: the vulnerability that hides i",
+    "rect": [
+     925,
+     214,
+     370,
+     19
+    ],
+    "scrollW": 441,
+    "clientW": 370,
+    "overflow": "hidden",
+    "whiteSpace": "nowrap",
+    "textOverflow": "ellipsis",
+    "chain": [
+     "figure.relative m-0 bg-night-2 border border-nline ",
+     "div.min-w-0 is-in",
+     "div.grid lg:grid-cols-[minmax(0,1fr)_420px] gap-",
+     "div.container-h pt-10 lg:pt-14 pb-8 lg:pb-10",
+     "header.bg-dots-paper-wide hairline-b relative overf",
+     "article.pb-24"
+    ]
+   }
+  ]
+ }
+}

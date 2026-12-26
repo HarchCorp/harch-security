@@ -1,0 +1,476 @@
+{
+ "tablet": {
+  "plate": {
+   "DIV": [
+    {
+     "cls": "plate-wrap relative min-w-0 h-[180px] sm:h-[260px] lg:h-[420px] lg:-mr-14 overflow-hidden",
+     "x": 31,
+     "y": 673,
+     "w": 707,
+     "h": 260,
+     "maskImage": "none",
+     "maskPosition": "0% 0%",
+     "maskSize": "auto",
+     "maskRepeat": "repeat",
+     "background": "none",
+     "position": "relative",
+     "inset": "0px",
+     "cursor": "pointer",
+     "role": null
+    },
+    {
+     "cls": "plate-mask absolute inset-0 bg-dots-paper-dense",
+     "x": 31,
+     "y": 673,
+     "w": 707,
+     "h": 260,
+     "maskImage": "radial-gradient(115% 130% at 62% 42%, rgb(0, 0, 0) 20%, rgba(0, 0, 0, 0.7) 52%, rgba(0, 0, 0, 0) 84%)",
+     "maskPosition": "0% 0%",
+     "maskSize": "auto",
+     "maskRepeat": "repeat",
+     "background": "radial-gradient(color(srgb 0.0627451 0.0627451 0.0784314 / 0.13) 1.1px, rgba(0, 0, 0, 0) 1.1px)",
+     "position": "absolute",
+     "inset": "0px",
+     "cursor": "pointer",
+     "role": null
+    }
+   ]
+  },
+  "featuredGrid": {
+   "sectionCls": "bg-paper hairline-b",
+   "secW": 768,
+   "secH": 1420,
+   "y": 343,
+   "grids": [
+    {
+     "cls": "group relative grid lg:grid-cols-[1.1fr_1.15fr] gap-10 items-center not-prose",
+     "cols": "706.562px",
+     "gap": "40px",
+     "w": 707,
+     "h": 518,
+     "children": 2
+    },
+    {
+     "cls": "mt-6 grid md:grid-cols-3 gap-5",
+     "cols": "222.188px 222.188px 222.188px",
+     "gap": "20px",
+     "w": 707,
+     "h": 467,
+     "children": 3
+    },
+    {
+     "cls": "grid sm:grid-cols-3 gap-8",
+     "cols": "214.188px 214.188px 214.188px",
+     "gap": "32px",
+     "w": 707,
+     "h": 169,
+     "children": 3
+    }
+   ]
+  },
+  "cards": [
+   {
+    "href": "/writing/the-offensive-turn",
+    "x": 31,
+    "y": 415,
+    "w": 707,
+    "h": 518,
+    "display": "grid",
+    "cls": "group relative grid lg:grid-cols-[1.1fr_1.15fr] gap-10 items-center not-prose"
+   },
+   {
+    "href": "/writing/anatomy-of-an-idor",
+    "x": 31,
+    "y": 975,
+    "w": 222,
+    "h": 467,
+    "display": "flex",
+    "cls": "group panel p-5 h-full flex flex-col hover:border-hairline-2 hover:-translate-y-1 transition-all dur"
+   },
+   {
+    "href": "/writing/ssrf-the-door-to-your-cloud",
+    "x": 273,
+    "y": 975,
+    "w": 222,
+    "h": 467,
+    "display": "flex",
+    "cls": "group panel p-5 h-full flex flex-col hover:border-hairline-2 hover:-translate-y-1 transition-all dur"
+   },
+   {
+    "href": "/writing/dependency-confusion",
+    "x": 515,
+    "y": 975,
+    "w": 222,
+    "h": 467,
+    "display": "flex",
+    "cls": "group panel p-5 h-full flex flex-col hover:border-hairline-2 hover:-translate-y-1 transition-all dur"
+   }
+  ],
+  "chips": [],
+  "interactiveDivs": [
+   {
+    "cls": "min-w-0",
+    "role": null,
+    "x": 31,
+    "y": 415,
+    "w": 707,
+    "h": 218,
+    "text": "ESSAY / THE PIVOT · December 22, 2026The offensive turn.Why "
+   },
+   {
+    "cls": "plate-wrap relative min-w-0 h-[180px] sm:h-[260px] lg:h-[420px] lg:-mr-14 overflow-hidden",
+    "role": null,
+    "x": 31,
+    "y": 673,
+    "w": 707,
+    "h": 260,
+    "text": "Harch — writing · plate 01"
+   },
+   {
+    "cls": "plate-mask absolute inset-0 bg-dots-paper-dense",
+    "role": null,
+    "x": 31,
+    "y": 673,
+    "w": 707,
+    "h": 260,
+    "text": ""
+   },
+   {
+    "cls": "absolute inset-0",
+    "role": null,
+    "x": 31,
+    "y": 673,
+    "w": 707,
+    "h": 260,
+    "text": ""
+   },
+   {
+    "cls": "absolute bottom-4 left-4 flex items-center gap-2 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-2 bg-pa",
+    "role": null,
+    "x": 47,
+    "y": 889,
+    "w": 198,
+    "h": 28,
+    "text": "Harch — writing · plate 01"
+   },
+   {
+    "cls": "night rounded-[3px] border border-nline bg-night overflow-hidden",
+    "role": null,
+    "x": 52,
+    "y": 996,
+    "w": 180,
+    "h": 103,
+    "text": "idor▸ same object, two sessions  the check that should have "
+   },
+   {
+    "cls": "flex items-center justify-between px-3 py-1.5 border-b border-nline",
+    "role": null,
+    "x": 53,
+    "y": 997,
+    "w": 178,
+    "h": 27,
+    "text": "idor"
+   },
+   {
+    "cls": "px-3 py-2.5 font-mono text-[0.5625rem] leading-[2] ",
+    "role": null,
+    "x": 53,
+    "y": 1024,
+    "w": 178,
+    "h": 74,
+    "text": "▸ same object, two sessions  the check that should have been"
+   },
+   {
+    "cls": "night rounded-[3px] border border-nline bg-night overflow-hidden",
+    "role": null,
+    "x": 294,
+    "y": 996,
+    "w": 180,
+    "h": 121,
+    "text": "ssrf▸ the metadata endpoint answered  from your public app, "
+   },
+   {
+    "cls": "flex items-center justify-between px-3 py-1.5 border-b border-nline",
+    "role": null,
+    "x": 295,
+    "y": 997,
+    "w": 178,
+    "h": 27,
+    "text": "ssrf"
+   },
+   {
+    "cls": "px-3 py-2.5 font-mono text-[0.5625rem] leading-[2] ",
+    "role": null,
+    "x": 295,
+    "y": 1024,
+    "w": 178,
+    "h": 92,
+    "text": "▸ the metadata endpoint answered  from your public app, not "
+   },
+   {
+    "cls": "night rounded-[3px] border border-nline bg-night overflow-hidden",
+    "role": null,
+    "x": 536,
+    "y": 996,
+    "w": 180,
+    "h": 121,
+    "text": "supply chain▸ pkg install looks almost right  one letter off"
+   },
+   {
+    "cls": "flex items-center justify-between px-3 py-1.5 border-b border-nline",
+    "role": null,
+    "x": 537,
+    "y": 997,
+    "w": 178,
+    "h": 27,
+    "text": "supply chain"
+   },
+   {
+    "cls": "px-3 py-2.5 font-mono text-[0.5625rem] leading-[2] ",
+    "role": null,
+    "x": 537,
+    "y": 1024,
+    "w": 178,
+    "h": 92,
+    "text": "▸ pkg install looks almost right  one letter off — the scrip"
+   }
+  ]
+ },
+ "laptop": {
+  "plate": {
+   "DIV": [
+    {
+     "cls": "plate-wrap relative min-w-0 h-[180px] sm:h-[260px] lg:h-[420px] lg:-mr-14 overflow-hidden",
+     "x": 647,
+     "y": 494,
+     "w": 649,
+     "h": 420,
+     "maskImage": "none",
+     "maskPosition": "0% 0%",
+     "maskSize": "auto",
+     "maskRepeat": "repeat",
+     "background": "none",
+     "position": "relative",
+     "inset": "0px",
+     "cursor": "pointer",
+     "role": null
+    },
+    {
+     "cls": "plate-mask absolute inset-0 bg-dots-paper-dense",
+     "x": 647,
+     "y": 494,
+     "w": 649,
+     "h": 420,
+     "maskImage": "radial-gradient(120% 140% at 78% 30%, rgb(0, 0, 0) 12%, rgba(0, 0, 0, 0.72) 46%, rgba(0, 0, 0, 0) 78%)",
+     "maskPosition": "0% 0%",
+     "maskSize": "auto",
+     "maskRepeat": "repeat",
+     "background": "radial-gradient(color(srgb 0.0627451 0.0627451 0.0784314 / 0.13) 1.1px, rgba(0, 0, 0, 0) 1.1px)",
+     "position": "absolute",
+     "inset": "0px",
+     "cursor": "pointer",
+     "role": null
+    }
+   ]
+  },
+  "featuredGrid": {
+   "sectionCls": "bg-paper hairline-b",
+   "secW": 1280,
+   "secH": 1205,
+   "y": 379,
+   "grids": [
+    {
+     "cls": "group relative grid lg:grid-cols-[1.1fr_1.15fr] gap-10 items-center not-prose",
+     "cols": "567.109px 592.875px",
+     "gap": "40px",
+     "w": 1200,
+     "h": 420,
+     "children": 2
+    },
+    {
+     "cls": "mt-6 grid md:grid-cols-3 gap-5",
+     "cols": "386.656px 386.672px 386.656px",
+     "gap": "20px",
+     "w": 1200,
+     "h": 330,
+     "children": 3
+    },
+    {
+     "cls": "grid sm:grid-cols-3 gap-8",
+     "cols": "378.656px 378.672px 378.656px",
+     "gap": "32px",
+     "w": 1200,
+     "h": 103,
+     "children": 3
+    }
+   ]
+  },
+  "cards": [
+   {
+    "href": "/writing/the-offensive-turn",
+    "x": 40,
+    "y": 494,
+    "w": 1200,
+    "h": 420,
+    "display": "grid",
+    "cls": "group relative grid lg:grid-cols-[1.1fr_1.15fr] gap-10 items-center not-prose"
+   },
+   {
+    "href": "/writing/anatomy-of-an-idor",
+    "x": 40,
+    "y": 956,
+    "w": 387,
+    "h": 330,
+    "display": "flex",
+    "cls": "group panel p-5 h-full flex flex-col hover:border-hairline-2 hover:-translate-y-1 transition-all dur"
+   },
+   {
+    "href": "/writing/ssrf-the-door-to-your-cloud",
+    "x": 447,
+    "y": 956,
+    "w": 387,
+    "h": 330,
+    "display": "flex",
+    "cls": "group panel p-5 h-full flex flex-col hover:border-hairline-2 hover:-translate-y-1 transition-all dur"
+   },
+   {
+    "href": "/writing/dependency-confusion",
+    "x": 853,
+    "y": 956,
+    "w": 387,
+    "h": 330,
+    "display": "flex",
+    "cls": "group panel p-5 h-full flex flex-col hover:border-hairline-2 hover:-translate-y-1 transition-all dur"
+   }
+  ],
+  "chips": [],
+  "interactiveDivs": [
+   {
+    "cls": "min-w-0",
+    "role": null,
+    "x": 40,
+    "y": 591,
+    "w": 567,
+    "h": 227,
+    "text": "ESSAY / THE PIVOT · December 22, 2026The offensive turn.Why "
+   },
+   {
+    "cls": "plate-wrap relative min-w-0 h-[180px] sm:h-[260px] lg:h-[420px] lg:-mr-14 overflow-hidden",
+    "role": null,
+    "x": 647,
+    "y": 494,
+    "w": 649,
+    "h": 420,
+    "text": "Harch — writing · plate 01"
+   },
+   {
+    "cls": "plate-mask absolute inset-0 bg-dots-paper-dense",
+    "role": null,
+    "x": 647,
+    "y": 494,
+    "w": 649,
+    "h": 420,
+    "text": ""
+   },
+   {
+    "cls": "absolute inset-0",
+    "role": null,
+    "x": 647,
+    "y": 494,
+    "w": 649,
+    "h": 420,
+    "text": ""
+   },
+   {
+    "cls": "absolute bottom-4 left-4 flex items-center gap-2 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-2 bg-pa",
+    "role": null,
+    "x": 663,
+    "y": 870,
+    "w": 198,
+    "h": 28,
+    "text": "Harch — writing · plate 01"
+   },
+   {
+    "cls": "night rounded-[3px] border border-nline bg-night overflow-hidden",
+    "role": null,
+    "x": 61,
+    "y": 977,
+    "w": 345,
+    "h": 85,
+    "text": "idor▸ same object, two sessions  the check that should have "
+   },
+   {
+    "cls": "flex items-center justify-between px-3 py-1.5 border-b border-nline",
+    "role": null,
+    "x": 62,
+    "y": 978,
+    "w": 343,
+    "h": 27,
+    "text": "idor"
+   },
+   {
+    "cls": "px-3 py-2.5 font-mono text-[0.5625rem] leading-[2] ",
+    "role": null,
+    "x": 62,
+    "y": 1006,
+    "w": 343,
+    "h": 56,
+    "text": "▸ same object, two sessions  the check that should have been"
+   },
+   {
+    "cls": "night rounded-[3px] border border-nline bg-night overflow-hidden",
+    "role": null,
+    "x": 468,
+    "y": 977,
+    "w": 345,
+    "h": 85,
+    "text": "ssrf▸ the metadata endpoint answered  from your public app, "
+   },
+   {
+    "cls": "flex items-center justify-between px-3 py-1.5 border-b border-nline",
+    "role": null,
+    "x": 469,
+    "y": 978,
+    "w": 343,
+    "h": 27,
+    "text": "ssrf"
+   },
+   {
+    "cls": "px-3 py-2.5 font-mono text-[0.5625rem] leading-[2] ",
+    "role": null,
+    "x": 469,
+    "y": 1006,
+    "w": 343,
+    "h": 56,
+    "text": "▸ the metadata endpoint answered  from your public app, not "
+   },
+   {
+    "cls": "night rounded-[3px] border border-nline bg-night overflow-hidden",
+    "role": null,
+    "x": 874,
+    "y": 977,
+    "w": 345,
+    "h": 85,
+    "text": "supply chain▸ pkg install looks almost right  one letter off"
+   },
+   {
+    "cls": "flex items-center justify-between px-3 py-1.5 border-b border-nline",
+    "role": null,
+    "x": 875,
+    "y": 978,
+    "w": 343,
+    "h": 27,
+    "text": "supply chain"
+   },
+   {
+    "cls": "px-3 py-2.5 font-mono text-[0.5625rem] leading-[2] ",
+    "role": null,
+    "x": 875,
+    "y": 1006,
+    "w": 343,
+    "h": 56,
+    "text": "▸ pkg install looks almost right  one letter off — the scrip"
+   }
+  ]
+ }
+}

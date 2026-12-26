@@ -1,0 +1,666 @@
+{
+ "route": "/",
+ "viewport": "mobile",
+ "meta": {
+  "status": 200,
+  "console": [],
+  "pageerrors": [],
+  "requestfailed": []
+ },
+ "doc": {
+  "h": 14509,
+  "w": 390,
+  "title": "Harch Security \u2014 Autonomous offensive security agents"
+ },
+ "sections": [
+  {
+   "i": 0,
+   "tag": "section",
+   "y": 105,
+   "h": 1382,
+   "w": 390,
+   "heading": "Prove your securitythe way an attacker would.",
+   "cls": "night relative overflow-hidden bg-night"
+  },
+  {
+   "i": 1,
+   "tag": "section",
+   "y": 1647,
+   "h": 1641,
+   "w": 390,
+   "heading": "One agent. Three ways in.Outside, inside, and at every merge.",
+   "cls": "bg-paper-2 relative"
+  },
+  {
+   "i": 2,
+   "tag": "section",
+   "y": 3449,
+   "h": 1714,
+   "w": 390,
+   "heading": "A list tells you what's broken.A story tells you how.",
+   "cls": "night bg-night bg-grid-night relative overflow-hidden"
+  },
+  {
+   "i": 3,
+   "tag": "section",
+   "y": 5323,
+   "h": 1839,
+   "w": 390,
+   "heading": "Harch runs at every stepof shipping.",
+   "cls": "bg-paper-2 hairline-b bg-dots-paper"
+  },
+  {
+   "i": 4,
+   "tag": "section",
+   "y": 7322,
+   "h": 1653,
+   "w": 390,
+   "heading": "Notes from the lab.",
+   "cls": "night bg-night bg-dots-night hairline-b-0 relative overflow-hidden"
+  },
+  {
+   "i": 5,
+   "tag": "section",
+   "y": 9136,
+   "h": 890,
+   "w": 390,
+   "heading": null,
+   "cls": "bg-paper relative"
+  },
+  {
+   "i": 6,
+   "tag": "section",
+   "y": 10185,
+   "h": 522,
+   "w": 390,
+   "heading": "Could an agent break into your app?Be among the first to know.",
+   "cls": "relative bg-[var(--color-cream)] text-ink"
+  }
+ ],
+ "geometry": [
+  {
+   "kind": "interactive-overlap",
+   "a": "Request access \u2192",
+   "b": "Writing",
+   "rect": [
+    225,
+    10,
+    128,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Field guides",
+   "rect": [
+    20,
+    59,
+    127,
+    12
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "How it works",
+   "rect": [
+    20,
+    59,
+    127,
+    14
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Field guides",
+   "rect": [
+    20,
+    59,
+    127,
+    12
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "How it works",
+   "rect": [
+    20,
+    59,
+    127,
+    14
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    23,
+    62,
+    19,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "How it works",
+   "rect": [
+    23,
+    62,
+    19,
+    11
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    23,
+    62,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    38,
+    62,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "How it works",
+   "rect": [
+    23,
+    77,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "How it works",
+   "rect": [
+    38,
+    77,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "How it works",
+   "rect": [
+    56,
+    67,
+    90,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "How it works",
+   "rect": [
+    56,
+    67,
+    36,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "How it works",
+   "rect": [
+    56,
+    67,
+    8,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "How it works",
+   "rect": [
+    66,
+    70,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "How it works",
+   "rect": [
+    78,
+    70,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "How it works",
+   "rect": [
+    86,
+    67,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "How it works",
+   "rect": [
+    94,
+    67,
+    52,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "How it works",
+   "rect": [
+    94,
+    67,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "How it works",
+   "rect": [
+    103,
+    70,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "How it works",
+   "rect": [
+    111,
+    70,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "How it works",
+   "rect": [
+    119,
+    70,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "How it works",
+   "rect": [
+    134,
+    68,
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "How it works",
+   "rect": [
+    139,
+    70,
+    7,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Field guides",
+   "rect": [
+    338,
+    52,
+    32,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "How it works",
+   "rect": [
+    338,
+    52,
+    32,
+    21
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "An HarchCorp company",
+   "decor": "canvas",
+   "rect": [
+    129,
+    165,
+    159,
+    19
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Prove your security",
+   "decor": "canvas",
+   "rect": [
+    20,
+    208,
+    350,
+    42
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "the way an attacker would.",
+   "decor": "canvas",
+   "rect": [
+    20,
+    250,
+    350,
+    83
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Autonomous offensive agents attack y",
+   "decor": "canvas",
+   "rect": [
+    20,
+    353,
+    350,
+    79
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Harch console",
+   "decor": "canvas",
+   "rect": [
+    113,
+    552,
+    105,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "demo",
+   "decor": "canvas",
+   "rect": [
+    286,
+    551,
+    37,
+    20
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Good afternoon",
+   "decor": "canvas",
+   "rect": [
+    67,
+    597,
+    207,
+    28
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Thursday \u00b7 Meridian \u2014 last swept 2h ",
+   "decor": "canvas",
+   "rect": [
+    67,
+    629,
+    207,
+    32
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "live",
+   "decor": "canvas",
+   "rect": [
+    286,
+    641,
+    37,
+    20
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "linked",
+   "decor": "canvas",
+   "rect": [
+    82,
+    720,
+    50,
+    18
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "The tracker is connected. The 02 ope",
+   "decor": "canvas",
+   "rect": [
+    144,
+    699,
+    164,
+    61
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "review and file",
+   "decor": "canvas",
+   "rect": [
+    82,
+    767,
+    105,
+    28
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "don't offer again",
+   "decor": "canvas",
+   "rect": [
+    195,
+    774,
+    94,
+    14
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Open findings",
+   "decor": "canvas",
+   "rect": [
+    67,
+    823,
+    185,
+    16
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "00",
+   "decor": "canvas",
+   "rect": [
+    67,
+    840,
+    46,
+    46
+   ]
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Black-boxYour live app, ",
+   "dx": 0,
+   "dy": -47
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Black-boxYour live app, ",
+   "dx": 0,
+   "dy": -47
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Black-boxYour live app, ",
+   "dx": 167,
+   "dy": 170
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "White-boxYour code, read",
+   "dx": 0,
+   "dy": -47
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "White-boxYour code, read",
+   "dx": 0,
+   "dy": -47
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "White-boxYour code, read",
+   "dx": 167,
+   "dy": 170
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "PR reviewEvery pull requ",
+   "dx": 0,
+   "dy": -47
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "PR reviewEvery pull requ",
+   "dx": 0,
+   "dy": -47
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "PR reviewEvery pull requ",
+   "dx": 167,
+   "dy": 170
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "01Map the surface",
+   "dx": 169,
+   "dy": -0.0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "02Attack like an adversa",
+   "dx": 169,
+   "dy": -0.0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "03Review every merge",
+   "dx": 169,
+   "dy": -0.0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "04Trace cloud paths",
+   "dx": 169,
+   "dy": -0.0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "05Retest until closed",
+   "dx": 169,
+   "dy": -0.0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Read the letter",
+   "dx": 68,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "IDOR / ACCESS CONTROLAna",
+   "dx": 147,
+   "dy": 32
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "SSRF / CLOUD DOORSSSRF: ",
+   "dx": 147,
+   "dy": 32
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "SUPPLY CHAIN / PACKAGESD",
+   "dx": 147,
+   "dy": 32
+  },
+  {
+   "kind": "font-too-small",
+   "text": "demo",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "live",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "linked",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "review and file",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "don't offer again",
+   "fs": 9
+  }
+ ]
+}

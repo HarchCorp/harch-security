@@ -1,0 +1,625 @@
+{
+ "wb_tabs_initial": [
+  {
+   "text": "Report3",
+   "cls": "mtab",
+   "rect": [
+    601,
+    497,
+    85,
+    35
+   ],
+   "ariaSelected": "true",
+   "tabIndex": 0,
+   "topmostAtCenter": "div.is-in",
+   "topmostIsSelf": false,
+   "topmostInside": false,
+   "nPanels": 2,
+   "panelVisible": [
+    {
+     "hidden": false,
+     "display": "flex",
+     "h": 361
+    },
+    {
+     "hidden": false,
+     "display": "block",
+     "h": 265
+    }
+   ]
+  },
+  {
+   "text": "Trace",
+   "cls": "mtab",
+   "rect": [
+    688,
+    497,
+    66,
+    35
+   ],
+   "ariaSelected": "false",
+   "tabIndex": -1,
+   "topmostAtCenter": "div.is-in",
+   "topmostIsSelf": false,
+   "topmostInside": false,
+   "nPanels": 2,
+   "panelVisible": [
+    {
+     "hidden": false,
+     "display": "flex",
+     "h": 361
+    },
+    {
+     "hidden": false,
+     "display": "block",
+     "h": 265
+    }
+   ]
+  },
+  {
+   "text": "Solution",
+   "cls": "mtab",
+   "rect": [
+    443,
+    3184,
+    88,
+    35
+   ],
+   "ariaSelected": "false",
+   "tabIndex": -1,
+   "topmostAtCenter": null,
+   "topmostIsSelf": false,
+   "topmostInside": false,
+   "nPanels": 2,
+   "panelVisible": [
+    {
+     "hidden": false,
+     "display": "flex",
+     "h": 361
+    },
+    {
+     "hidden": false,
+     "display": "block",
+     "h": 265
+    }
+   ]
+  },
+  {
+   "text": "Reproduction",
+   "cls": "mtab",
+   "rect": [
+    533,
+    3184,
+    119,
+    35
+   ],
+   "ariaSelected": "true",
+   "tabIndex": 0,
+   "topmostAtCenter": null,
+   "topmostIsSelf": false,
+   "topmostInside": false,
+   "nPanels": 2,
+   "panelVisible": [
+    {
+     "hidden": false,
+     "display": "flex",
+     "h": 361
+    },
+    {
+     "hidden": false,
+     "display": "block",
+     "h": 265
+    }
+   ]
+  },
+  {
+   "text": "Network requests4",
+   "cls": "mtab",
+   "rect": [
+    655,
+    3184,
+    161,
+    35
+   ],
+   "ariaSelected": "false",
+   "tabIndex": -1,
+   "topmostAtCenter": null,
+   "topmostIsSelf": false,
+   "topmostInside": false,
+   "nPanels": 2,
+   "panelVisible": [
+    {
+     "hidden": false,
+     "display": "flex",
+     "h": 361
+    },
+    {
+     "hidden": false,
+     "display": "block",
+     "h": 265
+    }
+   ]
+  },
+  {
+   "text": "Analysis",
+   "cls": "mtab",
+   "rect": [
+    818,
+    3184,
+    88,
+    35
+   ],
+   "ariaSelected": "false",
+   "tabIndex": -1,
+   "topmostAtCenter": null,
+   "topmostIsSelf": false,
+   "topmostInside": false,
+   "nPanels": 2,
+   "panelVisible": [
+    {
+     "hidden": false,
+     "display": "flex",
+     "h": 361
+    },
+    {
+     "hidden": false,
+     "display": "block",
+     "h": 265
+    }
+   ]
+  }
+ ],
+ "wb_click0": "Locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator(\"[role=tab]\").first\n    - locator resolved to <button role=\"tab\" tabindex=\"0\" class=\"mtab\" type=\"button\" id=\"mt-report\" aria-selected=\"true\" aria-controls=\"mp-report\">\u2026</button>\n  - attempting click action\n    2 \u00d7 waiting for ",
+ "wb_js_click_result": "true",
+ "wb_after_js_click": [
+  {
+   "text": "Report3",
+   "cls": "mtab",
+   "rect": [
+    599,
+    0,
+    85,
+    35
+   ],
+   "ariaSelected": "true",
+   "tabIndex": 0,
+   "topmostAtCenter": "a.nav-ul nav-link flex items-center gap-2 ",
+   "topmostIsSelf": false,
+   "topmostInside": false,
+   "nPanels": 2,
+   "panelVisible": [
+    {
+     "hidden": false,
+     "display": "flex",
+     "h": 361
+    },
+    {
+     "hidden": false,
+     "display": "block",
+     "h": 265
+    }
+   ]
+  },
+  {
+   "text": "Trace",
+   "cls": "mtab",
+   "rect": [
+    686,
+    0,
+    66,
+    35
+   ],
+   "ariaSelected": "false",
+   "tabIndex": -1,
+   "topmostAtCenter": "a.nav-ul nav-link flex items-center gap-2 ",
+   "topmostIsSelf": false,
+   "topmostInside": false,
+   "nPanels": 2,
+   "panelVisible": [
+    {
+     "hidden": false,
+     "display": "flex",
+     "h": 361
+    },
+    {
+     "hidden": false,
+     "display": "block",
+     "h": 265
+    }
+   ]
+  },
+  {
+   "text": "Solution",
+   "cls": "mtab",
+   "rect": [
+    443,
+    2689,
+    88,
+    35
+   ],
+   "ariaSelected": "false",
+   "tabIndex": -1,
+   "topmostAtCenter": null,
+   "topmostIsSelf": false,
+   "topmostInside": false,
+   "nPanels": 2,
+   "panelVisible": [
+    {
+     "hidden": false,
+     "display": "flex",
+     "h": 361
+    },
+    {
+     "hidden": false,
+     "display": "block",
+     "h": 265
+    }
+   ]
+  },
+  {
+   "text": "Reproduction",
+   "cls": "mtab",
+   "rect": [
+    533,
+    2689,
+    119,
+    35
+   ],
+   "ariaSelected": "true",
+   "tabIndex": 0,
+   "topmostAtCenter": null,
+   "topmostIsSelf": false,
+   "topmostInside": false,
+   "nPanels": 2,
+   "panelVisible": [
+    {
+     "hidden": false,
+     "display": "flex",
+     "h": 361
+    },
+    {
+     "hidden": false,
+     "display": "block",
+     "h": 265
+    }
+   ]
+  },
+  {
+   "text": "Network requests4",
+   "cls": "mtab",
+   "rect": [
+    655,
+    2689,
+    161,
+    35
+   ],
+   "ariaSelected": "false",
+   "tabIndex": -1,
+   "topmostAtCenter": null,
+   "topmostIsSelf": false,
+   "topmostInside": false,
+   "nPanels": 2,
+   "panelVisible": [
+    {
+     "hidden": false,
+     "display": "flex",
+     "h": 361
+    },
+    {
+     "hidden": false,
+     "display": "block",
+     "h": 265
+    }
+   ]
+  },
+  {
+   "text": "Analysis",
+   "cls": "mtab",
+   "rect": [
+    818,
+    2689,
+    88,
+    35
+   ],
+   "ariaSelected": "false",
+   "tabIndex": -1,
+   "topmostAtCenter": null,
+   "topmostIsSelf": false,
+   "topmostInside": false,
+   "nPanels": 2,
+   "panelVisible": [
+    {
+     "hidden": false,
+     "display": "flex",
+     "h": 361
+    },
+    {
+     "hidden": false,
+     "display": "block",
+     "h": 265
+    }
+   ]
+  }
+ ],
+ "wb_keyboard": true,
+ "wb_after_arrow": [
+  {
+   "text": "Report3",
+   "cls": "mtab",
+   "rect": [
+    599,
+    2,
+    85,
+    35
+   ],
+   "ariaSelected": "false",
+   "tabIndex": -1,
+   "topmostAtCenter": "a.nav-ul nav-link flex items-center gap-2 ",
+   "topmostIsSelf": false,
+   "topmostInside": false,
+   "nPanels": 2,
+   "panelVisible": [
+    {
+     "hidden": false,
+     "display": "flex",
+     "h": 306
+    },
+    {
+     "hidden": false,
+     "display": "block",
+     "h": 265
+    }
+   ]
+  },
+  {
+   "text": "Trace",
+   "cls": "mtab",
+   "rect": [
+    686,
+    2,
+    66,
+    35
+   ],
+   "ariaSelected": "true",
+   "tabIndex": 0,
+   "topmostAtCenter": "a.nav-ul nav-link flex items-center gap-2 ",
+   "topmostIsSelf": false,
+   "topmostInside": false,
+   "nPanels": 2,
+   "panelVisible": [
+    {
+     "hidden": false,
+     "display": "flex",
+     "h": 306
+    },
+    {
+     "hidden": false,
+     "display": "block",
+     "h": 265
+    }
+   ]
+  },
+  {
+   "text": "Solution",
+   "cls": "mtab",
+   "rect": [
+    443,
+    2689,
+    88,
+    35
+   ],
+   "ariaSelected": "false",
+   "tabIndex": -1,
+   "topmostAtCenter": null,
+   "topmostIsSelf": false,
+   "topmostInside": false,
+   "nPanels": 2,
+   "panelVisible": [
+    {
+     "hidden": false,
+     "display": "flex",
+     "h": 306
+    },
+    {
+     "hidden": false,
+     "display": "block",
+     "h": 265
+    }
+   ]
+  },
+  {
+   "text": "Reproduction",
+   "cls": "mtab",
+   "rect": [
+    533,
+    2689,
+    119,
+    35
+   ],
+   "ariaSelected": "true",
+   "tabIndex": 0,
+   "topmostAtCenter": null,
+   "topmostIsSelf": false,
+   "topmostInside": false,
+   "nPanels": 2,
+   "panelVisible": [
+    {
+     "hidden": false,
+     "display": "flex",
+     "h": 306
+    },
+    {
+     "hidden": false,
+     "display": "block",
+     "h": 265
+    }
+   ]
+  },
+  {
+   "text": "Network requests4",
+   "cls": "mtab",
+   "rect": [
+    655,
+    2689,
+    161,
+    35
+   ],
+   "ariaSelected": "false",
+   "tabIndex": -1,
+   "topmostAtCenter": null,
+   "topmostIsSelf": false,
+   "topmostInside": false,
+   "nPanels": 2,
+   "panelVisible": [
+    {
+     "hidden": false,
+     "display": "flex",
+     "h": 306
+    },
+    {
+     "hidden": false,
+     "display": "block",
+     "h": 265
+    }
+   ]
+  },
+  {
+   "text": "Analysis",
+   "cls": "mtab",
+   "rect": [
+    818,
+    2689,
+    88,
+    35
+   ],
+   "ariaSelected": "false",
+   "tabIndex": -1,
+   "topmostAtCenter": null,
+   "topmostIsSelf": false,
+   "topmostInside": false,
+   "nPanels": 2,
+   "panelVisible": [
+    {
+     "hidden": false,
+     "display": "flex",
+     "h": 306
+    },
+    {
+     "hidden": false,
+     "display": "block",
+     "h": 265
+    }
+   ]
+  }
+ ],
+ "hiw_tabs_initial": [
+  {
+   "text": "Solution",
+   "ariaSelected": "false",
+   "rect": [
+    580,
+    2493,
+    88,
+    35
+   ],
+   "cls": "mtab"
+  },
+  {
+   "text": "Reproduction",
+   "ariaSelected": "true",
+   "rect": [
+    670,
+    2493,
+    119,
+    35
+   ],
+   "cls": "mtab"
+  },
+  {
+   "text": "Network requests4",
+   "ariaSelected": "false",
+   "rect": [
+    792,
+    2493,
+    161,
+    35
+   ],
+   "cls": "mtab"
+  },
+  {
+   "text": "Analysis",
+   "ariaSelected": "false",
+   "rect": [
+    955,
+    2493,
+    88,
+    35
+   ],
+   "cls": "mtab"
+  }
+ ],
+ "hiw_clicks": [
+  {
+   "i": 0,
+   "aria_selected_after": "false"
+  },
+  {
+   "i": 1,
+   "aria_selected_after": "true"
+  },
+  {
+   "i": 2,
+   "aria_selected_after": "true"
+  },
+  {
+   "i": 3,
+   "aria_selected_after": "true"
+  }
+ ],
+ "hiw_tabs_final": [
+  {
+   "text": "Solution",
+   "ariaSelected": "false",
+   "rect": [
+    580,
+    865,
+    88,
+    35
+   ],
+   "cls": "mtab"
+  },
+  {
+   "text": "Reproduction",
+   "ariaSelected": "false",
+   "rect": [
+    670,
+    865,
+    119,
+    35
+   ],
+   "cls": "mtab"
+  },
+  {
+   "text": "Network requests4",
+   "ariaSelected": "false",
+   "rect": [
+    792,
+    865,
+    161,
+    35
+   ],
+   "cls": "mtab"
+  },
+  {
+   "text": "Analysis",
+   "ariaSelected": "true",
+   "rect": [
+    955,
+    865,
+    88,
+    35
+   ],
+   "cls": "mtab"
+  }
+ ]
+}

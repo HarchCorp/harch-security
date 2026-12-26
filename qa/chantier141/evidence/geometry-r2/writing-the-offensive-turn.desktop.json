@@ -1,0 +1,290 @@
+{
+ "route": "/writing/the-offensive-turn",
+ "viewport": "desktop",
+ "status": 200,
+ "issues": [
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "About HarchThe company b",
+   "dx": 328,
+   "dy": -0.0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform statusWhat exis",
+   "dx": 328,
+   "dy": -0.0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "How to evaluate an AI pe",
+   "dx": 328,
+   "dy": -0.0
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Harch Security \u2014 the writing",
+   "fs": 9
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "HarchCorp",
+   "rect": [
+    454,
+    2889,
+    23,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "HarchCorp",
+   "rect": [
+    571,
+    2889,
+    58,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "Platform statusWhat exists, wh",
+   "rect": [
+    454,
+    3609,
+    113,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "Platform statusWhat exists, wh",
+   "rect": [
+    454,
+    3609,
+    113,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "Platform status",
+   "rect": [
+    454,
+    3609,
+    113,
+    23
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "Platform statusWhat exists, wh",
+   "rect": [
+    544,
+    3626,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "Platform status",
+   "rect": [
+    544,
+    3626,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "Platform statusWhat exists, wh",
+   "rect": [
+    571,
+    3609,
+    121,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "Platform statusWhat exists, wh",
+   "rect": [
+    571,
+    3609,
+    121,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "Platform status",
+   "rect": [
+    571,
+    3609,
+    121,
+    23
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "Platform statusWhat exists, wh",
+   "rect": [
+    669,
+    3626,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "Platform status",
+   "rect": [
+    669,
+    3626,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "Platform statusWhat exists, wh",
+   "rect": [
+    696,
+    3609,
+    113,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "Platform statusWhat exists, wh",
+   "rect": [
+    696,
+    3609,
+    113,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "Platform status",
+   "rect": [
+    696,
+    3609,
+    113,
+    23
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "Platform statusWhat exists, wh",
+   "rect": [
+    785,
+    3626,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "Platform status",
+   "rect": [
+    785,
+    3626,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "Platform statusWhat exists, wh",
+   "rect": [
+    1016,
+    3619,
+    72,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "Platform statusWhat exists, wh",
+   "rect": [
+    1016,
+    3619,
+    39,
+    16
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "Platform status",
+   "rect": [
+    1016,
+    3619,
+    39,
+    16
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "Read the writing \u2192",
+   "rect": [
+    1151,
+    4326,
+    36,
+    14
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "RSS feed",
+   "rect": [
+    1151,
+    4326,
+    121,
+    14
+   ]
+  }
+ ]
+}

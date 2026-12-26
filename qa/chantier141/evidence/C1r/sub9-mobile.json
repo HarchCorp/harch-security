@@ -1,0 +1,496 @@
+{
+ "/platform/cloud": [
+  {
+   "t": "the open web",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] text-cream-3",
+   "y": 167
+  },
+  {
+   "t": "load balancer \u00b7 prod",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] text-cream-3",
+   "y": 199
+  },
+  {
+   "t": "container service \u00b7 prod",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] text-cream-3",
+   "y": 231
+  },
+  {
+   "t": "choke point \u2014 over-privile",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] text-cream-3",
+   "y": 263
+  },
+  {
+   "t": "customer invoices",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] text-cream-3",
+   "y": 295
+  },
+  {
+   "t": "six feeds in",
+   "fs": 8,
+   "cls": "absolute top-3 left-4 font-mono text-[0.5rem] ",
+   "y": 3763
+  },
+  {
+   "t": "exposure",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] uppercase tracking-[0.",
+   "y": 3921
+  },
+  {
+   "t": "IAM",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] uppercase tracking-[0.",
+   "y": 3921
+  },
+  {
+   "t": "network",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] uppercase tracking-[0.",
+   "y": 3921
+  },
+  {
+   "t": "workloads",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] uppercase tracking-[0.",
+   "y": 3921
+  },
+  {
+   "t": "identities",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] uppercase tracking-[0.",
+   "y": 3921
+  },
+  {
+   "t": "data stores",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] uppercase tracking-[0.",
+   "y": 3921
+  },
+  {
+   "t": "correlated \u00b7 ranked by rea",
+   "fs": 8.5,
+   "cls": "[object SVGAnimatedString]",
+   "y": 4001
+  },
+  {
+   "t": "balancer \u00b7 api \u00b7 role \u00b7 bu",
+   "fs": 8,
+   "cls": "block font-mono text-[0.5rem] text-cream-3 mt-",
+   "y": 4133
+  },
+  {
+   "t": "high",
+   "fs": 8,
+   "cls": "chip !text-[0.5rem] !py-0 !px-1.5 shrink-0 chi",
+   "y": 4123
+  },
+  {
+   "t": "role \u00b7 federation \u00b7 datase",
+   "fs": 8,
+   "cls": "block font-mono text-[0.5rem] text-cream-3 mt-",
+   "y": 4191
+  },
+  {
+   "t": "medium",
+   "fs": 8,
+   "cls": "chip !text-[0.5rem] !py-0 !px-1.5 shrink-0 chi",
+   "y": 4180
+  },
+  {
+   "t": "pod \u00b7 netpol \u00b7 secret",
+   "fs": 8,
+   "cls": "block font-mono text-[0.5rem] text-cream-3 mt-",
+   "y": 4248
+  },
+  {
+   "t": "medium",
+   "fs": 8,
+   "cls": "chip !text-[0.5rem] !py-0 !px-1.5 shrink-0 chi",
+   "y": 4238
+  },
+  {
+   "t": "lambda \u00b7 policy \u00b7 object",
+   "fs": 8,
+   "cls": "block font-mono text-[0.5rem] text-cream-3 mt-",
+   "y": 4306
+  },
+  {
+   "t": "low",
+   "fs": 8,
+   "cls": "chip !text-[0.5rem] !py-0 !px-1.5 shrink-0 chi",
+   "y": 4295
+  },
+  {
+   "t": "Each path names its choke ",
+   "fs": 8,
+   "cls": "px-5 py-3 border-t border-nline font-mono text",
+   "y": 4330
+  }
+ ],
+ "/platform/white-box": [
+  {
+   "t": "New",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] upper",
+   "y": 376
+  },
+  {
+   "t": "Fixed",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] upper",
+   "y": 376
+  },
+  {
+   "t": "Still there",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] upper",
+   "y": 376
+  },
+  {
+   "t": "Came back",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] upper",
+   "y": 376
+  },
+  {
+   "t": "Came back",
+   "fs": 8,
+   "cls": "chip chip-critical !text-[0.5rem] !py-0 !px-1.",
+   "y": 449
+  },
+  {
+   "t": "New",
+   "fs": 8,
+   "cls": "chip chip-high !text-[0.5rem] !py-0 !px-1.5",
+   "y": 504
+  },
+  {
+   "t": "New",
+   "fs": 8,
+   "cls": "chip chip-neutral !text-[0.5rem] !py-0 !px-1.5",
+   "y": 559
+  },
+  {
+   "t": "Illustrative \u2014 Meridian is",
+   "fs": 8,
+   "cls": "px-4 sm:px-5 pb-3 font-mono text-[0.5rem] trac",
+   "y": 3874
+  },
+  {
+   "t": "File",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] upper",
+   "y": 7468
+  },
+  {
+   "t": "Last changed",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] upper",
+   "y": 7512
+  },
+  {
+   "t": "Landed in",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] upper",
+   "y": 7556
+  },
+  {
+   "t": "The hunk",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] upper",
+   "y": 7709
+  },
+  {
+   "t": "The reason",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] upper",
+   "y": 7753
+  },
+  {
+   "t": "The cost",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] upper",
+   "y": 7797
+  },
+  {
+   "t": "Runs on",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] upper",
+   "y": 7950
+  },
+  {
+   "t": "Reachable",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] upper",
+   "y": 7994
+  },
+  {
+   "t": "Serves",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] upper",
+   "y": 8038
+  },
+  {
+   "t": "Resource",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] upper",
+   "y": 8191
+  },
+  {
+   "t": "Declared",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] upper",
+   "y": 8235
+  },
+  {
+   "t": "Fix lands",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] upper",
+   "y": 8279
+  }
+ ],
+ "/how-it-works": [
+  {
+   "t": "Illustrative \u2014 Meridian is",
+   "fs": 8,
+   "cls": "px-4 sm:px-5 pb-3 font-mono text-[0.5rem] trac",
+   "y": 3963
+  },
+  {
+   "t": "high",
+   "fs": 8,
+   "cls": "chip chip-high !text-[0.5rem] !py-0 !px-1.5 sh",
+   "y": 4913
+  },
+  {
+   "t": "#491",
+   "fs": 8,
+   "cls": "[object SVGAnimatedString]",
+   "y": 5637
+  },
+  {
+   "t": "diff + context",
+   "fs": 8,
+   "cls": "[object SVGAnimatedString]",
+   "y": 5637
+  },
+  {
+   "t": "session replay",
+   "fs": 8,
+   "cls": "[object SVGAnimatedString]",
+   "y": 5637
+  },
+  {
+   "t": "line comment",
+   "fs": 8,
+   "cls": "[object SVGAnimatedString]",
+   "y": 5637
+  },
+  {
+   "t": "gate decides",
+   "fs": 8,
+   "cls": "[object SVGAnimatedString]",
+   "y": 5637
+  },
+  {
+   "t": "Illustrative \u2014 Meridian is",
+   "fs": 8,
+   "cls": "px-4 pb-3 font-mono text-[0.5rem] tracking-[0.",
+   "y": 5666
+  },
+  {
+   "t": "requests",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] upper",
+   "y": 7463
+  },
+  {
+   "t": "endpoints mapped",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] upper",
+   "y": 7463
+  },
+  {
+   "t": "fixed",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] upper",
+   "y": 7527
+  },
+  {
+   "t": "retests",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] upper",
+   "y": 7527
+  }
+ ],
+ "/report": [
+  {
+   "t": "1 open",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] tracking-[0.08em] uppe",
+   "y": 1459
+  }
+ ],
+ "/": [
+  {
+   "t": "IDOR found",
+   "fs": 8,
+   "cls": "[object SVGAnimatedString]",
+   "y": 980
+  },
+  {
+   "t": "dropped",
+   "fs": 8,
+   "cls": "ml-auto font-mono text-[0.5rem] tracking-[0.08",
+   "y": 1324
+  },
+  {
+   "t": "severity \u00b7 info",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] upper",
+   "y": 6693
+  }
+ ],
+ "/platform/black-box": [
+  {
+   "t": "IDOR found",
+   "fs": 8,
+   "cls": "[object SVGAnimatedString]",
+   "y": 795
+  },
+  {
+   "t": "dropped",
+   "fs": 8,
+   "cls": "ml-auto font-mono text-[0.5rem] tracking-[0.08",
+   "y": 1141
+  },
+  {
+   "t": "Illustrative \u2014 Meridian is",
+   "fs": 8,
+   "cls": "px-4 sm:px-5 pb-3 font-mono text-[0.5rem] trac",
+   "y": 3563
+  },
+  {
+   "t": "Illustrative \u2014 Meridian is",
+   "fs": 8,
+   "cls": "px-4 pb-2.5 font-mono text-[0.5rem] tracking-[",
+   "y": 6899
+  }
+ ],
+ "/platform/code-review": [
+  {
+   "t": "high",
+   "fs": 8,
+   "cls": "chip chip-high !text-[0.5rem] !py-0 !px-1.5 sh",
+   "y": 960
+  },
+  {
+   "t": "high",
+   "fs": 8,
+   "cls": "chip chip-high !text-[0.5rem] !py-0 !px-1.5 sh",
+   "y": 2267
+  },
+  {
+   "t": "#491",
+   "fs": 8,
+   "cls": "[object SVGAnimatedString]",
+   "y": 2993
+  },
+  {
+   "t": "diff + context",
+   "fs": 8,
+   "cls": "[object SVGAnimatedString]",
+   "y": 2993
+  },
+  {
+   "t": "session replay",
+   "fs": 8,
+   "cls": "[object SVGAnimatedString]",
+   "y": 2993
+  },
+  {
+   "t": "line comment",
+   "fs": 8,
+   "cls": "[object SVGAnimatedString]",
+   "y": 2993
+  },
+  {
+   "t": "gate decides",
+   "fs": 8,
+   "cls": "[object SVGAnimatedString]",
+   "y": 2993
+  },
+  {
+   "t": "Illustrative \u2014 Meridian is",
+   "fs": 8,
+   "cls": "px-4 pb-3 font-mono text-[0.5rem] tracking-[0.",
+   "y": 3022
+  }
+ ],
+ "/platform/agents": [
+  {
+   "t": "Illustrative \u2014 the MCP sur",
+   "fs": 8,
+   "cls": "px-4 py-2.5 border-t border-nline bg-night fon",
+   "y": 1222
+  },
+  {
+   "t": "Illustrative \u2014 the MCP sur",
+   "fs": 8,
+   "cls": "px-4 py-2.5 border-t border-nline bg-night fon",
+   "y": 2193
+  },
+  {
+   "t": "fix in place",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] text-ink-3 mt-1 leadin",
+   "y": 3096
+  },
+  {
+   "t": "replay proofs",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] text-ink-3 mt-1 leadin",
+   "y": 3173
+  },
+  {
+   "t": "gate merges",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] text-ink-3 mt-1 leadin",
+   "y": 3327
+  },
+  {
+   "t": "draft PRs",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] text-ink-3 mt-1 leadin",
+   "y": 3404
+  },
+  {
+   "t": "file findings",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] text-ink-3 mt-1 leadin",
+   "y": 3327
+  },
+  {
+   "t": "answer with evidence",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] text-ink-3 mt-1 leadin",
+   "y": 3173
+  }
+ ],
+ "/platform": [
+  {
+   "t": "Illustrative \u2014 Meridian is",
+   "fs": 8,
+   "cls": "px-4 sm:px-5 pb-3 font-mono text-[0.5rem] trac",
+   "y": 2618
+  }
+ ],
+ "/status": [],
+ "/about": []
+}

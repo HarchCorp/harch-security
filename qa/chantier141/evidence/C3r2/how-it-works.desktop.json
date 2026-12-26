@@ -1,0 +1,178 @@
+{
+ "route": "/how-it-works",
+ "viewport": "desktop",
+ "meta": {
+  "status": 200,
+  "console": [],
+  "pageerrors": [],
+  "requestfailed": []
+ },
+ "doc": {
+  "h": 10086,
+  "w": 1440,
+  "title": "How it works \u2014 Harch Security"
+ },
+ "sections": [
+  {
+   "i": 0,
+   "tag": "section",
+   "y": 65,
+   "h": 362,
+   "w": 1440,
+   "heading": "From a URLto a verified fix.",
+   "cls": "night bg-band text-cream relative overflow-hidden"
+  },
+  {
+   "i": 1,
+   "tag": "section",
+   "y": 427,
+   "h": 4269,
+   "w": 1440,
+   "heading": "Five stations. No faith required.Every one leaves evidence behind.",
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 2,
+   "tag": "section",
+   "y": 798,
+   "h": 702,
+   "w": 764,
+   "heading": "Connect",
+   "cls": "py-14 lg:py-0 lg:min-h-[78vh] lg:flex lg:items-center scroll-mt-[120px"
+  },
+  {
+   "i": 3,
+   "tag": "section",
+   "y": 1500,
+   "h": 702,
+   "w": 764,
+   "heading": "Map",
+   "cls": "py-14 lg:py-0 lg:min-h-[78vh] lg:flex lg:items-center scroll-mt-[120px"
+  },
+  {
+   "i": 4,
+   "tag": "section",
+   "y": 2202,
+   "h": 702,
+   "w": 764,
+   "heading": "Prove",
+   "cls": "py-14 lg:py-0 lg:min-h-[78vh] lg:flex lg:items-center scroll-mt-[120px"
+  },
+  {
+   "i": 5,
+   "tag": "section",
+   "y": 2904,
+   "h": 960,
+   "w": 764,
+   "heading": "Fix",
+   "cls": "py-14 lg:py-0 lg:min-h-[78vh] lg:flex lg:items-center scroll-mt-[120px"
+  },
+  {
+   "i": 6,
+   "tag": "section",
+   "y": 3864,
+   "h": 702,
+   "w": 764,
+   "heading": "Retest",
+   "cls": "py-14 lg:py-0 lg:min-h-[78vh] lg:flex lg:items-center scroll-mt-[120px"
+  },
+  {
+   "i": 7,
+   "tag": "section",
+   "y": 4696,
+   "h": 1327,
+   "w": 1440,
+   "heading": "After the run starts, you watch it work.",
+   "cls": "bg-paper-2 hairline-b"
+  },
+  {
+   "i": 8,
+   "tag": "section",
+   "y": 6023,
+   "h": 605,
+   "w": 1440,
+   "heading": "One open door is a story, not a count.",
+   "cls": "night bg-night bg-dots-night"
+  },
+  {
+   "i": 9,
+   "tag": "section",
+   "y": 6628,
+   "h": 815,
+   "w": 1440,
+   "heading": "An attack on your sidestill needs rules of engagement.",
+   "cls": "bg-paper-2 hairline-b"
+  },
+  {
+   "i": 10,
+   "tag": "section",
+   "y": 7443,
+   "h": 435,
+   "w": 1440,
+   "heading": "The honest answers.",
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 11,
+   "tag": "section",
+   "y": 7878,
+   "h": 385,
+   "w": 1440,
+   "heading": "Outside, inside, at every merge \u2014 and across the estate.",
+   "cls": "bg-paper-2 hairline-b"
+  },
+  {
+   "i": 12,
+   "tag": "section",
+   "y": 8327,
+   "h": 591,
+   "w": 1440,
+   "heading": "See the loop on something you own.Then decide if you trust it.",
+   "cls": "night bg-night relative overflow-hidden"
+  }
+ ],
+ "geometry": [
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Black-box pentest",
+   "dx": -114,
+   "dy": 21
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "White-box analysis",
+   "dx": -114,
+   "dy": 21
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Continuous code review",
+   "dx": -114,
+   "dy": 21
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Cloud attack paths",
+   "dx": -114,
+   "dy": 21
+  }
+ ]
+}

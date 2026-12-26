@@ -1,0 +1,688 @@
+{
+ "home_overlaps": {
+  "browser": [
+   {
+    "rect": [
+     99,
+     5012,
+     54,
+     22
+    ],
+    "cls": "font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-",
+    "parent": "pl-[50px] sm:pl-[68px] pr-4 pb-4 flex flex-wrap gap-1.5",
+    "ariaHidden": false,
+    "section": "Harch runs at every stepof shipping."
+   }
+  ],
+  "api_client": [
+   {
+    "rect": [
+     159,
+     5012,
+     71,
+     22
+    ],
+    "cls": "font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-",
+    "parent": "pl-[50px] sm:pl-[68px] pr-4 pb-4 flex flex-wrap gap-1.5",
+    "ariaHidden": false,
+    "section": "Harch runs at every stepof shipping."
+   }
+  ],
+  "heading_same": [],
+  "trace_cloud": [
+   {
+    "rect": [
+     83,
+     5013,
+     614,
+     32
+    ],
+    "cls": "font-display text-[1.1875rem] sm:text-[1.25rem] text-ink fle",
+    "parent": "relative w-full flex items-center gap-5 sm:gap-7 pl-1 sm:pl-",
+    "ariaHidden": false,
+    "section": "Harch runs at every stepof shipping."
+   }
+  ],
+  "runs_triggered": [],
+  "n03": [
+   {
+    "rect": [
+     194,
+     740,
+     20,
+     18
+    ],
+    "cls": "text-[0.5625rem] rounded-[2px] px-1 py-px border border-nlin",
+    "parent": "flex items-center justify-between px-2 py-[7px] font-mono te",
+    "ariaHidden": false,
+    "section": null
+   },
+   {
+    "rect": [
+     210,
+     1171,
+     12,
+     20
+    ],
+    "cls": "text-cream-2",
+    "parent": "flex justify-between",
+    "ariaHidden": false,
+    "section": null
+   },
+   {
+    "rect": [
+     210,
+     1211,
+     12,
+     20
+    ],
+    "cls": "text-cream-2",
+    "parent": "flex justify-between",
+    "ariaHidden": false,
+    "section": null
+   },
+   {
+    "rect": [
+     268,
+     1198,
+     12,
+     16
+    ],
+    "cls": "font-mono text-[0.625rem] text-ink-3",
+    "parent": "border border-hairline-2 border-dashed rounded-[2px] px-3 py",
+    "ariaHidden": false,
+    "section": null
+   },
+   {
+    "rect": [
+     389,
+     3294,
+     10,
+     11
+    ],
+    "cls": "[object SVGAnimatedString]",
+    "parent": "[object SVGAnimatedString]",
+    "ariaHidden": false,
+    "section": "A list tells you what's broken.A story tells you how."
+   },
+   {
+    "rect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "cls": "w-11 h-11 rounded-full border flex items-center justify-cent",
+    "parent": "flex flex-col items-center",
+    "ariaHidden": true,
+    "section": "A list tells you what's broken.A story tells you how."
+   },
+   {
+    "rect": [
+     405,
+     3592,
+     14,
+     15
+    ],
+    "cls": "font-mono text-[0.75rem] text-cream-3",
+    "parent": "relative text-left px-5 py-4 transition-colors duration-300 ",
+    "ariaHidden": false,
+    "section": "A list tells you what's broken.A story tells you how."
+   },
+   {
+    "rect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "cls": "font-mono text-[0.8125rem] mt-0.5 text-cream-3",
+    "parent": "relative flex items-start gap-4 text-left px-4 py-4 border r",
+    "ariaHidden": false,
+    "section": "A list tells you what's broken.A story tells you how."
+   },
+   {
+    "rect": [
+     39,
+     4946,
+     16,
+     21
+    ],
+    "cls": "font-mono text-[0.8125rem] text-ink-3",
+    "parent": "relative w-full flex items-center gap-5 sm:gap-7 pl-1 sm:pl-",
+    "ariaHidden": false,
+    "section": "Harch runs at every stepof shipping."
+   },
+   {
+    "rect": [
+     56,
+     7998,
+     12,
+     16
+    ],
+    "cls": "font-mono text-[0.625rem] text-ink-3",
+    "parent": "flex items-center gap-4 border-b border-hairline pb-2.5",
+    "ariaHidden": false,
+    "section": null
+   }
+  ],
+  "coupon": [
+   {
+    "t": "An HarchCorp company \u2014 pilot cohort 01An HarchCorp",
+    "rect": [
+     0,
+     105,
+     768,
+     10503
+    ],
+    "cls": "bg-night",
+    "scrollW": 768,
+    "clientW": 768,
+    "ariaHidden": false
+   },
+   {
+    "t": "An HarchCorp company \u2014 pilot cohort 01An HarchCorp",
+    "rect": [
+     0,
+     105,
+     768,
+     1214
+    ],
+    "cls": "night relative overflow-hidden bg-night",
+    "scrollW": 768,
+    "clientW": 768,
+    "ariaHidden": false
+   }
+  ]
+ },
+ "/platform/cloud": [
+  {
+   "t": "12 resources",
+   "fs": 8,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": false
+  },
+  {
+   "t": "07 resources",
+   "fs": 8,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": false
+  },
+  {
+   "t": "09 resources",
+   "fs": 8,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": false
+  },
+  {
+   "t": "the open web",
+   "fs": 8.5,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": false
+  },
+  {
+   "t": "load balancer \u00b7 prod",
+   "fs": 8.5,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": false
+  },
+  {
+   "t": "container service \u00b7 prod",
+   "fs": 8.5,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": false
+  },
+  {
+   "t": "over-privileged role",
+   "fs": 8.5,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": false
+  },
+  {
+   "t": "CHOKE POINT",
+   "fs": 8.5,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": false
+  },
+  {
+   "t": "customer invoices",
+   "fs": 8.5,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": false
+  },
+  {
+   "t": "compute \u00b7 ci",
+   "fs": 8.5,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": false
+  },
+  {
+   "t": "dataset \u00b7 gcp",
+   "fs": 8.5,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": false
+  },
+  {
+   "t": "high",
+   "fs": 8,
+   "cls": "chip chip-high !text-[0.5rem] !py-0 !px-1.5 shrink-0",
+   "ariaHidden": false
+  },
+  {
+   "t": "the open web",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] text-cream-3",
+   "ariaHidden": false
+  },
+  {
+   "t": "load balancer \u00b7 prod",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] text-cream-3",
+   "ariaHidden": false
+  },
+  {
+   "t": "container service \u00b7 prod",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] text-cream-3",
+   "ariaHidden": false
+  },
+  {
+   "t": "choke point \u2014 over-privilege",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] text-cream-3",
+   "ariaHidden": false
+  },
+  {
+   "t": "customer invoices",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] text-cream-3",
+   "ariaHidden": false
+  },
+  {
+   "t": "the open web",
+   "fs": 8,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": false
+  },
+  {
+   "t": "public app",
+   "fs": 8,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": false
+  },
+  {
+   "t": "ECS \u00b7 prod",
+   "fs": 8,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": false
+  },
+  {
+   "t": "choke point",
+   "fs": 8,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": false
+  },
+  {
+   "t": "CHOKE POINT",
+   "fs": 8.5,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": false
+  },
+  {
+   "t": "customer data",
+   "fs": 8,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": false
+  },
+  {
+   "t": "six feeds in",
+   "fs": 8,
+   "cls": "absolute top-3 left-4 font-mono text-[0.5rem] tracking-[0.14",
+   "ariaHidden": false
+  },
+  {
+   "t": "exposure",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] uppercase tracking-[0.06em] text-cre",
+   "ariaHidden": false
+  },
+  {
+   "t": "IAM",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] uppercase tracking-[0.06em] text-cre",
+   "ariaHidden": false
+  },
+  {
+   "t": "network",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] uppercase tracking-[0.06em] text-cre",
+   "ariaHidden": false
+  },
+  {
+   "t": "workloads",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] uppercase tracking-[0.06em] text-cre",
+   "ariaHidden": false
+  },
+  {
+   "t": "identities",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] uppercase tracking-[0.06em] text-cre",
+   "ariaHidden": false
+  },
+  {
+   "t": "data stores",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] uppercase tracking-[0.06em] text-cre",
+   "ariaHidden": false
+  },
+  {
+   "t": "correlated \u00b7 ranked by reach",
+   "fs": 8.5,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": true
+  },
+  {
+   "t": "balancer \u00b7 api \u00b7 role \u00b7 buck",
+   "fs": 8,
+   "cls": "block font-mono text-[0.5rem] text-cream-3 mt-0.5 truncate",
+   "ariaHidden": false
+  },
+  {
+   "t": "high",
+   "fs": 8,
+   "cls": "chip !text-[0.5rem] !py-0 !px-1.5 shrink-0 chip-high",
+   "ariaHidden": false
+  },
+  {
+   "t": "role \u00b7 federation \u00b7 dataset",
+   "fs": 8,
+   "cls": "block font-mono text-[0.5rem] text-cream-3 mt-0.5 truncate",
+   "ariaHidden": false
+  },
+  {
+   "t": "medium",
+   "fs": 8,
+   "cls": "chip !text-[0.5rem] !py-0 !px-1.5 shrink-0 chip-neutral",
+   "ariaHidden": false
+  },
+  {
+   "t": "pod \u00b7 netpol \u00b7 secret",
+   "fs": 8,
+   "cls": "block font-mono text-[0.5rem] text-cream-3 mt-0.5 truncate",
+   "ariaHidden": false
+  },
+  {
+   "t": "medium",
+   "fs": 8,
+   "cls": "chip !text-[0.5rem] !py-0 !px-1.5 shrink-0 chip-neutral",
+   "ariaHidden": false
+  },
+  {
+   "t": "lambda \u00b7 policy \u00b7 object",
+   "fs": 8,
+   "cls": "block font-mono text-[0.5rem] text-cream-3 mt-0.5 truncate",
+   "ariaHidden": false
+  },
+  {
+   "t": "low",
+   "fs": 8,
+   "cls": "chip !text-[0.5rem] !py-0 !px-1.5 shrink-0 chip-dropped",
+   "ariaHidden": false
+  }
+ ],
+ "/how-it-works": [
+  {
+   "t": "high",
+   "fs": 8,
+   "cls": "chip chip-high !text-[0.5rem] !py-0 !px-1.5 shrink-0",
+   "ariaHidden": false
+  },
+  {
+   "t": "d",
+   "fs": 8,
+   "cls": "w-4 h-4 rounded-full bg-cream-3/20 border border-nline-2 gri",
+   "ariaHidden": true
+  },
+  {
+   "t": "#491",
+   "fs": 8,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": false
+  },
+  {
+   "t": "diff + context",
+   "fs": 8,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": false
+  },
+  {
+   "t": "session replay",
+   "fs": 8,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": false
+  },
+  {
+   "t": "line comment",
+   "fs": 8,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": false
+  },
+  {
+   "t": "gate decides",
+   "fs": 8,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": false
+  },
+  {
+   "t": "connect + map",
+   "fs": 8,
+   "cls": "hidden sm:block font-mono text-[0.5rem] tracking-[0.06em] up",
+   "ariaHidden": false
+  },
+  {
+   "t": "first proofs land",
+   "fs": 8,
+   "cls": "hidden sm:block font-mono text-[0.5rem] tracking-[0.06em] up",
+   "ariaHidden": false
+  },
+  {
+   "t": "fixes arrive",
+   "fs": 8,
+   "cls": "hidden sm:block font-mono text-[0.5rem] tracking-[0.06em] up",
+   "ariaHidden": false
+  },
+  {
+   "t": "the queue drains",
+   "fs": 8,
+   "cls": "hidden sm:block font-mono text-[0.5rem] tracking-[0.06em] up",
+   "ariaHidden": false
+  },
+  {
+   "t": "today \u2014 the run keeps watch",
+   "fs": 8,
+   "cls": "hidden sm:block font-mono text-[0.5rem] tracking-[0.06em] up",
+   "ariaHidden": false
+  },
+  {
+   "t": "requests",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea",
+   "ariaHidden": false
+  },
+  {
+   "t": "endpoints mapped",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea",
+   "ariaHidden": false
+  },
+  {
+   "t": "fixed",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea",
+   "ariaHidden": false
+  },
+  {
+   "t": "retests",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea",
+   "ariaHidden": false
+  },
+  {
+   "t": "in flight",
+   "fs": 8,
+   "cls": "hidden sm:inline font-mono text-[0.5rem] tracking-[0.08em] u",
+   "ariaHidden": false
+  },
+  {
+   "t": "\u2014",
+   "fs": 8,
+   "cls": "hidden sm:inline font-mono text-[0.5rem] tracking-[0.08em] u",
+   "ariaHidden": false
+  },
+  {
+   "t": "\u2014",
+   "fs": 8,
+   "cls": "hidden sm:inline font-mono text-[0.5rem] tracking-[0.08em] u",
+   "ariaHidden": false
+  },
+  {
+   "t": "in flight",
+   "fs": 8,
+   "cls": "hidden sm:inline font-mono text-[0.5rem] tracking-[0.08em] u",
+   "ariaHidden": false
+  },
+  {
+   "t": "in flight",
+   "fs": 8,
+   "cls": "hidden sm:inline font-mono text-[0.5rem] tracking-[0.08em] u",
+   "ariaHidden": false
+  }
+ ],
+ "/solutions/enterprise": [
+  {
+   "t": "in writing",
+   "fs": 8.5,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": false
+  },
+  {
+   "t": "read-only",
+   "fs": 8.5,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": false
+  },
+  {
+   "t": "live policy",
+   "fs": 8.5,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": false
+  },
+  {
+   "t": "ranked, multi-hop",
+   "fs": 8.5,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": false
+  },
+  {
+   "t": "verified hop by hop",
+   "fs": 8.5,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": false
+  },
+  {
+   "t": "in writing",
+   "fs": 8.5,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": false
+  },
+  {
+   "t": "read-only",
+   "fs": 8.5,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": false
+  },
+  {
+   "t": "live policy",
+   "fs": 8.5,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": false
+  },
+  {
+   "t": "ranked, multi-hop",
+   "fs": 8.5,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": false
+  },
+  {
+   "t": "verified hop by hop",
+   "fs": 8.5,
+   "cls": "[object SVGAnimatedString]",
+   "ariaHidden": false
+  },
+  {
+   "t": "endpoints",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea",
+   "ariaHidden": false
+  },
+  {
+   "t": "flows",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea",
+   "ariaHidden": false
+  },
+  {
+   "t": "repos watched",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea",
+   "ariaHidden": false
+  },
+  {
+   "t": "cloud accounts",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea",
+   "ariaHidden": false
+  },
+  {
+   "t": "findings",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea",
+   "ariaHidden": false
+  },
+  {
+   "t": "units",
+   "fs": 8,
+   "cls": "font-mono text-[0.5rem] tracking-[0.1em] uppercase text-crea",
+   "ariaHidden": false
+  }
+ ],
+ "hiw_clipped": [
+  {
+   "t": "The engagement, liveAfter the run starts, you watch it work.",
+   "rect": [
+    0,
+    6079,
+    768,
+    1218
+   ],
+   "scrollW": 768,
+   "clientW": 768,
+   "cls": "bg-paper-2 hairline-b",
+   "ariaHidden": false
+  },
+  {
+   "t": "The engagement, liveAfter the run starts, you watch it work.",
+   "rect": [
+    0,
+    6079,
+    768,
+    1217
+   ],
+   "scrollW": 768,
+   "clientW": 768,
+   "cls": "container-h py-section",
+   "ariaHidden": false
+  }
+ ]
+}

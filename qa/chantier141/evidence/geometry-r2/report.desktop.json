@@ -1,0 +1,1151 @@
+{
+ "route": "/report",
+ "viewport": "desktop",
+ "status": 200,
+ "issues": [
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "font-too-small",
+   "text": "contents",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "01 \u2014 executive summary",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "findings \u00b7 5/5",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "/api/v1/orders/:id",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "s3://meridian-exports",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "/api/v1/invoices/:id.pdf",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "/api/v1/auth/login",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "api.meridian.shop \u2014 5xx respon",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "endpoints",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "flows",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "repos",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "cloud accts",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "findings",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "dropped",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "high",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "1 open",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "medium",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "low",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "read first",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "02 \u2014 coverage & scope",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "03 \u2014 findings",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "5 of 5 shown \u00b7 arrow keys walk",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "F-001",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "high \u00b7 8.2",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "came back \u00b7 open",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "proof on file \u00b7 replayable",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "How the agent reproduced it \u2014 ",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Replay it yourself \u2014 same requ",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "first finding",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "next \u2192",
+   "fs": 9
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "copy replay",
+   "rect": [
+    454,
+    2167,
+    55,
+    16
+   ]
+  },
+  {
+   "kind": "font-too-small",
+   "text": "F-002",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "medium \u00b7 5.3",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "fixed \u00b7 retest passed",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "\u2190 previous",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "F-003",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "high \u00b7 7.4",
+   "fs": 9
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "\u2190 previousF-001 \u00b7 /api/v1/orde",
+   "rect": [
+    454,
+    2889,
+    113,
+    17
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "\u2190 previousF-001 \u00b7 /api/v1/orde",
+   "rect": [
+    571,
+    2889,
+    37,
+    17
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "next \u2192F-003 \u00b7 /api/v1/invoices",
+   "rect": [
+    1016,
+    2899,
+    109,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "next \u2192F-003 \u00b7 /api/v1/invoices",
+   "rect": [
+    1151,
+    2888,
+    103,
+    18
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access",
+   "b": "next \u2192F-003 \u00b7 /api/v1/invoices",
+   "rect": [
+    1168,
+    2899,
+    86,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request access",
+   "b": "next \u2192F-003 \u00b7 /api/v1/invoices",
+   "rect": [
+    1168,
+    2901,
+    86,
+    5
+   ]
+  },
+  {
+   "kind": "font-too-small",
+   "text": "F-004",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "medium \u00b7 6.5",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "F-005",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "low \u00b7 3.1",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "last finding",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "04 \u2014 dropped candidates",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "dropped on run 044 \u00b7 never rep",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "dropped on run 047 \u00b7 never rep",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "05 \u2014 retest ledger",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "06 \u2014 method & rules",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Illustrative \u2014 Meridian is a f",
+   "fs": 9
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "the runWatch the engagement ev",
+   "rect": [
+    120,
+    6490,
+    126,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "the run",
+   "rect": [
+    120,
+    6490,
+    106,
+    14
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "the runWatch the engagement ev",
+   "rect": [
+    120,
+    6490,
+    126,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "the run",
+   "rect": [
+    120,
+    6490,
+    106,
+    14
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "the runWatch the engagement ev",
+   "rect": [
+    123,
+    6493,
+    19,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "the runWatch the engagement ev",
+   "rect": [
+    123,
+    6493,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "the runWatch the engagement ev",
+   "rect": [
+    138,
+    6493,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "the runWatch the engagement ev",
+   "rect": [
+    123,
+    6501,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "the runWatch the engagement ev",
+   "rect": [
+    131,
+    6501,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "the runWatch the engagement ev",
+   "rect": [
+    138,
+    6501,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "the runWatch the engagement ev",
+   "rect": [
+    123,
+    6508,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "the runWatch the engagement ev",
+   "rect": [
+    138,
+    6508,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "the runWatch the engagement ev",
+   "rect": [
+    156,
+    6498,
+    90,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "the run",
+   "rect": [
+    156,
+    6498,
+    90,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "the runWatch the engagement ev",
+   "rect": [
+    156,
+    6498,
+    36,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "the run",
+   "rect": [
+    156,
+    6498,
+    36,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "the runWatch the engagement ev",
+   "rect": [
+    156,
+    6498,
+    8,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "the run",
+   "rect": [
+    156,
+    6498,
+    8,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "the runWatch the engagement ev",
+   "rect": [
+    166,
+    6501,
+    6,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "the run",
+   "rect": [
+    166,
+    6501,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "the runWatch the engagement ev",
+   "rect": [
+    178,
+    6501,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "the run",
+   "rect": [
+    178,
+    6501,
+    7,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "the runWatch the engagement ev",
+   "rect": [
+    186,
+    6498,
+    6,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "the run",
+   "rect": [
+    186,
+    6498,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "the runWatch the engagement ev",
+   "rect": [
+    194,
+    6498,
+    52,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "the run",
+   "rect": [
+    194,
+    6498,
+    52,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "the runWatch the engagement ev",
+   "rect": [
+    194,
+    6498,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "the run",
+   "rect": [
+    194,
+    6498,
+    7,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "the runWatch the engagement ev",
+   "rect": [
+    203,
+    6501,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "the run",
+   "rect": [
+    203,
+    6501,
+    7,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "the runWatch the engagement ev",
+   "rect": [
+    211,
+    6501,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "the run",
+   "rect": [
+    211,
+    6501,
+    7,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "the runWatch the engagement ev",
+   "rect": [
+    219,
+    6501,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "the run",
+   "rect": [
+    219,
+    6501,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "the runWatch the engagement ev",
+   "rect": [
+    234,
+    6499,
+    5,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "the run",
+   "rect": [
+    234,
+    6499,
+    5,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "the runWatch the engagement ev",
+   "rect": [
+    239,
+    6501,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "the run",
+   "rect": [
+    239,
+    6501,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "the runWatch the engagement ev",
+   "rect": [
+    454,
+    6483,
+    65,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "the run",
+   "rect": [
+    454,
+    6483,
+    45,
+    14
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "the triageThese findings in a ",
+   "rect": [
+    454,
+    6483,
+    46,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "the triage",
+   "rect": [
+    454,
+    6483,
+    26,
+    14
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "the triageThese findings in a ",
+   "rect": [
+    544,
+    6500,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "the triage",
+   "rect": [
+    544,
+    6500,
+    9,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "the triageThese findings in a ",
+   "rect": [
+    571,
+    6483,
+    121,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "the triage",
+   "rect": [
+    571,
+    6483,
+    121,
+    14
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "the triageThese findings in a ",
+   "rect": [
+    669,
+    6500,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "the triage",
+   "rect": [
+    669,
+    6500,
+    9,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "the triageThese findings in a ",
+   "rect": [
+    696,
+    6483,
+    113,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "the triage",
+   "rect": [
+    696,
+    6483,
+    113,
+    14
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "the triageThese findings in a ",
+   "rect": [
+    785,
+    6500,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "the triage",
+   "rect": [
+    785,
+    6500,
+    9,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "the findingHow a finding reads",
+   "rect": [
+    1016,
+    6493,
+    123,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "the finding",
+   "rect": [
+    1016,
+    6493,
+    123,
+    11
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "the findingHow a finding reads",
+   "rect": [
+    1151,
+    6482,
+    168,
+    41
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "the finding",
+   "rect": [
+    1151,
+    6482,
+    148,
+    14
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access",
+   "b": "the findingHow a finding reads",
+   "rect": [
+    1168,
+    6493,
+    116,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access",
+   "b": "the finding",
+   "rect": [
+    1168,
+    6493,
+    116,
+    11
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request access",
+   "b": "the findingHow a finding reads",
+   "rect": [
+    1168,
+    6495,
+    116,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request access",
+   "b": "the finding",
+   "rect": [
+    1168,
+    6495,
+    116,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "\u2192",
+   "b": "the findingHow a finding reads",
+   "rect": [
+    1294,
+    6493,
+    9,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "\u2192",
+   "b": "the finding",
+   "rect": [
+    1294,
+    6493,
+    5,
+    11
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "The pilot starts where the proof mat",
+   "decor": "canvas",
+   "rect": [
+    356,
+    6965,
+    728,
+    114
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Cohort 01 is small on purpose: your ",
+   "decor": "canvas",
+   "rect": [
+    432,
+    7094,
+    576,
+    54
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Pilot cohort 01 \u2014 early 2027 \u00b7 read-",
+   "decor": "canvas",
+   "rect": [
+    120,
+    7270,
+    1200,
+    16
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "Request access\u2192",
+   "rect": [
+    454,
+    7203,
+    69,
+    34
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "SPAN",
+   "rect": [
+    454,
+    7203,
+    13,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "Request access\u2192",
+   "rect": [
+    544,
+    7220,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "Request access\u2192",
+   "rect": [
+    571,
+    7203,
+    121,
+    34
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "\u2192",
+   "rect": [
+    571,
+    7203,
+    5,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "Request access\u2192",
+   "rect": [
+    669,
+    7220,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "Request access\u2192",
+   "rect": [
+    696,
+    7203,
+    23,
+    34
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "Platform status\u2192",
+   "rect": [
+    696,
+    7203,
+    74,
+    34
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "Platform status\u2192",
+   "rect": [
+    785,
+    7220,
+    9,
+    6
+   ]
+  }
+ ]
+}

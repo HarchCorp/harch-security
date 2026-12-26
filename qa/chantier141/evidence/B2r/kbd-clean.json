@@ -1,0 +1,165 @@
+{
+ "chain": [
+  {
+   "step": 1,
+   "tag": "a",
+   "text": "Skip to content",
+   "href": "#main",
+   "focusVisible": true,
+   "x": 8,
+   "y": 8,
+   "menuOpen": false
+  },
+  {
+   "step": 2,
+   "tag": "a",
+   "text": "Request access \u2192",
+   "href": "/contact",
+   "focusVisible": true,
+   "x": 897,
+   "y": 10,
+   "menuOpen": false
+  },
+  {
+   "step": 3,
+   "tag": "a",
+   "text": "",
+   "href": "/",
+   "focusVisible": true,
+   "x": 120,
+   "y": 59,
+   "menuOpen": false
+  },
+  {
+   "step": 4,
+   "tag": "a",
+   "text": "Platform",
+   "href": "/platform",
+   "focusVisible": true,
+   "x": 454,
+   "y": 52,
+   "menuOpen": true
+  },
+  {
+   "step": 5,
+   "tag": "a",
+   "text": "OverviewOne platform, four way",
+   "href": "/platform",
+   "focusVisible": true,
+   "x": 172,
+   "y": 145,
+   "menuOpen": true
+  },
+  {
+   "step": 6,
+   "tag": "a",
+   "text": "Black-box pentestYour live app",
+   "href": "/platform/black-box",
+   "focusVisible": true,
+   "x": 172,
+   "y": 207,
+   "menuOpen": true
+  },
+  {
+   "step": 7,
+   "tag": "a",
+   "text": "White-box analysisYour code, r",
+   "href": "/platform/white-box",
+   "focusVisible": true,
+   "x": 172,
+   "y": 269,
+   "menuOpen": true
+  },
+  {
+   "step": 8,
+   "tag": "a",
+   "text": "Continuous code reviewEvery me",
+   "href": "/platform/code-review",
+   "focusVisible": true,
+   "x": 172,
+   "y": 332,
+   "menuOpen": true
+  },
+  {
+   "step": 9,
+   "tag": "a",
+   "text": "Cloud attack pathsThe routes t",
+   "href": "/platform/cloud",
+   "focusVisible": true,
+   "x": 172,
+   "y": 394,
+   "menuOpen": true
+  },
+  {
+   "step": 10,
+   "tag": "a",
+   "text": "Agents & integrationsFindings ",
+   "href": "/platform/agents",
+   "focusVisible": true,
+   "x": 172,
+   "y": 457,
+   "menuOpen": true
+  },
+  {
+   "step": 11,
+   "tag": "a",
+   "text": "Sample reportThe engagement re",
+   "href": "/report",
+   "focusVisible": true,
+   "x": 172,
+   "y": 519,
+   "menuOpen": true
+  },
+  {
+   "step": 12,
+   "tag": "a",
+   "text": "Open the sample report",
+   "href": "/report",
+   "focusVisible": true,
+   "x": 568,
+   "y": 540,
+   "menuOpen": true
+  },
+  {
+   "step": 13,
+   "tag": "a",
+   "text": "Solutions",
+   "href": "/solutions",
+   "focusVisible": true,
+   "x": 571,
+   "y": 52,
+   "menuOpen": true
+  },
+  {
+   "step": 14,
+   "tag": "a",
+   "text": "All solutionsWhere Harch fits",
+   "href": "/solutions",
+   "focusVisible": true,
+   "x": 13,
+   "y": 148,
+   "menuOpen": true
+  },
+  {
+   "step": 15,
+   "tag": "a",
+   "text": "For startupsYour first enterpr",
+   "href": "/solutions/startups",
+   "focusVisible": true,
+   "x": 13,
+   "y": 207,
+   "menuOpen": true
+  },
+  {
+   "step": 16,
+   "tag": "a",
+   "text": "For security teamsAn always-on",
+   "href": "/solutions/security-teams",
+   "focusVisible": true,
+   "x": 13,
+   "y": 269,
+   "menuOpen": true
+  }
+ ],
+ "focus_visible_ratio": "16/16"
+}

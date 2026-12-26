@@ -1,0 +1,1081 @@
+{
+ "routes": {
+  "/": {
+   "route": "/",
+   "console": [],
+   "inventory": {
+    "interactive": 123,
+    "tabs": 8,
+    "buttons": 15,
+    "links": 108
+   },
+   "dead_styled_buttons": [],
+   "tabs": {
+    "count": 8,
+    "dead": [],
+    "switched": 4,
+    "content_changed": true
+   },
+   "toggle_buttons_error": "toggle_buttons() takes 2 positional arguments but 3 were given",
+   "dropdowns": {
+    "Platform": {
+     "hover_open": true,
+     "attempts": 2,
+     "items": [
+      {
+       "l": "OverviewOne platform, four ways in",
+       "h": "/platform"
+      },
+      {
+       "l": "Black-box pentestYour live app, at",
+       "h": "/platform/black-box"
+      },
+      {
+       "l": "White-box analysisYour code, read ",
+       "h": "/platform/white-box"
+      },
+      {
+       "l": "Continuous code reviewEvery merge,",
+       "h": "/platform/code-review"
+      },
+      {
+       "l": "Cloud attack pathsThe routes that ",
+       "h": "/platform/cloud"
+      },
+      {
+       "l": "Agents & integrationsFindings land",
+       "h": "/platform/agents"
+      },
+      {
+       "l": "Sample reportThe engagement report",
+       "h": "/report"
+      },
+      {
+       "l": "Open the sample report",
+       "h": "/report"
+      }
+     ],
+     "clips_viewport": false,
+     "box": {
+      "l": 171,
+      "r": 851,
+      "t": 92,
+      "b": 595
+     },
+     "closes_mouseout": true,
+     "closes_esc": true
+    },
+    "Solutions": {
+     "hover_open": true,
+     "attempts": 1,
+     "items": [
+      {
+       "l": "All solutionsWhere Harch fits",
+       "h": "/solutions"
+      },
+      {
+       "l": "For startupsYour first enterprise ",
+       "h": "/solutions/startups"
+      },
+      {
+       "l": "For security teamsAn always-on red",
+       "h": "/solutions/security-teams"
+      },
+      {
+       "l": "For engineering teamsFindings that",
+       "h": "/solutions/engineering-teams"
+      },
+      {
+       "l": "EnterpriseNobody can draw the esta",
+       "h": "/solutions/enterprise"
+      },
+      {
+       "l": "Talk to the founder",
+       "h": "/contact"
+      }
+     ],
+     "clips_viewport": false,
+     "box": {
+      "l": 12,
+      "r": 692,
+      "t": 92,
+      "b": 470
+     },
+     "closes_mouseout": true,
+     "closes_esc": true
+    },
+    "Research": {
+     "hover_open": true,
+     "attempts": 1,
+     "items": [
+      {
+       "l": "WritingEssays from the team buildi",
+       "h": "/writing"
+      },
+      {
+       "l": "Field guidesPentesting and cloud s",
+       "h": "/guides"
+      },
+      {
+       "l": "How it worksFrom a URL to a verifi",
+       "h": "/how-it-works"
+      },
+      {
+       "l": "AboutWhy Harch exists",
+       "h": "/about"
+      },
+      {
+       "l": "Platform statusWhat exists, what's",
+       "h": "/status"
+      },
+      {
+       "l": "Read the writing",
+       "h": "/writing"
+      }
+     ],
+     "clips_viewport": false,
+     "box": {
+      "l": 128,
+      "r": 808,
+      "t": 92,
+      "b": 486
+     },
+     "closes_mouseout": true,
+     "closes_esc": true
+    }
+   },
+   "dropdown_nav_back_forward": {
+    "item_clicked": "/platform/black-box",
+    "landed_ok": true,
+    "back_ok": true,
+    "back_url": "https://harchsecurity.tech/",
+    "menu_closed_after_back": true,
+    "forward_url": "https://harchsecurity.tech/platform/black-box",
+    "forward_ok": true
+   },
+   "dropdown_keyboard_open": {
+    "trigger_focused": "true",
+    "enter_opens_menu": false,
+    "arrowdown_opens_menu": false
+   },
+   "hero_console": {
+    "show_more_toggle": "button not found",
+    "banner_actions": []
+   },
+   "keyboard_chain": [
+    {
+     "step": 1,
+     "tag": "a",
+     "text": "Solutions",
+     "href": "/solutions",
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 571,
+     "y": 12
+    },
+    {
+     "step": 2,
+     "tag": "a",
+     "text": "All solutionsWhere Harch f",
+     "href": "/solutions",
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 13,
+     "y": 106
+    },
+    {
+     "step": 3,
+     "tag": "a",
+     "text": "For startupsYour first ent",
+     "href": "/solutions/startups",
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 13,
+     "y": 167
+    },
+    {
+     "step": 4,
+     "tag": "a",
+     "text": "For security teamsAn alway",
+     "href": "/solutions/security-teams",
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 13,
+     "y": 229
+    },
+    {
+     "step": 5,
+     "tag": "a",
+     "text": "For engineering teamsFindi",
+     "href": "/solutions/engineering-teams",
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 13,
+     "y": 292
+    },
+    {
+     "step": 6,
+     "tag": "a",
+     "text": "EnterpriseNobody can draw ",
+     "href": "/solutions/enterprise",
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 13,
+     "y": 354
+    },
+    {
+     "step": 7,
+     "tag": "a",
+     "text": "Talk to the founder",
+     "href": "/contact",
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 410,
+     "y": 375
+    },
+    {
+     "step": 8,
+     "tag": "a",
+     "text": "Research",
+     "href": "/writing",
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 696,
+     "y": 12
+    },
+    {
+     "step": 9,
+     "tag": "a",
+     "text": "View the report",
+     "href": "/report",
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 1016,
+     "y": 22
+    },
+    {
+     "step": 10,
+     "tag": "a",
+     "text": "Request accessRequest acce",
+     "href": "/contact",
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 1151,
+     "y": 11
+    },
+    {
+     "step": 11,
+     "tag": "a",
+     "text": "Request access\u2192",
+     "href": "/contact",
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 498,
+     "y": 512
+    },
+    {
+     "step": 12,
+     "tag": "a",
+     "text": "Platform status\u2192",
+     "href": "/status",
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 735,
+     "y": 512
+    }
+   ],
+   "keyboard_focus_indicators": "12/12 steps :focus-visible"
+  },
+  "/platform": {
+   "route": "/platform",
+   "console": [],
+   "inventory": {
+    "interactive": 93,
+    "tabs": 4,
+    "buttons": 16,
+    "links": 74
+   },
+   "dead_styled_buttons": [],
+   "tabs": {
+    "count": 4,
+    "dead": [],
+    "switched": 4,
+    "content_changed": true
+   },
+   "toggle_buttons_error": "toggle_buttons() takes 2 positional arguments but 3 were given",
+   "dropdowns": {
+    "Platform": {
+     "hover_open": true,
+     "attempts": 1,
+     "items": [
+      {
+       "l": "OverviewOne platform, four ways in",
+       "h": "/platform"
+      },
+      {
+       "l": "Black-box pentestYour live app, at",
+       "h": "/platform/black-box"
+      },
+      {
+       "l": "White-box analysisYour code, read ",
+       "h": "/platform/white-box"
+      },
+      {
+       "l": "Continuous code reviewEvery merge,",
+       "h": "/platform/code-review"
+      },
+      {
+       "l": "Cloud attack pathsThe routes that ",
+       "h": "/platform/cloud"
+      },
+      {
+       "l": "Agents & integrationsFindings land",
+       "h": "/platform/agents"
+      },
+      {
+       "l": "Sample reportThe engagement report",
+       "h": "/report"
+      },
+      {
+       "l": "Open the sample report",
+       "h": "/report"
+      }
+     ],
+     "clips_viewport": false,
+     "box": {
+      "l": 171,
+      "r": 851,
+      "t": 52,
+      "b": 555
+     },
+     "closes_mouseout": true,
+     "closes_esc": true
+    },
+    "Solutions": {
+     "hover_open": true,
+     "attempts": 1,
+     "items": [
+      {
+       "l": "All solutionsWhere Harch fits",
+       "h": "/solutions"
+      },
+      {
+       "l": "For startupsYour first enterprise ",
+       "h": "/solutions/startups"
+      },
+      {
+       "l": "For security teamsAn always-on red",
+       "h": "/solutions/security-teams"
+      },
+      {
+       "l": "For engineering teamsFindings that",
+       "h": "/solutions/engineering-teams"
+      },
+      {
+       "l": "EnterpriseNobody can draw the esta",
+       "h": "/solutions/enterprise"
+      },
+      {
+       "l": "Talk to the founder",
+       "h": "/contact"
+      }
+     ],
+     "clips_viewport": false,
+     "box": {
+      "l": 12,
+      "r": 692,
+      "t": 52,
+      "b": 430
+     },
+     "closes_mouseout": true,
+     "closes_esc": true
+    },
+    "Research": {
+     "hover_open": true,
+     "attempts": 1,
+     "items": [
+      {
+       "l": "WritingEssays from the team buildi",
+       "h": "/writing"
+      },
+      {
+       "l": "Field guidesPentesting and cloud s",
+       "h": "/guides"
+      },
+      {
+       "l": "How it worksFrom a URL to a verifi",
+       "h": "/how-it-works"
+      },
+      {
+       "l": "AboutWhy Harch exists",
+       "h": "/about"
+      },
+      {
+       "l": "Platform statusWhat exists, what's",
+       "h": "/status"
+      },
+      {
+       "l": "Read the writing",
+       "h": "/writing"
+      }
+     ],
+     "clips_viewport": false,
+     "box": {
+      "l": 128,
+      "r": 808,
+      "t": 52,
+      "b": 446
+     },
+     "closes_mouseout": true,
+     "closes_esc": true
+    }
+   },
+   "dropdown_nav_back_forward": {
+    "item_clicked": "/platform/black-box",
+    "landed_ok": true,
+    "back_ok": true,
+    "back_url": "https://harchsecurity.tech/platform",
+    "menu_closed_after_back": true,
+    "forward_url": "https://harchsecurity.tech/platform/black-box",
+    "forward_ok": true
+   },
+   "dropdown_keyboard_open": {
+    "trigger_focused": "true",
+    "enter_opens_menu": true
+   },
+   "four_ways": {
+    "numbered_buttons": 4,
+    "content_changed": true
+   },
+   "keyboard_chain": [
+    {
+     "step": 1,
+     "tag": "button",
+     "text": "",
+     "href": null,
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 559,
+     "y": 1829
+    },
+    {
+     "step": 2,
+     "tag": "button",
+     "text": "",
+     "href": null,
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 603,
+     "y": 990
+    },
+    {
+     "step": 3,
+     "tag": "a",
+     "text": "See the standard held, fin",
+     "href": "/report",
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 120,
+     "y": 1523
+    },
+    {
+     "step": 4,
+     "tag": "a",
+     "text": "Black-box pentest",
+     "href": "/platform/black-box",
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 120,
+     "y": 2546
+    },
+    {
+     "step": 5,
+     "tag": "a",
+     "text": "White-box analysis",
+     "href": "/platform/white-box",
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 424,
+     "y": 1196
+    },
+    {
+     "step": 6,
+     "tag": "a",
+     "text": "Continuous code review",
+     "href": "/platform/code-review",
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 728,
+     "y": 744
+    },
+    {
+     "step": 7,
+     "tag": "a",
+     "text": "Cloud attack paths",
+     "href": "/platform/cloud",
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 1032,
+     "y": 476
+    },
+    {
+     "step": 8,
+     "tag": "a",
+     "text": "Field guide \u00b7 methodologyA",
+     "href": "/guides/ai-penetration-testing",
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 120,
+     "y": 848
+    },
+    {
+     "step": 9,
+     "tag": "a",
+     "text": "Field guide \u00b7 operating mo",
+     "href": "/guides/continuous-pentesting",
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 525,
+     "y": 653
+    },
+    {
+     "step": 10,
+     "tag": "a",
+     "text": "Field guide \u00b7 cloudCloud a",
+     "href": "/guides/cloud-attack-paths",
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 931,
+     "y": 650
+    },
+    {
+     "step": 11,
+     "tag": "summary",
+     "text": "Does this replace my curre",
+     "href": null,
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 606,
+     "y": 1000
+    },
+    {
+     "step": 12,
+     "tag": "summary",
+     "text": "What do you need to get st",
+     "href": null,
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 606,
+     "y": 667
+    }
+   ],
+   "keyboard_focus_indicators": "12/12 steps :focus-visible"
+  },
+  "/platform/black-box": {
+   "route": "/platform/black-box",
+   "console": [],
+   "inventory": {
+    "interactive": 99,
+    "tabs": 4,
+    "buttons": 20,
+    "links": 75
+   },
+   "dead_styled_buttons": [],
+   "tabs": {
+    "count": 4,
+    "dead": [],
+    "switched": 4,
+    "content_changed": true
+   },
+   "toggle_buttons_error": "toggle_buttons() takes 2 positional arguments but 3 were given",
+   "setup_wizard": {
+    "back_works": true,
+    "step1": false,
+    "step2": false,
+    "step3": false
+   }
+  },
+  "/platform/white-box": {
+   "route": "/platform/white-box",
+   "console": [],
+   "inventory": {
+    "interactive": 96,
+    "tabs": 6,
+    "buttons": 18,
+    "links": 75
+   },
+   "dead_styled_buttons": [],
+   "tabs": {
+    "count": 6,
+    "dead": [
+     {
+      "text": "Report3",
+      "error": "Locator.click: Timeout 4000ms exceeded.\nCall log:\n  - waiting for loca"
+     },
+     {
+      "text": "Trace",
+      "error": "Locator.click: Timeout 4000ms exceeded.\nCall log:\n  - waiting for loca"
+     }
+    ],
+    "switched": 4,
+    "content_changed": true
+   },
+   "toggle_buttons_error": "toggle_buttons() takes 2 positional arguments but 3 were given",
+   "whitebox_tabs": {
+    "mtab_count": 6,
+    "click_error": "ElementHandle.click: Timeout 3000ms exceeded.\nCall log:\n  - attempting click action\n    2 \u00d7 waiting "
+   }
+  },
+  "/platform/cloud": {
+   "route": "/platform/cloud",
+   "console": [],
+   "inventory": {
+    "interactive": 82,
+    "tabs": 0,
+    "buttons": 4,
+    "links": 75
+   },
+   "dead_styled_buttons": [],
+   "tabs": {
+    "count": 0,
+    "dead": [],
+    "switched": 0,
+    "content_changed": false
+   },
+   "toggle_buttons_error": "toggle_buttons() takes 2 positional arguments but 3 were given"
+  },
+  "/platform/code-review": {
+   "route": "/platform/code-review",
+   "console": [],
+   "inventory": {
+    "interactive": 82,
+    "tabs": 0,
+    "buttons": 4,
+    "links": 75
+   },
+   "dead_styled_buttons": [
+    {
+     "tag": "span",
+     "text": "Review changes",
+     "x": 1187,
+     "y": 594
+    },
+    {
+     "tag": "span",
+     "text": "Commit suggestion",
+     "x": 344,
+     "y": 932
+    },
+    {
+     "tag": "span",
+     "text": "Open the finding",
+     "x": 476,
+     "y": 932
+    },
+    {
+     "tag": "span",
+     "text": "Commit suggestion",
+     "x": 460,
+     "y": 2006
+    },
+    {
+     "tag": "span",
+     "text": "Add to batch",
+     "x": 592,
+     "y": 2006
+    }
+   ],
+   "tabs": {
+    "count": 0,
+    "dead": [],
+    "switched": 0,
+    "content_changed": false
+   },
+   "toggle_buttons_error": "toggle_buttons() takes 2 positional arguments but 3 were given"
+  },
+  "/platform/agents": {
+   "route": "/platform/agents",
+   "console": [],
+   "inventory": {
+    "interactive": 77,
+    "tabs": 0,
+    "buttons": 1,
+    "links": 73
+   },
+   "dead_styled_buttons": [
+    {
+     "tag": "span",
+     "text": "Open the draft PR",
+     "x": 796,
+     "y": 932
+    },
+    {
+     "tag": "span",
+     "text": "Copy the run",
+     "x": 928,
+     "y": 932
+    },
+    {
+     "tag": "span",
+     "text": "Open the draft PR",
+     "x": 648,
+     "y": 1749
+    },
+    {
+     "tag": "span",
+     "text": "Copy the run",
+     "x": 780,
+     "y": 1749
+    }
+   ],
+   "tabs": {
+    "count": 0,
+    "dead": [],
+    "switched": 0,
+    "content_changed": false
+   },
+   "toggle_buttons_error": "toggle_buttons() takes 2 positional arguments but 3 were given"
+  },
+  "/solutions": {
+   "route": "/solutions",
+   "console": [],
+   "inventory": {
+    "interactive": 74,
+    "tabs": 0,
+    "buttons": 1,
+    "links": 73
+   },
+   "dead_styled_buttons": [],
+   "tabs": {
+    "count": 0,
+    "dead": [],
+    "switched": 0,
+    "content_changed": false
+   },
+   "toggle_buttons_error": "toggle_buttons() takes 2 positional arguments but 3 were given"
+  },
+  "/solutions/enterprise": {
+   "route": "/solutions/enterprise",
+   "console": [],
+   "inventory": {
+    "interactive": 77,
+    "tabs": 0,
+    "buttons": 6,
+    "links": 68
+   },
+   "dead_styled_buttons": [],
+   "tabs": {
+    "count": 0,
+    "dead": [],
+    "switched": 0,
+    "content_changed": false
+   },
+   "toggle_buttons_error": "toggle_buttons() takes 2 positional arguments but 3 were given"
+  },
+  "/report": {
+   "route": "/report",
+   "console": [],
+   "inventory": {
+    "interactive": 133,
+    "tabs": 25,
+    "buttons": 65,
+    "links": 68
+   },
+   "dead_styled_buttons": [],
+   "tabs": {
+    "count": 25,
+    "dead": [],
+    "switched": 12,
+    "content_changed": true
+   },
+   "toggle_buttons_error": "toggle_buttons() takes 2 positional arguments but 3 were given",
+   "report_reader": {
+    "filter_chips": 5,
+    "filter_changes_content": true
+   },
+   "keyboard_chain": [
+    {
+     "step": 1,
+     "tag": "button",
+     "text": "open",
+     "href": null,
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 1197,
+     "y": 1363
+    },
+    {
+     "step": 2,
+     "tag": "button",
+     "text": "fixed",
+     "href": null,
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 1242,
+     "y": 706
+    },
+    {
+     "step": 3,
+     "tag": "button",
+     "text": "Repro",
+     "href": null,
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 414,
+     "y": 643
+    },
+    {
+     "step": 4,
+     "tag": "div",
+     "text": "How the agent reproduced i",
+     "href": null,
+     "outline": "none 0px",
+     "focusVisible": true,
+     "x": 426,
+     "y": 614
+    },
+    {
+     "step": 5,
+     "tag": "button",
+     "text": "copy replay",
+     "href": null,
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 426,
+     "y": 842
+    },
+    {
+     "step": 6,
+     "tag": "a",
+     "text": "the runWatch the engagemen",
+     "href": "/how-it-works",
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 121,
+     "y": 2611
+    },
+    {
+     "step": 7,
+     "tag": "a",
+     "text": "the triageThese findings i",
+     "href": "/solutions/security-teams",
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 521,
+     "y": 1795
+    },
+    {
+     "step": 8,
+     "tag": "a",
+     "text": "the findingHow a finding r",
+     "href": "/platform/black-box",
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 920,
+     "y": 902
+    },
+    {
+     "step": 9,
+     "tag": "a",
+     "text": "Request access\u2192",
+     "href": "/contact",
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 498,
+     "y": 1506
+    },
+    {
+     "step": 10,
+     "tag": "a",
+     "text": "Platform status\u2192",
+     "href": "/status",
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 735,
+     "y": 769
+    },
+    {
+     "step": 11,
+     "tag": "a",
+     "text": "Read the writing \u2192",
+     "href": "/writing",
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 970,
+     "y": 974
+    },
+    {
+     "step": 12,
+     "tag": "a",
+     "text": "RSS feed",
+     "href": "/writing/feed.xml",
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 1199,
+     "y": 540
+    }
+   ],
+   "keyboard_focus_indicators": "12/12 steps :focus-visible"
+  },
+  "/how-it-works": {
+   "route": "/how-it-works",
+   "console": [],
+   "inventory": {
+    "interactive": 99,
+    "tabs": 4,
+    "buttons": 25,
+    "links": 70
+   },
+   "dead_styled_buttons": [
+    {
+     "tag": "span",
+     "text": "Commit suggestion",
+     "x": 597,
+     "y": 3271
+    },
+    {
+     "tag": "span",
+     "text": "Add to batch",
+     "x": 729,
+     "y": 3271
+    }
+   ],
+   "tabs": {
+    "count": 4,
+    "dead": [
+     {
+      "text": "Solution",
+      "reason": "aria-selected=false"
+     }
+    ],
+    "switched": 3,
+    "content_changed": true
+   },
+   "toggle_buttons_error": "toggle_buttons() takes 2 positional arguments but 3 were given",
+   "route_specific_error": "ElementHandle.click: Timeout 30000ms exceeded.\nCall log:\n  - attempting click action\n    2 \u00d7 waiting for element to be visible, enabled and stable\n   ",
+   "keyboard_chain": [
+    {
+     "step": 1,
+     "tag": "div",
+     "text": "Why it counts \u2014 the reason",
+     "href": null,
+     "outline": "none 0px",
+     "focusVisible": true,
+     "x": 586,
+     "y": 2134
+    },
+    {
+     "step": 2,
+     "tag": "button",
+     "text": "d01connect + map",
+     "href": null,
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 121,
+     "y": 4642
+    },
+    {
+     "step": 3,
+     "tag": "button",
+     "text": "d03first proofs land",
+     "href": null,
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 361,
+     "y": 4052
+    },
+    {
+     "step": 4,
+     "tag": "button",
+     "text": "d12fixes arrive",
+     "href": null,
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 600,
+     "y": 2567
+    },
+    {
+     "step": 5,
+     "tag": "button",
+     "text": "d21the queue drains",
+     "href": null,
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 840,
+     "y": 1305
+    },
+    {
+     "step": 6,
+     "tag": "button",
+     "text": "d68today \u2014 the run keeps w",
+     "href": null,
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 1079,
+     "y": 764
+    },
+    {
+     "step": 7,
+     "tag": "a",
+     "text": "open the sample report \u2192",
+     "href": "/report#findings",
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 1155,
+     "y": 1335
+    },
+    {
+     "step": 8,
+     "tag": "summary",
+     "text": "Does the agent need creden",
+     "href": null,
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 606,
+     "y": 2939
+    },
+    {
+     "step": 9,
+     "tag": "summary",
+     "text": "What happens if the agent ",
+     "href": null,
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 606,
+     "y": 2934
+    },
+    {
+     "step": 10,
+     "tag": "summary",
+     "text": "Can we run it against stag",
+     "href": null,
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 606,
+     "y": 2795
+    },
+    {
+     "step": 11,
+     "tag": "summary",
+     "text": "When can we actually run t",
+     "href": null,
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 606,
+     "y": 2818
+    },
+    {
+     "step": 12,
+     "tag": "a",
+     "text": "Black-box pentest",
+     "href": "/platform/black-box",
+     "outline": "solid 2px",
+     "focusVisible": true,
+     "x": 120,
+     "y": 3040
+    }
+   ],
+   "keyboard_focus_indicators": "12/12 steps :focus-visible"
+  }
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "route": "/legal/privacy",
+ "viewport": "tablet",
+ "meta": {
+  "status": 200,
+  "console": [],
+  "pageerrors": [],
+  "requestfailed": []
+ },
+ "doc": {
+  "h": 3042,
+  "w": 768,
+  "title": "Privacy policy \u2014 Harch Security"
+ },
+ "sections": [
+  {
+   "i": 0,
+   "tag": "section",
+   "y": 65,
+   "h": 295,
+   "w": 768,
+   "heading": "Privacy, written to be read.No tracking. No dark patterns. No dark copies.",
+   "cls": "bg-dots-paper hairline-b"
+  },
+  {
+   "i": 1,
+   "tag": "section",
+   "y": 360,
+   "h": 1193,
+   "w": 768,
+   "heading": "Data we collect",
+   "cls": "bg-paper hairline-b"
+  }
+ ],
+ "geometry": []
+}

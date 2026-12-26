@@ -1,0 +1,91 @@
+{
+ "route": "/security",
+ "viewport": "desktop",
+ "meta": {
+  "status": 200,
+  "console": [],
+  "pageerrors": [],
+  "requestfailed": []
+ },
+ "doc": {
+  "h": 5722,
+  "w": 1440,
+  "title": "Security & trust \u2014 Harch Security"
+ },
+ "sections": [
+  {
+   "i": 0,
+   "tag": "section",
+   "y": 65,
+   "h": 638,
+   "w": 1440,
+   "heading": "What Harch touches,stores, and never does.",
+   "cls": "bg-paper hairline-b relative overflow-hidden"
+  },
+  {
+   "i": 1,
+   "tag": "section",
+   "y": 703,
+   "h": 1180,
+   "w": 1440,
+   "heading": "What Harch does.What Harch never does.",
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 2,
+   "tag": "section",
+   "y": 1883,
+   "h": 804,
+   "w": 1440,
+   "heading": "Proof without exfiltration.Reachability, not copies.",
+   "cls": "bg-paper-2 hairline-b"
+  },
+  {
+   "i": 3,
+   "tag": "section",
+   "y": 2686,
+   "h": 830,
+   "w": 1440,
+   "heading": "What we don't offer \u2014yet. Said in writing.",
+   "cls": "night bg-night bg-dots-night hairline-b-0 relative overflow-hidden"
+  },
+  {
+   "i": 4,
+   "tag": "section",
+   "y": 3516,
+   "h": 435,
+   "w": 1440,
+   "heading": "The honest answers.",
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 5,
+   "tag": "section",
+   "y": 4015,
+   "h": 539,
+   "w": 1440,
+   "heading": "Verify us before you trust us.That's the whole point.",
+   "cls": "night bg-night relative overflow-hidden"
+  }
+ ],
+ "geometry": [
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  }
+ ]
+}

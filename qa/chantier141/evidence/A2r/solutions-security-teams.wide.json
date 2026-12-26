@@ -1,0 +1,175 @@
+{
+ "route": "/solutions/security-teams",
+ "viewport": "wide",
+ "meta": {
+  "status": 200,
+  "console": [],
+  "pageerrors": [],
+  "requestfailed": []
+ },
+ "doc": {
+  "h": 6646,
+  "w": 1920,
+  "title": "For security teams \u2014 Harch Security"
+ },
+ "sections": [
+  {
+   "i": 0,
+   "tag": "section",
+   "y": 65,
+   "h": 726,
+   "w": 1920,
+   "heading": "An always-on red team, not a longer queue.",
+   "cls": "bg-paper hairline-b relative overflow-hidden"
+  },
+  {
+   "i": 1,
+   "tag": "section",
+   "y": 791,
+   "h": 603,
+   "w": 1920,
+   "heading": "Every run leaves a case,every case closes on a retest.",
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 2,
+   "tag": "section",
+   "y": 1394,
+   "h": 971,
+   "w": 1920,
+   "heading": "Coverage you can defend in the review.Not dashboards \u2014 answers.",
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 3,
+   "tag": "section",
+   "y": 2365,
+   "h": 625,
+   "w": 1920,
+   "heading": "Complement, not replacement.",
+   "cls": "bg-paper-2 hairline-b"
+  },
+  {
+   "i": 4,
+   "tag": "section",
+   "y": 3054,
+   "h": 1313,
+   "w": 1920,
+   "heading": "Time-to-proof. Reproduction rate. Reopen rate.The numbers that don't lie.",
+   "cls": "night bg-night bg-dots-night"
+  },
+  {
+   "i": 5,
+   "tag": "section",
+   "y": 4506,
+   "h": 367,
+   "w": 1920,
+   "heading": "The honest answers.",
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 6,
+   "tag": "section",
+   "y": 4937,
+   "h": 540,
+   "w": 1920,
+   "heading": "Put the standard to the test.Ask it of us first.",
+   "cls": "night bg-night relative overflow-hidden"
+  }
+ ],
+ "geometry": [
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Every row keeps its proof",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "came back",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "fixed",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "fixed",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "fixed",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "fixed",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Prove it is the only bar that ",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "continuous",
+   "fs": 8.5
+  },
+  {
+   "kind": "font-too-small",
+   "text": "01",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "with proof",
+   "fs": 8.5
+  },
+  {
+   "kind": "font-too-small",
+   "text": "02",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "history kept",
+   "fs": 8.5
+  },
+  {
+   "kind": "font-too-small",
+   "text": "03",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "closes it",
+   "fs": 8.5
+  },
+  {
+   "kind": "font-too-small",
+   "text": "04",
+   "fs": 9
+  }
+ ]
+}

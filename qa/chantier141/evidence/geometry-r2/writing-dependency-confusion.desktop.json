@@ -1,0 +1,368 @@
+{
+ "route": "/writing/dependency-confusion",
+ "viewport": "desktop",
+ "status": 200,
+ "issues": [
+  {
+   "kind": "clipped-text-x",
+   "text": "Dependency confusion: when your package ",
+   "scrollW": 462,
+   "clientW": 370,
+   "rect": [
+    925,
+    214,
+    370,
+    19
+   ]
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "SSRF: the door that open",
+   "dx": 328,
+   "dy": -0.0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Anatomy of an IDORTrust ",
+   "dx": 328,
+   "dy": -0.0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Harch code reviewWhere d",
+   "dx": 328,
+   "dy": -0.0
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Harch Security \u2014 the writing",
+   "fs": 9
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Only if the name is protected, not just ",
+   "b": "Registering package names that large lan",
+   "rect": [
+    416,
+    6941,
+    672,
+    76
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Only if the name is protected, not just ",
+   "b": "For what is already pinned, yes \u2014 a comm",
+   "rect": [
+    416,
+    6941,
+    672,
+    16
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Registering package names that large lan",
+   "b": "For what is already pinned, yes \u2014 a comm",
+   "rect": [
+    416,
+    7001,
+    672,
+    76
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "SSRF: the door that opens onto",
+   "rect": [
+    454,
+    7207,
+    113,
+    32
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "SSRF: the door that opens onto",
+   "rect": [
+    454,
+    7207,
+    113,
+    11
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "Trust resolved by destination,",
+   "rect": [
+    454,
+    7207,
+    113,
+    11
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "Anatomy of an IDORTrust resolv",
+   "rect": [
+    454,
+    7207,
+    113,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "SSRF: the door that opens onto",
+   "rect": [
+    544,
+    7224,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "SSRF: the door that opens onto",
+   "rect": [
+    571,
+    7207,
+    121,
+    32
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "SSRF: the door that opens onto",
+   "rect": [
+    571,
+    7207,
+    121,
+    11
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "Trust resolved by destination,",
+   "rect": [
+    571,
+    7207,
+    121,
+    11
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "Anatomy of an IDORTrust resolv",
+   "rect": [
+    571,
+    7207,
+    121,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "SSRF: the door that opens onto",
+   "rect": [
+    669,
+    7224,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "SSRF: the door that opens onto",
+   "rect": [
+    696,
+    7207,
+    113,
+    32
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "SSRF: the door that opens onto",
+   "rect": [
+    696,
+    7207,
+    113,
+    11
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "Trust resolved by destination,",
+   "rect": [
+    696,
+    7207,
+    113,
+    11
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "Anatomy of an IDORTrust resolv",
+   "rect": [
+    696,
+    7207,
+    113,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "SSRF: the door that opens onto",
+   "rect": [
+    785,
+    7224,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "SSRF: the door that opens onto",
+   "rect": [
+    1016,
+    7217,
+    72,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "Read the writing \u2192",
+   "rect": [
+    1016,
+    7928,
+    123,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "Read the writing \u2192",
+   "rect": [
+    1151,
+    7917,
+    36,
+    30
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "\u2192",
+   "rect": [
+    1151,
+    7917,
+    9,
+    16
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "RSS feed",
+   "rect": [
+    1151,
+    7917,
+    121,
+    30
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access",
+   "b": "Read the writing \u2192",
+   "rect": [
+    1168,
+    7928,
+    19,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access",
+   "b": "RSS feed",
+   "rect": [
+    1168,
+    7928,
+    86,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request access",
+   "b": "Read the writing \u2192",
+   "rect": [
+    1168,
+    7930,
+    19,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request access",
+   "b": "RSS feed",
+   "rect": [
+    1168,
+    7930,
+    86,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "\u2192",
+   "b": "RSS feed",
+   "rect": [
+    1294,
+    7928,
+    9,
+    19
+   ]
+  }
+ ]
+}

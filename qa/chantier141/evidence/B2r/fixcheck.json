@@ -1,0 +1,458 @@
+{
+ "hero_windows": {
+  "/platform": [
+   {
+    "cls": "night relative rounded-[4px] border border-nline bg-night-2 overflow-hidden shadow-[0_28px_60px_-30px_rgba(21,",
+    "w": 649,
+    "h": 574,
+    "scrollH": 574,
+    "clientH": 572,
+    "fixedH": false,
+    "clip_n": 0,
+    "clip_worst": 0,
+    "clip_worst_text": null
+   }
+  ],
+  "/platform/black-box": [
+   {
+    "cls": "night bg-night hairline-b relative overflow-hidden",
+    "w": 1440,
+    "h": 1151,
+    "scrollH": 1150,
+    "clientH": 1150,
+    "fixedH": false,
+    "clip_n": 0,
+    "clip_worst": 0,
+    "clip_worst_text": null
+   },
+   {
+    "cls": "overflow-hidden rounded-[6px]",
+    "w": 1180,
+    "h": 685,
+    "scrollH": 685,
+    "clientH": 685,
+    "fixedH": false,
+    "clip_n": 0,
+    "clip_worst": 0,
+    "clip_worst_text": null
+   },
+   {
+    "cls": "night relative rounded-[5px] border border-nline bg-night-2 overflow-hidden shadow-[0_48px_90px_-36px_rgba(21,",
+    "w": 1180,
+    "h": 685,
+    "scrollH": 685,
+    "clientH": 683,
+    "fixedH": false,
+    "clip_n": 0,
+    "clip_worst": 0,
+    "clip_worst_text": null
+   },
+   {
+    "cls": "night relative rounded-[4px] border border-nline bg-night overflow-hidden shadow-[0_28px_60px_-30px_rgba(21,20",
+    "w": 892,
+    "h": 223,
+    "scrollH": 223,
+    "clientH": 221,
+    "fixedH": false,
+    "clip_n": 0,
+    "clip_worst": 0,
+    "clip_worst_text": null
+   },
+   {
+    "cls": "night relative rounded-[4px] border border-nline bg-night-2 overflow-hidden shadow-[0_28px_60px_-30px_rgba(21,",
+    "w": 892,
+    "h": 559,
+    "scrollH": 559,
+    "clientH": 557,
+    "fixedH": false,
+    "clip_n": 0,
+    "clip_worst": 0,
+    "clip_worst_text": null
+   },
+   {
+    "cls": "mt-3 border border-nline rounded-[3px] overflow-hidden font-mono text-[0.625rem]",
+    "w": 602,
+    "h": 205,
+    "scrollH": 203,
+    "clientH": 203,
+    "fixedH": false,
+    "clip_n": 0,
+    "clip_worst": 0,
+    "clip_worst_text": null
+   }
+  ],
+  "/platform/white-box": [
+   {
+    "cls": "bg-paper hairline-b relative overflow-hidden",
+    "w": 1440,
+    "h": 1101,
+    "scrollH": 1100,
+    "clientH": 1100,
+    "fixedH": false,
+    "clip_n": 0,
+    "clip_worst": 0,
+    "clip_worst_text": null
+   },
+   {
+    "cls": "overflow-hidden",
+    "w": 848,
+    "h": 473,
+    "scrollH": 473,
+    "clientH": 473,
+    "fixedH": false,
+    "clip_n": 0,
+    "clip_worst": 0,
+    "clip_worst_text": null
+   },
+   {
+    "cls": "night relative rounded-[4px] border border-nline bg-night-2 overflow-hidden shadow-[0_28px_60px_-30px_rgba(21,",
+    "w": 848,
+    "h": 473,
+    "scrollH": 473,
+    "clientH": 471,
+    "fixedH": false,
+    "clip_n": 0,
+    "clip_worst": 0,
+    "clip_worst_text": null
+   },
+   {
+    "cls": "night relative rounded-[4px] border border-nline bg-night overflow-hidden shadow-[0_28px_60px_-30px_rgba(21,20",
+    "w": 892,
+    "h": 223,
+    "scrollH": 223,
+    "clientH": 221,
+    "fixedH": false,
+    "clip_n": 0,
+    "clip_worst": 0,
+    "clip_worst_text": null
+   }
+  ],
+  "/platform/cloud": [
+   {
+    "cls": "bg-paper hairline-b relative overflow-hidden",
+    "w": 1440,
+    "h": 1101,
+    "scrollH": 1100,
+    "clientH": 1100,
+    "fixedH": false,
+    "clip_n": 0,
+    "clip_worst": 0,
+    "clip_worst_text": null
+   },
+   {
+    "cls": "overflow-hidden",
+    "w": 848,
+    "h": 454,
+    "scrollH": 454,
+    "clientH": 454,
+    "fixedH": false,
+    "clip_n": 0,
+    "clip_worst": 0,
+    "clip_worst_text": null
+   },
+   {
+    "cls": "night relative rounded-[4px] border border-nline bg-night-2 overflow-hidden shadow-[0_28px_60px_-30px_rgba(21,",
+    "w": 848,
+    "h": 454,
+    "scrollH": 454,
+    "clientH": 452,
+    "fixedH": false,
+    "clip_n": 0,
+    "clip_worst": 0,
+    "clip_worst_text": null
+   },
+   {
+    "cls": "night relative rounded-[4px] border border-nline bg-night overflow-hidden shadow-[0_28px_60px_-30px_rgba(21,20",
+    "w": 892,
+    "h": 245,
+    "scrollH": 245,
+    "clientH": 243,
+    "fixedH": false,
+    "clip_n": 0,
+    "clip_worst": 0,
+    "clip_worst_text": null
+   }
+  ],
+  "/platform/code-review": [
+   {
+    "cls": "bg-paper hairline-b relative overflow-hidden",
+    "w": 1440,
+    "h": 966,
+    "scrollH": 965,
+    "clientH": 965,
+    "fixedH": false,
+    "clip_n": 0,
+    "clip_worst": 0,
+    "clip_worst_text": null
+   },
+   {
+    "cls": "overflow-hidden rounded-[6px]",
+    "w": 1180,
+    "h": 593,
+    "scrollH": 593,
+    "clientH": 593,
+    "fixedH": false,
+    "clip_n": 0,
+    "clip_worst": 0,
+    "clip_worst_text": null
+   },
+   {
+    "cls": "relative rounded-[6px] border border-hairline bg-white overflow-hidden shadow-[0_28px_60px_-30px_rgba(16,16,20",
+    "w": 1180,
+    "h": 593,
+    "scrollH": 591,
+    "clientH": 591,
+    "fixedH": false,
+    "clip_n": 0,
+    "clip_worst": 0,
+    "clip_worst_text": null
+   },
+   {
+    "cls": "border border-hairline rounded-[4px] bg-white overflow-hidden shadow-[0_10px_28px_-18px_rgba(16,16,20,0.4)]",
+    "w": 946,
+    "h": 132,
+    "scrollH": 130,
+    "clientH": 130,
+    "fixedH": false,
+    "clip_n": 0,
+    "clip_worst": 0,
+    "clip_worst_text": null
+   },
+   {
+    "cls": "night relative rounded-[4px] border border-nline bg-night-2 overflow-hidden shadow-[0_28px_60px_-30px_rgba(21,",
+    "w": 892,
+    "h": 886,
+    "scrollH": 886,
+    "clientH": 884,
+    "fixedH": false,
+    "clip_n": 0,
+    "clip_worst": 0,
+    "clip_worst_text": null
+   },
+   {
+    "cls": "border border-nline rounded-[3px] bg-night-2 overflow-hidden arm-rise",
+    "w": 858,
+    "h": 142,
+    "scrollH": 140,
+    "clientH": 140,
+    "fixedH": false,
+    "clip_n": 0,
+    "clip_worst": 0,
+    "clip_worst_text": null
+   }
+  ],
+  "/platform/agents": [
+   {
+    "cls": "bg-paper hairline-b relative overflow-hidden",
+    "w": 1440,
+    "h": 953,
+    "scrollH": 952,
+    "clientH": 952,
+    "fixedH": false,
+    "clip_n": 0,
+    "clip_worst": 0,
+    "clip_worst_text": null
+   },
+   {
+    "cls": "overflow-hidden rounded-[6px]",
+    "w": 1180,
+    "h": 487,
+    "scrollH": 487,
+    "clientH": 487,
+    "fixedH": false,
+    "clip_n": 0,
+    "clip_worst": 0,
+    "clip_worst_text": null
+   },
+   {
+    "cls": "night relative rounded-[4px] border border-nline bg-night-2 overflow-hidden shadow-[0_28px_60px_-30px_rgba(21,",
+    "w": 1180,
+    "h": 487,
+    "scrollH": 487,
+    "clientH": 485,
+    "fixedH": false,
+    "clip_n": 0,
+    "clip_worst": 0,
+    "clip_worst_text": null
+   }
+  ]
+ },
+ "sequence_labels": [
+  {
+   "text": "sequence \u00b7 05 steps",
+   "tag": "span",
+   "fs": "10px",
+   "x": 1162,
+   "y": 1195
+  }
+ ],
+ "floating_cards": [
+  {
+   "text": "Open findings14\u2193 37 \u00b7 30 daysR",
+   "bg": "rgb(10, 10, 12)",
+   "opacity": "1",
+   "backdrop": "blur(8px)",
+   "x": 4,
+   "y": 646
+  }
+ ],
+ "micro_solutions": {
+  "minFs": null,
+  "sizes": {
+   "9": 1
+  },
+  "rows": [
+   {
+    "fs": 9,
+    "t": "No proof. No finding \u2014 w"
+   }
+  ]
+ },
+ "micro_enterprise": {
+  "minFs": null,
+  "sizes": {
+   "9": 29,
+   "8.5": 10
+  },
+  "rows": [
+   {
+    "fs": 9,
+    "t": "Reach, verified hop by h"
+   },
+   {
+    "fs": 9,
+    "t": "payments"
+   },
+   {
+    "fs": 9,
+    "t": "2 tenants"
+   },
+   {
+    "fs": 9,
+    "t": "route verified"
+   },
+   {
+    "fs": 9,
+    "t": "billing"
+   },
+   {
+    "fs": 9,
+    "t": "3 hops"
+   },
+   {
+    "fs": 9,
+    "t": "route verified"
+   },
+   {
+    "fs": 9,
+    "t": "identity"
+   },
+   {
+    "fs": 9,
+    "t": "read-only"
+   },
+   {
+    "fs": 9,
+    "t": "exports"
+   },
+   {
+    "fs": 9,
+    "t": "public bucket"
+   },
+   {
+    "fs": 9,
+    "t": "route verified"
+   },
+   {
+    "fs": 9,
+    "t": "reports"
+   },
+   {
+    "fs": 9,
+    "t": "1 hop"
+   },
+   {
+    "fs": 9,
+    "t": "mobile"
+   },
+   {
+    "fs": 9,
+    "t": "no route"
+   },
+   {
+    "fs": 9,
+    "t": "3 units reachable from o"
+   },
+   {
+    "fs": 9,
+    "t": "One picture for a hundre"
+   },
+   {
+    "fs": 8.5,
+    "t": "in writing"
+   },
+   {
+    "fs": 9,
+    "t": "01"
+   }
+  ]
+ },
+ "accordion_rows": [
+  {
+   "text": "01The way inThe agent tries yo",
+   "paddingLeft": "20px",
+   "padRight": "20px",
+   "x": 121,
+   "w": 299,
+   "expanded": null
+  },
+  {
+   "text": "02The proofAny logged-in user ",
+   "paddingLeft": "20px",
+   "padRight": "20px",
+   "x": 421,
+   "w": 299,
+   "expanded": null
+  },
+  {
+   "text": "03What's at riskThat open door",
+   "paddingLeft": "20px",
+   "padRight": "20px",
+   "x": 721,
+   "w": 299,
+   "expanded": null
+  },
+  {
+   "text": "04Where to fix itThe missing c",
+   "paddingLeft": "20px",
+   "padRight": "20px",
+   "x": 1020,
+   "w": 299,
+   "expanded": null
+  },
+  {
+   "text": "01The way inThe agent tries yo",
+   "paddingLeft": "16px",
+   "padRight": "16px",
+   "x": 0,
+   "w": 0,
+   "expanded": null
+  },
+  {
+   "text": "02The proofAny logged-in user ",
+   "paddingLeft": "16px",
+   "padRight": "16px",
+   "x": 0,
+   "w": 0,
+   "expanded": null
+  }
+ ],
+ "cta_h2": {
+  "text": "Could an agent break into your app?Be among the first to kno",
+  "fs": "48px",
+  "lh": "50.88px",
+  "w": 896,
+  "h": 102,
+  "x": 272
+ }
+}

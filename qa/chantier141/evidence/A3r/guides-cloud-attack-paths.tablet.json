@@ -1,0 +1,68 @@
+{
+ "route": "/guides/cloud-attack-paths",
+ "viewport": "tablet",
+ "meta": {
+  "status": 200,
+  "console": [],
+  "pageerrors": [],
+  "requestfailed": []
+ },
+ "doc": {
+  "h": 11219,
+  "w": 768,
+  "title": "Cloud attack paths: map the route, not the alert count. \u2014 Harch Security"
+ },
+ "sections": [
+  {
+   "i": 0,
+   "tag": "section",
+   "y": 767,
+   "h": 427,
+   "w": 640,
+   "heading": null,
+   "cls": "tldr not-prose"
+  }
+ ],
+ "geometry": [
+  {
+   "kind": "interactive-overlap",
+   "a": "Read the letter",
+   "b": "Home",
+   "rect": [
+    31,
+    110,
+    34,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Read the letter",
+   "b": "Guides",
+   "rect": [
+    31,
+    110,
+    51,
+    5
+   ]
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "How to evaluate an AI pe",
+   "dx": 312,
+   "dy": -0.0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Continuous pentestingWhy",
+   "dx": 312,
+   "dy": -0.0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Cloud attack paths in Ha",
+   "dx": 312,
+   "dy": -0.0
+  }
+ ]
+}

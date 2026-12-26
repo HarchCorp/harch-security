@@ -1,0 +1,631 @@
+{
+ "route": "/platform/white-box",
+ "viewport": "mobile",
+ "meta": {
+  "status": 200,
+  "console": [],
+  "pageerrors": [],
+  "requestfailed": []
+ },
+ "doc": {
+  "h": 13241,
+  "w": 390,
+  "title": "White-box analysis \u2014 Harch Security"
+ },
+ "sections": [
+  {
+   "i": 0,
+   "tag": "section",
+   "y": 65,
+   "h": 929,
+   "w": 390,
+   "heading": "Your code, readlike an attacker.",
+   "cls": "bg-paper hairline-b relative overflow-hidden"
+  },
+  {
+   "i": 1,
+   "tag": "section",
+   "y": 994,
+   "h": 3007,
+   "w": 390,
+   "heading": "One scan,traced stop by stop.",
+   "cls": "bg-paper-2 hairline-b"
+  },
+  {
+   "i": 2,
+   "tag": "section",
+   "y": 1533,
+   "h": 644,
+   "w": 350,
+   "heading": "Read like an attacker.",
+   "cls": "scroll-mt-24"
+  },
+  {
+   "i": 3,
+   "tag": "section",
+   "y": 2240,
+   "h": 623,
+   "w": 350,
+   "heading": "One report, traced.",
+   "cls": "scroll-mt-24"
+  },
+  {
+   "i": 4,
+   "tag": "section",
+   "y": 2927,
+   "h": 1001,
+   "w": 350,
+   "heading": "From finding to line.",
+   "cls": "scroll-mt-24"
+  },
+  {
+   "i": 5,
+   "tag": "section",
+   "y": 4001,
+   "h": 1426,
+   "w": 390,
+   "heading": "Real paths,not a wall of SAST warnings.",
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 6,
+   "tag": "section",
+   "y": 5427,
+   "h": 889,
+   "w": 390,
+   "heading": "Points at the line.Tests it live. Hands you the diff.",
+   "cls": "bg-paper-2 hairline-b"
+  },
+  {
+   "i": 7,
+   "tag": "section",
+   "y": 6380,
+   "h": 2072,
+   "w": 390,
+   "heading": "From the line it was written on,to the machine that runs it.",
+   "cls": "night bg-night bg-grid-night"
+  },
+  {
+   "i": 8,
+   "tag": "section",
+   "y": 8516,
+   "h": 741,
+   "w": 390,
+   "heading": "Outside, inside, at every merge \u2014 and across the estate.",
+   "cls": "bg-paper-2 hairline-b"
+  },
+  {
+   "i": 9,
+   "tag": "section",
+   "y": 9257,
+   "h": 1063,
+   "w": 390,
+   "heading": "Read the field guides. Written for skeptics, not believers.",
+   "cls": "bg-paper-2 hairline-b"
+  },
+  {
+   "i": 10,
+   "tag": "section",
+   "y": 10320,
+   "h": 441,
+   "w": 390,
+   "heading": "The honest answers.",
+   "cls": "bg-paper hairline-b"
+  },
+  {
+   "i": 11,
+   "tag": "section",
+   "y": 10825,
+   "h": 594,
+   "w": 390,
+   "heading": "Read your code like an attacker.Before an attacker does.",
+   "cls": "night bg-night relative overflow-hidden"
+  }
+ ],
+ "geometry": [
+  {
+   "kind": "clipped-text-x",
+   "text": "SQL built from the raw query string in o",
+   "scrollW": 357,
+   "clientW": 170,
+   "rect": [
+    50,
+    439,
+    170,
+    18
+   ]
+  },
+  {
+   "kind": "clipped-text-x",
+   "text": "Verbose stack traces on unhandled errors",
+   "scrollW": 280,
+   "clientW": 204,
+   "rect": [
+    50,
+    549,
+    204,
+    18
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Writing",
+   "rect": [
+    20,
+    19,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Field guides",
+   "rect": [
+    20,
+    19,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Writing",
+   "rect": [
+    20,
+    19,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Field guides",
+   "rect": [
+    20,
+    19,
+    127,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    23,
+    22,
+    19,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    23,
+    22,
+    19,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    23,
+    22,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Writing",
+   "rect": [
+    38,
+    22,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    23,
+    37,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Field guides",
+   "rect": [
+    38,
+    37,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    27,
+    90,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    27,
+    90,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    56,
+    27,
+    36,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    56,
+    27,
+    36,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    56,
+    27,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    56,
+    27,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    66,
+    30,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    78,
+    30,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    86,
+    27,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    86,
+    27,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Writing",
+   "rect": [
+    94,
+    27,
+    52,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Field guides",
+   "rect": [
+    94,
+    27,
+    52,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Writing",
+   "rect": [
+    94,
+    27,
+    7,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    94,
+    27,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    103,
+    30,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    111,
+    30,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    119,
+    30,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    134,
+    28,
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Field guides",
+   "rect": [
+    139,
+    30,
+    7,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Writing",
+   "rect": [
+    338,
+    12,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Open menu",
+   "b": "Field guides",
+   "rect": [
+    338,
+    12,
+    32,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform status",
+   "b": "Report3",
+   "rect": [
+    20,
+    149,
+    63,
+    28
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform status",
+   "b": "3",
+   "rect": [
+    20,
+    149,
+    6,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform status",
+   "b": "Trace",
+   "rect": [
+    20,
+    149,
+    46,
+    28
+   ]
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Black-box pentest",
+   "dx": -145,
+   "dy": 21
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Continuous code review",
+   "dx": -145,
+   "dy": 21
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Cloud attack paths",
+   "dx": -145,
+   "dy": 21
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Field guide \u00b7 methodolog",
+   "dx": -17,
+   "dy": 90
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Field guide \u00b7 operating ",
+   "dx": -17,
+   "dy": 90
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Field guide \u00b7 cloudCloud",
+   "dx": -17,
+   "dy": 90
+  },
+  {
+   "kind": "font-too-small",
+   "text": "main",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "critical 01 \u00b7 high 01 \u00b7 medium",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Since the last scan",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "New",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Fixed",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Still there",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Came back",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "src/search/orders.ts:88",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Came back",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "src/api/orders.ts:41",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "New",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "middleware/error.ts:19",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "New",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Every candidate was replayed b",
+   "fs": 9
+  }
+ ]
+}

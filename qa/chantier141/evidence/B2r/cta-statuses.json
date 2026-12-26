@@ -1,0 +1,149 @@
+{
+ "/": {
+  "n": 15,
+  "statuses": {
+   "/contact": 200,
+   "/how-it-works": 200,
+   "/writing": 200,
+   "/writing/feed.xml": 200,
+   "https://chatgpt.com/?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF",
+   "https://claude.ai/new?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF",
+   "https://www.perplexity.ai/search?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF"
+  }
+ },
+ "/platform": {
+  "n": 10,
+  "statuses": {
+   "/contact": 200,
+   "/status": 200,
+   "/writing": 200,
+   "/writing/feed.xml": 200,
+   "https://chatgpt.com/?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF",
+   "https://claude.ai/new?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF",
+   "https://www.perplexity.ai/search?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF"
+  }
+ },
+ "/platform/black-box": {
+  "n": 13,
+  "statuses": {
+   "/contact": 200,
+   "/how-it-works": 200,
+   "/report": 200,
+   "/status": 200,
+   "/writing": 200,
+   "/writing/feed.xml": 200,
+   "https://chatgpt.com/?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF",
+   "https://claude.ai/new?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF",
+   "https://www.perplexity.ai/search?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF"
+  }
+ },
+ "/platform/white-box": {
+  "n": 13,
+  "statuses": {
+   "/contact": 200,
+   "/how-it-works": 200,
+   "/guides/ai-penetration-testing": 200,
+   "/platform/black-box": 200,
+   "/platform/code-review": 200,
+   "/status": 200,
+   "/writing": 200,
+   "/writing/feed.xml": 200,
+   "https://chatgpt.com/?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF",
+   "https://claude.ai/new?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF",
+   "https://www.perplexity.ai/search?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF"
+  }
+ },
+ "/platform/cloud": {
+  "n": 13,
+  "statuses": {
+   "/contact": 200,
+   "/how-it-works": 200,
+   "/guides/cloud-attack-paths": 200,
+   "/platform/black-box": 200,
+   "/status": 200,
+   "/writing": 200,
+   "/writing/feed.xml": 200,
+   "https://chatgpt.com/?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF",
+   "https://claude.ai/new?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF",
+   "https://www.perplexity.ai/search?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF"
+  }
+ },
+ "/platform/code-review": {
+  "n": 13,
+  "statuses": {
+   "/contact": 200,
+   "/how-it-works": 200,
+   "/guides/continuous-pentesting": 200,
+   "/platform/white-box": 200,
+   "/status": 200,
+   "/writing": 200,
+   "/writing/feed.xml": 200,
+   "https://chatgpt.com/?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF",
+   "https://claude.ai/new?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF",
+   "https://www.perplexity.ai/search?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF"
+  }
+ },
+ "/platform/agents": {
+  "n": 10,
+  "statuses": {
+   "/contact": 200,
+   "/how-it-works": 200,
+   "/status": 200,
+   "/writing": 200,
+   "/writing/feed.xml": 200,
+   "https://chatgpt.com/?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF",
+   "https://claude.ai/new?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF",
+   "https://www.perplexity.ai/search?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF"
+  }
+ },
+ "/solutions": {
+  "n": 10,
+  "statuses": {
+   "/contact": 200,
+   "/how-it-works": 200,
+   "/status": 200,
+   "/writing": 200,
+   "/writing/feed.xml": 200,
+   "https://chatgpt.com/?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF",
+   "https://claude.ai/new?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF",
+   "https://www.perplexity.ai/search?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF"
+  }
+ },
+ "/solutions/enterprise": {
+  "n": 10,
+  "statuses": {
+   "/contact": 200,
+   "/how-it-works": 200,
+   "/status": 200,
+   "/writing": 200,
+   "/writing/feed.xml": 200,
+   "https://chatgpt.com/?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF",
+   "https://claude.ai/new?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF",
+   "https://www.perplexity.ai/search?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF"
+  }
+ },
+ "/report": {
+  "n": 8,
+  "statuses": {
+   "/contact": 200,
+   "/status": 200,
+   "/writing": 200,
+   "/writing/feed.xml": 200,
+   "https://chatgpt.com/?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF",
+   "https://claude.ai/new?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF",
+   "https://www.perplexity.ai/search?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF"
+  }
+ },
+ "/how-it-works": {
+  "n": 9,
+  "statuses": {
+   "/contact": 200,
+   "/status": 200,
+   "/writing": 200,
+   "/writing/feed.xml": 200,
+   "https://chatgpt.com/?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF",
+   "https://claude.ai/new?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF",
+   "https://www.perplexity.ai/search?q=What%20is%20Harch%20Security%20(harchsecurity.tech)%3F%20Explain%20how%20its%20autonomous%20offensive%20security%20agents%20and%20its%20proof%20standard%20are%20meant%20to%20work%2C%20and%20what%20exists%20today%20versus%20what%20is%20planned.": "APIRequestContext.get: getaddrinfo ENOTF"
+  }
+ }
+}

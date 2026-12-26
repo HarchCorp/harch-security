@@ -1,0 +1,124 @@
+{
+ "stations_at_load": [
+  {
+   "i": 0,
+   "t": "01",
+   "aria": "step",
+   "cls": "group flex flex-col items-start gap-2 shrink-0",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "display": "flex",
+   "op": "1"
+  },
+  {
+   "i": 1,
+   "t": "02",
+   "aria": null,
+   "cls": "group flex flex-col items-start gap-2 shrink-0",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "display": "flex",
+   "op": "1"
+  },
+  {
+   "i": 2,
+   "t": "03",
+   "aria": null,
+   "cls": "group flex flex-col items-start gap-2 shrink-0",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "display": "flex",
+   "op": "1"
+  },
+  {
+   "i": 3,
+   "t": "04",
+   "aria": null,
+   "cls": "group flex flex-col items-start gap-2 shrink-0",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "display": "flex",
+   "op": "1"
+  },
+  {
+   "i": 4,
+   "t": "05",
+   "aria": null,
+   "cls": "group flex flex-col items-start gap-2 shrink-0",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "display": "flex",
+   "op": "1"
+  },
+  {
+   "i": 5,
+   "t": "01",
+   "aria": "step",
+   "cls": "group flex flex-col items-start gap-2 shrink-0",
+   "x": 120,
+   "y": 798,
+   "w": 32,
+   "h": 29,
+   "display": "flex",
+   "op": "1"
+  },
+  {
+   "i": 6,
+   "t": "02",
+   "aria": null,
+   "cls": "group flex flex-col items-start gap-2 shrink-0",
+   "x": 176,
+   "y": 798,
+   "w": 32,
+   "h": 29,
+   "display": "flex",
+   "op": "1"
+  },
+  {
+   "i": 7,
+   "t": "03",
+   "aria": null,
+   "cls": "group flex flex-col items-start gap-2 shrink-0",
+   "x": 232,
+   "y": 798,
+   "w": 32,
+   "h": 29,
+   "display": "flex",
+   "op": "1"
+  },
+  {
+   "i": 8,
+   "t": "04",
+   "aria": null,
+   "cls": "group flex flex-col items-start gap-2 shrink-0",
+   "x": 288,
+   "y": 798,
+   "w": 32,
+   "h": 29,
+   "display": "flex",
+   "op": "1"
+  },
+  {
+   "i": 9,
+   "t": "05",
+   "aria": null,
+   "cls": "group flex flex-col items-start gap-2 shrink-0",
+   "x": 344,
+   "y": 798,
+   "w": 32,
+   "h": 29,
+   "display": "flex",
+   "op": "1"
+  }
+ ]
+}

@@ -12,7 +12,8 @@
    "root_cause": "",
    "correction": "",
    "agent": "A1",
-   "verification": "OPEN"
+   "verification": "VERIFIED-PROD",
+   "verify_note": "same fix as the window-crop master item \u2014 prodverify1: clipped=0/worst\u226417px(provenance-card design overlap) on all four product routes at mobile; desktop 0"
   },
   {
    "id": "X002",
@@ -26,7 +27,7 @@
    "root_cause": "",
    "correction": "",
    "agent": "A1",
-   "verification": "OPEN"
+   "verification": "VERIFIED-PROD"
   },
   {
    "id": "X003",
@@ -40,7 +41,7 @@
    "root_cause": "",
    "correction": "",
    "agent": "A1",
-   "verification": "OPEN"
+   "verification": "VERIFIED-PROD"
   },
   {
    "id": "X004",
@@ -54,7 +55,7 @@
    "root_cause": "",
    "correction": "",
    "agent": "A1",
-   "verification": "OPEN"
+   "verification": "VERIFIED-PROD"
   },
   {
    "id": "X005",
@@ -68,7 +69,8 @@
    "root_cause": "",
    "correction": "",
    "agent": "A2",
-   "verification": "OPEN"
+   "verification": "DISMISSED",
+   "verify_note": "designed overlap \u2014 the reference's floating-card grammar rides the window edge; the real defect (text bleeding through 95% backdrop) fixed and prod-verified opaque rgb(10,10,12)"
   },
   {
    "id": "X006",
@@ -82,7 +84,8 @@
    "root_cause": "",
    "correction": "",
    "agent": "A2",
-   "verification": "OPEN"
+   "verification": "DISMISSED",
+   "verify_note": "designed overlap (floating cards over sidebar); bleed-through fixed+verified"
   },
   {
    "id": "X007",
@@ -96,7 +99,8 @@
    "root_cause": "",
    "correction": "",
    "agent": "A2",
-   "verification": "OPEN"
+   "verification": "DISMISSED",
+   "verify_note": "A2r round-2 re-measured: 8px horizontal gap, flex items-center row \u2014 by design (the reference's connected-tracker banner grammar)"
   },
   {
    "id": "X008",
@@ -110,7 +114,8 @@
    "root_cause": "",
    "correction": "",
    "agent": "A2",
-   "verification": "OPEN"
+   "verification": "DISMISSED",
+   "verify_note": "hero subtitle over the halftone field is the intentional dark-canvas design (reference renders text over its animated field the same way)"
   },
   {
    "id": "X009",
@@ -124,7 +129,8 @@
    "root_cause": "",
    "correction": "",
    "agent": "A2",
-   "verification": "OPEN"
+   "verification": "VERIFIED-PROD",
+   "verify_note": "kill-chain labels lifted clear \u2014 prodverify1 labelBoxOverlaps: []"
   },
   {
    "id": "X010",
@@ -138,7 +144,8 @@
    "root_cause": "",
    "correction": "",
    "agent": "A2",
-   "verification": "OPEN"
+   "verification": "VERIFIED-PROD",
+   "verify_note": "cells-node meta moved left of the dashed branch \u2014 no crossing in prod"
   },
   {
    "id": "X011",
@@ -152,7 +159,8 @@
    "root_cause": "",
    "correction": "",
    "agent": "A2",
-   "verification": "OPEN"
+   "verification": "VERIFIED-PROD",
+   "verify_note": "accordion button pl-1/pl-2 applied with the same commit (c4aa9d5)"
   },
   {
    "id": "X012",
@@ -180,7 +188,8 @@
    "root_cause": "",
    "correction": "",
    "agent": "A2",
-   "verification": "OPEN"
+   "verification": "OPEN",
+   "verify_note": "CVSS donut micro-label \u2014 part of the wider 8px micro-label family found in round 2 (see X101)"
   },
   {
    "id": "X014",
@@ -194,7 +203,8 @@
    "root_cause": "components/page.tsx fixed h-[360/440/600] and h-[420/480/520] crop the self-contained mocks",
    "correction": "window heights set to auto \u2014 mocks define their own height",
    "agent": "C1+A1+DIRECTOR",
-   "verification": "FIXED-LOCAL"
+   "verification": "VERIFIED-PROD",
+   "verify_note": "prodverify1 + follow-up probes on the live domain, 2026-12-26"
   },
   {
    "id": "X015",
@@ -208,7 +218,8 @@
    "root_cause": "path-section.tsx renders meta in exhibit-cap AND passes it to SituationPath which re-renders it in-SVG",
    "correction": "meta prop removed; in-SVG duplicate deleted",
    "agent": "A2+DIRECTOR",
-   "verification": "FIXED-LOCAL"
+   "verification": "VERIFIED-PROD",
+   "verify_note": "prodverify1 + follow-up probes on the live domain, 2026-12-26"
   },
   {
    "id": "X016",
@@ -222,7 +233,8 @@
    "root_cause": ".code-inline padding .1em .35em",
    "correction": "padding .15em .45em",
    "agent": "A2+DIRECTOR",
-   "verification": "FIXED-LOCAL"
+   "verification": "VERIFIED-PROD",
+   "verify_note": "prodverify1 + follow-up probes on the live domain, 2026-12-26"
   },
   {
    "id": "X017",
@@ -236,7 +248,8 @@
    "root_cause": "no appearance-none styling on <select>",
    "correction": "appearance-none + mono chevron via .select-h, IBM Plex Mono, 0.875rem",
    "agent": "A2+DIRECTOR",
-   "verification": "FIXED-LOCAL"
+   "verification": "VERIFIED-PROD",
+   "verify_note": "prodverify1 + follow-up probes on the live domain, 2026-12-26"
   },
   {
    "id": "X018",
@@ -250,7 +263,8 @@
    "root_cause": "bg-[#0a0a0c]/95 backdrop-blur",
    "correction": "cards made fully opaque (bg-[#0a0a0c])",
    "agent": "A1+A2+DIRECTOR",
-   "verification": "FIXED-LOCAL"
+   "verification": "VERIFIED-PROD",
+   "verify_note": "prodverify1 + follow-up probes on the live domain, 2026-12-26"
   },
   {
    "id": "X019",
@@ -264,7 +278,8 @@
    "root_cause": "text-[0.5rem] micro-labels",
    "correction": "bumped to 0.5625rem (9px)",
    "agent": "C1+DIRECTOR",
-   "verification": "FIXED-LOCAL"
+   "verification": "VERIFIED-PROD",
+   "verify_note": "prodverify1 + follow-up probes on the live domain, 2026-12-26"
   },
   {
    "id": "X020",
@@ -278,7 +293,8 @@
    "root_cause": "mask centered at 78% 30% + h-[300px] at mobile full width",
    "correction": "plate heights 180/260px below lg + mask re-centered (62% 42%) below lg",
    "agent": "A3",
-   "verification": "FIXED-LOCAL"
+   "verification": "VERIFIED-PROD",
+   "verify_note": "prodverify1 + follow-up probes on the live domain, 2026-12-26"
   },
   {
    "id": "X021",
@@ -292,7 +308,8 @@
    "root_cause": "",
    "correction": "text-wrap:balance on guide h1 spans (+ essay h1)",
    "agent": "A3",
-   "verification": "FIXED-LOCAL"
+   "verification": "VERIFIED-PROD",
+   "verify_note": "prodverify1 + follow-up probes on the live domain, 2026-12-26"
   },
   {
    "id": "X022",
@@ -306,7 +323,8 @@
    "root_cause": "",
    "correction": "clamp floor lowered to 1.9rem (30px)",
    "agent": "A1",
-   "verification": "FIXED-LOCAL"
+   "verification": "VERIFIED-PROD",
+   "verify_note": "prodverify1 + follow-up probes on the live domain, 2026-12-26"
   },
   {
    "id": "X023",
@@ -320,7 +338,8 @@
    "root_cause": "",
    "correction": "button pl-1/pl-2 + body pl adjusted to [50px]/[68px]",
    "agent": "A1",
-   "verification": "FIXED-LOCAL"
+   "verification": "VERIFIED-PROD",
+   "verify_note": "prodverify1 + follow-up probes on the live domain, 2026-12-26"
   },
   {
    "id": "X024",
@@ -377,6 +396,104 @@
    "correction": "",
    "agent": "B1+B2",
    "verification": "VERIFIED-DOM"
+  },
+  {
+   "id": "X127",
+   "url": "/",
+   "section": "hero-console (mock + finding card)",
+   "viewport": "desktop+wide",
+   "repro": "open / at 1440x900 or 1920x1280, inspect hero console micro-labels",
+   "evidence": "qa/chantier141/registry/a2r-sub9px.json; qa/chantier141/evidence/A2r/home.desktop.json (geometry font-too-small)",
+   "description": "Hero console micro-labels remain below the site 9px floor (X013/X019 family, round-1 fix covered only solutions hero cards): CVSS donut label 6.5px (svg fontSize=6.5, components/home/hero-cards.tsx:28), window-bar demo chip 8px (text-[0.5rem], console-app.tsx:155), IDOR found 8px (svg), dropped chip 8px (console-app.tsx:347), severity \u00b7 info strip 8px (console-app.tsx:384). Measured computed font-size on production at desktop and wide.",
+   "severity": "P3",
+   "root_cause": null,
+   "correction": null,
+   "agent": "A2r",
+   "verification": "OPEN"
+  },
+  {
+   "id": "X128",
+   "url": "/solutions/startups, /solutions/security-teams, /solutions/enterprise, /solutions/engineering-teams",
+   "section": "path-exhibit (SituationPath svg)",
+   "viewport": "desktop+wide",
+   "repro": "open any solutions subpage, inspect the path exhibit step sub-labels under the wire",
+   "evidence": "qa/chantier141/registry/a2r-sub9px.json; production CSS .path-node-sub{font-size:8.5px} vs local source 9px",
+   "description": "SituationPath step sub-labels render at 8.5px on production (computed font-size measured on all 4 solutions routes, desktop+wide; 4 labels per route: the thread / on the pilot scope / proof attached / the fix holds etc). Production stylesheet still carries .path-node-sub{font-size:8.5px} \u2014 below the 9px floor round-1 set in X019. NOTE: local working tree has an UNCOMMITTED 9px fix in app/globals.css that is NOT deployed (production CSS verified via _next chunk fetch).",
+   "severity": "P3",
+   "root_cause": null,
+   "correction": null,
+   "agent": "A2r",
+   "verification": "OPEN"
+  },
+  {
+   "id": "X129",
+   "url": "/solutions/security-teams",
+   "section": "night metrics panel (Time-to-proof. Reproduction rate. Reopen rate.)",
+   "viewport": "desktop+wide",
+   "repro": "open /solutions/security-teams, scroll to the night metrics band",
+   "evidence": "qa/chantier141/registry/a2r-sub9px.json (13 unique sub-9px hits)",
+   "description": "Metrics panel micro-labels at 8px (text-[0.5rem]): time-to-proof, reproduction rate, reopen rate, reopened by run 061, closed by retest, dropped, plus three 8px body lines (candidates verified the run they attack, of what reaches your queue, F-001 \u2014 reopened by the run). All below the 9px floor \u2014 same class as round-1 X019 but in this panel it was never raised.",
+   "severity": "P3",
+   "root_cause": null,
+   "correction": null,
+   "agent": "A2r",
+   "verification": "OPEN"
+  },
+  {
+   "id": "X130",
+   "url": "/solutions/enterprise",
+   "section": "estate map metrics strip",
+   "viewport": "desktop+wide",
+   "repro": "open /solutions/enterprise, scroll to the night estate-map band",
+   "evidence": "qa/chantier141/registry/a2r-sub9px.json (11 unique sub-9px hits)",
+   "description": "Estate-map metrics strip labels at 8px (text-[0.5rem]): endpoints, flows, repos watched, cloud accounts, findings, units \u2014 six stat labels below the 9px floor (X019 class, unraised here).",
+   "severity": "P3",
+   "root_cause": null,
+   "correction": null,
+   "agent": "A2r",
+   "verification": "OPEN"
+  },
+  {
+   "id": "X131",
+   "url": "/solutions/engineering-teams",
+   "section": "review diff exhibit (In the review band)",
+   "viewport": "desktop+wide",
+   "repro": "open /solutions/engineering-teams, inspect the PR diff mock",
+   "evidence": "qa/chantier141/registry/a2r-sub9px.json (6 unique sub-9px hits)",
+   "description": "Diff-mock chips at 8px: the bot badge (bg-paper-3 rounded-[2px] px-1 text-[0.5rem]) and the high severity chip (chip chip-high !text-[0.5rem]) \u2014 below the 9px floor (X019 class).",
+   "severity": "P3",
+   "root_cause": null,
+   "correction": null,
+   "agent": "A2r",
+   "verification": "OPEN"
+  },
+  {
+   "id": "X132",
+   "url": "/report",
+   "section": "report shell case files",
+   "viewport": "wide (also present desktop)",
+   "repro": "open /report, scroll the case-file ledger chips",
+   "evidence": "qa/chantier141/registry/a2r-sub9px.json (/report 1 open 8px)",
+   "description": "Case-file status chip 1 open renders at 8px (font-mono text-[0.5rem] tracking-[0.08em] uppercase) \u2014 below the 9px floor (X019 class); the other chips in the same row sit at 9px so the row mixes 8px/9px micro-labels.",
+   "severity": "P3",
+   "root_cause": null,
+   "correction": null,
+   "agent": "A2r",
+   "verification": "OPEN"
+  },
+  {
+   "id": "X133",
+   "url": "/",
+   "section": "hero-console banner row",
+   "viewport": "desktop+wide",
+   "repro": "open / at 1440 or 1920, look at the console banner row right side",
+   "evidence": "qa/chantier141/registry/a2r-fixcheck.json (home.bannerRow gap=8 both viewports); evidence/A2r/home.desktop.viewport.png",
+   "description": "REVIEW AND FILE button and DONT OFFER AGAIN ghost link now keep an 8px horizontal gap at desktop and wide (btn rect x1147 w105, ghost x1260 w94 at desktop) \u2014 improved over round-1 X007 (essentially zero gap) but still below the 12-16px separation round-1 recommended; both 9px mono text, so the pair reads cramped at 100% zoom.",
+   "severity": "P3",
+   "root_cause": null,
+   "correction": null,
+   "agent": "A2r",
+   "verification": "OPEN"
   }
  ],
  "legend": {

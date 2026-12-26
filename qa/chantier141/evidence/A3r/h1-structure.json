@@ -1,0 +1,524 @@
+{
+ "/guides@laptop": {
+  "h1TextWrap": "balance",
+  "html": "The methods, without<br><span class=\"text-[#3f3f46]\">the magic tricks.</span>",
+  "children": [
+   {
+    "tag": "BR",
+    "cls": "",
+    "display": "inline",
+    "textWrap": "balance",
+    "rect": {
+     "x": 716,
+     "y": 200,
+     "w": 0,
+     "h": 73
+    }
+   },
+   {
+    "tag": "SPAN",
+    "cls": "text-[#3f3f46]",
+    "display": "inline",
+    "textWrap": "balance",
+    "rect": {
+     "x": 150,
+     "y": 261,
+     "w": 429,
+     "h": 73
+    }
+   }
+  ],
+  "lines": [
+   {
+    "node": "The methods, without",
+    "line": "The methods, without",
+    "w": 566
+   },
+   {
+    "node": "the magic tricks.",
+    "line": "the magic tricks.",
+    "w": 429
+   }
+  ]
+ },
+ "/guides/ai-penetration-testing@laptop": {
+  "h1TextWrap": "wrap",
+  "html": "<span class=\"block [text-wrap:balance]\">AI penetration testing,</span><span class=\"block text-ink-3 [text-wrap:balance]\"> without the magic tricks.</span>",
+  "children": [
+   {
+    "tag": "SPAN",
+    "cls": "block [text-wrap:balance]",
+    "display": "block",
+    "textWrap": "balance",
+    "rect": {
+     "x": 40,
+     "y": 171,
+     "w": 744,
+     "h": 51
+    }
+   },
+   {
+    "tag": "SPAN",
+    "cls": "block text-ink-3 [text-wrap:balance]",
+    "display": "block",
+    "textWrap": "balance",
+    "rect": {
+     "x": 40,
+     "y": 221,
+     "w": 744,
+     "h": 51
+    }
+   }
+  ],
+  "lines": [
+   {
+    "node": "AI penetration testi",
+    "line": "AI penetration testing,",
+    "w": 504
+   },
+   {
+    "node": " without the magic t",
+    "line": " without the magic tricks.",
+    "w": 565
+   }
+  ]
+ },
+ "/guides/choosing-an-ai-pentest-vendor@laptop": {
+  "h1TextWrap": "wrap",
+  "html": "<span class=\"block [text-wrap:balance]\">How to evaluate an AI pentesting vendor. Ask us,</span><span class=\"block text-ink-3 [text-wrap:balance]\"> too.</span>",
+  "children": [
+   {
+    "tag": "SPAN",
+    "cls": "block [text-wrap:balance]",
+    "display": "block",
+    "textWrap": "balance",
+    "rect": {
+     "x": 40,
+     "y": 171,
+     "w": 744,
+     "h": 101
+    }
+   },
+   {
+    "tag": "SPAN",
+    "cls": "block text-ink-3 [text-wrap:balance]",
+    "display": "block",
+    "textWrap": "balance",
+    "rect": {
+     "x": 40,
+     "y": 272,
+     "w": 744,
+     "h": 51
+    }
+   }
+  ],
+  "lines": [
+   {
+    "node": "How to evaluate an A",
+    "line": "How to evaluate an AI ",
+    "w": 477
+   },
+   {
+    "node": "How to evaluate an A",
+    "line": "pentesting vendor. Ask us,",
+    "w": 591
+   },
+   {
+    "node": " too.",
+    "line": " too.",
+    "w": 90
+   }
+  ]
+ },
+ "/guides/cloud-attack-paths@laptop": {
+  "h1TextWrap": "wrap",
+  "html": "<span class=\"block [text-wrap:balance]\">Cloud attack paths: map the route,</span><span class=\"block text-ink-3 [text-wrap:balance]\"> not the alert count.</span>",
+  "children": [
+   {
+    "tag": "SPAN",
+    "cls": "block [text-wrap:balance]",
+    "display": "block",
+    "textWrap": "balance",
+    "rect": {
+     "x": 40,
+     "y": 171,
+     "w": 744,
+     "h": 101
+    }
+   },
+   {
+    "tag": "SPAN",
+    "cls": "block text-ink-3 [text-wrap:balance]",
+    "display": "block",
+    "textWrap": "balance",
+    "rect": {
+     "x": 40,
+     "y": 272,
+     "w": 744,
+     "h": 51
+    }
+   }
+  ],
+  "lines": [
+   {
+    "node": "Cloud attack paths: ",
+    "line": "Cloud attack paths: ",
+    "w": 434
+   },
+   {
+    "node": "Cloud attack paths: ",
+    "line": "map the route,",
+    "w": 331
+   },
+   {
+    "node": " not the alert count",
+    "line": " not the alert count.",
+    "w": 440
+   }
+  ]
+ },
+ "/guides/continuous-pentesting@laptop": {
+  "h1TextWrap": "wrap",
+  "html": "<span class=\"block [text-wrap:balance]\">Continuous security,</span><span class=\"block text-ink-3 [text-wrap:balance]\"> proven by retesting.</span>",
+  "children": [
+   {
+    "tag": "SPAN",
+    "cls": "block [text-wrap:balance]",
+    "display": "block",
+    "textWrap": "balance",
+    "rect": {
+     "x": 40,
+     "y": 171,
+     "w": 744,
+     "h": 51
+    }
+   },
+   {
+    "tag": "SPAN",
+    "cls": "block text-ink-3 [text-wrap:balance]",
+    "display": "block",
+    "textWrap": "balance",
+    "rect": {
+     "x": 40,
+     "y": 221,
+     "w": 744,
+     "h": 51
+    }
+   }
+  ],
+  "lines": [
+   {
+    "node": "Continuous security,",
+    "line": "Continuous security,",
+    "w": 472
+   },
+   {
+    "node": " proven by retesting",
+    "line": " proven by retesting.",
+    "w": 455
+   }
+  ]
+ },
+ "/writing@laptop": {
+  "h1TextWrap": "balance",
+  "html": "Writing",
+  "children": [],
+  "lines": [
+   {
+    "node": "Writing",
+    "line": "Writing",
+    "w": 214
+   }
+  ]
+ },
+ "/writing/anatomy-of-an-idor@laptop": {
+  "h1TextWrap": "balance",
+  "html": "Anatomy of an IDOR: the vulnerability that hides in plain URLs.",
+  "children": [],
+  "lines": [
+   {
+    "node": "Anatomy of an IDOR: ",
+    "line": "Anatomy of an IDOR: ",
+    "w": 452
+   },
+   {
+    "node": "Anatomy of an IDOR: ",
+    "line": "the vulnerability that ",
+    "w": 468
+   },
+   {
+    "node": "Anatomy of an IDOR: ",
+    "line": "hides in plain URLs.",
+    "w": 423
+   }
+  ]
+ },
+ "/writing/the-offensive-turn@laptop": {
+  "h1TextWrap": "balance",
+  "html": "The offensive turn.",
+  "children": [],
+  "lines": [
+   {
+    "node": "The offensive turn.",
+    "line": "The offensive turn.",
+    "w": 415
+   }
+  ]
+ },
+ "/guides@tablet": {
+  "h1TextWrap": "balance",
+  "html": "The methods, without<br><span class=\"text-[#3f3f46]\">the magic tricks.</span>",
+  "children": [
+   {
+    "tag": "BR",
+    "cls": "",
+    "display": "inline",
+    "textWrap": "balance",
+    "rect": {
+     "x": 404,
+     "y": 171,
+     "w": 0,
+     "h": 48
+    }
+   },
+   {
+    "tag": "SPAN",
+    "cls": "text-[#3f3f46]",
+    "display": "inline",
+    "textWrap": "balance",
+    "rect": {
+     "x": 31,
+     "y": 211,
+     "w": 286,
+     "h": 48
+    }
+   }
+  ],
+  "lines": [
+   {
+    "node": "The methods, without",
+    "line": "The methods, without",
+    "w": 373
+   },
+   {
+    "node": "the magic tricks.",
+    "line": "the magic tricks.",
+    "w": 286
+   }
+  ]
+ },
+ "/guides/ai-penetration-testing@tablet": {
+  "h1TextWrap": "wrap",
+  "html": "<span class=\"block [text-wrap:balance]\">AI penetration testing,</span><span class=\"block text-ink-3 [text-wrap:balance]\"> without the magic tricks.</span>",
+  "children": [
+   {
+    "tag": "SPAN",
+    "cls": "block [text-wrap:balance]",
+    "display": "block",
+    "textWrap": "balance",
+    "rect": {
+     "x": 31,
+     "y": 155,
+     "w": 707,
+     "h": 40
+    }
+   },
+   {
+    "tag": "SPAN",
+    "cls": "block text-ink-3 [text-wrap:balance]",
+    "display": "block",
+    "textWrap": "balance",
+    "rect": {
+     "x": 31,
+     "y": 195,
+     "w": 707,
+     "h": 40
+    }
+   }
+  ],
+  "lines": [
+   {
+    "node": "AI penetration testi",
+    "line": "AI penetration testing,",
+    "w": 403
+   },
+   {
+    "node": " without the magic t",
+    "line": " without the magic tricks.",
+    "w": 453
+   }
+  ]
+ },
+ "/guides/choosing-an-ai-pentest-vendor@tablet": {
+  "h1TextWrap": "wrap",
+  "html": "<span class=\"block [text-wrap:balance]\">How to evaluate an AI pentesting vendor. Ask us,</span><span class=\"block text-ink-3 [text-wrap:balance]\"> too.</span>",
+  "children": [
+   {
+    "tag": "SPAN",
+    "cls": "block [text-wrap:balance]",
+    "display": "block",
+    "textWrap": "balance",
+    "rect": {
+     "x": 31,
+     "y": 155,
+     "w": 707,
+     "h": 80
+    }
+   },
+   {
+    "tag": "SPAN",
+    "cls": "block text-ink-3 [text-wrap:balance]",
+    "display": "block",
+    "textWrap": "balance",
+    "rect": {
+     "x": 31,
+     "y": 234,
+     "w": 707,
+     "h": 40
+    }
+   }
+  ],
+  "lines": [
+   {
+    "node": "How to evaluate an A",
+    "line": "How to evaluate an AI ",
+    "w": 381
+   },
+   {
+    "node": "How to evaluate an A",
+    "line": "pentesting vendor. Ask us,",
+    "w": 472
+   },
+   {
+    "node": " too.",
+    "line": " too.",
+    "w": 73
+   }
+  ]
+ },
+ "/guides/cloud-attack-paths@tablet": {
+  "h1TextWrap": "wrap",
+  "html": "<span class=\"block [text-wrap:balance]\">Cloud attack paths: map the route,</span><span class=\"block text-ink-3 [text-wrap:balance]\"> not the alert count.</span>",
+  "children": [
+   {
+    "tag": "SPAN",
+    "cls": "block [text-wrap:balance]",
+    "display": "block",
+    "textWrap": "balance",
+    "rect": {
+     "x": 31,
+     "y": 155,
+     "w": 707,
+     "h": 40
+    }
+   },
+   {
+    "tag": "SPAN",
+    "cls": "block text-ink-3 [text-wrap:balance]",
+    "display": "block",
+    "textWrap": "balance",
+    "rect": {
+     "x": 31,
+     "y": 195,
+     "w": 707,
+     "h": 40
+    }
+   }
+  ],
+  "lines": [
+   {
+    "node": "Cloud attack paths: ",
+    "line": "Cloud attack paths: map the route,",
+    "w": 624
+   },
+   {
+    "node": " not the alert count",
+    "line": " not the alert count.",
+    "w": 354
+   }
+  ]
+ },
+ "/guides/continuous-pentesting@tablet": {
+  "h1TextWrap": "wrap",
+  "html": "<span class=\"block [text-wrap:balance]\">Continuous security,</span><span class=\"block text-ink-3 [text-wrap:balance]\"> proven by retesting.</span>",
+  "children": [
+   {
+    "tag": "SPAN",
+    "cls": "block [text-wrap:balance]",
+    "display": "block",
+    "textWrap": "balance",
+    "rect": {
+     "x": 31,
+     "y": 155,
+     "w": 707,
+     "h": 40
+    }
+   },
+   {
+    "tag": "SPAN",
+    "cls": "block text-ink-3 [text-wrap:balance]",
+    "display": "block",
+    "textWrap": "balance",
+    "rect": {
+     "x": 31,
+     "y": 195,
+     "w": 707,
+     "h": 40
+    }
+   }
+  ],
+  "lines": [
+   {
+    "node": "Continuous security,",
+    "line": "Continuous security,",
+    "w": 377
+   },
+   {
+    "node": " proven by retesting",
+    "line": " proven by retesting.",
+    "w": 364
+   }
+  ]
+ },
+ "/writing@tablet": {
+  "h1TextWrap": "balance",
+  "html": "Writing",
+  "children": [],
+  "lines": [
+   {
+    "node": "Writing",
+    "line": "Writing",
+    "w": 129
+   }
+  ]
+ },
+ "/writing/anatomy-of-an-idor@tablet": {
+  "h1TextWrap": "balance",
+  "html": "Anatomy of an IDOR: the vulnerability that hides in plain URLs.",
+  "children": [],
+  "lines": [
+   {
+    "node": "Anatomy of an IDOR: ",
+    "line": "Anatomy of an IDOR: the ",
+    "w": 431
+   },
+   {
+    "node": "Anatomy of an IDOR: ",
+    "line": "vulnerability that hides in plain URLs.",
+    "w": 656
+   }
+  ]
+ },
+ "/writing/the-offensive-turn@tablet": {
+  "h1TextWrap": "balance",
+  "html": "The offensive turn.",
+  "children": [],
+  "lines": [
+   {
+    "node": "The offensive turn.",
+    "line": "The offensive turn.",
+    "w": 333
+   }
+  ]
+ }
+}

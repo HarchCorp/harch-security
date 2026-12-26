@@ -1,0 +1,604 @@
+{
+ "route": "/platform/cloud",
+ "viewport": "desktop",
+ "status": 200,
+ "issues": [
+  {
+   "kind": "text-overlap-text",
+   "a": "analytics",
+   "b": "meridian/infra \u00b7 draft PR",
+   "rect": [
+    1269,
+    734,
+    63,
+    12
+   ]
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Black-box pentest",
+   "dx": -114,
+   "dy": 34
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "White-box analysis",
+   "dx": -114,
+   "dy": 34
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Continuous code review",
+   "dx": -114,
+   "dy": 34
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "FIELD GUIDE / CLOUDCloud",
+   "dx": -37,
+   "dy": 108
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "FIELD GUIDE / BUYINGHow ",
+   "dx": -37,
+   "dy": 108
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "NOTES FROM THE LAB / SSR",
+   "dx": -45,
+   "dy": 108
+  },
+  {
+   "kind": "font-too-small",
+   "text": "ranked 01 of 03",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "12 resources",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "07 resources",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "09 resources",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "the open web",
+   "fs": 8.5
+  },
+  {
+   "kind": "font-too-small",
+   "text": "load balancer \u00b7 prod",
+   "fs": 8.5
+  },
+  {
+   "kind": "font-too-small",
+   "text": "container service \u00b7 prod",
+   "fs": 8.5
+  },
+  {
+   "kind": "font-too-small",
+   "text": "over-privileged role",
+   "fs": 8.5
+  },
+  {
+   "kind": "font-too-small",
+   "text": "CHOKE POINT",
+   "fs": 8.5
+  },
+  {
+   "kind": "font-too-small",
+   "text": "customer invoices",
+   "fs": 8.5
+  },
+  {
+   "kind": "font-too-small",
+   "text": "compute \u00b7 ci",
+   "fs": 8.5
+  },
+  {
+   "kind": "font-too-small",
+   "text": "dataset \u00b7 gcp",
+   "fs": 8.5
+  },
+  {
+   "kind": "font-too-small",
+   "text": "meridian/infra \u00b7 draft PR",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "- trusted_services = [\"orders-",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "+ trusted_services = [\"ci-runn",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "retest replays the path after ",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "high",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "internet \u203a checkout-web \u203a orde",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "meridian/payments-api",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "introduced in PR #482",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "discovered read-only",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "the open web",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "public app",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "ECS \u00b7 prod",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "choke point",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "customer data",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "internet \u2192 data \u00b7 4 hops",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "aws \u00b7 prod",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "aws \u00b7 ci",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "sensitive data",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "cheapest cut: deploy-role",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "six feeds in",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "exposure",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "IAM",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "network",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "One list out \u2014 ranked by what ",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "01",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "balancer \u00b7 api \u00b7 role \u00b7 bucket",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "02",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "role \u00b7 federation \u00b7 dataset",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "medium",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "03",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "pod \u00b7 netpol \u00b7 secret",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "04",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "lambda \u00b7 policy \u00b7 object",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "low",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Each path names its choke poin",
+   "fs": 8
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Black-box pentest",
+   "rect": [
+    120,
+    6493,
+    127,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Black-box pentest",
+   "rect": [
+    120,
+    6493,
+    127,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Black-box pentest",
+   "rect": [
+    123,
+    6496,
+    19,
+    11
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Black-box pentest",
+   "rect": [
+    123,
+    6496,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "Black-box pentest",
+   "rect": [
+    138,
+    6496,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Black-box pentest",
+   "rect": [
+    156,
+    6501,
+    90,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Black-box pentest",
+   "rect": [
+    156,
+    6501,
+    36,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Black-box pentest",
+   "rect": [
+    156,
+    6501,
+    8,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Black-box pentest",
+   "rect": [
+    166,
+    6504,
+    6,
+    4
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Black-box pentest",
+   "rect": [
+    178,
+    6504,
+    7,
+    4
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Black-box pentest",
+   "rect": [
+    186,
+    6501,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "Black-box pentest",
+   "rect": [
+    194,
+    6501,
+    52,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Black-box pentest",
+   "rect": [
+    194,
+    6501,
+    7,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Black-box pentest",
+   "rect": [
+    203,
+    6504,
+    7,
+    4
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Black-box pentest",
+   "rect": [
+    211,
+    6504,
+    7,
+    4
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "Black-box pentest",
+   "rect": [
+    234,
+    6502,
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "White-box analysis",
+   "rect": [
+    454,
+    6486,
+    113,
+    21
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "White-box analysis",
+   "rect": [
+    544,
+    6503,
+    9,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "White-box analysis",
+   "rect": [
+    571,
+    6486,
+    121,
+    21
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "White-box analysis",
+   "rect": [
+    669,
+    6503,
+    9,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "White-box analysis",
+   "rect": [
+    696,
+    6486,
+    16,
+    21
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "Continuous code review",
+   "rect": [
+    696,
+    6486,
+    80,
+    21
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "Continuous code review",
+   "rect": [
+    785,
+    6503,
+    9,
+    5
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "One read-only role per cloud account \u2014 t",
+   "b": "Never. The graph is built from live poli",
+   "rect": [
+    606,
+    7356,
+    672,
+    29
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Read-only. No agents deployed.",
+   "decor": "canvas",
+   "rect": [
+    355,
+    7795,
+    730,
+    62
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "The cloud graph is planned \u2014 it ship",
+   "decor": "canvas",
+   "rect": [
+    432,
+    7873,
+    576,
+    54
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Pilot cohort 01 \u2014 early 2027 \u00b7 read-",
+   "decor": "canvas",
+   "rect": [
+    120,
+    8048,
+    1200,
+    16
+   ]
+  }
+ ]
+}

@@ -1,0 +1,380 @@
+{
+ "load": [
+  {
+   "t": "reproduced with proof",
+   "x": 80,
+   "y": 4108,
+   "w": 183,
+   "h": 27,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(255, 255, 255)",
+   "cls": "inline-flex mt-2 chip chip-proof"
+  },
+  {
+   "t": "Runs are triggered by change \u2014 a d",
+   "x": 20,
+   "y": 6085,
+   "w": 350,
+   "h": 118,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(63, 63, 70)",
+   "cls": "pl-[50px] sm:pl-[68px] pr-4 pb-5 text-small muted-2 leading-rela"
+  },
+  {
+   "t": "reproduced with proof",
+   "x": 70,
+   "y": 6272,
+   "w": 183,
+   "h": 27,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(16, 16, 20)",
+   "cls": "chip chip-proof"
+  },
+  {
+   "t": "The same offensive rules that driv",
+   "x": 20,
+   "y": 6157,
+   "w": 350,
+   "h": 118,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(63, 63, 70)",
+   "cls": "pl-[50px] sm:pl-[68px] pr-4 pb-5 text-small muted-2 leading-rela"
+  },
+  {
+   "t": "merge held until fixed",
+   "x": 70,
+   "y": 6315,
+   "w": 191,
+   "h": 27,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(16, 16, 20)",
+   "cls": "chip chip-proof"
+  },
+  {
+   "t": "Cloud findings are joined into mul",
+   "x": 20,
+   "y": 6228,
+   "w": 350,
+   "h": 118,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(63, 63, 70)",
+   "cls": "pl-[50px] sm:pl-[68px] pr-4 pb-5 text-small muted-2 leading-rela"
+  },
+  {
+   "t": "aws",
+   "x": 70,
+   "y": 6346,
+   "w": 31,
+   "h": 22,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(63, 63, 70)",
+   "cls": "font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-"
+  },
+  {
+   "t": "azure",
+   "x": 107,
+   "y": 6346,
+   "w": 43,
+   "h": 22,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(63, 63, 70)",
+   "cls": "font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-"
+  },
+  {
+   "t": "internet \u2192 data \u00b7 4 hops",
+   "x": 70,
+   "y": 6386,
+   "w": 207,
+   "h": 27,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(16, 16, 20)",
+   "cls": "chip chip-proof"
+  },
+  {
+   "t": "A finding is never closed by a hum",
+   "x": 20,
+   "y": 6299,
+   "w": 350,
+   "h": 118,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(63, 63, 70)",
+   "cls": "pl-[50px] sm:pl-[68px] pr-4 pb-5 text-small muted-2 leading-rela"
+  },
+  {
+   "t": "tracker",
+   "x": 70,
+   "y": 6417,
+   "w": 54,
+   "h": 22,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(63, 63, 70)",
+   "cls": "font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-"
+  },
+  {
+   "t": "editor",
+   "x": 130,
+   "y": 6417,
+   "w": 48,
+   "h": 22,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(63, 63, 70)",
+   "cls": "font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-"
+  },
+  {
+   "t": "mcp",
+   "x": 184,
+   "y": 6417,
+   "w": 31,
+   "h": 22,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(63, 63, 70)",
+   "cls": "font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-"
+  },
+  {
+   "t": "cli",
+   "x": 222,
+   "y": 6417,
+   "w": 31,
+   "h": 22,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(63, 63, 70)",
+   "cls": "font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-"
+  },
+  {
+   "t": "reproduced with proof",
+   "x": 255,
+   "y": 9281,
+   "w": 124,
+   "h": 14,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(176, 58, 46)",
+   "cls": "ml-auto shrink-0 font-mono text-[0.5625rem] tracking-[0.1em] upp"
+  },
+  {
+   "t": "reproduced with proof",
+   "x": 255,
+   "y": 9321,
+   "w": 124,
+   "h": 14,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(168, 104, 31)",
+   "cls": "ml-auto shrink-0 font-mono text-[0.5625rem] tracking-[0.1em] upp"
+  },
+  {
+   "t": "self.__next_f.push([1,\"2c:[\\\"$\\\",\\",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(16, 16, 20)",
+   "cls": ""
+  }
+ ],
+ "scrolled": [
+  {
+   "t": "reproduced with proof",
+   "x": 80,
+   "y": 4091,
+   "w": 183,
+   "h": 27,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(255, 255, 255)",
+   "cls": "inline-flex mt-2 chip chip-proof"
+  },
+  {
+   "t": "Runs are triggered by change \u2014 a d",
+   "x": 20,
+   "y": 6069,
+   "w": 350,
+   "h": 118,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(63, 63, 70)",
+   "cls": "pl-[50px] sm:pl-[68px] pr-4 pb-5 text-small muted-2 leading-rela"
+  },
+  {
+   "t": "reproduced with proof",
+   "x": 70,
+   "y": 6255,
+   "w": 183,
+   "h": 27,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(16, 16, 20)",
+   "cls": "chip chip-proof"
+  },
+  {
+   "t": "The same offensive rules that driv",
+   "x": 20,
+   "y": 6140,
+   "w": 350,
+   "h": 118,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(63, 63, 70)",
+   "cls": "pl-[50px] sm:pl-[68px] pr-4 pb-5 text-small muted-2 leading-rela"
+  },
+  {
+   "t": "merge held until fixed",
+   "x": 70,
+   "y": 6298,
+   "w": 191,
+   "h": 27,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(16, 16, 20)",
+   "cls": "chip chip-proof"
+  },
+  {
+   "t": "Cloud findings are joined into mul",
+   "x": 20,
+   "y": 6211,
+   "w": 350,
+   "h": 118,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(63, 63, 70)",
+   "cls": "pl-[50px] sm:pl-[68px] pr-4 pb-5 text-small muted-2 leading-rela"
+  },
+  {
+   "t": "aws",
+   "x": 70,
+   "y": 6329,
+   "w": 31,
+   "h": 22,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(63, 63, 70)",
+   "cls": "font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-"
+  },
+  {
+   "t": "azure",
+   "x": 107,
+   "y": 6329,
+   "w": 43,
+   "h": 22,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(63, 63, 70)",
+   "cls": "font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-"
+  },
+  {
+   "t": "internet \u2192 data \u00b7 4 hops",
+   "x": 70,
+   "y": 6369,
+   "w": 207,
+   "h": 27,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(16, 16, 20)",
+   "cls": "chip chip-proof"
+  },
+  {
+   "t": "A finding is never closed by a hum",
+   "x": 20,
+   "y": 6283,
+   "w": 350,
+   "h": 118,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(63, 63, 70)",
+   "cls": "pl-[50px] sm:pl-[68px] pr-4 pb-5 text-small muted-2 leading-rela"
+  },
+  {
+   "t": "tracker",
+   "x": 70,
+   "y": 6400,
+   "w": 54,
+   "h": 22,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(63, 63, 70)",
+   "cls": "font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-"
+  },
+  {
+   "t": "editor",
+   "x": 130,
+   "y": 6400,
+   "w": 48,
+   "h": 22,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(63, 63, 70)",
+   "cls": "font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-"
+  },
+  {
+   "t": "mcp",
+   "x": 184,
+   "y": 6400,
+   "w": 31,
+   "h": 22,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(63, 63, 70)",
+   "cls": "font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-"
+  },
+  {
+   "t": "cli",
+   "x": 222,
+   "y": 6400,
+   "w": 31,
+   "h": 22,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(63, 63, 70)",
+   "cls": "font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-"
+  },
+  {
+   "t": "reproduced with proof",
+   "x": 255,
+   "y": 9281,
+   "w": 124,
+   "h": 14,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(176, 58, 46)",
+   "cls": "ml-auto shrink-0 font-mono text-[0.5625rem] tracking-[0.1em] upp"
+  },
+  {
+   "t": "reproduced with proof",
+   "x": 255,
+   "y": 9321,
+   "w": 124,
+   "h": 14,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(168, 104, 31)",
+   "cls": "ml-auto shrink-0 font-mono text-[0.5625rem] tracking-[0.1em] upp"
+  },
+  {
+   "t": "self.__next_f.push([1,\"2c:[\\\"$\\\",\\",
+   "x": 0,
+   "y": 5815,
+   "w": 0,
+   "h": 0,
+   "op": "1",
+   "pos": "static",
+   "color": "rgb(16, 16, 20)",
+   "cls": ""
+  }
+ ]
+}

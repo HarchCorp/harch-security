@@ -1,0 +1,493 @@
+{
+ "hero_windows": [
+  {
+   "route": "/platform/white-box",
+   "windows": [
+    {
+     "cls": "bg-paper hairline-b relative overflow-hidden",
+     "rect": [
+      0,
+      65,
+      390,
+      929
+     ],
+     "scrollHeight": 946,
+     "clientHeight": 928,
+     "clipped": 18,
+     "childrenCrossingBottom": {
+      "count": 2,
+      "examples": [
+       "Next \u2014 cohort 01 \u2014 code-path correlation",
+       "Next \u2014 cohort 01 \u2014 code-path correlation"
+      ]
+     }
+    },
+    {
+     "cls": "overflow-hidden",
+     "rect": [
+      20,
+      105,
+      350,
+      551
+     ],
+     "scrollHeight": 551,
+     "clientHeight": 551,
+     "clipped": 0,
+     "childrenCrossingBottom": {
+      "count": 0,
+      "examples": []
+     }
+    },
+    {
+     "cls": "night relative rounded-[4px] border border-nline bg-night-2 overflow-hidden shadow-[0_28px_60px_-30px_rgba(21,20,18,0.55)] ",
+     "rect": [
+      20,
+      105,
+      350,
+      551
+     ],
+     "scrollHeight": 551,
+     "clientHeight": 549,
+     "clipped": 2,
+     "childrenCrossingBottom": {
+      "count": 0,
+      "examples": []
+     }
+    },
+    {
+     "cls": "border border-nline rounded-[3px] overflow-hidden",
+     "rect": [
+      37,
+      428,
+      316,
+      166
+     ],
+     "scrollHeight": 164,
+     "clientHeight": 164,
+     "clipped": 0,
+     "childrenCrossingBottom": {
+      "count": 0,
+      "examples": []
+     }
+    },
+    {
+     "cls": "night relative rounded-[4px] border border-nline bg-night overflow-hidden shadow-[0_28px_60px_-30px_rgba(21,20,18,0.55)] ",
+     "rect": [
+      20,
+      1814,
+      350,
+      335
+     ],
+     "scrollHeight": 335,
+     "clientHeight": 333,
+     "clipped": 2,
+     "childrenCrossingBottom": {
+      "count": 0,
+      "examples": []
+     }
+    },
+    {
+     "cls": "night relative rounded-[4px] border border-nline bg-night overflow-hidden shadow-[0_28px_60px_-30px_rgba(21,20,18,0.55)] ",
+     "rect": [
+      20,
+      2521,
+      350,
+      314
+     ],
+     "scrollHeight": 314,
+     "clientHeight": 312,
+     "clipped": 2,
+     "childrenCrossingBottom": {
+      "count": 0,
+      "examples": []
+     }
+    },
+    {
+     "cls": "night relative rounded-[4px] border border-nline bg-night-2 overflow-hidden shadow-[0_28px_60px_-30px_rgba(21,20,18,0.55)] ",
+     "rect": [
+      20,
+      3181,
+      350,
+      719
+     ],
+     "scrollHeight": 719,
+     "clientHeight": 717,
+     "clipped": 2,
+     "childrenCrossingBottom": {
+      "count": 0,
+      "examples": []
+     }
+    },
+    {
+     "cls": "night h-full relative rounded-[4px] border border-nline bg-night-2 overflow-hidden",
+     "rect": [
+      20,
+      7383,
+      350,
+      225
+     ],
+     "scrollHeight": 225,
+     "clientHeight": 223,
+     "clipped": 2,
+     "childrenCrossingBottom": {
+      "count": 0,
+      "examples": []
+     }
+    },
+    {
+     "cls": "night h-full relative rounded-[4px] border border-nline bg-night-2 overflow-hidden",
+     "rect": [
+      20,
+      7624,
+      350,
+      225
+     ],
+     "scrollHeight": 225,
+     "clientHeight": 223,
+     "clipped": 2,
+     "childrenCrossingBottom": {
+      "count": 0,
+      "examples": []
+     }
+    },
+    {
+     "cls": "night h-full relative rounded-[4px] border border-nline bg-night-2 overflow-hidden",
+     "rect": [
+      20,
+      7865,
+      350,
+      225
+     ],
+     "scrollHeight": 225,
+     "clientHeight": 223,
+     "clipped": 2,
+     "childrenCrossingBottom": {
+      "count": 0,
+      "examples": []
+     }
+    },
+    {
+     "cls": "night h-full relative rounded-[4px] border border-nline bg-night-2 overflow-hidden",
+     "rect": [
+      20,
+      8106,
+      350,
+      225
+     ],
+     "scrollHeight": 225,
+     "clientHeight": 223,
+     "clipped": 2,
+     "childrenCrossingBottom": {
+      "count": 0,
+      "examples": []
+     }
+    },
+    {
+     "cls": "night bg-night relative overflow-hidden",
+     "rect": [
+      0,
+      10825,
+      390,
+      594
+     ],
+     "scrollHeight": 594,
+     "clientHeight": 594,
+     "clipped": 0,
+     "childrenCrossingBottom": {
+      "count": 0,
+      "examples": []
+     }
+    }
+   ]
+  },
+  {
+   "route": "/platform/black-box",
+   "windows": [
+    {
+     "cls": "night bg-night hairline-b relative overflow-hidden",
+     "rect": [
+      0,
+      65,
+      390,
+      1207
+     ],
+     "scrollHeight": 1206,
+     "clientHeight": 1206,
+     "clipped": 0,
+     "childrenCrossingBottom": {
+      "count": 0,
+      "examples": []
+     }
+    },
+    {
+     "cls": "overflow-hidden rounded-[6px]",
+     "rect": [
+      28,
+      554,
+      334,
+      710
+     ],
+     "scrollHeight": 710,
+     "clientHeight": 710,
+     "clipped": 0,
+     "childrenCrossingBottom": {
+      "count": 0,
+      "examples": []
+     }
+    },
+    {
+     "cls": "night relative rounded-[5px] border border-nline bg-night-2 overflow-hidden shadow-[0_48px_90px_-36px_rgba(21,20,18,0.55)]",
+     "rect": [
+      28,
+      554,
+      334,
+      710
+     ],
+     "scrollHeight": 710,
+     "clientHeight": 708,
+     "clipped": 2,
+     "childrenCrossingBottom": {
+      "count": 0,
+      "examples": []
+     }
+    },
+    {
+     "cls": "night relative rounded-[4px] border border-nline bg-night overflow-hidden shadow-[0_28px_60px_-30px_rgba(21,20,18,0.55)] ",
+     "rect": [
+      20,
+      2156,
+      350,
+      314
+     ],
+     "scrollHeight": 314,
+     "clientHeight": 312,
+     "clipped": 2,
+     "childrenCrossingBottom": {
+      "count": 0,
+      "examples": []
+     }
+    },
+    {
+     "cls": "night relative rounded-[4px] border border-nline bg-night-2 overflow-hidden shadow-[0_28px_60px_-30px_rgba(21,20,18,0.55)] ",
+     "rect": [
+      20,
+      2869,
+      350,
+      719
+     ],
+     "scrollHeight": 719,
+     "clientHeight": 717,
+     "clipped": 2,
+     "childrenCrossingBottom": {
+      "count": 0,
+      "examples": []
+     }
+    },
+    {
+     "cls": "night relative rounded-[4px] border border-nline bg-night overflow-hidden shadow-[0_28px_60px_-30px_rgba(21,20,18,0.55)] ",
+     "rect": [
+      20,
+      3989,
+      350,
+      376
+     ],
+     "scrollHeight": 376,
+     "clientHeight": 374,
+     "clipped": 2,
+     "childrenCrossingBottom": {
+      "count": 0,
+      "examples": []
+     }
+    },
+    {
+     "cls": "night relative rounded-[4px] border border-nline bg-night-2 overflow-hidden shadow-[0_28px_60px_-30px_rgba(21,20,18,0.55)] ",
+     "rect": [
+      20,
+      6451,
+      350,
+      472
+     ],
+     "scrollHeight": 472,
+     "clientHeight": 470,
+     "clipped": 2,
+     "childrenCrossingBottom": {
+      "count": 0,
+      "examples": []
+     }
+    },
+    {
+     "cls": "mt-3 border border-nline rounded-[3px] overflow-hidden font-mono text-[0.625rem]",
+     "rect": [
+      37,
+      6602,
+      316,
+      205
+     ],
+     "scrollHeight": 203,
+     "clientHeight": 203,
+     "clipped": 0,
+     "childrenCrossingBottom": {
+      "count": 0,
+      "examples": []
+     }
+    },
+    {
+     "cls": "night h-full relative rounded-[4px] border border-nline bg-night-2 overflow-hidden lift arm-settle",
+     "rect": [
+      20,
+      7372,
+      350,
+      191
+     ],
+     "scrollHeight": 189,
+     "clientHeight": 189,
+     "clipped": 0,
+     "childrenCrossingBottom": {
+      "count": 0,
+      "examples": []
+     }
+    },
+    {
+     "cls": "night h-full relative rounded-[4px] border border-nline bg-night-2 overflow-hidden lift arm-settle",
+     "rect": [
+      20,
+      7579,
+      350,
+      191
+     ],
+     "scrollHeight": 189,
+     "clientHeight": 189,
+     "clipped": 0,
+     "childrenCrossingBottom": {
+      "count": 0,
+      "examples": []
+     }
+    },
+    {
+     "cls": "night h-full relative rounded-[4px] border border-nline bg-night-2 overflow-hidden lift arm-settle",
+     "rect": [
+      20,
+      7785,
+      350,
+      191
+     ],
+     "scrollHeight": 189,
+     "clientHeight": 189,
+     "clipped": 0,
+     "childrenCrossingBottom": {
+      "count": 0,
+      "examples": []
+     }
+    },
+    {
+     "cls": "night h-full relative rounded-[4px] border border-nline bg-night-2 overflow-hidden lift arm-settle",
+     "rect": [
+      20,
+      7992,
+      350,
+      191
+     ],
+     "scrollHeight": 189,
+     "clientHeight": 189,
+     "clipped": 0,
+     "childrenCrossingBottom": {
+      "count": 0,
+      "examples": []
+     }
+    },
+    {
+     "cls": "night h-full relative rounded-[4px] border border-nline bg-night-2 overflow-hidden lift arm-settle",
+     "rect": [
+      20,
+      8198,
+      350,
+      191
+     ],
+     "scrollHeight": 189,
+     "clientHeight": 189,
+     "clipped": 0,
+     "childrenCrossingBottom": {
+      "count": 0,
+      "examples": []
+     }
+    },
+    {
+     "cls": "night h-full relative rounded-[4px] border border-nline bg-night-2 overflow-hidden lift arm-settle",
+     "rect": [
+      20,
+      8405,
+      350,
+      191
+     ],
+     "scrollHeight": 189,
+     "clientHeight": 189,
+     "clipped": 0,
+     "childrenCrossingBottom": {
+      "count": 0,
+      "examples": []
+     }
+    },
+    {
+     "cls": "night bg-night relative overflow-hidden",
+     "rect": [
+      0,
+      11207,
+      390,
+      594
+     ],
+     "scrollHeight": 594,
+     "clientHeight": 594,
+     "clipped": 0,
+     "childrenCrossingBottom": {
+      "count": 0,
+      "examples": []
+     }
+    }
+   ]
+  }
+ ],
+ "home": {
+  "route": "/",
+  "checks": [
+   {
+    "check": "X022-cta-h2",
+    "text": "Could an agent break into your app?Be among the first to kno",
+    "fontSize": "30.4px",
+    "rect": [
+     20,
+     10251,
+     350,
+     129
+    ]
+   },
+   {
+    "check": "X023-accordion-rows",
+    "rows": []
+   }
+  ]
+ },
+ "contact": {
+  "route": "/contact",
+  "checks": [
+   {
+    "check": "X017-selects",
+    "selects": [
+     {
+      "id": "size",
+      "appearance": "none",
+      "fontFamily": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+      "fontSize": "15px",
+      "height": 50
+     },
+     {
+      "id": "topic",
+      "appearance": "none",
+      "fontFamily": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+      "fontSize": "15px",
+      "height": 50
+     }
+    ]
+   }
+  ]
+ }
+}

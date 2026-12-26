@@ -1,0 +1,1070 @@
+{
+ "runs_tablet": {
+  "found": true,
+  "btns": [
+   {
+    "i": 0,
+    "t": "01Map the surface",
+    "rect": [
+     31,
+     405,
+     707,
+     72
+    ]
+   },
+   {
+    "i": 1,
+    "t": "02Attack like an adversary",
+    "rect": [
+     31,
+     663,
+     707,
+     72
+    ]
+   },
+   {
+    "i": 2,
+    "t": "03Review every merge",
+    "rect": [
+     31,
+     736,
+     707,
+     72
+    ]
+   },
+   {
+    "i": 3,
+    "t": "04Trace cloud paths",
+    "rect": [
+     31,
+     809,
+     707,
+     72
+    ]
+   },
+   {
+    "i": 4,
+    "t": "05Retest until closed",
+    "rect": [
+     31,
+     882,
+     707,
+     72
+    ]
+   }
+  ],
+  "panels": [
+   {
+    "i": 0,
+    "rect": [
+     31,
+     477,
+     707,
+     185
+    ],
+    "open": "true",
+    "display": "grid",
+    "gridRows": "185.109px",
+    "maxH": "none",
+    "overflow": "visible",
+    "opacity": "1"
+   },
+   {
+    "i": 1,
+    "rect": [
+     31,
+     735,
+     707,
+     0
+    ],
+    "open": "false",
+    "display": "grid",
+    "gridRows": "0px",
+    "maxH": "none",
+    "overflow": "visible",
+    "opacity": "1"
+   },
+   {
+    "i": 2,
+    "rect": [
+     31,
+     808,
+     707,
+     0
+    ],
+    "open": "false",
+    "display": "grid",
+    "gridRows": "0px",
+    "maxH": "none",
+    "overflow": "visible",
+    "opacity": "1"
+   },
+   {
+    "i": 3,
+    "rect": [
+     31,
+     881,
+     707,
+     0
+    ],
+    "open": "false",
+    "display": "grid",
+    "gridRows": "0px",
+    "maxH": "none",
+    "overflow": "visible",
+    "opacity": "1"
+   },
+   {
+    "i": 4,
+    "rect": [
+     31,
+     954,
+     707,
+     0
+    ],
+    "open": "false",
+    "display": "grid",
+    "gridRows": "0px",
+    "maxH": "none",
+    "overflow": "visible",
+    "opacity": "1"
+   }
+  ],
+  "chips": [
+   {
+    "t": "crawler",
+    "rect": [
+     99,
+     570,
+     54,
+     22
+    ],
+    "visible": true
+   },
+   {
+    "t": "dns",
+    "rect": [
+     159,
+     570,
+     31,
+     22
+    ],
+    "visible": true
+   },
+   {
+    "t": "cert log",
+    "rect": [
+     196,
+     570,
+     60,
+     22
+    ],
+    "visible": true
+   },
+   {
+    "t": "repo index",
+    "rect": [
+     262,
+     570,
+     71,
+     22
+    ],
+    "visible": true
+   },
+   {
+    "t": "browser",
+    "rect": [
+     99,
+     828,
+     54,
+     22
+    ],
+    "visible": true
+   },
+   {
+    "t": "api client",
+    "rect": [
+     159,
+     828,
+     71,
+     22
+    ],
+    "visible": true
+   },
+   {
+    "t": "session pool",
+    "rect": [
+     236,
+     828,
+     83,
+     22
+    ],
+    "visible": true
+   },
+   {
+    "t": "replayer",
+    "rect": [
+     325,
+     828,
+     60,
+     22
+    ],
+    "visible": true
+   },
+   {
+    "t": "github",
+    "rect": [
+     99,
+     877,
+     48,
+     22
+    ],
+    "visible": true
+   },
+   {
+    "t": "gitlab",
+    "rect": [
+     153,
+     877,
+     48,
+     22
+    ],
+    "visible": true
+   }
+  ]
+ },
+ "runs_desktop": {
+  "found": true,
+  "btns": [
+   {
+    "i": 0,
+    "t": "01Map the surface",
+    "rect": [
+     120,
+     495,
+     620,
+     72
+    ]
+   },
+   {
+    "i": 1,
+    "t": "02Attack like an adversary",
+    "rect": [
+     120,
+     753,
+     620,
+     72
+    ]
+   },
+   {
+    "i": 2,
+    "t": "03Review every merge",
+    "rect": [
+     120,
+     826,
+     620,
+     72
+    ]
+   },
+   {
+    "i": 3,
+    "t": "04Trace cloud paths",
+    "rect": [
+     120,
+     899,
+     620,
+     72
+    ]
+   },
+   {
+    "i": 4,
+    "t": "05Retest until closed",
+    "rect": [
+     120,
+     972,
+     620,
+     72
+    ]
+   }
+  ],
+  "panels": [
+   {
+    "i": 0,
+    "rect": [
+     120,
+     567,
+     620,
+     185
+    ],
+    "open": "true",
+    "display": "grid",
+    "gridRows": "185.109px",
+    "maxH": "none",
+    "overflow": "visible",
+    "opacity": "1"
+   },
+   {
+    "i": 1,
+    "rect": [
+     120,
+     825,
+     620,
+     0
+    ],
+    "open": "false",
+    "display": "grid",
+    "gridRows": "0px",
+    "maxH": "none",
+    "overflow": "visible",
+    "opacity": "1"
+   },
+   {
+    "i": 2,
+    "rect": [
+     120,
+     898,
+     620,
+     0
+    ],
+    "open": "false",
+    "display": "grid",
+    "gridRows": "0px",
+    "maxH": "none",
+    "overflow": "visible",
+    "opacity": "1"
+   },
+   {
+    "i": 3,
+    "rect": [
+     120,
+     971,
+     620,
+     0
+    ],
+    "open": "false",
+    "display": "grid",
+    "gridRows": "0px",
+    "maxH": "none",
+    "overflow": "visible",
+    "opacity": "1"
+   },
+   {
+    "i": 4,
+    "rect": [
+     120,
+     1044,
+     620,
+     0
+    ],
+    "open": "false",
+    "display": "grid",
+    "gridRows": "0px",
+    "maxH": "none",
+    "overflow": "visible",
+    "opacity": "1"
+   }
+  ],
+  "chips": [
+   {
+    "t": "crawler",
+    "rect": [
+     188,
+     660,
+     54,
+     22
+    ],
+    "visible": true
+   },
+   {
+    "t": "dns",
+    "rect": [
+     248,
+     660,
+     31,
+     22
+    ],
+    "visible": true
+   },
+   {
+    "t": "cert log",
+    "rect": [
+     285,
+     660,
+     60,
+     22
+    ],
+    "visible": true
+   },
+   {
+    "t": "repo index",
+    "rect": [
+     351,
+     660,
+     71,
+     22
+    ],
+    "visible": true
+   },
+   {
+    "t": "browser",
+    "rect": [
+     188,
+     918,
+     54,
+     22
+    ],
+    "visible": true
+   },
+   {
+    "t": "api client",
+    "rect": [
+     248,
+     918,
+     71,
+     22
+    ],
+    "visible": true
+   },
+   {
+    "t": "session pool",
+    "rect": [
+     325,
+     918,
+     83,
+     22
+    ],
+    "visible": true
+   },
+   {
+    "t": "replayer",
+    "rect": [
+     414,
+     918,
+     60,
+     22
+    ],
+    "visible": true
+   },
+   {
+    "t": "github",
+    "rect": [
+     188,
+     967,
+     48,
+     22
+    ],
+    "visible": true
+   },
+   {
+    "t": "gitlab",
+    "rect": [
+     242,
+     967,
+     48,
+     22
+    ],
+    "visible": true
+   }
+  ]
+ },
+ "svg_/platform/cloud_tablet": [
+  {
+   "t": "12 resources",
+   "fs_units": 8,
+   "scale": 0.927,
+   "eff_px": 7.42,
+   "rectH": 10,
+   "rectW": 48
+  },
+  {
+   "t": "07 resources",
+   "fs_units": 8,
+   "scale": 0.927,
+   "eff_px": 7.42,
+   "rectH": 10,
+   "rectW": 48
+  },
+  {
+   "t": "09 resources",
+   "fs_units": 8,
+   "scale": 0.927,
+   "eff_px": 7.42,
+   "rectH": 10,
+   "rectW": 48
+  },
+  {
+   "t": "the open web",
+   "fs_units": 8.5,
+   "scale": 0.927,
+   "eff_px": 7.88,
+   "rectH": 10,
+   "rectW": 60
+  },
+  {
+   "t": "load balancer \u00b7 prod",
+   "fs_units": 8.5,
+   "scale": 0.927,
+   "eff_px": 7.88,
+   "rectH": 10,
+   "rectW": 100
+  },
+  {
+   "t": "container service \u00b7 prod",
+   "fs_units": 8.5,
+   "scale": 0.927,
+   "eff_px": 7.88,
+   "rectH": 10,
+   "rectW": 120
+  },
+  {
+   "t": "over-privileged role",
+   "fs_units": 8.5,
+   "scale": 0.927,
+   "eff_px": 7.88,
+   "rectH": 10,
+   "rectW": 100
+  },
+  {
+   "t": "CHOKE POINT",
+   "fs_units": 8.5,
+   "scale": 0.927,
+   "eff_px": 7.88,
+   "rectH": 10,
+   "rectW": 70
+  },
+  {
+   "t": "customer invoices",
+   "fs_units": 8.5,
+   "scale": 0.927,
+   "eff_px": 7.88,
+   "rectH": 10,
+   "rectW": 85
+  },
+  {
+   "t": "compute \u00b7 ci",
+   "fs_units": 8.5,
+   "scale": 0.927,
+   "eff_px": 7.88,
+   "rectH": 10,
+   "rectW": 60
+  },
+  {
+   "t": "dataset \u00b7 gcp",
+   "fs_units": 8.5,
+   "scale": 0.927,
+   "eff_px": 7.88,
+   "rectH": 10,
+   "rectW": 65
+  },
+  {
+   "t": "the open web",
+   "fs_units": 8,
+   "scale": 0.884,
+   "eff_px": 7.07,
+   "rectH": 9,
+   "rectW": 48
+  },
+  {
+   "t": "public app",
+   "fs_units": 8,
+   "scale": 0.884,
+   "eff_px": 7.07,
+   "rectH": 9,
+   "rectW": 40
+  },
+  {
+   "t": "ECS \u00b7 prod",
+   "fs_units": 8,
+   "scale": 0.884,
+   "eff_px": 7.07,
+   "rectH": 9,
+   "rectW": 40
+  },
+  {
+   "t": "choke point",
+   "fs_units": 8,
+   "scale": 0.884,
+   "eff_px": 7.07,
+   "rectH": 9,
+   "rectW": 44
+  },
+  {
+   "t": "CHOKE POINT",
+   "fs_units": 8.5,
+   "scale": 0.884,
+   "eff_px": 7.51,
+   "rectH": 10,
+   "rectW": 65
+  },
+  {
+   "t": "customer data",
+   "fs_units": 8,
+   "scale": 0.884,
+   "eff_px": 7.07,
+   "rectH": 9,
+   "rectW": 52
+  }
+ ],
+ "svg_/solutions/enterprise_tablet": [
+  {
+   "t": "in writing",
+   "fs_units": 8.5,
+   "scale": 0.731,
+   "eff_px": 6.21,
+   "rectH": 8,
+   "rectW": 43
+  },
+  {
+   "t": "01",
+   "fs_units": 9,
+   "scale": 0.731,
+   "eff_px": 6.58,
+   "rectH": 9,
+   "rectW": 10
+  },
+  {
+   "t": "read-only",
+   "fs_units": 8.5,
+   "scale": 0.731,
+   "eff_px": 6.21,
+   "rectH": 8,
+   "rectW": 39
+  },
+  {
+   "t": "02",
+   "fs_units": 9,
+   "scale": 0.731,
+   "eff_px": 6.58,
+   "rectH": 9,
+   "rectW": 10
+  },
+  {
+   "t": "live policy",
+   "fs_units": 8.5,
+   "scale": 0.731,
+   "eff_px": 6.21,
+   "rectH": 8,
+   "rectW": 47
+  },
+  {
+   "t": "03",
+   "fs_units": 9,
+   "scale": 0.731,
+   "eff_px": 6.58,
+   "rectH": 9,
+   "rectW": 10
+  },
+  {
+   "t": "ranked, multi-hop",
+   "fs_units": 8.5,
+   "scale": 0.731,
+   "eff_px": 6.21,
+   "rectH": 8,
+   "rectW": 73
+  },
+  {
+   "t": "04",
+   "fs_units": 9,
+   "scale": 0.731,
+   "eff_px": 6.58,
+   "rectH": 9,
+   "rectW": 10
+  },
+  {
+   "t": "verified hop by hop",
+   "fs_units": 8.5,
+   "scale": 0.731,
+   "eff_px": 6.21,
+   "rectH": 8,
+   "rectW": 82
+  },
+  {
+   "t": "05",
+   "fs_units": 9,
+   "scale": 0.731,
+   "eff_px": 6.58,
+   "rectH": 9,
+   "rectW": 10
+  },
+  {
+   "t": "in writing",
+   "fs_units": 8.5,
+   "scale": 0,
+   "eff_px": 0,
+   "rectH": 0,
+   "rectW": 0
+  },
+  {
+   "t": "01",
+   "fs_units": 9,
+   "scale": 0,
+   "eff_px": 0,
+   "rectH": 0,
+   "rectW": 0
+  },
+  {
+   "t": "read-only",
+   "fs_units": 8.5,
+   "scale": 0,
+   "eff_px": 0,
+   "rectH": 0,
+   "rectW": 0
+  },
+  {
+   "t": "02",
+   "fs_units": 9,
+   "scale": 0,
+   "eff_px": 0,
+   "rectH": 0,
+   "rectW": 0
+  },
+  {
+   "t": "live policy",
+   "fs_units": 8.5,
+   "scale": 0,
+   "eff_px": 0,
+   "rectH": 0,
+   "rectW": 0
+  },
+  {
+   "t": "03",
+   "fs_units": 9,
+   "scale": 0,
+   "eff_px": 0,
+   "rectH": 0,
+   "rectW": 0
+  },
+  {
+   "t": "ranked, multi-hop",
+   "fs_units": 8.5,
+   "scale": 0,
+   "eff_px": 0,
+   "rectH": 0,
+   "rectW": 0
+  },
+  {
+   "t": "04",
+   "fs_units": 9,
+   "scale": 0,
+   "eff_px": 0,
+   "rectH": 0,
+   "rectW": 0
+  },
+  {
+   "t": "verified hop by hop",
+   "fs_units": 8.5,
+   "scale": 0,
+   "eff_px": 0,
+   "rectH": 0,
+   "rectW": 0
+  },
+  {
+   "t": "05",
+   "fs_units": 9,
+   "scale": 0,
+   "eff_px": 0,
+   "rectH": 0,
+   "rectW": 0
+  }
+ ],
+ "svg_/platform/cloud_desktop": [
+  {
+   "t": "12 resources",
+   "fs_units": 8,
+   "scale": 1.113,
+   "eff_px": 8.91,
+   "rectH": 11,
+   "rectW": 60
+  },
+  {
+   "t": "07 resources",
+   "fs_units": 8,
+   "scale": 1.113,
+   "eff_px": 8.91,
+   "rectH": 11,
+   "rectW": 60
+  },
+  {
+   "t": "09 resources",
+   "fs_units": 8,
+   "scale": 1.113,
+   "eff_px": 8.91,
+   "rectH": 11,
+   "rectW": 60
+  },
+  {
+   "t": "the open web",
+   "fs_units": 8.5,
+   "scale": 1.113,
+   "eff_px": 9.46,
+   "rectH": 13,
+   "rectW": 60
+  },
+  {
+   "t": "load balancer \u00b7 prod",
+   "fs_units": 8.5,
+   "scale": 1.113,
+   "eff_px": 9.46,
+   "rectH": 13,
+   "rectW": 100
+  },
+  {
+   "t": "container service \u00b7 prod",
+   "fs_units": 8.5,
+   "scale": 1.113,
+   "eff_px": 9.46,
+   "rectH": 13,
+   "rectW": 120
+  },
+  {
+   "t": "over-privileged role",
+   "fs_units": 8.5,
+   "scale": 1.113,
+   "eff_px": 9.46,
+   "rectH": 13,
+   "rectW": 100
+  },
+  {
+   "t": "CHOKE POINT",
+   "fs_units": 8.5,
+   "scale": 1.113,
+   "eff_px": 9.46,
+   "rectH": 13,
+   "rectW": 73
+  },
+  {
+   "t": "customer invoices",
+   "fs_units": 8.5,
+   "scale": 1.113,
+   "eff_px": 9.46,
+   "rectH": 13,
+   "rectW": 85
+  },
+  {
+   "t": "compute \u00b7 ci",
+   "fs_units": 8.5,
+   "scale": 1.113,
+   "eff_px": 9.46,
+   "rectH": 13,
+   "rectW": 60
+  },
+  {
+   "t": "dataset \u00b7 gcp",
+   "fs_units": 8.5,
+   "scale": 1.113,
+   "eff_px": 9.46,
+   "rectH": 13,
+   "rectW": 65
+  },
+  {
+   "t": "the open web",
+   "fs_units": 8,
+   "scale": 1.125,
+   "eff_px": 9,
+   "rectH": 11,
+   "rectW": 60
+  },
+  {
+   "t": "public app",
+   "fs_units": 8,
+   "scale": 1.125,
+   "eff_px": 9,
+   "rectH": 11,
+   "rectW": 50
+  },
+  {
+   "t": "ECS \u00b7 prod",
+   "fs_units": 8,
+   "scale": 1.125,
+   "eff_px": 9,
+   "rectH": 11,
+   "rectW": 50
+  },
+  {
+   "t": "choke point",
+   "fs_units": 8,
+   "scale": 1.125,
+   "eff_px": 9,
+   "rectH": 11,
+   "rectW": 55
+  },
+  {
+   "t": "CHOKE POINT",
+   "fs_units": 8.5,
+   "scale": 1.125,
+   "eff_px": 9.56,
+   "rectH": 13,
+   "rectW": 78
+  },
+  {
+   "t": "customer data",
+   "fs_units": 8,
+   "scale": 1.125,
+   "eff_px": 9,
+   "rectH": 11,
+   "rectW": 65
+  }
+ ],
+ "svg_/solutions/enterprise_desktop": [
+  {
+   "t": "in writing",
+   "fs_units": 8.5,
+   "scale": 1.215,
+   "eff_px": 10.33,
+   "rectH": 14,
+   "rectW": 65
+  },
+  {
+   "t": "01",
+   "fs_units": 9,
+   "scale": 1.215,
+   "eff_px": 10.94,
+   "rectH": 14,
+   "rectW": 17
+  },
+  {
+   "t": "read-only",
+   "fs_units": 8.5,
+   "scale": 1.215,
+   "eff_px": 10.33,
+   "rectH": 14,
+   "rectW": 59
+  },
+  {
+   "t": "02",
+   "fs_units": 9,
+   "scale": 1.215,
+   "eff_px": 10.94,
+   "rectH": 14,
+   "rectW": 17
+  },
+  {
+   "t": "live policy",
+   "fs_units": 8.5,
+   "scale": 1.215,
+   "eff_px": 10.33,
+   "rectH": 14,
+   "rectW": 72
+  },
+  {
+   "t": "03",
+   "fs_units": 9,
+   "scale": 1.215,
+   "eff_px": 10.94,
+   "rectH": 14,
+   "rectW": 17
+  },
+  {
+   "t": "ranked, multi-hop",
+   "fs_units": 8.5,
+   "scale": 1.215,
+   "eff_px": 10.33,
+   "rectH": 14,
+   "rectW": 111
+  },
+  {
+   "t": "04",
+   "fs_units": 9,
+   "scale": 1.215,
+   "eff_px": 10.94,
+   "rectH": 14,
+   "rectW": 17
+  },
+  {
+   "t": "verified hop by hop",
+   "fs_units": 8.5,
+   "scale": 1.215,
+   "eff_px": 10.33,
+   "rectH": 14,
+   "rectW": 124
+  },
+  {
+   "t": "05",
+   "fs_units": 9,
+   "scale": 1.215,
+   "eff_px": 10.94,
+   "rectH": 14,
+   "rectW": 17
+  },
+  {
+   "t": "in writing",
+   "fs_units": 8.5,
+   "scale": 0,
+   "eff_px": 0,
+   "rectH": 0,
+   "rectW": 0
+  },
+  {
+   "t": "01",
+   "fs_units": 9,
+   "scale": 0,
+   "eff_px": 0,
+   "rectH": 0,
+   "rectW": 0
+  },
+  {
+   "t": "read-only",
+   "fs_units": 8.5,
+   "scale": 0,
+   "eff_px": 0,
+   "rectH": 0,
+   "rectW": 0
+  },
+  {
+   "t": "02",
+   "fs_units": 9,
+   "scale": 0,
+   "eff_px": 0,
+   "rectH": 0,
+   "rectW": 0
+  },
+  {
+   "t": "live policy",
+   "fs_units": 8.5,
+   "scale": 0,
+   "eff_px": 0,
+   "rectH": 0,
+   "rectW": 0
+  },
+  {
+   "t": "03",
+   "fs_units": 9,
+   "scale": 0,
+   "eff_px": 0,
+   "rectH": 0,
+   "rectW": 0
+  },
+  {
+   "t": "ranked, multi-hop",
+   "fs_units": 8.5,
+   "scale": 0,
+   "eff_px": 0,
+   "rectH": 0,
+   "rectW": 0
+  },
+  {
+   "t": "04",
+   "fs_units": 9,
+   "scale": 0,
+   "eff_px": 0,
+   "rectH": 0,
+   "rectW": 0
+  },
+  {
+   "t": "verified hop by hop",
+   "fs_units": 8.5,
+   "scale": 0,
+   "eff_px": 0,
+   "rectH": 0,
+   "rectW": 0
+  },
+  {
+   "t": "05",
+   "fs_units": 9,
+   "scale": 0,
+   "eff_px": 0,
+   "rectH": 0,
+   "rectW": 0
+  }
+ ]
+}

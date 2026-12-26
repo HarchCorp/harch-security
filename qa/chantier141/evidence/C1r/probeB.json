@@ -1,0 +1,727 @@
+{
+ "B1_t0": {
+  "chips": [
+   {
+    "t": "01",
+    "x": 20,
+    "y": 528,
+    "w": 16,
+    "h": 19,
+    "fs": "12px",
+    "op": "1",
+    "vis": "visible",
+    "disp": "block",
+    "tr": "none",
+    "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors"
+   },
+   {
+    "t": "02",
+    "x": 76,
+    "y": 528,
+    "w": 16,
+    "h": 19,
+    "fs": "12px",
+    "op": "1",
+    "vis": "visible",
+    "disp": "block",
+    "tr": "none",
+    "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors"
+   },
+   {
+    "t": "03",
+    "x": 132,
+    "y": 528,
+    "w": 16,
+    "h": 19,
+    "fs": "12px",
+    "op": "1",
+    "vis": "visible",
+    "disp": "block",
+    "tr": "none",
+    "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors"
+   },
+   {
+    "t": "04",
+    "x": 188,
+    "y": 528,
+    "w": 16,
+    "h": 19,
+    "fs": "12px",
+    "op": "1",
+    "vis": "visible",
+    "disp": "block",
+    "tr": "none",
+    "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors"
+   },
+   {
+    "t": "05",
+    "x": 244,
+    "y": 528,
+    "w": 16,
+    "h": 19,
+    "fs": "12px",
+    "op": "1",
+    "vis": "visible",
+    "disp": "block",
+    "tr": "none",
+    "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors"
+   },
+   {
+    "t": "01",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "fs": "12px",
+    "op": "1",
+    "vis": "visible",
+    "disp": "block",
+    "tr": "none",
+    "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors"
+   }
+  ],
+  "paras": [],
+  "scrollY": 0
+ },
+ "B1_t1200": {
+  "chips": [
+   {
+    "t": "01",
+    "x": 20,
+    "y": 528,
+    "w": 16,
+    "h": 19,
+    "fs": "12px",
+    "op": "1",
+    "vis": "visible",
+    "disp": "block",
+    "tr": "none",
+    "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors"
+   },
+   {
+    "t": "02",
+    "x": 76,
+    "y": 528,
+    "w": 16,
+    "h": 19,
+    "fs": "12px",
+    "op": "1",
+    "vis": "visible",
+    "disp": "block",
+    "tr": "none",
+    "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors"
+   },
+   {
+    "t": "03",
+    "x": 132,
+    "y": 528,
+    "w": 16,
+    "h": 19,
+    "fs": "12px",
+    "op": "1",
+    "vis": "visible",
+    "disp": "block",
+    "tr": "none",
+    "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors"
+   },
+   {
+    "t": "04",
+    "x": 188,
+    "y": 528,
+    "w": 16,
+    "h": 19,
+    "fs": "12px",
+    "op": "1",
+    "vis": "visible",
+    "disp": "block",
+    "tr": "none",
+    "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors"
+   },
+   {
+    "t": "05",
+    "x": 244,
+    "y": 528,
+    "w": 16,
+    "h": 19,
+    "fs": "12px",
+    "op": "1",
+    "vis": "visible",
+    "disp": "block",
+    "tr": "none",
+    "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors"
+   },
+   {
+    "t": "01",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "fs": "12px",
+    "op": "1",
+    "vis": "visible",
+    "disp": "block",
+    "tr": "none",
+    "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors"
+   }
+  ],
+  "paras": [],
+  "scrollY": 0
+ },
+ "B1_scrolled400": {
+  "chips": [
+   {
+    "t": "01",
+    "x": 20,
+    "y": 528,
+    "w": 16,
+    "h": 19,
+    "fs": "12px",
+    "op": "1",
+    "vis": "visible",
+    "disp": "block",
+    "tr": "none",
+    "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors"
+   },
+   {
+    "t": "02",
+    "x": 76,
+    "y": 528,
+    "w": 16,
+    "h": 19,
+    "fs": "12px",
+    "op": "1",
+    "vis": "visible",
+    "disp": "block",
+    "tr": "none",
+    "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors"
+   },
+   {
+    "t": "03",
+    "x": 132,
+    "y": 528,
+    "w": 16,
+    "h": 19,
+    "fs": "12px",
+    "op": "1",
+    "vis": "visible",
+    "disp": "block",
+    "tr": "none",
+    "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors"
+   },
+   {
+    "t": "04",
+    "x": 188,
+    "y": 528,
+    "w": 16,
+    "h": 19,
+    "fs": "12px",
+    "op": "1",
+    "vis": "visible",
+    "disp": "block",
+    "tr": "none",
+    "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors"
+   },
+   {
+    "t": "05",
+    "x": 244,
+    "y": 528,
+    "w": 16,
+    "h": 19,
+    "fs": "12px",
+    "op": "1",
+    "vis": "visible",
+    "disp": "block",
+    "tr": "none",
+    "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors"
+   },
+   {
+    "t": "01",
+    "x": 0,
+    "y": 400,
+    "w": 0,
+    "h": 0,
+    "fs": "12px",
+    "op": "1",
+    "vis": "visible",
+    "disp": "block",
+    "tr": "none",
+    "cls": "font-mono text-[0.75rem] tracking-[0.08em] transition-colors"
+   }
+  ],
+  "paras": [],
+  "scrollY": 400
+ },
+ "B2_diff": [
+  {
+   "rowCls": "font-mono text-[0.6875rem] leading-[2]",
+   "y": 4678,
+   "leaves": [
+    {
+     "t": "src/routes/invoices.ts",
+     "x": 30,
+     "x2": 360,
+     "y": 4678,
+     "w": 329,
+     "disp": "block",
+     "pos": "static",
+     "cls": "px-4 py-1.5 border-y border-nline bg-night t"
+    },
+    {
+     "t": "40",
+     "x": 46,
+     "x2": 74,
+     "y": 4712,
+     "w": 28,
+     "disp": "inline-block",
+     "pos": "static",
+     "cls": "inline-block w-7 text-right mr-3 select-none"
+    },
+    {
+     "t": "export async function getI",
+     "x": 46,
+     "x2": 233,
+     "y": 4716,
+     "w": 187,
+     "disp": "inline",
+     "pos": "static",
+     "cls": "text-cream-2"
+    },
+    {
+     "t": "41",
+     "x": 46,
+     "x2": 74,
+     "y": 4756,
+     "w": 28,
+     "disp": "inline-block",
+     "pos": "static",
+     "cls": "inline-block w-7 text-right mr-3 select-none"
+    },
+    {
+     "t": "const invoice = await db.i",
+     "x": 46,
+     "x2": 240,
+     "y": 4760,
+     "w": 194,
+     "disp": "inline",
+     "pos": "static",
+     "cls": "text-cream-2"
+    },
+    {
+     "t": "42",
+     "x": 46,
+     "x2": 74,
+     "y": 4800,
+     "w": 28,
+     "disp": "inline-block",
+     "pos": "static",
+     "cls": "inline-block w-7 text-right mr-3 select-none"
+    },
+    {
+     "t": "-     where: { id: req.par",
+     "x": 86,
+     "x2": 310,
+     "y": 4804,
+     "w": 223,
+     "disp": "inline",
+     "pos": "static",
+     "cls": ""
+    },
+    {
+     "t": "42",
+     "x": 46,
+     "x2": 74,
+     "y": 4822,
+     "w": 28,
+     "disp": "inline-block",
+     "pos": "static",
+     "cls": "inline-block w-7 text-right mr-3 select-none"
+    },
+    {
+     "t": "+     where: { id: req.par",
+     "x": 46,
+     "x2": 338,
+     "y": 4826,
+     "w": 291,
+     "disp": "inline",
+     "pos": "static",
+     "cls": ""
+    },
+    {
+     "t": "43",
+     "x": 46,
+     "x2": 74,
+     "y": 4866,
+     "w": 28,
+     "disp": "inline-block",
+     "pos": "static",
+     "cls": "inline-block w-7 text-right mr-3 select-none"
+    },
+    {
+     "t": ")",
+     "x": 86,
+     "x2": 100,
+     "y": 4870,
+     "w": 14,
+     "disp": "inline",
+     "pos": "static",
+     "cls": "text-cream-2"
+    }
+   ]
+  },
+  {
+   "rowCls": "px-4 text-cream-3/60",
+   "y": 4712,
+   "leaves": [
+    {
+     "t": "40",
+     "x": 46,
+     "x2": 74,
+     "y": 4712,
+     "w": 28,
+     "disp": "inline-block",
+     "pos": "static",
+     "cls": "inline-block w-7 text-right mr-3 select-none"
+    },
+    {
+     "t": "export async function getI",
+     "x": 46,
+     "x2": 233,
+     "y": 4716,
+     "w": 187,
+     "disp": "inline",
+     "pos": "static",
+     "cls": "text-cream-2"
+    }
+   ]
+  },
+  {
+   "rowCls": "px-4 text-cream-3/60",
+   "y": 4756,
+   "leaves": [
+    {
+     "t": "41",
+     "x": 46,
+     "x2": 74,
+     "y": 4756,
+     "w": 28,
+     "disp": "inline-block",
+     "pos": "static",
+     "cls": "inline-block w-7 text-right mr-3 select-none"
+    },
+    {
+     "t": "const invoice = await db.i",
+     "x": 46,
+     "x2": 240,
+     "y": 4760,
+     "w": 194,
+     "disp": "inline",
+     "pos": "static",
+     "cls": "text-cream-2"
+    }
+   ]
+  }
+ ],
+ "B2_shot_err": "'coroutine' object has no attribute 'screenshot'",
+ "B3_faq": {
+  "structure": [
+   {
+    "open": false,
+    "y": 821,
+    "h": 48,
+    "summary": "07 sections+",
+    "cls": "lg:hidden border border-hairline bg-paper px-4 py-"
+   },
+   {
+    "open": false,
+    "y": 15957,
+    "h": 87,
+    "summary": "01Is AI pentesting the same as vulnerabi",
+    "cls": "hairline-b group"
+   },
+   {
+    "open": false,
+    "y": 16045,
+    "h": 60,
+    "summary": "02Can it replace human pentesters?",
+    "cls": "hairline-b group"
+   },
+   {
+    "open": false,
+    "y": 16105,
+    "h": 87,
+    "summary": "03Does running an AI pentest put my data",
+    "cls": "hairline-b group"
+   },
+   {
+    "open": false,
+    "y": 16192,
+    "h": 87,
+    "summary": "04What is the difference between AI pent",
+    "cls": "hairline-b group"
+   }
+  ],
+  "answers": [
+   {
+    "t": "No. A scanner matches known si",
+    "y": 16044,
+    "h": 183,
+    "op": "1",
+    "vis": "visible",
+    "disp": "block",
+    "pos": "static",
+    "z": "auto",
+    "cls": "pb-5 !my-0 pl-8 text-small"
+   },
+   {
+    "t": "It replaces human hours on the",
+    "y": 16104,
+    "h": 183,
+    "op": "1",
+    "vis": "visible",
+    "disp": "block",
+    "pos": "static",
+    "z": "auto",
+    "cls": "pb-5 !my-0 pl-8 text-small"
+   },
+   {
+    "t": "Any pentest touches data \u2014 tha",
+    "y": 16191,
+    "h": 160,
+    "op": "1",
+    "vis": "visible",
+    "disp": "block",
+    "pos": "static",
+    "z": "auto",
+    "cls": "pb-5 !my-0 pl-8 text-small"
+   }
+  ]
+ },
+ "B3_shot_err": "'coroutine' object has no attribute 'screenshot'",
+ "B4_drawer": [
+  {
+   "t": "Writing",
+   "x": 20,
+   "y": -8,
+   "w": 350,
+   "h": 39,
+   "chain": [
+    {
+     "tag": "A",
+     "cls": "block text-[1.0625rem] text-ink-2 py-1.5",
+     "disp": "block",
+     "vis": "visible",
+     "op": "1",
+     "pos": "static",
+     "tr": "none",
+     "clip": "none",
+     "peer": "auto"
+    },
+    {
+     "tag": "LI",
+     "cls": "",
+     "disp": "list-item",
+     "vis": "visible",
+     "op": "1",
+     "pos": "static",
+     "tr": "none",
+     "clip": "none",
+     "peer": "auto"
+    },
+    {
+     "tag": "UL",
+     "cls": "",
+     "disp": "block",
+     "vis": "visible",
+     "op": "1",
+     "pos": "static",
+     "tr": "none",
+     "clip": "none",
+     "peer": "auto"
+    },
+    {
+     "tag": "DIV",
+     "cls": "hairline-b py-4",
+     "disp": "block",
+     "vis": "visible",
+     "op": "1",
+     "pos": "static",
+     "tr": "none",
+     "clip": "none",
+     "peer": "auto"
+    },
+    {
+     "tag": "DIV",
+     "cls": "container-h pt-[84px] pb-10 h-full overflow-",
+     "disp": "block",
+     "vis": "visible",
+     "op": "1",
+     "pos": "static",
+     "tr": "none",
+     "clip": "none",
+     "peer": "auto"
+    },
+    {
+     "tag": "DIV",
+     "cls": "lg:hidden fixed inset-0 top-0 z-40 bg-paper ",
+     "disp": "block",
+     "vis": "visible",
+     "op": "1",
+     "pos": "fixed",
+     "tr": "none",
+     "clip": "none",
+     "peer": "auto"
+    }
+   ]
+  },
+  {
+   "t": "Field guides",
+   "x": 20,
+   "y": 32,
+   "w": 350,
+   "h": 39,
+   "chain": [
+    {
+     "tag": "A",
+     "cls": "block text-[1.0625rem] text-ink-2 py-1.5",
+     "disp": "block",
+     "vis": "visible",
+     "op": "1",
+     "pos": "static",
+     "tr": "none",
+     "clip": "none",
+     "peer": "auto"
+    },
+    {
+     "tag": "LI",
+     "cls": "",
+     "disp": "list-item",
+     "vis": "visible",
+     "op": "1",
+     "pos": "static",
+     "tr": "none",
+     "clip": "none",
+     "peer": "auto"
+    },
+    {
+     "tag": "UL",
+     "cls": "",
+     "disp": "block",
+     "vis": "visible",
+     "op": "1",
+     "pos": "static",
+     "tr": "none",
+     "clip": "none",
+     "peer": "auto"
+    },
+    {
+     "tag": "DIV",
+     "cls": "hairline-b py-4",
+     "disp": "block",
+     "vis": "visible",
+     "op": "1",
+     "pos": "static",
+     "tr": "none",
+     "clip": "none",
+     "peer": "auto"
+    },
+    {
+     "tag": "DIV",
+     "cls": "container-h pt-[84px] pb-10 h-full overflow-",
+     "disp": "block",
+     "vis": "visible",
+     "op": "1",
+     "pos": "static",
+     "tr": "none",
+     "clip": "none",
+     "peer": "auto"
+    },
+    {
+     "tag": "DIV",
+     "cls": "lg:hidden fixed inset-0 top-0 z-40 bg-paper ",
+     "disp": "block",
+     "vis": "visible",
+     "op": "1",
+     "pos": "fixed",
+     "tr": "none",
+     "clip": "none",
+     "peer": "auto"
+    }
+   ]
+  },
+  {
+   "t": "About",
+   "x": 20,
+   "y": 110,
+   "w": 350,
+   "h": 39,
+   "chain": [
+    {
+     "tag": "A",
+     "cls": "block text-[1.0625rem] text-ink-2 py-1.5",
+     "disp": "block",
+     "vis": "visible",
+     "op": "1",
+     "pos": "static",
+     "tr": "none",
+     "clip": "none",
+     "peer": "auto"
+    },
+    {
+     "tag": "LI",
+     "cls": "",
+     "disp": "list-item",
+     "vis": "visible",
+     "op": "1",
+     "pos": "static",
+     "tr": "none",
+     "clip": "none",
+     "peer": "auto"
+    },
+    {
+     "tag": "UL",
+     "cls": "",
+     "disp": "block",
+     "vis": "visible",
+     "op": "1",
+     "pos": "static",
+     "tr": "none",
+     "clip": "none",
+     "peer": "auto"
+    },
+    {
+     "tag": "DIV",
+     "cls": "hairline-b py-4",
+     "disp": "block",
+     "vis": "visible",
+     "op": "1",
+     "pos": "static",
+     "tr": "none",
+     "clip": "none",
+     "peer": "auto"
+    },
+    {
+     "tag": "DIV",
+     "cls": "container-h pt-[84px] pb-10 h-full overflow-",
+     "disp": "block",
+     "vis": "visible",
+     "op": "1",
+     "pos": "static",
+     "tr": "none",
+     "clip": "none",
+     "peer": "auto"
+    },
+    {
+     "tag": "DIV",
+     "cls": "lg:hidden fixed inset-0 top-0 z-40 bg-paper ",
+     "disp": "block",
+     "vis": "visible",
+     "op": "1",
+     "pos": "fixed",
+     "tr": "none",
+     "clip": "none",
+     "peer": "auto"
+    }
+   ]
+  }
+ ]
+}

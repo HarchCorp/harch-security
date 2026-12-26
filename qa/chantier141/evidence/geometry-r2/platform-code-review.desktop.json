@@ -1,0 +1,1001 @@
+{
+ "route": "/platform/code-review",
+ "viewport": "desktop",
+ "status": 200,
+ "issues": [
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Black-box pentest",
+   "dx": -114,
+   "dy": 34
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "White-box analysis",
+   "dx": -114,
+   "dy": 34
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Cloud attack paths",
+   "dx": -114,
+   "dy": 34
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "FIELD GUIDE / OPERATING ",
+   "dx": -37,
+   "dy": 108
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "FIELD GUIDE / METHODOLOG",
+   "dx": -37,
+   "dy": 108
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "NOTES FROM THE LAB / SUP",
+   "dx": -45,
+   "dy": 108
+  },
+  {
+   "kind": "font-too-small",
+   "text": "12",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "merge held",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "bot",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Review changes",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "All commits \u2304",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Filter files",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "src",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "routes",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "invoices.ts",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "+6",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "invoices.test.ts",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "+12",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "middleware",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "package.json",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "+1",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "src/routes/invoices.ts",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "\u22120",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "@@ -0,0 +1,6 @@ export async f",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "high",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Commit suggestion",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Open the finding",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Add to batch",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "\u2192 evidence linked: finding 001",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "PR opened",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "#491",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Agent reads",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "diff + context",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Flaw proven",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "session replay",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Fix pushed",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "line comment",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Retest",
+   "fs": 9
+  },
+  {
+   "kind": "font-too-small",
+   "text": "gate decides",
+   "fs": 8
+  },
+  {
+   "kind": "font-too-small",
+   "text": "Illustrative \u2014 Meridian is a f",
+   "fs": 8
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "Explore\u2192",
+   "rect": [
+    454,
+    2886,
+    105,
+    20
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "\u2192",
+   "rect": [
+    454,
+    2886,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "The review is designed for GitHub first ",
+   "b": "Yes \u2014 with a written reason, attached to",
+   "rect": [
+    606,
+    7661,
+    672,
+    29
+   ]
+  },
+  {
+   "kind": "text-overlap-text",
+   "a": "Yes \u2014 with a written reason, attached to",
+   "b": "No. Signature SAST compares your code ag",
+   "rect": [
+    606,
+    7729,
+    672,
+    29
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    120,
+    7213,
+    127,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "Continuous security, proven by",
+   "rect": [
+    120,
+    7213,
+    102,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security \u2014 home",
+   "b": "The annual pentest made sense ",
+   "rect": [
+    120,
+    7213,
+    102,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    120,
+    7213,
+    127,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    120,
+    7213,
+    102,
+    26
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "Continuous security, proven by",
+   "rect": [
+    120,
+    7213,
+    102,
+    9
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Harch Security",
+   "b": "The annual pentest made sense ",
+   "rect": [
+    120,
+    7213,
+    102,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    123,
+    7216,
+    19,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    123,
+    7216,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    138,
+    7216,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    123,
+    7224,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    131,
+    7224,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    138,
+    7224,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    123,
+    7231,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "circle",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    138,
+    7231,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    156,
+    7221,
+    90,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    156,
+    7221,
+    36,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    156,
+    7221,
+    8,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    166,
+    7224,
+    6,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    178,
+    7224,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    186,
+    7221,
+    6,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "g",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    194,
+    7221,
+    52,
+    13
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    194,
+    7221,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    203,
+    7224,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    211,
+    7224,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    219,
+    7224,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    234,
+    7222,
+    5,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "path",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    239,
+    7224,
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    454,
+    7206,
+    55,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "FIELD GUIDE / OPERATING MODELC",
+   "rect": [
+    454,
+    7206,
+    30,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "Continuous security, proven by",
+   "rect": [
+    454,
+    7206,
+    30,
+    16
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "The annual pentest made sense ",
+   "rect": [
+    454,
+    7206,
+    30,
+    14
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "FIELD GUIDE / METHODOLOGYAI pe",
+   "rect": [
+    454,
+    7206,
+    42,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "FIELD GUIDE / METHODOLOGYAI pe",
+   "rect": [
+    454,
+    7206,
+    17,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "AI penetration testing, withou",
+   "rect": [
+    454,
+    7206,
+    17,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "FIELD GUIDE / METHODOLOGYAI pe",
+   "rect": [
+    544,
+    7223,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "FIELD GUIDE / METHODOLOGYAI pe",
+   "rect": [
+    571,
+    7206,
+    121,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Solutions",
+   "b": "AI penetration testing, withou",
+   "rect": [
+    571,
+    7206,
+    121,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "FIELD GUIDE / METHODOLOGYAI pe",
+   "rect": [
+    669,
+    7223,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "AI penetration testing, withou",
+   "rect": [
+    669,
+    7223,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "FIELD GUIDE / METHODOLOGYAI pe",
+   "rect": [
+    696,
+    7206,
+    113,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Research",
+   "b": "AI penetration testing, withou",
+   "rect": [
+    696,
+    7206,
+    113,
+    39
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "FIELD GUIDE / METHODOLOGYAI pe",
+   "rect": [
+    785,
+    7223,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "svg",
+   "b": "AI penetration testing, withou",
+   "rect": [
+    785,
+    7223,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    1016,
+    7216,
+    123,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "Dependency confusion: when you",
+   "rect": [
+    1016,
+    7216,
+    123,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    1151,
+    7205,
+    169,
+    41
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "Dependency confusion: when you",
+   "rect": [
+    1151,
+    7205,
+    144,
+    40
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    1168,
+    7216,
+    116,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access",
+   "b": "Dependency confusion: when you",
+   "rect": [
+    1168,
+    7216,
+    116,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request access",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    1168,
+    7218,
+    116,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request access",
+   "b": "Dependency confusion: when you",
+   "rect": [
+    1168,
+    7218,
+    116,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "\u2192",
+   "b": "NOTES FROM THE LAB / SUPPLY CH",
+   "rect": [
+    1294,
+    7216,
+    9,
+    19
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "No. Signature SAST compares your cod",
+   "decor": "svg",
+   "rect": [
+    606,
+    7798,
+    672,
+    20
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Not in next quarter's audit.",
+   "decor": "canvas",
+   "rect": [
+    414,
+    8097,
+    613,
+    62
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Pilot cohort 01 opens early 2027 \u2014 m",
+   "decor": "canvas",
+   "rect": [
+    432,
+    8175,
+    576,
+    54
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Pilot cohort 01 \u2014 early 2027 \u00b7 read-",
+   "decor": "canvas",
+   "rect": [
+    120,
+    8350,
+    1200,
+    16
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "View the report",
+   "b": "Read the writing \u2192",
+   "rect": [
+    1016,
+    8656,
+    123,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "Read the writing \u2192",
+   "rect": [
+    1151,
+    8645,
+    36,
+    37
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "\u2192",
+   "rect": [
+    1151,
+    8645,
+    9,
+    21
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access\u2192",
+   "b": "RSS feed",
+   "rect": [
+    1151,
+    8645,
+    121,
+    37
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access",
+   "b": "Read the writing \u2192",
+   "rect": [
+    1168,
+    8656,
+    19,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request accessRequest access",
+   "b": "RSS feed",
+   "rect": [
+    1168,
+    8656,
+    86,
+    19
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request access",
+   "b": "Read the writing \u2192",
+   "rect": [
+    1168,
+    8658,
+    19,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Request access",
+   "b": "RSS feed",
+   "rect": [
+    1168,
+    8658,
+    86,
+    15
+   ]
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "\u2192",
+   "b": "RSS feed",
+   "rect": [
+    1294,
+    8656,
+    9,
+    19
+   ]
+  }
+ ]
+}

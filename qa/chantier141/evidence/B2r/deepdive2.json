@@ -1,0 +1,171 @@
+{
+ "L1_enter_url_after_300ms": "https://harchsecurity.tech/platform",
+ "L1_menu_open_at_300ms": {
+  "open": false
+ },
+ "L1_enter_url_after_1500ms": "https://harchsecurity.tech/platform",
+ "L1_menu_open_at_1500ms": {
+  "open": false
+ },
+ "L2_first_hover": [
+  {
+   "run": 1,
+   "open": true,
+   "group": "Platform"
+  },
+  {
+   "run": 2,
+   "open": true,
+   "group": "Platform"
+  },
+  {
+   "run": 3,
+   "open": true,
+   "group": "Platform"
+  },
+  {
+   "run": 4,
+   "open": true,
+   "group": "Platform"
+  }
+ ],
+ "L6_show_more": {
+  "found": 1,
+  "before": "false",
+  "after": "true|\u2212 hide",
+  "extra_run_visible": true
+ },
+ "L3_pw_click": "Locator.click: Timeout 4000ms exceeded.\nCall log:\n  - waiting for locator(\"[role=tab]\").first\n    - locator resolved to <button role=\"tab\" tabindex=\"0\" class=\"mtab\" type=\"button\" id=\"mt-report\" aria-selected=\"true\" aria-controls=\"mp-report\">\u2026</button>\n  - attempting click action\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div class=\"is-in\" data-reveal=\"\">\u2026</div> from <div class=\"relative z-10 grid gap-8 lg:max-w-[52%] lg:pt-2\">\u2026</div> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    - waiting for element to be visible, enab",
+ "L3_geometry": {
+  "tabRects": [
+   {
+    "t": "Report3",
+    "x": 601,
+    "y": 432,
+    "w": 85,
+    "h": 35
+   },
+   {
+    "t": "Trace",
+    "x": 688,
+    "y": 432,
+    "w": 66,
+    "h": 35
+   }
+  ],
+  "overlays": [
+   {
+    "cls": "lg:absolute lg:top-[390px] lg:left-[40%] lg:right-[-5rem] z-",
+    "x": 592,
+    "y": 390,
+    "w": 848,
+    "h": 473,
+    "pe": "auto",
+    "pos": "absolute",
+    "text": "meridian/payments-apimain completed \u00b7 28"
+   },
+   {
+    "cls": "is-in",
+    "x": 120,
+    "y": 56,
+    "w": 624,
+    "h": 187,
+    "pe": "auto",
+    "pos": "static",
+    "text": "Your code, readlike an attacker."
+   },
+   {
+    "cls": "is-in",
+    "x": 120,
+    "y": 263,
+    "w": 624,
+    "h": 82,
+    "pe": "auto",
+    "pos": "static",
+    "text": "The agent reads your repository like an "
+   },
+   {
+    "cls": "is-in",
+    "x": 120,
+    "y": 369,
+    "w": 624,
+    "h": 56,
+    "pe": "auto",
+    "pos": "static",
+    "text": "Request accessSee how it works"
+   },
+   {
+    "cls": "is-in",
+    "x": 120,
+    "y": 445,
+    "w": 624,
+    "h": 52,
+    "pe": "auto",
+    "pos": "static",
+    "text": "Next \u2014 cohort 01 \u2014 code-path correlation"
+   },
+   {
+    "cls": "max-w-3xl mb-12 is-in",
+    "x": 120,
+    "y": 1231,
+    "w": 768,
+    "h": 216,
+    "pe": "auto",
+    "pos": "static",
+    "text": "The read \u2014 route to lineOne scan,traced "
+   }
+  ],
+  "topAtTab0Center": {
+   "tag": "div",
+   "cls": "is-in",
+   "text": "Next \u2014 cohort 01 \u2014 code-path correlation"
+  }
+ },
+ "L3_mouse_click_trace": {
+  "before_sel": "false",
+  "after_sel": "false",
+  "content_changed": false
+ },
+ "L4_whitebox_solution": {
+  "before": "false",
+  "after": "true"
+ },
+ "L4_hiw_solution": {
+  "before": "false",
+  "after": "true",
+  "panel_changed": true,
+  "all_tabs": [
+   {
+    "t": "Solution",
+    "s": "true"
+   },
+   {
+    "t": "Reproduction",
+    "s": "false"
+   },
+   {
+    "t": "Network reques",
+    "s": "false"
+   },
+   {
+    "t": "Analysis",
+    "s": "false"
+   }
+  ]
+ },
+ "L5_wizard": {
+  "dom": {
+   "nBtns": 3,
+   "sectionText": "The attack run.\n\nThen it attacks \u2014 like a user first, then past the user. Every candidate is replayed end to end inside the harness; the one that survives becomes a case file: severity, a reproduction a human can follow step by step, and the proof attached.\n\nEXPLORE\n\u2192\n8.2\n\nFINDING 001 \u00b7 CHECKOUT-WEB",
+   "stepText": null
+  },
+  "step_states": [
+   null,
+   null,
+   null,
+   null,
+   "clickerr Locator.click: Timeout 4000ms exceeded.\nCall log:\n  - waitin"
+  ],
+  "back_after_next": null
+ }
+}

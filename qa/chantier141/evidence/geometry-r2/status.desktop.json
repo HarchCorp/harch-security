@@ -1,0 +1,80 @@
+{
+ "route": "/status",
+ "viewport": "desktop",
+ "status": 200,
+ "issues": [
+  {
+   "kind": "text-overlap-text",
+   "a": "not roadmap",
+   "b": "theater.",
+   "rect": [
+    120,
+    336,
+    222,
+    14
+   ]
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Platform",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Solutions",
+   "dx": 42,
+   "dy": 0
+  },
+  {
+   "kind": "icon-offcenter",
+   "host": "Research",
+   "dx": 38,
+   "dy": 0
+  },
+  {
+   "kind": "interactive-overlap",
+   "a": "Platform",
+   "b": "Read the letter\u2192",
+   "rect": [
+    454,
+    729,
+    109,
+    8
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Every line of it.",
+   "decor": "canvas",
+   "rect": [
+    551,
+    3016,
+    337,
+    62
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "If what we ship in 2027 doesn't matc",
+   "decor": "canvas",
+   "rect": [
+    432,
+    3094,
+    576,
+    54
+   ]
+  },
+  {
+   "kind": "text-over-decor",
+   "text": "Pilot cohort 01 \u2014 early 2027 \u00b7 read-",
+   "decor": "canvas",
+   "rect": [
+    120,
+    3269,
+    1200,
+    16
+   ]
+  }
+ ]
+}

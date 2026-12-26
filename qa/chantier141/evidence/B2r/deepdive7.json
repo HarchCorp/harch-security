@@ -1,0 +1,111 @@
+{
+ "H_report": {
+  "initial": {
+   "nTabs": 13,
+   "firstTabText": "F-001/api/v1/orders/:id",
+   "activeTab": "F-001/api/v1/orders/:id",
+   "secHead": "HARCH-041\nMeridian Commerce \u00b7 run 041 \u2192 061 \u00b7 day 68\nILLUSTRATIVE\nCOPY AS JSON\nPRINT\n\nCONTENTS\n\n01 Executive summary\n02 Coverage & scope\n03 Findings\n0"
+  },
+  "before_click": {
+   "nTabs": 13,
+   "firstTabText": "F-001/api/v1/orders/:id",
+   "activeTab": "F-001/api/v1/orders/:id",
+   "secHead": "HARCH-041\nMeridian Commerce \u00b7 run 041 \u2192 061 \u00b7 day 68\nILLUSTRATIVE\nCOPY AS JSON\nPRINT\n\nCONTENTS\n\n01 Executive summary\n02 Coverage & scope\n03 Findings\n0"
+  },
+  "after_next": {
+   "nTabs": 13,
+   "firstTabText": "F-001/api/v1/orders/:id",
+   "activeTab": "F-002s3://meridian-exports",
+   "secHead": "HARCH-041\nMeridian Commerce \u00b7 run 041 \u2192 061 \u00b7 day 68\nILLUSTRATIVE\nCOPY AS JSON\nPRINT\n\nCONTENTS\n\n01 Executive summary\n02 Coverage & scope\n03 Findings\n0"
+  },
+  "after_prev": {
+   "nTabs": 13,
+   "firstTabText": "F-001/api/v1/orders/:id",
+   "activeTab": "F-001/api/v1/orders/:id",
+   "secHead": "HARCH-041\nMeridian Commerce \u00b7 run 041 \u2192 061 \u00b7 day 68\nILLUSTRATIVE\nCOPY AS JSON\nPRINT\n\nCONTENTS\n\n01 Executive summary\n02 Coverage & scope\n03 Findings\n0"
+  }
+ },
+ "I_walk": {
+  "before": {
+   "len": 3037,
+   "txt": "THE RUN \u2014 END TO END\n\nWalk one run,\nstop by stop.\n\nFrom the first probe to the replayable proof \u2014 three stops through the run as the harness records it.\n\nIN THE LAB \u2014 FIRST CAPABILITY\nEVERY WINDOW BELOW ILLUSTRATES THE DESIGN \u2014 MERIDIAN IS A FICTIONAL TARGET\n\nTHE TOUR\n\n01MAP THE SURFACE\n02THE ATTACK RUN\n03PROOF, REPLAYABLE\nMap the surface.\n\nBefore anything is attacked, it is enumerated. The agent resolves the scope you authorized in writing, walks the real routes \u2014 signup, reset, checkout \u2014 and counts every endpoint it can reach. Nothing destructive leaves the harness.\n\nEXPLORE\n\u2192\nHARCH SURFACE \u2014 MERIDIAN \u00b7 RUN 041\n\n\u25b8 harch surface map --target meridian.shop\n\nresolving scope\u2026 03 hosts authori"
+  },
+  "step_buttons": [
+   {
+    "idx": 1,
+    "t": "01Map the surface"
+   },
+   {
+    "idx": 2,
+    "t": "02The attack run"
+   },
+   {
+    "idx": 3,
+    "t": "03Proof, replayable"
+   }
+  ],
+  "after_click_02": {
+   "len": 3037,
+   "txt": "THE RUN \u2014 END TO END\n\nWalk one run,\nstop by stop.\n\nFrom the first probe to the replayable proof \u2014 three stops through the run as the harness records it.\n\nIN THE LAB \u2014 FIRST CAPABILITY\nEVERY WINDOW BELOW ILLUSTRATES THE DESIGN \u2014 MERIDIAN IS A FICTIONAL TARGET\n\nTHE TOUR\n\n01MAP THE SURFACE\n02THE ATTACK RUN\n03PROOF, REPLAYABLE\nMap the surface.\n\nBefore anything is attacked, it is enumerated. The agent resolves the scope you authorized in writing, walks the real routes \u2014 signup, reset, checkout \u2014 and counts every endpoint it can reach. Nothing destructive leaves the harness.\n\nEXPLORE\n\u2192\nHARCH SURFACE \u2014 MERIDIAN \u00b7 RUN 041\n\n\u25b8 harch surface map --target meridian.shop\n\nresolving scope\u2026 03 hosts authori"
+  },
+  "step_states": [
+   {
+    "t": "01Map the surface",
+    "cls": "w-full text-left whitespace-nowrap border-l-2 pl-3 pr-4 py-2 font-mono",
+    "ariaCurrent": null
+   },
+   {
+    "t": "02The attack run",
+    "cls": "w-full text-left whitespace-nowrap border-l-2 pl-3 pr-4 py-2 font-mono",
+    "ariaCurrent": "true"
+   },
+   {
+    "t": "03Proof, replayable",
+    "cls": "w-full text-left whitespace-nowrap border-l-2 pl-3 pr-4 py-2 font-mono",
+    "ariaCurrent": null
+   }
+  ]
+ },
+ "J_wizard": {
+  "panel0": {
+   "hostCls": "night relative rounded-[4px] border border-nline bg-night-2 ",
+   "txt": "New run \u00b7 meridian\n\nstep 1 / 4\nTARGET\nACCESS\nRULES\nCHECK\n\nWhat should Harch test?\n\nPick from the verified domains \u2014 what Harch knows going in decides how it attacks.\n\ncheckout.meridian.shop\nswept today\ntested 2h ago\napi.meridian.shop\nswept once\ntested 1d ago\nstaging.meridian.shop\nimport summary\nnever tested\ninternal.meridian.shop\nout of scope\nnot authorized\n\n01 host in scope\n\n\u2190 BACK\nNEXT: ACCESS \u2192\n\nILLUSTRATIVE \u2014 MERIDIAN IS A FICTIONAL TARGET",
+   "rect": [
+    676,
+    2686,
+    644,
+    463
+   ]
+  },
+  "panel_after_next1": {
+   "hostCls": "grid lg:grid-cols-[1fr_1.25fr] gap-10 items-start",
+   "txt": "01\n\nTarget\n\nList the hosts in scope \u2014 production, staging or both.\n\n02\n\nAccess\n\nStaging credentials stay vaulted; production runs are credential-free by default.\n\n03\n\nRules\n\nRate ceilings, forbidden actions and stop conditions \u2014 enforced by the run harness, not a policy PDF.\n\n04\n\nCheck\n\nAuthorization is confirmed in writing before the first probe fires.\n\nWALK THE WIZARD ON THE RIGHT \u2014 THE SAME FOUR GATES, OPERABLE.\n\nNew run \u00b7 meridian\n\nstep 2 / 4\nTARGET\nACCESS\nRULES\nCHECK\n\nHow does the agent sig",
+   "rect": [
+    120,
+    19,
+    1200,
+    585
+   ]
+  },
+  "panel_after_next2": {
+   "hostCls": "grid lg:grid-cols-[1fr_1.25fr] gap-10 items-start",
+   "txt": "01\n\nTarget\n\nList the hosts in scope \u2014 production, staging or both.\n\n02\n\nAccess\n\nStaging credentials stay vaulted; production runs are credential-free by default.\n\n03\n\nRules\n\nRate ceilings, forbidden actions and stop conditions \u2014 enforced by the run harness, not a policy PDF.\n\n04\n\nCheck\n\nAuthorization is confirmed in writing before the first probe fires.\n\nWALK THE WIZARD ON THE RIGHT \u2014 THE SAME FOUR GATES, OPERABLE.\n\nNew run \u00b7 meridian\n\nstep 3 / 4\nTARGET\nACCESS\nRULES\nCHECK\n\nDraw the box the harne",
+   "rect": [
+    120,
+    19,
+    1200,
+    585
+   ]
+  },
+  "panel_after_back": {
+   "hostCls": "grid lg:grid-cols-[1fr_1.25fr] gap-10 items-start",
+   "txt": "01\n\nTarget\n\nList the hosts in scope \u2014 production, staging or both.\n\n02\n\nAccess\n\nStaging credentials stay vaulted; production runs are credential-free by default.\n\n03\n\nRules\n\nRate ceilings, forbidden actions and stop conditions \u2014 enforced by the run harness, not a policy PDF.\n\n04\n\nCheck\n\nAuthorization is confirmed in writing before the first probe fires.\n\nWALK THE WIZARD ON THE RIGHT \u2014 THE SAME FOUR GATES, OPERABLE.\n\nNew run \u00b7 meridian\n\nstep 2 / 4\nTARGET\nACCESS\nRULES\nCHECK\n\nHow does the agent sig",
+   "rect": [
+    120,
+    19,
+    1200,
+    585
+   ]
+  }
+ }
+}
