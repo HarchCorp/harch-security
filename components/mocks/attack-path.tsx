@@ -92,7 +92,7 @@ function Desktop() {
                 <text x={c.x} y={54} textAnchor="middle" fontSize="10" fill="var(--color-cream-2)" fontFamily="var(--font-mono)" className="arm-rise" style={armStyle(i)}>
                   {c.label}
                 </text>
-                <text x={c.x} y={H - 8} textAnchor="middle" fontSize="8" fill="var(--color-cream-3)" fontFamily="var(--font-mono)" className="arm-rise" style={armStyle(i)}>
+                <text x={c.x} y={H - 8} textAnchor="middle" fontSize="9" fill="var(--color-cream-3)" fontFamily="var(--font-mono)" className="arm-rise" style={armStyle(i)}>
                   {c.note}
                 </text>
               </g>
@@ -148,11 +148,11 @@ function Desktop() {
                   <text x={P[k].x} y={P[k].y - 1} textAnchor="middle" fontSize="10" fill="var(--color-cream)" fontFamily="var(--font-mono)" className="arm-lit" style={armStyle(i + 4)}>
                     {LABEL[k]}
                   </text>
-                  <text x={P[k].x} y={P[k].y + 11} textAnchor="middle" fontSize="8.5" fill={isRole ? "var(--color-warn-n)" : isData ? "var(--color-err-n)" : "var(--color-cream-3)"} fontFamily="var(--font-mono)" className="arm-lit" style={armStyle(i + 4)}>
+                  <text x={P[k].x} y={P[k].y + 11} textAnchor="middle" fontSize="9" fill={isRole ? "var(--color-warn-n)" : isData ? "var(--color-err-n)" : "var(--color-cream-3)"} fontFamily="var(--font-mono)" className="arm-lit" style={armStyle(i + 4)}>
                     {NOTE[k]}
                   </text>
                   {isRole && (
-                    <text x={P[k].x} y={P[k].y - 42} textAnchor="middle" fontSize="8.5" fill="var(--color-warn-n)" fontFamily="var(--font-mono)" letterSpacing="1.5" className="arm-lit" style={{ "--ai": 8 } as React.CSSProperties}>
+                    <text x={P[k].x} y={P[k].y - 42} textAnchor="middle" fontSize="9" fill="var(--color-warn-n)" fontFamily="var(--font-mono)" letterSpacing="1.5" className="arm-lit" style={{ "--ai": 8 } as React.CSSProperties}>
                       CHOKE POINT
                     </text>
                   )}
@@ -173,8 +173,8 @@ function Desktop() {
             </div>
             <div className="px-2.5 py-2.5">
               <p className="font-mono text-[0.625rem] text-cream leading-snug">Close the path at deploy-role</p>
-              <pre className="mt-2 font-mono text-[0.5rem] leading-[1.8] overflow-x-auto"><span className="text-err-n">- trusted_services = ["orders-api"]</span>{"\n"}<span className="text-ok-n">+ trusted_services = ["ci-runner"]</span></pre>
-              <p className="mt-2 font-mono text-[0.5rem] text-cream-3">retest replays the path after merge</p>
+              <pre className="mt-2 font-mono text-[0.5625rem] leading-[1.8] overflow-x-auto"><span className="text-err-n">- trusted_services = ["orders-api"]</span>{"\n"}<span className="text-ok-n">+ trusted_services = ["ci-runner"]</span></pre>
+              <p className="mt-2 font-mono text-[0.5625rem] text-cream-3">retest replays the path after merge</p>
             </div>
           </div>
         </div>
@@ -191,8 +191,8 @@ function Desktop() {
           reachable, not on the path
         </span>
         <span className="ml-auto flex items-center gap-2 min-w-0">
-          <span className="chip chip-high !text-[0.5rem] !py-0 !px-1.5 shrink-0">high</span>
-          <span className="font-mono text-[0.5rem] text-cream-3 truncate hidden sm:block">
+          <span className="chip chip-high !text-[0.5625rem] !py-0 !px-1.5 shrink-0">high</span>
+          <span className="font-mono text-[0.5625rem] text-cream-3 truncate hidden sm:block">
             internet › checkout-web › orders-api › deploy-role › exports bucket
           </span>
         </span>
@@ -221,7 +221,7 @@ function ChipWalk() {
             <span className={`font-mono text-[0.625rem] px-2 py-1 rounded-[2px] border ${
               h === "deploy-role" ? "text-warn-n border-warn-n/50" : h === "exports bucket" ? "text-err-n border-err-n/50" : "text-cream-2 border-nline-2"
             }`}>{h}</span>
-            <span className="font-mono text-[0.5rem] text-cream-3">{n}</span>
+            <span className="font-mono text-[0.5625rem] text-cream-3">{n}</span>
             {i < HOPS.length - 1 && <span className="font-mono text-[0.5625rem] text-cream-3 ml-auto" aria-hidden="true">↓</span>}
           </div>
         ))}

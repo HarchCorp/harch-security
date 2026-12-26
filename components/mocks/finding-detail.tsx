@@ -207,7 +207,7 @@ HTTP/1.1 200 OK
         </TabPanel>
       </div>
 
-      <p className="px-4 sm:px-5 pb-3 font-mono text-[0.5rem] tracking-[0.1em] uppercase text-cream-3/70">
+      <p className="px-4 sm:px-5 pb-3 font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-cream-3/70">
         Illustrative — Meridian is a fictional target
       </p>
     </div>

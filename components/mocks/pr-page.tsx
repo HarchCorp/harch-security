@@ -57,7 +57,7 @@ export function PrPage({ className = "" }: { className?: string }) {
               <svg width="8" height="8" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="5" cy="5" r="3.4" stroke="currentColor" strokeWidth="1.3" /><path d="M7.6 7.6 10.4 10.4" stroke="currentColor" strokeWidth="1.3" /></svg>
               Type / to search
             </span>
-            <span className="w-4 h-4 grid place-items-center rounded-[2px] border border-hairline font-mono text-[0.5rem] text-ink-2" aria-hidden="true">d</span>
+            <span className="w-4 h-4 grid place-items-center rounded-[2px] border border-hairline font-mono text-[0.5625rem] text-ink-2" aria-hidden="true">d</span>
           </div>
         </div>
 
@@ -207,7 +207,7 @@ export function PrPage({ className = "" }: { className?: string }) {
                     harch-agent <span className="bg-paper-3 rounded-[2px] px-1 text-[0.5625rem] text-ink-2">bot</span>
                     <span className="text-ink-3"> · on line 5</span>
                   </span>
-                  <span className="chip chip-high !text-[0.5rem] !py-0 !px-1.5 shrink-0">high</span>
+                  <span className="chip chip-high !text-[0.5625rem] !py-0 !px-1.5 shrink-0">high</span>
                 </div>
                 <div className="px-3 py-2.5">
                   <p className="text-[0.75rem] text-ink-2 leading-relaxed">

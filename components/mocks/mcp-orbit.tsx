@@ -65,7 +65,7 @@ export function McpOrbit({ className = "" }: { className?: string }) {
             >
               <div className="border border-hairline-2 bg-paper px-3 py-2 rounded-[3px] shadow-[0_10px_24px_-14px_rgba(26,24,21,0.35)] text-center">
                 <p className="font-mono text-[0.625rem] text-ink leading-none whitespace-nowrap">{s.label}</p>
-                <p className="font-mono text-[0.5rem] text-ink-3 mt-1 leading-none whitespace-nowrap">{s.note}</p>
+                <p className="font-mono text-[0.5625rem] text-ink-3 mt-1 leading-none whitespace-nowrap">{s.note}</p>
               </div>
             </div>
           );

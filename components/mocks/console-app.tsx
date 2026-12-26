@@ -71,7 +71,7 @@ function Trend() {
         />
         {/* the moment the IDOR was found — annotated */}
         <circle cx="130" cy="22" r="3" fill="var(--color-acid-2)" />
-        <text x="136" y="18" fontSize="8" fill="var(--color-ink-3)" fontFamily="var(--font-mono)">IDOR found</text>
+        <text x="136" y="18" fontSize="9" fill="var(--color-ink-3)" fontFamily="var(--font-mono)">IDOR found</text>
       </svg>
       <div className="flex justify-between mt-1.5 font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-3">
         <span>30 days ago</span>
@@ -111,7 +111,7 @@ function CvssDial() {
       <span className="absolute inset-0 grid place-items-center">
         <span className="text-center">
           <span className="block font-display font-medium text-[1.0625rem] text-cream leading-none">8.2</span>
-          <span className="block font-mono text-[0.5rem] tracking-[0.1em] uppercase text-cream-3 mt-1">CVSS</span>
+          <span className="block font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-cream-3 mt-1">CVSS</span>
         </span>
       </span>
     </div>
@@ -152,7 +152,7 @@ export function ConsoleApp({ compact = false, hero = false }: { compact?: boolea
           <div className={`hidden sm:flex w-[184px] shrink-0 flex-col border-r border-nline bg-night px-3 ${compact ? "py-3" : "py-4"}`}>
             <div className="flex items-center justify-between px-1 mb-3">
               <span className="font-mono text-[0.625rem] tracking-[0.16em] uppercase text-cream-2">Meridian</span>
-              <span className="font-mono text-[0.5rem] tracking-[0.1em] uppercase text-cream-3 border border-nline-2 rounded-[2px] px-1 py-px">demo</span>
+              <span className="font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-cream-3 border border-nline-2 rounded-[2px] px-1 py-px">demo</span>
             </div>
 
             <div className="flex flex-col gap-px">
@@ -222,7 +222,7 @@ export function ConsoleApp({ compact = false, hero = false }: { compact?: boolea
                 <li className="flex justify-between"><span>Repositories</span><span className="text-cream-2">04</span></li>
                 <li className="flex justify-between"><span>Cloud accounts</span><span className="text-cream-2">03</span></li>
               </ul>
-              <p className="mt-3 flex items-center gap-1.5 font-mono text-[0.5rem] tracking-[0.1em] uppercase text-ok-n">
+              <p className="mt-3 flex items-center gap-1.5 font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-ok-n">
                 <i className="w-1.5 h-1.5 rounded-full bg-ok-n" aria-hidden="true" />
                 cloud: read-only
               </p>
@@ -344,7 +344,7 @@ export function ConsoleApp({ compact = false, hero = false }: { compact?: boolea
                   <li className="border border-hairline-2 border-dashed rounded-[2px] px-3 py-2.5 flex items-center gap-3">
                     <span className="font-mono text-[0.625rem] text-ink-3">03</span>
                     <span className="font-mono text-[0.6875rem] text-ink-3 line-through decoration-ink-3/50 truncate">coupon applied twice at checkout</span>
-                    <span className="ml-auto font-mono text-[0.5rem] tracking-[0.08em] uppercase text-ink-3 border border-hairline-2 rounded-[2px] px-1 py-px shrink-0">dropped</span>
+                    <span className="ml-auto font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-3 border border-hairline-2 rounded-[2px] px-1 py-px shrink-0">dropped</span>
                   </li>
                 </ol>
                 <p className="mt-2.5 font-mono text-[0.5625rem] text-ink-3 leading-relaxed">
@@ -381,7 +381,7 @@ export function ConsoleApp({ compact = false, hero = false }: { compact?: boolea
             <span className="bg-warn" style={{ flex: 1 }} />
             <span className="bg-night-3" style={{ flex: 3 }} title="no medium or low open" />
           </div>
-          <div className="mt-1.5 flex gap-3 font-mono text-[0.5rem] tracking-[0.08em] uppercase text-cream-3">
+          <div className="mt-1.5 flex gap-3 font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-cream-3">
             <span className="flex items-center gap-1"><i className="w-1 h-1 rounded-full bg-err" />Crit 01</span>
             <span className="flex items-center gap-1"><i className="w-1 h-1 rounded-full bg-warn" />High 01</span>
             <span>Med 00</span>

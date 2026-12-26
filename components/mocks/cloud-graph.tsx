@@ -75,11 +75,11 @@ function Graph() {
                 <text x={n.x} y={n.y - 2} textAnchor="middle" fontSize="10.5" fill="var(--color-cream)" fontFamily="var(--font-mono)">
                   {n.label}
                 </text>
-                <text x={n.x} y={n.y + 10} textAnchor="middle" fontSize="8" fill={isChoke ? "var(--color-warn-n)" : "var(--color-cream-3)"} fontFamily="var(--font-mono)">
+                <text x={n.x} y={n.y + 10} textAnchor="middle" fontSize="9" fill={isChoke ? "var(--color-warn-n)" : "var(--color-cream-3)"} fontFamily="var(--font-mono)">
                   {n.note}
                 </text>
                 {isChoke && (
-                  <text x={n.x} y={n.y - 26} textAnchor="middle" fontSize="8.5" fill="var(--color-warn-n)" fontFamily="var(--font-mono)" letterSpacing="1">
+                  <text x={n.x} y={n.y - 26} textAnchor="middle" fontSize="9" fill="var(--color-warn-n)" fontFamily="var(--font-mono)" letterSpacing="1">
                     CHOKE POINT
                   </text>
                 )}

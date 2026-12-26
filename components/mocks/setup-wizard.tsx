@@ -202,7 +202,7 @@ evidence        every request recorded with its response`}</pre>
           </span>
         )}
       </div>
-      <p className="px-4 pb-2.5 font-mono text-[0.5rem] tracking-[0.1em] uppercase text-cream-3/70">
+      <p className="px-4 pb-2.5 font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-cream-3/70">
         Illustrative — Meridian is a fictional target
       </p>
     </div>

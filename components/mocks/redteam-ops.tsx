@@ -105,9 +105,9 @@ export function RedTeamOps({ className = "" }: { className?: string }) {
           ["reopen rate", "1 of 12 retests", "F-001 — reopened by the run, evidence cited"],
         ].map(([k, v, note]) => (
           <div key={k} className="bg-night-2 px-3.5 sm:px-4 py-3 min-w-0">
-            <p className="font-mono text-[0.5rem] tracking-[0.1em] uppercase text-cream-3 truncate">{k}</p>
+            <p className="font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-cream-3 truncate">{k}</p>
             <p className="font-display text-[0.75rem] sm:text-[1rem] text-cream mt-1 truncate">{v}</p>
-            <p className="font-mono text-[0.5rem] text-cream-3 leading-snug mt-1 line-clamp-2">{note}</p>
+            <p className="font-mono text-[0.5625rem] text-cream-3 leading-snug mt-1 line-clamp-2">{note}</p>
           </div>
         ))}
       </div>
@@ -161,7 +161,7 @@ export function RedTeamOps({ className = "" }: { className?: string }) {
                       style={{ background: r.status === "dropped" ? "var(--color-nline-2)" : SEV_COLOR[r.severity] }}
                       aria-hidden="true"
                     />
-                    <span className={`font-mono text-[0.5rem] tracking-[0.08em] uppercase shrink-0 ${STATUS_TEXT[r.status]}`}>
+                    <span className={`font-mono text-[0.5625rem] tracking-[0.08em] uppercase shrink-0 ${STATUS_TEXT[r.status]}`}>
                       {r.state}
                     </span>
                     <span className="font-mono text-[0.625rem] text-cream-3 min-w-0 flex-1 truncate text-right hidden sm:block">

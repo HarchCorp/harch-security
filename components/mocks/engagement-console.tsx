@@ -124,7 +124,7 @@ export function EngagementConsole({ className = "" }: { className?: string }) {
                 {d.label.replace("Day ", "d")}
               </span>
               <span
-                className={`hidden sm:block font-mono text-[0.5rem] tracking-[0.06em] uppercase truncate ${
+                className={`hidden sm:block font-mono text-[0.5625rem] tracking-[0.06em] uppercase truncate ${
                   on ? "text-cream-2" : "text-cream-3/70"
                 }`}
               >
@@ -182,7 +182,7 @@ export function EngagementConsole({ className = "" }: { className?: string }) {
                 <p key={day.label + k} className="h-pop font-display text-[0.9375rem] text-cream" style={{ "--d": "0ms" } as React.CSSProperties}>
                   {v}
                 </p>
-                <p className="font-mono text-[0.5rem] tracking-[0.1em] uppercase text-cream-3 mt-0.5">{k}</p>
+                <p className="font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-cream-3 mt-0.5">{k}</p>
               </div>
             ))}
           </div>
@@ -222,7 +222,7 @@ export function EngagementConsole({ className = "" }: { className?: string }) {
                       {f ? f.state : "not yet surfaced"}
                     </span>
                     <span
-                      className={`hidden sm:inline font-mono text-[0.5rem] tracking-[0.08em] uppercase shrink-0 ${
+                      className={`hidden sm:inline font-mono text-[0.5625rem] tracking-[0.08em] uppercase shrink-0 ${
                         f?.tone === "err" ? "text-err-n" : "text-cream-3"
                       }`}
                     >

@@ -80,7 +80,7 @@ export function CodeToCloud({ className = "" }: { className?: string }) {
                 <div className="mt-3 flex flex-col">
                   {l.rows.map(([k, v], j) => (
                     <p key={k} className={`flex flex-col gap-0.5 py-1.5 ${j > 0 ? "border-t border-nline" : ""}`}>
-                      <span className="font-mono text-[0.5rem] tracking-[0.1em] uppercase text-cream-3/70">{k}</span>
+                      <span className="font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-cream-3/70">{k}</span>
                       <span className="font-mono text-[0.625rem] text-cream-2 leading-relaxed">{v}</span>
                     </p>
                   ))}

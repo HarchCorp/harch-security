@@ -32,7 +32,7 @@ export function ScannersOneList({ className = "" }: { className?: string }) {
         <Corners />
         {/* left — the feeds and the convergence */}
         <div className="relative border-b lg:border-b-0 lg:border-r border-nline bg-night-2 bg-dots-night px-5 pt-8 pb-10">
-          <p className="absolute top-3 left-4 font-mono text-[0.5rem] tracking-[0.14em] uppercase text-cream-3/70">
+          <p className="absolute top-3 left-4 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-cream-3/70">
             six feeds in
           </p>
           <div className="flex items-end justify-between gap-3 h-[150px]">
@@ -48,7 +48,7 @@ export function ScannersOneList({ className = "" }: { className?: string }) {
                   }}
                   aria-hidden="true"
                 />
-                <p className="font-mono text-[0.5rem] uppercase tracking-[0.06em] text-cream-3 truncate arm-lit" style={armStyle(i)}>
+                <p className="font-mono text-[0.5625rem] uppercase tracking-[0.06em] text-cream-3 truncate arm-lit" style={armStyle(i)}>
                   {f.label}
                 </p>
               </div>
@@ -78,7 +78,7 @@ export function ScannersOneList({ className = "" }: { className?: string }) {
               06→01
             </text>
             <path d="M 211 50 H 356" fill="none" stroke="var(--color-acid-night)" strokeWidth="1.4" className="arm-dash" style={{ "--alen": 150, "--ai": 9 } as React.CSSProperties} />
-            <text x="284" y="82" textAnchor="middle" fontSize="8.5" fill="var(--color-cream-3)" fontFamily="var(--font-mono)" className="arm-lit" style={armStyle(10)}>
+            <text x="284" y="82" textAnchor="middle" fontSize="9" fill="var(--color-cream-3)" fontFamily="var(--font-mono)" className="arm-lit" style={armStyle(10)}>
               correlated · ranked by reach
             </text>
           </svg>
@@ -103,15 +103,15 @@ export function ScannersOneList({ className = "" }: { className?: string }) {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-mono text-[0.6875rem] text-cream truncate">{r.path}</span>
-                  <span className="block font-mono text-[0.5rem] text-cream-3 mt-0.5 truncate">{r.hops}</span>
+                  <span className="block font-mono text-[0.5625rem] text-cream-3 mt-0.5 truncate">{r.hops}</span>
                 </span>
-                <span className={`chip !text-[0.5rem] !py-0 !px-1.5 shrink-0 ${
+                <span className={`chip !text-[0.5625rem] !py-0 !px-1.5 shrink-0 ${
                   r.sev === "high" ? "chip-high" : r.sev === "medium" ? "chip-neutral" : "chip-dropped"
                 }`}>{r.sev}</span>
               </div>
             ))}
           </div>
-          <p className="px-5 py-3 border-t border-nline font-mono text-[0.5rem] text-cream-3/80 leading-relaxed">
+          <p className="px-5 py-3 border-t border-nline font-mono text-[0.5625rem] text-cream-3/80 leading-relaxed">
             Each path names its choke point and ships a draft fix. Illustrative — bar heights show alert volume, not measured counts.
           </p>
         </div>

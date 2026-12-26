@@ -166,8 +166,8 @@ export function LineCommentCard() {
             <span className="w-3.5 h-3.5 rounded-[3px] bg-ink grid place-items-center shrink-0" aria-hidden="true">
               <svg width="8" height="8" viewBox="0 0 12 12" fill="none"><rect x="2" y="5" width="8" height="6.5" rx="1" stroke="#fff" strokeWidth="1.2" /><path d="M4 5V3.8a2 2 0 1 1 4 0V5" stroke="#fff" strokeWidth="1.2" /></svg>
             </span>
-            <span className="font-mono text-[0.5625rem] text-ink truncate">harch-agent <span className="bg-paper-3 rounded-[2px] px-1 text-[0.5rem] text-ink-2">bot</span> <span className="text-ink-3">· on line 5</span></span>
-            <span className="chip chip-high !text-[0.5rem] !py-0 !px-1.5 shrink-0">high</span>
+            <span className="font-mono text-[0.5625rem] text-ink truncate">harch-agent <span className="bg-paper-3 rounded-[2px] px-1 text-[0.5625rem] text-ink-2">bot</span> <span className="text-ink-3">· on line 5</span></span>
+            <span className="chip chip-high !text-[0.5625rem] !py-0 !px-1.5 shrink-0">high</span>
           </div>
           <p className="px-3 py-2.5 text-[0.75rem] text-ink-2 leading-relaxed">
             Lookup by <span className="code-inline">id</span> alone — any signed-in user reads another

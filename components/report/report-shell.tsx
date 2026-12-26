@@ -382,7 +382,7 @@ export function ReportShell() {
                     </p>
                     <div className="flex items-center gap-2">
                       {openN > 0 && (
-                        <span className="font-mono text-[0.5rem] tracking-[0.08em] uppercase text-warn-n border border-warn-n/40 rounded-[2px] px-1 py-px">
+                        <span className="font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-warn-n border border-warn-n/40 rounded-[2px] px-1 py-px">
                           {openN} open
                         </span>
                       )}

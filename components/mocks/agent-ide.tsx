@@ -117,7 +117,7 @@ export function AgentIde({ className = "" }: { className?: string }) {
           </div>
         </div>
 
-        <p className="px-4 py-2.5 border-t border-nline bg-night font-mono text-[0.5rem] tracking-[0.1em] uppercase text-cream-3/70">
+        <p className="px-4 py-2.5 border-t border-nline bg-night font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-cream-3/70">
           Illustrative — the MCP surface as designed; Meridian is a fictional target
         </p>
       </div>

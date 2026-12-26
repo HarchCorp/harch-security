@@ -118,7 +118,7 @@ function IncidentStrip({ step }: { step: number }) {
         <p className="font-mono text-[0.5625rem] tracking-[0.16em] uppercase text-cream-3">
           The incident, structured
         </p>
-        <span className={`font-mono text-[0.5rem] tracking-[0.1em] uppercase border rounded-[2px] px-1.5 py-px ${sevTone}`}>
+        <span className={`font-mono text-[0.5625rem] tracking-[0.1em] uppercase border rounded-[2px] px-1.5 py-px ${sevTone}`}>
           severity · {inc.sev}
         </span>
       </div>

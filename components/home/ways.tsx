@@ -93,7 +93,7 @@ function RunTerminal() {
         <span className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-cream-3">
           run — checkout-web · 12m
         </span>
-        <span className="flex items-center gap-1.5 font-mono text-[0.5rem] tracking-[0.1em] uppercase text-err-n">
+        <span className="flex items-center gap-1.5 font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-err-n">
           <i className="w-1.5 h-1.5 rounded-full bg-err-n h-blink" aria-hidden="true" />
           03 found
         </span>

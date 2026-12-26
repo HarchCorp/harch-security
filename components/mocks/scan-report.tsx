@@ -97,7 +97,7 @@ export function ScanReport({ className = "" }: { className?: string }) {
               {TILES.map(([label, value, tone]) => (
                 <div key={label} className="bg-night-2 px-2.5 py-2.5">
                   <p className={`font-display font-medium text-[1.25rem] leading-none ${tone}`}>{value}</p>
-                  <p className="font-mono text-[0.5rem] tracking-[0.1em] uppercase text-cream-3 mt-1.5">{label}</p>
+                  <p className="font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-cream-3 mt-1.5">{label}</p>
                 </div>
               ))}
             </div>
@@ -112,7 +112,7 @@ export function ScanReport({ className = "" }: { className?: string }) {
                   <span className="block font-mono text-[0.5625rem] text-cream-3 mt-0.5 truncate">{f.where}</span>
                 </span>
                 <span className="flex items-center gap-2 shrink-0">
-                  <span className={`chip chip-${f.tone === "neutral" ? "neutral" : f.tone} !text-[0.5rem] !py-0 !px-1.5`}>{f.state}</span>
+                  <span className={`chip chip-${f.tone === "neutral" ? "neutral" : f.tone} !text-[0.5625rem] !py-0 !px-1.5`}>{f.state}</span>
                   <button
                     type="button"
                     onClick={() => {
@@ -147,7 +147,7 @@ export function ScanReport({ className = "" }: { className?: string }) {
                       type="button"
                       onClick={() => setBlame((b) => !b)}
                       aria-expanded={blame}
-                      className="font-mono text-[0.5rem] tracking-[0.08em] uppercase text-warn-n shrink-0 hover:text-cream transition-colors"
+                      className="font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-warn-n shrink-0 hover:text-cream transition-colors"
                     >
                       {blame ? "hide blame" : "who wrote this line? ▾"}
                     </button>

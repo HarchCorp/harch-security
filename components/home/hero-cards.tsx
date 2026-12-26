@@ -22,10 +22,10 @@ function CvssDonut() {
         strokeDasharray="116 58"
         transform="rotate(-90 22 22)"
       />
-      <text x="22" y="21" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="#f1f1f3" fontFamily="var(--font-mono)">
+      <text x="22" y="21" textAnchor="middle" fontSize="13" fontWeight="600" fill="#f1f1f3" fontFamily="var(--font-mono)">
         8.2
       </text>
-      <text x="22" y="32" textAnchor="middle" fontSize="6.5" fill="#a1a1aa" fontFamily="var(--font-mono)" letterSpacing="1">
+      <text x="22" y="32" textAnchor="middle" fontSize="7.5" fill="#a1a1aa" fontFamily="var(--font-mono)" letterSpacing="1">
         CVSS
       </text>
     </svg>

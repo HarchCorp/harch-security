@@ -40,7 +40,7 @@ function Pipeline() {
               <animate attributeName="opacity" values=".7;0" dur="2.6s" begin={`${i * 0.5}s`} repeatCount="indefinite" />
             </circle>
             <text x={n.x} y="12" textAnchor="middle" fontSize="9" fill="var(--color-cream-2)" fontFamily="var(--font-mono)">{n.label}</text>
-            <text x={n.x} y="50" textAnchor="middle" fontSize="8" fill="var(--color-cream-3)" fontFamily="var(--font-mono)">{n.note}</text>
+            <text x={n.x} y="50" textAnchor="middle" fontSize="9" fill="var(--color-cream-3)" fontFamily="var(--font-mono)">{n.note}</text>
           </g>
         ))}
       </svg>
@@ -98,7 +98,7 @@ export function PrReview({ className = "" }: { className?: string }) {
                 <i className="w-1 h-1 rounded-full bg-acid-night" />
               </span>
               <span className="font-mono text-[0.625rem] text-cream-2 truncate">harch-agent <span className="text-cream-3">[bot] · on line 42</span></span>
-              <span className="chip chip-high !text-[0.5rem] !py-0 !px-1.5 shrink-0">high</span>
+              <span className="chip chip-high !text-[0.5625rem] !py-0 !px-1.5 shrink-0">high</span>
             </div>
             <div className="px-3.5 py-3">
               <p className="text-[0.8125rem] text-cream-2 leading-relaxed">
@@ -116,7 +116,7 @@ export function PrReview({ className = "" }: { className?: string }) {
           {/* author reply */}
           <div className="border border-nline rounded-[3px] bg-night-2 overflow-hidden arm-rise" style={armStyle(2)}>
             <div className="flex items-center gap-2.5 px-3.5 py-2 border-b border-nline bg-night">
-              <span className="w-4 h-4 rounded-full bg-cream-3/20 border border-nline-2 grid place-items-center shrink-0 font-mono text-[0.5rem] text-cream-2" aria-hidden="true">d</span>
+              <span className="w-4 h-4 rounded-full bg-cream-3/20 border border-nline-2 grid place-items-center shrink-0 font-mono text-[0.5625rem] text-cream-2" aria-hidden="true">d</span>
               <span className="font-mono text-[0.625rem] text-cream-2 truncate">dana <span className="text-cream-3">· author · 4h ago</span></span>
             </div>
             <div className="px-3.5 py-3">
@@ -171,7 +171,7 @@ export function PrReview({ className = "" }: { className?: string }) {
           <Pipeline />
         </div>
 
-        <p className="px-4 pb-3 font-mono text-[0.5rem] tracking-[0.1em] uppercase text-cream-3/70">
+        <p className="px-4 pb-3 font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-cream-3/70">
           Illustrative — Meridian is a fictional target
         </p>
       </div>

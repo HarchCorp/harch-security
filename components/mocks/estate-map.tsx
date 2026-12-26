@@ -130,7 +130,7 @@ export function EstateMap({ className = "" }: { className?: string }) {
         ].map(([k, v]) => (
           <div key={k} className="bg-night-2 px-3.5 py-3 min-w-0">
             <p className="font-display text-[0.9375rem] text-cream truncate">{v}</p>
-            <p className="font-mono text-[0.5rem] tracking-[0.1em] uppercase text-cream-3 mt-0.5 truncate">{k}</p>
+            <p className="font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-cream-3 mt-0.5 truncate">{k}</p>
           </div>
         ))}
       </div>
