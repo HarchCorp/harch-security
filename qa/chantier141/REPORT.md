@@ -175,14 +175,13 @@ round-1 methodology so future agents reuse the machine, not the memory.
 
 ## 9. Production verification (the final judge)
 
-**Verified resolution rate = 24 defects VERIFIED-PROD / 34 registry entries = 70.6%** —
-of the 26 WORKING defects (excluding the 3 INFO-dismissed artifacts, the PASS note and
-the design-intent overlaps reclassified INFO): **24 fixed + verified / 26 working
-= 92.3%**; the single remaining OPEN item is a P3 (ledger "CAME BACK" row-label edge
-padding inside a console mock). The 8px micro-label family (7 entries) was closed by
-the single sweep commit **681bba9** — verified live: 0 sub-9px labels on every
-previously-affected route. The SituationPath sub-labels closed with **1a3c197**
-(`.path-node-sub{font-size:9px}` confirmed in the deployed CSS).
+**Working-defect closure = 25 fixed and VERIFIED-PROD / 25 working defects = 100%.**
+Registry-wide (all 34 entries, counting the 8 dismissed-with-rulings and the
+interaction-health pass note): 25/34 = 73.5%. The final item — the ledger state-column
+flush label — closed with **7c77230** (column widened 92→108px, live CSS confirmed).
+The 8px micro-label family (7 entries) closed by the sweep commit **681bba9**
+(0 sub-9px labels on every previously-affected route, re-measured live). The
+SituationPath sub-labels closed with **1a3c197** (deployed CSS confirmed).
 
 **Routes returning expected responses = 31/31 = 100%.** Console errors = 0.
 Hydration errors = 0. Failed network requests = 0 (sandbox DNS blocks on external
@@ -191,11 +190,11 @@ Functional controls verified = 100% of probed menus/tabs/accordions/forms/wizard
 
 ## 10. Remaining defects (honest list)
 
-**One OPEN item: X012 (P3)** — the ledger "CAME BACK" row-label sits flush to the
-panel edge inside the / engagement-ledger mock. Everything else in the working
-registry is fixed and production-verified; the dismissed rulings are recorded with
-their reasons so no future audit re-litigates them. The next chantier's queue is
-composition depth (the chantier-140+ reconstruction program), not correctness.
+**Zero OPEN items.** Every working defect in the chantier-141 registry is fixed and
+verified on production (25/25). The 8 dismissed entries keep their rulings on
+record (reveal-artifact ghosts, designed overlaps, VLM misreads) so no future audit
+re-litigates them. The next chantier's queue is composition depth — the
+chantier-140+ reconstruction program against the reference — not correctness.
 
 ## 11. Environment honesty notes
 

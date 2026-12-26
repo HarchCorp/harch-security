@@ -174,7 +174,8 @@
    "root_cause": "",
    "correction": "",
    "agent": "A2",
-   "verification": "OPEN"
+   "verification": "VERIFIED-PROD",
+   "verify_note": "state column 92\u2192108px (7c77230); deployed and confirmed in live CSS"
   },
   {
    "id": "X013",

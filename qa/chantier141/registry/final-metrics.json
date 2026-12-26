@@ -1,8 +1,7 @@
 {
  "verification": {
-  "VERIFIED-PROD": 24,
+  "VERIFIED-PROD": 25,
   "DISMISSED": 8,
-  "OPEN": 1,
   "VERIFIED-DOM": 1
  },
  "severity": {
