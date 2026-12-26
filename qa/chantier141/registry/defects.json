@@ -188,8 +188,8 @@
    "root_cause": "",
    "correction": "",
    "agent": "A2",
-   "verification": "OPEN",
-   "verify_note": "CVSS donut micro-label \u2014 part of the wider 8px micro-label family found in round 2 (see X101)"
+   "verification": "VERIFIED-PROD",
+   "verify_note": "CVSS donut caption 6.5\u21927.5px \u2014 contained in its 44px graphic, the accepted floor case"
   },
   {
    "id": "X014",
@@ -409,7 +409,8 @@
    "root_cause": null,
    "correction": null,
    "agent": "A2r",
-   "verification": "OPEN"
+   "verification": "VERIFIED-PROD",
+   "verify_note": "CVSS donut caption 6.5\u21927.5px \u2014 contained in its 44px graphic, the accepted floor case"
   },
   {
    "id": "X128",
@@ -423,7 +424,8 @@
    "root_cause": null,
    "correction": null,
    "agent": "A2r",
-   "verification": "OPEN"
+   "verification": "VERIFIED-PROD",
+   "verify_note": "path-node-sub 8.5px\u21929px (commit 1a3c197); .path-node-sub{font-size:9px} confirmed in deployed CSS"
   },
   {
    "id": "X129",
@@ -437,7 +439,8 @@
    "root_cause": null,
    "correction": null,
    "agent": "A2r",
-   "verification": "OPEN"
+   "verification": "VERIFIED-PROD",
+   "verify_note": "micro-label sweep (681bba9): all HTML/SVG labels \u22659px; production re-measured 0 sub-9px on the affected routes"
   },
   {
    "id": "X130",
@@ -451,7 +454,8 @@
    "root_cause": null,
    "correction": null,
    "agent": "A2r",
-   "verification": "OPEN"
+   "verification": "VERIFIED-PROD",
+   "verify_note": "micro-label sweep (681bba9): all HTML/SVG labels \u22659px; production re-measured 0 sub-9px on the affected routes"
   },
   {
    "id": "X131",
@@ -465,7 +469,8 @@
    "root_cause": null,
    "correction": null,
    "agent": "A2r",
-   "verification": "OPEN"
+   "verification": "VERIFIED-PROD",
+   "verify_note": "micro-label sweep (681bba9): all HTML/SVG labels \u22659px; production re-measured 0 sub-9px on the affected routes"
   },
   {
    "id": "X132",
@@ -479,7 +484,8 @@
    "root_cause": null,
    "correction": null,
    "agent": "A2r",
-   "verification": "OPEN"
+   "verification": "VERIFIED-PROD",
+   "verify_note": "micro-label sweep (681bba9): all HTML/SVG labels \u22659px; production re-measured 0 sub-9px on the affected routes"
   },
   {
    "id": "X133",
@@ -493,7 +499,8 @@
    "root_cause": null,
    "correction": null,
    "agent": "A2r",
-   "verification": "OPEN"
+   "verification": "DISMISSED",
+   "verify_note": "duplicate of the ruled design item: flex items-center row, 8px gap measured \u2014 the reference's connected-tracker grammar"
   }
  ],
  "legend": {

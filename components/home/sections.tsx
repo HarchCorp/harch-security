@@ -195,7 +195,7 @@ function TheLedger() {
               </div>
               {/* sm+ — the reference's table row: name+sub | barcode bar | score | state */}
               <div
-                className={`hidden lg:grid grid-cols-[1fr_84px_44px_92px] items-center gap-3 ${rowCls}`}
+                className={`hidden lg:grid grid-cols-[1fr_84px_44px_108px] items-center gap-3 ${rowCls}`}
                 style={rowStyle}
               >
                 <p className="min-w-0 leading-tight">

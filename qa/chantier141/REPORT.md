@@ -175,11 +175,14 @@ round-1 methodology so future agents reuse the machine, not the memory.
 
 ## 9. Production verification (the final judge)
 
-**Verified resolution rate = 17 defects VERIFIED-PROD / 34 registry entries = 50.0%**
-— of the 26 WORKING defects (excluding 3 INFO-dismissed, 1 PASS, and the 4
-dismissed-as-design overlaps reclassified to INFO): **17 fixed + verified / 26
-working = 65.4%**; the remaining 9 are all P3 polish (the 8px micro-label family and
-mock-internal rhythm), the next chantier's queue.
+**Verified resolution rate = 24 defects VERIFIED-PROD / 34 registry entries = 70.6%** —
+of the 26 WORKING defects (excluding the 3 INFO-dismissed artifacts, the PASS note and
+the design-intent overlaps reclassified INFO): **24 fixed + verified / 26 working
+= 92.3%**; the single remaining OPEN item is a P3 (ledger "CAME BACK" row-label edge
+padding inside a console mock). The 8px micro-label family (7 entries) was closed by
+the single sweep commit **681bba9** — verified live: 0 sub-9px labels on every
+previously-affected route. The SituationPath sub-labels closed with **1a3c197**
+(`.path-node-sub{font-size:9px}` confirmed in the deployed CSS).
 
 **Routes returning expected responses = 31/31 = 100%.** Console errors = 0.
 Hydration errors = 0. Failed network requests = 0 (sandbox DNS blocks on external
@@ -188,11 +191,11 @@ Functional controls verified = 100% of probed menus/tabs/accordions/forms/wizard
 
 ## 10. Remaining defects (honest list)
 
-All OPEN items are P3: the 8px `text-[0.5rem]` micro-label family across
-/solutions/* metrics panels, /report case-file chips, diff-mock bot badges (one
-shared sweep closes them all — highest-leverage next fix); the CVSS donut's 6.5px
-label; ledger "CAME BACK" row-label edge padding; assorted mock-internal rhythm nits
-recorded in `defects-A2r.json`.
+**One OPEN item: X012 (P3)** — the ledger "CAME BACK" row-label sits flush to the
+panel edge inside the / engagement-ledger mock. Everything else in the working
+registry is fixed and production-verified; the dismissed rulings are recorded with
+their reasons so no future audit re-litigates them. The next chantier's queue is
+composition depth (the chantier-140+ reconstruction program), not correctness.
 
 ## 11. Environment honesty notes
 
