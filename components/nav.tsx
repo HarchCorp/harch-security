@@ -87,6 +87,8 @@ const GLYPHS: Record<string, string> = {
   cloud: "011110110",
   agents: "101010101",
   report: "101111101",
+  walkthrough: "010101111",
+  comparew: "011011010",
   all: "111111111",
   startups: "001011100",
   security: "010010111",
@@ -180,6 +182,7 @@ const CONTEXT: Record<string, { kicker: string; body: React.ReactNode; cta: stri
 const GROUP_ITEMS: Record<string, Item[]> = {
   Platform: [
     { label: "Overview", href: "/platform", note: "One platform, four ways in", glyph: "overview" },
+    { label: "The walkthrough", href: "/demo", note: "Watch one run, end to end", glyph: "walkthrough" },
     { label: "Black-box pentest", href: "/platform/black-box", note: "Your live app, attacked from the outside", glyph: "blackbox" },
     { label: "White-box analysis", href: "/platform/white-box", note: "Your code, read like an attacker", glyph: "whitebox" },
     { label: "Continuous code review", href: "/platform/code-review", note: "Every merge, checked before it ships", glyph: "review" },
@@ -189,6 +192,7 @@ const GROUP_ITEMS: Record<string, Item[]> = {
   ],
   Solutions: [
     { label: "All solutions", href: "/solutions", note: "Where Harch fits", glyph: "all" },
+    { label: "Compare the ways", href: "/compare", note: "Four ways to test, one standard of proof", glyph: "comparew" },
     { label: "For startups", href: "/solutions/startups", note: "Your first enterprise deal wants a pentest", glyph: "startups" },
     { label: "For security teams", href: "/solutions/security-teams", note: "An always-on red team, not a queue", glyph: "security" },
     { label: "For engineering teams", href: "/solutions/engineering-teams", note: "Findings that arrive as code", glyph: "engineering" },

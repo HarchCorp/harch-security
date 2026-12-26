@@ -13,7 +13,9 @@ export function GET() {
 > code and cloud like a real adversary, chain findings into attack paths, and
 > prove every finding with evidence you can replay yourself.
 
-Harch Security is operated by ${SITE.operator} and founded by Amine Harchelkorane.
+Harch Security is an AI-native offensive security company operated by ${SITE.operator}
+and founded by Amine Harchelkorane — global from day one: offense is universal,
+and so is the standard of proof.
 The company is pre-pilot and says so in writing. Facts on this site are
 verifiable; nothing here claims a capability that does not exist yet.
 
@@ -34,6 +36,8 @@ verifiable; nothing here claims a capability that does not exist yet.
 ## Key pages
 
 - Platform — one platform, four ways in: https://${SITE.domain}/platform
+- The walkthrough — the demo: replay one finding's evidence, read the console, book a live session: https://${SITE.domain}/demo
+- Compare — the four ways to test your security, the seven questions to ask of any test: https://${SITE.domain}/compare
 - How it works — from a URL to a verified fix: https://${SITE.domain}/how-it-works
 - Solutions — startups, security teams, engineering teams, enterprise: https://${SITE.domain}/solutions
 - Security & trust — what Harch touches, stores and never does: https://${SITE.domain}/security

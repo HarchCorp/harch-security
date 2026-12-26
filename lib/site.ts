@@ -10,7 +10,7 @@ export const SITE = {
   repo: "https://github.com/HarchCorp/harch-security",
   tagline: "Autonomous offensive security for teams that ship.",
   description:
-    "Harch Security builds autonomous offensive security agents that attack your applications, APIs, code and cloud like a real adversary, chain real vulnerabilities into attack paths, and prove every finding with evidence you can replay.",
+    "Harch Security is an AI-native offensive security company, built international from day one: autonomous agents attack your applications, APIs, code and cloud like a real adversary, chain real vulnerabilities into attack paths, and prove every finding with evidence you can replay.",
   founded: "2025",
 } as const;
 
@@ -25,6 +25,7 @@ export const NAV: NavGroup[] = [
     href: "/platform",
     items: [
       { label: "Overview", href: "/platform", note: "One platform, four ways in" },
+      { label: "The walkthrough", href: "/demo", note: "Watch one run, end to end" },
       { label: "Black-box pentest", href: "/platform/black-box", note: "Your live app, attacked from the outside" },
       { label: "White-box analysis", href: "/platform/white-box", note: "Your code, read like an attacker" },
       { label: "Continuous code review", href: "/platform/code-review", note: "Every merge, checked before it ships" },
@@ -37,6 +38,7 @@ export const NAV: NavGroup[] = [
     href: "/solutions",
     items: [
       { label: "All solutions", href: "/solutions", note: "Where Harch fits" },
+      { label: "Compare the ways", href: "/compare", note: "Four ways to test, one standard of proof" },
       { label: "For startups", href: "/solutions/startups", note: "Your first enterprise deal wants a pentest" },
       { label: "For security teams", href: "/solutions/security-teams", note: "An always-on red team, not a queue" },
       { label: "For engineering teams", href: "/solutions/engineering-teams", note: "Findings that arrive as code" },
@@ -69,12 +71,14 @@ export const FOOTER_TREE: { dir: string; leaves: NavLeaf[] }[] = [
       { label: "Cloud attack paths", href: "/platform/cloud" },
       { label: "Agents & integrations", href: "/platform/agents" },
       { label: "Sample report", href: "/report" },
+      { label: "The walkthrough", href: "/demo" },
     ],
   },
   {
     dir: "SOLUTIONS/",
     leaves: [
       { label: "All solutions", href: "/solutions" },
+      { label: "Compare the ways", href: "/compare" },
       { label: "For startups", href: "/solutions/startups" },
       { label: "For security teams", href: "/solutions/security-teams" },
       { label: "For engineering teams", href: "/solutions/engineering-teams" },
@@ -102,6 +106,7 @@ export const FOOTER_TREE: { dir: string; leaves: NavLeaf[] }[] = [
     dir: "GET STARTED/",
     leaves: [
       { label: "Request access", href: "/contact" },
+      { label: "Book a walkthrough", href: "/demo" },
       { label: "Email the founder", href: `mailto:${SITE.email}` },
       { label: "GitHub", href: SITE.repo, note: "external" },
     ],
