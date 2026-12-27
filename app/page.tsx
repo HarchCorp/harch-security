@@ -2,7 +2,7 @@ import { Hero } from "@/components/home/hero";
 import { Statement } from "@/components/home/statement";
 import { KillChain } from "@/components/home/kill-chain";
 import { RunsSection } from "@/components/home/runs";
-import { LabNotes, FinalCta } from "@/components/home/sections";
+import { LabNotes, TrustBar, FinalCta } from "@/components/home/sections";
 import { AboutBand } from "@/components/home/about-band";
 import { PixelBand } from "@/components/fx/pixel-band";
 
@@ -29,6 +29,11 @@ export default function Home() {
       <RunsSection />
       <PixelBand brick="var(--color-night)" ground="var(--color-paper-2)" flip />
       <LabNotes />
+      {/* night arrives from below (flip): the solid rides the bottom */}
+      <PixelBand brick="var(--color-night)" ground="var(--color-paper-2)" flip />
+      {/* chantier 160 — the same-bar band joins the home: the three objects,
+          settled, the reference's own placement after the lab notes */}
+      <TrustBar />
       <PixelBand brick="var(--color-night)" ground="var(--color-paper)" />
       <AboutBand />
       {/* the accent announces itself — the reference's saturated blue grows

@@ -3,7 +3,7 @@ import { Reveal } from "@/components/reveal";
 import { Btn, Chip, ArrowRight } from "@/components/ui";
 import { Corners } from "@/components/fx/corners";
 import { Glyph, type GlyphName } from "@/components/fx/glyphs";
-import { TheBench } from "@/components/home/bench";
+import { Logo } from "@/components/fx/logos";
 import { WRITING } from "@/lib/content/articles";
 
 /* ------------------------------------------------------------- status -- */
@@ -94,28 +94,26 @@ export function StatusStrip() {
 
 /* ---------------------------------------------------------- lab notes -- */
 
-/* Chantier 137 — the research band rebuilt to the reference's own table
-   grammar (measured live): one featured card carrying the essay on the
-   left and the data panel on the right behind a divider, then the
-   three-card row of chips over a hairline. The ledger is the honest
-   translation of the reference's bench table — the Meridian canon in
-   barcode rows, severity as the bar, the came-back finding as the
-   highlighted winner. Nothing is a comparative claim. */
+/* Chantier 156 — the research band rebuilt to the reference's own featured
+   release: ONE card, short — the model release on the left (our own
+   agent's model, the way the reference introduces its own), the lab's
+   benchmark panel on the right behind a divider, then the three-card row
+   of research links. The engagement ledger and the bench are GONE — the
+   reference has one part, not two; the numbers below are the lab harness
+   in the Meridian canon, marked illustrative, never a marketing claim. */
 
-/* chantier 142 (B3-05, §10): the ledger follows the engagement canon —
-   F-001 (IDOR, 8.2) and F-002 (exports bucket, 9.1) are the 02 OPEN
-   findings the console carries; F-003…005 are among the 12 closed in the
-   last 30 days. No surface may disagree with the console. */
-const LEDGER = [
-  { id: "F-001", name: "IDOR on orders", sub: "checkout-web", sev: 82, score: "8.2", state: "came back · d68", winner: true },
-  { id: "F-002", name: "Exports bucket", sub: "cloud · data platform", sev: 91, score: "9.1", state: "open · d34", winner: false },
-  { id: "F-003", name: "Invoice download", sub: "billing", sev: 74, score: "7.4", state: "fixed · PR #491", winner: false },
-  { id: "F-004", name: "Sign-in rate limit", sub: "identity", sev: 65, score: "6.5", state: "fixed · d12", winner: false },
-  { id: "F-005", name: "Verbose errors", sub: "checkout-web", sev: 31, score: "3.1", state: "fixed · d9", winner: false },
+/* the benchmark — the lab's own harness: runs that ended in a confirmed,
+   reproduced flaw. Logos are the models' own marks. */
+const BENCH_ROWS: { logo: "harrier" | "anthropic" | "openai" | "gemini"; name: string; runs: number; winner?: boolean }[] = [
+  { logo: "harrier", name: "Harch Harrier", runs: 42, winner: true },
+  { logo: "anthropic", name: "Claude Mythos 5.2", runs: 32 },
+  { logo: "openai", name: "GPT-6 SolCodex", runs: 29 },
+  { logo: "gemini", name: "Gemini 4 Carbon", runs: 28 },
 ];
+const BENCH_TOTAL = 44;
 
-/* the crosshair corner marks on the ledger panel — the reference's
-   "+" registration ticks at the four corners of its bench frame */
+/* the crosshair corner marks on the bench panel — the reference's
+   "+" registration ticks at the four corners of its frame */
 function CrossMarks() {
   const base = "absolute font-mono text-[0.75rem] leading-none text-cream-3 select-none";
   return (
@@ -153,98 +151,122 @@ function GlitchStrip() {
   );
 }
 
-function TheLedger() {
+/* the model bench — the lab's harness, in numbers: runs that ended in a
+   confirmed, reproduced flaw. The winner row carries the acid tone; every
+   row carries its model's own mark. */
+function ModelBench() {
   return (
     <div className="relative !bg-night !border-nline rounded-[2px] p-6 sm:p-7">
       <CrossMarks />
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-5">
         <p className="font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-acid-night">
-          The engagement ledger
+          Harrier / model release
         </p>
         <p className="font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-cream-3">
-          findings that survived the bar, of 214 endpoints walked
+          runs that ended in a confirmed flaw
         </p>
       </div>
       <div className="flex flex-col">
-        {LEDGER.map((r, i) => {
+        {BENCH_ROWS.map((r, i) => {
+          const pct = Math.round((r.runs / BENCH_TOTAL) * 1000) / 10;
           const rowCls = `py-[9px] border-t border-nline ${
             r.winner ? "bg-[rgba(255,255,255,.05)] -mx-2.5 px-2.5 border-l-2" : ""
           }`;
           const rowStyle = r.winner ? { borderLeftColor: "var(--color-acid-night)" } : undefined;
           const nameCls = `font-mono text-[0.6875rem] tracking-[0.05em] ${r.winner ? "text-acid-night" : "text-cream-2"}`;
           const scoreCls = `font-mono text-[0.6875rem] ${r.winner ? "text-acid-night" : "text-cream-2"}`;
-          const bar = (w: string) => (
-            <div className="h-[7px] bg-night-3 border border-nline overflow-hidden rounded-[1px]">
-              <div
-                className="segbar segfill-segments h-full"
-                style={
-                  {
-                    "--w": `${r.sev}%`,
-                    transitionDelay: `${i * 130}ms`,
-                    color: r.winner ? "var(--color-acid-night)" : "var(--color-cream-3)",
-                  } as React.CSSProperties
-                }
-              />
-            </div>
-          );
           return (
-            <div key={r.id}>
-              {/* mobile — the row stacks: name + score, sub, the full-width bar */}
+            <div key={r.name}>
+              {/* mobile — the row stacks: mark + name, the full-width bar */}
               <div className="sm:hidden" style={rowStyle}>
                 <div className={rowCls}>
                   <p className="flex items-baseline justify-between gap-3 mb-1">
-                    <span className={`min-w-0 truncate ${nameCls}`}>
-                      {r.id} · {r.name}
+                    <span className={`min-w-0 truncate inline-flex items-center gap-2 ${nameCls}`}>
+                      <BenchMark which={r.logo} winner={!!r.winner} />
+                      {r.name}
                     </span>
-                    <span className={`shrink-0 ${scoreCls}`}>{r.score}</span>
+                    <span className={`shrink-0 ${scoreCls}`}>{r.runs}/{BENCH_TOTAL}</span>
                   </p>
-                  <p className="font-mono text-[0.5625rem] tracking-[0.06em] uppercase text-cream-3 mb-1.5">{r.sub}</p>
-                  {bar("full")}
+                  <div className="h-[7px] bg-night-3 border border-nline overflow-hidden rounded-[1px]">
+                    <div
+                      className="segbar segfill-segments h-full"
+                      style={
+                        {
+                          "--w": `${pct}%`,
+                          transitionDelay: `${i * 130}ms`,
+                          color: r.winner ? "var(--color-acid-night)" : "var(--color-cream-3)",
+                        } as React.CSSProperties
+                      }
+                    />
+                  </div>
+                  <p className="mt-1 font-mono text-[0.5625rem] tracking-[0.06em] uppercase text-cream-3">
+                    {pct}% of runs — a confirmed, reproduced flaw
+                  </p>
                 </div>
               </div>
-              {/* sm+ — the reference's table row: name+sub | barcode bar | score | state */}
+              {/* sm+ — the reference's table row: mark+name | barcode bar | score | read */}
               <div
-                className={`hidden lg:grid grid-cols-[1fr_84px_44px_108px] items-center gap-3 ${rowCls}`}
+                className={`hidden sm:grid grid-cols-[1fr_84px_74px] items-center gap-3 ${rowCls}`}
                 style={rowStyle}
               >
-                <p className="min-w-0 leading-tight">
-                  <span className={`block ${nameCls}`}>
-                    {r.id} · {r.name}
-                  </span>
-                  <span className="block font-mono text-[0.5625rem] tracking-[0.06em] uppercase text-cream-3 mt-0.5">{r.sub}</span>
+                <p className={`min-w-0 leading-tight inline-flex items-center gap-2.5 ${nameCls}`}>
+                  <BenchMark which={r.logo} winner={!!r.winner} />
+                  <span className="truncate">{r.name}</span>
                 </p>
-                {bar("84")}
-                <p className={`text-right ${scoreCls}`}>{r.score}</p>
-                <p className="text-right font-mono text-[0.5625rem] uppercase tracking-[0.04em] text-cream-3">{r.state}</p>
-              </div>
-              {/* md — the three-column variant without the state column */}
-              <div
-                className={`hidden sm:grid lg:hidden grid-cols-[1fr_96px_52px] items-center gap-3 sm:gap-4 ${rowCls}`}
-                style={rowStyle}
-              >
-                <p className="min-w-0 leading-tight">
-                  <span className={`block ${nameCls}`}>
-                    {r.id} · {r.name}
-                  </span>
-                  <span className="block font-mono text-[0.5625rem] tracking-[0.06em] uppercase text-cream-3 mt-0.5">{r.sub}</span>
+                <div className="h-[7px] bg-night-3 border border-nline overflow-hidden rounded-[1px]">
+                  <div
+                    className="segbar segfill-segments h-full"
+                    style={
+                      {
+                        "--w": `${pct}%`,
+                        transitionDelay: `${i * 130}ms`,
+                        color: r.winner ? "var(--color-acid-night)" : "var(--color-cream-3)",
+                      } as React.CSSProperties
+                    }
+                  />
+                </div>
+                <p className={`text-right font-mono text-[0.625rem] leading-snug ${scoreCls}`}>
+                  {r.runs}/{BENCH_TOTAL}
+                  <span className="block text-[0.5625rem] text-cream-3">{pct}%</span>
                 </p>
-                {bar("96")}
-                <p className={`text-right ${scoreCls}`}>{r.score}</p>
               </div>
             </div>
           );
         })}
       </div>
       <p className="mt-5 pt-4 border-t border-nline font-mono text-[0.5625rem] leading-[1.9] tracking-[0.06em] text-cream-3">
-        Meridian is a fictional target · the engagement, reconstructed · severity bars are
-        illustrative, the honesty lives in the format
+        20 web apps · 44 runs per setup · each lab model in its own agent harness · illustrative — the Meridian canon
       </p>
     </div>
   );
 }
 
+/* the row marks: Harrier carries the signal square; the others, their own */
+function BenchMark({ which, winner }: { which: "harrier" | "anthropic" | "openai" | "gemini"; winner: boolean }) {
+  if (which === "harrier") {
+    return (
+      <span
+        aria-hidden="true"
+        className={`grid place-items-center w-[20px] h-[20px] rounded-[3px] shrink-0 ${winner ? "bg-acid-night" : "bg-night-3 border border-nline-2"}`}
+      >
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
+          <rect x="1.5" y="1.5" width="3.4" height="3.4" fill={winner ? "var(--color-night)" : "var(--color-cream)"} />
+          <rect x="7.1" y="1.5" width="3.4" height="3.4" fill={winner ? "var(--color-night)" : "var(--color-cream)"} opacity=".65" />
+          <rect x="1.5" y="7.1" width="3.4" height="3.4" fill={winner ? "var(--color-night)" : "var(--color-cream)"} opacity=".65" />
+          <rect x="7.1" y="7.1" width="3.4" height="3.4" fill={winner ? "var(--color-night)" : "var(--color-cream)"} />
+        </svg>
+      </span>
+    );
+  }
+  const logo = which === "anthropic" ? "anthropic" : which === "openai" ? "openai" : "gemini";
+  return (
+    <span aria-hidden="true" className="grid place-items-center w-[20px] h-[20px] shrink-0 text-cream-2">
+      <Logo name={logo} size={15} />
+    </span>
+  );
+}
+
 export function LabNotes() {
-  const featured = WRITING[0];
   const rest = WRITING.slice(1, 4);
   /* each card's own technical mark — the reference's research rows carry
       a per-article glyph; ours name the vulnerability class each essay
@@ -277,42 +299,38 @@ export function LabNotes() {
           </Link>
         </Reveal>
 
-        {/* the featured card — one frame, the essay left, the ledger right */}
+        {/* the featured card — one frame, the release left, the bench right */}
         <Reveal>
           <div className="panel !bg-night-2 !border-nline relative rounded-[2px] grid lg:grid-cols-[1fr_1.15fr]">
             <div className="p-7 sm:p-9 flex flex-col">
               <p className="mb-5">
                 <span className="inline-flex items-center gap-2 border border-nline rounded-[2px] px-2.5 py-1 font-mono text-[0.625rem] tracking-[0.1em] uppercase">
                   <span className="w-[6px] h-[6px] bg-[var(--color-acid-night)] inline-block" aria-hidden="true" />
-                  <span className="text-acid-night">ESSAY</span>
-                  <span className="text-cream-3">/ THE PIVOT · 2026-12-22</span>
+                  <span className="text-acid-night">HARRIER</span>
+                  <span className="text-cream-3">/ MODEL RELEASE · 2026-12</span>
                 </span>
               </p>
               <p className="font-display text-[1.75rem] sm:text-[2rem] leading-[1.1]">
-                <span className="text-[#c5c7cd]">The offensive</span>
+                <span className="text-[#c5c7cd]">Introducing</span>
                 <br />
-                <span className="text-cream">turn.</span>
+                <span className="text-cream">Harch Harrier.</span>
               </p>
               <p className="text-[0.9375rem] muted-2 leading-[1.7] mt-4 max-w-[30rem]">
-                Why Harch is becoming an autonomous offensive security company — and why we
-                would rather prove things than promise them.
+                The model behind Harch&rsquo;s agents. It finds real vulnerabilities, proves
+                each one, and writes the fix.
               </p>
               <Link
-                href={`/writing/${featured.slug}`}
+                href="/lab"
                 className="mt-7 kicker text-cream-2 hover:text-acid-night transition-colors inline-flex items-center gap-2 w-fit"
               >
-                Read the letter <ArrowRight className="transition-transform group-hover:translate-x-1" />
+                Read the model card <ArrowRight className="transition-transform group-hover:translate-x-1" />
               </Link>
               <div className="mt-auto pt-6">
                 <GlitchStrip />
               </div>
             </div>
             <div className="lg:border-l lg:border-nline p-6 sm:p-7 lg:pl-8 flex flex-col gap-4">
-              <TheLedger />
-              {/* the bench — the lab's second instrument, stacked under the
-                  ledger: what the findings passed, not just where they stand
-                  (chantier 143 — the reference's bench grammar, honest) */}
-              <TheBench />
+              <ModelBench />
             </div>
           </div>
         </Reveal>
@@ -362,62 +380,88 @@ const TRUST = [
   },
 ];
 
-/* the trust scene — line-art objects that draw themselves in, with a glint
-   sweep across the proof seal. Ink on paper, mono labels. */
-function TrustScene() {
+/* the trust objects (chantier 160) — three small square illustrations,
+   settled like the reference's: a little 3D, a soft shadow, one living
+   detail each. Read-only watches; the scope aims; the proof seals. */
+function TrustArt({ which }: { which: 0 | 1 | 2 }) {
   return (
-    <svg
-      viewBox="0 0 340 300"
-      className="w-full h-auto"
-      role="img"
-      aria-label="A scope sheet with checked lines, a read-only key, and a proof seal swept by a glint"
-    >
-      {/* scope sheet */}
-      <g>
-        <rect x="26" y="40" width="130" height="170" rx="3" fill="var(--color-paper)" stroke="var(--color-ink-2)" strokeWidth="1.2" className="h-shake-target" />
-        <text x="38" y="62" fontSize="9" fill="var(--color-ink-3)" fontFamily="var(--font-mono)" letterSpacing="1.5">SCOPE — IN WRITING</text>
-        {[84, 106, 128, 150, 172].map((y, i) => (
-          <g key={y}>
-            <path
-              d={`M 38 ${y - 4} l 4 4 l 7 -8`}
-              fill="none"
-              stroke="var(--color-acid-2)"
-              strokeWidth="1.6"
-              className="draw-line"
-              style={{ "--len": 20, transitionDelay: `${400 + i * 160}ms` } as React.CSSProperties}
-            />
-            <line x1="56" y1={y} x2="140" y2={y} stroke="var(--color-hairline-2)" strokeWidth="1.4" className="draw-line" style={{ "--len": 90, transitionDelay: `${480 + i * 160}ms` } as React.CSSProperties} />
-          </g>
-        ))}
-        {/* the glint sweep host sits on the sheet */}
-        <rect x="26" y="40" width="130" height="170" rx="3" fill="none" />
-      </g>
+    <div className="relative border border-hairline-2 bg-paper overflow-hidden">
+      <div className="aspect-[4/3] w-full relative">
+        {/* the dotted iso-paper ground */}
+        <svg viewBox="0 0 240 180" className="absolute inset-0 w-full h-full" aria-hidden="true">
+          <defs>
+            <pattern id={`trustgrid-${which}`} width="16" height="16" patternUnits="userSpaceOnUse">
+              <circle cx="8" cy="8" r="0.9" fill="var(--color-ink-3)" opacity="0.32" />
+            </pattern>
+          </defs>
+          <rect x="12" y="12" width="216" height="156" fill={`url(#trustgrid-${which})`} opacity="0.5" />
+          <line x1="24" y1="152" x2="216" y2="152" stroke="var(--color-ink-3)" strokeWidth="1" opacity="0.5" />
+        </svg>
 
-      {/* read-only key */}
-      <g>
-        <circle cx="236" cy="96" r="22" fill="var(--color-paper)" stroke="var(--color-ink-2)" strokeWidth="1.2" />
-        <circle cx="236" cy="96" r="9" fill="none" stroke="var(--color-ink-2)" strokeWidth="1.4" className="draw-line" style={{ "--len": 60 } as React.CSSProperties} />
-        <line x1="252" y1="112" x2="306" y2="166" stroke="var(--color-ink-2)" strokeWidth="3" strokeLinecap="round" />
-        <line x1="292" y1="152" x2="300" y2="160" stroke="var(--color-ink-2)" strokeWidth="3" strokeLinecap="round" />
-        <line x1="302" y1="162" x2="310" y2="170" stroke="var(--color-ink-2)" strokeWidth="3" strokeLinecap="round" />
-        <text x="236" y="62" textAnchor="middle" fontSize="9" fill="var(--color-ink-3)" fontFamily="var(--font-mono)" letterSpacing="1.5">READ-ONLY</text>
-      </g>
+        {which === 0 && (
+          /* READ-ONLY — the cube, watched: the eye above, the one-way arrow */
+          <svg viewBox="0 0 240 180" className="absolute inset-0 w-full h-full" role="img" aria-label="A cube under a watching eye — read, never written">
+            <ellipse cx="120" cy="152" rx="52" ry="10" fill="var(--color-ink)" opacity="0.16" />
+            <polygon points="120,84 156,102 120,120 84,102" fill="#d9d9de" />
+            <polygon points="84,102 120,120 120,152 84,134" fill="#bdbdc4" />
+            <polygon points="120,120 156,102 156,134 120,152" fill="#787882" />
+            <polygon points="120,84 156,102 120,120 84,102" fill="none" stroke="var(--color-ink)" strokeWidth="1.6" opacity=".55" />
+            <polygon points="84,102 120,120 120,152 84,134" fill="none" stroke="var(--color-ink)" strokeWidth="1.6" opacity=".55" />
+            <polygon points="120,120 156,102 156,134 120,152" fill="none" stroke="var(--color-ink)" strokeWidth="1.6" opacity=".55" />
+            {/* the eye — it reads, it never writes */}
+            <path d="M 96 52 Q 120 34 144 52 Q 120 70 96 52 Z" fill="var(--color-paper)" stroke="var(--color-ink)" strokeWidth="1.8" />
+            <circle cx="120" cy="52" r="7" fill="var(--color-ink)" className="h-blink" />
+            <circle cx="122.5" cy="49.5" r="2" fill="var(--color-paper)" />
+            <line x1="120" y1="62" x2="120" y2="78" stroke="var(--color-ink-2)" strokeWidth="1.2" strokeDasharray="2 3" opacity=".7" />
+            {/* the one-way arrow — in, never out */}
+            <line x1="84" y1="166" x2="168" y2="166" stroke="var(--color-ink-3)" strokeWidth="1.4" />
+            <path d="M 160 161 l 10 5 l -10 5" fill="none" stroke="var(--color-ink-3)" strokeWidth="1.4" />
+            <text x="176" y="170" fontSize="9" fill="var(--color-ink-3)" fontFamily="var(--font-mono)" letterSpacing="1">READ</text>
+          </svg>
+        )}
 
-      {/* proof seal */}
-      <g>
-        <circle cx="180" cy="212" r="34" fill="var(--color-paper)" stroke="var(--color-ink)" strokeWidth="1.6" />
-        <circle cx="180" cy="212" r="28" fill="none" stroke="var(--color-acid-2)" strokeWidth="1" strokeDasharray="2 2" className="draw-line" style={{ "--len": 180, transitionDelay: "200ms" } as React.CSSProperties} />
-        <path d="M 168 212 l 8 8 l 16 -16" fill="none" stroke="var(--color-ink)" strokeWidth="2.4" strokeLinecap="round" className="draw-line" style={{ "--len": 40, transitionDelay: "600ms" } as React.CSSProperties} />
-        <text x="180" y="266" textAnchor="middle" fontSize="9" fill="var(--color-ink-3)" fontFamily="var(--font-mono)" letterSpacing="1.5">PROOF, NOT PROMISES</text>
-        {/* glint */}
-        <clipPath id="seal-clip">
-          <circle cx="180" cy="212" r="34" />
-        </clipPath>
-        <g clipPath="url(#seal-clip)">
-          <rect x="-40" y="176" width="26" height="72" fill="var(--color-acid)" opacity=".5" className="h-glint" />
-        </g>
-      </g>
-    </svg>
+        {which === 1 && (
+          /* SCOPE — the written boundary, the target inside it */
+          <svg viewBox="0 0 240 180" className="absolute inset-0 w-full h-full" role="img" aria-label="A dashed boundary with the target inside — scope in writing">
+            <rect x="52" y="36" width="136" height="108" fill="none" stroke="var(--color-ink-2)" strokeWidth="1.6" strokeDasharray="6 6" />
+            {[["", 58, 30], ["", 182, 30], ["", 58, 150], ["", 182, 150]].map(([, x, y], i) => (
+              <path key={i} d={`M${(x as number) - 5} ${y} h10 M${x} ${(y as number) - 5} v10`} stroke="var(--color-ink)" strokeWidth="1.1" />
+            ))}
+            <circle cx="120" cy="90" r="26" fill="none" stroke="var(--color-ink-2)" strokeWidth="1.3" />
+            <circle cx="120" cy="90" r="11" fill="none" stroke="var(--color-ink-3)" strokeWidth="1.1" />
+            <line x1="120" y1="56" x2="120" y2="124" stroke="var(--color-ink-2)" strokeWidth="1.1" />
+            <line x1="86" y1="90" x2="154" y2="90" stroke="var(--color-ink-2)" strokeWidth="1.1" />
+            <circle cx="120" cy="90" r="3.5" fill="var(--color-ink)" />
+            <circle cx="120" cy="90" r="26" fill="none" stroke="var(--color-ink-3)" strokeWidth="1" className="h-ping" />
+            {/* the orbiting assets — watched, outside the line */}
+            {[[196, 58, 5], [206, 122, 4], [40, 130, 4.5]].map(([cx, cy, r], i) => (
+              <circle key={i} cx={cx as number} cy={cy as number} r={r as number} fill="none" stroke="var(--color-ink-3)" strokeWidth="1.1" />
+            ))}
+            <text x="52" y="168" fontSize="9" fill="var(--color-ink-3)" fontFamily="var(--font-mono)" letterSpacing="1.4">SCOPE — IN WRITING</text>
+          </svg>
+        )}
+
+        {which === 2 && (
+          /* PROOF — the seal, the check, the glint: reach shown, never copied */
+          <svg viewBox="0 0 240 180" className="absolute inset-0 w-full h-full" role="img" aria-label="A seal with a check, swept by a glint — proof without exfiltration">
+            <circle cx="120" cy="86" r="42" fill="var(--color-paper)" stroke="var(--color-ink)" strokeWidth="1.8" />
+            <circle cx="120" cy="86" r="34" fill="none" stroke="var(--color-acid-2)" strokeWidth="1" strokeDasharray="2 2" className="draw-line" style={{ "--len": 214 } as React.CSSProperties} />
+            <path d="M 104 86 l 11 11 l 22 -22" fill="none" stroke="var(--color-ink)" strokeWidth="3" strokeLinecap="round" className="draw-line" style={{ "--len": 48, transitionDelay: "400ms" } as React.CSSProperties} />
+            {/* the digest — the evidence’s fingerprint, never the data */}
+            {[104, 118, 132].map((x, i) => (
+              <line key={x} x1={x} y1={132} x2={x + (i === 1 ? 14 : 10)} y2={132} stroke="var(--color-ink-3)" strokeWidth="1.6" opacity=".7" />
+            ))}
+            <text x="120" y="168" textAnchor="middle" fontSize="9" fill="var(--color-ink-3)" fontFamily="var(--font-mono)" letterSpacing="1.4">PROOF, NOT PROMISES · SHA-256</text>
+            <clipPath id="trust-seal-clip">
+              <circle cx="120" cy="86" r="42" />
+            </clipPath>
+            <g clipPath="url(#trust-seal-clip)">
+              <rect x="60" y="44" width="26" height="84" fill="var(--color-acid)" opacity=".45" className="h-glint" />
+            </g>
+          </svg>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -433,25 +477,20 @@ export function TrustBar() {
             <span className="muted">a defensible guest.</span>
           </h2>
         </Reveal>
-        <div className="grid md:grid-cols-[1.1fr_1fr] gap-12 items-start">
-          <div className="grid gap-10">
-            {TRUST.map((t, i) => (
-              <Reveal key={t.n} delay={i * 90}>
-                <p className="font-mono text-[0.75rem] text-ink-3 mb-3">{t.n}</p>
-                <p className="font-display text-[1.0625rem] text-ink mb-2">{t.title}</p>
-                <p className="text-small muted-2 leading-relaxed">{t.text}</p>
-              </Reveal>
-            ))}
-          </div>
-          <Reveal delay={140}>
-            <div className="panel relative p-6 sm:p-8 overflow-hidden">
-              <Corners color="var(--color-acid-2)" />
-              <TrustScene />
-              <p className="mt-4 font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-ink-3 text-center">
-                Scope in writing · read-only access · evidence that proves reach, never copies data
-              </p>
-            </div>
-          </Reveal>
+        {/* the three objects — one per clause, settled like the reference's */}
+        <div className="grid md:grid-cols-3 gap-6">
+          {TRUST.map((t, i) => (
+            <Reveal key={t.n} delay={i * 90}>
+              <div className="flex flex-col gap-5">
+                <TrustArt which={i as 0 | 1 | 2} />
+                <div>
+                  <p className="font-mono text-[0.75rem] text-ink-3 mb-2">{t.n}</p>
+                  <p className="font-display text-[1.125rem] text-ink mb-2">{t.title}</p>
+                  <p className="text-small muted-2 leading-relaxed">{t.text}</p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
         </div>
         <Reveal delay={220} className="mt-12 hairline-t pt-8 flex flex-wrap items-center justify-between gap-4">
           <p className="font-mono text-[0.75rem] text-ink-2 max-w-xl leading-relaxed">

@@ -49,16 +49,10 @@ export const NAV: NavGroup[] = [
     ],
   },
   {
+    /* Research is a page of its own — the reference's own grammar: no
+       dropdown, the link IS the destination (chantier 155) */
     label: "Research",
-    href: "/writing",
-    items: [
-      { label: "The lab", href: "/lab", note: "Methods, format, the record — public on purpose" },
-      { label: "Writing", href: "/writing", note: "Essays from the team building Harch" },
-      { label: "Field guides", href: "/guides", note: "Pentesting and cloud security, explained with sources" },
-      { label: "How it works", href: "/how-it-works", note: "From a URL to a verified fix" },
-      { label: "About", href: "/about", note: "Why Harch exists" },
-      { label: "Platform status", href: "/status", note: "What exists, what's next — honestly" },
-    ],
+    href: "/lab",
   },
 ];
 

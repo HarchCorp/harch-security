@@ -4,115 +4,142 @@ import { useRef } from "react";
 import { Reveal } from "@/components/reveal";
 import { useAutoAdvance, AdvanceBar } from "@/components/fx/auto-advance";
 import { Glyph, type GlyphName } from "@/components/fx/glyphs";
-import { Dossier } from "@/components/home/dossier";
 
-/* The kill chain — how one flaw becomes a story.
-   The route is a stepped circuit (pixel-trace aesthetic); probes travel it
-   continuously; per step the corner brackets MOVE to the node that matters,
-   the flaw at the API ignites into a red pixel-scatter, and the callout chips
-   swap. A four-column stepper (desktop) auto-advances with a progress bar.
-   Illustrative; Meridian is a fictional target. */
+/* ============================================================================
+   The kill chain (chantier 153) — rebuilt to the reference's own economy.
+
+   What the reference shows: one luminous route on a deep field, five
+   numbered stages, and SMALL TAGS hanging off the path with leader lines —
+   the proof, the flaw, the origin line — never paragraphs, never big
+   squares. Two cases alternate: the checkout flaw (IDOR 8.2) and the
+   cloud route (exports bucket 9.1). The story steps are one line each;
+   the tags carry the technical detail; the map carries the motion.
+
+   Grammar held from the previous chantiers: the numbered stage rail, the
+   moving brackets, the probes, the flaw ignition, the vault breathing.
+   Everything that talked too much is gone — the callout chips, the
+   artifact panels, the filed dossier. Illustrative; Meridian is a
+   fictional target.
+   ========================================================================== */
 
 /* ---------------------------------------------------------------- data -- */
 
 const NODES = [
-  { id: 0, label: "Internet", x: 80, y: 168, note: "the open web", shape: "dashed" as const, meta: null },
-  { id: 1, label: "Web app", x: 300, y: 106, note: "checkout.meridian.shop", shape: "solid" as const, meta: "swept 2h ago" },
-  { id: 2, label: "API", x: 520, y: 168, note: "POST /api/v1/orders", shape: "flaw" as const, meta: null },
-  { id: 3, label: "Code + cloud", x: 740, y: 106, note: "src/api/orders.ts:41 · PR #482", shape: "cells" as const, meta: "served by ECS checkout-7f3b" },
-  { id: 4, label: "Data", x: 940, y: 168, note: "customer orders — PII", shape: "vault" as const, meta: "readable across tenants" },
+  { id: 0, label: "Internet", x: 80, y: 168, shape: "dashed" as const },
+  { id: 1, label: "Web app", x: 300, y: 106, shape: "solid" as const },
+  { id: 2, label: "API", x: 520, y: 168, shape: "solid" as const },
+  { id: 3, label: "Code + cloud", x: 740, y: 106, shape: "cells" as const },
+  { id: 4, label: "Data", x: 940, y: 168, shape: "vault" as const },
 ];
 
-/* stepped circuit route — the trace an attacker's packets follow. It enters
-   and exits outside the frame: the route continues beyond what you can see. */
+/* stepped circuit route — enters and exits outside the frame: the route
+   continues beyond what you can see */
 const PATH_D = "M -60 168 H 190 V 106 H 410 V 168 H 630 V 106 H 840 V 168 H 1080";
-
 /* cumulative route length at each node — drives the lit overlay */
 const CUM = [0, 282, 564, 846, 1108];
 
-type Step = {
-  n: string;
-  title: string;
+/* a path tag — the reference's small label with its leader line */
+type TagDef = {
   text: string;
-  active: number[]; // highlighted nodes
-  bracket: number; // node the corner brackets frame
-  artifact: "curl" | "fix" | "impact" | null;
-  callouts: [string, string][];
+  node: number;
+  zone: "above" | "above2" | "below" | "below2" | "under";
+  tone?: "err";
+  show: number; /* the step from which the tag is lit */
 };
 
-const STEPS: Step[] = [
+type Kase = {
+  id: string;
+  tab: string;
+  name: string;
+  flawNode: number;
+  breach: string; /* the run-in segment to the flaw */
+  notes: string[]; /* one short note per node — the mobile rail */
+  tags: TagDef[];
+  steps: { active: number[]; bracket: number }[];
+};
+
+const CASES: Kase[] = [
   {
-    n: "01",
-    title: "The way in",
-    text: "The agent tries your application from the outside, exactly like a real attacker — no credentials, no inside knowledge. It walks the checkout flow and finds a door the team forgot to close.",
-    active: [0, 1, 2],
-    bracket: 1,
-    artifact: null,
-    callouts: [
-      ["target", "checkout.meridian.shop"],
-      ["entry", "the checkout flow"],
-      ["credentials", "a normal user account"],
+    id: "checkout",
+    tab: "01",
+    name: "The checkout flaw",
+    flawNode: 2,
+    breach: "M 410 168 H 520",
+    notes: ["the open web", "checkout.meridian.shop", "POST /api/v1/orders", "src/api/orders.ts:41", "customer orders — PII"],
+    tags: [
+      { text: "checkout.meridian.shop", node: 1, zone: "above", show: 0 },
+      { text: "missing authentication", node: 2, zone: "below", tone: "err", show: 1 },
+      { text: "reported with a proof of concept", node: 2, zone: "below2", show: 1 },
+      { text: "readable across tenants", node: 4, zone: "below", show: 2 },
+      { text: "written in src/api/orders.ts:41", node: 3, zone: "above", show: 3 },
+      { text: "merged in PR #482", node: 3, zone: "above2", show: 3 },
+      { text: "served by ECS checkout-7f3b", node: 3, zone: "under", show: 3 },
+    ],
+    steps: [
+      { active: [0, 1, 2], bracket: 1 },
+      { active: [2], bracket: 2 },
+      { active: [4], bracket: 4 },
+      { active: [3], bracket: 3 },
     ],
   },
   {
-    n: "02",
-    title: "The proof",
-    text: "Any logged-in user could read any tenant's order history. The agent proves it with two sessions and records the exact requests — the finding lands with evidence, not a hunch.",
-    active: [2],
-    bracket: 2,
-    artifact: "curl",
-    callouts: [
-      ["request", "GET /api/v1/orders/1043"],
-      ["result", "200 OK — not the owner"],
-      ["reported", "with a proof of concept"],
+    id: "cloud",
+    tab: "02",
+    name: "The cloud route",
+    flawNode: 3,
+    breach: "M 630 106 H 740",
+    notes: ["the open web", "api.meridian.shop", "the deploy role, read-only", "infra/policies/exports.json", "tenant exports"],
+    tags: [
+      { text: "api.meridian.shop", node: 1, zone: "above", show: 0 },
+      { text: "the deploy role, read-only", node: 2, zone: "below", show: 1 },
+      { text: "public read on the exports bucket", node: 3, zone: "above", tone: "err", show: 1 },
+      { text: "replayed from a clean session", node: 3, zone: "above2", show: 1 },
+      { text: "tenant exports, public read", node: 4, zone: "below", show: 2 },
+      { text: "critical · 9.1", node: 4, zone: "below2", tone: "err", show: 2 },
+      { text: "declared in infra/policies/exports.json", node: 3, zone: "under", show: 3 },
     ],
-  },
-  {
-    n: "03",
-    title: "What's at risk",
-    text: "That open door reaches every customer's order — names, addresses, payment history. Reach decides priority: this one goes to the top of the queue, not into a backlog of counters.",
-    active: [3, 4],
-    bracket: 4,
-    artifact: "impact",
-    callouts: [
-      ["reaches", "every tenant's order history"],
-      ["data", "names · addresses · payment refs"],
-      ["priority", "ranked by reach, not by count"],
-    ],
-  },
-  {
-    n: "04",
-    title: "Where to fix it",
-    text: "The missing check was written in src/api/orders.ts:41 and merged in PR #482. The fix names the line, the change that introduced it — and the retest that closes the finding once merged.",
-    active: [3],
-    bracket: 3,
-    artifact: "fix",
-    callouts: [
-      ["written in", "src/api/orders.ts:41"],
-      ["merged in", "PR #482"],
-      ["closed by", "the retest, not a word"],
+    steps: [
+      { active: [0, 1, 2], bracket: 1 },
+      { active: [2, 3], bracket: 3 },
+      { active: [4], bracket: 4 },
+      { active: [3], bracket: 3 },
     ],
   },
 ];
+
+const STEP_TITLES: { n: string; title: string }[] = [
+  { n: "01", title: "The way in" },
+  { n: "02", title: "The proof" },
+  { n: "03", title: "What's at risk" },
+  { n: "04", title: "Where to fix it" },
+];
+
+const STEP_TEXTS: Record<string, string[]> = {
+  checkout: [
+    "No credentials, no inside knowledge — the agent walks the checkout flow like a paying customer.",
+    "Any session reads any tenant's orders. Two accounts, one replay — the finding lands with evidence.",
+    "Every customer's order history — names, addresses, payments. Reach decides the priority.",
+    "One missing check, written in src/api/orders.ts:41 — closed by the retest, not by a word.",
+  ],
+  cloud: [
+    "The deploy role can list the storage buckets — and one of them exports its contents.",
+    "The exports bucket grants public read. A signed URL, replayed from a clean session, proves it.",
+    "Every tenant's export files — invoices, PII — readable by anyone holding the URL.",
+    "One line of terraform, declared in infra/policies/exports.json — and the retest closes it.",
+  ],
+};
 
 const STEP_MS = 7000;
 
 /* ------------------------------------------------------- node glyphs -- */
 
-/* each node's own technical mark (chantier 143) — the mark rides the
-   label line: dim when the node is quiet, bright when the story touches
-   it. The mark names the stage the way an engineering drawing names a
-   part: globe = the open web, window = the app, brackets = the route,
-   branch = the code that owns it, vault = the data. */
+/* each node's own technical mark — the mark rides the label line: dim when
+   the node is quiet, bright when the story touches it */
 const NODE_GLYPH: GlyphName[] = ["globe", "window", "endpoint", "branch", "vault"];
-
 /* label half-widths (display 13.5px) — measured, so the mark clears the
    label's left edge instead of guessing */
 const LABEL_HALF = [34, 33, 18, 52, 24];
 
-/* the in-diagram node marks — the same alphabet as the Glyph library,
-   drawn as raw SVG groups so they live inside the circuit's own svg.
-   12×12 drawing space, stroke = the passed tone, one pixel accent each. */
 function NODE_MARK({ id, tone }: { id: number; tone: string }) {
   const st = { stroke: tone, strokeWidth: 1.2, fill: "none" } as const;
   switch (id) {
@@ -168,13 +195,7 @@ function NODE_MARK({ id, tone }: { id: number; tone: string }) {
 
 /* ------------------------------------------------------------ stage rail -- */
 
-/* The stage rail — the reference's own numbered band (its 01 INTERNET →
-   02 WEBSITE → 03 API → 04 CODE+CLOUD → 05 DATA strip), in Harch's
-   grammar: one hairline row, five cells, each its glyph; the nodes the
-   active story-step touches carry the acid mark. A mini-map for the
-   whole circuit — the diagram below is the zoom-in. (chantier 143) */
-function StageRail({ step }: { step: number }) {
-  const active = STEPS[step].active;
+function StageRail({ active }: { active: number[] }) {
   return (
     <div
       className="flex border-t border-nline"
@@ -190,16 +211,16 @@ function StageRail({ step }: { step: number }) {
             }`}
           >
             {lit && <span aria-hidden="true" className="absolute left-0 right-0 top-0 h-[2px] bg-acid-night" />}
-            <span className={`font-mono text-[0.5625rem] sm:text-[0.625rem] shrink-0 ${lit ? "text-acid-night" : "text-cream-3/70"}`}>
+            <span className={`font-mono text-[0.5625rem] sm:text-[0.625rem] shrink-0 ${lit ? "text-acid-night" : "text-cream-2/80"}`}>
               {String(nd.id + 1).padStart(2, "0")}
             </span>
             <Glyph
               name={NODE_GLYPH[i]}
               size={13}
-              className={`shrink-0 transition-colors duration-500 ${lit ? "text-acid-night" : "text-cream-3/60"}`}
+              className={`shrink-0 transition-colors duration-500 ${lit ? "text-acid-night" : "text-cream-2/70"}`}
             />
             <span className={`font-mono text-[0.5625rem] sm:text-[0.625rem] tracking-[0.1em] uppercase truncate transition-colors duration-500 ${
-              lit ? "text-cream" : "text-cream-3"
+              lit ? "text-cream" : "text-cream-2"
             }`}>
               {nd.id === 3 ? "code+cloud" : nd.label.toLowerCase()}
             </span>
@@ -215,8 +236,8 @@ function StageRail({ step }: { step: number }) {
 /* the moving corner brackets — four L-marks framing the node that matters */
 function Brackets({ target }: { target: number }) {
   const nd = NODES[target];
-  const h = 34;
-  const arm = 12;
+  const h = 30;
+  const arm = 11;
   const corners = [
     `M ${-h} ${-h + arm} V ${-h} H ${-h + arm}`,
     `M ${h - arm} ${-h} H ${h} V ${-h + arm}`,
@@ -237,40 +258,100 @@ function Brackets({ target }: { target: number }) {
   );
 }
 
-/* the flaw ignition — red pixel-scatter around the API node */
-function FlawScatter({ on }: { on: boolean }) {
+/* the flaw ignition — red pixel-scatter around the flaw node */
+function FlawScatter({ cx, cy, on }: { cx: number; cy: number; on: boolean }) {
   const pts: [number, number, number][] = [
     [12, -28, 5], [-20, -16, 4], [26, -10, 5], [-28, 14, 4], [18, 26, 5], [-8, 32, 4],
   ];
   return (
     <g opacity={on ? 1 : 0} style={{ transition: "opacity .5s" }}>
       {pts.map(([dx, dy, s], i) => (
-        <rect
-          key={i}
-          x={520 + dx}
-          y={168 + dy}
-          width={s}
-          height={s}
-          fill="#e08585"
-          opacity=".92"
-        />
+        <rect key={i} x={cx + dx} y={cy + dy} width={s} height={s} fill="#e08585" opacity=".92" />
       ))}
     </g>
   );
 }
 
-function Diagram({ step }: { step: number }) {
-  const active = STEPS[step].active;
+/* a path tag — the reference's small label, its leader line, its tone dot.
+   Zone geometry (labels sit BELOW every node, so the air above the upper
+   row and below the lower row belongs to the tags alone):
+   · above / above2 — stacked above an upper-row node, leader to its top
+   · below / below2 — stacked below a lower-row node's label
+   · under — below an upper-row node's label, chained to it */
+function PathTag({ tag, on }: { tag: TagDef; on: boolean }) {
+  const nd = NODES[tag.node];
+  const w = Math.round(tag.text.length * 5.9) + 30;
+  let cy: number; /* the tag's rect top */
+  let ly1: number, ly2: number; /* the leader's span */
+  if (tag.zone === "above") { cy = 28; ly1 = 48; ly2 = nd.y - 28; }
+  else if (tag.zone === "above2") { cy = -8; ly1 = 13; ly2 = 27; }
+  else if (tag.zone === "below") { cy = 232; ly1 = nd.y + 52; ly2 = 232; }
+  else if (tag.zone === "below2") { cy = 268; ly1 = 253; ly2 = 267; }
+  else { cy = 180; ly1 = nd.y + 54; ly2 = 180; } /* "under": below the upper row's label */
+  const stroke = on ? "#ffffff" : "#2b2d33";
+  return (
+    <g opacity={on ? 1 : 0} style={{ transition: "opacity .55s cubic-bezier(.32,.72,0,1)" }}>
+      <line x1={nd.x} y1={ly1} x2={nd.x} y2={ly2} stroke={on ? "#ffffff" : "#2b2d33"} strokeWidth="1" strokeDasharray="2 3" opacity={on ? 0.55 : 0.3} />
+      <rect x={nd.x - w / 2} y={cy} width={w} height="20" rx="2" fill="#0c0d10" stroke={stroke} strokeWidth="1" />
+      <rect x={nd.x - w / 2 + 8} y={cy + 8} width="4" height="4" fill={tag.tone === "err" ? "#e08585" : on ? "#f1f1f3" : "#71717a"} />
+      <text x={nd.x + 4} y={cy + 13.5} textAnchor="middle" fontSize="9.5" fill={on ? "#f1f1f3" : "#71717a"} fontFamily="var(--font-mono)">
+        {tag.text}
+      </text>
+    </g>
+  );
+}
+
+/* the deep field — the world the route travels through: horizon band,
+   scattered far pixels, a faint perspective floor under the scene */
+function DeepField() {
+  /* deterministic scatter — far pixels in the field */
+  const dots: [number, number, number][] = [];
+  let seed = 11;
+  const rnd = () => {
+    seed = (seed * 48271) % 2147483647;
+    return seed / 2147483647;
+  };
+  for (let i = 0; i < 26; i++) {
+    dots.push([Math.round(-60 + rnd() * 1120), Math.round(-60 + rnd() * 330), rnd() > 0.6 ? 2 : 1]);
+  }
+  /* the floor — converging lines under the route, a quiet perspective */
+  const VP = { x: 600, y: 96 };
+  const floorXs = [-70, 130, 330, 530, 730, 930, 1080];
+  return (
+    <g aria-hidden="true">
+      {/* the horizon — the world's atmosphere behind the route */}
+      <rect x="-70" y="-70" width="1150" height="400" fill="url(#kc-horizon)" />
+      {/* the far pixels — depth, not decoration */}
+      {dots.map(([x, y, s], i) => (
+        <rect key={i} x={x} y={y} width={s} height={s} fill="#f1f1f3" opacity={0.05 + (i % 4) * 0.02} />
+      ))}
+      {/* the floor — the ground the map stands on */}
+      {[296, 312, 328].map((y, i) => (
+        <line key={y} x1="-70" y1={y} x2="1080" y2={y} stroke="#f1f1f3" strokeWidth="1" opacity={[0.05, 0.035, 0.02][i]} />
+      ))}
+      {floorXs.map((bx) => {
+        const t = (288 - VP.y) / (330 - VP.y);
+        const xTop = VP.x + (bx - VP.x) * t;
+        return <line key={bx} x1={xTop} y1="288" x2={bx} y2="330" stroke="#f1f1f3" strokeWidth="1" opacity="0.03" />;
+      })}
+    </g>
+  );
+}
+
+function Diagram({ kase, step }: { kase: Kase; step: number }) {
+  const st = kase.steps[step];
+  const active = st.active;
   const on = (i: number) => active.includes(i);
   const glowOn = step >= 1;
   const vaultOn = step >= 2;
-  const lit = CUM[Math.max(...STEPS[step].active)];
+  const lit = CUM[Math.max(...active)];
+  const flaw = NODES[kase.flawNode];
   return (
     <svg
-      viewBox="-70 -56 1150 356"
+      viewBox="-70 -70 1150 400"
       className="w-full h-auto"
       role="img"
-      aria-label="Attack path from the internet, through the web application and API, to code, cloud and customer data"
+      aria-label={`Attack path for ${kase.name}: from the internet, through the web application and API, to code, cloud and customer data`}
     >
       <defs>
         <radialGradient id="kc-breach" cx="50%" cy="50%" r="50%">
@@ -281,22 +362,30 @@ function Diagram({ step }: { step: number }) {
           <stop offset="0%" stopColor="#ffffff" stopOpacity=".45" />
           <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
         </radialGradient>
+        <linearGradient id="kc-horizon" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#f1f1f3" stopOpacity="0" />
+          <stop offset="0.42" stopColor="#f1f1f3" stopOpacity=".035" />
+          <stop offset="0.62" stopColor="#f1f1f3" stopOpacity="0" />
+        </linearGradient>
         <filter id="kc-lit-glow" x="-20%" y="-60%" width="140%" height="220%">
-          <feGaussianBlur stdDeviation="3.4" />
+          <feGaussianBlur stdDeviation="4.2" />
         </filter>
       </defs>
+
+      {/* the world — horizon, far pixels, the perspective floor */}
+      <DeepField />
 
       {/* base trace — the whole route, present */}
       <path d={PATH_D} fill="none" stroke="#6a645b" strokeWidth="2" />
 
-      {/* the lit route — acid up to the step's furthest node, glow twin under it */}
+      {/* the lit route — white to the step's furthest node, glow twin under it */}
       <path
         d={PATH_D}
         pathLength="1108"
         fill="none"
         stroke="#ffffff"
-        strokeWidth="6"
-        opacity=".3"
+        strokeWidth="6.5"
+        opacity=".38"
         filter="url(#kc-lit-glow)"
         strokeDasharray={`${lit} 1108`}
         style={{ transition: "stroke-dasharray .8s cubic-bezier(.32,.72,0,1)" }}
@@ -306,14 +395,14 @@ function Diagram({ step }: { step: number }) {
         pathLength="1108"
         fill="none"
         stroke="#ffffff"
-        strokeWidth="2.4"
+        strokeWidth="2.6"
         strokeDasharray={`${lit} 1108`}
         style={{ transition: "stroke-dasharray .8s cubic-bezier(.32,.72,0,1)" }}
       />
 
       {/* the breach run-in — an erratic red entry into the flaw, lit on proof */}
       <path
-        d="M 410 168 H 520"
+        d={kase.breach}
         fill="none"
         stroke="#e08585"
         strokeWidth="2"
@@ -322,9 +411,9 @@ function Diagram({ step }: { step: number }) {
         style={{ transition: "opacity .5s" }}
       />
 
-      {/* breach glow + flaw ignition at the API node */}
-      <circle cx={520} cy={168} r="72" fill="url(#kc-breach)" opacity={glowOn ? 1 : 0} style={{ transition: "opacity .6s" }} />
-      <FlawScatter on={glowOn} />
+      {/* breach glow + flaw ignition at the flaw node */}
+      <circle cx={flaw.x} cy={flaw.y} r="56" fill="url(#kc-breach)" opacity={glowOn ? 1 : 0} style={{ transition: "opacity .6s" }} />
+      <FlawScatter cx={flaw.x} cy={flaw.y} on={glowOn} />
 
       {/* vault breathing at the data node */}
       <circle cx={940} cy={168} r="66" fill="url(#kc-vault)" opacity={vaultOn ? undefined : 0} style={{ transition: "opacity .6s" }} className={vaultOn ? "h-breathe" : ""} />
@@ -343,41 +432,25 @@ function Diagram({ step }: { step: number }) {
         <animateMotion dur="7.5s" repeatCount="indefinite" path={PATH_D} />
       </circle>
 
-      {/* the moving brackets — they follow the story */}
-      <Brackets target={STEPS[step].bracket} />
+      {/* the tags — the story's technical detail, hanging off the path */}
+      {kase.tags.map((t) => (
+        <PathTag key={t.text} tag={t} on={step >= t.show} />
+      ))}
 
-      {/* the code branch — the fix route down to the PR that introduced it.
-          It swerves around the node's serving metadata. */}
-      <path
-        d="M 740 136 C 786 162, 786 200, 740 232"
-        fill="none"
-        stroke="#3f3f46"
-        strokeWidth="1.4"
-        strokeDasharray="3 4"
-        opacity={step === 3 ? 0.9 : 0.25}
-        style={{ transition: "opacity .5s" }}
-      />
-      <g opacity={step === 3 ? 1 : 0.35} style={{ transition: "opacity .5s" }}>
-        <rect x="660" y="232" width="160" height="26" rx="2" fill="#0c0d10" stroke={step === 3 ? "#ffffff" : "#2b2d33"} strokeWidth="1" />
-        <text x="740" y="249" textAnchor="middle" fontSize="10.5" fill={step === 3 ? "#ffffff" : "#71717a"} fontFamily="var(--font-mono)">
-          PR #482 — THE FIX
-        </text>
-      </g>
+      {/* the moving brackets — they follow the story */}
+      <Brackets target={st.bracket} />
 
       {NODES.map((nd, i) => {
-        const below = nd.y > 137;
-        /* chantier 141 (X009/X010): above-midline notes cleared the node-box top
-           by −5px (text clipped into the box border) — label/note lifted */
-        const labelY = below ? nd.y + 48 : nd.y - 44;
-        const noteY = below ? nd.y + 66 : nd.y - 30;
-        /* the cells node's meta sits left of the code branch — the dashed
-           connector crossed it at y≈154 (chantier 141 X010) */
-        const metaX = nd.id === 3 ? nd.x - 92 : nd.x;
+        /* every label rides BELOW its node — the air above the upper row
+           and below the lower row belongs to the tags alone, so no leader
+           ever crosses a label (chantier 153 r2) */
+        const labelY = nd.y + (nd.y > 137 ? 46 : 48);
         const activeNow = on(nd.id);
+        const isFlaw = nd.id === kase.flawNode;
         const strokeCol = activeNow ? "#ffffff" : "#8a8478";
         const sw = activeNow ? "1.6" : "1.1";
         return (
-          <g key={nd.id} style={{ transition: "opacity .45s cubic-bezier(.32,.72,0,1)", opacity: activeNow ? 1 : 0.8 }}>
+          <g key={`${kase.id}-${nd.id}`} style={{ transition: "opacity .45s cubic-bezier(.32,.72,0,1)", opacity: activeNow ? 1 : 0.8 }}>
             {activeNow && (
               <circle cx={nd.x} cy={nd.y} r="34" fill="none" stroke="#ffffff" strokeWidth="1" opacity=".5" className="h-ping" />
             )}
@@ -390,17 +463,11 @@ function Diagram({ step }: { step: number }) {
             {nd.shape === "solid" && (
               <rect x={nd.x - 27} y={nd.y - 27} width="54" height="54" rx="4" fill="#141519" stroke={strokeCol} strokeWidth={sw} style={{ transition: "stroke .45s" }} />
             )}
-            {nd.shape === "flaw" && (
-              <g>
-                <rect x={nd.x - 27} y={nd.y - 27} width="54" height="54" rx="4" fill="#141519" stroke={strokeCol} strokeWidth={sw} style={{ transition: "stroke .45s" }} />
-                <rect x={nd.x - 17} y={nd.y - 17} width="34" height="34" fill="none" stroke={strokeCol} strokeWidth="1" strokeDasharray="3 4" opacity=".7" />
-              </g>
-            )}
             {nd.shape === "cells" && (
               <g>
                 <rect x={nd.x - 27} y={nd.y - 27} width="54" height="54" rx="4" fill="#141519" stroke={strokeCol} strokeWidth={sw} style={{ transition: "stroke .45s" }} />
-                {[[nd.x - 9, nd.y - 9], [nd.x + 9, nd.y - 9], [nd.x - 9, nd.y + 9], [nd.x + 9, nd.y + 9]].map(([cx, cy], i) => (
-                  <circle key={i} cx={cx} cy={cy} r="2.4" fill="#ffffff" opacity={activeNow ? 1 : 0.5} />
+                {[[nd.x - 9, nd.y - 9], [nd.x + 9, nd.y - 9], [nd.x - 9, nd.y + 9], [nd.x + 9, nd.y + 9]].map(([cx, cy], j) => (
+                  <circle key={j} cx={cx} cy={cy} r="2.4" fill="#ffffff" opacity={activeNow ? 1 : 0.5} />
                 ))}
               </g>
             )}
@@ -409,6 +476,9 @@ function Diagram({ step }: { step: number }) {
                 <circle cx={nd.x} cy={nd.y} r="30" fill="#141519" stroke={strokeCol} strokeWidth={sw} style={{ transition: "stroke .45s" }} />
                 <circle cx={nd.x} cy={nd.y} r="21" fill="none" stroke={strokeCol} strokeWidth="1" strokeDasharray="2 3" opacity=".8" />
               </g>
+            )}
+            {isFlaw && (
+              <rect x={nd.x - 17} y={nd.y - 17} width="34" height="34" fill="none" stroke={strokeCol} strokeWidth="1" strokeDasharray="3 4" opacity=".7" style={{ transition: "stroke .45s" }} />
             )}
             <text
               x={nd.x}
@@ -433,7 +503,7 @@ function Diagram({ step }: { step: number }) {
               {nd.label}
             </text>
             {/* the node's technical mark — rides the label line, lights with
-                the story (chantier 143) */}
+                the story */}
             <g
               transform={`translate(${nd.x - LABEL_HALF[i] - 18}, ${labelY - 10})`}
               style={{ transition: "opacity .45s" }}
@@ -441,58 +511,16 @@ function Diagram({ step }: { step: number }) {
             >
               <NODE_MARK id={i} tone={activeNow ? "#f1f1f3" : "#71717a"} />
             </g>
-            <text
-              x={nd.x}
-              y={noteY}
-              textAnchor="middle"
-              fontSize="11"
-              fill={activeNow ? "#ffffff" : "#71717a"}
-              fontFamily="var(--font-mono)"
-              style={{ transition: "fill .45s" }}
-            >
-              {nd.note}
-            </text>
-            {nd.meta && (
-              <text
-                x={metaX}
-                y={nd.y > 137 ? nd.y + 82 : nd.y + 48}
-                textAnchor="middle"
-                fontSize="9.5"
-                fill="#52525b"
-                fontFamily="var(--font-mono)"
-                opacity=".8"
-              >
-                {nd.meta}
-              </text>
-            )}
           </g>
         );
       })}
-
-      {/* proof chip under the API node — clear of all labels */}
-      <g opacity={step === 1 ? 1 : 0.5} style={{ transition: "opacity .45s" }}>
-        <rect
-          x={438}
-          y={256}
-          width="164"
-          height="26"
-          rx="2"
-          fill="#0c0d10"
-          stroke={step === 1 ? "#ffffff" : "#2b2d33"}
-          strokeWidth="1"
-        />
-        <text x={520} y={273} textAnchor="middle" fontSize="10.5" fill="#ffffff" fontFamily="var(--font-mono)">
-          REPRODUCED WITH PROOF
-        </text>
-        <line x1={520} y1={234} x2={520} y2={256} stroke={step === 1 ? "#ffffff" : "#2b2d33"} strokeWidth="1" strokeDasharray="2 3" opacity={step === 1 ? 0.7 : 0.3} />
-      </g>
     </svg>
   );
 }
 
-/* mobile vertical version */
-function DiagramMobile({ step }: { step: number }) {
-  const active = STEPS[step].active;
+/* mobile vertical version — the case's notes ride each stage */
+function DiagramMobile({ kase, step }: { kase: Kase; step: number }) {
+  const active = kase.steps[step].active;
   return (
     <div className="flex flex-col md:hidden" aria-hidden="true">
       {NODES.map((nd, i) => (
@@ -518,9 +546,9 @@ function DiagramMobile({ step }: { step: number }) {
             <p
               className={`font-mono text-[0.6875rem] mt-1 transition-colors duration-500 ${active.includes(nd.id) ? "text-acid-night" : "text-cream-3/70"}`}
             >
-              {nd.note}
+              {kase.notes[i]}
             </p>
-            {nd.id === 2 && (
+            {nd.id === kase.flawNode && step >= 1 && (
               <span className="inline-flex mt-2 chip chip-proof">reproduced with proof</span>
             )}
           </div>
@@ -530,79 +558,17 @@ function DiagramMobile({ step }: { step: number }) {
   );
 }
 
-/* swapping callout chips under the map */
-function Callouts({ step }: { step: number }) {
-  const chips = STEPS[step].callouts;
-  return (
-    <div className="flex flex-wrap gap-2 min-h-[30px] mt-1 justify-center" aria-hidden="true">
-      {chips.map(([label, value], i) => (
-        <span
-          key={`${step}-${label}`}
-          className="h-pop inline-flex items-center gap-2 border border-nline bg-night rounded-[2px] px-2.5 py-1.5"
-          style={{ "--d": `${i * 110}ms` } as React.CSSProperties}
-        >
-          <span className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-cream-3">{label}</span>
-          <span className="font-mono text-[0.6875rem] text-acid-night">{value}</span>
-        </span>
-      ))}
-    </div>
-  );
-}
-
-function Artifact({ kind }: { kind: Step["artifact"] }) {
-  if (kind === "curl") {
-    return (
-      <div>
-        <p className="kicker mb-2.5">The proof, replayable</p>
-        <pre className="code-block !bg-night-3 text-[0.75rem]">{`# session B (attacker) reads order 1043 — owned by tenant A
-$ curl -H "Authorization: Bearer $B" \\
-  https://checkout.meridian.shop/api/v1/orders/1043
-
-HTTP/1.1 200 OK
-{ "id": 1043, "items": [...], "customer_email": "…" }`}</pre>
-      </div>
-    );
-  }
-  if (kind === "impact") {
-    return (
-      <div>
-        <p className="kicker mb-2.5">What the door reaches</p>
-        <ul className="!my-0 text-cream-2">
-          <li>Every tenant&apos;s order history — names, addresses, payment references</li>
-          <li>Reachable by any registered account, no privilege required</li>
-          <li>Ranked first in the queue: reach decides priority</li>
-        </ul>
-      </div>
-    );
-  }
-  if (kind === "fix") {
-    return (
-      <div>
-        <p className="kicker mb-2.5">Where to fix it</p>
-        <div className="grid grid-cols-2 gap-px bg-nline border border-nline rounded-[3px] overflow-hidden text-[0.8125rem]">
-          {[
-            ["Written in", "src/api/orders.ts:41"],
-            ["Merged in", "PR #482"],
-            ["Served by", "ECS task checkout-7f3b"],
-            ["Closed by", "the retest, not a human's word"],
-          ].map(([k, v]) => (
-            <div key={k} className="bg-night-2 px-4 py-3">
-              <p className="font-mono text-[0.625rem] tracking-[0.12em] uppercase text-cream-3">{k}</p>
-              <p className="font-mono text-[0.8125rem] text-cream mt-1 break-words">{v}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    );
-  }
-  return null;
-}
-
 /* ------------------------------------------------------------ section -- */
 
 export function KillChain() {
   const hostRef = useRef<HTMLDivElement | null>(null);
-  const { index: step, select, pinned, inView } = useAutoAdvance(STEPS.length, STEP_MS, hostRef);
+  /* the walk: 8 frames = 2 cases × 4 steps — the case flips when its story
+     completes, the reference's "several cases, and it changes" */
+  const { index: frame, select, pinned, inView } = useAutoAdvance(CASES.length * 4, STEP_MS, hostRef);
+  const kaseIdx = Math.min(CASES.length - 1, Math.floor(frame / 4));
+  const step = frame % 4;
+  const kase = CASES[kaseIdx];
+  const stepTexts = STEP_TEXTS[kase.id];
 
   return (
     <section className="night bg-night bg-grid-night relative overflow-hidden">
@@ -613,9 +579,7 @@ export function KillChain() {
         style={{ background: "radial-gradient(560px 300px at 22% 26%, rgba(212,243,74,.08), transparent 70%), radial-gradient(820px 460px at 74% 66%, rgba(243,241,236,.075), transparent 70%)" }}
       />
       <div className="container-h py-section" ref={hostRef}>
-        {/* chantier 142 (A1-03): the reference's asymmetric heading row —
-            the two-line display left, the muted supporting paragraph right,
-            baseline-aligned — instead of the symmetric stacked header */}
+        {/* the header — the two-line display left, the muted line right */}
         <Reveal className="grid lg:grid-cols-[1.75fr_1fr] gap-8 lg:gap-14 items-end mb-10">
           <div>
             <p className="kicker kicker-acid mb-5">The kill chain</p>
@@ -626,40 +590,56 @@ export function KillChain() {
             </h2>
           </div>
           <p className="lg:pb-1.5 text-body muted-2 max-w-[26rem]">
-            Most tools hand you a count. Harch shows the narrative of a real
-            intrusion — how the agent got in, what it reached, and the exact
-            line of code that opened the door.
+            Most tools hand you a count. Harch shows the narrative — how the
+            agent got in, what it reached, and the exact line that opened the door.
           </p>
+        </Reveal>
+
+        {/* the case switcher — two engagements, one map: the route redraws */}
+        <Reveal className="flex flex-wrap items-center gap-2 mb-6">
+          <span className="font-mono text-[0.5625rem] tracking-[0.16em] uppercase text-cream-3/70 mr-2">
+            Two engagements
+          </span>
+          {CASES.map((c, i) => (
+            <button
+              key={c.id}
+              onClick={() => select(i * 4 + step)}
+              aria-pressed={kaseIdx === i}
+              className={`font-mono text-[0.6875rem] tracking-[0.08em] uppercase border rounded-[2px] px-3 py-1.5 transition-colors duration-300 ${
+                kaseIdx === i
+                  ? "border-white/60 text-cream bg-white/[0.05]"
+                  : "border-nline text-cream-3 hover:text-cream-2 hover:border-nline-2"
+              }`}
+            >
+              <span className={kaseIdx === i ? "text-acid-night" : "text-cream-3/70"}>{c.tab}</span>
+              <span className="ml-2">{c.name}</span>
+            </button>
+          ))}
         </Reveal>
 
         {/* the map — full-bleed to the viewport edges. The route enters from
             outside the frame and exits the other side: the story continues. */}
-        <Reveal delay={90} className="mt-8">
-          <StageRail step={step} />
+        <Reveal delay={90} className="mt-2">
+          <StageRail active={kase.steps[step].active} />
         </Reveal>
         <Reveal delay={120} className="mt-6 hidden md:block">
           <div style={{ width: "100vw", marginLeft: "calc(50% - 50vw)" }}>
-            <Diagram step={step} />
+            <Diagram kase={kase} step={step} />
           </div>
         </Reveal>
         <Reveal delay={120} className="mt-10 md:hidden">
-          <DiagramMobile step={step} />
+          <DiagramMobile kase={kase} step={step} />
         </Reveal>
 
-        {/* swapping callouts */}
-        <div className="hidden md:block mt-7">
-          <Callouts step={step} />
-        </div>
-
-        {/* four-column stepper — desktop */}
+        {/* four-step stepper — one line per step, no artifact wall */}
         <Reveal delay={180} className="mt-10 hidden md:block">
           <div role="tablist" aria-label="Finding story steps" className="grid grid-cols-4 gap-px bg-nline border border-nline rounded-[3px] overflow-hidden">
-            {STEPS.map((s, i) => (
+            {STEP_TITLES.map((s, i) => (
               <button
                 key={s.n}
                 role="tab"
                 aria-selected={step === i}
-                onClick={() => select(i)}
+                onClick={() => select(kaseIdx * 4 + i)}
                 className={`relative text-left px-5 py-4 transition-colors duration-300 overflow-hidden ${
                   step === i ? "bg-night-2" : "bg-night hover:bg-night-2/60"
                 }`}
@@ -671,28 +651,28 @@ export function KillChain() {
                 </span>
                 <span
                   className={`block text-[0.8125rem] mt-1 leading-relaxed transition-all duration-300 ${
-                    step === i ? "text-cream-2 max-h-40" : "text-cream-3/70 max-h-0 overflow-hidden"
+                    step === i ? "text-cream-2 max-h-24" : "text-cream-3/70 max-h-0 overflow-hidden"
                   }`}
                 >
-                  {s.text}
+                  {stepTexts[i]}
                 </span>
               </button>
             ))}
           </div>
           <p className="mt-3 font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-cream-3/70">
-            {pinned ? "auto-play paused — click another step to keep it pinned" : "advancing on its own — click a step to pin it"}
+            {pinned ? "auto-play paused — click a step or a case to keep it pinned" : "advancing on its own — the next case follows this one"}
           </p>
         </Reveal>
 
         {/* vertical stepper — mobile */}
         <Reveal delay={180} className="mt-10 md:hidden">
           <div role="tablist" aria-label="Finding story steps" className="flex flex-col gap-1.5">
-            {STEPS.map((s, i) => (
+            {STEP_TITLES.map((s, i) => (
               <button
                 key={s.n}
                 role="tab"
                 aria-selected={step === i}
-                onClick={() => select(i)}
+                onClick={() => select(kaseIdx * 4 + i)}
                 className={`relative flex items-start gap-4 text-left px-4 py-4 border rounded-[3px] transition-all duration-300 overflow-hidden ${
                   step === i
                     ? "border-acid-night/60 bg-night-2"
@@ -708,10 +688,10 @@ export function KillChain() {
                   </span>
                   <span
                     className={`block text-small mt-1 leading-relaxed transition-all duration-300 ${
-                      step === i ? "text-cream-2 max-h-40" : "text-cream-3/80 max-h-0 overflow-hidden"
+                      step === i ? "text-cream-2 max-h-24" : "text-cream-3/80 max-h-0 overflow-hidden"
                     }`}
                   >
-                    {s.text}
+                    {stepTexts[i]}
                   </span>
                 </span>
                 <AdvanceBar active={step === i} pinned={pinned} inView={inView} interval={STEP_MS} color="var(--color-acid-night)" />
@@ -720,31 +700,9 @@ export function KillChain() {
           </div>
         </Reveal>
 
-        {/* the artifact — what the step produces */}
-        <Reveal delay={220} className="mt-10 max-w-4xl">
-          <div className="panel !bg-night-2 !border-nline rounded-[3px] p-6 sm:p-8 min-h-[240px]" key={step}>
-            <span className="h-pop block">
-              <Artifact kind={STEPS[step].artifact} />
-              {STEPS[step].artifact === null && (
-                <div>
-                  <p className="kicker mb-2.5">Outside, like an attacker</p>
-                  <ul className="!my-0 text-cream-2">
-                    <li>No credentials, no inside knowledge, no source to start from</li>
-                    <li>Walks the real application: pages, forms, API calls, redirects</li>
-                    <li>Stays inside the scope you authorized — enforced in code, not policy</li>
-                  </ul>
-                </div>
-              )}
-              <p className="mt-6 pt-4 border-t border-nline font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
-                Illustrative run — Meridian is a fictional target
-              </p>
-            </span>
-          </div>
-        </Reveal>
-
-        {/* chantier 145 — the story ends as a record: the filed dossier
-            closes the section, the artifact the whole narrative lands in */}
-        <Dossier />
+        <p className="mt-8 font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-cream-3/70">
+          Illustrative — Meridian is a fictional target
+        </p>
       </div>
     </section>
   );

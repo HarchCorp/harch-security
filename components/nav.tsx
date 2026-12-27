@@ -1,18 +1,22 @@
 "use client";
 
 /* The chrome: announcement ticker, mega-menu navigation, mobile drawer.
-   The mega-menu opens with hover intent (80ms) and closes with grace (150ms),
-   carries a two-pane layout — item rows with signal-dot glyphs and a context
-   card — full keyboard support (Esc, focus) and stepped underlines. */
+   Chantier 155 — the mega-menu rebuilt to the reference's own grammar:
+   opens LEFT-TO-RIGHT (anchored at the item, never spilling off-screen),
+   two compact columns of four (ATTACK / MORE) instead of one tall list,
+   every item carrying its own naive pixel illustration, the context card
+   third — and Research is a page of its own, no dropdown. Hover intent
+   (80ms) and graceful close (150ms), full keyboard support (Esc, focus). */
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { NAV, SITE } from "@/lib/site";
+import { NAV } from "@/lib/site";
 import { Lockup, Signal, ArrowRight } from "@/components/ui";
 import { Corners } from "@/components/fx/corners";
 import { Scramble } from "@/components/fx/scramble";
 import { PixelField } from "@/components/fx/pixel-field";
+import { NavArt, type NavArtName } from "@/components/fx/nav-art";
 
 /* ------------------------------------------------------------- ticker -- */
 
@@ -76,60 +80,63 @@ export function AnnouncementBar() {
   );
 }
 
-/* -------------------------------------------------------------- glyphs -- */
-
-/* 3×3 signal-dot glyphs — the mark's own vocabulary, one pattern per item. */
-const GLYPHS: Record<string, string> = {
-  console: "100100111",
-  overview: "110111011",
-  blackbox: "111101111",
-  whitebox: "010111010",
-  review: "101011101",
-  cloud: "011110110",
-  agents: "101010101",
-  report: "101111101",
-  walkthrough: "010101111",
-  comparew: "011011010",
-  all: "111111111",
-  startups: "001011100",
-  security: "010010111",
-  engineering: "101101000",
-  enterprise: "110111111",
-  guides: "011110100",
-  writing: "100110001",
-  how: "111000111",
-  about: "110110110",
-  status: "010111010",
-  trust: "101110101",
-  contact: "111010111",
-  desk: "011110010",
-  record: "110010110",
-};
-
-function Glyph({ name }: { name: string }) {
-  const p = GLYPHS[name] ?? GLYPHS.overview;
-  return (
-    <span className="grid grid-cols-3 gap-[2.5px] shrink-0" aria-hidden="true">
-      {p.split("").map((c, i) => (
-        <i
-          key={i}
-          className="w-[3.5px] h-[3.5px] rounded-full"
-          style={{ background: "var(--color-ink)", opacity: c === "1" ? 0.92 : 0.22 }}
-        />
-      ))}
-    </span>
-  );
-}
-
 /* ------------------------------------------------------------ mega menu -- */
 
-type Item = { label: string; href: string; note?: string; glyph?: string };
+type Item = { label: string; href: string; note?: string; art: NavArtName };
+
+/* the columns — the reference's four-and-four, each item illustrated */
+const GROUP_COLS: Record<string, { head: string; items: Item[] }[]> = {
+  Platform: [
+    {
+      head: "Attack",
+      items: [
+        { label: "Black-box pentest", href: "/platform/black-box", note: "Your live app, attacked from the outside", art: "blackbox" },
+        { label: "White-box analysis", href: "/platform/white-box", note: "Your code, read like an attacker", art: "whitebox" },
+        { label: "Continuous code review", href: "/platform/code-review", note: "Every merge, checked before it ships", art: "review" },
+        { label: "Cloud attack paths", href: "/platform/cloud", note: "The routes that reach your data", art: "cloud" },
+      ],
+    },
+    {
+      head: "More",
+      items: [
+        { label: "The console", href: "/console", note: "The operator's workspace, live", art: "console" },
+        { label: "The walkthrough", href: "/demo", note: "Watch one run, end to end", art: "walkthrough" },
+        { label: "The run record", href: "/runs/run-041", note: "One run — the map, the log, the record", art: "record" },
+        { label: "The engagement desk", href: "/desk", note: "The customer's side of the same work", art: "desk" },
+      ],
+    },
+  ],
+  Solutions: [
+    {
+      head: "Solutions",
+      items: [
+        { label: "All solutions", href: "/solutions", note: "Where Harch fits", art: "all" },
+        { label: "For startups", href: "/solutions/startups", note: "Your first enterprise deal wants a pentest", art: "startups" },
+        { label: "For security teams", href: "/solutions/security-teams", note: "An always-on red team, not a queue", art: "security" },
+        { label: "For enterprise", href: "/solutions/enterprise", note: "Nobody can draw the estate anymore", art: "enterprise" },
+      ],
+    },
+  ],
+};
+
+/* the mobile drawer — the flat list per group, art included */
+const MOBILE_ITEMS: Record<string, Item[]> = {
+  Platform: [...GROUP_COLS.Platform[0].items, ...GROUP_COLS.Platform[1].items],
+  Solutions: [...GROUP_COLS.Solutions[0].items],
+  Research: [
+    { label: "Writing", href: "/writing", note: "Essays from the team building Harch", art: "record" },
+    { label: "Field guides", href: "/guides", note: "Explained with sources", art: "walkthrough" },
+    { label: "How it works", href: "/how-it-works", note: "From a URL to a verified fix", art: "console" },
+    { label: "About", href: "/about", note: "Why Harch exists", art: "desk" },
+    { label: "Platform status", href: "/status", note: "What exists, what's next — honestly", art: "all" },
+  ],
+};
 
 const CONTEXT: Record<string, { kicker: string; body: React.ReactNode; cta: string; href: string }> = {
   Platform: {
-    kicker: "How a finding reads",
+    kicker: "Sample report",
     href: "/report",
-    cta: "Open the sample report",
+    cta: "Read a sample pentest report",
     body: (
       /* the proof sheet — what every finding carries, rows draw in on open */
       <div className="relative rounded-[3px] border border-hairline bg-paper-2/70 p-3.5">
@@ -160,59 +167,16 @@ const CONTEXT: Record<string, { kicker: string; body: React.ReactNode; cta: stri
     ),
   },
   Solutions: {
-    kicker: "Pilot cohort 01",
-    href: "/contact",
-    cta: "Talk to the founder",
+    kicker: "Four ways to test",
+    href: "/compare",
+    cta: "Compare the ways",
     body: (
       <p className="text-[0.8125rem] text-ink-2 leading-relaxed">
-        The first cohort opens early 2027, scoped directly with the founder — your feedback, our
-        attention, no lock-in.
+        Scanner, human pentest, bug bounty, autonomous agent — four ways to test
+        your security, one standard of proof. The honest differences, in one table.
       </p>
     ),
   },
-  Research: {
-    kicker: "Latest from the lab",
-    href: "/writing",
-    cta: "Read the writing",
-    body: (
-      <p className="text-[0.8125rem] text-ink-2 leading-relaxed">
-        Essays and field guides on the offense we are encoding — with sources, not slogans.
-      </p>
-    ),
-  },
-};
-
-const GROUP_ITEMS: Record<string, Item[]> = {
-  Platform: [
-    { label: "The console", href: "/console", note: "The operator's workspace — runs, findings, evidence, live", glyph: "console" },
-    { label: "Overview", href: "/platform", note: "One platform, four ways in", glyph: "overview" },
-    { label: "The walkthrough", href: "/demo", note: "Watch one run, end to end", glyph: "walkthrough" },
-    { label: "The run record", href: "/runs/run-041", note: "One run — the map, the log, the record", glyph: "record" },
-    { label: "The engagement desk", href: "/desk", note: "The customer's side — scope, review, export, retest", glyph: "desk" },
-    { label: "Black-box pentest", href: "/platform/black-box", note: "Your live app, attacked from the outside", glyph: "blackbox" },
-    { label: "White-box analysis", href: "/platform/white-box", note: "Your code, read like an attacker", glyph: "whitebox" },
-    { label: "Continuous code review", href: "/platform/code-review", note: "Every merge, checked before it ships", glyph: "review" },
-    { label: "Cloud attack paths", href: "/platform/cloud", note: "The routes that reach your data", glyph: "cloud" },
-    { label: "Agents & integrations", href: "/platform/agents", note: "Findings land where you fix code", glyph: "agents" },
-    { label: "Sample report", href: "/report", note: "The engagement report, operable", glyph: "report" },
-  ],
-  Solutions: [
-    { label: "All solutions", href: "/solutions", note: "Where Harch fits", glyph: "all" },
-    { label: "Compare the ways", href: "/compare", note: "Four ways to test, one standard of proof", glyph: "comparew" },
-    { label: "For startups", href: "/solutions/startups", note: "Your first enterprise deal wants a pentest", glyph: "startups" },
-    { label: "For security teams", href: "/solutions/security-teams", note: "An always-on red team, not a queue", glyph: "security" },
-    { label: "For engineering teams", href: "/solutions/engineering-teams", note: "Findings that arrive as code", glyph: "engineering" },
-    { label: "Enterprise", href: "/solutions/enterprise", note: "Nobody can draw the estate anymore", glyph: "enterprise" },
-  ],
-  Research: [
-    { label: "The lab", href: "/lab", note: "Methods, format, the record — public on purpose", glyph: "trust" },
-    { label: "Writing", href: "/writing", note: "Essays from the team building Harch", glyph: "writing" },
-    { label: "Field guides", href: "/guides", note: "Pentesting and cloud security, explained with sources", glyph: "guides" },
-    { label: "How it works", href: "/how-it-works", note: "From a URL to a verified fix", glyph: "how" },
-    { label: "About", href: "/about", note: "Why Harch exists", glyph: "about" },
-    { label: "Platform status", href: "/status", note: "What exists, what's next — honestly", glyph: "status" },
-  ],
-
 };
 
 /* ----------------------------------------------------------------- nav -- */
@@ -312,8 +276,7 @@ export function Navbar() {
     };
   }, [openMenu]);
 
-  /* chantier 142.1 — the drawer answers Esc the same way the mega-menu does:
-     one dismissal grammar for every surface that opens */
+  /* the drawer answers Esc the same way the mega-menu does */
   useEffect(() => {
     if (!mobileOpen) return;
     const onKey = (e: KeyboardEvent) => {
@@ -348,7 +311,7 @@ export function Navbar() {
               : "bg-paper/95 backdrop-blur-sm hairline-b"
         }`}
       >
-        <div className="container-h flex h-16 items-center justify-between gap-6">
+        <div className="container-h relative flex h-16 items-center justify-between gap-6">
           <Link href="/" aria-label="Harch Security — home" className="flex items-center gap-3 shrink-0">
             <Lockup height={26} tone={tone === "night" ? "cream" : "ink"} live />
           </Link>
@@ -356,38 +319,39 @@ export function Navbar() {
           {/* desktop nav */}
           <nav aria-label="Primary" className="hidden lg:block">
             <ul className="flex items-center gap-1">
-              {NAV.map((group, gi) => {
-                const items = GROUP_ITEMS[group.label] ?? [];
-                const ctx = CONTEXT[group.label];
-                const anchorRight = gi >= NAV.length - 2;
+              {NAV.map((group) => {
+                const cols = GROUP_COLS[group.label] ?? [];
+                const hasMenu = cols.length > 0;
                 return (
                   <li
                     key={group.label}
                     className="relative"
-                    onMouseEnter={() => items.length && open(group.label)}
+                    onMouseEnter={() => hasMenu && open(group.label)}
                     onMouseLeave={scheduleClose}
                   >
                     <div className="flex items-center">
                       <Link
                         href={group.href}
-                        aria-expanded={openMenu === group.label}
-                        aria-haspopup="true"
+                        aria-expanded={hasMenu ? openMenu === group.label : undefined}
+                        aria-haspopup={hasMenu ? "true" : undefined}
                         aria-current={isActive(group.href) ? "page" : undefined}
                         onClick={(e) => {
-                          if (openMenu === group.label) {
-                            setOpenMenu(null);
-                          } else if (items.length) {
-                            e.preventDefault();
-                            setOpenMenu(group.label);
+                          if (hasMenu) {
+                            if (openMenu === group.label) {
+                              setOpenMenu(null);
+                            } else {
+                              e.preventDefault();
+                              setOpenMenu(group.label);
+                            }
                           }
                         }}
-                        onFocus={() => items.length && open(group.label)}
+                        onFocus={() => hasMenu && open(group.label)}
                         className={`nav-ul nav-link flex items-center gap-2 px-3.5 py-2.5 font-mono text-[0.75rem] tracking-[0.12em] uppercase transition-colors ${
                           isActive(group.href) || openMenu === group.label ? (tone === "night" ? "text-cream" : "text-ink") : tone === "night" ? "" : "text-ink-2 hover:text-ink"
                         }`}
                       >
                         {group.label}
-                        {items.length > 0 && (
+                        {hasMenu && (
                           <svg
                             width="9"
                             height="6"
@@ -404,61 +368,6 @@ export function Navbar() {
                         <span className="nav-dot absolute left-3 top-1.5 h-1.5 w-1.5 rounded-full bg-acid" aria-hidden="true" />
                       )}
                     </div>
-
-                    {items.length > 0 && openMenu === group.label && (
-                      <div
-                        className={`absolute top-full pt-2.5 ${anchorRight ? "right-0" : "left-1/2 -translate-x-1/2"}`}
-                        onMouseEnter={() => open(group.label)}
-                        onMouseLeave={scheduleClose}
-                      >
-                        <div className="h-rise-sm relative w-[680px] max-w-[calc(100vw-2rem)] border border-hairline-2 bg-paper shadow-[0_32px_64px_-20px_rgba(26,24,21,0.22)] rounded-[3px] overflow-hidden" style={{ "--d": "0ms" } as React.CSSProperties}>
-                          <Corners color="var(--color-acid-2)" />
-                          <div className="grid grid-cols-[1.25fr_1fr]">
-                            {/* items */}
-                            <div className="border-r border-hairline py-3">
-                              <p className="px-5 pb-2 pt-1 kicker">{group.label}</p>
-                              <ul>
-                                {items.map((item) => (
-                                  <li key={item.href + item.label}>
-                                    <Link
-                                      href={item.href}
-                                      className="group flex items-center gap-3.5 px-5 py-2.5 hover:bg-paper-2 transition-colors"
-                                    >
-                                      <Glyph name={item.glyph ?? "overview"} />
-                                      <span className="min-w-0 flex-1">
-                                        <span className="flex items-center gap-2 text-[0.9375rem] text-ink">
-                                          {item.label}
-                                          {isActive(item.href) && (
-                                            <span className="h-1.5 w-1.5 rounded-full bg-acid" aria-hidden="true" />
-                                          )}
-                                        </span>
-                                        {item.note && (
-                                          <span className="block text-[0.75rem] text-ink-3 leading-snug mt-0.5">{item.note}</span>
-                                        )}
-                                      </span>
-                                      <ArrowRight className="text-ink-3 opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0 shrink-0" />
-                                    </Link>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                            {/* context card */}
-                            {ctx && (
-                              <div className="bg-paper-2/60 p-5 flex flex-col">
-                                <p className="kicker kicker-acid mb-3">{ctx.kicker}</p>
-                                <div className="flex-1">{ctx.body}</div>
-                                <Link
-                                  href={ctx.href}
-                                  className="mt-auto pt-4 kicker hover:underline underline-offset-4 text-ink-2 hover:text-ink transition-colors flex items-center gap-1.5"
-                                >
-                                  {ctx.cta} <ArrowRight />
-                                </Link>
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    )}
                   </li>
                 );
               })}
@@ -481,7 +390,7 @@ export function Navbar() {
               <Scramble text="Request access" trigger="view" duration={420} />
               <span className="btn-arrow" aria-hidden="true">→</span>
             </Link>
-            {/* mobile toggle — chantier 142 (C2-01): the 44px touch floor */}
+            {/* mobile toggle — the 44px touch floor */}
             <button
               className="lg:hidden flex flex-col items-center justify-center gap-[5px] w-11 h-11 -mr-2"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
@@ -493,10 +402,23 @@ export function Navbar() {
               <span className={`nav-bar h-[1.5px] w-5 transition-transform ${tone === "night" ? "bg-cream" : "bg-ink"} ${mobileOpen ? "-translate-y-[6.5px] -rotate-45" : ""}`} />
             </button>
           </div>
+
+          {/* the mega-menu panel — anchored at the bar's LEFT edge, opening
+              left-to-right (the reference's grammar): it can never spill
+              off-screen, whatever the item or the viewport */}
+          {openMenu && (GROUP_COLS[openMenu]?.length ?? 0) > 0 && (
+            <div
+              className="absolute top-full left-5 pt-2.5 z-50"
+              onMouseEnter={() => open(openMenu)}
+              onMouseLeave={scheduleClose}
+            >
+              <MegaPanel label={openMenu} />
+            </div>
+          )}
         </div>
       </header>
 
-      {/* mobile drawer — outside <header> so position:fixed anchors to the viewport (backdrop-blur on the header would otherwise become its containing block) */}
+      {/* mobile drawer — outside <header> so position:fixed anchors to the viewport */}
       <div
         className={`lg:hidden fixed inset-0 top-0 z-40 bg-paper transition-transform duration-300 ${
           mobileOpen ? "translate-y-0" : "-translate-y-full"
@@ -512,21 +434,21 @@ export function Navbar() {
               <ul>
                 <li>
                   <Link href={group.href} className="block display-3 py-2.5">
-                    {group.label} overview
+                    {group.label === "Research" ? "The lab" : `${group.label} overview`}
                   </Link>
                 </li>
-                {(GROUP_ITEMS[group.label] ?? []).map((item) => (
+                {(MOBILE_ITEMS[group.label] ?? []).map((item) => (
                   <li key={item.href + item.label}>
-                    {/* chantier 142 (C2-03): the drawer keeps the desktop
-                        mega-menu's context layer — each row carries its note,
-                        so the mobile menu informs, not just lists */}
-                    <Link href={item.href} className="block text-[1.0625rem] text-ink-2 py-2.5">
-                      {item.label}
-                      {item.note && (
-                        <span className="block mt-0.5 font-mono text-[0.6875rem] text-ink-3 leading-snug">
-                          {item.note}
-                        </span>
-                      )}
+                    <Link href={item.href} className="flex items-center gap-3 py-2.5">
+                      <NavArt name={item.art} size={44} />
+                      <span className="min-w-0">
+                        <span className="block text-[1.0625rem] text-ink-2">{item.label}</span>
+                        {item.note && (
+                          <span className="block mt-0.5 font-mono text-[0.6875rem] text-ink-3 leading-snug">
+                            {item.note}
+                          </span>
+                        )}
+                      </span>
                     </Link>
                   </li>
                 ))}
@@ -545,4 +467,76 @@ export function Navbar() {
       </div>
     </>
   );
+}
+
+/* the context card — the menu's third element (the sample report, the
+   compare table) */
+function ContextCard({ label }: { label: string }) {
+  const ctx = CONTEXT[label];
+  if (!ctx) return null;
+  return (
+    <div className="bg-paper-2/60 p-5 flex flex-col">
+      <p className="kicker kicker-acid mb-3">{ctx.kicker}</p>
+      <div className="flex-1">{ctx.body}</div>
+      <Link
+        href={ctx.href}
+        className="mt-auto pt-4 kicker hover:underline underline-offset-4 text-ink-2 hover:text-ink transition-colors flex items-center gap-1.5"
+      >
+        {ctx.cta} <ArrowRight />
+      </Link>
+    </div>
+  );
+}
+
+/* the mega-menu panel itself — two columns of four (or one), each item
+   illustrated, the context card third */
+function MegaPanel({ label }: { label: string }) {
+  const cols = GROUP_COLS[label] ?? [];
+  const ctx = CONTEXT[label];
+  const wide = cols.length > 1;
+  return (
+    <div
+      className={`h-rise-sm relative border border-hairline-2 bg-paper shadow-[0_32px_64px_-20px_rgba(26,24,21,0.22)] rounded-[3px] overflow-hidden max-w-[calc(100vw-2.5rem)] ${
+        wide ? "w-[800px]" : "w-[580px]"
+      }`}
+      style={{ "--d": "0ms" } as React.CSSProperties}
+    >
+      <Corners color="var(--color-acid-2)" />
+      <div className={`grid ${wide ? "grid-cols-[1fr_1fr_248px]" : "grid-cols-[1fr_248px]"}`}>
+        {cols.map((col) => (
+          <div key={col.head} className="border-r border-hairline py-3">
+            <p className="px-5 pb-2 pt-1 kicker">{col.head}</p>
+            <ul>
+              {col.items.map((item) => (
+                <li key={item.href + item.label}>
+                  <Link href={item.href} className="group flex items-center gap-3.5 px-5 py-2.5 hover:bg-paper-2 transition-colors">
+                    <NavArt name={item.art} />
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-center gap-2 text-[0.9375rem] text-ink">
+                        {item.label}
+                        <ActiveDot href={item.href} />
+                      </span>
+                      {item.note && (
+                        <span className="block text-[0.75rem] text-ink-3 leading-snug mt-0.5">{item.note}</span>
+                      )}
+                    </span>
+                    <ArrowRight className="text-ink-3 opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0 shrink-0" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        {ctx && <ContextCard label={label} />}
+      </div>
+    </div>
+  );
+}
+
+/* the active-route dot, extracted so MegaPanel stays pure */
+function ActiveDot({ href }: { href: string }) {
+  const pathname = usePathname();
+  const active = pathname === href || pathname.startsWith(href + "/");
+  if (!active) return null;
+  return <span className="h-1.5 w-1.5 rounded-full bg-acid" aria-hidden="true" />;
 }

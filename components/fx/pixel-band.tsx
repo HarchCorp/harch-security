@@ -91,8 +91,8 @@ export function PixelBand({ brick, ground, flip = false, solid = true, size = "h
           viewBox="0 0 4096 64"
           width={4096}
         >
-          <path d={dPage(PAGE_ROW_0, 0)} fill={brick} />
-          <path d={dPage(PAGE_ROW_1, 32)} fill={brick} />
+          <path d={dPage(PAGE_ROW_0, 0)} fill={brick} className="px-drift-a" />
+          <path d={dPage(PAGE_ROW_1, 32)} fill={brick} className="px-drift-b" />
         </svg>
       </div>
     );
@@ -114,8 +114,8 @@ export function PixelBand({ brick, ground, flip = false, solid = true, size = "h
         viewBox="-1920 0 5280 80"
         width={5280}
       >
-        <path d={d(ROW_0, 0)} fill={brick} />
-        <path d={d(ROW_1, 40)} fill={brick} />
+        <path d={d(ROW_0, 0)} fill={brick} className="px-drift-a" />
+        <path d={d(ROW_1, 40)} fill={brick} className="px-drift-b" />
       </svg>
     </div>
   );

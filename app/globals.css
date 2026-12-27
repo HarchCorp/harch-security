@@ -544,6 +544,70 @@ html.js .is-in .h-glint{opacity:1;animation:h-glint 5.4s var(--ease-harch) .8s 2
 .h-advance{transform-origin:left;animation:h-advance var(--adur,7s) linear forwards}
 
 /* --------------------------------------------------------------------------
+   4a. THE WAYS INSTRUMENTS (chantier 152 — the three modules become logic:
+       probes landing in sockets, a route through the levels, a gate that
+       scans and holds). Base render = the told static story; html.js +
+       motion runs the loop; reduced motion keeps the story, parks the loop.
+   -------------------------------------------------------------------------- */
+@keyframes wb-fly{0%{transform:translate(var(--fx,-160px),var(--fy,-40px));opacity:0}10%{opacity:1}46%{transform:translate(0,0);opacity:1}54%{transform:translate(0,0);opacity:0}100%{transform:translate(var(--fx,-160px),var(--fy,-40px));opacity:0}}
+@keyframes wb-miss{0%{transform:translate(0,0);opacity:0}14%{opacity:.85}78%{opacity:.5}100%{transform:translate(var(--mx,190px),var(--my,-70px));opacity:0}}
+@keyframes wb-hole{0%,46%{opacity:0}54%{opacity:1}76%{opacity:0}100%{opacity:0}}
+@keyframes wb-door{0%,44%{opacity:0}52%{opacity:1}86%{opacity:1}100%{opacity:.9}}
+@keyframes wb-comet{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes wb-lvl1{0%,4%{opacity:0}8%,30%{opacity:1}36%,100%{opacity:0}}
+@keyframes wb-lvl2{0%,38%{opacity:0}42%,62%{opacity:1}68%,100%{opacity:0}}
+@keyframes wb-lvl3{0%,70%{opacity:0}74%,94%{opacity:1}100%{opacity:0}}
+@keyframes wb-scan{0%{transform:translateY(-44px)}100%{transform:translateY(44px)}}
+@keyframes wb-land{0%,44%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}62%,100%{opacity:0;transform:scale(1.9)}}
+@keyframes wb-pass{0%{transform:translate(-172px,0);opacity:0}3%{opacity:1}32%{transform:translate(0,0);opacity:1}48%{transform:translate(0,0);opacity:1}78%{transform:translate(148px,0);opacity:1}86%,100%{transform:translate(148px,0);opacity:0}}
+@keyframes wb-hold{0%{transform:translate(-172px,0);opacity:0}3%{opacity:1}32%{transform:translate(0,0);opacity:1}50%{transform:translate(0,0);opacity:1}60%{transform:translate(0,39px);opacity:1}90%{transform:translate(0,39px);opacity:1}97%,100%{transform:translate(0,39px);opacity:0}}
+@keyframes wb-err{0%,38%{opacity:0}46%,88%{opacity:1}95%,100%{opacity:0}}
+@keyframes wb-check{0%,48%{opacity:0}56%{opacity:1}80%{opacity:1}88%,100%{opacity:0}}
+
+/* base state — the loop's actors wait offstage until JS + motion arm them */
+.wb-fly,.wb-missdot,.wb-run,.wb-comet,.wb-scanline{visibility:hidden}
+.wb-holefill,.wb-land{opacity:0}
+.wb-land{transform-box:fill-box;transform-origin:center}
+.wb-lvl1,.wb-lvl2,.wb-lvl3{opacity:0}
+.wb-door{opacity:1}
+.wb-err,.wb-check{opacity:1}
+/* the loop — armed */
+html.js .wb-fly{visibility:visible;animation:wb-fly 5.2s linear infinite;animation-delay:var(--fd,0s)}
+html.js .wb-missdot{visibility:visible;animation:wb-miss var(--md,4.4s) linear infinite;animation-delay:var(--fd,0s)}
+html.js .wb-holefill{opacity:0;animation:wb-hole 5.2s linear infinite;animation-delay:var(--fd,0s)}
+html.js .wb-land{opacity:0;animation:wb-land 5.2s linear infinite;animation-delay:var(--fd,0s)}
+html.js .wb-door{opacity:0;animation:wb-door 5.2s linear infinite;animation-delay:3.9s}
+html.js .wb-run{visibility:visible}
+html.js .wb-comet{visibility:visible;stroke-dasharray:16 84;animation:wb-comet 6s linear infinite}
+html.js .wb-lvl1{opacity:0;animation:wb-lvl1 6s linear infinite}
+html.js .wb-lvl2{opacity:0;animation:wb-lvl2 6s linear infinite}
+html.js .wb-lvl3{opacity:0;animation:wb-lvl3 6s linear infinite}
+html.js .wb-scanline{visibility:visible;animation:wb-scan 1.4s ease-in-out infinite alternate}
+html.js .wb-cube-pass{animation:wb-pass 5.6s var(--ease-harch) infinite;animation-delay:var(--fd,0s)}
+html.js .wb-cube-hold{animation:wb-hold 5.6s var(--ease-harch) infinite;animation-delay:var(--fd,0s)}
+html.js .wb-err{opacity:0;animation:wb-err 5.6s linear infinite;animation-delay:var(--fd,0s)}
+html.js .wb-check{opacity:0;animation:wb-check 5.6s linear infinite;animation-delay:var(--fd,0s)}
+/* reduced motion — the story holds, the loop parks */
+@media (prefers-reduced-motion:reduce){
+  html.js .wb-fly,html.js .wb-missdot,html.js .wb-run,html.js .wb-comet,html.js .wb-scanline{visibility:hidden;animation:none}
+  html.js .wb-holefill,html.js .wb-land{opacity:0;animation:none}
+  html.js .wb-door{opacity:1;animation:none}
+  html.js .wb-lvl1,html.js .wb-lvl2,html.js .wb-lvl3{opacity:0;animation:none}
+  html.js .wb-cube-pass,html.js .wb-cube-hold{animation:none}
+  html.js .wb-err,html.js .wb-check{opacity:1;animation:none}
+}
+
+/* --------------------------------------------------------------------------
+   4a-bis. THE SEAMS BREATHE (chantier 159) — the pixel bands' brick rows
+   drift a few pixels, asynchronously: the reference's living edge, so
+   light you feel it more than see it.
+   -------------------------------------------------------------------------- */
+@keyframes px-drift{from{transform:translateX(-7px)}to{transform:translateX(7px)}}
+html.js .px-drift-a{animation:px-drift 19s ease-in-out infinite alternate}
+html.js .px-drift-b{animation:px-drift 27s ease-in-out infinite alternate-reverse}
+@media (prefers-reduced-motion:reduce){html.js .px-drift-a,html.js .px-drift-b{animation:none}}
+
+/* --------------------------------------------------------------------------
    4b. ARMED CHOREOGRAPHY (chantier 129 — scroll-triggered multi-element plays)
    <Arm> adds data-armed when it enters the viewport; children with arm-*
    classes play once, staggered by --ai (index). End state = resting layout.

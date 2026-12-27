@@ -6,7 +6,7 @@ import { FOOTER_TREE, SITE } from "@/lib/site";
 import { Lockup, Signal } from "@/components/ui";
 import { Corners } from "@/components/fx/corners";
 import { Scramble } from "@/components/fx/scramble";
-import { AsciiWordmark } from "@/components/fx/ascii-wordmark";
+import { Wordmark } from "@/components/fx/wordmark";
 
 type Leaf = { label: string; href: string; note?: string };
 
@@ -163,11 +163,10 @@ export function Footer() {
           </div>
         </div>
 
-        {/* the wordmark — rendered as a density-ramped character field */}
-        <div className="hairline-t pt-10 pb-2 overflow-hidden">
-          <div className="flex justify-center">
-            <AsciiWordmark />
-          </div>
+        {/* the wordmark — the brand written large, a left-to-right ramp,
+            rippling under the cursor (chantier 158) */}
+        <div className="hairline-t pt-10 pb-8 overflow-hidden">
+          <Wordmark />
         </div>
 
         <div className="hairline-t py-5 flex items-center justify-between gap-4">

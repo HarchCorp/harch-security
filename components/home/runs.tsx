@@ -1,15 +1,22 @@
 "use client";
 
-/* The operating loop — Harch runs at every step of shipping.
-   Chantier 142 (A1-01/B3-02): the section is now the reference's staged
-   walk at desktop — a ~2100px scroll track holding a STICKY two-plane
-   composition: the left plane carries the pipeline map with its incident
-   strip and the active step's live artifact; the right plane is the 480px
-   step list whose rows light as the walk advances (scroll-linked; a click
-   pins). Below lg the section keeps the compact mobile grammar: the
-   pipeline map, and the accordion whose OPEN body carries the step's
-   incident + artifact (A2-03). Illustrative; Meridian is a fictional
-   target. */
+/* ============================================================================
+   The operating loop (chantier 154) — rebuilt to the reference's own map:
+   three levels and real logos.
+
+   Level one — who ships: developers, coding agents, packages.
+   Level two — the hub: Harch's cube, the one door everything crosses.
+   Level three — where the work lives: CODE (GitHub, GitLab, VS Code,
+   Bitbucket), LIVE APPS, CLOUD (AWS, Google Cloud, Kubernetes, Terraform),
+   TICKETS (Jira, Linear, Slack).
+
+   Five cases, the reference's own five: ensure your agents write secure
+   code (agents + packages → code), review every pull request (developers +
+   agents → code), offensive pentests on your apps (→ live apps), secure
+   your cloud (→ cloud), retest vulnerabilities (→ code + tickets). The
+   lines that carry each case LIGHT; the rest wait. Illustrative; Meridian
+   is a fictional target.
+   ========================================================================== */
 
 import { useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/reveal";
@@ -22,6 +29,7 @@ import { PrReview } from "@/components/mocks/pr-review";
 import { CloudGraph } from "@/components/mocks/cloud-graph";
 import { RetestLedger } from "@/components/mocks/retest-ledger";
 import { Glyph, TOOL_GLYPHS } from "@/components/fx/glyphs";
+import { Logo, type LogoName } from "@/components/fx/logos";
 
 /* ---------------------------------------------------------------- data -- */
 
@@ -29,54 +37,64 @@ type RunStep = {
   n: string;
   title: string;
   text: string;
-  /* the mobile caption — the reference's mobile band is diagram-first and
-     quiet; below lg the open body carries this one line instead of the
-     paragraph, and the artifact tells the rest (chantier 143) */
+  /* the mobile caption — one line, the artifact tells the rest */
   short: string;
   chip: string;
-  surface: 0 | 1 | 2 | 3; // CODE / LIVE APPS / CLOUD / TICKETS
+  tools: string[];
+  actors: number[]; /* which of the three actors light */
+  surfaces: number[]; /* which of the four surfaces light */
 };
 
 const STEPS: RunStep[] = [
   {
     n: "01",
-    title: "Map the surface",
-    text: "Before the first probe, the agent knows what you own: domains, endpoints, repos, cloud accounts. Scope is drawn from reality, not from a spreadsheet.",
-    short: "Scope drawn from reality — domains, endpoints, repos, cloud.",
-    chip: "214 endpoints · 04 flows",
-    surface: 1,
+    title: "Ensure your agents write secure code",
+    text: "The offensive rules ride where your agents write — the editor and the pull request, before the flaw ever ships.",
+    short: "The rules ride where your agents write.",
+    chip: "the review rides the agent",
+    tools: ["editor", "agent hook", "repo index"],
+    actors: [1, 2],
+    surfaces: [0],
   },
   {
     n: "02",
-    title: "Attack like an adversary",
-    text: "Runs are triggered by change — a deploy, a new domain, a merged PR — and every candidate finding is replayed from a clean session before it is allowed to count.",
-    short: "Runs trigger on change; findings replay before they count.",
-    chip: "reproduced with proof",
-    surface: 1,
+    title: "Review every pull request",
+    text: "Every pull request read on the exact line that changed — and the merge holds until the fix lands.",
+    short: "Every merge, checked on the line.",
+    chip: "merge held until fixed",
+    tools: ["github", "gitlab", "bitbucket"],
+    actors: [0, 1],
+    surfaces: [0],
   },
   {
     n: "03",
-    title: "Review every merge",
-    text: "The same offensive rules that drive pentests read every pull request — on the exact line, before it merges, not in next quarter's audit.",
-    short: "The same rules, on the line, before it merges.",
-    chip: "merge held until fixed",
-    surface: 0,
+    title: "Offensive pentests on your apps",
+    text: "The agent attacks like a real adversary — chained, authenticated, replayed from a clean session. What doesn't reproduce is dropped.",
+    short: "Attacked like a real adversary, proved with evidence.",
+    chip: "reproduced with proof",
+    tools: ["browser", "api client", "replayer"],
+    actors: [],
+    surfaces: [1],
   },
   {
     n: "04",
-    title: "Trace cloud paths",
-    text: "Cloud findings are joined into multi-hop routes — exposure to identity to permission to data — and ranked by what they reach, so you cut at choke points.",
+    title: "Secure your cloud",
+    text: "Cloud findings join into attack paths — exposure to identity to permission to data — and are ranked by what they reach.",
     short: "Exposure joined into routes, ranked by reach.",
     chip: "internet → data · 4 hops",
-    surface: 2,
+    tools: ["aws", "gcp", "kubernetes"],
+    actors: [],
+    surfaces: [2],
   },
   {
     n: "05",
-    title: "Retest until closed",
-    text: "A finding is never closed by a human's word. The proof replays on every fix until it fails — only then does the door count as shut.",
+    title: "Retest vulnerabilities",
+    text: "A finding closes only when the proof fails to replay. The retest is the referee — not a human's word.",
     short: "Closed only when the proof fails to replay.",
     chip: "closed by the retest",
-    surface: 3,
+    tools: ["tracker", "editor", "mcp", "cli"],
+    actors: [],
+    surfaces: [0, 3],
   },
 ];
 
@@ -84,149 +102,88 @@ const STEP_MS = 7000;
 
 /* ----------------------------------------------------- pipeline map ---- */
 
+/* level one — who ships */
 const ACTORS = [
-  { label: "Engineers", x: 100, y: 64 },
-  { label: "Coding agents", x: 280, y: 42 },
-  { label: "Packages", x: 460, y: 64 },
+  { label: "Developers", x: 110, y: 56 },
+  { label: "Coding agents", x: 280, y: 44 },
+  { label: "Packages", x: 450, y: 56 },
 ];
 
-const SURFACES = [
-  { label: "CODE", x: 82 },
-  { label: "LIVE APPS", x: 214 },
-  { label: "CLOUD", x: 346 },
-  { label: "TICKETS", x: 478 },
+/* level three — where the work lives, each card carrying its real marks */
+const SURFACES: { label: string; x: number; logos: LogoName[] }[] = [
+  { label: "CODE", x: 82, logos: ["github", "gitlab", "vscode", "bitbucket"] },
+  { label: "LIVE APPS", x: 214, logos: [] },
+  { label: "CLOUD", x: 346, logos: ["aws", "gcloud", "k8s", "terraform"] },
+  { label: "TICKETS", x: 478, logos: ["jira", "linear", "slack"] },
 ];
 
-const HUB = { x: 280, y: 208 };
-const SURFACE_Y = 356;
+const HUB = { x: 280, y: 226 };
+const SURFACE_Y = 404;
 
-/* the provider row — the reference's destination cards carry their own
-   provider lists (its GitHub/Bitbucket, its AWS/Azure/GCP/K8s rows);
-   ours ride under the ACTIVE card only, in the same canon the tool strips
-   carry (chantier 143) */
-const PROVIDERS = [
-  "github · gitlab · bitbucket",
-  "web · api · flows",
-  "aws · azure · gcp · k8s",
-  "tracker · editor · mcp",
-];
-
-/* per-step tool strips — the reference's icon row under each expanded
-   accordion body: the tools that surface rides on, mono-chipped */
-const STEP_TOOLS: string[][] = [
-  ["crawler", "dns", "cert log", "repo index"],
-  ["browser", "api client", "session pool", "replayer"],
-  ["github", "gitlab", "bitbucket", "self-hosted git"],
-  ["aws", "azure", "gcp", "kubernetes"],
-  ["tracker", "editor", "mcp", "cli"],
-];
-
-/* the incident strip — the reference's alert panel grammar: one line of
-   key/value structure + the severity tag, connected to the hub by the red
-   branch (the err red reserved for evidence states) */
-const INCIDENTS: { keys: [string, string][]; sev: string }[] = [
-  { keys: [["source", "the crawl"], ["result", "214 endpoints in scope"]], sev: "info" },
-  { keys: [["source", "session B"], ["why", "not the owner"], ["result", "IDOR reproduced"]], sev: "high" },
-  { keys: [["source", "PR #482"], ["why", "shell string built"], ["result", "merge held"]], sev: "high" },
-  { keys: [["source", "deploy role"], ["why", "read-only, 4 hops"], ["result", "path to data"]], sev: "critical" },
-  { keys: [["source", "the retest"], ["result", "proof fails — closed"]], sev: "ok" },
-];
-
-function IncidentStrip({ step }: { step: number }) {
-  const inc = INCIDENTS[step];
-  const sevTone =
-    inc.sev === "critical" ? "text-[var(--color-err)] border-[var(--color-err)]"
-    : inc.sev === "high" ? "text-[var(--color-err)] border-[var(--color-err)]"
-    : inc.sev === "ok" ? "text-[var(--color-ok-n)] border-[var(--color-ok-n)]"
-    : "text-cream-2 border-nline-2";
+/* the actor glyphs — one mark each, drawn in place */
+function ActorMark({ id, tone }: { id: number; tone: string }) {
+  const st = { stroke: tone, strokeWidth: 1.3, fill: "none" } as const;
+  if (id === 0)
+    /* the developer — a person at the keyboard */
+    return (
+      <g>
+        <circle cx="8" cy="4.4" r="2.6" {...st} />
+        <path d="M3 14 A5 5 0 0 1 8 9.4 A5 5 0 0 1 13 14" {...st} />
+        <rect x="1.6" y="11.6" width="4.4" height="3" {...st} opacity=".65" />
+      </g>
+    );
+  if (id === 1)
+    /* the coding agent — the machine that writes */
+    return (
+      <g>
+        <rect x="3.2" y="5" width="9.6" height="7.4" rx="1.4" {...st} />
+        <circle cx="6" cy="8.4" r="1" fill={tone} />
+        <circle cx="10.2" cy="8.4" r="1" fill={tone} />
+        <path d="M6.6 11.4 H9.6" stroke={tone} strokeWidth="1.1" opacity=".7" />
+        <path d="M8 5 V2.4 M6.4 2.4 H12.6" stroke={tone} strokeWidth="1.2" />
+        <rect x="12" y="1.6" width="2.6" height="2.2" rx=".5" {...st} />
+      </g>
+    );
+  /* the package — the box with its label */
   return (
-    <div className="mt-4 border border-white/10 rounded-[3px] bg-white/[0.03] px-3.5 py-3">
-      <div className="flex items-center justify-between gap-3 flex-wrap">
-        <p className="font-mono text-[0.5625rem] tracking-[0.16em] uppercase text-cream-3">
-          The incident, structured
-        </p>
-        <span className={`font-mono text-[0.5625rem] tracking-[0.1em] uppercase border rounded-[2px] px-1.5 py-px ${sevTone}`}>
-          severity · {inc.sev}
-        </span>
-      </div>
-      <dl className="mt-2.5 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 font-mono text-[0.625rem]">
-        {inc.keys.map(([k, v]) => (
-          <div key={k} className="contents">
-            <dt className="text-cream-3 tracking-[0.08em] uppercase">{k}</dt>
-            <dd className="text-cream">{v}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  );
-}
-
-/* the incident as ONE line — the mobile body's quiet grammar (chantier
-   143): the severity mark and the result — the punchline of source ·
-   why · result — on a single ruled row; the structured box the sm+
-   plane carries holds the full chain */
-function IncidentLine({ step }: { step: number }) {
-  const inc = INCIDENTS[step];
-  const tone =
-    inc.sev === "critical" || inc.sev === "high"
-      ? "var(--color-err)"
-      : inc.sev === "ok"
-      ? "var(--color-ok)"
-      : "var(--color-acid)";
-  const [k, v] = inc.keys[inc.keys.length - 1];
-  return (
-    <p className="flex items-center gap-2 font-mono text-[0.5625rem] tracking-[0.06em] uppercase min-w-0">
-      <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: tone }} aria-hidden="true" />
-      <span className="text-ink-3 truncate">
-        {k} · {v}
-      </span>
-    </p>
+    <g>
+      <path d="M8 1.8 L13.6 4.6 V11.4 L8 14.2 L2.4 11.4 V4.6 Z" {...st} />
+      <path d="M2.4 4.6 L8 7.4 L13.6 4.6 M8 7.4 V14.2" stroke={tone} strokeWidth="1.1" fill="none" opacity=".75" />
+    </g>
   );
 }
 
 function Pipeline({ step }: { step: number }) {
-  const activeSurface = STEPS[step].surface;
+  const st = STEPS[step];
+  const actorOn = (i: number) => st.actors.includes(i);
+  const surfaceOn = (i: number) => st.surfaces.includes(i);
   return (
     <svg
-      viewBox="0 0 560 420"
+      viewBox="0 0 560 462"
       className="w-full h-auto"
       role="img"
-      aria-label="Pipeline map: engineers, coding agents and packages flow through the Harch hub into code, live apps, cloud and tickets"
+      aria-label="The loop, mapped: developers, coding agents and packages flow through the Harch cube into code, live apps, cloud and tickets"
     >
       <defs>
         <radialGradient id="runs-hub-glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#ffffff" stopOpacity=".22" />
+          <stop offset="0%" stopColor="#ffffff" stopOpacity=".2" />
           <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
         </radialGradient>
       </defs>
-      {/* actor → hub connectors */}
-      {ACTORS.map((a) => {
-        const midY = (a.y + HUB.y) / 2 + 24;
-        return (
-          <path
-            key={a.label}
-            d={`M ${a.x} ${a.y + 20} C ${a.x} ${midY}, ${HUB.x} ${midY - 20}, ${HUB.x} ${HUB.y - 34}`}
-            fill="none"
-            stroke="#71717a"
-            strokeWidth="1.5"
-            opacity=".5"
-          />
-        );
-      })}
 
-      {/* hub → surface connectors */}
-      {SURFACES.map((s, i) => {
-        const midY = (HUB.y + SURFACE_Y) / 2;
-        const d = `M ${HUB.x} ${HUB.y + 34} C ${HUB.x} ${midY + 16}, ${s.x} ${midY}, ${s.x} ${SURFACE_Y - 16}`;
-        const active = i === activeSurface;
+      {/* level one → the hub: a line per actor, lit when the case carries it */}
+      {ACTORS.map((a, i) => {
+        const midY = (a.y + HUB.y) / 2 + 26;
+        const d = `M ${a.x} ${a.y + 22} C ${a.x} ${midY}, ${HUB.x} ${midY - 24}, ${HUB.x} ${HUB.y - 52}`;
+        const active = actorOn(i);
         return (
-          <g key={s.label}>
-            <path d={d} fill="none" stroke={active ? "var(--color-acid-2)" : "#3f3f46"} strokeWidth={active ? 1.6 : 1.4} style={{ transition: "stroke .45s" }} />
+          <g key={a.label}>
+            <path d={d} fill="none" stroke={active ? "#f1f1f3" : "#3f3f46"} strokeWidth={active ? 1.8 : 1.4} style={{ transition: "stroke .45s" }} />
             {active && (
               <path
                 d={d}
                 fill="none"
-                stroke="#f1f1f3"
+                stroke="#ffffff"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeDasharray="7 220"
@@ -238,105 +195,125 @@ function Pipeline({ step }: { step: number }) {
         );
       })}
 
-      {/* ripple rings around the hub */}
-      {[46, 68, 92].map((r, i) => (
-        <circle
-          key={r}
-          cx={HUB.x}
-          cy={HUB.y}
-          r={r}
-          fill="none"
-          stroke="var(--color-acid-2)"
-          strokeWidth="1"
-          opacity={[0.3, 0.16, 0.07][i]}
-          className="h-ripple"
-          style={{ animationDelay: `${i * 0.8}s` }}
-        />
-      ))}
-
-      {/* actors */}
-      {ACTORS.map((a) => (
-        <g key={a.label}>
-          <circle cx={a.x} cy={a.y} r="15" fill="#1e1f24" stroke="#71717a" strokeWidth="1.2" />
-          <text x={a.x} y={a.y - 24} textAnchor="middle" fontSize="10.5" fill="#71717a" fontFamily="var(--font-mono)" letterSpacing="1">
-            {a.label.toUpperCase()}
-          </text>
-        </g>
-      ))}
-
-      {/* hub — the signal mark in a notched square, in its own glow */}
-      <circle cx={HUB.x} cy={HUB.y} r="88" fill="url(#runs-hub-glow)" />
-      <g>
-        <rect x={HUB.x - 27} y={HUB.y - 27} width="54" height="54" rx="4" fill="#f1f1f3" stroke="var(--color-acid-2)" strokeWidth="1.2" />
-        {/* 9-cell signal mark, acid */}
-        {[
-          [HUB.x - 12, HUB.y - 12], [HUB.x, HUB.y - 12], [HUB.x + 12, HUB.y - 12],
-          [HUB.x - 12, HUB.y], [HUB.x, HUB.y], [HUB.x + 12, HUB.y],
-          [HUB.x - 12, HUB.y + 12], [HUB.x, HUB.y + 12], [HUB.x + 12, HUB.y + 12],
-        ].map(([cx, cy], i) => (
-          <circle key={i} cx={cx} cy={cy} r="2.6" fill="#ffffff" className="h-blink" style={{ animationDelay: `${i * 0.18}s` }} />
-        ))}
-      </g>
-
-      {/* surfaces */}
+      {/* the hub → level three: a line per surface, lit when the case lands there */}
       {SURFACES.map((s, i) => {
-        const active = i === activeSurface;
+        const midY = (HUB.y + SURFACE_Y) / 2;
+        const d = `M ${HUB.x} ${HUB.y + 52} C ${HUB.x} ${midY + 18}, ${s.x} ${midY}, ${s.x} ${SURFACE_Y - 20}`;
+        const active = surfaceOn(i);
         return (
-          <g key={s.label} style={{ transition: "opacity .45s" }} opacity={active ? 1 : 0.62}>
-            <rect
-              x={s.x - 52} y={SURFACE_Y - 15} width="104" height="30" rx="3"
-              fill={active ? "#ffffff" : "#1e1f24"}
-              stroke={active ? "#ffffff" : "#3f3f46"}
-              strokeWidth="1"
-            />
-            <text
-              x={s.x} y={SURFACE_Y + 4} textAnchor="middle"
-              fontSize="10" letterSpacing="1.5"
-              fill={active ? "#0c0d10" : "#71717a"}
-              fontFamily="var(--font-mono)"
-              style={{ transition: "fill .45s" }}
-            >
-              {s.label}
-            </text>
+          <g key={s.label}>
+            <path d={d} fill="none" stroke={active ? "#f1f1f3" : "#3f3f46"} strokeWidth={active ? 1.8 : 1.4} style={{ transition: "stroke .45s" }} />
             {active && (
-              <text
-                x={s.x} y={SURFACE_Y + 30} textAnchor="middle"
-                fontSize="9" letterSpacing="0.5"
-                fill="#ffffff"
-                fontFamily="var(--font-mono)"
-                style={{ transition: "opacity .45s" }}
-              >
-                {STEPS[step].chip}
-              </text>
-            )}
-            {active && (
-              <text
-                x={s.x} y={SURFACE_Y + 44} textAnchor="middle"
-                fontSize="8" letterSpacing="0.4"
-                fill="#b9bcc4"
-                fontFamily="var(--font-mono)"
-                opacity="0.8"
-                style={{ transition: "opacity .45s" }}
-              >
-                {PROVIDERS[i]}
-              </text>
+              <path
+                d={d}
+                fill="none"
+                stroke="#ffffff"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeDasharray="7 220"
+                className="h-comet"
+                style={{ "--cfrom": 240, "--cto": -30, "--cdur": "2.4s" } as React.CSSProperties}
+              />
             )}
           </g>
         );
       })}
 
-      {/* the red branch — from the hub's right edge down and out toward
-          the incident strip below: the reference's link from detection to
-          the blocked event (dashed, err tone, evidence semantics) */}
-      <path
-        d={`M ${HUB.x + 27} ${HUB.y} H 508 V 396`}
-        fill="none"
-        stroke="var(--color-err-n)"
-        strokeWidth="1.2"
-        strokeDasharray="3 5"
-        opacity="0.6"
-      />
-      <circle cx="508" cy="396" r="2.4" fill="var(--color-err-n)" opacity="0.8" />
+      {/* level one — who ships */}
+      {ACTORS.map((a, i) => {
+        const active = actorOn(i);
+        return (
+          <g key={a.label} style={{ transition: "opacity .45s" }} opacity={active ? 1 : 0.62}>
+            <circle cx={a.x} cy={a.y} r="17" fill="#1e1f24" stroke={active ? "#f1f1f3" : "#71717a"} strokeWidth={active ? 1.5 : 1.2} />
+            <g transform={`translate(${a.x - 8}, ${a.y - 8})`}>
+              <ActorMark id={i} tone={active ? "#f1f1f3" : "#a1a1aa"} />
+            </g>
+            <text x={a.x} y={a.y - 27} textAnchor="middle" fontSize="10" fill={active ? "#f1f1f3" : "#71717a"} fontFamily="var(--font-mono)" letterSpacing="1">
+              {a.label.toUpperCase()}
+            </text>
+          </g>
+        );
+      })}
+
+      {/* level two — the hub: Harch's cube, the one door everything crosses */}
+      <circle cx={HUB.x} cy={HUB.y} r="96" fill="url(#runs-hub-glow)" />
+      <g>
+        {/* the cube — three faces in the graphite ramp */}
+        <polygon points={`${HUB.x},${HUB.y - 52} ${HUB.x + 58},${HUB.y - 23} ${HUB.x},${HUB.y + 6} ${HUB.x - 58},${HUB.y - 23}`} fill="#f1f1f3" />
+        <polygon points={`${HUB.x - 58},${HUB.y - 23} ${HUB.x},${HUB.y + 6} ${HUB.x},${HUB.y + 52} ${HUB.x - 58},${HUB.y + 23}`} fill="#c9c9ce" />
+        <polygon points={`${HUB.x},${HUB.y + 6} ${HUB.x + 58},${HUB.y - 23} ${HUB.x + 58},${HUB.y + 23} ${HUB.x},${HUB.y + 52}`} fill="#9d9da6" />
+        <polygon points={`${HUB.x},${HUB.y - 52} ${HUB.x + 58},${HUB.y - 23} ${HUB.x},${HUB.y + 6} ${HUB.x - 58},${HUB.y - 23}`} fill="none" stroke="var(--color-acid-2)" strokeWidth="1.2" />
+        <polygon points={`${HUB.x - 58},${HUB.y - 23} ${HUB.x},${HUB.y + 6} ${HUB.x},${HUB.y + 52} ${HUB.x - 58},${HUB.y + 23}`} fill="none" stroke="var(--color-acid-2)" strokeWidth="1.2" />
+        <polygon points={`${HUB.x},${HUB.y + 6} ${HUB.x + 58},${HUB.y - 23} ${HUB.x + 58},${HUB.y + 23} ${HUB.x},${HUB.y + 52}`} fill="none" stroke="var(--color-acid-2)" strokeWidth="1.2" />
+        {/* the signal mark — nine cells riding the cube's TOP face,
+            laid on the face's own iso grid */}
+        {[-1, 0, 1].map((i) =>
+          [-1, 0, 1].map((j) => {
+            const cx = HUB.x + (i - j) * 11.6;
+            const cy = HUB.y - 23 + (i + j) * 5.8 + 0;
+            const k = (i + 1) * 3 + (j + 1);
+            return <circle key={k} cx={cx} cy={cy} r="2.7" fill="#0c0d10" className="h-blink" style={{ animationDelay: `${k * 0.18}s` }} />;
+          })
+        )}
+        {/* the hub's name — on a plate, so the lines pass behind it */}
+        <rect x={HUB.x - 30} y={HUB.y + 74} width="60" height="17" rx="2" fill="#141519" stroke="var(--color-nline)" strokeWidth="1" />
+        <text x={HUB.x} y={HUB.y + 86} textAnchor="middle" fontSize="9.5" fill="#f1f1f3" fontFamily="var(--font-mono)" letterSpacing="2">
+          HARCH
+        </text>
+      </g>
+
+      {/* level three — where the work lives, each card with its real marks */}
+      {SURFACES.map((s, i) => {
+        const active = surfaceOn(i);
+        const w = 118;
+        return (
+          <g key={s.label} style={{ transition: "opacity .45s" }} opacity={active ? 1 : 0.78}>
+            <rect
+              x={s.x - w / 2} y={SURFACE_Y - 22} width={w} height="44" rx="3"
+              fill={active ? "#ffffff" : "#1e1f24"}
+              stroke={active ? "#ffffff" : "#3f3f46"}
+              strokeWidth="1"
+            />
+            <text
+              x={s.x} y={SURFACE_Y - 7} textAnchor="middle"
+              fontSize="9" letterSpacing="1.5"
+              fill={active ? "#0c0d10" : "#a1a1aa"}
+              fontFamily="var(--font-mono)"
+              style={{ transition: "fill .45s" }}
+            >
+              {s.label}
+            </text>
+            {s.logos.length > 0 ? (
+              <g>
+                {s.logos.map((name, k) => (
+                  <g key={name} transform={`translate(${s.x - (s.logos.length * 17 + (s.logos.length - 1) * 5) / 2 + k * 22}, ${SURFACE_Y + 3})`} className={active ? "text-night" : "text-cream"}>
+                    <Logo name={name} size={14} />
+                  </g>
+                ))}
+              </g>
+            ) : (
+              /* live apps — the globe, the open web */
+              <g transform={`translate(${s.x - 8}, ${SURFACE_Y - 2})`} stroke={active ? "#0c0d10" : "#a1a1aa"} strokeWidth="1.2" fill="none">
+                <circle cx="8" cy="8" r="6.6" />
+                <ellipse cx="8" cy="8" rx="6.6" ry="2.6" />
+                <line x1="8" y1="1.4" x2="8" y2="14.6" />
+                <path d="M2.2 5 H13.8 M2.2 11 H13.8" strokeWidth="0.9" opacity=".7" />
+              </g>
+            )}
+            {active && (
+              <text
+                x={s.x} y={SURFACE_Y + 42} textAnchor="middle"
+                fontSize="9" letterSpacing="0.5"
+                fill="#f1f1f3"
+                fontFamily="var(--font-mono)"
+                style={{ transition: "opacity .45s" }}
+              >
+                {st.chip}
+              </text>
+            )}
+          </g>
+        );
+      })}
     </svg>
   );
 }
@@ -349,19 +326,19 @@ function StepArtifact({ step }: { step: number }) {
     <div key={step} className="h-pop">
       {step === 0 && (
         <Terminal
-          title="harch — surface map · meridian"
+          title="harch — agent review · meridian"
           lines={[
-            { t: "cmd", text: "harch surface map --org meridian" },
-            { t: "out", text: "domains    checkout.meridian.shop · api.meridian.shop" },
-            { t: "out", text: "endpoints  214 mapped · 04 flows walked" },
-            { t: "out", text: "repos      04 watched · cloud 03 accounts, read-only" },
-            { t: "ok", text: "scope verified — authorized targets only" },
-            { t: "accent", text: "surface drawn from reality, not a spreadsheet" },
+            { t: "cmd", text: "harch review --agent --watch src/" },
+            { t: "out", text: "agent   cursor · src/api/orders.ts" },
+            { t: "out", text: "rule    object authorization — org scope" },
+            { t: "err", text: "found   missing orgId check — before the PR" },
+            { t: "ok", text: "fix suggested — one line, scoped by orgId" },
+            { t: "accent", text: "the review rides the agent, not the calendar" },
           ]}
         />
       )}
-      {step === 1 && <FindingDetail />}
-      {step === 2 && <PrReview />}
+      {step === 1 && <PrReview />}
+      {step === 2 && <FindingDetail />}
       {step === 3 && <CloudGraph />}
       {step === 4 && <RetestLedger />}
     </div>
@@ -420,8 +397,6 @@ export function RunsSection() {
       <div className="container-h py-section" ref={hostRef}>
         <Reveal className="max-w-3xl mb-10">
           <p className="kicker mb-5">The operating loop</p>
-          {/* chantier 142 (A1-01): the h2 drops to the reference's one-line
-              32px register — the walk itself carries the weight now */}
           <h2 className="display-2 !text-[clamp(1.75rem,3.1vw,2rem)] !leading-[1.15] !tracking-[-0.02em]">
             Harch runs at every step of shipping.
           </h2>
@@ -429,15 +404,12 @@ export function RunsSection() {
             Security that happens once a year is a ritual. Security that happens on every change
             is a habit — and habits are what keep doors closed.
           </p>
-          {/* chantier 146 — the walk is the concept; the record is the deep
-              dive. One line, one link, every breakpoint. */}
-          {/* chantier 147 — the customer's side joins it: one line, one link. */}
           <p className="mt-6">
             <a
               href="/runs/run-041"
               className="group inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink hover:text-acid-2 transition-colors"
             >
-              Read one run, the whole record — map, probes, dropped candidates, the filing
+              Read one run, the whole record
               <ArrowRight className="transition-transform group-hover:translate-x-0.5" />
             </a>
           </p>
@@ -446,30 +418,26 @@ export function RunsSection() {
               href="/desk"
               className="group inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink hover:text-acid-2 transition-colors"
             >
-              Work the same engagement from the customer's side — scope, review, export, retest
+              Work the same engagement from the customer&rsquo;s side
               <ArrowRight className="transition-transform group-hover:translate-x-0.5" />
             </a>
           </p>
         </Reveal>
 
         {/* ------------------------------------------ the desktop walk --
-            The reference's staged composition (measured: a ~2060px scroll
-            track holding a sticky two-plane 780px composition): the track
-            height is authored, the sticky planes fit the viewport, and the
-            step rows light as the walk advances. */}
+            The staged composition: an authored scroll track holding a sticky
+            two-plane layout — the map with the active step's live artifact
+            on the left, the step list lighting as the walk advances. */}
         <div ref={trackRef} className="hidden lg:block relative lg:h-[2100px]">
           <div className="lg:sticky lg:top-24 grid lg:grid-cols-[1fr_480px] gap-10 items-start">
-            {/* the left plane — the pipeline map + the incident + the active
-                step's live artifact, all sized to the viewport budget */}
-            <div className="lg:max-w-[560px] flex flex-col gap-4 lg:max-h-[calc(100vh-116px)] lg:overflow-hidden">
+            {/* the left plane — the map + the active step's live artifact */}
+            <div className="lg:max-w-[560px] flex flex-col gap-4">
               <div className="night relative rounded-[4px] border border-nline bg-night-2 p-5 overflow-hidden">
                 <Corners color="var(--color-acid-night)" />
                 <p className="kicker kicker-acid mb-2">The loop, mapped</p>
                 <Pipeline step={active} />
-                <IncidentStrip step={active} />
               </div>
-              {/* the artifact window — the active step's live mock, capped
-                  with a fade so the sticky plane always fits the viewport */}
+              {/* the artifact window — the active step's live mock */}
               <div className="relative h-[196px] overflow-hidden rounded-[4px]">
                 <StepArtifact step={active} />
                 <div
@@ -482,9 +450,7 @@ export function RunsSection() {
               </p>
             </div>
 
-            {/* the right plane — the 480px step list, the reference's ol
-                grammar: number + title rows; the ACTIVE row opens its
-                caption + tool strip; rows light as the walk advances */}
+            {/* the right plane — the step list, rows light as the walk advances */}
             <ol className="hairline-t">
               {STEPS.map((s, i) => {
                 const isActive = i === active;
@@ -515,7 +481,7 @@ export function RunsSection() {
                         )}
                         {isActive && (
                           <span className="mt-3 flex flex-wrap items-center gap-1.5">
-                            {STEP_TOOLS[i].map((tool) => (
+                            {s.tools.map((tool) => (
                               <span
                                 key={tool}
                                 className="inline-flex items-center gap-1.5 font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-2 border border-hairline rounded-[2px] px-1.5 py-[3px] bg-paper-2/60"
@@ -542,6 +508,13 @@ export function RunsSection() {
         {/* ---------------------------------------- the mobile section -- */}
         <div className="lg:hidden">
           <Reveal className="grid gap-8 items-start">
+            {/* the map rides above the accordion at mobile */}
+            <div className="night relative rounded-[4px] border border-nline bg-night-2 p-5 overflow-hidden">
+              <Corners color="var(--color-acid-night)" />
+              <p className="kicker kicker-acid mb-2">The loop, mapped</p>
+              <Pipeline step={step} />
+            </div>
+
             {/* accordion */}
             <div className="hairline-t">
               {STEPS.map((s, i) => (
@@ -557,7 +530,7 @@ export function RunsSection() {
                     {step === i && (
                       <span aria-hidden="true" className="absolute left-0 top-4 bottom-4 w-[2px] bg-acid" />
                     )}
-                    <span className="font-display text-[1.1875rem] sm:text-[1.25rem] text-ink flex-1">{s.title}</span>
+                    <span className="font-display text-[1.0625rem] sm:text-[1.1875rem] text-ink flex-1">{s.title}</span>
                     <span
                       className={`text-ink-3 transition-transform duration-300 ${step === i ? "rotate-45" : ""}`}
                       aria-hidden="true"
@@ -570,20 +543,16 @@ export function RunsSection() {
                   </button>
                   <div className="acc-panel" data-open={step === i}>
                     <div>
-                      {/* the body text — full paragraph on sm+, the one-line
-                          caption below sm: the reference's mobile band is
-                          diagram-first and quiet, the artifact tells the rest
-                          (chantier 143) */}
+                      {/* the body — one line below sm, the paragraph above */}
                       <p className="pl-[50px] sm:pl-[68px] pr-4 pb-5 text-small muted-2 leading-relaxed max-w-xl hidden sm:block">
                         {s.text}
                       </p>
                       <p className="pl-[50px] sm:pl-[68px] pr-4 pb-4 sm:hidden text-small muted-2">
                         {s.short}
                       </p>
-                      {/* the tool strip — the reference's icon row under the body;
-                          every chip carries its mark (chantier 143) */}
+                      {/* the tool strip */}
                       <p className="pl-[50px] sm:pl-[68px] pr-4 pb-4 flex flex-wrap gap-1.5">
-                        {STEP_TOOLS[i].map((tool) => (
+                        {s.tools.map((tool) => (
                           <span
                             key={tool}
                             className="inline-flex items-center gap-1.5 font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-2 border border-hairline rounded-[2px] px-1.5 py-[3px] bg-paper-2/60"
@@ -596,20 +565,9 @@ export function RunsSection() {
                       <p className="pl-[50px] sm:pl-[68px] pr-4 pb-6">
                         <span className="chip chip-proof">{s.chip}</span>
                       </p>
-                      {/* mobile: the step's incident + outcome artifact live
-                          INSIDE the open body (the reference's expanded-body
-                          grammar) — the incident as the single ruled line
-                          below sm, the structured strip above (chantier 143) */}
+                      {/* the step's outcome artifact lives in the open body */}
                       <div className="lg:hidden pl-[50px] sm:pl-[68px] pr-4 pb-6">
-                        <div className="sm:hidden pb-4">
-                          <IncidentLine step={i} />
-                        </div>
-                        <div className="hidden sm:block">
-                          <IncidentStrip step={i} />
-                        </div>
-                        <div className="mt-4">
-                          <StepArtifact step={i} />
-                        </div>
+                        <StepArtifact step={i} />
                       </div>
                     </div>
                   </div>
@@ -618,13 +576,6 @@ export function RunsSection() {
               <p className="py-4 font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-ink-3">
                 {pinned ? "auto-play paused — click a step to pin it" : "click a step to pin it"}
               </p>
-            </div>
-
-            {/* the pipeline map rides below the accordion at mobile */}
-            <div className="night relative rounded-[4px] border border-nline bg-night-2 p-5 overflow-hidden">
-              <Corners color="var(--color-acid-night)" />
-              <p className="kicker kicker-acid mb-2">The loop, mapped</p>
-              <Pipeline step={step} />
             </div>
 
             <p className="font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">

@@ -13,6 +13,11 @@
 import { useMotionOK } from "@/components/fx/typewriter";
 
 function CvssDonut() {
+  /* chantier 157: the ring must tell the score — 8.2 of 10 is 82% of the
+     circumference (2π×18.5 ≈ 116.2), never a full circle */
+  const C = 2 * Math.PI * 18.5;
+  const score = 8.2;
+  const dash = (score / 10) * C;
   return (
     <svg viewBox="0 0 44 44" className="w-[44px] h-[44px] shrink-0" role="img" aria-label="CVSS 8.2 of 10">
       <circle cx="22" cy="22" r="18.5" fill="none" stroke="#2b2d33" strokeWidth="4" />
@@ -24,7 +29,7 @@ function CvssDonut() {
         stroke="#f1f1f3"
         strokeWidth="4"
         strokeLinecap="butt"
-        strokeDasharray="116 58"
+        strokeDasharray={`${dash.toFixed(1)} ${C.toFixed(1)}`}
         transform="rotate(-90 22 22)"
       />
       <text x="22" y="21" textAnchor="middle" fontSize="13" fontWeight="600" fill="#f1f1f3" fontFamily="var(--font-mono)">

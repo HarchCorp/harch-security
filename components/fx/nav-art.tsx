@@ -1,0 +1,190 @@
+/* NavArt — the mega-menu's per-item illustrations: naive pixel drawings,
+   little squares on a 10×10 grid, one accent each. The reference's child-
+   drawn grammar: not polished icons, small machines. Tone: ink on paper;
+   '+' = mid tone, 'x' = the err accent (the one thing that matters). */
+
+export type NavArtName =
+  | "blackbox" | "whitebox" | "review" | "cloud"
+  | "console" | "walkthrough" | "record" | "desk"
+  | "all" | "startups" | "security" | "enterprise";
+
+/* each picture: 10 rows × 10 cols — '#' ink, '+' mid, 'x' accent, '.' empty */
+const PICTURES: Record<NavArtName, string[]> = {
+  /* the cube that catches probes — sockets, one door found */
+  blackbox: [
+    "+.........",
+    "...####...",
+    "..#++++#..",
+    ".#+..+.#+.",
+    ".#+.x..#+.",
+    ".#+..+.#+.",
+    "..#++++#..",
+    "...####...",
+    ".+.......+",
+    "..........",
+  ],
+  /* the levels — one route winding down through them to the data */
+  whitebox: [
+    "..........",
+    "...+......",
+    ".######...",
+    "......+...",
+    "...+......",
+    ".######...",
+    "...+......",
+    "......+...",
+    ".######...",
+    ".......x..",
+  ],
+  /* the gate — cubes pass, one is held */
+  review: [
+    ".....#....",
+    "..#.#.#...",
+    "..#.##.#..",
+    ".+.#..#.+.",
+    ".+.#++#.+.",
+    "..#.##.#..",
+    "..#....#..",
+    ".....x....",
+    "..........",
+    "..........",
+  ],
+  /* the cloud — the bucket that reads public */
+  cloud: [
+    "..........",
+    "...####...",
+    "..######..",
+    ".########.",
+    ".########.",
+    "..##..##..",
+    "..#....#..",
+    "..#.x..#..",
+    "..#....#..",
+    "..######..",
+  ],
+  /* the console — the operator's window */
+  console: [
+    "..........",
+    "##########",
+    "#.##.##..#",
+    "#........#",
+    "#.#......#",
+    "#..#.....#",
+    "#.#.#....#",
+    "#........#",
+    "##########",
+    "..........",
+  ],
+  /* the walkthrough — one run, replayed */
+  walkthrough: [
+    "..........",
+    "##########",
+    "#........#",
+    "#..#.....#",
+    "#..##....#",
+    "#..###...#",
+    "#..##....#",
+    "#..#.....#",
+    "##########",
+    "..........",
+  ],
+  /* the run record — the log, kept */
+  record: [
+    "..........",
+    "..#######.",
+    "..#.....##",
+    "..#.#.#..#",
+    "..#......#",
+    "..#.#.#..#",
+    "..#......#",
+    "..#.#.#..#",
+    "..#######.",
+    "........x.",
+  ],
+  /* the engagement desk — the customer's side */
+  desk: [
+    "..........",
+    "..........",
+    "##......##",
+    ".#......#.",
+    ".########.",
+    "..........",
+    "....++....",
+    "...++++...",
+    "..######..",
+    "..........",
+  ],
+  /* all solutions — the whole field */
+  all: [
+    "..........",
+    ".##....##.",
+    ".##....##.",
+    "..........",
+    "....x.....",
+    "..........",
+    ".##....##.",
+    ".##....##.",
+    "..........",
+    "..........",
+  ],
+  /* startups — the first deal's rocket */
+  startups: [
+    "....#.....",
+    "...###....",
+    "...###....",
+    "..#####...",
+    "..#####...",
+    "..#####...",
+    ".##...##..",
+    ".#..x..#..",
+    "....#.....",
+    "...#.#....",
+  ],
+  /* security teams — the shield */
+  security: [
+    "...####...",
+    "..######..",
+    ".########.",
+    ".##.##.##.",
+    ".##.##.##.",
+    ".##.##.##.",
+    "..######..",
+    "...####...",
+    "....##....",
+    "....x.....",
+  ],
+  /* enterprise — the estate, floors of it */
+  enterprise: [
+    "...####...",
+    "...#..#...",
+    "..######..",
+    "..#+#x+#..",
+    "..######..",
+    "..#+#+#...",
+    "..######..",
+    "..#+#+#...",
+    ".########.",
+    "..........",
+  ],
+};
+
+export function NavArt({ name, size = 44, className = "" }: { name: NavArtName; size?: number; className?: string }) {
+  const pic = PICTURES[name];
+  const CELL = 4;
+  return (
+    <span
+      aria-hidden="true"
+      className={`grid place-items-center shrink-0 w-[52px] h-[52px] border border-hairline-2 bg-paper-2/70 group-hover:border-ink-3 transition-colors ${className}`}
+    >
+      <svg viewBox="0 0 40 40" width={size - 16} height={size - 16} shapeRendering="crispEdges">
+        {pic.map((row, y) =>
+          row.split("").map((c, x) => {
+            if (c === ".") return null;
+            const fill = c === "#" ? "var(--color-ink)" : c === "+" ? "var(--color-ink-3)" : "var(--color-err)";
+            return <rect key={`${x}-${y}`} x={x * CELL} y={y * CELL} width={CELL} height={CELL} fill={fill} opacity={c === "+" ? 0.55 : c === "x" ? 0.9 : 0.92} />;
+          })
+        )}
+      </svg>
+    </span>
+  );
+}
