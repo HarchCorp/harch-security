@@ -72,7 +72,7 @@ export default function DeskPage() {
 
       {/* ------------------------------------------------------ the desk -- */}
       <section className="bg-paper-2 hairline-b">
-        <div className="container-h pt-10 lg:pt-14 pb-section">
+        <div className="container-h pt-10 lg:pt-14 pb-16 lg:pb-20">
           <Reveal>
             <DeskShell />
           </Reveal>

@@ -82,13 +82,14 @@ export function DeskShell() {
         </div>
       </div>
 
-      {/* -------------------------------------------------------- the rail --
-          desktop: the manual's sticky numbered index with its own header so
-          it never reads as floating; mobile: a chip row with a scroll hint */}
-      <nav aria-label="The desk's stations" className="border-b border-white/10 bg-night">
-        <p className="hidden lg:block px-5 pt-3 pb-1 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-cream-3">
-          the stations
-        </p>
+      {/* ------------------------------------------- the rail and the pane --
+          desktop: a true left rail (the platform workspace grammar) with the
+          pane beside it; mobile: the chip row above the pane */}
+      <div className="lg:grid lg:grid-cols-[14.5rem_1fr]">
+        <nav aria-label="The desk's stations" className="border-b border-white/10 bg-night lg:border-b-0 lg:border-r">
+          <p className="hidden lg:block px-5 pt-3.5 pb-1 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-cream-3">
+            the stations
+          </p>
         <ul className="flex lg:flex-col overflow-x-auto lg:overflow-visible relative">
           <div
             aria-hidden="true"
@@ -116,23 +117,25 @@ export function DeskShell() {
               </li>
             );
           })}
-        </ul>
-      </nav>
+          </ul>
+        </nav>
 
-      {/* -------------------------------------------------- the station pane --
-          each station mounts when called; the note line beneath the rail
-          announces the switch (the log filter's aria grammar) */}
-      <p className="sr-only" aria-live="polite">
-        {active.n} — {active.label}: {active.title}
-      </p>
-      <div className="bg-night-2 px-4 sm:px-6 lg:px-8 py-8 lg:py-10">
-        <div className="mb-6 lg:mb-8">
-          <p className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-cream-3 mb-2.5">
-            {active.n} · {active.label}
+        {/* the station pane — each station mounts when called; the note
+            beneath the rail announces the switch (the log filter's aria grammar) */}
+        <div className="bg-night-2">
+          <p className="sr-only" aria-live="polite">
+            {active.n} — {active.label}: {active.title}
           </p>
-          <h2 className="text-[1.25rem] sm:text-[1.5rem] text-cream leading-[1.25]">{active.title}</h2>
+          <div className="px-4 sm:px-6 lg:px-8 py-8 lg:py-10">
+            <div className="mb-6 lg:mb-8">
+              <p className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-cream-3 mb-2.5">
+                {active.n} · {active.label}
+              </p>
+              <h2 className="text-[1.25rem] sm:text-[1.5rem] text-cream leading-[1.25]">{active.title}</h2>
+            </div>
+            <active.Station />
+          </div>
         </div>
-        <active.Station />
       </div>
     </div>
   );
