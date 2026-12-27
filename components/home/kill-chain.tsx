@@ -312,7 +312,7 @@ function DeepField() {
     return seed / 2147483647;
   };
   for (let i = 0; i < 26; i++) {
-    dots.push([Math.round(-60 + rnd() * 1120), Math.round(-60 + rnd() * 330), rnd() > 0.6 ? 2 : 1]);
+    dots.push([Math.round(-60 + rnd() * 1120), Math.round(-14 + rnd() * 284), rnd() > 0.6 ? 2 : 1]);
   }
   /* the floor — converging lines under the route, a quiet perspective */
   const VP = { x: 600, y: 96 };
@@ -320,7 +320,7 @@ function DeepField() {
   return (
     <g aria-hidden="true">
       {/* the horizon — the world's atmosphere behind the route */}
-      <rect x="-70" y="-70" width="1150" height="400" fill="url(#kc-horizon)" />
+      <rect x="-70" y="-24" width="1150" height="356" fill="url(#kc-horizon)" />
       {/* the far pixels — depth, not decoration */}
       {dots.map(([x, y, s], i) => (
         <rect key={i} x={x} y={y} width={s} height={s} fill="#f1f1f3" opacity={0.05 + (i % 4) * 0.02} />
@@ -348,18 +348,18 @@ function Diagram({ kase, step }: { kase: Kase; step: number }) {
   const flaw = NODES[kase.flawNode];
   return (
     <svg
-      viewBox="-70 -70 1150 400"
+      viewBox="-70 -24 1150 360"
       className="w-full h-auto"
       role="img"
       aria-label={`Attack path for ${kase.name}: from the internet, through the web application and API, to code, cloud and customer data`}
     >
       <defs>
         <radialGradient id="kc-breach" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#e08585" stopOpacity=".5" />
+          <stop offset="0%" stopColor="#e08585" stopOpacity=".38" />
           <stop offset="100%" stopColor="#e08585" stopOpacity="0" />
         </radialGradient>
         <radialGradient id="kc-vault" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#ffffff" stopOpacity=".45" />
+          <stop offset="0%" stopColor="#ffffff" stopOpacity=".3" />
           <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="kc-horizon" x1="0" y1="0" x2="0" y2="1">
@@ -376,7 +376,10 @@ function Diagram({ kase, step }: { kase: Kase; step: number }) {
       <DeepField />
 
       {/* base trace — the whole route, present */}
-      <path d={PATH_D} fill="none" stroke="#6a645b" strokeWidth="2" />
+      <path d={PATH_D} fill="none" stroke="#857e73" strokeWidth="2" />
+      {/* the rail — a faint dotted promise over the FULL route, so the road
+          ahead always reads as road — the story hasn't lit it yet, not broken */}
+      <path d={PATH_D} fill="none" stroke="#f1f1f3" strokeWidth="1.2" strokeDasharray="1.5 7" opacity=".28" strokeLinecap="round" />
 
       {/* the lit route — white to the step's furthest node, glow twin under it */}
       <path
@@ -412,11 +415,11 @@ function Diagram({ kase, step }: { kase: Kase; step: number }) {
       />
 
       {/* breach glow + flaw ignition at the flaw node */}
-      <circle cx={flaw.x} cy={flaw.y} r="56" fill="url(#kc-breach)" opacity={glowOn ? 1 : 0} style={{ transition: "opacity .6s" }} />
+      <circle cx={flaw.x} cy={flaw.y} r="36" fill="url(#kc-breach)" opacity={glowOn ? 1 : 0} style={{ transition: "opacity .6s" }} />
       <FlawScatter cx={flaw.x} cy={flaw.y} on={glowOn} />
 
       {/* vault breathing at the data node */}
-      <circle cx={940} cy={168} r="66" fill="url(#kc-vault)" opacity={vaultOn ? undefined : 0} style={{ transition: "opacity .6s" }} className={vaultOn ? "h-breathe" : ""} />
+      <circle cx={940} cy={168} r="48" fill="url(#kc-vault)" opacity={vaultOn ? undefined : 0} style={{ transition: "opacity .6s" }} className={vaultOn ? "h-breathe" : ""} />
 
       {/* probes — lead with glow + two trailing packets */}
       <circle r="4.5" fill="#ffffff" className="probe">
@@ -578,7 +581,7 @@ export function KillChain() {
         className="pointer-events-none absolute inset-0"
         style={{ background: "radial-gradient(560px 300px at 22% 26%, rgba(212,243,74,.08), transparent 70%), radial-gradient(820px 460px at 74% 66%, rgba(243,241,236,.075), transparent 70%)" }}
       />
-      <div className="container-h py-section" ref={hostRef}>
+      <div className="container-h pt-section pb-24" ref={hostRef}>
         {/* the header — the two-line display left, the muted line right */}
         <Reveal className="grid lg:grid-cols-[1.75fr_1fr] gap-8 lg:gap-14 items-end mb-10">
           <div>
@@ -659,7 +662,7 @@ export function KillChain() {
               </button>
             ))}
           </div>
-          <p className="mt-3 font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-cream-3/70">
+          <p className="mt-3 font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-cream-2">
             {pinned ? "auto-play paused — click a step or a case to keep it pinned" : "advancing on its own — the next case follows this one"}
           </p>
         </Reveal>
@@ -700,7 +703,7 @@ export function KillChain() {
           </div>
         </Reveal>
 
-        <p className="mt-8 font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-cream-3/70">
+        <p className="mt-8 font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-cream-2">
           Illustrative — Meridian is a fictional target
         </p>
       </div>
