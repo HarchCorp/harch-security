@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "The customer-side engagement desk is genuinely differentiated: signed written scope before any request, machine-enforced rate ceiling and exclusions, customer-side kill switch, evidence retention policy, and a staging boundary that demonstrably stopped a finding — that's the control language a CISO needs, not marketing gloss. The honesty block (\"illustrative,\" toggles store nothing) builds trust but also reveals the real product is still being built for Cohort 01, early 2027. Huge dead gray whitespace mid-page suggests unfinished rendering. I'd want a live product demo before piloting; the concept is compelling, the delivery is pre-product. VERDICT: 7/10",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798340200,
+  "id": "20261227105635a952381d07f34aa3",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261227105635a952381d07f34aa3",
+  "usage": {
+    "completion_tokens": 136,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 8123,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 8259
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Credible structure (written scope, authorization record, rate ceiling, kill switch, retention) matches real pentest engagement practice, and the honesty footnote is commendable. But it's clearly a demo, not a product: \"the corpus,\" \"as the corpus wrote it,\" and \"pilot engagements are founder-signed\" are narrative artifacts; toggles \"store nothing and compute nothing\"; meridian.shop is a fictional target; and it says \"03 flows\" but lists four. The stylized voice (\"the machine reads, it does not break\") is marketing prose, not workflow language. No real signatures, IDs, or timestamps.\n\nVERDICT: 5/10",
+        "reasoning_content": "Judge: reads like marketing page mimicking a workflow, not a real product. Fake company \"meridian.shop\", toggle \"stores nothing\", jargon like \"the corpus\", inconsistent counts (03 flows listing four flows: register/sign-in/checkout/order history = 4), scope builder says \"four repos\" but surface says \"04 repos\" — ok. Toggles: cloud says three accounts but \"03 cloud\" ok. Inconsistency: \"03 flows\" lists 4. Demoware.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798338959,
+  "id": "202612271035533790004e00d6416b",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612271035533790004e00d6416b",
+  "usage": {
+    "completion_tokens": 240,
+    "completion_tokens_details": {
+      "reasoning_tokens": 103
+    },
+    "prompt_tokens": 2686,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2926
+  }
+}

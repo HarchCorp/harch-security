@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Yes — this reads like a real queue. Findings carry owners, first-seen stamps, and evidence pairs; closures are by retest with a PR reference, and \"the replay fails\" is the right bar for closing. The severity-challenge in writing (on the record) is the credibility marker — customers get a formal dispute path, not a quiet edit. The standing retest that \"fires the day the fix lands\" beats ticket-chasing. Weaknesses: 66-day-open CRITICAL (F-002) with \"awaiting change window\" is a process smell the copy doesn't address; no SLA clock shown.\n\nVERDICT: 7/10",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798339897,
+  "id": "202612271051339fe5ba4362044a05",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612271051339fe5ba4362044a05",
+  "usage": {
+    "completion_tokens": 140,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2468,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2608
+  }
+}

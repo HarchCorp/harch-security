@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Legible and honest: the feed reads like real ops output (timestamps, \"214 endpoints, 0 scope drift\", \"34d open\"), the three cards map cleanly to the stated rules, and the footer's \"nothing on this page is a live stream\" disclaimer is exactly the kind of provenance honesty that builds trust — though it slightly undercuts the \"WATCHING\" badge. Weak spots: rule-card copy is marketing-voiced (\"The proof is the boundary\"), not operator-voiced; finding IDs (F-001/F-002) appear without severity routing detail; \"21d open\" findings in a nightly run begs an SLA column that isn't there. Believable as a demo corpus; as a real surface I'd want owner names and rule versions in-line.\n\nVERDICT: 7/10",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798338974,
+  "id": "20261227103609629ca173f08b42a5",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261227103609629ca173f08b42a5",
+  "usage": {
+    "completion_tokens": 171,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1676,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1847
+  }
+}

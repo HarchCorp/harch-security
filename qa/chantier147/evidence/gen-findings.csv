@@ -1,0 +1,7 @@
+# harch — meridian demonstration findings — illustrative, fictional target — generated 2026-12-27
+id,title,severity,cvss,cwe,status,endpoint,component,first_seen
+F-001,Broken object-level authorization on /api/v1/orders/:id,high,8.2,CWE-284,came-back,/api/v1/orders/:id,checkout-web,run 041 · 68 days ago
+F-002,Permissive policy on the exports bucket,critical,9.1,CWE-732,open,s3://meridian-exports,cloud · data platform,run 052 · 34 days ago
+F-003,Tenant boundary missing on invoice download,high,7.4,CWE-284,fixed,/api/v1/invoices/:id.pdf,billing,run 041 · 61 days ago
+F-004,No rate limit on the sign-in endpoint,medium,6.5,CWE-307,fixed,/api/v1/auth/login,identity,run 041 · 66 days ago
+F-005,Verbose error responses leak stack traces,low,3.1,CWE-209,fixed,api.meridian.shop — 5xx responses,checkout-web,run 041 · 63 days ago

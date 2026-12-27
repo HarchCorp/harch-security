@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Strengths: the boundary record (484,233 requests, zero drift, enforced rate ceiling) is verifiable telemetry, not marketing. Honest scope-check incidents (C-921) disclosed. Limits section is correctly worded — time-bound, no implied certification. Deliberate omissions (no findings, endpoints, PoC) are appropriate for a shareable attestation; auditors need confirmation of testing, not attack-surface maps.\n\nGaps: no independent verification that the \"machine's own count\" wasn't altered — self-attested telemetry needs hashing/external anchoring. Dates are vague (\"68 days ago\"). Signature is founder-only, no firm-level accountability, methodology is a proprietary \"v0.1 standard.\" Auditors would ask for cryptographic evidence binding.\n\nAcceptable shape with fixes; honesty is above average. VERDICT: 7/10",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798338969,
+  "id": "20261227103604e73f87a09ae645ea",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261227103604e73f87a09ae645ea",
+  "usage": {
+    "completion_tokens": 180,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2367,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2547
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Honesty framing holds well: exports clearly labeled as generated in-browser from a public demo corpus (\"the data is Meridian's, labeled illustrative in every file\"), and the share model section explicitly separates what exists (this page, report reader, record) from what's \"designed for the pilot, not yet built\" (expiring links, Jira/ServiceNow sync). That candor is rare and credible. Weaknesses: single demo corpus can't prove schema robustness against real engagement messiness; CSV's \"maps to industry's generic finding imports\" is asserted, not demonstrated against a live tracker; no validation feedback loop shown. Pre-pilot credible as a format spec and workflow preview, not as proof of pipeline integration. VERDICT: 8/10",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798338987,
+  "id": "20261227103623f627326bbb704be1",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261227103623f627326bbb704be1",
+  "usage": {
+    "completion_tokens": 161,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1688,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1849
+  }
+}

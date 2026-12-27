@@ -1,0 +1,66 @@
+# Chantier 147 — « The other side of the table » — the engagement desk
+
+**Date**: 2026-12-27 · **Commits**: `6bc6f23` (feat) + `f02739d` (r2 — the true left rail), both GPG-signed, pushed, Vercel-deployed, production-verified.
+**Mandate**: the complete customer journey made tangible in the product — define and authorize scope · demonstrate what was authorized · follow an operation while it runs · review, prioritize, challenge, validate findings · the professional evidence package · export/share/communicate · prove the agents respected the boundaries · retest and has-it-returned. Hard principle above everything: never pretend a simulated workflow is a real customer capability; never invent customer data, certifications, engagements or operational guarantees; clearly distinguish the demonstrated reference implementation from capabilities being developed.
+
+---
+
+## 1. The spine
+
+> The run record (146) made the operation readable from the operator's side. The desk makes the **same HR-041 readable from the customer's side** — one working surface, seven stations, every fact from the same canon.
+
+`/desk` — the engagement desk: a hash-routed workstation (`#scope #attestation #follow #review #evidence #export #retest`, deep-linkable), engagement strip (HR-041 · day 68 · watching · 02 open · 03 closed), and the **honesty block** — the mandate's principle as a first-class section: two ruled columns, *demonstrated now* (real working controls, real in-browser export generators, every number traceable to the public corpus) vs *being built — cohort 01* (the desk wired to a real engagement, real exports, integrations — "no customer has used this desk"). Route count: 35 → 36.
+
+## 2. The stations (the founder's eight questions, answered in product grammar)
+
+1. **01 the scope** — the written scope object (targets · surface · ceiling 60/min · staging/DoS/destructive exclusions · the 06:00 window · the kill switch · data handling) + the authorization record (scope on file before the first request, founder-signed pilots, changes in writing) + **the scope builder**: seven toggleable elements, each consequence drawn from the record (staging included → the C-021 boundary disappears; cloud off → F-002 stays undiscovered; repos off → origin lines go unnamed; ceiling off → a security test becomes a load test). Nothing stored — stated in the builder header.
+2. **02 the attestation** — the machine's boundary record (484,233 requests · **0 scope drift** · ceiling enforced · the two boundary events: the egress filter held on C-017, the scope check stopped C-021) + **the attestation letter** in the industry's shape — scope precise enough not to bleed onto untested systems, dates, method (the proof standard v0.1), outcome, limitations ("not a certification"), founder-signed — with its **deliberate omissions stated in plain words**: no finding titles, no endpoints, no PoC, no credentials — shareable evidence that travels where the full report must not (procurement, auditors, cyber-insurance questionnaires).
+3. **03 the follow** — the customer's live view of run 061 (the nightly, today 06:00): the feed lands in sequence, reduced-motion static; **watch, not steer** (the kill switch is the customer's, recorded; the escalation is a human — incidents stop the run first); findings land **as they're proven** (F-002 landed day 34, mid-engagement — Cobalt's live-reporting grammar); every line of the feed was scope-checked before it fired.
+4. **04 the review** — the five findings as the customer's queue: review states derived from each finding's own history (reported-routed / came-back-reopened-cited-to-commit / closed-by-retest-with-PR), **first-seen stamps**, owners routed per the canon; the selected finding's review object (severity as the machine's measurement · validation = evidence pairs on file, replayable · the fix · the retest armed) + **the challenge workflow** — the reason in writing, the machine re-proves with a fresh session pair or re-scores with the reason filed, all on the record; the honest note: no severity was ever challenged in the demonstration corpus, and C-017 is the standing proof the machine drops its own candidates too. Retests are **standing by default, not requested** — the Harch difference vs. the industry's request-a-retest model.
+5. **05 the evidence** — the package manifest, counted and verifiable (05 finding objects · 12 evidence pairs · 05 replay commands · 05 origin lines · 05 remediation scopes · 12 retest records — 11 passed, 1 caught the regression · 02 dropped candidates on record · coverage statement · scope attestation) + the finding format's fields + one evidence pair rendered as it files (F-001 session B) — **requests, not screenshots**: "a screenshot is a claim; a request is a fact."
+6. **06 the export** — **real, working**: three registers (the machine file / the triage import / the human read), generated **in the browser from the public corpus and downloaded as files** — JSON (the full package: findings, evidence pairs, scope, attestation, dropped candidates), CSV (the queue-import shape: id, title, severity, cvss, cwe, status, endpoint, component — the industry's generic finding import), Markdown (the package index). The raw view shows F-001 exactly as it travels. The share model stated as designed (scoped links, the letter travels / the report stays; Jira/ServiceNow named as cohort-01 — the CSV already speaks the import shape).
+7. **07 the retest** — the state machine (armed the day the finding files · the fix is the trigger · the proof is replayed exactly as filed · the verdict is the machine's: closed / came back cited to the commit), the **demonstration retest you run yourself** on F-002 (four steps → the object still serves 200 — the finding stays open, 34 days: "that is the honest outcome of most retests on open findings"), and **the regression ledger** — F-001's whole life (68d ago found → filed → PR #512, retest passed, closed → 21d ago reopened by the nightly, cited to the commit → armed) with the count that is the product's thesis: **12 retests, 11 passed — the one that failed is the one that caught the regression.**
+
+## 3. The research this chantier (all fetched live, beyond the 146 set)
+
+**HackerOne report states** (docs): triaged → *Retesting* ("might revert to triaged if the fix is not confirmed or be moved to resolved after confirming the fix") → resolved; severity changes during program review — the review station's state machine and the retest's revert-grammar. **The pentest attestation letter convention** (Blaze/TopFloor/ControlSolid): the letter's exact contents (org/provider, scope, dates, method, outcome, limitations) and deliberate non-contents (no vulns, PoCs, screenshots, credentials) — station 02's object. **DefectDojo generic findings import**: the de-facto CSV/JSON import shape (severity/CWE/CVSS/endpoint) — the export registers' grounding. **Synack**: self-service reporting in three registers (technical / compliance attestation / board summary) + patch-verification triggered by status change — the three-register export and the standing-retest design. **Cobalt**: findings reported live during the pentest — the follow station's grammar. **Automated-pentest safety literature**: scope checked per action, emergency stop, rate limits, testing windows — the boundary attestation's clauses.
+
+## 4. The connections (the coherence test)
+
+Nav mega-menu **and** drawer: the desk joins Platform under the run record — **and the run record + the lab are finally in the menu at all**: a real defect from 146 was found (they were added to `lib/site.ts` but never to nav.tsx's `GROUP_ITEMS`, which is what the mega-menu and drawer actually render — the 146 "nav:" claim was only true of the data model). Footer PLATFORM rebalanced to 8 with the desk. Home: the runs walk gains the customer-side line beside the record line. /demo console links + the desk. /how-it-works console band + the desk. /report: the triage card became the desk card. /security: the operating model gains "made tangible — the engagement desk". /status: the desk joins "in the lab today". sitemap + llms.txt carry the route, honestly described. The run record's filing section links the desk ("work the same five findings from the customer's side").
+
+## 5. The canon correction the panel caught
+
+The site has said **"03 flows" while listing four flow names** (register · sign-in · checkout · order history) since the 146 run record — the scope-buyer panel read it as a manufacturing signal. Fixed to **04 everywhere**: `ENGAGEMENT.flows`, the DAYS feed, the RUN_LOG line, the deal desk, the console mock, the home walk, how-it-works — the list and the number finally agree. One canon, one truth.
+
+## 6. Validation chain
+
+**Local**: build clean (36 routes); typecheck clean; **zero console errors** on nine pages; **scrollWidth 390** on all seven stations and the full page, local and production; interactions verified at the Playwright level: hash routing (`/desk#attestation` deep link), station switching, scope toggles with consequences (staging → the C-021 line appears; cloud → F-002's line appears; toggle-back restores), review selection, the challenge workflow filed end to end, the retest stepper (idle → 4 steps → verdict), **three real downloads saved and validated as files** (JSON parses with 5 findings + 2 dropped; CSV 5 rows with proper quoting; MD 5 headings + attestation section).
+
+**VLM panel** (CISO buyer · art director · principal engineer · security-research lead, local then production):
+
+| Surface | Verdict | The line that matters |
+|---|---|---|
+| The honesty block | 9/10 | "builds trust… the exact opposite of vaporware framing" |
+| The export station | 8/10 | "that candor is rare and credible" |
+| The retest station | 8/10 | "exactly how regression retesting should work" |
+| The evidence station | 8/10 | "the mono pair block is the star" |
+| The scope station, r1 → r2 | 5 → 8/10 | "reads like a real vendor's scope-of-work artifact, not vaporware" |
+| The scope station, art, r1 → r3 | 7 → 8/10 | "tight, authored, believable workspace" |
+| The follow / attestation / review | 7 / 7 / 6→7/10 | each with its nits, below |
+| Production, final buyer, r2 | 8/10 | "unusually credible… I'd take the next step — a walkthrough and corpus review" |
+
+**Defects the panels found, closed in the code**: (1) the flows-count contradiction — fixed site-wide; (2) the scope station's "the surface" ran as one too-long line — split into four ruled lines; (3) the rail read as floating — given a header, an active state that reads, and (r2) a **true left rail** with the pane beside it; (4) the review queue "no timestamps" — first-seen stamps added to every row; (5) the manifest's overrunning caption — shortened, the regression payoff moved to its own line; (6) the retest stepper's ambiguous "0 of 4" — stateful idle/step/verdict labels, "replay opens" → "the replay succeeds again"; (7) the toggles' caveat only in fine print — "nothing stored" promoted to the builder header; (8) the desk section's pb-section air (the "desertscape") — brought to the run record's window scale. One false alarm retired with evidence: the production "dead whitespace mid-page" was a capture artifact (un-revealed sections in a raw full-page screenshot — 1282px dead run raw vs 170px after a scroll pass).
+
+**Production**: `/desk` 200; all 14 key routes 200; sitemap and llms.txt carry the desk; the desk's SSR content verified; all seven stations render and the JSON export downloads **on production**; production console errors: 0; production scrollWidth 390 on mobile stations. Evidence in `qa-147/` (this directory), verdicts in `vlm/`, generated exports in `local/gen-*` and `prod/prod-package.json`.
+
+## 7. The honesty ledger (what was NOT done, and why)
+
+- No SLA clocks, no dedup view, no ticketing sync, no bulk triage — the buyer's asks for a *working* queue. The queue shown is the reference implementation; those capabilities are named in the being-built column, not implied.
+- The attestation is self-attested — no cryptographic anchoring (the panel asked for hashing/external anchoring; that is real product work, cohort 01's, and saying so is the honest pre-pilot answer).
+- The letter does not export as a signed PDF; dates remain day-stamps ("68 days ago"), not calendar dates — inventing precise dates for a fictional engagement adds nothing and risks contradicting the canon's own stamps.
+- No customer, no certification, no engagement, no operational guarantee invented anywhere. "No customer has used this desk" is written on the page itself.
+
+## 8. What this chantier changed in the company's shape
+
+After 146, a visitor could read the operation. After 147, a visitor can **work the engagement** — sit at the customer's side of the table, define the scope and feel what each element is worth, hold the boundary attestation in their hands, watch the nightly, run the queue, challenge a severity in writing, count the evidence, **download the package as real files generated in their browser**, and step through the retest that catches regressions — with the demonstrated/built boundary stated in one place, on the page, in plain words. The pilot cohort has a spec to hold Harch to, and the site has a surface that sells the workflow by letting you use it.

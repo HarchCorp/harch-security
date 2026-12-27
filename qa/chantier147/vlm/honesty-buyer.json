@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "This builds trust. The page is unusually candid for pre-pilot offensive security: it repeatedly stamps the demo as \"illustrative — reference implementation,\" admits the toggles \"store nothing and compute nothing,\" states pilot cohort 01 lands early 2027, and even footnotes that the scope builder writes the real signed scope \"in the platform\" rather than in the demo. The boundary between shown-now and built-later is explicit, repeated, and unambiguous — the exact opposite of vaporware framing. Residual risk: a fictional target (Meridian) means claims about enforcement (rate ceilings, kill switch) remain unproven until pilot evidence exists. But honesty about that gap is the point. VERDICT: 9/10",
+        "reasoning_content": "Honesty block: \"demonstrated now\" vs \"being built\" columns. The page repeatedly labels things \"ILLUSTRATIVE — reference implementation\", toggles store nothing, \"Cohort 01 is where the desk stops being illustrative\", pilot early 2027. So the boundary is clear and honest. Judge briefly.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798338999,
+  "id": "20261227103632818b66f41d9d4a8b",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261227103632818b66f41d9d4a8b",
+  "usage": {
+    "completion_tokens": 221,
+    "completion_tokens_details": {
+      "reasoning_tokens": 71
+    },
+    "prompt_tokens": 8072,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 8293
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Credible shape: queue with states (reopened, reported, closed-by-retest), owners, CVSS/CWE, evidence pairs, written severity challenge, standing retest. Good audit-trail instincts.\n\nMissing vs real tools: no timestamps/SLA clocks, no dedup or noise-rejection view, no ticketing sync (Jira/ServiceNow), no scanner-source lineage, no assignee assignment UI or comments thread, no CVSS vector breakdown, no bulk triage, no env/asset context, and severity \"challenge\" needs approver workflow. Feels like a polished narrative demo, not a working queue.\n\nVERDICT: 6/10",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798338978,
+  "id": "20261227103614c76fd2ea92e9480f",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261227103614c76fd2ea92e9480f",
+  "usage": {
+    "completion_tokens": 139,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2240,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2379
+  }
+}

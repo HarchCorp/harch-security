@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "The customer-side framing is genuinely strong: attestation letter as a shareable artifact, explicit \"what it never contains,\" zero-drift boundary record, honest \"the letter exports signed; today it is the format, rendered.\" The honesty boundary is held unusually well — illustrative labeling is pervasive, limits are stated, \"not a certification\" is explicit. Concerns: it's a rendered spec, not working software; the huge dead middle section is sloppy; founder-signed attestations and \"pilot engagements\" show real maturity gaps. As a CISO I'd take the walkthrough, not a contract. VERDICT: 7/10",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798339886,
+  "id": "2026122710512163ec9949dfbb471d",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026122710512163ec9949dfbb471d",
+  "usage": {
+    "completion_tokens": 131,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 8009,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 8140
+  }
+}

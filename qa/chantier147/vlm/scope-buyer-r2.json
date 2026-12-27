@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Strong design honesty: the demo disclaimer (\"toggles store nothing\") is explicit, and the scope-builder-to-signed-record pipeline mirrors real engagement workflows. The scope table reads authentically — targets, surface, ceiling, exclusions, kill switch, data handling, dual signatures. Three issues: the \"corpus\" language and \"C-021\" references are insider jargon a customer can't parse without context; the kill switch claims \"customer-side, one action\" without showing where it lives; toggle checkboxes imply interactivity but are declared inert only in fine print at the bottom — the caveat should be adjacent. Also missing: GDPR/DPA mention for a European buyer, and escalation contacts. Overall it reads like a real vendor's scope-of-work artifact, not vaporware.\n\nVERDICT: 8/10",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798339586,
+  "id": "20261227104620aea3ae469baf4630",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261227104620aea3ae469baf4630",
+  "usage": {
+    "completion_tokens": 167,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2841,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3008
+  }
+}

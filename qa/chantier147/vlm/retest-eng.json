@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Technically sound: the state machine (armed at filing, event-triggered replay, deterministic re-execution of the original proof from a clean session, machine verdict) is the correct model — \"closed by the machine, reopened by reality\" is exactly how regression retesting should work. The ledger shows the payoff: the one failed retest caught a real revert. Minor nits: \"0 of 4\" stepper label is ambiguous, replay against an unfixed target is illustrative only (footnoted, good), and \"replay opens\" reads oddly. Legible, credible, honest about demonstration limits.\n\nVERDICT: 8/10",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798338991,
+  "id": "20261227103628c45a8007308b493b",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261227103628c45a8007308b493b",
+  "usage": {
+    "completion_tokens": 134,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2406,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2540
+  }
+}
