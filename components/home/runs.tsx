@@ -113,7 +113,7 @@ const ACTORS = [
 const SURFACES: { label: string; x: number; logos: LogoName[] }[] = [
   { label: "CODE", x: 82, logos: ["github", "gitlab", "vscode", "bitbucket"] },
   { label: "LIVE APPS", x: 214, logos: [] },
-  { label: "CLOUD", x: 346, logos: ["aws", "gcloud", "k8s", "terraform"] },
+  { label: "CLOUD", x: 346, logos: ["aws", "azure", "gcloud", "k8s", "terraform"] },
   { label: "TICKETS", x: 478, logos: ["jira", "linear", "slack"] },
 ];
 
@@ -302,11 +302,20 @@ function Pipeline({ step }: { step: number }) {
             </text>
             {s.logos.length > 0 ? (
               <g>
-                {s.logos.map((name, k) => (
-                  <g key={name} transform={`translate(${s.x - (s.logos.length * 17 + (s.logos.length - 1) * 5) / 2 + k * 22}, ${SURFACE_Y + 3})`} className={active ? "text-night" : "text-cream"}>
-                    <Logo name={name} size={14} />
-                  </g>
-                ))}
+                {s.logos.map((name, k) => {
+                  /* the row centers on the card's own axis — the true 14px
+                     mark width, a 22px pitch that tightens to 20 when a
+                     fifth mark joins, so the CLOUD row (AWS · Azure · GCP ·
+                     K8s · Terraform) breathes too */
+                  const n = s.logos.length;
+                  const pitch = n >= 5 ? 20 : 22;
+                  const x0 = s.x - ((n - 1) * pitch + 14) / 2;
+                  return (
+                    <g key={name} transform={`translate(${x0 + k * pitch}, ${SURFACE_Y + 3})`} className={active ? "text-night" : "text-cream"}>
+                      <Logo name={name} size={14} />
+                    </g>
+                  );
+                })}
               </g>
             ) : (
               /* live apps — the globe, the open web */
