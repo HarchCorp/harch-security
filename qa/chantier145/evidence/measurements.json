@@ -1,0 +1,60 @@
+{
+  "chantier": 145,
+  "date": "2026-12-27",
+  "theme": "la preuve au premier écran — the living hero console + the filed dossier",
+  "commits": {
+    "feat": "089855715bb0198a06af51f6d0e862c3a831f90a — feat(chantier 145 — la preuve au premier écran) : le héros vivant et le dossier classé",
+    "fix": "770a64142e78e32e8da22f0eb17b817cc376a239 — fix(chantier 145 r2) : lit phase labels to full ink, counter breathing room"
+  },
+  "scope": {
+    "routes_touched": ["/"],
+    "files": [
+      "components/mocks/console-app.tsx — hero mode only: run header + clock, RUN_LOG (7 phase lines, dim/lit loop), proof strip; platform console unchanged",
+      "components/home/dossier.tsx — NEW: the filed dossier (evidence pairs, record, custody, proof standard, /demo CTA), data from components/canon.ts",
+      "components/home/kill-chain.tsx — mounts the dossier at the section close",
+      "components/home/hero.tsx — subtext rag fix (nbsp tail join)"
+    ],
+    "new_routes": 0,
+    "removed_routes": 0
+  },
+  "canon_compliance": {
+    "single_source": "components/canon.ts — findingById('F-001') drives the dossier verbatim",
+    "run": "run 041 · kestrel + azim · 214 endpoints · 03 flows · 04 repos · 03 cloud accounts",
+    "findings": "02 open (F-001 high 8.2 proof on file · F-002 critical fix awaited) · 12 closed / 30d · dropped candidates shown with reason",
+    "labels": "Illustrative — Meridian is a fictional target (kept on the kill-chain artifact panel)"
+  },
+  "production_dom": {
+    "url": "https://harchsecurity.tech/",
+    "scrollHeight": 12062,
+    "scrollWidth": 1280,
+    "runLogLines": 7,
+    "runLogY": 968,
+    "dossierY": 3985,
+    "evidencePreBlocks": 2,
+    "reproducibleChips": 2,
+    "demoCtaLinks": 1,
+    "counterInView": "02 across 05 assets (CountUp animates 00→02 on scroll-in; SSR/no-JS renders the final value)"
+  },
+  "build": {
+    "next_build": "clean, 42 routes generated, no type errors",
+    "local_3100": "200, sh 12062 / sw 1280 — matches production exactly"
+  },
+  "vlm_rounds": {
+    "local_console": "vlm/dev-console.json — 'does the window feel like a live autonomous agent run? Yes, convincingly' + 7 log lines read back with dim/lit narrative arc",
+    "local_dossier": "vlm/dev-dossier.json — 'the money chip... unmissable' / 'the paired structure does the persuading... a buyer reads it and understands BOLA without any prose'",
+    "mobile": "vlm/mobile.json — F-001 badge nowrap fix applied, evidence pre scrollable, no horizontal overflow",
+    "production_final": "vlm/prod-final.json — VERDICT: tangible? yes / alive? yes / proven? yes / would book? yes / SCORE 9/10 — 'the closest thing to show-me-dont-tell-me I have seen on an offensive-security landing page'"
+  },
+  "defects_found_and_fixed_in_chantier": [
+    "chips inside the paper dossier inherited .night token overrides — 'reproducible' rendered invisible (ink-on-ink); fixed with explicit paper-side PChip tokens",
+    "F-001 badge wrapped to two lines at 390px — whitespace-nowrap + shrink-0",
+    "evidence HTTP lines wrapped mid-key on mobile — now whitespace-pre + overflow-x-auto (scroll, don't break)",
+    "run log could be caught mid-reset with a single line + reserved dead space — rebuilt dim/lit (all 7 lines always present)",
+    "hero subtext orphan 'you can replay.' — nbsp tail join",
+    "lit phase labels ink-3 → ink-2; counter 'across 05 assets' ml-1 → ml-2"
+  ],
+  "infra_notes": [
+    "a stale-build CSS chunk (500/404 on overflow-hidden) briefly made all PixelBands overflow horizontally — caused by rebuilding over a running next start; clean .next rebuild resolves; not shipped",
+    "VLM '00 counter' defect dismissed as capture artifact — counter verified 02 in production DOM at natural scroll"
+  ]
+}

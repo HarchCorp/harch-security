@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# HarchSecurity — Production Screenshot Review\n\n## Image 1: Product Console (Run 041, in flight)\n\n**Verification against your description:**\n- ✅ \"02 across 05 assets\" findings counter with 12 closed / 30 days\n- ✅ Elapsed clock — \"12m\" on the checkout-web run, \"2m\" on the retest\n- ✅ 7-line run log with MAP / PROBE / PROBE / PROVE / FILE / CHAIN / RETEST — the third PROBE line is red-highlighted (\"session B reads the same order → 200 · not the owner\"), rest neutral\n- ✅ Coverage chips: 214 endpoints, 03 flows walked, 04 repos watched, 03 cloud accounts\n- ✅ Right rail findings list: F-001 BOLA, F-002 exports bucket, plus a **dropped** coupon finding with the excellent caption \"The coupon never reproduced — dropped, not reported.\"\n- ✅ Bottom proof strip: \"F-001 · proof on file · two sessions · four requests\" + \"EVIDENCE · REPRODUCIBLE\" chip\n- ✅ LIVE pulse indicator, severity dots (critical/high), scope/inventory sidebar, \"Ask the agent\" input\n\n**Defects (minor):** The \"02\" counter is clipped by the viewport top — appears to be a scroll artifact of the capture, not the page. The fix-first list isn't clearly labeled in this frame (the right-rail cards carry it implicitly). Empty whitespace below the run log is a bit generous at this crop.\n\n## Image 2: Evidence Dossier (\"The finding, filed.\")\n\n**Verification:**\n- ✅ Two HTTP evidence pairs — Session A (owner, 200 OK, expected) vs Session B (not the owner, 200 OK = the finding), red annotations, JSON bodies shown\n- ✅ Record pane: HIGH 8.2 / CWE-284 / CAME BACK chips, Origin box (src/api/orders.ts:41, introduced by PR #462, 71 days ago)\n- ✅ Custody chain: found → fixed → **came back** (reverted in a refactor) → retest today, 2m, replaying the proof\n- ✅ \"verdict stays open\" + EVIDENCE · REPRODUCIBLE strip; \"REPLAY IT — ONE LINE\" begins at the fold\n\n**No substantive mismatches.**\n\n---\n\n## Final Verdict — International Security Buyer\n\n**Tangible? Yes.** This is not \"AI-powered triage dashboard\" fluff. I see concrete artifacts: two HTTP transcripts with tenant IDs, a CWE mapping, a source file and line number, a PR number, and an honest dropped-finding with its reason. That's the difference between a product and a brochure.\n\n**Alive? Yes.** Elapsed clocks, a LIVE pulse, \"replaying the proof · 2m today,\" and 12 closed in 30 days. The console reads like a run happening *now*, not a canned demo. The custody chain showing a fix that was reverted in a refactor is the single most credible detail on the page — only a system that actually retests daily would catch that.\n\n**Proven? Yes.** \"Two sessions, four requests,\" a one-line replay, and reproducibility asserted on both screens. If that replay command works as advertised, the proof burden shifts onto them — exactly where a buyer wants it.\n\n**Would I book a session? Yes.** This is the closest thing to \"show me, don't tell me\" I've seen on an offensive-security landing page. The REFIX/RETEST narrative (CAME BACK chip) addresses my biggest fear with vendors: false confidence after a patch.\n\n**Defects:** the clipped \"02\" headline in Image 1; no visible pricing/region data-residency signal in either frame (I'd want that before contract stage); \"Ask the agent\" affordance is small. None of these are blockers.\n\n**Score: 9/10** — tangible, alive, proven. Book it.",
+        "reasoning_content": "Two production screenshots, no vanilla comparison. Verify fidelity, then verdict.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798333052,
+  "id": "202612270857167a502230ab3b414c",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612270857167a502230ab3b414c",
+  "usage": {
+    "completion_tokens": 872,
+    "completion_tokens_details": {
+      "reasoning_tokens": 15
+    },
+    "prompt_tokens": 2120,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2992
+  }
+}
