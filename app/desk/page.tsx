@@ -162,8 +162,13 @@ export default function DeskPage() {
           <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-px border border-hairline bg-hairline rounded-[3px] overflow-hidden">
             {[
               {
+                href: "/console",
+                k: "the operator's console",
+                v: "The console — the workspace this desk answers to: the runs with their journal player, the findings queue, the evidence store with its verify walk, the agents, the boundary.",
+              },
+              {
                 href: "/runs/run-041",
-                k: "the operator's side",
+                k: "the operator's record",
                 v: "The run record — the map, the probe log, the candidates dropped, the investigation, the watch. What the machine did, minute by minute.",
               },
               {

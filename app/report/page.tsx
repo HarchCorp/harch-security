@@ -77,6 +77,12 @@ export default function ReportPage() {
           <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-px border border-hairline bg-hairline rounded-[3px] overflow-hidden">
             {[
               {
+                href: "/console/findings",
+                k: "the working queue",
+                glyph: "hex" as GlyphName,
+                v: "The console — these five findings as the operator works them: filters, the master queue, every case one keystroke deep.",
+              },
+              {
                 href: "/runs/run-041",
                 k: "the operation",
                 glyph: "terminal" as GlyphName,

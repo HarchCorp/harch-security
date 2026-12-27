@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Operator Console Review — Harch \"the console\" demo (HR-041, Meridian Commerce)\n\n## Scores\n\n| Screen | Grade | One-line |\n|---|---|---|\n| 1. Overview | **8.5/10** | Best-in-class honesty surface; the request-rate chart does real work |\n| 2. Runs / journal player | **7.5/10** | Great record-keeping; the replay is a narrated artifact, not a live capability — needs a clearer label |\n| 3. Evidence store | **9/10** | Strongest screen. Chain-of-custody, redaction-at-capture, \"a screenshot is a claim; a request is a fact\" |\n| 4. Finding case (F-001) | **9/10** | Copy-the-replay curl line is exactly what a practitioner wants; CVSS/QUE-003/\"CAME BACK\" lifecycle is credible |\n\n## A) Operational honesty — does it hold?\n\n**Mostly yes, with two soft spots:**\n\n1. **The journal player (screen 2) is the closest thing to an overclaim.** Pause/2×/4×/reset controls and a live request counter (102,064 / 484,233) frame a *replay* as if it were an observable live process. It says \"REPLAYED, ROW BY ROW\" in small type, and the overview says \"RUN 061, REPLAYED\" — that's disclosed, but the interaction affordances suggest more agency than exists. A first-time viewer could believe they're watching a live agent.\n2. **\"WATCH THE NIGHTLY\" (overview)** similarly implies live observability; the footer clarifies agents are on a 06:00 schedule against a fixed corpus, but the CTA reads like a stream.\n3. **To its credit**, the demo repeatedly underclaims in ways most vendors never do: candidates dropped (C-017 SSRF never reproduced, C-021 dropped for staging-only scope), \"nothing is reported yet — candidates only\" on day 01, F-001 flagged **CAME BACK** (the retest caught a regression), \"the harness stops, not the app\" when the F-004 burst hit 500 attempts. Showing 2 dropped candidates and a reopened finding is the strongest honesty signal on the site.\n\n## B) Safety model credibility\n\n**Reads credible — it's enforced, not decorative:**\n- **Scope:** written scope on file, 214 endpoints, \"read-only\" cloud; the C-021 boundary event shows the scope check *rejecting* a real candidate with the citation attached — that's the difference between a rule and a poster.\n- **Ceiling:** 60 req/min shown against an actual rate chart with \"held,\" and the F-004 burst explicitly stopped at 500 attempts by the harness.\n- **Boundary events:** C-017 (egress filter held) and C-021 (scope check stopped it) are named, narrated, and given their own overview panel (\"THE BOUNDARY, TONIGHT\").\n- **Kill switch / drift:** \"0 scope drift across 484,233 requests\" is asserted, but there's **no demonstrated drift event or kill-switch invocation** — the model is credible because of boundary events, yet the *stop mechanism itself* (who halts the run, what a human abort looks like) is never shown. That's the missing exhibit.\n\n## C) Practitioner's strongest / weakest surfaces\n\n- **Strongest:** the finding case + evidence store pairing. The replay `curl -H \"Authorization: Bearer $TENANT_B\" https://checkout.meridian.shop/api/v1/orders/1043` is a one-line, credential-redacted, clean-session proof; chain-of-custody walk (\"12/12 resolve from the bytes, no divergence\"); origin line `src/api/orders.ts:41`. That's verifiable-by-me output, not a screenshot narrative.\n- **Weakest:** the overview's \"THE SURFACE, WALKED\" grid and the day-strip. 214 endpoints rendered as a sparse tile grid with no endpoint list behind it, and \"hover a day — the record lives there\" is asserted but the surfaces shown are aggregates. A practitioner can't answer \"which 214, and which were *not* tested?\" — the coverage statement claims to travel with the package, but the demo never shows an untested/skipped endpoint, which is exactly the thing I'd audit first. The journal player's truncated roster lines (\"walked the 214 endpoints — 0 sco…\" is the only agent detail visible) are a close second.\n\n**Bottom line:** 8.5/10 overall. This is the most honest offensive-security marketing artifact I've reviewed — dropped candidates, a reopened finding, and boundary events on the record — and it would cross into excellent by (1) labeling the journal as replay in the player chrome itself, and (2) showing one kill-switch/drift-stop event rather than only \"0 drift.\"",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798345857,
+  "id": "2026122712303405e7cb53cfcf414f",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026122712303405e7cb53cfcf414f",
+  "usage": {
+    "completion_tokens": 1064,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 19811,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 20875
+  }
+}

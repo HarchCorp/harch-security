@@ -917,3 +917,260 @@ button,a,summary,[role="button"],label,select{touch-action:manipulation}
   .no-scrollbar{scrollbar-width:none;-ms-overflow-style:none}
   .no-scrollbar::-webkit-scrollbar{display:none}
 }
+
+/* ============================================================================
+   6. CHANTIER 149 — THE CONSOLE. The workspace's own art direction: a night
+      application frame (module rail · engagement header · live status bar),
+      the professional-tool register — denser rows, mono tables, state cells
+      that blink when they change — on the same GRAPHITE identity.
+   ========================================================================== */
+@layer components {
+  /* the frame -------------------------------------------------------------- */
+  .console{
+    background:var(--color-night);
+    color:var(--color-cream-2);
+    min-height:100vh;min-height:100dvh;
+    display:flex;flex-direction:column;
+  }
+  .console ::selection{background:var(--color-acid-night);color:var(--color-night)}
+
+  /* the module rail -------------------------------------------------- */
+  .cs-rail-btn{
+    position:relative;display:flex;align-items:center;gap:.625rem;
+    padding:.5rem .75rem;border-radius:3px;width:100%;text-align:left;
+    color:var(--color-cream-3);
+    transition:color 140ms var(--ease-harch),background-color 140ms var(--ease-harch);
+  }
+  .cs-rail-btn:hover{color:var(--color-cream);background:rgba(241,241,243,.045)}
+  .cs-rail-btn[aria-current="page"]{color:var(--color-cream);background:rgba(241,241,243,.07)}
+  .cs-rail-btn[aria-current="page"]::before{
+    content:"";position:absolute;left:0;top:22%;bottom:22%;width:2px;
+    background:var(--color-acid-night);
+  }
+  .cs-rail-btn svg{flex:none;opacity:.7}
+  .cs-rail-btn[aria-current="page"] svg{opacity:1}
+
+  /* the module content transition — the pane rises once per route ------- */
+  .cs-view{animation:h-rise .5s var(--ease-harch) both}
+  .cs-stagger>*{animation:h-rise-sm .5s var(--ease-harch) both;animation-delay:calc(var(--si,0)*45ms)}
+
+  /* status ticker ------------------------------------------------------ */
+  .cs-tick{
+    display:inline-flex;align-items:center;gap:.5rem;
+    font-family:var(--font-mono);font-size:0.5625rem;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--color-cream-3);
+  }
+  html.js .cs-tick-line{animation:h-tickswap 7s var(--ease-harch) infinite}
+  @keyframes h-tickswap{
+    0%,28%{opacity:1;transform:none}
+    33%,38%{opacity:0;transform:translateY(-6px)}
+    43%,93%{opacity:1;transform:none}
+    98%,100%{opacity:0;transform:translateY(6px)}
+  }
+
+  /* the odometer — numbers that roll ---------------------------------- */
+  .cs-odo{display:inline-flex;font-variant-numeric:tabular-nums}
+  .cs-odo i{
+    font-style:normal;display:inline-block;overflow:hidden;height:1em;line-height:1em;
+  }
+  html.js .cs-odo i b{
+    display:block;font-weight:inherit;
+    animation:h-odoroll .6s var(--ease-harch) both;
+  }
+  @keyframes h-odoroll{from{transform:translateY(.9em);opacity:0}to{transform:none;opacity:1}}
+
+  /* blink-on-change cell ---------------------------------------------- */
+  html.js .cs-blink{animation:h-cellblink 1.1s var(--ease-harch) 1}
+  @keyframes h-cellblink{0%{background:rgba(241,241,243,.16)}100%{background:transparent}}
+
+  /* the journal player -------------------------------------------------- */
+  .cs-jline{
+    display:grid;grid-template-columns:5.6rem 3.6rem 1fr;gap:.75rem;
+    padding:.4rem .6rem;border-radius:2px;font-family:var(--font-mono);
+    font-size:0.7188rem;line-height:1.5;
+    animation:h-rise-sm .4s var(--ease-harch) both;
+  }
+  .cs-jline:hover{background:rgba(241,241,243,.03)}
+  .cs-jline .st{color:var(--color-cream-3);white-space:nowrap}
+  .cs-jline .ph{color:var(--color-ink-3)}
+  .night .cs-jline .ph{color:var(--color-cream-3)}
+  .cs-jline.err .tx{color:var(--color-err-n)}
+  .cs-jline.acid .tx{color:var(--color-cream)}
+  .cs-jline.dim .tx{color:var(--color-cream-3)}
+  .cs-jline .tx{color:var(--color-cream-2)}
+
+  /* the heat strip ------------------------------------------------------ */
+  .cs-heat{display:flex;gap:1px;align-items:flex-end}
+  .cs-heat i{
+    flex:1;min-width:0;height:12px;border-radius:1px;background:rgba(241,241,243,.10);
+    transition:background-color 140ms var(--ease-harch),transform 140ms var(--ease-harch);
+  }
+  .cs-heat i:hover{transform:scaleY(1.5)}
+  .cs-heat i.m1{background:rgba(241,241,243,.28)}
+  .cs-heat i.m2{background:rgba(241,241,243,.5)}
+  .cs-heat i.m3{background:rgba(241,241,243,.85)}
+  .cs-heat i.fil{background:var(--color-warn-n)}
+  .cs-heat i.reop{background:var(--color-err-n)}
+
+  /* the coverage grid --------------------------------------------------- */
+  .cs-grid-dots{display:grid;grid-template-columns:repeat(auto-fill,minmax(9px,1fr));gap:3px}
+  .cs-grid-dots i{
+    width:100%;aspect-ratio:1;border-radius:1px;background:rgba(241,241,243,.16);
+    transition:background-color 120ms var(--ease-harch),transform 120ms var(--ease-harch);
+  }
+  .cs-grid-dots i:hover{background:rgba(241,241,243,.38)}
+  .cs-grid-dots i.hot{background:var(--color-cream)}
+  .cs-grid-dots i.hot:hover{transform:scale(1.6)}
+
+  /* the chain blocks — fixed uniform height, no ragged row (r2) ---------- */
+  .cs-chain .blk{
+    position:relative;flex:1;min-width:0;padding:.5rem .6rem;height:3.4rem;overflow:hidden;
+    border:1px solid var(--color-nline);border-right:none;border-radius:2px 0 0 2px;
+    font-family:var(--font-mono);
+    transition:border-color 160ms var(--ease-harch),background-color 160ms var(--ease-harch);
+  }
+  .cs-chain .blk:last-child{border-right:1px solid var(--color-nline);border-radius:2px}
+  .cs-chain .blk::after{
+    content:"";position:absolute;right:-1px;top:50%;width:7px;height:7px;
+    transform:translateY(-50%) rotate(45deg);
+    border-top:1px solid var(--color-nline);border-right:1px solid var(--color-nline);
+    background:var(--color-night-2);z-index:1;
+  }
+  .cs-chain .blk:last-child::after{display:none}
+  .cs-chain .blk.on{border-color:var(--color-cream);background:rgba(241,241,243,.05);color:var(--color-cream)}
+  .cs-chain .blk.verified{border-color:color-mix(in srgb,var(--color-ok-n) 60%,transparent)}
+
+  /* the command palette -------------------------------------------------- */
+  .cs-palette-root{position:fixed;inset:0;z-index:90}
+  .cs-palette-root .veil{
+    position:absolute;inset:0;background:rgba(12,13,16,.72);
+    backdrop-filter:blur(3px);animation:h-fadein .16s linear both;
+  }
+  @keyframes h-fadein{from{opacity:0}to{opacity:1}}
+  .cs-palette{
+    position:relative;margin:14vh auto 0;width:min(640px,calc(100vw - 2.5rem));
+    background:var(--color-night-2);border:1px solid var(--color-nline-2);border-radius:6px;
+    box-shadow:var(--sh-window),0 0 0 1px rgba(0,0,0,.4);
+    overflow:hidden;
+    animation:h-palette .2s var(--ease-harch) both;
+    transform-origin:top center;
+  }
+  @keyframes h-palette{from{opacity:0;transform:scale(.97) translateY(-8px)}to{opacity:1;transform:none}}
+  .cs-palette .cs-p-input{
+    display:flex;align-items:center;gap:.75rem;padding:.9rem 1.1rem;
+    border-bottom:1px solid var(--color-nline);
+  }
+  .cs-palette input{
+    flex:1;background:none;border:none;outline:none;color:var(--color-cream);
+    font-family:var(--font-mono);font-size:.875rem;letter-spacing:.02em;
+  }
+  .cs-palette input::placeholder{color:var(--color-cream-3)}
+  .cs-p-body{max-height:min(52vh,420px);overflow-y:auto;padding:.5rem}
+  .cs-p-group{font-family:var(--font-mono);font-size:0.5625rem;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--color-cream-3);padding:.5rem .6rem .3rem;}
+  .cs-p-item{
+    display:flex;align-items:center;gap:.75rem;width:100%;text-align:left;
+    padding:.5rem .6rem;border-radius:3px;color:var(--color-cream-2);
+    transition:background-color 80ms linear;
+  }
+  .cs-p-item[aria-selected="true"]{background:rgba(241,241,243,.08);color:var(--color-cream)}
+  .cs-p-item .hint{margin-left:auto;font-family:var(--font-mono);font-size:0.5625rem;
+    color:var(--color-cream-3);letter-spacing:.08em;white-space:nowrap}
+  .cs-p-foot{
+    display:flex;gap:1.25rem;padding:.55rem .9rem;border-top:1px solid var(--color-nline);
+    font-family:var(--font-mono);font-size:0.5625rem;letter-spacing:.1em;color:var(--color-cream-3);
+  }
+  .cs-kbd{
+    display:inline-block;padding:.1rem .35rem;border:1px solid var(--color-nline-2);
+    border-bottom-width:2px;border-radius:3px;font-size:0.5625rem;
+  }
+
+  /* the inspector pane ----------------------------------------------------- */
+  .cs-inspector{
+    border-left:1px solid var(--color-nline);
+    animation:h-inslide .32s var(--ease-harch) both;
+  }
+  @keyframes h-inslide{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+
+  /* the toast — bottom-right on desktop (never over body copy), centered on
+     mobile (r2); enters with a slide, transient by design */
+  .cs-toast{
+    display:flex;align-items:center;gap:.6rem;padding:.6rem .9rem;
+    background:var(--color-night-3);border:1px solid var(--color-nline-2);border-radius:4px;
+    font-family:var(--font-mono);font-size:0.6875rem;letter-spacing:.06em;color:var(--color-cream);
+    box-shadow:var(--sh-lift);white-space:nowrap;max-width:min(92vw,30rem);overflow:hidden;text-overflow:ellipsis;
+    animation:h-toast .3s var(--ease-harch) both;
+  }
+  @media (min-width:1024px){
+    .cs-toast{position:fixed;right:1.5rem;bottom:2.75rem;left:auto;z-index:85;animation:h-toast-r .3s var(--ease-harch) both}
+    @keyframes h-toast-r{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  }
+  @media (max-width:1023px){
+    .cs-toast{position:fixed;left:50%;bottom:4.5rem;transform:translateX(-50%);z-index:85;animation:h-toast-m .3s var(--ease-harch) both}
+    @keyframes h-toast-m{from{opacity:0;transform:translateX(-50%) translateY(8px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+  }
+
+  /* tables — the pro-tool register -------------------------------------- */
+  .cs-table{width:100%;border-collapse:collapse;font-family:var(--font-mono);font-size:0.7188rem}
+  .cs-table th{
+    text-align:left;font-weight:500;font-size:0.5625rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--color-cream-3);padding:.5rem .75rem;border-bottom:1px solid var(--color-nline-2);
+    position:sticky;top:0;background:var(--color-night-2);z-index:2;
+  }
+  .cs-table td{padding:.55rem .75rem;border-bottom:1px solid var(--color-nline);color:var(--color-cream-2);vertical-align:top}
+  .cs-table tbody tr{transition:background-color 120ms linear}
+  .cs-table tbody tr:hover{background:rgba(241,241,243,.03)}
+  .cs-table tbody tr.on{background:rgba(241,241,243,.06)}
+
+  /* filter chips — console register ------------------------------------- */
+  .cs-filter{
+    display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .55rem;
+    border:1px solid var(--color-nline-2);border-radius:3px;
+    font-family:var(--font-mono);font-size:0.625rem;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--color-cream-3);border-radius:3px;
+    transition:color 120ms linear,border-color 120ms linear,background-color 120ms linear;
+  }
+  .cs-filter:hover{color:var(--color-cream);border-color:var(--color-cream-3)}
+  /* tabs: the filter chips carry BOTH grammars — aria-pressed (filters) and
+     aria-selected (tabs) — one active register (chantier 149 r2 fix) */
+  .cs-filter[aria-pressed="true"],.cs-filter[aria-selected="true"]{color:var(--color-cream);border-color:var(--color-cream);background:rgba(241,241,243,.07)}
+  .cs-filter .n{font-size:0.5625rem;opacity:.7}
+
+  /* stat tiles ------------------------------------------------------------- */
+  .cs-tile{
+    position:relative;padding:.9rem 1rem;border:1px solid var(--color-nline);border-radius:3px;
+    background:var(--color-night-2);
+    transition:border-color 160ms var(--ease-harch),transform 160ms var(--ease-harch);
+  }
+  .cs-tile:hover{border-color:var(--color-nline-2);transform:translateY(-1px)}
+
+  /* the honesty chip in the chrome ---------------------------------------- */
+  .cs-demo-chip{
+    display:inline-flex;align-items:center;gap:.45rem;padding:.28rem .6rem;
+    border:1px solid color-mix(in srgb,var(--color-warn-n) 45%,transparent);border-radius:3px;
+    font-family:var(--font-mono);font-size:0.5625rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--color-warn-n);cursor:pointer;
+    transition:background-color 140ms var(--ease-harch);
+  }
+  .cs-demo-chip:hover{background:color-mix(in srgb,var(--color-warn-n) 10%,transparent)}
+
+  /* the scrollbar in console panes — thinner, darker -------------------- */
+  .console ::-webkit-scrollbar-thumb{background:var(--color-nline-2);border-color:var(--color-night-2)}
+  .console ::-webkit-scrollbar-thumb:hover{background:var(--color-cream-3)}
+
+  /* sparkline ceiling ------------------------------------------------------ */
+  .cs-spark line.ceiling{stroke-dasharray:3 3;stroke:var(--color-warn-n);stroke-width:1}
+
+  /* mobile module tabs ------------------------------------------------------ */
+  .cs-mtabs{display:flex;gap:.375rem;overflow-x:auto;scrollbar-width:none}
+  .cs-mtabs::-webkit-scrollbar{display:none}
+
+  /* reduced motion — everything lands instantly ---------------------------- */
+  @media (prefers-reduced-motion:reduce){
+    .cs-view,.cs-stagger>*,.cs-jline,.cs-palette,.cs-inspector,.cs-toast{animation:none!important;opacity:1!important;transform:none!important}
+    html.js .cs-odo i b{animation:none!important}
+    html.js .cs-tick-line{animation:none!important}
+    .cs-heat i:hover{transform:none}
+    .cs-grid-dots i.hot:hover{transform:none}
+  }
+}

@@ -24,6 +24,7 @@ export const NAV: NavGroup[] = [
     label: "Platform",
     href: "/platform",
     items: [
+      { label: "The console", href: "/console", note: "The operator's workspace — runs, findings, evidence, live" },
       { label: "Overview", href: "/platform", note: "One platform, four ways in" },
       { label: "The walkthrough", href: "/demo", note: "Watch one run, end to end" },
       { label: "The run record", href: "/runs/run-041", note: "One run — the map, the log, the record" },
@@ -67,6 +68,7 @@ export const FOOTER_TREE: { dir: string; leaves: NavLeaf[] }[] = [
   {
     dir: "PLATFORM/",
     leaves: [
+      { label: "The console", href: "/console" },
       { label: "Overview", href: "/platform" },
       { label: "The engagement desk", href: "/desk" },
       { label: "The run record", href: "/runs/run-041" },

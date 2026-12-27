@@ -1,0 +1,15 @@
+palette Enter → http://127.0.0.1:3100/console/findings/f-002
+journal rows landed after 6s: 9
+journal rows after 4x completion: 23
+journal rows with PROBE filter: 7
+queue rows total: 5
+queue rows critical: 1
+queue rows critical+came-back: 1 (expect 0 — F-002 is open)
+master-detail url: http://127.0.0.1:3100/console/findings/f-001
+switched to: http://127.0.0.1:3100/console/findings/f-003
+chain blocks verified: 12 (expect 12)
+evidence page errors so far: 0
+inspector present: 1
+scope consequence appears: 1
+verify=1 deep-link blocks: 12
+TOTAL CONSOLE ERRORS: 0

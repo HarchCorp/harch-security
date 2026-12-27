@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { FOOTER_TREE, SITE } from "@/lib/site";
 import { Lockup, Signal } from "@/components/ui";
 import { Corners } from "@/components/fx/corners";
@@ -52,7 +55,12 @@ function TreeColumn({ dir, leaves }: { dir: string; leaves: Leaf[] }) {
   );
 }
 
+/* Chantier 149 — the console is an application frame, not a page under the
+   site chrome: the marketing footer (and navbar) step aside on /console so
+   the workspace reads as the product itself. */
 export function Footer() {
+  const pathname = usePathname();
+  if (pathname.startsWith("/console")) return null;
   return (
     <footer className="night bg-night bg-grid-night text-cream relative overflow-hidden">
       {/* the glow the tree grows out of — atmosphere, not decoration */}

@@ -97,6 +97,17 @@ export default function RunRecordPage() {
           >
             Illustrative — Meridian is a fictional target · the record is the format being built for cohort 01
           </p>
+          {/* the console bridge — the reading register meets the working
+              register: the same run 041, live in the console's journal player */}
+          <div className="mt-6 h-rise" style={{ "--d": "380ms" } as React.CSSProperties}>
+            <Link
+              href="/console/runs/run-041"
+              className="inline-flex items-center gap-2.5 rounded-[3px] border border-white/20 bg-white/[0.04] px-4 py-2.5 font-mono text-[0.6875rem] tracking-[0.08em] uppercase text-cream-2 transition-colors hover:border-white/50 hover:text-cream"
+            >
+              <i className="h-1.5 w-1.5 rounded-full bg-ok-n" aria-hidden="true" />
+              work this run in the console — the journal player ↗
+            </Link>
+          </div>
         </div>
 
         {/* the run header — the platform's own grammar: a run detail pane */}

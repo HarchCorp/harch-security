@@ -36,6 +36,7 @@ verifiable; nothing here claims a capability that does not exist yet.
 ## Key pages
 
 - Platform — one platform, four ways in: https://${SITE.domain}/platform
+- The console — the operator's workspace: the engagement alive at a glance, the runs with their journal player, the findings queue with its filters, the evidence store with its verify walk, the agent roster, the boundary object. A working reference implementation — Meridian is fictional, the engine underneath is real and open source: https://${SITE.domain}/console
 - The walkthrough — the demo: replay one finding's evidence, read the console, book a live session: https://${SITE.domain}/demo
 - The run record — one autonomous operation end to end: the map, the probe log, the dropped candidates, the investigation, the filing, the watch: https://${SITE.domain}/runs/run-041
 - The engagement desk — the customer's side of the record, a working reference implementation: define and authorize the scope, follow the operation, review and challenge findings, receive the evidence package, export it, watch every retest. Meridian is fictional; the workflow is the format being built for cohort 01: https://${SITE.domain}/desk

@@ -7,6 +7,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const core: MetadataRoute.Sitemap = ([
     { url: SITE.url, changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE.url}/console`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE.url}/console/runs`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE.url}/console/runs/run-041`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE.url}/console/runs/run-061`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE.url}/console/findings`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE.url}/console/evidence`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE.url}/console/agents`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE.url}/console/scope`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE.url}/demo`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE.url}/desk`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE.url}/runs/run-041`, changeFrequency: "monthly", priority: 0.9 },

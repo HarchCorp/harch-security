@@ -1,4 +1,5 @@
 import { HeroPair, Signal } from "@/components/ui";
+import Link from "next/link";
 import { Corners } from "@/components/fx/corners";
 import { ConsoleApp } from "@/components/mocks/console-app";
 import { PixelField } from "@/components/fx/pixel-field";
@@ -120,7 +121,7 @@ export function Hero() {
           className="mt-7 flex flex-wrap justify-center gap-3 h-rise"
           style={{ "--d": "420ms" } as React.CSSProperties}
         >
-          <HeroPair primary="Request access" secondary="See how it works" secondaryHref="/how-it-works" />
+          <HeroPair primary="Request access" secondary="Enter the console" secondaryHref="/console" />
         </div>
       </div>
 
@@ -137,6 +138,15 @@ export function Hero() {
               fade, so the fold reads as a window on a bigger machine */}
           <div className="relative overflow-hidden rounded-[5px] border border-white/10 shadow-[0_40px_80px_-32px_rgba(0,0,0,0.45)] h-[216px] sm:h-[252px] md:h-[300px] lg:h-auto">
             <ConsoleApp hero />
+            {/* the console bridge — the mock says “the product you can almost
+                touch”; this chip is the door into the thing itself */}
+            <Link
+              href="/console"
+              className="absolute right-3 top-3 z-10 flex items-center gap-2 rounded-[3px] border border-white/15 bg-night/85 px-2.5 py-1.5 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-cream-2 backdrop-blur-sm transition-colors hover:border-white/40 hover:text-cream"
+            >
+              <i className="h-1.5 w-1.5 rounded-full bg-ok-n" aria-hidden="true" />
+              open the real console ↗
+            </Link>
             {/* the bottom fade closes the glimpse below lg only */}
             <div
               aria-hidden="true"

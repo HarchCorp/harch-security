@@ -102,6 +102,7 @@ const STANDARD = [
 ];
 
 const CONSOLE_LINKS = [
+  { label: "This console, real — walk the workspace yourself", href: "/console" },
   { label: "The run the instrument came from — the whole record", href: "/runs/run-041" },
   { label: "The customer's side of this engagement — the desk", href: "/desk" },
   { label: "The sample report behind this console", href: "/report" },

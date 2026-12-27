@@ -80,6 +80,7 @@ export function AnnouncementBar() {
 
 /* 3×3 signal-dot glyphs — the mark's own vocabulary, one pattern per item. */
 const GLYPHS: Record<string, string> = {
+  console: "100100111",
   overview: "110111011",
   blackbox: "111101111",
   whitebox: "010111010",
@@ -183,6 +184,7 @@ const CONTEXT: Record<string, { kicker: string; body: React.ReactNode; cta: stri
 
 const GROUP_ITEMS: Record<string, Item[]> = {
   Platform: [
+    { label: "The console", href: "/console", note: "The operator's workspace — runs, findings, evidence, live", glyph: "console" },
     { label: "Overview", href: "/platform", note: "One platform, four ways in", glyph: "overview" },
     { label: "The walkthrough", href: "/demo", note: "Watch one run, end to end", glyph: "walkthrough" },
     { label: "The run record", href: "/runs/run-041", note: "One run — the map, the log, the record", glyph: "record" },
@@ -224,6 +226,10 @@ export function Navbar() {
   const openTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const headerRef = useRef<HTMLElement | null>(null);
+
+  /* Chantier 149 — the console carries its own application chrome (rail,
+     engagement header, status bar); the site header steps aside there. */
+  if (pathname.startsWith("/console")) return null;
 
   useEffect(() => {
     setMobileOpen(false);

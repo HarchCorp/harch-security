@@ -30,6 +30,7 @@ const TRACKS: {
     tone: "ok",
     note: "Under active development — exists as working code, not slideware.",
     items: [
+      ["The console, demonstrated", "The operator's workspace as a working reference implementation: the engagement alive at a glance, the runs with a journal player, the findings queue with real filters, the evidence store with its chain-verify walk, the agent roster, the boundary object — a command palette (⌘K) over it all. The interfaces work in your browser; the engine underneath is the operational core, not yet wired to a customer's store.", "terminal"],
       ["The operational core", "The engine behind the product: engagements with scope as hashed, sealed contracts; deny-by-default scope enforcement on every action; persistent run journals with crash recovery (a killed worker resumes from its journal); a hash-chained, tamper-evident evidence record; the finding lifecycle with retest and regression; tenant-scoped access. Real Python, in core/ of the public repo, tested by its own CI — including a kill -9 recovery test and evidence-tamper detection. Not yet customer-facing, and never claimed to be.", "lock"],
       ["Attack engine", "The offensive core for live web apps and APIs: walk flows, tamper inputs, chain findings. Recon → attack → chain, in the harness. The reference loop now runs for real in the core against the owned local estate — a reference implementation, not the autonomous engine yet.", "probe"],
       ["Proof format", "The finding object as we intend it to ship: replayable requests, impact in plain words, origin file:line, suggested fix, retest plan. The core files findings with evidence hashes and computed CVSS vectors from its own runs.", "key"],
@@ -69,6 +70,7 @@ const CHANGELOG: [string, string][] = [
   ["2026-12-22", "The offensive turn announced — Harch becomes an autonomous offensive security company. The founder's letter explains the reasoning."],
   ["2026-12-25", "Site v2 ships open source: new platform, new positioning, honest status page. Old post-quantum site retired with gratitude."],
   ["2026-12-27", "The operational core lands open source: engagements with sealed scope contracts, per-action deny-by-default enforcement, durable runs that survive a killed worker, a hash-chained evidence record with tamper detection, the finding lifecycle, and tenant-scoped access — real code, its own test suite and CI, in core/ of the public repo."],
+  ["2026-12-27", "The console ships: the operator's workspace — six modules (overview, runs, findings, evidence, agents, scope) over the one canon, with the journal player, the queue's filters, the chain-verify walk and the command palette. Reference implementation, honestly labeled."],
   ["2027 — early", "Pilot cohort 01 opens. Pilot terms are scoped directly with the founder; there is no self-serve flow yet, and we won't pretend otherwise."],
 ];
 
@@ -86,7 +88,7 @@ export default function Status() {
         <div className="container-h pt-16 lg:pt-24 pb-10 lg:pb-12">
           <div className="max-w-3xl">
             <Reveal>
-              <p className="kicker mb-8">Platform status — last reviewed 2026-12-25</p>
+              <p className="kicker mb-8">Platform status — last reviewed 2026-12-27</p>
             </Reveal>
             <Reveal delay={60}>
               <h1 className="font-display font-medium text-[clamp(2.2rem,4.4vw,3.95rem)] leading-[1.05] tracking-[-0.035em] text-ink">
