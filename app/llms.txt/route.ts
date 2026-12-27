@@ -37,6 +37,8 @@ verifiable; nothing here claims a capability that does not exist yet.
 
 - Platform — one platform, four ways in: https://${SITE.domain}/platform
 - The walkthrough — the demo: replay one finding's evidence, read the console, book a live session: https://${SITE.domain}/demo
+- The run record — one autonomous operation end to end: the map, the probe log, the dropped candidates, the investigation, the filing, the watch: https://${SITE.domain}/runs/run-041
+- The lab — the published foundations: the proof standard v0.1, the finding format, the demonstration corpus: https://${SITE.domain}/lab
 - Compare — the four ways to test your security, the seven questions to ask of any test: https://${SITE.domain}/compare
 - How it works — from a URL to a verified fix: https://${SITE.domain}/how-it-works
 - Solutions — startups, security teams, engineering teams, enterprise: https://${SITE.domain}/solutions
@@ -53,7 +55,7 @@ verifiable; nothing here claims a capability that does not exist yet.
 
 ## Open source
 
-- This website is open source: ${SITE.repo}
+- This website is open source, and the demonstration corpus (every illustrative number on the site) lives in the same public repo, versioned in git: ${SITE.repo}
 - Contact: ${SITE.email}
 `;
 

@@ -26,6 +26,7 @@ export const NAV: NavGroup[] = [
     items: [
       { label: "Overview", href: "/platform", note: "One platform, four ways in" },
       { label: "The walkthrough", href: "/demo", note: "Watch one run, end to end" },
+      { label: "The run record", href: "/runs/run-041", note: "One run — the map, the log, the record" },
       { label: "Black-box pentest", href: "/platform/black-box", note: "Your live app, attacked from the outside" },
       { label: "White-box analysis", href: "/platform/white-box", note: "Your code, read like an attacker" },
       { label: "Continuous code review", href: "/platform/code-review", note: "Every merge, checked before it ships" },
@@ -49,6 +50,7 @@ export const NAV: NavGroup[] = [
     label: "Research",
     href: "/writing",
     items: [
+      { label: "The lab", href: "/lab", note: "Methods, format, the record — public on purpose" },
       { label: "Writing", href: "/writing", note: "Essays from the team building Harch" },
       { label: "Field guides", href: "/guides", note: "Pentesting and cloud security, explained with sources" },
       { label: "How it works", href: "/how-it-works", note: "From a URL to a verified fix" },
@@ -71,7 +73,7 @@ export const FOOTER_TREE: { dir: string; leaves: NavLeaf[] }[] = [
       { label: "Cloud attack paths", href: "/platform/cloud" },
       { label: "Agents & integrations", href: "/platform/agents" },
       { label: "Sample report", href: "/report" },
-      { label: "The walkthrough", href: "/demo" },
+      { label: "The run record", href: "/runs/run-041" },
     ],
   },
   {
@@ -88,6 +90,7 @@ export const FOOTER_TREE: { dir: string; leaves: NavLeaf[] }[] = [
   {
     dir: "LEARN/",
     leaves: [
+      { label: "The lab", href: "/lab" },
       { label: "Field guides", href: "/guides" },
       { label: "Writing", href: "/writing" },
       { label: "How it works", href: "/how-it-works" },

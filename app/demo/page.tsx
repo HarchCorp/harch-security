@@ -102,9 +102,10 @@ const STANDARD = [
 ];
 
 const CONSOLE_LINKS = [
+  { label: "The run the instrument came from — the whole record", href: "/runs/run-041" },
   { label: "The sample report behind this console", href: "/report" },
   { label: "How a run is scoped", href: "/how-it-works" },
-  { label: "What exists today", href: "/status" },
+  { label: "The standard, published at the lab", href: "/lab" },
 ];
 
 const AGENDA = [

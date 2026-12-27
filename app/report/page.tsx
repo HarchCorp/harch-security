@@ -74,18 +74,24 @@ export default function ReportPage() {
           <Reveal>
             <p className="kicker mb-6">One story, several surfaces</p>
           </Reveal>
-          <div className="grid md:grid-cols-3 gap-px border border-hairline bg-hairline rounded-[3px] overflow-hidden">
+          <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-px border border-hairline bg-hairline rounded-[3px] overflow-hidden">
             {[
+              {
+                href: "/runs/run-041",
+                k: "the operation",
+                glyph: "terminal" as GlyphName,
+                v: "The run that produced these findings — the map, the probe log, the dropped candidates, the investigation, the watch.",
+              },
               {
                 href: "/how-it-works",
                 k: "the run",
-                glyph: "terminal" as GlyphName,
+                glyph: "endpoint" as GlyphName,
                 v: "Watch the engagement evolve day by day — the mission console scrubs the same HR-041.",
               },
               {
                 href: "/solutions/security-teams",
                 k: "the triage",
-                glyph: "endpoint" as GlyphName,
+                glyph: "scope" as GlyphName,
                 v: "These findings in a queue that arrives pre-verified — the surface your security team works.",
               },
               {

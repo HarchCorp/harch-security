@@ -239,6 +239,19 @@ export default function HowItWorks() {
               Illustrative — Meridian is a fictional target · auto-advances; click a day to take over
             </p>
           </Reveal>
+          {/* chantier 146 — the console is the summary; the record is the
+              document. One line, one link. */}
+          <Reveal delay={240}>
+            <p className="mt-5">
+              <Link
+                href="/runs/run-041"
+                className="group inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink hover:text-acid-2 transition-colors"
+              >
+                Read the run this console summarizes — the whole record
+                <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
+              </Link>
+            </p>
+          </Reveal>
         </div>
       </section>
 

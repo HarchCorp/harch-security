@@ -242,6 +242,125 @@ export default function Security() {
         </div>
       </section>
 
+      {/* ---------- the engagement operating model — how the operation runs ---------- */}
+      <section className="bg-paper hairline-b">
+        <div className="container-h py-section">
+          <Reveal className="max-w-3xl mb-10">
+            <p className="kicker mb-5">The engagement, as an operation</p>
+            <h2 className="display-2">
+              How a run is governed,
+              <br />
+              <span className="muted">from kickoff to exit.</span>
+            </h2>
+            <p className="mt-5 text-body muted-2 max-w-2xl">
+              The pilot is founder-led, and that is stated rather than hidden. What follows is
+              the operating model an engagement runs on — the same discipline a large vendor
+              offers, sized honestly for cohort 01.
+            </p>
+          </Reveal>
+          <div className="grid md:grid-cols-2 gap-5">
+            {[
+              {
+                n: "01",
+                t: "Kickoff — the rules land first",
+                d: "Scope in writing: targets, environments, rate ceilings, forbidden actions, the kill switch. The named contacts on both sides are exchanged before the first probe — you will never wonder who is on the other end of a run.",
+              },
+              {
+                n: "02",
+                t: "The cadence — findings with hours, not seasons",
+                d: "Runs fire on change and on schedule; findings arrive as objects with evidence, not as a quarter-end PDF. The retest ledger updates as your fixes merge — the state of your queue is a fact, not a meeting.",
+              },
+              {
+                n: "03",
+                t: "Escalation — a human, reachable",
+                d: "A critical finding pages a human on your side and ours, immediately, with the proof attached. Anything that looks like an incident during a run — ours or yours — stops the run first and is discussed second.",
+              },
+              {
+                n: "04",
+                t: "The exit — nothing lingers",
+                d: "The engagement ends with the report, the coverage statement, and the retest ledger — and the retention clock starts on every artifact. Secrets were never stored; the rest is deleted on the stated date, and there is no dark copy.",
+              },
+            ].map((r, i) => (
+              <Reveal key={r.n} delay={i * 80}>
+                <div className="panel p-6 h-full">
+                  <p className="flex items-baseline gap-3 mb-3">
+                    <span className="font-mono text-[0.6875rem] text-ink-3">{r.n}</span>
+                    <span className="font-display text-[1.0625rem] text-ink">{r.t}</span>
+                  </p>
+                  <p className="text-small muted-2 leading-relaxed">{r.d}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          {/* the paperwork, today — the buyer panel asked for the contractual
+              surface; the honest answer is: negotiated written terms now, the
+              standard templates when there is infrastructure to template */}
+          <Reveal delay={140}>
+            <p className="mt-8 font-mono text-[0.625rem] leading-[1.9] text-ink-3 max-w-3xl">
+              The paperwork, today: pilot engagements run on directly negotiated written terms —
+              scope, ceilings, named contacts, retention window — signed by the founder, with
+              breach or incident notification in writing within 24 hours. A standard DPA and
+              processing terms arrive when there is platform infrastructure beyond hosting to
+              cover — they get their own line in the ledger below the day they exist, not after.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ---------- the data handling ledger — where things live ---------- */}
+      <section className="bg-paper-2 hairline-b">
+        <div className="container-h py-section">
+          <Reveal className="max-w-3xl mb-10">
+            <p className="kicker mb-5">The data handling ledger</p>
+            <h2 className="display-2">
+              Where every byte lives,
+              <br />
+              <span className="muted">and for how long.</span>
+            </h2>
+            <p className="mt-5 text-body muted-2 max-w-2xl">
+              Trust pages that stop at adjectives are brochures. This one itemizes: the
+              infrastructure, the stores, the windows — including the parts that are simply a
+              young company using standard infrastructure, said plainly.
+            </p>
+          </Reveal>
+          <Reveal>
+            <div className="border border-hairline rounded-[3px] bg-paper overflow-hidden">
+              <div className="hidden sm:grid grid-cols-[14rem_1fr] gap-4 px-5 py-2.5 border-b border-hairline bg-paper-2">
+                {["the surface", "where it lives · how long"].map((h) => (
+                  <p key={h} className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-3">
+                    {h}
+                  </p>
+                ))}
+              </div>
+              {[
+                ["This website", "Served by Vercel as a static build. No analytics, no tracking cookies, no third-party scripts — the network tab is the audit. Server logs exist for a short operational window."],
+                ["Contact & lead data", "Stored in the Harch lead store — what you type in the form, nothing else. Used for the exchange that prompted it, never sold or listed."],
+                ["Run artifacts", "Scoped to the engagement workspace: requests, responses, findings, run history. The pilot default we propose: engagement life + 30 days, unless your written terms say otherwise — then deleted, no dark copies."],
+                ["Evidence & secrets", "Evidence shows reach, not copies. Secrets discovered during a run are flagged in place and never persisted, transmitted, or reused."],
+                ["The corpus & the standard", "The demonstration corpus, the standard, and this site's code are public in the open repo — versioned in git, readable by anyone, changed in the open."],
+              ].map(([k, v]) => (
+                <div key={k} className="grid sm:grid-cols-[14rem_1fr] gap-x-4 gap-y-1.5 px-5 py-4 border-b border-hairline last:border-b-0">
+                  <p className="font-mono text-[0.6875rem] text-ink">{k}</p>
+                  <p className="text-[0.8125rem] text-ink-2 leading-[1.65]">{v}</p>
+                </div>
+              ))}
+              <div className="px-5 py-3 border-t border-hairline bg-paper-2">
+                <p className="font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-ink-3">
+                  As the platform grows, sub-processors get their own line here — named, dated, and linked — the day they exist, not after.
+                </p>
+              </div>
+            </div>
+          </Reveal>
+          <Reveal delay={100}>
+            <p className="mt-5 text-small muted max-w-2xl">
+              The full legal text lives at <Link href="/legal/privacy" className="link-h">privacy</Link>, the
+              reporting path at <Link href="/legal/responsible-disclosure" className="link-h">responsible disclosure</Link> — and the
+              methods the runs are held to are published at <Link href="/lab" className="link-h">the lab</Link>.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
       {/* ---------- the not-yet list — the ScatterField dissolves into night ---------- */}
       <section className="night bg-night bg-dots-night hairline-b-0 relative overflow-hidden">
         <ScatterField tone="night" />

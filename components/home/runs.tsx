@@ -13,6 +13,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/reveal";
+import { ArrowRight } from "@/components/ui";
 import { useAutoAdvance, AdvanceBar } from "@/components/fx/auto-advance";
 import { Corners } from "@/components/fx/corners";
 import { Terminal } from "@/components/mocks/terminal";
@@ -427,6 +428,17 @@ export function RunsSection() {
           <p className="mt-5 text-body muted-2 max-w-2xl hidden lg:block">
             Security that happens once a year is a ritual. Security that happens on every change
             is a habit — and habits are what keep doors closed.
+          </p>
+          {/* chantier 146 — the walk is the concept; the record is the deep
+              dive. One line, one link, every breakpoint. */}
+          <p className="mt-6">
+            <a
+              href="/runs/run-041"
+              className="group inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink hover:text-acid-2 transition-colors"
+            >
+              Read one run, the whole record — map, probes, dropped candidates, the filing
+              <ArrowRight className="transition-transform group-hover:translate-x-0.5" />
+            </a>
           </p>
         </Reveal>
 

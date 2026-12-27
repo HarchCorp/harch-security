@@ -715,3 +715,177 @@ export function severityLabel(s: Severity): string {
 export function findingById(id: string): Finding | undefined {
   return FINDINGS.find((f) => f.id === id);
 }
+
+/* ============================================================================
+   Chantier 146 — the run record. Run 041's own operational log: what the
+   agents discovered, what they tested and dropped, how F-001 was investigated
+   and filed, what the customer received. Same source as every other surface;
+   day stamps follow the engagement console (Day 01 = 68 days ago) and the
+   findings' firstSeen values, so nothing here can contradict the canon.
+   ========================================================================== */
+
+/* ---------------------------------------------------------- the run head -- */
+
+export const RUN_RECORD = {
+  id: "run 041",
+  engagement: "HR-041",
+  target: "Meridian Commerce",
+  state: "complete — handed to the nightly watch",
+  requests: "484,233",
+  duration: "68 days on watch",
+  /* the named pair from the hero console + the four harness roles from the
+     engagement console — one roster, two grammars */
+  operators: [
+    { name: "kestrel", role: "flow walker — registers, signs in, walks the real flows" },
+    { name: "azim", role: "prober — tampers inputs within the written scope" },
+  ],
+  roles: [
+    { name: "recon", role: "walks the surface like a curious user" },
+    { name: "crawler", role: "enumerates every reachable route" },
+    { name: "fuzzer", role: "probes within the written scope" },
+    { name: "verifier", role: "replays every candidate from a clean session" },
+  ],
+  candidates: { tested: "07", reported: "05", dropped: "02" },
+} as const;
+
+/* --------------------------------------------------- the operation log -- */
+/* The run's phases, day-stamped to the canon: day 01 = 68 days ago. F-003
+   first seen day 08 (61d ago), F-004 day 03 (66d), F-005 day 06 (63d),
+   C-017 dropped day 03 (per the console feed), F-001's fix landed (PR #512,
+   Nov 11) and the retest passed day 21. */
+
+export type RunLogPhase = "MAP" | "PROBE" | "PROVE" | "CHAIN" | "FILE" | "RETEST";
+
+export const RUN_LOG: { stamp: string; phase: RunLogPhase; text: string; tone?: "err" | "acid" | "dim" }[] = [
+  { stamp: "d01 · 00:12", phase: "MAP", text: "scope confirmed — checkout.meridian.shop · prod · written scope on file" },
+  { stamp: "d01 · 00:48", phase: "MAP", text: "flows walked — register · sign-in · checkout · order history" },
+  { stamp: "d01 · 02:10", phase: "MAP", text: "surface — 214 endpoints · 03 flows · 04 repos · 03 cloud, read-only" },
+  { stamp: "d01 · 04:02", phase: "PROBE", text: "GET orders/1043 · session A → 200 · owner" },
+  { stamp: "d01 · 04:19", phase: "PROBE", text: "GET orders/1043 · session B → 200 · not the owner — anomaly", tone: "err" },
+  { stamp: "d01 · 04:20", phase: "PROVE", text: "hypothesis — authenticated, not tenant-scoped · test: two sessions, same object" },
+  { stamp: "d03 · 00:31", phase: "PROBE", text: "auth/login ×500 attempts → no throttle engages · candidate F-004" },
+  { stamp: "d03 · 00:55", phase: "PROBE", text: "webhook egress probe → candidate C-017" },
+  { stamp: "d03 · 01:12", phase: "PROVE", text: "C-017 clean replay ×2 → failed · dropped, never reported", tone: "dim" },
+  { stamp: "d03 · 01:18", phase: "PROVE", text: "F-001 two-session replay ×2 → reproduced · 4 requests recorded", tone: "acid" },
+  { stamp: "d03 · 01:18", phase: "FILE", text: "F-001 filed — IDOR orders/:id · high 8.2 · CWE-284 · proof on file", tone: "acid" },
+  { stamp: "d06 · 00:22", phase: "PROBE", text: "POST cart, malformed body → stack trace in response · candidate F-005" },
+  { stamp: "d08 · 00:36", phase: "PROBE", text: "GET invoices/INV-2291.pdf · tenant A session → tenant B's invoice · candidate F-003", tone: "err" },
+  { stamp: "d08 · 00:52", phase: "PROVE", text: "F-003 clean replay ×2 → reproduced · same class as F-001, billing" },
+  { stamp: "d08 · 00:58", phase: "FILE", text: "F-003 filed — high 7.4 · own evidence pairs" },
+  { stamp: "d08 · 01:04", phase: "FILE", text: "F-004 filed — medium 6.5 · F-005 filed — low 3.1" },
+  { stamp: "d08 · 01:07", phase: "CHAIN", text: "any registered session → any tenant's orders → names · addresses · payment refs" },
+  { stamp: "d08 · 01:07", phase: "CHAIN", text: ":id sequential · invoices sequential · reach iterates" },
+  { stamp: "d12 · 00:00", phase: "FILE", text: "report object delivered — 05 findings · 01 class named · coverage stated", tone: "acid" },
+  { stamp: "d12 · 00:03", phase: "RETEST", text: "PR #491 merged → F-003 replay → 403 · closed by the machine" },
+  { stamp: "d21 · 00:00", phase: "RETEST", text: "PR #512 merged → F-001 replay → 403 · closed · 4 of 4 resolved" },
+  { stamp: "d21 · 00:00", phase: "MAP", text: "nightly watch begins — full surface · same rules · ceiling 60/min" },
+];
+
+/* ------------------------------------------------ the dropped candidates -- */
+/* the honesty layer: what was tested and not reported, and why — the two
+   entries carry DROPPED's text verbatim, with their run stamps */
+
+export const CANDIDATE_LEDGER = [
+  {
+    id: "C-017",
+    title: "SSRF candidate in the webhook processor",
+    verdict: "dropped",
+    why: "Reported by a candidate run — did not reproduce from a clean session. The egress filter held. Dropped, never reported.",
+    when: "run 044 · day 03",
+  },
+  {
+    id: "C-021",
+    title: "GraphQL introspection on api.meridian.shop",
+    verdict: "dropped",
+    why: "Enabled on staging only. Out of production scope by the engagement's own rules — dropped with the scope citation attached.",
+    when: "run 047 · surface check",
+  },
+] as const;
+
+/* ------------------------------------------------- the F-001 genesis log -- */
+/* the investigation as it read: from the walk to the filing — every step
+   checks against the canon (the evidence pairs, the origin line, the PRs) */
+
+export const INVESTIGATION: { k: string; title: string; body: string }[] = [
+  {
+    k: "the walk",
+    title: "A curious user, nothing more",
+    body: "The agent registers as a normal user of tenant A, signs in, and walks the order-history flow like a customer would — every route it can reach, nothing it can't.",
+  },
+  {
+    k: "the anomaly",
+    title: "A 200 where a 403 belongs",
+    body: "GET /api/v1/orders/1043 with session B — a tenant-B session — returns 200 with tenant A's order. The order endpoint serves an object it should never have shown. That single response is where the investigation starts.",
+  },
+  {
+    k: "the hypothesis",
+    title: "Authenticated, but not scoped",
+    body: "The endpoint checks the session but never the tenant: the lookup is authenticated, not object-scoped. One experiment decides it — the same request, two sessions.",
+  },
+  {
+    k: "the experiment",
+    title: "The same order, two sessions",
+    body: "Session A — the owner — reads order 1043. Session B — another tenant entirely — reads the same order. Both come back 200 with the same body. Not intermittent. Structural.",
+  },
+  {
+    k: "the clean replay",
+    title: "Reproduced from clean sessions, twice",
+    body: "The probe replays from fresh sessions with no state contamination — reproduced twice, four requests recorded. Candidates that don't reproduce from a clean session are dropped; this one did, so it earned a file.",
+  },
+  {
+    k: "the reach",
+    title: "What the door opens onto",
+    body: "The :id iterates — every tenant's order history is reachable: customer names, delivery addresses, payment references. Impact is written in plain words, severity marked honestly: high, 8.2.",
+  },
+  {
+    k: "the origin",
+    title: "The exact line that opened it",
+    body: "The code correlation points at src/api/orders.ts:41 — a query with no orgId, introduced by PR #482, 71 days ago. The finding names the line, the change that introduced it, and the shape of the fix.",
+  },
+  {
+    k: "the filing",
+    title: "One object, complete",
+    body: "F-001 is filed: high 8.2 · CWE-284 — evidence pairs on record, a replay command, a scoped fix, and a retest plan that will close it only when the proof stops working. The customer's queue receives an object, not a paragraph.",
+  },
+];
+
+/* ----------------------------------------------------- the run ledger -- */
+/* the engagement's named runs — the milestones the canon already carries */
+
+export const RUN_LEDGER = [
+  {
+    id: "run 041",
+    role: "the first sweep",
+    when: "68 days ago",
+    event: "the map, the first candidates, F-001 investigated and filed — with F-003, F-004, F-005 in the days that follow",
+    state: "complete" as const,
+  },
+  {
+    id: "run 044",
+    role: "candidate sweep",
+    when: "day 03",
+    event: "C-017 (webhook SSRF) tested — did not reproduce from a clean session, dropped, never reported",
+    state: "complete" as const,
+  },
+  {
+    id: "run 047",
+    role: "surface check",
+    when: "—",
+    event: "C-021 (GraphQL introspection) — staging-only, out of written scope, dropped with the citation attached",
+    state: "complete" as const,
+  },
+  {
+    id: "run 052",
+    role: "cloud path walk",
+    when: "34 days ago",
+    event: "F-002 filed — public-read policy on the exports bucket, critical 9.1 · fix awaited, retest armed",
+    state: "watching" as const,
+  },
+  {
+    id: "run 061",
+    role: "the nightly",
+    when: "today · 06:00",
+    event: "full sweep — 214 endpoints, 0 scope drift · F-001's replay still opens (came back, 21d) · F-002 still open",
+    state: "watching" as const,
+  },
+];

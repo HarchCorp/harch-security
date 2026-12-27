@@ -33,7 +33,8 @@ const TRACKS: {
       ["Attack engine", "The offensive core for live web apps and APIs: walk flows, tamper inputs, chain findings. Recon → attack → chain, in the harness.", "probe"],
       ["Proof format", "The finding object as we intend it to ship: replayable requests, impact in plain words, origin file:line, suggested fix, retest plan.", "key"],
       ["Scope enforcement harness", "Authorized targets checked in code on every probe; rate ceilings and kill switches on every run.", "scope"],
-      ["This site, open source", "The site you are reading — design, copy, code — lives in public at github.com/HarchCorp/harch-security.", "git"],
+      ["This site, open source", "The site you are reading — design, copy, code, and the Meridian demonstration corpus every illustrative number traces to — lives in public at github.com/HarchCorp/harch-security.", "git"],
+      ["The proof standard, published", "The six-clause standard every finding is held to — versioned, public, pre-pilot — published at the lab.", "vault"],
     ],
   },
   {
