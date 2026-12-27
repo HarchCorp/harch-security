@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Six clauses are specific and testable, self-contained definitions are present, and the standard claims its own terms — strong internal coherence. But no version stamp is visible, §2's \"authorization to check\" is ambiguous for third parties, and \"dropped candidates stay on record\" conflicts with §6's dropping requirement. Judgeable on reproduction claims; credibility pending the missing stamp.\n\nVERDICT: 7/10",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798335984,
+  "id": "20261227094620f4c8b1417a024633",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261227094620f4c8b1417a024633",
+  "usage": {
+    "completion_tokens": 86,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 647,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 733
+  }
+}

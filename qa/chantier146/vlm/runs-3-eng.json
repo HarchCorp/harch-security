@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Legible and mostly believable. Monospace, day stamps, finding IDs (F-001, F-005), PR numbers, CVSS-style scores (7.4, 6.5, 8.1) — that all reads like real triage workflow. \"Retest closes\" and \"nightly watch\" phases fit.\n\nFake-feeling bits: prose-phrases instead of actual log lines — real tool output is terse, tokenized, timestamps-included; these read like narrative bullets dressed in mono. \"same rules, same ceiling\" is marketing cadence. \"MAP\" as a phase label is vague. Day stamps without dates or times undermine auditability. Gaps (day 12→21) unexplained.\n\nVERDICT: 7/10",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798335578,
+  "id": "202612270939341a2f37715eab41b8",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612270939341a2f37715eab41b8",
+  "usage": {
+    "completion_tokens": 160,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 756,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 916
+  }
+}

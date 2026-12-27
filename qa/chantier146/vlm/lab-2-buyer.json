@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "The image contains no readable content — only gray placeholder blocks. There is no proof standard text to assess for credibility, versioning, or judgeability.\n\nI cannot evaluate what isn't there. Please re-upload or paste the actual proof standard section.\n\nVERDICT: 0/10",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798335595,
+  "id": "202612270939533a7c43a480884cb6",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612270939533a7c43a480884cb6",
+  "usage": {
+    "completion_tokens": 59,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 682,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 741
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Strong: specific systems named (Vercel, Hinch), scoped retention with stated windows, \"no dark copy\" claims, secrets-shown-not-copied, subprocessor set promised \"day they exist, not after.\" Weak: no concrete retention periods, subprocessors not yet enumerated, deletion claims unaudited, no DPA/transfer details. Good transparency posture, evidence still thin. VERDICT: 7/10",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798335822,
+  "id": "2026122709433910450b19b4b0445d",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026122709433910450b19b4b0445d",
+  "usage": {
+    "completion_tokens": 90,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 637,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 727
+  }
+}

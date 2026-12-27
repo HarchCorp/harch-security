@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Yes — this is unusually honest pre-pilot positioning. It deliberately refuses borrowed authority: no fake benchmark, no client logos, standard versioned and \"judged against, not admired,\" corpus framed as reference implementation rather than validation. Publishing definitions and finding format before having clients is exactly how a research shop builds epistemic credibility. The one risk is disproportionate polish relative to evidence — v0.1 shipped without a pilot means the standard is untested against real targets, and the copy mostly admits this (\"v1.0 ships with the pilot\"). Tighten by exposing early failures or revisions in the open repo to prove the versioning isn't theater.\n\nVERDICT: 8/10",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798336234,
+  "id": "202612270950319bd07a331c0e4fcd",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612270950319bd07a331c0e4fcd",
+  "usage": {
+    "completion_tokens": 141,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 683,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 824
+  }
+}

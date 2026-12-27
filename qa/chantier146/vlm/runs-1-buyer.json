@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Cinematic, not operational. It self-labels \"illustrative demo\" — so nothing here is evidence of real capability. Metrics are vague narrative (\"494,233 — within the ceiling, always\") with no methodology, scope, or authorization context; \"07 tested · 05 reported · 02 dropped\" raises questions (why drop findings?). Agent names (\"kestrel\", \"azir\") and \"Meridian Commerce\" look invented for atmosphere. No timestamps, MITRE mapping, evidence artifacts, or audit trail visible. For a CISO: no compliance signals (GDPR, ISO 27001, SOC 2) or rules-of-engagement. Stylish marketing shell, zero verifiable substance.\n\nVERDICT: 3/10",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798335568,
+  "id": "202612270939231447d5b39970454b",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612270939231447d5b39970454b",
+  "usage": {
+    "completion_tokens": 156,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 771,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 927
+  }
+}

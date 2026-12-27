@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "I'm looking at your \"spec-table section\" and what do I see? Nothing. An empty void. There is no hierarchy — you can't build hierarchy from whitespace alone. There is no table rhythm — no rows, no columns, no grid. Legibility? Of what, exactly?\n\nIf this is an intentional minimal statement, it fails: even restraint requires structure. Show me content, type scale, column alignment, rule weights — then I'll judge.\n\nVERDICT: 1/10",
+        "reasoning_content": "Blank image.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798335598,
+  "id": "20261227093955918ea3f5a44745df",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261227093955918ea3f5a44745df",
+  "usage": {
+    "completion_tokens": 106,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4
+    },
+    "prompt_tokens": 679,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 785
+  }
+}

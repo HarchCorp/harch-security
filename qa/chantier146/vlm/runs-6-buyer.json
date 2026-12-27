@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Strong framing: reproducibility, clean-session replays, named origin commits, scoped fixes — that's a real evidence bar, not marketing. \"Dropped stay dropped\" shows honest negative results. Weaknesses: no stated severity methodology, no retest cadence, \"reopened when it comes back\" is vague on SLA, and no independent verification. Credible and refreshingly falsifiable, but the proof standard needs adversarial third-party validation to be fully trusted.\n\nVERDICT: 7/10",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798335790,
+  "id": "2026122709430795085ab2b62a4ed2",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026122709430795085ab2b62a4ed2",
+  "usage": {
+    "completion_tokens": 108,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 652,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 760
+  }
+}

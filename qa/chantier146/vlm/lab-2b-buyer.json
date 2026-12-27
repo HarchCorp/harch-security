@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Credible: clauses are specific, auditable, and versioned — reproducibility (S1), artifact-paired evidence (S2), origin-naming (S3), retest-based closure (S5), and dead-end disclosure (S6) resist gaming. Judgeable: each clause is binary on inspection — a proof either names a commit or doesn't. Weaknesses: \"clean session\" undefined, \"twice\" arbitrary, severity-marking process unstated, and no clause covers access/exploit constraints. v0.1 pre-pilot status honestly flagged. Strong skeleton, thin edge definitions.\n\nVERDICT: 7/10",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798335806,
+  "id": "202612270943228340b3f8879340b8",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612270943228340b3f8879340b8",
+  "usage": {
+    "completion_tokens": 136,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 607,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 743
+  }
+}

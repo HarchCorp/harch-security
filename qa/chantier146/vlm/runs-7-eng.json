@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Legible table with strong scannability: severity chips (HIGH 8.2, CRITICAL 9.1), tidy monospace IDs, honest footer stats (0 open, 0 closed by test). Platform-feel is good — severity badges, status color coding, and commit hashes feel like a real tracker. Weaknesses: light-gray title type is low contrast, \"same ack — reopened by the run\" truncation is cryptic, and the dark section's tiny mono table risks squinting. Overall polished, credible, product-grade presentation with minor legibility friction.\n\nVERDICT: 8/10",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798335794,
+  "id": "20261227094310a5b6c170e9fc4df2",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261227094310a5b6c170e9fc4df2",
+  "usage": {
+    "completion_tokens": 129,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 661,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 790
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "The copy is rhetorically strong but authority is asserted, not demonstrated. It promises versioned tools, auditable benchmarks, and a reproducible corpus — yet shows none of them: no CVEs, named researchers, publications, or link to the open repo. \"Holding the same clauses against real targets\" is unverifiable marketing framing. Honest self-awareness (\"pre-pilot,\" \"no invented research\") is refreshing, and the standards-as-code angle signals genuine method. But at Trail of Bits caliber, authority comes from artifacts — this page is a pledge, not proof. It establishes intent to be judged rather than technical authority itself.\n\nVERDICT: 5/10",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798335802,
+  "id": "202612270943189f1a6c63d4d94943",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612270943189f1a6c63d4d94943",
+  "usage": {
+    "completion_tokens": 139,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 612,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 751
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Technically solid: clean-session replay twice rules out session contamination, tenancy-scoped root cause (missing orgId), code correlation to PR #612 is well-sourced, and honest severity (8.2, plain-language impact). Honest about non-reproducibility policy. Missing: explicit authorization scope confirmation and no evidence of automated scanner artifacts. Format is reproducible, evidence-linked, and remediation-gated — trustworthy. VERDICT: 9/10",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798336230,
+  "id": "2026122709502792f39d96cc634a32",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026122709502792f39d96cc634a32",
+  "usage": {
+    "completion_tokens": 97,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 672,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 769
+  }
+}

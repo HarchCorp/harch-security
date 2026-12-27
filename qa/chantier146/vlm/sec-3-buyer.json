@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Strong signals: written scope before kickoff, named contacts both sides, kill switch, continuous findings ledger, stated retention, secrets never persisted. That's unusually disciplined for a pre-pilot vendor. Gaps: no mention of DPA/processing terms, insurance, personnel vetting, or breach notification commitments; evidence of operational discipline is narrative, not certified (SOC 2/ISO 27001 presumably absent). Escalation and exit mechanics are asserted but not detailed. For a founder-led engagement, honesty about size is creditable, but maturity is claimed, not proven — pilot-scoped acceptance with contractual safeguards required.\n\nVERDICT: 6/10",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798335819,
+  "id": "20261227094335b88415a105b24b04",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261227094335b88415a105b24b04",
+  "usage": {
+    "completion_tokens": 134,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 644,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 778
+  }
+}

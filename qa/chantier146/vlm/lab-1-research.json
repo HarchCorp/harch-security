@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Honest positioning: \"pre-pilot,\" \"no invented research\" — rare and credible. But authority is asserted, not shown. Missing: the actual six clauses (or even one), named authors with track records, a sample finding, repo link/commit hashes, CVEs or prior disclosures, methodology depth (severity rubric, repro requirements), and adversarial review process. Best pages (Trail of Bits blog, Google Project Zero) lead with artifacts — real write-ups with exploit code — not statements about how they'll someday publish. Promising framework, zero evidence yet.\n\nVERDICT: 5/10",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798335593,
+  "id": "20261227093949d8ac7983e35b4b91",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261227093949d8ac7983e35b4b91",
+  "usage": {
+    "completion_tokens": 126,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 708,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 834
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "No. A labeled-illustrative corpus is honest about being fiction — that's exactly why it isn't a benchmark equivalent. It demonstrates format, not performance; there's no measured result, no ground truth, no baseline to compare against. Its real value is different and legitimate: verifiability of internal consistency (run ledger, diffable changelog, public repo) and a replayable format for consented customer results. Published as what it is — a reference implementation, not evidence of efficacy — it's credible. Claimed as benchmark parity, it would be misleading. The \"license to verify / hold us to it\" framing earns credit; the implicit equivalence loses it. Score reflects honesty of labeling, penalty for the equivalence claim.\n\nVERDICT: 6/10",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798335815,
+  "id": "20261227094331a1b6311114b94b5b",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261227094331a1b6311114b94b5b",
+  "usage": {
+    "completion_tokens": 158,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 630,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 788
+  }
+}
