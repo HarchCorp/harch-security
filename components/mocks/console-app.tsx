@@ -19,6 +19,23 @@ const AGENT_LOG = [
   "fix drafted: scope query by orgId → src/api/orders.ts:41",
 ];
 
+/* chantier 145 — the run log: the live op stream that replaces the passive
+   trend chart in the hero window. Phase-tagged lines landing in sequence,
+   all canon (run 041 · 214 endpoints · F-001 high 8.2 proof on file ·
+   F-002 fix awaited · retest 2m). The FILE line carries the acid tone, the
+   cross-tenant read the err tone — the window's one moment of red. */
+const RUN_LOG: { phase: string; text: string; tone?: "err" | "acid" }[] = [
+  { phase: "MAP", text: "checkout.meridian.shop → 214 endpoints · 03 flows walked" },
+  { phase: "PROBE", text: "session A reads order 1043 → 200 · owner" },
+  { phase: "PROBE", text: "session B reads the same order → 200 · not the owner", tone: "err" },
+  { phase: "PROVE", text: "two-session replay — object-level authorization missing" },
+  { phase: "FILE", text: "F-001 · IDOR /api/v1/orders/:id · high 8.2 — proof on file", tone: "acid" },
+  { phase: "CHAIN", text: "public exports bucket reachable via deploy role — F-002 · fix awaited" },
+  { phase: "RETEST", text: "F-001 · replaying the proof · 2m — still open" },
+];
+const RUN_HOLD_TICKS = 5;
+const RUN_TICK_MS = 950;
+
 /* sidebar nav rows — chantier 142 (B3-05): Code = 04, the same count the
    inventory and coverage strip carry (04 repos) — one canonical story */
 const NAV_ROWS: [string, string | null, boolean][] = [
@@ -116,6 +133,76 @@ function CvssDial() {
           <span className="block font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-cream-3 mt-1">CVSS</span>
         </span>
       </span>
+    </div>
+  );
+}
+
+/* chantier 145 — the run clock: the elapsed read that ticks while the run
+   is in flight. SSR renders the static base (12:04, matching the sidebar's
+   12m) so hydration holds; the tick starts only after mount. */
+function RunClock() {
+  const [t, setT] = useState(12 * 60 + 4);
+  useEffect(() => {
+    const id = window.setInterval(() => setT((s) => s + 1), 1000);
+    return () => window.clearInterval(id);
+  }, []);
+  const mm = String(Math.floor(t / 60)).padStart(2, "0");
+  const ss = String(t % 60).padStart(2, "0");
+  return (
+    <span className="font-mono text-[0.625rem] tracking-[0.12em] uppercase text-ink-2 tabular-nums">
+      elapsed {mm}:{ss}
+    </span>
+  );
+}
+
+/* chantier 145 — the run log: the window's live op stream. All lines are
+   always present — the run reads at a glance even mid-cycle — but each
+   line only lights up when it lands, in sequence, hold, then the log dims
+   and refills. Reduced motion (or SSR) keeps every line lit — the evidence
+   is never hidden behind the animation. */
+function RunLog({ motionOK }: { motionOK: boolean }) {
+  const [lit, setLit] = useState(RUN_LOG.length);
+  useEffect(() => {
+    if (!motionOK) {
+      setLit(RUN_LOG.length);
+      return;
+    }
+    let s = 0;
+    setLit(1);
+    const id = window.setInterval(() => {
+      s += 1;
+      if (s > RUN_LOG.length + RUN_HOLD_TICKS) s = 0;
+      setLit(Math.min(s + 1, RUN_LOG.length));
+    }, RUN_TICK_MS);
+    return () => window.clearInterval(id);
+  }, [motionOK]);
+
+  return (
+    <div className="relative">
+      <div className="flex items-center justify-between gap-3 mb-2.5">
+        <p className="font-mono text-[0.625rem] tracking-[0.14em] uppercase text-ink-3">
+          Run log <span className="text-ink-2">— 041</span>
+        </p>
+        <p className="font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-ink-3 flex items-center gap-1.5">
+          <i className="w-1.5 h-1.5 rounded-full bg-acid h-blink" aria-hidden="true" />
+          live
+        </p>
+      </div>
+      <ol className="font-mono text-[0.6875rem] leading-[1.9]">
+        {RUN_LOG.map((l, i) => {
+          const on = i < lit;
+          return (
+            <li key={i} className="flex gap-2 items-baseline transition-opacity duration-500" style={{ opacity: on ? 1 : 0.3 }}>
+              <span className={`w-[3.6rem] shrink-0 tracking-[0.08em] ${on && l.tone === "acid" ? "text-ink" : "text-ink-3"}`}>
+                {l.phase}
+              </span>
+              <span className={`min-w-0 ${on && l.tone === "err" ? "text-err" : on && l.tone === "acid" ? "text-ink" : "text-ink-2"}`}>
+                {l.text}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
     </div>
   );
 }
@@ -245,14 +332,22 @@ export function ConsoleApp({ compact = false, hero = false }: { compact?: boolea
 
           {/* ------------------------------------------------- main panel */}
           <div className={`flex-1 min-w-0 bg-paper text-ink flex flex-col`}>
-            {/* panel header — the reference's dashboard opening: the greeting */}
+            {/* panel header — chantier 145: the run in flight, not a
+                dashboard greeting. What the window opens on is the same
+                thing the company sells: an offensive run, mid-attack. */}
             <div className={`flex items-end justify-between gap-3 px-4 sm:px-5 ${compact ? "pt-2.5 pb-2" : hero ? "pt-4 pb-3.5" : "pt-4 pb-3"} border-b border-hairline`}>
               <div className="min-w-0">
                 {hero && (
-                  <p className="font-display font-normal text-[1.375rem] text-ink leading-tight">Good afternoon</p>
+                  <p className="font-display font-normal text-[1.375rem] text-ink leading-tight">
+                    Run 041 <span className="text-ink-3">— in flight</span>
+                  </p>
                 )}
                 <p className={`font-mono text-[0.625rem] tracking-[0.12em] uppercase ${hero ? "text-ink-3 mt-1" : "text-ink-3"}`}>
-                  {hero ? "Thursday · Meridian — last swept 2h ago" : (
+                  {hero ? (
+                    <>
+                      kestrel + azim · Meridian — last swept 2h ago
+                    </>
+                  ) : (
                     <>
                       Surface <span className="text-hairline-2">›</span> <span className="text-ink">Findings</span>
                       <span className="text-hairline-2 mx-1.5">·</span>
@@ -260,6 +355,7 @@ export function ConsoleApp({ compact = false, hero = false }: { compact?: boolea
                     </>
                   )}
                 </p>
+                {hero && <div className="mt-1.5"><RunClock /></div>}
               </div>
               <span className="chip chip-ok !text-[0.5625rem] !py-0.5 !px-1.5 !gap-1 shrink-0">live</span>
             </div>
@@ -313,7 +409,11 @@ export function ConsoleApp({ compact = false, hero = false }: { compact?: boolea
                 </div>
 
                 <div className="mt-5">
-                  <Trend />
+                  {/* chantier 145 — hero mode: the passive trend chart gives
+                      its prime slot to the run log; the platform console
+                      (non-hero) keeps the trend. The findings count and
+                      severity bar above stay — the canonical anchor. */}
+                  {hero ? <RunLog motionOK={motionOK} /> : <Trend />}
                 </div>
 
                 {/* coverage strip — what the sweep actually touched */}
@@ -362,14 +462,26 @@ export function ConsoleApp({ compact = false, hero = false }: { compact?: boolea
               </div>
             </div>
 
-            {/* typing agent line */}
-            <div className={`night bg-night border-t border-white/10 px-4 sm:px-5 ${compact ? "py-2.5" : "py-3"} mt-auto`}>
-              <p className="font-mono text-[0.6875rem] text-cream-2 leading-relaxed min-h-[2.4em] break-words">
-                <span className="text-acid-night">▸ </span>
-                {typed}
-                <span className="caret" aria-hidden="true" />
-              </p>
-            </div>
+            {/* the window's conclusion — chantier 145: in hero mode the
+                bottom strip is what the whole run was for: the proof on
+                file. The platform console keeps the cycling agent line. */}
+            {hero ? (
+              <div className="night bg-night border-t border-white/10 px-4 sm:px-5 py-3 mt-auto flex items-center justify-between gap-3 flex-wrap">
+                <p className="font-mono text-[0.6875rem] text-cream-2 min-w-0">
+                  <span className="text-acid-night">F-001</span>
+                  <span className="text-cream-3"> — </span>proof on file · two sessions · four requests
+                </p>
+                <span className="chip chip-proof !text-[0.5625rem] !py-0.5 !px-1.5 shrink-0">evidence · reproducible</span>
+              </div>
+            ) : (
+              <div className={`night bg-night border-t border-white/10 px-4 sm:px-5 ${compact ? "py-2.5" : "py-3"} mt-auto`}>
+                <p className="font-mono text-[0.6875rem] text-cream-2 leading-relaxed min-h-[2.4em] break-words">
+                  <span className="text-acid-night">▸ </span>
+                  {typed}
+                  <span className="caret" aria-hidden="true" />
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </div>

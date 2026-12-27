@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { Reveal } from "@/components/reveal";
 import { useAutoAdvance, AdvanceBar } from "@/components/fx/auto-advance";
 import { Glyph, type GlyphName } from "@/components/fx/glyphs";
+import { Dossier } from "@/components/home/dossier";
 
 /* The kill chain — how one flaw becomes a story.
    The route is a stepped circuit (pixel-trace aesthetic); probes travel it
@@ -740,6 +741,10 @@ export function KillChain() {
             </span>
           </div>
         </Reveal>
+
+        {/* chantier 145 — the story ends as a record: the filed dossier
+            closes the section, the artifact the whole narrative lands in */}
+        <Dossier />
       </div>
     </section>
   );

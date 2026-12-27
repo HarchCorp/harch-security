@@ -113,7 +113,7 @@ export function Hero() {
           style={{ "--d": "320ms" } as React.CSSProperties}
         >
           Autonomous offensive agents attack your apps, APIs, code and cloud like
-          a real adversary — and prove every finding with evidence you can replay.
+          a real adversary — and prove every finding with evidence&nbsp;you&nbsp;can&nbsp;replay.
         </p>
 
         <div
