@@ -6,10 +6,63 @@
 export type NavArtName =
   | "blackbox" | "whitebox" | "review" | "cloud"
   | "console" | "walkthrough" | "record" | "desk"
-  | "all" | "startups" | "security" | "enterprise";
+  | "all" | "startups" | "security" | "enterprise"
+  | "compare" | "datahand" | "steps" | "engineering";
 
 /* each picture: 10 rows × 10 cols — '#' ink, '+' mid, 'x' accent, '.' empty */
 const PICTURES: Record<NavArtName, string[]> = {
+  /* the compare — two ways measured, bar against bar */
+  compare: [
+    "..........",
+    "..#....#..",
+    "..#....#..",
+    "..#....#..",
+    "..#..#.#..",
+    "..#..#.#..",
+    "..x..#.#..",
+    "..######..",
+    "..........",
+    "..........",
+  ],
+  /* the handover — a lock in a box, what we touch and keep */
+  datahand: [
+    "..........",
+    "....##....",
+    "...#..#...",
+    "..######..",
+    "..#+..#...",
+    "..#.x.#...",
+    "..######..",
+    "...####...",
+    "..........",
+    "..........",
+  ],
+  /* the steps — one step at a time, from URL to fix */
+  steps: [
+    "..........",
+    "......+x..",
+    "....####..",
+    "....#.....",
+    "..####....",
+    "..#.......",
+    "####......",
+    "##........",
+    "..........",
+    "..........",
+  ],
+  /* the builders — the brackets the fix lands in */
+  engineering: [
+    "..........",
+    "...#..#...",
+    "..#....#..",
+    ".....#....",
+    "....#.....",
+    "...#......",
+    "..#....#..",
+    "...#..#...",
+    "..........",
+    "....x.....",
+  ],
   /* the cube that catches probes — sockets, one door found */
   blackbox: [
     "+.........",

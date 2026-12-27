@@ -84,15 +84,18 @@ export function AnnouncementBar() {
 
 type Item = { label: string; href: string; note?: string; art: NavArtName };
 
-/* the columns — the reference's four-and-four, each item illustrated */
+/* the columns — the reference's own grammar. Platform: ATTACK four + MORE
+   four, no promo, the overview in the footer bar. Solutions: BY NEED and
+   BY COMPANY, the sample-report card third — exactly where the reference
+   carries it. */
 const GROUP_COLS: Record<string, { head: string; items: Item[] }[]> = {
   Platform: [
     {
       head: "Attack",
       items: [
-        { label: "Black-box pentest", href: "/platform/black-box", note: "Your live app, attacked from the outside", art: "blackbox" },
+        { label: "Black-box pentest", href: "/platform/black-box", note: "Your live app, from the outside", art: "blackbox" },
         { label: "White-box analysis", href: "/platform/white-box", note: "Your code, read like an attacker", art: "whitebox" },
-        { label: "Continuous code review", href: "/platform/code-review", note: "Every merge, checked before it ships", art: "review" },
+        { label: "Continuous code review", href: "/platform/code-review", note: "Checked before it ever ships", art: "review" },
         { label: "Cloud attack paths", href: "/platform/cloud", note: "The routes that reach your data", art: "cloud" },
       ],
     },
@@ -101,28 +104,48 @@ const GROUP_COLS: Record<string, { head: string; items: Item[] }[]> = {
       items: [
         { label: "The console", href: "/console", note: "The operator's workspace, live", art: "console" },
         { label: "The walkthrough", href: "/demo", note: "Watch one run, end to end", art: "walkthrough" },
-        { label: "The run record", href: "/runs/run-041", note: "One run — the map, the log, the record", art: "record" },
-        { label: "The engagement desk", href: "/desk", note: "The customer's side of the same work", art: "desk" },
+        { label: "The run record", href: "/runs/run-041", note: "The map, the log, the record", art: "record" },
+        { label: "The engagement desk", href: "/desk", note: "The customer's side of the work", art: "desk" },
       ],
     },
   ],
   Solutions: [
     {
-      head: "Solutions",
+      head: "By need",
       items: [
-        { label: "All solutions", href: "/solutions", note: "Where Harch fits", art: "all" },
-        { label: "For startups", href: "/solutions/startups", note: "Your first enterprise deal wants a pentest", art: "startups" },
-        { label: "For security teams", href: "/solutions/security-teams", note: "An always-on red team, not a queue", art: "security" },
-        { label: "For enterprise", href: "/solutions/enterprise", note: "Nobody can draw the estate anymore", art: "enterprise" },
+        { label: "One-time pentest", href: "/platform/black-box", note: "One engagement, one retest", art: "blackbox" },
+        { label: "Compare the ways", href: "/compare", note: "Pentest firms vs scanners", art: "compare" },
+        { label: "Security & data handling", href: "/security", note: "What we touch, what we keep", art: "datahand" },
+        { label: "How it works", href: "/how-it-works", note: "From a URL to a verified fix", art: "steps" },
+      ],
+    },
+    {
+      head: "By company",
+      items: [
+        { label: "For startups", href: "/solutions/startups", note: "Your first enterprise deal", art: "startups" },
+        { label: "For security teams", href: "/solutions/security-teams", note: "An always-on red team", art: "security" },
+        { label: "For engineering teams", href: "/solutions/engineering-teams", note: "Findings that arrive as code", art: "engineering" },
+        { label: "For enterprise", href: "/solutions/enterprise", note: "Nobody can draw the estate", art: "enterprise" },
       ],
     },
   ],
 };
 
+/* the panel's footer bar — the reference's own closing line: the overview
+   (Platform) or the full index + a way to talk (Solutions) */
+const FOOTERS: Record<string, { label: string; href: string; right?: { label: string; href: string } }> = {
+  Platform: { label: "Platform overview", href: "/platform" },
+  Solutions: {
+    label: "All solutions",
+    href: "/solutions",
+    right: { label: "Not sure where you fit? Talk to us", href: "/contact" },
+  },
+};
+
 /* the mobile drawer — the flat list per group, art included */
 const MOBILE_ITEMS: Record<string, Item[]> = {
   Platform: [...GROUP_COLS.Platform[0].items, ...GROUP_COLS.Platform[1].items],
-  Solutions: [...GROUP_COLS.Solutions[0].items],
+  Solutions: [...GROUP_COLS.Solutions[0].items, ...GROUP_COLS.Solutions[1].items],
   Research: [
     { label: "Writing", href: "/writing", note: "Essays from the team building Harch", art: "record" },
     { label: "Field guides", href: "/guides", note: "Explained with sources", art: "walkthrough" },
@@ -133,13 +156,15 @@ const MOBILE_ITEMS: Record<string, Item[]> = {
 };
 
 const CONTEXT: Record<string, { kicker: string; body: React.ReactNode; cta: string; href: string }> = {
-  Platform: {
+  /* the sample report rides SOLUTIONS — exactly where the reference carries
+     its own sample-report card (Platform keeps its four-and-four clean) */
+  Solutions: {
     kicker: "Sample report",
     href: "/report",
-    cta: "Read a sample pentest report",
+    cta: "Open the report",
     body: (
       /* the proof sheet — what every finding carries, rows draw in on open */
-      <div className="relative rounded-[3px] border border-hairline bg-paper-2/70 p-3.5">
+      <div className="relative flex-1 rounded-[3px] border border-hairline bg-paper-2/70 p-3.5">
         <p className="font-mono text-[0.5625rem] tracking-[0.12em] uppercase text-ink-3 mb-2.5">Finding 001 — what it carries</p>
         <div className="flex flex-col">
           {[
@@ -164,17 +189,6 @@ const CONTEXT: Record<string, { kicker: string; body: React.ReactNode; cta: stri
           ))}
         </div>
       </div>
-    ),
-  },
-  Solutions: {
-    kicker: "Four ways to test",
-    href: "/compare",
-    cta: "Compare the ways",
-    body: (
-      <p className="text-[0.8125rem] text-ink-2 leading-relaxed">
-        Scanner, human pentest, bug bounty, autonomous agent — four ways to test
-        your security, one standard of proof. The honest differences, in one table.
-      </p>
     ),
   },
 };
@@ -477,7 +491,7 @@ function ContextCard({ label }: { label: string }) {
   return (
     <div className="bg-paper-2/60 p-5 flex flex-col">
       <p className="kicker kicker-acid mb-3">{ctx.kicker}</p>
-      <div className="flex-1">{ctx.body}</div>
+      <div className="flex-1 flex flex-col">{ctx.body}</div>
       <Link
         href={ctx.href}
         className="mt-auto pt-4 kicker hover:underline underline-offset-4 text-ink-2 hover:text-ink transition-colors flex items-center gap-1.5"
@@ -488,21 +502,22 @@ function ContextCard({ label }: { label: string }) {
   );
 }
 
-/* the mega-menu panel itself — two columns of four (or one), each item
-   illustrated, the context card third */
+/* the mega-menu panel itself — the reference's grammar: two columns of
+   four, the context card third where the menu carries one (Solutions),
+   and the footer bar closing every panel */
 function MegaPanel({ label }: { label: string }) {
   const cols = GROUP_COLS[label] ?? [];
   const ctx = CONTEXT[label];
-  const wide = cols.length > 1;
+  const footer = FOOTERS[label];
   return (
     <div
       className={`h-rise-sm relative border border-hairline-2 bg-paper shadow-[0_32px_64px_-20px_rgba(26,24,21,0.22)] rounded-[3px] overflow-hidden max-w-[calc(100vw-2.5rem)] ${
-        wide ? "w-[800px]" : "w-[580px]"
+        ctx ? "w-[860px]" : "w-[660px]"
       }`}
       style={{ "--d": "0ms" } as React.CSSProperties}
     >
       <Corners color="var(--color-acid-2)" />
-      <div className={`grid ${wide ? "grid-cols-[1fr_1fr_248px]" : "grid-cols-[1fr_248px]"}`}>
+      <div className={`grid ${ctx ? "grid-cols-[1fr_1fr_248px]" : "grid-cols-2"}`}>
         {cols.map((col) => (
           <div key={col.head} className="border-r border-hairline py-3">
             <p className="px-5 pb-2 pt-1 kicker">{col.head}</p>
@@ -529,6 +544,24 @@ function MegaPanel({ label }: { label: string }) {
         ))}
         {ctx && <ContextCard label={label} />}
       </div>
+      {footer && (
+        <div className="flex items-center justify-between gap-4 border-t border-hairline bg-paper-2/60 px-5 py-2.5">
+          <Link
+            href={footer.href}
+            className="kicker text-ink-2 hover:text-ink transition-colors inline-flex items-center gap-1.5 hover:underline underline-offset-4"
+          >
+            {footer.label} <ArrowRight />
+          </Link>
+          {footer.right && (
+            <Link
+              href={footer.right.href}
+              className="kicker text-ink-3 hover:text-ink transition-colors inline-flex items-center gap-1.5 hover:underline underline-offset-4"
+            >
+              {footer.right.label} <ArrowRight />
+            </Link>
+          )}
+        </div>
+      )}
     </div>
   );
 }
