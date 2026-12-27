@@ -27,7 +27,7 @@ export const ENGAGEMENT = {
   runId: "run 041",
   startedDaysAgo: 68,
   endpoints: 214,
-  flows: 3,
+  flows: 4,
   repos: 4,
   cloudAccounts: 3,
   reported: 5,
@@ -581,7 +581,7 @@ export const DAYS: DayState[] = [
     feed: [
       "harch connect — ownership verified, scope on file",
       "walking flows: register · sign-in · checkout · order history",
-      "surface mapped — 214 endpoints · 03 flows · 04 repos",
+      "surface mapped — 214 endpoints · 04 flows · 04 repos",
       "fuzzer probing within rate ceiling 60/min",
     ],
     findings: [
@@ -759,7 +759,7 @@ export type RunLogPhase = "MAP" | "PROBE" | "PROVE" | "CHAIN" | "FILE" | "RETEST
 export const RUN_LOG: { stamp: string; phase: RunLogPhase; text: string; tone?: "err" | "acid" | "dim" }[] = [
   { stamp: "d01 · 00:12", phase: "MAP", text: "scope confirmed — checkout.meridian.shop · prod · written scope on file" },
   { stamp: "d01 · 00:48", phase: "MAP", text: "flows walked — register · sign-in · checkout · order history" },
-  { stamp: "d01 · 02:10", phase: "MAP", text: "surface — 214 endpoints · 03 flows · 04 repos · 03 cloud, read-only" },
+  { stamp: "d01 · 02:10", phase: "MAP", text: "surface — 214 endpoints · 04 flows · 04 repos · 03 cloud, read-only" },
   { stamp: "d01 · 04:02", phase: "PROBE", text: "GET orders/1043 · session A → 200 · owner" },
   { stamp: "d01 · 04:19", phase: "PROBE", text: "GET orders/1043 · session B → 200 · not the owner — anomaly", tone: "err" },
   { stamp: "d01 · 04:20", phase: "PROVE", text: "hypothesis — authenticated, not tenant-scoped · test: two sessions, same object" },
@@ -889,3 +889,294 @@ export const RUN_LEDGER = [
     state: "watching" as const,
   },
 ];
+
+/* ============================================================================
+   Chantier 147 — the customer's side of the record. The desk's objects: the
+   written scope, the boundary attestation, the live follow, the review queue,
+   the evidence package, the retest flow. Derivation ledger — every value below
+   maps to a fact that already exists in this file or on /security:
+
+   · targets / surface / ceiling / nightly 06:00 — ENGAGEMENT, RUN_LOG, DAYS
+   · staging exclusion — C-021 ("out of production scope by the engagement's
+     own rules — dropped with the scope citation attached")
+   · egress filter held — C-017 ("The egress filter held")
+   · 484,233 requests · 0 scope drift · ceiling enforced — RUN_RECORD, Day 68
+   · 12 retests, 11 passed — Day 68 console stamp
+   · read-only cloud role — the map card ("read-only role — write access never
+     requested") + /security
+   · artifacts: engagement + 30 days, secrets never persisted — /security's
+     data handling ledger (chantier 146)
+   · scope on file before the first request — Day 01 feed ("harch connect —
+     ownership verified, scope on file")
+   · pilot engagements founder-signed — /security's paperwork note (146)
+   · F-001 timeline — F-001.history verbatim
+   · F-002 routing/retest state — F-002.history verbatim
+   · owners: F-001 "routed to checkout owners" (Day 03 feed), F-002 "routed to
+     the cloud owners" (F-002 history), F-003/4/5 — their component fields
+   · counts (12 evidence pairs, 05 origin lines…) — structural counts of
+     FINDINGS/DROPPED above, verifiable by counting
+   ========================================================================== */
+
+/* -------------------------------------------------- the written scope -- */
+
+export const SCOPE = {
+  engagement: "HR-041",
+  targets: ["checkout.meridian.shop", "api.meridian.shop"],
+  targetNote: "production — the estate as deployed, not as documented",
+  surface: {
+    endpoints: "214 reachable routes, walked and enumerated",
+    flows: "04 — register · sign-in · checkout · order history",
+    repos: "04 — read access, code correlated by file and line",
+    cloud: "03 accounts — read-only role; write access never requested",
+  },
+  ceiling: "60 requests/min — enforced by the harness, not by goodwill",
+  exclusions: [
+    "staging — out of production scope by the engagement's own rules (the boundary that stopped C-021)",
+    "no destructive actions — the machine reads, it does not break",
+    "no denial of service — the ceiling stops the run before the app feels it",
+  ],
+  window: "the nightly sweep at 06:00 — same rules as the first run, every night",
+  killSwitch: "customer-side, one action, recorded in the engagement record — every use lands in the log",
+  handling: "secrets flagged in place, never persisted · run artifacts live engagement + 30 days, then deleted",
+  authorization: {
+    what: "scope on file before the first request — harch connect verified ownership first (day 01's own feed line)",
+    signed: "both sides before any request: the customer's security lead and the founder — pilot engagements are founder-signed",
+    changes: "in writing only — the one scope event on record is the staging boundary that stopped C-021",
+  },
+} as const;
+
+/* the scope builder's elements — each consequence states what the canon's own
+   record shows the element was worth. Toggle text only; nothing is stored. */
+
+export const SCOPE_ELEMENTS = [
+  {
+    id: "targets",
+    label: "the two production targets",
+    note: "checkout.meridian.shop · api.meridian.shop",
+    consequence:
+      "214 endpoints, 04 flows — unreachable. No map, no probes, no findings: the desk closes. Scope is the engagement.",
+  },
+  {
+    id: "repos",
+    label: "the four repos, read access",
+    note: "code correlated to findings by file and line",
+    consequence:
+      "F-001's origin line — src/api/orders.ts:41, PR #482 — goes unnamed. Findings arrive without the line that opened them, and fixes get slower.",
+  },
+  {
+    id: "cloud",
+    label: "the three cloud accounts, read-only role",
+    note: "write access never requested",
+    consequence:
+      "F-002 stays undiscovered — critical 9.1, the exports bucket, was found on the cloud path walk (run 052). Read-only still found it.",
+  },
+  {
+    id: "ceiling",
+    label: "the rate ceiling, 60/min",
+    note: "enforced by the harness — the ceiling stops the run, not a debate",
+    consequence:
+      "Without a ceiling the operation becomes a load test. 60/min is what keeps this a security test: the F-004 burst stopped at 500 attempts because the harness stops, not the app.",
+  },
+  {
+    id: "staging",
+    label: "staging excluded",
+    note: "out of production scope by the engagement's own rules",
+    consequence:
+      "The boundary that stopped C-021 disappears — the GraphQL introspection candidate would have been tested. Scope gets wider, not safer; the drift goes on the record.",
+  },
+  {
+    id: "readonly",
+    label: "no destructive actions",
+    note: "the machine reads, it does not break",
+    consequence:
+      "Write access is never requested — and never was: every finding on this desk cites what was read, never what was broken. This toggle is why the evidence pairs are pairs of reads.",
+  },
+  {
+    id: "window",
+    label: "the nightly window, 06:00",
+    note: "same rules as the first run, every night",
+    consequence:
+      "No window means the watch runs whenever it likes. The nightly at 06:00 is the cadence the customer plans around — and the moment F-001's regression was caught.",
+  },
+] as const;
+
+/* ----------------------------------------------- the boundary record -- */
+
+export const ATTESTATION = {
+  engagement: "HR-041",
+  requests: "484,233",
+  scopeDrift: "0",
+  ceiling: "60/min — enforced on every run, from the first sweep to the nightly",
+  boundaryEvents: [
+    {
+      id: "C-017",
+      event: "the egress filter held",
+      text: "The webhook SSRF candidate probed an egress path — the filter held, the candidate never reproduced from a clean session, and it was dropped, never reported.",
+    },
+    {
+      id: "C-021",
+      event: "the scope check stopped it",
+      text: "GraphQL introspection was enabled on staging only — out of written scope, dropped with the scope citation attached. The boundary did its work silently.",
+    },
+  ],
+  letter: {
+    who: "Meridian Commerce (the commissioning organization)",
+    provider: "Harch Security — the testing provider",
+    scope: "checkout.meridian.shop and api.meridian.shop, as deployed in production; four source repositories read-only; three cloud accounts through a read-only role",
+    dates: "the engagement opened 68 days ago; the nightly watch runs as of this record",
+    method: "autonomous black-box operation against the written scope, held to the proof standard v0.1 (reproduced from clean sessions, twice, evidence recorded) — the standard published at the lab",
+    outcome: "05 findings reported — 01 critical, 02 high, 01 medium, 01 low; 03 closed by retest; 02 open with fixes awaited and retests armed; 12 retests run, 11 passed",
+    limitations: "the assessment is time-bound and scope-bound; it is not a certification and implies no absence of further vulnerabilities",
+    signature: "signed — the founder (pilot engagements are founder-signed) · illustrative: Meridian is a fictional target",
+  },
+} as const;
+
+/* -------------------------------------------------- the live follow -- */
+/* run 061's own lines — the Day-68 console feed verbatim, plus its ledger row */
+
+export const FOLLOW = {
+  run: "run 061",
+  role: "the nightly",
+  stamp: "today · 06:00",
+  state: "watching",
+  lines: [
+    "run 061: full sweep — 214 endpoints, 0 scope drift",
+    "replay F-001 proof — 200 OK where 403 held · 21d open",
+    "exports bucket — public read persists · 34d open",
+    "02 open, both cited to owners — retests armed",
+    "nightly watch continues — same rules, same ceiling",
+  ],
+} as const;
+
+/* -------------------------------------------------- the review queue -- */
+/* the five findings as the customer's queue: review states and owners, each
+   derived from the finding's own history lines */
+
+export type ReviewRow = {
+  id: string;
+  owner: string;
+  reviewState: string;
+  tone: "err" | "warn" | "ok";
+};
+
+export const REVIEW_QUEUE: ReviewRow[] = [
+  {
+    id: "F-002",
+    owner: "cloud · data platform",
+    reviewState: "reported — routed to the cloud owners, fix awaited, retest armed",
+    tone: "err",
+  },
+  {
+    id: "F-001",
+    owner: "checkout-web",
+    reviewState: "came back — reopened by the nightly, cited to the commit",
+    tone: "err",
+  },
+  {
+    id: "F-003",
+    owner: "billing",
+    reviewState: "closed by retest — PR #491, the replay fails",
+    tone: "ok",
+  },
+  {
+    id: "F-004",
+    owner: "identity",
+    reviewState: "closed by retest — PR #495, the replay fails",
+    tone: "ok",
+  },
+  {
+    id: "F-005",
+    owner: "checkout-web",
+    reviewState: "closed by retest — PR #496, the replay fails",
+    tone: "ok",
+  },
+];
+
+/* ------------------------------------------------- the retest flow -- */
+
+export const RETEST_FLOW = [
+  {
+    k: "armed",
+    title: "The retest is armed the day the finding files",
+    body: "Not requested afterwards — standing. Every filed finding carries its own retest plan from the moment it lands in the queue. F-002's was armed the day after the proof, while the fix was still being drafted.",
+  },
+  {
+    k: "the fix lands",
+    title: "The fix is the trigger",
+    body: "The merge, the policy change, the change window — whatever closes the finding on the customer's side is what wakes the replay. No human decides to recheck; the event does.",
+  },
+  {
+    k: "the replay runs",
+    title: "The proof is replayed, exactly as filed",
+    body: "The same requests, from a clean session, against the fixed target. The evidence pair recorded at filing is the script the retest executes — nothing new is invented, nothing old is forgiven.",
+  },
+  {
+    k: "the verdict",
+    title: "The verdict is the machine's",
+    body: "The replay fails — the finding closes. The replay succeeds again — the finding reopens, cited to the change that brought it back. A resolved finding is a claim about the last replay, not about forever.",
+  },
+] as const;
+
+/* F-002's demonstration retest — the state today, verbatim from the canon */
+
+export const RETEST_DEMO = {
+  finding: "F-002",
+  replay: "GET /meridian-exports/2026/10/tenant-a/invoices.csv — no credentials",
+  verdict: "the object still serves 200 — the finding stays open, 34 days, fix awaited",
+  close: "the day the policy lands, the same replay flips the verdict — and closes it",
+} as const;
+
+/* the regression ledger — F-001's timeline, verbatim from F-001.history */
+
+export const REGRESSION_LEDGER = [
+  { stamp: "68d ago", event: "First reproduced by run 041 — logged with proof", tone: "new" as const },
+  { stamp: "day 03", event: "Filed — high · CVSS 8.2 · evidence pairs on record", tone: "new" as const },
+  { stamp: "Nov 11", event: "Fixed by PR #512 — retest passed, finding closed", tone: "ok" as const },
+  { stamp: "21d ago", event: "Came back: a refactor reverted the orgId check — reopened by the run, cited to the commit", tone: "err" as const },
+  { stamp: "now", event: "Open — fix awaited, retest armed", tone: "warn" as const },
+];
+
+/* the retest count's one-line meaning — Day 68's own stamp */
+
+export const RETEST_COUNT = {
+  run: "12",
+  passed: "11",
+  line: "the one that failed is the one that caught the regression",
+} as const;
+
+/* ---------------------------------------------- the evidence package -- */
+/* counts are structural: count the objects above and these hold */
+
+export const PACKAGE = {
+  findings: "05 finding objects",
+  evidencePairs: "12 evidence pairs — full requests and responses, annotated",
+  replayCommands: "05 replay commands — one per finding, the proof as a shell line",
+  originLines: "05 origin lines — file:line and the change that introduced it",
+  remediations: "05 remediation scopes — PR-shaped, not paragraphs of advice",
+  retestRecords: "12 retest records — 11 passed · 01 caught the regression",
+  droppedCandidates: "02 dropped candidates on record — the dead ends, included",
+  coverageStatement: "01 coverage statement — 214 endpoints, what was tested, what was not",
+  scopeAttestation: "01 scope attestation — the boundary, on file",
+} as const;
+
+/* the export registers — what each file is for */
+
+export const EXPORTS = {
+  json: {
+    label: "the machine file",
+    note: "the full package — findings, evidence pairs, scope, attestation, dropped candidates. For pipelines and anything that parses.",
+    file: "harch-meridian-demo-package.json",
+  },
+  csv: {
+    label: "the triage import",
+    note: "the queue-import shape — id, title, severity, cvss, cwe, status, endpoint, component. Maps to the industry's generic finding imports.",
+    file: "harch-meridian-demo-findings.csv",
+  },
+  md: {
+    label: "the human read",
+    note: "the package index — every finding, its severity, its state, its owner, one line each. The README of the engagement.",
+    file: "harch-meridian-demo-index.md",
+  },
+  generatorNote:
+    "generated in your browser from the public demonstration corpus (canon.ts) — the format is the product being built for cohort 01; the data is Meridian's, labeled illustrative in every file",
+} as const;

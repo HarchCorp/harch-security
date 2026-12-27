@@ -38,6 +38,7 @@ verifiable; nothing here claims a capability that does not exist yet.
 - Platform — one platform, four ways in: https://${SITE.domain}/platform
 - The walkthrough — the demo: replay one finding's evidence, read the console, book a live session: https://${SITE.domain}/demo
 - The run record — one autonomous operation end to end: the map, the probe log, the dropped candidates, the investigation, the filing, the watch: https://${SITE.domain}/runs/run-041
+- The engagement desk — the customer's side of the record, a working reference implementation: define and authorize the scope, follow the operation, review and challenge findings, receive the evidence package, export it, watch every retest. Meridian is fictional; the workflow is the format being built for cohort 01: https://${SITE.domain}/desk
 - The lab — the published foundations: the proof standard v0.1, the finding format, the demonstration corpus: https://${SITE.domain}/lab
 - Compare — the four ways to test your security, the seven questions to ask of any test: https://${SITE.domain}/compare
 - How it works — from a URL to a verified fix: https://${SITE.domain}/how-it-works

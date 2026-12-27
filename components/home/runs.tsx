@@ -43,7 +43,7 @@ const STEPS: RunStep[] = [
     title: "Map the surface",
     text: "Before the first probe, the agent knows what you own: domains, endpoints, repos, cloud accounts. Scope is drawn from reality, not from a spreadsheet.",
     short: "Scope drawn from reality — domains, endpoints, repos, cloud.",
-    chip: "214 endpoints · 03 flows",
+    chip: "214 endpoints · 04 flows",
     surface: 1,
   },
   {
@@ -353,7 +353,7 @@ function StepArtifact({ step }: { step: number }) {
           lines={[
             { t: "cmd", text: "harch surface map --org meridian" },
             { t: "out", text: "domains    checkout.meridian.shop · api.meridian.shop" },
-            { t: "out", text: "endpoints  214 mapped · 03 flows walked" },
+            { t: "out", text: "endpoints  214 mapped · 04 flows walked" },
             { t: "out", text: "repos      04 watched · cloud 03 accounts, read-only" },
             { t: "ok", text: "scope verified — authorized targets only" },
             { t: "accent", text: "surface drawn from reality, not a spreadsheet" },
@@ -431,12 +431,22 @@ export function RunsSection() {
           </p>
           {/* chantier 146 — the walk is the concept; the record is the deep
               dive. One line, one link, every breakpoint. */}
+          {/* chantier 147 — the customer's side joins it: one line, one link. */}
           <p className="mt-6">
             <a
               href="/runs/run-041"
               className="group inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink hover:text-acid-2 transition-colors"
             >
               Read one run, the whole record — map, probes, dropped candidates, the filing
+              <ArrowRight className="transition-transform group-hover:translate-x-0.5" />
+            </a>
+          </p>
+          <p className="mt-3">
+            <a
+              href="/desk"
+              className="group inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink hover:text-acid-2 transition-colors"
+            >
+              Work the same engagement from the customer's side — scope, review, export, retest
               <ArrowRight className="transition-transform group-hover:translate-x-0.5" />
             </a>
           </p>

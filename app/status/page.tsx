@@ -35,6 +35,7 @@ const TRACKS: {
       ["Scope enforcement harness", "Authorized targets checked in code on every probe; rate ceilings and kill switches on every run.", "scope"],
       ["This site, open source", "The site you are reading — design, copy, code, and the Meridian demonstration corpus every illustrative number traces to — lives in public at github.com/HarchCorp/harch-security.", "git"],
       ["The proof standard, published", "The six-clause standard every finding is held to — versioned, public, pre-pilot — published at the lab.", "vault"],
+      ["The engagement desk, demonstrated", "The complete customer workflow as a working reference implementation — scope, attestation, live follow, review, evidence, exports, retest — with export generators that run in your browser from the public corpus.", "scope"],
     ],
   },
   {

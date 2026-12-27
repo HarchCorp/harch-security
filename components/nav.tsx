@@ -101,6 +101,8 @@ const GLYPHS: Record<string, string> = {
   status: "010111010",
   trust: "101110101",
   contact: "111010111",
+  desk: "011110010",
+  record: "110010110",
 };
 
 function Glyph({ name }: { name: string }) {
@@ -183,6 +185,8 @@ const GROUP_ITEMS: Record<string, Item[]> = {
   Platform: [
     { label: "Overview", href: "/platform", note: "One platform, four ways in", glyph: "overview" },
     { label: "The walkthrough", href: "/demo", note: "Watch one run, end to end", glyph: "walkthrough" },
+    { label: "The run record", href: "/runs/run-041", note: "One run — the map, the log, the record", glyph: "record" },
+    { label: "The engagement desk", href: "/desk", note: "The customer's side — scope, review, export, retest", glyph: "desk" },
     { label: "Black-box pentest", href: "/platform/black-box", note: "Your live app, attacked from the outside", glyph: "blackbox" },
     { label: "White-box analysis", href: "/platform/white-box", note: "Your code, read like an attacker", glyph: "whitebox" },
     { label: "Continuous code review", href: "/platform/code-review", note: "Every merge, checked before it ships", glyph: "review" },
@@ -199,6 +203,7 @@ const GROUP_ITEMS: Record<string, Item[]> = {
     { label: "Enterprise", href: "/solutions/enterprise", note: "Nobody can draw the estate anymore", glyph: "enterprise" },
   ],
   Research: [
+    { label: "The lab", href: "/lab", note: "Methods, format, the record — public on purpose", glyph: "trust" },
     { label: "Writing", href: "/writing", note: "Essays from the team building Harch", glyph: "writing" },
     { label: "Field guides", href: "/guides", note: "Pentesting and cloud security, explained with sources", glyph: "guides" },
     { label: "How it works", href: "/how-it-works", note: "From a URL to a verified fix", glyph: "how" },

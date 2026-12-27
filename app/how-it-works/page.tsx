@@ -54,7 +54,7 @@ const STATIONS: Station[] = [
   {
     n: "02",
     word: "Map",
-    domain: "214 endpoints · 03 flows",
+    domain: "214 endpoints · 04 flows",
     glyph: "map",
     crumb: "Harch console › meridian › surface map",
     paras: [
@@ -67,7 +67,7 @@ const STATIONS: Station[] = [
         lines={[
           { t: "cmd", text: "harch surface map --org meridian" },
           { t: "out", text: "domains    checkout.meridian.shop · api.meridian.shop" },
-          { t: "out", text: "endpoints  214 mapped · 03 flows walked" },
+          { t: "out", text: "endpoints  214 mapped · 04 flows walked" },
           { t: "out", text: "repos      04 watched · cloud 03 accounts, read-only" },
           { t: "ok", text: "scope verified — authorized targets only" },
           { t: "accent", text: "surface drawn from reality, not a spreadsheet" },
@@ -248,6 +248,18 @@ export default function HowItWorks() {
                 className="group inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink hover:text-acid-2 transition-colors"
               >
                 Read the run this console summarizes — the whole record
+                <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
+              </Link>
+            </p>
+          </Reveal>
+          {/* chantier 147 — and the customer's side of the same engagement. */}
+          <Reveal delay={280}>
+            <p className="mt-3">
+              <Link
+                href="/desk"
+                className="group inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink hover:text-acid-2 transition-colors"
+              >
+                Work it from the customer&apos;s side — the engagement desk
                 <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
               </Link>
             </p>

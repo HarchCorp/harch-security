@@ -390,6 +390,18 @@ export default function RunRecordPage() {
               Illustrative — Meridian is a fictional target · the same five findings file at /report
             </p>
           </Reveal>
+          {/* chantier 147 — the customer's side of the same filing */}
+          <Reveal delay={120}>
+            <p className="mt-3">
+              <Link
+                href="/desk"
+                className="group inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink hover:text-acid-2 transition-colors"
+              >
+                Work the same five findings from the customer&apos;s side — the engagement desk
+                <ArrowRight className="transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            </p>
+          </Reveal>
         </div>
       </section>
 

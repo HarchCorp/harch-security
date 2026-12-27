@@ -36,7 +36,7 @@ const QUESTIONS: QA[] = [
       label: "engagement HR-041 · run 061 · today",
       lines: [
         "target      checkout.meridian.shop · api.meridian.shop",
-        "surface     214 endpoints · 03 flows · 04 repos",
+        "surface     214 endpoints · 04 flows · 04 repos",
         "harness     60 req/min ceiling · no destructive actions",
         "queue       02 open · 03 closed by retest",
       ],

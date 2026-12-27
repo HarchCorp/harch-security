@@ -304,6 +304,18 @@ export default function Security() {
               cover — they get their own line in the ledger below the day they exist, not after.
             </p>
           </Reveal>
+          {/* chantier 147 — the operating model, made tangible on the desk */}
+          <Reveal delay={180}>
+            <p className="mt-4">
+              <Link
+                href="/desk"
+                className="group inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink hover:text-acid-2 transition-colors"
+              >
+                The operating model made tangible — the engagement desk, station by station
+                <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
+              </Link>
+            </p>
+          </Reveal>
         </div>
       </section>
 

@@ -25,7 +25,7 @@ const AGENT_LOG = [
    F-002 fix awaited · retest 2m). The FILE line carries the acid tone, the
    cross-tenant read the err tone — the window's one moment of red. */
 const RUN_LOG: { phase: string; text: string; tone?: "err" | "acid" }[] = [
-  { phase: "MAP", text: "checkout.meridian.shop → 214 endpoints · 03 flows walked" },
+  { phase: "MAP", text: "checkout.meridian.shop → 214 endpoints · 04 flows walked" },
   { phase: "PROBE", text: "session A reads order 1043 → 200 · owner" },
   { phase: "PROBE", text: "session B reads the same order → 200 · not the owner", tone: "err" },
   { phase: "PROVE", text: "two-session replay — object-level authorization missing" },
@@ -418,7 +418,7 @@ export function ConsoleApp({ compact = false, hero = false }: { compact?: boolea
 
                 {/* coverage strip — what the sweep actually touched */}
                 <div className="mt-4 flex flex-wrap gap-1.5">
-                  {["214 endpoints", "03 flows walked", "04 repos watched", "03 cloud accounts"].map((c) => (
+                  {["214 endpoints", "04 flows walked", "04 repos watched", "03 cloud accounts"].map((c) => (
                     <span key={c} className="font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-2 border border-hairline rounded-[2px] px-1.5 py-1 bg-paper-2/60">
                       {c}
                     </span>

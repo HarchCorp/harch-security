@@ -89,10 +89,10 @@ export default function ReportPage() {
                 v: "Watch the engagement evolve day by day — the mission console scrubs the same HR-041.",
               },
               {
-                href: "/solutions/security-teams",
-                k: "the triage",
+                href: "/desk",
+                k: "the desk",
                 glyph: "scope" as GlyphName,
-                v: "These findings in a queue that arrives pre-verified — the surface your security team works.",
+                v: "These findings in the customer's working queue — scope, review, evidence, exports, retest. The other side of the table.",
               },
               {
                 href: "/platform/black-box",
