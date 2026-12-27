@@ -45,9 +45,54 @@ const ANALYSIS = [
 ] as const;
 
 /* ----------------------------------------------------------------- window -- */
-export function FindingDetail({ className = "" }: { className?: string }) {
+export function FindingDetail({ className = "", compact = false }: { className?: string; compact?: boolean }) {
   const [tab, setTab] = useState("repro");
   const [delta, setDelta] = useState("back");
+
+  /* the compact cut — the walk window's edition: the case file's header (the
+     dial, the chips) and the reproduction itself. The delta ledger and the
+     four surfaces live in the console cut below. */
+  if (compact) {
+    return (
+      <div
+        className={`night relative rounded-[4px] border border-nline bg-night-2 overflow-hidden shadow-[0_28px_60px_-30px_rgba(21,20,18,0.55)] ${className}`}
+      >
+        <Corners />
+        <div className="px-4 py-2.5 border-b border-nline bg-night flex items-start gap-4">
+          <Dial score="8.2" />
+          <div className="min-w-0 flex-1">
+            <p className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-cream-3">Finding 001 · checkout-web</p>
+            <p className="font-display text-[1.0625rem] text-cream mt-1 leading-snug">
+              IDOR on /api/v1/orders/:id
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <span className="chip chip-high !text-[0.5625rem] !py-0.5 !px-1.5">high · 8.2</span>
+              <span className="chip chip-proof !text-[0.5625rem] !py-0.5 !px-1.5">reproduced with proof</span>
+            </div>
+          </div>
+        </div>
+        <div className="px-4 py-2.5">
+          <p className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-cream-3 mb-1.5">
+            How the agent reproduced it
+          </p>
+          <ol className="flex flex-col gap-1.5">
+            {[
+              "A normal user of tenant A requests tenant B's order.",
+              "It comes back — the object check is missing.",
+            ].map((s, i) => (
+              <li key={i} className="flex gap-3 text-[0.8125rem] text-cream-2 leading-snug">
+                <span className="font-mono text-[0.625rem] text-acid-night shrink-0 pt-0.5">{String(i + 1).padStart(2, "0")}</span>
+                <span>{s}</span>
+              </li>
+            ))}
+          </ol>
+          <pre className="code-block !bg-night !text-[0.6875rem] !p-2.5 !leading-[1.6] mt-2.5">{`$ curl -H "Authorization: Bearer $TENANT_B" \\
+    https://checkout.meridian.shop/api/v1/orders/1043
+HTTP/1.1 200 OK — tenant B reads tenant A's order`}</pre>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div

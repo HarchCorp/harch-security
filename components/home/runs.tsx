@@ -171,14 +171,22 @@ function Pipeline({ step }: { step: number }) {
         </radialGradient>
       </defs>
 
-      {/* level one → the hub: a line per actor, lit when the case carries it */}
+      {/* level one → the hub: a line per actor, lit when the case carries it.
+          The lit line rides a glow underlay — a wide soft stroke beneath the
+          core, so the path reads as luminous the way the reference's does. */}
       {ACTORS.map((a, i) => {
         const midY = (a.y + HUB.y) / 2 + 26;
         const d = `M ${a.x} ${a.y + 22} C ${a.x} ${midY}, ${HUB.x} ${midY - 24}, ${HUB.x} ${HUB.y - 52}`;
         const active = actorOn(i);
         return (
           <g key={a.label}>
-            <path d={d} fill="none" stroke={active ? "#f1f1f3" : "#3f3f46"} strokeWidth={active ? 1.8 : 1.4} style={{ transition: "stroke .45s" }} />
+            {active && (
+              <path d={d} fill="none" stroke="#ffffff" strokeWidth="8" opacity="0.1" strokeLinecap="round" style={{ transition: "opacity .45s" }} />
+            )}
+            {active && (
+              <path d={d} fill="none" stroke="#ffffff" strokeWidth="4.2" opacity="0.22" strokeLinecap="round" style={{ transition: "opacity .45s" }} />
+            )}
+            <path d={d} fill="none" stroke={active ? "#f1f1f3" : "#5c5c66"} strokeWidth={active ? 1.8 : 1.3} style={{ transition: "stroke .45s" }} />
             {active && (
               <path
                 d={d}
@@ -195,14 +203,21 @@ function Pipeline({ step }: { step: number }) {
         );
       })}
 
-      {/* the hub → level three: a line per surface, lit when the case lands there */}
+      {/* the hub → level three: a line per surface, lit when the case lands
+          there — leaving from beneath the name plate, the one door. */}
       {SURFACES.map((s, i) => {
         const midY = (HUB.y + SURFACE_Y) / 2;
-        const d = `M ${HUB.x} ${HUB.y + 52} C ${HUB.x} ${midY + 18}, ${s.x} ${midY}, ${s.x} ${SURFACE_Y - 20}`;
+        const d = `M ${HUB.x} ${HUB.y + 84} C ${HUB.x} ${midY + 18}, ${s.x} ${midY}, ${s.x} ${SURFACE_Y - 20}`;
         const active = surfaceOn(i);
         return (
           <g key={s.label}>
-            <path d={d} fill="none" stroke={active ? "#f1f1f3" : "#3f3f46"} strokeWidth={active ? 1.8 : 1.4} style={{ transition: "stroke .45s" }} />
+            {active && (
+              <path d={d} fill="none" stroke="#ffffff" strokeWidth="8" opacity="0.1" strokeLinecap="round" style={{ transition: "opacity .45s" }} />
+            )}
+            {active && (
+              <path d={d} fill="none" stroke="#ffffff" strokeWidth="4.2" opacity="0.22" strokeLinecap="round" style={{ transition: "opacity .45s" }} />
+            )}
+            <path d={d} fill="none" stroke={active ? "#f1f1f3" : "#5c5c66"} strokeWidth={active ? 1.8 : 1.3} style={{ transition: "stroke .45s" }} />
             {active && (
               <path
                 d={d}
@@ -255,9 +270,11 @@ function Pipeline({ step }: { step: number }) {
             return <circle key={k} cx={cx} cy={cy} r="2.7" fill="#0c0d10" className="h-blink" style={{ animationDelay: `${k * 0.18}s` }} />;
           })
         )}
-        {/* the hub's name — on a plate, so the lines pass behind it */}
-        <rect x={HUB.x - 30} y={HUB.y + 74} width="60" height="17" rx="2" fill="#141519" stroke="var(--color-nline)" strokeWidth="1" />
-        <text x={HUB.x} y={HUB.y + 86} textAnchor="middle" fontSize="9.5" fill="#f1f1f3" fontFamily="var(--font-mono)" letterSpacing="2">
+        {/* the hub's name — a plate set tight under the cube's bottom vertex,
+            the door every line leaves from; the fan starts beneath it, so
+            nothing ever crosses the name */}
+        <rect x={HUB.x - 31} y={HUB.y + 58} width="62" height="18" rx="2" fill="#141519" stroke="var(--color-nline)" strokeWidth="1" />
+        <text x={HUB.x} y={HUB.y + 70.5} textAnchor="middle" fontSize="9.5" fill="#f1f1f3" fontFamily="var(--font-mono)" letterSpacing="2">
           HARCH
         </text>
       </g>
@@ -300,7 +317,9 @@ function Pipeline({ step }: { step: number }) {
                 <path d="M2.2 5 H13.8 M2.2 11 H13.8" strokeWidth="0.9" opacity=".7" />
               </g>
             )}
-            {active && (
+            {/* the step's proof chip — once per step, under the LAST surface
+                it lands on (a case that lands twice tells its story once) */}
+            {active && i === Math.max(...st.surfaces) && (
               <text
                 x={s.x} y={SURFACE_Y + 42} textAnchor="middle"
                 fontSize="9" letterSpacing="0.5"
@@ -319,9 +338,10 @@ function Pipeline({ step }: { step: number }) {
 }
 
 /* the per-step outcome artifact — rendered under the pipeline map in the
-   sticky left plane at desktop, and inside the OPEN accordion body at
-   mobile (one artifact live at a time, always the active step's) */
-function StepArtifact({ step }: { step: number }) {
+   sticky left plane at desktop (the compact cuts, sized for the walk window),
+   and inside the OPEN accordion body at mobile in full (one artifact live at
+   a time, always the active step's) */
+function StepArtifact({ step, compact = false }: { step: number; compact?: boolean }) {
   return (
     <div key={step} className="h-pop">
       {step === 0 && (
@@ -333,12 +353,12 @@ function StepArtifact({ step }: { step: number }) {
             { t: "out", text: "rule    object authorization — org scope" },
             { t: "err", text: "found   missing orgId check — before the PR" },
             { t: "ok", text: "fix suggested — one line, scoped by orgId" },
-            { t: "accent", text: "the review rides the agent, not the calendar" },
+            { t: "accent", text: "the fix lands with the agent, not the calendar" },
           ]}
         />
       )}
-      {step === 1 && <PrReview />}
-      {step === 2 && <FindingDetail />}
+      {step === 1 && <PrReview compact={compact} />}
+      {step === 2 && <FindingDetail compact={compact} />}
       {step === 3 && <CloudGraph />}
       {step === 4 && <RetestLedger />}
     </div>
@@ -432,18 +452,17 @@ export function RunsSection() {
           <div className="lg:sticky lg:top-24 grid lg:grid-cols-[1fr_480px] gap-10 items-start">
             {/* the left plane — the map + the active step's live artifact */}
             <div className="lg:max-w-[560px] flex flex-col gap-4">
-              <div className="night relative rounded-[4px] border border-nline bg-night-2 p-5 overflow-hidden">
+              <div className="night relative rounded-[4px] border border-nline bg-night-2 px-5 py-4 overflow-hidden">
                 <Corners color="var(--color-acid-night)" />
                 <p className="kicker kicker-acid mb-2">The loop, mapped</p>
-                <Pipeline step={active} />
+                <div className="max-w-[490px]">
+                  <Pipeline step={active} />
+                </div>
               </div>
-              {/* the artifact window — the active step's live mock */}
-              <div className="relative h-[196px] overflow-hidden rounded-[4px]">
-                <StepArtifact step={active} />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent via-paper-2/90 to-paper-2"
-                />
+              {/* the artifact window — the active step's live mock, at its
+                  own full height: nothing clipped, no fade to fake a frame */}
+              <div className="relative">
+                <StepArtifact step={active} compact />
               </div>
               <p className="font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
                 Illustrative — Meridian is a fictional target
@@ -463,7 +482,7 @@ export function RunsSection() {
                         select(i);
                       }}
                       className={`group relative w-full flex items-baseline gap-6 pl-2 py-6 text-left transition-opacity duration-300 ${
-                        isActive ? "opacity-100" : "opacity-55 hover:opacity-85"
+                        isActive ? "opacity-100" : "opacity-70 hover:opacity-90"
                       }`}
                     >
                       {isActive && (
@@ -509,7 +528,7 @@ export function RunsSection() {
         <div className="lg:hidden">
           <Reveal className="grid gap-8 items-start">
             {/* the map rides above the accordion at mobile */}
-            <div className="night relative rounded-[4px] border border-nline bg-night-2 p-5 overflow-hidden">
+            <div className="night relative rounded-[4px] border border-nline bg-night-2 px-5 py-4 overflow-hidden">
               <Corners color="var(--color-acid-night)" />
               <p className="kicker kicker-acid mb-2">The loop, mapped</p>
               <Pipeline step={step} />
