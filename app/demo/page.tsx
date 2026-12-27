@@ -9,11 +9,12 @@ import { PixelBand } from "@/components/fx/pixel-band";
 import { ProofReplay } from "@/components/mocks/proof-replay";
 import { ConsoleApp } from "@/components/mocks/console-app";
 import { SessionForm } from "@/components/demo/session-form";
+import { AgentDesk } from "@/components/demo/agent-desk";
 
 export const metadata: Metadata = {
   title: "The walkthrough — watch one run, end to end",
   description:
-    "The Harch demo, done honestly: replay finding F-001's recorded evidence one press at a time, read the console it came from, then book a thirty-minute live walkthrough on your own app — read-only, scope in writing.",
+    "The Harch demo, done honestly: replay finding F-001's recorded evidence one press at a time, operate the agent's desk — interrogate the corpus, verify the evidence chain from the bytes, argue the severity — then book a thirty-minute live walkthrough on your own app — read-only, scope in writing.",
   alternates: { canonical: "/demo" },
 };
 
@@ -54,8 +55,8 @@ function DemoHero() {
           style={{ "--d": "220ms" } as React.CSSProperties}
         >
           The product is a standard of proof, so the demo is proof: replay a recorded finding
-          like an operator, read the console it came from, then see what exists today —
-          honestly — and book the live session if the format is the one you want.
+          like an operator, sit at the agent&apos;s desk and interrogate the corpus yourself, then
+          book the live session if the format is the one you want.
         </p>
         <div
           className="mt-8 flex flex-wrap justify-center gap-4 h-rise"
@@ -103,8 +104,8 @@ const STANDARD = [
 
 const CONSOLE_LINKS = [
   { label: "This console, real — walk the workspace yourself", href: "/products" },
-  { label: "The run the instrument came from — the whole record", href: "/demo" },
-  { label: "The customer's side of this engagement — the desk", href: "/demo" },
+  { label: "The run the instrument came from — the whole record", href: "/demo#desk-graph" },
+  { label: "The agent's desk — the instruments, live", href: "/demo#desk" },
   { label: "The sample report behind this console", href: "/products/pentest#sample-report" },
   { label: "How a run is scoped", href: "/how-it-works" },
   { label: "The standard, published at the lab", href: "/blog" },
@@ -149,13 +150,20 @@ export default function DemoPage() {
             kicker="The standard"
             title="The proof,"
             accent="made operable."
-            sub="A finding is not a sentence in a PDF — it is a recorded request you can replay yourself. The instrument above is finding F-001 of the Meridian engagement, drawn from the same canon every interface on this site reads."
+            sub="A finding is not a sentence in a PDF — it is a recorded request you can replay yourself. The instrument above is finding F-001 of the Meridian engagement, drawn from the same canon every interface on this site reads — and the desk below hands you the rest of that canon, instruments attached."
           />
           <FeatureGrid items={STANDARD} />
         </div>
       </section>
 
-      {/* B — the console the evidence comes from */}
+      <PixelBand size="page" brick="var(--color-paper)" ground="var(--color-night)" />
+
+      {/* B — the agent's desk: the instruments, operable */}
+      <AgentDesk />
+
+      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper-2)" />
+
+      {/* C — the console the evidence comes from */}
       <section className="bg-paper-2 hairline-b">
         <div className="container-h py-section">
           <SectionHead
@@ -185,7 +193,7 @@ export default function DemoPage() {
 
       <PixelBand size="page" brick="var(--color-paper-2)" ground="var(--color-night)" />
 
-      {/* C — what the live session covers */}
+      {/* D — what the live session covers */}
       <section className="night bg-night bg-grid-night hairline-b-0">
         <div className="container-h py-section">
           <SectionHead
@@ -207,7 +215,7 @@ export default function DemoPage() {
 
       <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper)" />
 
-      {/* D — the booking */}
+      {/* E — the booking */}
       <section id="book" className="bg-paper hairline-b">
         <div className="container-h py-section">
           <div className="grid gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-14 items-start">

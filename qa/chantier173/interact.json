@@ -1,0 +1,234 @@
+{
+  "checks": [
+    {
+      "name": "demo loads 200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zero console errors (desktop)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "#desk in DOM",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "#desk-query in DOM",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "#desk-graph in DOM",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "#desk-chain in DOM",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "#desk-argue in DOM",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "corpus strip present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "corpus/roster: findings count",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "corpus/roster: evidence count",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "corpus/roster: runs count",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "corpus/roster: agents count",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "corpus/roster: dropped count",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "corpus/roster: closed count",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "corpus/roster: operator kestrel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "corpus/roster: operator azim",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "corpus/roster: harness verifier",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "query input present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "preset 'open · high+' → 2 rows",
+      "ok": true,
+      "detail": "got 2"
+    },
+    {
+      "name": "row F-001 in results",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "row F-002 in results",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "measured timing line",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "unknown field → named error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "self-test 14/14 pass",
+      "ok": true,
+      "detail": "['14/14 pass — real assertions, run just now in this tab']"
+    },
+    {
+      "name": "row click → argue station takes F-002",
+      "ok": true,
+      "detail": "F-002\n9.1"
+    },
+    {
+      "name": "graph svg present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "graph: 27 nodes",
+      "ok": true,
+      "detail": "got 27"
+    },
+    {
+      "name": "graph: 23 edges",
+      "ok": true,
+      "detail": "got 23"
+    },
+    {
+      "name": "trace F-001 reads its life",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "graph argue button → severity takes F-001",
+      "ok": true,
+      "detail": "F-001\n8.2"
+    },
+    {
+      "name": "chain: 12 pairs stated",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chain verified 12/12",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "forge editor opens on block click",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "forge status warns",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "first divergence named e05",
+      "ok": true,
+      "detail": "['the chain head — 29fa5a53b2606ad1d28e456d… — the digest an external anchor would notarize. first divergence: e05 — F-002 · second tenant · same policy — 4 of 12 resolve; the rest carry the break forward.', 'first divergence: e05 — the forged pair, and everything sealed after it']"
+    },
+    {
+      "name": "restore → verified clean",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "severity: filed 8.2 shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "severity: PR N→L recomputes 7.1",
+      "ok": true,
+      "detail": "['7.1', 'pr:n reads “any registered session” as no privilege at all — the leg a reviewer contests first (a session is still a credential: flip it, 8.2 falls to 7.1). i:l carries the payment references. flip both legs to the strictest reading and the filing is 6.5 — the gap between 8.2 and 6.5 is the argument, now in arithmetic.']"
+    },
+    {
+      "name": "severity: delta words present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "severity: reset → 8.2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "agents page: desk hook present",
+      "ok": true,
+      "detail": "sit at the agent's desk — interrogate the corpus, verify the chain, argue the severity"
+    },
+    {
+      "name": "agents page: zero NEW console errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile: zero console errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile: no page-level horizontal spill",
+      "ok": true,
+      "detail": "0px"
+    }
+  ],
+  "captures": [
+    "/home/z/my-project/harch-security/qa/chantier173/captures/chain-forged.png",
+    "/home/z/my-project/harch-security/qa/chantier173/captures/severity-argued.png",
+    "/home/z/my-project/harch-security/qa/chantier173/captures/desk-top.png",
+    "/home/z/my-project/harch-security/qa/chantier173/captures/desk-query-result.png",
+    "/home/z/my-project/harch-security/qa/chantier173/captures/desk-graph.png",
+    "/home/z/my-project/harch-security/qa/chantier173/captures/m-desk-top.png",
+    "/home/z/my-project/harch-security/qa/chantier173/captures/m-desk-query.png"
+  ],
+  "console_errors": 0
+}

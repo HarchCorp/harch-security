@@ -128,6 +128,22 @@ export default function AgentsPage() {
               </div>
             ))}
           </div>
+
+          {/* the desk hook — the instruments behind the loop, operable today */}
+          <div className="mt-8 border border-hairline bg-paper-2 rounded-[3px] px-5 py-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <p className="font-mono text-[0.625rem] tracking-[0.12em] uppercase text-ink-3">
+              Before the loop ships — the findings it will carry are operable today
+            </p>
+            <Link
+              href="/demo#desk"
+              className="group inline-flex items-center gap-2 font-mono text-[0.75rem] text-ink hover:text-ink-2 transition-colors"
+            >
+              <span className="border-b border-hairline-2 group-hover:border-ink-3 transition-colors">
+                sit at the agent&apos;s desk — interrogate the corpus, verify the chain, argue the severity
+              </span>
+              <ArrowRight className="text-ink-3 transition-transform group-hover:translate-x-1 shrink-0" />
+            </Link>
+          </div>
         </div>
       </section>
 

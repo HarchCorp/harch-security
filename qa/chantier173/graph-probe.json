@@ -1,0 +1,506 @@
+{
+ "per_node": [
+  {
+   "i": 0,
+   "labels": 5,
+   "hits": [
+    {
+     "label": "the line",
+     "node": "?",
+     "ox": 38,
+     "oy": 6
+    },
+    {
+     "label": "closed by",
+     "node": "?",
+     "ox": 34,
+     "oy": 9
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "labels": 5,
+   "hits": [
+    {
+     "label": "the line",
+     "node": "?",
+     "ox": 38,
+     "oy": 6
+    },
+    {
+     "label": "closed by",
+     "node": "?",
+     "ox": 34,
+     "oy": 9
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "labels": 5,
+   "hits": [
+    {
+     "label": "the line",
+     "node": "?",
+     "ox": 38,
+     "oy": 6
+    },
+    {
+     "label": "closed by",
+     "node": "?",
+     "ox": 34,
+     "oy": 9
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "labels": 5,
+   "hits": [
+    {
+     "label": "the line",
+     "node": "?",
+     "ox": 38,
+     "oy": 6
+    },
+    {
+     "label": "closed by",
+     "node": "?",
+     "ox": 34,
+     "oy": 9
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "labels": 5,
+   "hits": [
+    {
+     "label": "the line",
+     "node": "?",
+     "ox": 38,
+     "oy": 6
+    },
+    {
+     "label": "closed by",
+     "node": "?",
+     "ox": 34,
+     "oy": 9
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "labels": 5,
+   "hits": [
+    {
+     "label": "the line",
+     "node": "?",
+     "ox": 38,
+     "oy": 6
+    },
+    {
+     "label": "closed by",
+     "node": "?",
+     "ox": 34,
+     "oy": 9
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "labels": 5,
+   "hits": [
+    {
+     "label": "the line",
+     "node": "?",
+     "ox": 38,
+     "oy": 6
+    },
+    {
+     "label": "closed by",
+     "node": "?",
+     "ox": 34,
+     "oy": 9
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "labels": 5,
+   "hits": [
+    {
+     "label": "the line",
+     "node": "?",
+     "ox": 38,
+     "oy": 6
+    },
+    {
+     "label": "closed by",
+     "node": "?",
+     "ox": 34,
+     "oy": 9
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "labels": 5,
+   "hits": [
+    {
+     "label": "the line",
+     "node": "?",
+     "ox": 38,
+     "oy": 6
+    },
+    {
+     "label": "closed by",
+     "node": "?",
+     "ox": 34,
+     "oy": 9
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "labels": 5,
+   "hits": [
+    {
+     "label": "the line",
+     "node": "?",
+     "ox": 38,
+     "oy": 6
+    },
+    {
+     "label": "closed by",
+     "node": "?",
+     "ox": 34,
+     "oy": 9
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "labels": 5,
+   "hits": [
+    {
+     "label": "the line",
+     "node": "?",
+     "ox": 38,
+     "oy": 6
+    },
+    {
+     "label": "closed by",
+     "node": "?",
+     "ox": 34,
+     "oy": 9
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "labels": 5,
+   "hits": [
+    {
+     "label": "the line",
+     "node": "?",
+     "ox": 38,
+     "oy": 6
+    },
+    {
+     "label": "closed by",
+     "node": "?",
+     "ox": 34,
+     "oy": 9
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "labels": 5,
+   "hits": [
+    {
+     "label": "the line",
+     "node": "?",
+     "ox": 38,
+     "oy": 6
+    },
+    {
+     "label": "closed by",
+     "node": "?",
+     "ox": 34,
+     "oy": 9
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "labels": 5,
+   "hits": [
+    {
+     "label": "the line",
+     "node": "?",
+     "ox": 38,
+     "oy": 6
+    },
+    {
+     "label": "closed by",
+     "node": "?",
+     "ox": 34,
+     "oy": 9
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "labels": 5,
+   "hits": [
+    {
+     "label": "the line",
+     "node": "?",
+     "ox": 38,
+     "oy": 6
+    },
+    {
+     "label": "closed by",
+     "node": "?",
+     "ox": 34,
+     "oy": 9
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "labels": 5,
+   "hits": [
+    {
+     "label": "the line",
+     "node": "?",
+     "ox": 38,
+     "oy": 6
+    },
+    {
+     "label": "closed by",
+     "node": "?",
+     "ox": 34,
+     "oy": 9
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "labels": 5,
+   "hits": [
+    {
+     "label": "the line",
+     "node": "?",
+     "ox": 38,
+     "oy": 6
+    },
+    {
+     "label": "closed by",
+     "node": "?",
+     "ox": 34,
+     "oy": 9
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "labels": 5,
+   "hits": [
+    {
+     "label": "the line",
+     "node": "?",
+     "ox": 38,
+     "oy": 6
+    },
+    {
+     "label": "closed by",
+     "node": "?",
+     "ox": 34,
+     "oy": 9
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "labels": 5,
+   "hits": [
+    {
+     "label": "the line",
+     "node": "?",
+     "ox": 38,
+     "oy": 6
+    },
+    {
+     "label": "closed by",
+     "node": "?",
+     "ox": 34,
+     "oy": 9
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "labels": 5,
+   "hits": [
+    {
+     "label": "the line",
+     "node": "?",
+     "ox": 38,
+     "oy": 6
+    },
+    {
+     "label": "closed by",
+     "node": "?",
+     "ox": 34,
+     "oy": 9
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "labels": 5,
+   "hits": [
+    {
+     "label": "the line",
+     "node": "?",
+     "ox": 38,
+     "oy": 6
+    },
+    {
+     "label": "closed by",
+     "node": "?",
+     "ox": 34,
+     "oy": 9
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "labels": 5,
+   "hits": [
+    {
+     "label": "the line",
+     "node": "?",
+     "ox": 38,
+     "oy": 6
+    },
+    {
+     "label": "closed by",
+     "node": "?",
+     "ox": 34,
+     "oy": 9
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "labels": 5,
+   "hits": [
+    {
+     "label": "the line",
+     "node": "?",
+     "ox": 38,
+     "oy": 6
+    },
+    {
+     "label": "closed by",
+     "node": "?",
+     "ox": 34,
+     "oy": 9
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "labels": 5,
+   "hits": [
+    {
+     "label": "the line",
+     "node": "?",
+     "ox": 38,
+     "oy": 6
+    },
+    {
+     "label": "closed by",
+     "node": "?",
+     "ox": 34,
+     "oy": 9
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "labels": 5,
+   "hits": [
+    {
+     "label": "the line",
+     "node": "?",
+     "ox": 38,
+     "oy": 6
+    },
+    {
+     "label": "closed by",
+     "node": "?",
+     "ox": 34,
+     "oy": 9
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "labels": 5,
+   "hits": [
+    {
+     "label": "the line",
+     "node": "?",
+     "ox": 38,
+     "oy": 6
+    },
+    {
+     "label": "closed by",
+     "node": "?",
+     "ox": 34,
+     "oy": 9
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "labels": 5,
+   "hits": [
+    {
+     "label": "the line",
+     "node": "?",
+     "ox": 38,
+     "oy": 6
+    },
+    {
+     "label": "closed by",
+     "node": "?",
+     "ox": 34,
+     "oy": 9
+    }
+   ]
+  }
+ ],
+ "unique": {
+  "the line × ?": {
+   "label": "the line",
+   "node": "?",
+   "ox": 38,
+   "oy": 6,
+   "area": 228
+  },
+  "closed by × ?": {
+   "label": "closed by",
+   "node": "?",
+   "ox": 34,
+   "oy": 9,
+   "area": 306
+  }
+ }
+}

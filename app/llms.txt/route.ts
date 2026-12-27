@@ -49,7 +49,7 @@ verifiable; nothing here claims a capability that does not exist yet.
 - Integrations — GitHub, Slack, Linear, Jira and MCP: https://${SITE.domain}/integrations
 - Compare — the four ways to test your security, the seven questions to ask of any test: https://${SITE.domain}/compare
 - Solutions — by need, by company, by industry: https://${SITE.domain}/solutions
-- Demo — book the walkthrough, one run end to end: https://${SITE.domain}/demo
+- Demo — replay one run end to end, then operate the agent's desk yourself: interrogate the corpus with a real query grammar, verify the evidence chain from the bytes (SHA-256, in your browser), argue any finding's CVSS 3.1 severity leg by leg; book the walkthrough: https://${SITE.domain}/demo
 - Security & trust — what Harch touches, stores and never does: https://${SITE.domain}/security
 - About: https://${SITE.domain}/about
 - Enterprise: https://${SITE.domain}/enterprise

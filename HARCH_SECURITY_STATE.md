@@ -1,5 +1,50 @@
 # HARCH_SECURITY_STATE.md
 
+## Status — 2026-12-28: CHANTIER 173 — THE AGENT'S DESK : THE PRODUCT, OPERABLE
+
+**Mandat** : « Front 1 — make the Harch Agent product REAL. » Tourner
+`/products/agents` (la promesse de livraison MCP) en une expérience que le
+visiteur opère lui-même — dans `/demo`, sans ressusciter `/console/workbench`,
+sans toucher l'architecture d'URL du 171.
+
+**L'enquête d'abord** (« do not blindly trust the previous assessment ») :
+les moteurs existaient (`lib/chain.ts`, `lib/cvss.ts` intacts mais orphelins ;
+`lib/hql.ts` et les trois stations récupérables du git `c1c90e1` avec leur
+couche de données balayée) ; le cadre, les données, les liens morts et le
+toast, tout devait être rebâti.
+
+**Livré** : `/demo` gagne **the agent's desk** — section nuit entre the
+standard et the machine room. Le strip corpus (compteurs dérivés du canon),
+le roster des six agents (kestrel, azim, recon, crawler, fuzzer, verifier),
+et quatre stations : **interrogate** (la grammaire HQL réelle — lexer, parseur,
+évaluateur, self-test 14 assertions dans la page), **follow** (le graphe :
+27 nœuds, 23 arêtes, dérivés des champs du canon), **verify** (SHA-256 par
+WebCrypto, la forge attrapée à la première divergence avec sa cascade),
+**argue** (CVSS 3.1 de la spec FIRST, chaque levier contestable, le delta
+quantifié). **Le fil conducteur** : un finding cliqué à la ligne de requête
+ou au readout du graphe atterrit à la station argue, leviers remis à son
+filing. L'honnêteté voyage : Meridian est une fiction assumée ; les
+instruments sont le comportement réel du produit. `/products/agents` croche
+le desk (`/demo#desk`) ; llms.txt le décrit.
+
+**Le bug que la ronde a attrapé** : la sonde géométrique du graphe — écrite
+pour les collisions de labels vues par le VLM — a révélé que **les clics et
+le survol des nœuds étaient morts depuis le chantier 151** (les handlers sur
+le rect hit-target, le rect visuel par-dessus interceptait tout). Correctif :
+les événements sur le `<g>`. Les collisions de labels réglées par la
+géométrie : chaque label assis sur sa propre bézier à un x de gouttière
+(bissection), la colonne PR reculée (gouttière « introduced by » 26→106px),
+les arêtes même-colonne bouclant par la gouttière, les cartes solides — les
+longues arêtes passent sous elles. Re-sonde : zéro collision sur les 27
+sélections.
+
+**QA** : tsc 0 · build 52/52 (le compte du 171 — aucune route changée) ·
+**interact.json 44/44** (presets, erreur avec position, self-test 14/14, le
+fil conducteur, forge e05 + cascade, sévérité 8.2→7.1→reset, mobile 390 :
+0 erreur console, 0px spill) · clics souris/clavier vérifiés post-correctif ·
+deep links sondés · 6 routes 200 · **VLM 8/8 PASS** · le piège du serveur
+périmé (172) re-attrapé et contourné : kill par le port avant chaque sonde.
+
 ## Status — 2026-12-27: CHANTIER 151 — THE WORKBENCH : THE INSTRUMENTS BECOME REAL
 
 **Mandat** : « make Harch extraordinary — meaningful capabilities, not impressive-looking

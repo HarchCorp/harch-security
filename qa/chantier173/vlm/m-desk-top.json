@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : Capture mobile montrant une section sombre type console (« the agent's desk ») : une grille de cartes run/finding reliées par un graphe en arrière-plan, suivie du bloc détail « F-001 THE FINDING : ARGUE ITS SEVERITY » avec des liens de navigation.\n\n2. LISIBILITÉ : Oui — typo mono crème bien contrastée sur fond noir, tailles de cartes et libellés lisibles ; hiérarchie claire (titre F-001 en orange, texte de détail, liens en bordure).\n\n3. INTERACTIONS VISIBLES : Menu burger en haut à droite ; cartes run 944/947/952/961 et findings F-082 à F-085, C-017, C-021 ; liens/boutons « LIVES IN → CHECKOUT-WEB », « THE LINE → ORDERS.TS », « CLOSED BY → PR #512 » ; flèche « ↗ » à côté du titre F-001.\n\n4. INTÉGRITÉ :\n   - Carte du haut (run 944) et la rangée de cartes F-082 légèrement coupées en haut du cadre visible — coupe due au scroll de la capture, pas une casse de mise en page : ACCEPTABLE.\n   - Bas de capture : « CLOSED BY → PR #512 » coupé par le bord inférieur (limite de capture, non un débordement) : ACCEPTABLE.\n   - Grand espace vide sous les cartes C-017/C-021 avant le bloc F-001 : ACCEPTABLE (réspiration du layout).\n   Sinon : AUCUNE troncature horizontale, aucun débordement, textes intacts.\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798415486,
+  "id": "20261228075118e1445797832f4b66",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261228075118e1445797832f4b66",
+  "usage": {
+    "completion_tokens": 388,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 848,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1236
+  }
+}

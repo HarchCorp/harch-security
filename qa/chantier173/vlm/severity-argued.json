@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : la station 04 « argue » du site Harch Security montre le sélecteur de 5 findings (F-001 actif), les 8 leviers CVSS 3.1 avec glossaires (AV, AC, PR, UI, S, C, I, A), le score calculé « 8.2 » en grand accompagné de trois cartes arithmétiques (Impact 4.22, Exploitability 3.89, The Filed 8.2) et la note de cas.\n\n2. LISIBILITÉ : les textes et chiffres sont lisibles ; la hiérarchie est claire — le score 8.2 en très grand corps domine, les étiquettes des leviers et glossaires en corps réduit restent contrastées sur fond sombre, et les valeurs des cartes arithmétiques sont bien détachées de leurs libellés.\n\n3. INTERACTIONS VISIBLES : les 5 boutons sélecteurs de findings (F-001 à F-005), les 8 groupes de leviers CVSS avec leurs boutons d'option (N/A/L/P, L/H, N/L/H, N/R, U/C, H/L/N, H/L/N, H/L/N), les deux boutons d'action « THE CASE — IN THE SAMPLE REPORT » et « TAKE THE CHALLENGE TO THE SESSION », ainsi que la navigation d'entête (PLATFORM, SOLUTIONS, RESEARCH, SIGN IN, BOOK A DEMO).\n\n4. INTÉGRITÉ :\n   - Grille des leviers en 2 colonnes propre, aucune carte vide, aucun texte tronqué détecté ; le score et le delta (8.2 vs 6.5) sont lisibles dans le paragraphe de note de cas.\n   - AUCUNE.\n\n5. VERDICT :\nVERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798415478,
+  "id": "20261228075112f6d464ba80284588",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261228075112f6d464ba80284588",
+  "usage": {
+    "completion_tokens": 412,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2175,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2587
+  }
+}

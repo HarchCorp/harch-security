@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : La station 01 « interrogate » du site Harch Security affiche une ligne de requête mono avec bouton RUN, des presets « TRY », un tableau de deux findings (F-001 et F-002 avec sévérités et CVSS), la ligne « 2 ROWS · 0.10MS, MEASURED · AST… », et un self-test listant 14 assertions avec « 14/14 pass ».\n\n2. LISIBILITÉ : Oui — typographie mono crème sur fond sombre, contrastes corrects ; hiérarchie claire entre en-têtes de colonnes, valeurs de tableau et libellés du self-test (les comptes de lignes « x rows (want y) » alignés à droite).\n\n3. INTERACTIONS VISIBLES : Menu de navigation (PLATFORM, SOLUTIONS, RESEARCH), boutons SIGN IN et BOOK A DEMO, quatre onglets de stations (01–04), champ de requête avec bouton RUN, six boutons presets (OPEN · HIGH+, CVSS > 7, F-001'S RUN, ANOMALOUS PAIRS, F-004'S AGENTS, THE DROPPED), et en bas les boutons de trace (TRACE F-001 — THE WHOLE LIFE, TRACE F-002 — OPEN · CRITICAL, CLEAR THE TRACE).\n\n4. INTÉGRITÉ :\n   - Tableau propre : colonnes ID / TITLE / SEVERITY / CVSS / STATUS / COMPONENT alignées, aucune cellule vide. AUCUNE anomalie dans le tableau.\n   - Chevauchement en bas de capture : les boutons « TRACE F-001 — THE WHOLE LIFE » et « TRACE F-002 — OPEN · CRITICAL » se chevauchent légèrement à la limite basse du viewport, texte partiellement coupé au bord — ACCEPTABLE (effet de capture au bord de l'écran, section suivante entamée).\n   - Sinon : AUCUNE anomalie sur la zone principale (statut « 2 ROWS · 0.10MS, MEASURED · AST » lisible, self-test « 14/14 PASS » visible et complet).\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798415453,
+  "id": "20261228075046e9b07e3f9d4648af",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261228075046e9b07e3f9d4648af",
+  "usage": {
+    "completion_tokens": 486,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2178,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2664
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : capture desktop 1440px de la section nuit de harchsecurity.tech/demo montrant le strip « THE CORPUS » partiellement en haut, la grille « THE ROSTER » avec ses 6 cartes agents (kestrel, azim, recon, crawler, fuzzer, verifier), puis les 4 cartes des stations (interrogate/follow/verify/argue) et le début du panneau « STATION 01 — INTERROGATE ».\n\n2. LISIBILITÉ : oui — typo mono crème sur fond sombre, contraste net ; hiérarchie claire : noms d'agents en gras avec badge de rôle (OPERATOR / HARNESS) et domaine (MAP/PROBE/PROVE/RETEST), puis description d'une ligne, puis ligne « tonight — ... filed » en niveau inférieur ; points d'état verts/rouges/gris distincts.\n\n3. INTERACTIONS VISIBLES : menu nav PLATFORM/SOLUTIONS/RESEARCH avec chevrons, SIGN IN, bouton « BOOK A DEMO → », bouton RUN dans le champ de requête, six chips « TRY » (OPEN · HIGH+, CVSS > 7, F-001'S RUN, ANOMALOUS PAIRS, F-004'S AGENTS, THE DROPPED), bouton « RUN THE GRAMMAR'S SELF-TEST », boutons « TRACE F-001 — THE WHOLE LIFE » et « TRACE F-002 — OPEN, CRITICAL », champ de requête éditable.\n\n4. INTÉGRITÉ :\n   - Carte « kestrel » : la ligne « tonight — walked 214 endpoints · 0 drift · filed F-001, F-003, F-004, F-005 » se répartit sur deux lignes sans troncation, mais arrive très près du bord droit de la carte — ACCEPTABLE.\n   - Aucune carte vide ; les 6 cartes sont présentes et complètes (kestrel, azim, recon, crawler, fuzzer, verifier) avec point d'état, rôle et ligne tonight.\n   - Bas de la capture : début du panneau « STATION 02 — FOLLOW » coupé par le bord de la capture — ACCEPTABLE (hors périmètre demandé, section suivante).\n   - Sinon : AUCUNE.\n\n5. VERDICT : VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798415533,
+  "id": "202612280752058809643d33524899",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612280752058809643d33524899",
+  "usage": {
+    "completion_tokens": 523,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2185,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2708
+  }
+}

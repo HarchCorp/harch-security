@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : Capture mobile 390px de la section nuit « stations » de HarchSecurity, montrant les cartes 03/04, la station 01 « interrogate » (ligne de requête avec preset, presets en wrap, bouton self-test) et le début de la station 02 « follow ».\n\n2. LISIBILITÉ : Oui — typo mono crème sur fond sombre, contrastes corrects ; hiérarchie claire (titres de station en petites capitales espacées, descriptions plus petites, presets en boutons contour).\n\n3. INTERACTIONS VISIBLES : menu hamburger, grille de tuiles en haut à gauche, cartes « 03 · verify » et « 04 · argue », ligne de requête avec bouton RUN, presets cliquables (OPEN · HIGH+, CVSS > 7, F-001'S RUN, ANOMALOUS PAIRS, F-004'S AGENTS, THE DROPPED), bouton « RUN THE GRAMMAR'S SELF-TEST », boutons de trace (TRACE F-001…, TRACE F-002…).\n\n4. INTÉGRITÉ : \n- Le tableau de résultats de la station 01 n'est pas visible dans la capture (la station 02 apparaît directement sous la ligne « fourteen assertions… ») — aucun tableau ne peut donc être évalué ; non noté comme anomalie car non visible. AUCUNE anomalie visible : pas de texte tronqué, les presets wrappent proprement sur trois lignes sans chevauchement.\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798415492,
+  "id": "20261228075126a4133f5f3a39462e",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261228075126a4133f5f3a39462e",
+  "usage": {
+    "completion_tokens": 347,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 846,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1193
+  }
+}
