@@ -7,6 +7,7 @@ import { ScopeCard } from "@/components/scope-card";
 import { PathSection } from "@/components/solutions/path-section";
 import { DeliverySurfaces } from "@/components/mocks/delivery-surfaces";
 import { PixelBand } from "@/components/fx/pixel-band";
+import { breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "For engineering teams",
@@ -66,9 +67,16 @@ const FAQ = [
   },
 ];
 
+/* the trail — one crumb pair for the machines (SERP + answer engines) */
+const crumbLd = breadcrumbJsonLd([
+  { name: "Solutions", href: "/solutions" },
+  { name: "For engineering teams", href: "/solutions/engineering-teams" },
+]);
+
 export default function EngineeringTeamsPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }} />
       <PageHero
         paired
         kicker="Solutions — for engineering teams"

@@ -20,6 +20,7 @@ import continuousPentesting from "@/lib/content/articles/continuous-pentesting";
 import aiPenetrationTesting from "@/lib/content/articles/ai-penetration-testing";
 import dependencyConfusion from "@/lib/content/articles/dependency-confusion";
 import type { ArticleData } from "@/lib/types";
+import { breadcrumbJsonLd } from "@/lib/seo";
 
 /* ============================================================================
    /platform/code-review — every pull request, read like an attacker.
@@ -167,9 +168,16 @@ const TOUR: TourItem[] = [
 
 /* ----------------------------------------------------------------- page -- */
 
+/* the trail — one crumb pair for the machines (SERP + answer engines) */
+const crumbLd = breadcrumbJsonLd([
+  { name: "Platform", href: "/platform" },
+  { name: "Continuous code review", href: "/platform/code-review" },
+]);
+
 export default function CodeReviewPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }} />
       <PageHero
         heroTone="light"
         title="Caught before"

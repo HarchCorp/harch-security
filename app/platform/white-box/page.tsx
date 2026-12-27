@@ -17,6 +17,7 @@ import { CodeToCloud } from "@/components/mocks/code-to-cloud";
 import { Terminal } from "@/components/mocks/terminal";
 import { FindingDetail } from "@/components/mocks/finding-detail";
 import { PixelBand } from "@/components/fx/pixel-band";
+import { breadcrumbJsonLd } from "@/lib/seo";
 
 /* ============================================================================
    /platform/white-box — the repository, read like an attacker.
@@ -190,9 +191,16 @@ const TOUR: TourItem[] = [
 
 /* --------------------------------------------------------------- page -- */
 
+/* the trail — one crumb pair for the machines (SERP + answer engines) */
+const crumbLd = breadcrumbJsonLd([
+  { name: "Platform", href: "/platform" },
+  { name: "White-box analysis", href: "/platform/white-box" },
+]);
+
 export default function WhiteBoxPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }} />
       <PageHero
         layout="split"
         title="Your code, read"

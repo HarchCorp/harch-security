@@ -18,6 +18,7 @@ import { FindingDetail } from "@/components/mocks/finding-detail";
 import { SetupWizard } from "@/components/mocks/setup-wizard";
 import { ExploitProof } from "@/components/mocks/exploit-proof";
 import { PixelBand } from "@/components/fx/pixel-band";
+import { breadcrumbJsonLd } from "@/lib/seo";
 
 /* ============================================================================
    /platform/black-box — the live application, attacked from the outside.
@@ -180,9 +181,16 @@ const TOUR: TourItem[] = [
 
 /* --------------------------------------------------------------- page -- */
 
+/* the trail — one crumb pair for the machines (SERP + answer engines) */
+const crumbLd = breadcrumbJsonLd([
+  { name: "Platform", href: "/platform" },
+  { name: "Black-box pentest", href: "/platform/black-box" },
+]);
+
 export default function BlackBoxPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }} />
       <PageHero
         title="Your live application,"
         titleAccent="attacked from the outside."

@@ -12,6 +12,7 @@ import { FourWays } from "@/components/platform/four-ways";
 import { PixelBand } from "@/components/fx/pixel-band";
 import { Btn, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
+import { softwareAppJsonLd } from "@/lib/seo";
 
 /* ============================================================================
    /platform — overview. One platform, four ways in.
@@ -100,9 +101,27 @@ const FAQ = [
 
 /* --------------------------------------------------------------- page -- */
 
+/* FAQPage schema comes from the FaqBlock this page renders — no second
+   emission here; one FAQPage per page, the machines' grammar */
+const appLd = softwareAppJsonLd({
+  name: "Harch Security",
+  description:
+    "Autonomous offensive security platform: agents that attack applications, code and cloud like a real adversary, chain findings into attack paths, and prove every result with replayable evidence.",
+  pagePath: "/platform",
+  featureList: [
+    "Black-box pentest of live applications",
+    "White-box analysis of source code",
+    "Continuous code review on every pull request",
+    "Cloud attack-path mapping",
+    "Evidence-backed findings with CVSS severity",
+    "Automated retesting of fixes",
+  ],
+});
+
 export default function PlatformPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appLd) }} />
       <PageHero
         title="One platform."
         titleAccent="Four ways in."

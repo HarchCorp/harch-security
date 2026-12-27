@@ -18,6 +18,7 @@ import choosingAnAiPentestVendor from "@/lib/content/articles/choosing-an-ai-pen
 import continuousPentesting from "@/lib/content/articles/continuous-pentesting";
 import theOffensiveTurn from "@/lib/content/articles/the-offensive-turn";
 import type { ArticleData } from "@/lib/types";
+import { breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Agents & integrations",
@@ -87,9 +88,16 @@ const FAQ = [
 
 /* ----------------------------------------------------------------- page -- */
 
+/* the trail — one crumb pair for the machines (SERP + answer engines) */
+const crumbLd = breadcrumbJsonLd([
+  { name: "Platform", href: "/platform" },
+  { name: "Agents & integrations", href: "/platform/agents" },
+]);
+
 export default function AgentsPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }} />
       <PageHero
         heroTone="light"
         title="Findings land"

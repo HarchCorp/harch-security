@@ -7,6 +7,7 @@ import { ScopeCard } from "@/components/scope-card";
 import { EstateMap } from "@/components/mocks/estate-map";
 import { PathSection } from "@/components/solutions/path-section";
 import { PixelBand } from "@/components/fx/pixel-band";
+import { breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "For enterprise",
@@ -97,9 +98,16 @@ const FAQ = [
   },
 ];
 
+/* the trail — one crumb pair for the machines (SERP + answer engines) */
+const crumbLd = breadcrumbJsonLd([
+  { name: "Solutions", href: "/solutions" },
+  { name: "For enterprise", href: "/solutions/enterprise" },
+]);
+
 export default function EnterprisePage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }} />
       <PageHero
         paired
         kicker="Solutions — for enterprise"

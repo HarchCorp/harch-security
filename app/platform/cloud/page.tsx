@@ -21,6 +21,7 @@ import cloudAttackPaths from "@/lib/content/articles/cloud-attack-paths";
 import choosingAnAiPentestVendor from "@/lib/content/articles/choosing-an-ai-pentest-vendor";
 import ssrfTheDoorToYourCloud from "@/lib/content/articles/ssrf-the-door-to-your-cloud";
 import type { ArticleData } from "@/lib/types";
+import { breadcrumbJsonLd } from "@/lib/seo";
 
 /* ============================================================================
    /platform/cloud — the paths that reach your data.
@@ -166,9 +167,16 @@ const TOUR: TourItem[] = [
 
 /* ----------------------------------------------------------------- page -- */
 
+/* the trail — one crumb pair for the machines (SERP + answer engines) */
+const crumbLd = breadcrumbJsonLd([
+  { name: "Platform", href: "/platform" },
+  { name: "Cloud attack paths", href: "/platform/cloud" },
+]);
+
 export default function CloudPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }} />
       <PageHero
         layout="split"
         title="The paths that reach"

@@ -17,6 +17,30 @@ import { PixelBand } from "@/components/fx/pixel-band";
    fictional target. The claims stay honest: pre-pilot, in active development.
    ========================================================================== */
 
+/* the FAQ the page renders at its foot — one source for the visible
+   FaqBlock and the FAQPage schema below */
+const FAQ = [
+  {
+    q: "Does the agent need credentials?",
+    a: "By default, no — production runs are credential-free, like a real outside attacker. Authenticated areas use staging credentials that stay vaulted, and that opt-in is explicit.",
+  },
+  {
+    q: "What happens if the agent finds something catastrophic?",
+    a: "It proves reachability without exfiltrating, marks severity honestly, and the finding routes to the owner immediately. Destructive actions — deletion, mass modification, encryption — are forbidden actions in the harness, not guidelines.",
+  },
+  {
+    q: "Can we run it against staging only?",
+    a: "Yes. Staging-only is a legitimate starting posture, and many pilot teams start there. Production coverage can be enabled later, per host.",
+  },
+  {
+    q: "When can we actually run this?",
+    a: "The attack engine and proof format are in active development; the first pilot cohort opens in early 2027. The status page tracks what exists today, honestly.",
+  },
+];
+
+/* FAQPage schema comes from the FaqBlock this page renders — no second
+   emission here; one FAQPage per page, the machines' grammar */
+
 export const metadata: Metadata = {
   title: "How it works",
   description:
@@ -346,26 +370,7 @@ export default function HowItWorks() {
         </div>
       </section>
 
-      <FaqBlock
-        items={[
-          {
-            q: "Does the agent need credentials?",
-            a: "By default, no — production runs are credential-free, like a real outside attacker. Authenticated areas use staging credentials that stay vaulted, and that opt-in is explicit.",
-          },
-          {
-            q: "What happens if the agent finds something catastrophic?",
-            a: "It proves reachability without exfiltrating, marks severity honestly, and the finding routes to the owner immediately. Destructive actions — deletion, mass modification, encryption — are forbidden actions in the harness, not guidelines.",
-          },
-          {
-            q: "Can we run it against staging only?",
-            a: "Yes. Staging-only is a legitimate starting posture, and many pilot teams start there. Production coverage can be enabled later, per host.",
-          },
-          {
-            q: "When can we actually run this?",
-            a: "The attack engine and proof format are in active development; the first pilot cohort opens in early 2027. The status page tracks what exists today, honestly.",
-          },
-        ]}
-      />
+      <FaqBlock items={FAQ} />
 
       <CrossLinker />
 
