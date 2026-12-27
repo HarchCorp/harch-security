@@ -62,7 +62,17 @@ export function Footer() {
   const pathname = usePathname();
   if (pathname.startsWith("/console")) return null;
   return (
-    <footer className="night bg-night bg-grid-night text-cream relative overflow-hidden">
+    <footer className="night bg-night text-cream relative overflow-hidden">
+      {/* the grid — its own layer, fading out before the wordmark so the
+          closing word sits on clean night, never inside a "table" */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-grid-night opacity-50"
+        style={{
+          maskImage: "linear-gradient(to bottom, black 0%, black 46%, transparent 82%)",
+          WebkitMaskImage: "linear-gradient(to bottom, black 0%, black 46%, transparent 82%)",
+        }}
+      />
       {/* the glow the tree grows out of — atmosphere, not decoration */}
       <div
         aria-hidden="true"

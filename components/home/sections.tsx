@@ -392,21 +392,21 @@ const TRUST = [
 function TrustArt({ which }: { which: 0 | 1 | 2 }) {
   return (
     <div className="relative border border-hairline-2 bg-paper overflow-hidden">
-      <div className="aspect-[4/3] w-full relative">
-        {/* the dotted iso-paper ground */}
-        <svg viewBox="0 0 240 180" className="absolute inset-0 w-full h-full" aria-hidden="true">
+      <div className="aspect-square w-full relative">
+        {/* the dotted iso-paper ground — fills the square, baseline where the objects sit */}
+        <svg viewBox="0 0 240 240" className="absolute inset-0 w-full h-full" aria-hidden="true">
           <defs>
             <pattern id={`trustgrid-${which}`} width="16" height="16" patternUnits="userSpaceOnUse">
               <circle cx="8" cy="8" r="0.9" fill="var(--color-ink-3)" opacity="0.32" />
             </pattern>
           </defs>
-          <rect x="12" y="12" width="216" height="156" fill={`url(#trustgrid-${which})`} opacity="0.5" />
+          <rect x="12" y="12" width="216" height="216" fill={`url(#trustgrid-${which})`} opacity="0.5" />
           <line x1="24" y1="152" x2="216" y2="152" stroke="var(--color-ink-3)" strokeWidth="1" opacity="0.5" />
         </svg>
 
         {which === 0 && (
           /* READ-ONLY — the cube, watched: the eye above, the one-way arrow */
-          <svg viewBox="0 0 240 180" className="absolute inset-0 w-full h-full" role="img" aria-label="A cube under a watching eye — read, never written">
+          <svg viewBox="0 -30 240 240" className="absolute inset-0 w-full h-full" role="img" aria-label="A cube under a watching eye — read, never written">
             <ellipse cx="120" cy="152" rx="52" ry="10" fill="var(--color-ink)" opacity="0.16" />
             <polygon points="120,84 156,102 120,120 84,102" fill="#d9d9de" />
             <polygon points="84,102 120,120 120,152 84,134" fill="#bdbdc4" />
@@ -428,7 +428,7 @@ function TrustArt({ which }: { which: 0 | 1 | 2 }) {
 
         {which === 1 && (
           /* SCOPE — the written boundary, the target inside it */
-          <svg viewBox="0 0 240 180" className="absolute inset-0 w-full h-full" role="img" aria-label="A dashed boundary with the target inside — scope in writing">
+          <svg viewBox="0 -30 240 240" className="absolute inset-0 w-full h-full" role="img" aria-label="A dashed boundary with the target inside — scope in writing">
             <rect x="52" y="36" width="136" height="108" fill="none" stroke="var(--color-ink-2)" strokeWidth="1.6" strokeDasharray="6 6" />
             {[["", 58, 30], ["", 182, 30], ["", 58, 150], ["", 182, 150]].map(([, x, y], i) => (
               <path key={i} d={`M${(x as number) - 5} ${y} h10 M${x} ${(y as number) - 5} v10`} stroke="var(--color-ink)" strokeWidth="1.1" />
@@ -449,7 +449,9 @@ function TrustArt({ which }: { which: 0 | 1 | 2 }) {
 
         {which === 2 && (
           /* PROOF — the seal, the check, the glint: reach shown, never copied */
-          <svg viewBox="0 0 240 180" className="absolute inset-0 w-full h-full" role="img" aria-label="A seal with a check, swept by a glint — proof without exfiltration">
+          <svg viewBox="0 -30 240 240" className="absolute inset-0 w-full h-full" role="img" aria-label="A seal with a check, swept by a glint — proof without exfiltration">
+            {/* the seal's shadow — a little weight, like the cube's */}
+            <ellipse cx="120" cy="148" rx="40" ry="8" fill="var(--color-ink)" opacity="0.14" />
             <circle cx="120" cy="86" r="42" fill="var(--color-paper)" stroke="var(--color-ink)" strokeWidth="1.8" />
             <circle cx="120" cy="86" r="34" fill="none" stroke="var(--color-acid-2)" strokeWidth="1" strokeDasharray="2 2" className="draw-line" style={{ "--len": 214 } as React.CSSProperties} />
             <path d="M 104 86 l 11 11 l 22 -22" fill="none" stroke="var(--color-ink)" strokeWidth="3" strokeLinecap="round" className="draw-line" style={{ "--len": 48, transitionDelay: "400ms" } as React.CSSProperties} />

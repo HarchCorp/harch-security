@@ -48,7 +48,7 @@ export function Wordmark({ className = "" }: { className?: string }) {
           o = infl * 0.75;
         }
         el.style.transform = `translateY(${y.toFixed(2)}px)`;
-        el.style.opacity = String(0.3 + o);
+        el.style.opacity = String(0.58 + o);
       });
       raf = requestAnimationFrame(tick);
     };
@@ -113,8 +113,9 @@ export function Wordmark({ className = "" }: { className?: string }) {
             className="inline-block will-change-transform transition-opacity"
             style={{
               /* the left-to-right ramp — the word gains confidence as it
-                 runs, but never disappears (chantier 158 r2) */
-              opacity: 0.34 + (i / (WORD.length - 1)) * 0.52,
+                 runs, but never disappears (chantier 158 r2, lifted again in
+                 167: the floor reads as ink, never as a rendering error) */
+              opacity: 0.6 + (i / (WORD.length - 1)) * 0.35,
               transition: "opacity .45s var(--ease-harch), transform .45s var(--ease-harch)",
               ...(ch === " " ? { width: "0.32em" } : {}),
             }}
