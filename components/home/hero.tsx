@@ -121,7 +121,7 @@ export function Hero() {
           className="mt-7 flex flex-wrap justify-center gap-3 h-rise"
           style={{ "--d": "420ms" } as React.CSSProperties}
         >
-          <HeroPair primary="Request access" secondary="Enter the console" secondaryHref="/console" />
+          <HeroPair primary="Request access" secondary="Enter the console" secondaryHref="/products" />
         </div>
       </div>
 
@@ -141,7 +141,7 @@ export function Hero() {
             {/* the console bridge — the mock says “the product you can almost
                 touch”; this chip is the door into the thing itself */}
             <Link
-              href="/console"
+              href="/products"
               className="absolute right-3 top-3 z-10 flex items-center gap-2 rounded-[3px] border border-white/15 bg-night/85 px-2.5 py-1.5 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-cream-2 backdrop-blur-sm transition-colors hover:border-white/40 hover:text-cream"
             >
               <i className="h-1.5 w-1.5 rounded-full bg-ok-n" aria-hidden="true" />

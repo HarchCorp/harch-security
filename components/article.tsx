@@ -233,7 +233,7 @@ export function Article({ data }: { data: ArticleData }) {
               </p>
             </div>
             <div className="flex gap-3 shrink-0">
-              <Btn href="/contact" variant="primary">Request access</Btn>
+              <Btn href="/demo" variant="primary">Request access</Btn>
             </div>
           </div>
         </div>

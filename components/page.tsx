@@ -519,10 +519,10 @@ export function FeatureGrid({
 /* --------------------------------------------------------- cross linker -- */
 
 const FOUR_WAYS = [
-  { href: "/platform/black-box", label: "Black-box pentest" },
-  { href: "/platform/white-box", label: "White-box analysis" },
-  { href: "/platform/code-review", label: "Continuous code review" },
-  { href: "/platform/cloud", label: "Cloud attack paths" },
+  { href: "/products/black-box-pentest", label: "Black-box pentest" },
+  { href: "/products/white-box-pentest", label: "White-box analysis" },
+  { href: "/products/pr-review", label: "Continuous code review" },
+  { href: "/products/cloud-security", label: "Cloud attack paths" },
 ];
 
 export function CrossLinker({ current }: { current?: string }) {
@@ -604,8 +604,8 @@ export function ClosingCta({
           </h2>
           {sub && <p className="mt-5 text-body muted-2 max-w-xl mx-auto">{sub}</p>}
           <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Btn href="/contact" dots>Request access</Btn>
-            <Btn href={secondary?.href ?? "/status"} variant="ghost">{secondary?.label ?? "Platform status"}</Btn>
+            <Btn href="/demo" dots>Book a demo</Btn>
+            <Btn href={secondary?.href ?? "/how-it-works"} variant="ghost">{secondary?.label ?? "How it works"}</Btn>
           </div>
           <p className="mt-8 font-mono text-[0.625rem] tracking-[0.12em] uppercase text-cream-3">
             Pilot cohort 01 — early 2027 · read-only by design

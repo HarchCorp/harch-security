@@ -7,7 +7,9 @@ export type NavArtName =
   | "blackbox" | "whitebox" | "review" | "cloud"
   | "console" | "walkthrough" | "record" | "desk"
   | "all" | "startups" | "security" | "enterprise"
-  | "compare" | "datahand" | "steps" | "engineering";
+  | "compare" | "datahand" | "steps" | "engineering"
+  | "webapp" | "defend" | "integrations" | "government"
+  | "onetime" | "soc2" | "fintech" | "bank" | "health";
 
 /* each picture: 10 rows × 10 cols — '#' ink, '+' mid, 'x' accent, '.' empty */
 const PICTURES: Record<NavArtName, string[]> = {
@@ -217,6 +219,123 @@ const PICTURES: Record<NavArtName, string[]> = {
     "..######..",
     "..#+#+#...",
     ".########.",
+    "..........",
+  ],
+  /* the live app — a window attacked from outside, one flaw found */
+  webapp: [
+    "..........",
+    "##########",
+    "#.##.##..#",
+    "#++++++++#",
+    "#........#",
+    "#...x....#",
+    "#..x.....#",
+    "#........#",
+    "##########",
+    "..........",
+  ],
+  /* defend — the trap that catches agents, a cage around the intruder */
+  defend: [
+    "..........",
+    "..######..",
+    ".#......#.",
+    ".#..##..#.",
+    ".#.#x.#.#.",
+    ".#..##..#.",
+    ".#......#.",
+    "..#....#..",
+    "...####...",
+    "..........",
+  ],
+  /* integrations — the plug that meets its socket, one spark */
+  integrations: [
+    "..........",
+    "..........",
+    "..##......",
+    ".#++#.....",
+    ".#++####..",
+    ".#++#xx#..",
+    ".#++####..",
+    "..##..#...",
+    "..........",
+    "..........",
+  ],
+  /* government — the portico, columns under one roof */
+  government: [
+    "..........",
+    "...####...",
+    "..######..",
+    ".########.",
+    ".#..#..#..",
+    ".#..#..#..",
+    ".#..x..#..",
+    ".#..#..#..",
+    ".########.",
+    "..........",
+  ],
+  /* one-time pentest — the single report, one exploitable marked */
+  onetime: [
+    "..........",
+    "..######..",
+    "..#....##.",
+    "..#.....#.",
+    "..#..x..#.",
+    "..#.....#.",
+    "..#..x..#.",
+    "..#.....#.",
+    "..######..",
+    "..........",
+  ],
+  /* soc 2 — the evidence page, rows a reviewer can trace */
+  soc2: [
+    "..........",
+    ".#######..",
+    ".#......#.",
+    ".#+.....#.",
+    ".#......#.",
+    ".#.x....#.",
+    ".#......#.",
+    ".#+.....#.",
+    ".#######..",
+    "..........",
+  ],
+  /* fintech — the coin that must only move for its owner */
+  fintech: [
+    "..........",
+    "...####...",
+    "..######..",
+    ".##++++##.",
+    ".#+x+++##.",
+    ".##++++##.",
+    "..######..",
+    "...####...",
+    "..........",
+    "..........",
+  ],
+  /* bank — the vault door, spokes and one seam */
+  bank: [
+    "..........",
+    "..######..",
+    ".##....##.",
+    ".#..x...#.",
+    ".##.##.##.",
+    ".##.##.##.",
+    ".#......#.",
+    ".##....##.",
+    "..######..",
+    "..........",
+  ],
+  /* health — the cross over the records */
+  health: [
+    "..........",
+    "....##....",
+    "....##....",
+    "..######..",
+    "..##x###..",
+    "..######..",
+    "....##....",
+    "....##....",
+    "..........",
     "..........",
   ],
 };

@@ -102,12 +102,12 @@ const STANDARD = [
 ];
 
 const CONSOLE_LINKS = [
-  { label: "This console, real — walk the workspace yourself", href: "/console" },
-  { label: "The run the instrument came from — the whole record", href: "/runs/run-041" },
-  { label: "The customer's side of this engagement — the desk", href: "/desk" },
-  { label: "The sample report behind this console", href: "/report" },
+  { label: "This console, real — walk the workspace yourself", href: "/products" },
+  { label: "The run the instrument came from — the whole record", href: "/demo" },
+  { label: "The customer's side of this engagement — the desk", href: "/demo" },
+  { label: "The sample report behind this console", href: "/products/pentest#sample-report" },
   { label: "How a run is scoped", href: "/how-it-works" },
-  { label: "The standard, published at the lab", href: "/lab" },
+  { label: "The standard, published at the lab", href: "/blog" },
 ];
 
 const AGENDA = [
@@ -235,7 +235,7 @@ export default function DemoPage() {
         title="Run it on your app."
         accent="Read-only. Scope in writing."
         sub="The pilot cohort opens early 2027 — the walkthrough happens before that, on the scope you pick."
-        secondary={{ label: "Platform status", href: "/status" }}
+        secondary={{ label: "Platform status", href: "/security" }}
       />
     </>
   );

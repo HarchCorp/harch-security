@@ -13,10 +13,10 @@ import { Glyph, type GlyphName } from "@/components/fx/glyphs";
    framed in the panel's center. All illustrative; Meridian is fictional. */
 
 const WAYS: { n: string; title: string; href: string; note: string; glyph: GlyphName }[] = [
-  { n: "01", title: "Attack your live app", href: "/platform/black-box", note: "outside, like a real attacker", glyph: "probe" },
-  { n: "02", title: "Read your code", href: "/platform/white-box", note: "paths and intent, not warnings", glyph: "window" },
-  { n: "03", title: "Review every pull request", href: "/platform/code-review", note: "before the door merges open", glyph: "branch" },
-  { n: "04", title: "Map your cloud attack paths", href: "/platform/cloud", note: "the routes that reach data", glyph: "cloud" },
+  { n: "01", title: "Attack your live app", href: "/products/black-box-pentest", note: "outside, like a real attacker", glyph: "probe" },
+  { n: "02", title: "Read your code", href: "/products/white-box-pentest", note: "paths and intent, not warnings", glyph: "window" },
+  { n: "03", title: "Review every pull request", href: "/products/pr-review", note: "before the door merges open", glyph: "branch" },
+  { n: "04", title: "Map your cloud attack paths", href: "/products/cloud-security", note: "the routes that reach data", glyph: "cloud" },
   { n: "05", title: "Retest what you fixed", href: "/how-it-works", note: "closed by the retest, not a word", glyph: "retest" },
 ];
 

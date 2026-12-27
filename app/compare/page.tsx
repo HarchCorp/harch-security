@@ -306,7 +306,7 @@ export default function ComparePage() {
         title="Four ways to test"
         titleAccent="your security."
         sub="The scheduled pentest, the bug bounty, the scanner, the continuous machine — each buys a different kind of truth. This page is the honest grammar for choosing between them. Ask it of us, too."
-        ctas={<HeroPair primary="Request access" secondary="Read the choosing guide" secondaryHref="/guides/choosing-an-ai-pentest-vendor" />}
+        ctas={<HeroPair primary="Request access" secondary="Read the choosing guide" secondaryHref="/resources/choosing-an-ai-pentesting-platform" />}
         status={{ tone: "neutral", label: "No invented numbers", note: "structures and tendencies, not market statistics" }}
       />
 
@@ -366,7 +366,7 @@ export default function ComparePage() {
           </div>
           <Reveal delay={120} className="mt-10">
             <Link
-              href="/guides/choosing-an-ai-pentest-vendor"
+              href="/resources/choosing-an-ai-pentesting-platform"
               className="group inline-flex items-center gap-3 border border-nline-2 bg-night-2 rounded-[3px] px-5 py-4 transition-colors hover:border-cream-3"
             >
               <Glyph name="key" size={16} className="text-cream-3 shrink-0" />
@@ -397,7 +397,7 @@ export default function ComparePage() {
           </div>
           <Reveal delay={100} className="mt-8">
             <Link
-              href="/status"
+              href="/security"
               className="group inline-flex items-center gap-3 border border-hairline-2 bg-paper-2 rounded-[3px] px-5 py-4 transition-colors hover:border-ink"
             >
               <Glyph name="probe" size={16} className="text-ink-3 shrink-0" />
@@ -414,7 +414,7 @@ export default function ComparePage() {
         title="Run us against the app"
         accent="your last pentest signed off."
         sub="Point the machine at the scope your last engagement covered — and see what it finds that the photograph missed. Read-only, scope in writing, proof in every finding."
-        secondary={{ label: "Read a sample report", href: "/report" }}
+        secondary={{ label: "Read a sample report", href: "/products/pentest#sample-report" }}
       />
     </>
   );

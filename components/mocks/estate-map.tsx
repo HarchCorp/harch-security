@@ -35,8 +35,8 @@ const UNITS: Unit[] = [
     accounts: "01 read-only",
     coverage: 100,
     findings: [
-      { id: "F-001", state: "came back — open", tone: "err", href: "/report#f-001" },
-      { id: "F-005", state: "closed by retest", tone: "ok", href: "/report#f-005" },
+      { id: "F-001", state: "came back — open", tone: "err", href: "/products/pentest#sample-report#f-001" },
+      { id: "F-005", state: "closed by retest", tone: "ok", href: "/products/pentest#sample-report#f-005" },
     ],
     lastRun: "run 061 · today, 06:00",
     note: "The transaction path: checkout-web and the order API. Both findings live here — including the one that came back.",
@@ -49,7 +49,7 @@ const UNITS: Unit[] = [
     accounts: "—",
     coverage: 100,
     findings: [
-      { id: "F-003", state: "closed by retest", tone: "ok", href: "/report#f-003" },
+      { id: "F-003", state: "closed by retest", tone: "ok", href: "/products/pentest#sample-report#f-003" },
     ],
     lastRun: "run 061 · today, 06:00",
     note: "Invoices, payments, reconciliation. Its one finding shared the missing-tenancy class with checkout — fixed once, tested twice.",
@@ -62,7 +62,7 @@ const UNITS: Unit[] = [
     accounts: "—",
     coverage: 100,
     findings: [
-      { id: "F-004", state: "closed by retest", tone: "ok", href: "/report#f-004" },
+      { id: "F-004", state: "closed by retest", tone: "ok", href: "/products/pentest#sample-report#f-004" },
     ],
     lastRun: "run 061 · today, 06:00",
     note: "Sign-in, sessions, tokens. The rate-limit finding closed here; every identity change still replays the stuffing burst.",
@@ -75,7 +75,7 @@ const UNITS: Unit[] = [
     accounts: "02 read-only",
     coverage: 100,
     findings: [
-      { id: "F-002", state: "open — critical 9.1", tone: "err", href: "/report#f-002" },
+      { id: "F-002", state: "open — critical 9.1", tone: "err", href: "/products/pentest#sample-report#f-002" },
     ],
     lastRun: "run 061 · today, 06:00",
     note: "Exports, warehouse, reporting. The bucket-policy finding is cloud, not code — the walk covers both; its fix is drafted, retest armed.",

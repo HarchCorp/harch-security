@@ -210,17 +210,17 @@ X-aws-ec2-metadata-token: <session-token>`,
   ],
   related: [
     {
-      href: "/writing/anatomy-of-an-idor",
+      href: "/blog/anatomy-of-an-idor",
       label: "Anatomy of an IDOR",
       note: "The other bug that hides behind a valid request",
     },
     {
-      href: "/writing/dependency-confusion",
+      href: "/blog/dependency-confusion",
       label: "Dependency confusion",
       note: "Trust resolved by name — this time in your build",
     },
     {
-      href: "/platform/cloud",
+      href: "/products/cloud-security",
       label: "Harch cloud attack paths",
       note: "Where a proven SSRF fits in the route to data",
     },

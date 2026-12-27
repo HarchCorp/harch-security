@@ -205,7 +205,7 @@ export function GuideReader({
         <p className="font-mono text-[0.6875rem] tracking-[0.14em] uppercase text-ink-3 flex items-center gap-2">
           <Link href="/" className="hover:text-ink transition-colors">Home</Link>
           <span aria-hidden="true" className="text-ink-3">/</span>
-          <Link href="/guides" className="hover:text-ink transition-colors">Guides</Link>
+          <Link href="/resources" className="hover:text-ink transition-colors">Guides</Link>
           <span aria-hidden="true" className="text-ink-3">/</span>
           <span className="text-ink">{tail}</span>
         </p>
@@ -409,7 +409,7 @@ export function GuideReader({
                   </p>
                 </div>
                 <div className="flex gap-3 shrink-0">
-                  <Btn href="/contact" variant="primary">Request access</Btn>
+                  <Btn href="/demo" variant="primary">Request access</Btn>
                 </div>
               </div>
             </div>

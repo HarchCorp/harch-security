@@ -435,7 +435,7 @@ export function RunsSection() {
           </p>
           <p className="mt-6">
             <a
-              href="/runs/run-041"
+              href="/demo"
               className="group inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink hover:text-acid-2 transition-colors"
             >
               Read one run, the whole record
@@ -444,7 +444,7 @@ export function RunsSection() {
           </p>
           <p className="mt-3">
             <a
-              href="/desk"
+              href="/demo"
               className="group inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink hover:text-acid-2 transition-colors"
             >
               Work the same engagement from the customer&rsquo;s side

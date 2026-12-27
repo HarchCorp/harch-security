@@ -454,7 +454,7 @@ const CARDS = [
   {
     title: "Black-box",
     sub: "Your live app, attacked from the outside.",
-    href: "/platform/black-box",
+    href: "/products/black-box-pentest",
     bullet: "bg-ink",
     art: <BlackBoxArt />,
     backdropId: "outside",
@@ -462,7 +462,7 @@ const CARDS = [
   {
     title: "White-box",
     sub: "Your code, read the way an attacker would.",
-    href: "/platform/white-box",
+    href: "/products/white-box-pentest",
     bullet: "bg-ink-2",
     art: <WhiteBoxArt />,
     backdropId: "inside",
@@ -470,7 +470,7 @@ const CARDS = [
   {
     title: "PR review",
     sub: "Every pull request, checked before it merges.",
-    href: "/platform/code-review",
+    href: "/products/pr-review",
     bullet: "bg-ink-3",
     art: <MergeGateArt />,
     backdropId: "merge",

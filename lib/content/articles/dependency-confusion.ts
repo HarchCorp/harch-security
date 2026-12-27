@@ -162,17 +162,17 @@ index-url = https://pypi.internal.meridian/simple
   ],
   related: [
     {
-      href: "/writing/ssrf-the-door-to-your-cloud",
+      href: "/blog/ssrf-the-door-to-your-cloud",
       label: "SSRF: the door that opens onto your cloud",
       note: "Trust resolved by destination, this time in your runtime",
     },
     {
-      href: "/writing/anatomy-of-an-idor",
+      href: "/blog/anatomy-of-an-idor",
       label: "Anatomy of an IDOR",
       note: "Trust resolved by identifier, without an owner",
     },
     {
-      href: "/platform/code-review",
+      href: "/products/pr-review",
       label: "Harch code review",
       note: "Where dependency changes should get a second look",
     },

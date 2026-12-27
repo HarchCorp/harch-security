@@ -47,7 +47,7 @@ const article: ArticleData = {
       type: "callout",
       tone: "acid",
       title: "Where we honestly stand",
-      text: "The attack engine and the proof format are in active development. The first pilot cohort opens in early 2027. We describe the platform we are building — and the standard it will be held to — on the [platform status page](/status). We will not claim a capability exists before it does.",
+      text: "The attack engine and the proof format are in active development. The first pilot cohort opens in early 2027. We describe the platform we are building — and the standard it will be held to — on the [platform status page](/security). We will not claim a capability exists before it does.",
     },
     { type: "h2", text: "Why honesty is the strategy" },
     {
@@ -56,7 +56,7 @@ const article: ArticleData = {
     },
     {
       type: "p",
-      text: "So we set the standard we intend to be judged by, in public: **a finding counts only when it is reproduced end to end** — the requests, the impact, the origin, the fix, and the retest that closes it. What does not reproduce is dropped, not reported. We wrote a [guide for evaluating AI pentesting vendors](/guides/choosing-an-ai-pentest-vendor) whose explicit purpose is to be used against us.",
+      text: "So we set the standard we intend to be judged by, in public: **a finding counts only when it is reproduced end to end** — the requests, the impact, the origin, the fix, and the retest that closes it. What does not reproduce is dropped, not reported. We wrote a [guide for evaluating AI pentesting vendors](/resources/choosing-an-ai-pentesting-platform) whose explicit purpose is to be used against us.",
     },
     { type: "h2", text: "The world, not one market" },
     {
@@ -66,11 +66,11 @@ const article: ArticleData = {
     { type: "h2", text: "What happens next" },
     {
       type: "p",
-      text: "The pilot cohort — small on purpose, so that every deployment gets founder-level attention — opens in early 2027. Until then, we will publish what we are building and what we are learning: [field guides](/guides) on the methods we are encoding, and [notes from the lab](/writing) on the vulnerability classes our agents are taught to reason about.",
+      text: "The pilot cohort — small on purpose, so that every deployment gets founder-level attention — opens in early 2027. Until then, we will publish what we are building and what we are learning: [field guides](/resources) on the methods we are encoding, and [notes from the lab](/blog) on the vulnerability classes our agents are taught to reason about.",
     },
     {
       type: "p",
-      text: "If you are building something worth protecting and want an adversary's opinion before an adversary offers it, [write to me](/contact). I read everything.",
+      text: "If you are building something worth protecting and want an adversary's opinion before an adversary offers it, [write to me](/demo). I read everything.",
     },
     {
       type: "p",
@@ -80,9 +80,9 @@ const article: ArticleData = {
   faq: [],
   related: [
     { href: "/about", label: "About Harch", note: "The company behind the turn" },
-    { href: "/status", label: "Platform status", note: "What exists, what's next — honestly" },
+    { href: "/security", label: "Platform status", note: "What exists, what's next — honestly" },
     {
-      href: "/guides/choosing-an-ai-pentest-vendor",
+      href: "/resources/choosing-an-ai-pentesting-platform",
       label: "How to evaluate an AI pentesting vendor",
       note: "Written to be used against us",
     },

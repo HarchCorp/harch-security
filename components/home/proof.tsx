@@ -194,7 +194,7 @@ export function ProofSection() {
               ))}
             </div>
             <a
-              href="/report"
+              href="/products/pentest#sample-report"
               className="mt-6 inline-block font-mono text-[0.6875rem] text-acid-night underline decoration-acid-night/40 underline-offset-4 hover:decoration-acid-night transition-colors"
             >
               Read the whole sample report →

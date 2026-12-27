@@ -1,17 +1,21 @@
 import type { ArticleData } from "@/lib/types";
 import aiPenetrationTesting from "./ai-penetration-testing";
-import continuousPentesting from "./continuous-pentesting";
-import cloudAttackPaths from "./cloud-attack-paths";
-import choosingAnAiPentestVendor from "./choosing-an-ai-pentest-vendor";
+import continuousPentesting from "./continuous-penetration-testing";
+import cloudAttackPaths from "./cloud-attack-path-analysis";
+import choosingAnAiPentestVendor from "./choosing-an-ai-pentesting-platform";
+import sourceCodeAssistedPentest from "./source-code-assisted-pentest";
 import theOffensiveTurn from "./the-offensive-turn";
 import anatomyOfAnIdor from "./anatomy-of-an-idor";
 import ssrfTheDoorToYourCloud from "./ssrf-the-door-to-your-cloud";
 import dependencyConfusion from "./dependency-confusion";
 
+/* The five field guides — the reference's own set:
+   AI pentesting · continuous · code-assisted · cloud paths · choosing a tool */
 export const GUIDES: ArticleData[] = [
   aiPenetrationTesting,
   continuousPentesting,
   cloudAttackPaths,
+  sourceCodeAssistedPentest,
   choosingAnAiPentestVendor,
 ];
 

@@ -42,7 +42,7 @@ const QUESTIONS: QA[] = [
       ],
       tone: "ok",
     },
-    link: { href: "/report#summary", label: "read the engagement summary" },
+    link: { href: "/products/pentest#sample-report#summary", label: "read the engagement summary" },
   },
   {
     q: "How do you verify a vulnerability is fixed?",
@@ -59,7 +59,7 @@ const QUESTIONS: QA[] = [
       ],
       tone: "ok",
     },
-    link: { href: "/report#f-003", label: "read the case file" },
+    link: { href: "/products/pentest#sample-report#f-003", label: "read the case file" },
   },
   {
     q: "Attach your most recent penetration test report.",
@@ -76,7 +76,7 @@ const QUESTIONS: QA[] = [
         "05 findings · 02 dropped candidates — the queue is auditable",
       ],
     },
-    link: { href: "/report#findings", label: "open the sample report" },
+    link: { href: "/products/pentest#sample-report#findings", label: "open the sample report" },
   },
   {
     q: "What happens if a fix regresses later?",
@@ -93,7 +93,7 @@ const QUESTIONS: QA[] = [
       ],
       tone: "err",
     },
-    link: { href: "/report#f-001", label: "read F-001's history" },
+    link: { href: "/products/pentest#sample-report#f-001", label: "read F-001's history" },
   },
   {
     q: "What access do you need to our systems?",

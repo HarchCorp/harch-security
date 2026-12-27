@@ -18,8 +18,8 @@ export default function NotFound() {
         </p>
         <div className="mt-9 flex flex-wrap gap-4">
           <Link href="/" className="btn btn-primary">Back to the front door →</Link>
-          <Link href="/platform" className="btn btn-ghost">The platform</Link>
-          <Link href="/status" className="btn btn-ghost">Platform status</Link>
+          <Link href="/products" className="btn btn-ghost">The platform</Link>
+          <Link href="/security" className="btn btn-ghost">Platform status</Link>
         </div>
       </div>
     </section>

@@ -152,7 +152,7 @@ export default function Security() {
             <Reveal delay={240}>
               <div className="mt-9 flex flex-wrap gap-4">
                 <Btn href={`mailto:${SITE.email}`} dots>Ask us the hard questions</Btn>
-                <Btn href="/legal/responsible-disclosure" variant="ghost">Responsible disclosure</Btn>
+                <Btn href="#disclosure" variant="ghost">Responsible disclosure</Btn>
               </div>
             </Reveal>
           </div>
@@ -308,7 +308,7 @@ export default function Security() {
           <Reveal delay={180}>
             <p className="mt-4">
               <Link
-                href="/desk"
+                href="/demo"
                 className="group inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink hover:text-acid-2 transition-colors"
               >
                 The operating model made tangible — the engagement desk, station by station
@@ -365,9 +365,9 @@ export default function Security() {
           </Reveal>
           <Reveal delay={100}>
             <p className="mt-5 text-small muted max-w-2xl">
-              The full legal text lives at <Link href="/legal/privacy" className="link-h">privacy</Link>, the
-              reporting path at <Link href="/legal/responsible-disclosure" className="link-h">responsible disclosure</Link> — and the
-              methods the runs are held to are published at <Link href="/lab" className="link-h">the lab</Link>.
+              The full legal text lives at <Link href="/privacy" className="link-h">privacy</Link>, the
+              reporting path at <Link href="#disclosure" className="link-h">responsible disclosure</Link> — and the
+              methods the runs are held to are published at <Link href="/blog" className="link-h">the research</Link>.
             </p>
           </Reveal>
         </div>
@@ -407,13 +407,69 @@ export default function Security() {
           <Reveal delay={220} className="mt-10">
             <p className="text-small text-cream-2 max-w-2xl">
               Found a problem in our own house? Our{" "}
-              <Link href="/legal/responsible-disclosure" className="text-acid-night underline underline-offset-4">
+              <Link href="#disclosure" className="text-acid-night underline underline-offset-4">
                 responsible disclosure policy
               </Link>{" "}
               covers this site and its endpoints — we acknowledge within five business days, and
               we don&apos;t shoot messengers.
             </p>
           </Reveal>
+        </div>
+      </section>
+
+      {/* ---------- responsible disclosure — the policy, anchored ---------- */}
+      <section id="disclosure" className="bg-paper hairline-b scroll-mt-[90px]">
+        <div className="container-h py-14 lg:py-20">
+          <Reveal className="max-w-3xl mb-10">
+            <p className="kicker mb-6">Responsible disclosure</p>
+            <h2 className="display-2">
+              Report it.
+              <br />
+              <span className="muted">We won&apos;t shoot the messenger.</span>
+            </h2>
+            <p className="mt-5 text-body muted-2 max-w-2xl">
+              An offensive security company that can&apos;t take its own medicine is a costume.
+              This policy covers our own house — the same standard of proof, applied to us.
+            </p>
+          </Reveal>
+          <div className="grid md:grid-cols-2 gap-px border border-hairline bg-hairline rounded-[3px] overflow-hidden">
+            {[
+              {
+                h: "Scope",
+                ps: [
+                  `This policy applies to ${SITE.domain} and its public endpoints (this website, its API routes, and the surfaces it serves). It does not extend to third-party infrastructure we do not operate, and it does not authorize testing of any Harch customer, pilot or otherwise — their assets are theirs.`,
+                ],
+              },
+              {
+                h: "How to report",
+                ps: [
+                  `Email ${SITE.email} with the subject "DISCLOSURE", or use the session form with the topic "Security incident". Describe the finding, reproduction steps, and impact. A security.txt file lives at /.well-known/security.txt for tooling. You can expect an acknowledgment within five business days — usually faster.`,
+                ],
+              },
+              {
+                h: "Our commitments",
+                ps: [
+                  "We acknowledge within five business days. We do not pursue legal action against good-faith researchers who avoid privacy violations, service degradation, and data exfiltration, and who give us a reasonable window before public disclosure.",
+                  "We will tell you how we intend to fix the issue, and we will credit you on this page when it is fixed — if you want the credit.",
+                ],
+              },
+              {
+                h: "Safe harbor",
+                ps: [
+                  "If you act in good faith — respect our users' data, avoid disruption, and report promptly — you are within this policy. If you find something that exfiltrates data as part of the proof, stop there and describe the reachability instead: we practice what our evidence policy preaches.",
+                ],
+              },
+            ].map((b, i) => (
+              <Reveal key={b.h} delay={i * 70} className="h-full">
+                <div className="bg-paper-2 px-5 sm:px-6 py-6 h-full">
+                  <p className="font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink mb-3">{b.h}</p>
+                  {b.ps.map((p, j) => (
+                    <p key={j} className={`text-[0.875rem] text-ink-2 leading-[1.7] ${j > 0 ? "mt-3" : ""}`}>{p}</p>
+                  ))}
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 

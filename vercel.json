@@ -7,8 +7,42 @@
     { "source": "/fr/", "destination": "/", "statusCode": 308 },
     { "source": "/en/:path*", "destination": "/", "statusCode": 301 },
     { "source": "/fr/:path*", "destination": "/", "statusCode": 301 },
-    { "source": "/pqc-scan", "destination": "/status", "statusCode": 301 },
-    { "source": "/writing/feed", "destination": "/writing/feed.xml", "statusCode": 308 }
+
+    { "source": "/platform/black-box", "destination": "/products/black-box-pentest", "statusCode": 301 },
+    { "source": "/platform/white-box", "destination": "/products/white-box-pentest", "statusCode": 301 },
+    { "source": "/platform/code-review", "destination": "/products/pr-review", "statusCode": 301 },
+    { "source": "/platform/cloud", "destination": "/products/cloud-security", "statusCode": 301 },
+    { "source": "/platform/agents", "destination": "/products/agents", "statusCode": 301 },
+    { "source": "/platform/:path*", "destination": "/products", "statusCode": 301 },
+    { "source": "/platform", "destination": "/products", "statusCode": 301 },
+
+    { "source": "/guides/continuous-pentesting", "destination": "/resources/continuous-penetration-testing", "statusCode": 301 },
+    { "source": "/guides/cloud-attack-paths", "destination": "/resources/cloud-attack-path-analysis", "statusCode": 301 },
+    { "source": "/guides/choosing-an-ai-pentest-vendor", "destination": "/resources/choosing-an-ai-pentesting-platform", "statusCode": 301 },
+    { "source": "/guides/:path*", "destination": "/resources/:path*", "statusCode": 301 },
+    { "source": "/guides", "destination": "/resources", "statusCode": 301 },
+
+    { "source": "/writing/feed", "destination": "/blog/feed.xml", "statusCode": 308 },
+    { "source": "/writing/:path*", "destination": "/blog/:path*", "statusCode": 301 },
+    { "source": "/writing", "destination": "/blog", "statusCode": 301 },
+
+    { "source": "/lab", "destination": "/blog", "statusCode": 301 },
+    { "source": "/report", "destination": "/products/pentest#sample-report", "statusCode": 301 },
+    { "source": "/desk", "destination": "/demo", "statusCode": 301 },
+    { "source": "/runs/:path*", "destination": "/demo", "statusCode": 301 },
+    { "source": "/console/:path*", "destination": "/products", "statusCode": 301 },
+    { "source": "/console", "destination": "/products", "statusCode": 301 },
+    { "source": "/contact", "destination": "/demo", "statusCode": 301 },
+    { "source": "/status", "destination": "/security", "statusCode": 301 },
+    { "source": "/pqc-scan", "destination": "/security", "statusCode": 301 },
+
+    { "source": "/legal/privacy", "destination": "/privacy", "statusCode": 301 },
+    { "source": "/legal/terms", "destination": "/terms", "statusCode": 301 },
+    { "source": "/legal/responsible-disclosure", "destination": "/security", "statusCode": 301 },
+    { "source": "/legal/:path*", "destination": "/security", "statusCode": 301 },
+
+    { "source": "/solutions/security-teams", "destination": "/solutions", "statusCode": 301 },
+    { "source": "/solutions/engineering-teams", "destination": "/solutions", "statusCode": 301 }
   ],
   "headers": [
     {

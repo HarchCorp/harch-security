@@ -25,7 +25,7 @@ verifiable; nothing here claims a capability that does not exist yet.
 - Pilot cohort 01 opens early 2027 — engagements are read-only and scoped in writing.
 - Certifications: none yet. Announced the day they hold, not before.
 - No invented customers, benchmarks or integrations. Mocks are labeled illustrative.
-- Source of truth for what exists: https://${SITE.domain}/status
+- Source of truth for what exists: https://${SITE.domain}/security
 
 ## The standard every finding is held to
 
@@ -35,25 +35,32 @@ verifiable; nothing here claims a capability that does not exist yet.
 
 ## Key pages
 
-- Platform — one platform, four ways in: https://${SITE.domain}/platform
-- The console — the operator's workspace: the engagement alive at a glance, the runs with their journal player, the findings queue with its filters, the evidence store with its verify walk, the agent roster, the boundary object. A working reference implementation — Meridian is fictional, the engine underneath is real and open source: https://${SITE.domain}/console
-- The walkthrough — the demo: replay one finding's evidence, read the console, book a live session: https://${SITE.domain}/demo
-- The run record — one autonomous operation end to end: the map, the probe log, the dropped candidates, the investigation, the filing, the watch: https://${SITE.domain}/runs/run-041
-- The engagement desk — the customer's side of the record, a working reference implementation: define and authorize the scope, follow the operation, review and challenge findings, receive the evidence package, export it, watch every retest. Meridian is fictional; the workflow is the format being built for cohort 01: https://${SITE.domain}/desk
-- The lab — the published foundations: the proof standard v0.1, the finding format, the demonstration corpus: https://${SITE.domain}/lab
-- Compare — the four ways to test your security, the seven questions to ask of any test: https://${SITE.domain}/compare
+- Products — one platform, four ways in: https://${SITE.domain}/products
+- Web app & API pentesting — agents attack your live app, every finding proven: https://${SITE.domain}/products/web-app-pentesting
+- Black-box pentest — your live app, attacked from the outside: https://${SITE.domain}/products/black-box-pentest
+- White-box pentest — your code, read like an attacker: https://${SITE.domain}/products/white-box-pentest
+- One-time pentest — one engagement, one report, one retest (the sample report lives here): https://${SITE.domain}/products/pentest
+- Cloud security — a read-only check of your cloud, ranked by attack paths: https://${SITE.domain}/products/cloud-security
+- PR review — every pull request checked before it ships: https://${SITE.domain}/products/pr-review
+- Agents — findings over MCP, fixes drafted where you code: https://${SITE.domain}/products/agents
+- Attack — the product family in one page: https://${SITE.domain}/attack
+- Defend (preview) — spots AI agents attacking your app: https://${SITE.domain}/defend
 - How it works — from a URL to a verified fix: https://${SITE.domain}/how-it-works
-- Solutions — startups, security teams, engineering teams, enterprise: https://${SITE.domain}/solutions
+- Integrations — GitHub, Slack, Linear, Jira and MCP: https://${SITE.domain}/integrations
+- Compare — the four ways to test your security, the seven questions to ask of any test: https://${SITE.domain}/compare
+- Solutions — by need, by company, by industry: https://${SITE.domain}/solutions
+- Demo — book the walkthrough, one run end to end: https://${SITE.domain}/demo
 - Security & trust — what Harch touches, stores and never does: https://${SITE.domain}/security
-- Platform status — what exists, what's next, what's planned: https://${SITE.domain}/status
 - About: https://${SITE.domain}/about
-- Contact — the founder reads everything: https://${SITE.domain}/contact
+- Enterprise: https://${SITE.domain}/enterprise
+- Government: https://${SITE.domain}/government
+- Partner program: https://${SITE.domain}/partner
 
-## Writing
+## Research
 
-- Essays and field guides: https://${SITE.domain}/writing
-- Field guides (vendor-neutral, with primary sources): https://${SITE.domain}/guides
-- RSS feed: https://${SITE.domain}/writing/feed.xml
+- The research page — writing, the proof standard v0.1, the finding format, the demonstration corpus: https://${SITE.domain}/blog
+- Field guides (vendor-neutral, with primary sources): https://${SITE.domain}/resources
+- RSS feed: https://${SITE.domain}/blog/feed.xml
 
 ## Open source
 

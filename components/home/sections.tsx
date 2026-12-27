@@ -50,7 +50,7 @@ export function StatusStrip() {
             <span className="muted">not roadmap theater.</span>
           </h2>
           <p className="mt-6">
-            <Link href="/status" className="kicker kicker-acid hover:underline underline-offset-4">
+            <Link href="/security" className="kicker kicker-acid hover:underline underline-offset-4">
               Full platform status →
             </Link>
           </p>
@@ -298,7 +298,7 @@ export function LabNotes() {
             Notes <span className="text-[#c5c7cd]">from the lab.</span>
           </h2>
           <Link
-            href="/writing"
+            href="/blog"
             className="btn btn-notch !bg-[var(--color-acid-night)] !text-[var(--color-night)] !border-transparent hover:!bg-white"
           >
             All writing
@@ -326,7 +326,7 @@ export function LabNotes() {
                 each one, and writes the fix.
               </p>
               <Link
-                href="/lab"
+                href="/blog"
                 className="mt-7 kicker text-cream-2 hover:text-acid-night transition-colors inline-flex items-center gap-2 w-fit"
               >
                 Read the model card <ArrowRight className="transition-transform group-hover:translate-x-1" />
@@ -346,7 +346,7 @@ export function LabNotes() {
         <div className="mt-6 grid sm:grid-cols-3 border-t border-nline">
           {cards.map((c, i) => (
             <Reveal key={c.slug} delay={i * 90} className={`border-nline ${i > 0 ? "sm:border-l" : ""}`}>
-              <Link href={`/writing/${c.slug}`} className="group flex flex-col gap-3 p-5 sm:p-6 h-full hover:bg-[rgba(255,255,255,.03)] transition-colors">
+              <Link href={`/blog/${c.slug}`} className="group flex flex-col gap-3 p-5 sm:p-6 h-full hover:bg-[rgba(255,255,255,.03)] transition-colors">
                 <p className="font-mono text-[0.625rem] tracking-[0.1em] uppercase flex items-center gap-2">
                   <Glyph name={c.glyph} size={13} className="text-acid-night shrink-0" />
                   <span className="text-acid-night">{c.kick[0]}</span>
@@ -649,7 +649,7 @@ export function FinalCta() {
           Tell us about your application — we&apos;ll show you what an attacker could reach.
         </p>
         <div className="mt-9 flex flex-wrap justify-center gap-4">
-          <Btn href="/contact" dots className="btn-notch">
+          <Btn href="/demo" dots className="btn-notch">
             Request access
           </Btn>
         </div>

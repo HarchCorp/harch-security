@@ -73,8 +73,8 @@ export default function About() {
             </Reveal>
             <Reveal delay={200}>
               <div className="mt-10 flex flex-wrap gap-4">
-                <Btn href="/writing/the-offensive-turn" dots>Read the founder&apos;s letter</Btn>
-                <Btn href="/contact" variant="ghost">Contact</Btn>
+                <Btn href="/blog/the-offensive-turn" dots>Read the founder&apos;s letter</Btn>
+                <Btn href="/demo" variant="ghost">Contact</Btn>
               </div>
             </Reveal>
           </div>
@@ -140,7 +140,7 @@ export default function About() {
             <p>
               So Harch turned. We were a cryptography-first security company; we are becoming
               an offensive one. The decision, and the reasoning, is in{" "}
-              <Link href="/writing/the-offensive-turn">the founder&apos;s letter</Link>.
+              <Link href="/blog/the-offensive-turn">the founder&apos;s letter</Link>.
             </p>
           </Reveal>
         </div>
@@ -170,7 +170,7 @@ export default function About() {
                   Amine Harchelkorane — founder, Harch Security
                 </span>
                 <Link
-                  href="/writing/the-offensive-turn"
+                  href="/blog/the-offensive-turn"
                   className="font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-[#52525b] font-medium inline-flex items-center gap-2"
                 >
                   Read the letter
@@ -252,7 +252,7 @@ export default function About() {
                 </p>
               </div>
               <div className="flex flex-wrap gap-3 shrink-0">
-                <Btn href="/guides" variant="ghost">Field guides</Btn>
+                <Btn href="/resources" variant="ghost">Field guides</Btn>
                 <Btn href="/security" variant="ghost">Security &amp; trust</Btn>
               </div>
             </div>
@@ -275,8 +275,8 @@ export default function About() {
               </p>
             </div>
             <div className="flex gap-3 shrink-0">
-              <Btn href="/contact" variant="primary">Request access</Btn>
-              <Btn href="/status" variant="ghost">Status</Btn>
+              <Btn href="/demo" variant="primary">Request access</Btn>
+              <Btn href="/security" variant="ghost">Status</Btn>
             </div>
           </div>
         </div>

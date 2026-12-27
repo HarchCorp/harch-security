@@ -219,17 +219,17 @@ if (!order) {
   ],
   related: [
     {
-      href: "/writing/ssrf-the-door-to-your-cloud",
+      href: "/blog/ssrf-the-door-to-your-cloud",
       label: "SSRF: the door that opens onto your cloud",
       note: "The other bug that hides behind a valid request",
     },
     {
-      href: "/writing/dependency-confusion",
+      href: "/blog/dependency-confusion",
       label: "Dependency confusion",
       note: "When trust is resolved by name, not intent",
     },
     {
-      href: "/platform/black-box",
+      href: "/products/black-box-pentest",
       label: "Harch black-box testing",
       note: "How we probe without seeing your source",
     },

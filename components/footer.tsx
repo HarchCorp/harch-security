@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { FOOTER_TREE, SITE } from "@/lib/site";
 import { Lockup, Signal } from "@/components/ui";
 import { Corners } from "@/components/fx/corners";
@@ -55,12 +54,7 @@ function TreeColumn({ dir, leaves }: { dir: string; leaves: Leaf[] }) {
   );
 }
 
-/* Chantier 149 — the console is an application frame, not a page under the
-   site chrome: the marketing footer (and navbar) step aside on /console so
-   the workspace reads as the product itself. */
 export function Footer() {
-  const pathname = usePathname();
-  if (pathname.startsWith("/console")) return null;
   return (
     <footer className="night bg-night text-cream relative overflow-hidden">
       {/* the grid — its own layer, fading out before the wordmark so the
@@ -97,10 +91,10 @@ export function Footer() {
               New essays and field guides from the Harch team, as they publish. No tracking, no noise.
             </p>
             <div className="flex flex-wrap gap-3 lg:justify-end">
-              <Link href="/writing" className="btn btn-ghost">
+              <Link href="/blog" className="btn btn-ghost">
                 Read the writing <span className="btn-arrow" aria-hidden="true">→</span>
               </Link>
-              <a href="/writing/feed.xml" className="btn btn-ghost">
+              <a href="/blog/feed.xml" className="btn btn-ghost">
                 RSS feed
               </a>
             </div>
@@ -165,9 +159,9 @@ export function Footer() {
           <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
             <span>Operated by {SITE.operator}</span>
             <span aria-hidden="true" className="text-nline-2">·</span>
-            <Link href="/legal/privacy" className="hover:text-cream transition-colors">Privacy</Link>
-            <Link href="/legal/terms" className="hover:text-cream transition-colors">Terms</Link>
-            <Link href="/legal/responsible-disclosure" className="hover:text-cream transition-colors">Responsible disclosure</Link>
+            <Link href="/privacy" className="hover:text-cream transition-colors">Privacy</Link>
+            <Link href="/terms" className="hover:text-cream transition-colors">Terms</Link>
+            <Link href="/security" className="hover:text-cream transition-colors">Responsible disclosure</Link>
             <span aria-hidden="true" className="text-nline-2">·</span>
             <span>© {new Date().getFullYear()} {SITE.operator}</span>
           </div>

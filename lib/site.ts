@@ -19,96 +19,75 @@ export const SITE = {
 export type NavLeaf = { label: string; href: string; note?: string };
 export type NavGroup = { label: string; href: string; items?: NavLeaf[] };
 
+/* The header's own grammar, carried from the reference: two triggers
+   (Platform, Solutions) that open the SAME mega-menu panel, and Research —
+   a page of its own, no dropdown. The panel's groups live in
+   components/nav.tsx (MEGA_COLS) because they carry art + context cards
+   that belong to the chrome, not to the data. */
+
 export const NAV: NavGroup[] = [
-  {
-    label: "Platform",
-    href: "/platform",
-    items: [
-      { label: "The console", href: "/console", note: "The operator's workspace — runs, findings, evidence, live" },
-      { label: "Overview", href: "/platform", note: "One platform, four ways in" },
-      { label: "The walkthrough", href: "/demo", note: "Watch one run, end to end" },
-      { label: "The run record", href: "/runs/run-041", note: "One run — the map, the log, the record" },
-      { label: "The engagement desk", href: "/desk", note: "The customer's side — scope, review, export, retest" },
-      { label: "Black-box pentest", href: "/platform/black-box", note: "Your live app, attacked from the outside" },
-      { label: "White-box analysis", href: "/platform/white-box", note: "Your code, read like an attacker" },
-      { label: "Continuous code review", href: "/platform/code-review", note: "Every merge, checked before it ships" },
-      { label: "Cloud attack paths", href: "/platform/cloud", note: "The routes that reach your data" },
-      { label: "Agents & integrations", href: "/platform/agents", note: "Findings land where you fix code" },
-    ],
-  },
-  {
-    label: "Solutions",
-    href: "/solutions",
-    items: [
-      { label: "All solutions", href: "/solutions", note: "Where Harch fits" },
-      { label: "Compare the ways", href: "/compare", note: "Four ways to test, one standard of proof" },
-      { label: "For startups", href: "/solutions/startups", note: "Your first enterprise deal wants a pentest" },
-      { label: "For security teams", href: "/solutions/security-teams", note: "An always-on red team, not a queue" },
-      { label: "For engineering teams", href: "/solutions/engineering-teams", note: "Findings that arrive as code" },
-      { label: "Enterprise", href: "/solutions/enterprise", note: "Nobody can draw the estate anymore" },
-    ],
-  },
-  {
-    /* Research is a page of its own — the reference's own grammar: no
-       dropdown, the link IS the destination (chantier 155) */
-    label: "Research",
-    href: "/lab",
-  },
+  { label: "Platform", href: "/products" },
+  { label: "Solutions", href: "/solutions" },
+  { label: "Research", href: "/blog" },
 ];
 
 /* --------------------------------------------------------------- footer -- */
 
+/* The five tree columns, the reference's own set and order:
+   PRODUCT/ · SOLUTIONS/ · GUIDES/ · COMPANY/ · GET STARTED/ */
+
 export const FOOTER_TREE: { dir: string; leaves: NavLeaf[] }[] = [
   {
-    dir: "PLATFORM/",
+    dir: "PRODUCT/",
     leaves: [
-      { label: "The console", href: "/console" },
-      { label: "Overview", href: "/platform" },
-      { label: "The engagement desk", href: "/desk" },
-      { label: "The run record", href: "/runs/run-041" },
-      { label: "Sample report", href: "/report" },
-      { label: "Black-box pentest", href: "/platform/black-box" },
-      { label: "White-box analysis", href: "/platform/white-box" },
-      { label: "Continuous code review", href: "/platform/code-review" },
-      { label: "Cloud attack paths", href: "/platform/cloud" },
+      { label: "Overview", href: "/products" },
+      { label: "Black-box pentest", href: "/products/black-box-pentest" },
+      { label: "White-box pentest", href: "/products/white-box-pentest" },
+      { label: "PR review", href: "/products/pr-review" },
+      { label: "Cloud security", href: "/products/cloud-security" },
+      { label: "Web app & API pentest", href: "/products/web-app-pentesting" },
+      { label: "@Harch for Slack", href: "/products/agents#agents-slack" },
+      { label: "MCP for agents", href: "/products/agents#agents-yours" },
+      { label: "One-time pentest", href: "/products/pentest" },
     ],
   },
   {
     dir: "SOLUTIONS/",
     leaves: [
       { label: "All solutions", href: "/solutions" },
-      { label: "Compare the ways", href: "/compare" },
-      { label: "For startups", href: "/solutions/startups" },
-      { label: "For security teams", href: "/solutions/security-teams" },
-      { label: "For engineering teams", href: "/solutions/engineering-teams" },
-      { label: "Enterprise", href: "/solutions/enterprise" },
+      { label: "Cloud toxic combinations", href: "/solutions/cloud" },
+      { label: "Web & API pentesting", href: "/solutions/web-app" },
+      { label: "SOC 2 evidence", href: "/solutions/soc-2" },
+      { label: "Pentesting for startups", href: "/solutions/startups" },
     ],
   },
   {
-    dir: "LEARN/",
+    dir: "GUIDES/",
     leaves: [
-      { label: "The lab", href: "/lab" },
-      { label: "Field guides", href: "/guides" },
-      { label: "Writing", href: "/writing" },
-      { label: "How it works", href: "/how-it-works" },
+      { label: "All field guides", href: "/resources" },
+      { label: "AI penetration testing", href: "/resources/ai-penetration-testing" },
+      { label: "Continuous pentesting", href: "/resources/continuous-penetration-testing" },
+      { label: "Code-assisted pentest", href: "/resources/source-code-assisted-pentest" },
+      { label: "Cloud attack paths", href: "/resources/cloud-attack-path-analysis" },
+      { label: "Choosing an AI pentest tool", href: "/resources/choosing-an-ai-pentesting-platform" },
     ],
   },
   {
     dir: "COMPANY/",
     leaves: [
       { label: "About", href: "/about" },
-      { label: "Platform status", href: "/status" },
-      { label: "Security & trust", href: "/security" },
-      { label: "Contact", href: "/contact" },
+      { label: "Enterprise", href: "/enterprise" },
+      { label: "Partners", href: "/partner" },
+      { label: "Research", href: "/blog" },
+      { label: "Trust Center", href: "/security" },
     ],
   },
   {
     dir: "GET STARTED/",
     leaves: [
-      { label: "Request access", href: "/contact" },
-      { label: "Book a walkthrough", href: "/demo" },
-      { label: "Email the founder", href: `mailto:${SITE.email}` },
-      { label: "GitHub", href: SITE.repo, note: "external" },
+      { label: "Start free trial", href: "/demo", note: "pilot" },
+      { label: "Book a demo", href: "/demo" },
+      { label: "Sign in", href: "/demo", note: "console in pilot build" },
     ],
   },
 ];

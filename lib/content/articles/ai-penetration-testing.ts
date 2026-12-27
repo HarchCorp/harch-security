@@ -244,7 +244,7 @@ Content-Type: application/json
     },
     {
       type: "p",
-      text: "The term will get muddier before it gets clearer, because it sells. Your defense is definitional: penetration testing has a published meaning — scoped, authorized, evidence-producing — and a system either performs that activity or it does not. Demand the walkthrough. Count only what reproduces. And when you evaluate vendors, hold us to it too — our [guide to evaluating AI pentesting vendors](/guides/choosing-an-ai-pentest-vendor) was written to be used against us.",
+      text: "The term will get muddier before it gets clearer, because it sells. Your defense is definitional: penetration testing has a published meaning — scoped, authorized, evidence-producing — and a system either performs that activity or it does not. Demand the walkthrough. Count only what reproduces. And when you evaluate vendors, hold us to it too — our [guide to evaluating AI pentesting vendors](/resources/choosing-an-ai-pentesting-platform) was written to be used against us.",
     },
   ],
   sources: [
@@ -285,17 +285,17 @@ Content-Type: application/json
   ],
   related: [
     {
-      href: "/guides/continuous-pentesting",
+      href: "/resources/continuous-penetration-testing",
       label: "Continuous pentesting, proven by retesting",
       note: "The operating model this unlocks",
     },
     {
-      href: "/guides/choosing-an-ai-pentest-vendor",
+      href: "/resources/choosing-an-ai-pentesting-platform",
       label: "How to evaluate an AI pentesting vendor",
       note: "Questions to ask, us included",
     },
     {
-      href: "/platform/black-box",
+      href: "/products/black-box-pentest",
       label: "Black-box pentest",
       note: "How Harch applies this",
     },

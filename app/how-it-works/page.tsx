@@ -198,7 +198,7 @@ export default function HowItWorks() {
               </Reveal>
               <Reveal delay={200}>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <Link href="/contact" className="btn-hero btn-hero-fill">
+                  <Link href="/demo" className="btn-hero btn-hero-fill">
                     Request access
                   </Link>
                 </div>
@@ -268,7 +268,7 @@ export default function HowItWorks() {
           <Reveal delay={240}>
             <p className="mt-5">
               <Link
-                href="/runs/run-041"
+                href="/demo"
                 className="group inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink hover:text-acid-2 transition-colors"
               >
                 Read the run this console summarizes — the whole record
@@ -280,7 +280,7 @@ export default function HowItWorks() {
           <Reveal delay={280}>
             <p className="mt-3">
               <Link
-                href="/desk"
+                href="/demo"
                 className="group inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink hover:text-acid-2 transition-colors"
               >
                 Work it from the customer&apos;s side — the engagement desk

@@ -288,7 +288,7 @@ export function EngagementConsole({ className = "" }: { className?: string }) {
           the same objects the report carries — every row above is a section you can read
         </p>
         <a
-          href="/report#findings"
+          href="/products/pentest#sample-report#findings"
           className="font-mono text-[0.625rem] text-acid-night underline decoration-acid-night/40 underline-offset-4 hover:decoration-acid-night transition-colors"
         >
           open the sample report →

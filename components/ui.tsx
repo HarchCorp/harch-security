@@ -217,7 +217,7 @@ export function StepNum({ n, tone = "paper" }: { n: string; tone?: "paper" | "ni
    one click away. */
 export function HeroPair({
   primary = "Request access",
-  primaryHref = "/contact",
+  primaryHref = "/demo",
   secondary = "See how it works",
   secondaryHref = "/how-it-works",
 }: {
