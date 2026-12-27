@@ -1,0 +1,41 @@
+name: core — the operational kernel
+
+# Chantier 148 — the core's own CI: the operational platform's foundations
+# (scope enforcement, evidence chain, crash recovery, tenancy) must stay
+# proven on every push, not only in the sandbox where they were built.
+# Runs on ubuntu with stock Python — the whole platform (fixture estate
+# included) needs zero external services.
+
+on:
+  push:
+    paths: ["core/**", ".github/workflows/core-ci.yml"]
+  pull_request:
+    paths: ["core/**"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the core
+        working-directory: core
+        run: pip install -e ".[dev]"
+      - name: The full suite (enforcement · chain · recovery · tenancy · API)
+        working-directory: core
+        env:
+          HARCH_PLATFORM_KEY: ci-test-key
+        run: python -m pytest tests -v --tb=short
+      - name: The demo engagement, end to end
+        working-directory: core
+        env:
+          HARCH_PLATFORM_KEY: ci-test-key
+        run: python -m harch_core.cli demo --fresh
+      - name: Verify the store from the bytes
+        working-directory: core
+        env:
+          HARCH_PLATFORM_KEY: ci-test-key
+        run: python -m harch_core.cli verify

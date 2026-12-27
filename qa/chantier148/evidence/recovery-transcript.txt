@@ -1,0 +1,16 @@
+== the crash-recovery demonstration ==
+engagement ENG-0001 · run RUN-0001 · worker: a real subprocess
+worker committed 3 steps — killing it with SIGKILL mid-run
+worker process 22205 is dead. No cleanup ran. Committed state:
+  journal chain re-verifies: True
+  run status: running (orphaned — lease still alive)
+waiting for the lease to expire (the supervisor's honest window)…
+supervisor marked: ['RUN-0001']
+recovery: [{'run': 'RUN-0001', 'status': 'completed'}]
+journal: 11 keys · exactly one row per step: True
+events include stalled/resumed: True / True
+evidence chain: 6 entries · verifies: True
+  finding FND-001 [info] Server banner discloses estate version
+  finding FND-002 [medium] Broken object-level authorization on /api/orders/{id}
+  finding FND-003 [low] Query input reflected unencoded in /api/search
+== a real process died; the platform continued ==

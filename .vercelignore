@@ -26,5 +26,9 @@
 /qa
 /scripts
 
+# harch-core (chantier 148) — the operational platform is a deployable Python
+# service of its own, never part of the Next.js build
+/core
+
 # state files (100+ KB of internal history)
 /*.md

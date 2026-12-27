@@ -30,12 +30,13 @@ const TRACKS: {
     tone: "ok",
     note: "Under active development — exists as working code, not slideware.",
     items: [
-      ["Attack engine", "The offensive core for live web apps and APIs: walk flows, tamper inputs, chain findings. Recon → attack → chain, in the harness.", "probe"],
-      ["Proof format", "The finding object as we intend it to ship: replayable requests, impact in plain words, origin file:line, suggested fix, retest plan.", "key"],
-      ["Scope enforcement harness", "Authorized targets checked in code on every probe; rate ceilings and kill switches on every run.", "scope"],
-      ["This site, open source", "The site you are reading — design, copy, code, and the Meridian demonstration corpus every illustrative number traces to — lives in public at github.com/HarchCorp/harch-security.", "git"],
+      ["The operational core", "The engine behind the product: engagements with scope as hashed, sealed contracts; deny-by-default scope enforcement on every action; persistent run journals with crash recovery (a killed worker resumes from its journal); a hash-chained, tamper-evident evidence record; the finding lifecycle with retest and regression; tenant-scoped access. Real Python, in core/ of the public repo, tested by its own CI — including a kill -9 recovery test and evidence-tamper detection. Not yet customer-facing, and never claimed to be.", "lock"],
+      ["Attack engine", "The offensive core for live web apps and APIs: walk flows, tamper inputs, chain findings. Recon → attack → chain, in the harness. The reference loop now runs for real in the core against the owned local estate — a reference implementation, not the autonomous engine yet.", "probe"],
+      ["Proof format", "The finding object as we intend it to ship: replayable requests, impact in plain words, origin file:line, suggested fix, retest plan. The core files findings with evidence hashes and computed CVSS vectors from its own runs.", "key"],
+      ["Scope enforcement harness", "Authorized targets, rate ceilings, testing windows and kill switches checked in code on every single action — deny-by-default, every denial recorded as a boundary event on a hash-chained record. Working in the core, proven by a test matrix per rule.", "scope"],
+      ["This site, open source", "The site you are reading — design, copy, code, and the Meridian demonstration corpus every illustrative number traces to — lives in public at github.com/HarchCorp/harch-security, alongside the operational core in the same repository.", "git"],
       ["The proof standard, published", "The six-clause standard every finding is held to — versioned, public, pre-pilot — published at the lab.", "vault"],
-      ["The engagement desk, demonstrated", "The complete customer workflow as a working reference implementation — scope, attestation, live follow, review, evidence, exports, retest — with export generators that run in your browser from the public corpus.", "scope"],
+      ["The engagement desk, demonstrated", "The complete customer workflow as a working reference implementation — scope, attestation, live follow, review, evidence, exports, retest — with export generators that run in your browser from the public corpus. The same workflows now exist as tested core code (engagement lifecycle, exports, attestation) on the lab engagement; the desk itself still renders the public corpus, not a customer's.", "scope"],
     ],
   },
   {
@@ -67,6 +68,7 @@ const TRACKS: {
 const CHANGELOG: [string, string][] = [
   ["2026-12-22", "The offensive turn announced — Harch becomes an autonomous offensive security company. The founder's letter explains the reasoning."],
   ["2026-12-25", "Site v2 ships open source: new platform, new positioning, honest status page. Old post-quantum site retired with gratitude."],
+  ["2026-12-27", "The operational core lands open source: engagements with sealed scope contracts, per-action deny-by-default enforcement, durable runs that survive a killed worker, a hash-chained evidence record with tamper detection, the finding lifecycle, and tenant-scoped access — real code, its own test suite and CI, in core/ of the public repo."],
   ["2027 — early", "Pilot cohort 01 opens. Pilot terms are scoped directly with the founder; there is no self-serve flow yet, and we won't pretend otherwise."],
 ];
 

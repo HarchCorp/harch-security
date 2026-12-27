@@ -1,0 +1,72 @@
+............................................................             [100%]
+=============================== warnings summary ===============================
+tests/test_api_integration.py::test_full_engagement_over_http
+  /home/z/.venv/lib/python3.12/site-packages/websockets/legacy/__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions
+    warnings.warn(  # deprecated in 14.0 - 2024-11-09
+
+tests/test_api_integration.py::test_full_engagement_over_http
+  /home/z/.venv/lib/python3.12/site-packages/uvicorn/protocols/websockets/websockets_impl.py:17: DeprecationWarning: websockets.server.WebSocketServerProtocol is deprecated
+    from websockets.server import WebSocketServerProtocol
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+PASSED tests/test_api_integration.py::test_full_engagement_over_http
+PASSED tests/test_api_integration.py::test_kill_switch_over_http
+PASSED tests/test_api_integration.py::test_the_openapi_contract_is_captured
+PASSED tests/test_canonical.py::test_canonical_json_is_deterministic_regardless_of_key_order
+PASSED tests/test_canonical.py::test_canonical_json_compact_separators
+PASSED tests/test_canonical.py::test_sha256_of_same_object_is_stable
+PASSED tests/test_canonical.py::test_distinct_objects_hash_distinctly
+PASSED tests/test_canonical.py::test_hmac_is_keyed_and_reproducible
+PASSED tests/test_canonical.py::test_genesis_is_sixty_four_zeros
+PASSED tests/test_evidence_chain.py::test_filing_and_verification
+PASSED tests/test_evidence_chain.py::test_same_blob_dedupes_content_new_entry
+PASSED tests/test_evidence_chain.py::test_tamper_attack_mutated_blob
+PASSED tests/test_evidence_chain.py::test_tamper_attack_deleted_entry
+PASSED tests/test_evidence_chain.py::test_tamper_attack_reordered_entries
+PASSED tests/test_evidence_chain.py::test_tamper_attack_forged_entry_hash
+PASSED tests/test_evidence_chain.py::test_credentials_are_redacted_at_capture_time
+PASSED tests/test_evidence_chain.py::test_run_journal_is_hash_chained_and_tamper_detected
+PASSED tests/test_evidence_chain.py::test_journal_idempotency_returns_existing_row
+PASSED tests/test_exports.py::test_package_json_evidence_resolves_in_the_store
+PASSED tests/test_exports.py::test_csv_is_the_queue_import_shape
+PASSED tests/test_exports.py::test_md_index_agrees_with_the_json
+PASSED tests/test_exports.py::test_authorized_blob_never_contains_the_bearer_token
+PASSED tests/test_recovery.py::test_kill9_then_recover_completes_with_exactly_once_journal
+PASSED tests/test_recovery.py::test_kill9_left_no_corruption_before_recovery
+PASSED tests/test_run_orchestration.py::test_full_run_enforcement_journal_and_findings
+PASSED tests/test_run_orchestration.py::test_attestation_counts_and_seals_from_the_record
+PASSED tests/test_run_orchestration.py::test_kill_switch_stops_at_action_boundary
+PASSED tests/test_run_orchestration.py::test_rate_ceiling_is_a_real_control
+PASSED tests/test_run_orchestration.py::test_retest_pass_closes_the_finding
+PASSED tests/test_run_orchestration.py::test_retest_fail_keeps_it_open
+PASSED tests/test_run_orchestration.py::test_regression_detected_by_a_later_run
+PASSED tests/test_run_orchestration.py::test_challenge_flow_records_the_reason_in_writing
+PASSED tests/test_run_orchestration.py::test_scope_versioning_is_append_only
+PASSED tests/test_scope_enforcement.py::test_in_scope_action_is_allowed
+PASSED tests/test_scope_enforcement.py::test_deny_by_default_unauthorized_engagement
+PASSED tests/test_scope_enforcement.py::test_deny_by_default_closed_engagement
+PASSED tests/test_scope_enforcement.py::test_kill_switch_stops_every_action
+PASSED tests/test_scope_enforcement.py::test_testing_window_closed
+PASSED tests/test_scope_enforcement.py::test_testing_window_day
+PASSED tests/test_scope_enforcement.py::test_host_not_in_targets
+PASSED tests/test_scope_enforcement.py::test_host_explicitly_excluded
+PASSED tests/test_scope_enforcement.py::test_port_must_match
+PASSED tests/test_scope_enforcement.py::test_path_excluded_admin
+PASSED tests/test_scope_enforcement.py::test_path_prefix_is_not_naive_startswith
+PASSED tests/test_scope_enforcement.py::test_path_not_under_any_prefix
+PASSED tests/test_scope_enforcement.py::test_method_not_authorized
+PASSED tests/test_scope_enforcement.py::test_method_excluded_delete
+PASSED tests/test_scope_enforcement.py::test_rate_ceiling_enforced_per_action
+PASSED tests/test_scope_enforcement.py::test_denials_are_free_rate_is_spent_only_by_authorized_traffic
+PASSED tests/test_scope_enforcement.py::test_decision_is_deterministic_and_hashes_the_scope
+PASSED tests/test_scope_enforcement.py::test_evaluation_order_engagement_before_window
+PASSED tests/test_scope_enforcement.py::test_evaluation_order_kill_before_host
+PASSED tests/test_tenancy.py::test_customer_reads_own_engagement_only
+PASSED tests/test_tenancy.py::test_customer_lists_only_own_findings
+PASSED tests/test_tenancy.py::test_cross_tenant_export_is_refused
+PASSED tests/test_tenancy.py::test_cross_tenant_attestation_is_refused
+PASSED tests/test_tenancy.py::test_cross_tenant_evidence_verify_is_refused
+PASSED tests/test_tenancy.py::test_missing_permission_is_refused
+PASSED tests/test_tenancy.py::test_revoked_token_is_dead
+PASSED tests/test_tenancy.py::test_no_token_and_garbage_token_are_refused

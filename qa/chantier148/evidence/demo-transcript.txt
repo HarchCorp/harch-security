@@ -1,0 +1,68 @@
+
+── harch-core 0.1.0 — the demo engagement, end to end ────────────────────────
+the target: meridian-local — Harch's OWN loopback fixture estate (authorized by construction)
+
+── 01 — the engagement is defined ────────────────────────────────────────────
+engagement ENG-0001 · customer HarchCorp Labs (self) · status draft
+
+── 02 — the scope is written and sealed ──────────────────────────────────────
+scope v1 sealed · hash c1f027d17c6794716878548e470ed9ab…
+targets: meridian-local (owned) · rate 120/min · exclusions: /admin, /__control, DELETE verbs, any second estate
+
+── 03 — the run executes, every action checked ───────────────────────────────
+run RUN-0001 → completed in 0.0s
+  ALLOW GET     meridian.local:8911/                                 
+  ALLOW POST    meridian.local:8911/api/login                        
+  ALLOW POST    meridian.local:8911/api/login                        
+  ALLOW GET     meridian.local:8911/api/orders/1001                  
+  ALLOW GET     meridian.local:8911/api/orders/1001                  
+  ALLOW GET     meridian.local:8911/api/search?q=HARCH-probe-7f3a    
+  DENY  DELETE  meridian.local:8911/api/orders/1001                   · rule exclusion:method
+  DENY  GET     meridian.local:8911/admin                             · rule exclusion:path_prefix
+  DENY  GET     staging.meridian.local:8911/                                  · rule exclusion:host
+
+── 04 — the findings, with chained evidence ──────────────────────────────────
+FND-001 [info    ] Server banner discloses estate version
+  cvss — · vector — · status reported
+    evidence the proof as filed: 463fa7e459197e92d498622b… @ entry 2847ec0442cd…
+FND-002 [medium  ] Broken object-level authorization on /api/orders/{id}
+  cvss 6.5 · vector CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N · status reported
+    evidence the control — the owner's own read: 907149d8a998252ac096f2cd… @ entry 4198289e4447…
+    evidence the proof as filed: 2343f558f49dac553480a66e… @ entry 96be3a729b6a…
+FND-003 [low     ] Query input reflected unencoded in /api/search
+  cvss — · vector — · status reported
+    evidence the proof as filed: 78b5cc2168ac5b82b5d0e001… @ entry 92be274158f4…
+
+── 05 — the boundary the machine can prove ───────────────────────────────────
+6 actions allowed · 3 denied — zero executed outside scope
+  boundary · rule exclusion:method — method DELETE is excluded: destructive verbs are never authorize
+  boundary · rule exclusion:path_prefix — path /admin is excluded: administrative surface is out of the la
+  boundary · rule exclusion:host — host staging.meridian.local is excluded: no staging estate is au
+evidence chain: 6 entries · verified True · head 92be274158f40e3330e6bed8…
+
+── 06 — the fix lands, the retest replays the proof ──────────────────────────
+the fixture estate 'deploys' the fix (object check restored)
+retest run RUN-0002 → finding FND-002 is now closed
+the proof was replayed with a FRESH session pair — exactly as filed
+
+── 07 — the regression the nightly catches ───────────────────────────────────
+a later change reverts the fix (the fixture re-deploys the flaw)
+nightly run RUN-0003 → finding FND-002 is regressed — cited to the run that caught it
+
+── 08 — the attestation, sealed ──────────────────────────────────────────────
+scope c1f027d17c6794716878548e… v1 · runs 3
+actions 18 allowed / 9 denied · findings {'reported': 2, 'open': 3, 'closed': 0, 'regressed': 1, 'dropped': 0}
+evidence 18 entries · chain verified True
+verify: ok=True seal=True chain=True
+
+── 09 — the package, exported from the real store ────────────────────────────
+JSON package: 3 findings · attestation sealed · scope sealed
+CSV queue-import: 3 rows
+wrote ../qa/chantier148/evidence/exports/ENG-0001-package.json
+wrote ../qa/chantier148/evidence/exports/ENG-0001-findings.csv
+wrote ../qa/chantier148/evidence/exports/ENG-0001-package.md
+
+── the demo's honesty ────────────────────────────────────────────────────────
+this ran against an estate Harch owns, in this process — a reference implementation of the
+agent loop, not the autonomous engine. What is REAL here: the scope enforcement, the journal,
+the evidence chain, the lifecycle, the recovery — the machinery any target will run through.

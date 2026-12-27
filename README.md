@@ -6,6 +6,19 @@
 
 ## What this repository contains
 
+- **`core/`** — the operational core (chantier 148): the engine behind the demonstrated product —
+  engagements with hashed, sealed scope contracts; deny-by-default scope enforcement checked on
+  every action (targets, exclusions, rate ceiling, testing window, kill switch); durable runs on
+  an append-only, hash-chained journal with idempotent replay and crash recovery (a killed worker
+  resumes from its journal); content-addressed evidence on a tamper-evident hash chain with a
+  byte-level verifier; the finding lifecycle (candidate → reported → challenged → retest → closed →
+  regression); tenant-scoped access with hashed tokens; a `/v1` HTTP API (the contract the
+  engagement desk will be wired to) and the `harchctl` CLI. Python, its own test suite (60 tests,
+  including a real SIGKILL crash-recovery test and database-level tamper-detection attacks) and
+  its own CI. The only target in-tree is the owned loopback fixture estate
+  (`harch_core/fixtures/meridian_local.py`) — attacking it is authorized by construction.
+  Run: `cd core && pip install -e ".[dev]" && python -m pytest tests -q`, then
+  `python -m harch_core.cli demo` for the full story end to end.
 - **`app/` + `components/` + `lib/`** — the harchsecurity.tech website: a Next.js 16 (App Router,
   TypeScript, Tailwind CSS v4) application. Marketing pages, guides, essays, the lead intake API
   and the SEO infrastructure (sitemap, robots, RSS, JSON-LD, dynamic OG images) all live here.
@@ -30,6 +43,12 @@ The site describes a platform in development: status chips mark what is **in the
 (cohort 01, early 2027) and **planned**. No invented customers, benchmarks, certifications or
 integrations. All product mocks are labeled illustrative (Meridian is a fictional target).
 `/status` is the source of truth for the state of the build.
+
+The operational core (`core/`) is real working code with its own tests and CI — but it is not
+deployed and not customer-facing, and nothing on the site implies otherwise. The demonstrated
+product (run record, engagement desk, report reader) still renders the public Meridian corpus;
+the core runs its own lab engagement against the owned fixture estate only. The reference agent
+in the core is a reference implementation, not the autonomous offensive engine.
 
 ## Deployment
 

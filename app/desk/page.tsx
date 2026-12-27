@@ -121,8 +121,8 @@ export default function DeskPage() {
                 </div>
                 <ul className="px-5 py-4 divide-y divide-hairline/60">
                   {[
-                    "This desk wired to a real engagement: your scope signed in the platform, your nightly runs streaming into the follow, your findings in the queue.",
-                    "The exports carrying real engagement data; the attestation letter exported signed, for your auditors; scoped share links with expiry.",
+                    "This desk wired to a real engagement: your scope signed in the platform, your nightly runs streaming into the follow, your findings in the queue. The engine for that — engagements, scope enforcement, run journals, evidence chain — is built and tested in the repository’s operational core (core/); the wiring from this page to a real customer’s store is the pilot’s work.",
+                    "The exports carrying real engagement data; the attestation letter exported signed, for your auditors; scoped share links with expiry. The core already generates the package (JSON, CSV, MD) and the sealed attestation artifact from its own store — for its lab engagement; carrying a customer’s data is cohort 01’s.",
                     "Integrations into the trackers your team already runs (Jira, ServiceNow) — the CSV already speaks the import shape.",
                     "No customer has used this desk. No engagement has run through it. The pilot cohort is where that stops being true — and until then, this column stays here.",
                   ].map((t) => (
@@ -140,7 +140,11 @@ export default function DeskPage() {
               yet run for customers is claiming capability it cannot back. This desk shows the design
               working end to end on the demonstration corpus — and says, in plain words, which parts of
               the experience are engineering you can verify today and which are the pilot&apos;s to
-              earn.
+              earn. One line further: the machinery underneath this workflow — enforced scope, the run
+              journal with crash recovery, the hash-chained evidence, the finding lifecycle, tenant
+              access — now exists as tested, open-source code in the repository&apos;s
+              {' '}<a href="/status" className="text-ink underline decoration-hairline underline-offset-4 hover:text-accent-2 transition-colors">operational core</a>;
+              what it does not have yet is a customer.
             </p>
           </Reveal>
         </div>

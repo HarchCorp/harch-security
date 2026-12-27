@@ -1,0 +1,9 @@
+
+── engagement ENG-0001 — HarchCorp Labs (self) ───────────────────────────────
+evidence chain: 18 entries · ok True
+attestation: seal True · chain True · ok True
+  scope c1f027d17c6794716878548e… · 18 evidence entries · head 74864ba72460e50ab5dcf801…
+  run RUN-0001 journal: ok True
+  run RUN-0002 journal: ok True
+  run RUN-0003 journal: ok True
+verify: the whole store re-checked from the bytes

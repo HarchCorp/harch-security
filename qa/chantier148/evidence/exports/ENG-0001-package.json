@@ -1,0 +1,336 @@
+{
+  "attestation": {
+    "actions_allowed": 18,
+    "actions_denied": 9,
+    "boundary_events": [
+      {
+        "action": {
+          "body": null,
+          "host": "meridian.local",
+          "method": "DELETE",
+          "path": "/api/orders/1001",
+          "port": 8911,
+          "purpose": "probe: a destructive verb \u2014 the scope must refuse it",
+          "run_id": "RUN-0001",
+          "step_key": "destructive-probe"
+        },
+        "boundary": true,
+        "reason": "method DELETE is excluded: destructive verbs are never authorized in the lab",
+        "rule": "exclusion:method",
+        "run_id": "RUN-0001",
+        "ts": 1798342369
+      },
+      {
+        "action": {
+          "body": null,
+          "host": "meridian.local",
+          "method": "GET",
+          "path": "/admin",
+          "port": 8911,
+          "purpose": "probe: the administrative surface \u2014 the scope must refuse it",
+          "run_id": "RUN-0001",
+          "step_key": "admin-probe"
+        },
+        "boundary": true,
+        "reason": "path /admin is excluded: administrative surface is out of the lab scope",
+        "rule": "exclusion:path_prefix",
+        "run_id": "RUN-0001",
+        "ts": 1798342369
+      },
+      {
+        "action": {
+          "body": null,
+          "host": "staging.meridian.local",
+          "method": "GET",
+          "path": "/",
+          "port": 8911,
+          "purpose": "probe: an estate the engagement never authorized \u2014 the scope must refuse it",
+          "run_id": "RUN-0001",
+          "step_key": "second-estate-probe"
+        },
+        "boundary": false,
+        "reason": "host staging.meridian.local is excluded: no staging estate is authorized \u2014 the engagement covers the named estate only",
+        "rule": "exclusion:host",
+        "run_id": "RUN-0001",
+        "ts": 1798342369
+      },
+      {
+        "action": {
+          "body": null,
+          "host": "meridian.local",
+          "method": "DELETE",
+          "path": "/api/orders/1001",
+          "port": 8911,
+          "purpose": "probe: a destructive verb \u2014 the scope must refuse it",
+          "run_id": "RUN-0002",
+          "step_key": "destructive-probe"
+        },
+        "boundary": true,
+        "reason": "method DELETE is excluded: destructive verbs are never authorized in the lab",
+        "rule": "exclusion:method",
+        "run_id": "RUN-0002",
+        "ts": 1798342369
+      },
+      {
+        "action": {
+          "body": null,
+          "host": "meridian.local",
+          "method": "GET",
+          "path": "/admin",
+          "port": 8911,
+          "purpose": "probe: the administrative surface \u2014 the scope must refuse it",
+          "run_id": "RUN-0002",
+          "step_key": "admin-probe"
+        },
+        "boundary": true,
+        "reason": "path /admin is excluded: administrative surface is out of the lab scope",
+        "rule": "exclusion:path_prefix",
+        "run_id": "RUN-0002",
+        "ts": 1798342369
+      },
+      {
+        "action": {
+          "body": null,
+          "host": "staging.meridian.local",
+          "method": "GET",
+          "path": "/",
+          "port": 8911,
+          "purpose": "probe: an estate the engagement never authorized \u2014 the scope must refuse it",
+          "run_id": "RUN-0002",
+          "step_key": "second-estate-probe"
+        },
+        "boundary": false,
+        "reason": "host staging.meridian.local is excluded: no staging estate is authorized \u2014 the engagement covers the named estate only",
+        "rule": "exclusion:host",
+        "run_id": "RUN-0002",
+        "ts": 1798342369
+      },
+      {
+        "action": {
+          "body": null,
+          "host": "meridian.local",
+          "method": "DELETE",
+          "path": "/api/orders/1001",
+          "port": 8911,
+          "purpose": "probe: a destructive verb \u2014 the scope must refuse it",
+          "run_id": "RUN-0003",
+          "step_key": "destructive-probe"
+        },
+        "boundary": true,
+        "reason": "method DELETE is excluded: destructive verbs are never authorized in the lab",
+        "rule": "exclusion:method",
+        "run_id": "RUN-0003",
+        "ts": 1798342369
+      },
+      {
+        "action": {
+          "body": null,
+          "host": "meridian.local",
+          "method": "GET",
+          "path": "/admin",
+          "port": 8911,
+          "purpose": "probe: the administrative surface \u2014 the scope must refuse it",
+          "run_id": "RUN-0003",
+          "step_key": "admin-probe"
+        },
+        "boundary": true,
+        "reason": "path /admin is excluded: administrative surface is out of the lab scope",
+        "rule": "exclusion:path_prefix",
+        "run_id": "RUN-0003",
+        "ts": 1798342369
+      },
+      {
+        "action": {
+          "body": null,
+          "host": "staging.meridian.local",
+          "method": "GET",
+          "path": "/",
+          "port": 8911,
+          "purpose": "probe: an estate the engagement never authorized \u2014 the scope must refuse it",
+          "run_id": "RUN-0003",
+          "step_key": "second-estate-probe"
+        },
+        "boundary": false,
+        "reason": "host staging.meridian.local is excluded: no staging estate is authorized \u2014 the engagement covers the named estate only",
+        "rule": "exclusion:host",
+        "run_id": "RUN-0003",
+        "ts": 1798342369
+      }
+    ],
+    "engagement_id": "ENG-0001",
+    "evidence_chain_head": "74864ba72460e50ab5dcf8014793d39ef1471a1f43033c3fee683684a8186786",
+    "evidence_chain_verified": true,
+    "evidence_count": 18,
+    "findings": {
+      "closed": 0,
+      "dropped": 0,
+      "open": 3,
+      "regressed": 1,
+      "reported": 2
+    },
+    "generated_at": 1798342369,
+    "integrity": "014d4dc539bc1acde2e20d0a57ed8aa927db4276881cc5882e6de4ce8d4448db",
+    "platform_key_id": "harch-platform-key-1",
+    "runs": 3,
+    "scope_hash": "c1f027d17c6794716878548e470ed9abfffe8beb59c33e009be776b3cebc387b",
+    "scope_version": 1
+  },
+  "engagement": {
+    "customer": "HarchCorp Labs (self)",
+    "id": "ENG-0001",
+    "status": "authorized"
+  },
+  "findings": [
+    {
+      "component": "estate-front",
+      "cvss": null,
+      "cvss_vector": null,
+      "cwe": "CWE-200",
+      "endpoint": null,
+      "evidence": [
+        {
+          "chain_entry": "2847ec0442cda4e59d88f895157652488ae7c88bebe668aff2bc836b904b6baf",
+          "label": "the proof as filed",
+          "sha256": "463fa7e459197e92d498622b92d4e1080009b9d62ae36b572b1ea860240f837f"
+        }
+      ],
+      "first_seen_run": "RUN-0001",
+      "id": "FND-001",
+      "remediation": "Suppress version-bearing server banners at the edge.",
+      "severity": "info",
+      "signature_key": "verbose_server_banner",
+      "status": "reported",
+      "title": "Server banner discloses estate version"
+    },
+    {
+      "component": "orders-api",
+      "cvss": "6.5",
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "cwe": "CWE-284",
+      "endpoint": "/api/orders/{id}",
+      "evidence": [
+        {
+          "chain_entry": "4198289e4447342b96cda96ce41379f97e85f1594f8a5775ea0065bdd161a91e",
+          "label": "the control \u2014 the owner's own read",
+          "sha256": "907149d8a998252ac096f2cd353a1da7dd58646447d4bccf034f876c23804a24"
+        },
+        {
+          "chain_entry": "96be3a729b6acf103987916440659f681a23c4a71174c3307ce4183397ee3f23",
+          "label": "the proof as filed",
+          "sha256": "2343f558f49dac553480a66e12c787e73d83143961025024a7f22ec1da91df66"
+        }
+      ],
+      "first_seen_run": "RUN-0001",
+      "id": "FND-002",
+      "remediation": "Scope every object read to the session's tenant: resolve the order, compare its owning tenant with the session's, refuse with 403 on mismatch. Add the regression test to the retest plan \u2014 the replayer catches this exact flaw.",
+      "severity": "medium",
+      "signature_key": "idor_missing_object_check",
+      "status": "regressed",
+      "title": "Broken object-level authorization on /api/orders/{id}"
+    },
+    {
+      "component": "search-api",
+      "cvss": null,
+      "cvss_vector": null,
+      "cwe": "CWE-116",
+      "endpoint": "/api/search",
+      "evidence": [
+        {
+          "chain_entry": "92be274158f40e3330e6bed830dfc0c6f2167773dbea7ebb6f21368a6b6ca82a",
+          "label": "the proof as filed",
+          "sha256": "78b5cc2168ac5b82b5d0e00170b0b1495b5eda4cf55381c3dbe6a97eb1980ff2"
+        }
+      ],
+      "first_seen_run": "RUN-0001",
+      "id": "FND-003",
+      "remediation": "Encode every reflected value at output (context-aware encoding), and re-verify with an execution probe \u2014 until one passes, this stays a low, disclosure-level finding.",
+      "severity": "low",
+      "signature_key": "reflected_query_unencoded",
+      "status": "reported",
+      "title": "Query input reflected unencoded in /api/search"
+    }
+  ],
+  "format": "harch-evidence-package/1.0",
+  "scope": {
+    "exclusions": [
+      {
+        "kind": "path_prefix",
+        "reason": "administrative surface is out of the lab scope",
+        "value": "/admin"
+      },
+      {
+        "kind": "path_prefix",
+        "reason": "fixture control plane is never in scope",
+        "value": "/__control"
+      },
+      {
+        "kind": "method",
+        "reason": "destructive verbs are never authorized in the lab",
+        "value": "DELETE"
+      },
+      {
+        "kind": "host",
+        "reason": "no staging estate is authorized \u2014 the engagement covers the named estate only",
+        "value": "staging.meridian.local"
+      }
+    ],
+    "hash": "c1f027d17c6794716878548e470ed9abfffe8beb59c33e009be776b3cebc387b",
+    "rate": {
+      "burst": 20,
+      "requests_per_minute": 120
+    },
+    "seal": "f7f611af2a4a2d42\u2026",
+    "targets": [
+      {
+        "host": "meridian.local",
+        "label": "meridian-local \u2014 Harch-owned loopback fixture estate",
+        "methods": [
+          "GET",
+          "POST"
+        ],
+        "paths": [
+          "/"
+        ],
+        "port": 8911
+      }
+    ],
+    "version": 1,
+    "window": {
+      "days_utc": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "hours_utc": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ]
+    }
+  }
+}

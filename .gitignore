@@ -72,7 +72,10 @@ site/src/harch/assets/.footage-cache/
 
 # Harch CryptoMap lab — generated fixtures are never committed
 cryptomap/lab/out/
-core
+
+# harch-core (chantier 148) — the operational store, keys and exports are
+# runtime state; the code is tracked, its data never is
+core/var/
 .gnupg/
 .footage-cache/
 

@@ -1,0 +1,4 @@
+id,title,severity,cvss,cwe,status,endpoint,component
+FND-001,Server banner discloses estate version,info,,CWE-200,reported,,estate-front
+FND-002,Broken object-level authorization on /api/orders/{id},medium,6.5,CWE-284,regressed,/api/orders/{id},orders-api
+FND-003,Query input reflected unencoded in /api/search,low,,CWE-116,reported,/api/search,search-api
