@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Strong monochrome discipline: consistent hairlines, mono labels, clear module hierarchy (sidebar → stat cards → chain → evidence list). Legibility is good; severity color-coding (green/red dots, orange HIGH/CRITICAL) is restrained and effective. Defects: chain-of-custody block hashes (\"AI-DETECTED\"/\"AVAILABLE\") are illegibly tiny and crowded; the \"origin\" label shows a stray glyph (\"origï/origir\"). The block chain row sits visually detached from its \"VERIFY\" affordance. Evidence rows are clear, but the entire row should be the hit target, not just \"READ\" — chevrons suggest expandability with unclear hover indication. Stat cards' text alignment is inconsistent (some centered, some left). Filter pills have good hit targets. Discipline table alignment is excellent. VERDICT: 7/10",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798349343,
+  "id": "202612271328576819304f72284bb4",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612271328576819304f72284bb4",
+  "usage": {
+    "completion_tokens": 180,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 3116,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3296
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Node sizing is uniform and adequate; all four boxes get equal weight, though THE DOOR could be de-emphasized since auth isn't the finding. Connectors are clean line-arrow pairs, evenly spaced, but purely linear — no branching or loop-back, so SVG is arguably overkill for a 4-step chain. Hierarchy matches the chain cards 1:1 (DOOR/KEY/REACH/CLOSE), which aids mapping, but it's fully redundant: the cards add the only real content (endpoint, tenant detail). Graph without hover states shown is decorative. Tighten by inlining detail into nodes or dropping one layer.\n\nVERDICT: 6/10",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798350394,
+  "id": "2026122713462959aced8dceef4385",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026122713462959aced8dceef4385",
+  "usage": {
+    "completion_tokens": 140,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2632,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2772
+  }
+}
