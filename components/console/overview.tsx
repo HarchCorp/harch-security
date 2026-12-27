@@ -33,17 +33,16 @@ function TonightFeed() {
         <span className="font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-cream-3">{TONIGHT.stamp}</span>
       </div>
       <div className="px-4 py-3 space-y-2" aria-live="off">
-        {TONIGHT.lines.slice(0, n).map((l, i) => (
-          <p key={i} className="font-mono text-[0.7188rem] leading-[1.5] text-cream-2 h-rise-sm" style={{ ["--d" as string]: "0ms" }}>
-            <span className="text-cream-3 mr-2">{String(i + 1).padStart(2, "0")}</span>
-            {l}
-          </p>
-        ))}
-        {n < TONIGHT.lines.length && ok ? (
-          <p className="font-mono text-[0.7188rem] text-cream-3">
-            <span className="caret" aria-hidden="true" />
-          </p>
-        ) : null}
+        {TONIGHT.lines.slice(0, n).map((l, i) => {
+          const last = i === n - 1;
+          return (
+            <p key={i} className="font-mono text-[0.7188rem] leading-[1.5] text-cream-2 h-rise-sm" style={{ ["--d" as string]: "0ms" }}>
+              <span className="text-cream-3 mr-2">{String(i + 1).padStart(2, "0")}</span>
+              {l}
+              {last && n < TONIGHT.lines.length && ok ? <span className="caret ml-1.5" aria-hidden="true" /> : null}
+            </p>
+          );
+        })}
       </div>
     </div>
   );

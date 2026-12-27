@@ -8,7 +8,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Corners } from "@/components/fx/corners";
-import { useTypewriter, useMotionOK } from "@/components/fx/typewriter";
+import { useTypewriter, useMotionOK, useInView } from "@/components/fx/typewriter";
 import { CountUp } from "@/components/fx/count-up";
 
 const AGENT_LOG = [
@@ -209,11 +209,14 @@ function RunLog({ motionOK }: { motionOK: boolean }) {
 
 export function ConsoleApp({ compact = false, hero = false }: { compact?: boolean; hero?: boolean }) {
   const motionOK = useMotionOK();
-  const typed = useTypewriter(AGENT_LOG, motionOK);
+  /* chantier 150 — the hero console types only while it is on screen */
+  const hostRef = useRef<HTMLDivElement | null>(null);
+  const inView = useInView(hostRef);
+  const typed = useTypewriter(AGENT_LOG, motionOK && inView);
   const [showMore, setShowMore] = useState(false);
 
   return (
-    <div className="relative">
+    <div ref={hostRef} className="relative">
       {/* ---------------------------------------------------- the window
           chantier 142 (B1-03): the chrome grammar — a translucent hairline
           seam (white at 10%) instead of the hard nline, the 3-step night

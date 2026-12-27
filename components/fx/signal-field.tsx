@@ -46,7 +46,6 @@ export function SignalField({ className = "", tone = "paper" }: { className?: st
     let raf = 0;
     let last = 0;
     let alive = true;
-    let visible = true;
     const live: Live[] = [];
 
     const crestY = (w: Wave, x: number, t: number) => {
@@ -127,41 +126,55 @@ export function SignalField({ className = "", tone = "paper" }: { className?: st
 
     const loop = (t: number) => {
       if (!alive) return;
-      if (visible && t - last > 33) {
+      if (t - last > 33) {
         last = t;
         draw(t);
       }
       raf = requestAnimationFrame(loop);
+    };
+    /* chantier 150 — the loop is scheduled only while the field is on
+       screen and the tab is front; offscreen it stops consuming frames
+       entirely (the old loop kept waking the CPU ~60×/s to skip work). */
+    const arm = () => {
+      if (!alive || raf) return;
+      raf = requestAnimationFrame(loop);
+    };
+    const disarm = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
     };
 
     resize();
     const ro = new ResizeObserver(resize);
     if (cvs.parentElement) ro.observe(cvs.parentElement);
 
-    let io: IntersectionObserver | null = null;
-    if (!reduce) {
-      io = new IntersectionObserver((es) => {
-        es.forEach((e) => {
-          visible = e.isIntersecting;
-        });
-      });
-      io.observe(cvs);
-      const onVis = () => {
-        visible = !document.hidden;
-      };
-      document.addEventListener("visibilitychange", onVis);
-      raf = requestAnimationFrame(loop);
+    if (reduce) {
       return () => {
         alive = false;
-        cancelAnimationFrame(raf);
         ro.disconnect();
-        io?.disconnect();
-        document.removeEventListener("visibilitychange", onVis);
       };
     }
+    let onScreen = true;
+    let docFront = !document.hidden;
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => {
+        onScreen = e.isIntersecting;
+        onScreen && docFront ? arm() : disarm();
+      });
+    });
+    io.observe(cvs);
+    const onVis = () => {
+      docFront = !document.hidden;
+      onScreen && docFront ? arm() : disarm();
+    };
+    document.addEventListener("visibilitychange", onVis);
+    arm();
     return () => {
       alive = false;
+      disarm();
       ro.disconnect();
+      io.disconnect();
+      document.removeEventListener("visibilitychange", onVis);
     };
   }, []);
 

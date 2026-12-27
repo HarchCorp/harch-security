@@ -255,10 +255,11 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
                     onMouseMove={() => setSel(idx)}
                     onClick={() => go(c)}
                     className="cs-p-item"
+                    style={{ ["--pi" as string]: String(Math.min(idx, 24)) }}
                   >
                     <Glyph name={c.glyph} size={14} className={on ? "text-cream" : "text-cream-3"} />
-                    <span className="font-mono text-[0.75rem] tracking-[0.02em] truncate">{c.label}</span>
-                    <span className="hint">{c.hint}</span>
+                    <span className="font-mono text-[0.75rem] tracking-[0.02em] truncate" title={c.label}>{c.label}</span>
+                    <span className="hint" title={c.hint}>{c.hint}</span>
                   </button>
                 );
               })}

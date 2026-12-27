@@ -999,46 +999,83 @@ button,a,summary,[role="button"],label,select{touch-action:manipulation}
   .cs-jline.dim .tx{color:var(--color-cream-3)}
   .cs-jline .tx{color:var(--color-cream-2)}
 
-  /* the heat strip ------------------------------------------------------ */
-  .cs-heat{display:flex;gap:1px;align-items:flex-end}
-  .cs-heat i{
-    flex:1;min-width:0;height:12px;border-radius:1px;background:rgba(241,241,243,.10);
-    transition:background-color 140ms var(--ease-harch),transform 140ms var(--ease-harch);
+  /* the case tabs — the underline travels (chantier 150) ------------------- */
+  .cs-tab-ind{
+    position:absolute;left:0;bottom:-1px;height:2px;background:var(--color-cream);
+    transition:transform .22s var(--ease-harch),width .22s var(--ease-harch);
   }
-  .cs-heat i:hover{transform:scaleY(1.5)}
-  .cs-heat i.m1{background:rgba(241,241,243,.28)}
-  .cs-heat i.m2{background:rgba(241,241,243,.5)}
-  .cs-heat i.m3{background:rgba(241,241,243,.85)}
-  .cs-heat i.fil{background:var(--color-warn-n)}
-  .cs-heat i.reop{background:var(--color-err-n)}
 
-  /* the coverage grid --------------------------------------------------- */
-  .cs-grid-dots{display:grid;grid-template-columns:repeat(auto-fill,minmax(9px,1fr));gap:3px}
-  .cs-grid-dots i{
-    width:100%;aspect-ratio:1;border-radius:1px;background:rgba(241,241,243,.16);
-    transition:background-color 120ms var(--ease-harch),transform 120ms var(--ease-harch);
+  /* the attack-path graph (chantier 150) ------------------------------------
+     Nodes pop in staggered; connectors draw; the hot node answers hover. */
+  .cs-path{cursor:default}
+  .cs-path-node rect{transition:stroke 140ms var(--ease-harch),fill 140ms var(--ease-harch)}
+  .cs-path-node text{transition:fill 140ms var(--ease-harch)}
+  .cs-path-node{animation:h-pop .5s var(--ease-harch) both;animation-delay:calc(var(--si,0)*70ms)}
+  .cs-path-link path{stroke-dasharray:40;stroke-dashoffset:40;animation:h-dashdraw .5s var(--ease-harch) forwards;animation-delay:calc(var(--si,0)*70ms + 140ms)}
+  @keyframes h-dashdraw{to{stroke-dashoffset:0}}
+  .cs-path-arrow{transition:stroke 140ms var(--ease-harch)}
+  @media (prefers-reduced-motion:reduce){
+    .cs-path-node,.cs-path-link path{animation:none!important;stroke-dashoffset:0!important}
+    .cs-tab-ind{transition:none!important}
   }
-  .cs-grid-dots i:hover{background:rgba(241,241,243,.38)}
-  .cs-grid-dots i.hot{background:var(--color-cream)}
-  .cs-grid-dots i.hot:hover{transform:scale(1.6)}
 
-  /* the chain blocks — fixed uniform height, no ragged row (r2) ---------- */
-  .cs-chain .blk{
-    position:relative;flex:1;min-width:0;padding:.5rem .6rem;height:3.4rem;overflow:hidden;
-    border:1px solid var(--color-nline);border-right:none;border-radius:2px 0 0 2px;
-    font-family:var(--font-mono);
-    transition:border-color 160ms var(--ease-harch),background-color 160ms var(--ease-harch);
+  /* the interaction polish (chantier 150) -------------------------------------
+     Press states, focus rings, palette stagger — feedback for every
+     meaningful touch, all on the shared ease. */
+  .console :is(button, a):focus-visible{
+    outline:1px solid var(--color-cream);outline-offset:2px;border-radius:2px;
   }
-  .cs-chain .blk:last-child{border-right:1px solid var(--color-nline);border-radius:2px}
-  .cs-chain .blk::after{
-    content:"";position:absolute;right:-1px;top:50%;width:7px;height:7px;
-    transform:translateY(-50%) rotate(45deg);
-    border-top:1px solid var(--color-nline);border-right:1px solid var(--color-nline);
-    background:var(--color-night-2);z-index:1;
+  .console .cs-filter{transition:color 140ms var(--ease-harch),background-color 140ms var(--ease-harch),border-color 140ms var(--ease-harch),transform 140ms var(--ease-harch)}
+  .console .cs-filter:active{transform:translateY(1px)}
+  .cs-rail-btn:active{transform:translateX(1px)}
+  .console .btn:active{transform:translateY(1px)}
+  .cs-p-item{animation:h-rise-sm .3s var(--ease-harch) both;animation-delay:calc(var(--pi,0)*16ms)}
+  .cs-p-item[aria-selected="true"]{position:relative}
+  .cs-p-item[aria-selected="true"]::before{
+    content:"";position:absolute;left:0;top:22%;bottom:22%;width:2px;
+    background:var(--color-cream);
   }
-  .cs-chain .blk:last-child::after{display:none}
-  .cs-chain .blk.on{border-color:var(--color-cream);background:rgba(241,241,243,.05);color:var(--color-cream)}
-  .cs-chain .blk.verified{border-color:color-mix(in srgb,var(--color-ok-n) 60%,transparent)}
+  @media (prefers-reduced-motion:reduce){
+    .cs-p-item{animation:none!important}
+    .console .cs-filter,.console .btn,.cs-rail-btn{transition-duration:.01ms!important}
+  }
+
+  /* the day strip (chantier 150 — the SVG instrument) --------------------
+     One cell per day, real hit targets, marks encoded as glyphs, a keyboard
+     cursor, staggered draw-in on mount. Reduced motion renders final. */
+  .cs-ds{position:relative}
+  .cs-ds-svg{cursor:default}
+  .cs-ds-cell *{pointer-events:none}
+  .cs-ds-hit{pointer-events:all}
+  .cs-ds-cell{animation:h-rise-sm .5s var(--ease-harch) both;animation-delay:calc(var(--si,0)*8ms)}
+  .cs-ds-fill{transition:fill 120ms var(--ease-harch)}
+  .cs-ds-cell:hover .cs-ds-fill{transform:translateY(-1.5px)}
+  .cs-ds-cursor{transition:transform 220ms var(--ease-harch)}
+  .cs-ds-today{animation:h-breathe 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+
+  /* the coverage map (chantier 150 — the walked surface) ------------------- */
+  .cs-cg-cell{transition:fill 120ms var(--ease-harch),opacity 120ms var(--ease-harch)}
+  .cs-cg-cell:hover{fill:rgba(241,241,243,.6)}
+  .cs-cg-cell.hot:hover{fill:var(--color-cream)}
+  .cs-cg-guide{animation:h-fadein .18s linear both}
+
+  /* the rate chart (chantier 150) ------------------------------------------ */
+  .cs-rate-area{opacity:0;transition:opacity .5s var(--ease-harch)}
+  .is-in .cs-rate-area{opacity:1}
+  .cs-rate-xh line,.cs-rate-xh circle{animation:h-fadein .12s linear both}
+
+  /* the hash chain (chantier 150 — the SVG chain) --------------------------
+     Blocks light as the verify walk crosses them; each link draws its stroke
+     when it turns; the seal check lands with a small draw. */
+  .cs-chain-blk rect{transition:stroke 160ms var(--ease-harch),fill 160ms var(--ease-harch)}
+  .cs-chain-link-line{transition:stroke 160ms var(--ease-harch)}
+  .cs-chain-seal{stroke-dasharray:14;stroke-dashoffset:14;transition:stroke-dashoffset .3s var(--ease-harch)}
+  .cs-chain-blk.on .cs-chain-seal{stroke-dashoffset:0}
+
+  @media (prefers-reduced-motion:reduce){
+    .cs-ds-cell,.cs-ds-today,.cs-rate-area,.cs-cg-guide,.cs-rate-xh line{animation:none!important;opacity:1!important;transform:none!important}
+    .cs-chain-seal{stroke-dashoffset:0!important;transition:none!important}
+  }
 
   /* the command palette -------------------------------------------------- */
   .cs-palette-root{position:fixed;inset:0;z-index:90}
@@ -1162,8 +1199,13 @@ button,a,summary,[role="button"],label,select{touch-action:manipulation}
   .cs-spark line.ceiling{stroke-dasharray:3 3;stroke:var(--color-warn-n);stroke-width:1}
 
   /* mobile module tabs ------------------------------------------------------ */
-  .cs-mtabs{display:flex;gap:.375rem;overflow-x:auto;scrollbar-width:none}
+  .cs-mtabs{display:flex;gap:.375rem;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
   .cs-mtabs::-webkit-scrollbar{display:none}
+  /* the fade above the bar — content slides under it instead of clipping hard */
+  nav .cs-mtabs{
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 2px),rgba(0,0,0,.4) 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 2px),rgba(0,0,0,.4) 100%);
+  }
 
   /* reduced motion — everything lands instantly ---------------------------- */
   @media (prefers-reduced-motion:reduce){

@@ -979,7 +979,7 @@ export const SCOPE_ELEMENTS = [
   },
   {
     id: "staging",
-    label: "staging excluded",
+    label: "the staging exclusion",
     note: "out of production scope by the engagement's own rules",
     consequence:
       "The boundary that stopped C-021 disappears — the GraphQL introspection candidate would have been tested. Scope gets wider, not safer; the drift goes on the record.",

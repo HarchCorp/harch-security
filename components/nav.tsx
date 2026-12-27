@@ -236,19 +236,29 @@ export function Navbar() {
     setOpenMenu(null);
   }, [pathname]);
 
-  /* tone-aware header: flips to night when a dark section passes under it */
+  /* tone-aware header: flips to night when a dark section passes under it.
+     Chantier 150 — the section list is collected once per route and on
+     resize; the scroll handler only reads cached geometry (it used to
+     querySelectorAll the whole DOM every frame). */
   useEffect(() => {
     const el = headerRef.current;
     if (!el) return;
     let ticking = false;
+    let sections: Element[] = [];
+    const collect = () => {
+      sections = Array.from(document.querySelectorAll("main section.night"));
+    };
     const check = () => {
       ticking = false;
       const hr = el.getBoundingClientRect();
       let night = false;
-      document.querySelectorAll("main section.night").forEach((s) => {
+      for (const s of sections) {
         const sr = s.getBoundingClientRect();
-        if (sr.top <= hr.bottom - 4 && sr.bottom >= hr.top + 4) night = true;
-      });
+        if (sr.top <= hr.bottom - 4 && sr.bottom >= hr.top + 4) {
+          night = true;
+          break;
+        }
+      }
       setTone(night ? "night" : "day");
       setScrolled(window.scrollY > 88);
     };
@@ -257,14 +267,26 @@ export function Navbar() {
       ticking = true;
       requestAnimationFrame(check);
     };
+    collect();
     check();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+    /* sections can appear after images load shift layout — refresh the
+       list on a slow beat while the reader is active */
+    const slowBeat = window.setInterval(() => {
+      if (window.scrollY > 88) return; /* deep pages are past the hero */
+      collect();
+    }, 4000);
+    const onResize = () => {
+      collect();
+      onScroll();
     };
-  }, []);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.clearInterval(slowBeat);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";

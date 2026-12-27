@@ -7,7 +7,10 @@
    inside a 26×26 region changed over 7s). Harch's grayscale translation:
    an isometric route field — nodes on a grid, the walking path lighting
    hop by hop, cells drifting — advancing on a 2.4s step timer.
-   Reduced motion renders one static frame. */
+   Chantier 150 — the canvas now practices what the reference preached:
+   redraws are sampled at ~12fps (the drift is slow, the steps are slower),
+   and the loop hard-stops offscreen or on hidden tabs. Reduced motion
+   renders one static frame. */
 
 import { useEffect, useRef } from "react";
 
@@ -31,7 +34,11 @@ export function HeroCanvas({ height = 310 }: { height?: number }) {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     let W = 0, H = 0, raf = 0, step = 0, last = 0;
+    let running = false;
+    let inView = true;
+    let docVisible = !document.hidden;
     const ctx = cv.getContext("2d", { alpha: true });
+    if (!ctx) return;
 
     const size = () => {
       W = parent.clientWidth;
@@ -40,15 +47,13 @@ export function HeroCanvas({ height = 310 }: { height?: number }) {
       cv.height = Math.max(1, Math.round(H * dpr));
       cv.style.width = "100%";
       cv.style.height = "100%";
-    };
-    size();
-    const ro = new ResizeObserver(size);
-    ro.observe(parent);
-
-    const draw = (t: number | null) => {
-      if (!ctx) return;
-      const time = t ?? performance.now() / 1000;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw();
+    };
+
+    const draw = (t?: number) => {
+      if (!ctx || W < 2 || H < 2) return;
+      const time = t ?? performance.now() / 1000;
       ctx.clearRect(0, 0, W, H);
 
       /* the field's dot grid — engineering paper */
@@ -74,6 +79,7 @@ export function HeroCanvas({ height = 310 }: { height?: number }) {
         ctx.lineTo(b.x * W, b.y * H);
         ctx.stroke();
       }
+      ctx.setLineDash([]);
 
       /* the nodes — squares, the lit one carrying its halo */
       NODES.forEach((n, i) => {
@@ -108,18 +114,67 @@ export function HeroCanvas({ height = 310 }: { height?: number }) {
       }
     };
 
+    /* ~12fps — the drift rises 6px/s; 83ms samples move it half a pixel.
+       The eye cannot ask for more on a scene this still. Chantier 150 r2:
+       the scene also parks while the page scrolls (the same yield rule as
+       the pixel field). */
+    let lastDraw = 0;
+    let scrolling = false;
+    let scrollArm = 0;
+    const loop = (t: number) => {
+      if (!running) return;
+      if (t - lastDraw >= 83) {
+        lastDraw = t;
+        draw(t / 1000);
+      }
+      raf = requestAnimationFrame(loop);
+    };
+    const arm = () => {
+      if (reduced || running || !inView || !docVisible || scrolling) return;
+      running = true;
+      raf = requestAnimationFrame(loop);
+    };
+    const disarm = () => {
+      running = false;
+      cancelAnimationFrame(raf);
+    };
+    const onScroll = () => {
+      scrolling = true;
+      disarm();
+      window.clearTimeout(scrollArm);
+      scrollArm = window.setTimeout(() => {
+        scrolling = false;
+        arm();
+      }, 160);
+    };
+
+    size();
+    const ro = new ResizeObserver(size);
+    ro.observe(parent);
+
     if (reduced) {
       draw(0);
-    } else {
-      const loop = (t: number) => {
-        draw(t);
-        raf = requestAnimationFrame(loop);
-      };
-      raf = requestAnimationFrame(loop);
+      return () => ro.disconnect();
     }
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => { inView = e.isIntersecting; inView ? arm() : disarm(); }),
+      { rootMargin: "60px" }
+    );
+    io.observe(cv);
+    const onVis = () => {
+      docVisible = !document.hidden;
+      docVisible ? arm() : disarm();
+    };
+    document.addEventListener("visibilitychange", onVis);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    arm();
     return () => {
-      cancelAnimationFrame(raf);
+      disarm();
+      window.clearTimeout(scrollArm);
       ro.disconnect();
+      io.disconnect();
+      document.removeEventListener("visibilitychange", onVis);
+      window.removeEventListener("scroll", onScroll);
     };
   }, [height]);
 

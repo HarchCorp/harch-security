@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/reveal";
-import { useMotionOK, useTypewriter } from "@/components/fx/typewriter";
+import { useMotionOK, useTypewriter, useInView } from "@/components/fx/typewriter";
 import { Glyph, type GlyphName } from "@/components/fx/glyphs";
 
 /* The ways-in band — the reference's grammar: on a light field, a numbered
@@ -38,7 +38,10 @@ const RUN_LOG = [
 ];
 
 function DotField() {
-  /* the drifting dot field behind the panel's frame */
+  /* the drifting dot field behind the panel's frame — chantier 150:
+     sampled at ~30fps through an alpha LUT, parked hard when the panel
+     is offscreen or the tab is hidden (it used to burn a full 60Hz
+     redraw for nobody) */
   const ref = useRef<HTMLCanvasElement | null>(null);
   useEffect(() => {
     const cv = ref.current;
@@ -47,49 +50,66 @@ function DotField() {
     if (!parent) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    let W = 0, H = 0, raf = 0;
+    let W = 0, H = 0, raf = 0, running = false, inView = true, docFront = !document.hidden;
     const ctx = cv.getContext("2d");
+    if (!ctx) return;
+    /* the LUT — alphas quantized to 0.02, one string per step */
+    const LUT: string[] = [];
+    for (let a = 0.08; a <= 0.28; a += 0.02) LUT.push(`rgba(241,241,243,${a.toFixed(2)})`);
+    const fast = (a: number) => LUT[Math.max(0, Math.min(LUT.length - 1, Math.round(a / 0.02)))];
     const size = () => {
       W = parent.clientWidth; H = parent.clientHeight;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       cv.style.width = "100%"; cv.style.height = "100%";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw();
     };
-    size();
-    const ro = new ResizeObserver(size);
-    ro.observe(parent);
-    const draw = (t: number | null) => {
-      if (!ctx) return;
+    const draw = (t?: number) => {
+      if (!ctx || W < 2 || H < 2) return;
       const time = t ?? performance.now() / 1000;
-      ctx.clearRect(0, 0, cv.width, cv.height);
-      ctx.save();
-      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, W, H);
       const CELL = 26;
       for (let x = CELL; x < W; x += CELL) {
         for (let y = CELL; y < H; y += CELL) {
           const w = Math.sin(x * 0.05 + time * 0.4) + Math.sin(y * 0.07 - time * 0.3);
           const a = 0.1 + 0.13 * (w / 2);
           if (a <= 0.08) continue;
-          ctx.fillStyle = `rgba(241,241,243,${a.toFixed(3)})`;
+          ctx.fillStyle = fast(a);
           ctx.fillRect(x - 1, y - 1, 2, 2);
         }
       }
-      ctx.restore();
     };
-    if (reduced) draw(0);
-    else {
-      const loop = () => { draw(null); raf = requestAnimationFrame(loop); };
+    let lastDraw = 0;
+    const loop = (t: number) => {
+      if (!running) return;
+      if (t - lastDraw >= 31) { lastDraw = t; draw(t / 1000); }
       raf = requestAnimationFrame(loop);
-    }
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); };
+    };
+    const arm = () => { if (reduced || running || !inView || !docFront) return; running = true; raf = requestAnimationFrame(loop); };
+    const disarm = () => { running = false; cancelAnimationFrame(raf); };
+    size();
+    const ro = new ResizeObserver(size);
+    ro.observe(parent);
+    if (reduced) { draw(0); return () => ro.disconnect(); }
+    const io = new IntersectionObserver((es) => es.forEach((e) => { inView = e.isIntersecting; inView ? arm() : disarm(); }), { rootMargin: "60px" });
+    io.observe(cv);
+    const onVis = () => { docFront = !document.hidden; docFront ? arm() : disarm(); };
+    document.addEventListener("visibilitychange", onVis);
+    arm();
+    return () => { disarm(); ro.disconnect(); io.disconnect(); document.removeEventListener("visibilitychange", onVis); };
   }, []);
   return <canvas ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0" />;
 }
 
 function RunTerminal() {
   const motionOK = useMotionOK();
-  const typed = useTypewriter(RUN_LOG, motionOK);
+  /* the terminal types only while it is on screen — chantier 150: an
+     offscreen typewriter re-rendering 30×/s is pure waste */
+  const hostRef = useRef<HTMLDivElement | null>(null);
+  const inView = useInView(hostRef);
+  const typed = useTypewriter(RUN_LOG, motionOK && inView);
   return (
-    <div className="relative rounded-[6px] border border-nline bg-night/60 overflow-hidden">
+    <div ref={hostRef} className="relative rounded-[6px] border border-nline bg-night/60 overflow-hidden">
       <div className="px-4 py-2 border-b border-nline flex items-center justify-between">
         <span className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-cream-3">
           run — checkout-web · 12m

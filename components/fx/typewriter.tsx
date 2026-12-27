@@ -61,3 +61,21 @@ export function useMotionOK() {
   }, []);
   return ok;
 }
+
+/* useInView — chantier 150: a shared intersection probe so ambient
+   effects (typewriters, tickers) can pause when their host leaves the
+   viewport instead of re-rendering for nobody. Returns false until the
+   observer fires, so SSR and first paint stay quiet. */
+export function useInView<T extends HTMLElement>(ref: React.RefObject<T | null>, margin = "60px") {
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((es) => es.forEach((e) => setInView(e.isIntersecting)), {
+      rootMargin: margin,
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref, margin]);
+  return inView;
+}

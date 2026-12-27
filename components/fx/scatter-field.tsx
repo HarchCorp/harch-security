@@ -88,12 +88,14 @@ export function ScatterField({
       draw(t);
       raf = requestAnimationFrame(loop);
     };
+    let inView = false; /* set by the observer below — never guessed */
 
     layout();
     if (motionOK) {
       const io = new IntersectionObserver(
         (es) =>
           es.forEach((e) => {
+            inView = e.isIntersecting;
             if (e.isIntersecting && !running) {
               running = true;
               raf = requestAnimationFrame(loop);
@@ -106,9 +108,16 @@ export function ScatterField({
       );
       io.observe(cvs);
       const onVis = () => {
-        if (document.hidden && running) {
-          running = false;
-          cancelAnimationFrame(raf);
+        /* chantier 150 — pause hidden, resume on return only if the field
+           is on screen (the old handler froze forever after one switch) */
+        if (document.hidden) {
+          if (running) {
+            running = false;
+            cancelAnimationFrame(raf);
+          }
+        } else if (inView && !running) {
+          running = true;
+          raf = requestAnimationFrame(loop);
         }
       };
       document.addEventListener("visibilitychange", onVis);

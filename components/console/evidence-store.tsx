@@ -139,7 +139,7 @@ function Pairs() {
                 className="w-full flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3.5 py-2.5 text-left hover:bg-white/[0.03] transition-colors group"
               >
                 <i className={`w-1.5 h-1.5 rounded-full flex-none ${e.tone === "err" ? "bg-err-n" : "bg-ok-n"}`} aria-hidden="true" />
-                <span className="font-mono text-[0.7188rem] text-cream-2">{e.finding} · {e.label}</span>
+                <span className="font-mono text-[0.7188rem] text-cream-2 truncate" title={`${e.finding} · ${e.label} — ${e.note}`}>{e.finding} · {e.label}</span>
                 <span className={`font-mono text-[0.5625rem] uppercase tracking-[0.1em] ${e.severity === "critical" ? "text-err-n" : e.severity === "high" ? "text-warn-n" : "text-cream-2"}`}>{e.severity}</span>
                 <span
                   className="ml-auto font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-cream-2 group-hover:text-cream transition-colors flex items-center gap-1 shrink-0"

@@ -5,7 +5,13 @@
    diagonal beam sweeping across the field. Two variants:
    - hero:  fills the hero section (waves + travelling beam)
    - band:  the announcement bar's flanking wave strips (440x40)
-   Reduced motion renders a single static frame. */
+
+   Chantier 150 — the field is redraw on a budget: the animation is slow
+   sines, so the loop samples at ~30fps (visually identical, half the work),
+   hard-stops when the canvas is offscreen (IntersectionObserver), hidden
+   (visibilitychange) or zero-sized, and paints through a quantized alpha
+   LUT instead of building an rgba string per cell — thousands of string
+   allocations per frame removed. Reduced motion renders a single frame. */
 
 import { useEffect, useRef } from "react";
 
@@ -18,11 +24,21 @@ type Props = {
   ink?: string;
 };
 
+/* the alpha LUT — alphas quantized to 0.02 steps, one fillStyle string per
+   step. 0.75 cap → 38 strings. */
+const ALPHA_STEP = 0.02;
+const ALPHA_MAX = 0.76;
+
+function buildLut(r: number, g: number, b: number): string[] {
+  const lut: string[] = [];
+  for (let a = 0; a <= ALPHA_MAX; a += ALPHA_STEP) {
+    lut.push(`rgba(${r},${g},${b},${a.toFixed(2)})`);
+  }
+  return lut;
+}
+
 export function PixelField({ variant = "hero", className = "", beamDeg = 24, ink = "#f1f1f3" }: Props) {
   const ref = useRef<HTMLCanvasElement | null>(null);
-  const inkR = parseInt(ink.slice(1, 3), 16);
-  const inkG = parseInt(ink.slice(3, 5), 16);
-  const inkB = parseInt(ink.slice(5, 7), 16);
 
   useEffect(() => {
     const cv = ref.current;
@@ -34,43 +50,39 @@ export function PixelField({ variant = "hero", className = "", beamDeg = 24, ink
     const CELL = variant === "hero" ? 12 : 8;
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     let W = 0,
-      H = 0,
-      raf = 0;
+      H = 0;
+    let raf = 0;
+    let running = false; /* is the rAF loop scheduled */
+    let inView = true; /* on-screen per IntersectionObserver */
+    let docVisible = !document.hidden;
     const ctx = cv.getContext("2d", { alpha: true });
+    if (!ctx) return;
 
-    const size = () => {
-      W = parent.clientWidth;
-      H = parent.clientHeight;
-      cv.width = Math.max(1, Math.round(W * dpr));
-      cv.height = Math.max(1, Math.round(H * dpr));
-      cv.style.width = "100%";
-      cv.style.height = "100%";
-    };
-    size();
-    const ro = new ResizeObserver(size);
-    ro.observe(parent);
+    const inkR = parseInt(ink.slice(1, 3), 16);
+    const inkG = parseInt(ink.slice(3, 5), 16);
+    const inkB = parseInt(ink.slice(5, 7), 16);
+    const LUT = buildLut(inkR, inkG, inkB);
+    const lutMax = LUT.length - 1;
+    const fast = (a: number) => LUT[Math.max(0, Math.min(lutMax, Math.round(a / ALPHA_STEP)))];
 
     const rad = (beamDeg * Math.PI) / 180;
     const bx = Math.cos(rad),
       by = Math.sin(rad);
-    /* the streak — a fixed diagonal line riding the field, with a bright
-       pulse travelling along it. Anchored through the open right side of
-       the hero so it reads beside the headline, not under it. */
-    const anchorProj = 0.63 * W * bx + 0.36 * H * by;
     const lineW = variant === "hero" ? 80 : 64;
 
-    const draw = (t: number | null) => {
-      if (!ctx) return;
+    const draw = (t?: number) => {
+      if (!ctx || W < 2 || H < 2) return;
       const time = t ?? performance.now() / 1000;
-      ctx.clearRect(0, 0, cv.width, cv.height);
-      ctx.save();
-      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, W, H);
       const cols = Math.ceil(W / CELL) + 1;
       const rows = Math.ceil(H / CELL) + 1;
 
       /* the beam — travels along its own diagonal, wraps around.
          chantier 139: base alpha ~2× (full-coverage halftone). */
       const span = W + H;
+      /* the streak anchor — recomputed from live geometry so a resize
+         re-anchors the diagonal through the same relative position */
+      const anchorProj = 0.63 * W * bx + 0.36 * H * by;
       const baseA = variant === "hero" ? 0.16 : 0.13;
       const ampA = variant === "hero" ? 0.11 : 0.13;
       const pulsePos = anchorProj + (((time * 0.11) % 2) - 0.5) * span * 0.8;
@@ -145,7 +157,7 @@ export function PixelField({ variant = "hero", className = "", beamDeg = 24, ink
           }
           if (a > 0.75) a = 0.75;
           if (a <= 0.04) continue;
-          ctx.fillStyle = `rgba(${inkR},${inkG},${inkB},${a.toFixed(3)})`;
+          ctx.fillStyle = fast(a);
           ctx.fillRect(x - sz / 2, y - sz / 2, sz, sz);
         }
       }
@@ -162,31 +174,100 @@ export function PixelField({ variant = "hero", className = "", beamDeg = 24, ink
           ["scope: ro", 0.02, 0.58],
         ];
         ctx.font = "10px ui-monospace, monospace";
+        ctx.fillStyle = `rgba(${inkR},${inkG},${inkB},0.16)`;
         for (const [txt, fx, fy] of glyphs) {
           const gx = fx * W + Math.sin(time * 0.14 + fy * 8) * 5;
           const gy = fy * H + Math.cos(time * 0.1 + fx * 8) * 4;
-          ctx.fillStyle = `rgba(${inkR},${inkG},${inkB},0.16)`;
           ctx.fillText(txt, gx, gy);
         }
       }
-      ctx.restore();
+    };
+
+    const size = () => {
+      W = parent.clientWidth;
+      H = parent.clientHeight;
+      cv.width = Math.max(1, Math.round(W * dpr));
+      cv.height = Math.max(1, Math.round(H * dpr));
+      cv.style.width = "100%";
+      cv.style.height = "100%";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw(); /* the current frame re-lays out immediately on resize */
+    };
+    size();
+    const ro = new ResizeObserver(size);
+    ro.observe(parent);
+
+    /* the loop — scheduled only while alive, on screen, and the tab is
+       front. Sampled at ~30fps: the field is slow sines; 60Hz sampling
+       bought nothing but double the cost. Chantier 150 r2: the field also
+       parks while the page scrolls — the decorative drift yields the main
+       thread to the interaction, and resumes ~150ms after it stops. */
+    let lastDraw = 0;
+    let scrolling = false;
+    let scrollArm = 0;
+    const loop = (t: number) => {
+      if (!running) return;
+      if (t - lastDraw >= 31) {
+        lastDraw = t;
+        draw(t / 1000);
+      }
+      raf = requestAnimationFrame(loop);
+    };
+    const arm = () => {
+      if (reduced || running || !inView || !docVisible || scrolling) return;
+      running = true;
+      raf = requestAnimationFrame(loop);
+    };
+    const disarm = () => {
+      running = false;
+      cancelAnimationFrame(raf);
+    };
+    const onScroll = () => {
+      scrolling = true;
+      disarm();
+      window.clearTimeout(scrollArm);
+      scrollArm = window.setTimeout(() => {
+        scrolling = false;
+        arm();
+      }, 160);
     };
 
     if (reduced) {
       draw(0);
-    } else {
-      const loop = () => {
-        draw(null);
-        raf = requestAnimationFrame(loop);
+      return () => {
+        ro.disconnect();
       };
-      raf = requestAnimationFrame(loop);
     }
-
-    return () => {
-      cancelAnimationFrame(raf);
-      ro.disconnect();
-    };
-  }, [variant, beamDeg]);
+    {
+      const io = new IntersectionObserver(
+        (es) => {
+          es.forEach((e) => {
+            inView = e.isIntersecting;
+            if (inView) arm();
+            else disarm();
+          });
+        },
+        { rootMargin: "80px" }
+      );
+      io.observe(cv);
+      const onVis = () => {
+        docVisible = !document.hidden;
+        if (docVisible) arm();
+        else disarm();
+      };
+      document.addEventListener("visibilitychange", onVis);
+      window.addEventListener("scroll", onScroll, { passive: true });
+      arm();
+      return () => {
+        disarm();
+        window.clearTimeout(scrollArm);
+        ro.disconnect();
+        io.disconnect();
+        document.removeEventListener("visibilitychange", onVis);
+        window.removeEventListener("scroll", onScroll);
+      };
+    }
+  }, [variant, beamDeg, ink]);
 
   return (
     <canvas

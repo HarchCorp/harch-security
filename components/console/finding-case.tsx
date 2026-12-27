@@ -3,12 +3,13 @@
 /* ============================================================================
    finding-case.tsx — the case as the operator works it: the queue stays in
    the master column, the case mounts beside it — the mail-app grammar. The
-   case itself is the finding object in full: the proof, the path, the fix,
-   the custody — every cross-link wired (the run that filed it, the evidence
-   it rests on, the desk&apos;s review of it).
+   case itself is the finding object in full: the proof, the path (drawn as
+   the attack-path graph it describes — chantier 150), the fix, the custody
+   — every cross-link wired (the run that filed it, the evidence it rests
+   on, the desk&apos;s review of it).
    ========================================================================== */
 
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FINDINGS, type Finding } from "@/components/canon";
@@ -16,6 +17,64 @@ import { toast } from "@/components/console/shell";
 
 const SEV_DOT: Record<string, string> = { critical: "bg-err-n", high: "bg-warn-n", medium: "bg-cream-2", low: "bg-cream-3" };
 const SEV_TEXT: Record<string, string> = { critical: "text-err-n", high: "text-warn-n", medium: "text-cream-2", low: "text-cream-3" };
+
+/* ------------------------------------------------------ the attack-path graph ---
+   The reach chain drawn as what it is — a path through the machine:
+   door · key · reach · close, nodes and elbows, the stroke walking in on
+   mount, hover syncing the node with its card below. */
+
+function PathGraph({ steps, severity, hot, onHot }: { steps: { k: string; v: string }[]; severity: string; hot: number | null; onHot: (i: number | null) => void }) {
+  const NW = 72; /* node width */
+  const NH = 34;
+  const GAP = 34; /* the elbow span */
+  const W = steps.length * NW + (steps.length - 1) * GAP;
+  const H = NH + 24;
+  const accent = severity === "critical" ? "var(--color-err-n)" : severity === "high" ? "var(--color-warn-n)" : "var(--color-cream-2)";
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      className="cs-path w-full"
+      preserveAspectRatio="xMinYMid meet"
+      style={{ minWidth: "300px", height: "auto" }}
+      role="img"
+      aria-label={`The reach — ${steps.map((s) => s.k).join(" → ")}`}
+    >
+      {/* the connectors — elbows drawn in on mount */}
+      {steps.slice(0, -1).map((_, i) => {
+        const x1 = i * (NW + GAP) + NW;
+        const x2 = x1 + GAP;
+        const my = 12 + NH / 2;
+        return (
+          <g key={i} className="cs-path-link" style={{ ["--si" as string]: String(i) }}>
+            <path d={`M${x1} ${my} H${x2 - 6}`} fill="none" stroke="var(--color-nline-2)" strokeWidth="1.2" />
+            <path d={`M${x2 - 9} ${my - 4} L${x2 - 3} ${my} L${x2 - 9} ${my + 4}`} fill="none" stroke={i < (hot ?? -1) ? accent : "var(--color-cream-3)"} strokeWidth="1.2" className="cs-path-arrow" />
+          </g>
+        );
+      })}
+      {/* the nodes — the chain's own words (absolute coords; the group
+          stays transform-free because the pop-in animates CSS transform) */}
+      {steps.map((s, i) => {
+        const x = i * (NW + GAP);
+        const on = hot === i;
+        return (
+          <g
+            key={s.k}
+            className={`cs-path-node${on ? " on" : ""}`}
+            style={{ ["--si" as string]: String(i) }}
+            onMouseEnter={() => onHot(i)}
+            onMouseLeave={() => onHot(null)}
+          >
+            <title>{s.v}</title>
+            <rect x={x} y="12" width={NW} height={NH} rx="2" fill={on ? "rgba(241,241,243,.07)" : "transparent"} stroke={on ? "var(--color-cream)" : "var(--color-nline)"} strokeWidth="1" />
+            <text x={x + NW / 2} y={12 + NH / 2 + 2.5} textAnchor="middle" fontSize="8" fill={on ? "var(--color-cream)" : "var(--color-cream-2)"} fontFamily="IBM Plex Mono, monospace" letterSpacing="0.14em">
+              {s.k.toUpperCase()}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
 
 /* ------------------------------------------------------------- master list -- */
 
@@ -33,6 +92,7 @@ function Master({ current }: { current: string }) {
                 type="button"
                 onClick={() => router.push(`/console/findings/${f.id.toLowerCase()}`)}
                 aria-current={on ? "true" : undefined}
+                title={`${f.id} — ${f.title} · ${f.severity} ${f.cvss} · ${f.status}`}
                 className={`w-full text-left px-4 py-3 border-l-2 transition-colors group ${
                   on ? "border-acid-night bg-white/[0.06]" : "border-transparent hover:bg-white/[0.035]"
                 }`}
@@ -101,13 +161,56 @@ function PairView({ ev, fid }: { ev: Finding["evidence"][number]; fid: string })
   );
 }
 
-/* ---------------------------------------------------------------- the case -- */
+/* ---------------------------------------------------------------- the tabs ---
+   The four registers with a sliding indicator — the active tab is a place,
+   and the underline travels to it (chantier 150: motion that says where
+   you are). */
 
 const TABS = ["the proof", "the path", "the fix", "the custody"] as const;
+type Tab = (typeof TABS)[number];
+
+function CaseTabs({ tab, setTab, extra }: { tab: Tab; setTab: (t: Tab) => void; extra?: React.ReactNode }) {
+  const rowRef = useRef<HTMLDivElement | null>(null);
+  const btnRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const [ind, setInd] = useState({ x: 0, w: 0, ready: false });
+  useLayoutEffect(() => {
+    const measure = () => {
+      const el = btnRefs.current[TABS.indexOf(tab)];
+      if (el && rowRef.current) setInd({ x: el.offsetLeft, w: el.offsetWidth, ready: true });
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [tab]);
+  return (
+    <div ref={rowRef} className="relative flex flex-wrap items-center gap-1.5 border-b border-nline pb-2.5 mb-5" role="tablist" aria-label="The case's registers">
+      {TABS.map((t, i) => (
+        <button
+          key={t}
+          type="button"
+          role="tab"
+          ref={(el) => { btnRefs.current[i] = el; }}
+          aria-selected={tab === t}
+          onClick={() => setTab(t)}
+          className="cs-filter"
+        >
+          {t}
+        </button>
+      ))}
+      {extra ? <div className="ml-auto">{extra}</div> : null}
+      <span
+        aria-hidden="true"
+        className="cs-tab-ind"
+        style={ind.ready ? { transform: `translateX(${ind.x}px)`, width: `${ind.w}px` } : { opacity: 0 }}
+      />
+    </div>
+  );
+}
 
 export function FindingCase({ id }: { id: string }) {
   const f = FINDINGS.find((x) => x.id.toLowerCase() === id);
-  const [tab, setTab] = useState<(typeof TABS)[number]>("the proof");
+  const [tab, setTab] = useState<Tab>("the proof");
+  const [pathHot, setPathHot] = useState<number | null>(null);
   if (!f) {
     return (
       <div className="px-6 py-10">
@@ -163,25 +266,24 @@ export function FindingCase({ id }: { id: string }) {
         </div>
 
         {/* ---------------------------------------------------------- the tabs -- */}
-        <div className="flex flex-wrap items-center gap-1.5 border-b border-nline pb-3 mb-5" role="tablist" aria-label="The case's registers">
-          {TABS.map((t) => (
-            <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className="cs-filter">
-              {t}
+        <CaseTabs
+          tab={tab}
+          setTab={setTab}
+          extra={
+            <button
+              type="button"
+              onClick={() => {
+                void navigator.clipboard?.writeText(f.replayCmd).then(
+                  () => toast(`${f.id} — replay command copied`),
+                  () => toast("clipboard unavailable in this context", "warn")
+                );
+              }}
+              className="cs-filter !border-cream/50 !text-cream hover:!border-cream"
+            >
+              <span aria-hidden="true">⧉</span> copy the replay
             </button>
-          ))}
-          <button
-            type="button"
-            onClick={() => {
-              void navigator.clipboard?.writeText(f.replayCmd).then(
-                () => toast(`${f.id} — replay command copied`),
-                () => toast("clipboard unavailable in this context", "warn")
-              );
-            }}
-            className="cs-filter !border-cream/50 !text-cream ml-auto hover:!border-cream"
-          >
-            <span aria-hidden="true">⧉</span> copy the replay
-          </button>
-        </div>
+          }
+        />
 
         {/* --------------------------------------------------------- the body -- */}
         <div className="space-y-5" role="tabpanel">
@@ -216,6 +318,17 @@ export function FindingCase({ id }: { id: string }) {
 
           {tab === "the path" ? (
             <>
+              {/* the graph — the reach as a path, drawn */}
+              <div className="border border-nline rounded-[3px] bg-night-2 p-4 sm:p-5 overflow-x-auto">
+                <div className="flex items-center justify-between gap-3 mb-3">
+                  <p className="font-mono text-[0.5625rem] tracking-[0.16em] uppercase text-cream-3">the path — door · key · reach · close, drawn</p>
+                  <span className={`font-mono text-[0.5625rem] tracking-[0.08em] ${SEV_TEXT[f.severity]}`}>{f.reachChain.length} steps</span>
+                </div>
+                <PathGraph steps={f.reachChain} severity={f.severity} hot={pathHot} onHot={setPathHot} />
+                <p className="mt-2 font-mono text-[0.625rem] leading-[1.5] text-cream-3 min-h-[2em]" aria-live="polite">
+                  {pathHot !== null ? f.reachChain[pathHot].v : "hover a node — the reach in the machine's own words; the cards below carry the same steps longhand"}
+                </p>
+              </div>
               <div className="border border-nline rounded-[3px] bg-night-2 p-4 sm:p-5">
                 <p className="font-mono text-[0.5625rem] tracking-[0.16em] uppercase text-cream-3 mb-3">the reach — in the machine&apos;s own words</p>
                 <p className="font-mono text-[0.75rem] leading-[1.6] text-cream-2">{f.reach}</p>
@@ -225,8 +338,13 @@ export function FindingCase({ id }: { id: string }) {
                 <p className="font-mono text-[0.5625rem] tracking-[0.16em] uppercase text-cream-3 mb-3">the chain — door · key · reach · close</p>
                 <ol className="relative space-y-0">
                   {f.reachChain.map((c, i) => (
-                    <li key={c.k} className="relative pl-8 pb-5 last:pb-0">
-                      <span className={`absolute left-0 top-0.5 w-[18px] h-[18px] border border-nline-2 rounded-full grid place-items-center font-mono text-[0.5625rem] ${SEV_TEXT[f.severity]}`}>
+                    <li
+                      key={c.k}
+                      onMouseEnter={() => setPathHot(i)}
+                      onMouseLeave={() => setPathHot(null)}
+                      className={`relative pl-8 pb-5 last:pb-0 transition-opacity ${pathHot !== null && pathHot !== i ? "opacity-45" : ""}`}
+                    >
+                      <span className={`absolute left-0 top-0.5 w-[18px] h-[18px] border rounded-full grid place-items-center font-mono text-[0.5625rem] transition-colors ${pathHot === i ? "border-cream text-cream" : "border-nline-2"} ${SEV_TEXT[f.severity]}`}>
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       {i < f.reachChain.length - 1 ? <span className="absolute left-[9px] top-[18px] bottom-0 w-px bg-nline" aria-hidden="true" /> : null}

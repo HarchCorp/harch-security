@@ -142,7 +142,13 @@ function MobileTabs() {
   const pathname = usePathname();
   return (
     <nav aria-label="The console's modules" className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-night border-t border-nline">
-      <div className="cs-mtabs px-3 py-2">
+      {/* chantier 150 — the module rail scrolls on small screens (six
+          modules never fit 390px), snaps per module, and keeps the bar
+          symmetric with edge fades */}
+      <div
+        className="cs-mtabs px-3 py-2 overflow-x-auto"
+        style={{ scrollbarWidth: "none", WebkitOverflowScrolling: "touch" }}
+      >
         {RAIL.map((m) => {
           const on = pathname === m.href || (m.href !== "/console" && pathname.startsWith(m.href));
           return (
@@ -150,7 +156,7 @@ function MobileTabs() {
               key={m.id}
               href={m.href}
               aria-current={on ? "page" : undefined}
-              className={`flex flex-col items-center gap-1 px-3 py-1 rounded-[3px] shrink-0 transition-colors ${on ? "text-cream bg-white/[0.06]" : "text-cream-3"}`}
+              className={`flex flex-col items-center gap-1 px-3 py-1 rounded-[3px] shrink-0 snap-start transition-colors ${on ? "text-cream bg-white/[0.06]" : "text-cream-3"}`}
             >
               <Glyph name={m.glyph} size={16} />
               <span className="font-mono text-[0.5625rem] tracking-[0.08em] uppercase">{m.label}</span>
@@ -216,7 +222,7 @@ export function ConsoleShell({ children }: { children: React.ReactNode }) {
         </div>
         {/* ------------------------------------------- the engagement strip -- */}
         <div className="flex items-center justify-between gap-x-6 gap-y-1.5 flex-wrap px-4 sm:px-5 py-2 border-t border-nline bg-night-2/60">
-          <p className="flex items-center gap-2.5 font-mono text-[0.6875rem] tracking-[0.08em] text-cream-2 min-w-0">
+          <p className="flex items-center gap-2.5 font-mono text-[0.6875rem] tracking-[0.08em] text-cream-2 min-w-0" title={`${CONSOLE.engagement} · ${CONSOLE.target} · ${CONSOLE.state}`}>
             <i className="w-1.5 h-1.5 rounded-full bg-ok-n h-blink flex-none" aria-hidden="true" />
             <span className="truncate">
               {CONSOLE.engagement} <span className="text-cream-3">·</span> {CONSOLE.target} <span className="text-cream-3">·</span> {CONSOLE.state}

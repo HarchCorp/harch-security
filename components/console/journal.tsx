@@ -72,6 +72,7 @@ export function JournalPlayer({
   const target = requests.replace(/,/g, "");
   const numeric = /^\d+$/.test(target) ? parseInt(target, 10) : null;
   const progress = played / lines.length;
+  const pct = Math.round(progress * 100);
 
   /* autoplay when the player scrolls into view — the run starts happening */
   useEffect(() => {
@@ -177,7 +178,7 @@ export function JournalPlayer({
         </span>
         {/* the odometer — requests as they accumulate (run 041 only) */}
         {numeric !== null ? (
-          <p className="ml-auto font-mono text-[0.625rem] text-cream-3 tabular-nums">
+          <p className="ml-auto font-mono text-[0.625rem] text-cream-3 tabular-nums" title={`${pct}% of the journal on screen`}>
             <span className="text-cream">{Math.max(1, Math.round(numeric * progress)).toLocaleString("en-US")}</span> / {requests} requests
           </p>
         ) : (
@@ -185,6 +186,14 @@ export function JournalPlayer({
             {played}/{lines.length} rows
           </p>
         )}
+      </div>
+
+      {/* the progress rail — how much of the record has landed (chantier 150) */}
+      <div className="h-px bg-nline relative overflow-hidden" aria-hidden="true">
+        <span
+          className="block h-full bg-cream origin-left"
+          style={{ transform: `scaleX(${progress})`, transition: "transform .45s var(--ease-harch, ease-out)" }}
+        />
       </div>
 
       {/* --------------------------------------------------------- the filters -- */}
