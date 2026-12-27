@@ -93,7 +93,7 @@ export function Footer() {
           </div>
           <div className="lg:text-right">
             <p className="kicker kicker-acid mb-3">Get the writing</p>
-            <p className="text-small text-cream-3 max-w-sm mb-4 lg:ml-auto">
+            <p className="text-small text-cream-2 max-w-sm mb-4 lg:ml-auto">
               New essays and field guides from the Harch team, as they publish. No tracking, no noise.
             </p>
             <div className="flex flex-wrap gap-3 lg:justify-end">
@@ -138,7 +138,7 @@ export function Footer() {
           {/* ask an AI about Harch — prefilled, honest prompts */}
           <div className="lg:text-right">
             <p className="kicker kicker-acid mb-3">Ask an AI about Harch</p>
-            <p className="text-small text-cream-3 max-w-sm mb-4 lg:ml-auto">
+            <p className="text-small text-cream-2 max-w-sm mb-4 lg:ml-auto">
               We publish for machines too — llms.txt, sources, honest status. Get an independent read:
             </p>
             <div className="flex flex-wrap gap-3 lg:justify-end">
@@ -180,7 +180,7 @@ export function Footer() {
         </div>
 
         <div className="hairline-t py-5 flex items-center justify-between gap-4">
-          <p className="font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-cream-3 flex items-center gap-3">
+          <p className="font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-cream-2 flex items-center gap-3">
             <Signal size={13} tone="cream" className="opacity-60" />
             This site is open source — {SITE.domain}
           </p>

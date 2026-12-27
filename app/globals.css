@@ -188,6 +188,16 @@
    3. COMPONENTS
    -------------------------------------------------------------------------- */
 @layer components {
+  /* Chantier 170 — cream-3 gets its night voice. On night surfaces the muted
+     tone read 4.02:1 (#71717a on #0c0d10) — under WCAG AA's 4.5:1 floor for
+     the small mono labels that carry it everywhere (numbers, kickers, chips,
+     mock chrome). Scoped to .night (sections AND the console mocks carry the
+     class), it lifts to #82828b — 5.1:1 on night, 4.79:1 on the mocks' night-2
+     chrome, 4.65:1 on night-3 — still the quietest voice in the ramp, never
+     competing with cream-2 (7.1:1). Paper contexts keep #71717a, which reads
+     4.63:1 on #fafafa and passes where it lives. */
+  .night{--color-cream-3:#82828b}
+
   /* Container — 1280px content column (reference --ds-max) */
   .container-h{width:100%;max-width:1280px;margin-inline:auto;padding-inline:clamp(1.25rem,4vw,2.5rem)}
 
@@ -355,12 +365,17 @@
 
   /* Footer file tree --------------------------------------------------------- */
   .tree{font-family:var(--font-mono);font-size:0.75rem;letter-spacing:.05em}
-  .tree-row{display:flex;align-items:center;gap:.5rem;color:var(--color-cream-3);
+  /* Chantier 170 — the rows get their voice back: cream-3 (#71717a) read
+     4.02:1 on night — under the 4.5:1 AA floor for 12px links. cream-2
+     (#a1a1aa) reads 7.58:1; hover still climbs to cream. The glyphs ride
+     along (.55→.8) so the tree's structure stays drawn (~5:1, decoration
+     that carries its weight). */
+  .tree-row{display:flex;align-items:center;gap:.5rem;color:var(--color-cream-2);
     padding:.1875rem 0;transition:color 140ms var(--ease-harch)}
-  .tree-row .tree-glyph{opacity:.55;flex:none;transition:opacity 140ms var(--ease-harch)}
+  .tree-row .tree-glyph{opacity:.8;flex:none;transition:opacity 140ms var(--ease-harch)}
   .tree-row .tree-arrow{opacity:0;transform:translateX(-4px);transition:opacity 140ms var(--ease-harch),transform 140ms var(--ease-harch);color:var(--color-acid-night);flex:none}
   .tree-row:hover,.tree-row:focus-visible{color:var(--color-cream)}
-  .tree-row:hover .tree-glyph,.tree-row:focus-visible .tree-glyph{opacity:.85}
+  .tree-row:hover .tree-glyph,.tree-row:focus-visible .tree-glyph{opacity:1}
   .tree-row:hover .tree-arrow,.tree-row:focus-visible .tree-arrow{opacity:1;transform:translateX(0)}
   .tree-dir{color:var(--color-cream-2);font-weight:500}
   .tree-dir:hover{color:var(--color-cream)}
