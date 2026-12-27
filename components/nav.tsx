@@ -2,14 +2,18 @@
 
 /* The chrome: announcement ticker, mega-menu navigation, mobile drawer.
    The reference's own grammar, carried exactly: TWO triggers (Platform,
-   Solutions) that open the SAME full panel — five groups read left to
-   right (Attack, More, By need, By company, Industries), every item with
-   its naive pixel illustration, the sample-report context card sixth —
-   and Research is a page of its own, no dropdown. The panel opens
-   left-to-right, anchored at the bar's left edge. Hover intent (80ms),
-   graceful close (150ms), full keyboard support (Esc, focus). */
+   Solutions) that open TWO DIFFERENT panels — Platform is two columns
+   (Attack, More) with a "Platform overview" footer; Solutions is two
+   columns (By need, By company with its Industries row) plus the
+   sample-report context card and the "All solutions / Partner program"
+   footer. Each panel centers under its trigger, clamped inside the
+   container — never a wall, never a spill. Research is a page of its
+   own, no dropdown. Hover intent (80ms), graceful close (150ms), full
+   keyboard support (Esc, focus). On mobile the drawer is the
+   reference's sheet: grouped accordions, one open at a time, Research
+   a plain link. */
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NAV } from "@/lib/site";
@@ -77,117 +81,71 @@ type Item = {
   badge?: string;
 };
 
-/* THE panel — one structure, the same for both triggers, exactly the
-   reference's groups and order. Attack: the four products. More: Defend
-   (preview), the research flagship, integrations, how it works, and the
-   overview closing the group. By need, By company, Industries — then the
-   sample-report card and the closing bar (All solutions · Partner
-   program). */
-const MEGA_COLS: { head: string; href?: string; items: Item[] }[] = [
-  {
-    head: "Attack",
-    href: "/attack",
-    items: [
-      { label: "Web & API pentest", href: "/products/web-app-pentesting", note: "AI agents test your live app", art: "webapp" },
-      { label: "Source code review", href: "/products/white-box-pentest", note: "Finds flaws an attacker could use", art: "whitebox" },
-      { label: "Pull request review", href: "/products/pr-review", note: "Checks each GitHub pull request", art: "review" },
-      { label: "Cloud security", href: "/products/cloud-security", note: "A read-only check of your cloud", art: "cloud" },
-    ],
-  },
-  {
-    head: "More",
-    items: [
-      { label: "Defend", href: "/defend", note: "Spots AI agents attacking your app", art: "defend", badge: "Preview" },
-      { label: "The offensive turn", href: "/blog/the-offensive-turn", note: "Our research manifesto", art: "record" },
-      { label: "Integrations", href: "/integrations", note: "GitHub, Slack, Jira, Linear and MCP", art: "integrations" },
-      { label: "How it works", href: "/how-it-works", note: "Step by step, from URL to fix", art: "steps" },
-      { label: "Platform overview", href: "/products", art: "all" },
-    ],
-  },
-  {
-    head: "By need",
-    items: [
-      { label: "One-time pentest", href: "/products/pentest", note: "One report, then one retest", art: "onetime" },
-      { label: "SOC 2 evidence", href: "/solutions/soc-2", note: "Pentest proof for your auditor", art: "soc2" },
-      { label: "Compare Harch", href: "/compare", note: "Next to pentest firms and scanners", art: "compare" },
-      { label: "Security & data handling", href: "/security", note: "What we touch and what we keep", art: "datahand" },
-    ],
-  },
-  {
-    head: "By company",
-    items: [
-      { label: "Startups", href: "/solutions/startups", note: "The pentest big buyers ask for", art: "startups" },
-      { label: "Enterprise", href: "/enterprise", note: "Many apps and teams in one place", art: "enterprise" },
-      { label: "Government & defense", href: "/government", note: "Agencies and public portals", art: "government" },
-    ],
-  },
-  {
-    head: "Industries",
-    items: [
-      { label: "Fintech", href: "/solutions/fintech", art: "fintech" },
-      { label: "Banking", href: "/solutions/banks", art: "bank" },
-      { label: "Healthcare", href: "/solutions/healthcare", art: "health" },
-    ],
-  },
+/* The Platform panel's two columns — the reference's exact set and
+   order. Attack: the four products. More: the preview, the research
+   flagship, the integrations, the walkthrough — four rows, the same
+   55px pitch. The overview lives in the panel's footer bar, not in a
+   column. */
+const ATTACK_ITEMS: Item[] = [
+  { label: "Web & API pentest", href: "/products/web-app-pentesting", note: "AI agents test your live app", art: "webapp" },
+  { label: "Source code review", href: "/products/white-box-pentest", note: "Finds flaws an attacker could use", art: "whitebox" },
+  { label: "Pull request review", href: "/products/pr-review", note: "Checks each GitHub pull request", art: "review" },
+  { label: "Cloud security", href: "/products/cloud-security", note: "A read-only check of your cloud", art: "cloud" },
 ];
 
-/* the panel's footer bar — the reference's closing line: the full index
-   and the partner door */
-const MEGA_FOOTER = {
-  label: "All solutions",
-  href: "/solutions",
-  right: { label: "Partner program", href: "/partner" },
+const MORE_ITEMS: Item[] = [
+  { label: "Defend", href: "/defend", note: "Spots AI agents attacking your app", art: "defend", badge: "Preview" },
+  { label: "The offensive turn", href: "/blog/the-offensive-turn", note: "Our research manifesto", art: "record" },
+  { label: "Integrations", href: "/integrations", note: "GitHub, Slack, Jira, Linear and MCP", art: "integrations" },
+  { label: "How it works", href: "/how-it-works", note: "Step by step, from URL to fix", art: "steps" },
+];
+
+/* The Solutions panel's two columns — By need (four rows), By company
+   (three rows) with the Industries links tacked under the second
+   column, exactly the reference's third group. */
+const BY_NEED_ITEMS: Item[] = [
+  { label: "One-time pentest", href: "/products/pentest", note: "One report, then one retest", art: "onetime" },
+  { label: "SOC 2 evidence", href: "/solutions/soc-2", note: "Pentest proof for your auditor", art: "soc2" },
+  { label: "Compare Harch", href: "/compare", note: "Next to pentest firms and scanners", art: "compare" },
+  { label: "Security & data handling", href: "/security", note: "What we touch and what we keep", art: "datahand" },
+];
+
+const BY_COMPANY_ITEMS: Item[] = [
+  { label: "Startups", href: "/solutions/startups", note: "The pentest big buyers ask for", art: "startups" },
+  { label: "Enterprise", href: "/enterprise", note: "Many apps and teams in one place", art: "enterprise" },
+  { label: "Government & defense", href: "/government", note: "Agencies and public portals", art: "government" },
+];
+
+const INDUSTRY_ITEMS: { label: string; href: string }[] = [
+  { label: "Fintech", href: "/solutions/fintech" },
+  { label: "Banking", href: "/solutions/banks" },
+  { label: "Healthcare", href: "/solutions/healthcare" },
+];
+
+/* the panels' footer bars — Platform carries the overview alone;
+   Solutions carries the full index and the partner door */
+const PLATFORM_FOOTER = { label: "Platform overview", href: "/products" };
+const SOLUTIONS_FOOTER = {
+  left: { label: "All solutions", href: "/solutions" },
+  right: { prefix: "For MSPs and resellers:", label: "Partner program", href: "/partner" },
 };
 
-/* the mobile drawer — the flat list per group, art included */
-const MOBILE_ITEMS: Record<string, Item[]> = {
-  Platform: [...MEGA_COLS[0].items, ...MEGA_COLS[1].items],
-  Solutions: [...MEGA_COLS[2].items, ...MEGA_COLS[3].items, ...MEGA_COLS[4].items],
-  Research: [
-    { label: "The writing", href: "/blog", note: "Essays from the team building Harch", art: "record" },
-    { label: "Field guides", href: "/resources", note: "Explained with sources", art: "walkthrough" },
-    { label: "How it works", href: "/how-it-works", note: "From a URL to a verified fix", art: "steps" },
-    { label: "About", href: "/about", note: "Why Harch exists", art: "desk" },
-    { label: "Sample report", href: "/products/pentest#sample-report", note: "Read a finding end to end", art: "console" },
-  ],
-};
-
-/* the context card — the sample report, sixth column of the panel */
-const MEGA_CONTEXT = {
+/* the sample-report context card — Solutions' third column, the
+   reference's mini-illustration: the proof sheet, severity tick rows
+   that pop in on open, then the heading, the honest body, the door */
+const SAMPLE_REPORT = {
   kicker: "Sample report",
   href: "/products/pentest#sample-report",
-  cta: "Read a sample pentest report",
-  body: (
-    /* the proof sheet — what every finding carries, rows draw in on open */
-    <div className="relative flex-1 rounded-[3px] border border-hairline bg-paper-2/70 p-3.5">
-      <p className="font-mono text-[0.5625rem] tracking-[0.12em] uppercase text-ink-3 mb-2.5">Finding 001 — what it carries</p>
-      <div className="flex flex-col">
-        {[
-          ["the requests", true],
-          ["the impact", true],
-          ["the origin line", true],
-          ["the fix, scoped", true],
-          ["the retest", false],
-        ].map(([label, done], i) => (
-          <span key={label as string} className="flex items-center gap-2.5 py-1 h-pop" style={{ "--d": `${80 + i * 90}ms` } as React.CSSProperties}>
-            {done ? (
-              <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" className="shrink-0">
-                <path d="M2 6.5 5 9.5 10 3" stroke="var(--color-acid-2)" strokeWidth="1.6" fill="none" />
-              </svg>
-            ) : (
-              <span className="w-[11px] h-[11px] rounded-full border border-hairline-2 grid place-items-center shrink-0">
-                <i className="w-1.5 h-1.5 rounded-full bg-acid-2 h-blink" />
-              </span>
-            )}
-            <span className={`font-mono text-[0.625rem] ${done ? "text-ink-2" : "text-ink-3"}`}>{label as string}</span>
-          </span>
-        ))}
-      </div>
-      <p className="mt-3 font-mono text-[0.5625rem] leading-relaxed tracking-[0.06em] text-ink-3">
-        The full report from a test of Meridian, a made-up target. The format is the product.
-      </p>
-    </div>
-  ),
+  heading: "Read a sample pentest report",
+  body: "The full report from a test of Meridian, a made-up target.",
+  cta: "Open the report",
+  rows: [
+    ["the requests", true],
+    ["the impact", true],
+    ["the origin line", true],
+    ["the fix, scoped", true],
+    ["the retest", false],
+  ] as [string, boolean][],
 };
 
 /* ----------------------------------------------------------------- nav -- */
@@ -196,15 +154,20 @@ export function Navbar() {
   const pathname = usePathname();
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [openGroup, setOpenGroup] = useState<"Platform" | "Solutions" | null>(null);
   const [tone, setTone] = useState<"day" | "night">("day");
   const [scrolled, setScrolled] = useState(false);
+  const [panelLeft, setPanelLeft] = useState<number>(0);
   const openTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const headerRef = useRef<HTMLElement | null>(null);
+  const barRef = useRef<HTMLDivElement | null>(null);
+  const triggerRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
 
   useEffect(() => {
     setMobileOpen(false);
     setOpenMenu(null);
+    setOpenGroup(null);
   }, [pathname]);
 
   /* tone-aware header: flips to night when a dark section passes under it.
@@ -292,14 +255,39 @@ export function Navbar() {
     return () => document.removeEventListener("keydown", onKey);
   }, [mobileOpen]);
 
+  /* the panel centers under its trigger, clamped inside the container —
+     the reference's anchoring, measured live so it can never spill */
+  const place = (label: string) => {
+    const trig = triggerRefs.current[label];
+    const bar = barRef.current;
+    if (!trig || !bar) return;
+    const tr = trig.getBoundingClientRect();
+    const br = bar.getBoundingClientRect();
+    const cx = tr.left + tr.width / 2 - br.left;
+    const w = 900;
+    const maxLeft = Math.max(0, br.width - w);
+    setPanelLeft(Math.min(Math.max(cx - w / 2, 0), maxLeft));
+  };
+
   const open = (label: string) => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
-    openTimer.current = setTimeout(() => setOpenMenu(label), 80);
+    openTimer.current = setTimeout(() => {
+      place(label);
+      setOpenMenu(label);
+    }, 80);
   };
   const scheduleClose = () => {
     if (openTimer.current) clearTimeout(openTimer.current);
     closeTimer.current = setTimeout(() => setOpenMenu(null), 150);
   };
+
+  /* while a panel is open, a resize re-clamps it in place */
+  useEffect(() => {
+    if (!openMenu) return;
+    const onResize = () => place(openMenu);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [openMenu]);
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
@@ -317,12 +305,12 @@ export function Navbar() {
               : "bg-paper/95 backdrop-blur-sm hairline-b"
         }`}
       >
-        <div className="container-h relative flex h-16 items-center justify-between gap-6">
+        <div ref={barRef} className="container-h relative flex h-16 items-center justify-between gap-6">
           <Link href="/" aria-label="Harch Security — home" className="flex items-center gap-3 shrink-0">
             <Lockup height={26} tone={tone === "night" ? "cream" : "ink"} live />
           </Link>
 
-          {/* desktop nav — Platform and Solutions open the SAME panel;
+          {/* desktop nav — Platform and Solutions each open THEIR panel;
               Research is a page of its own */}
           <nav aria-label="Primary" className="hidden lg:block">
             <ul className="flex items-center gap-1">
@@ -337,6 +325,7 @@ export function Navbar() {
                   >
                     <div className="flex items-center">
                       <Link
+                        ref={hasMenu ? (el) => { triggerRefs.current[group.label] = el; } : undefined}
                         href={group.href}
                         aria-expanded={hasMenu ? openMenu === group.label : undefined}
                         aria-haspopup={hasMenu ? "true" : undefined}
@@ -347,6 +336,7 @@ export function Navbar() {
                               setOpenMenu(null);
                             } else {
                               e.preventDefault();
+                              place(group.label);
                               setOpenMenu(group.label);
                             }
                           }
@@ -401,7 +391,10 @@ export function Navbar() {
               className="lg:hidden flex flex-col items-center justify-center gap-[5px] w-11 h-11 -mr-2"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
-              onClick={() => setMobileOpen((v) => !v)}
+              onClick={() => {
+                setMobileOpen((v) => !v);
+                setOpenGroup(null);
+              }}
             >
               <span className={`nav-bar h-[1.5px] w-5 transition-transform ${tone === "night" ? "bg-cream" : "bg-ink"} ${mobileOpen ? "translate-y-[6.5px] rotate-45" : ""}`} />
               <span className={`nav-bar h-[1.5px] w-5 transition-opacity ${tone === "night" ? "bg-cream" : "bg-ink"} ${mobileOpen ? "opacity-0" : ""}`} />
@@ -409,22 +402,24 @@ export function Navbar() {
             </button>
           </div>
 
-          {/* the mega-menu panel — anchored at the bar's LEFT edge, opening
-              left-to-right (the reference's grammar): it can never spill
-              off-screen, whatever the item or the viewport */}
+          {/* the open panel — centered under its trigger, clamped in the
+              container: never a wall, never a spill */}
           {openMenu && (openMenu === "Platform" || openMenu === "Solutions") && (
             <div
-              className="absolute top-full left-5 pt-2.5 z-50"
+              className="absolute top-full pt-2.5 z-50"
+              style={{ left: `${panelLeft}px` }}
               onMouseEnter={() => open(openMenu)}
               onMouseLeave={scheduleClose}
             >
-              <MegaPanel />
+              {openMenu === "Platform" ? <PlatformPanel /> : <SolutionsPanel />}
             </div>
           )}
         </div>
       </header>
 
-      {/* mobile drawer — outside <header> so position:fixed anchors to the viewport */}
+      {/* mobile drawer — outside <header> so position:fixed anchors to the
+          viewport. The reference's sheet: grouped accordions, one open at
+          a time; Research is a plain link. */}
       <div
         className={`lg:hidden fixed inset-0 top-0 z-40 bg-paper transition-transform duration-300 ${
           mobileOpen ? "translate-y-0" : "-translate-y-full"
@@ -434,40 +429,61 @@ export function Navbar() {
         inert={!mobileOpen}
       >
         <div className="container-h pt-[84px] pb-10 h-full overflow-y-auto">
-          {NAV.map((group, gi) => (
-            <div key={group.label} className="hairline-b py-4">
-              <p className="kicker mb-2">{String(gi + 1).padStart(2, "0")} / {group.label}</p>
-              <ul>
-                <li>
-                  <Link href={group.href} className="block display-3 py-2.5">
-                    {group.label === "Research" ? "The research" : `${group.label} overview`}
-                  </Link>
-                </li>
-                {(MOBILE_ITEMS[group.label] ?? []).map((item) => (
-                  <li key={item.href + item.label}>
-                    <Link href={item.href} className="flex items-center gap-3 py-2.5">
-                      <NavArt name={item.art} size={44} />
-                      <span className="min-w-0">
-                        <span className="flex items-center gap-2 text-[1.0625rem] text-ink-2">
-                          {item.label}
-                          {item.badge && (
-                            <span className="font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-acid-2 border border-acid-2/40 rounded-[2px] px-1 py-px">
-                              {item.badge}
-                            </span>
-                          )}
-                        </span>
-                        {item.note && (
-                          <span className="block mt-0.5 font-mono text-[0.6875rem] text-ink-3 leading-snug">
-                            {item.note}
-                          </span>
-                        )}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+          <nav aria-label="Mobile">
+            <MobileGroup
+              id="mnav-platform"
+              label="Platform"
+              open={openGroup === "Platform"}
+              onToggle={() => setOpenGroup(openGroup === "Platform" ? null : "Platform")}
+            >
+              <MobileCol head="Attack" items={ATTACK_ITEMS} />
+              <MobileCol head="More" items={MORE_ITEMS} />
+              <Link href="/products" className="block kicker py-3 hover:underline underline-offset-4">
+                Platform overview →
+              </Link>
+            </MobileGroup>
+
+            <MobileGroup
+              id="mnav-solutions"
+              label="Solutions"
+              open={openGroup === "Solutions"}
+              onToggle={() => setOpenGroup(openGroup === "Solutions" ? null : "Solutions")}
+            >
+              <MobileCol head="By need" items={BY_NEED_ITEMS} />
+              <MobileCol head="By company" items={BY_COMPANY_ITEMS} />
+              <div className="pb-1">
+                <p className="kicker py-2">Industries</p>
+                <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[1.0625rem]">
+                  {INDUSTRY_ITEMS.map((it, i) => (
+                    <Fragment key={it.href}>
+                      {i > 0 && <span className="text-ink-3" aria-hidden="true">·</span>}
+                      <Link href={it.href} className="text-ink-2 hover:text-ink transition-colors">
+                        {it.label}
+                      </Link>
+                    </Fragment>
+                  ))}
+                </p>
+              </div>
+              <Link href="/solutions" className="block kicker py-3 hover:underline underline-offset-4">
+                All solutions →
+              </Link>
+            </MobileGroup>
+
+            <div className="hairline-b py-4">
+              <Link href="/blog" className="display-3 flex items-center justify-between text-ink">
+                The research <ArrowRight className="text-ink-3" />
+              </Link>
             </div>
-          ))}
+            <div className="hairline-b py-4">
+              <Link
+                href="/demo"
+                className="font-mono text-[0.75rem] font-medium tracking-[0.12em] uppercase text-ink-2 hover:text-ink transition-colors"
+              >
+                Sign in →
+              </Link>
+            </div>
+          </nav>
+
           <div className="pt-6 flex flex-col gap-3">
             <Link href="/demo" className="btn btn-primary justify-center">
               Book a demo <span className="btn-arrow" aria-hidden="true">→</span>
@@ -482,45 +498,117 @@ export function Navbar() {
   );
 }
 
-/* the mega-menu panel itself — the reference's grammar: five columns of
-   groups (Attack · More · By need · By company · Industries), the
-   sample-report context card sixth, and the closing bar */
-function MegaPanel() {
-  const ctx = MEGA_CONTEXT;
-  const footer = MEGA_FOOTER;
+/* ------------------------------------------------------- the two panels -- */
+
+/* a column of rows — pixel icon + label + one-line note, the 55px pitch */
+function MenuCol({ head, href, items, last = false }: { head: string; href?: string; items: Item[]; last?: boolean }) {
+  return (
+    <div className={`py-2.5 min-w-0 ${last ? "" : "border-r border-hairline"}`}>
+      {href ? (
+        <Link href={href} className="px-5 pb-1.5 pt-1.5 kicker hover:underline underline-offset-4 block">
+          {head} →
+        </Link>
+      ) : (
+        <p className="px-5 pb-1.5 pt-1.5 kicker">{head}</p>
+      )}
+      <ul>
+        {items.map((item) => (
+          <li key={item.href + item.label}>
+            <Link href={item.href} className="group flex items-center gap-3 px-5 py-2 hover:bg-paper-2 transition-colors">
+              <NavArt name={item.art} size={36} />
+              <span className="min-w-0 flex-1">
+                <span className="flex items-center gap-2 text-[0.875rem] font-medium text-ink">
+                  {item.label}
+                  {item.badge && (
+                    <span className="font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-acid-2 border border-acid-2/40 rounded-[2px] px-1 py-px leading-none">
+                      {item.badge}
+                    </span>
+                  )}
+                  <ActiveDot href={item.href} />
+                </span>
+                {item.note && (
+                  <span className="block text-[0.75rem] text-ink-3 leading-snug mt-0.5 whitespace-nowrap overflow-hidden text-ellipsis">{item.note}</span>
+                )}
+              </span>
+              <ArrowRight className="text-ink-3 opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0 shrink-0" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/* the shared footer bar */
+function PanelFooter({ left, right }: { left: { label: string; href: string }; right?: { prefix?: string; label: string; href: string } }) {
+  return (
+    <div className="flex items-center justify-between gap-4 border-t border-hairline bg-paper-2/60 px-5 py-2.5">
+      <Link
+        href={left.href}
+        className="kicker text-ink-2 hover:text-ink transition-colors inline-flex items-center gap-1.5 hover:underline underline-offset-4"
+      >
+        {left.label} <ArrowRight />
+      </Link>
+      {right && (
+        <span className="flex items-center gap-1.5 text-[0.75rem] text-ink-3">
+          {right.prefix && <span>{right.prefix}</span>}
+          <Link
+            href={right.href}
+            className="kicker text-ink-2 hover:text-ink transition-colors inline-flex items-center gap-1.5 hover:underline underline-offset-4"
+          >
+            {right.label} <ArrowRight />
+          </Link>
+        </span>
+      )}
+    </div>
+  );
+}
+
+/* the Platform panel — the reference's two-column card: Attack, More,
+   the overview in the footer bar. Nothing else. */
+function PlatformPanel() {
   return (
     <div
-      className="h-rise-sm relative border border-hairline-2 bg-paper shadow-[0_32px_64px_-20px_rgba(26,24,21,0.22)] rounded-[3px] overflow-hidden w-[1080px] max-w-[calc(100vw-2.5rem)]"
+      className="h-rise-sm relative border border-hairline-2 bg-paper shadow-[0_32px_64px_-20px_rgba(26,24,21,0.22)] rounded-[3px] overflow-hidden w-[900px] max-w-[calc(100vw-2.5rem)]"
       style={{ "--d": "0ms" } as React.CSSProperties}
     >
       <Corners color="var(--color-acid-2)" />
-      <div className="grid grid-cols-[repeat(5,minmax(0,1fr))_250px]">
-        {MEGA_COLS.map((col) => (
-          <div key={col.head} className="border-r border-hairline py-3 min-w-0">
-            {col.href ? (
-              <Link href={col.href} className="px-5 pb-2 pt-1 kicker hover:underline underline-offset-4 block">
-                {col.head} →
-              </Link>
-            ) : (
-              <p className="px-5 pb-2 pt-1 kicker">{col.head}</p>
-            )}
+      <div className="grid grid-cols-2">
+        <MenuCol head="Attack" href="/attack" items={ATTACK_ITEMS} />
+        <MenuCol head="More" items={MORE_ITEMS} last />
+      </div>
+      <PanelFooter left={PLATFORM_FOOTER} />
+    </div>
+  );
+}
+
+/* the Solutions panel — By need, By company (+ Industries), the
+   sample-report card third, the index and the partner door in the
+   footer bar */
+function SolutionsPanel() {
+  return (
+    <div
+      className="h-rise-sm relative border border-hairline-2 bg-paper shadow-[0_32px_64px_-20px_rgba(26,24,21,0.22)] rounded-[3px] overflow-hidden w-[900px] max-w-[calc(100vw-2.5rem)]"
+      style={{ "--d": "0ms" } as React.CSSProperties}
+    >
+      <Corners color="var(--color-acid-2)" />
+      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_260px]">
+        <MenuCol head="By need" items={BY_NEED_ITEMS} />
+        <div className="border-r border-hairline py-2.5 min-w-0 flex flex-col">
+          <div className="flex-1">
+            <p className="px-5 pb-1.5 pt-1.5 kicker">By company</p>
             <ul>
-              {col.items.map((item) => (
+              {BY_COMPANY_ITEMS.map((item) => (
                 <li key={item.href + item.label}>
-                  <Link href={item.href} className="group flex items-center gap-3 px-5 py-2.5 hover:bg-paper-2 transition-colors">
-                    <NavArt name={item.art} />
+                  <Link href={item.href} className="group flex items-center gap-3 px-5 py-2 hover:bg-paper-2 transition-colors">
+                    <NavArt name={item.art} size={36} />
                     <span className="min-w-0 flex-1">
-                      <span className="flex items-center gap-2 text-[0.9375rem] text-ink">
+                      <span className="flex items-center gap-2 text-[0.875rem] font-medium text-ink">
                         {item.label}
-                        {item.badge && (
-                          <span className="font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-acid-2 border border-acid-2/40 rounded-[2px] px-1 py-px leading-none">
-                            {item.badge}
-                          </span>
-                        )}
                         <ActiveDot href={item.href} />
                       </span>
                       {item.note && (
-                        <span className="block text-[0.75rem] text-ink-3 leading-snug mt-0.5">{item.note}</span>
+                        <span className="block text-[0.75rem] text-ink-3 leading-snug mt-0.5 whitespace-nowrap overflow-hidden text-ellipsis">{item.note}</span>
                       )}
                     </span>
                     <ArrowRight className="text-ink-3 opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0 shrink-0" />
@@ -529,41 +617,147 @@ function MegaPanel() {
               ))}
             </ul>
           </div>
-        ))}
-        <div className="bg-paper-2/60 p-5 flex flex-col">
-          <p className="kicker kicker-acid mb-3">{ctx.kicker}</p>
-          <div className="flex-1 flex flex-col">{ctx.body}</div>
-          <Link
-            href={ctx.href}
-            className="mt-auto pt-4 kicker hover:underline underline-offset-4 text-ink-2 hover:text-ink transition-colors flex items-center gap-1.5"
-          >
-            {ctx.cta} <ArrowRight />
-          </Link>
+          <div className="px-5 pb-1 pt-1 border-t border-hairline mt-2">
+            <p className="kicker pt-1.5 pb-1">Industries</p>
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.8125rem]">
+              {INDUSTRY_ITEMS.map((it, i) => (
+                <Fragment key={it.href}>
+                  {i > 0 && <span className="text-ink-3" aria-hidden="true">·</span>}
+                  <Link href={it.href} className="text-ink-2 hover:text-ink transition-colors hover:underline underline-offset-4">
+                    {it.label}
+                  </Link>
+                </Fragment>
+              ))}
+            </p>
+          </div>
         </div>
+        <SampleReportCard />
       </div>
-      {footer && (
-        <div className="flex items-center justify-between gap-4 border-t border-hairline bg-paper-2/60 px-5 py-2.5">
-          <Link
-            href={footer.href}
-            className="kicker text-ink-2 hover:text-ink transition-colors inline-flex items-center gap-1.5 hover:underline underline-offset-4"
-          >
-            {footer.label} <ArrowRight />
-          </Link>
-          {footer.right && (
-            <Link
-              href={footer.right.href}
-              className="kicker text-ink-3 hover:text-ink transition-colors inline-flex items-center gap-1.5 hover:underline underline-offset-4"
-            >
-              {footer.right.label} <ArrowRight />
-            </Link>
-          )}
-        </div>
-      )}
+      <PanelFooter left={SOLUTIONS_FOOTER.left} right={SOLUTIONS_FOOTER.right} />
     </div>
   );
 }
 
-/* the active-route dot, extracted so MegaPanel stays pure */
+/* the context card — the sample report, third column of the Solutions
+   panel: the proof sheet pops in, the heading carries the promise, the
+   body stays honest about Meridian */
+function SampleReportCard() {
+  const r = SAMPLE_REPORT;
+  return (
+    <div className="bg-paper-2/60 p-4 flex flex-col">
+      <p className="kicker kicker-acid mb-3">{r.kicker}</p>
+      <div className="relative rounded-[3px] border border-hairline bg-paper p-3 mb-3">
+        <p className="font-mono text-[0.5625rem] tracking-[0.12em] uppercase text-ink-3 mb-2">Finding 001 — what it carries</p>
+        <div className="flex flex-col">
+          {r.rows.map(([label, done], i) => (
+            <span key={label} className="flex items-center gap-2.5 py-1 h-pop" style={{ "--d": `${80 + i * 90}ms` } as React.CSSProperties}>
+              {done ? (
+                <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" className="shrink-0">
+                  <path d="M2 6.5 5 9.5 10 3" stroke="var(--color-acid-2)" strokeWidth="1.6" fill="none" />
+                </svg>
+              ) : (
+                <span className="w-[11px] h-[11px] rounded-full border border-hairline-2 grid place-items-center shrink-0">
+                  <i className="w-1.5 h-1.5 rounded-full bg-acid-2 h-blink" />
+                </span>
+              )}
+              <span className={`font-mono text-[0.625rem] ${done ? "text-ink-2" : "text-ink-3"}`}>{label}</span>
+            </span>
+          ))}
+        </div>
+      </div>
+      <p className="text-[0.875rem] font-medium text-ink leading-snug">{r.heading}</p>
+      <p className="mt-1 font-mono text-[0.625rem] leading-relaxed tracking-[0.06em] text-ink-3">
+        {r.body}
+      </p>
+      <Link
+        href={r.href}
+        className="mt-auto pt-3 kicker hover:underline underline-offset-4 text-ink-2 hover:text-ink transition-colors inline-flex items-center gap-1.5"
+      >
+        {r.cta} <ArrowRight />
+      </Link>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------ mobile -- */
+
+/* one accordion of the mobile sheet — the big header, the plus that
+   folds into a minus, the rows riding the 0fr→1fr grid */
+function MobileGroup({
+  id,
+  label,
+  open,
+  onToggle,
+  children,
+}: {
+  id: string;
+  label: string;
+  open: boolean;
+  onToggle: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="hairline-b">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={onToggle}
+        className="w-full flex items-center justify-between gap-4 py-4"
+      >
+        <span className="display-3 text-ink">{label}</span>
+        <span
+          className={`grid place-items-center w-8 h-8 border transition-colors ${
+            open ? "bg-ink text-paper border-ink" : "border-hairline-2 text-ink"
+          }`}
+          aria-hidden="true"
+        >
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M1.5 6h9" stroke="currentColor" strokeWidth="1.4" />
+            <path d="M6 1.5v9" stroke="currentColor" strokeWidth="1.4" className={`transition-opacity duration-200 ${open ? "opacity-0" : "opacity-100"}`} />
+          </svg>
+        </span>
+      </button>
+      <div
+        id={id}
+        className={`grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(.32,.72,0,1)] ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+      >
+        <div className="overflow-hidden">
+          <div className="pb-3">{children}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* a group's column inside an accordion — kicker + icon rows, no notes:
+   the reference's mobile rows are label-only */
+function MobileCol({ head, items }: { head: string; items: Item[] }) {
+  return (
+    <div className="pb-1">
+      <p className="kicker py-2">{head}</p>
+      <ul>
+        {items.map((item) => (
+          <li key={item.href + item.label}>
+            <Link href={item.href} className="flex items-center gap-3 py-2.5">
+              <NavArt name={item.art} size={40} />
+              <span className="flex items-center gap-2 text-[1.0625rem] text-ink-2">
+                {item.label}
+                {item.badge && (
+                  <span className="font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-acid-2 border border-acid-2/40 rounded-[2px] px-1 py-px">
+                    {item.badge}
+                  </span>
+                )}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/* the active-route dot, extracted so the panels stay pure */
 function ActiveDot({ href }: { href: string }) {
   const pathname = usePathname();
   const base = href.split("#")[0];

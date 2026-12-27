@@ -343,12 +343,15 @@ const PICTURES: Record<NavArtName, string[]> = {
 export function NavArt({ name, size = 44, className = "" }: { name: NavArtName; size?: number; className?: string }) {
   const pic = PICTURES[name];
   const CELL = 4;
+  /* the tile follows the size it is given — 36 in the mega-menu rows
+     (the one-line-note pitch), 40 in the mobile sheet, 44 elsewhere */
   return (
     <span
       aria-hidden="true"
-      className={`grid place-items-center shrink-0 w-[52px] h-[52px] border border-hairline-2 bg-paper-2/70 group-hover:border-ink-3 transition-colors ${className}`}
+      style={{ width: `${size}px`, height: `${size}px` }}
+      className={`grid place-items-center shrink-0 border border-hairline-2 bg-paper-2/70 group-hover:border-ink-3 transition-colors ${className}`}
     >
-      <svg viewBox="0 0 40 40" width={size - 16} height={size - 16} shapeRendering="crispEdges">
+      <svg viewBox="0 0 40 40" width={size - 12} height={size - 12} shapeRendering="crispEdges">
         {pic.map((row, y) =>
           row.split("").map((c, x) => {
             if (c === ".") return null;
