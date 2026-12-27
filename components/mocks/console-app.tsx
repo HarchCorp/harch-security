@@ -193,7 +193,7 @@ function RunLog({ motionOK }: { motionOK: boolean }) {
           const on = i < lit;
           return (
             <li key={i} className="flex gap-2 items-baseline transition-opacity duration-500" style={{ opacity: on ? 1 : 0.3 }}>
-              <span className={`w-[3.6rem] shrink-0 tracking-[0.08em] ${on && l.tone === "acid" ? "text-ink" : "text-ink-3"}`}>
+              <span className={`w-[3.6rem] shrink-0 tracking-[0.08em] ${on ? (l.tone === "acid" ? "text-ink" : "text-ink-2") : "text-ink-3"}`}>
                 {l.phase}
               </span>
               <span className={`min-w-0 ${on && l.tone === "err" ? "text-err" : on && l.tone === "acid" ? "text-ink" : "text-ink-2"}`}>
@@ -390,7 +390,7 @@ export function ConsoleApp({ compact = false, hero = false }: { compact?: boolea
                   <div>
                     <p className="font-mono text-[0.625rem] tracking-[0.14em] uppercase text-ink-3">Open findings</p>
                     <p className={`font-display font-medium ${compact ? "text-[1.75rem]" : "text-[2.25rem]"} leading-none mt-1.5`}>
-                      <CountUp to={2} pad={2} dur={950} /> <span className="font-mono text-[0.6875rem] text-ink-3 font-normal tracking-[0.08em] uppercase ml-1">across 05 assets</span>
+                      <CountUp to={2} pad={2} dur={950} /> <span className="font-mono text-[0.6875rem] text-ink-3 font-normal tracking-[0.08em] uppercase ml-2">across 05 assets</span>
                     </p>
                   </div>
                   <p className="font-mono text-[0.625rem] text-ink-3">↓ 12 closed / 30 days</p>
