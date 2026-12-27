@@ -107,7 +107,7 @@ export function RunLog() {
           return (
             <li
               key={`${l.stamp}-${l.phase}-${i}`}
-              className="flex gap-3 sm:gap-4 items-baseline px-3.5 sm:px-5 py-[7px] font-mono text-[0.6875rem] leading-[1.5] transition-opacity duration-500"
+              className="flex gap-3.5 sm:gap-4 items-baseline px-3.5 sm:px-5 py-[8px] sm:py-[7px] font-mono text-[0.75rem] sm:text-[0.6875rem] leading-[1.55] transition-opacity duration-500"
               style={{ opacity: on ? 1 : 0.25 }}
             >
               <span className="w-[5.4rem] sm:w-[5.6rem] shrink-0 text-ink-3 tabular-nums tracking-[0.02em]">{l.stamp}</span>

@@ -279,9 +279,14 @@ export default function LabPage() {
             </div>
           </Reveal>
           <Reveal delay={140}>
-            <div className="mt-8">
-              <Btn href={SITE.repo} external dots>
-                The repo, in the open
+            <div className="mt-8 flex flex-wrap gap-4">
+              {/* the corpus file itself — one click from claim to artifact; the
+                  git history of that file is the versioning, provable */}
+              <Btn href={`${SITE.repo}/blob/main/components/canon.ts`} external dots>
+                The corpus file, in the open
+              </Btn>
+              <Btn href={SITE.repo} external variant="ghost">
+                The whole repo <ArrowRight className="ml-1.5" />
               </Btn>
             </div>
           </Reveal>
