@@ -140,6 +140,12 @@ export function ReviewStation() {
           the retest, standing →
         </a>
         <a
+          href="/console/workbench#wb-severity"
+          className="font-mono text-[0.625rem] tracking-[0.12em] uppercase border rounded-[2px] px-3 py-2 text-cream-2 border-white/15 hover:text-cream hover:border-cream-2 transition-colors inline-flex items-center"
+        >
+          argue it in arithmetic — the workbench →
+        </a>
+        <a
           href="#export"
           className="font-mono text-[0.625rem] tracking-[0.12em] uppercase border rounded-[2px] px-3 py-2 text-cream-2 border-white/15 hover:text-cream hover:border-cream-2 transition-colors inline-flex items-center"
         >

@@ -60,6 +60,11 @@ export type Finding = {
   component: string;
   severity: Severity;
   cvss: string;
+  /* Chantier 151 — the machine's own CVSS v3.1 vector, the one that
+     reproduces the filed score from the real arithmetic (the workbench's
+     severity station computes it live, from lib/cvss.ts — the number is
+     traceable to these eight legs, and every leg is contestable). */
+  cvssVector: string;
   cwe: string;
   status: FindingStatus;
   firstSeen: string;
@@ -94,6 +99,7 @@ export const FINDINGS: Finding[] = [
     component: "checkout-web",
     severity: "high",
     cvss: "8.2",
+    cvssVector: "AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N",
     cwe: "CWE-284",
     status: "came-back",
     firstSeen: "run 041 · 68 days ago",
@@ -196,6 +202,7 @@ export const FINDINGS: Finding[] = [
     component: "cloud · data platform",
     severity: "critical",
     cvss: "9.1",
+    cvssVector: "AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
     cwe: "CWE-732",
     status: "open",
     firstSeen: "run 052 · 34 days ago",
@@ -279,6 +286,7 @@ export const FINDINGS: Finding[] = [
     component: "billing",
     severity: "high",
     cvss: "7.4",
+    cvssVector: "AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
     cwe: "CWE-284",
     status: "fixed",
     firstSeen: "run 041 · 61 days ago",
@@ -355,6 +363,7 @@ export const FINDINGS: Finding[] = [
     component: "identity",
     severity: "medium",
     cvss: "6.5",
+    cvssVector: "AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
     cwe: "CWE-307",
     status: "fixed",
     firstSeen: "run 041 · 66 days ago",
@@ -451,6 +460,7 @@ export const FINDINGS: Finding[] = [
     component: "checkout-web",
     severity: "low",
     cvss: "3.1",
+    cvssVector: "AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:N/A:N",
     cwe: "CWE-209",
     status: "fixed",
     firstSeen: "run 041 · 63 days ago",

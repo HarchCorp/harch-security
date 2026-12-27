@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Critical rendering failure. Nodes appear as hairline white slivers instead of proper labeled boxes — only one node (top-left) renders with any content, and its text is overlapping/garbled (\"kong-platform\" collisions, illegible). Edge labels (\"filed\", \"the line\", \"closed by\", \"exposed by\", \"introduced by\") float unanchored; edges are faint stray diagonal strokes with no visible endpoints, so thread-tracing is impossible. Columns are unevenly spaced with vast dead space below-right. Trace preset buttons and the readout strip (F-001 THE FINDING OPEN ↗) are legible and well-hit-targeted, but the graph itself — the core deliverable — is broken. Hit targets on node slivers would be near-zero. Fix node rect/text sizing and edge anchoring before anything else.\n\nVERDICT: 2/10",
+        "reasoning_content": "Major defects: nodes render as thin white slivers/streaks, not labeled boxes; one node has garbled overlapped text; edges are faint scattered lines, unreadable; layout misaligned; huge empty space.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798389973,
+  "id": "20261228004607cb3bb72414fb4a5b",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261228004607cb3bb72414fb4a5b",
+  "usage": {
+    "completion_tokens": 226,
+    "completion_tokens_details": {
+      "reasoning_tokens": 45
+    },
+    "prompt_tokens": 1808,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2034
+  }
+}

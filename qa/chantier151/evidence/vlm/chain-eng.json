@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "The 12 chain blocks are legible: digest prefixes (a9f5d4d8…2495dd53) and seal weights (+.001–.004) render cleanly, with double-line bottom borders hinting seal state. The verify-walk headline reads well and the tamper editor shows real response bytes (\"HTTP/1.1 401… bad_credentials\") with FORGE THIS PAIR / CLOSE THE EDITOR actions. Defects: digest hex prefixes are quite tiny and faint at low contrast; block state meaning (seal weight) is never explained; blocks 07–12 sit noticeably higher/looser than 01–06 (baseline misalignment); top blocks are clipped; chain-head line is dense. CVSS toggle grid below is crisp and well spaced. Strong forensic-craft aesthetic.\n\nVERDICT: 7/10",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798389979,
+  "id": "2026122800461358fbb7f3e9b2466c",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026122800461358fbb7f3e9b2466c",
+  "usage": {
+    "completion_tokens": 180,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1798,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1978
+  }
+}

@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE.url}/console/runs/run-041`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE.url}/console/runs/run-061`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE.url}/console/findings`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE.url}/console/workbench`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE.url}/console/evidence`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE.url}/console/agents`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE.url}/console/scope`, changeFrequency: "monthly", priority: 0.7 },

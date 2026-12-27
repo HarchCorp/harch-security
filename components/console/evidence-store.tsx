@@ -1,10 +1,12 @@
 "use client";
 
 /* ============================================================================
-   evidence-store.tsx — the store. The manifest, the hash-linked chain with
-   its verify walk (replayed in the browser — the chain of custody the core
-   actually builds, demonstrated on the corpus), and the pairs browser with
-   finding filters and deep preselection (?pair=, ?finding=, ?verify=1).
+   evidence-store.tsx — the store. The manifest, the hash-linked chain —
+   verified from the bytes by the same instrument the workbench runs
+   (chantier 151: the walk is no longer a timed animation; the digests are
+   computed here, real, and the verdict comes from recomputation) — and the
+   pairs browser with finding filters and deep preselection (?pair=,
+   ?finding=, ?verify=1).
    ========================================================================== */
 
 import { useEffect, useMemo, useState } from "react";
@@ -12,72 +14,9 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { EVIDENCE_INDEX, PACKAGE_COPY } from "@/components/canon-console";
 import { FINDINGS } from "@/components/canon";
-import { ModuleHead, ChainBlocks, KV } from "@/components/console/blocks";
+import { ModuleHead, KV } from "@/components/console/blocks";
 import { Glyph } from "@/components/fx/glyphs";
-import { useMotionOK } from "@/components/fx/typewriter";
-import { toast } from "@/components/console/shell";
-
-/* ----------------------------------------------------------- the chain ------ */
-
-function ChainWalk({ blocks }: { blocks: { id: string; label: string; sub: string }[] }) {
-  const ok = useMotionOK();
-  const params = useSearchParams();
-  const [verified, setVerified] = useState(-1);
-  const [running, setRunning] = useState(false);
-
-  const run = () => {
-    if (running) return;
-    setVerified(-1);
-    setRunning(true);
-  };
-
-  /* the walk — one block per beat, the verifier's own order */
-  useEffect(() => {
-    if (!running) return;
-    if (verified >= blocks.length - 1) {
-      setRunning(false);
-      toast(`chain verified — ${blocks.length}/${blocks.length} blocks · first divergence: none`);
-      return;
-    }
-    const id = window.setTimeout(() => setVerified((v) => v + 1), ok ? 320 : 0);
-    return () => window.clearTimeout(id);
-  }, [running, verified, blocks.length, ok]);
-
-  /* ?verify=1 — the palette's action deep-link starts the walk on arrival */
-  useEffect(() => {
-    if (params.get("verify")) run();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [params]);
-
-  return (
-    <div>
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-        <p className="font-mono text-[0.5625rem] tracking-[0.16em] uppercase text-cream-3">
-          the chain of custody — {blocks.length} pairs, hash-linked, append-only
-        </p>
-        <button
-          type="button"
-          onClick={run}
-          className="cs-filter"
-          disabled={running}
-          aria-label="Verify the evidence chain"
-        >
-          <Glyph name="vault" size={11} /> {running ? "verifying…" : verified >= blocks.length - 1 ? "verified — walk again" : "verify the chain"}
-        </button>
-      </div>
-      <ChainBlocks blocks={blocks} verifiedUpTo={verified} />
-      <p className="mt-3 font-mono text-[0.625rem] leading-[1.5] text-cream-3">
-        {verified >= blocks.length - 1 ? (
-          <>
-            <span className="text-ok-n">ok — 12 of 12 resolve from the bytes, no divergence.</span> The walk the core&apos;s verifier performs over a real store, replayed here on the corpus.
-          </>
-        ) : (
-          "each block is sha256 of its canonical JSON; filing appends a hash-linked entry — tampering rewrites history, and the verifier names the first block that diverges. The walk is the demonstration."
-        )}
-      </p>
-    </div>
-  );
-}
+import { ChainVerify } from "@/components/console/chain-verify";
 
 /* ------------------------------------------------------------ the pairs ----- */
 
@@ -181,20 +120,13 @@ function Pairs() {
 /* --------------------------------------------------------------- the module -- */
 
 export function EvidenceStore() {
-  const blocks = useMemo(
-    () =>
-      EVIDENCE_INDEX.map((e, i) => ({
-        id: `e${String(i + 1).padStart(2, "0")}`,
-        label: `${e.finding} · ${e.label.split("—")[0].trim()}`,
-        sub: e.tone === "err" ? "anomalous" : "as-expected",
-      })),
-    []
-  );
+  const params = useSearchParams();
+  const autoVerify = !!params.get("verify");
 
   return (
     <div className="px-4 sm:px-6 lg:px-8 py-7">
       <ModuleHead
-        kicker="the console · 04"
+        kicker="the console · 05"
         title="The store — the proof behind every finding"
         sub={`${PACKAGE_COPY.evidencePairs} · requests, not screenshots. Content-addressed, hash-chained, credentials redacted at capture — the discipline the operational core enforces in bytes, demonstrated here on the public corpus.`}
         actions={
@@ -223,7 +155,10 @@ export function EvidenceStore() {
 
       {/* ---------------------------------------------------------- the chain -- */}
       <div className="border border-nline rounded-[3px] bg-night-2 p-4 sm:p-5 mb-5">
-        <ChainWalk blocks={blocks} />
+        <ChainVerify autoVerify={autoVerify} />
+        <p className="mt-4 pt-4 border-t border-nline font-mono text-[0.625rem] leading-[1.6] text-cream-3">
+          the digests above are computed in this browser from the pairs&apos; canonical bytes — the same instrument the workbench runs, the same verifier the core runs over a real store. The forge experiment — edit a pair&apos;s bytes and watch the verifier name the first divergence — lives on the workbench&apos;s chain station.
+        </p>
       </div>
 
       {/* ---------------------------------------------------------- the pairs -- */}

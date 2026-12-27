@@ -85,7 +85,7 @@ export function ScopeModule() {
   return (
     <div className="px-4 sm:px-6 lg:px-8 py-7">
       <ModuleHead
-        kicker="the console · 06"
+        kicker="the console · 07"
         title="The boundary, written and enforced"
         sub="Scope is the engagement: what is tested, how fast, when, and what the machine must never do. Here it is as the operator holds it — the same object the customer signs at the desk."
         actions={

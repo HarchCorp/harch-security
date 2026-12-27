@@ -81,7 +81,7 @@ export function AgentsRoster() {
   return (
     <div className="px-4 sm:px-6 lg:px-8 py-7">
       <ModuleHead
-        kicker="the console · 05"
+        kicker="the console · 06"
         title="The roster — who does the work"
         sub="Two named operators, four harness roles — the same six every grammar of the site carries. Select one: its phase, its state tonight, the findings that carry its name."
         actions={

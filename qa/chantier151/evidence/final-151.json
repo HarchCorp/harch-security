@@ -1,0 +1,82 @@
+{
+ "home": {
+  "fps": 50,
+  "longTasks": [],
+  "heap": 8270075,
+  "rafIdle": 50,
+  "worstGap": 117,
+  "heapAfter": 6774508,
+  "errors": {},
+  "errorCount": 0
+ },
+ "console-overview": {
+  "fps": 60,
+  "longTasks": [],
+  "heap": 10906319,
+  "rafIdle": 61,
+  "worstGap": 17,
+  "heapAfter": 11583397,
+  "errors": {},
+  "errorCount": 0
+ },
+ "workbench": {
+  "fps": 60,
+  "longTasks": [],
+  "heap": 13823130,
+  "rafIdle": 61,
+  "worstGap": 17,
+  "heapAfter": 13972502,
+  "errors": {},
+  "errorCount": 0
+ },
+ "console-run": {
+  "fps": 60,
+  "longTasks": [],
+  "heap": 15704541,
+  "rafIdle": 61,
+  "worstGap": 17,
+  "heapAfter": 7147910,
+  "errors": {},
+  "errorCount": 0
+ },
+ "console-case": {
+  "fps": 60,
+  "longTasks": [],
+  "heap": 9931915,
+  "rafIdle": 61,
+  "worstGap": 17,
+  "heapAfter": 10046507,
+  "errors": {},
+  "errorCount": 0
+ },
+ "console-evidence": {
+  "fps": 60,
+  "longTasks": [],
+  "heap": 11616812,
+  "rafIdle": 61,
+  "worstGap": 17,
+  "heapAfter": 11755356,
+  "errors": {},
+  "errorCount": 0
+ },
+ "console-scope": {
+  "fps": 60,
+  "longTasks": [],
+  "heap": 7173976,
+  "rafIdle": 61,
+  "worstGap": 17,
+  "heapAfter": 7334780,
+  "errors": {},
+  "errorCount": 0
+ },
+ "platform": {
+  "fps": 60,
+  "longTasks": [],
+  "heap": 8062989,
+  "rafIdle": 61,
+  "worstGap": 17,
+  "heapAfter": 7409243,
+  "errors": {},
+  "errorCount": 0
+ }
+}

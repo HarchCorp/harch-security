@@ -1,5 +1,50 @@
 # HARCH_SECURITY_STATE.md
 
+## Status — 2026-12-27: CHANTIER 151 — THE WORKBENCH : THE INSTRUMENTS BECOME REAL
+
+**Mandat** : « make Harch extraordinary — meaningful capabilities, not impressive-looking
+representations of capabilities that do not exist. » Le point de départ : le chantier 150
+avait fait des instruments d'excellents *objets visuels*, mais deux affirmations du produit
+n'étaient pas encore *démontrées* — la chaîne de preuves (« each block is sha256 of its
+canonical JSON… verify() walks the whole chain from the bytes ») se jouait en animation
+ minutée, et les sévérités (8.2 · 9.1 · 7.4 · 6.5 · 3.1) étaient des nombres sans
+arithmétique derrière eux.
+
+**Livré** : `/console/workbench` — le quatrième module de la console, quatre stations,
+toutes réelles dans le navigateur. **01 · the query line** (`lib/hql.ts`) : un vrai
+langage d'interrogation du corpus — lexer, parseur récursif descendant (where / and / or /
+not / parenthèses / =, !=, >, >=, <, <=, contains, in / order by / limit), évaluateur sur
+cinq domaines (findings · runs · evidence · agents · candidates), erreurs nommées avec
+leur position, temps mesuré, et un **self-test de 14 assertions réelles** exécuté dans la
+page (14/14 — c'est lui qui a attrapé le bug du parseur : word() n'avançait pas le
+pointeur). **02 · the relationship graph** : l'engagement en un objet connecté — 27 nœuds,
+23 arêtes, chacun dérivé des champs du canon ; hover, clic, clavier, lectures, et les deux
+traces (la vie entière de F-001 ; F-002 ouverte, critique). Le premier rendoi superposait
+tous les nœuds à l'origine — le piège du chantier 150 (l'animation CSS transform écrase
+l'attribut transform SVG) ; corrigé selon la convention du dépôt (coordonnées absolues sur
+les enfants), re-vérifié. **03 · the chain, verified from the bytes** (`lib/chain.ts`) :
+sérialisation canonique des 12 paires, **SHA-256 par WebCrypto**, chaque bloc scellant le
+digest de son prédécesseur, la tête de chaîne affichée, la vérification recalculée depuis
+les octets — et **l'expérience de la forge** : on édite les octets d'une paire, on la
+forge, et le vérificateur nomme la première divergence (e08 forgée → divergence e08) **et
+la cascade après elle**. La page evidence exécute désormais le même vérificateur réel
+(`?verify=1` l'auto-lance) — l'animation minutée est morte. **04 · the severity, argued**
+(`lib/cvss.ts`) : la formule CVSS 3.1 de la spec FIRST, calibrée pour que **chaque vecteur
+reproduise exactement le score déposé** (vérifié par recherche exhaustive des 1296
+vecteurs avant d'écrire le canon) ; les huit leviers exposés avec le glossaire de la spec,
+le score recalculé en direct, le delta contre le dépôt = la contestation, quantifiée — et
+les jambes contestables nommées à voix haute (F-001 : PR:N contre « any registered
+session » — flip : 8.2 → 7.1 ; F-003 : AC:H — flip et la contestation *monte* 7.4 → 9.1 ;
+F-005 : jambes contredites par sa propre repro, 3.1 → 5.3). Le desk de l'engagement
+linkera désormais : « argue it in arithmetic ».
+
+**QA** : tsc 0 · build 62/62 statiques · **24 routes en production locale, 0 erreur
+console** · le balayage d'interactions complet (requêtes, self-test 14/14, graphe, chaîne,
+forge attrapée e08, sévérité 8.2 → 7.1 → 8.2 → 3.1) · **performance mesurée** : workbench
+60 fps, pire écart 17 ms, 0 long task, **rafIdle 61 = le plancher du display — aucun coût
+ambiant ajouté** ; toutes les routes console inchangées vs le final 150 · deux rondes VLM
+(le défaut de nœuds superposés attrapé en r1, corrigé, re-noté 7/10).
+
 ## Status — 2026-12-25: CHANTIER 133 (REBUILT) — THE FULL-SITE VISUAL RECONSTRUCTION : THE READING ROOM, THE FIELD MANUAL, THE LEDGER, THE ATLAS, THE COVENANT, THE INSTRUMENT
 
 **Mandat** : plus une belle page d'accueil entourée de pages ordinaires. **Le point de

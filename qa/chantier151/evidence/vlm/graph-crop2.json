@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Based on the crop, the rendering appears broken — this does not match the expected design.\n\n**(1) Node rectangles with borders?** No proper rounded-rect nodes are visible. Instead, most \"nodes\" appear as thin horizontal white/gray line segments (e.g., rows of short dashes across the middle and right of the image). There is one box-like element at the top-left (below \"THE TRACE\") that has a visible border, but it's small and looks like a collapsed/overlapping cluster rather than the expected column of nodes.\n\n**(2) Is text inside them readable?** Only partially. That top-left box contains garbled, doubled text — it looks like multiple strings rendered on top of each other. I can make out fragments like \"platform\" and \"closed\" / \"filed by\" but they're illegibly overlapping.\n\n**(3) Overlapping or garbled text?** Yes, significantly. The top-left box shows several labels stacked on the same coordinates (classic \"everything rendered at one position\" symptom). The rest of the canvas shows scattered small labels: \"#filed\" (top left), \"live\" (center), \"the line\", \"closed by\", \"reopened by\", \"introduced by\". Those small edge labels are readable, but no clean node label/sublabel pairs are.\n\n**(4) Are edges visible?** Yes, partially — thin curved hairlines are visible (e.g., fanning curves near the top-left cluster, arcs in the left-middle area, and short curved segments near \"closed by\" / \"reopened by\" / \"introduced by\"), but most connections render as straightish thin dashes rather than clearly connecting node-to-node.\n\n**Readable text I can quote (5 items):** \"the line\", \"closed by\", \"reopened by\", \"introduced by\", \"#filed\" — plus the header text \"TRACE F-001 — THE WHOLE LIFE\" and \"27 OBJECTS · 23 EDGES\".\n\nOverall: it looks like node rects collapsed to lines and node labels all stacked at the origin, so the expected 5-column graph layout is not being rendered correctly.",
+        "reasoning_content": "The image appears broken: nodes render as thin lines, text garbled.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798390086,
+  "id": "20261228004757b1da8eec89674412",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261228004757b1da8eec89674412",
+  "usage": {
+    "completion_tokens": 456,
+    "completion_tokens_details": {
+      "reasoning_tokens": 16
+    },
+    "prompt_tokens": 1947,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2403
+  }
+}

@@ -45,7 +45,7 @@ export const CONSOLE = {
   target: ENGAGEMENT.target,
   state: "watching — the nightly at 06:00",
   honesty:
-    "the reference implementation of the product being built — the interfaces work, the generators work, the data is Meridian's demonstration corpus. The engine underneath (scope enforcement, run journals, the evidence chain) is real, tested in the open-source core — not yet wired to a customer's store. No customer has used this console.",
+    "the reference implementation of the product being built — the interfaces work, the generators work, and the workbench's instruments run for real in this browser: the query grammar parses and executes, the chain's digests are computed from the pairs' bytes, the severity arithmetic is the CVSS spec's own formula. The engine underneath (scope enforcement, run journals, the evidence chain) is real, tested in the open-source core — not yet wired to a customer's store. No customer has used this console.",
 } as const;
 
 /* ------------------------------------------------------------ the modules -- */
@@ -54,10 +54,30 @@ export const MODULES = [
   { id: "overview", label: "overview", href: "/console", glyph: "map", note: "the engagement, alive", count: null },
   { id: "runs", label: "runs", href: "/console/runs", glyph: "route", note: "the operations, night by night", count: "05" },
   { id: "findings", label: "findings", href: "/console/findings", glyph: "hex", note: "the queue, as the operator works it", count: "05" },
+  { id: "workbench", label: "workbench", href: "/console/workbench", glyph: "terminal", note: "query the corpus · walk the graph · verify the chain · argue the severity", count: null },
   { id: "evidence", label: "evidence", href: "/console/evidence", glyph: "vault", note: "the store — one chain, twelve pairs", count: "12" },
   { id: "agents", label: "agents", href: "/console/agents", glyph: "users", note: "the roster — who does the work", count: "06" },
   { id: "scope", label: "scope", href: "/console/scope", glyph: "scope", note: "the boundary, written and enforced", count: null },
 ] as const;
+
+/* --------------------------------------------------------- the workbench -- */
+/* Chantier 151 — the four stations' copy, all of it traceable: the corpus
+   is the canon's own objects, the arithmetic is the spec's own formula,
+   the digests are computed in the browser from the pairs' own bytes. */
+
+export const WORKBENCH = {
+  kicker: "the console · 04",
+  title: "The workbench — where the operator thinks",
+  sub: "four instruments, real in this browser: a query language over the corpus, the relationship graph of the whole engagement, the evidence chain verified from the bytes, and the severity arithmetic argued leg by leg. Nothing on this page is a picture of a capability — each station computes what it shows.",
+  honesty:
+    "the grammar, the graph, the digests and the CVSS arithmetic all run in this browser over the public demonstration corpus — five findings, five runs, twelve pairs, six agents, two dropped candidates. On a real engagement the same instruments run over the customer's own store, in the core; the corpus is Meridian's, and no customer has used this workbench.",
+  stations: [
+    { id: "query", label: "the query line", note: "the corpus, on demand" },
+    { id: "graph", label: "the relationship graph", note: "the engagement, one connected object" },
+    { id: "chain", label: "the chain, verified", note: "sha256 from the bytes — and a forged pair caught" },
+    { id: "severity", label: "the severity, argued", note: "CVSS 3.1 arithmetic, leg by leg" },
+  ],
+} as const;
 
 /* --------------------------------------------------------------- the runs -- */
 /* RUN_LEDGER enriched with each run's filed findings and phase shape, all
@@ -415,7 +435,7 @@ export const TICKER_LINES = [
   "ceiling 60/min — held on every run since day 01",
   "F-001 · replayed last night — still open, 21 days",
   "12 retests · 11 passed — the one that failed caught the regression",
-  "the evidence chain — 12 pairs, hash-linked, verifiable",
+  "the evidence chain — 12 pairs, hash-linked, verified from the bytes in this browser",
   "02 open · 03 closed · 02 candidates on record, dropped",
 ] as const;
 
@@ -427,6 +447,7 @@ export function findingSummary(f: Finding) {
     title: f.title,
     severity: f.severity,
     cvss: f.cvss,
+    cvssVector: f.cvssVector,
     status: f.status,
     component: f.component,
     endpoint: f.endpoint,

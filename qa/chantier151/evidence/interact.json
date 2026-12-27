@@ -1,0 +1,43 @@
+{
+ "q_open_high": {
+  "rows": 2,
+  "first": "F-001"
+ },
+ "q_limit2": {
+  "rows": 2,
+  "footer": "2 rows \u00b7 0.20ms, measured \u00b7 ast: \u2014 everything in the domain"
+ },
+ "q_error": 2,
+ "q_run_f001": 1,
+ "selftest": {
+  "lines": 14,
+  "fails": 0
+ },
+ "graph": {
+  "nodes": 27
+ },
+ "graph_readout": "Broken object-level authorization on /api/v1/orders/:id \u2014 The order lookup is authenticate",
+ "graph_trace": {
+  "lit": 7
+ },
+ "graph_key": "rect",
+ "chain": {
+  "digests": 12,
+  "head": "the chain head \u2014 29fa5a53b2606ad1d28e456d\u2026 \u2014 the digest an external anchor would notarize. verified: every dig"
+ },
+ "forge": {
+  "divergence": "the chain head \u2014 29fa5a53b2606ad1d28e456d\u2026 \u2014 the digest an external anchor would notarize. first divergence: e08 \u2014 F-004 \u00b7 attempt"
+ },
+ "severity": {
+  "filed_score": "8.2"
+ },
+ "severity_flipped": {
+  "score": "7.1",
+  "delta": "this reading cuts the filing by 1.1"
+ },
+ "severity_reset": "8.2",
+ "severity_f005": "3.1",
+ "evidence_autoverify": "the chain head \u2014 29fa5a53b2606ad1d28e456d\u2026 \u2014 the digest an external anchor would notarize.",
+ "errors": 0,
+ "error_samples": []
+}
