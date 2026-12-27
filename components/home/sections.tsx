@@ -127,24 +127,30 @@ function CrossMarks() {
 }
 
 /* the faint scattered-pixel strip beneath the essay — the reference's
-   static glitch noise, deterministic, grayscale */
+   static glitch noise: deterministic, grayscale, GRID-ALIGNED so it reads
+   as deliberate static, never as a broken image */
 function GlitchStrip() {
-  const dots: { x: number; y: number; s: number; o: number }[] = [];
+  const cells: { x: number; y: number; o: number }[] = [];
   let seed = 7;
   const rnd = () => {
     seed = (seed * 48271) % 2147483647;
     return seed / 2147483647;
   };
-  for (let i = 0; i < 46; i++) {
-    dots.push({ x: Math.round(rnd() * 92), y: Math.round(rnd() * 8), s: 2 + Math.round(rnd() * 2), o: 0.1 + rnd() * 0.22 });
+  /* two crisp rows on a 2% grid — a full-bleed strip of signal static */
+  for (let col = 0; col < 50; col++) {
+    for (const row of [0, 5]) {
+      if (rnd() > 0.42) {
+        cells.push({ x: col * 2, y: row, o: 0.14 + rnd() * 0.4 });
+      }
+    }
   }
   return (
-    <div aria-hidden="true" className="relative h-[12px] w-full max-w-[240px]">
-      {dots.map((d, i) => (
+    <div aria-hidden="true" className="relative h-[10px] w-full">
+      {cells.map((d, i) => (
         <span
           key={i}
           className="absolute bg-[#f1f1f3]"
-          style={{ left: `${d.x}%`, top: `${d.y}px`, width: `${d.s}px`, height: `${d.s}px`, opacity: d.o }}
+          style={{ left: `${d.x}%`, top: `${d.y}px`, width: "3px", height: "3px", opacity: d.o }}
         />
       ))}
     </div>
@@ -162,7 +168,7 @@ function ModelBench() {
         <p className="font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-acid-night">
           Harrier / model release
         </p>
-        <p className="font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-cream-3">
+        <p className="font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-cream-2">
           runs that ended in a confirmed flaw
         </p>
       </div>
@@ -206,7 +212,7 @@ function ModelBench() {
               </div>
               {/* sm+ — the reference's table row: mark+name | barcode bar | score | read */}
               <div
-                className={`hidden sm:grid grid-cols-[1fr_84px_74px] items-center gap-3 ${rowCls}`}
+                className={`hidden sm:grid grid-cols-[1fr_120px_74px] items-center gap-3 ${rowCls}`}
                 style={rowStyle}
               >
                 <p className={`min-w-0 leading-tight inline-flex items-center gap-2.5 ${nameCls}`}>
@@ -234,7 +240,7 @@ function ModelBench() {
           );
         })}
       </div>
-      <p className="mt-5 pt-4 border-t border-nline font-mono text-[0.5625rem] leading-[1.9] tracking-[0.06em] text-cream-3">
+      <p className="mt-5 pt-4 border-t border-nline font-mono text-[0.5625rem] leading-[1.9] tracking-[0.06em] text-cream-2">
         20 web apps · 44 runs per setup · each lab model in its own agent harness · illustrative — the Meridian canon
       </p>
     </div>
@@ -325,7 +331,7 @@ export function LabNotes() {
               >
                 Read the model card <ArrowRight className="transition-transform group-hover:translate-x-1" />
               </Link>
-              <div className="mt-auto pt-6">
+              <div className="mt-auto pt-6 -mx-7 sm:-mx-9">
                 <GlitchStrip />
               </div>
             </div>
