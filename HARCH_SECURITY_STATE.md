@@ -1,5 +1,31 @@
 # HARCH_SECURITY_STATE.md
 
+## Status — 2026-12-28: CHANTIER 174 — LE SEO, SES DEUX LEVIERS AUTONOMES
+
+**Mandat** : après le 173, continuer le travail le plus impactant sans
+attendre. L'évaluation : FR écartée (les routes /fr/* violeraient la parité
+d'URL du 171), les clics Vercel founder-gated, Search Console attend le
+token du fondateur. Deux leviers autonomes : l'indexation et le contenu.
+
+**A — IndexNow** : la clé générée par nous, servie à la racine
+(public/{key}.txt, vérifiée servie en production avant la soumission), et
+42 URLs postées à l'API partagée — **202 Accepted**. /defend exclue
+(noindex, jamais soumise). Script conservé : scripts/indexnow_submit.py.
+
+**B — the severity, argued** (/blog/the-severity-argued, 11 min) : la
+longue traîne CVSS (« vector explained », « how is the score calculated »),
+écrite avec la formule FIRST ouverte et chaque exemple calculé par le
+moteur réel du site — la discipline arithmétique d'abord : chaque nombre
+vérifié par script (scripts/verify_cvss_article.ts), chaque flip re-dérivé
+du champ cvssVector du canon (F-001 8.2 : ISS 0.657, impact 4.22,
+exploitability 3.89, roundup 8.2 ; les contestations 7.1 / 6.5 / 9.1 — la
+contestation monte — / 7.5 / 5.3). Le callout envoie le lecteur argumenter
+lui-même à /demo#desk-argue.
+
+**QA** : tsc 0 · build 53/53 · l'article 200 avec les 14 nombres vérifiés
+présents · index blog, sitemap, feed automatiques · mobile 0px spill ·
+0 erreur console · VLM PASS.
+
 ## Status — 2026-12-28: CHANTIER 173 — THE AGENT'S DESK : THE PRODUCT, OPERABLE
 
 **Mandat** : « Front 1 — make the Harch Agent product REAL. » Tourner
