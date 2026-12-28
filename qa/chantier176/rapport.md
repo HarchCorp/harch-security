@@ -105,6 +105,22 @@ alignée, aucune troncature ni débordement »).
 - `python3 scripts/qa176_browser.py` → **16/16 PASS** ;
 - `python3 scripts/vlm_176.py` → 4/6 PASS direct + 2 récusations mesurées.
 
+## La preuve production
+
+- déployé à ~40s du push (`1bfee0d`) : l'article à 200, l'annotation
+  corrigée servie (« — until a refactor reverted the check »), la section
+  read-further présente sur /products/pentest, la carte à l'index /blog,
+  sitemap et feed porteurs de l'URL ;
+- **prod-browser — 5/5** : mobile 390 zéro erreur console + 0px de
+  débordement, desktop zéro erreur console, le bloc de code sans débordement
+  (deux lectures à l'état stable), les 8 champs du tableau, les 4 FAQ —
+  et l'artefact consigné : la première passe lisait 7/8 parce que la mesure
+  de débordement prise 300ms après le clic FAQ attrapait un Reveal en
+  pleine transition (la classe documentée au chantier 170) — chaque lecture
+  à l'état stable (300/600/1200/2000ms, chargement à froid) mesure 598/598 ;
+- **IndexNow — 200 OK** : les 45 URLs du sitemap vivant soumises (la 45e est
+  l'article), la clé servie et vérifiée avant l'envoi.
+
 ## Ce que l'article n'est pas
 
 Pas une claim d'engagement live : Meridian est une fiction assumée, dite

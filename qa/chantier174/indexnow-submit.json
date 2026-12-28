@@ -41,7 +41,10 @@
   "https://harchsecurity.tech/blog/the-offensive-turn",
   "https://harchsecurity.tech/blog/anatomy-of-an-idor",
   "https://harchsecurity.tech/blog/ssrf-the-door-to-your-cloud",
-  "https://harchsecurity.tech/blog/dependency-confusion"
+  "https://harchsecurity.tech/blog/dependency-confusion",
+  "https://harchsecurity.tech/blog/the-severity-argued",
+  "https://harchsecurity.tech/blog/black-box-white-box-grey-box",
+  "https://harchsecurity.tech/blog/what-a-pentest-report-must-contain"
  ],
  "keyLocation": "https://harchsecurity.tech/95543c8a874cf055bd6cf48fae10aeb5.txt",
  "at": "2026-12-28"

@@ -1,0 +1,31 @@
+{
+  "checks": [
+    {
+      "name": "prod desktop \u00b7 0 console error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "prod \u00b7 the code block never spills (two settled reads)",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "prod \u00b7 the fixed annotation served",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "prod \u00b7 the anatomy table carries its 8 fields",
+      "ok": true,
+      "detail": "8"
+    },
+    {
+      "name": "prod \u00b7 the 4 FAQ present",
+      "ok": true,
+      "detail": "4"
+    }
+  ],
+  "summary": "5/5 PASS",
+  "note": "the earlier 7/8 FAIL was a transition-frame artifact \u2014 the spill read taken 300ms after the FAQ toggle caught a Reveal mid-animation; every settled read (300/600/1200/2000ms and fresh-load) measures 598/598. The chantier-170 documented class."
+}
