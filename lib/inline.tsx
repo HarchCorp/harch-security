@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 
-/* Minimal inline formatter: **bold**, `code`, [label](href)
-   Content is authored in-repo; no untrusted input. */
+/* Minimal inline formatter: **bold**, *italic*, `code`, [label](href)
+   Content is authored in-repo; no untrusted input. The italic branch is
+   ordered after bold so ** ** never half-matches; lone asterisks never
+   match and render literally (intentional). */
 
 export function inline(text: string): ReactNode {
   const nodes: ReactNode[] = [];
@@ -31,14 +33,15 @@ export function inline(text: string): ReactNode {
 
 function format(text: string, baseKey: string): ReactNode[] {
   const out: ReactNode[] = [];
-  const re = /\*\*([^*]+)\*\*|`([^`]+)`/g;
+  const re = /\*\*([^*]+)\*\*|\*([^*\s][^*]*?)\*|`([^`]+)`/g;
   let last = 0;
   let m: RegExpExecArray | null;
   let i = 0;
   while ((m = re.exec(text)) !== null) {
     if (m.index > last) out.push(text.slice(last, m.index));
     if (m[1] !== undefined) out.push(<strong key={`${baseKey}-b${i++}`}>{m[1]}</strong>);
-    else out.push(<code key={`${baseKey}-c${i++}`} className="code-inline">{m[2]}</code>);
+    else if (m[2] !== undefined) out.push(<em key={`${baseKey}-i${i++}`}>{m[2]}</em>);
+    else out.push(<code key={`${baseKey}-c${i++}`} className="code-inline">{m[3]}</code>);
     last = m.index + m[0].length;
   }
   if (last < text.length) out.push(text.slice(last));

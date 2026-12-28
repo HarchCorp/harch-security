@@ -9,6 +9,7 @@ import anatomyOfAnIdor from "./anatomy-of-an-idor";
 import ssrfTheDoorToYourCloud from "./ssrf-the-door-to-your-cloud";
 import dependencyConfusion from "./dependency-confusion";
 import theSeverityArgued from "./the-severity-argued";
+import blackBoxWhiteBoxGreyBox from "./black-box-white-box-grey-box";
 
 /* The five field guides — the reference's own set:
    AI pentesting · continuous · code-assisted · cloud paths · choosing a tool */
@@ -26,6 +27,7 @@ export const WRITING: ArticleData[] = [
   ssrfTheDoorToYourCloud,
   dependencyConfusion,
   theSeverityArgued,
+  blackBoxWhiteBoxGreyBox,
 ];
 
 export const ALL_ARTICLES: ArticleData[] = [...GUIDES, ...WRITING];

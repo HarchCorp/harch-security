@@ -47,6 +47,10 @@ const COVERS: Record<string, { lines: string[]; label: string }> = {
     lines: ["pkg install looks almost right", "one letter off — the script still runs"],
     label: "supply chain",
   },
+  "black-box-white-box-grey-box": {
+    lines: ["two sessions, one order — from outside", "the policy no flow ever returns"],
+    label: "the lenses",
+  },
 };
 
 /* each article's own technical mark — the mark names the vulnerability
@@ -60,6 +64,8 @@ const KICK_GLYPH: Record<string, GlyphName> = {
   "continuous-penetration-testing": "retest",
   "ai-penetration-testing": "probe",
   "choosing-an-ai-pentesting-platform": "scope",
+  "the-severity-argued": "hex",
+  "black-box-white-box-grey-box": "window",
 };
 
 const F = findingById("F-001");

@@ -1,0 +1,56 @@
+{
+  "errors": [],
+  "checks": [
+    {
+      "name": "mobile 390 \u00b7 0 console error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile 390 \u00b7 0px horizontal spill",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "name": "desktop \u00b7 0 console error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop \u00b7 7 internal links all 200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop \u00b7 FAQ toggles operable (4 details)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop \u00b7 both code blocks render",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "desktop \u00b7 no code block spills horizontally",
+      "ok": true,
+      "detail": "0 spill"
+    },
+    {
+      "name": "desktop \u00b7 the two replay blocks carry their findings",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop \u00b7 italics render as <em>, no literal asterisks",
+      "ok": true,
+      "detail": "em=8 raw=0"
+    },
+    {
+      "name": "blog index \u00b7 the article card present",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "summary": "10/10 PASS"
+}

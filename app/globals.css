@@ -404,6 +404,8 @@
   }
   .night .code-block{background:var(--color-night-3)}
   .code-inline{font-family:var(--font-mono);font-size:.9em;background:color-mix(in srgb,var(--color-ink) 7%,transparent);border-radius:2px;padding:.15em .45em}
+  .prose-harch em,.dropcap em,.exhibit em{font-style:italic;color:var(--color-ink)}
+  .night .prose-harch em,.night .exhibit em{color:var(--color-cream-2)}
   .night .code-inline{background:color-mix(in srgb,var(--color-cream) 9%,transparent)}
 
   /* writing featured plate — below lg the grid is single-column, so the

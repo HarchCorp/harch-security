@@ -1,5 +1,53 @@
 # HARCH_SECURITY_STATE.md
 
+## Status — 2026-12-28: CHANTIER 175 — L'ARTICLE QUE LES TROIS PAGES PRODUITS ATTENDAIENT
+
+**Mandat** : continuer le travail le plus impactant, sans attendre. Le
+constat : trois pages produits portent le nom des lentilles (black-box,
+white-box, pentest) et aucun contenu ne sert la recherche qui les précède
+(« black box vs white box », « grey box penetration testing »). La plus
+grosse lacune de contenu du chemin de conversion.
+
+**Livré** : « Black box, white box, grey box: what each pentest finds — and
+what it misses » (/blog/black-box-white-box-grey-box, 10 min) — la thèse :
+les trois noms décrivent une seule variable, ce que le testeur sait en
+entrant, et elle change quels findings *existent*. La preuve, le corpus
+Meridian lu lentille par lentille : la marche extérieure (4 findings, et
+F-002 invisible par principe), la lecture de code (file:line, le PR
+introducer — et ce qu'elle ne prouve pas : la reachability, le comeback de
+F-001 comme drift déployé), le tableau des trois readouts, le gris déclaré
+contre le gris accidentel (le scope Meridian est gris et le dit), les drops
+(C-017, C-021), le choix par le risque avec les liens vers les trois pages
+produits, le callout vers le desk. Sources vérifiées avant citation : WSTG
+OWASP (« partial knowledge »), NIST SP 800-115 (« this combination is known
+as gray box testing »).
+
+**La discipline des faits** : `scripts/verify_lens_article.ts` — 22
+vérifications, chaque fait Meridian ré-dérivé du canon (les cinq findings,
+le record du run 041, la paire de sessions, orders.ts:41, PR #482 → #512,
+le comeback, le run 052 et le rôle cloud, le scope en quatre nombres, les
+deux drops, 5 findings / 12 paires) — **22/22 OK**.
+
+**Les deux défauts que la ronde VLM a attrapés** : (1) les punchlines des
+deux blocs de code coupées au bord droit (scrollWidth 672/688 > 598) —
+blocs restructurés, annotation seule sur sa ligne, **machine-checké**
+désormais (le QA échoue si un `pre.code-block` déborde) ; (2) **un bug du
+174 découvert en passant** : le formateur inline ne connaissait pas
+`*italique*` — mes 8 spans ET les 5 spans de the-severity-argued déjà en
+production rendaient avec leurs astérisques littéraux. Correctif
+systémique (`lib/inline.tsx` + `.prose-harch em`), l'inventaire exhaustif
+(`scripts/italic_inventory.py`) confirmant 13 spans intentionnels et zéro
+collision — le 174 réparé par effet, **machine-checké** (le QA compte les
+`<em>` et échoue sur toute paire d'astérisques résiduelle).
+
+**QA** : tsc 0 · build 54/54 (une page de plus) · probe 43/43 (sections,
+faits, sources, 6 liens internes, honnêteté, JSON-LD, index/sitemap/feed,
+3 pages produits 200) · browser 10/10 (mobile 390 : 0 erreur, 0px ;
+desktop : 0 erreur, 7 liens 200, FAQ opérables, blocs sans débordement,
+`<em>` sans astérisques) · VLM 3 rounds (2 défauts réels r1 → corrigés ;
+le piège smooth-scroll des 126/141 re-attrapé en r2 → `scroll-behavior:auto`
++ ancres mesurées ; r3 : 2/2 PASS).
+
 ## Status — 2026-12-28: CHANTIER 174 — LE SEO, SES DEUX LEVIERS AUTONOMES
 
 **Mandat** : après le 173, continuer le travail le plus impactant sans
