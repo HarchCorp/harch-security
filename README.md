@@ -2,7 +2,7 @@
 
 > Autonomous offensive security company, built by **HarchCorp**. The pivot from
 > cryptography-first security to autonomous offensive security agents — "the offensive turn" —
-> is documented in the founder's letter: [`/writing/the-offensive-turn`](https://harchsecurity.tech/writing/the-offensive-turn).
+> is documented in the founder's letter: [`/blog/the-offensive-turn`](https://harchsecurity.tech/blog/the-offensive-turn).
 
 ## What this repository contains
 
@@ -27,7 +27,7 @@
   self-hosted fonts (Archivo, Space Grotesk, IBM Plex Mono). Canonical — never edit casually.
 - **`content/` + `site/` + `api/*.py`** — the retired v1 site (bilingual post-quantum generator)
   and its content modules. Kept for history and reference; not part of the current deployment.
-- **`scripts/` + `qa/`** — the historical toolchain and QA evidence (chantiers 65–123).
+- **`scripts/` + `qa/`** — the historical toolchain and QA evidence (chantiers 65–176).
 - **`docs/`** — governing documentation of the v1 era (clone protocol, design systems v23–v25, ADRs).
 
 ## Design system (v2 « Papier / Offensive »)
@@ -42,7 +42,7 @@ in `app/globals.css` (`@theme`); shared primitives in `components/ui.tsx` and `c
 The site describes a platform in development: status chips mark what is **in the lab**, **next**
 (cohort 01, early 2027) and **planned**. No invented customers, benchmarks, certifications or
 integrations. All product mocks are labeled illustrative (Meridian is a fictional target).
-`/status` is the source of truth for the state of the build.
+`/security` is the source of truth for the state of the build.
 
 The operational core (`core/`) is real working code with its own tests and CI — but it is not
 deployed and not customer-facing, and nothing on the site implies otherwise. The demonstrated

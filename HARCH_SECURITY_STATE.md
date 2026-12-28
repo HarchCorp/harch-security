@@ -1,5 +1,56 @@
 # HARCH_SECURITY_STATE.md
 
+## Status — 2026-12-28: CHANTIER 176 — L'ARTICLE QUE LE RAPPORT ATTENDAIT
+
+**Mandat** : continuer le travail le plus impactant, sans attendre. Après le
+174 (la sévérité) et le 175 (les lentilles), le troisième pilier du livrable
+n'avait pas d'article — le rapport lui-même. La requête acheteuse (« what
+should a penetration test report contain ») est servie par des concurrents
+qui gardent leurs rapports derrière des formulaires ; ici le rapport
+d'exemple est public, découpé, et chaque affirmation re-dérivable au desk.
+
+**Livré** : « The pentest report, section by section: what each part must
+carry — and the five questions that expose a hollow one »
+(/blog/what-a-pentest-report-must-contain, 12 min) — la thèse : un rapport
+est une pile d'affirmations, chaque affirmation est portée par une preuve
+ou c'est de la décoration. Le finding champ par champ (8 champs, F-001 en
+exemple filé), la preuve en paires pas en captures (owner 200 · outsider
+200 · retest 403), la ligne d'origine (orders.ts:41 · PR #482 · PR #512 ·
+le comeback cité au commit), la sévérité argumentée (le flip PR:N→L
+recalculé par lib/cvss.ts : 8.2→7.1), la fermeture par retest (la garde de
+F-001 en 5 lignes ; 12 retests, 11 passés, l'échec qui a attrapé la
+régression), les deux sections que personne n'inclut (les droppeds C-017 /
+C-021 et la couverture : 214 endpoints · 4 flows · 4 dépôts · 3 comptes ·
+60/min · 484 233 requêtes · 0 dérive), les cinq questions qui exposent un
+rapport creux. Sources vérifiées dans le PDF lui-même : NIST SP 800-115
+§8.1 (root cause par finding) et §8.2 (methodology, results, analysis),
+citées verbatim ; PTES écarté — le domaine ne répondait pas, jamais cité.
+
+**La discipline des faits** : `scripts/verify_report_article.ts` — 43
+vérifications, chaque fait Meridian ré-dérivé du canon — **43/43 OK**,
+dont deux écarts pris en vol avant le build (« session A · owner », pas
+« the owner » ; « high · CVSS 8.2 », pas « high · 8.2 »).
+
+**Le câblage** : /products/pentest reçoit « Read further — Three essays on
+reading a report » (176 · 174 · 175) au pattern de la page agents — les
+trois essais du livrable désormais servis depuis la page du rapport
+d'exemple qu'ils expliquent.
+
+**QA** : tsc 0 · build 55/55 · browser 16/16 (mobile 390 : 0 erreur, 0px ;
+desktop : 9 liens 200, 2 sources liées, FAQ opérables, le bloc de code
+sans débordement après correction réelle — l'annotation de 72 chars
+dépassait de 18px) · VLM 4 PASS + 1 PASS au regex corrigé (le deux-points
+français) + 2 A_CORRIGER récusés au DOM (les 8 lignes du tableau à 0px de
+delta ; l'ancre sommaire à 55px de clearance — la capture avait figé une
+frame mi-défilement sous le header collant) · production 5/5 (l'artefact
+de frame de transition consigné : la mesure 300ms après le clic FAQ
+attrapait un Reveal en vol — la classe du 170) · IndexNow 45 URLs, 200 OK.
+
+**Le piège d'outillage consigné** : jamais `| head` sur un build — le
+SIGPIPE l'a tué mi-course et le serveur suivant servait l'ancien contenu
+alors que le HTML sur disque portait le nouveau ; tuer les `next-server`
+par PID, pas par pattern (le pkill n'avait tué que le wrapper).
+
 ## Status — 2026-12-28: CHANTIER 175 — L'ARTICLE QUE LES TROIS PAGES PRODUITS ATTENDAIENT
 
 **Mandat** : continuer le travail le plus impactant, sans attendre. Le
