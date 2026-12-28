@@ -1,8 +1,12 @@
 import { SITE } from "@/lib/site";
+import { GUIDES, WRITING } from "@/lib/content/articles";
 
 /* llms.txt — the machine-readable front door for answer engines (GEO).
    v1 served one (chantier 118); the v2 rewrite lost it. Every line below is
-   a fact verifiable on the site itself — the honesty rules apply here too. */
+   a fact verifiable on the site itself — the honesty rules apply here too.
+   v3 (chantier 179): the research section indexes EVERY writing piece and
+   field guide, generated from the article data itself — the index can
+   never drift from what the site actually serves. */
 
 export const dynamic = "force-static";
 
@@ -61,6 +65,14 @@ verifiable; nothing here claims a capability that does not exist yet.
 - The research page — writing, the proof standard v0.1, the finding format, the demonstration corpus: https://${SITE.domain}/blog
 - Field guides (vendor-neutral, with primary sources): https://${SITE.domain}/resources
 - RSS feed: https://${SITE.domain}/blog/feed.xml
+
+### Notes from the lab — the writing, every piece indexed
+
+${WRITING.map((a) => `- ${a.title} — ${a.dek}: https://${SITE.domain}/blog/${a.slug}`).join("\n")}
+
+### Field guides — vendor-neutral, primary sources attached
+
+${GUIDES.map((a) => `- ${a.title} — ${a.dek}: https://${SITE.domain}/resources/${a.slug}`).join("\n")}
 
 ## Open source
 
