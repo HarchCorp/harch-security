@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { PageHero, SectionHead, FeatureRow, FeatureGrid, HonestyNote, FaqBlock, ClosingCta } from "@/components/page";
 import { HeroPair } from "@/components/ui";
-import { CadenceCard } from "@/components/mocks/hero-cards";
 import { Reveal } from "@/components/reveal";
-import { ScopeCard } from "@/components/scope-card";
-import { DealDesk } from "@/components/mocks/deal-desk";
+import { PhotoFrame } from "@/components/fx/photo";
 import { PathSection } from "@/components/solutions/path-section";
 import { PixelBand } from "@/components/fx/pixel-band";
 import { breadcrumbJsonLd } from "@/lib/seo";
@@ -52,6 +50,25 @@ const GATE = [
   },
 ];
 
+/* C — the buyer's security questionnaire, quoted in their words: every
+   question a startup actually fields mid-deal, paired with the artifact
+   Harch is being built to answer it with. No invented client, no fake
+   review — the questions are the pain, the artifacts are the design. */
+const QUESTIONS = [
+  {
+    q: "“Do you pentest?”",
+    a: "The answer a team of ten wants to give: continuously — runs triggered by deploys, the report reflecting the current build.",
+  },
+  {
+    q: "“How often?”",
+    a: "Monday deploy, Wednesday run, Friday retest — the cadence the questionnaire is really asking about, and the one your repo already lives at.",
+  },
+  {
+    q: "“Show me the last report.”",
+    a: "The last run, forwardable: findings with their reproductions and the retests that closed them — not a summary, not a badge.",
+  },
+];
+
 const FAQ = [
   {
     q: "Do we still need a human pentest for the deal?",
@@ -89,7 +106,29 @@ export default function StartupsPage() {
           note: "one URL, one repo, no security staff required",
         }}
         ctas={<HeroPair />}
-        visual={<CadenceCard />}
+        visual={
+          /* the fold plate — the cadence as real photography: a team at
+             work, the week's rhythm riding as pill-tags under the plate */
+          <>
+            <PhotoFrame
+              src="/media/img/ind-small-medium-business.jpg"
+              alt="Small team working on-site photograph"
+              tint="soft"
+              scrim
+              priority
+              className="aspect-[16/10]"
+            >
+              <p className="absolute left-4 bottom-3.5 z-[3] font-mono text-[0.625rem] tracking-[0.12em] uppercase text-white/95 drop-shadow-[0_1px_8px_rgba(11,16,36,0.8)]">
+                the cadence — deploys trigger the runs
+              </p>
+            </PhotoFrame>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {["monday · deploy", "wednesday · run", "friday · retest"].map((d) => (
+                <span key={d} className="pill-tag !text-[0.625rem]">{d}</span>
+              ))}
+            </div>
+          </>
+        }
       />
 
       {/* THE PATH — from the deal thread to the closed retest */}
@@ -144,14 +183,39 @@ export default function StartupsPage() {
             kicker="What you hold at the end"
             title="A questionnaire answered by objects."
             accent="Attached to the deal thread, not framed on a wall."
-            sub="Step through a real vendor security review: every answer Harch is being built to give is an artifact from the engagement — a run, a proof, a retest — not an adjective you have to take on faith."
+            sub="The buyer's security questionnaire, quoted in their words. Every answer Harch is being built to give is an artifact from the engagement — a run, a proof, a retest — not an adjective you have to take on faith."
           />
-          <Reveal delay={140}>
-            <DealDesk />
-          </Reveal>
+          <div className="grid lg:grid-cols-2 gap-5 items-start min-w-0">
+            {/* the questions — three atlas-cards, the buyer's own words */}
+            <div className="grid gap-4 min-w-0">
+              {QUESTIONS.map((q, i) => (
+                <Reveal key={q.q} delay={140 + i * 90} className="min-w-0">
+                  <div className="atlas-card p-5 md:p-6 min-w-0">
+                    <span className="compliance-chip">the buyer's questionnaire</span>
+                    <p className="mt-4 font-display text-[1.125rem] text-ink leading-snug">{q.q}</p>
+                    <p className="mt-2 text-small text-ink-2 leading-relaxed">{q.a}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+            {/* the answer's shape — the engagement, photographed */}
+            <Reveal delay={260} className="min-w-0">
+              <PhotoFrame
+                src="/media/img/company-about.jpg"
+                alt="Modern office workspace photograph"
+                tint="soft"
+                scrim
+                className="aspect-[4/3] lg:aspect-[16/10]"
+              >
+                <p className="absolute left-4 bottom-3.5 z-[3] font-mono text-[0.625rem] tracking-[0.12em] uppercase text-white/95 drop-shadow-[0_1px_8px_rgba(11,16,36,0.8)]">
+                  the deal thread, answered with artifacts
+                </p>
+              </PhotoFrame>
+            </Reveal>
+          </div>
           <Reveal delay={220}>
             <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
-              Illustrative — Meridian is a fictional target · auto-advances; click a question to take over
+              Illustrative — the questions are the buyer's; the artifacts are what cohort 01 is being built to produce
             </p>
           </Reveal>
         </div>

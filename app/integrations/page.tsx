@@ -10,8 +10,8 @@ import {
 } from "@/components/page";
 import { HeroPair, Btn, Chip, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
-import { PrReview } from "@/components/mocks/pr-review";
-import { McpOrbit } from "@/components/mocks/mcp-orbit";
+import { OrbitScene } from "@/components/fx/atlas-scenes";
+import { Logo } from "@/components/fx/logos";
 import { PixelBand } from "@/components/fx/pixel-band";
 import { ScatterField } from "@/components/fx/scatter-field";
 import { Glyph, type GlyphName } from "@/components/fx/glyphs";
@@ -250,6 +250,18 @@ function ToolRow({ tools, night = false }: { tools: Tool[]; night?: boolean }) {
   );
 }
 
+/* the fold plate's marks — the delivery surfaces themselves (simple-icons,
+   CC0), not clients and not a claim of live integrations: the same row the
+   agents page carries, labeled by the caption underneath */
+const FOLD_SURFACES: { name: "github" | "vscode" | "gitlab" | "jira" | "slack" | "linear"; label: string }[] = [
+  { name: "github", label: "GitHub" },
+  { name: "vscode", label: "VS Code" },
+  { name: "gitlab", label: "GitLab" },
+  { name: "jira", label: "Jira" },
+  { name: "slack", label: "Slack" },
+  { name: "linear", label: "Linear" },
+];
+
 /* ------------------------------------------------------------------ page -- */
 
 /* the trail — one crumb pair for the machines (SERP + answer engines) */
@@ -272,11 +284,30 @@ export default function IntegrationsPage() {
           note: "the integration surface being built — no live integrations claimed",
         }}
         ctas={<HeroPair primary="Book the walkthrough" primaryHref="/demo" secondary="See how it works" secondaryHref="/how-it-works" />}
-        visual={<PrReview />}
+        visual={
+          /* the fold plate — the surfaces the findings are being built to
+             land in: six real marks on the paper plate, captioned. Tools,
+             not clients (chantier 184: the plate replaces the PR mock) */
+          <div>
+            <div className="media-frame aspect-[16/10] bg-paper-2">
+              <div
+                className="absolute inset-0 flex flex-wrap items-center justify-center content-center gap-x-8 gap-y-5 px-6"
+                aria-label="The surfaces findings land in"
+              >
+                {FOLD_SURFACES.map((s) => (
+                  <span key={s.name} className="logo-item flex items-center gap-2">
+                    <Logo name={s.name} size={18} />
+                    <span className="font-mono text-[0.6875rem] tracking-[0.06em]">{s.label}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+            <p className="mt-2.5 text-center font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-3">
+              the surfaces findings land in
+            </p>
+          </div>
+        }
       />
-
-      {/* the night hero exits through the page divider into the light body */}
-      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper)" />
 
       {/* 01 — CODE */}
       <section className="bg-paper hairline-b">
@@ -285,7 +316,7 @@ export default function IntegrationsPage() {
             kicker="01 — Code"
             title="PR comments on the exact line."
             accent="Fixes ready to commit."
-            sub="GitHub and GitLab are the first surfaces being built. The review lands inside the pull request itself, where the change is still cheap to fix — the window above shows the shape of it."
+            sub="GitHub and GitLab are the first surfaces being built. The review lands inside the pull request itself, where the change is still cheap to fix — the plate above carries the marks of the surfaces."
           />
           <ToolRow tools={CODE_TOOLS} />
           <FeatureGrid items={CODE_FEATURES} />
@@ -346,7 +377,11 @@ export default function IntegrationsPage() {
           <ToolRow tools={AGENT_TOOLS} />
           <div className="grid lg:grid-cols-[1fr_1.05fr] gap-10 lg:gap-14 items-center">
             <Reveal delay={120} className="min-w-0">
-              <McpOrbit />
+              {/* the agents, drawn — the specialist orbit around the signal
+                 (chantier 184: the drawn scene replaces the orbit mock) */}
+              <div className="media-frame aspect-[16/10] bg-paper-2">
+                <OrbitScene className="absolute inset-0 w-full h-full" />
+              </div>
             </Reveal>
             <div className="min-w-0">
               {AGENT_ROWS.map((r) => (

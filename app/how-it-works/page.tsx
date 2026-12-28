@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHero, SectionHead, CrossLinker, ClosingCta, FaqBlock } from "@/components/page";
+import { SectionHead, CrossLinker, ClosingCta, FaqBlock } from "@/components/page";
 import { Reveal } from "@/components/reveal";
 import { Chip } from "@/components/ui";
 import { Journey, type Station } from "@/components/how-it-works/journey";
-import { Terminal } from "@/components/mocks/terminal";
-import { FindingDetail } from "@/components/mocks/finding-detail";
-import { PrReview } from "@/components/mocks/pr-review";
-import { RetestLedger } from "@/components/mocks/retest-ledger";
-import { EngagementConsole } from "@/components/mocks/engagement-console";
+import { PhotoFrame } from "@/components/fx/photo";
+import { ReconScene, VerifyScene, MergeScene, OrbitScene } from "@/components/fx/atlas-scenes";
 import { PixelBand } from "@/components/fx/pixel-band";
 
 /* ============================================================================
    /how-it-works — the run as a sticky scroll journey: connect, map, prove,
-   fix, retest. Every simulated interface is illustrative; Meridian is a
-   fictional target. The claims stay honest: pre-pilot, in active development.
+   fix, retest. Chantier 184 — every station rides the Atlas grammar now: the
+   run on a real photograph, the map on the drawn radar, the proof and the
+   merge gate as line-art scenes, the retest as a proof list on atlas cards.
+   The sticky rail + steps structure is untouched. Every simulated surface is
+   illustrative; Meridian is a fictional target. The claims stay honest:
+   pre-pilot, in active development.
    ========================================================================== */
 
 /* the FAQ the page renders at its foot — one source for the visible
@@ -50,6 +51,39 @@ export const metadata: Metadata = {
 
 /* ------------------------------------------------------- the stations -- */
 
+/* station 05 — the retest as a proof list on atlas cards: every row a
+   replay of the proof, ending in the one that fails and closes the
+   finding. Illustrative; Meridian is a fictional target. */
+function RetestProofList() {
+  const rows: [string, string, boolean][] = [
+    ["retest 01 · fix attempted", "the proof still reproduces — 200 OK", false],
+    ["retest 02 · fix attempted", "the proof still reproduces — 200 OK", false],
+    ["retest 03 · fix merged", "GET /api/v1/orders/1043 → 403 · closed by the machine", true],
+  ];
+  return (
+    <div className="flex flex-col gap-2.5 p-1">
+      <p className="px-1 font-mono text-[0.6875rem] tracking-[0.08em] uppercase text-ink-3">
+        Retest · IDOR on /api/v1/orders/:id
+      </p>
+      {rows.map(([label, result, closed]) => (
+        <div key={label} className="atlas-card flex items-center gap-3.5 px-4 py-3 min-w-0">
+          <span
+            aria-hidden="true"
+            className={`inline-block w-[7px] h-[7px] shrink-0 ${closed ? "bg-[#2244ee]" : "bg-warn"}`}
+          />
+          <p className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 font-mono text-[0.6875rem] leading-snug w-full min-w-0">
+            <span className="text-ink-3 shrink-0">{label}</span>
+            <span className={`min-w-0 ${closed ? "text-[#2244ee]" : "text-ink-2"}`}>{result}</span>
+          </p>
+        </div>
+      ))}
+      <p className="px-1 pt-1.5 font-mono text-[0.5625rem] text-ink-3 leading-relaxed">
+        The replay failed — the door is shut. No one clicked “resolved”.
+      </p>
+    </div>
+  );
+}
+
 const STATIONS: Station[] = [
   {
     n: "01",
@@ -62,17 +96,18 @@ const STATIONS: Station[] = [
       "Cloud accounts attach through a read-only role; write access is never requested, never implied. Rate ceilings, forbidden actions and a kill switch come with the connection — not with a policy PDF.",
     ],
     mock: (
-      <Terminal
-        title="harch — connect"
-        lines={[
-          { t: "cmd", text: "harch connect --target checkout.meridian.shop" },
-          { t: "out", text: "ownership   verified — DNS + written scope on file" },
-          { t: "out", text: "in scope    checkout.meridian.shop · prod, staging off" },
-          { t: "out", text: "limits      60 req/min · destructive actions forbidden" },
-          { t: "ok", text: "scope enforced — authorized targets only" },
-          { t: "accent", text: "cloud: read-only role attached" },
-        ]}
-      />
+      /* the run, on real ground — the cabling plate (chantier 184) */
+      <PhotoFrame
+        src="/media/img/interlude-cabling.jpg"
+        alt="Server room cabling — the run, scoped and watched"
+        tint="soft"
+        scrim
+        className="aspect-[16/10]"
+      >
+        <p className="absolute left-3.5 bottom-3 z-[3] font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-white/95 drop-shadow-[0_1px_6px_rgba(11,16,36,0.85)]">
+          the run — scoped, rate-capped, watched
+        </p>
+      </PhotoFrame>
     ),
   },
   {
@@ -86,17 +121,10 @@ const STATIONS: Station[] = [
       "Endpoints, flows, repos and cloud accounts land in one map — scope drawn from what is actually deployed, not from a spreadsheet that went stale last quarter.",
     ],
     mock: (
-      <Terminal
-        title="harch — surface map"
-        lines={[
-          { t: "cmd", text: "harch surface map --org meridian" },
-          { t: "out", text: "domains    checkout.meridian.shop · api.meridian.shop" },
-          { t: "out", text: "endpoints  214 mapped · 04 flows walked" },
-          { t: "out", text: "repos      04 watched · cloud 03 accounts, read-only" },
-          { t: "ok", text: "scope verified — authorized targets only" },
-          { t: "accent", text: "surface drawn from reality, not a spreadsheet" },
-        ]}
-      />
+      /* the surface, drawn — the radar (chantier 184) */
+      <div className="media-frame aspect-[16/10] bg-paper-2">
+        <ReconScene className="absolute inset-0 w-full h-full" />
+      </div>
     ),
   },
   {
@@ -109,7 +137,12 @@ const STATIONS: Station[] = [
       "Two sessions, one order. The agent proves the flaw end to end — tenant B reading tenant A's order history — and records the exact requests, so the proof replays for anyone who doubts it.",
       "Impact is written in plain words and severity is marked honestly. Candidates that don't reproduce from a clean session are dropped on the spot — nothing reaches your queue on a maybe.",
     ],
-    mock: <FindingDetail />,
+    mock: (
+      /* the seal — request, response, the evidence chain (chantier 184) */
+      <div className="media-frame aspect-[16/10] bg-paper-2">
+        <VerifyScene className="absolute inset-0 w-full h-full" />
+      </div>
+    ),
   },
   {
     n: "04",
@@ -121,7 +154,12 @@ const STATIONS: Station[] = [
       "The comment lands on the exact line that opened the door, with a scoped diff ready to commit. Your engineer reviews it — or your coding agent drafts the patch in its own context.",
       "The finding object carries everything either needs: the proof, the origin line, the change that introduced it. And at the merge, the gate holds until the flaw is actually fixed.",
     ],
-    mock: <PrReview />,
+    mock: (
+      /* the gate, drawn — the branch held at the merge (chantier 184) */
+      <div className="media-frame aspect-[16/10] bg-paper-2">
+        <MergeScene className="absolute inset-0 w-full h-full" />
+      </div>
+    ),
   },
   {
     n: "05",
@@ -133,7 +171,7 @@ const STATIONS: Station[] = [
       "The proof replays after every fix attempt — the same requests, the same expectations. A fix that doesn't hold is called out in plain text, not forgiven.",
       "A finding closes when the replay fails, never because someone clicked resolved. The door counts as shut when the machine can no longer open it.",
     ],
-    mock: <RetestLedger />,
+    mock: <RetestProofList />,
   },
 ];
 
@@ -239,8 +277,7 @@ export default function HowItWorks() {
         }}
       />
 
-      {/* the engagement, live — the mission dashboard, operable */}
-      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper-2)" solid={false} flip />
+      {/* the engagement, live — the loop, drawn */}
       <section className="bg-paper-2 hairline-b">
         <div className="container-h py-section">
           <Reveal className="mb-10 max-w-3xl">
@@ -249,21 +286,25 @@ export default function HowItWorks() {
               After the run starts, <span className="text-[#3f3f46]">you watch it work.</span>
             </h2>
             <p className="mt-5 text-body muted-2 max-w-2xl">
-              Scrub through an engagement&apos;s life. Agents map, candidates become verified
-              findings, fixes land, retests decide — and the ledger never lies about where
-              anything stands. This is the mission view the console is being built around:
-              every row an object, every state change cited.
+              Through an engagement&apos;s life, agents map, candidates become verified
+              findings, fixes land, retests decide — and the ledger never lies about
+              where anything stands. This is the loop the console is being built
+              around: every row an object, every state change cited.
             </p>
           </Reveal>
           <Reveal delay={120}>
-            <EngagementConsole />
+            {/* the loop, drawn — the specialists orbit the signal (chantier
+                184: the scene replaces the simulated console) */}
+            <div className="media-frame aspect-[16/10] bg-paper">
+              <OrbitScene className="absolute inset-0 w-full h-full" />
+            </div>
           </Reveal>
           <Reveal delay={200}>
             <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
-              Illustrative — Meridian is a fictional target · auto-advances; click a day to take over
+              Illustrative — the loop as it is being built · Meridian is a fictional target
             </p>
           </Reveal>
-          {/* chantier 146 — the console is the summary; the record is the
+          {/* chantier 146 — the loop is the summary; the record is the
               document. One line, one link. */}
           <Reveal delay={240}>
             <p className="mt-5">
@@ -271,7 +312,7 @@ export default function HowItWorks() {
                 href="/demo"
                 className="group inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink hover:text-acid-2 transition-colors"
               >
-                Read the run this console summarizes — the whole record
+                Read the run, end to end — the whole record
                 <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
               </Link>
             </p>

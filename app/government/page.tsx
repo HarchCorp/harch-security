@@ -9,8 +9,8 @@ import {
 } from "@/components/page";
 import { HeroPair } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
-import { Terminal, type TermLine } from "@/components/mocks/terminal";
-import { FindingDetail } from "@/components/mocks/finding-detail";
+import { PhotoFrame } from "@/components/fx/photo";
+import { VerifyScene } from "@/components/fx/atlas-scenes";
 import { PixelBand } from "@/components/fx/pixel-band";
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
 
@@ -107,18 +107,6 @@ const FAQ = [
   },
 ];
 
-/* the scenario, as the harness records it (illustrative) */
-const CLAIM_RUN: TermLine[] = [
-  { t: "cmd", text: "harch walk --portal claims.meridian.example --flow file-a-claim" },
-  { t: "out", text: "scope resolved · 01 portal, authorized in writing · window 02:00–04:00" },
-  { t: "out", text: "signed up like a family member · claim filed · id CLM-2027-0417" },
-  { t: "cmd", text: "harch probe --class broken-access-control --neighbors" },
-  { t: "out", text: "GET /claims/CLM-2027-0417 → 200 — the owner's session" },
-  { t: "err", text: "GET /claims/CLM-2027-0418 → 200 — sequential id, no ownership check" },
-  { t: "err", text: "another family's claim returns in full — names, dependents, payments" },
-  { t: "ok", text: "replayed from a clean session · finding opened — proof attached" },
-];
-
 /* the trail — one crumb pair for the machines (SERP + answer engines) */
 const crumbLd = breadcrumbJsonLd([
   { name: "Home", href: "/" },
@@ -209,13 +197,26 @@ export default function GovernmentPage() {
                 </div>
               ))}
               <p className="pt-6 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3 max-w-sm leading-relaxed">
-                The walk on the right is the harness record — every line it printed, nothing it didn&apos;t.
+                The walk runs on the real portal — the one your citizens already use — inside the window you authorize in writing.
               </p>
             </div>
-            <Reveal delay={140} className="lg:sticky lg:top-24">
-              <Terminal title="harch run — meridian · family-claims portal" lines={CLAIM_RUN} />
+            <Reveal delay={140} className="lg:sticky lg:top-24 min-w-0">
+              {/* the plate — public service, photographed: the surface the
+                  run walks, real and credited (chantier 183 — the fake
+                  terminal died with the rest of the mini-screens) */}
+              <PhotoFrame
+                src="/media/img/ind-public-sector.jpg"
+                alt="Federal building photograph"
+                tint="soft"
+                scrim
+                className="aspect-[16/10]"
+              >
+                <p className="absolute left-4 bottom-3.5 z-[3] font-mono text-[0.625rem] tracking-[0.12em] uppercase text-white/95 drop-shadow-[0_1px_8px_rgba(11,16,36,0.8)]">
+                  public service, online · tested like a user
+                </p>
+              </PhotoFrame>
               <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
-                Illustrative — Meridian is a fictional target
+                Illustrative — real photography, credited in the media ledger
               </p>
             </Reveal>
           </div>
@@ -232,14 +233,16 @@ export default function GovernmentPage() {
             kicker="What the assessor receives"
             title="Evidence your assessor"
             accent="can read."
-            sub="No adjectives, no dashboard screenshots — a case file per finding. The reproduction a human can follow, the scoped fix at the line, and the ledger of what happened run over run. Shown on Meridian, our fictional target: the format is the deliverable."
+            sub="No adjectives, no dashboard screenshots — a case file per finding. The reproduction a human can follow, the scoped fix at the line, and the ledger of what happened run over run. The format is the deliverable."
           />
-          <Reveal delay={140}>
-            <FindingDetail />
+          <Reveal delay={140} className="min-w-0">
+            <div className="media-frame aspect-[16/10] bg-paper max-w-5xl mx-auto">
+              <VerifyScene className="absolute inset-0 w-full h-full" />
+            </div>
           </Reveal>
           <Reveal delay={220}>
             <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
-              Illustrative — Meridian is a fictional target · tabs and ledger are operable
+              Illustrative — the pair, sealed: request, response, retest, hash
             </p>
           </Reveal>
           <div className="mt-14">

@@ -1,19 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/reveal";
-import { ArrowRight, Btn } from "@/components/ui";
+import { Btn } from "@/components/ui";
 import { GUIDES } from "@/lib/content/articles";
 import { categoryTail, dateLong, exhibitTotal, headings, pad2 } from "@/lib/reading";
-import { Glyph, type GlyphName } from "@/components/fx/glyphs";
 
-/* each guide's own technical mark (chantier 143) — the mark names the
-   field the guide covers */
-const GUIDE_GLYPH: Record<string, GlyphName> = {
-  "ai-penetration-testing": "probe",
-  "continuous-penetration-testing": "retest",
-  "cloud-attack-path-analysis": "cloud",
-  "choosing-an-ai-pentesting-platform": "scope",
-  "source-code-assisted-pentest": "git",
+/* each guide's cover photograph — real, editorial, credited in the media
+   ledger (chantier 184: the covers replace the glyphed TOC rows) */
+const GUIDE_IMG: Record<string, string> = {
+  "ai-penetration-testing": "/media/img/cat-operations.jpg",
+  "continuous-penetration-testing": "/media/img/cat-network.jpg",
+  "cloud-attack-path-analysis": "/media/img/cat-data.jpg",
+  "source-code-assisted-pentest": "/media/img/cat-architecture.jpg",
+  "choosing-an-ai-pentesting-platform": "/media/img/blog-outsourcing.webp",
 };
 
 export const metadata: Metadata = {
@@ -24,20 +23,23 @@ export const metadata: Metadata = {
 };
 
 /* ============================================================================
-   THE MANUAL COVER — the guides index with its own art direction.
-   Stat rail computed from the real content · numbered TOC rows carrying each
-   guide's real structure (sections, exhibits, workflow, reading time).
+   THE MANUAL COVER — the guides index, Atlas edition (chantier 184): the
+   stat rail computed from the real content stays; each guide rides the home
+   LabNotes grammar — a real cover photograph, the mono reading chip on the
+   scrim, the paper card under it carrying the guide's real structure
+   (sections, exhibits, workflow).
    ========================================================================== */
 
 function structureStats(g: (typeof GUIDES)[number]): string {
   const secs = headings(g).length;
   const ex = exhibitTotal(g);
   const wf = g.sections.filter((s) => s.type === "steps").length;
+  /* the reading time lives on the photo chip now (chantier 184); the stats
+     line carries the structure the guide is really built of */
   return [
     `${pad2(secs)} sections`,
     `${pad2(ex)} exhibits`,
     wf > 0 ? `${wf} workflow` : null,
-    `${pad2(g.readingMinutes)} min`,
   ]
     .filter(Boolean)
     .join(" · ")
@@ -96,36 +98,50 @@ export default function GuidesIndex() {
       {/* ---------- the gap band ---------- */}
       <div className="bg-paper-2 hairline-b h-[clamp(3rem,6vw,5.5rem)]" aria-hidden="true" />
 
-      {/* ---------- the TOC rows ---------- */}
+      {/* ---------- the guides — rail-photo cards, the LabNotes grammar ---------- */}
       <section className="bg-paper">
         <div className="container-h pt-2 pb-20 lg:pb-24">
-          <div className="flex flex-col gap-5">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 min-w-0">
             {GUIDES.map((g, i) => (
-              <Reveal key={g.slug} delay={i * 70}>
-                <Link href={`/resources/${g.slug}`} className="manual-row group no-underline">
-                  <span className="m-num">{pad2(i + 1)}</span>
-                  <span className="min-w-0">
-                    <span className="font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-ink mb-3 flex items-center gap-2">
-                      <Glyph name={GUIDE_GLYPH[g.slug] ?? "map"} size={13} className="text-acid-2 shrink-0" />
-                      Field guide
-                      <span aria-hidden="true" className="text-ink-3">/</span>
-                      <span className="text-[#52525b]">{categoryTail(g.category)}</span>
-                    </span>
-                    <span className="block font-display text-[1.375rem] leading-[1.25] text-ink group-hover:underline underline-offset-4 decoration-1">
-                      {g.title}
-                    </span>
-                    <span className="block mt-3 font-mono text-[0.625rem] tracking-[0.12em] uppercase text-ink-3">
-                      {structureStats(g)}
-                    </span>
-                  </span>
-                  <span className="flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.14em] uppercase text-[#52525b] font-medium">
-                    Open
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                  </span>
+              <Reveal key={g.slug} delay={i * 70} className="min-w-0">
+                <Link href={`/resources/${g.slug}`} className="group block h-full min-w-0">
+                  <article className="rail-photo h-full flex flex-col min-w-0">
+                    <div className="rail-img">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={GUIDE_IMG[g.slug] ?? "/media/img/cat-operations.jpg"}
+                        alt={`${g.title} — cover photograph`}
+                        loading="lazy"
+                      />
+                      <div aria-hidden="true" className="duo-tint duo-tint-soft" />
+                      <div aria-hidden="true" className="photo-scrim" />
+                      <p className="absolute left-3.5 bottom-3 z-[3] font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-white/95 drop-shadow-[0_1px_6px_rgba(11,16,36,0.85)]">
+                        {pad2(g.readingMinutes)} min · field guide
+                      </p>
+                    </div>
+                    <div className="p-5 min-w-0 flex flex-col flex-1">
+                      <p className="font-mono text-[0.625rem] tracking-[0.12em] uppercase text-ink-3">
+                        Field guide <span aria-hidden="true" className="text-ink-3/60">/</span>{" "}
+                        <span className="text-[#52525b]">{categoryTail(g.category)}</span>
+                      </p>
+                      <h2 className="mt-2.5 font-display font-medium text-[1.125rem] md:text-[1.1875rem] text-ink leading-snug group-hover:text-[#2244ee] transition-colors">
+                        {g.title}
+                      </h2>
+                      <p className="mt-auto pt-4 font-mono text-[0.625rem] tracking-[0.12em] uppercase text-ink-3">
+                        {structureStats(g)}
+                      </p>
+                    </div>
+                  </article>
                 </Link>
               </Reveal>
             ))}
           </div>
+
+          <Reveal delay={140}>
+            <p className="mt-6 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-3/70">
+              Cover photography — Wikimedia Commons / Unsplash, credited in the media ledger
+            </p>
+          </Reveal>
 
           <Reveal delay={200} className="mt-14 hairline-t pt-10">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">

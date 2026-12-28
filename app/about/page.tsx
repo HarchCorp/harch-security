@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Btn, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
+import { PhotoFrame } from "@/components/fx/photo";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -14,9 +15,10 @@ export const metadata: Metadata = {
 /* ============================================================================
    THE LEDGER — about with its own art direction.
    The spec-sheet frame (hairlines + acid registration marks) runs the whole
-   page · the record: a night facts band, four-column ledger of verifiable
-   facts · the founder's letter as a quoted artifact · four principles in one
-   continuous bordered strip · a compact framed closing.
+   page · the plate under the opening statement (the workshop, credited —
+   chantier 184) · the record: a light facts band, four-column ledger of
+   verifiable facts · the founder's letter as a quoted artifact · four
+   principles in one continuous bordered strip · a compact framed closing.
    ========================================================================== */
 
 const FACTS: [string, string][] = [
@@ -76,6 +78,21 @@ export default function About() {
                 <Btn href="/blog/the-offensive-turn" dots>Read the founder&apos;s letter</Btn>
                 <Btn href="/demo" variant="ghost">Contact</Btn>
               </div>
+            </Reveal>
+            {/* the workshop plate — one real photograph under the opening
+                statement, inside the spec-sheet frame (chantier 184) */}
+            <Reveal delay={260}>
+              <PhotoFrame
+                src="/media/img/company-about.jpg"
+                alt="The workshop — a modern desk, a machine, the build in progress"
+                tint="soft"
+                scrim
+                className="mt-12 aspect-[16/7] md:aspect-[16/6] kenburns"
+              >
+                <p className="absolute left-4 bottom-3 z-[3] font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-white/90 drop-shadow-[0_1px_6px_rgba(11,16,36,0.85)]">
+                  the workshop — where the agents are built
+                </p>
+              </PhotoFrame>
             </Reveal>
           </div>
         </div>

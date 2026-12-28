@@ -9,8 +9,7 @@ import {
 } from "@/components/page";
 import { HeroPair, Chip } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
-import { EstateMap } from "@/components/mocks/estate-map";
-import { AttackPath } from "@/components/mocks/attack-path";
+import { OrbitScene, PathScene } from "@/components/fx/atlas-scenes";
 import { Corners } from "@/components/fx/corners";
 import { PixelBand } from "@/components/fx/pixel-band";
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
@@ -267,7 +266,14 @@ export default function EnterprisePage() {
         ctas={
           <HeroPair primary="Request access" primaryHref="/demo" secondary="Compare the ways" secondaryHref="/compare" />
         }
-        visual={<EstateMap />}
+        visual={
+          /* the fold plate — the estate as the agents see it, drawn:
+             specialist roles orbiting the signal, read-only (chantier 183 —
+             the estate window died with the rest of the fake product UI) */
+          <div className="media-frame aspect-[16/10] bg-paper-2">
+            <OrbitScene className="absolute inset-0 w-full h-full" />
+          </div>
+        }
       />
 
       {/* the night hero exits through the page divider into the light body */}
@@ -282,12 +288,14 @@ export default function EnterprisePage() {
             accent="the cloud boundary."
             sub="The finding that matters is rarely inside any one account. It is the route that hops them: a build account trusted by production, a role that trusts too much, a customer data store in a third account on another cloud. No per-account dashboard shows it whole — the graph does."
           />
-          <Reveal delay={140}>
-            <AttackPath />
+          <Reveal delay={140} className="min-w-0">
+            <div className="media-frame aspect-[16/10] bg-paper-2 max-w-5xl mx-auto">
+              <PathScene className="absolute inset-0 w-full h-full" />
+            </div>
           </Reveal>
           <Reveal delay={220}>
             <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
-              Illustrative — Meridian is a fictional target · the path draws as it scrolls into view
+              Illustrative — the route an attacker would take, drawn: a packet rides it end to end
             </p>
           </Reveal>
           <div className="mt-14">

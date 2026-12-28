@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero, SectionHead, FeatureRow, HonestyNote, FaqBlock } from "@/components/page";
-import { HeroPair, Btn, ArrowRight } from "@/components/ui";
+import { HeroPair, Btn, ArrowRight, Signal } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
-import { ProofReplay } from "@/components/mocks/proof-replay";
-import { ExploitProof } from "@/components/mocks/exploit-proof";
+import { PhotoFrame } from "@/components/fx/photo";
+import { VerifyScene, ReconScene } from "@/components/fx/atlas-scenes";
 import { PathSection } from "@/components/solutions/path-section";
 import { PixelBand } from "@/components/fx/pixel-band";
 import { ScatterField } from "@/components/fx/scatter-field";
@@ -16,6 +16,8 @@ import { breadcrumbJsonLd } from "@/lib/seo";
    sessions and business logic — the classes scanners hedge on. Continuous
    runs, every finding reproduced. The product page
    (/products/web-app-pentesting) carries the product itself.
+   Chantier 183: the fold carries a real photographic plate; the proof band
+   and the scanner band carry the drawn scenes — no replay mock, no cards.
    ========================================================================== */
 
 export const metadata: Metadata = {
@@ -152,6 +154,33 @@ export default function WebAppSolutionPage() {
           note: "pilot cohort 01 opens early 2027",
         }}
         ctas={<HeroPair primary="Book a call" primaryHref="/demo" />}
+        visual={
+          /* the fold plate — the estate under test as real photography
+             (the rack and its switches, credited), the proof promise riding
+             over it in glass (the products fold grammar, chantier 183) */
+          <PhotoFrame
+            src="/media/img/cat-network.jpg"
+            alt="Server rack with network switches and patch cables"
+            tint="soft"
+            scrim
+            priority
+            className="aspect-[16/10]"
+          >
+            <div className="glass-strong absolute top-4 left-4 right-auto z-[4] px-4 py-3 max-w-[15rem] sm:max-w-[16rem]">
+              <div className="flex items-start gap-2.5">
+                <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-[6px] bg-[#2244ee] text-white">
+                  <Signal size={11} />
+                </span>
+                <p className="min-w-0 font-mono text-[0.6875rem] font-medium tracking-[0.04em] text-ink">
+                  Every finding arrives with its proof
+                </p>
+              </div>
+            </div>
+            <p className="absolute left-4 bottom-3.5 z-[3] font-mono text-[0.625rem] tracking-[0.12em] uppercase text-white/95 drop-shadow-[0_1px_8px_rgba(11,16,36,0.8)]">
+              web apps · APIs — walked end to end
+            </p>
+          </PhotoFrame>
+        }
       />
 
       {/* THE PATH — from one URL to the closed retest */}
@@ -178,14 +207,16 @@ export default function WebAppSolutionPage() {
             kicker="The standard of proof"
             title="Watch the test."
             accent="Then replay the proof."
-            sub="Every finding carries its recorded request and response, replayed one press at a time. This is finding F-001 from the demo target — the same instrument your engineer, your buyer's security team and an auditor can each step through without a call."
+            sub="Every finding carries its recorded request and response, sealed as a pair — the same evidence your engineer, your buyer's security team and an auditor can each read without a call."
           />
-          <Reveal delay={140}>
-            <ProofReplay />
+          <Reveal delay={140} className="min-w-0">
+            <div className="media-frame aspect-[16/10] bg-paper max-w-5xl mx-auto">
+              <VerifyScene className="absolute inset-0 w-full h-full" />
+            </div>
           </Reveal>
           <Reveal delay={220}>
             <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
-              Illustrative — Meridian is a fictional target · recorded evidence, replayed — buttons or arrow keys
+              Illustrative — the pair, sealed: request, response, retest, hash
             </p>
           </Reveal>
         </div>
@@ -221,12 +252,14 @@ export default function WebAppSolutionPage() {
             accent="not a wall of maybes."
             sub="The findings that reach customer data live in object-level checks and business logic — exactly where automated scanners hedge with “possible”. Harch is being built to carry each class to a reproduced verdict, request and response recorded."
           />
-          <Reveal delay={140}>
-            <ExploitProof />
+          <Reveal delay={140} className="min-w-0">
+            <div className="media-frame aspect-[16/10] bg-paper-2">
+              <ReconScene className="absolute inset-0 w-full h-full" />
+            </div>
           </Reveal>
           <Reveal delay={220}>
             <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
-              Illustrative — Meridian is a fictional target · each card settles in with its verdict
+              Illustrative — the walk: surface mapped, entry points ranked, scope respected
             </p>
           </Reveal>
         </div>

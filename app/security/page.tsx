@@ -4,6 +4,7 @@ import { FaqBlock, ClosingCta } from "@/components/page";
 import { Reveal } from "@/components/reveal";
 import { Btn, Chip } from "@/components/ui";
 import { ScatterField } from "@/components/fx/scatter-field";
+import { PhotoFrame } from "@/components/fx/photo";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -109,12 +110,15 @@ function Sq({ tone = "acid" }: { tone?: "acid" | "acid-night" }) {
 export default function Security() {
   return (
     <>
-      {/* ---------- the hero — clean paper, the rules in writing ---------- */}
+      {/* ---------- the hero — clean paper, the rules in writing, one real
+            photograph in the empty right column (the identity theme,
+            credited — chantier 184) ---------- */}
       <section className="bg-paper hairline-b relative overflow-hidden">
         <span aria-hidden="true" className="absolute bottom-[-3px] left-0 w-[7px] h-[7px] bg-acid-2 z-[1]" />
         <span aria-hidden="true" className="absolute bottom-[-3px] right-0 w-[7px] h-[7px] bg-acid-2 z-[1]" />
         <div className="container-h pt-16 lg:pt-24 pb-12 lg:pb-16">
-          <div className="max-w-3xl">
+          <div className="grid lg:grid-cols-[minmax(0,48rem)_minmax(15rem,20rem)] gap-10 lg:gap-16 lg:items-center">
+            <div className="max-w-3xl min-w-0">
             <Reveal>
               <p className="kicker kicker-acid mb-6 flex items-center gap-2.5">
                 <Sq />
@@ -154,6 +158,23 @@ export default function Security() {
                 <Btn href={`mailto:${SITE.email}`} dots>Ask us the hard questions</Btn>
                 <Btn href="#disclosure" variant="ghost">Responsible disclosure</Btn>
               </div>
+            </Reveal>
+            </div>
+
+            {/* the identity plate — the theme under the rules: authorization
+                is an identity question, settled in writing before any probe */}
+            <Reveal delay={180} className="min-w-0">
+            <PhotoFrame
+              src="/media/img/cat-identity.jpg"
+              alt="Identity photograph — a biometric identity station"
+              tint="soft"
+              scrim
+              className="aspect-[4/3]"
+            >
+              <p className="absolute left-3.5 bottom-3 z-[3] font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-white/90 drop-shadow-[0_1px_6px_rgba(11,16,36,0.85)]">
+                identity — in writing, before the first probe
+              </p>
+            </PhotoFrame>
             </Reveal>
           </div>
         </div>

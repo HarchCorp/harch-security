@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { PageHero, SectionHead, FeatureRow, HonestyNote, FaqBlock, ClosingCta } from "@/components/page";
 import { HeroPair, Chip } from "@/components/ui";
-import { EstateCard } from "@/components/mocks/hero-cards";
 import { Reveal } from "@/components/reveal";
-import { ScopeCard } from "@/components/scope-card";
-import { EstateMap } from "@/components/mocks/estate-map";
+import { OrbitScene, PathScene } from "@/components/fx/atlas-scenes";
 import { PathSection } from "@/components/solutions/path-section";
 import { PixelBand } from "@/components/fx/pixel-band";
 import { breadcrumbJsonLd } from "@/lib/seo";
@@ -120,7 +118,13 @@ export default function EnterprisePage() {
           note: "no certifications yet — stated plainly, not hidden",
         }}
         ctas={<HeroPair />}
-        visual={<EstateCard />}
+        visual={
+          /* the fold plate — the estate as the agents see it, drawn:
+             specialist roles orbiting the signal, read-only (chantier 183) */
+          <div className="media-frame aspect-[16/10] bg-paper-2">
+            <OrbitScene className="absolute inset-0 w-full h-full" />
+          </div>
+        }
       />
 
       {/* THE PATH — scope to cut */}
@@ -177,7 +181,7 @@ export default function EnterprisePage() {
 
       <PixelBand size="page" brick="var(--color-paper-2)" ground="var(--color-night)" />
 
-      {/* B2 — the estate, drawn from reality — the map, operable */}
+      {/* B2 — the estate, drawn from reality — the map, drawn */}
       <section className="night bg-night bg-dots-night">
         <div className="container-h py-section">
           <SectionHead
@@ -185,14 +189,16 @@ export default function EnterprisePage() {
             kicker="The estate, drawn from reality"
             title="Nobody can draw it anymore."
             accent="So the run draws it, every night."
-            sub="Five units, walked from what is actually deployed — endpoints, repos, accounts and findings per unit, drift caught when it happens. Select a unit: the rollup is what your security council would ask for, without a single meeting to produce it."
+            sub="Walked from what is actually deployed — endpoints, repos, accounts and trusts joined into paths, drift caught when it happens. A path only counts when every hop reproduces; the rollup is what your security council would ask for, without a single meeting to produce it."
           />
-          <Reveal delay={140}>
-            <EstateMap />
+          <Reveal delay={140} className="min-w-0">
+            <div className="media-frame aspect-[16/10] bg-paper max-w-5xl mx-auto">
+              <PathScene className="absolute inset-0 w-full h-full" />
+            </div>
           </Reveal>
           <Reveal delay={220}>
             <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
-              Illustrative — Meridian is a fictional target · auto-advances; click a unit to drill in
+              Illustrative — the estate as the run draws it: the route lit, a packet riding it end to end
             </p>
           </Reveal>
         </div>

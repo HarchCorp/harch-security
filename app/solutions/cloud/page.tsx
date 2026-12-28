@@ -3,8 +3,8 @@ import Link from "next/link";
 import { PageHero, SectionHead, FeatureRow, HonestyNote, FaqBlock } from "@/components/page";
 import { HeroPair, Btn, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
-import { CloudGraph } from "@/components/mocks/cloud-graph";
-import { AttackPath } from "@/components/mocks/attack-path";
+import { PathScene } from "@/components/fx/atlas-scenes";
+import { PhotoFrame } from "@/components/fx/photo";
 import { PathSection } from "@/components/solutions/path-section";
 import { PixelBand } from "@/components/fx/pixel-band";
 import { ScatterField } from "@/components/fx/scatter-field";
@@ -15,6 +15,8 @@ import { breadcrumbJsonLd } from "@/lib/seo";
    This page frames the need: every cloud finding is boring alone and fatal
    in combination. The product page (/products/cloud-security) carries the
    design itself; the cloud graph is planned and labeled as such throughout.
+   Chantier 183: the fold carries a real photographic plate, the proof band
+   the drawn PathScene — no graph mock, no mini-screens.
    ========================================================================== */
 
 export const metadata: Metadata = {
@@ -185,7 +187,23 @@ export default function CloudSolutionPage() {
           note: "read-only roles in, diffs out; no agents, no write access",
         }}
         ctas={<HeroPair primary="Book a call" primaryHref="/demo" />}
-        visual={<CloudGraph />}
+        visual={
+          /* the fold plate — the estate under test as real photography
+             (the cloud hall, credited), the duotone treatment, the read-only
+             promise riding as the caption (chantier 183) */
+          <PhotoFrame
+            src="/media/img/cat-data.jpg"
+            alt="Cloud infrastructure photograph"
+            tint="soft"
+            scrim
+            priority
+            className="aspect-[16/10]"
+          >
+            <p className="absolute left-4 bottom-3.5 z-[3] font-mono text-[0.625rem] tracking-[0.12em] uppercase text-white/95 drop-shadow-[0_1px_8px_rgba(11,16,36,0.8)]">
+              read-only roles in · diffs out
+            </p>
+          </PhotoFrame>
+        }
       />
 
       {/* THE PATH — from a read-only role to a merged fix */}
@@ -256,12 +274,14 @@ export default function CloudSolutionPage() {
             accent="to proven attack paths."
             sub="A queue of standalone alerts cannot tell you what to fix first. A verified path can — the internet-facing app, the over-privileged role, the exports bucket, and the cheapest cut that kills the route."
           />
-          <Reveal delay={140}>
-            <AttackPath />
+          <Reveal delay={140} className="min-w-0">
+            <div className="media-frame aspect-[16/10] bg-paper max-w-5xl mx-auto">
+              <PathScene className="absolute inset-0 w-full h-full" />
+            </div>
           </Reveal>
           <Reveal delay={220}>
             <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
-              Illustrative — Meridian is a fictional target · the sequence plays as it enters view
+              Illustrative — the route, drawn: a packet rides it end to end, and only the hops that reproduce count
             </p>
           </Reveal>
         </div>

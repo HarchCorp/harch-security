@@ -3,8 +3,7 @@ import Link from "next/link";
 import { PageHero, SectionHead, FeatureRow, HonestyNote, FaqBlock } from "@/components/page";
 import { HeroPair, Btn, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
-import { RetestLedger } from "@/components/mocks/retest-ledger";
-import { CodeToCloud } from "@/components/mocks/code-to-cloud";
+import { OrbitScene, VerifyScene } from "@/components/fx/atlas-scenes";
 import { PathSection } from "@/components/solutions/path-section";
 import { PixelBand } from "@/components/fx/pixel-band";
 import { ScatterField } from "@/components/fx/scatter-field";
@@ -15,6 +14,8 @@ import { breadcrumbJsonLd } from "@/lib/seo";
    The honesty is the page: Harch does not perform SOC 2 audits and is not a
    CPA firm. What is being built is technical evidence — findings, paths,
    retests, dates — that supports the auditor's work instead of replacing it.
+   Chantier 183: the fold carries the drawn agents scene, the proof band the
+   drawn seal — no ledger mock, no chain mini-screen.
    ========================================================================== */
 
 export const metadata: Metadata = {
@@ -176,7 +177,13 @@ export default function SocTwoSolutionPage() {
           note: "technical evidence, not audits — Harch is not a CPA firm",
         }}
         ctas={<HeroPair primary="Book a call" primaryHref="/demo" />}
-        visual={<RetestLedger />}
+        visual={
+          /* the fold plate — the runs that collect the evidence, drawn:
+             specialist agents around the signal, read-only (chantier 183) */
+          <div className="media-frame aspect-[16/10] bg-paper-2">
+            <OrbitScene className="absolute inset-0 w-full h-full" />
+          </div>
+        }
       />
 
       {/* THE PATH — from system boundary to retested evidence */}
@@ -236,18 +243,18 @@ export default function SocTwoSolutionPage() {
           </div>
           <Reveal delay={200}>
             <p className="mt-12 max-w-2xl font-mono text-[0.75rem] tracking-[0.08em] uppercase text-cream-3">
-              One finding, traced end to end — the line it lives on, the change that introduced it,
-              the machine that runs it, where it is declared:
+              One finding, traced end to end — the request, the retest that closes it,
+              and the hash that ties the pair:
             </p>
           </Reveal>
-          <Reveal delay={260}>
-            <div className="mt-5">
-              <CodeToCloud />
+          <Reveal delay={260} className="min-w-0">
+            <div className="mt-5 media-frame aspect-[16/10] bg-paper max-w-5xl mx-auto">
+              <VerifyScene className="absolute inset-0 w-full h-full" />
             </div>
           </Reveal>
           <Reveal delay={300}>
             <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
-              Illustrative — Meridian is a fictional target · the chain plays as it enters view
+              Illustrative — the pair, sealed and replayable
             </p>
           </Reveal>
         </div>

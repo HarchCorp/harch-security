@@ -4,7 +4,6 @@ import { Reveal } from "@/components/reveal";
 import { Btn, Chip, ArrowRight } from "@/components/ui";
 import { SectionHead, ClosingCta } from "@/components/page";
 import { Corners } from "@/components/fx/corners";
-import { MiniTermCover } from "@/components/mocks/mini-term";
 import { WRITING, GUIDES } from "@/lib/content/articles";
 import { Glyph, type GlyphName } from "@/components/fx/glyphs";
 import { findingById, ENGAGEMENT, RUN_RECORD } from "@/components/canon";
@@ -12,9 +11,11 @@ import { SITE } from "@/lib/site";
 
 /* ============================================================================
    /blog — Research. The reference's grammar: the nav's Research link lands
-   here, no dropdown. The index carries the writing; below it, the lab's
-   published foundations — the standard, the format, the corpus, the
-   registers — public on purpose, versioned in the open, nothing invented.
+   here, no dropdown. The index carries the writing — each essay on the home
+   LabNotes grammar (real cover photography, the mono reading chip on the
+   scrim, the paper card under it; the featured letter on a wide plate) —
+   below it, the lab's published foundations: the standard, the format, the
+   corpus, the registers — public on purpose, versioned in the open.
    ========================================================================== */
 
 export const metadata: Metadata = {
@@ -33,44 +34,17 @@ function dateFmt(iso: string) {
   });
 }
 
-/* cover terminals per article — typed when the card scrolls into view */
-const COVERS: Record<string, { lines: string[]; label: string }> = {
-  "anatomy-of-an-idor": {
-    lines: ["same object, two sessions", "the check that should have been there"],
-    label: "idor",
-  },
-  "ssrf-the-door-to-your-cloud": {
-    lines: ["the metadata endpoint answered", "from your public app, not your cloud"],
-    label: "ssrf",
-  },
-  "dependency-confusion": {
-    lines: ["pkg install looks almost right", "one letter off — the script still runs"],
-    label: "supply chain",
-  },
-  "black-box-white-box-grey-box": {
-    lines: ["two sessions, one order — from outside", "the policy no flow ever returns"],
-    label: "the lenses",
-  },
-  "what-a-pentest-report-must-contain": {
-    lines: ["two 200s, same order — the proof", "the report is the claim structure"],
-    label: "the report",
-  },
-};
-
-/* each article's own technical mark — the mark names the vulnerability
-   class (or the field) the piece dissects */
-const KICK_GLYPH: Record<string, GlyphName> = {
-  "anatomy-of-an-idor": "users",
-  "ssrf-the-door-to-your-cloud": "key",
-  "dependency-confusion": "git",
-  "the-offensive-turn": "route",
-  "cloud-attack-path-analysis": "cloud",
-  "continuous-penetration-testing": "retest",
-  "ai-penetration-testing": "probe",
-  "choosing-an-ai-pentesting-platform": "scope",
-  "the-severity-argued": "hex",
-  "black-box-white-box-grey-box": "window",
-  "what-a-pentest-report-must-contain": "terminal",
+/* each essay's cover photograph — real, editorial, credited in the media
+   ledger (chantier 184: the covers replace the typed mini-terminals) */
+const COVER_IMG: Record<string, string> = {
+  "the-offensive-turn": "/media/img/blog-morocco-data.webp",
+  "anatomy-of-an-idor": "/media/img/blog-zero-trust.webp",
+  "ssrf-the-door-to-your-cloud": "/media/img/cat-cloud.jpg",
+  "dependency-confusion": "/media/img/blog-rsa-hides.webp",
+  "the-severity-argued": "/media/img/blog-nist-8547.webp",
+  "black-box-white-box-grey-box": "/media/img/cat-identity.jpg",
+  "what-a-pentest-report-must-contain": "/media/img/blog-law-proof.webp",
+  "what-a-pentest-costs": "/media/img/blog-outsourcing.webp",
 };
 
 const F = findingById("F-001");
@@ -144,7 +118,7 @@ export default function ResearchIndex() {
       {/* ------------------------------------------------------------- hero --
           the published-document register: paper, the plaque, the display. */}
       <section className="bg-dots-paper hairline-b relative overflow-hidden">
-        <div className="container-h pt-12 lg:pt-16 pb-10 lg:pb-12">
+        <div className="container-h pt-8 lg:pt-12 pb-8 lg:pb-10">
           <div className="max-w-3xl">
             <Reveal>
               <div className="relative inline-flex mb-6">
@@ -206,83 +180,85 @@ export default function ResearchIndex() {
       {/* ------------------------------------------------------- the writing -- */}
       <section id="writing" className="bg-paper hairline-b scroll-mt-[90px]">
         <div className="container-h py-section">
-          {/* featured — the reference's split plate: left text block on the
-              paper, right a large dithered halftone panel bleeding right */}
+          {/* featured — the founder's letter on the wide rail-photo plate:
+              the real cover carries the reading chip; the copy holds below */}
           <Reveal>
-            <Link
-              href={`/blog/${featured.slug}`}
-              className="group relative grid lg:grid-cols-[1.1fr_1.15fr] gap-10 items-center not-prose"
-            >
-              <div className="min-w-0">
-                <p className="flex items-center gap-2.5 font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-ink-3 mb-4">
-                  <span aria-hidden="true" className="inline-block w-[7px] h-[7px] bg-ink" />
-                  {featured.category} · {dateFmt(featured.date)}
-                </p>
-                <p className="font-display font-medium text-[2.25rem] lg:text-[2.75rem] leading-[1.08] tracking-[-0.02em] text-ink">
-                  <span className="h-underline">{featured.title}</span>
-                </p>
-                <p className="mt-4 text-[1.0625rem] leading-[1.65] text-ink-2 max-w-xl">{featured.dek}</p>
-                <p className="mt-7 kicker text-ink-2 group-hover:text-ink transition-colors flex items-center gap-2">
-                  Read the letter <ArrowRight className="transition-transform group-hover:translate-x-1" />
-                </p>
-                <p className="mt-3 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
-                  {featured.readingMinutes} min read
-                </p>
-              </div>
-              {/* the dither plate — the paper-world halftone, bleeding right */}
-              <div className="plate-wrap relative min-w-0 h-[180px] sm:h-[260px] lg:h-[420px] lg:-mr-14 overflow-hidden" aria-hidden="true">
-                <div
-                  className="plate-mask absolute inset-0 bg-dots-paper-dense"
-                  style={{
-                    maskImage:
-                      "radial-gradient(120% 140% at 78% 30%, black 12%, rgba(0,0,0,.72) 46%, transparent 78%)",
-                    WebkitMaskImage:
-                      "radial-gradient(120% 140% at 78% 30%, black 12%, rgba(0,0,0,.72) 46%, transparent 78%)",
-                  }}
-                />
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    background:
-                      "radial-gradient(60% 70% at 70% 34%, rgba(16,16,20,0.05), transparent 70%), radial-gradient(45% 55% at 82% 62%, rgba(16,16,20,0.09), transparent 72%), linear-gradient(160deg, transparent 30%, rgba(16,16,20,0.03) 90%)",
-                  }}
-                />
-                {/* the plate's tag — the reference's small overlay chip */}
-                <div className="absolute bottom-4 left-4 flex items-center gap-2 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-2 bg-paper/85 border border-hairline px-2.5 py-1.5">
-                  <span aria-hidden="true" className="inline-block w-[5px] h-[5px] bg-ink" />
-                  Harch — research · plate 01
+            <Link href={`/blog/${featured.slug}`} className="group block min-w-0">
+              <article className="rail-photo min-w-0">
+                <div className="rail-img" style={{ aspectRatio: "21 / 9" }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={COVER_IMG[featured.slug]}
+                    alt={`${featured.title} — cover photograph`}
+                    loading="lazy"
+                  />
+                  <div aria-hidden="true" className="duo-tint duo-tint-soft" />
+                  <div aria-hidden="true" className="photo-scrim" />
+                  <p className="absolute left-3.5 bottom-3 z-[3] font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-white/95 drop-shadow-[0_1px_6px_rgba(11,16,36,0.85)]">
+                    {featured.readingMinutes} min · the founder&apos;s letter
+                  </p>
                 </div>
-              </div>
+                <div className="p-5 md:p-8 min-w-0">
+                  <p className="flex items-center gap-2.5 font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-ink-3 mb-4">
+                    <span aria-hidden="true" className="inline-block w-[7px] h-[7px] bg-ink shrink-0" />
+                    {featured.category} · {dateFmt(featured.date)}
+                  </p>
+                  <h2 className="font-display font-medium text-[1.75rem] md:text-[2.25rem] leading-[1.08] tracking-[-0.02em] text-ink">
+                    <span className="h-underline">{featured.title}</span>
+                  </h2>
+                  <p className="mt-4 text-[1.0625rem] leading-[1.65] text-ink-2 max-w-2xl">{featured.dek}</p>
+                  <p className="mt-6 kicker text-ink-2 group-hover:text-ink transition-colors flex items-center gap-2">
+                    Read the letter <ArrowRight className="transition-transform group-hover:translate-x-1" />
+                  </p>
+                </div>
+              </article>
             </Link>
           </Reveal>
 
-          <div className="mt-6 grid md:grid-cols-3 gap-5">
-            {rest.map((a, i) => {
-              const cover = COVERS[a.slug] ?? { lines: [a.category, a.title], label: a.category };
-              return (
-                <Reveal key={a.slug} delay={i * 80}>
-                  <Link
-                    href={`/blog/${a.slug}`}
-                    className="group panel p-5 h-full flex flex-col hover:border-hairline-2 hover:-translate-y-1 transition-all duration-300"
-                  >
-                    <MiniTermCover lines={cover.lines} label={cover.label} />
-                    <p className="kicker mb-3 mt-4 flex items-center gap-2">
-                      <Glyph name={KICK_GLYPH[a.slug] ?? "probe"} size={13} className="text-acid-2 shrink-0" />
-                      {a.category}
-                    </p>
-                    <p className="font-display text-[1.0625rem] text-ink leading-snug">{a.title}</p>
-                    <p className="mt-2.5 text-[0.8125rem] muted-2 leading-relaxed">{a.dek}</p>
-                    <p className="mt-auto pt-5 flex items-center justify-between gap-3">
-                      <span className="font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
-                        {dateFmt(a.date)} · {a.readingMinutes} min
-                      </span>
-                      <ArrowRight className="text-ink-3 group-hover:text-ink transition-all group-hover:translate-x-1 shrink-0" />
-                    </p>
-                  </Link>
-                </Reveal>
-              );
-            })}
+          <div className="mt-6 grid md:grid-cols-3 gap-5 min-w-0">
+            {rest.map((a, i) => (
+              <Reveal key={a.slug} delay={i * 80} className="min-w-0">
+                <Link href={`/blog/${a.slug}`} className="group block h-full min-w-0">
+                  <article className="rail-photo h-full flex flex-col min-w-0">
+                    <div className="rail-img">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={COVER_IMG[a.slug] ?? "/media/img/blog-zero-trust.webp"}
+                        alt={`${a.title} — cover photograph`}
+                        loading="lazy"
+                      />
+                      <div aria-hidden="true" className="duo-tint duo-tint-soft" />
+                      <div aria-hidden="true" className="photo-scrim" />
+                      <p className="absolute left-3.5 bottom-3 z-[3] font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-white/95 drop-shadow-[0_1px_6px_rgba(11,16,36,0.85)]">
+                        {a.readingMinutes} min · essay
+                      </p>
+                    </div>
+                    <div className="p-5 min-w-0 flex flex-col flex-1">
+                      <p className="font-mono text-[0.625rem] tracking-[0.12em] uppercase text-ink-3">
+                        {a.category}
+                      </p>
+                      <h3 className="mt-2.5 font-display font-medium text-[1.0625rem] md:text-[1.125rem] text-ink leading-snug group-hover:text-[#2244ee] transition-colors">
+                        {a.title}
+                      </h3>
+                      <p className="mt-2 text-small text-ink-2 leading-relaxed line-clamp-3">{a.dek}</p>
+                      <p className="mt-auto pt-5 flex items-center justify-between gap-3">
+                        <span className="font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
+                          {dateFmt(a.date)}
+                        </span>
+                        <ArrowRight className="text-ink-3 group-hover:text-ink transition-all group-hover:translate-x-1 shrink-0" />
+                      </p>
+                    </div>
+                  </article>
+                </Link>
+              </Reveal>
+            ))}
           </div>
+
+          <Reveal delay={120}>
+            <p className="mt-6 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-3/70">
+              Cover photography — Wikimedia Commons / Unsplash, credited in the media ledger
+            </p>
+          </Reveal>
 
           <Reveal delay={200} className="mt-14 hairline-t pt-10">
             <div className="grid sm:grid-cols-3 gap-8">

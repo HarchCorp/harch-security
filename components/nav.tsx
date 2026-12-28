@@ -21,7 +21,6 @@ import { Lockup, ArrowRight } from "@/components/ui";
 import { Corners } from "@/components/fx/corners";
 import { Scramble } from "@/components/fx/scramble";
 import { NavArt, type NavArtName } from "@/components/fx/nav-art";
-import { PixelField } from "@/components/fx/pixel-field";
 
 /* ------------------------------------------------------------- ticker -- */
 
@@ -29,43 +28,27 @@ export function AnnouncementBar() {
   const pathname = usePathname();
   // The band is the home page's chrome only — the reference carries it on
   // its home alone; every other route opens directly on its field.
+  // Chantier 184 — the Atlas restyle: the PixelField flanks are gone; the
+  // band is light paper under a hairline, the announcement rides a
+  // .pill-tag chip, the message and the door stay word for word.
   if (pathname !== "/") return null;
   return (
-    <div className="bg-paper text-ink relative z-[60] overflow-hidden">
-      <div className="flex items-center h-10 relative">
-        <div
-          aria-hidden="true"
-          className="hidden md:block absolute left-0 top-0 h-full w-[36%]"
-          style={{
-            maskImage: "linear-gradient(to right, black 20%, transparent 94%)",
-            WebkitMaskImage: "linear-gradient(to right, black 20%, transparent 94%)",
-          }}
-        >
-          <PixelField variant="band" beamDeg={18} ink="#101014" />
-        </div>
-        <div
-          aria-hidden="true"
-          className="hidden md:block absolute right-0 top-0 h-full w-[36%]"
-          style={{
-            maskImage: "linear-gradient(to left, black 20%, transparent 94%)",
-            WebkitMaskImage: "linear-gradient(to left, black 20%, transparent 94%)",
-          }}
-        >
-          <PixelField variant="band" beamDeg={18} ink="#101014" />
-        </div>
-        <p className="relative z-10 mx-auto flex items-center justify-center gap-3 px-4 text-center text-[0.875rem] text-ink-2">
+    <div className="bg-paper text-ink relative z-[60] hairline-b overflow-hidden">
+      <div className="relative flex min-h-10 items-center justify-center gap-3 px-4 py-1.5">
+        <span className="pill-tag shrink-0">Pilot cohort 01</span>
+        <p className="relative z-10 text-center text-[0.8125rem] text-ink-2 min-w-0">
           <span className="whitespace-nowrap hidden min-[520px]:inline">
-            Pilot cohort 01 opens early 2027 — <span className="text-ink font-medium">scope in writing, proof in every finding.</span>
+            opens early 2027 — <span className="text-ink font-medium">scope in writing, proof in every finding.</span>
           </span>
-          <span className="whitespace-nowrap min-[520px]:hidden font-medium">Pilot cohort 01 — early 2027</span>
-          <span aria-hidden="true" className="hidden min-[520px]:inline-block w-px h-3.5 bg-hairline-2" />
-          <Link
-            href="/demo"
-            className="shrink-0 font-mono text-[0.75rem] font-medium tracking-[0.08em] uppercase text-ink hover:underline underline-offset-4 transition-opacity hover:opacity-70"
-          >
-            Request access →
-          </Link>
+          <span className="whitespace-nowrap min-[520px]:hidden font-medium">early 2027</span>
         </p>
+        <span aria-hidden="true" className="hidden min-[520px]:inline-block w-px h-3.5 bg-hairline-2 shrink-0" />
+        <Link
+          href="/demo"
+          className="shrink-0 font-mono text-[0.6875rem] font-medium tracking-[0.08em] uppercase text-ink hover:underline underline-offset-4 transition-opacity hover:opacity-70"
+        >
+          Request access →
+        </Link>
       </div>
     </div>
   );

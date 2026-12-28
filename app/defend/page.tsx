@@ -9,7 +9,7 @@ import {
 } from "@/components/page";
 import { HeroPair } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
-import { Terminal } from "@/components/mocks/terminal";
+import { PhotoFrame } from "@/components/fx/photo";
 import { PixelBand } from "@/components/fx/pixel-band";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
@@ -251,9 +251,6 @@ export default function DefendPage() {
         }
       />
 
-      {/* the night hero exits through the page divider into the light body */}
-      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper)" />
-
       {/* A — one gateway, five defences */}
       <section className="bg-paper hairline-b">
         <div className="container-h py-section">
@@ -290,20 +287,22 @@ export default function DefendPage() {
                 <FeatureRow key={s.n} night n={s.n} title={s.title} text={s.text} />
               ))}
             </div>
-            <Reveal delay={140} className="lg:sticky lg:top-24">
-              <Terminal
-                title="harch defend — transcript · agent 0x2f"
-                lines={[
-                  { t: "cmd", text: "harch defend tail --agent 0x2f" },
-                  { t: "dim", text: "# the transcript the gateway kept — probe to fake finding" },
-                  { t: "out", text: "GET /.env → classified: agent, not a person · decoy engaged" },
-                  { t: "out", text: "serve  decoy level 1 — login accepts the offered credentials" },
-                  { t: "out", text: "agent  walks dashboard → records → exports · every link resolves" },
-                  { t: "out", text: "serve  decoy level 6 — export queue · every job hangs by design" },
-                  { t: "ok", text: "agent 0x2f filed 03 findings — all about the fake company" },
-                  { t: "ok", text: "real app: zero agent requests answered · users unaffected" },
-                ]}
-              />
+            <Reveal delay={140} className="lg:sticky lg:top-24 min-w-0">
+              {/* the endpoint plate — the real ground the gateway watches:
+                your users&apos; devices, served the real app while the agents
+                wander the decoy (chantier 184: the plate replaces the
+                simulated transcript) */}
+              <PhotoFrame
+                src="/media/img/cat-endpoint.jpg"
+                alt="An office desk — a user at her laptop, the endpoint watched"
+                tint="soft"
+                scrim
+                className="aspect-[16/10]"
+              >
+                <p className="absolute left-3.5 bottom-3 z-[3] font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-white/95 drop-shadow-[0_1px_6px_rgba(11,16,36,0.85)]">
+                  your users&apos; devices — the endpoint, watched
+                </p>
+              </PhotoFrame>
               <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
                 Illustrative — Defend is in design · Meridian is a fictional target
               </p>

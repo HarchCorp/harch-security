@@ -13,7 +13,7 @@ import { HeroPair, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { PathSection } from "@/components/solutions/path-section";
 import { PixelBand } from "@/components/fx/pixel-band";
-import { CloudGraph } from "@/components/mocks/cloud-graph";
+import { PhotoFrame } from "@/components/fx/photo";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -224,14 +224,24 @@ export default function HealthcarePage() {
             kicker="Which route actually arrives — mapped"
             title="Drawn from what is deployed."
             accent="Proven hop by hop."
-            sub="The route map the run renders: the live path carried end to end, the choke point pinged, the data node marked. Illustrative on Meridian, the fictional target — on your estate the labels change and the grammar doesn't."
+            sub="The engagement walks the estate as it is actually deployed — portal, services, stores — and proves the route read-only, hop by hop. On your estate the labels change; the grammar doesn't."
           />
-          <Reveal delay={140}>
-            <CloudGraph />
+          <Reveal delay={140} className="min-w-0">
+            <PhotoFrame
+              src="/media/img/ind-healthcare.jpg"
+              alt="Operating room photograph"
+              tint="soft"
+              scrim
+              className="aspect-[16/10] max-w-5xl mx-auto"
+            >
+              <p className="absolute left-4 bottom-3.5 z-[3] font-mono text-[0.625rem] tracking-[0.12em] uppercase text-white/95 drop-shadow-[0_1px_8px_rgba(11,16,36,0.8)]">
+                healthcare, on the ground · walked read-only
+              </p>
+            </PhotoFrame>
           </Reveal>
           <Reveal delay={220}>
             <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
-              Illustrative — Meridian is a fictional target · the route is discovered read-only, never assumed
+              Illustrative — reachability proven without copying records · photography, credited in the media ledger
             </p>
           </Reveal>
         </div>

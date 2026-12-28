@@ -13,7 +13,7 @@ import { HeroPair, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { PathSection } from "@/components/solutions/path-section";
 import { PixelBand } from "@/components/fx/pixel-band";
-import { AttackPath } from "@/components/mocks/attack-path";
+import { PathScene } from "@/components/fx/atlas-scenes";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -258,14 +258,16 @@ export default function BanksPage() {
             kicker="From console to cleared wire — the proof"
             title="The chain, drawn hop by hop."
             accent="And cut at the choke point."
-            sub="The scenario as the run renders it: account columns, the proven path, the choke point pinged, and the draft PR that closes it — with a retest that replays the whole path after the fix merges."
+            sub="The scenario as the run draws it: the proven path carried end to end, the weak link and the choke point marked, and the retest that replays the whole route after the fix merges."
           />
-          <Reveal delay={140}>
-            <AttackPath />
+          <Reveal delay={140} className="min-w-0">
+            <div className="media-frame aspect-[16/10] bg-paper max-w-5xl mx-auto">
+              <PathScene className="absolute inset-0 w-full h-full" />
+            </div>
           </Reveal>
           <Reveal delay={220}>
             <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
-              Illustrative — Meridian is a fictional target · the path draws on scroll; the draft PR closes it
+              Illustrative — the route, drawn: a packet rides it end to end, and only the hops that reproduce count
             </p>
           </Reveal>
         </div>

@@ -13,7 +13,7 @@ import { HeroPair, Chip, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { PathSection } from "@/components/solutions/path-section";
 import { PixelBand } from "@/components/fx/pixel-band";
-import { ExploitProof } from "@/components/mocks/exploit-proof";
+import { VerifyScene } from "@/components/fx/atlas-scenes";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -248,12 +248,14 @@ export default function HipaaPage() {
             accent="These carry the request."
             sub="The classes that break technical safeguards — object-level authorization, tenant isolation, privilege escalation and the rest — each tested with the request that reaches it and the verdict the harness recorded. What doesn't reproduce is dropped, not reported."
           />
-          <Reveal delay={140}>
-            <ExploitProof />
+          <Reveal delay={140} className="min-w-0">
+            <div className="media-frame aspect-[16/10] bg-paper max-w-5xl mx-auto">
+              <VerifyScene className="absolute inset-0 w-full h-full" />
+            </div>
           </Reveal>
           <Reveal delay={220}>
             <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
-              Illustrative — Meridian is a fictional target · what doesn&apos;t reproduce is dropped, not reported
+              Illustrative — the pair, sealed: request, response, retest, hash · what doesn&apos;t reproduce is dropped, not reported
             </p>
           </Reveal>
         </div>

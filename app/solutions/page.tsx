@@ -4,6 +4,8 @@ import { HonestyNote, ClosingCta } from "@/components/page";
 import { Btn, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { Corners } from "@/components/fx/corners";
+import { PathScene } from "@/components/fx/atlas-scenes";
+import { PhotoFrame } from "@/components/fx/photo";
 import { FINDINGS } from "@/components/canon";
 
 export const metadata: Metadata = {
@@ -16,8 +18,8 @@ export const metadata: Metadata = {
 /* ============================================================================
    THE OPERATIONS ATLAS — the solutions hub with its own art direction.
    One-punch hero ("How would they get in?") · the standard of proof card —
-   the F-001 canon finding, labeled as the fictional demo target it is ·
-   the four situations as a numbered index panel · the chooser rows.
+   the rule itself, carried without any demo data · the four situations as
+   a numbered index panel · the chooser rows.
    ========================================================================== */
 
 const SOLUTIONS = [
@@ -66,7 +68,6 @@ const CHOOSER = [
 ];
 
 export default function SolutionsPage() {
-  const f001 = FINDINGS[0];
 
   return (
     <>
@@ -116,20 +117,20 @@ export default function SolutionsPage() {
                     The standard of proof
                   </span>
                   <span className="font-mono text-[0.625rem] tracking-[0.12em] uppercase text-ink-3/70">
-                    Meridian — fictional target
+                    the rule, always
                   </span>
                 </div>
                 <div className="border border-hairline bg-paper-2 px-4 py-4">
                   <div className="flex items-baseline justify-between gap-4 font-mono text-[0.75rem] tracking-[0.06em] uppercase leading-[1.6]">
                     <span className="text-ink">
-                      F-001 · IDOR on /api/v1/orders/:id
+                      A finding is a claim — carried by its proof
                     </span>
-                    <span className="text-ink-3 shrink-0">CVSS {f001.cvss}</span>
+                    <span className="text-ink-3 shrink-0">or dropped</span>
                   </div>
                   <div className="mt-3 flex items-center gap-2.5">
-                    <span aria-hidden="true" className="inline-block w-[7px] h-[7px] bg-ink shrink-0" />
+                    <span aria-hidden="true" className="inline-block w-[7px] h-[7px] bg-[#2244ee] shrink-0" />
                     <span className="font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink">
-                      Proven — reproduced end to end
+                      request · response · retest — replayable
                     </span>
                   </div>
                 </div>
@@ -191,6 +192,42 @@ export default function SolutionsPage() {
                 </Link>
               </Reveal>
             ))}
+          </div>
+
+          {/* the Atlas band (chantier 183) — the sequence every situation
+              runs, drawn end to end, beside the estate it runs against:
+              one moving line-art plate, one real photograph. The home
+              Evidence grammar — no mini-screens, nothing fake. */}
+          <Reveal delay={140}>
+            <p className="mt-16 max-w-2xl font-mono text-[0.6875rem] tracking-[0.14em] uppercase text-ink-3 leading-relaxed">
+              Four doors, one grammar — read-only in, proof attached, retest out:
+            </p>
+          </Reveal>
+          <div className="mt-6 grid md:grid-cols-2 gap-5 min-w-0">
+            <figure className="m-0 min-w-0">
+              <div className="media-frame aspect-[16/10] bg-paper-2">
+                <PathScene className="absolute inset-0 w-full h-full" />
+              </div>
+              <figcaption className="mt-2 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-3/70">
+                connect · probe · prove · retest — whichever door you came in through
+              </figcaption>
+            </figure>
+            <figure className="m-0 min-w-0">
+              <PhotoFrame
+                src="/media/img/cat-threat.jpg"
+                alt="Supercomputer racks photograph"
+                tint="soft"
+                scrim
+                className="aspect-[16/10]"
+              >
+                <p className="absolute left-4 bottom-3.5 z-[3] font-mono text-[0.625rem] tracking-[0.12em] uppercase text-white/95 drop-shadow-[0_1px_8px_rgba(11,16,36,0.8)]">
+                  the estate under test · credited photography
+                </p>
+              </PhotoFrame>
+              <figcaption className="mt-2 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-3/70">
+                Illustrative — the route, drawn; the estate, photographed
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>

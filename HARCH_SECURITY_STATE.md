@@ -1,5 +1,60 @@
 # HARCH_SECURITY_STATE.md
 
+## Status — 2026-12-28: CHANTIERS 183-184 — LES SOLUTIONS ET LA RECHERCHE, SOUS ATLAS
+
+**Mandat** : propager le tournant Atlas au reste du site — les folds et corps
+de la famille solutions, la recherche (blog + guides), les pages légères, la
+barre d'annonce. Même règle : aucune fenêtre factice, aucun « petit écran »
+IDOR/scan, du papier, de la vraie photo, des dessins qui bougent.
+
+**Livré (183 — solutions, entreprise, gouvernement)** :
+- Hub /solutions : bande Atlas ajoutée (PathScene + plaque cat-threat), et
+  la carte « standard of proof » **nettoyée du finding F-001** (« IDOR on
+  /api/v1/orders/:id » — le texte exact que le client déteste) → la règle
+  elle-même : « A finding is a claim — carried by its proof — or dropped » ;
+  l'import canon (FINDINGS) quitte la page.
+- Les verticales : cloud (plaque datacenter + PathScene), web-app (plaque
+  rack + VerifyScene + ReconScene), soc-2 (OrbitScene + VerifyScene),
+  startups (photo équipe + pill-tags lundi/mercredi/vendredi + les 3 cartes
+  « questionnaire acheteur »), enterprise (OrbitScene + PathScene), banks
+  (PathScene), healthcare (plaque photo), fintech (plaque photo), hipaa
+  (VerifyScene). /enterprise : EstateMap → OrbitScene ; /government :
+  Terminal + FindingDetail → photo secteur public + VerifyScene.
+- SituationPath conservé partout (le diagramme animé, c'est exactement le
+  « dessin qui bouge » demandé) ; FAQ/JSON-LD/canonicals intacts.
+
+**Livré (184 — recherche et pages légères)** :
+- /blog : index reconstruit sur la grammaire LabNotes — lettre vedette en
+  carte rail-photo 21/9, 7 essais en grille 16/10 avec covers photo réelles
+  (morocco-data, zero-trust, rsa-hides, nist-8547, law-proof, outsourcing,
+  cat-cloud, cat-identity) ; le MiniTermCover est mort (0 usage).
+- /resources : les 5 guides en cartes rail-photo avec chips de lecture.
+- /about : plaque company-about (Ken Burns) sous l'ouverture du spec-sheet.
+- /security : petite plaque cat-identity dans la colonne droite du héros.
+- /defend : Terminal → plaque cat-endpoint. /integrations : PrReview →
+  rangée de logos outils, McpOrbit → OrbitScene. /how-it-works : le voyage
+  dé-mocké (câblage photo, ReconScene, VerifyScene, MergeScene, liste de
+  preuves en atlas-cards, OrbitScene) — le rail sticky tenu.
+- MergeScene promu dans fx/atlas-scenes (partagé pr-review/how-it-works) ;
+  AnnouncementBar restylée : pixel-fields retirés, pill-tag papier + lien.
+- /compare et /partner vérifiés (aucun mock, aucune bande orpheline).
+
+**QA** : tsc 0 · build 56/56 · **20 routes × 2 viewports : 0 px overflow, 0
+erreur console, 0 échec de chargement** · VLM 11 + 6 captures : cloud/
+startups/gov/blog(fold resserré)/how-it-works/ent PASS ; le F-001 résiduel
+du hub solutions (BLOQUANT pour le client — c'est son texte-haine) tué ;
+chips dates startups descendues sous la plaque (elles se rognaient en
+verre sur photo) ; 5/6 PASS + 1 faux positif (le VLM cherchait les
+pill-tags de startups sur la page cloud — contenu cloud lui-même :
+« premium, sans terminal ni IDOR »).
+
+**Dette restante (185) : les mocks mid-page des tours produits**
+(FourWays, Terminal, FindingDetail, ProofReplay, ExploitProof, SetupWizard,
+CodeToCloud, ScannersOneList, CloudGraph, PrReview, RetestLedger[pentest :
+gardé, valeur réelle]), la SampleReportCard du méga-menu, la TransferCard
+fintech, le DocPack enterprise, les chips MODES web-app — dernier chantier
+de décontamination avant la ronde mobile finale.
+
 ## Status — 2026-12-28: CHANTIER 182 — LES PRODUITS, SOUS ATLAS : LES FOLDS SANS CONSOLE
 
 **Mandat** : la suite logique du 181 — le client a détesté la console du hero

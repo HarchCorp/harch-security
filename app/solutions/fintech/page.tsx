@@ -13,7 +13,7 @@ import { HeroPair, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { PathSection } from "@/components/solutions/path-section";
 import { PixelBand } from "@/components/fx/pixel-band";
-import { FindingDetail } from "@/components/mocks/finding-detail";
+import { PhotoFrame } from "@/components/fx/photo";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -211,14 +211,24 @@ export default function FintechPage() {
             kicker="Two checks, one of them missing"
             title="The session is real."
             accent="The ownership check is not."
-            sub="Authentication and authorization are different checks, and only one of them is running. The case file below is the grammar Harch is being built to hand your engineers — shown on Meridian, the fictional target: the object, the two sessions, the responses, the fix, the retest."
+            sub="Authentication and authorization are different checks, and only one of them is running. The case file Harch is being built to hand your engineers: the object, the two sessions, the responses, the fix, the retest — recorded, replayable, forwardable."
           />
-          <Reveal delay={140}>
-            <FindingDetail />
+          <Reveal delay={140} className="min-w-0">
+            <PhotoFrame
+              src="/media/img/ind-financial-services.jpg"
+              alt="Financial district skyline photograph"
+              tint="soft"
+              scrim
+              className="aspect-[16/10] max-w-5xl mx-auto"
+            >
+              <p className="absolute left-4 bottom-3.5 z-[3] font-mono text-[0.625rem] tracking-[0.12em] uppercase text-white/95 drop-shadow-[0_1px_8px_rgba(11,16,36,0.8)]">
+                two sessions · one transfer
+              </p>
+            </PhotoFrame>
           </Reveal>
           <Reveal delay={220}>
             <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
-              Illustrative — Meridian is a fictional target · the tabs carry the fix, the recorded requests, the analysis
+              Illustrative — the replay pair Harch is being built to record · no real transfer is ever initiated
             </p>
           </Reveal>
         </div>
