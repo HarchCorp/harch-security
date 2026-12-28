@@ -1,53 +1,40 @@
-import { Hero } from "@/components/home/hero";
+import { Hero, StackBand } from "@/components/home/hero";
 import { Statement } from "@/components/home/statement";
-import { KillChain } from "@/components/home/kill-chain";
-import { RunsSection } from "@/components/home/runs";
-import { LabNotes, TrustBar, FinalCta } from "@/components/home/sections";
+import { AttackDrawn } from "@/components/home/attack-drawn";
+import { Evidence } from "@/components/home/evidence";
+import { Industries } from "@/components/home/industries";
+import { Offers } from "@/components/home/offers";
+import { LabNotes, FrameworkBand, FinalCta } from "@/components/home/sections";
 import { AboutBand } from "@/components/home/about-band";
 import { PixelBand } from "@/components/fx/pixel-band";
 
-/* The home page — the reference's architecture: a dark ground the whole
-   page stands on, the light bands arriving as full-bleed islands, and every
-   seam bridged by the reference's OWN gap grammar (chantier 139): a 160px
-   band of the quiet side's color carrying the dark side's color out through
-   a two-row brick dither — the solid 40px flush against the dark side, the
-   chunky pixel blocks scattering into the light. Section order held to the
-   reference's economy: hero, the ways in, kill chain, the runs, the research,
-   the about band, the CTA, the footer. */
+/* The home page — Atlas edition (chantier 181). The dark ground is gone:
+   the whole page stands on warm paper under the aurora, photography and
+   living line-art carry the story, and the single night moment is the
+   final CTA — arrived through the dither seam, closed by the light
+   footer. Section economy held: hero + stack, the ways, the method, the
+   evidence, the industries, the research, the frameworks, the offers,
+   the about band, the CTA. */
 
 export default function Home() {
   return (
-    <div className="bg-night">
+    <div className="bg-paper">
       <Hero />
-      {/* night exits into the light field (normal: solid flush below hero) */}
-      <PixelBand brick="var(--color-night)" ground="var(--color-paper-2)" />
+      <StackBand />
       <Statement />
-      {/* night arrives from below (flip): the solid rides the bottom —
-          chantier 180 (B2): the interior seams fall to the 64px page
-          divider so the dither stays a signature, not the only sentence */}
-      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper-2)" flip />
-      <KillChain />
-      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper-2)" />
-      <RunsSection />
-      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper-2)" flip />
+      <AttackDrawn />
+      <Evidence />
+      <Industries />
       <LabNotes />
-      {/* night arrives from below (flip): the solid rides the bottom —
-          64px interior divider (chantier 180 B2) */}
-      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper-2)" flip />
-      {/* chantier 160 — the same-bar band joins the home: the three objects,
-          settled, the reference's own placement after the lab notes */}
-      <TrustBar />
-      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper)" />
+      <FrameworkBand />
+      <Offers />
       <AboutBand />
-      {/* the accent announces itself — the reference's saturated blue grows
-          up through the paper seam; Harch's accent is the action-ink, so the
-          ink bricks rise ahead of the cream band (flip: solid rides bottom) */}
-      <PixelBand brick="var(--color-ink)" ground="var(--color-paper)" flip />
+      {/* the one night arrival of the page — the dither seam carries the
+          paper into the blue-lit band (flip: the solid rides the bottom) */}
+      <PixelBand brick="var(--color-night)" ground="var(--color-paper)" flip />
       <FinalCta />
-      {/* the cream exits through bricks into the night footer — the layout's
-          own <Footer/> closes every route (chantier 142: the page-level copy
-          rendered a SECOND footer on production — +1821px at 390) */}
-      <PixelBand brick="var(--color-cream)" ground="var(--color-night)" />
+      {/* the night exits into the light footer through the same grammar */}
+      <PixelBand brick="var(--color-paper-2)" ground="var(--color-night)" />
     </div>
   );
 }

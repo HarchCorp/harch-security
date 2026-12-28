@@ -1,5 +1,60 @@
 # HARCH_SECURITY_STATE.md
 
+## Status — 2026-12-28: CHANTIER 181 — LE TOURNANT ATLAS : LA LUMIÈRE, LES VRAIS MÉDIAS, LE BUSINESS
+
+**Mandat** (la voix du client) : la console du hero « c'est dégueulasse, très
+moche, tout mal cadré » — surtout mobile ; les écrans « IDOR1 / scan IP »
+partout « font trop vaisseau spatial, trop gamin, je déteste » ; le site
+« devient trop noir, je déteste quand y a du noir partout » ; « pas assez
+d'illustrations, je veux une vidéo en fond, des dessins qui bougent » ;
+« pas de logos d'entreprises » ; et « derrière, il doit y avoir un vrai
+business — construis-le et vends-le ». Go big or nothing.
+
+**Le constat d'architecture** : le site était 100 % typographique — zéro
+photo, zéro vidéo, 23 mocks nourris au corpus Meridian, rampe noir/gris.
+La réponse est systémique :
+
+- **Design system v4 « Atlas »** (`app/globals.css`, contrats tenus) : papier
+  chaud #faf9f7, le noir pur banni (night = bleu nuit #0b1024), l'accent
+  graphite devient le **signal cobalt #2244ee** (famille complète : deep,
+  soft, violet, cyan, glow), ombres à l'heure bleue ; couche média neuve —
+  aurora, media-frame, duotone cobalt, scrims, glass/glass-strong/glass-dark,
+  logo marquee, atlas-card, atlas-svg line-art, pill-tag, offer-card,
+  compliance-chip, kenburns, text-aurora.
+- **La vraie médiathèque** (`public/media/`) : la photothèque créditéée v1
+  (94 fichiers) + 5 boucles vidéo mp4 12 s encodées depuis Wikimedia Commons
+  (fiber ré-éclairée bleu 48→101 de luminance, datacenter, systemtwo) +
+  posters + `CREDITS.md` ; 15 logos simple-icons CC0 ajoutés (Kali, Burp
+  Suite, Metasploit, OWASP…).
+- **L'accueil refondu** : sol papier, hero bicolore + plaque photo Ken Burns +
+  glass chip + chip vidéo, bande défilante des surfaces de déploiement ;
+  kill-chain et runs remplacés par « The whole chain, drawn » (scène SVG
+  animée), « Proof, not promises » (le sceau + 3 formats + le rapport
+  échantillon), la grille **industries** (9 photos réelles → solutions), le
+  rail **recherche** (couvertures photo), la bande **frameworks** (OWASP WSTG,
+  NIST SP 800-115, MITRE ATT&CK, SOC 2, HIPAA, PCI DSS, GDPR, NIS2), et les
+  **offres** — le business : one-time from $4,900 · continuous from
+  $2,900/mo (featured) · enterprise sur retenue, honnêtement étiquetées.
+  Le CTA final reste l'unique nuit, bleu-lit ; **le footer passe au jour**
+  (arbre re-créé pour papier, glow signal). 5 composants morts supprimés
+  (ways, ways-cards, hero-cards, proof, runs). Le corpus Meridian ne habille
+  plus aucune page marketing — il reste chez `/demo`, où il est le produit.
+
+**QA** : tsc 0 · build 56/56 · 6 routes 200 · 390 px : 0 px overflow, 0
+erreur console ; 1440 : 0 px, 0 erreur · VLM 2 rondes / 12 captures : hero
+desktop PASS (« le noir ne domine nulle part »), hero mobile PASS, ways /
+industries / offres / CTA PASS ; corrigés en vol (chip fibre éclairée,
+glass-strong, labels SVG, scrim 0.8) ; 7/9 PASS, les 2 échecs restants sont
+des artefacts de tranches (coupures au bord du viewport) recoupés au DOM.
+Le piège consigné encore tombé : tuer le `next-server` par PID — l'orphelin
+a servi l'ancien build aux chunks supprimés (500 CSS, « overflow » 4898 px
+fantôme) avant d'être tué pour de bon.
+
+**Dette ouverte** : propager Atlas aux pages intérieures (les mocks y vivent
+encore — chantier 182) : héros produits, solutions verticales, announcement
+bar, menu mobile ; la ronde 390 sur toutes les routes ; le rythme vertical
+des sections longues à resserrer.
+
 ## Status — 2026-12-28: CHANTIER 180 — LA FOLD, COMPOSÉE
 
 **Mandat** : le reset visuel — « go big or nothing ». L'exécution, pas le

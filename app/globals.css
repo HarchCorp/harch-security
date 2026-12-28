@@ -1,11 +1,13 @@
 /* ============================================================================
-   HARCH SECURITY — design system « GRAPHITE » (v3, the Trident-fidelity turn)
-   Identity: white and off-white surfaces, black and charcoal sections, a
-   disciplined grayscale accent. Hairlines, giant Space Grotesk display, mono
-   labels. Palette logic mirrors the reference's white / black / blue system
-   with the blue translated to a restrained grayscale hierarchy: action-black
-   on light surfaces, pure white on dark surfaces, semantic tones reserved for
-   evidence states (ok / warn / err) — never decoration.
+   HARCH SECURITY — design system « ATLAS » (v4, the Atlas turn)
+   Identity: warm paper surfaces, real photography and video, an electric
+   cobalt accent (the signal), aurora gradients, and a blue-lit deep navy
+   reserved for the single night band per page. Hairlines, giant Space
+   Grotesk display, mono labels survive from GRAPHITE — the action color
+   turns from action-black to the cobalt signal, the night ramps leave pure
+   black for blue-black, and a media layer (photos, duotone, loops, glass)
+   carries the world. Semantic tones stay reserved for evidence states
+   (ok / warn / err) — never decoration.
    ========================================================================== */
 
 @import "tailwindcss";
@@ -54,33 +56,43 @@
    1. TOKENS
    -------------------------------------------------------------------------- */
 @theme {
-  /* paper & ink (light) — white / off-white / gray surfaces */
-  --color-paper:        #fafafa;
-  --color-paper-2:      #f4f4f5;
-  --color-paper-3:      #e4e4e7;
-  --color-ink:          #101014;
-  --color-ink-2:        #3f3f46;
-  --color-ink-3:        #52525b;
-  --color-hairline:     #e4e4e7;
-  --color-hairline-2:   #d4d4d8;
+  /* paper & ink (light) — warm off-white surfaces, warm ink */
+  --color-paper:        #faf9f7;
+  --color-paper-2:      #f4f3ef;
+  --color-paper-3:      #e9e8e2;
+  --color-ink:          #1a1817;
+  --color-ink-2:        #454247;
+  --color-ink-3:        #6c6a70;
+  --color-hairline:     #e8e7e1;
+  --color-hairline-2:   #d7d5cd;
 
-  /* graphite — the one accent (action black on light, white on dark) */
-  --color-acid:         #101014;
-  --color-acid-2:       #26262b;   /* hover, pressed */
+  /* the signal — the one accent: electric cobalt (action on light, on brand
+     marks, on links); white on dark surfaces (acid-night). Atlas v4. */
+  --color-acid:         #2244ee;
+  --color-acid-2:       #1a35c7;   /* hover, pressed */
   --color-acid-night:   #ffffff;   /* accent on dark surfaces */
 
-  /* the CTA band — the one charcoal moment between light and dark */
-  --color-band:         #1f1f24;
+  /* the signal's supporting family — aurora, glass, glows (media layer) */
+  --color-signal:       #2244ee;
+  --color-signal-2:     #1a35c7;
+  --color-signal-deep:  #12268a;
+  --color-signal-soft:  #e7ecfd;   /* 8% wash on paper */
+  --color-violet:       #6e56f8;
+  --color-cyan:         #2fb8f2;
+  --color-glow:         #6f8bff;   /* signal tint for dark-surface glows */
 
-  /* night (dark sections) */
-  --color-night:        #0c0d10;
-  --color-night-2:      #141519;
-  --color-night-3:      #1e1f24;
-  --color-nline:        #2b2d33;
-  --color-nline-2:      #3f3f46;
-  --color-cream:        #f1f1f3;
-  --color-cream-2:      #a1a1aa;
-  --color-cream-3:      #71717a;
+  /* the CTA band — the one blue-lit navy moment between light sections */
+  --color-band:         #101736;
+
+  /* night (dark sections) — blue-black, never pure black (the Atlas rule) */
+  --color-night:        #0b1024;
+  --color-night-2:      #101634;
+  --color-night-3:      #161e42;
+  --color-nline:        #222c55;
+  --color-nline-2:      #34406f;
+  --color-cream:        #eff1f8;
+  --color-cream-2:      #aab2cf;
+  --color-cream-3:      #838ba9;
 
   /* states of truth */
   --color-ok:           #2e7d4f;
@@ -126,18 +138,16 @@
   /* spacing */
   --spacing-section: clamp(4.5rem, 9vw, 8.5rem);
 
-  /* chantier 142 (B1-04) — THE TONAL SHADOW SCALE. The reference's five
-     shadow families (measured avg alpha 0.15) translated to Harch's
-     graphite ramp: near objects cast small tight shadows, far objects
-     large soft ones, active surfaces glow lit edges, paper surfaces get
-     tactile bases. The old one-family register (13 big drops, avg alpha
-     0.52) is retired. */
-  --sh-micro: 0 1px 2px -1px rgba(16,16,20,0.10), 0 1px 1px rgba(16,16,20,0.04);
-  --sh-ring: 0 0 0 4px rgba(16,16,20,0.06);
-  --sh-card: 0 6px 0 0 rgb(228,228,231), 0 14px 24px rgba(16,16,20,0.14);
-  --sh-lift: 0 24px 48px -18px rgba(16,16,20,0.16);
-  --sh-window: 0 40px 80px -32px rgba(16,16,20,0.35);
-  --sh-lit: inset 0 1px 0 rgba(241,241,243,0.16);
+  /* chantier 181 — the tonal shadow scale, re-tuned for the Atlas light:
+     shadows pick up the blue hour (rgba 26,24,50) so raised objects sit in
+     a lit, colored depth — never gray soot. Same five families. */
+  --sh-micro: 0 1px 2px -1px rgba(26,24,50,0.10), 0 1px 1px rgba(26,24,50,0.04);
+  --sh-ring: 0 0 0 4px rgba(34,68,238,0.09);
+  --sh-card: 0 6px 0 0 rgb(233,232,226), 0 16px 28px rgba(26,24,50,0.13);
+  --sh-lift: 0 28px 56px -20px rgba(26,24,50,0.20), 0 4px 12px rgba(26,24,50,0.06);
+  --sh-window: 0 40px 80px -32px rgba(26,24,50,0.38);
+  --sh-lit: inset 0 1px 0 rgba(255,255,255,0.20);
+  --sh-blue: 0 10px 30px -10px rgba(34,68,238,0.45);
 
   /* breakpoints */
   --breakpoint-xs: 26rem;
@@ -1297,3 +1307,242 @@ button,a,summary,[role="button"],label,select{touch-action:manipulation}
     .cs-grid-dots i.hot:hover{transform:none}
   }
 }
+
+/* ==========================================================================
+   7. THE ATLAS MEDIA LAYER (chantier 181 — v4)
+   Real photography, video loops, duotone treatments, aurora fields, glass
+   chips, logo bands, editorial photo rails. The site's surfaces stay warm
+   paper; media carries the color. All classes respect .night inversions
+   and prefers-reduced-motion.
+   ========================================================================== */
+
+/* ---------------------------------------------------------- aurora field -- */
+/* The Atlas ground: two soft radial washes of the signal family breathing
+   over warm paper. Never carries information — pure atmosphere. */
+.aurora{position:relative}
+.aurora-planes{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.aurora-planes::before{
+  content:"";position:absolute;left:50%;top:0;width:1400px;height:900px;
+  transform:translate(-58%,-42%);
+  background:radial-gradient(closest-side,rgba(34,68,238,0.16),transparent 70%);
+  animation:aurora-drift 26s var(--ease-harch) infinite alternate;
+}
+.aurora-planes::after{
+  content:"";position:absolute;right:0;top:8%;width:1100px;height:760px;
+  transform:translate(28%,-12%);
+  background:radial-gradient(closest-side,rgba(110,86,248,0.13),transparent 70%);
+  animation:aurora-drift 34s var(--ease-harch) infinite alternate-reverse;
+}
+.aurora-mid .aurora-planes::before{transform:translate(-55%,-20%)}
+@keyframes aurora-drift{
+  0%{transform:translate(var(--ax,-58%),var(--ay,-42%)) scale(1)}
+  100%{transform:translate(calc(var(--ax,-58%) + 7%),calc(var(--ay,-42%) + 6%)) scale(1.14)}
+}
+.night .aurora-planes::before{background:radial-gradient(closest-side,rgba(111,139,255,0.20),transparent 70%)}
+.night .aurora-planes::after{background:radial-gradient(closest-side,rgba(161,140,255,0.16),transparent 70%)}
+@media (prefers-reduced-motion:reduce){
+  .aurora-planes::before,.aurora-planes::after{animation:none}
+}
+
+/* ------------------------------------------------------------- media frames */
+/* The photographic plates: rounded, hairline, warm-shadowed, with the
+   duotone treatment available in three grades. */
+.media-frame{
+  position:relative;overflow:hidden;border-radius:18px;
+  border:1px solid var(--color-hairline);
+  background:var(--color-paper-2);
+  box-shadow:var(--sh-lift);
+  isolation:isolate;
+}
+.media-frame>img,.media-frame>video{width:100%;height:100%;object-fit:cover;display:block}
+.media-frame img{transition:transform 700ms var(--ease-harch)}
+.group:hover .media-frame img{transform:scale(1.035)}
+@media (prefers-reduced-motion:reduce){.media-frame img{transform:none!important}}
+
+/* duotone — the Atlas photo treatment: grayscale plate + signal overlay */
+.duo-tint{position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:linear-gradient(160deg,rgba(18,38,138,0.28),rgba(34,68,238,0.12) 46%,rgba(110,86,248,0.18));
+  mix-blend-mode:multiply}
+.duo-tint-soft{background:linear-gradient(160deg,rgba(18,38,138,0.12),rgba(34,68,238,0.05) 46%,rgba(110,86,248,0.09));mix-blend-mode:multiply}
+.duo-img{filter:grayscale(0.35) contrast(1.02)}
+.duo-img-full{filter:grayscale(1) contrast(1.05)}
+/* the light scrim that keeps captions readable on photos */
+.photo-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(11,16,36,0) 42%,rgba(11,16,36,0.58) 78%,rgba(11,16,36,0.8) 100%)}
+
+/* video loop plate */
+.video-loop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.video-fallback{position:absolute;inset:0;background-size:cover;background-position:center}
+
+/* ------------------------------------------------------------- glass chips */
+/* Chips that float over photography: white glass, hairline, soft shadow */
+.glass{
+  background:color-mix(in srgb,#ffffff 76%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid color-mix(in srgb,#ffffff 55%,transparent);
+  box-shadow:0 12px 32px -14px rgba(26,24,50,0.35);
+  border-radius:14px;
+}
+/* the strong variant — chips that must read over bright photography */
+.glass-strong{
+  background:color-mix(in srgb,#ffffff 90%,transparent);
+  backdrop-filter:blur(18px) saturate(1.1);-webkit-backdrop-filter:blur(18px) saturate(1.1);
+  border:1px solid color-mix(in srgb,#ffffff 70%,transparent);
+  box-shadow:0 14px 36px -14px rgba(26,24,50,0.42);
+  border-radius:14px;
+}
+.glass-dark{
+  background:color-mix(in srgb,#0b1024 62%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,0.16);
+  box-shadow:0 14px 36px -16px rgba(11,16,36,0.55);
+  border-radius:14px;color:var(--color-cream);
+}
+
+/* -------------------------------------------------------------- logo bands */
+/* Trusted-stack bands: monochrome plates that light up in the signal */
+.logo-band{display:flex;align-items:center;gap:clamp(2rem,4vw,3.5rem);overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.logo-band .logo-item{color:var(--color-ink-3);opacity:.72;flex:none;
+  transition:color 200ms var(--ease-harch),opacity 200ms var(--ease-harch),transform 200ms var(--ease-harch)}
+.logo-band .logo-item:hover{color:var(--color-signal);opacity:1;transform:translateY(-2px)}
+.logo-marquee{display:flex;gap:clamp(2rem,4vw,3.5rem);width:max-content;
+  animation:h-marquee var(--marquee-s,42s) linear infinite}
+.logo-marquee:hover{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.logo-marquee{animation:none}}
+
+/* ---------------------------------------------------------- editorial rail */
+.rail-photo{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--color-hairline);
+  background:var(--color-paper-2);box-shadow:var(--sh-card)}
+.rail-photo .rail-img{aspect-ratio:16/10;overflow:hidden;position:relative}
+.rail-photo .rail-img img{width:100%;height:100%;object-fit:cover;
+  transition:transform 800ms var(--ease-harch)}
+.rail-photo:hover .rail-img img{transform:scale(1.045)}
+@media (prefers-reduced-motion:reduce){.rail-photo .rail-img img{transform:none!important}}
+
+/* --------------------------------------------------------- atlas type bits */
+/* display accent — the signal word inside a headline */
+.accent-signal{color:var(--color-signal)}
+.night .accent-signal{color:var(--color-glow)}
+/* gradient text for one hero line — signal to violet */
+.text-aurora{
+  background:linear-gradient(92deg,var(--color-signal) 8%,var(--color-violet) 88%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-fill-color:transparent}
+/* pill tag — rounded mono label (the Atlas chip for sections) */
+.pill-tag{display:inline-flex;align-items:center;gap:.5rem;
+  font-family:var(--font-mono);font-weight:500;font-size:var(--text-micro);
+  letter-spacing:.1em;text-transform:uppercase;color:var(--color-signal-deep);
+  background:var(--color-signal-soft);border:1px solid color-mix(in srgb,var(--color-signal) 22%,transparent);
+  border-radius:999px;padding:.375rem .875rem}
+.night .pill-tag{color:#cfd9ff;background:rgba(111,139,255,0.12);border-color:rgba(111,139,255,0.3)}
+
+/* signal button restyle — the pills get the cobalt + radius */
+.btn-hero{border-radius:999px}
+.btn-hero-fill{background:var(--color-signal);color:#fff;border:1px solid color-mix(in srgb,var(--color-signal) 60%,transparent)}
+.btn-hero-fill:hover{background:var(--color-signal-2);transform:translateY(-1px);
+  box-shadow:0 12px 28px -10px rgba(34,68,238,0.55)}
+.btn-hero-fill:active{transform:translateY(0);box-shadow:0 4px 12px -6px rgba(34,68,238,0.5)}
+.night .btn-hero-fill,.site-header[data-tone="night"] .btn-hero-fill{
+  background:#fff;color:var(--color-night);border-color:transparent}
+.night .btn-hero-fill:hover{box-shadow:0 12px 28px -10px rgba(255,255,255,0.35)}
+.btn-hero-line{background:transparent;color:var(--color-ink);border:1px solid var(--color-hairline-2)}
+.btn-hero-line:hover{border-color:var(--color-ink);transform:translateY(-1px);background:color-mix(in srgb,var(--color-ink) 3%,transparent)}
+.night .btn-hero-line{color:var(--color-cream);border-color:var(--color-nline-2)}
+.night .btn-hero-line:hover{border-color:var(--color-cream);background:rgba(255,255,255,0.05)}
+
+/* primary mono button picks up the cobalt with a blue lift shadow */
+.btn-primary{box-shadow:0 1px 0 0 color-mix(in srgb,var(--color-signal-deep) 60%,transparent)}
+.btn-primary:hover{box-shadow:0 4px 0 0 color-mix(in srgb,var(--color-signal-deep) 75%,transparent),0 8px 20px -8px rgba(34,68,238,0.4)}
+.night .btn-primary{box-shadow:0 1px 0 0 rgba(255,255,255,.22)}
+.site-header[data-tone="night"] .btn-primary{box-shadow:0 1px 0 0 rgba(255,255,255,.22)}
+
+/* links on paper pick the signal */
+.prose-harch a{color:var(--color-signal-deep);text-decoration-color:color-mix(in srgb,var(--color-signal) 40%,transparent)}
+.prose-harch a:hover{background:var(--color-signal-soft)}
+.link-h:hover{text-decoration-color:var(--color-signal);background:var(--color-signal-soft)}
+
+/* ------------------------------------------------------------ atlas frames */
+/* the atlas card — the Atlas section card: hairline, radius, hover lift */
+.atlas-card{position:relative;background:var(--color-paper);border:1px solid var(--color-hairline);
+  border-radius:16px;transition:transform 300ms var(--ease-harch),box-shadow 300ms var(--ease-harch),border-color 300ms var(--ease-harch)}
+.atlas-card:hover{transform:translateY(-3px);box-shadow:var(--sh-lift);border-color:color-mix(in srgb,var(--color-signal) 26%,transparent)}
+.night .atlas-card{background:var(--color-night-2);border-color:var(--color-nline)}
+.night .atlas-card:hover{border-color:var(--color-nline-2)}
+
+/* stat plates — glass over photo or plain on paper */
+.stat-plate{border-radius:16px;border:1px solid var(--color-hairline);
+  background:linear-gradient(180deg,#ffffff, var(--color-paper));
+  box-shadow:var(--sh-card)}
+
+/* number badge — the circled index on industries + offers */
+.num-badge{display:inline-flex;align-items:center;justify-content:center;
+  width:2.25rem;height:2.25rem;border-radius:999px;
+  font-family:var(--font-mono);font-weight:500;font-size:.8125rem;
+  color:var(--color-signal-deep);background:var(--color-signal-soft);
+  border:1px solid color-mix(in srgb,var(--color-signal) 20%,transparent)}
+
+/* --------------------------------------------------------- atlas diagrams */
+/* the premium line-art scenes (blue ink on paper, no terminal chrome) */
+.atlas-svg .wire{stroke:var(--color-hairline-2);stroke-width:1.2;fill:none}
+.atlas-svg .wire-active{stroke:var(--color-signal);stroke-width:1.6;fill:none}
+.atlas-svg .node{fill:var(--color-paper);stroke:var(--color-hairline-2);stroke-width:1.2}
+.atlas-svg .node-active{fill:var(--color-signal);stroke:var(--color-signal);stroke-width:1.2}
+.atlas-svg .node-soft{fill:var(--color-signal-soft);stroke:color-mix(in srgb,var(--color-signal) 40%,transparent);stroke-width:1.2}
+.atlas-svg .label{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.08em;fill:var(--color-ink-3);text-transform:uppercase}
+.night .atlas-svg .wire{stroke:var(--color-nline-2)}
+.night .atlas-svg .node{fill:var(--color-night-3);stroke:var(--color-nline-2)}
+
+/* comet packet along the active path */
+.packet{fill:var(--color-signal);filter:drop-shadow(0 0 5px rgba(34,68,238,0.8))}
+.night .packet{fill:var(--color-glow)}
+@media (prefers-reduced-motion:reduce){.packet{display:none}}
+
+/* radar sweep — the recon illustration core */
+.radar-sweep{transform-origin:center;animation:radar-turn 7s linear infinite}
+@keyframes radar-turn{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.radar-sweep{animation:none;opacity:.5}}
+
+/* soft float for glass cards over media */
+.float-a{animation:h-float-a 9s ease-in-out infinite}
+.float-b{animation:h-float-a 11s ease-in-out infinite reverse}
+@keyframes h-float-a{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media (prefers-reduced-motion:reduce){.float-a,.float-b{animation:none}}
+
+/* Ken Burns — the living photograph plate (slow drift + breathe) */
+.kenburns img{animation:kenburns-drift 22s var(--ease-harch) infinite alternate;transform-origin:58% 44%}
+@keyframes kenburns-drift{
+  0%{transform:scale(1.06) translate(0,0)}
+  100%{transform:scale(1.13) translate(-1.6%,-2.2%)}
+}
+@media (prefers-reduced-motion:reduce){.kenburns img{animation:none}}
+
+/* ---------------------------------------------------------- offers (business) */
+.offer-card{position:relative;border-radius:20px;border:1px solid var(--color-hairline);
+  background:var(--color-paper);box-shadow:var(--sh-card);
+  transition:transform 300ms var(--ease-harch),box-shadow 300ms var(--ease-harch)}
+.offer-card:hover{transform:translateY(-4px);box-shadow:var(--sh-lift)}
+.offer-card[data-featured="true"]{
+  border-color:color-mix(in srgb,var(--color-signal) 34%,transparent);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--color-signal) 3%,#ffffff),#ffffff 46%);
+  box-shadow:0 24px 56px -22px rgba(34,68,238,0.30),var(--sh-card)}
+.offer-price{font-family:var(--font-display);font-weight:500;font-size:2.25rem;letter-spacing:-0.03em;color:var(--color-ink)}
+.offer-check{color:var(--color-signal);flex:none}
+
+/* compliance chips row — the frameworks the work maps to */
+.compliance-chip{display:inline-flex;align-items:center;gap:.45rem;
+  font-family:var(--font-mono);font-weight:500;font-size:var(--text-micro);letter-spacing:.09em;
+  text-transform:uppercase;color:var(--color-ink-2);background:var(--color-paper-2);
+  border:1px solid var(--color-hairline);border-radius:999px;padding:.42rem .8rem}
+
+/* --------------------------------------------------- the light footer tree */
+/* Atlas v4: the footer flipped from night to paper-2 — the file-tree rows
+   (styled for cream-on-night in §3) need their daylight voice, scoped to
+   the footer so the night contexts keep their grammar. */
+footer:not(.night) .tree-row{color:var(--color-ink-2)}
+footer:not(.night) .tree-row:hover,
+footer:not(.night) .tree-row:focus-visible{color:var(--color-ink)}
+footer:not(.night) .tree-dir{color:var(--color-ink)}
+footer:not(.night) .tree-row .tree-arrow{color:var(--color-signal)}
+footer:not(.night) .tree-row .tree-glyph{opacity:.55}

@@ -18,7 +18,7 @@ function TreeColumn({ dir, leaves }: { dir: string; leaves: Leaf[] }) {
   return (
     <div>
       <p className="tree tree-dir flex items-center gap-2 pb-2 mb-1">
-        <span className="text-acid-night" aria-hidden="true">▸</span> {dir}
+        <span className="text-[#2244ee]" aria-hidden="true">▸</span> {dir}
       </p>
       <ul>
         {leaves.map((leaf, i) => {
@@ -56,38 +56,29 @@ function TreeColumn({ dir, leaves }: { dir: string; leaves: Leaf[] }) {
 
 export function Footer() {
   return (
-    <footer className="night bg-night text-cream relative overflow-hidden">
-      {/* the grid — its own layer, fading out before the wordmark so the
-          closing word sits on clean night, never inside a "table" */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-grid-night opacity-50"
-        style={{
-          maskImage: "linear-gradient(to bottom, black 0%, black 46%, transparent 82%)",
-          WebkitMaskImage: "linear-gradient(to bottom, black 0%, black 46%, transparent 82%)",
-        }}
-      />
-      {/* the glow the tree grows out of — atmosphere, not decoration */}
+    <footer className="bg-paper-2 text-ink relative overflow-hidden border-t border-hairline">
+      {/* the Atlas glow — a soft signal wash in the light footer, fading
+          before the wordmark (the "night glow" translated to daylight) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
-        style={{ background: "radial-gradient(640px 320px at 16% 8%, rgba(212,243,74,.05), transparent 70%)" }}
+        style={{ background: "radial-gradient(680px 320px at 14% 0%, rgba(34,68,238,0.07), transparent 70%), radial-gradient(560px 280px at 86% 12%, rgba(110,86,248,0.05), transparent 72%)" }}
       />
       <div className="container-h relative">
         {/* brand row */}
         <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end py-14 lg:py-16 hairline-b">
           <div className="pl-3">
             <span className="relative inline-block">
-              <Corners color="var(--color-acid-night)" />
-              <Lockup tone="cream" height={34} />
+              <Corners color="var(--color-ink)" />
+              <Lockup tone="ink" height={34} />
             </span>
-            <p className="mt-5 text-[1.0625rem] text-cream-2 max-w-md">
+            <p className="mt-5 text-[1.0625rem] text-ink-2 max-w-md">
               {SITE.tagline}
             </p>
           </div>
           <div className="lg:text-right">
             <p className="kicker kicker-acid mb-3">Get the writing</p>
-            <p className="text-small text-cream-2 max-w-sm mb-4 lg:ml-auto">
+            <p className="text-small text-ink-2 max-w-sm mb-4 lg:ml-auto">
               New essays and field guides from the Harch team, as they publish. No tracking, no noise.
             </p>
             <div className="flex flex-wrap gap-3 lg:justify-end">
@@ -132,7 +123,7 @@ export function Footer() {
           {/* ask an AI about Harch — prefilled, honest prompts */}
           <div className="lg:text-right">
             <p className="kicker kicker-acid mb-3">Ask an AI about Harch</p>
-            <p className="text-small text-cream-2 max-w-sm mb-4 lg:ml-auto">
+            <p className="text-small text-ink-2 max-w-sm mb-4 lg:ml-auto">
               We publish for machines too — llms.txt, sources, honest status. Get an independent read:
             </p>
             <div className="flex flex-wrap gap-3 lg:justify-end">
@@ -155,14 +146,14 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 py-8">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 py-8 text-ink-3">
           <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
             <span>Operated by {SITE.operator}</span>
-            <span aria-hidden="true" className="text-nline-2">·</span>
-            <Link href="/privacy" className="hover:text-cream transition-colors">Privacy</Link>
-            <Link href="/terms" className="hover:text-cream transition-colors">Terms</Link>
-            <Link href="/security" className="hover:text-cream transition-colors">Responsible disclosure</Link>
-            <span aria-hidden="true" className="text-nline-2">·</span>
+            <span aria-hidden="true" className="text-hairline-2">·</span>
+            <Link href="/privacy" className="hover:text-ink transition-colors">Privacy</Link>
+            <Link href="/terms" className="hover:text-ink transition-colors">Terms</Link>
+            <Link href="/security" className="hover:text-ink transition-colors">Responsible disclosure</Link>
+            <span aria-hidden="true" className="text-hairline-2">·</span>
             <span>© {new Date().getFullYear()} {SITE.operator}</span>
           </div>
         </div>
@@ -174,8 +165,8 @@ export function Footer() {
         </div>
 
         <div className="hairline-t py-5 flex items-center justify-between gap-4">
-          <p className="font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-cream-2 flex items-center gap-3">
-            <Signal size={13} tone="cream" className="opacity-60" />
+          <p className="font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink-3 flex items-center gap-3">
+            <Signal size={13} tone="ink" className="opacity-60" />
             This site is open source — {SITE.domain}
           </p>
           <a href="#top" className="tree-row !py-0 shrink-0">
