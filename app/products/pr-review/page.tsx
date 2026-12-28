@@ -12,9 +12,8 @@ import {
 import { Tour, type TourItem } from "@/components/products/tour";
 import { HeroPair, Chip, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
-import { PrReview } from "@/components/mocks/pr-review";
-import { Terminal } from "@/components/mocks/terminal";
-import { MergeScene } from "@/components/fx/atlas-scenes";
+import { MergeScene, VerifyScene } from "@/components/fx/atlas-scenes";
+import { PhotoFrame } from "@/components/fx/photo";
 import { PixelBand } from "@/components/fx/pixel-band";
 import continuousPentesting from "@/lib/content/articles/continuous-penetration-testing";
 import aiPenetrationTesting from "@/lib/content/articles/ai-penetration-testing";
@@ -26,7 +25,8 @@ import { breadcrumbJsonLd } from "@/lib/seo";
    /products/pr-review — every pull request, read like an attacker.
    Hero: the merge gate, drawn — two branch lines, three commits, one checked
    gate the merge waits behind. Then the tour: three stops from the diff to
-   the gate. Every mock below is illustrative; Meridian is a fictional target.
+   the gate — drawn scenes and one real photograph, no simulated windows,
+   no demo data (chantier 185).
    ========================================================================== */
 
 export const metadata: Metadata = {
@@ -122,8 +122,11 @@ const TOUR: TourItem[] = [
     blurb:
       "The review is designed to run on open and on every push — the same offensive rules that drive the pentests, pointed at the diff. Findings don't survive stale reviews.",
     explore: "/resources/continuous-penetration-testing",
-    chip: "REVIEW — PR #491",
-    mock: <PrReview />,
+    plate: (
+      <div className="media-frame aspect-[16/10] bg-paper">
+        <MergeScene className="absolute inset-0 w-full h-full" />
+      </div>
+    ),
   },
   {
     id: "review-comment",
@@ -132,19 +135,18 @@ const TOUR: TourItem[] = [
     blurb:
       "Not at the file, not at the repo — at the line that opens the door, with the why in plain words and the fix drafted beside it. Your engineer reviews the suggestion in seconds.",
     explore: "/products/white-box-pentest",
-    chip: "REVIEW — LINE COMMENT",
-    mock: (
-      <Terminal
-        title="harch review — meridian/billing #491"
-        lines={[
-          { t: "cmd", text: "harch review --pr meridian/billing#491" },
-          { t: "out", text: "diff parsed — src/routes/invoices.ts · +12 −4" },
-          { t: "out", text: "new route traced: getInvoicePdf(req, res) → db.invoice.findUnique" },
-          { t: "err", text: "line 42 — invoice fetched by id alone · orgId never checked" },
-          { t: "dim", text: "any signed-in tenant can download another tenant's invoice" },
-          { t: "ok", text: "comment placed on line 42 · fix drafted · merge held" },
-        ]}
-      />
+    plate: (
+      <PhotoFrame
+        src="/media/img/cat-endpoint.jpg"
+        alt="An office desk — a user at her laptop, the line under review"
+        tint="soft"
+        scrim
+        className="aspect-[16/10]"
+      >
+        <p className="absolute left-4 bottom-3.5 z-[3] font-mono text-[0.625rem] tracking-[0.12em] uppercase text-white/95 drop-shadow-[0_1px_8px_rgba(11,16,36,0.8)]">
+          the line — held at the merge
+        </p>
+      </PhotoFrame>
     ),
   },
   {
@@ -154,20 +156,15 @@ const TOUR: TourItem[] = [
     blurb:
       "The gate re-runs the finding against the staged build. It passes when the wrong tenant gets a 403 — not when someone clicks resolved. Waivers need a written reason and stay visible forever.",
     explore: "/demo",
-    chip: "REVIEW — GATE REPLAY",
-    mock: (
-      <Terminal
-        title="harch gate — meridian/billing #491"
-        lines={[
-          { t: "cmd", text: "harch gate status --pr meridian/billing#491" },
-          { t: "err", text: "gate: HOLD — 01 finding open on src/routes/invoices.ts:42" },
-          { t: "dim", text: "fix pushed — where: { id: req.params.id, orgId: req.org.id }" },
-          { t: "cmd", text: "harch gate replay --pr meridian/billing#491" },
-          { t: "out", text: "replaying the finding against the staged build…" },
-          { t: "ok", text: "wrong tenant now gets 403 — the check holds" },
-          { t: "ok", text: "gate: PASS · merge allowed · waiver: none" },
-        ]}
-      />
+    plate: (
+      <div className="min-w-0">
+        <div className="media-frame aspect-[16/10] bg-paper">
+          <VerifyScene className="absolute inset-0 w-full h-full" />
+        </div>
+        <p className="mt-3 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
+          Illustrative — the replay decides: the owner reads 200, the stranger reads 403
+        </p>
+      </div>
     ),
   },
 ];
@@ -218,7 +215,7 @@ export default function CodeReviewPage() {
             <p className="flex flex-wrap items-center gap-3">
               <Chip tone="neutral">Planned — cohort 01</Chip>
               <span className="font-mono text-[0.6875rem] tracking-[0.08em] uppercase text-ink-3">
-                every window below illustrates the design — Meridian is a fictional target
+                every plate below illustrates the design
               </span>
             </p>
           </Reveal>
@@ -274,7 +271,7 @@ export default function CodeReviewPage() {
                 </div>
               </div>
               <p className="mt-3 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
-                Illustrative — Meridian is a fictional target
+                Illustrative — the suggested fix, drafted beside the finding
               </p>
             </Reveal>
           </div>

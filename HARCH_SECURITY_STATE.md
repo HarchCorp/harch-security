@@ -1,5 +1,20 @@
 # HARCH_SECURITY_STATE.md
 
+## Status — 2026-12-28: CHANTIER 185 — LA DÉCONTAMINATION FINALE : LES TOURS SANS MOCKS
+
+Les 6 tours produits passent aux plaques Atlas (photos réelles captionnées,
+VerifyScene/MergeScene/PathScene/OrbitScene, ScannerClasses — 3 classes de
+findings réelles sans fausses routes, strip Target/Access/Rules/Check,
+LineageFlow) ; FourWays garde l'auto-avance, perd les scènes factices et les
+chips de fausses données ; le méga-menu reçoit la carte honnête « The sample
+report — public » ; TransferCard fintech et DocPack enterprise nettoyés ;
+chips MODES redevenues prose mono. 16 fichiers mocks totalement inutilisés.
+QA : tsc 0 · build 56/56 · **35 routes × 390 px : 0 px overflow, 0 erreur
+console, 0 échec** · VLM hub FourWays PASS (2 artefacts d'expectative
+recoupés au contenu : « sans artefact terminal ni fenêtre IDOR »).
+Restent légitimement : /demo, le rapport échantillon, AttackPath (/attack,
+diagramme à re-qualifier), McpOrbit (orbite propre).
+
 ## Status — 2026-12-28: CHANTIERS 183-184 — LES SOLUTIONS ET LA RECHERCHE, SOUS ATLAS
 
 **Mandat** : propager le tournant Atlas au reste du site — les folds et corps

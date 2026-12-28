@@ -12,10 +12,8 @@ import {
 import { Tour, type TourItem } from "@/components/products/tour";
 import { HeroPair, Chip, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
-import { PathScene } from "@/components/fx/atlas-scenes";
-import { CloudGraph } from "@/components/mocks/cloud-graph";
-import { ScannersOneList } from "@/components/mocks/scanners-one-list";
-import { Terminal } from "@/components/mocks/terminal";
+import { PathScene, MergeScene } from "@/components/fx/atlas-scenes";
+import { PhotoFrame } from "@/components/fx/photo";
 import { PixelBand } from "@/components/fx/pixel-band";
 import cloudAttackPaths from "@/lib/content/articles/cloud-attack-path-analysis";
 import choosingAnAiPentestVendor from "@/lib/content/articles/choosing-an-ai-pentesting-platform";
@@ -27,8 +25,8 @@ import { breadcrumbJsonLd } from "@/lib/seo";
    /products/cloud-security — the paths that reach your data.
    Hero: the estate drawn as routes — the attack-path scene on a paper plate,
    the real sky riding as a small chip. Then the tour: three stops — the
-   graph, the ranking, the cut. Every mock below is illustrative; Meridian is
-   a fictional target.
+   graph, the ranking, the cut — each carried by a drawn scene or a real
+   photograph. No simulated windows, no demo data (chantier 185).
    ========================================================================== */
 
 export const metadata: Metadata = {
@@ -86,6 +84,17 @@ const COVERAGE = [
   },
 ];
 
+/* the six feeds that converge — the alert sources the graph joins into one
+   ranked list (chantier 185: the convergence drawing replaces the window). */
+const FEEDS = [
+  "exposure",
+  "iam",
+  "network",
+  "workloads",
+  "identities",
+  "data stores",
+] as const;
+
 const TEASERS: { href: string; article: ArticleData }[] = [
   { href: "/resources/cloud-attack-path-analysis", article: cloudAttackPaths },
   { href: "/resources/choosing-an-ai-pentesting-platform", article: choosingAnAiPentestVendor },
@@ -117,8 +126,11 @@ const TOUR: TourItem[] = [
     blurb:
       "Attach one read-only role per account and the estate draws itself: exposure, identities, permissions and trusts, joined from live policy — not interviews. No agents deployed, no write access, ever.",
     explore: "/resources/cloud-attack-path-analysis",
-    chip: "CLOUD — ATTACK PATH",
-    mock: <CloudGraph />,
+    plate: (
+      <div className="media-frame aspect-[16/10] bg-paper">
+        <PathScene className="absolute inset-0 w-full h-full" />
+      </div>
+    ),
   },
   {
     id: "graph-rank",
@@ -127,20 +139,18 @@ const TOUR: TourItem[] = [
     blurb:
       "Alert counts change no decisions. Paths are ranked by what they actually reach — and the ones that pass through a proven finding from a live run move to the top of the queue.",
     explore: "/products/black-box-pentest",
-    chip: "CLOUD — RANKED PATHS",
-    mock: (
-      <Terminal
-        title="harch cloud — paths · meridian-prod"
-        lines={[
-          { t: "cmd", text: "harch cloud paths --rank --account meridian-prod" },
-          { t: "out", text: "03 paths reach sensitive data · drawn from live policy" },
-          { t: "err", text: "01 · internet → checkout-web → orders-api → deploy-role → exports bucket" },
-          { t: "dim", text: "     4 hops · crosses prod and ci · choke point: deploy-role" },
-          { t: "out", text: "02 · ci-runner → deploy-role → exports bucket · 3 hops" },
-          { t: "dim", text: "03 · internet → api.meridian.shop → orders-db · 3 hops" },
-          { t: "ok", text: "ranked by reach — one cut at deploy-role kills 02 of 03" },
-        ]}
-      />
+    plate: (
+      <PhotoFrame
+        src="/media/img/cat-data.jpg"
+        alt="Data center roof photograph"
+        tint="soft"
+        scrim
+        className="aspect-[16/10]"
+      >
+        <p className="absolute left-4 bottom-3.5 z-[3] font-mono text-[0.625rem] tracking-[0.12em] uppercase text-white/95 drop-shadow-[0_1px_8px_rgba(11,16,36,0.8)]">
+          the estate — mapped read-only, ranked by reach
+        </p>
+      </PhotoFrame>
     ),
   },
   {
@@ -150,18 +160,10 @@ const TOUR: TourItem[] = [
     blurb:
       "The cheapest cut that kills the route — that's the fix you're handed: an IAM or terraform diff your engineers merge. Harch proposes; you dispose. Nothing is ever applied to your cloud.",
     explore: "/demo",
-    chip: "CLOUD — PROPOSED CUT",
-    mock: (
-      <Terminal
-        title="harch cloud — proposed cut · read-only"
-        lines={[
-          { t: "cmd", text: "harch cloud cut --path 01 --propose" },
-          { t: "out", text: "cheapest cut: deploy-role — one hop, kills 02 of 03 paths" },
-          { t: "out", text: "propose: scope the role to the ci account · drop the prod trust" },
-          { t: "out", text: "terraform/iam_roles.tf · +2 −6 — a diff your engineers merge" },
-          { t: "ok", text: "fix drafted, nothing applied — harch never writes to your cloud" },
-        ]}
-      />
+    plate: (
+      <div className="media-frame aspect-[16/10] bg-paper">
+        <MergeScene className="absolute inset-0 w-full h-full" />
+      </div>
     ),
   },
 ];
@@ -193,7 +195,7 @@ export default function CloudPage() {
           /* the fold plate — the estate as routes, drawn: the ranked path
              lighting up on a paper plate, with the real sky riding as a small
              photographic chip (chantier 182 — the graph mock retired from
-             the fold; it still lives in the tour below) */
+             the fold for good; the tour below draws the same estate) */
           <div className="media-frame aspect-[16/10] bg-paper-2">
             <PathScene className="absolute inset-0 w-full h-full" />
           </div>
@@ -213,7 +215,7 @@ export default function CloudPage() {
             <p className="flex flex-wrap items-center gap-3">
               <Chip tone="neutral">Planned — cohort 01</Chip>
               <span className="font-mono text-[0.6875rem] tracking-[0.08em] uppercase text-ink-3">
-                every window below illustrates the design — Meridian is a fictional target
+                every plate below illustrates the design
               </span>
             </p>
           </Reveal>
@@ -231,7 +233,26 @@ export default function CloudPage() {
             sub="Thousands of standalone misconfigurations can't tell you what to fix first. A verified path can: cut at the choke point and the whole route dies."
           />
 
-          <ScannersOneList />
+          {/* the feeds converge — the graph drawn as routes, the alert sources
+              joined into one ranked list (chantier 185: the night window with
+              its bar feeds is retired; the convergence stays, in ink) */}
+          <Reveal delay={140} className="min-w-0">
+            <div className="media-frame aspect-[16/10] bg-paper-2 max-w-5xl mx-auto min-h-[260px]">
+              <PathScene className="absolute inset-0 w-full h-full" />
+            </div>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-2 min-w-0">
+              {FEEDS.map((f) => (
+                <span key={f} className="chip chip-neutral">{f}</span>
+              ))}
+              <span className="font-mono text-[0.75rem] text-ink-3 shrink-0" aria-hidden="true">→</span>
+              <span className="chip chip-proof">one list — ranked by reach</span>
+            </div>
+          </Reveal>
+          <Reveal delay={220}>
+            <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
+              Illustrative — the alert feeds converge; the paths, not the counters, set the order
+            </p>
+          </Reveal>
         </div>
       </section>
 

@@ -11,10 +11,9 @@ import {
 } from "@/components/page";
 import { HeroPair, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
-import { OrbitScene } from "@/components/fx/atlas-scenes";
+import { OrbitScene, MergeScene, VerifyScene } from "@/components/fx/atlas-scenes";
 import { Logo } from "@/components/fx/logos";
 import { McpOrbit } from "@/components/mocks/mcp-orbit";
-import { AgentIde } from "@/components/mocks/agent-ide";
 import { PixelBand } from "@/components/fx/pixel-band";
 import choosingAnAiPentestVendor from "@/lib/content/articles/choosing-an-ai-pentesting-platform";
 import continuousPentesting from "@/lib/content/articles/continuous-penetration-testing";
@@ -158,7 +157,14 @@ export default function AgentsPage() {
             title="From a finding"
             accent="to a draft PR."
           />
-          <AgentIde className="max-w-4xl" />
+          {/* the loop, drawn — the patch waits at the gate until the retest
+              passes (chantier 185: the IDE window is retired; the loop stays,
+              in ink) */}
+          <Reveal delay={140} className="min-w-0">
+            <div className="media-frame aspect-[16/10] bg-paper-2 max-w-4xl min-h-[260px]">
+              <MergeScene className="absolute inset-0 w-full h-full" />
+            </div>
+          </Reveal>
           <div className="mt-12 max-w-3xl hairline-t">
             {LOOP.map((s) => (
               <div key={s.n} className="hairline-b">
@@ -211,47 +217,14 @@ export default function AgentsPage() {
             sub="Most vendors lead with integrations because integrations demo well. We build the standard of proof first, so that whatever we deliver to your tools is worth delivering."
           />
 
-          {/* illustrative terminal */}
-          <Reveal delay={120} className="max-w-2xl">
-            <div className="border border-nline bg-night rounded-[3px] overflow-hidden font-mono">
-              <div className="flex items-center gap-1.5 px-3 py-2 border-b border-nline">
-                <i className="w-2 h-2 rounded-full bg-nline-2" />
-                <i className="w-2 h-2 rounded-full bg-nline-2" />
-                <i className="w-2 h-2 rounded-full bg-nline-2" />
-                <span className="ml-2 text-[0.625rem] text-cream-3">harch — findings</span>
-              </div>
-              <div className="px-4 py-4 text-[0.75rem] sm:text-[0.8125rem] leading-[2.1]">
-                <p>
-                  <span className="text-acid-night">$</span>{" "}
-                  <span className="text-cream">harch findings list</span>
-                </p>
-                <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <span className="text-cream-3 shrink-0">001</span>
-                  <span className="text-cream">IDOR /api/v1/orders/:id</span>
-                  <span className="text-warn-n">high</span>
-                  <span className="text-ok-n">proof ✓</span>
-                  <span>
-                    <span className="text-cream-3">retest: </span>
-                    <span className="text-err-n">failing</span>
-                  </span>
-                </p>
-                <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <span className="text-cream-3 shrink-0">002</span>
-                  <span className="text-cream">exports bucket policy</span>
-                  <span className="text-err-n">critical</span>
-                  <span className="text-ok-n">proof ✓</span>
-                  <span>
-                    <span className="text-cream-3">fix: </span>
-                    <span className="text-ok-n">terraform draft ready</span>
-                  </span>
-                </p>
-                <p className="mt-2 text-cream-3">
-                  {"→ harch explain 001 — proof · path · src/api/orders.ts:41 · suggested diff"}
-                </p>
-              </div>
+          {/* the standard of proof, drawn (chantier 185 — the illustrative
+              findings terminal is retired; the proof format stays, in ink) */}
+          <Reveal delay={120} className="max-w-2xl min-w-0">
+            <div className="media-frame aspect-[16/10] bg-paper">
+              <VerifyScene className="absolute inset-0 w-full h-full" />
             </div>
             <p className="mt-3 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
-              Illustrative — Meridian is a fictional target
+              Illustrative — what delivery will carry: the pair, sealed and replayable
             </p>
           </Reveal>
         </div>

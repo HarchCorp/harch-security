@@ -1,21 +1,19 @@
 "use client";
 
 /* FourWays — the platform page centerpiece: a four-row auto-advancing
-   accordion where each row opens a full simulated interface (finding detail,
-   scan report, PR review, cloud graph), with a pager and result chips.
-   Illustrative; Meridian is a fictional target. */
+   accordion where each row opens its Atlas plate — the four ways in, drawn
+   (the sealed pair, the orbiting agents, the merge gate, the attack path),
+   with a pager and result chips. No simulated windows; the scenes carry no
+   demo data (chantier 185 — the embedded mocks are retired). */
 
 import { useRef } from "react";
 import { useAutoAdvance, AdvanceBar } from "@/components/fx/auto-advance";
-import { FindingDetail } from "@/components/mocks/finding-detail";
-import { ScanReport } from "@/components/mocks/scan-report";
-import { PrReview } from "@/components/mocks/pr-review";
-import { CloudGraph } from "@/components/mocks/cloud-graph";
+import { VerifyScene, OrbitScene, MergeScene, PathScene } from "@/components/fx/atlas-scenes";
 import { Glyph, type GlyphName } from "@/components/fx/glyphs";
 
 const STEP_MS = 9000;
 
-const WAYS: { n: string; title: string; clause: string; text: string; chip: string; glyph: GlyphName; mock: React.ReactNode }[] = [
+const WAYS: { n: string; title: string; clause: string; text: string; chip: string; glyph: GlyphName; plate: React.ReactNode }[] = [
   {
     n: "01",
     title: "Black-box pentest",
@@ -23,16 +21,24 @@ const WAYS: { n: string; title: string; clause: string; text: string; chip: stri
     text: "The agent walks your live application from the outside — no credentials, no source. Every finding arrives with the requests that reproduce it.",
     chip: "reproduced with proof",
     glyph: "probe",
-    mock: <FindingDetail />,
+    plate: (
+      <div className="media-frame aspect-[16/10] bg-paper-2">
+        <VerifyScene className="absolute inset-0 w-full h-full" />
+      </div>
+    ),
   },
   {
     n: "02",
     title: "White-box analysis",
     clause: "traces each flaw through your code",
     text: "Your repository, read the way an attacker reads it. Candidates become findings only when the trace through the source makes them real.",
-    chip: "03 confirmed · traced through source",
+    chip: "traced through source",
     glyph: "window",
-    mock: <ScanReport />,
+    plate: (
+      <div className="media-frame aspect-[16/10] bg-paper-2">
+        <OrbitScene className="absolute inset-0 w-full h-full" />
+      </div>
+    ),
   },
   {
     n: "03",
@@ -41,16 +47,24 @@ const WAYS: { n: string; title: string; clause: string; text: string; chip: stri
     text: "Every pull request, checked with the same offensive rules. The comment lands on the exact line, with the fix ready to commit.",
     chip: "merge held until fixed",
     glyph: "branch",
-    mock: <PrReview />,
+    plate: (
+      <div className="media-frame aspect-[16/10] bg-paper-2">
+        <MergeScene className="absolute inset-0 w-full h-full" />
+      </div>
+    ),
   },
   {
     n: "04",
     title: "Cloud attack paths",
     clause: "one graph, ranked by reach",
     text: "Exposure, identities and permissions joined into multi-hop routes — ranked by what an attacker can actually reach, cut at the choke point.",
-    chip: "internet → data · 4 hops",
+    chip: "ranked by reach",
     glyph: "cloud",
-    mock: <CloudGraph />,
+    plate: (
+      <div className="media-frame aspect-[16/10] bg-paper-2">
+        <PathScene className="absolute inset-0 w-full h-full" />
+      </div>
+    ),
   },
 ];
 
@@ -142,13 +156,13 @@ export function FourWays() {
         </div>
       </div>
 
-      {/* the live panel */}
-      <div className="lg:sticky lg:top-24">
+      {/* the live panel — the way in, drawn */}
+      <div className="lg:sticky lg:top-24 min-w-0">
         <div key={index} className="h-pop">
-          {WAYS[index].mock}
+          {WAYS[index].plate}
         </div>
         <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
-          Illustrative — Meridian is a fictional target · pre-pilot
+          Illustrative — pre-pilot · the four ways in, drawn
         </p>
       </div>
     </div>

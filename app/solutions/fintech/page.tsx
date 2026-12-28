@@ -107,36 +107,6 @@ const RELATED = [
 
 /* -------------------------------------------------- page-local components -- */
 
-/* The hero card — the replay pair that decides everything: one endpoint,
-   two sessions, and the ownership check that never ran. */
-function TransferCard() {
-  return (
-    <div className="rounded-[6px] border border-hairline-2 bg-white overflow-hidden text-ink shadow-[var(--sh-card)]">
-      <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-hairline">
-        <p className="font-mono text-[0.625rem] tracking-[0.12em] uppercase text-ink">The request that moves money</p>
-        <p className="font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-3">one endpoint, two sessions</p>
-      </div>
-      <div className="px-4 py-4 font-mono text-[0.6875rem] leading-[1.9]">
-        <p className="text-ink-2">POST /api/v1/transfers</p>
-        <div className="mt-2.5 border border-hairline rounded-[3px] overflow-hidden">
-          <p className="px-3 py-2 bg-paper-2/70 text-ink-2">from: acct_8841 — owned by this session</p>
-          <p className="px-3 py-2 border-t border-hairline text-ok">← 200 OK · transfer queued</p>
-        </div>
-        <div className="mt-2.5 border border-hairline rounded-[3px] overflow-hidden">
-          <p className="px-3 py-2 bg-paper-2/70 text-ink-2">from: acct_2207 — owned by someone else</p>
-          <p className="px-3 py-2 border-t border-hairline text-err">← 200 OK · ownership never consulted</p>
-        </div>
-        <p className="mt-3 text-[0.5625rem] tracking-[0.08em] uppercase text-ink-3">
-          authentication passed twice — authorization ran zero times
-        </p>
-      </div>
-      <p className="px-4 py-2.5 border-t border-hairline bg-paper-2/60 font-mono text-[0.5625rem] tracking-[0.06em] text-ink-3">
-        Illustrative — the replay pair Harch is being built to record. No real transfer is ever initiated.
-      </p>
-    </div>
-  );
-}
-
 function RelatedRow() {
   return (
     <Reveal delay={200}>
@@ -181,7 +151,24 @@ export default function FintechPage() {
           note: "read-only by design; no real transfer is ever initiated",
         }}
         ctas={<HeroPair primary="Request access" primaryHref="/demo" />}
-        visual={<TransferCard />}
+        visual={
+          /* the fold plate — real photography, credited (the biometric
+             identity station), the ownership question riding over it in the
+             scrim caption. chantier 185: the request-pair card is retired;
+             the copy carries the mechanism, the photo carries the weight */
+          <PhotoFrame
+            src="/media/img/cat-identity.jpg"
+            alt="Identity photograph — a biometric identity station"
+            tint="soft"
+            scrim
+            priority
+            className="aspect-[16/10]"
+          >
+            <p className="absolute left-4 bottom-3.5 z-[3] font-mono text-[0.625rem] tracking-[0.12em] uppercase text-white/95 drop-shadow-[0_1px_8px_rgba(11,16,36,0.8)]">
+              the transfer — two sessions, one missing check
+            </p>
+          </PhotoFrame>
+        }
       />
 
       {/* A — the scenario: the path behind a transfer */}

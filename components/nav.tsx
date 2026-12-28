@@ -113,22 +113,15 @@ const SOLUTIONS_FOOTER = {
   right: { prefix: "For MSPs and resellers:", label: "Partner program", href: "/partner" },
 };
 
-/* the sample-report context card — Solutions' third column, the
-   reference's mini-illustration: the proof sheet, severity tick rows
-   that pop in on open, then the heading, the honest body, the door */
+/* the sample-report context card — Solutions' third column: the honest
+   door, no theater. Title, one line, the link (chantier 185 — the
+   animated check rows are retired). */
 const SAMPLE_REPORT = {
   kicker: "Sample report",
   href: "/products/pentest#sample-report",
-  heading: "Read a sample pentest report",
-  body: "The full report from a test of Meridian, a made-up target.",
-  cta: "Open the report",
-  rows: [
-    ["the requests", true],
-    ["the impact", true],
-    ["the origin line", true],
-    ["the fix, scoped", true],
-    ["the retest", false],
-  ] as [string, boolean][],
+  title: "The sample report — public",
+  line: "Every section, cut open, with the five questions that expose a hollow one.",
+  cta: "Read it",
 };
 
 /* ----------------------------------------------------------------- nav -- */
@@ -622,35 +615,15 @@ function SolutionsPanel() {
 }
 
 /* the context card — the sample report, third column of the Solutions
-   panel: the proof sheet pops in, the heading carries the promise, the
-   body stays honest about Meridian */
+   panel: a simple honest card — title, one line, the door */
 function SampleReportCard() {
   const r = SAMPLE_REPORT;
   return (
     <div className="bg-paper-2/60 p-4 flex flex-col">
       <p className="kicker kicker-acid mb-3">{r.kicker}</p>
-      <div className="relative rounded-[3px] border border-hairline bg-paper p-3 mb-3">
-        <p className="font-mono text-[0.5625rem] tracking-[0.12em] uppercase text-ink-3 mb-2">Finding 001 — what it carries</p>
-        <div className="flex flex-col">
-          {r.rows.map(([label, done], i) => (
-            <span key={label} className="flex items-center gap-2.5 py-1 h-pop" style={{ "--d": `${80 + i * 90}ms` } as React.CSSProperties}>
-              {done ? (
-                <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" className="shrink-0">
-                  <path d="M2 6.5 5 9.5 10 3" stroke="var(--color-acid-2)" strokeWidth="1.6" fill="none" />
-                </svg>
-              ) : (
-                <span className="w-[11px] h-[11px] rounded-full border border-hairline-2 grid place-items-center shrink-0">
-                  <i className="w-1.5 h-1.5 rounded-full bg-acid-2 h-blink" />
-                </span>
-              )}
-              <span className={`font-mono text-[0.625rem] ${done ? "text-ink-2" : "text-ink-3"}`}>{label}</span>
-            </span>
-          ))}
-        </div>
-      </div>
-      <p className="text-[0.875rem] font-medium text-ink leading-snug">{r.heading}</p>
-      <p className="mt-1 font-mono text-[0.625rem] leading-relaxed tracking-[0.06em] text-ink-3">
-        {r.body}
+      <p className="text-[0.875rem] font-medium text-ink leading-snug">{r.title}</p>
+      <p className="mt-1.5 font-mono text-[0.625rem] leading-relaxed tracking-[0.06em] text-ink-3">
+        {r.line}
       </p>
       <Link
         href={r.href}

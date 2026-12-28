@@ -7,10 +7,9 @@ import {
   HonestyNote,
   ClosingCta,
 } from "@/components/page";
-import { HeroPair, Chip } from "@/components/ui";
+import { HeroPair } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { OrbitScene, PathScene } from "@/components/fx/atlas-scenes";
-import { Corners } from "@/components/fx/corners";
 import { PixelBand } from "@/components/fx/pixel-band";
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
 
@@ -157,50 +156,31 @@ const crumbLd = breadcrumbJsonLd([
   { name: "Enterprise", href: "/enterprise" },
 ]);
 
-/* ---------------------------------------------------- the pack, as a window -- */
+/* --------------------------------------------- the pack, as clean cards -- */
 
 type DocRow = { n: string; name: string; note: string; text: string };
 
-/* The procurement pack rendered as a window: five documents, one glance —
-   the same night-panel grammar as the estate map and the retest ledger. */
+/* The procurement pack as a plain atlas-card list — five documents, one
+   glance, no window chrome (chantier 185: the night window is retired; the
+   deliverables stay, honestly labeled). */
 function DocPack({ docs }: { docs: DocRow[] }) {
   return (
-    <div className="night relative rounded-[4px] border border-nline bg-night-2 overflow-hidden shadow-[0_40px_90px_-40px_rgba(21,20,18,0.7)]">
-      <Corners />
-      {/* window header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-nline bg-night">
-        <p className="font-mono text-[0.6875rem] text-cream-3 truncate">
-          <span className="text-cream">meridian</span> — engagement pack{" "}
-          <span className="hidden sm:inline">· five documents, produced by the run</span>
-        </p>
-        <Chip tone="neutral" className="!text-[0.5625rem] !py-0.5 !px-1.5 shrink-0">
-          illustrative demo
-        </Chip>
-      </div>
-      {/* the rows — one per document */}
-      <div>
-        {docs.map((d, i) => (
-          <div
-            key={d.n}
-            className={`grid lg:grid-cols-[3.5rem_13rem_1fr] gap-x-4 gap-y-2 px-4 sm:px-5 py-4 ${i > 0 ? "border-t border-nline" : ""}`}
-          >
-            <p className="font-mono text-[0.6875rem] text-cream-3 pt-0.5">{d.n}</p>
-            <div>
-              <p className="font-display text-[1rem] text-cream leading-snug">{d.name}</p>
-              <p className="mt-1 font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-cream-3">
-                {d.note}
-              </p>
+    <div className="grid gap-4 min-w-0">
+      {docs.map((d) => (
+        <div key={d.n} className="atlas-card flex flex-col sm:flex-row sm:items-start gap-4 p-5 md:p-6 min-w-0">
+          <span className="num-badge shrink-0">{d.n}</span>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 min-w-0">
+              <p className="font-display text-[1.0625rem] text-cream">{d.name}</p>
+              <span className="font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-cream-3">{d.note}</span>
             </div>
-            <p className="text-[0.8125rem] text-cream-2/85 leading-relaxed">{d.text}</p>
+            <p className="mt-1.5 text-small text-cream-2/85 leading-relaxed">{d.text}</p>
           </div>
-        ))}
-      </div>
-      {/* window footer */}
-      <div className="border-t border-nline bg-night px-4 sm:px-5 py-3">
-        <p className="font-mono text-[0.5625rem] text-cream-3">
-          the pack attests to work performed — it is not a certification, and never claims to be one
-        </p>
-      </div>
+        </div>
+      ))}
+      <p className="pt-1 font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-cream-3/70">
+        the pack attests to work performed — it is not a certification, and never claims to be one
+      </p>
     </div>
   );
 }
@@ -338,7 +318,7 @@ export default function EnterprisePage() {
             accent="asks for."
             sub="An estate engagement lands as documents procurement can file and an auditor can follow. Harch is being built to produce the whole pack from the run itself — never from a writer's memory of it."
           />
-          <Reveal delay={140}>
+          <Reveal delay={140} className="min-w-0">
             <DocPack docs={DOCS} />
           </Reveal>
           <Reveal delay={220}>
