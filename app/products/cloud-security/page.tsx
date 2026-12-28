@@ -12,8 +12,8 @@ import {
 import { Tour, type TourItem } from "@/components/products/tour";
 import { HeroPair, Chip, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
+import { PathScene } from "@/components/fx/atlas-scenes";
 import { CloudGraph } from "@/components/mocks/cloud-graph";
-import { AttackPath } from "@/components/mocks/attack-path";
 import { ScannersOneList } from "@/components/mocks/scanners-one-list";
 import { Terminal } from "@/components/mocks/terminal";
 import { PixelBand } from "@/components/fx/pixel-band";
@@ -25,9 +25,10 @@ import { breadcrumbJsonLd } from "@/lib/seo";
 
 /* ============================================================================
    /products/cloud-security — the paths that reach your data.
-   Hero: the attack-path graph. Then the tour: three stops — the graph, the
-   ranking, the cut. Every mock below is illustrative; Meridian is a fictional
-   target.
+   Hero: the estate drawn as routes — the attack-path scene on a paper plate,
+   the real sky riding as a small chip. Then the tour: three stops — the
+   graph, the ranking, the cut. Every mock below is illustrative; Meridian is
+   a fictional target.
    ========================================================================== */
 
 export const metadata: Metadata = {
@@ -188,10 +189,16 @@ export default function CloudPage() {
           note: "ships after the core attack loop proves out",
         }}
         ctas={<HeroPair />}
-        visual={<AttackPath />}
+        visual={
+          /* the fold plate — the estate as routes, drawn: the ranked path
+             lighting up on a paper plate, with the real sky riding as a small
+             photographic chip (chantier 182 — the graph mock retired from
+             the fold; it still lives in the tour below) */
+          <div className="media-frame aspect-[16/10] bg-paper-2">
+            <PathScene className="absolute inset-0 w-full h-full" />
+          </div>
+        }
       />
-
-      {/* the window — the graph as the console holds it */}
 
       {/* the tour — three stops across the estate */}
       <section className="bg-paper-2 hairline-b">

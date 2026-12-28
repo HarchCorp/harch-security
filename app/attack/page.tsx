@@ -10,7 +10,7 @@ import {
 } from "@/components/page";
 import { HeroPair, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
-import { ConsoleApp } from "@/components/mocks/console-app";
+import { ReconScene } from "@/components/fx/atlas-scenes";
 import { AttackPath } from "@/components/mocks/attack-path";
 import { PixelBand } from "@/components/fx/pixel-band";
 import { breadcrumbJsonLd } from "@/lib/seo";
@@ -145,11 +145,16 @@ export default function AttackPage() {
             secondaryHref="/how-it-works"
           />
         }
-        visual={<ConsoleApp compact />}
+        visual={
+          <Reveal className="relative">
+            {/* the Atlas plate — the outside view, drawn: the radar sweeps
+                the surface while the photo chip carries the stakes */}
+            <div className="media-frame aspect-[16/10] bg-paper-2 w-full">
+              <ReconScene className="absolute inset-0 w-full h-full" />
+            </div>
+          </Reveal>
+        }
       />
-
-      {/* the night hero exits through the page divider into the light body */}
-      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper)" />
 
       {/* A — the four ways in */}
       <section className="bg-paper hairline-b">

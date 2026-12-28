@@ -1,5 +1,44 @@
 # HARCH_SECURITY_STATE.md
 
+## Status — 2026-12-28: CHANTIER 182 — LES PRODUITS, SOUS ATLAS : LES FOLDS SANS CONSOLE
+
+**Mandat** : la suite logique du 181 — le client a détesté la console du hero
+et les « petits écrans » partout ; les folds des pages produits portent
+encore les mocks (ConsoleApp, ScanReport, PrPage, EngagementConsole, McpOrbit,
+RetestLedger). Chaque fold de la famille produits + /attack devient une
+composition Atlas : photo réelle ou scène animée, jamais une fenêtre factice.
+
+**Livré** :
+- `components/page.tsx` — PageHero : `heroTone` par défaut **light** (le
+  night n'est plus que demandé explicitement), les glows night re-lits en
+  bleu, la carte « provenance » (meridian/payments-api · PR #482) **supprimée**,
+  les lignes « Illustrative » retirées des héros (elles ne restent que là où
+  Meridian rend réellement), `<Aurora/>` en premier plan des cinq branches
+  light, les champs de points 0.65→0.4, la fenêtre du hero toujours encadrée
+  papier.
+- Folds remplacés : web-app (PhotoFrame rack réseau + glass chip + Ken Burns),
+  black-box (ReconScene plein cadre), white-box (OrbitScene dans la fenêtre du
+  split), cloud-security (PathScene plein cadre), pr-review (MergeGateScene —
+  SVG branches + commit coché + paquet animé, construit en page), agents
+  (OrbitScene + rangée de 6 logos outils), pentest (PhotoFrame NOC — le
+  rapport échantillon #sample-report reste, valeur réelle), hub /products
+  (WaysIndex en jour), /attack (ReconScene — la « console.harchsecurity.tech »
+  que le client appelait « dégueulasse » est morte).
+- Les micro-chips photo parasites supprimées après audit (cloud, black-box,
+  attack) : une scène propre par plaque — le VLM les comptait rognées à
+  chaque viewport ; la rangée logos agents passe en flex-wrap sans masque
+  (Jira coupé au 390, corrigé).
+- Les PixelBand « night-exit » des pages à héros nuit retirés (bandes noires
+  orphelines sous un fold papier).
+
+**QA** : tsc 0 · build 56/56 · 12 routes × 2 viewports : 0 px overflow, 0
+erreur console · VLM 12+5 captures : hub/webapp/blackbox/whitebox/pr/
+agents/pentest PASS ; attack BLOQUANT (console orpheline) → fixée → 5/5 PASS
+à la revanche. Mid-page : les mocks de tour restent (Terminal, FindingDetail,
+ProofReplay, CloudGraph, PrReview, RetestLedger, SetupWizard, CodeToCloud,
+ExploitProof, ScannersOneList, EstateMap, FourWays) — le chantier suivant
+(183) s'occupe des corps de pages.
+
 ## Status — 2026-12-28: CHANTIER 181 — LE TOURNANT ATLAS : LA LUMIÈRE, LES VRAIS MÉDIAS, LE BUSINESS
 
 **Mandat** (la voix du client) : la console du hero « c'est dégueulasse, très

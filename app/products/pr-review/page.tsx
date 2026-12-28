@@ -13,7 +13,6 @@ import { Tour, type TourItem } from "@/components/products/tour";
 import { HeroPair, Chip, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { PrReview } from "@/components/mocks/pr-review";
-import { PrPage } from "@/components/mocks/pr-page";
 import { Terminal } from "@/components/mocks/terminal";
 import { PixelBand } from "@/components/fx/pixel-band";
 import continuousPentesting from "@/lib/content/articles/continuous-penetration-testing";
@@ -24,9 +23,9 @@ import { breadcrumbJsonLd } from "@/lib/seo";
 
 /* ============================================================================
    /products/pr-review — every pull request, read like an attacker.
-   Hero: the pull-request window with the comment on the line. Then the tour:
-   three stops from the diff to the gate. Every mock below is illustrative;
-   Meridian is a fictional target.
+   Hero: the merge gate, drawn — two branch lines, three commits, one checked
+   gate the merge waits behind. Then the tour: three stops from the diff to
+   the gate. Every mock below is illustrative; Meridian is a fictional target.
    ========================================================================== */
 
 export const metadata: Metadata = {
@@ -105,6 +104,47 @@ const FAQ = [
     a: "No. Signature SAST compares your code against a library of known patterns and hands you a list of maybes. Harch's rules are offensive — they reason about what a change lets an attacker do, and point at the exact line that opens the door. The two can coexist; they answer different questions.",
   },
 ];
+
+/* ------------------------------------------ the fold scene — merge gate -- */
+/* Chantier 182 — the fold's drawn scene, local to this page: the branch and
+   the trunk converge into one checked merge gate; a packet rides the branch
+   into the gate. Blue ink on paper (.atlas-svg wires + nodes); the packet
+   disappears under prefers-reduced-motion. */
+function MergeGateScene() {
+  return (
+    <svg
+      viewBox="0 0 480 300"
+      className="atlas-svg absolute inset-0 w-full h-full"
+      role="img"
+      aria-label="Merge gate illustration: two branch lines converging into a checked merge"
+      fill="none"
+    >
+      {/* main — carries what lands */}
+      <path d="M40 220 H 180 C 260 220, 310 204, 348 162" className="wire" />
+      {/* the branch — the pull request under review */}
+      <path id="merge-gate-branch" d="M40 84 H 180 C 260 84, 310 100, 348 138" className="wire-active" strokeDasharray="5 6" />
+      {/* what clears the gate merges */}
+      <path d="M374 150 H 440" className="wire-active" strokeDasharray="5 6" />
+      {/* the commits — two on the branch, one on main */}
+      <circle cx="110" cy="84" r="7" className="node" />
+      <circle cx="158" cy="84" r="7" className="node" />
+      <circle cx="110" cy="220" r="7" className="node" />
+      {/* the gate — checked, holding the merge */}
+      <circle cx="360" cy="150" r="13" className="node-active" />
+      <path d="M353.5 150 l4.5 4.5 l9 -9" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+      {/* the packet — the review riding the branch into the gate */}
+      <circle r="3" className="packet">
+        <animateMotion dur="5s" repeatCount="indefinite">
+          <mpath href="#merge-gate-branch" />
+        </animateMotion>
+      </circle>
+      {/* labels */}
+      <text x="40" y="60" className="label">the branch — pr #491</text>
+      <text x="40" y="248" className="label">main</text>
+      <text x="292" y="196" className="label" style={{ fill: "#2244ee" }}>the gate — holds the merge</text>
+    </svg>
+  );
+}
 
 /* ------------------------------------------------- the tour — three stops -- */
 
@@ -190,10 +230,14 @@ export default function CodeReviewPage() {
           note: "merge review ships after the attack engine",
         }}
         ctas={<HeroPair />}
-        visual={<PrPage />}
+        visual={
+          /* the fold plate — the merge gate drawn on paper: the drawn scene
+             replaces the PR mock at the fold (chantier 182) */
+          <div className="media-frame aspect-[16/10] bg-paper-2">
+            <MergeGateScene />
+          </div>
+        }
       />
-
-      {/* the window — the review as it lands on the pull request */}
 
       {/* the tour — three stops from diff to gate */}
       <section className="bg-paper-2 hairline-b">

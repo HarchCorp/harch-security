@@ -32,7 +32,8 @@ export const metadata: Metadata = {
    verdict on the hub was "promises four modules, shows none" with a
    300px dead texture zone below the CTAs. The four ways now stand in
    the hero itself — numbered, hairline-divided, each door opening the
-   product page. */
+   product page. chantier 182 — daylight: the strip's night cells were
+   the fold's last black boxes; they read as paper doors now. */
 const WAY_INDEX = [
   { n: "01", title: "Black-box pentest", clause: "the running app", href: "/products/black-box-pentest" },
   { n: "02", title: "White-box analysis", clause: "the source", href: "/products/white-box-pentest" },
@@ -42,27 +43,27 @@ const WAY_INDEX = [
 
 function WaysIndex() {
   return (
-    <div className="mx-auto w-full max-w-4xl grid grid-cols-2 lg:grid-cols-4 gap-px border border-nline bg-nline">
+    <div className="mx-auto w-full max-w-4xl grid grid-cols-2 lg:grid-cols-4 gap-px border border-hairline bg-hairline">
       {WAY_INDEX.map((w) => (
         <Link
           key={w.n}
           href={w.href}
-          className="group flex min-h-[96px] flex-col justify-between gap-2 bg-night p-4 transition-colors hover:bg-night-2"
+          className="group flex min-h-[96px] flex-col justify-between gap-2 bg-paper-2 p-4 transition-colors hover:bg-paper-3"
         >
           <span className="flex items-center justify-between">
-            <span className="font-mono text-[0.625rem] tracking-[0.14em] text-cream-3 transition-colors group-hover:text-cream">
+            <span className="font-mono text-[0.625rem] tracking-[0.14em] text-ink-3 transition-colors group-hover:text-ink">
               {w.n}
             </span>
             {/* v2 — the arrow rests at 40% so the cell reads as a door even
                 in a static frame (the audit: "are they links? nothing
                 signals it"), full on hover */}
-            <ArrowRight className="h-3.5 w-3.5 text-cream-3 opacity-40 transition-all group-hover:translate-x-0.5 group-hover:text-cream group-hover:opacity-100" />
+            <ArrowRight className="h-3.5 w-3.5 text-ink-3 opacity-40 transition-all group-hover:translate-x-0.5 group-hover:text-ink group-hover:opacity-100" />
           </span>
           <span>
-            <span className="block font-display text-[0.9375rem] leading-snug text-cream">
+            <span className="block font-display text-[0.9375rem] leading-snug text-ink">
               {w.title}
             </span>
-            <span className="mt-1 block font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-cream-3">
+            <span className="mt-1 block font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-3">
               {w.clause}
             </span>
           </span>
@@ -186,10 +187,6 @@ export default function PlatformPage() {
           </>
         }
       />
-
-      {/* the night hero exits through the page divider (the reference's
-          64px brick dither) into the light page body */}
-      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper)" />
 
       {/* A — every surface, one queue */}
       <section id="surfaces" className="bg-paper hairline-b">

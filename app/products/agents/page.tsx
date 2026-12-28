@@ -11,6 +11,8 @@ import {
 } from "@/components/page";
 import { HeroPair, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
+import { OrbitScene } from "@/components/fx/atlas-scenes";
+import { Logo } from "@/components/fx/logos";
 import { McpOrbit } from "@/components/mocks/mcp-orbit";
 import { AgentIde } from "@/components/mocks/agent-ide";
 import { PixelBand } from "@/components/fx/pixel-band";
@@ -28,6 +30,18 @@ export const metadata: Metadata = {
 };
 
 /* ------------------------------------------------------------- content -- */
+
+/* the surfaces — the tools the delivery layer is designed to reach. The marks
+   are the surfaces themselves (simple-icons, CC0), not clients and not a
+   claim of live integrations: delivery is planned, honestly labeled. */
+const SURFACE_TOOLS: { name: "github" | "vscode" | "gitlab" | "jira" | "slack" | "linear"; label: string }[] = [
+  { name: "github", label: "GitHub" },
+  { name: "vscode", label: "VS Code" },
+  { name: "gitlab", label: "GitLab" },
+  { name: "jira", label: "Jira" },
+  { name: "slack", label: "Slack" },
+  { name: "linear", label: "Linear" },
+];
 
 const LOOP = [
   {
@@ -109,7 +123,31 @@ export default function AgentsPage() {
           note: "findings first, delivery next",
         }}
         ctas={<HeroPair />}
-        visual={<AgentIde />}
+        visual={
+          /* the fold plate — the agents drawn: the specialist orbit around
+             the signal mark, on paper; under it the surfaces the findings are
+             designed to land in (tools, not clients — the honesty rule).
+             chantier 182 — the delivery surfaces replace the IDE mock */
+          <div>
+            <div className="media-frame aspect-[16/10] bg-paper-2">
+              <OrbitScene className="absolute inset-0 w-full h-full" />
+            </div>
+            <div
+              className="relative flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mt-3 lg:mt-4"
+              aria-label="The surfaces findings are designed to land in"
+            >
+              {SURFACE_TOOLS.map((s) => (
+                <span key={s.name} className="logo-item flex items-center gap-2">
+                  <Logo name={s.name} size={15} />
+                  <span className="font-mono text-[0.6875rem] tracking-[0.06em]">{s.label}</span>
+                </span>
+              ))}
+            </div>
+            <p className="mt-2.5 text-center font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-3">
+              the surfaces — findings land where you fix code
+            </p>
+          </div>
+        }
       />
 
       {/* A — the loop — MCP for your agents (footer anchor #agents-yours) */}
