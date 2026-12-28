@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : La capture montre trois cartes « notes » empilées verticalement (IDOR, SSRF, rapport de pentest) sous l'en-tête HarchSecurity, avec kicker mono et CTA « READ THE NOTE → ».\n\n2. LISIBILITÉ : Textes et hiérarchie bien lisibles — kickers mono en petites capitales, titres en grande taille, paragraphes en corps de texte confortable, bon contraste sur fond clair.\n\n3. INTERACTIONS VISIBLES : menu hamburger en haut à droite ; trois liens CTA « READ THE NOTE → » (un par carte) ; les cartes elles-mêmes potentiellement cliquables mais seul le CTA est explicite.\n\n4. INTÉGRITÉ : AUCUNE — aucune carte coupée au bord droit, aucun débordement horizontal, CTA entiers avec flèches visibles ; seul espace vide important au-dessus de l'en-tête (contexte de capture, non noté).\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798423116,
+  "id": "2026122809583184602f6655db4114",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026122809583184602f6655db4114",
+  "usage": {
+    "completion_tokens": 228,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 3392,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3620
+  }
+}

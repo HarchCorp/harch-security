@@ -1,0 +1,170 @@
+{
+  "errors": [],
+  "checks": [
+    {
+      "name": "bb · mobile 390 · 0 console error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "bb · mobile 390 · 0px horizontal spill",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "name": "bb · desktop · 0 console error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "bb · read-further band present",
+      "ok": true,
+      "detail": "1 sections"
+    },
+    {
+      "name": "bb · old generic 'Field guides' strip gone",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "bb · the 3 essay cards present",
+      "ok": true,
+      "detail": "got ['/blog/anatomy-of-an-idor', '/blog/black-box-white-box-grey-box', '/blog/the-severity-argued']"
+    },
+    {
+      "name": "bb · exactly 3 cards (no leftovers)",
+      "ok": true,
+      "detail": "3 links"
+    },
+    {
+      "name": "bb · card kickers are article categories",
+      "ok": true,
+      "detail": "Read further; NOTES FROM THE LAB / METHODOLOGY; Read the note; NOTES FROM THE LAB / ACCESS CONTROL; Read the note; NOTES FROM THE LAB / SEVERITY & RANKING"
+    },
+    {
+      "name": "bb · /blog/black-box-white-box-grey-box answers 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "bb · /blog/anatomy-of-an-idor answers 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "bb · /blog/the-severity-argued answers 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "wb · mobile 390 · 0 console error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "wb · mobile 390 · 0px horizontal spill",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "name": "wb · desktop · 0 console error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "wb · read-further band present",
+      "ok": true,
+      "detail": "1 sections"
+    },
+    {
+      "name": "wb · old generic 'Field guides' strip gone",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "wb · the 3 essay cards present",
+      "ok": true,
+      "detail": "got ['/blog/black-box-white-box-grey-box', '/blog/dependency-confusion', '/resources/source-code-assisted-pentest']"
+    },
+    {
+      "name": "wb · exactly 3 cards (no leftovers)",
+      "ok": true,
+      "detail": "3 links"
+    },
+    {
+      "name": "wb · card kickers are article categories",
+      "ok": true,
+      "detail": "Read further; NOTES FROM THE LAB / METHODOLOGY; Read the note; FIELD GUIDE / METHODOLOGY; Read the note; NOTES FROM THE LAB / SUPPLY CHAIN"
+    },
+    {
+      "name": "wb · /blog/black-box-white-box-grey-box answers 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "wb · /resources/source-code-assisted-pentest answers 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "wb · /blog/dependency-confusion answers 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "wa · mobile 390 · 0 console error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "wa · mobile 390 · 0px horizontal spill",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "name": "wa · desktop · 0 console error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "wa · read-further band present",
+      "ok": true,
+      "detail": "1 sections"
+    },
+    {
+      "name": "wa · the 3 essay cards present",
+      "ok": true,
+      "detail": "got ['/blog/anatomy-of-an-idor', '/blog/ssrf-the-door-to-your-cloud', '/blog/what-a-pentest-report-must-contain']"
+    },
+    {
+      "name": "wa · exactly 3 cards (no leftovers)",
+      "ok": true,
+      "detail": "3 links"
+    },
+    {
+      "name": "wa · card kickers are article categories",
+      "ok": true,
+      "detail": "Read further; NOTES FROM THE LAB / ACCESS CONTROL; Read the note; NOTES FROM THE LAB / SSRF; Read the note; NOTES FROM THE LAB / THE DELIVERABLE"
+    },
+    {
+      "name": "wa · /blog/anatomy-of-an-idor answers 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "wa · /blog/ssrf-the-door-to-your-cloud answers 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "wa · /blog/what-a-pentest-report-must-contain answers 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "wa · read-further sits after the FAQ block",
+      "ok": true,
+      "detail": "after"
+    }
+  ]
+}

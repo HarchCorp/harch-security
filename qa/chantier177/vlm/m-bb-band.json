@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : la capture mobile montre la section « Read further » de la page produit Black Box Pentest de Harch Security, avec trois cartes « panel » empilées verticalement présentant des notes de blog (kicker mono, titre, dek, CTA « Read the note → »), sous un en-tête de marque avec menu burger.\n\n2. LISIBILITÉ : oui — kickers mono espacés, titres en grande taille bien hiérarchisés, deks en corps de texte lisible dans la colonne étroite, bon contraste texte sombre sur fond clair.\n\n3. INTERACTIONS VISIBLES : trois liens CTA « READ THE NOTE → » (un par carte) ; icône de menu burger en haut à droite ; logo HarchSecurity.\n\n4. INTÉGRITÉ : AUCUNE — aucune carte coupée au bord droit, aucun débordement horizontal, CTA entiers avec flèches visibles, texte complet sur les trois cartes. Le kicker « SEVERITY & RANKING » passe sur deux lignes mais reste lisible et correctement aligné (ACCEPTABLE, non signalé comme anomalie de casse).\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798423103,
+  "id": "20261228095816ed88ef59cc2248cf",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261228095816ed88ef59cc2248cf",
+  "usage": {
+    "completion_tokens": 268,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 3462,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3730
+  }
+}

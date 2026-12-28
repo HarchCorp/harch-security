@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : la capture montre la section « Read further — The code read, dissected. » avec un paragraphe d'introduction et trois cartes d'articles alignées sur fond papier clair.\n\n2. LISIBILITÉ : oui, tous les textes sont lisibles — kicker mono en petites capitales, titre en très grand corps avec contraste noir/gris, paragraphes en corps intermédiaire, hiérarchie claire du titre vers les cartes.\n\n3. INTERACTIONS VISIBLES : trois liens CTA « READ THE NOTE → » (un par carte), avec flèche visible sur chacune.\n\n4. INTÉGRITÉ : AUCUNE. Les trois cartes sont de même hauteur, alignées sur une même ligne, bordure fine visible, aucun texte tronqué ou chevauché, les CTA sont alignés en bas de carte.\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798423087,
+  "id": "2026122809580295177b9fb5e549dd",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026122809580295177b9fb5e549dd",
+  "usage": {
+    "completion_tokens": 202,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2153,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2355
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : la capture montre la section « Read further — The outside view, dissected. » du site Harch Security, avec un en-tête de section (kicker mono, titre serif sur deux lignes, sous-titre) suivi d'une grille de trois cartes d'articles sur fond papier clair.\n\n2. LISIBILITÉ : oui, tous les textes sont lisibles ; la hiérarchie est claire — kicker mono « READ FURTHER », titre serif en grande taille avec « dissected. » en gris, sous-titre en gris moyen, catégories mono dans les cartes, titres serif et deks plus petits, CTA mono soulignés.\n\n3. INTERACTIONS VISIBLES : trois CTA « READ THE NOTE → » (un par carte), chacun avec flèche → visible ; les cartes elles-mêmes semblent cliquables en tant qu'aperçus d'articles (aucun autre élément interactif visible dans cette portion).\n\n4. INTÉGRITÉ : AUCUNE. Les trois cartes sont de même hauteur, alignées sur une grille régulière, aucun texte tronqué au bord des cartes, les flèches des CTA sont entièrement visibles, et les CTA sont alignés en bas de chaque carte.\n\n5. VERDICT : PASS\n\nVERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798423082,
+  "id": "202612280957578b3d24414f834cdd",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612280957578b3d24414f834cdd",
+  "usage": {
+    "completion_tokens": 293,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2194,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2487
+  }
+}

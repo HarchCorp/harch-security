@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : La capture montre la section « Read further » du site Harch Security avec le titre « Three notes from the web surface. », un paragraphe d'introduction et trois cartes de lecture alignées côte à côte, chacune avec kicker mono, titre, texte descriptif et CTA « READ THE NOTE → ».\n\n2. LISIBILITÉ : Oui — les titres, kickers mono et paragraphes sont nets et contrastés sur fond clair ; la hiérarchie est claire (kicker → titre en gras → corps → CTA), et le titre principal en deux lignes avec seconde ligne grisée est bien lisible.\n\n3. INTERACTIONS VISIBLES : En haut de capture (partiellement coupé) : lien logo Harch Security, menus « PLATFORM ▾ », « SOLUTIONS ▾ », « RESEARCH », « SIGN IN », bouton noir « BOOK A DEMO ▾ » ; dans la section : trois CTA « READ THE NOTE → » (un par carte).\n\n4. INTÉGRITÉ :\n- Haut de la capture : la barre de navigation est tronquée verticalement (logos et libellés de menu coupés à mi-hauteur) — il s'agit d'un effet de cadrage de la capture, aucune casse visible du module lui-même → ACCEPTABLE.\n- Bas de la capture : des éléments sombres (pied de page) sont coupés au bord — simple cadrage → ACCEPTABLE.\n- Les trois cartes : même hauteur visuelle, alignées, CTA alignés en bas de chaque carte, flèches → visibles, aucun texte tronqué → AUCUNE anomalie dans le module.\n- Espacement interne supérieur des cartes 2 et 3 légèrement plus aéré que la carte 1 (texte plus long) — non anomale, contenu naturellement plus dense → AUCUNE.\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798423096,
+  "id": "20261228095807f163e4f64e7a40b3",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261228095807f163e4f64e7a40b3",
+  "usage": {
+    "completion_tokens": 421,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2146,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2567
+  }
+}
