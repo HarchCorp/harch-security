@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : capture mobile d'un article de blog HarchSecurity (header avec logo et menu burger) montrant un paragraphe de texte serif de lecture sur les prix des tests de pénétration et un paragraphe suivant en gras partiel.\n\n2. LISIBILITÉ : oui, texte sombre sur fond clair, corps bien hiérarchisé (paragraphe courant, puis segment en gras « The evidence standard is the second multiplication, and the invisible one » marquant un nouveau point). Les chiffres (60-request-per-minute, 484,233 requests) sont lisibles.\n\n3. INTERACTIONS VISIBLES : menu burger (icône hamburger en haut à droite), logo HarchSecurity (lien probable). Aucun autre élément interactif visible dans la capture (le tableau des fourchettes de prix n'est pas visible sur cet écran).\n\n4. INTÉGRITÉ :\n- Coupure basse de page : le texte « scanner run, a human skims the output » est coupé au bord inférieur — c'est le comportement normal d'un scroll continu, ACCEPTABLE.\n- Le texte de l'article commence juste sous le header sans saut visible anormal ; la ligne supérieure est tronquée par le haut de la capture (début de l'article hors cadre), ACCEPTABLE.\n- Sinon AUCUNE anomalie de chevauchement, tronquage latéral ou colonne cassée visible sur cet écran.\n\n5. VERDICT : PASS\n\nVERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798423727,
+  "id": "20261228100839330ff1128ca74fbf",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261228100839330ff1128ca74fbf",
+  "usage": {
+    "completion_tokens": 338,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2138,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2476
+  }
+}

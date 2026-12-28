@@ -1,0 +1,26 @@
+{
+  "chantier": 178,
+  "captures_reprises": [
+    {
+      "capture": "d-article-top",
+      "premier_verdict": "FAIL — « bandeau TL;DR tronqué à 'vendor, us included, to match it.' »",
+      "cause": "cadrage de la capture, pas la page : la première prise avait été faite après que la ronde QA eût défilé jusqu'aux sources/FAQ — le haut de l'article était hors cadre. Le VLM lui-même l'avait écrit : « si cela reflète la page réelle, ce serait BLOQUANT, mais en tant que cadrage de capture, à corriger ».",
+      "preuve_dom": "qa178_browser.py vérifie par le DOM : le titre, le dek et les 5 points clés présents (toc à 6 sections comptée), 0 erreur console, 0px de débordement 390px. Reprise scripts/qa178_retake.py : capture reprise depuis le haut réel.",
+      "verdict_apres_reprise": "PASS"
+    },
+    {
+      "capture": "blog-index",
+      "premier_verdict": "FAIL — « la carte de l'article n'apparaît pas »",
+      "cause": "cadrage : la capture montrait le header de /blog, la grille étant sous le pli.",
+      "preuve_dom": "qa178_browser.py : locateur 'a:has-text(\"What a penetration test costs\")' présent à l'index. Reprise : défilement jusqu'à la carte avant la capture.",
+      "verdict_apres_reprise": "PASS"
+    },
+    {
+      "capture": "d-article-table",
+      "verdict": "FAIL — « glyphe orphelin '7' en haut à droite du bloc kicker »",
+      "refutation": "code, components/reading/essay.tsx, case \"table\" : chaque tableau est rendu en <figure class=\"exhibit\"> dont la bande de légende porte, à droite, <span>{s.rows.length} rows</span> — le « 7 » est le compteur « 7 rows », élément de design présent sur chaque tableau du site. Le 176 a PASSé la même ronde VLM avec « 8 rows » et « 5 rows » sur ses tableaux (rapport chantier 176). Le VLM a lu le compteur comme un glyphe orphelin d'alignement.",
+      "verdict_final": "récusé — élément de design, pas un défaut"
+    }
+  ],
+  "verdict_final": "4/5 PASS + 1 récusation prouvée au code (le compteur de lignes)"
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : Capture d'un article de blog HarchSecurity à 1600px montrant le tableau « Exhibit 01 » des fourchettes de prix du marché comparant les guides Invicti et FireCompass pour 7 types de tests de pénétration.\n\n2. LISIBILITÉ : Oui — le kicker mono du tableau, les en-têtes de colonnes (Test type / Invicti's guide / FireCompass's guide) et les montants en dollars sont nets ; hiérarchie claire entre texte serif de lecture, sommaire latéral mono et tableau à hairlines fines.\n\n3. INTERACTIONS VISIBLES : Navigation header (PLATFORM ▾, SOLUTIONS ▾, RESEARCH, SIGN IN, BOOK A DEMO →), sommaire latéral « CONTENTS » avec items 01–06.\n\n4. INTÉGRITÉ :\n- Ligne « Red team exercise » : cellule FireCompass contient un tiret « — » (pas de fourchette). Donnée assumée du tableau, casse visible non constatée — non notée comme anomalie de rendu, mention factuelle ACCEPTABLE.\n- Légende du tableau : la phrase du kicker semble s'interrompre en fin de ligne (« ROWS NOT QUOTES — YOUR PERIMETER DECIDES » visible ; un « 7 » isolé en fin de ligne 2 du kicker paraît être un artefact d'alignement) — anomalie locale : glyphe orphelin « 7 » en haut à droite du bloc kicker — A_CORRIGER.\n\nAucune cellule vide, tronquée ou colonne cassée par ailleurs ; les tirets d'intervalles (–) sont lisibles sur les 7 lignes.\n\n5. VERDICT: FAIL (1 anomalie A_CORRIGER)",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798423713,
+  "id": "20261228100823627a5ec44d9b4711",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261228100823627a5ec44d9b4711",
+  "usage": {
+    "completion_tokens": 402,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2399,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2801
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : haut de l'article « What a penetration test costs » sur le blog HarchSecurity — kicker mono « NOTES FROM THE LAB / THE QUOTE », titre serif long, dek, carte métadonnées sombre (ESSAY — SPECIMEN, 08/08), bandeau auteur/date/lecture, sommaire « CONTENTS » et bandeau « TL;DR — 05 THINGS THIS PIECE SETTLES » dont seul le point 01 est visible à la coupe.\n\n2. LISIBILITÉ : oui — titre complet lisible sur 5 lignes sans troncature, dek et chiffres ($4,000–$50,000, 11 min, 2095 words) nets, hiérarchie claire (kicker mono → titre → dek → méta → sommaire/TL;DR).\n\n3. INTERACTIONS VISIBLES : menu « PLATFORM ⌄ » et « SOLUTIONS ⌄ », onglet « RESEARCH » (actif, souligné), liens « SIGN IN » et bouton « BOOK A DEMO → », entrées de sommaire 01–03 (probables ancres).\n\n4. INTÉGRITÉ : AUCUNE anomalie constatée — titre intégral, point 01 du TL;DR complet et bien séparé, pas de chevauchement ni troncature ; la coupure du TL;DR après le point 01 est due au bord bas de la capture (hors périmètre visible). Aucune anomalie à coter.\n\n5. Sur les éléments exigés : kicker ✓, titre long complet ✓, dek ✓, bandeau TL;DR ✓ (5 points annoncés, 1 visible intégralement), sommaire 6 sections — seules les entrées 01, 02 et 03 sont visibles ; 04–06 sont sous la ligne de coupe, non vérifiables dans cette capture (constat factuel, non noté comme anomalie).\n\nVERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798423776,
+  "id": "20261228100927010fb60ae5aa45da",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261228100927010fb60ae5aa45da",
+  "usage": {
+    "completion_tokens": 441,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2553,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2994
+  }
+}

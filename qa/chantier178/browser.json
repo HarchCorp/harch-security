@@ -1,0 +1,150 @@
+{
+  "errors": [],
+  "checks": [
+    {
+      "name": "mobile 390 · 0 console error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile 390 · 0px horizontal spill",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "name": "desktop · 0 console error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "market table · 7 body rows",
+      "ok": true,
+      "detail": "7"
+    },
+    {
+      "name": "market table · 3 header cells",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "market table · contains $4,000–$20,000+",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "market table · contains $30,000–$150,000+",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "market table · contains $10,000–$40,000",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "market table · contains $7,000–$35,000",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "market table · no horizontal overflow",
+      "ok": true,
+      "detail": "{'x': 497, 'y': 1979.59375, 'width': 598, 'height': 184.75}"
+    },
+    {
+      "name": "line-items table · 6 body rows",
+      "ok": true,
+      "detail": "6"
+    },
+    {
+      "name": "line-items table · 3 header cells",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop · no table/code overflow",
+      "ok": true,
+      "detail": "0 elements"
+    },
+    {
+      "name": "toc rendered (6 sections)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the 5x-apart list · 4 items",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the five questions · 5 items",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "faq · 4 details",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "faq · first opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "internal links · 8 routes all 200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sources · invicti linked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sources · firecompass linked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "blog index · the article card present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sitemap · carries /blog/what-a-pentest-costs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "feed · carries the article",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pentest band · pricing card present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pentest band · report card kept",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pentest band · severity card kept",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pentest band · lenses card moved out",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pentest band · pricing href wired",
+      "ok": true,
+      "detail": "['/blog/what-a-pentest-report-must-contain', '/blog/the-severity-argued', '/blog/what-a-pentest-costs']"
+    }
+  ]
+}

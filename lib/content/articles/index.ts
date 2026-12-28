@@ -11,6 +11,7 @@ import dependencyConfusion from "./dependency-confusion";
 import theSeverityArgued from "./the-severity-argued";
 import blackBoxWhiteBoxGreyBox from "./black-box-white-box-grey-box";
 import whatAPentestReportMustContain from "./what-a-pentest-report-must-contain";
+import whatAPentestCosts from "./what-a-pentest-costs";
 
 /* The five field guides — the reference's own set:
    AI pentesting · continuous · code-assisted · cloud paths · choosing a tool */
@@ -30,6 +31,7 @@ export const WRITING: ArticleData[] = [
   theSeverityArgued,
   blackBoxWhiteBoxGreyBox,
   whatAPentestReportMustContain,
+  whatAPentestCosts,
 ];
 
 export const ALL_ARTICLES: ArticleData[] = [...GUIDES, ...WRITING];

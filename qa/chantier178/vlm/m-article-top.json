@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : Capture mobile 390px du haut d'un article du blog HarchSecurity montrant le kicker mono « NOTES FROM THE LAB / THE QUOTE », le long titre « What a penetration test costs: the three variables behind every quote — and the five questions that expose a cheap one. », le dek sur les fourchettes de prix $4,000–$50,000, et le début d'un bandeau sombre « ESSAY — SPECIMEN 08 / 08 » avec la ligne « $ cat essays/what-a-pentest-costs.md ».\n\n2. LISIBILITÉ : Oui — kicker mono espacé lisible, titre très grand en gras bien hiérarchisé, dek en serif de taille confortable avec bon contraste sur fond clair ; les chiffres du dek ($4,000, $50,000) sont parfaitement lisibles. Le bandeau sombre débute en bas avec texte mono clair lisible.\n\n3. INTERACTIONS VISIBLES : Logo/lien « HarchSecurity » en header ; icône de menu hamburger à droite du header ; le bandeau TL;DR en bas semble être le début d'une section (élément interactif non identifiable à ce niveau de coupe).\n\n4. INTÉGRITÉ : AUCUNE.\n\n5. VERDICT : VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798423719,
+  "id": "20261228100833cc41f044a8694c83",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261228100833cc41f044a8694c83",
+  "usage": {
+    "completion_tokens": 298,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2144,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2442
+  }
+}
