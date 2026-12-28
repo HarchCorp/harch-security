@@ -1,0 +1,19 @@
+{
+  "anatomy_table_row_top_deltas_px": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "anatomy_table_verdict": "REFUTED \u2014 all 8 rows: the three cells share the same top within 1px; the VLM read wrapped-text baselines as column offset",
+  "toc_anchor": {
+    "header_bottom": 65,
+    "target_top": 120,
+    "clearance_px": 55
+  },
+  "sticky_header_verdict": "REFUTED \u2014 the capture froze a mid-scroll frame passing under the opaque sticky header (z-50, standard behavior); the anchor path lands with 55px clearance via the existing 7.5rem scroll-margin on .sec-head"
+}

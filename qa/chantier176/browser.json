@@ -1,0 +1,86 @@
+{
+  "errors": [],
+  "checks": [
+    {
+      "name": "mobile 390 \u00b7 0 console error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile 390 \u00b7 0px horizontal spill",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "name": "desktop \u00b7 0 console error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop \u00b7 9 internal links all 200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop \u00b7 the two primary sources linked",
+      "ok": true,
+      "detail": "nist=2 cvss=2"
+    },
+    {
+      "name": "desktop \u00b7 FAQ toggles operable (4 details)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop \u00b7 the code block renders without spill",
+      "ok": true,
+      "detail": "n=1 spill=0"
+    },
+    {
+      "name": "desktop \u00b7 the three evidence pairs in the block",
+      "ok": true,
+      "detail": "ev1=1 ev2=1 ev3=1"
+    },
+    {
+      "name": "desktop \u00b7 the anatomy table carries its 8 fields",
+      "ok": true,
+      "detail": "8 rows"
+    },
+    {
+      "name": "desktop \u00b7 the ledger table carries the comeback and the armed retest",
+      "ok": true,
+      "detail": "comeback=1 armed=2"
+    },
+    {
+      "name": "desktop \u00b7 italics render as <em>, no literal asterisks",
+      "ok": true,
+      "detail": "em=1 raw=0"
+    },
+    {
+      "name": "desktop \u00b7 both NIST quotes in the body",
+      "ok": true,
+      "detail": "q1=1 q2=2"
+    },
+    {
+      "name": "blog index \u00b7 the article card present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sitemap carries the article URL",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "RSS feed carries the article URL",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the conversion targets answer 200",
+      "ok": true,
+      "detail": "pentest=200 demo=200"
+    }
+  ],
+  "summary": "16/16 PASS"
+}

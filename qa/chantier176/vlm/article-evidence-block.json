@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : capture 1600px de la section « 03 Evidence is pairs, not screenshots » d'un article du blog Harch Security, montrant un bloc de code sombre contenant les trois paires de preuves F-001 (ev-1 à ev-3) avec leurs requêtes et annotations, suivi des paragraphes explicatifs et d'une table des matières latérale.\n\n2. LISIBILITÉ : oui — le bloc de code utilise une typo mono lisible sur fond noir avec bon contraste, chaque ligne (commentaire #, requête GET, annotation) est sur sa propre ligne ; les flèches → sont bien rendues et lisibles dans les trois lignes GET ; la hiérarchie est claire (numérotation 01–08 en sidebar, corps serif lisible, bandeau mono au-dessus du bloc).\n\n3. INTERACTIONS VISIBLES : liens de navigation Platform, Solutions, Research (actif, souligné) ; boutons Sign in et « Book a demo → » ; entrées de sommaire cliquables 01–08 dans la colonne de gauche ; le bloc de code (potentiellement copiable, non démontré à l'image).\n\n4. INTÉGRITÉ :\n   - AUCUNE anomalie localisée : les trois paires sont complètes (ev-1 owner 200 OK, ev-2 not the owner 200 OK avec « a 200 here is the finding », ev-3 after PR #512 403 tenant_scope_denied), aucune ligne du bloc n'est coupée au bord droit, aucune troncature ni chevauchement visible. Ligne « # the replay fails, so the finding closed / # — until a refactor reverted the check » complète et lisible.\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798421640,
+  "id": "20261228093351dff94de23a9e4eff",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261228093351dff94de23a9e4eff",
+  "usage": {
+    "completion_tokens": 393,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2381,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2774
+  }
+}

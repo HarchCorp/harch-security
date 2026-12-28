@@ -51,6 +51,10 @@ const COVERS: Record<string, { lines: string[]; label: string }> = {
     lines: ["two sessions, one order — from outside", "the policy no flow ever returns"],
     label: "the lenses",
   },
+  "what-a-pentest-report-must-contain": {
+    lines: ["two 200s, same order — the proof", "the report is the claim structure"],
+    label: "the report",
+  },
 };
 
 /* each article's own technical mark — the mark names the vulnerability
@@ -66,6 +70,7 @@ const KICK_GLYPH: Record<string, GlyphName> = {
   "choosing-an-ai-pentesting-platform": "scope",
   "the-severity-argued": "hex",
   "black-box-white-box-grey-box": "window",
+  "what-a-pentest-report-must-contain": "terminal",
 };
 
 const F = findingById("F-001");

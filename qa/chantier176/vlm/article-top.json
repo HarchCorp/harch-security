@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : la capture montre le haut d'un article de blog « The pentest report, section by section » sur HarchSecurity, avec kicker, titre long, dek, une carte « Essay — Specimen » et le début d'un sommaire et d'un bandeau TL;DR.\n\n2. LISIBILITÉ : oui — le titre complet est lisible sur 5 lignes en grande serif, le dek est clair, les métadonnées (date, temps de lecture, 2327 words) et la carte noire sont lisibles ; la hiérarchie kicker → titre → dek → métadonnées est nette.\n\n3. INTERACTIONS VISIBLES : liens de navigation « PLATFORM », « SOLUTIONS », « RESEARCH » (actif, souligné), boutons « SIGN IN » et « BOOK A DEMO → », et apparence de liens/boutons dans la carte « Essay — Specimen » (commande `cat` affichée).\n\n4. INTÉGRITÉ :\n   - Carte « Essay — Specimen » : le texte « The pentest report, section by section: what each p… » est tronqué par ellipsis dans la carte — ACCEPTABLE (résumé volontairement raccourci).\n   - En bas d'écran, « 01 THREE REPORTS SHARE ONE » est coupé par le bord inférieur de la capture — ACCEPTABLE (simple effet de recadrage du viewport, élément continu sous le pli).\n   - Le bandeau « TL;DR — 05 things this piece settles » est visible mais ses 5 points clés ne sont pas visibles (sous le pli) — ACCEPTABLE (hors du premier écran, non vérifiable sur cette capture).\n\n5. VERDICT : PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798421620,
+  "id": "20261228093333717b7fa2640c455a",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261228093333717b7fa2640c455a",
+  "usage": {
+    "completion_tokens": 390,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2370,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2760
+  }
+}

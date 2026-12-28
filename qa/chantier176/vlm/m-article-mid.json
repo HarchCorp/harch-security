@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : capture mobile du milieu d'un article du blog HarchSecurity montrant deux paragraphes de texte courant sur fond clair, avec un bloc de code en incise (fond gris) partiellement recouvert en haut de l'écran.\n\n2. LISIBILITÉ : le corps de texte est lisible, taille confortable, interlignage généreux et hiérarchie claire (code en incise grise mono, corps serif) ; la ligne de code visible en haut est en revanche masquée par le header.\n\n3. INTERACTIONS VISIBLES : menu hamburger en haut à droite ; le badge/code « findUnique » en surbrillance grise (inline code, non cliquable visiblement) ; rien d'autre d'interactif dans la zone capturée.\n\n4. INTÉGRITÉ :\n- Chevauchement : le header collant (logo « HarchSecurity » + hamburger, sur bandeau clair avec hairline) recouvre la première ligne de contenu — on devine un bloc de code (« where → users.id = … ») et la ligne « PR #482 — a … by Id where » passe derrière lui, rendue illisible/coupée à cet endroit. Sévérité : A_CORRIGER.\n- Ligne « PR #482 » : le mot « a » touche presque le bord mais le texte reste dans les marges ; pas de débordement horizontal constaté ailleurs. ACCEPTABLE (à surveiller, lié au chevauchement ci-dessus).\n\n5. VERDICT : VERDICT: FAIL (1 anomalie A_CORRIGER).",
+        "reasoning_content": "Header overlaps text: the sticky header overlaps the paragraph \"PR #482 — a [findunique] by Id where...\" — text cut/overlapped by header. Also code block? Not visible. Anomalie: chevauchement header/contenu → A_CORRIGER → FAIL.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798421665,
+  "id": "202612280934141b8c1e27baec4446",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612280934141b8c1e27baec4446",
+  "usage": {
+    "completion_tokens": 428,
+    "completion_tokens_details": {
+      "reasoning_tokens": 64
+    },
+    "prompt_tokens": 2120,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2548
+  }
+}

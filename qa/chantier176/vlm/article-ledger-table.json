@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : La capture montre un article de blog HarchSecurity (section 06) avec l'Exhibit 03, un tableau « F-001's history array » à deux colonnes (Stamp / Event) de 5 lignes, suivi du texte de l'article et du début de la section 07.\n\n2. LISIBILITÉ : Oui — les textes et chiffres sont lisibles, en serif clair sur fond papier ; hiérarchie claire entre le kicker mono (EXHIBIT 03…), les en-têtes du tableau (Stamp / Event) et le corps du texte ; la légende « 5 ROWS » est visible en haut à droite du tableau.\n\n3. INTERACTIONS VISIBLES : logo HarchSecurity, menus « PLATFORM » et « SOLUTIONS » avec chevrons déroulants, lien « RESEARCH » (actif/souligné), liens « SIGN IN » et « BOOK A DEMO → », table des matières (01 à 08, entrée 06 active).\n\n4. INTÉGRITÉ : les 5 lignes sont présentes et complètes (68d ago, day 03, Nov 11, 21d ago, now) ; aucune cellule vide ; la ligne « 21d ago », la plus longue, est lisible en entier (« Came back: a refactor reverted the orgId check — reopened by the nightly, cited to the commit ») sans troncature ni chevauchement. AUCUNE.\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798421647,
+  "id": "20261228093400a95f779ea3d64fd6",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261228093400a95f779ea3d64fd6",
+  "usage": {
+    "completion_tokens": 336,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2352,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2688
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : Capture desktop de la grille « the writing » du blog Harch Security montrant trois cartes d'articles alignées sur fond papier clair, dont celle de droite « The pentest report, section by section » avec son mini-terminal de couverture labellisé « THE REPORT ».\n\n2. LISIBILITÉ : Oui — les titres serif, deks, kickers mono, dates et temps de lecture (« DECEMBER 28, 2026 · 12 MIN ») sont nets et bien contrastés ; la hiérarchie est claire (terminal → kicker avec glyphe → titre → dek → méta).\n\n3. INTERACTIONS VISIBLES : Navigation « PLATFORM », « SOLUTIONS » (chevrons), onglet actif « RESEARCH », liens « SIGN IN », bouton « BOOK A DEMO → », les trois cartes d'articles (flèches → en bas de chaque carte), lien « RSS » souligné dans la colonne « FOLLOW ALONG ».\n\n4. INTÉGRITÉ : AUCUNE. La carte « The pentest report, section by section » est complète : terminal à deux lignes (« ▸ two 200s, same order — the proof » / « the report is the claim structure ») avec label « THE REPORT », glyphe ⟲, kicker « NOTES FROM THE LAB / THE DELIVERABLE », titre et dek entiers, date et « 12 MIN » visibles, aucune coupure au bord ; alignement correct avec les cartes voisines (têtes de cartes, bas de cartes et flèches alignés).\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798421654,
+  "id": "2026122809340778e1fe40742c4fd9",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026122809340778e1fe40742c4fd9",
+  "usage": {
+    "completion_tokens": 355,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2372,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2727
+  }
+}

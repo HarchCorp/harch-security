@@ -10,6 +10,7 @@ import ssrfTheDoorToYourCloud from "./ssrf-the-door-to-your-cloud";
 import dependencyConfusion from "./dependency-confusion";
 import theSeverityArgued from "./the-severity-argued";
 import blackBoxWhiteBoxGreyBox from "./black-box-white-box-grey-box";
+import whatAPentestReportMustContain from "./what-a-pentest-report-must-contain";
 
 /* The five field guides — the reference's own set:
    AI pentesting · continuous · code-assisted · cloud paths · choosing a tool */
@@ -28,6 +29,7 @@ export const WRITING: ArticleData[] = [
   dependencyConfusion,
   theSeverityArgued,
   blackBoxWhiteBoxGreyBox,
+  whatAPentestReportMustContain,
 ];
 
 export const ALL_ARTICLES: ArticleData[] = [...GUIDES, ...WRITING];

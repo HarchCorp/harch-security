@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. PREMIER ÉCRAN : Capture desktop du blog HarchSecurity montrant le tableau « the finding, field by field » (3 colonnes Field / Must carry / F-001, worked, 8 lignes), avec légende en en-tête, sommaire latéral et la suite de l'article en dessous.\n\n2. LISIBILITÉ : Oui — les intitulés de champs en gras, les descriptions et les exemples mono sont nets ; la hiérarchie est claire (kicker mono « EXHIBIT 01… » au-dessus du tableau, colonnes bien séparées par des hairlines), la légende sous forme de bandeau mono lisible avec mention « 8 ROWS ».\n\n3. INTERACTIONS VISIBLES : Navigation (Platform, Solutions, Research actif), liens Sign in et Book a demo, sommaire avec 8 entrées cliquables (01–08), rien d'interactif dans le tableau lui-même.\n\n4. INTÉGRITÉ :\n- Alignement vertical des lignes du tableau légèrement décalé entre colonnes : le contenu des colonnes 2 et 3 remonte d'une ligne par rapport à l'intitulé de champ (ex. « id · title » aligné avec le texte de « Must carry », tandis que l'exemple F-001 « high · 8.2 · CWE-284 » apparaît décalé), ce qui rend le rapprochement ligne-à-ligne imprécis — A_CORRIGER (alignement bancal du tableau, 8 lignes présentes mais non alignées ligne à ligne).\n- Le texte « the identity, as the customer's » de la colonne 2 touche presque la colonne 3 : l'espacement inter-colonnes est très réduit (la ligne « queue will file it » / « F-001 — broken… » est serrée) — ACCEPTABLE.\n- Les 8 lignes sont toutes présentes (id·title, severity·cvss·cwe, summary·impact·reach, repro·replay command, evidence[], origin line, remediation[], history[]), aucune cellule vide, gras rendu sans astérisques, légende lisible.\n\n5. VERDICT: FAIL — 1 anomalie A_CORRIGER (alignement vertical des lignes du tableau).",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798421631,
+  "id": "202612280933412f418cdd1aa84a5f",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612280933412f418cdd1aa84a5f",
+  "usage": {
+    "completion_tokens": 513,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2398,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2911
+  }
+}
