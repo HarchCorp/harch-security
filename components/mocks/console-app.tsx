@@ -192,7 +192,7 @@ function RunLog({ motionOK }: { motionOK: boolean }) {
         {RUN_LOG.map((l, i) => {
           const on = i < lit;
           return (
-            <li key={i} className="flex gap-2 items-baseline transition-opacity duration-500" style={{ opacity: on ? 1 : 0.3 }}>
+            <li key={i} className="flex gap-2 items-baseline transition-opacity duration-500" style={{ opacity: on ? 1 : 0.55 }}>
               <span className={`w-[3.6rem] shrink-0 tracking-[0.08em] ${on ? (l.tone === "acid" ? "text-ink" : "text-ink-2") : "text-ink-3"}`}>
                 {l.phase}
               </span>
@@ -345,7 +345,7 @@ export function ConsoleApp({ compact = false, hero = false }: { compact?: boolea
                     Run 041 <span className="text-ink-3">— in flight</span>
                   </p>
                 )}
-                <p className={`font-mono text-[0.625rem] tracking-[0.12em] uppercase ${hero ? "text-ink-3 mt-1" : "text-ink-3"}`}>
+                <p className={`font-mono text-[0.625rem] tracking-[0.12em] uppercase ${hero ? "text-ink-2 mt-1" : "text-ink-3"}`}>
                   {hero ? (
                     <>
                       kestrel + azim · Meridian — last swept 2h ago
@@ -365,9 +365,11 @@ export function ConsoleApp({ compact = false, hero = false }: { compact?: boolea
 
             {/* the integration banner — the reference's connected-tracker
                 moment (its "Linear is connected" card): one honest sentence,
-                a filled action and a plain opt-out, on a paper-2 card */}
+                a filled action and a plain opt-out, on a paper-2 card.
+                chantier 180 v3: hidden below lg — in the mobile glimpse it
+                landed mid-sentence under the crop and read unfinished */}
             {hero && (
-              <div className="mx-4 sm:mx-5 mt-3 rounded-[3px] border border-hairline bg-paper-2/70 px-3.5 py-2.5 flex flex-wrap items-center gap-x-3 gap-y-2">
+              <div className="mx-4 sm:mx-5 mt-3 rounded-[3px] border border-hairline bg-paper-2/70 px-3.5 py-2.5 hidden lg:flex flex-wrap items-center gap-x-3 gap-y-2">
                 <span className="font-mono text-[0.5625rem] tracking-[0.12em] uppercase text-ink-3 border border-hairline-2 rounded-full px-1.5 py-px shrink-0">
                   linked
                 </span>

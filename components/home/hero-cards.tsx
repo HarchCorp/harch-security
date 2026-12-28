@@ -42,19 +42,8 @@ function CvssDonut() {
   );
 }
 
-function SeverityBar() {
-  return (
-    <svg viewBox="0 0 120 6" className="w-[120px] h-1.5" aria-hidden="true">
-      <rect width="120" height="6" fill="#2b2d33" />
-      <rect x="0" width="9" height="6" fill="#e08585" />
-      <rect x="10" width="14" height="6" fill="#e08585" opacity=".55" />
-      <rect x="25" width="8" height="6" fill="#e0a35c" opacity=".85" />
-      <rect x="34" width="12" height="6" fill="#e0a35c" opacity=".45" />
-      <rect x="47" width="10" height="6" fill="#7dcaa1" opacity=".7" />
-      <rect x="58" width="6" height="6" fill="#7dcaa1" opacity=".35" />
-    </svg>
-  );
-}
+/* chantier 180 v2 — SeverityBar retired with the open-findings card
+   (its only consumer). */
 
 /* the low plane's drifting polygons — decorative graphite shapes at the
    window's depth horizon (the reference's z-−10 cluster, in ink tones) */
@@ -92,12 +81,13 @@ export function HeroCards() {
       : undefined;
   return (
     <>
-      {/* plane 3 — the finding card rides the window's top-right, above it
-          (desktop only; at mobile one card — plane 2 below — carries the
-          fold). Reference shadow grammar: cut-line ring + 18/40 drop. */}
+      {/* plane 3 — the finding card rides the window's top-right, DOCKED
+          off the corner (v3 — the audit's last desktop note: it floated
+          over the frame and clipped the queue beneath). Desktop only.
+          Reference shadow grammar: cut-line ring + 18/40 drop. */}
       <div
         aria-hidden="true"
-        className="absolute right-[30px] top-[-44px] z-20 hidden xl:block w-[270px] rounded-[4px] border border-[#26262b] bg-[#0a0a0c] backdrop-blur-sm p-4 shadow-[0_0_0_2px_rgba(241,241,243,0.05),0_18px_40px_-8px_rgba(0,0,0,0.38)]"
+        className="absolute right-[-28px] top-[-40px] z-20 hidden xl:block w-[270px] rounded-[4px] border border-[#26262b] bg-[#0a0a0c] backdrop-blur-sm p-4 shadow-[0_0_0_2px_rgba(241,241,243,0.05),0_18px_40px_-8px_rgba(0,0,0,0.38)]"
         style={bob(0)}
       >
         <div className="flex items-start gap-3.5">
@@ -116,37 +106,21 @@ export function HeroCards() {
         </div>
       </div>
 
-      {/* plane 2 — the open-findings card. Chantier 142 (B2-02): it stays
-          on the fold at EVERY viewport — at mobile it rides the glimpse
-          strip's right edge (the reference keeps floating planes at 390);
-          at xl it hangs off the window's left edge. Canon data: 02 open,
-          12 closed in 30 days. */}
-      <div
-        aria-hidden="true"
-        className="absolute z-20 right-[10px] -top-[30px] w-[186px] xl:right-auto xl:left-[-46px] xl:top-[70px] xl:w-[218px] rounded-[4px] border border-[#26262b] bg-[#0a0a0c] backdrop-blur-sm p-4 shadow-[0_0_0_2px_rgba(241,241,243,0.05),0_18px_40px_-8px_rgba(0,0,0,0.38)]"
-        style={bob(2.6)}
-      >
-        <p className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-[#a1a1aa]">
-          Open findings
-        </p>
-        <p className="mt-1.5 flex items-baseline gap-2">
-          <span className="text-[1.75rem] leading-none font-medium text-[#f1f1f3] font-[var(--font-display)]">02</span>
-          <span className="font-mono text-[0.625rem] text-[#7dcaa1]">↓ 12 · 30 days</span>
-        </p>
-        <div className="mt-3">
-          <SeverityBar />
-        </div>
-        <p className="mt-2.5 font-mono text-[0.5625rem] text-[#71717a] leading-relaxed">
-          Ranked by reach, not by count
-        </p>
-      </div>
+      {/* plane 2 — chantier 180 v2: the open-findings card is RETIRED at
+          every viewport. The audit caught it colliding with the window's
+          Meridian sidebar (half-obscured labels read as collision, not
+          composition); the console itself already carries the 02-open
+          queue, so the third floating card was redundant. Two floating
+          objects remain: the 9.1 badge docked top-left, the IDOR card
+          top-right — the audit's own "keep the scorecard" ruling. */}
 
       {/* plane 1 — the score badge (the 9.1 critical — the engagement's
-          other open finding, cohering with the console queue), riding the
-          window's top-left corner */}
+          other open finding, cohering with the console queue). Chantier 180
+          v2: DOCKED to the window's top-left corner (it floated mid-dead-
+          space before; the audit asked it to dock to the dashboard edge). */}
       <div
         aria-hidden="true"
-        className="absolute left-[2%] -top-[38px] z-20 hidden lg:block rounded-[4px] border border-[#26262b] bg-[#0a0a0c] px-4 py-2.5 shadow-[0_0_0_2px_rgba(241,241,243,0.05),0_18px_40px_-8px_rgba(0,0,0,0.38)]"
+        className="absolute left-[-30px] -top-[34px] z-20 hidden lg:block rounded-[4px] border border-[#26262b] bg-[#0a0a0c] px-4 py-2.5 shadow-[0_0_0_2px_rgba(241,241,243,0.05),0_18px_40px_-8px_rgba(0,0,0,0.38)]"
         style={bobSlow(1.4)}
       >
         <div className="flex items-center gap-3">
@@ -175,23 +149,10 @@ export function HeroCards() {
         <PolygonCluster />
       </div>
 
-      {/* the flanking micro-chips at the headline midline — the reference's
-          two narrow mono chips riding the display's sides (micro-elevation
-          shadows, desktop only) */}
-      <div
-        aria-hidden="true"
-        className="absolute -top-[300px] left-[7%] z-20 hidden xl:block rounded-[3px] border border-[#26262b] bg-[#0a0a0c]/90 px-2.5 py-2 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-[#a1a1aa] shadow-[0_1px_2px_-1px_rgba(0,0,0,0.4),0_1px_1px_rgba(0,0,0,0.16)]"
-        style={bobSlow(0.8)}
-      >
-        <span className="text-[#7dcaa1]">●</span> agent · live
-      </div>
-      <div
-        aria-hidden="true"
-        className="absolute -top-[260px] right-[7%] z-20 hidden xl:block rounded-[3px] border border-[#26262b] bg-[#0a0a0c]/90 px-2.5 py-2 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-[#a1a1aa] shadow-[0_1px_2px_-1px_rgba(0,0,0,0.4),0_1px_1px_rgba(0,0,0,0.16)]"
-        style={bobSlow(5.2)}
-      >
-        authz · probing
-      </div>
+      {/* chantier 180 (A3): the flanking micro-chips ("agent · live",
+          "authz · probing") are retired — the audit counted five floating
+          objects in one fold and asked for two. The badge above the
+          headline already says the agents are live. */}
     </>
   );
 }

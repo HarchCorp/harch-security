@@ -26,6 +26,52 @@ export const metadata: Metadata = {
   alternates: { canonical: "/products" },
 };
 
+/* ------------------------------------------------------ ways index -- */
+
+/* chantier 180 (C1) — the platform surface AT the fold: the audit's
+   verdict on the hub was "promises four modules, shows none" with a
+   300px dead texture zone below the CTAs. The four ways now stand in
+   the hero itself — numbered, hairline-divided, each door opening the
+   product page. */
+const WAY_INDEX = [
+  { n: "01", title: "Black-box pentest", clause: "the running app", href: "/products/black-box-pentest" },
+  { n: "02", title: "White-box analysis", clause: "the source", href: "/products/white-box-pentest" },
+  { n: "03", title: "Continuous code review", clause: "each merge", href: "/products/pr-review" },
+  { n: "04", title: "Cloud attack paths", clause: "the cloud underneath", href: "/products/cloud-security" },
+];
+
+function WaysIndex() {
+  return (
+    <div className="mx-auto w-full max-w-4xl grid grid-cols-2 lg:grid-cols-4 gap-px border border-nline bg-nline">
+      {WAY_INDEX.map((w) => (
+        <Link
+          key={w.n}
+          href={w.href}
+          className="group flex min-h-[96px] flex-col justify-between gap-2 bg-night p-4 transition-colors hover:bg-night-2"
+        >
+          <span className="flex items-center justify-between">
+            <span className="font-mono text-[0.625rem] tracking-[0.14em] text-cream-3 transition-colors group-hover:text-cream">
+              {w.n}
+            </span>
+            {/* v2 — the arrow rests at 40% so the cell reads as a door even
+                in a static frame (the audit: "are they links? nothing
+                signals it"), full on hover */}
+            <ArrowRight className="h-3.5 w-3.5 text-cream-3 opacity-40 transition-all group-hover:translate-x-0.5 group-hover:text-cream group-hover:opacity-100" />
+          </span>
+          <span>
+            <span className="block font-display text-[0.9375rem] leading-snug text-cream">
+              {w.title}
+            </span>
+            <span className="mt-1 block font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-cream-3">
+              {w.clause}
+            </span>
+          </span>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
 /* ------------------------------------------------------------- guides -- */
 
 const GUIDES = [
@@ -125,12 +171,14 @@ export default function PlatformPage() {
       <PageHero
         title="One platform."
         titleAccent="Four ways in."
-        sub="Connect a URL, a repository or a cloud account. Harch is being built to attack what you ship, chain what it finds into paths, and land every result in one queue — proof attached."
+        sub="Connect a URL, a repository or a cloud account. Harch is being built to attack what you ship, chain findings into paths, and land every result in one queue — proof attached."
         status={{
           tone: "neutral",
           label: "Pre-pilot — cohort 01 opens early 2027",
           note: "Being built — the status page tracks what exists today.",
         }}
+        bottom="tight"
+        below={<WaysIndex />}
         ctas={
           <>
             <Btn href="/demo" dots>Request access</Btn>

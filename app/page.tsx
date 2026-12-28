@@ -22,19 +22,22 @@ export default function Home() {
       {/* night exits into the light field (normal: solid flush below hero) */}
       <PixelBand brick="var(--color-night)" ground="var(--color-paper-2)" />
       <Statement />
-      {/* night arrives from below (flip): the solid rides the bottom */}
-      <PixelBand brick="var(--color-night)" ground="var(--color-paper-2)" flip />
+      {/* night arrives from below (flip): the solid rides the bottom —
+          chantier 180 (B2): the interior seams fall to the 64px page
+          divider so the dither stays a signature, not the only sentence */}
+      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper-2)" flip />
       <KillChain />
-      <PixelBand brick="var(--color-night)" ground="var(--color-paper-2)" />
+      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper-2)" />
       <RunsSection />
-      <PixelBand brick="var(--color-night)" ground="var(--color-paper-2)" flip />
+      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper-2)" flip />
       <LabNotes />
-      {/* night arrives from below (flip): the solid rides the bottom */}
-      <PixelBand brick="var(--color-night)" ground="var(--color-paper-2)" flip />
+      {/* night arrives from below (flip): the solid rides the bottom —
+          64px interior divider (chantier 180 B2) */}
+      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper-2)" flip />
       {/* chantier 160 — the same-bar band joins the home: the three objects,
           settled, the reference's own placement after the lab notes */}
       <TrustBar />
-      <PixelBand brick="var(--color-night)" ground="var(--color-paper)" />
+      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper)" />
       <AboutBand />
       {/* the accent announces itself — the reference's saturated blue grows
           up through the paper seam; Harch's accent is the action-ink, so the

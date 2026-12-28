@@ -1,4 +1,4 @@
-import { HeroPair, Signal } from "@/components/ui";
+import { Signal, ArrowRight } from "@/components/ui";
 import Link from "next/link";
 import { Corners } from "@/components/fx/corners";
 import { ConsoleApp } from "@/components/mocks/console-app";
@@ -34,18 +34,23 @@ export function Hero() {
       {/* plane 1 — the living field — drifting halftone waves + the travelling beam */}
       <PixelField variant="hero" beamDeg={30} />
       {/* plane 2 — the tone plane: the reference's texture layer as a
-          quiet dot grid, night-adapted (cream at 4%) */}
+          quiet dot grid, night-adapted (cream at 4%). Chantier 180 v3 (D8):
+          the mask no longer goes solid where the text sits — the audit
+          caught dots perforating the display and subhead at every size.
+          The grid now breathes at the hero's top and bottom edges and
+          thins to 35% across the reading band (30–62%), and below sm the
+          whole plane dims to 45%. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 max-sm:opacity-45"
         style={{
           backgroundImage:
             "radial-gradient(rgba(241,241,243,0.045) 1px, transparent 1.1px)",
           backgroundSize: "26px 26px",
           maskImage:
-            "linear-gradient(180deg, transparent 8%, black 30%, black 62%, transparent 88%)",
+            "linear-gradient(180deg, transparent 6%, black 20%, rgba(0,0,0,0.35) 38%, rgba(0,0,0,0.35) 58%, black 76%, transparent 94%)",
           WebkitMaskImage:
-            "linear-gradient(180deg, transparent 8%, black 30%, black 62%, transparent 88%)",
+            "linear-gradient(180deg, transparent 6%, black 20%, rgba(0,0,0,0.35) 38%, rgba(0,0,0,0.35) 58%, black 76%, transparent 94%)",
         }}
       />
       {/* plane 3 — the ray sheen: the directional tonal band along the
@@ -79,6 +84,20 @@ export function Hero() {
             "radial-gradient(1200px 640px at 50% 30%, transparent 55%, rgba(10,11,14,0.42) 100%)",
         }}
       />
+      {/* chantier 180 v3 (D8) — the text pool: a single dark scrim behind
+          the whole text zone (badge → CTA row), at every viewport. v3: the
+          pool deepens (0.5 → 0.62) and widens down to 78% of the section so
+          the CTA row lands on ink too — the audit found dots densest
+          exactly behind the subcopy and the pill row at 390. Sits at z-[1],
+          under the z-[2] content, above the dither planes. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-[78%]"
+        style={{
+          background:
+            "radial-gradient(720px 520px at 50% 34%, rgba(10,11,14,0.62), transparent 74%)",
+        }}
+      />
       <div className="container-h relative z-[2] pt-14 lg:pt-20 pb-8 lg:pb-12 text-center">
         {/* the badge — the reference's trust-badge grammar: bracket-framed
             chip + sentence */}
@@ -93,35 +112,50 @@ export function Hero() {
           </p>
         </div>
 
-        {/* the headline — the two-line grammar at 64px: the second line
-            ("the way an attacker would.") measures 778px in Space Grotesk,
-            so the measure must hold it on ONE line. A1-10's 620px reference
-            posture is a font-metrics difference (their face is narrower);
-            the 640px cap the director tried wrapped the grammar to three
-            lines — reverted with the ruling recorded. text-balance stays
-            off: the breaks are authored. */}
-        <h1 className="display-1 !text-[clamp(2.375rem,4.45vw,4rem)] !tracking-[-0.0281em] !leading-[1.094] mx-auto max-w-[50rem]">
+        {/* the headline — chantier 180 (A1): the display grows to 72px and
+            the second line carries real ink (#e4e6ec, weight 500) — the
+            audit's verdict was that the muted #dcdfe4/400 half dissolved
+            into the dither and the two lines read near-equal. The measure
+            widens to 57rem: "the way an attacker would." measured 778px
+            at 64px in Space Grotesk; at 72px it needs ~875px on ONE line
+            (the breaks stay authored; text-balance stays off). */}
+        <h1 className="display-1 !text-[clamp(2.5rem,5vw,4.5rem)] !tracking-[-0.0281em] !leading-[1.094] mx-auto max-w-[57rem]">
           <span className="block h-rise text-cream !font-medium" style={{ "--d": "120ms" } as React.CSSProperties}>
             Prove your security
           </span>
-          <span className="block h-rise !font-normal text-[#dcdfe4]" style={{ "--d": "220ms" } as React.CSSProperties}>
+          <span className="block h-rise !font-medium text-[#e4e6ec]" style={{ "--d": "220ms" } as React.CSSProperties}>
             the way an attacker would.
           </span>
         </h1>
 
         <p
-          className="mt-5 mx-auto max-w-[32rem] text-[1rem] leading-[1.65] text-[#b9bcc4] h-rise"
+          className="mt-5 mx-auto max-w-[34rem] text-[1.0625rem] leading-[1.65] text-[#d4d7de] h-rise"
           style={{ "--d": "320ms" } as React.CSSProperties}
         >
           Autonomous offensive agents attack your apps, APIs, code and cloud like
           a real adversary — and prove every finding with evidence&nbsp;you&nbsp;can&nbsp;replay.
         </p>
 
+        {/* chantier 180 (A4): the CTA hierarchy — one filled primary per
+            screen; the outlined console pill stays desktop-side, mobile
+            gets it as a quiet kicker link (the audit caught two equal
+            pills fighting at 390). */}
         <div
-          className="mt-7 flex flex-wrap justify-center gap-3 h-rise"
+          className="mt-7 flex flex-wrap items-center justify-center gap-3 h-rise"
           style={{ "--d": "420ms" } as React.CSSProperties}
         >
-          <HeroPair primary="Request access" secondary="Enter the console" secondaryHref="/products" />
+          <Link href="/demo" className="btn-hero btn-hero-fill">
+            Request access
+          </Link>
+          <Link href="/products" className="btn-hero btn-hero-line hidden sm:inline-flex">
+            Enter the console
+          </Link>
+          <Link
+            href="/products"
+            className="sm:hidden kicker text-cream-2 hover:text-cream inline-flex items-center gap-2 transition-colors"
+          >
+            Enter the console <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
       </div>
 
@@ -136,21 +170,19 @@ export function Hero() {
         <div className="relative mx-auto w-[calc(100vw-100px)] max-w-[1500px]">
           {/* the glimpse strip — the mock's opening region, cropped with a
               fade, so the fold reads as a window on a bigger machine */}
-          <div className="relative overflow-hidden rounded-[5px] border border-white/10 shadow-[0_40px_80px_-32px_rgba(0,0,0,0.45)] h-[216px] sm:h-[252px] md:h-[300px] lg:h-auto">
+          <div className="relative overflow-hidden rounded-[5px] border border-white/10 shadow-[0_40px_80px_-32px_rgba(0,0,0,0.45)] h-[210px] sm:h-[252px] md:h-[300px] lg:h-auto">
             <ConsoleApp hero />
-            {/* the console bridge — the mock says “the product you can almost
-                touch”; this chip is the door into the thing itself */}
-            <Link
-              href="/products"
-              className="absolute right-3 top-3 z-10 flex items-center gap-2 rounded-[3px] border border-white/15 bg-night/85 px-2.5 py-1.5 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-cream-2 backdrop-blur-sm transition-colors hover:border-white/40 hover:text-cream"
-            >
-              <i className="h-1.5 w-1.5 rounded-full bg-ok-n" aria-hidden="true" />
-              open the real console ↗
-            </Link>
-            {/* the bottom fade closes the glimpse below lg only */}
+            {/* chantier 180 (A2): the console-bridge chip is gone — it
+                duplicated the “Enter the console” CTA ten pixels above
+                and the audit counted five floating objects in one fold. */}
+            {/* the bottom fade closes the glimpse below lg only — v3: the
+                strip now ends right after the findings header (the tracker
+                banner is hidden below lg), so the crop reads as a window
+                on the run, not a mid-sentence cut (the audit called the
+                old cut "unfinished") */}
             <div
               aria-hidden="true"
-              className="lg:hidden pointer-events-none absolute inset-x-0 bottom-0 h-[104px] bg-gradient-to-b from-transparent via-night/85 to-night"
+              className="lg:hidden pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent via-night/70 to-night"
             />
           </div>
           <HeroCards />

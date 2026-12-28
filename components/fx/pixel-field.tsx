@@ -22,6 +22,12 @@ type Props = {
   beamDeg?: number;
   /** dot color — light ink on night fields, dark ink on the light band */
   ink?: string;
+  /** chantier 180 v2 — the faint code-glyph fragments. On hero pages
+      whose field is exposed (the stack hubs), the audit read them as
+      "illegible ghosted labels / broken rendering" — pass false to
+      keep the field pure. The home keeps its sprinkle (it sits behind
+      the dense console, never flagged). */
+  glyphs?: boolean;
 };
 
 /* the alpha LUT — alphas quantized to 0.02 steps, one fillStyle string per
@@ -37,7 +43,7 @@ function buildLut(r: number, g: number, b: number): string[] {
   return lut;
 }
 
-export function PixelField({ variant = "hero", className = "", beamDeg = 24, ink = "#f1f1f3" }: Props) {
+export function PixelField({ variant = "hero", className = "", beamDeg = 24, ink = "#f1f1f3", glyphs = true }: Props) {
   const ref = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -164,8 +170,8 @@ export function PixelField({ variant = "hero", className = "", beamDeg = 24, ink
 
       /* the glyph sprinkle — faint mono fragments riding the lower-left
          field, the reference's scattered code-glyph texture */
-      if (variant === "hero" && W > 700) {
-        const glyphs: [string, number, number][] = [
+      if (variant === "hero" && glyphs && W > 700) {
+        const FRAGMENTS: [string, number, number][] = [
           ["GET /api/v1", 0.08, 0.72],
           ["</>", 0.16, 0.86],
           ["PR #482", 0.05, 0.9],
@@ -175,7 +181,7 @@ export function PixelField({ variant = "hero", className = "", beamDeg = 24, ink
         ];
         ctx.font = "10px ui-monospace, monospace";
         ctx.fillStyle = `rgba(${inkR},${inkG},${inkB},0.16)`;
-        for (const [txt, fx, fy] of glyphs) {
+        for (const [txt, fx, fy] of FRAGMENTS) {
           const gx = fx * W + Math.sin(time * 0.14 + fy * 8) * 5;
           const gy = fy * H + Math.cos(time * 0.1 + fx * 8) * 4;
           ctx.fillText(txt, gx, gy);

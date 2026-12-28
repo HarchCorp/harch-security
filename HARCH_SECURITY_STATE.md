@@ -1,5 +1,52 @@
 # HARCH_SECURITY_STATE.md
 
+## Status — 2026-12-28: CHANTIER 180 — LA FOLD, COMPOSÉE
+
+**Mandat** : le reset visuel — « go big or nothing ». L'exécution, pas le
+cosmétique : la qualité d'expérience réelle arbitrée par boucle VLM
+avant/après, la référence concurrente comme étalon, jamais copiée.
+
+**Le constat d'ouverture** (VLM, captures 1440/390) : hero desktop 6,5/10 —
+cinq objets flottants, fenêtre coupée par accident, ligne 2 du display
+dissoute, « rien n'est grand, rien n'est petit » ; le défilement lu comme
+« collaged screens, not one composed scroll » ; hero mobile 6,5/10 — les
+points traversent l'affiche, une carte coupée à mi-élément, deux pilules
+égales ; hub /products — premium 7, information design **4/10** (« promet
+quatre modules, n'en montre aucun »).
+
+**Livré** : le hero à un anchor (display 72 px, ligne 2 encre réelle, deux
+cartes amarrées aux coins — le badge 9.1 et la carte IDOR — la carte
+« open findings », les micro-chips et le chip pont retirés) ; la piscine de
+lecture (le plan pointé s'amincit sur la bande de texte, vraie piscine
+sombre derrière badge → CTA, les stack heroes dotés) ; le hub /products
+doté de ses quatre portes dans le hero (index 01–04, flèche au repos, les
+300 px de texture morte fermés, copie nav unifiée « Request access »,
+fragments fantômes retirés du champ) ; la couture rendue système (diviseurs
+64 px à l'intérieur, 160 px aux arrivées majeures ; le journal du run
+planché à 0,55 d'opacité — la « bouillie grise » des deux audits).
+
+**QA** : tsc 0 · build 56/56 · ronde 17 routes 17 × 200, zéro erreur
+console · 390 px : scrollWidth 390 exact sur / et /products · VLM la
+boucle complète : hero desktop **9/10** (« clear to 9, one docking
+refinement from 10 »), hero mobile **8,5/10** (les quatre échecs racine
+FIXÉS), défilement complet **8/10** — « reads as a top-tier B2B security
+site, closer to Snyk/Wiz caliber » —, hub /products premium **8,5** ·
+information design **8/10** (« shippable »). Captures avant/après dans
+`qa/chantier180/captures/`, le détail pièce par pièce dans
+`qa/chantier180/rapport.md`.
+
+**Le piège consigné** : un `next start` orphelin (kill du wrapper npx ≠ kill
+du serveur — la leçon du 176, retombée dedans) servait l'ANCIEN build dont
+le chunk CSS avait été supprimé par le rebuild : page non stylée,
+« débordement » 5 288 px fantôme. Tuer par PID, vérifier le chunk CSS 200
+avant toute mesure.
+
+**Micro-dettes ouvertes** (prochain chantier) : la piscine du hub +1 cran
+sous « a repository » ; contraste du bouton « Platform status » au bord de
+la piscine ; la « dead zone » du walk sticky de l'operating loop
+(~50–60 % du défilement) ; les cartes TrustBar à marges inégales (~80 %) ;
+les colonnes sitemap inégales du footer.
+
 ## Status — 2026-12-28: CHANTIER 176 — L'ARTICLE QUE LE RAPPORT ATTENDAIT
 
 **Mandat** : continuer le travail le plus impactant, sans attendre. Après le

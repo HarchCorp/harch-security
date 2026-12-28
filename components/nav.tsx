@@ -383,7 +383,7 @@ export function Navbar() {
               href="/demo"
               className="btn btn-primary btn-notch hidden sm:inline-flex !py-2.5 !px-4 !text-[0.75rem] group/mega"
             >
-              <Scramble text="Book a demo" trigger="view" duration={420} />
+              <Scramble text="Request access" trigger="view" duration={420} />
               <span className="btn-arrow" aria-hidden="true">→</span>
             </Link>
             {/* mobile toggle — the 44px touch floor */}
@@ -486,7 +486,7 @@ export function Navbar() {
 
           <div className="pt-6 flex flex-col gap-3">
             <Link href="/demo" className="btn btn-primary justify-center">
-              Book a demo <span className="btn-arrow" aria-hidden="true">→</span>
+              Request access <span className="btn-arrow" aria-hidden="true">→</span>
             </Link>
             <Link href="/blog/the-offensive-turn" className="btn btn-ghost justify-center">
               Read the letter

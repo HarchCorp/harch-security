@@ -433,7 +433,10 @@ export function RunsSection() {
             Security that happens once a year is a ritual. Security that happens on every change
             is a habit — and habits are what keep doors closed.
           </p>
-          <p className="mt-6">
+          {/* chantier 180 v3 (B3): the two links read as one authored
+              pair, not two loose paragraphs drifting in the pale field
+              (full-page audit, weak moment #2) */}
+          <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-2.5">
             <a
               href="/demo"
               className="group inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink hover:text-acid-2 transition-colors"
@@ -441,8 +444,6 @@ export function RunsSection() {
               Read one run, the whole record
               <ArrowRight className="transition-transform group-hover:translate-x-0.5" />
             </a>
-          </p>
-          <p className="mt-3">
             <a
               href="/demo"
               className="group inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink hover:text-acid-2 transition-colors"
@@ -450,7 +451,7 @@ export function RunsSection() {
               Work the same engagement from the customer&rsquo;s side
               <ArrowRight className="transition-transform group-hover:translate-x-0.5" />
             </a>
-          </p>
+          </div>
         </Reveal>
 
         {/* ------------------------------------------ the desktop walk --

@@ -21,10 +21,12 @@ export function PageHero({
   status,
   aside,
   visual,
+  below,
   paired = false,
   heroTone = "night",
   scale = "xl",
   layout = "stack",
+  bottom = "air",
 }: {
   kicker?: string;
   title: string;
@@ -38,7 +40,10 @@ export function PageHero({
   aside?: ReactNode;
   /** optional hero mock rendered under the CTA row, cropped at the fold */
   visual?: ReactNode;
-  /** chantier 133 — solutions subpage heroes use the light compact scale */
+  /** chantier 180 — an index strip rendered under the CTA row (the
+      products hub's fold now shows the platform surface itself) */
+  below?: ReactNode;
+  /** chantier 135 — solutions subpage heroes use the light compact scale */
   paired?: boolean;
   /** chantier 135 — per-page hero tone, matching the reference page-by-page */
   heroTone?: "night" | "light";
@@ -47,6 +52,9 @@ export function PageHero({
   /** chantier 135 r2 — asymmetric split hero (white-box / cloud grammar:
       left headline column, window below-right bleeding off the right edge) */
   layout?: "stack" | "split";
+  /** chantier 180 — "air" keeps the measured 300/380px field below the
+      CTAs; "tight" closes it when the page carries no window mock */
+  bottom?: "air" | "tight";
 }) {
   if (visual && layout === "split") {
     /* The asymmetric hero — measured on the reference's white-box and
@@ -374,7 +382,10 @@ export function PageHero({
     >
       {/* the living field — the animated halftone mosaic, gathering dense
           toward the lower left exactly as the reference's field page does */}
-      {!lightStd && <PixelField variant="hero" beamDeg={24} />}
+      {/* chantier 180 v2 — glyphs off on the exposed stack-hero fields: the
+          audit read the faint code fragments as "illegible ghosted labels,
+          broken rendering" on the hubs where the field is the whole hero */}
+      {!lightStd && <PixelField variant="hero" beamDeg={24} glyphs={false} />}
       {!lightStd && (
         <div
           aria-hidden="true"
@@ -396,7 +407,25 @@ export function PageHero({
           }}
         />
       )}
-      <div className="container-h relative pt-12 lg:pt-16 pb-[300px] lg:pb-[380px] text-center">
+      {/* chantier 180 v3 (D8) — the stack-hero text pool: the hub audits
+          caught the subhead and the pre-pilot badge sinking into the dot
+          field. A dark pool behind the whole text column (kicker → CTAs)
+          restores the reading surface on the night stack heroes. v4: the
+          pool deepens to 0.66 — the 0.55 pass still let the canvas dots
+          punch through the subhead glyphs. */}
+      {!lightStd && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-[85%]"
+          style={{
+            background:
+              "radial-gradient(800px 520px at 50% 38%, rgba(10,11,14,0.66), transparent 74%)",
+          }}
+        />
+      )}
+      <div className={`container-h relative z-[2] pt-12 lg:pt-16 text-center ${
+        bottom === "tight" ? "pb-[120px] lg:pb-[150px]" : "pb-[300px] lg:pb-[380px]"
+      }`}>
         {kicker && (
           <Reveal>
             <p className="kicker mb-6">{kicker}</p>
@@ -414,7 +443,7 @@ export function PageHero({
           </h1>
         </Reveal>
         <Reveal delay={140}>
-          <p className={`mt-6 text-[1.0625rem] leading-[1.65] ${lightStd ? "text-ink-2" : "text-cream-2"} max-w-[40rem] mx-auto`}>{sub}</p>
+          <p className={`mt-6 text-[1.0625rem] leading-[1.65] ${lightStd ? "text-ink-2" : "text-[#d4d7de]"} max-w-[40rem] mx-auto`}>{sub}</p>
         </Reveal>
         {status && (
           <Reveal delay={200}>
@@ -427,6 +456,11 @@ export function PageHero({
         {ctas && (
           <Reveal delay={220}>
             <div className="mt-8 flex flex-wrap justify-center gap-4">{ctas}</div>
+          </Reveal>
+        )}
+        {below && (
+          <Reveal delay={280}>
+            <div className="mt-12 text-left">{below}</div>
           </Reveal>
         )}
       </div>

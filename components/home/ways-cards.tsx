@@ -177,8 +177,8 @@ function BlackBoxArt() {
       <polygon points="192,96 304,152 192,208 80,152" fill="url(#bb-top)" />
       <polygon points="80,152 192,208 192,320 80,264" fill="url(#bb-left)" />
       <polygon points="192,208 304,152 304,264 192,320" fill="url(#bb-right)" />
-      <Dither id="bb-t" points="192,96 304,152 192,208 80,152" level={0.28} opacity={0.18} />
-      <Dither id="bb-r" points="192,208 304,152 304,264 192,320" level={0.8} opacity={0.22} />
+      <Dither id="bb-t" points="192,96 304,152 192,208 80,152" level={0.28} opacity={0.32} />
+      <Dither id="bb-r" points="192,208 304,152 304,264 192,320" level={0.8} opacity={0.36} />
       {/* the outlines */}
       <polygon points="192,96 304,152 192,208 80,152" fill="none" stroke="var(--color-ink)" strokeWidth="2" opacity=".5" />
       <polygon points="80,152 192,208 192,320 80,264" fill="none" stroke="var(--color-ink)" strokeWidth="2" opacity=".5" />
@@ -311,7 +311,7 @@ function WhiteBoxArt() {
             <polygon points={`192,${s.y + 48} 288,${s.y} 288,${s.y + th} 192,${s.y + 48 + th}`} fill={s.skirt2} />
             {/* the top face */}
             <polygon points={`96,${s.y} 192,${s.y + 48} 288,${s.y} 192,${s.y - 48}`} fill={s.tone} />
-            <Dither id={`wb-${i}`} points={`96,${s.y} 192,${s.y + 48} 288,${s.y} 192,${s.y - 48}`} level={s.dither} opacity={0.24} />
+            <Dither id={`wb-${i}`} points={`96,${s.y} 192,${s.y + 48} 288,${s.y} 192,${s.y - 48}`} level={s.dither} opacity={0.38} />
             <polygon points={`96,${s.y} 192,${s.y + 48} 288,${s.y} 192,${s.y - 48}`} fill="none" stroke="var(--color-ink)" strokeWidth="1.5" opacity=".6" />
             {/* the code ticks — short reading lines riding each level */}
             {[0, 1, 2].map((k) => {
