@@ -243,7 +243,7 @@ export default function DefendPage() {
         }}
         ctas={
           <HeroPair
-            primary="Book a demo"
+            primary="Request access"
             primaryHref="/demo"
             secondary="See the attack side"
             secondaryHref="/attack"
@@ -406,7 +406,7 @@ export default function DefendPage() {
       <ClosingCta
         title="Watch the agents arrive."
         accent="Then decide what they see."
-        sub="Defend is in design, ahead of cohort 01. Book a demo and we will walk you through both sides of the house — the attack agents in the lab, and the gateway on the drawing board."
+        sub="Defend is in design, ahead of cohort 01. Request access and we will walk you through both sides of the house — the attack agents in the lab, and the gateway on the drawing board."
         secondary={{ label: "See the attack side", href: "/attack" }}
       />
     </>

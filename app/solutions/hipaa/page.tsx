@@ -320,7 +320,7 @@ export default function HipaaPage() {
       <ClosingCta
         title="Walk into the evaluation with evidence."
         sub="Tell us which systems hold ePHI and where they run. Cohort 01 opens early 2027 — the first evidence packages are assembled with founding-team attention."
-        secondary={{ label: "Book a demo", href: "/demo" }}
+        secondary={{ label: "Read the sample report", href: "/products/pentest" }}
       />
     </>
   );

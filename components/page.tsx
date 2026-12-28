@@ -638,7 +638,7 @@ export function ClosingCta({
           </h2>
           {sub && <p className="mt-5 text-body muted-2 max-w-xl mx-auto">{sub}</p>}
           <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Btn href="/demo" dots>Book a demo</Btn>
+            <Btn href="/demo" dots>Request access</Btn>
             <Btn href={secondary?.href ?? "/how-it-works"} variant="ghost">{secondary?.label ?? "How it works"}</Btn>
           </div>
           <p className="mt-8 font-mono text-[0.625rem] tracking-[0.12em] uppercase text-cream-3">

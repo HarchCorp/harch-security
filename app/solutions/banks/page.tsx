@@ -338,7 +338,7 @@ export default function BanksPage() {
       <ClosingCta
         title="Meet the examiner with evidence in hand."
         sub="Tell us about the estate behind the evidence list — accounts, clouds, and the payment path that matters most. The conversation starts now; cohort 01 opens early 2027."
-        secondary={{ label: "Book a demo", href: "/demo" }}
+        secondary={{ label: "Read the sample report", href: "/products/pentest" }}
       />
     </>
   );

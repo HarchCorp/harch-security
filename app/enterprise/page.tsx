@@ -265,7 +265,7 @@ export default function EnterprisePage() {
           note: "multi-account engagements follow cohort 01, opening early 2027",
         }}
         ctas={
-          <HeroPair primary="Book a demo" primaryHref="/demo" secondary="Compare the ways" secondaryHref="/compare" />
+          <HeroPair primary="Request access" primaryHref="/demo" secondary="Compare the ways" secondaryHref="/compare" />
         }
         visual={<EstateMap />}
       />
@@ -374,7 +374,7 @@ export default function EnterprisePage() {
         title="Draw the estate again."
         accent="One graph. Every account. Proof attached."
         sub="Tell us how many accounts, clouds and acquisitions deep you are. The conversation starts with one account, one written scope — and a map you can argue with."
-        secondary={{ label: "Book a demo", href: "/demo" }}
+        secondary={{ label: "Read the sample report", href: "/products/pentest" }}
       />
     </>
   );

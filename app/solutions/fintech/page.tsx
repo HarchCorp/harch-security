@@ -278,7 +278,7 @@ export default function FintechPage() {
       <ClosingCta
         title="Know a transfer only moves its owner's money."
         sub="Point the run at the flows that move money. Cohort 01 opens early 2027 — the replay pair is ready before your next diligence call asks for it."
-        secondary={{ label: "Book a demo", href: "/demo" }}
+        secondary={{ label: "Read the sample report", href: "/products/pentest" }}
       />
     </>
   );

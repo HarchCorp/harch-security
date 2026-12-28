@@ -85,8 +85,7 @@ export const FOOTER_TREE: { dir: string; leaves: NavLeaf[] }[] = [
   {
     dir: "GET STARTED/",
     leaves: [
-      { label: "Start free trial", href: "/demo", note: "pilot" },
-      { label: "Book a demo", href: "/demo" },
+      { label: "Request access", href: "/demo", note: "pilot cohort 01" },
       { label: "Sign in", href: "/demo", note: "console in pilot build" },
     ],
   },

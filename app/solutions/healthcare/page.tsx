@@ -292,7 +292,7 @@ export default function HealthcarePage() {
       <ClosingCta
         title="Know which paths reach patient records."
         sub="Tell us about the portal, the services behind it, and the analytics copy. Cohort 01 opens early 2027 — the first maps are drawn with founding-team attention."
-        secondary={{ label: "Book a demo", href: "/demo" }}
+        secondary={{ label: "Read the sample report", href: "/products/pentest" }}
       />
     </>
   );

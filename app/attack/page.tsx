@@ -112,7 +112,7 @@ const FAQ = [
   },
   {
     q: "How do we start?",
-    a: "Book a demo and tell us about the application — a URL, a repository, a cloud account. If it is a fit for cohort 01, the first runs start within days of the scope being signed, and every finding lands with its proof attached.",
+    a: "Request access and tell us about the application — a URL, a repository, a cloud account. If it is a fit for cohort 01, the first runs start within days of the scope being signed, and every finding lands with its proof attached.",
   },
 ];
 
@@ -139,7 +139,7 @@ export default function AttackPage() {
         }}
         ctas={
           <HeroPair
-            primary="Book a demo"
+            primary="Request access"
             primaryHref="/demo"
             secondary="How it works"
             secondaryHref="/how-it-works"
@@ -243,7 +243,7 @@ export default function AttackPage() {
       <ClosingCta
         title="See what an attacker would reach."
         accent="Then cut the chain."
-        sub="Book a demo and point Harch at something you own. If it is a fit for cohort 01, the first findings land with their proof attached."
+        sub="Request access and point Harch at something you own. If it is a fit for cohort 01, the first findings land with their proof attached."
         secondary={{ label: "How it works", href: "/how-it-works" }}
       />
     </>

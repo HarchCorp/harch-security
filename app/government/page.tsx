@@ -185,7 +185,7 @@ export default function GovernmentPage() {
           note: "no government customers and no FedRAMP today — stated plainly below",
         }}
         ctas={
-          <HeroPair primary="Book a demo" primaryHref="/demo" secondary="How it works" secondaryHref="/how-it-works" />
+          <HeroPair primary="Request access" primaryHref="/demo" secondary="How it works" secondaryHref="/how-it-works" />
         }
       />
 
@@ -276,7 +276,7 @@ export default function GovernmentPage() {
         title="Bring us one service."
         accent="We'll walk through it."
         sub="One portal, one written scope, one run your security team can watch end to end. Pilot cohort 01 opens early 2027 — engagements are scoped directly with the founder."
-        secondary={{ label: "Book a demo", href: "/demo" }}
+        secondary={{ label: "Read the sample report", href: "/products/pentest" }}
       />
     </>
   );
