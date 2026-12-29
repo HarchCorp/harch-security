@@ -28,13 +28,17 @@ const SOLUTIONS = [
     text: "The security questionnaire arrives with the deal attached — and nobody on the team owns it. Harch is being built so a team of ten answers with continuous, reproduced findings instead of a rushed annual audit.",
   },
   {
-    href: "/solutions",
+    /* self-referential href fixed (chantier 191-a): the security-teams
+       situation lives on the platform hub — continuous coverage, four ways in */
+    href: "/products",
     kicker: "For security teams",
     title: "An always-on red team, not a longer queue.",
     text: "You already know the open-finding count is a bad metric. Harch is being built to give your program continuous offensive coverage where every finding survives the question: prove it.",
   },
   {
-    href: "/solutions",
+    /* self-referential href fixed (chantier 191-a): findings-as-objects is the
+       merge-review pitch — the line, the why, the diff, the gate */
+    href: "/products/pr-review",
     kicker: "For engineering teams",
     title: "Findings that arrive as code.",
     text: "A ticket that says “possible vulnerability in auth” costs an afternoon of archaeology. Harch is being built so findings arrive as the line, the why, the diff and the test — objects, not prose.",
@@ -56,7 +60,9 @@ const CHOOSER = [
   {
     situation: "You own security for a fleet of services",
     action: "start with continuous coverage",
-    href: "/solutions",
+    /* self-referential href fixed (191-a): the web-app page is the continuous
+       surface its own label describes */
+    href: "/solutions/web-app",
   },
   {
     situation: "You just want to know what an attacker reaches before Friday",

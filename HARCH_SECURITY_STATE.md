@@ -1,5 +1,34 @@
 # HARCH_SECURITY_STATE.md
 
+## Status — 2026-12-29: CHANTIER 191 — LA FAMILLE /SOLUTIONS : LES LIENS REFERMÉS
+
+**Mandat** : « till you did every page perfectly » — la famille /solutions
+passe au niveau après les six pages produit.
+
+**Le constat** : la famille était déjà proche du niveau (PathSection,
+DealDesk, EstateMap, RetestLedger, CodeToCloud montés ; l'index a son
+propre hero « How would they get in? ») — mais l'audit de liens A→Z a
+trouvé TROIS liens auto-référentiels sur /solutions : l'atlas « For
+security teams » et « For engineering teams » pointaient sur /solutions
+lui-même, et le chooser « fleet of services » aussi. Le fix que le
+builder avait noté dans son agent-ctx n'était jamais atterri.
+
+**Refermé** : security teams → /products (la couverture continue, quatre
+voies) · engineering teams → /products/pr-review (findings as objects :
+la ligne, le diff, la gate) · fleet of services → /solutions/web-app (la
+surface continue que son propre label décrit). Vérifié au DOM : les 4
+rangées atlas et les 3 rangées chooser portent leurs vraies cibles.
+
+**QA** : sweep 20 captures (10 pages solutions × 1440/390) : 0 erreur
+console, 0 px de débordement · audit liens site entier : 0 mort, 0
+auto-référentiel restant (les 2 faux positifs étaient un bug de script —
+replace("app","") mordait « web-app »).
+
+**Excel** : 8 feuilles — le Plan 191 consigné (liens + sweep + le
+prochain chantier : les pages de support /attack, /compare,
+/how-it-works, /enterprise, /about, /integrations, /security, /partner,
+/blog, /resources, /demo, scan r129 déjà en main).
+
 ## Status — 2026-12-29: CHANTIER 190 — LES SIX PAGES PRODUIT AU NIVEAU DE LA RÉFÉRENCE
 
 **Mandat** : « go continue working more and more till you did every page
