@@ -8,15 +8,22 @@ import {
   ClosingCta,
   FaqBlock,
 } from "@/components/page";
-import { FourWays } from "@/components/products/four-ways";
+import { Tour } from "@/components/products/tour";
+import { IntegrationsGrid } from "@/components/products/integrations";
 import { PixelBand } from "@/components/fx/pixel-band";
 import { Btn, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
+import { FindingDetail } from "@/components/mocks/finding-detail";
+import { ScanReport } from "@/components/mocks/scan-report";
+import { PrReview } from "@/components/mocks/pr-review";
+import { CloudGraph } from "@/components/mocks/cloud-graph";
 import { softwareAppJsonLd } from "@/lib/seo";
 
 /* ============================================================================
-   /products — overview. One platform, four ways in.
-   Every simulated interface on this page is illustrative; Meridian is a fictional target.
+   /products — overview. One platform, four ways in — and now the tour shows
+   the machine itself: a scroll-spy rail walking the four surfaces, each one
+   carrying its illustrative mock. Every simulated interface is illustrative;
+   Meridian is a fictional target.
    ========================================================================== */
 
 export const metadata: Metadata = {
@@ -28,11 +35,9 @@ export const metadata: Metadata = {
 
 /* ------------------------------------------------------ ways index -- */
 
-/* chantier 180 (C1) — the platform surface AT the fold: the audit's
-   verdict on the hub was "promises four modules, shows none" with a
-   300px dead texture zone below the CTAs. The four ways now stand in
+/* the platform surface AT the fold (chantier 180): the four ways stand in
    the hero itself — numbered, hairline-divided, each door opening the
-   product page. */
+   product page. The tour below then shows each door's room. */
 const WAY_INDEX = [
   { n: "01", title: "Black-box pentest", clause: "the running app", href: "/products/black-box-pentest" },
   { n: "02", title: "White-box analysis", clause: "the source", href: "/products/white-box-pentest" },
@@ -53,9 +58,6 @@ function WaysIndex() {
             <span className="font-mono text-[0.625rem] tracking-[0.14em] text-cream-3 transition-colors group-hover:text-cream">
               {w.n}
             </span>
-            {/* v2 — the arrow rests at 40% so the cell reads as a door even
-                in a static frame (the audit: "are they links? nothing
-                signals it"), full on hover */}
             <ArrowRight className="h-3.5 w-3.5 text-cream-3 opacity-40 transition-all group-hover:translate-x-0.5 group-hover:text-cream group-hover:opacity-100" />
           </span>
           <span>
@@ -143,12 +145,22 @@ const FAQ = [
     q: "What actually exists today?",
     a: "The attack engine and the proof format — the first capability, in active development. The pilot cohort opens early 2027. Everything else on this page is being built to; the status page separates what exists from what's planned.",
   },
+  {
+    q: "How do the four ways relate to each other?",
+    a: "They are four doors into the same estate, not four products bolted together. A black-box finding gets deeper with the source; a code finding is validated against the running app; both feed the same queue, ranked by what an attacker can actually reach.",
+  },
+  {
+    q: "Can we start with one way and add the rest later?",
+    a: "That is the expected path, not a workaround. Most engagements start where the exposure is loudest — usually the running app — and add layers as the first findings get closed. The scope grows only when the first scope is quiet.",
+  },
+  {
+    q: "Where do findings land?",
+    a: "In one queue with the proof attached — and, once delivery ships, in the tracker, channel or editor your team already works in. The delivery surfaces are marked planned on this page on purpose: no roadmap item will ever be shown as shipped.",
+  },
 ];
 
 /* --------------------------------------------------------------- page -- */
 
-/* FAQPage schema comes from the FaqBlock this page renders — no second
-   emission here; one FAQPage per page, the machines' grammar */
 const appLd = softwareAppJsonLd({
   name: "Harch Security",
   description:
@@ -191,35 +203,92 @@ export default function PlatformPage() {
           64px brick dither) into the light page body */}
       <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper)" />
 
-      {/* A — every surface, one queue */}
-      <section id="surfaces" className="bg-paper hairline-b">
+      {/* A — the manifesto: one display paragraph, the way the reference
+          states its thesis between the hero and the tour */}
+      <section className="bg-paper hairline-b">
         <div className="container-h py-section">
-          <SectionHead
-            kicker="Four ways in"
-            title="Every way in, one queue —"
-            accent="each finding with the proof behind it."
-            sub="From the outside in: the running app, its source, each pull request and the cloud underneath. One standard of proof for all four."
-          />
-          <Reveal delay={100}>
-            <FourWays />
+          <Reveal>
+            <p className="max-w-5xl font-display text-[clamp(1.375rem,3.2vw,2.375rem)] leading-[1.28] tracking-[-0.01em] text-ink text-balance">
+              An attacker does not read your audit summary. They walk in through whichever
+              door is unlocked — the app, the repo, the merge, the role nobody reviewed —{" "}
+              <span className="text-acid-2">and they keep walking until something stops them.</span>{" "}
+              Harch is being built to walk first, write down every step, and hand you the map.
+            </p>
           </Reveal>
-          <Reveal delay={260}>
-            <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
-              <span>Reproduced</span>
-              <span>Traced through source</span>
-              <span>Held at the merge</span>
-              <span>Ranked by reach</span>
+          <Reveal delay={160}>
+            <p className="mt-8 font-mono text-[0.625rem] tracking-[0.14em] uppercase text-ink-3">
+              Four ways in · one queue · proof attached to every finding
             </p>
           </Reveal>
         </div>
       </section>
 
-      {/* B — the standard */}
+      {/* B — the tour: sticky scroll-spy rail walking the four surfaces,
+          each block carrying its illustrative mock (the reference's "Every
+          surface, one dashboard" pattern, in our grammar) */}
+      <section id="tour" className="bg-paper hairline-b">
+        <div className="container-h py-section">
+          <SectionHead
+            kicker="The tour"
+            title="Every way in,"
+            accent="one queue."
+            sub="Walk the four surfaces the way an operator would. The rail follows you; the interfaces are illustrative — Meridian is a fictional target."
+          />
+          <Tour
+            items={[
+              {
+                id: "way-black-box",
+                label: "Black-box",
+                h3: "Attack the running app, from the outside.",
+                blurb:
+                  "No credentials, no source, no favors. The agents map the live surface like an operator reconnoitering it, then probe what they found — every reported finding carries a replay.",
+                explore: "/products/black-box-pentest",
+                chip: "Findings — Meridian shop",
+                mock: <ScanReport />,
+              },
+              {
+                id: "way-white-box",
+                label: "White-box",
+                h3: "Read the source like the attacker who has it.",
+                blurb:
+                  "The repository, read end to end: the missing check traced from route to line, then validated against the running app — a code finding that never stays theoretical.",
+                explore: "/products/white-box-pentest",
+                chip: "Finding detail — traced to the line",
+                mock: <FindingDetail />,
+              },
+              {
+                id: "way-pr-review",
+                label: "Code review",
+                h3: "Hold the door at every merge.",
+                blurb:
+                  "The same offensive rules, applied to each pull request on the exact line. What the engagement fixed stays fixed — because the merge that reopens it gets stopped, with the proof in the comment.",
+                explore: "/products/pr-review",
+                chip: "Pull request — held at the merge",
+                mock: <PrReview />,
+              },
+              {
+                id: "way-cloud",
+                label: "Cloud paths",
+                h3: "Rank the cloud by what it reaches.",
+                blurb:
+                  "Roles, policies and exposure joined into multi-hop attack paths. Not an alert count — the route an attacker can actually walk, cut at the choke point.",
+                explore: "/products/cloud-security",
+                chip: "Attack paths — ranked by reach",
+                mock: <CloudGraph />,
+              },
+            ]}
+          />
+        </div>
+      </section>
+
+      {/* C — the standard (the reference's proof grid role: the bar every
+          way is held to) */}
       <section className="bg-paper-2 hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="The standard"
-            title="Three rules. No exceptions."
+            title="Three rules."
+            accent="No exceptions."
             sub="The bar every way in is held to — before anything is allowed to reach your queue."
           />
           <FeatureGrid
@@ -254,46 +323,21 @@ export default function PlatformPage() {
         </div>
       </section>
 
-      {/* the light body breaks into the night delivery band */}
-      <PixelBand size="page" brick="var(--color-paper-2)" ground="var(--color-night)" />
-
-      {/* C — delivery (planned) */}
-      <section className="night bg-night bg-grid-night">
+      {/* D — delivery surfaces (planned): the reference's integrations
+          grid, kept honest — every tile says "planned" */}
+      <section className="bg-paper hairline-b">
         <div className="container-h py-section">
           <SectionHead
-            night
             kicker="Delivery — planned"
-            title="Findings land where you work."
-            accent="Tickets, chat, editors — the last mile."
-            sub="Delivery ships after the core loop proves out. Planned surfaces: ticket trackers, chat, and coding agents over MCP — the same proof, wherever your team already looks."
+            title="Findings land where"
+            accent="your team already works."
+            sub="Once the core loop proves out, the queue stops being a destination: findings file themselves into your tracker, answer questions in your channel, and close in your editor — the same proof, wherever your team looks."
           />
-          <FeatureGrid
-            night
-            items={[
-              {
-                n: "01",
-                title: "Filed as a ticket",
-                text: "Planned: findings file themselves into your tracker with the proof attached, routed to the team that owns the line — not triaged by whoever sees it first.",
-              },
-              {
-                n: "02",
-                title: "Answered in chat",
-                text: "Planned: ask about a finding in the channel you already work in — what it reaches, what the fix touches — and get the evidence back, not a link to a portal.",
-              },
-              {
-                n: "03",
-                title: "Fixed in the editor",
-                text: "Planned: coding agents read findings over MCP — scoped diff, retest plan — so the door closes where the code is written.",
-              },
-            ]}
-          />
+          <IntegrationsGrid />
         </div>
       </section>
 
-      {/* the night band hands back to the light page */}
-      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper-2)" />
-
-      <CrossLinker />
+      <CrossLinker current="/products" />
       <GuidesStrip />
       <FaqBlock items={FAQ} />
       <ClosingCta

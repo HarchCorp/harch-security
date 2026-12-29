@@ -1,24 +1,29 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import {
-  PageHero,
   SectionHead,
   FeatureRow,
   FeatureGrid,
   FaqBlock,
   ClosingCta,
 } from "@/components/page";
-import { HeroPair } from "@/components/ui";
+import { HeroPair, Btn, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { Terminal } from "@/components/mocks/terminal";
+import { DefendConsole } from "@/components/mocks/defend-console";
 import { PixelBand } from "@/components/fx/pixel-band";
+import { PixelField } from "@/components/fx/pixel-field";
+import { CountUp } from "@/components/fx/count-up";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
 /* ============================================================================
    /defend — a PREVIEW product page. Defend is in design, ahead of the pilot
    cohort: nothing here ships today, and the copy says so. The page is the
    design written down — one gateway in front of the app, five defences, a
-   decoy company six levels deep. Noindex: a preview is not a promise a
-   search engine should index. Meridian is a fictional target throughout.
+   decoy company six levels deep — and now the machine is operable: the
+   console at the fold runs the illustrative night, filter by filter.
+   Noindex: a preview is not a promise a search engine should index.
+   Meridian is a fictional target throughout.
    ========================================================================== */
 
 export const metadata: Metadata = {
@@ -31,7 +36,6 @@ export const metadata: Metadata = {
 
 /* --------------------------------------------------------------- data -- */
 
-/* the five defences — everything happens at one seam in front of the app */
 const DEFENCES = [
   {
     n: "01",
@@ -60,7 +64,6 @@ const DEFENCES = [
   },
 ];
 
-/* the deception sequence — probe, fake company, maze */
 const SEQUENCE = [
   {
     n: "01",
@@ -169,6 +172,25 @@ const MONITOR = [
   },
 ];
 
+/* the lab band — the same scanners, two doors. Every number is the
+   illustrative Meridian lab run; the caption says so in plain words. */
+const LAB_STATS = [
+  { to: 1940, label: "scanner requests refused on request one", note: "of 1,940 fired at the gateway" },
+  { to: 1712, label: "requests answered by the decoy", note: "six levels deep, none real" },
+  { to: 34, label: "fake findings filed about the decoy", note: "about a company that does not exist" },
+  { to: 6, label: "agent hours absorbed by the maze", note: "run budget spent on synthetic ground" },
+  { to: 0, label: "real findings behind the gateway", note: "the app never answered an agent" },
+  { to: 11, label: "findings in the control run", note: "the same scanners, the origin direct" },
+];
+
+/* the cross-sell — the attack side of the house */
+const CROSS_SELL = [
+  { n: "01", title: "Black-box pentest", clause: "the running app", href: "/products/black-box-pentest" },
+  { n: "02", title: "White-box analysis", clause: "the source", href: "/products/white-box-pentest" },
+  { n: "03", title: "Continuous code review", clause: "each merge", href: "/products/pr-review" },
+  { n: "04", title: "Cloud attack paths", clause: "the cloud underneath", href: "/products/cloud-security" },
+];
+
 const FAQ = [
   {
     q: "Does Defend exist today?",
@@ -185,6 +207,14 @@ const FAQ = [
   {
     q: "Could it be used against Harch's own attack agents?",
     a: "That is the acceptance test we intend to hold it to: the same lab builds the attack agents and the gateway, so the deception has to survive an attacker that knows exactly how it works. If it does not, we would rather find that out ourselves — and say so — than let a customer find it in production.",
+  },
+  {
+    q: "What does monitor mode actually change?",
+    a: "Nothing about your traffic — and everything about what you can see. In monitor the gateway classifies, logs and reports, but every request still reaches your app untouched. You watch the verdicts land for as long as it takes to trust them; only then does arming the decoy become a decision instead of a leap.",
+  },
+  {
+    q: "Where would the gateway run?",
+    a: "The design target is the edge you already have: a worker or WAF rule where TLS terminates, a container beside your load balancer, or DNS — the seam is a route, not an architecture. Planned surfaces will be named on the status page as they land, not before.",
   },
 ];
 
@@ -225,31 +255,92 @@ function DeployCard() {
   );
 }
 
+/* the rollout card — the console's own posture, as a timeline */
+function RolloutCard() {
+  return (
+    <div className="night rounded-[4px] border border-nline bg-night-2 overflow-hidden shadow-[0_28px_60px_-30px_rgba(21,20,18,0.55)]">
+      <div className="flex items-center justify-between gap-3 px-3.5 py-2 border-b border-nline bg-night-2/60">
+        <span className="font-mono text-[0.625rem] tracking-[0.12em] uppercase text-cream-3">
+          harch defend — posture
+        </span>
+        <span className="font-mono text-[0.5625rem] tracking-[0.12em] uppercase text-ok-n">
+          monitor
+        </span>
+      </div>
+      <div className="p-4 space-y-2.5 font-mono text-[0.6875rem] leading-[1.9]">
+        {[
+          { t: "00:00", line: "gateway answers nothing yet · verdicts land in the transcript", tone: "text-cream-2" },
+          { t: "day 3", line: "verdicts reviewed · 0 disagreements on your traffic", tone: "text-cream-2" },
+          { t: "day 9", line: "decoy armed for scanners only · agents still pass", tone: "text-cream-2" },
+          { t: "day 14", line: "decoy armed for agents · the maze takes its first visitor", tone: "text-acid-night" },
+        ].map((r) => (
+          <p key={r.t} className="flex gap-3">
+            <span className="w-12 shrink-0 text-cream-3">{r.t}</span>
+            <span className={r.tone}>{r.line}</span>
+          </p>
+        ))}
+        <p className="pt-1 text-cream-3 text-[0.5625rem] uppercase tracking-[0.1em]">
+          illustrative — the rollout as designed
+        </p>
+      </div>
+    </div>
+  );
+}
+
 /* --------------------------------------------------------------- page -- */
 
 export default function DefendPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }} />
-      <PageHero
-        kicker="Defend — preview"
-        title="Trap agents."
-        titleAccent="Keep users."
-        sub="Harch Defend sits in front of your app, tells people from AI pentest agents in milliseconds, and answers the agents with a fake company."
-        status={{
-          tone: "neutral",
-          label: "Preview — in design, before cohort 01",
-          note: "Defend does not ship today — this page is the design, written down",
-        }}
-        ctas={
-          <HeroPair
-            primary="Request access"
-            primaryHref="/demo"
-            secondary="See the attack side"
-            secondaryHref="/attack"
-          />
-        }
-      />
+      {/* the hero — text at the measured scale, then the machine itself:
+          the console runs the illustrative night in full, never cropped */}
+      <section className="night bg-night relative overflow-hidden">
+        <PixelField variant="hero" beamDeg={24} />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(880px 460px at 50% 78%, rgba(255,255,255,0.075), transparent 60%), radial-gradient(640px 380px at 12% 24%, rgba(255,255,255,0.045), transparent 58%)",
+          }}
+        />
+        <div className="container-h relative pt-8 lg:pt-12 pb-section">
+          <Reveal delay={40}>
+            <p className="kicker kicker-acid mb-5">Defend — preview</p>
+            <h1 className="display-xl text-cream text-balance">
+              Trap agents.
+              <br />
+              <span className="text-[#c5c7cd]">Keep users.</span>
+            </h1>
+          </Reveal>
+          <Reveal delay={140}>
+            <p className="mt-5 text-[1.0625rem] leading-[1.6] text-cream-2 max-w-[40rem]">
+              Harch Defend sits in front of your app, tells people from AI
+              pentest agents in milliseconds, and answers the agents with a
+              fake company.
+            </p>
+          </Reveal>
+          <Reveal delay={200}>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <HeroPair
+                primary="Request access"
+                primaryHref="/demo"
+                secondary="See the attack side"
+                secondaryHref="/attack"
+              />
+            </div>
+          </Reveal>
+          <Reveal delay={260}>
+            <p className="mt-6 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
+              Preview — in design, before cohort 01 · this page is the design, written down
+            </p>
+          </Reveal>
+          <Reveal delay={320} className="mt-10">
+            <DefendConsole />
+          </Reveal>
+        </div>
+      </section>
 
       {/* the night hero exits through the page divider into the light body */}
       <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper)" />
@@ -340,7 +431,7 @@ export default function DefendPage() {
         </div>
       </section>
 
-      {/* E — deployment */}
+      {/* E — deployment: two rows, the command and the rollout */}
       <section className="bg-paper hairline-b">
         <div className="container-h py-section">
           <SectionHead
@@ -355,37 +446,77 @@ export default function DefendPage() {
                 <FeatureRow key={d.n} n={d.n} title={d.title} text={d.text} />
               ))}
             </div>
-            <Reveal delay={140} className="lg:sticky lg:top-24">
-              <DeployCard />
-              <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
-                Illustrative — the deploy flow as designed · Defend is in design, before cohort 01
+            <div className="space-y-6 lg:pt-2">
+              <Reveal delay={140}>
+                <DeployCard />
+              </Reveal>
+              <Reveal delay={220}>
+                <RolloutCard />
+              </Reveal>
+              <p className="font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
+                Illustrative — the deploy and rollout as designed · Defend is in design, before cohort 01
               </p>
-            </Reveal>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* the light body breaks into the night ethics band */}
+      {/* the light body breaks into the night lab band — the same scanners,
+          two doors: the origin direct, then the gateway in front */}
       <PixelBand size="page" brick="var(--color-paper)" ground="var(--color-night)" />
 
-      {/* F — the line we hold */}
+      {/* F — the lab band */}
       <section className="night bg-night bg-dots-night">
         <div className="container-h py-section">
-          <SectionHead
-            night
-            kicker="The line we hold"
-            title="Built to protect people."
-            accent="Not to punish them."
-            sub="A deception gateway could be built cruel: unmask the operator, poison their model, retaliate down the wire. Defend is not being built that way — and this section is the line we intend to be held to."
-          />
-          <FeatureGrid night items={PEOPLE} />
+          <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-12 items-start">
+            <SectionHead
+              night
+              kicker="The lab run"
+              title="Make every attack"
+              accent="cost them, not you."
+              sub="One illustrative Meridian lab run: the same scanner fleet pointed at the unprotected origin, then at the gateway. The numbers are the run's, not a benchmark — and the caption says so."
+            />
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-10">
+              {LAB_STATS.map((s, i) => (
+                <Reveal key={s.label} delay={i * 70}>
+                  <p className="font-display text-[clamp(2.25rem,4.5vw,3.5rem)] leading-none text-cream">
+                    <CountUp to={s.to} />
+                  </p>
+                  <p className="mt-2.5 font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-acid-night">
+                    {s.label}
+                  </p>
+                  <p className="mt-1 font-mono text-[0.5rem] tracking-[0.08em] uppercase text-cream-3">
+                    {s.note}
+                  </p>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+          <Reveal delay={200}>
+            <p className="mt-12 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
+              Lab run · Meridian decoy · illustrative — Defend is in design; these are design targets, not shipped results
+            </p>
+          </Reveal>
         </div>
       </section>
 
       <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper)" />
 
-      {/* G — start in monitor mode */}
+      {/* G — the line we hold */}
       <section className="bg-paper hairline-b">
+        <div className="container-h py-section">
+          <SectionHead
+            kicker="The line we hold"
+            title="Built to protect people."
+            accent="Not to punish them."
+            sub="A deception gateway could be built cruel: unmask the operator, poison their model, retaliate down the wire. Defend is not being built that way — and this section is the line we intend to be held to."
+          />
+          <FeatureGrid items={PEOPLE} />
+        </div>
+      </section>
+
+      {/* H — start in monitor mode */}
+      <section className="bg-paper-2 hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="Rollout"
@@ -398,6 +529,48 @@ export default function DefendPage() {
               <FeatureRow key={m.n} n={m.n} title={m.title} text={m.text} />
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* I — the rest of the house: the attack side */}
+      <section className="bg-paper hairline-b">
+        <div className="container-h py-section">
+          <SectionHead
+            kicker="One house"
+            title="The attack side"
+            accent="is the other half."
+            sub="Defend exists because the same lab builds the attackers. The four ways in below are that side of the house — each one finding what the gateway will one day have to survive."
+          />
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {CROSS_SELL.map((w, i) => (
+              <Reveal key={w.n} delay={i * 70}>
+                <Link
+                  href={w.href}
+                  className="group panel p-5 h-full flex flex-col justify-between gap-8 hover:border-hairline-2 transition-colors"
+                >
+                  <span className="flex items-center justify-between">
+                    <span className="font-mono text-[0.625rem] tracking-[0.14em] text-ink-3 transition-colors group-hover:text-ink">
+                      {w.n}
+                    </span>
+                    <ArrowRight className="h-3.5 w-3.5 text-ink-3 opacity-40 transition-all group-hover:translate-x-0.5 group-hover:text-ink group-hover:opacity-100" />
+                  </span>
+                  <span>
+                    <span className="block font-display text-[0.9375rem] leading-snug text-ink">
+                      {w.title}
+                    </span>
+                    <span className="mt-1 block font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-3">
+                      {w.clause}
+                    </span>
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal delay={280}>
+            <p className="mt-8">
+              <Btn href="/products" variant="ghost">See the whole platform</Btn>
+            </p>
+          </Reveal>
         </div>
       </section>
 
