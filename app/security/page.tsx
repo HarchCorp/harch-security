@@ -1,11 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FaqBlock, ClosingCta } from "@/components/page";
+import { ClosingCta } from "@/components/page";
 import { Reveal } from "@/components/reveal";
 import { Btn, Chip } from "@/components/ui";
 import { ScatterField } from "@/components/fx/scatter-field";
 import { PhotoFrame } from "@/components/fx/photo";
 import { SITE } from "@/lib/site";
+/* chantier 186 — the living layer: the display rises word by word, the
+   never column previews as a rotating truth line, the rule grids carry
+   the cursor's warm field, the disclosure path is copyable, and the FAQ
+   becomes the measured Accordion. The FaqBlock's DOM (and its FAQPage
+   schema) is mirrored page-locally so the shared component stays
+   untouched. */
+import { TextSplit } from "@/components/fx/text-split";
+import { Scramble } from "@/components/fx/scramble";
+import { Magnetic } from "@/components/fx/magnetic";
+import { Ticker } from "@/components/fx/ticker";
+import { SpotlightGrid, SpotCard } from "@/components/fx/spotlight";
+import { CopyChip } from "@/components/fx/copy";
+import { Accordion } from "@/components/fx/accordion";
 
 export const metadata: Metadata = {
   title: "Security & trust",
@@ -107,13 +120,68 @@ function Sq({ tone = "acid" }: { tone?: "acid" | "acid-night" }) {
   );
 }
 
+/* chantier 186 — the FAQ, page-local: the same heading, the same copy and
+   the same FAQPage schema the shared FaqBlock emits, with the Accordion
+   carrying the rows (measured open/close, one at a time, keyboard-true). */
+const SECURITY_FAQ = [
+  {
+    q: "Where does the agent run from?",
+    a: "Harch's agents run from our own infrastructure against the targets you authorize — never from shared or anonymized egress. The harness is designed so every request carries an x-harch-request-id header, and pilot runs will originate from published, fixed addresses you can allowlist: a spike in your logs will never be a mystery.",
+  },
+  {
+    q: "Who can see our findings?",
+    a: "Your data is scoped to your workspace. Pilot engagements are founder-led: the people who can see your findings are the people you talk to. No shared databases across customers.",
+  },
+  {
+    q: "What if the agent breaks something?",
+    a: "Forbidden actions are blocked by the harness, and rate ceilings prevent load events. If we ever cause an incident despite that, we say so — in writing, immediately, with the run logs attached.",
+  },
+  {
+    q: "Why should we trust a pre-launch company?",
+    a: `You shouldn't — not on promises. Read the standard, the status page, and the evaluation guide; then ask us the hard questions at ${SITE.email}. Trust is the thing we are building, in public.`,
+  },
+];
+
+function SecurityFaq({ items }: { items: { q: string; a: string }[] }) {
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+  return (
+    <section id="sec-trust-answers" data-rail-section="the answers" className="bg-paper hairline-b">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <div className="container-h py-16 lg:py-20">
+        <div className="grid lg:grid-cols-[1fr_1.6fr] gap-10">
+          <Reveal>
+            <p className="kicker mb-5">Questions, answered</p>
+            <h2 className="display-3">
+              The honest answers.
+            </h2>
+          </Reveal>
+          <Reveal delay={100}>
+            <Accordion items={items} tone="paper" />
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Security() {
   return (
     <>
       {/* ---------- the hero — clean paper, the rules in writing, one real
             photograph in the empty right column (the identity theme,
             credited — chantier 184) ---------- */}
-      <section className="bg-paper hairline-b relative overflow-hidden">
+      <section id="sec-trust-rules" data-rail-section="the rules" className="bg-paper hairline-b relative overflow-hidden">
         <span aria-hidden="true" className="absolute bottom-[-3px] left-0 w-[7px] h-[7px] bg-acid-2 z-[1]" />
         <span aria-hidden="true" className="absolute bottom-[-3px] right-0 w-[7px] h-[7px] bg-acid-2 z-[1]" />
         <div className="container-h pt-16 lg:pt-24 pb-12 lg:pb-16">
@@ -127,9 +195,10 @@ export default function Security() {
             </Reveal>
             <Reveal delay={60}>
               <h1 className="font-display font-medium text-[clamp(2.4rem,3.6vw,3.4rem)] leading-[1.05] tracking-[-0.02em] text-ink">
-                What Harch touches,
-                <br />
-                <span className="text-[#3f3f46]">stores, and never does.</span>
+                <TextSplit text="What Harch touches," step={55} as="span" className="block" />
+                <span className="text-[#3f3f46]">
+                  <TextSplit text="stores, and never does." step={40} delay={280} as="span" className="block" />
+                </span>
               </h1>
             </Reveal>
             <Reveal delay={140}>
@@ -143,9 +212,9 @@ export default function Security() {
             {/* the honesty plaque */}
             <Reveal delay={200}>
               <div className="mt-9 border border-hairline bg-paper-2 px-6 py-5 max-w-none lg:max-w-[38rem]">
-                <p className="flex items-center gap-2.5 font-mono text-[0.75rem] tracking-[0.12em] uppercase text-ink font-medium">
+                <p data-fx-host className="flex items-center gap-2.5 font-mono text-[0.75rem] tracking-[0.12em] uppercase text-ink font-medium">
                   <span aria-hidden="true" className="inline-block w-[7px] h-[7px] bg-warn shrink-0" />
-                  No certifications — yet
+                  <Scramble text="No certifications — yet" trigger="hover" duration={420} />
                 </p>
                 <p className="mt-2 font-mono text-[0.625rem] tracking-[0.12em] uppercase text-ink-3 leading-[1.8]">
                   When we hold one, you read it here the same day.
@@ -155,9 +224,24 @@ export default function Security() {
 
             <Reveal delay={240}>
               <div className="mt-9 flex flex-wrap gap-4">
-                <Btn href={`mailto:${SITE.email}`} dots>Ask us the hard questions</Btn>
-                <Btn href="#disclosure" variant="ghost">Responsible disclosure</Btn>
+                <Magnetic strength={5} scale>
+                  <Btn href={`mailto:${SITE.email}`} dots>Ask us the hard questions</Btn>
+                </Magnetic>
+                <Magnetic strength={4}>
+                  <Btn href="#disclosure" variant="ghost">Responsible disclosure</Btn>
+                </Magnetic>
               </div>
+            </Reveal>
+            {/* chantier 186 — the never column, previewed as the rotating
+                truth line under the CTAs (the ledger below carries all
+                seven rules, in full, side by side) */}
+            <Reveal delay={280}>
+              <p className="mt-6 inline-flex flex-wrap items-center gap-x-2 font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink-3">
+                <span className="text-ink-2">the never column —</span>{" "}
+                <span className="text-ink">
+                  <Ticker items={NEVER.slice(0, 6).map((r) => r.t)} interval={2100} />
+                </span>
+              </p>
             </Reveal>
             </div>
 
@@ -181,7 +265,7 @@ export default function Security() {
       </section>
 
       {/* ---------- the covenant ledger — does (paper) vs never (night) ---------- */}
-      <section className="bg-paper hairline-b">
+      <section id="sec-trust-ledger" data-rail-section="the ledger" className="bg-paper hairline-b">
         <div className="container-h py-14 lg:py-16">
           <Reveal className="max-w-3xl mb-10">
             <p className="kicker mb-6">The ledger</p>
@@ -231,7 +315,7 @@ export default function Security() {
       </section>
 
       {/* ---------- evidence handling — the four rules ---------- */}
-      <section className="bg-paper-2 hairline-b">
+      <section id="sec-trust-evidence" data-rail-section="evidence handling" className="bg-paper-2 hairline-b">
         <div className="container-h py-section">
           <Reveal className="max-w-3xl mb-10">
             <p className="kicker mb-5">Evidence handling</p>
@@ -245,26 +329,26 @@ export default function Security() {
               customers&apos; data for a walk.
             </p>
           </Reveal>
-          <div className="grid md:grid-cols-2 gap-5">
+          <SpotlightGrid className="grid md:grid-cols-2 gap-5 items-stretch">
             {[
               ["Evidence shows reach", "A record count, a name field, a truncated ID — enough to prove impact, never a bulk copy of customer data."],
               ["Secrets: reported, never stored", "Credentials discovered during a run are flagged in place — the value is never persisted, transmitted, or reused after the run ends."],
               ["Retention, short and stated", "Run artifacts — requests, responses, findings — are retained for the life of the engagement plus a stated window, then deleted. No dark copies."],
               ["No tracking, anywhere", "This site sets no tracking cookies, embeds no third-party analytics, and runs no ad scripts. Our contact form stores what you type, and nothing else."],
             ].map(([t, d], i) => (
-              <Reveal key={t} delay={i * 80}>
-                <div className="panel p-6 h-full">
+              <Reveal key={t} delay={i * 80} className="h-full">
+                <SpotCard className="panel p-6 h-full">
                   <p className="font-display text-[1.0625rem] text-ink mb-2">{t}</p>
                   <p className="text-small muted-2 leading-relaxed">{d}</p>
-                </div>
+                </SpotCard>
               </Reveal>
             ))}
-          </div>
+          </SpotlightGrid>
         </div>
       </section>
 
       {/* ---------- the engagement operating model — how the operation runs ---------- */}
-      <section className="bg-paper hairline-b">
+      <section id="sec-trust-operation" data-rail-section="the operation" className="bg-paper hairline-b">
         <div className="container-h py-section">
           <Reveal className="max-w-3xl mb-10">
             <p className="kicker mb-5">The engagement, as an operation</p>
@@ -279,7 +363,7 @@ export default function Security() {
               offers, sized honestly for cohort 01.
             </p>
           </Reveal>
-          <div className="grid md:grid-cols-2 gap-5">
+          <SpotlightGrid className="grid md:grid-cols-2 gap-5 items-stretch">
             {[
               {
                 n: "01",
@@ -302,17 +386,17 @@ export default function Security() {
                 d: "The engagement ends with the report, the coverage statement, and the retest ledger — and the retention clock starts on every artifact. Secrets were never stored; the rest is deleted on the stated date, and there is no dark copy.",
               },
             ].map((r, i) => (
-              <Reveal key={r.n} delay={i * 80}>
-                <div className="panel p-6 h-full">
+              <Reveal key={r.n} delay={i * 80} className="h-full">
+                <SpotCard className="panel p-6 h-full">
                   <p className="flex items-baseline gap-3 mb-3">
                     <span className="font-mono text-[0.6875rem] text-ink-3">{r.n}</span>
                     <span className="font-display text-[1.0625rem] text-ink">{r.t}</span>
                   </p>
                   <p className="text-small muted-2 leading-relaxed">{r.d}</p>
-                </div>
+                </SpotCard>
               </Reveal>
             ))}
-          </div>
+          </SpotlightGrid>
           {/* the paperwork, today — the buyer panel asked for the contractual
               surface; the honest answer is: negotiated written terms now, the
               standard templates when there is infrastructure to template */}
@@ -326,22 +410,25 @@ export default function Security() {
             </p>
           </Reveal>
           {/* chantier 147 — the operating model, made tangible on the desk */}
+          {/* chantier 186 — the desk link leans toward the cursor */}
           <Reveal delay={180}>
             <p className="mt-4">
-              <Link
-                href="/demo"
-                className="group inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink hover:text-acid-2 transition-colors"
-              >
-                The operating model made tangible — the engagement desk, station by station
-                <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
-              </Link>
+              <Magnetic strength={3}>
+                <Link
+                  href="/demo"
+                  className="group inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink hover:text-acid-2 transition-colors"
+                >
+                  The operating model made tangible — the engagement desk, station by station
+                  <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
+                </Link>
+              </Magnetic>
             </p>
           </Reveal>
         </div>
       </section>
 
       {/* ---------- the data handling ledger — where things live ---------- */}
-      <section className="bg-paper-2 hairline-b">
+      <section id="sec-trust-data" data-rail-section="where data lives" className="bg-paper-2 hairline-b">
         <div className="container-h py-section">
           <Reveal className="max-w-3xl mb-10">
             <p className="kicker mb-5">The data handling ledger</p>
@@ -395,7 +482,7 @@ export default function Security() {
       </section>
 
       {/* ---------- the not-yet list — the ScatterField dissolves into night ---------- */}
-      <section className="night bg-night bg-dots-night hairline-b-0 relative overflow-hidden">
+      <section id="sec-trust-notyet" data-rail-section="not yet" className="night bg-night bg-dots-night hairline-b-0 relative overflow-hidden">
         <ScatterField tone="night" />
         <div className="container-h py-section relative">
           <Reveal className="max-w-3xl mb-10">
@@ -417,9 +504,11 @@ export default function Security() {
               ["Compliance attestation", "We are not an audit firm and will not sell you a certification. Human pentest attestations, where you need them, come from accredited providers — we complement them."],
             ].map(([t, d], i) => (
               <Reveal key={t} delay={i * 90}>
-                <div className="panel !bg-night-2 !border-nline p-6 h-full">
+                <div data-fx-host className="panel !bg-night-2 !border-nline p-6 h-full">
                   <Chip tone="dropped" dot={false} className="mb-4">not yet</Chip>
-                  <p className="font-display text-[1.0625rem] text-cream mb-2">{t}</p>
+                  <p className="font-display text-[1.0625rem] text-cream mb-2">
+                    <Scramble text={t} trigger="hover" duration={480} />
+                  </p>
                   <p className="text-small text-cream-2/85 leading-relaxed">{d}</p>
                 </div>
               </Reveal>
@@ -439,7 +528,7 @@ export default function Security() {
       </section>
 
       {/* ---------- responsible disclosure — the policy, anchored ---------- */}
-      <section id="disclosure" className="bg-paper hairline-b scroll-mt-[90px]">
+      <section id="disclosure" data-rail-section="disclosure" className="bg-paper hairline-b scroll-mt-[90px]">
         <div className="container-h py-14 lg:py-20">
           <Reveal className="max-w-3xl mb-10">
             <p className="kicker mb-6">Responsible disclosure</p>
@@ -453,7 +542,7 @@ export default function Security() {
               This policy covers our own house — the same standard of proof, applied to us.
             </p>
           </Reveal>
-          <div className="grid md:grid-cols-2 gap-px border border-hairline bg-hairline rounded-[3px] overflow-hidden">
+          <SpotlightGrid className="grid md:grid-cols-2 gap-px border border-hairline bg-hairline rounded-[3px] overflow-hidden items-stretch">
             {[
               {
                 h: "Scope",
@@ -482,38 +571,27 @@ export default function Security() {
               },
             ].map((b, i) => (
               <Reveal key={b.h} delay={i * 70} className="h-full">
-                <div className="bg-paper-2 px-5 sm:px-6 py-6 h-full">
+                <SpotCard className="bg-paper-2 px-5 sm:px-6 py-6 h-full">
                   <p className="font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink mb-3">{b.h}</p>
                   {b.ps.map((p, j) => (
                     <p key={j} className={`text-[0.875rem] text-ink-2 leading-[1.7] ${j > 0 ? "mt-3" : ""}`}>{p}</p>
                   ))}
-                </div>
+                  {b.h === "How to report" && (
+                    /* chantier 186 — the reporting path, copyable: the email
+                       and the security.txt path, both verbatim page text */
+                    <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                      <CopyChip value={SITE.email} label="copy the email" />
+                      <CopyChip value="/.well-known/security.txt" label="copy the path" />
+                    </div>
+                  )}
+                </SpotCard>
               </Reveal>
             ))}
-          </div>
+          </SpotlightGrid>
         </div>
       </section>
 
-      <FaqBlock
-        items={[
-          {
-            q: "Where does the agent run from?",
-            a: "Harch's agents run from our own infrastructure against the targets you authorize — never from shared or anonymized egress. The harness is designed so every request carries an x-harch-request-id header, and pilot runs will originate from published, fixed addresses you can allowlist: a spike in your logs will never be a mystery.",
-          },
-          {
-            q: "Who can see our findings?",
-            a: "Your data is scoped to your workspace. Pilot engagements are founder-led: the people who can see your findings are the people you talk to. No shared databases across customers.",
-          },
-          {
-            q: "What if the agent breaks something?",
-            a: "Forbidden actions are blocked by the harness, and rate ceilings prevent load events. If we ever cause an incident despite that, we say so — in writing, immediately, with the run logs attached.",
-          },
-          {
-            q: "Why should we trust a pre-launch company?",
-            a: `You shouldn't — not on promises. Read the standard, the status page, and the evaluation guide; then ask us the hard questions at ${SITE.email}. Trust is the thing we are building, in public.`,
-          },
-        ]}
-      />
+      <SecurityFaq items={SECURITY_FAQ} />
 
       <ClosingCta
         title="Verify us before you trust us."

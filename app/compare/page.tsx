@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHero, SectionHead, FeatureRow, CrossLinker, ClosingCta } from "@/components/page";
-import { HeroPair, ArrowRight, Chip } from "@/components/ui";
+import { PageHero, SectionHead, CrossLinker, ClosingCta } from "@/components/page";
+import { ArrowRight, Chip } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { PixelBand } from "@/components/fx/pixel-band";
 import { Glyph, type GlyphName } from "@/components/fx/glyphs";
+import { HoverRows } from "@/components/compare/rows-interactive";
+import { Magnetic } from "@/components/fx/magnetic";
+import { BeforeAfter } from "@/components/fx/before-after";
+import { SpotlightGrid, SpotCard } from "@/components/fx/spotlight";
+import { Tilt } from "@/components/fx/tilt";
+import { Scramble } from "@/components/fx/scramble";
+import { CopyChip } from "@/components/fx/copy";
 
 export const metadata: Metadata = {
   title: "Four ways to test your security",
@@ -180,10 +187,11 @@ const LIMITS = [
 
 /* ------------------------------------------------------------------ page -- */
 
-/* one way — a spec-sheet panel: the essence, the craft, the stop, the mono spec rows */
+/* one way — a spec-sheet panel: the essence, the craft, the stop, the mono spec rows.
+   Chantier 186: every panel carries the cursor's warm field; ours leans in. */
 function WayPanel({ way, i }: { way: Way; i: number }) {
-  return (
-    <Reveal delay={i * 90}>
+  const panel = (
+    <SpotCard className="h-full">
       <article
         className={`panel h-full flex flex-col p-6 lg:p-8 ${
           way.ours ? "!border-ink shadow-[0_1px_0_var(--color-ink)]" : ""
@@ -226,6 +234,11 @@ function WayPanel({ way, i }: { way: Way; i: number }) {
           ))}
         </dl>
       </article>
+    </SpotCard>
+  );
+  return (
+    <Reveal delay={i * 90}>
+      {way.ours ? <Tilt max={3} className="h-full">{panel}</Tilt> : panel}
     </Reveal>
   );
 }
@@ -235,7 +248,8 @@ function WayPanel({ way, i }: { way: Way; i: number }) {
 function Matrix() {
   return (
     <div className="panel overflow-hidden">
-      {/* md+ — the table */}
+      {/* md+ — the table; the column heads resolve from glyphs under the
+          pointer (chantier 186), the words never leave */}
       <div className="hidden md:block">
         <table className="w-full text-left border-collapse">
           <thead>
@@ -247,9 +261,10 @@ function Matrix() {
                 <th
                   key={h}
                   scope="col"
-                  className={`px-4 py-4 font-mono text-[0.6875rem] uppercase tracking-[0.08em] ${h === "The machine" ? "bg-paper-3/60" : ""}`}
+                  data-fx-host
+                  className={`px-4 py-4 font-mono text-[0.6875rem] uppercase tracking-[0.08em] cursor-default ${h === "The machine" ? "bg-paper-3/60" : ""}`}
                 >
-                  {h}
+                  <Scramble text={h} trigger="hover" duration={420} />
                 </th>
               ))}
             </tr>
@@ -297,21 +312,103 @@ function Matrix() {
   );
 }
 
+/* the drift plates — the coverage-drift row of the matrix, drawn as two
+   typographic estates (chantier 186). Every word is the page's own: the
+   before carries the pentest's own stop sentence and the matrix's cell;
+   the after carries the machine's cadence cell and the fourth question's
+   drift words. No invented claims — the seam is the story. */
+function DriftBefore() {
+  return (
+    <div className="absolute inset-0 bg-paper-3 p-5 md:p-8 flex flex-col" aria-hidden="true">
+      <div className="flex items-center justify-between gap-3">
+        <span className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-3">the pentest — a point in time</span>
+        <span className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-err-n/70">unseen between tests</span>
+      </div>
+      <div className="mt-4 grid grid-cols-6 gap-2 flex-1 content-start">
+        {Array.from({ length: 18 }).map((_, i) => (
+          <div
+            key={i}
+            className={`h-8 md:h-10 rounded-[3px] border ${
+              i === 4 || i === 13 ? "border-ink/40 bg-ink/80" : "border-hairline bg-paper-2 opacity-45"
+            }`}
+          />
+        ))}
+      </div>
+      <p className="mt-4 font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-ink-3">
+        the estate drifts the week after the report lands
+      </p>
+    </div>
+  );
+}
+
+function DriftAfter() {
+  return (
+    <div className="absolute inset-0 bg-paper p-5 md:p-8 flex flex-col" aria-hidden="true">
+      <div className="flex items-center justify-between gap-3">
+        <span className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-2">the machine — continuous, in written scope</span>
+        <span className="inline-flex items-center gap-1.5 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ok">
+          <span className="inline-block h-1.5 w-1.5 rounded-full bg-ok" /> the map persists
+        </span>
+      </div>
+      <div className="relative mt-4 grid grid-cols-6 gap-2 flex-1 content-start">
+        {Array.from({ length: 18 }).map((_, i) => (
+          <div
+            key={i}
+            className={`h-8 md:h-10 rounded-[3px] border ${
+              [0, 4, 9, 13, 17].includes(i) ? "border-ink/40 bg-ink/85" : "border-hairline-2 bg-paper-2"
+            }`}
+          />
+        ))}
+        {/* the run's route — the re-walked path threading the estate */}
+        <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            d="M4 52 C 20 52, 22 30, 40 30 S 62 44, 78 20 S 92 8, 96 6"
+            fill="none"
+            stroke="var(--color-ink)"
+            strokeWidth="0.9"
+            strokeDasharray="3 2.5"
+          />
+        </svg>
+      </div>
+      <p className="mt-4 font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-ink-3">
+        the estate drifts every week — deploys, refactors, new buckets
+      </p>
+    </div>
+  );
+}
+
 export default function ComparePage() {
   return (
     <>
-      <PageHero
-        heroTone="light"
-        kicker="The choice"
-        title="Four ways to test"
-        titleAccent="your security."
-        sub="The scheduled pentest, the bug bounty, the scanner, the continuous machine — each buys a different kind of truth. This page is the honest grammar for choosing between them. Ask it of us, too."
-        ctas={<HeroPair primary="Request access" secondary="Read the choosing guide" secondaryHref="/resources/choosing-an-ai-pentesting-platform" />}
-        status={{ tone: "neutral", label: "No invented numbers", note: "structures and tendencies, not market statistics" }}
-      />
+      {/* chantier 186 — the fold: rail id wraps the hero; both CTAs pull to
+          the cursor */}
+      <section id="sec-fold" data-rail-section="the fold">
+        <PageHero
+          heroTone="light"
+          kicker="The choice"
+          title="Four ways to test"
+          titleAccent="your security."
+          sub="The scheduled pentest, the bug bounty, the scanner, the continuous machine — each buys a different kind of truth. This page is the honest grammar for choosing between them. Ask it of us, too."
+          ctas={
+            <>
+              <Magnetic strength={5} scale>
+                <Link href="/demo" className="btn-hero btn-hero-fill">
+                  Request access
+                </Link>
+              </Magnetic>
+              <Magnetic strength={4}>
+                <Link href="/resources/choosing-an-ai-pentesting-platform" className="btn-hero btn-hero-line">
+                  Read the choosing guide
+                </Link>
+              </Magnetic>
+            </>
+          }
+          status={{ tone: "neutral", label: "No invented numbers", note: "structures and tendencies, not market statistics" }}
+        />
+      </section>
 
       {/* A — the four ways */}
-      <section className="bg-paper hairline-b">
+      <section id="sec-ways" data-rail-section="four ways" className="bg-paper hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="The four ways"
@@ -319,16 +416,17 @@ export default function ComparePage() {
             accent="four different truths."
             sub="Every option below is a real way to buy security testing — the honest version, including ours. The panels carry the craft, the stop, and the cost shape of each."
           />
-          <div className="grid gap-5 md:grid-cols-2">
+          {/* chantier 186 — the panels carry the cursor's warm field */}
+          <SpotlightGrid className="grid gap-5 md:grid-cols-2">
             {WAYS.map((w, i) => (
               <WayPanel key={w.n} way={w} i={i} />
             ))}
-          </div>
+          </SpotlightGrid>
         </div>
       </section>
 
       {/* B — the matrix */}
-      <section className="bg-paper-2 hairline-b">
+      <section id="sec-matrix" data-rail-section="the matrix" className="bg-paper-2 hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="Side by side"
@@ -342,13 +440,30 @@ export default function ComparePage() {
           <p className="mt-5 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
             Tendencies of each model, not absolutes — every engagement is negotiable, including ours
           </p>
+          {/* chantier 186 — the coverage-drift row, drawn: drag the seam
+              between the photograph and the map */}
+          <Reveal delay={180} className="mt-10 min-w-0">
+            <div className="relative max-w-[54rem] mx-auto">
+              <BeforeAfter
+                before={<DriftBefore />}
+                after={<DriftAfter />}
+                labelBefore="the pentest"
+                labelAfter="the machine"
+                initial={38}
+                className="aspect-[4/3] sm:aspect-[16/8] md:aspect-[16/7]"
+              />
+              <p className="mt-3 text-center font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-3/70">
+                the coverage-drift row — drag the seam
+              </p>
+            </div>
+          </Reveal>
         </div>
       </section>
 
       <PixelBand size="page" brick="var(--color-paper-2)" ground="var(--color-night)" />
 
       {/* C — the seven questions */}
-      <section className="night bg-night bg-grid-night hairline-b-0">
+      <section id="sec-questions" data-rail-section="seven questions" className="night bg-night bg-grid-night hairline-b-0">
         <div className="container-h py-section">
           <SectionHead
             night
@@ -357,22 +472,32 @@ export default function ComparePage() {
             accent="for any security test."
             sub="Ask them of every option — the pentest, the bounty, the scanner, and us. A vendor that flinches at one of these was going to flinch at it later, on your invoice."
           />
+          {/* chantier 186 — the interrogation rows pin a cream rail under the
+              pointer, same station grammar as the method band */}
           <div className="max-w-3xl hairline-t">
-            {QUESTIONS.map((q) => (
-              <div key={q.n} className="hairline-b">
-                <FeatureRow n={q.n} title={q.title} text={q.text} night />
-              </div>
-            ))}
+            <HoverRows rows={QUESTIONS} night separated />
           </div>
+          {/* chantier 186 — the first question, copyable: the exact words of
+              question 01 */}
+          <Reveal delay={140} className="mt-8">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <p className="font-mono text-[0.6875rem] tracking-[0.08em] text-cream-3">
+                ask it first — <span className="text-cream">“Show me one finding, complete.”</span>
+              </p>
+              <CopyChip value="“Show me one finding, complete.”" label="copy the question" />
+            </div>
+          </Reveal>
           <Reveal delay={120} className="mt-10">
-            <Link
-              href="/resources/choosing-an-ai-pentesting-platform"
-              className="group inline-flex items-center gap-3 border border-nline-2 bg-night-2 rounded-[3px] px-5 py-4 transition-colors hover:border-cream-3"
-            >
-              <Glyph name="key" size={16} className="text-cream-3 shrink-0" />
-              <span className="text-small text-cream-2">The full choosing guide — the questions, the traps, the honest answer sheet</span>
-              <ArrowRight className="text-cream-3 transition-transform group-hover:translate-x-1 shrink-0" />
-            </Link>
+            <Magnetic strength={4}>
+              <Link
+                href="/resources/choosing-an-ai-pentesting-platform"
+                className="group inline-flex items-center gap-3 border border-nline-2 bg-night-2 rounded-[3px] px-5 py-4 transition-colors hover:border-cream-3"
+              >
+                <Glyph name="key" size={16} className="text-cream-3 shrink-0" />
+                <span className="text-small text-cream-2">The full choosing guide — the questions, the traps, the honest answer sheet</span>
+                <ArrowRight className="text-cream-3 transition-transform group-hover:translate-x-1 shrink-0" />
+              </Link>
+            </Magnetic>
           </Reveal>
         </div>
       </section>
@@ -380,7 +505,7 @@ export default function ComparePage() {
       <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper)" />
 
       {/* D — where we are not the answer yet */}
-      <section className="bg-paper hairline-b">
+      <section id="sec-limits" data-rail-section="said plainly" className="bg-paper hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="Said plainly"
@@ -389,21 +514,19 @@ export default function ComparePage() {
             sub="A comparison page that hides its own limits is a brochure. The three we carry today — the same list the platform status page tracks:"
           />
           <div className="max-w-3xl hairline-t">
-            {LIMITS.map((l) => (
-              <div key={l.n} className="hairline-b">
-                <FeatureRow n={l.n} title={l.title} text={l.text} />
-              </div>
-            ))}
+            <HoverRows rows={LIMITS} separated />
           </div>
           <Reveal delay={100} className="mt-8">
-            <Link
-              href="/security"
-              className="group inline-flex items-center gap-3 border border-hairline-2 bg-paper-2 rounded-[3px] px-5 py-4 transition-colors hover:border-ink"
-            >
-              <Glyph name="probe" size={16} className="text-ink-3 shrink-0" />
-              <span className="text-small text-ink-2">Platform status — the public list, kept current</span>
-              <ArrowRight className="text-ink-3 transition-transform group-hover:translate-x-1 shrink-0" />
-            </Link>
+            <Magnetic strength={4}>
+              <Link
+                href="/security"
+                className="group inline-flex items-center gap-3 border border-hairline-2 bg-paper-2 rounded-[3px] px-5 py-4 transition-colors hover:border-ink"
+              >
+                <Glyph name="probe" size={16} className="text-ink-3 shrink-0" />
+                <span className="text-small text-ink-2">Platform status — the public list, kept current</span>
+                <ArrowRight className="text-ink-3 transition-transform group-hover:translate-x-1 shrink-0" />
+              </Link>
+            </Magnetic>
           </Reveal>
         </div>
       </section>

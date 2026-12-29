@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **CONTENU** : Page hero SaaS sécurité « HarchSecurity ». Header avec logo, nav (Platform, Solutions, Research), search box (⌘K), Sign in, CTA « Request Access → ». Hero : eyebrow « Solutions — Cloud Toxic Combinations », titre bicolore « See the attack paths / that actually reach your data. », sous-titre sur graph multi-cloud (AWS, Azure, GCP, Kubernetes), deux CTA (« Book a call », « See how it works »), notes techniques en mono. Visuel : photo aérienne datacenter avec overlay « READ-ONLY ROLES IN · DIFFS OUT » et badge noir « LIVE · THE ESTATE », + diagramme d'attack path en grille pointillée (nœuds carrés reliés).\n\n2. **RICHESSE** : 7/10 — hero mono-écran, mais composition soignée (photo + diagramme + microcopy technique), riche sans être dense.\n\n3. **INTERACTIONS** : Dropdowns nav (chevrons), bouton recherche avec raccourci ⌘K, 2 CTA, indicateurs latéraux droits (dots de navigation/scroll), badge « LIVE » suggérant un état dynamique. Aucune animation visible à l'état statique.\n\n4. **INTÉGRITÉ** :\n- Diagramme attack path : zone vide en bas de la carte — gris clair peu contrasté, lisibilité faible (MINEUR).\n- Texte « ONE GRAPH ACROSS — AWS » : phrase tronquée/incohérente (AWS seul au lieu de AWS/Azure/GCP/K8s) — suspect mais possiblement volontaire (rotate) (MINEUR).\n- Aucun chevauchement, aucun CTA corrompu, pas de bleu résiduel.\n\n5. **VERDICT** : VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798510628,
+  "id": "20261229101659cc7942c794c34160",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261229101659cc7942c794c34160",
+  "usage": {
+    "completion_tokens": 407,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1890,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2297
+  }
+}

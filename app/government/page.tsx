@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import {
   PageHero,
   SectionHead,
@@ -7,12 +8,25 @@ import {
   HonestyNote,
   ClosingCta,
 } from "@/components/page";
-import { HeroPair } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { PhotoFrame } from "@/components/fx/photo";
 import { VerifyScene } from "@/components/fx/atlas-scenes";
 import { PixelBand } from "@/components/fx/pixel-band";
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
+/* chantier 186 — the living layer: the hero pair leans toward the cursor,
+   the seal scene draws itself in over the interactive lattice, the
+   deliverables rotate as a truth line, the one-line fix becomes a seam
+   you can drag, and the FAQ carries the measured Accordion. The hero
+   CTA pair keeps HeroPair's exact classes and copy — only the Magnetic
+   wrappers are new. */
+import { Magnetic } from "@/components/fx/magnetic";
+import { Ticker } from "@/components/fx/ticker";
+import { DrawIn } from "@/components/fx/draw-in";
+import { Constellation } from "@/components/fx/constellation";
+import { BeforeAfter } from "@/components/fx/before-after";
+import { Accordion } from "@/components/fx/accordion";
+import { CopyChip } from "@/components/fx/copy";
+import { TextSplit } from "@/components/fx/text-split";
 
 /* ============================================================================
    /government — for government, military IT and public agencies. The portals
@@ -116,11 +130,13 @@ const crumbLd = breadcrumbJsonLd([
 /* ------------------------------------------------- the FAQ, in context -- */
 /* The section title is the page's own ("What security and contracting will
    ask"), so the block is page-local — the DOM mirrors FaqBlock and the
-   FAQPage schema comes from lib/seo. */
+   FAQPage schema comes from lib/seo. Chantier 186: the rows ride the
+   measured Accordion, the heading rises word by word, and the written-
+   authorization rule is a live copy chip. */
 function GovFaq({ items }: { items: { q: string; a: string }[] }) {
   const ld = faqJsonLd("/government", items);
   return (
-    <section className="bg-paper hairline-b">
+    <section id="sec-gov-answers" data-rail-section="the answers" className="bg-paper hairline-b">
       {ld ? (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       ) : null}
@@ -128,32 +144,89 @@ function GovFaq({ items }: { items: { q: string; a: string }[] }) {
         <div className="grid lg:grid-cols-[1fr_1.6fr] gap-10">
           <Reveal>
             <p className="kicker mb-5">What security and contracting will ask</p>
-            <h2 className="display-3">The answers, before the RFP.</h2>
+            <h2 className="display-3">
+              <TextSplit text="The answers, before the RFP." step={50} as="span" />
+            </h2>
             <p className="mt-5 text-small muted-2 leading-relaxed max-w-sm">
               Authorization, framework language, data handling, certification — the questions that
               decide whether a conversation continues, answered the way we would want them answered.
             </p>
+            <div className="mt-6">
+              <CopyChip
+                value="Every engagement begins from written authorization — named systems, named owners, signed scope — before the first probe fires."
+                label="copy the rule"
+              />
+            </div>
           </Reveal>
           <Reveal delay={100}>
-            <div className="hairline-t">
-              {items.map((f) => (
-                <details key={f.q} className="hairline-b group">
-                  <summary className="flex items-start justify-between gap-4 cursor-pointer py-5 font-display text-[1.0625rem] text-ink list-none">
-                    {f.q}
-                    <span className="text-ink-3 transition-transform duration-200 group-open:rotate-45 shrink-0 mt-1" aria-hidden="true">
-                      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                        <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.4" />
-                      </svg>
-                    </span>
-                  </summary>
-                  <p className="pb-6 text-small muted-2 leading-relaxed max-w-2xl">{f.a}</p>
-                </details>
-              ))}
-            </div>
+            <Accordion items={items} tone="paper" />
           </Reveal>
         </div>
       </div>
     </section>
+  );
+}
+
+/* ------------------------------------ the one-line fix, as a draggable seam -- */
+/* Chantier 186 — typographic plates, the report-compare grammar: every
+   phrase below is drawn from the page's own copy (the walk, the fix, the
+   403). No invented claim IDs, no fake screens — the sentence-level story
+   of the broken access control and the scoped fix that closes it. */
+
+function BrokenAccessPlate() {
+  return (
+    <div className="absolute inset-0 bg-paper-3 p-6 md:p-10 flex flex-col gap-3" aria-hidden="true">
+      <div className="flex items-center justify-between">
+        <span className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-3">the walk — as it runs tonight</span>
+        <span className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-err-n/70">never checks who is asking</span>
+      </div>
+      <div className="mt-2 space-y-2.5">
+        {[
+          "a family member — signed in",
+          "claim ids — sequential",
+          "the identifier — swapped",
+          "a claim it does not own — requested",
+        ].map((line, i) => (
+          <div key={i} className="flex items-center gap-3 min-w-0">
+            <span className="font-mono text-[0.5625rem] text-ink-3">0{i + 1}</span>
+            <div className="h-2.5 rounded-sm bg-ink/15" style={{ width: `${[52, 66, 58, 46][i]}%` }} />
+            <span className="font-mono text-[0.5625rem] tracking-[0.06em] text-ink-2 truncate">{line}</span>
+          </div>
+        ))}
+      </div>
+      <p className="mt-auto font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-ink-3">
+        the neighbor&apos;s claim — asked for
+      </p>
+    </div>
+  );
+}
+
+function ScopedFixPlate() {
+  return (
+    <div className="absolute inset-0 bg-paper p-6 md:p-10 flex flex-col gap-3" aria-hidden="true">
+      <div className="flex items-center justify-between">
+        <span className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-2">the fix — a line</span>
+        <span className="inline-flex items-center gap-1.5 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ok">
+          <span className="inline-block h-1.5 w-1.5 rounded-full bg-ok" /> scoped to the household
+        </span>
+      </div>
+      <div className="mt-2 space-y-2.5">
+        {[
+          "the claim lookup — scoped to the caller's household",
+          "the portal — stays up",
+          "the session check — closes",
+        ].map((line, i) => (
+          <div key={i} className="flex items-center gap-3 min-w-0">
+            <span className="font-mono text-[0.5625rem] text-ink-3">0{i + 1}</span>
+            <div className="h-2.5 rounded-sm bg-ink" style={{ width: `${[60, 48, 54][i]}%` }} />
+            <span className="font-mono text-[0.5625rem] tracking-[0.06em] text-ink-2 truncate">{line}</span>
+          </div>
+        ))}
+      </div>
+      <p className="mt-auto font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-ink-2">
+        the retest replays the neighbor&apos;s id into a 403
+      </p>
+    </div>
   );
 }
 
@@ -173,7 +246,16 @@ export default function GovernmentPage() {
           note: "no government customers and no FedRAMP today — stated plainly below",
         }}
         ctas={
-          <HeroPair primary="Request access" primaryHref="/demo" secondary="How it works" secondaryHref="/how-it-works" />
+          /* chantier 186 — HeroPair's exact classes and copy, each CTA now
+              magnetic (the shared pair stays untouched for other pages) */
+          <>
+            <Magnetic strength={5} scale>
+              <Link href="/demo" className="btn-hero btn-hero-fill">Request access</Link>
+            </Magnetic>
+            <Magnetic strength={4}>
+              <Link href="/how-it-works" className="btn-hero btn-hero-line">How it works</Link>
+            </Magnetic>
+          </>
         }
       />
 
@@ -181,7 +263,7 @@ export default function GovernmentPage() {
       <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper)" />
 
       {/* A — the scenario */}
-      <section className="bg-paper hairline-b">
+      <section id="sec-gov-scenario" data-rail-section="the scenario" className="bg-paper hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="The scenario that ends briefings"
@@ -226,8 +308,13 @@ export default function GovernmentPage() {
       <PixelBand size="page" brick="var(--color-paper)" ground="var(--color-night)" />
 
       {/* B — the evidence, on the record */}
-      <section className="night bg-night bg-dots-night">
-        <div className="container-h py-section">
+      <section id="sec-gov-evidence" data-rail-section="the evidence" className="night bg-night bg-dots-night relative overflow-hidden">
+        {/* chantier 186 — the estate lattice over the night field: the
+            nodes lean away from the cursor (the home's final-cta grammar) */}
+        <div aria-hidden="true" className="absolute inset-0">
+          <Constellation tone="night" density={18} className="h-full" linkDist={140} />
+        </div>
+        <div className="container-h py-section relative">
           <SectionHead
             night
             kicker="What the assessor receives"
@@ -237,12 +324,23 @@ export default function GovernmentPage() {
           />
           <Reveal delay={140} className="min-w-0">
             <div className="media-frame aspect-[16/10] bg-paper max-w-5xl mx-auto">
-              <VerifyScene className="absolute inset-0 w-full h-full" />
+              <DrawIn dur={1600}>
+                <VerifyScene className="absolute inset-0 w-full h-full" />
+              </DrawIn>
             </div>
           </Reveal>
           <Reveal delay={220}>
             <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
               Illustrative — the pair, sealed: request, response, retest, hash
+            </p>
+          </Reveal>
+          {/* chantier 186 — the case file's three exhibits, rotating */}
+          <Reveal delay={240}>
+            <p className="mt-6 inline-flex flex-wrap items-center gap-x-2 font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-cream-3">
+              <span className="text-cream-2">a case file per finding —</span>{" "}
+              <span className="text-cream">
+                <Ticker items={DELIVERABLES.map((d) => d.title)} interval={2200} />
+              </span>
             </p>
           </Reveal>
           <div className="mt-14">
@@ -254,7 +352,7 @@ export default function GovernmentPage() {
       <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper-2)" />
 
       {/* C — the containment model */}
-      <section className="bg-paper-2 hairline-b">
+      <section id="sec-gov-containment" data-rail-section="the containment" className="bg-paper-2 hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="Remediation that stays scoped"
@@ -263,6 +361,24 @@ export default function GovernmentPage() {
             sub="The instinct under pressure is the blanket lockdown — take the portal offline, freeze every account, brief the commander. The finding above needs one ownership check on one endpoint. Harch is being built for the precise cut: enough proof to act narrowly, enough discipline to never become the outage yourself."
           />
           <FeatureGrid items={CONTAINMENT} />
+          {/* chantier 186 — the one-line fix as a seam you drag: the broken
+              access control against the scoped fix, typographic plates on
+              the report-compare grammar (every phrase from this page) */}
+          <Reveal delay={160} className="mt-12 min-w-0">
+            <div className="relative max-w-[52rem] mx-auto">
+              <BeforeAfter
+                before={<BrokenAccessPlate />}
+                after={<ScopedFixPlate />}
+                labelBefore="broken access control"
+                labelAfter="the scoped fix"
+                initial={46}
+                className="aspect-[16/9] md:aspect-[16/8]"
+              />
+              <p className="mt-3 text-center font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-3/70">
+                illustrative — one ownership check, one endpoint, before and after
+              </p>
+            </div>
+          </Reveal>
           <Reveal delay={200}>
             <p className="mt-10 font-mono text-[0.6875rem] tracking-[0.08em] uppercase text-ink-3">
               Operational disruption would be a finding of our own — the harness is built so it never becomes one

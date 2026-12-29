@@ -1,11 +1,15 @@
 import { Reveal } from "@/components/reveal";
+import { SpotlightGrid, SpotCard } from "@/components/fx/spotlight";
 
 /* ScannerClasses (chantier 185) — the classes scanners can't reach, kept as a
    concept and cleaned of every fake route: three real finding classes, phrased
    generically, as plain atlas-cards. No verb+route boxes, no fake request
    text — the class names and the shape of the proof are the content. Renders
    on night sections (both hosts are night bands), so the ink tones are the
-   cream set. */
+   cream set.
+   
+   Chantier 186 — the cards gain the cursor-tracked warm field
+   (SpotlightGrid + SpotCard) and the registration ticks. Content untouched. */
 
 const CLASSES = [
   {
@@ -27,16 +31,18 @@ const CLASSES = [
 
 export function ScannerClasses({ className = "" }: { className?: string }) {
   return (
-    <div className={`grid md:grid-cols-3 gap-4 min-w-0 ${className}`}>
+    <SpotlightGrid className={`grid md:grid-cols-3 gap-4 min-w-0 ${className}`}>
       {CLASSES.map((c, i) => (
         <Reveal key={c.n} delay={i * 90} className="min-w-0">
-          <div className="atlas-card h-full p-5 md:p-6 flex flex-col gap-3 min-w-0">
+          <SpotCard className="atlas-card h-full p-5 md:p-6 flex flex-col gap-3 min-w-0">
+            <span aria-hidden="true" className="tick tick-tl" />
+            <span aria-hidden="true" className="tick tick-br" />
             <p className="font-mono text-[0.75rem] text-cream-3">{c.n}</p>
             <p className="font-display text-[1.0625rem] text-cream leading-snug">{c.title}</p>
             <p className="text-small text-cream-2/85 leading-relaxed">{c.text}</p>
-          </div>
+          </SpotCard>
         </Reveal>
       ))}
-    </div>
+    </SpotlightGrid>
   );
 }

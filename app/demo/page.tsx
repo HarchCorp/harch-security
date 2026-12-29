@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SectionHead, FeatureRow, FeatureGrid, CrossLinker, ClosingCta } from "@/components/page";
-import { HeroPair, ArrowRight } from "@/components/ui";
+import { SectionHead, FeatureGrid, CrossLinker, ClosingCta } from "@/components/page";
+import { ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { Corners } from "@/components/fx/corners";
 import { PixelField } from "@/components/fx/pixel-field";
@@ -10,6 +10,13 @@ import { ProofReplay } from "@/components/mocks/proof-replay";
 import { ConsoleApp } from "@/components/mocks/console-app";
 import { SessionForm } from "@/components/demo/session-form";
 import { AgentDesk } from "@/components/demo/agent-desk";
+import { HoverRows } from "@/components/demo/rows-interactive";
+import { TextSplit } from "@/components/fx/text-split";
+import { Ticker } from "@/components/fx/ticker";
+import { Magnetic } from "@/components/fx/magnetic";
+import { SpotlightGrid, SpotCard } from "@/components/fx/spotlight";
+import { Scramble } from "@/components/fx/scramble";
+import { CopyChip } from "@/components/fx/copy";
 
 export const metadata: Metadata = {
   title: "The walkthrough — watch one run, end to end",
@@ -26,7 +33,7 @@ export const metadata: Metadata = {
 
 function DemoHero() {
   return (
-    <section className="night bg-night relative overflow-hidden">
+    <section id="sec-demo" data-rail-section="the instrument" className="night bg-night relative overflow-hidden">
       <PixelField variant="hero" beamDeg={26} />
       {/* the halo trio — the hero's lit sphere */}
       <div
@@ -46,9 +53,10 @@ function DemoHero() {
           </p>
         </div>
         <h1 className="display-xl text-cream text-balance mx-auto h-rise" style={{ "--d": "120ms" } as React.CSSProperties}>
-          Watch one run,
-          <br />
-          <span className="text-[#c5c7cd]">end to end.</span>
+          <TextSplit text="Watch one run," step={85} as="span" className="block" />
+          <span className="text-[#c5c7cd] block">
+            <TextSplit text="end to end." step={65} delay={220} as="span" />
+          </span>
         </h1>
         <p
           className="mt-6 text-[1.0625rem] leading-[1.65] text-cream-2 max-w-[40rem] mx-auto h-rise"
@@ -62,13 +70,37 @@ function DemoHero() {
           className="mt-8 flex flex-wrap justify-center gap-4 h-rise"
           style={{ "--d": "320ms" } as React.CSSProperties}
         >
-          <HeroPair primary="Book the walkthrough" primaryHref="/demo#book" secondary="How it works" secondaryHref="/how-it-works" />
+          {/* chantier 186 — both CTAs pull to the cursor */}
+          <Magnetic strength={5} scale>
+            <Link href="/demo#book" className="btn-hero btn-hero-fill">
+              Book the walkthrough
+            </Link>
+          </Magnetic>
+          <Magnetic strength={4}>
+            <Link href="/how-it-works" className="btn-hero btn-hero-line">
+              How it works
+            </Link>
+          </Magnetic>
         </div>
         <p
           className="mt-7 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3 h-rise"
           style={{ "--d": "400ms" } as React.CSSProperties}
         >
           Pre-pilot — cohort 01 · early 2027 · read-only by design
+        </p>
+        {/* chantier 186 — the session's four covers rotate; the exact titles
+            of the agenda below */}
+        <p
+          className="mt-2.5 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3/80 h-rise"
+          style={{ "--d": "460ms" } as React.CSSProperties}
+        >
+          <span className="hidden sm:inline">the session — </span>
+          <span className="text-cream-2">
+            <Ticker
+              items={["Your target, not our deck", "One finding, end to end", "What is real today", "The questions you came with"]}
+              interval={2400}
+            />
+          </span>
         </p>
       </div>
 
@@ -144,7 +176,7 @@ export default function DemoPage() {
       <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper)" />
 
       {/* A — the standard the instrument enforces */}
-      <section className="bg-paper hairline-b">
+      <section id="sec-standard" data-rail-section="the standard" className="bg-paper hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="The standard"
@@ -152,19 +184,34 @@ export default function DemoPage() {
             accent="made operable."
             sub="A finding is not a sentence in a PDF — it is a recorded request you can replay yourself. The instrument above is finding F-001 of the Meridian engagement, drawn from the same canon every interface on this site reads — and the desk below hands you the rest of that canon, instruments attached."
           />
-          <FeatureGrid items={STANDARD} />
+          {/* chantier 186 — the three rules carry the cursor's warm field,
+              the FeatureGrid's exact markup kept */}
+          <SpotlightGrid className="grid md:grid-cols-3 gap-x-8 gap-y-10">
+            {STANDARD.map((it, i) => (
+              <Reveal key={it.n} delay={i * 90}>
+                <SpotCard>
+                  <p className="font-mono text-[0.75rem] mb-3 text-ink-3">{it.n}</p>
+                  <p className="font-display text-[1.0625rem] mb-2 text-ink">{it.title}</p>
+                  <p className="text-small leading-relaxed muted-2">{it.text}</p>
+                </SpotCard>
+              </Reveal>
+            ))}
+          </SpotlightGrid>
         </div>
       </section>
 
       <PixelBand size="page" brick="var(--color-paper)" ground="var(--color-night)" />
 
-      {/* B — the agent's desk: the instruments, operable */}
-      <AgentDesk />
+      {/* B — the agent's desk: the instruments, operable (the rail id wraps
+          the desk's own section; the rail assigns its anchor) */}
+      <section data-rail-section="the desk">
+        <AgentDesk />
+      </section>
 
       <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper-2)" />
 
       {/* C — the console the evidence comes from */}
-      <section className="bg-paper-2 hairline-b">
+      <section id="sec-console" data-rail-section="the machine room" className="bg-paper-2 hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="The machine room"
@@ -175,26 +222,32 @@ export default function DemoPage() {
           <Reveal delay={120}>
             <ConsoleApp />
           </Reveal>
-          <div className="mt-8 grid gap-2.5 sm:grid-cols-3">
+          {/* chantier 186 — the console's cross-links carry the cursor's
+              field; the labels resolve from glyphs under the pointer */}
+          <SpotlightGrid className="mt-8 grid gap-2.5 sm:grid-cols-3">
             {CONSOLE_LINKS.map((l) => (
               <Reveal key={l.href}>
-                <Link
-                  href={l.href}
-                  className="group flex items-center justify-between gap-3 border border-hairline bg-paper rounded-[3px] px-4 py-3 transition-colors hover:border-hairline-2"
-                >
-                  <span className="text-small text-ink-2">{l.label}</span>
-                  <ArrowRight className="text-ink-3 transition-transform group-hover:translate-x-1 shrink-0" />
-                </Link>
+                <SpotCard className="h-full">
+                  <Link
+                    href={l.href}
+                    className="group flex items-center justify-between gap-3 border border-hairline bg-paper rounded-[3px] px-4 py-3 transition-colors hover:border-hairline-2 h-full"
+                  >
+                    <span className="text-small text-ink-2">
+                      <Scramble text={l.label} trigger="hover" duration={480} />
+                    </span>
+                    <ArrowRight className="text-ink-3 transition-transform group-hover:translate-x-1 shrink-0" />
+                  </Link>
+                </SpotCard>
               </Reveal>
             ))}
-          </div>
+          </SpotlightGrid>
         </div>
       </section>
 
       <PixelBand size="page" brick="var(--color-paper-2)" ground="var(--color-night)" />
 
       {/* D — what the live session covers */}
-      <section className="night bg-night bg-grid-night hairline-b-0">
+      <section id="sec-session" data-rail-section="the live session" className="night bg-night bg-grid-night hairline-b-0">
         <div className="container-h py-section">
           <SectionHead
             night
@@ -203,12 +256,10 @@ export default function DemoPage() {
             accent="on your app."
             sub="The walkthrough is not a deck — it runs against a target you choose, with the founder at the console. What gets covered:"
           />
+          {/* chantier 186 — the agenda rows pin a cream rail under the
+              pointer, same station grammar as the method band */}
           <div className="max-w-3xl hairline-t">
-            {AGENDA.map((s) => (
-              <div key={s.n} className="hairline-b">
-                <FeatureRow n={s.n} title={s.title} text={s.text} night />
-              </div>
-            ))}
+            <HoverRows rows={AGENDA} night separated />
           </div>
         </div>
       </section>
@@ -216,7 +267,7 @@ export default function DemoPage() {
       <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper)" />
 
       {/* E — the booking */}
-      <section id="book" className="bg-paper hairline-b">
+      <section id="book" data-rail-section="book it" className="bg-paper hairline-b">
         <div className="container-h py-section">
           <div className="grid gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-14 items-start">
             <div className="lg:sticky lg:top-24">
@@ -226,8 +277,11 @@ export default function DemoPage() {
                 accent="The founder replies."
                 sub="No calendar gymnastics, no qualification call before the call — one form, one reply, from the person building the machine."
               />
-              <p className="font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
-                Prefer email — amine@harchcorp.com · the founder reads everything
+              {/* chantier 186 — the founder's address, one click from the
+                  clipboard */}
+              <p className="font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3 flex flex-wrap items-center gap-2.5">
+                <span>Prefer email — amine@harchcorp.com · the founder reads everything</span>
+                <CopyChip value="amine@harchcorp.com" label="copy" />
               </p>
             </div>
             <Reveal delay={100}>

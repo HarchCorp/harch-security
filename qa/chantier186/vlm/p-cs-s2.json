@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. CONTENU : Landing page « HarchSecurity » (cybersécurité). Navigation (Platform, Solutions, Research, Search, Sign in, Request Access). Tour latéral en 3 étapes (One graph / Ranked by reach / Cut at the choke point). Visuel de graphe avec courbes noire/grise et nœuds « YOUR API ». Section « Ranked by reach. » avec paragraphe et CTA « EXPLORE → ». Bande photo aérienne (data center) avec badge « LIVE · THE ESTATE ». Barre de pagination verticale à droite.\n\n2. RICHESSE : 7/10 — riche : mix éditorial, dataviz, photo, navigation mult niveau.\n\n3. INTERACTIONS : menus déroulants (chevrons Platform/Solutions), champ recherche avec raccourci ⌘K, CTA « REQUEST ACCESS → », « EXPLORE → », tour à étapes 01/02/03 sélectionnable, points de pagination verticale, points animés du graphe (nœuds pleins/vides suggérant un tracé dynamique), badge LIVE pulsé probable.\n\n4. INTÉGRITÉ :\n- (MINEUR) La barre noire en haut à gauche semble coupée/pendante au-dessus du header — artefact localisé.\n- (MINEUR) Le logo du graphe est tronqué en haut du card (courbe coupée au bord supérieur) — cadrage volontaire probable mais visuellement abrupt.\n\n5. VERDICT : PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798510618,
+  "id": "20261229101651b6b6aa462ece4204",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261229101651b6b6aa462ece4204",
+  "usage": {
+    "completion_tokens": 338,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1890,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2228
+  }
+}

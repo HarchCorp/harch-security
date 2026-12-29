@@ -1,12 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SectionHead, CrossLinker, ClosingCta, FaqBlock } from "@/components/page";
+import { SectionHead, CrossLinker, ClosingCta } from "@/components/page";
 import { Reveal } from "@/components/reveal";
 import { Chip } from "@/components/ui";
 import { Journey, type Station } from "@/components/how-it-works/journey";
 import { PhotoFrame } from "@/components/fx/photo";
 import { ReconScene, VerifyScene, MergeScene, OrbitScene } from "@/components/fx/atlas-scenes";
 import { PixelBand } from "@/components/fx/pixel-band";
+import { DrawIn } from "@/components/fx/draw-in";
+import { TextSplit } from "@/components/fx/text-split";
+import { Ticker } from "@/components/fx/ticker";
+import { Magnetic } from "@/components/fx/magnetic";
+import { Parallax } from "@/components/fx/parallax";
+import { HoverVideo } from "@/components/fx/hover-video";
+import { SpotlightGrid, SpotCard } from "@/components/fx/spotlight";
+import { Scramble } from "@/components/fx/scramble";
+import { CopyChip } from "@/components/fx/copy";
+import { Accordion } from "@/components/fx/accordion";
 
 /* ============================================================================
    /how-it-works — the run as a sticky scroll journey: connect, map, prove,
@@ -19,7 +29,7 @@ import { PixelBand } from "@/components/fx/pixel-band";
    ========================================================================== */
 
 /* the FAQ the page renders at its foot — one source for the visible
-   FaqBlock and the FAQPage schema below */
+   Accordion and the FAQPage schema below */
 const FAQ = [
   {
     q: "Does the agent need credentials?",
@@ -39,8 +49,17 @@ const FAQ = [
   },
 ];
 
-/* FAQPage schema comes from the FaqBlock this page renders — no second
-   emission here; one FAQPage per page, the machines' grammar */
+/* FAQPage schema — one emission, the same one the visible Accordion carries
+   (the machines' grammar: one FAQPage per page) */
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
 
 export const metadata: Metadata = {
   title: "How it works",
@@ -96,7 +115,8 @@ const STATIONS: Station[] = [
       "Cloud accounts attach through a read-only role; write access is never requested, never implied. Rate ceilings, forbidden actions and a kill switch come with the connection — not with a policy PDF.",
     ],
     mock: (
-      /* the run, on real ground — the cabling plate (chantier 184) */
+      /* the run, on real ground — the cabling plate (chantier 184); 186:
+         the server-room loop rides a parallax chip inside the plate */
       <PhotoFrame
         src="/media/img/interlude-cabling.jpg"
         alt="Server room cabling — the run, scoped and watched"
@@ -107,6 +127,14 @@ const STATIONS: Station[] = [
         <p className="absolute left-3.5 bottom-3 z-[3] font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-white/95 drop-shadow-[0_1px_6px_rgba(14,13,11,0.85)]">
           the run — scoped, rate-capped, watched
         </p>
+        <Parallax speed={14} className="hidden sm:block absolute bottom-3 right-3 z-[4] w-[124px] lg:w-[136px]">
+          <HoverVideo
+            src="/media/video/loop-serverroom.mp4"
+            poster="/media/video/loop-serverroom-poster.webp"
+            caption="the run, watched"
+            className="aspect-[4/3] !rounded-[10px]"
+          />
+        </Parallax>
       </PhotoFrame>
     ),
   },
@@ -121,9 +149,11 @@ const STATIONS: Station[] = [
       "Endpoints, flows, repos and cloud accounts land in one map — scope drawn from what is actually deployed, not from a spreadsheet that went stale last quarter.",
     ],
     mock: (
-      /* the surface, drawn — the radar (chantier 184) */
+      /* the surface, drawn — the radar (chantier 184; 186: it draws in) */
       <div className="media-frame aspect-[16/10] bg-paper-2">
-        <ReconScene className="absolute inset-0 w-full h-full" />
+        <DrawIn dur={1500}>
+          <ReconScene className="absolute inset-0 w-full h-full" />
+        </DrawIn>
       </div>
     ),
   },
@@ -140,7 +170,9 @@ const STATIONS: Station[] = [
     mock: (
       /* the seal — request, response, the evidence chain (chantier 184) */
       <div className="media-frame aspect-[16/10] bg-paper-2">
-        <VerifyScene className="absolute inset-0 w-full h-full" />
+        <DrawIn dur={1600}>
+          <VerifyScene className="absolute inset-0 w-full h-full" />
+        </DrawIn>
       </div>
     ),
   },
@@ -157,7 +189,9 @@ const STATIONS: Station[] = [
     mock: (
       /* the gate, drawn — the branch held at the merge (chantier 184) */
       <div className="media-frame aspect-[16/10] bg-paper-2">
-        <MergeScene className="absolute inset-0 w-full h-full" />
+        <DrawIn dur={1500}>
+          <MergeScene className="absolute inset-0 w-full h-full" />
+        </DrawIn>
       </div>
     ),
   },
@@ -193,7 +227,7 @@ export default function HowItWorks() {
           the loud band, the left-aligned two-line display, the right
           column of sub + one pill CTA, the bracket eyebrow, the dashed
           process ruler strip under the fold. */}
-      <section className="night bg-band text-cream relative overflow-hidden">
+      <section id="sec-fold" data-rail-section="the fold" className="night bg-band text-cream relative overflow-hidden">
         <div
           aria-hidden="true"
           className="absolute inset-0"
@@ -221,9 +255,10 @@ export default function HowItWorks() {
               </Reveal>
               <Reveal delay={60}>
                 <h1 className="display-xl text-cream text-balance mt-5">
-                  From a URL
-                  <br />
-                  <span className="text-[#c5c7cd]">to a verified fix.</span>
+                  <TextSplit text="From a URL" step={85} as="span" className="block" />
+                  <span className="text-[#c5c7cd] block">
+                    <TextSplit text="to a verified fix." step={65} delay={220} as="span" />
+                  </span>
                 </h1>
               </Reveal>
             </div>
@@ -236,14 +271,25 @@ export default function HowItWorks() {
               </Reveal>
               <Reveal delay={200}>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <Link href="/demo" className="btn-hero btn-hero-fill">
-                    Request access
-                  </Link>
+                  <Magnetic strength={5} scale>
+                    <Link href="/demo" className="btn-hero btn-hero-fill">
+                      Request access
+                    </Link>
+                  </Magnetic>
                 </div>
               </Reveal>
               <Reveal delay={240}>
                 <p className="mt-6 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-2 leading-relaxed">
                   Pre-pilot · how every engagement will run
+                </p>
+              </Reveal>
+              {/* chantier 186 — the station words rotate; the loop names itself */}
+              <Reveal delay={280}>
+                <p className="mt-2.5 flex items-center gap-2 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
+                  <span>the stations —</span>
+                  <span className="text-cream-2">
+                    <Ticker items={["connect", "map", "prove", "fix", "retest"]} interval={1500} />
+                  </span>
                 </p>
               </Reveal>
             </div>
@@ -267,23 +313,31 @@ export default function HowItWorks() {
           exactly like the 12 sibling interiors */}
       <PixelBand size="page" brick="var(--color-band)" ground="var(--color-paper)" solid={false} />
 
-      {/* the journey — connect, map, prove, fix, retest */}
-      <Journey
-        stations={STATIONS}
-        intro={{
-          kicker: "The loop",
-          title: "Five stations. No faith required.",
-          accent: "Every one leaves evidence behind.",
-        }}
-      />
+      {/* the journey — connect, map, prove, fix, retest. The sticky scroll
+          deck is this page's pinned step story — the StickyStack role, held
+          by the Journey itself (chantier 186 wires the scenes, not a second
+          sticky deck). */}
+      <section id="sec-loop" data-rail-section="five stations">
+        <Journey
+          stations={STATIONS}
+          intro={{
+            kicker: "The loop",
+            title: "Five stations. No faith required.",
+            accent: "Every one leaves evidence behind.",
+          }}
+        />
+      </section>
 
       {/* the engagement, live — the loop, drawn */}
-      <section className="bg-paper-2 hairline-b">
+      <section id="sec-engagement" data-rail-section="the engagement" className="bg-paper-2 hairline-b">
         <div className="container-h py-section">
           <Reveal className="mb-10 max-w-3xl">
             <p className="kicker kicker-acid mb-4">The engagement, live</p>
             <h2 className="display-3">
-              After the run starts, <span className="text-[#3f3f46]">you watch it work.</span>
+              <TextSplit text="After the run starts," step={70} as="span" />{" "}
+              <span className="text-[#3f3f46]">
+                <TextSplit text="you watch it work." step={55} delay={280} as="span" />
+              </span>
             </h2>
             <p className="mt-5 text-body muted-2 max-w-2xl">
               Through an engagement&apos;s life, agents map, candidates become verified
@@ -294,9 +348,11 @@ export default function HowItWorks() {
           </Reveal>
           <Reveal delay={120}>
             {/* the loop, drawn — the specialists orbit the signal (chantier
-                184: the scene replaces the simulated console) */}
+                184: the scene replaces the simulated console; 186: drawn in) */}
             <div className="media-frame aspect-[16/10] bg-paper">
-              <OrbitScene className="absolute inset-0 w-full h-full" />
+              <DrawIn dur={1700}>
+                <OrbitScene className="absolute inset-0 w-full h-full" />
+              </DrawIn>
             </div>
           </Reveal>
           <Reveal delay={200}>
@@ -305,28 +361,32 @@ export default function HowItWorks() {
             </p>
           </Reveal>
           {/* chantier 146 — the loop is the summary; the record is the
-              document. One line, one link. */}
+              document. One line, one link — both magnetic now (186). */}
           <Reveal delay={240}>
             <p className="mt-5">
-              <Link
-                href="/demo"
-                className="group inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink hover:text-acid-2 transition-colors"
-              >
-                Read the run, end to end — the whole record
-                <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
-              </Link>
+              <Magnetic strength={3}>
+                <Link
+                  href="/demo"
+                  className="group inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink hover:text-acid-2 transition-colors"
+                >
+                  Read the run, end to end — the whole record
+                  <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
+                </Link>
+              </Magnetic>
             </p>
           </Reveal>
           {/* chantier 147 — and the customer's side of the same engagement. */}
           <Reveal delay={280}>
             <p className="mt-3">
-              <Link
-                href="/demo"
-                className="group inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink hover:text-acid-2 transition-colors"
-              >
-                Work it from the customer&apos;s side — the engagement desk
-                <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
-              </Link>
+              <Magnetic strength={3}>
+                <Link
+                  href="/demo"
+                  className="group inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink hover:text-acid-2 transition-colors"
+                >
+                  Work it from the customer&apos;s side — the engagement desk
+                  <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
+                </Link>
+              </Magnetic>
             </p>
           </Reveal>
         </div>
@@ -334,12 +394,15 @@ export default function HowItWorks() {
 
       {/* what one bug can reach — the impact ledger */}
       <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper-2)" solid={false} />
-      <section className="night bg-night bg-dots-night">
+      <section id="sec-reach" data-rail-section="one bug" className="night bg-night bg-dots-night">
         <div className="container-h py-16 lg:py-20">
           <Reveal className="mb-10 max-w-3xl">
             <p className="kicker kicker-acid mb-4">What one bug can reach</p>
             <h2 className="display-3 text-cream">
-              One open door is a story, <span className="text-cream-2">not a count.</span>
+              <TextSplit text="One open door is a story," step={70} as="span" />{" "}
+              <span className="text-cream-2">
+                <TextSplit text="not a count." step={55} delay={300} as="span" />
+              </span>
             </h2>
             <p className="mt-5 text-body muted-2 max-w-2xl">
               Finding 001 is one flaw on one endpoint. Followed to the end, it reaches every
@@ -350,8 +413,10 @@ export default function HowItWorks() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px border border-nline bg-nline rounded-[3px] overflow-hidden">
             {REACH.map(([k, v], i) => (
               <Reveal key={k} delay={i * 70} className="h-full">
-                <div className="bg-night-2 px-5 py-5 h-full">
-                  <p className="font-mono text-[0.625rem] tracking-[0.12em] uppercase text-cream-3 mb-2">{k}</p>
+                <div data-fx-host className="bg-night-2 px-5 py-5 h-full">
+                  <p className="font-mono text-[0.625rem] tracking-[0.12em] uppercase text-cream-3 mb-2">
+                    <Scramble text={k} trigger="hover" duration={420} />
+                  </p>
                   <p className="font-mono text-[0.8125rem] text-acid-night leading-relaxed break-words">{v}</p>
                 </div>
               </Reveal>
@@ -366,7 +431,7 @@ export default function HowItWorks() {
       </section>
 
       {/* safety, by construction — kept: the rules of engagement */}
-      <section className="bg-paper-2 hairline-b">
+      <section id="sec-safety" data-rail-section="rules of engagement" className="bg-paper-2 hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="Safety, by construction"
@@ -374,7 +439,8 @@ export default function HowItWorks() {
             accent="still needs rules of engagement."
             sub="Offensive testing is only credible when it is also safe. The rules below are enforced by the run harness itself — not by a policy document nobody reads."
           />
-          <div className="grid md:grid-cols-3 gap-5">
+          {/* chantier 186 — the rule cards carry the cursor's warm field */}
+          <SpotlightGrid className="grid md:grid-cols-3 gap-5">
             {[
               {
                 t: "Authorized in writing",
@@ -393,14 +459,24 @@ export default function HowItWorks() {
               },
             ].map((c, i) => (
               <Reveal key={c.t} delay={i * 90}>
-                <div className="panel p-6 h-full">
+                <SpotCard className="panel p-6 h-full">
                   <Chip tone="neutral" className="mb-4">{c.chip}</Chip>
                   <p className="font-display text-[1.0625rem] text-ink mb-2">{c.t}</p>
                   <p className="text-small muted-2 leading-relaxed">{c.d}</p>
-                </div>
+                </SpotCard>
               </Reveal>
             ))}
-          </div>
+          </SpotlightGrid>
+          {/* chantier 186 — the harness rule, copyable: the exact sentence the
+              second card states */}
+          <Reveal delay={220} className="mt-8">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <p className="font-mono text-[0.6875rem] tracking-[0.08em] text-ink-2">
+                the harness rule — <span className="text-ink">a scope breach stops the run, not a debate</span>
+              </p>
+              <CopyChip value="A scope breach stops the run, not a debate." label="copy the rule" />
+            </div>
+          </Reveal>
           <Reveal delay={220} className="mt-10">
             <p className="text-small muted-2 max-w-2xl">
               The full rules of engagement — what Harch touches, what it stores, and what it never
@@ -411,7 +487,24 @@ export default function HowItWorks() {
         </div>
       </section>
 
-      <FaqBlock items={FAQ} />
+      {/* chantier 186 — the FAQ keeps its exact copy and schema, and gains
+          the measured Accordion in place of the static details list */}
+      <section id="sec-questions" data-rail-section="the questions" className="bg-paper hairline-b">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+        <div className="container-h py-16 lg:py-20">
+          <div className="grid lg:grid-cols-[1fr_1.6fr] gap-10">
+            <Reveal>
+              <p className="kicker mb-5">Questions, answered</p>
+              <h2 className="display-3">
+                The honest answers.
+              </h2>
+            </Reveal>
+            <Reveal delay={100}>
+              <Accordion items={FAQ} tone="paper" />
+            </Reveal>
+          </div>
+        </div>
+      </section>
 
       <CrossLinker />
 

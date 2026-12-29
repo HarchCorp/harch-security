@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **CONTENU** : Landing page HarchSecurity (cybersécurité). Header avec logo + menu hamburger. Hero : titre \"Your live application, attacked from the outside.\" avec deux couleurs de texte, paragraphe explicatif sur un agent testant une URL comme un attaquant réel. Deux CTA (\"Request access\" en noir, \"See how it works\" en outline). Deux lignes de ticker en mono majuscule. Carte en bas avec diagramme radar (cercles concentriques, balayage, points d'entrée) et labels \"SURFACE MAPPED\", \"ENTRY POINTS RANKED\", \"SCOPE RESPECTED\".\n\n2. **RICHESSE** : 7/10 — composition soignée, typographie forte, diagramme radar custom, mais page courte, une seule section visible.\n\n3. **INTERACTIONS** : menu hamburger (bouton), 2 CTA cliquables, tickers textuels (probablement animés), diagramme radar suggérant un balayage animé. Rien d'autre de démontré dans la capture.\n\n4. **INTÉGRITÉ** :\n   - CHEVAUCHEMENT/Coupure (mineur) : label \"ENTRY POINTS RANKED\" coupé sur le bord droit de la carte (\"RANKI…\" tronqué).\n   - Sinon AUCUNE (pas de bleu résiduel, pas de vide suspect, CTA intacts).\n\n5. **VERDICT** : **VERDICT: FAIL — 1 anomalie** (texte \"ENTRY POINTS RANKED\" tronqué, sévérité mineure).",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798510673,
+  "id": "20261229101746006f6c9b533c456c",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261229101746006f6c9b533c456c",
+  "usage": {
+    "completion_tokens": 359,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 608,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 967
+  }
+}

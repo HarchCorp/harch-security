@@ -8,11 +8,17 @@
    clicking a stop scrolls its block into view — auto, not smooth, when the
    visitor prefers reduced motion. The plate in each block renders
    unconditionally; only the heading cluster reveals, so the illustrations
-   never depend on an observer transition to be seen. */
+   never depend on an observer transition to be seen.
+
+   Chantier 186 — the tour comes alive: the rail labels resolve from glyphs
+   on hover (Scramble), the Explore button leans toward the cursor (Magnetic),
+   and each plate carries the registration ticks. Content untouched. */
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Btn } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
+import { Scramble } from "@/components/fx/scramble";
+import { Magnetic } from "@/components/fx/magnetic";
 
 export type TourItem = {
   /** anchor id of the demo block */
@@ -98,7 +104,7 @@ export function Tour({ items }: { items: TourItem[] }) {
                     <span className="mr-2.5 opacity-60" aria-hidden="true">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    {it.label}
+                    <Scramble text={it.label} trigger="hover" duration={420} />
                   </button>
                 </li>
               );
@@ -130,15 +136,22 @@ export function Tour({ items }: { items: TourItem[] }) {
                 </h3>
                 <p className="mt-3 text-body muted-2">{it.blurb}</p>
                 <div className="mt-5">
-                  <Btn href={it.explore} variant="ghost">
-                    Explore
-                  </Btn>
+                  <Magnetic strength={4}>
+                    <Btn href={it.explore} variant="ghost">
+                      Explore
+                    </Btn>
+                  </Magnetic>
                 </div>
               </div>
             </Reveal>
 
-            {/* the plate — a photo or a drawn scene, renders unconditionally */}
-            <div className="mt-8 min-w-0">{it.plate}</div>
+            {/* the plate — a photo or a drawn scene, renders unconditionally;
+                the registration ticks frame it (chantier 186) */}
+            <div className="relative mt-8 min-w-0">
+              <span aria-hidden="true" className="tick tick-tl" />
+              <span aria-hidden="true" className="tick tick-br" />
+              {it.plate}
+            </div>
           </section>
         ))}
       </div>

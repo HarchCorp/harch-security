@@ -3,14 +3,22 @@ import Link from "next/link";
 import {
   PageHero,
   SectionHead,
-  FeatureRow,
   FeatureGrid,
   HonestyNote,
 } from "@/components/page";
-import { HeroPair, Btn, Chip, ArrowRight } from "@/components/ui";
+import { Btn, Chip, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { PixelBand } from "@/components/fx/pixel-band";
 import { ScatterField } from "@/components/fx/scatter-field";
+import { HoverRows } from "@/components/partner/rows-interactive";
+import { StickyStack } from "@/components/fx/stack";
+import { Magnetic } from "@/components/fx/magnetic";
+import { TextSplit } from "@/components/fx/text-split";
+import { Ticker } from "@/components/fx/ticker";
+import { Scramble } from "@/components/fx/scramble";
+import { CopyChip } from "@/components/fx/copy";
+import { Constellation } from "@/components/fx/constellation";
+import { Accordion } from "@/components/fx/accordion";
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
 
 /* ============================================================================
@@ -96,7 +104,8 @@ const FAQ = [
 /* ------------------------------------------------------ page-local pieces -- */
 
 /* the evidence card — one finding as the client's engineer receives it:
-   what it is, how it reproduces, how to fix it, what closes it */
+   what it is, how it reproduces, how to fix it, what closes it. Chantier
+   186: the fix line is one click from the clipboard. */
 function EvidenceCard() {
   return (
     <Reveal delay={140} className="max-w-2xl">
@@ -107,6 +116,9 @@ function EvidenceCard() {
           <i className="w-2 h-2 rounded-full bg-nline-2" aria-hidden="true" />
           <span className="ml-2 text-[0.625rem] text-cream-3">
             finding <span className="text-cream">F-001</span> — as the client&apos;s engineer receives it
+          </span>
+          <span className="ml-auto shrink-0">
+            <CopyChip value="scope the lookup by orgId — src/api/orders.ts:41, one line" label="copy the fix" />
           </span>
         </div>
         <div className="px-4 py-4 text-[0.75rem] sm:text-[0.8125rem] leading-[2.2]">
@@ -160,10 +172,15 @@ function SpacesPanel() {
         {rows.map((r, i) => (
           <div
             key={r.client}
-            className={`flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-4 ${i > 0 ? "border-t border-hairline" : ""}`}
+            data-fx-host
+            className={`relative flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-4 cursor-default ${i > 0 ? "border-t border-hairline" : ""}`}
           >
             <div className="min-w-0">
-              <p className="font-mono text-[0.8125rem] text-ink truncate">{r.client}</p>
+              {/* chantier 186 — the client names resolve from glyphs under
+                  the pointer; the fictional names stay fictional */}
+              <p className="font-mono text-[0.8125rem] text-ink truncate">
+                <Scramble text={r.client} trigger="hover" duration={420} />
+              </p>
               <p className="font-mono text-[0.625rem] tracking-[0.08em] uppercase text-ink-3 mt-1">{r.scope}</p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
@@ -185,13 +202,14 @@ function SpacesPanel() {
   );
 }
 
-/* the FAQ — the shared FaqBlock's markup and JSON-LD, with this page's own
+/* the FAQ — the FaqBlock's grammar and JSON-LD, with this page's own
    heading ("Questions partners ask. Answered plainly.") and the faqJsonLd
-   helper from lib/seo for the structured data */
+   helper from lib/seo for the structured data; chantier 186 swaps the
+   static details list for the measured Accordion, copy untouched */
 function FaqSection() {
   const ld = faqJsonLd("/partner", FAQ);
   return (
-    <section className="bg-paper hairline-b">
+    <section id="sec-questions" data-rail-section="the questions" className="bg-paper hairline-b">
       {ld && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       )}
@@ -203,22 +221,10 @@ function FaqSection() {
               Answered plainly.
             </h2>
           </Reveal>
+          {/* chantier 186 — the measured Accordion in place of the static
+              details list; the copy and the schema are untouched */}
           <Reveal delay={100}>
-            <div className="hairline-t">
-              {FAQ.map((f, i) => (
-                <details key={i} className="hairline-b group">
-                  <summary className="flex items-start justify-between gap-4 cursor-pointer py-5 font-display text-[1.0625rem] text-ink list-none">
-                    {f.q}
-                    <span className="text-ink-3 transition-transform duration-200 group-open:rotate-45 shrink-0 mt-1" aria-hidden="true">
-                      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                        <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.4" />
-                      </svg>
-                    </span>
-                  </summary>
-                  <p className="pb-6 text-small muted-2 leading-relaxed max-w-2xl">{f.a}</p>
-                </details>
-              ))}
-            </div>
+            <Accordion items={FAQ} tone="paper" />
           </Reveal>
         </div>
       </div>
@@ -237,19 +243,26 @@ function ClosingCta() {
         <ScatterField tone="night" />
         <div className="container-h py-20 lg:py-28 text-center relative">
           <h2 className="display-2 text-cream max-w-3xl mx-auto">
-            Talk to our partnerships team.
-            <br />
-            <span className="text-cream-3">The program opens with cohort 01.</span>
+            <TextSplit text="Talk to our partnerships team." step={70} as="span" className="block" />
+            <span className="text-cream-3 block">
+              <TextSplit text="The program opens with cohort 01." step={55} delay={280} as="span" />
+            </span>
           </h2>
           <p className="mt-5 text-body muted-2 max-w-xl mx-auto">
             Resell it, sell it together, or run it as your service line — tell us which one fits, and we&apos;ll scope the first client together. The conversation starts with the founder, not a form.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Btn href="/demo" dots>Book the walkthrough</Btn>
-            <Btn href="/products" variant="ghost">See the products</Btn>
+            <Magnetic strength={5} scale>
+              <Btn href="/demo" dots>Book the walkthrough</Btn>
+            </Magnetic>
+            <Magnetic strength={4}>
+              <Btn href="/products" variant="ghost">See the products</Btn>
+            </Magnetic>
           </div>
+          {/* chantier 186 — the closing line rotates through its own honest
+              clauses; every item is copy this page already states */}
           <p className="mt-8 font-mono text-[0.625rem] tracking-[0.12em] uppercase text-cream-3">
-            Pilot cohort 01 — early 2027 · founder-level attention for early partners
+            Pilot cohort 01 — <Ticker items={["early 2027", "founder-level attention for early partners", "no invented margins", "the capacity is real"]} interval={2400} />
           </p>
         </div>
       </section>
@@ -269,22 +282,39 @@ export default function PartnerPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }} />
-      <PageHero
-        heroTone="light"
-        kicker="Partner program — for MSPs, MSSPs and resellers"
-        title="Bring Harch"
-        titleAccent="to your clients."
-        sub="Resell Harch, sell it together with our team, or run it yourself as a managed service. Every issue Harch reports comes with the steps to reproduce it."
-        status={{
-          tone: "neutral",
-          label: "Opens with cohort 01 — early 2027",
-          note: "early partners work directly with the founder",
-        }}
-        ctas={<HeroPair primary="Talk to partnerships" primaryHref="/demo" secondary="See how it works" secondaryHref="/how-it-works" />}
-      />
+      {/* chantier 186 — the fold: the rail id wraps the hero; both CTAs pull
+          to the cursor */}
+      <section id="sec-fold" data-rail-section="the fold">
+        <PageHero
+          heroTone="light"
+          kicker="Partner program — for MSPs, MSSPs and resellers"
+          title="Bring Harch"
+          titleAccent="to your clients."
+          sub="Resell Harch, sell it together with our team, or run it yourself as a managed service. Every issue Harch reports comes with the steps to reproduce it."
+          status={{
+            tone: "neutral",
+            label: "Opens with cohort 01 — early 2027",
+            note: "early partners work directly with the founder",
+          }}
+          ctas={
+            <>
+              <Magnetic strength={5} scale>
+                <Link href="/demo" className="btn-hero btn-hero-fill">
+                  Talk to partnerships
+                </Link>
+              </Magnetic>
+              <Magnetic strength={4}>
+                <Link href="/how-it-works" className="btn-hero btn-hero-line">
+                  See how it works
+                </Link>
+              </Magnetic>
+            </>
+          }
+        />
+      </section>
 
       {/* A — three ways to work with us */}
-      <section className="bg-paper-2 hairline-b">
+      <section id="sec-ways" data-rail-section="three ways" className="bg-paper-2 hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="Three ways to partner"
@@ -302,7 +332,7 @@ export default function PartnerPage() {
       </section>
 
       {/* B — what partners use Harch for */}
-      <section className="bg-paper hairline-b">
+      <section id="sec-demand" data-rail-section="the demand" className="bg-paper hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="The demand you already have"
@@ -311,24 +341,30 @@ export default function PartnerPage() {
           />
           <FeatureGrid items={USES} />
           <Reveal delay={120} className="mt-10">
-            <Link
-              href="/solutions/soc-2"
-              className="group inline-flex items-center gap-3 border border-hairline-2 bg-paper-2 rounded-[3px] px-5 py-4 transition-colors hover:border-ink"
-            >
-              <span className="text-small text-ink-2">
-                <span className="text-ink">The SOC 2 evidence path</span> — how a run becomes auditor-ready evidence
-              </span>
-              <ArrowRight className="text-ink-3 transition-transform group-hover:translate-x-1 shrink-0" />
-            </Link>
+            <Magnetic strength={4}>
+              <Link
+                href="/solutions/soc-2"
+                className="group inline-flex items-center gap-3 border border-hairline-2 bg-paper-2 rounded-[3px] px-5 py-4 transition-colors hover:border-ink"
+              >
+                <span className="text-small text-ink-2">
+                  <span className="text-ink">The SOC 2 evidence path</span> — how a run becomes auditor-ready evidence
+                </span>
+                <ArrowRight className="text-ink-3 transition-transform group-hover:translate-x-1 shrink-0" />
+              </Link>
+            </Magnetic>
           </Reveal>
         </div>
       </section>
 
       <PixelBand size="page" brick="var(--color-paper)" ground="var(--color-night)" />
 
-      {/* C — security results their team can act on */}
-      <section className="night bg-night bg-dots-night">
-        <div className="container-h py-section">
+      {/* C — security results their team can act on — chantier 186: the
+          night band breathes with the estate lattice under the dots */}
+      <section id="sec-results" data-rail-section="the results" className="night bg-night bg-dots-night relative overflow-hidden">
+        <div aria-hidden="true" className="absolute inset-0">
+          <Constellation tone="night" density={14} className="h-full" linkDist={120} />
+        </div>
+        <div className="container-h py-section relative">
           <SectionHead
             night
             kicker="What you hand their team"
@@ -336,14 +372,12 @@ export default function PartnerPage() {
             accent="their team can act on."
             sub="Every issue Harch reports comes with the steps to reproduce it. That sentence is the whole pitch — the rows below are what it means in practice."
           />
+          {/* chantier 186 — the result rows pin a cream rail under the
+              pointer, same station grammar as the method band */}
           <div className="max-w-3xl hairline-t">
-            {RESULTS.map((r) => (
-              <div key={r.n} className="hairline-b">
-                <FeatureRow n={r.n} title={r.title} text={r.text} night />
-              </div>
-            ))}
+            <HoverRows rows={RESULTS} night separated />
           </div>
-          <div className="mt-10">
+          <div className="mt-10 relative">
             <EvidenceCard />
           </div>
         </div>
@@ -352,7 +386,7 @@ export default function PartnerPage() {
       <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper)" />
 
       {/* D — one login, a space per client */}
-      <section className="bg-paper hairline-b">
+      <section id="sec-spaces" data-rail-section="the working model" className="bg-paper hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="The working model"
@@ -362,17 +396,16 @@ export default function PartnerPage() {
           />
           <div className="grid lg:grid-cols-[1.05fr_1fr] gap-10 lg:gap-14 items-start">
             <SpacesPanel />
+            {/* chantier 186 — the working-model rows read as live stations */}
             <div className="min-w-0">
-              {SPACES.map((r) => (
-                <FeatureRow key={r.n} n={r.n} title={r.title} text={r.text} />
-              ))}
+              <HoverRows rows={SPACES} />
             </div>
           </div>
         </div>
       </section>
 
       {/* E — from the first call to a signed client */}
-      <section className="bg-paper-2 hairline-b">
+      <section id="sec-sequence" data-rail-section="the sequence" className="bg-paper-2 hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="The partnership sequence"
@@ -380,13 +413,20 @@ export default function PartnerPage() {
             accent="to a signed client."
             sub="Four stages, no shortcuts — the same gates your clients' engagements run, with your name on the scope."
           />
-          <div className="max-w-3xl hairline-t">
-            {SEQUENCE.map((r) => (
-              <div key={r.n} className="hairline-b">
-                <FeatureRow n={r.n} title={r.title} text={r.text} />
+          {/* chantier 186 — the four stages deal as a pinned plate deck:
+              each card sticks below the previous one's tail as you scroll.
+              The copy is the rows' own, word for word. */}
+          <StickyStack gapClass="space-y-5" className="max-w-3xl">
+            {SEQUENCE.map((s) => (
+              <div key={s.n} className="atlas-card p-6 md:p-7 flex gap-5 items-start">
+                <span className="num-badge flex-none">{s.n}</span>
+                <div className="min-w-0">
+                  <p className="font-display text-[1.0625rem] text-ink mb-2">{s.title}</p>
+                  <p className="text-small muted-2 leading-relaxed max-w-xl">{s.text}</p>
+                </div>
               </div>
             ))}
-          </div>
+          </StickyStack>
         </div>
       </section>
 

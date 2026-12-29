@@ -1,13 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHero, SectionHead, FeatureRow, HonestyNote, FaqBlock } from "@/components/page";
-import { HeroPair, Btn, ArrowRight, Signal } from "@/components/ui";
+import { SectionHead, FeatureRow, HonestyNote } from "@/components/page";
+import { Btn, ArrowRight, Signal } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { PhotoFrame } from "@/components/fx/photo";
 import { VerifyScene, ReconScene } from "@/components/fx/atlas-scenes";
 import { PathSection } from "@/components/solutions/path-section";
+import { SolutionsHero } from "@/components/solutions/hero";
+import { SolutionsFaq } from "@/components/solutions/faq";
 import { PixelBand } from "@/components/fx/pixel-band";
 import { ScatterField } from "@/components/fx/scatter-field";
+import { SpotlightGrid, SpotCard } from "@/components/fx/spotlight";
+import { DrawIn } from "@/components/fx/draw-in";
+import { BeforeAfter } from "@/components/fx/before-after";
+import { Ticker } from "@/components/fx/ticker";
+import { CopyChip } from "@/components/fx/copy";
+import { Scramble } from "@/components/fx/scramble";
+import { HoverVideo } from "@/components/fx/hover-video";
+import { Parallax } from "@/components/fx/parallax";
+import { Magnetic } from "@/components/fx/magnetic";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
 /* ============================================================================
@@ -96,6 +107,71 @@ const crumbLd = breadcrumbJsonLd([
   { name: "Web & API pentesting", href: "/solutions/web-app" },
 ]);
 
+/* Chantier 186-B — maybes versus exploits: the scanner's hedge against the
+   reproduced verdict, as two typographic plates and one seam you drag. Every
+   word is copy this page carries. */
+function MaybePlate() {
+  return (
+    <div className="absolute inset-0 bg-paper-3 p-6 md:p-10 flex flex-col gap-3" aria-hidden="true">
+      <div className="flex items-center justify-between gap-4">
+        <span className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-3">the scanner&apos;s hedge</span>
+        <span className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-err-n/70 shrink-0">“possible”</span>
+      </div>
+      <div className="mt-4 space-y-2.5">
+        {["possible vulnerability", "possible vulnerability", "possible vulnerability"].map((line, i) => (
+          <div key={i} className="flex items-center gap-3 min-w-0">
+            <div className="h-2.5 rounded-sm bg-ink/12 shrink-0" style={{ width: `${[76, 60, 68][i]}%` }} />
+            <span className="font-mono text-[0.5625rem] tracking-[0.06em] text-ink-3 truncate">{line}</span>
+          </div>
+        ))}
+      </div>
+      <div className="mt-4 grid grid-cols-2 gap-2.5">
+        {Array.from({ length: 4 }).map((_, i) => (
+          <div key={i} className="h-10 rounded-md border border-hairline bg-paper-2" />
+        ))}
+      </div>
+      <p className="mt-auto font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-ink-3">
+        a wall of maybes
+      </p>
+    </div>
+  );
+}
+
+function ExploitPlate() {
+  return (
+    <div className="absolute inset-0 bg-paper p-6 md:p-10 flex flex-col gap-3" aria-hidden="true">
+      <div className="flex items-center justify-between gap-4">
+        <span className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-2">a reproduced verdict</span>
+        <span className="inline-flex items-center gap-1.5 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ok shrink-0">
+          <span className="inline-block h-1.5 w-1.5 rounded-full bg-ok" /> request and response recorded
+        </span>
+      </div>
+      <div className="mt-2 space-y-2.5">
+        {["the request", "the response", "what the pair proves", "the line, the why and a draft diff"].map((line, i) => (
+          <div key={i} className="flex items-center gap-3 min-w-0">
+            <span className="font-mono text-[0.5625rem] text-ink-3">0{i + 1}</span>
+            <div className="h-2.5 rounded-sm bg-ink shrink-0" style={{ width: `${[40, 46, 62, 78][i]}%` }} />
+            <span className="font-mono text-[0.5625rem] tracking-[0.06em] text-ink-2 truncate">{line}</span>
+          </div>
+        ))}
+      </div>
+      <div className="mt-4 grid grid-cols-3 gap-2.5">
+        {["request", "response", "retest"].map((t) => (
+          <div key={t} className="rounded-md border border-hairline bg-paper-2 px-3 py-2.5 flex items-center gap-2">
+            <svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8.4 6.2 11.6 13 4.8" stroke="var(--color-ink)" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+            <span className="font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-2 truncate">{t}</span>
+          </div>
+        ))}
+      </div>
+      <p className="mt-auto font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-ink-3">
+        what does not reproduce is dropped, however promising it looked on paper
+      </p>
+    </div>
+  );
+}
+
 /* Closing — the money band, with the walkthrough as the door: the primary
    CTA is "Book a call" → /demo (the session page), per this page's brief. */
 function CloseBand({
@@ -112,7 +188,7 @@ function CloseBand({
   return (
     <>
       <PixelBand size="page" brick="var(--color-paper)" ground="var(--color-night)" />
-      <section className="night bg-night relative overflow-hidden">
+      <section id="sec-close" data-rail-section="the door" className="night bg-night relative overflow-hidden">
         <ScatterField tone="night" />
         <div className="container-h py-20 lg:py-28 text-center relative">
           <h2 className="display-2 text-cream max-w-3xl mx-auto">
@@ -126,8 +202,12 @@ function CloseBand({
           </h2>
           <p className="mt-5 text-body muted-2 max-w-xl mx-auto">{sub}</p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Btn href="/demo" dots>Book a call</Btn>
-            <Btn href={secondary.href} variant="ghost">{secondary.label}</Btn>
+            <Magnetic strength={5} scale>
+              <Btn href="/demo" dots>Book a call</Btn>
+            </Magnetic>
+            <Magnetic strength={4}>
+              <Btn href={secondary.href} variant="ghost">{secondary.label}</Btn>
+            </Magnetic>
           </div>
           <p className="mt-8 font-mono text-[0.625rem] tracking-[0.12em] uppercase text-cream-3">
             Pilot cohort 01 — early 2027 · read-only by design
@@ -142,22 +222,27 @@ export default function WebAppSolutionPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }} />
-      <PageHero
-        paired
+      <SolutionsHero
+        id="sec-hero"
+        railLabel="the fold"
         kicker="Solutions — web & API pentesting"
         title="Pentests that run continuously,"
         titleAccent="with proof you can act on."
         sub="Auth, sessions, business logic and customer-data paths, probed the way an attacker would."
         status={{
-          tone: "neutral",
           label: "The core loop — first to ship",
           note: "pilot cohort 01 opens early 2027",
         }}
-        ctas={<HeroPair primary="Book a call" primaryHref="/demo" />}
+        primary={{ label: "Book a call", href: "/demo" }}
+        truth={{
+          prefix: "probe like an attacker —",
+          items: ["auth", "sessions", "business logic", "customer-data paths", "the API the frontend forgot it exposed"],
+        }}
+        tiltMax={3}
         visual={
           /* the fold plate — the estate under test as real photography
              (the rack and its switches, credited), the proof promise riding
-             over it in glass (the products fold grammar, chantier 183) */
+             over it in glass */
           <PhotoFrame
             src="/media/img/cat-network.jpg"
             alt="Server rack with network switches and patch cables"
@@ -185,6 +270,8 @@ export default function WebAppSolutionPage() {
 
       {/* THE PATH — from one URL to the closed retest */}
       <PathSection
+        id="sec-path"
+        railLabel="the path"
         eyebrow="The path — from one URL to the closed retest"
         title="Point it at a target,"
         accent="and the loop runs itself."
@@ -200,7 +287,7 @@ export default function WebAppSolutionPage() {
       <PixelBand size="page" brick="var(--color-paper)" ground="var(--color-night)" />
 
       {/* A — watch the test, then replay the proof */}
-      <section className="night bg-night bg-dots-night">
+      <section id="sec-proof" data-rail-section="the standard of proof" className="night bg-night bg-dots-night">
         <div className="container-h py-section">
           <SectionHead
             night
@@ -210,8 +297,22 @@ export default function WebAppSolutionPage() {
             sub="Every finding carries its recorded request and response, sealed as a pair — the same evidence your engineer, your buyer's security team and an auditor can each read without a call."
           />
           <Reveal delay={140} className="min-w-0">
-            <div className="media-frame aspect-[16/10] bg-paper max-w-5xl mx-auto">
-              <VerifyScene className="absolute inset-0 w-full h-full" />
+            <div className="relative max-w-5xl mx-auto">
+              <div className="media-frame aspect-[16/10] bg-paper">
+                <DrawIn dur={1600} className="absolute inset-0">
+                  <VerifyScene className="absolute inset-0 w-full h-full" />
+                </DrawIn>
+              </div>
+              {/* the live chip — the fiber run under the app, drifting INSIDE
+                  the plate on its own parallax (chantier 186-B) */}
+              <Parallax speed={14} className="hidden sm:block absolute bottom-5 right-5 z-[4] w-[124px] lg:w-[140px]">
+                <HoverVideo
+                  src="/media/video/loop-fiber.mp4"
+                  poster="/media/video/loop-fiber-poster.webp"
+                  caption="live · the pair, sealed"
+                  className="aspect-[4/3] !rounded-[10px] !shadow-[0_16px_36px_-14px_rgba(22,19,14,0.5)]"
+                />
+              </Parallax>
             </div>
           </Reveal>
           <Reveal delay={220}>
@@ -219,13 +320,22 @@ export default function WebAppSolutionPage() {
               Illustrative — the pair, sealed: request, response, retest, hash
             </p>
           </Reveal>
+          {/* the proof rule, carried as a live copy chip (chantier 186-B) */}
+          <Reveal delay={260}>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+              <p className="font-mono text-[0.6875rem] tracking-[0.08em] text-cream-3">
+                the rule — <span className="text-cream">every finding carries its recorded request and response, sealed as a pair</span>
+              </p>
+              <CopyChip value="Every finding carries its recorded request and response, sealed as a pair" label="copy the rule" />
+            </div>
+          </Reveal>
         </div>
       </section>
 
       <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper)" />
 
       {/* B — probe, prove, and hand off the fix */}
-      <section className="bg-paper hairline-b">
+      <section id="sec-loop" data-rail-section="how a run works" className="bg-paper hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="How a run works"
@@ -244,7 +354,7 @@ export default function WebAppSolutionPage() {
       </section>
 
       {/* C — real exploits, not a wall of maybes */}
-      <section className="bg-paper-2 hairline-b">
+      <section id="sec-scanners" data-rail-section="what scanners can't say" className="bg-paper-2 hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="What scanners can't say"
@@ -254,7 +364,9 @@ export default function WebAppSolutionPage() {
           />
           <Reveal delay={140} className="min-w-0">
             <div className="media-frame aspect-[16/10] bg-paper-2">
-              <ReconScene className="absolute inset-0 w-full h-full" />
+              <DrawIn dur={1600} className="absolute inset-0">
+                <ReconScene className="absolute inset-0 w-full h-full" />
+              </DrawIn>
             </div>
           </Reveal>
           <Reveal delay={220}>
@@ -262,26 +374,59 @@ export default function WebAppSolutionPage() {
               Illustrative — the walk: surface mapped, entry points ranked, scope respected
             </p>
           </Reveal>
+          {/* maybes versus exploits — one seam you drag (chantier 186-B) */}
+          <Reveal delay={260} className="mt-10 min-w-0">
+            <p className="max-w-2xl font-mono text-[0.6875rem] tracking-[0.14em] uppercase text-ink-3 leading-relaxed">
+              Real exploits, not a wall of maybes — drag the seam from the hedge to the verdict:
+            </p>
+            <div className="relative max-w-[54rem] mt-6">
+              <BeforeAfter
+                before={<MaybePlate />}
+                after={<ExploitPlate />}
+                labelBefore="maybes"
+                labelAfter="exploits"
+                initial={50}
+                className="aspect-[16/10] md:aspect-[16/8]"
+              />
+              <p className="mt-3 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-3/70">
+                typographic plates — illustrative; the pair is replayable line by line
+              </p>
+            </div>
+          </Reveal>
         </div>
       </section>
 
       {/* D — what an engagement covers */}
-      <section className="bg-paper hairline-b">
+      <section id="sec-coverage" data-rail-section="scope of an engagement" className="bg-paper hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="Scope of an engagement"
             title="What a web and API engagement covers."
             sub="Not a scan of the frontend and a shrug at the rest — the engagement is being designed around the surfaces an attacker actually uses."
           />
-          <div className="grid gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-4">
+          {/* the engagement's four surfaces, rotating (chantier 186-B) */}
+          <Reveal delay={60}>
+            <p className="-mt-6 mb-8 font-mono text-[0.6875rem] tracking-[0.08em] uppercase text-ink-3">
+              an engagement covers —{" "}
+              <span className="text-ink">
+                <Ticker
+                  items={["auth, sessions & logic", "API-native coverage", "browser, terminal & network surfaces", "fixes, not just findings"]}
+                  interval={2100}
+                />
+              </span>
+            </p>
+          </Reveal>
+          <SpotlightGrid className="grid gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-4 min-w-0">
             {COVERAGE.map((c, i) => (
-              <Reveal key={c.n} delay={i * 80}>
-                <p className="font-mono text-[0.75rem] text-ink-3">{c.n}</p>
-                <p className="mt-3 font-display text-[1.0625rem] text-ink">{c.title}</p>
-                <p className="mt-2 text-small muted-2 leading-relaxed">{c.text}</p>
+              <Reveal key={c.n} delay={i * 80} className="min-w-0">
+                <SpotCard className="h-full min-w-0">
+                  <p className="font-mono text-[0.75rem] text-ink-3">{c.n}</p>
+                  <p className="mt-3 font-display text-[1.0625rem] text-ink">{c.title}</p>
+                  <p className="mt-2 text-small muted-2 leading-relaxed">{c.text}</p>
+                </SpotCard>
               </Reveal>
             ))}
-          </div>
+          </SpotlightGrid>
           <Reveal delay={260}>
             <p className="mt-12 hairline-t pt-8 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[0.6875rem] tracking-[0.08em] uppercase text-ink-3">
               The need lives here; the product lives here:
@@ -289,7 +434,7 @@ export default function WebAppSolutionPage() {
                 href="/products/web-app-pentesting"
                 className="group inline-flex items-center gap-2 text-ink hover:underline underline-offset-4"
               >
-                Web app &amp; API pentesting
+                <Scramble text="Web app & API pentesting" trigger="hover" duration={420} />
                 <ArrowRight className="transition-transform group-hover:translate-x-1" />
               </Link>
             </p>
@@ -299,7 +444,7 @@ export default function WebAppSolutionPage() {
 
       <HonestyNote text="Harch is pre-launch — web and API testing is the core loop cohort 01 runs first. Pilot terms are scoped directly with the founder." />
 
-      <FaqBlock items={FAQ} />
+      <SolutionsFaq id="sec-faq" railLabel="the honest answers" items={FAQ} />
 
       <CloseBand
         title="Stop shipping unproven risk."

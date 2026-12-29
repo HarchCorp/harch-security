@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. CONTENU : Landing page « HarchSecurity » avec navbar (logo, menus Platform/Solutions/Research, recherche ⌘K, Sign in, CTA « Request Access → »). Section hero « THE FOUR WAYS — Same goal, four different truths. » avec sous-titre explicatif. Deux panneaux comparatifs visibles : « 01 · The scheduled pentest » et « 02 · The bug bounty », chacun avec icône, description, sections « BEST AT / WHERE IT STOPS » et grille de méta-données (Cadence, Evidence, Fix Loop, Cost Shape). Une pagination verticale (points) à droite suggère 4 panneaux au total (2 hors viewport).\n\n2. RICHESSE : 7/10 — contenu éditorial dense et bien structuré, mais la page est largement textuelle et statique ; rien de visuellement « dingue ».\n\n3. INTERACTIONS : dropdowns de menu (chevrons), champ de recherche avec raccourci ⌘K, CTA bouton, pagination verticale à points (5 points dont un actif) suggérant une navigation par panneaux/scroll. Aucune animation visible à l'image (pas de ticker, carrousel ou diagramme).\n\n4. INTÉGRITÉ :\n- Pagination à droite : 5 points pour « FOUR ways » — incohérence mineure de comptage (mineure).\n- Point de pagination actif (2e) alors que le panneau 01 est en haut de vue — légère imprécision (mineure).\n- Aucun chevauchement, texte coupé ou vide suspect constaté.\n\n5. VERDICT : PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798510666,
+  "id": "20261229101738eb4fa78938e547fe",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261229101738eb4fa78938e547fe",
+  "usage": {
+    "completion_tokens": 370,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1890,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2260
+  }
+}

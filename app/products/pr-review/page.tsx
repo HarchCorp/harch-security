@@ -4,17 +4,26 @@ import {
   PageHero,
   SectionHead,
   FeatureRow,
-  FeatureGrid,
   CrossLinker,
   ClosingCta,
-  FaqBlock,
 } from "@/components/page";
 import { Tour, type TourItem } from "@/components/products/tour";
-import { HeroPair, Chip, ArrowRight } from "@/components/ui";
+import { Chip, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { MergeScene, VerifyScene } from "@/components/fx/atlas-scenes";
 import { PhotoFrame } from "@/components/fx/photo";
 import { PixelBand } from "@/components/fx/pixel-band";
+import { DrawIn } from "@/components/fx/draw-in";
+import { Parallax } from "@/components/fx/parallax";
+import { HoverVideo } from "@/components/fx/hover-video";
+import { FlipCard } from "@/components/fx/flip";
+import { CopyChip } from "@/components/fx/copy";
+import { SpotlightGrid, SpotCard } from "@/components/fx/spotlight";
+import { Scramble } from "@/components/fx/scramble";
+import { HoverRail } from "@/components/products/hover-rail";
+import { HeroCtas } from "@/components/products/hero-ctas";
+import { DiffCompare } from "@/components/products/pr-interactive";
+import { ProductsFaq } from "@/components/products/products-faq";
 import continuousPentesting from "@/lib/content/articles/continuous-penetration-testing";
 import aiPenetrationTesting from "@/lib/content/articles/ai-penetration-testing";
 import dependencyConfusion from "@/lib/content/articles/dependency-confusion";
@@ -27,6 +36,11 @@ import { breadcrumbJsonLd } from "@/lib/seo";
    gate the merge waits behind. Then the tour: three stops from the diff to
    the gate — drawn scenes and one real photograph, no simulated windows,
    no demo data (chantier 185).
+   Chantier 186 — the page joins the living layer: the fold gate draws
+   itself, the illustrative PR diff becomes the seam you drag between the
+   finding and the suggested fix, the review beats become a hover rail, the
+   dependency threats flip for their examples, the waiver rule becomes a
+   copy chip, and the FAQ becomes the accordion. Copy untouched.
    ========================================================================== */
 
 export const metadata: Metadata = {
@@ -85,6 +99,10 @@ const DEPS = [
   { n: "03", title: "Name collisions", text: "Private names nobody claimed publicly — the empty seat a stranger can take." },
 ];
 
+/* the copy payload is the waiver rule itself — the chip copies the exact
+   sentence the gate runs on. Nothing invented. */
+const RULE_TEXT = "Waivers need a written reason and are visible forever.";
+
 const TEASERS: { href: string; article: ArticleData }[] = [
   { href: "/resources/continuous-penetration-testing", article: continuousPentesting },
   { href: "/resources/ai-penetration-testing", article: aiPenetrationTesting },
@@ -123,8 +141,12 @@ const TOUR: TourItem[] = [
       "The review is designed to run on open and on every push — the same offensive rules that drive the pentests, pointed at the diff. Findings don't survive stale reviews.",
     explore: "/resources/continuous-penetration-testing",
     plate: (
-      <div className="media-frame aspect-[16/10] bg-paper">
-        <MergeScene className="absolute inset-0 w-full h-full" />
+      <div className="relative media-frame aspect-[16/10] bg-paper">
+        <DrawIn dur={1600}>
+          <MergeScene className="absolute inset-0 w-full h-full" />
+        </DrawIn>
+        <span aria-hidden="true" className="tick tick-tl" />
+        <span aria-hidden="true" className="tick tick-br" />
       </div>
     ),
   },
@@ -146,6 +168,16 @@ const TOUR: TourItem[] = [
         <p className="absolute left-4 bottom-3.5 z-[3] font-mono text-[0.625rem] tracking-[0.12em] uppercase text-white/95 drop-shadow-[0_1px_8px_rgba(14,13,11,0.8)]">
           the line — held at the merge
         </p>
+        {/* the live chip — the keys, waking on hover, floating INSIDE the
+            plate on the scroll (chantier 186) */}
+        <Parallax speed={16} className="hidden sm:block absolute top-4 right-4 z-[4] w-[130px] lg:w-[150px]">
+          <HoverVideo
+            src="/media/video/loop-keyboard.mp4"
+            poster="/media/video/loop-keyboard-poster.webp"
+            caption="live · the line"
+            className="!rounded-[10px] aspect-[4/3] w-full !shadow-[0_16px_36px_-14px_rgba(22,19,14,0.5)]"
+          />
+        </Parallax>
       </PhotoFrame>
     ),
   },
@@ -158,8 +190,12 @@ const TOUR: TourItem[] = [
     explore: "/demo",
     plate: (
       <div className="min-w-0">
-        <div className="media-frame aspect-[16/10] bg-paper">
-          <VerifyScene className="absolute inset-0 w-full h-full" />
+        <div className="relative media-frame aspect-[16/10] bg-paper">
+          <DrawIn dur={1600}>
+            <VerifyScene className="absolute inset-0 w-full h-full" />
+          </DrawIn>
+          <span aria-hidden="true" className="tick tick-tl" />
+          <span aria-hidden="true" className="tick tick-br" />
         </div>
         <p className="mt-3 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
           Illustrative — the replay decides: the owner reads 200, the stranger reads 403
@@ -181,29 +217,36 @@ export default function CodeReviewPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }} />
-      <PageHero
-        heroTone="light"
-        title="Caught before"
-        titleAccent="it merges."
-        accentInline
-        sub="Every pull request, read as it opens and on each push. Findings land on the line — and the check can hold the merge."
-        status={{
-          tone: "neutral",
-          label: "Planned",
-          note: "merge review ships after the attack engine",
-        }}
-        ctas={<HeroPair />}
-        visual={
-          /* the fold plate — the merge gate drawn on paper: the drawn scene
-             replaces the PR mock at the fold (chantier 182) */
-          <div className="media-frame aspect-[16/10] bg-paper-2">
-            <MergeScene className="absolute inset-0 w-full h-full" />
-          </div>
-        }
-      />
+      <section id="sec-fold" data-rail-section="the fold">
+        <PageHero
+          heroTone="light"
+          title="Caught before"
+          titleAccent="it merges."
+          accentInline
+          sub="Every pull request, read as it opens and on each push. Findings land on the line — and the check can hold the merge."
+          status={{
+            tone: "neutral",
+            label: "Planned",
+            note: "merge review ships after the attack engine",
+          }}
+          ctas={<HeroCtas />}
+          visual={
+            /* the fold plate — the merge gate drawn on paper: the drawn scene
+               replaces the PR mock at the fold (chantier 182); chantier 186 —
+               the gate draws itself, stroke by stroke */
+            <div className="relative media-frame aspect-[16/10] bg-paper-2">
+              <DrawIn dur={1700}>
+                <MergeScene className="absolute inset-0 w-full h-full" />
+              </DrawIn>
+              <span aria-hidden="true" className="tick tick-tl" />
+              <span aria-hidden="true" className="tick tick-br" />
+            </div>
+          }
+        />
+      </section>
 
       {/* the tour — three stops from diff to gate */}
-      <section className="bg-paper-2 hairline-b">
+      <section id="sec-review" data-rail-section="the review" className="bg-paper-2 hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="The review — diff to gate"
@@ -224,19 +267,19 @@ export default function CodeReviewPage() {
       </section>
 
       {/* A — how review works */}
-      <section className="bg-paper hairline-b">
+      <section id="sec-how" data-rail-section="how it works" className="bg-paper hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="How review works"
             title="On open. On every push."
             accent="On the exact line."
           />
-          <FeatureGrid items={HOW} />
+          <HoverRail items={HOW} className="max-w-3xl hairline-t" />
         </div>
       </section>
 
       {/* B — comment to closure */}
-      <section className="bg-paper-2 hairline-b">
+      <section id="sec-closure" data-rail-section="comment to closure" className="bg-paper-2 hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="From comment to closure"
@@ -252,27 +295,20 @@ export default function CodeReviewPage() {
               ))}
             </div>
 
-            {/* illustrative PR diff */}
-            <Reveal delay={120}>
-              <div className="night border border-nline bg-night rounded-[3px] overflow-hidden font-mono">
-                <div className="flex items-center justify-between gap-4 px-4 py-2.5 border-b border-nline">
-                  <p className="text-[0.6875rem] text-cream-3">PR #488 — fix order lookup</p>
-                  <p className="text-[0.625rem] text-cream-3">src/api/orders.ts:41</p>
-                </div>
-                <div className="py-3 text-[0.8125rem] leading-[2]">
-                  <p className="px-4 text-cream-3">{"const order = await db.findFirst({"}</p>
-                  <p className="px-4 text-err-n bg-err-n/10">- where: {"{ id: req.params.id }"}</p>
-                  <p className="px-4 text-ok-n bg-ok-n/10">+ where: {"{ id, orgId: req.org.id }"}</p>
-                  <p className="px-4 text-cream-3">{"});"}</p>
-                </div>
-                <div className="flex flex-wrap items-center gap-3 px-4 py-2.5 border-t border-nline">
-                  <Chip tone="proof" dot={false}>✓ harch: re-verified on live app</Chip>
-                  <span className="text-[0.625rem] text-cream-3">waiver: none</span>
-                </div>
-              </div>
+            {/* illustrative PR diff — the seam you drag between the finding
+                and the suggested fix (chantier 186) */}
+            <Reveal delay={120} className="min-w-0">
+              <DiffCompare />
               <p className="mt-3 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
                 Illustrative — the suggested fix, drafted beside the finding
               </p>
+              {/* the waiver rule + its live copy chip */}
+              <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                <p className="font-mono text-[0.6875rem] tracking-[0.08em] text-ink-2">
+                  the gate — <span className="text-ink">waivers need a written reason and are visible forever</span>
+                </p>
+                <CopyChip value={RULE_TEXT} label="copy the rule" />
+              </div>
             </Reveal>
           </div>
         </div>
@@ -280,8 +316,9 @@ export default function CodeReviewPage() {
 
       <PixelBand size="page" brick="var(--color-paper-2)" ground="var(--color-night)" />
 
-      {/* C — dependencies, planned */}
-      <section className="night bg-night bg-grid-night hairline-b-0">
+      {/* C — dependencies, planned — the threats up front, the examples on
+          the back */}
+      <section id="sec-deps" data-rail-section="dependencies" className="night bg-night bg-grid-night hairline-b-0">
         <div className="container-h py-section">
           <SectionHead
             night
@@ -290,13 +327,28 @@ export default function CodeReviewPage() {
             accent="The same rules, applied to what they install."
             sub="Coding agents now install what an LLM suggests. Harch's dependency guard — planned, after merge review — is designed to flag packages that look like near-misses of known names before they ever reach your build."
           />
-          <div className="grid md:grid-cols-3 gap-4">
+          <div className="grid md:grid-cols-3 gap-4 min-w-0">
             {DEPS.map((d, i) => (
-              <Reveal key={d.n} delay={i * 90}>
-                <div className="panel p-6 h-full">
-                  <p className="font-mono text-[0.75rem] text-cream-3 mb-3">{d.n}</p>
-                  <p className="font-display text-[1.0625rem] text-cream">{d.title}</p>
-                  <p className="text-small text-cream-2/85 leading-relaxed mt-2">{d.text}</p>
+              <Reveal key={d.n} delay={i * 90} className="min-w-0">
+                <div className="h-[210px] min-w-0">
+                  <FlipCard
+                    front={
+                      <div className="h-full rounded-[16px] border border-nline bg-night-2 p-6 flex flex-col">
+                        <p className="font-mono text-[0.75rem] text-cream-3 mb-3">{d.n}</p>
+                        <p className="font-display text-[1.0625rem] text-cream">{d.title}</p>
+                        <p className="mt-auto self-end font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-cream-3">
+                          flip
+                        </p>
+                      </div>
+                    }
+                    back={
+                      <div className="h-full rounded-[16px] border border-nline p-6">
+                        <p className="font-mono text-[0.75rem] text-cream-3 mb-3">{d.n}</p>
+                        <p className="font-display text-[1.0625rem] text-cream">{d.title}</p>
+                        <p className="text-small text-cream-2/85 leading-relaxed mt-2">{d.text}</p>
+                      </div>
+                    }
+                  />
                 </div>
               </Reveal>
             ))}
@@ -311,10 +363,12 @@ export default function CodeReviewPage() {
 
       <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper-2)" />
 
-      <CrossLinker current="/products/pr-review" />
+      <section id="sec-cross" data-rail-section="one platform">
+        <CrossLinker current="/products/pr-review" />
+      </section>
 
       {/* field guides */}
-      <section className="bg-paper-2 hairline-b">
+      <section id="sec-library" data-rail-section="the library" className="bg-paper-2 hairline-b">
         <div className="container-h py-16 lg:py-20">
           <Reveal className="mb-10 max-w-3xl">
             <p className="kicker mb-4">The library</p>
@@ -324,32 +378,34 @@ export default function CodeReviewPage() {
               <span className="muted">The method behind the rules.</span>
             </h2>
           </Reveal>
-          <div className="grid md:grid-cols-3 gap-4">
+          <SpotlightGrid className="grid md:grid-cols-3 gap-4 min-w-0">
             {TEASERS.map((t, i) => (
-              <Reveal key={t.href} delay={i * 80}>
-                <Link
-                  href={t.href}
-                  className="group panel p-6 h-full flex flex-col justify-between gap-8 hover:border-hairline-2 transition-colors"
-                >
-                  <div>
-                    <p className="kicker mb-3">{t.article.category}</p>
-                    <p className="font-display text-[1.0625rem] text-ink leading-snug">
-                      {t.article.title}
+              <Reveal key={t.href} delay={i * 80} className="min-w-0">
+                <SpotCard className="h-full min-w-0">
+                  <Link
+                    href={t.href}
+                    className="group panel p-6 h-full flex flex-col justify-between gap-8 hover:border-hairline-2 transition-colors"
+                  >
+                    <div>
+                      <p className="kicker mb-3">{t.article.category}</p>
+                      <p className="font-display text-[1.0625rem] text-ink leading-snug">
+                        <Scramble text={t.article.title} trigger="hover" duration={520} />
+                      </p>
+                      <p className="text-small muted-2 mt-2.5 leading-relaxed">{t.article.dek}</p>
+                    </div>
+                    <p className="kicker text-ink-3 group-hover:text-ink transition-colors flex items-center gap-2">
+                      {t.article.kind === "guide" ? "Read the guide" : "Read the note"}
+                      <ArrowRight className="transition-transform group-hover:translate-x-1" />
                     </p>
-                    <p className="text-small muted-2 mt-2.5 leading-relaxed">{t.article.dek}</p>
-                  </div>
-                  <p className="kicker text-ink-3 group-hover:text-ink transition-colors flex items-center gap-2">
-                    {t.article.kind === "guide" ? "Read the guide" : "Read the note"}
-                    <ArrowRight className="transition-transform group-hover:translate-x-1" />
-                  </p>
-                </Link>
+                  </Link>
+                </SpotCard>
               </Reveal>
             ))}
-          </div>
+          </SpotlightGrid>
         </div>
       </section>
 
-      <FaqBlock items={FAQ} />
+      <ProductsFaq items={FAQ} id="sec-questions" railLabel="the questions" />
 
       <ClosingCta
         title="Hold the merge until it's fixed."

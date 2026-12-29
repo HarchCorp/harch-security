@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **CONTENU** : Landing page « HarchSecurity » (cybersécurité). Header avec logo, nav (Platform, Solutions, Research), search, Sign in, CTA « Request access ». Hero : titre « The paths that reach your data. » avec troisième ligne grisée, paragraphe sur le « cloud graph », deux CTA, mentions « PLANNED — SHIPS AFTER THE CORE ATTACK LOOP PROVES OUT » et « THE ESTATE — ONE GRAPH ». À droite : visualisation type graphe/chemin avec nœuds « WEAK LINK », « THE DATA », « EXPOSURE » sur courbe. Bloc noir en bas à droite coupé par le viewport, pagination à points verticale.\n\n2. **RICHESSE** : 8/10 — section hero riche avec graphe SVG animé et typographie soignée, mais une seule section visible.\n\n3. **INTERACTIONS** : boutons nav avec dropdowns (chevrons), champ recherche, CTA « Request access → », « See how it works », graphe à nœuds interactif, indicateur de pagination verticale, coin de fenêtre sur le graphe.\n\n4. **INTÉGRITÉ** :\n- Bloc noir en bas à droite tronqué/mystérieux, chevauche le graphe — sévérité moyenne (probablement widget cut au fold).\n- Nœud « THE DATA » : label légèrement chevauché par la courbe/l'anneau du nœud — sévérité faible.\n- Bas du graphe coupé par le bord du viewport (ligne grise et nœuds vides) — sévérité faible.\n- Aucun bleu résiduel, aucun CTA corrompu.\n\n5. **VERDICT** : **VERDICT: PASS**",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798510602,
+  "id": "202612291016334adb41e08daa48fa",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612291016334adb41e08daa48fa",
+  "usage": {
+    "completion_tokens": 396,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1890,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2286
+  }
+}

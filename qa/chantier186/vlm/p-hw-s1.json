@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **CONTENU** : Landing page cybersécurité « HarchSecurity ». Header avec nav (PLATFORM, SOLUTIONS, RESEARCH), recherche (⌘K), Sign In, CTA « REQUEST ACCESS ». Section étape 01/05 « Connect » : pagination numérotée, URL checkout.meridian.shop, deux paragraphes sur le périmètre autorisé et l'accès read-only. À droite : photo N&B de câbles serveur avec légende « THE RUN — SCOPED, RATE-CAPPED, WATCHED », carte flottante « THE RUN, WATCHED », disclaimer « illustrative — Meridian is a fictional target ». En dessous, panneau « Harch console › meridian › surface map » avec badge EXAMPLE et début d'un radar/diagramme.\n\n2. **RICHESSE** : 8/10 — riche : layout éditorial soigné, monospace technique, image + carte overlay + console.\n\n3. **INTERACTIONS** : menus déroulants PLATFORM/SOLUTIONS, bouton recherche avec raccourci ⌘K, CTA, pagination cliquable 01–05 (01 active soulignée), dots de navigation verticale à droite (6 points), radar en construction.\n\n4. **INTÉGRITÉ** :\n   - Mineur : zone vide suspecte entre le disclaimer et le panneau console (~80px de blanc, coupure nette sous l'image).\n   - Mineur : radar « surface map » coupé en bas de viewport (plausible si scroll, mais contenu frais démarrant sous le fold).\n   - Aucun chevauchement, aucun texte coupé, aucune couleur résiduelle.\n\n5. **VERDICT** : VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798510652,
+  "id": "20261229101724a1d9640c3a13483b",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261229101724a1d9640c3a13483b",
+  "usage": {
+    "completion_tokens": 376,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1890,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2266
+  }
+}

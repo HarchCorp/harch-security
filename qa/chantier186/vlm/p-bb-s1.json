@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. CONTENU : landing page cybersecurity « HarchSecurity ». Header avec logo, nav (Platform, Solutions, Research), recherche, Sign in, CTA « Request Access ». Hero partiellement visible (radar radial) avec carte noire « LIVE · THE RUN, BOXED ». Section « The Run — End to End » : titre « Walk one run, stop by stop. », texte descriptif, badge « IN THE LAB — FIRST CAPABILITY », tour en 3 étapes (Map the surface / The attack run / Proof, replayable) avec panneau « Map the surface. » et paragraphe explicatif.\n\n2. RICHESSE : 7/10 — riche (structure tour multi-étapes, radar, carte live, hiérarchie éditoriale soignée), mais rendu partiellement tronqué en bas.\n\n3. INTERACTIONS : menus déroulants (chevrons Platform/Solutions), champ recherche avec kbd ⌘K, CTA, navigation par étapes du tour (01/02/03) avec indicateur actif, pagination points verticale à droite, carte « live » avec pastille.\n\n4. INTÉGRITÉ :\n- Bord inférieur : texte « and counts every endpoint it can reach. Nothing destructive leaves the harness. » coupé au rendu — faible (probablement simple crop de capture).\n- Carte noire « LIVE · THE RUN, BOXED » : contenu très clairsemé, gros vide au-dessus du label — faible.\n- Zone entre le hero et la section, vide suspect en haut de la section beige — faible.\n- Marges gauche très importantes laissant le contenu décalé — négligeable.\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798510584,
+  "id": "202612291016165194ffd2b687464f",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612291016165194ffd2b687464f",
+  "usage": {
+    "completion_tokens": 375,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1890,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2265
+  }
+}

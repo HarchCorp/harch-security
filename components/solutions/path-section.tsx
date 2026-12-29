@@ -12,15 +12,20 @@ export function PathSection({
   accent,
   steps,
   foot,
+  id,
+  railLabel,
 }: {
   eyebrow: string;
   title: string;
   accent?: string;
   steps: PathStep[];
   foot: string;
+  /** section rail hooks (chantier 186 — the right-edge dots) */
+  id?: string;
+  railLabel?: string;
 }) {
   return (
-    <section className="bg-paper hairline-b">
+    <section id={id} data-rail-section={railLabel} className="bg-paper hairline-b">
       <div className="container-h py-10 lg:py-12">
         <Reveal className="max-w-2xl mb-9">
           <p className="kicker kicker-acid mb-5 flex items-center gap-3">

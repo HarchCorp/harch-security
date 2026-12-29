@@ -7,6 +7,12 @@ import { ReadProgress } from "@/components/reading/progress";
 import { TocSpy } from "@/components/reading/toc-spy";
 import { Specimen } from "@/components/reading/specimen";
 import { dateLong, headings, pad2, wordCount } from "@/lib/reading";
+/* chantier 186 — the one safe addition to the reading room: the essay's
+   h1 rises word by word (the header sits OUTSIDE .prose-harch, so the
+   prose styles are untouched; the body, the exhibits, the FAQ and the
+   rails keep their own art direction). Everything else here is
+   deliberately left as it was. */
+import { TextSplit } from "@/components/fx/text-split";
 
 /* ============================================================================
    THE READING ROOM — essays with their own art direction.
@@ -189,7 +195,7 @@ export function EssayReader({
               </Reveal>
               <Reveal delay={60}>
                 <h1 className="font-display font-medium text-[clamp(2.4rem,3.8vw,3.625rem)] leading-[1.02] tracking-[-0.025em] text-ink [text-wrap:balance]">
-                  {data.title}
+                  <TextSplit text={data.title} step={45} as="span" />
                 </h1>
               </Reveal>
               <Reveal delay={140}>

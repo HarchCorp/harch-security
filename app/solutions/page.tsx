@@ -7,6 +7,15 @@ import { Corners } from "@/components/fx/corners";
 import { PathScene } from "@/components/fx/atlas-scenes";
 import { PhotoFrame } from "@/components/fx/photo";
 import { FINDINGS } from "@/components/canon";
+import { TextSplit } from "@/components/fx/text-split";
+import { Ticker } from "@/components/fx/ticker";
+import { Magnetic } from "@/components/fx/magnetic";
+import { Tilt } from "@/components/fx/tilt";
+import { CopyChip } from "@/components/fx/copy";
+import { DrawIn } from "@/components/fx/draw-in";
+import { HoverVideo } from "@/components/fx/hover-video";
+import { Parallax } from "@/components/fx/parallax";
+import { Scramble } from "@/components/fx/scramble";
 
 export const metadata: Metadata = {
   title: "Solutions",
@@ -72,7 +81,7 @@ export default function SolutionsPage() {
   return (
     <>
       {/* ---------- the one-punch hero + the standard of proof ---------- */}
-      <section className="bg-dots-paper hairline-b relative overflow-hidden">
+      <section id="sec-hero" data-rail-section="the fold" className="bg-dots-paper hairline-b relative overflow-hidden">
         <div className="container-h pt-12 lg:pt-14 pb-12 lg:pb-14">
           <div className="grid lg:grid-cols-[minmax(0,1fr)_460px] gap-12 lg:gap-14 items-center">
             <div className="min-w-0">
@@ -84,14 +93,26 @@ export default function SolutionsPage() {
               </Reveal>
               <Reveal delay={60}>
                 <h1 className="font-display font-medium text-[clamp(2.375rem,4.45vw,4rem)] leading-[1.07] tracking-[-0.035em] text-ink">
-                  How would
+                  <TextSplit text="How would" step={70} as="span" />
                   <br />
-                  they get in?
+                  <TextSplit text="they get in?" step={70} delay={180} as="span" />
                 </h1>
               </Reveal>
               <Reveal delay={120}>
                 <p className="mt-6 font-mono text-[0.75rem] tracking-[0.18em] uppercase text-ink">
                   Different teams. Same standard of proof.
+                </p>
+              </Reveal>
+              {/* the situations line — the four doors, rotating (chantier 186-B) */}
+              <Reveal delay={150}>
+                <p className="mt-3 font-mono text-[0.625rem] tracking-[0.12em] uppercase text-ink-3">
+                  four situations —{" "}
+                  <span className="text-ink">
+                    <Ticker
+                      items={["for startups", "for security teams", "for engineering teams", "for enterprise"]}
+                      interval={2200}
+                    />
+                  </span>
                 </p>
               </Reveal>
               <Reveal delay={160}>
@@ -102,14 +123,19 @@ export default function SolutionsPage() {
               </Reveal>
               <Reveal delay={200}>
                 <div className="mt-7 flex flex-wrap gap-4">
-                  <Btn href="/demo" dots>Request access</Btn>
-                  <Btn href="/how-it-works" variant="ghost">How it works</Btn>
+                  <Magnetic strength={5} scale>
+                    <Btn href="/demo" dots>Request access</Btn>
+                  </Magnetic>
+                  <Magnetic strength={4}>
+                    <Btn href="/how-it-works" variant="ghost">How it works</Btn>
+                  </Magnetic>
                 </div>
               </Reveal>
             </div>
 
-            {/* the standard of proof — night card */}
+            {/* the standard of proof — night card, leaning into the pointer */}
             <Reveal delay={180} className="min-w-0">
+              <Tilt max={4} glare={false} className="min-w-0">
               <figure className="relative m-0 bg-paper border border-hairline-2 p-6 not-prose shadow-[0_18px_44px_-24px_rgba(16,16,20,0.25)]">
                 <Corners color="var(--color-ink)" />
                 <div className="flex items-center justify-between gap-4 mb-5">
@@ -127,11 +153,12 @@ export default function SolutionsPage() {
                     </span>
                     <span className="text-ink-3 shrink-0">or dropped</span>
                   </div>
-                  <div className="mt-3 flex items-center gap-2.5">
+                  <div className="mt-3 flex flex-wrap items-center gap-2.5">
                     <span aria-hidden="true" className="inline-block w-[7px] h-[7px] bg-[#1a1817] shrink-0" />
                     <span className="font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink">
                       request · response · retest — replayable
                     </span>
+                    <CopyChip value="A finding is a claim — carried by its proof — or dropped" label="copy the rule" />
                   </div>
                 </div>
                 <div className="mt-5 grid grid-cols-3 gap-2.5">
@@ -156,13 +183,14 @@ export default function SolutionsPage() {
                   No proof. No finding — what doesn&apos;t reproduce is dropped.
                 </p>
               </figure>
+              </Tilt>
             </Reveal>
           </div>
         </div>
       </section>
 
       {/* ---------- the index — the atlas rows ---------- */}
-      <section className="bg-paper hairline-b">
+      <section id="sec-index" data-rail-section="where Harch fits" className="bg-paper hairline-b">
         <div className="container-h py-section">
           <Reveal className="max-w-3xl mb-12">
             <p className="kicker mb-6">The index</p>
@@ -179,7 +207,7 @@ export default function SolutionsPage() {
                   <span className="row-num">0{i + 1}</span>
                   <span className="min-w-0 block">
                     <span className="font-mono text-[0.625rem] tracking-[0.14em] uppercase text-ink-3 block mb-3">
-                      {s.kicker}
+                      <Scramble text={s.kicker} trigger="hover" duration={420} />
                     </span>
                     <span className="block font-display text-[1.375rem] leading-[1.2] text-ink max-w-lg group-hover:underline underline-offset-4 decoration-1">
                       {s.title}
@@ -206,7 +234,20 @@ export default function SolutionsPage() {
           <div className="mt-6 grid md:grid-cols-2 gap-5 min-w-0">
             <figure className="m-0 min-w-0">
               <div className="media-frame aspect-[16/10] bg-paper-2">
-                <PathScene className="absolute inset-0 w-full h-full" />
+                <DrawIn dur={1600} className="absolute inset-0">
+                  <PathScene className="absolute inset-0 w-full h-full" />
+                </DrawIn>
+                {/* the live chip — the estate under test, riding its own drift
+                    INSIDE the plate (chantier 186-B: framed, captioned, never
+                    bleeding past the edges) */}
+                <Parallax speed={14} className="hidden sm:block absolute bottom-5 right-5 z-[4] w-[124px] lg:w-[140px]">
+                  <HoverVideo
+                    src="/media/video/loop-serverroom.mp4"
+                    poster="/media/video/loop-serverroom-poster.webp"
+                    caption="live · the estate"
+                    className="aspect-[4/3] !rounded-[10px] !shadow-[0_16px_36px_-14px_rgba(22,19,14,0.5)]"
+                  />
+                </Parallax>
               </div>
               <figcaption className="mt-2 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-3/70">
                 connect · probe · prove · retest — whichever door you came in through
@@ -233,7 +274,7 @@ export default function SolutionsPage() {
       </section>
 
       {/* ---------- the chooser ---------- */}
-      <section className="bg-paper-2 hairline-b">
+      <section id="sec-chooser" data-rail-section="the chooser" className="bg-paper-2 hairline-b">
         <div className="container-h py-16 lg:py-20">
           <Reveal className="max-w-3xl mb-10">
             <p className="kicker mb-5">A quicker way in</p>
@@ -254,7 +295,7 @@ export default function SolutionsPage() {
                     {r.situation}
                   </p>
                   <span className="kicker kicker-acid flex items-center gap-2 group-hover:underline underline-offset-4">
-                    {r.action}
+                    <Scramble text={r.action} trigger="hover" duration={420} />
                     <ArrowRight className="transition-transform group-hover:translate-x-1" />
                   </span>
                 </Link>
@@ -264,12 +305,14 @@ export default function SolutionsPage() {
         </div>
       </section>
 
-      <HonestyNote text="Harch is pre-launch. The pilot cohort is deliberately small — every deployment gets founder-level attention." />
+      <section id="sec-close" data-rail-section="the door" className="bg-paper">
+        <HonestyNote text="Harch is pre-launch. The pilot cohort is deliberately small — every deployment gets founder-level attention." />
 
-      <ClosingCta
-        title="Tell us what you're defending."
-        sub="One paragraph about your application is enough to start the conversation. If the fit is right, you hear back from a founder — not a form letter."
-      />
+        <ClosingCta
+          title="Tell us what you're defending."
+          sub="One paragraph about your application is enough to start the conversation. If the fit is right, you hear back from a founder — not a form letter."
+        />
+      </section>
     </>
   );
 }

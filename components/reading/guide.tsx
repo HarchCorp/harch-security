@@ -6,6 +6,11 @@ import { Reveal } from "@/components/reveal";
 import { ReadProgress } from "@/components/reading/progress";
 import { TocSpy } from "@/components/reading/toc-spy";
 import { categoryTail, dateLong, headings, pad2 } from "@/lib/reading";
+/* chantier 186 — the one safe addition to the field manual: the guide's
+   hand-set h1 rises word by word (the header sits OUTSIDE .prose-harch;
+   the working definition, the workflow rail and the exhibits keep their
+   own art direction). Everything else is deliberately left as it was. */
+import { TextSplit } from "@/components/fx/text-split";
 
 /* ============================================================================
    THE FIELD MANUAL — guides with their own art direction.
@@ -217,8 +222,14 @@ export function GuideReader({
           <div className="min-w-0">
             <Reveal delay={60}>
               <h1 className="font-display font-medium text-[clamp(2.4rem,3.8vw,3.625rem)] leading-[1.04] tracking-[-0.02em] text-ink">
-                <span className="block [text-wrap:balance]">{h1A}</span>
-                {h1B && <span className="block text-ink-3 [text-wrap:balance]">{h1B}</span>}
+                <span className="block [text-wrap:balance]">
+                  <TextSplit text={h1A} step={45} as="span" />
+                </span>
+                {h1B && (
+                  <span className="block text-ink-3 [text-wrap:balance]">
+                    <TextSplit text={h1B} step={40} delay={220} as="span" />
+                  </span>
+                )}
               </h1>
             </Reveal>
             <Reveal delay={120}>

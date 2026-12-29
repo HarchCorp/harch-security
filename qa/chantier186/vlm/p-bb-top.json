@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. CONTENU : Landing page « HarchSecurity » (cybersécurité). Header avec logo, nav (Platform, Solutions, Research), search avec raccourci ⌘K, Sign in, CTA « Request access → ». Hero : titre « Your live application, attacked from the outside. », sous-titre explicatif, deux boutons (Request access, See how it works), deux lignes de statut en monospace avec pastille verte (« In the lab », « Every run — signs in like your users »). En dessous, un panneau figurant un radar avec un point de détection et le label « — SURFACE MAPPED ». Navigation par points verticale à droite (indicateur de sections).\n\n2. RICHESSE : 7/10 — design propre et cohérent, mais contenu visible limité au hero et au début du panneau radar.\n\n3. INTERACTIONS : dropdowns nav (chevrons Platform/Solutions), bouton search ⌘K, deux CTA cliquables, indicateur de progression par points latéral, radar avec balayage animé (probable) et point détecté.\n\n4. INTÉGRITÉ : AUCUNE — la ligne diagonal/cercle dans le radar est un élément graphique volontaire (balayage + cible), pas une anomalie.\n\n5. VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798510576,
+  "id": "2026122910161075a2c60a1a3641c3",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026122910161075a2c60a1a3641c3",
+  "usage": {
+    "completion_tokens": 296,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1890,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2186
+  }
+}

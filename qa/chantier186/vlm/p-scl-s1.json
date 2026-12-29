@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **CONTENU** : Landing page SaaS « HarchSecurity » (cybersécurité cloud). Navigation (Platform, Solutions, Research, Search ⌘K, Sign in, CTA « Request Access → »), titre héro tronqué en haut (« ...access at all. »), bloc « THE SITUATION PATH » avec séquence en 4 étapes (Connect → The Graph → The Paths → The Fix) sur une ligne de progression, mention « ILLUSTRATIVE — THE CLOUD SEQUENCE », puis section « WHY PATHS / Paths, not counters. Ranked by what they reach. » avec paragraphe descriptif.\n\n2. **RICHESSE** : 5/10 — sec : typographie et structure propres mais peu d'éléments, pas d'images ni visualisations riches.\n\n3. **INTERACTIONS** : Menus déroulants (chevrons Platform/Solutions), bouton search ⌘K, CTA bouton, stepper/séquence 4 étapes avec nœuds (point de progression actif), rail de navigation verticale par points à droite.\n\n4. **INTÉGRITÉ** :\n   - Titre héro coupé en haut de page (« and it starts with no fric… » illisible, masqué par le header) — **moyenne**.\n   - Texte « path: » coupé en bas (paragraphe tronqué) — **mineure** (probablement scroll de capture).\n   - Sinon AUCUNE anomalie : pas de chevauchement, pas de bleu résiduel, CTA intact.\n\n5. **VERDICT** : VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798510636,
+  "id": "202612291017080d83d4b6c1a34ff2",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612291017080d83d4b6c1a34ff2",
+  "usage": {
+    "completion_tokens": 367,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1890,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2257
+  }
+}

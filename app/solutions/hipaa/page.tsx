@@ -1,19 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  PageHero,
   SectionHead,
   FeatureRow,
-  FeatureGrid,
   HonestyNote,
-  FaqBlock,
   ClosingCta,
 } from "@/components/page";
-import { HeroPair, Chip, ArrowRight } from "@/components/ui";
+import { Chip, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { PathSection } from "@/components/solutions/path-section";
+import { SolutionsHero } from "@/components/solutions/hero";
+import { SolutionsFaq } from "@/components/solutions/faq";
 import { PixelBand } from "@/components/fx/pixel-band";
 import { VerifyScene } from "@/components/fx/atlas-scenes";
+import { SpotlightGrid, SpotCard } from "@/components/fx/spotlight";
+import { DrawIn } from "@/components/fx/draw-in";
+import { BeforeAfter } from "@/components/fx/before-after";
+import { Ticker } from "@/components/fx/ticker";
+import { CopyChip } from "@/components/fx/copy";
+import { Scramble } from "@/components/fx/scramble";
+import { HoverVideo } from "@/components/fx/hover-video";
+import { Parallax } from "@/components/fx/parallax";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -187,12 +194,72 @@ function RelatedRow() {
             href={r.href}
             className="kicker kicker-acid group inline-flex items-center gap-2 hover:underline underline-offset-4"
           >
-            {r.label}
+            <Scramble text={r.label} trigger="hover" duration={420} />
             <ArrowRight className="transition-transform group-hover:translate-x-1" />
           </Link>
         ))}
       </div>
     </Reveal>
+  );
+}
+
+/* Chantier 186-B — attested versus tested: the settings page a control is
+   assumed from, against the estate the safeguards actually run against, as
+   two typographic plates and one seam you drag. Every word is copy this page
+   carries. */
+function AttestedPlate() {
+  return (
+    <div className="absolute inset-0 bg-paper-3 p-6 md:p-10 flex flex-col gap-3" aria-hidden="true">
+      <div className="flex items-center justify-between gap-4">
+        <span className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-3">a settings page</span>
+        <span className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-err-n/70 shrink-0">assumed</span>
+      </div>
+      <div className="mt-3 space-y-2.5">
+        {["unique user identification", "audit controls", "integrity", "transmission security"].map((line) => (
+          <div key={line} className="flex items-center gap-3 min-w-0">
+            <span className="flex-none h-3.5 w-3.5 rounded-[2px] border border-ink/30 flex items-center justify-center" aria-hidden="true">
+              <svg width="9" height="9" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8.4 6.2 11.6 13 4.8" stroke="var(--color-ink-3)" strokeWidth="2.2" strokeLinecap="round" />
+              </svg>
+            </span>
+            <span className="font-mono text-[0.5625rem] tracking-[0.06em] text-ink-3 truncate">{line}</span>
+          </div>
+        ))}
+      </div>
+      <p className="mt-auto font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-ink-3">
+        on and enforced, or decorative
+      </p>
+    </div>
+  );
+}
+
+function TestedPlate() {
+  return (
+    <div className="absolute inset-0 bg-paper p-6 md:p-10 flex flex-col gap-3" aria-hidden="true">
+      <div className="flex items-center justify-between gap-4">
+        <span className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-2">the estate</span>
+        <span className="inline-flex items-center gap-1.5 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ok shrink-0">
+          <span className="inline-block h-1.5 w-1.5 rounded-full bg-ok" /> tested
+        </span>
+      </div>
+      <div className="mt-2 space-y-2">
+        {[
+          "one shared role still authenticates workloads with no individual identity",
+          "every action found its log line; citations attached",
+          "mechanisms verified present and enforced",
+          "guarded end to end on every walked route",
+        ].map((line, i) => (
+          <div key={i} className="flex items-center gap-3 min-w-0">
+            <span className={`font-mono text-[0.5625rem] ${i === 0 ? "text-err" : "text-ink-3"}`}>0{i + 1}</span>
+            <div className={`h-2.5 rounded-sm shrink-0 ${i === 0 ? "bg-err" : "bg-ink"}`} style={{ width: `${[76, 52, 60, 68][i]}%` }} />
+            <span className={`font-mono text-[0.5625rem] tracking-[0.06em] truncate ${i === 0 ? "text-err" : "text-ink-2"}`}>{line}</span>
+          </div>
+        ))}
+      </div>
+      <p className="mt-auto font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-ink-3">
+        a safeguard row that fails points at the finding that failed it
+      </p>
+    </div>
   );
 }
 
@@ -208,23 +275,29 @@ export default function HipaaPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }} />
-      <PageHero
-        paired
+      <SolutionsHero
+        id="sec-hero"
+        railLabel="the fold"
         kicker="Solutions — for HIPAA programs"
         title="Your auditor asked"
         titleAccent="for a technical evaluation."
         sub="Harch tests each technical safeguard, ties every gap to a verified finding, and assembles evidence you can hand the assessor."
         status={{
-          tone: "neutral",
           label: "Pre-pilot — cohort 01",
           note: "technical evidence, not an assessment — the line is drawn below",
         }}
-        ctas={<HeroPair primary="Request access" primaryHref="/demo" />}
+        primary={{ label: "Request access", href: "/demo" }}
+        truth={{
+          prefix: "the technical safeguards —",
+          items: ["access control", "audit controls", "integrity", "transmission security"],
+        }}
+        tiltMax={3}
+        tiltGlare={false}
         visual={<SafeguardStrip />}
       />
 
       {/* A — the scenario: one row failed its test */}
-      <section className="bg-paper hairline-b">
+      <section id="sec-scenario" data-rail-section="the scenario" className="bg-paper hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="The scenario"
@@ -233,13 +306,32 @@ export default function HipaaPage() {
             sub="The Security Rule's technical safeguards read as a table: unique user identification, audit controls, integrity, transmission security. Harch is being built to run each row against the live estate — and to attach a reproduced finding to every row that fails."
           />
           <SafeguardTable />
+          {/* attested versus tested — one seam you drag (chantier 186-B) */}
+          <Reveal delay={180} className="mt-12 min-w-0">
+            <p className="max-w-2xl font-mono text-[0.6875rem] tracking-[0.14em] uppercase text-ink-3 leading-relaxed">
+              Tested, not attested — drag the seam between the settings page and the estate:
+            </p>
+            <div className="relative max-w-[54rem] mt-6">
+              <BeforeAfter
+                before={<AttestedPlate />}
+                after={<TestedPlate />}
+                labelBefore="attested"
+                labelAfter="tested"
+                initial={52}
+                className="aspect-[16/10] md:aspect-[16/8]"
+              />
+              <p className="mt-3 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-3/70">
+                typographic plates — illustrative; the failing row carries its finding
+              </p>
+            </div>
+          </Reveal>
         </div>
       </section>
 
       <PixelBand size="page" brick="var(--color-paper)" ground="var(--color-night)" />
 
       {/* B — every gap, tied to a verified finding */}
-      <section className="night bg-night bg-dots-night">
+      <section id="sec-evidence" data-rail-section="every gap, tied to a finding" className="night bg-night bg-dots-night">
         <div className="container-h py-section">
           <SectionHead
             night
@@ -249,14 +341,37 @@ export default function HipaaPage() {
             sub="The classes that break technical safeguards — object-level authorization, tenant isolation, privilege escalation and the rest — each tested with the request that reaches it and the verdict the harness recorded. What doesn't reproduce is dropped, not reported."
           />
           <Reveal delay={140} className="min-w-0">
-            <div className="media-frame aspect-[16/10] bg-paper max-w-5xl mx-auto">
-              <VerifyScene className="absolute inset-0 w-full h-full" />
+            <div className="relative max-w-5xl mx-auto">
+              <div className="media-frame aspect-[16/10] bg-paper">
+                <DrawIn dur={1600} className="absolute inset-0">
+                  <VerifyScene className="absolute inset-0 w-full h-full" />
+                </DrawIn>
+              </div>
+              {/* the live chip — the pair being sealed, drifting INSIDE the
+                  plate on its own parallax (chantier 186-B) */}
+              <Parallax speed={14} className="hidden sm:block absolute bottom-5 right-5 z-[4] w-[124px] lg:w-[140px]">
+                <HoverVideo
+                  src="/media/video/loop-keyboard.mp4"
+                  poster="/media/video/loop-keyboard-poster.webp"
+                  caption="live · the pair, sealed"
+                  className="aspect-[4/3] !rounded-[10px] !shadow-[0_16px_36px_-14px_rgba(22,19,14,0.5)]"
+                />
+              </Parallax>
             </div>
           </Reveal>
           <Reveal delay={220}>
             <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
               Illustrative — the pair, sealed: request, response, retest, hash · what doesn&apos;t reproduce is dropped, not reported
             </p>
+          </Reveal>
+          {/* the rule, carried as a live copy chip (chantier 186-B) */}
+          <Reveal delay={260}>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+              <p className="font-mono text-[0.6875rem] tracking-[0.08em] text-cream-3">
+                the rule — <span className="text-cream">what doesn&apos;t reproduce is dropped, not reported</span>
+              </p>
+              <CopyChip value="What doesn't reproduce is dropped, not reported." label="copy the rule" />
+            </div>
           </Reveal>
         </div>
       </section>
@@ -265,6 +380,8 @@ export default function HipaaPage() {
 
       {/* C — how the evaluation runs */}
       <PathSection
+        id="sec-sequence"
+        railLabel="the evaluation"
         eyebrow="The sequence — how the evaluation runs"
         title="How the evaluation runs,"
         accent="from the rule to the evidence package."
@@ -278,7 +395,7 @@ export default function HipaaPage() {
       />
 
       {/* D — the evidence package, assembled */}
-      <section className="bg-paper-2 hairline-b">
+      <section id="sec-package" data-rail-section="the evidence package" className="bg-paper-2 hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="The evidence package, assembled"
@@ -286,12 +403,31 @@ export default function HipaaPage() {
             accent="and what it never claims to be."
             sub="A bundle with a precise shape: the safeguards in scope, the test for each, the findings with their reproductions, the retest history. Technical evidence that feeds a risk analysis — never a stamp on one."
           />
-          <FeatureGrid items={PACKAGE} />
+          {/* the package's three objects, rotating (chantier 186-B) */}
+          <Reveal delay={80}>
+            <p className="-mt-6 mb-10 font-mono text-[0.6875rem] tracking-[0.08em] uppercase text-ink-3">
+              the package —{" "}
+              <span className="text-ink">
+                <Ticker items={["the safeguard inventory", "the findings, with proof", "the retest trail"]} interval={2200} />
+              </span>
+            </p>
+          </Reveal>
+          <SpotlightGrid className="grid md:grid-cols-3 gap-x-8 gap-y-10 min-w-0">
+            {PACKAGE.map((it, i) => (
+              <Reveal key={it.n} delay={i * 90} className="min-w-0">
+                <SpotCard className="h-full min-w-0">
+                  <p className="font-mono text-[0.75rem] mb-3 text-ink-3">{it.n}</p>
+                  <p className="font-display text-[1.0625rem] mb-2 text-ink">{it.title}</p>
+                  <p className="text-small leading-relaxed muted-2">{it.text}</p>
+                </SpotCard>
+              </Reveal>
+            ))}
+          </SpotlightGrid>
         </div>
       </section>
 
       {/* E — safeguards this evidence supports */}
-      <section className="bg-paper hairline-b">
+      <section id="sec-scope" data-rail-section="the line, drawn" className="bg-paper hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="Safeguards this evidence supports"
@@ -317,13 +453,15 @@ export default function HipaaPage() {
 
       <HonestyNote text="Harch is pre-launch — pilot cohort 01 opens early 2027. Technical evidence only; no compliance outcome is promised or implied." />
 
-      <FaqBlock items={FAQ} />
+      <SolutionsFaq id="sec-faq" railLabel="the honest answers" items={FAQ} />
 
-      <ClosingCta
-        title="Walk into the evaluation with evidence."
-        sub="Tell us which systems hold ePHI and where they run. Cohort 01 opens early 2027 — the first evidence packages are assembled with founding-team attention."
-        secondary={{ label: "Read the sample report", href: "/products/pentest" }}
-      />
+      <section id="sec-close" data-rail-section="the door" className="bg-paper">
+        <ClosingCta
+          title="Walk into the evaluation with evidence."
+          sub="Tell us which systems hold ePHI and where they run. Cohort 01 opens early 2027 — the first evidence packages are assembled with founding-team attention."
+          secondary={{ label: "Read the sample report", href: "/products/pentest" }}
+        />
+      </section>
     </>
   );
 }

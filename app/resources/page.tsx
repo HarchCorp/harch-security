@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { Btn } from "@/components/ui";
 import { GUIDES } from "@/lib/content/articles";
-import { categoryTail, dateLong, exhibitTotal, headings, pad2 } from "@/lib/reading";
+import { dateLong, pad2 } from "@/lib/reading";
+/* chantier 186 — the living layer: the display rises word by word, the
+   kicker resolves from glyphs on hover, the guides grid carries the
+   cursor's warm field with equalized LabNotes cards, the CTAs are
+   magnetic. The grid itself is a client component (GuidesGrid) so this
+   page keeps its metadata and stays a server component. */
+import { TextSplit } from "@/components/fx/text-split";
+import { Scramble } from "@/components/fx/scramble";
+import { Magnetic } from "@/components/fx/magnetic";
+import { GuidesGrid } from "@/components/resources/resources-interactive";
 
 /* each guide's cover photograph — real, editorial, credited in the media
    ledger (chantier 184: the covers replace the glyphed TOC rows) */
@@ -30,22 +38,6 @@ export const metadata: Metadata = {
    (sections, exhibits, workflow).
    ========================================================================== */
 
-function structureStats(g: (typeof GUIDES)[number]): string {
-  const secs = headings(g).length;
-  const ex = exhibitTotal(g);
-  const wf = g.sections.filter((s) => s.type === "steps").length;
-  /* the reading time lives on the photo chip now (chantier 184); the stats
-     line carries the structure the guide is really built of */
-  return [
-    `${pad2(secs)} sections`,
-    `${pad2(ex)} exhibits`,
-    wf > 0 ? `${wf} workflow` : null,
-  ]
-    .filter(Boolean)
-    .join(" · ")
-    .toUpperCase();
-}
-
 export default function GuidesIndex() {
   const totalMin = GUIDES.reduce((a, g) => a + g.readingMinutes, 0);
   const latest = GUIDES.reduce((a, g) => (g.date > a.date ? g : a), GUIDES[0]);
@@ -53,20 +45,21 @@ export default function GuidesIndex() {
   return (
     <>
       {/* ---------- the cover — the inset editorial column ---------- */}
-      <section className="bg-dots-paper-dense hairline-b">
+      <section id="sec-guides-cover" data-rail-section="the manual" className="bg-dots-paper-dense hairline-b">
         <div className="container-h pt-16 lg:pt-24 pb-12 lg:pb-14">
           <div className="lg:pl-[6.875rem]">
             <Reveal>
-              <p className="kicker kicker-acid mb-7 flex items-center gap-3">
+              <p data-fx-host className="kicker kicker-acid mb-7 flex items-center gap-3">
                 <span aria-hidden="true" className="inline-block w-[7px] h-[7px] bg-acid shrink-0" />
-                Field guides — explained with sources
+                <Scramble text="Field guides — explained with sources" trigger="hover" duration={420} />
               </p>
             </Reveal>
             <Reveal delay={60}>
               <h1 className="display-1">
-                The methods, without
-                <br />
-                <span className="text-[#3f3f46]">the magic tricks.</span>
+                <TextSplit text="The methods, without" step={60} as="span" className="block" />
+                <span className="text-[#3f3f46]">
+                  <TextSplit text="the magic tricks." step={40} delay={300} as="span" className="block" />
+                </span>
               </h1>
             </Reveal>
             <Reveal delay={140}>
@@ -99,43 +92,11 @@ export default function GuidesIndex() {
       <div className="bg-paper-2 hairline-b h-[clamp(3rem,6vw,5.5rem)]" aria-hidden="true" />
 
       {/* ---------- the guides — rail-photo cards, the LabNotes grammar ---------- */}
-      <section className="bg-paper">
+      <section id="sec-guides-list" data-rail-section="the guides" className="bg-paper">
         <div className="container-h pt-2 pb-20 lg:pb-24">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 min-w-0">
-            {GUIDES.map((g, i) => (
-              <Reveal key={g.slug} delay={i * 70} className="min-w-0">
-                <Link href={`/resources/${g.slug}`} className="group block h-full min-w-0">
-                  <article className="rail-photo h-full flex flex-col min-w-0">
-                    <div className="rail-img">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={GUIDE_IMG[g.slug] ?? "/media/img/cat-operations.jpg"}
-                        alt={`${g.title} — cover photograph`}
-                        loading="lazy"
-                      />
-                      <div aria-hidden="true" className="duo-tint duo-tint-soft" />
-                      <div aria-hidden="true" className="photo-scrim" />
-                      <p className="absolute left-3.5 bottom-3 z-[3] font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-white/95 drop-shadow-[0_1px_6px_rgba(14,13,11,0.85)]">
-                        {pad2(g.readingMinutes)} min · field guide
-                      </p>
-                    </div>
-                    <div className="p-5 min-w-0 flex flex-col flex-1">
-                      <p className="font-mono text-[0.625rem] tracking-[0.12em] uppercase text-ink-3">
-                        Field guide <span aria-hidden="true" className="text-ink-3/60">/</span>{" "}
-                        <span className="text-[#52525b]">{categoryTail(g.category)}</span>
-                      </p>
-                      <h2 className="mt-2.5 font-display font-medium text-[1.125rem] md:text-[1.1875rem] text-ink leading-snug group-hover:text-[#1a1817] transition-colors">
-                        {g.title}
-                      </h2>
-                      <p className="mt-auto pt-4 font-mono text-[0.625rem] tracking-[0.12em] uppercase text-ink-3">
-                        {structureStats(g)}
-                      </p>
-                    </div>
-                  </article>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
+          {/* chantier 186 — the grid is a client component: SpotlightGrid of
+              SpotCards, equalized heights, titles resolving on hover */}
+          <GuidesGrid guides={GUIDES} imgs={GUIDE_IMG} />
 
           <Reveal delay={140}>
             <p className="mt-6 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-3/70">
@@ -153,8 +114,12 @@ export default function GuidesIndex() {
                 </p>
               </div>
               <div className="flex gap-3 shrink-0">
-                <Btn href="/products" variant="ghost">The platform</Btn>
-                <Btn href="/security" variant="ghost">Status</Btn>
+                <Magnetic strength={4}>
+                  <Btn href="/products" variant="ghost">The platform</Btn>
+                </Magnetic>
+                <Magnetic strength={3}>
+                  <Btn href="/security" variant="ghost">Status</Btn>
+                </Magnetic>
               </div>
             </div>
           </Reveal>

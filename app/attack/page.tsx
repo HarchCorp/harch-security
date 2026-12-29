@@ -5,14 +5,23 @@ import {
   SectionHead,
   FeatureGrid,
   HonestyNote,
-  FaqBlock,
   ClosingCta,
 } from "@/components/page";
-import { HeroPair, ArrowRight } from "@/components/ui";
+import { ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { ReconScene } from "@/components/fx/atlas-scenes";
 import { AttackPath } from "@/components/mocks/attack-path";
 import { PixelBand } from "@/components/fx/pixel-band";
+import { DrawIn } from "@/components/fx/draw-in";
+import { Magnetic } from "@/components/fx/magnetic";
+import { Parallax } from "@/components/fx/parallax";
+import { HoverVideo } from "@/components/fx/hover-video";
+import { SpotlightGrid, SpotCard } from "@/components/fx/spotlight";
+import { Tilt } from "@/components/fx/tilt";
+import { Scramble } from "@/components/fx/scramble";
+import { CopyChip } from "@/components/fx/copy";
+import { Constellation } from "@/components/fx/constellation";
+import { Accordion } from "@/components/fx/accordion";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
 /* ============================================================================
@@ -116,6 +125,18 @@ const FAQ = [
   },
 ];
 
+/* FAQPage schema — the same one the visible Accordion carries (one
+   emission, the machines' grammar) */
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
 /* the trail — one crumb pair for the machines (SERP + answer engines) */
 const crumbLd = breadcrumbJsonLd([
   { name: "Home", href: "/" },
@@ -128,36 +149,58 @@ export default function AttackPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }} />
-      <PageHero
-        title="Test your apps"
-        titleAccent="the way an attacker would."
-        sub="AI agents pentest your live apps signed in as your users, read your code, review every pull request and map your cloud. Every finding shows how it was found."
-        status={{
-          tone: "neutral",
-          label: "Pre-pilot — cohort 01 opens early 2027",
-          note: "the attack engine for live web apps is in active development",
-        }}
-        ctas={
-          <HeroPair
-            primary="Request access"
-            primaryHref="/demo"
-            secondary="How it works"
-            secondaryHref="/how-it-works"
-          />
-        }
-        visual={
-          <Reveal className="relative">
-            {/* the Atlas plate — the outside view, drawn: the radar sweeps
-                the surface while the photo chip carries the stakes */}
-            <div className="media-frame aspect-[16/10] bg-paper-2 w-full">
-              <ReconScene className="absolute inset-0 w-full h-full" />
-            </div>
-          </Reveal>
-        }
-      />
+      {/* chantier 186 — the fold: the rail id wraps the hero; both CTAs pull
+          to the cursor; the radar draws in and the keyboard loop rides a
+          parallax chip inside the plate */}
+      <section id="sec-fold" data-rail-section="the fold">
+        <PageHero
+          title="Test your apps"
+          titleAccent="the way an attacker would."
+          sub="AI agents pentest your live apps signed in as your users, read your code, review every pull request and map your cloud. Every finding shows how it was found."
+          status={{
+            tone: "neutral",
+            label: "Pre-pilot — cohort 01 opens early 2027",
+            note: "the attack engine for live web apps is in active development",
+          }}
+          ctas={
+            <>
+              <Magnetic strength={5} scale>
+                <Link href="/demo" className="btn-hero btn-hero-fill">
+                  Request access
+                </Link>
+              </Magnetic>
+              <Magnetic strength={4}>
+                <Link href="/how-it-works" className="btn-hero btn-hero-line">
+                  How it works
+                </Link>
+              </Magnetic>
+            </>
+          }
+          visual={
+            <Reveal className="relative">
+              {/* the Atlas plate — the outside view, drawn: the radar sweeps
+                  the surface while the keyboard chip carries the agents'
+                  vantage (chantier 186: drawn in + parallax chip inside) */}
+              <div className="media-frame aspect-[16/10] bg-paper-2 w-full">
+                <DrawIn dur={1700}>
+                  <ReconScene className="absolute inset-0 w-full h-full" />
+                </DrawIn>
+                <Parallax speed={16} className="hidden sm:block absolute bottom-3 right-3 z-[4] w-[132px] lg:w-[148px]">
+                  <HoverVideo
+                    src="/media/video/loop-keyboard.mp4"
+                    poster="/media/video/loop-keyboard-poster.webp"
+                    caption="signed in as your users"
+                    className="aspect-[4/3] !rounded-[10px]"
+                  />
+                </Parallax>
+              </div>
+            </Reveal>
+          }
+        />
+      </section>
 
       {/* A — the four ways in */}
-      <section className="bg-paper hairline-b">
+      <section id="sec-ways" data-rail-section="four ways in" className="bg-paper hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="The four ways in"
@@ -165,31 +208,44 @@ export default function AttackPage() {
             accent="one list of proven findings."
             sub="From the outside in: the live application, its source, every pull request, the cloud underneath. However the agents get in, what lands is the same — a finding that shows how it was found."
           />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {WAYS.map((w, i) => (
-              <Reveal key={w.href} delay={i * 80}>
-                <Link
-                  href={w.href}
-                  className="group panel p-6 h-full flex flex-col hover:border-hairline-2 transition-colors"
-                >
-                  <p className="font-mono text-[0.75rem] mb-3 text-ink-3">{w.n}</p>
-                  <p className="font-display text-[1.0625rem] text-ink">{w.title}</p>
-                  <p className="text-[0.8125rem] text-ink-3 mt-1">{w.clause}</p>
-                  <p className="text-small muted-2 mt-2.5 leading-relaxed">{w.text}</p>
-                  <p className="mt-auto pt-5 kicker kicker-acid flex items-center gap-2">
-                    Explore
-                    <ArrowRight className="transition-transform group-hover:translate-x-1" />
-                  </p>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
+          {/* chantier 186 — the way cards carry the cursor's warm field; the
+              first and last lean into the pointer */}
+          <SpotlightGrid className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {WAYS.map((w, i) => {
+              const card = (
+                <SpotCard className="h-full">
+                  <Link
+                    href={w.href}
+                    className="group panel p-6 h-full flex flex-col hover:border-hairline-2 transition-colors"
+                  >
+                    <p className="font-mono text-[0.75rem] mb-3 text-ink-3">{w.n}</p>
+                    <p className="font-display text-[1.0625rem] text-ink">{w.title}</p>
+                    <p className="text-[0.8125rem] text-ink-3 mt-1">{w.clause}</p>
+                    <p className="text-small muted-2 mt-2.5 leading-relaxed">{w.text}</p>
+                    <p className="mt-auto pt-5 kicker kicker-acid flex items-center gap-2">
+                      Explore
+                      <ArrowRight className="transition-transform group-hover:translate-x-1" />
+                    </p>
+                  </Link>
+                </SpotCard>
+              );
+              return (
+                <Reveal key={w.href} delay={i * 80}>
+                  {/* the first and last ways lean into the pointer (2 of 4) */}
+                  {i === 0 || i === 3 ? <Tilt max={4} className="h-full">{card}</Tilt> : card}
+                </Reveal>
+              );
+            })}
+          </SpotlightGrid>
+          {/* chantier 186 — the proof line resolves glyph by glyph under the
+              pointer; all four stay visible, no copy moves */}
           <Reveal delay={280}>
             <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
-              <span>Reproduced</span>
-              <span>Traced through source</span>
-              <span>Held at the merge</span>
-              <span>Ranked by reach</span>
+              {["Reproduced", "Traced through source", "Held at the merge", "Ranked by reach"].map((t) => (
+                <span key={t} data-fx-host className="cursor-default">
+                  <Scramble text={t} trigger="hover" duration={420} />
+                </span>
+              ))}
             </p>
           </Reveal>
         </div>
@@ -200,9 +256,14 @@ export default function AttackPage() {
 
       {/* B — the kill chain: components/home/kill-chain.tsx carries a baked-in
           homepage header and takes no props, so the chaining story here is
-          told with the AttackPath window under this section's own headline */}
-      <section className="night bg-night bg-dots-night">
-        <div className="container-h py-section">
+          told with the AttackPath window under this section's own headline.
+          Chantier 186 — the night band gets the estate lattice: the nodes
+          lean away from the cursor while the chain is read. */}
+      <section id="sec-chain" data-rail-section="the kill chain" className="night bg-night bg-dots-night relative overflow-hidden">
+        <div aria-hidden="true" className="absolute inset-0">
+          <Constellation tone="night" density={18} className="h-full" linkDist={130} />
+        </div>
+        <div className="container-h py-section relative">
           <SectionHead
             night
             kicker="The kill chain"
@@ -229,7 +290,7 @@ export default function AttackPage() {
       <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper-2)" />
 
       {/* C — safe by default */}
-      <section className="bg-paper-2 hairline-b">
+      <section id="sec-rules" data-rail-section="rules of engagement" className="bg-paper-2 hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="Rules of engagement"
@@ -238,12 +299,39 @@ export default function AttackPage() {
             sub="Everything the agents do runs inside a harness that enforces the rules you set — before the first probe fires, not after an incident report. The defaults are the careful ones; making them less careful has to be your decision, in writing."
           />
           <FeatureGrid items={SAFE} />
+          {/* chantier 186 — the first rule of engagement, copyable: the exact
+              sentence the first card states */}
+          <Reveal delay={200} className="mt-8">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <p className="font-mono text-[0.6875rem] tracking-[0.08em] text-ink-2">
+                the first rule — <span className="text-ink">the run resolves only to hosts you authorized in writing</span>
+              </p>
+              <CopyChip value="The run resolves only to hosts you authorized in writing." label="copy the rule" />
+            </div>
+          </Reveal>
         </div>
       </section>
 
       <HonestyNote text="Harch is pre-pilot — the attack engine for live web apps is in the lab today; cohort 01 opens early 2027." />
 
-      <FaqBlock items={FAQ} />
+      {/* chantier 186 — the FAQ keeps its exact copy and schema, and gains
+          the measured Accordion in place of the static details list */}
+      <section id="sec-questions" data-rail-section="the questions" className="bg-paper hairline-b">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+        <div className="container-h py-16 lg:py-20">
+          <div className="grid lg:grid-cols-[1fr_1.6fr] gap-10">
+            <Reveal>
+              <p className="kicker mb-5">Questions, answered</p>
+              <h2 className="display-3">
+                The honest answers.
+              </h2>
+            </Reveal>
+            <Reveal delay={100}>
+              <Accordion items={FAQ} tone="paper" />
+            </Reveal>
+          </div>
+        </div>
+      </section>
 
       <ClosingCta
         title="See what an attacker would reach."
