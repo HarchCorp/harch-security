@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import {
   PageHero,
   SectionHead,
@@ -8,23 +7,13 @@ import {
   HonestyNote,
   ClosingCta,
 } from "@/components/page";
+import { HeroPair, Chip } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
-import { OrbitScene, PathScene } from "@/components/fx/atlas-scenes";
+import { EstateMap } from "@/components/mocks/estate-map";
+import { AttackPath } from "@/components/mocks/attack-path";
+import { Corners } from "@/components/fx/corners";
 import { PixelBand } from "@/components/fx/pixel-band";
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
-/* chantier 186 — the living layer: both atlas scenes draw themselves in,
-   the hero pair leans toward the cursor, the engagement's three truths
-   rotate, the pack's note chips resolve from glyphs, the coverage cards
-   carry the cursor's warm field, and the FAQ rides the Accordion. The
-   hero CTA pair keeps HeroPair's exact classes and copy. */
-import { Magnetic } from "@/components/fx/magnetic";
-import { Ticker } from "@/components/fx/ticker";
-import { DrawIn } from "@/components/fx/draw-in";
-import { SpotlightGrid, SpotCard } from "@/components/fx/spotlight";
-import { Scramble } from "@/components/fx/scramble";
-import { Accordion } from "@/components/fx/accordion";
-import { CopyChip } from "@/components/fx/copy";
-import { TextSplit } from "@/components/fx/text-split";
 
 /* ============================================================================
    /enterprise — the flagship estate page. Every account and cloud mapped into
@@ -169,48 +158,61 @@ const crumbLd = breadcrumbJsonLd([
   { name: "Enterprise", href: "/enterprise" },
 ]);
 
-/* --------------------------------------------- the pack, as clean cards -- */
+/* ---------------------------------------------------- the pack, as a window -- */
 
 type DocRow = { n: string; name: string; note: string; text: string };
 
-/* The procurement pack as a plain atlas-card list — five documents, one
-   glance, no window chrome (chantier 185: the night window is retired; the
-   deliverables stay, honestly labeled). */
+/* The procurement pack rendered as a window: five documents, one glance —
+   the same night-panel grammar as the estate map and the retest ledger. */
 function DocPack({ docs }: { docs: DocRow[] }) {
   return (
-    <div className="grid gap-4 min-w-0">
-      {docs.map((d) => (
-        /* chantier 186 — the card is the scramble host: the note chip
-            resolves from glyphs when the pointer visits the document */
-        <div key={d.n} data-fx-host className="atlas-card flex flex-col sm:flex-row sm:items-start gap-4 p-5 md:p-6 min-w-0">
-          <span className="num-badge shrink-0">{d.n}</span>
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 min-w-0">
-              <p className="font-display text-[1.0625rem] text-cream">{d.name}</p>
-              <span className="font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-cream-3">
-                <Scramble text={d.note} trigger="hover" duration={420} />
-              </span>
+    <div className="night relative rounded-[4px] border border-nline bg-night-2 overflow-hidden shadow-[0_40px_90px_-40px_rgba(21,20,18,0.7)]">
+      <Corners />
+      {/* window header */}
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-nline bg-night">
+        <p className="font-mono text-[0.6875rem] text-cream-3 truncate">
+          <span className="text-cream">meridian</span> — engagement pack{" "}
+          <span className="hidden sm:inline">· five documents, produced by the run</span>
+        </p>
+        <Chip tone="neutral" className="!text-[0.5625rem] !py-0.5 !px-1.5 shrink-0">
+          illustrative demo
+        </Chip>
+      </div>
+      {/* the rows — one per document */}
+      <div>
+        {docs.map((d, i) => (
+          <div
+            key={d.n}
+            className={`grid lg:grid-cols-[3.5rem_13rem_1fr] gap-x-4 gap-y-2 px-4 sm:px-5 py-4 ${i > 0 ? "border-t border-nline" : ""}`}
+          >
+            <p className="font-mono text-[0.6875rem] text-cream-3 pt-0.5">{d.n}</p>
+            <div>
+              <p className="font-display text-[1rem] text-cream leading-snug">{d.name}</p>
+              <p className="mt-1 font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-cream-3">
+                {d.note}
+              </p>
             </div>
-            <p className="mt-1.5 text-small text-cream-2/85 leading-relaxed">{d.text}</p>
+            <p className="text-[0.8125rem] text-cream-2/85 leading-relaxed">{d.text}</p>
           </div>
-        </div>
-      ))}
-      <p className="pt-1 font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-cream-3/70">
-        the pack attests to work performed — it is not a certification, and never claims to be one
-      </p>
+        ))}
+      </div>
+      {/* window footer */}
+      <div className="border-t border-nline bg-night px-4 sm:px-5 py-3">
+        <p className="font-mono text-[0.5625rem] text-cream-3">
+          the pack attests to work performed — it is not a certification, and never claims to be one
+        </p>
+      </div>
     </div>
   );
 }
 
 /* ------------------------------------------------- the FAQ, in context -- */
 /* Page-local for the same reason as /government: the section title is the
-   page's own. DOM mirrors FaqBlock; the FAQPage schema comes from lib/seo.
-   Chantier 186: the rows ride the measured Accordion, the heading rises
-   word by word, and the read-only rule is a live copy chip. */
+   page's own. DOM mirrors FaqBlock; the FAQPage schema comes from lib/seo. */
 function EntFaq({ items }: { items: { q: string; a: string }[] }) {
   const ld = faqJsonLd("/enterprise", items);
   return (
-    <section id="sec-ent-answers" data-rail-section="the answers" className="bg-paper hairline-b">
+    <section className="bg-paper hairline-b">
       {ld ? (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       ) : null}
@@ -218,22 +220,28 @@ function EntFaq({ items }: { items: { q: string; a: string }[] }) {
         <div className="grid lg:grid-cols-[1fr_1.6fr] gap-10">
           <Reveal>
             <p className="kicker mb-5">Questions from teams running many accounts</p>
-            <h2 className="display-3">
-              <TextSplit text="Before you attach the first role." step={50} as="span" />
-            </h2>
+            <h2 className="display-3">Before you attach the first role.</h2>
             <p className="mt-5 text-small muted-2 leading-relaxed max-w-sm">
               Access, multi-cloud reality, who reads what, and what it costs — answered plainly.
               Where the answer is not yet, it says not yet.
             </p>
-            <div className="mt-6">
-              <CopyChip
-                value="Each account gets one scoped read-only role, and nothing is shared between them."
-                label="copy the rule"
-              />
-            </div>
           </Reveal>
           <Reveal delay={100}>
-            <Accordion items={items} tone="paper" />
+            <div className="hairline-t">
+              {items.map((f) => (
+                <details key={f.q} className="hairline-b group">
+                  <summary className="flex items-start justify-between gap-4 cursor-pointer py-5 font-display text-[1.0625rem] text-ink list-none">
+                    {f.q}
+                    <span className="text-ink-3 transition-transform duration-200 group-open:rotate-45 shrink-0 mt-1" aria-hidden="true">
+                      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                        <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.4" />
+                      </svg>
+                    </span>
+                  </summary>
+                  <p className="pb-6 text-small muted-2 leading-relaxed max-w-2xl">{f.a}</p>
+                </details>
+              ))}
+            </div>
           </Reveal>
         </div>
       </div>
@@ -257,35 +265,16 @@ export default function EnterprisePage() {
           note: "multi-account engagements follow cohort 01, opening early 2027",
         }}
         ctas={
-          /* chantier 186 — HeroPair's exact classes and copy, each CTA now
-              magnetic (the shared pair stays untouched for other pages) */
-          <>
-            <Magnetic strength={5} scale>
-              <Link href="/demo" className="btn-hero btn-hero-fill">Request access</Link>
-            </Magnetic>
-            <Magnetic strength={4}>
-              <Link href="/compare" className="btn-hero btn-hero-line">Compare the ways</Link>
-            </Magnetic>
-          </>
+          <HeroPair primary="Request access" primaryHref="/demo" secondary="Compare the ways" secondaryHref="/compare" />
         }
-        visual={
-          /* the fold plate — the estate as the agents see it, drawn:
-             specialist roles orbiting the signal, read-only (chantier 183 —
-             the estate window died with the rest of the fake product UI);
-             chantier 186: the orbit draws itself in, stroke by stroke */
-          <div className="media-frame aspect-[16/10] bg-paper-2">
-            <DrawIn dur={1600}>
-              <OrbitScene className="absolute inset-0 w-full h-full" />
-            </DrawIn>
-          </div>
-        }
+        visual={<EstateMap />}
       />
 
       {/* the night hero exits through the page divider into the light body */}
       <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper)" />
 
       {/* A — the path that crosses the boundary */}
-      <section id="sec-ent-path" data-rail-section="the path" className="bg-paper hairline-b">
+      <section className="bg-paper hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="Multi-account attack paths"
@@ -293,16 +282,12 @@ export default function EnterprisePage() {
             accent="the cloud boundary."
             sub="The finding that matters is rarely inside any one account. It is the route that hops them: a build account trusted by production, a role that trusts too much, a customer data store in a third account on another cloud. No per-account dashboard shows it whole — the graph does."
           />
-          <Reveal delay={140} className="min-w-0">
-            <div className="media-frame aspect-[16/10] bg-paper-2 max-w-5xl mx-auto">
-              <DrawIn dur={1600}>
-                <PathScene className="absolute inset-0 w-full h-full" />
-              </DrawIn>
-            </div>
+          <Reveal delay={140}>
+            <AttackPath />
           </Reveal>
           <Reveal delay={220}>
             <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
-              Illustrative — the route an attacker would take, drawn: a packet rides it end to end
+              Illustrative — Meridian is a fictional target · the path draws as it scrolls into view
             </p>
           </Reveal>
           <div className="mt-14">
@@ -312,7 +297,7 @@ export default function EnterprisePage() {
       </section>
 
       {/* B — the engagement sequence */}
-      <section id="sec-ent-sequence" data-rail-section="the sequence" className="bg-paper-2 hairline-b">
+      <section className="bg-paper-2 hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="The engagement"
@@ -326,20 +311,8 @@ export default function EnterprisePage() {
             ))}
           </div>
           <Reveal delay={160}>
-            {/* chantier 186 — the three truths the sequence holds, rotating
-                (each item is the line's own verbatim clause) */}
-            <p className="mt-6 inline-flex flex-wrap items-center gap-x-2 font-mono text-[0.6875rem] tracking-[0.08em] uppercase text-ink-3">
-              <span className="text-ink-2">the engagement —</span>{" "}
-              <span className="text-ink">
-                <Ticker
-                  items={[
-                    "one scoped read-only role per account",
-                    "every hop verified",
-                    "the sequence does not change for scale",
-                  ]}
-                  interval={2300}
-                />
-              </span>
+            <p className="mt-6 font-mono text-[0.6875rem] tracking-[0.08em] uppercase text-ink-3">
+              One scoped read-only role per account · every hop verified · the sequence does not change for scale
             </p>
           </Reveal>
         </div>
@@ -348,7 +321,7 @@ export default function EnterprisePage() {
       <PixelBand size="page" brick="var(--color-paper-2)" ground="var(--color-night)" />
 
       {/* C — the pack procurement asks for */}
-      <section id="sec-ent-pack" data-rail-section="the pack" className="night bg-night bg-dots-night">
+      <section className="night bg-night bg-dots-night">
         <div className="container-h py-section">
           <SectionHead
             night
@@ -357,7 +330,7 @@ export default function EnterprisePage() {
             accent="asks for."
             sub="An estate engagement lands as documents procurement can file and an auditor can follow. Harch is being built to produce the whole pack from the run itself — never from a writer's memory of it."
           />
-          <Reveal delay={140} className="min-w-0">
+          <Reveal delay={140}>
             <DocPack docs={DOCS} />
           </Reveal>
           <Reveal delay={220}>
@@ -371,7 +344,7 @@ export default function EnterprisePage() {
       <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper)" />
 
       {/* D — what coverage requires */}
-      <section id="sec-ent-coverage" data-rail-section="coverage" className="bg-paper hairline-b">
+      <section className="bg-paper hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="Coverage requirements"
@@ -379,17 +352,17 @@ export default function EnterprisePage() {
             accent="coverage requires."
             sub="Four commitments the architecture is built around — the difference between an estate map and five dashboards stapled together."
           />
-          <SpotlightGrid className="grid md:grid-cols-2 gap-5 items-stretch">
+          <div className="grid md:grid-cols-2 gap-5">
             {REQUIREMENTS.map((r, i) => (
-              <Reveal key={r.n} delay={i * 80} className="h-full">
-                <SpotCard className="panel p-6 h-full flex flex-col gap-3">
+              <Reveal key={r.n} delay={i * 80}>
+                <div className="panel p-6 h-full flex flex-col gap-3">
                   <p className="font-mono text-[0.75rem] text-ink-3">{r.n}</p>
                   <p className="font-display text-[1.0625rem] text-ink">{r.title}</p>
                   <p className="text-small muted-2 leading-relaxed">{r.text}</p>
-                </SpotCard>
+                </div>
               </Reveal>
             ))}
-          </SpotlightGrid>
+          </div>
         </div>
       </section>
 

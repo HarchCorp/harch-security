@@ -1,24 +1,16 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import {
   PageHero,
   SectionHead,
   FeatureRow,
   FeatureGrid,
+  FaqBlock,
   ClosingCta,
 } from "@/components/page";
+import { HeroPair } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
-import { PhotoFrame } from "@/components/fx/photo";
+import { Terminal } from "@/components/mocks/terminal";
 import { PixelBand } from "@/components/fx/pixel-band";
-import { HoverRows } from "@/components/defend/rows-interactive";
-import { Magnetic } from "@/components/fx/magnetic";
-import { Parallax } from "@/components/fx/parallax";
-import { HoverVideo } from "@/components/fx/hover-video";
-import { Tilt } from "@/components/fx/tilt";
-import { Scramble } from "@/components/fx/scramble";
-import { CopyChip } from "@/components/fx/copy";
-import { Constellation } from "@/components/fx/constellation";
-import { Accordion } from "@/components/fx/accordion";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
 /* ============================================================================
@@ -196,18 +188,6 @@ const FAQ = [
   },
 ];
 
-/* FAQPage schema — the same one the visible Accordion carries (one
-   emission, the machines' grammar) */
-const faqLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQ.map((f) => ({
-    "@type": "Question",
-    name: f.q,
-    acceptedAnswer: { "@type": "Answer", text: f.a },
-  })),
-};
-
 /* the trail — one crumb pair for the machines (SERP + answer engines) */
 const crumbLd = breadcrumbJsonLd([
   { name: "Home", href: "/" },
@@ -216,42 +196,32 @@ const crumbLd = breadcrumbJsonLd([
 
 /* ---------------------------------------------------- page-local pieces -- */
 
-/* the deploy card — the one command, as designed (illustrative). Chantier
-   186: the card leans into the pointer, the title resolves from glyphs on
-   hover, and the command itself is one click from the clipboard. */
+/* the deploy card — the one command, as designed (illustrative) */
 function DeployCard() {
   return (
-    <Tilt max={3} className="h-full">
-      <div className="night rounded-[4px] border border-nline bg-night-2 overflow-hidden shadow-[0_28px_60px_-30px_rgba(21,20,18,0.55)]">
-        <div className="flex items-center gap-3 px-3.5 py-2 border-b border-nline bg-night-2/60">
-          <span className="flex gap-1.5 shrink-0" aria-hidden="true">
-            <i className="w-2 h-2 rounded-full bg-err-n/70" />
-            <i className="w-2 h-2 rounded-full bg-warn-n/70" />
-            <i className="w-2 h-2 rounded-full bg-ok-n/70" />
-          </span>
-          <span
-            data-fx-host
-            className="font-mono text-[0.625rem] tracking-[0.12em] uppercase text-cream-3 truncate cursor-default"
-          >
-            <Scramble text="harch defend — deploy" trigger="hover" duration={420} />
-          </span>
-          <span className="ml-auto shrink-0">
-            <CopyChip value="harch defend deploy --front checkout.meridian.shop" label="copy" />
-          </span>
-        </div>
-        <div className="px-3.5 sm:px-4 py-3.5 font-mono text-[0.6875rem] sm:text-[0.75rem] leading-[1.9]">
-          <p className="text-cream">
-            <span className="text-acid-night">▸ </span>
-            harch defend deploy --front checkout.meridian.shop
-          </p>
-          <p className="text-cream-2">gateway live · monitor mode · zero requests answered by the decoy yet</p>
-          <p className="text-cream-3">next: harch defend arm --when-you-trust-it</p>
-          <p className="text-cream-3" aria-hidden="true">
-            <span className="text-acid-night">▸</span> <span className="caret" />
-          </p>
-        </div>
+    <div className="night rounded-[4px] border border-nline bg-night-2 overflow-hidden shadow-[0_28px_60px_-30px_rgba(21,20,18,0.55)]">
+      <div className="flex items-center gap-3 px-3.5 py-2 border-b border-nline bg-night-2/60">
+        <span className="flex gap-1.5 shrink-0" aria-hidden="true">
+          <i className="w-2 h-2 rounded-full bg-err-n/70" />
+          <i className="w-2 h-2 rounded-full bg-warn-n/70" />
+          <i className="w-2 h-2 rounded-full bg-ok-n/70" />
+        </span>
+        <span className="font-mono text-[0.625rem] tracking-[0.12em] uppercase text-cream-3 truncate">
+          harch defend — deploy
+        </span>
       </div>
-    </Tilt>
+      <div className="px-3.5 sm:px-4 py-3.5 font-mono text-[0.6875rem] sm:text-[0.75rem] leading-[1.9]">
+        <p className="text-cream">
+          <span className="text-acid-night">▸ </span>
+          harch defend deploy --front checkout.meridian.shop
+        </p>
+        <p className="text-cream-2">gateway live · monitor mode · zero requests answered by the decoy yet</p>
+        <p className="text-cream-3">next: harch defend arm --when-you-trust-it</p>
+        <p className="text-cream-3" aria-hidden="true">
+          <span className="text-acid-night">▸</span> <span className="caret" />
+        </p>
+      </div>
+    </div>
   );
 }
 
@@ -261,38 +231,31 @@ export default function DefendPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }} />
-      {/* chantier 186 — the fold: the rail id wraps the hero; both CTAs pull
-          to the cursor */}
-      <section id="sec-fold" data-rail-section="the fold">
-        <PageHero
-          kicker="Defend — preview"
-          title="Trap agents."
-          titleAccent="Keep users."
-          sub="Harch Defend sits in front of your app, tells people from AI pentest agents in milliseconds, and answers the agents with a fake company."
-          status={{
-            tone: "neutral",
-            label: "Preview — in design, before cohort 01",
-            note: "Defend does not ship today — this page is the design, written down",
-          }}
-          ctas={
-            <>
-              <Magnetic strength={5} scale>
-                <Link href="/demo" className="btn-hero btn-hero-fill">
-                  Request access
-                </Link>
-              </Magnetic>
-              <Magnetic strength={4}>
-                <Link href="/attack" className="btn-hero btn-hero-line">
-                  See the attack side
-                </Link>
-              </Magnetic>
-            </>
-          }
-        />
-      </section>
+      <PageHero
+        kicker="Defend — preview"
+        title="Trap agents."
+        titleAccent="Keep users."
+        sub="Harch Defend sits in front of your app, tells people from AI pentest agents in milliseconds, and answers the agents with a fake company."
+        status={{
+          tone: "neutral",
+          label: "Preview — in design, before cohort 01",
+          note: "Defend does not ship today — this page is the design, written down",
+        }}
+        ctas={
+          <HeroPair
+            primary="Request access"
+            primaryHref="/demo"
+            secondary="See the attack side"
+            secondaryHref="/attack"
+          />
+        }
+      />
+
+      {/* the night hero exits through the page divider into the light body */}
+      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper)" />
 
       {/* A — one gateway, five defences */}
-      <section id="sec-gateway" data-rail-section="the gateway" className="bg-paper hairline-b">
+      <section className="bg-paper hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="The gateway"
@@ -300,10 +263,10 @@ export default function DefendPage() {
             accent="Five defences."
             sub="Defend is being built as a single seam in front of your application. Everything it does — the classification, the deception, the refusal — happens there, with no agents to install and no changes to your app."
           />
-          {/* chantier 186 — the defences read as live stations: an ink rail
-              pins the row under the pointer */}
           <div className="hairline-t">
-            <HoverRows rows={DEFENCES} />
+            {DEFENCES.map((d) => (
+              <FeatureRow key={d.n} n={d.n} title={d.title} text={d.text} />
+            ))}
           </div>
         </div>
       </section>
@@ -312,7 +275,7 @@ export default function DefendPage() {
       <PixelBand size="page" brick="var(--color-paper)" ground="var(--color-night)" />
 
       {/* B — the deception sequence */}
-      <section id="sec-deception" data-rail-section="the sequence" className="night bg-night bg-dots-night">
+      <section className="night bg-night bg-dots-night">
         <div className="container-h py-section">
           <SectionHead
             night
@@ -322,38 +285,25 @@ export default function DefendPage() {
             sub="The sequence Defend is being built to run: an agent arrives, the gateway answers with the fake company, and the agent files its report about a place that does not exist."
           />
           <div className="grid lg:grid-cols-[1fr_1.25fr] gap-10 items-start">
-            {/* chantier 186 — the sequence stations pin a cream rail at
-                night, same grammar as the gateway rows */}
             <div className="hairline-t">
-              <HoverRows rows={SEQUENCE} night />
+              {SEQUENCE.map((s) => (
+                <FeatureRow key={s.n} night n={s.n} title={s.title} text={s.text} />
+              ))}
             </div>
-            <Reveal delay={140} className="lg:sticky lg:top-24 min-w-0">
-              {/* the endpoint plate — the real ground the gateway watches:
-                your users&apos; devices, served the real app while the agents
-                wander the decoy (chantier 184: the plate replaces the
-                simulated transcript) */}
-              <PhotoFrame
-                src="/media/img/cat-endpoint.jpg"
-                alt="An office desk — a user at her laptop, the endpoint watched"
-                tint="soft"
-                scrim
-                className="aspect-[16/10]"
-              >
-                <p className="absolute left-3.5 bottom-3 z-[3] font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-white/95 drop-shadow-[0_1px_6px_rgba(14,13,11,0.85)]">
-                  your users&apos; devices — the endpoint, watched
-                </p>
-                {/* chantier 186 — the keyboard loop rides a parallax chip
-                    inside the plate: people keep typing, the real app keeps
-                    answering */}
-                <Parallax speed={14} className="hidden sm:block absolute bottom-3 right-3 z-[4] w-[128px] lg:w-[140px]">
-                  <HoverVideo
-                    src="/media/video/loop-keyboard.mp4"
-                    poster="/media/video/loop-keyboard-poster.webp"
-                    caption="the real app"
-                    className="aspect-[4/3] !rounded-[10px]"
-                  />
-                </Parallax>
-              </PhotoFrame>
+            <Reveal delay={140} className="lg:sticky lg:top-24">
+              <Terminal
+                title="harch defend — transcript · agent 0x2f"
+                lines={[
+                  { t: "cmd", text: "harch defend tail --agent 0x2f" },
+                  { t: "dim", text: "# the transcript the gateway kept — probe to fake finding" },
+                  { t: "out", text: "GET /.env → classified: agent, not a person · decoy engaged" },
+                  { t: "out", text: "serve  decoy level 1 — login accepts the offered credentials" },
+                  { t: "out", text: "agent  walks dashboard → records → exports · every link resolves" },
+                  { t: "out", text: "serve  decoy level 6 — export queue · every job hangs by design" },
+                  { t: "ok", text: "agent 0x2f filed 03 findings — all about the fake company" },
+                  { t: "ok", text: "real app: zero agent requests answered · users unaffected" },
+                ]}
+              />
               <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
                 Illustrative — Defend is in design · Meridian is a fictional target
               </p>
@@ -365,7 +315,7 @@ export default function DefendPage() {
       <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper)" />
 
       {/* C — scanners */}
-      <section id="sec-scanners" data-rail-section="scanners" className="bg-paper hairline-b">
+      <section className="bg-paper hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="The opening moves"
@@ -391,7 +341,7 @@ export default function DefendPage() {
       </section>
 
       {/* E — deployment */}
-      <section id="sec-deploy" data-rail-section="deployment" className="bg-paper hairline-b">
+      <section className="bg-paper hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="Deployment"
@@ -418,13 +368,9 @@ export default function DefendPage() {
       {/* the light body breaks into the night ethics band */}
       <PixelBand size="page" brick="var(--color-paper)" ground="var(--color-night)" />
 
-      {/* F — the line we hold — chantier 186: the ethics band breathes with
-          the estate lattice, the nodes leaning away from the cursor */}
-      <section id="sec-line" data-rail-section="the line we hold" className="night bg-night bg-dots-night relative overflow-hidden">
-        <div aria-hidden="true" className="absolute inset-0">
-          <Constellation tone="night" density={16} className="h-full" linkDist={130} />
-        </div>
-        <div className="container-h py-section relative">
+      {/* F — the line we hold */}
+      <section className="night bg-night bg-dots-night">
+        <div className="container-h py-section">
           <SectionHead
             night
             kicker="The line we hold"
@@ -439,7 +385,7 @@ export default function DefendPage() {
       <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper)" />
 
       {/* G — start in monitor mode */}
-      <section id="sec-rollout" data-rail-section="rollout" className="bg-paper hairline-b">
+      <section className="bg-paper hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="Rollout"
@@ -447,32 +393,15 @@ export default function DefendPage() {
             accent="Arm when you trust it."
             sub="Deception with an untested classifier is a risk to your own users. Defend is being built to earn its way in: watch first, tune, then arm — and only while the transcript says it is working."
           />
-          {/* chantier 186 — watch, tune, arm: the rollout reads as live
-              stations under the pointer */}
           <div className="hairline-t">
-            <HoverRows rows={MONITOR} />
+            {MONITOR.map((m) => (
+              <FeatureRow key={m.n} n={m.n} title={m.title} text={m.text} />
+            ))}
           </div>
         </div>
       </section>
 
-      {/* chantier 186 — the FAQ keeps its exact copy and schema, and gains
-          the measured Accordion in place of the static details list */}
-      <section id="sec-questions" data-rail-section="the questions" className="bg-paper hairline-b">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
-        <div className="container-h py-16 lg:py-20">
-          <div className="grid lg:grid-cols-[1fr_1.6fr] gap-10">
-            <Reveal>
-              <p className="kicker mb-5">Questions, answered</p>
-              <h2 className="display-3">
-                The honest answers.
-              </h2>
-            </Reveal>
-            <Reveal delay={100}>
-              <Accordion items={FAQ} tone="paper" />
-            </Reveal>
-          </div>
-        </div>
-      </section>
+      <FaqBlock items={FAQ} />
 
       <ClosingCta
         title="Watch the agents arrive."

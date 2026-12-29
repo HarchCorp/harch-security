@@ -21,6 +21,7 @@ import { Lockup, ArrowRight } from "@/components/ui";
 import { Corners } from "@/components/fx/corners";
 import { Scramble } from "@/components/fx/scramble";
 import { NavArt, type NavArtName } from "@/components/fx/nav-art";
+import { PixelField } from "@/components/fx/pixel-field";
 
 /* ------------------------------------------------------------- ticker -- */
 
@@ -28,27 +29,43 @@ export function AnnouncementBar() {
   const pathname = usePathname();
   // The band is the home page's chrome only — the reference carries it on
   // its home alone; every other route opens directly on its field.
-  // Chantier 184 — the Atlas restyle: the PixelField flanks are gone; the
-  // band is light paper under a hairline, the announcement rides a
-  // .pill-tag chip, the message and the door stay word for word.
   if (pathname !== "/") return null;
   return (
-    <div className="bg-paper text-ink relative z-[60] hairline-b overflow-hidden">
-      <div className="relative flex min-h-10 items-center justify-center gap-3 px-4 py-1.5">
-        <span className="pill-tag shrink-0">Pilot cohort 01</span>
-        <p className="relative z-10 text-center text-[0.8125rem] text-ink-2 min-w-0">
-          <span className="whitespace-nowrap hidden min-[520px]:inline">
-            opens early 2027 — <span className="text-ink font-medium">scope in writing, proof in every finding.</span>
-          </span>
-          <span className="whitespace-nowrap min-[520px]:hidden font-medium">early 2027</span>
-        </p>
-        <span aria-hidden="true" className="hidden min-[520px]:inline-block w-px h-3.5 bg-hairline-2 shrink-0" />
-        <Link
-          href="/demo"
-          className="shrink-0 font-mono text-[0.6875rem] font-medium tracking-[0.08em] uppercase text-ink hover:underline underline-offset-4 transition-opacity hover:opacity-70"
+    <div className="bg-paper text-ink relative z-[60] overflow-hidden">
+      <div className="flex items-center h-10 relative">
+        <div
+          aria-hidden="true"
+          className="hidden md:block absolute left-0 top-0 h-full w-[36%]"
+          style={{
+            maskImage: "linear-gradient(to right, black 20%, transparent 94%)",
+            WebkitMaskImage: "linear-gradient(to right, black 20%, transparent 94%)",
+          }}
         >
-          Request access →
-        </Link>
+          <PixelField variant="band" beamDeg={18} ink="#101014" />
+        </div>
+        <div
+          aria-hidden="true"
+          className="hidden md:block absolute right-0 top-0 h-full w-[36%]"
+          style={{
+            maskImage: "linear-gradient(to left, black 20%, transparent 94%)",
+            WebkitMaskImage: "linear-gradient(to left, black 20%, transparent 94%)",
+          }}
+        >
+          <PixelField variant="band" beamDeg={18} ink="#101014" />
+        </div>
+        <p className="relative z-10 mx-auto flex items-center justify-center gap-3 px-4 text-center text-[0.875rem] text-ink-2">
+          <span className="whitespace-nowrap hidden min-[520px]:inline">
+            Pilot cohort 01 opens early 2027 — <span className="text-ink font-medium">scope in writing, proof in every finding.</span>
+          </span>
+          <span className="whitespace-nowrap min-[520px]:hidden font-medium">Pilot cohort 01 — early 2027</span>
+          <span aria-hidden="true" className="hidden min-[520px]:inline-block w-px h-3.5 bg-hairline-2" />
+          <Link
+            href="/demo"
+            className="shrink-0 font-mono text-[0.75rem] font-medium tracking-[0.08em] uppercase text-ink hover:underline underline-offset-4 transition-opacity hover:opacity-70"
+          >
+            Request access →
+          </Link>
+        </p>
       </div>
     </div>
   );
@@ -113,15 +130,22 @@ const SOLUTIONS_FOOTER = {
   right: { prefix: "For MSPs and resellers:", label: "Partner program", href: "/partner" },
 };
 
-/* the sample-report context card — Solutions' third column: the honest
-   door, no theater. Title, one line, the link (chantier 185 — the
-   animated check rows are retired). */
+/* the sample-report context card — Solutions' third column, the
+   reference's mini-illustration: the proof sheet, severity tick rows
+   that pop in on open, then the heading, the honest body, the door */
 const SAMPLE_REPORT = {
   kicker: "Sample report",
   href: "/products/pentest#sample-report",
-  title: "The sample report — public",
-  line: "Every section, cut open, with the five questions that expose a hollow one.",
-  cta: "Read it",
+  heading: "Read a sample pentest report",
+  body: "The full report from a test of Meridian, a made-up target.",
+  cta: "Open the report",
+  rows: [
+    ["the requests", true],
+    ["the impact", true],
+    ["the origin line", true],
+    ["the fix, scoped", true],
+    ["the retest", false],
+  ] as [string, boolean][],
 };
 
 /* ----------------------------------------------------------------- nav -- */
@@ -347,24 +371,6 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-3">
-            {/* the index summon — chantier 186: the whole site, one keystroke */}
-            <button
-              type="button"
-              aria-label="Open the site index (Ctrl K or Command K)"
-              onClick={() => window.dispatchEvent(new CustomEvent("harch:cmdk"))}
-              className={`nav-cmdk hidden lg:inline-flex items-center gap-1.5 font-mono text-[0.6875rem] tracking-[0.08em] uppercase transition-colors ${
-                tone === "night"
-                  ? "text-cream-2 hover:text-cream border-nline"
-                  : "text-ink-2 hover:text-ink border-hairline-2"
-              }`}
-            >
-              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <circle cx="7" cy="7" r="5" stroke="currentColor" strokeWidth="1.5" />
-                <path d="M11 11l3.5 3.5" stroke="currentColor" strokeWidth="1.5" />
-              </svg>
-              Search
-              <kbd aria-hidden="true">⌘K</kbd>
-            </button>
             <Link
               href="/demo"
               className={`hidden md:inline-flex font-mono text-[0.75rem] font-medium tracking-[0.1em] uppercase transition-colors ${
@@ -377,7 +383,7 @@ export function Navbar() {
               href="/demo"
               className="btn btn-primary btn-notch hidden sm:inline-flex !py-2.5 !px-4 !text-[0.75rem] group/mega"
             >
-              <Scramble text="Request access" trigger="hover" duration={420} />
+              <Scramble text="Request access" trigger="view" duration={420} />
               <span className="btn-arrow" aria-hidden="true">→</span>
             </Link>
             {/* mobile toggle — the 44px touch floor */}
@@ -423,21 +429,6 @@ export function Navbar() {
         inert={!mobileOpen}
       >
         <div className="container-h pt-[84px] pb-10 h-full overflow-y-auto">
-          {/* the index summon — mobile's door to the ⌘K palette */}
-          <button
-            type="button"
-            onClick={() => {
-              window.dispatchEvent(new CustomEvent("harch:cmdk"));
-              setMobileOpen(false);
-            }}
-            className="mb-5 w-full flex items-center gap-2.5 rounded-xl border border-hairline-2 bg-paper-2 px-4 py-3.5 text-left"
-          >
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="text-ink-3">
-              <circle cx="7" cy="7" r="5" stroke="currentColor" strokeWidth="1.5" />
-              <path d="M11 11l3.5 3.5" stroke="currentColor" strokeWidth="1.5" />
-            </svg>
-            <span className="font-mono text-[0.8125rem] text-ink-3">Search the estate…</span>
-          </button>
           <nav aria-label="Mobile">
             <MobileGroup
               id="mnav-platform"
@@ -648,15 +639,35 @@ function SolutionsPanel() {
 }
 
 /* the context card — the sample report, third column of the Solutions
-   panel: a simple honest card — title, one line, the door */
+   panel: the proof sheet pops in, the heading carries the promise, the
+   body stays honest about Meridian */
 function SampleReportCard() {
   const r = SAMPLE_REPORT;
   return (
     <div className="bg-paper-2/60 p-4 flex flex-col">
       <p className="kicker kicker-acid mb-3">{r.kicker}</p>
-      <p className="text-[0.875rem] font-medium text-ink leading-snug">{r.title}</p>
-      <p className="mt-1.5 font-mono text-[0.625rem] leading-relaxed tracking-[0.06em] text-ink-3">
-        {r.line}
+      <div className="relative rounded-[3px] border border-hairline bg-paper p-3 mb-3">
+        <p className="font-mono text-[0.5625rem] tracking-[0.12em] uppercase text-ink-3 mb-2">Finding 001 — what it carries</p>
+        <div className="flex flex-col">
+          {r.rows.map(([label, done], i) => (
+            <span key={label} className="flex items-center gap-2.5 py-1 h-pop" style={{ "--d": `${80 + i * 90}ms` } as React.CSSProperties}>
+              {done ? (
+                <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" className="shrink-0">
+                  <path d="M2 6.5 5 9.5 10 3" stroke="var(--color-acid-2)" strokeWidth="1.6" fill="none" />
+                </svg>
+              ) : (
+                <span className="w-[11px] h-[11px] rounded-full border border-hairline-2 grid place-items-center shrink-0">
+                  <i className="w-1.5 h-1.5 rounded-full bg-acid-2 h-blink" />
+                </span>
+              )}
+              <span className={`font-mono text-[0.625rem] ${done ? "text-ink-2" : "text-ink-3"}`}>{label}</span>
+            </span>
+          ))}
+        </div>
+      </div>
+      <p className="text-[0.875rem] font-medium text-ink leading-snug">{r.heading}</p>
+      <p className="mt-1 font-mono text-[0.625rem] leading-relaxed tracking-[0.06em] text-ink-3">
+        {r.body}
       </p>
       <Link
         href={r.href}

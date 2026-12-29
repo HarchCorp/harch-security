@@ -1,32 +1,20 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { Btn, Chip, ArrowRight } from "@/components/ui";
 import { SectionHead, ClosingCta } from "@/components/page";
 import { Corners } from "@/components/fx/corners";
+import { MiniTermCover } from "@/components/mocks/mini-term";
 import { WRITING, GUIDES } from "@/lib/content/articles";
 import { Glyph, type GlyphName } from "@/components/fx/glyphs";
 import { findingById, ENGAGEMENT, RUN_RECORD } from "@/components/canon";
 import { SITE } from "@/lib/site";
-/* chantier 186 — the living layer: the display rises word by word, the
-   inventory resolves from glyphs on hover, the grids carry the cursor's
-   warm field, the rule becomes a copy chip, the corpus counts tick. */
-import { TextSplit } from "@/components/fx/text-split";
-import { Scramble } from "@/components/fx/scramble";
-import { SpotlightGrid, SpotCard } from "@/components/fx/spotlight";
-import { Magnetic } from "@/components/fx/magnetic";
-import { CopyChip } from "@/components/fx/copy";
-import { CountUp } from "@/components/fx/count-up";
-import { EssayGrid } from "@/components/blog/blog-index-interactive";
 
 /* ============================================================================
    /blog — Research. The reference's grammar: the nav's Research link lands
-   here, no dropdown. The index carries the writing — each essay on the home
-   LabNotes grammar (real cover photography, the mono reading chip on the
-   scrim, the paper card under it; the featured letter on a wide plate) —
-   below it, the lab's published foundations: the standard, the format, the
-   corpus, the registers — public on purpose, versioned in the open.
+   here, no dropdown. The index carries the writing; below it, the lab's
+   published foundations — the standard, the format, the corpus, the
+   registers — public on purpose, versioned in the open, nothing invented.
    ========================================================================== */
 
 export const metadata: Metadata = {
@@ -45,17 +33,44 @@ function dateFmt(iso: string) {
   });
 }
 
-/* each essay's cover photograph — real, editorial, credited in the media
-   ledger (chantier 184: the covers replace the typed mini-terminals) */
-const COVER_IMG: Record<string, string> = {
-  "the-offensive-turn": "/media/img/blog-morocco-data.webp",
-  "anatomy-of-an-idor": "/media/img/blog-zero-trust.webp",
-  "ssrf-the-door-to-your-cloud": "/media/img/cat-cloud.jpg",
-  "dependency-confusion": "/media/img/blog-rsa-hides.webp",
-  "the-severity-argued": "/media/img/blog-nist-8547.webp",
-  "black-box-white-box-grey-box": "/media/img/cat-identity.jpg",
-  "what-a-pentest-report-must-contain": "/media/img/blog-law-proof.webp",
-  "what-a-pentest-costs": "/media/img/blog-outsourcing.webp",
+/* cover terminals per article — typed when the card scrolls into view */
+const COVERS: Record<string, { lines: string[]; label: string }> = {
+  "anatomy-of-an-idor": {
+    lines: ["same object, two sessions", "the check that should have been there"],
+    label: "idor",
+  },
+  "ssrf-the-door-to-your-cloud": {
+    lines: ["the metadata endpoint answered", "from your public app, not your cloud"],
+    label: "ssrf",
+  },
+  "dependency-confusion": {
+    lines: ["pkg install looks almost right", "one letter off — the script still runs"],
+    label: "supply chain",
+  },
+  "black-box-white-box-grey-box": {
+    lines: ["two sessions, one order — from outside", "the policy no flow ever returns"],
+    label: "the lenses",
+  },
+  "what-a-pentest-report-must-contain": {
+    lines: ["two 200s, same order — the proof", "the report is the claim structure"],
+    label: "the report",
+  },
+};
+
+/* each article's own technical mark — the mark names the vulnerability
+   class (or the field) the piece dissects */
+const KICK_GLYPH: Record<string, GlyphName> = {
+  "anatomy-of-an-idor": "users",
+  "ssrf-the-door-to-your-cloud": "key",
+  "dependency-confusion": "git",
+  "the-offensive-turn": "route",
+  "cloud-attack-path-analysis": "cloud",
+  "continuous-penetration-testing": "retest",
+  "ai-penetration-testing": "probe",
+  "choosing-an-ai-pentesting-platform": "scope",
+  "the-severity-argued": "hex",
+  "black-box-white-box-grey-box": "window",
+  "what-a-pentest-report-must-contain": "terminal",
 };
 
 const F = findingById("F-001");
@@ -128,8 +143,8 @@ export default function ResearchIndex() {
     <>
       {/* ------------------------------------------------------------- hero --
           the published-document register: paper, the plaque, the display. */}
-      <section id="sec-research-fold" data-rail-section="the fold" className="bg-dots-paper hairline-b relative overflow-hidden">
-        <div className="container-h pt-8 lg:pt-12 pb-8 lg:pb-10">
+      <section className="bg-dots-paper hairline-b relative overflow-hidden">
+        <div className="container-h pt-12 lg:pt-16 pb-10 lg:pb-12">
           <div className="max-w-3xl">
             <Reveal>
               <div className="relative inline-flex mb-6">
@@ -141,10 +156,9 @@ export default function ResearchIndex() {
             </Reveal>
             <Reveal delay={60}>
               <h1 className="display-1-paired">
-                <TextSplit text="The writing," step={60} as="span" className="block" />
-                <span className="text-[#3f3f46]">
-                  <TextSplit text="and the record behind it." step={40} delay={260} as="span" className="block" />
-                </span>
+                The writing,
+                <br />
+                <span className="text-[#3f3f46]">and the record behind it.</span>
               </h1>
             </Reveal>
             <Reveal delay={140}>
@@ -179,12 +193,8 @@ export default function ResearchIndex() {
                     href={href}
                     className="group flex items-baseline gap-2.5 font-mono text-[0.6875rem] tracking-[0.12em] uppercase"
                   >
-                    <span className="text-ink-3 group-hover:text-ink-2 transition-colors">
-                      <Scramble text={k} trigger="hover" duration={420} />
-                    </span>
-                    <span className="text-ink group-hover:text-acid-2 transition-colors">
-                      <Scramble text={v} trigger="hover" duration={480} />
-                    </span>
+                    <span className="text-ink-3 group-hover:text-ink-2 transition-colors">{k}</span>
+                    <span className="text-ink group-hover:text-acid-2 transition-colors">{v}</span>
                   </a>
                 ))}
               </div>
@@ -194,55 +204,85 @@ export default function ResearchIndex() {
       </section>
 
       {/* ------------------------------------------------------- the writing -- */}
-      <section id="writing" data-rail-section="the writing" className="bg-paper hairline-b scroll-mt-[90px]">
+      <section id="writing" className="bg-paper hairline-b scroll-mt-[90px]">
         <div className="container-h py-section">
-          {/* featured — the founder's letter on the wide rail-photo plate:
-              the real cover carries the reading chip; the copy holds below */}
+          {/* featured — the reference's split plate: left text block on the
+              paper, right a large dithered halftone panel bleeding right */}
           <Reveal>
-            <Link href={`/blog/${featured.slug}`} className="group block min-w-0">
-              <article className="rail-photo min-w-0">
-                <div className="rail-img" style={{ aspectRatio: "21 / 9" }}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={COVER_IMG[featured.slug]}
-                    alt={`${featured.title} — cover photograph`}
-                    loading="lazy"
-                  />
-                  <div aria-hidden="true" className="duo-tint duo-tint-soft" />
-                  <div aria-hidden="true" className="photo-scrim" />
-                  <p className="absolute left-3.5 bottom-3 z-[3] font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-white/95 drop-shadow-[0_1px_6px_rgba(14,13,11,0.85)]">
-                    {featured.readingMinutes} min · the founder&apos;s letter
-                  </p>
+            <Link
+              href={`/blog/${featured.slug}`}
+              className="group relative grid lg:grid-cols-[1.1fr_1.15fr] gap-10 items-center not-prose"
+            >
+              <div className="min-w-0">
+                <p className="flex items-center gap-2.5 font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-ink-3 mb-4">
+                  <span aria-hidden="true" className="inline-block w-[7px] h-[7px] bg-ink" />
+                  {featured.category} · {dateFmt(featured.date)}
+                </p>
+                <p className="font-display font-medium text-[2.25rem] lg:text-[2.75rem] leading-[1.08] tracking-[-0.02em] text-ink">
+                  <span className="h-underline">{featured.title}</span>
+                </p>
+                <p className="mt-4 text-[1.0625rem] leading-[1.65] text-ink-2 max-w-xl">{featured.dek}</p>
+                <p className="mt-7 kicker text-ink-2 group-hover:text-ink transition-colors flex items-center gap-2">
+                  Read the letter <ArrowRight className="transition-transform group-hover:translate-x-1" />
+                </p>
+                <p className="mt-3 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
+                  {featured.readingMinutes} min read
+                </p>
+              </div>
+              {/* the dither plate — the paper-world halftone, bleeding right */}
+              <div className="plate-wrap relative min-w-0 h-[180px] sm:h-[260px] lg:h-[420px] lg:-mr-14 overflow-hidden" aria-hidden="true">
+                <div
+                  className="plate-mask absolute inset-0 bg-dots-paper-dense"
+                  style={{
+                    maskImage:
+                      "radial-gradient(120% 140% at 78% 30%, black 12%, rgba(0,0,0,.72) 46%, transparent 78%)",
+                    WebkitMaskImage:
+                      "radial-gradient(120% 140% at 78% 30%, black 12%, rgba(0,0,0,.72) 46%, transparent 78%)",
+                  }}
+                />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      "radial-gradient(60% 70% at 70% 34%, rgba(16,16,20,0.05), transparent 70%), radial-gradient(45% 55% at 82% 62%, rgba(16,16,20,0.09), transparent 72%), linear-gradient(160deg, transparent 30%, rgba(16,16,20,0.03) 90%)",
+                  }}
+                />
+                {/* the plate's tag — the reference's small overlay chip */}
+                <div className="absolute bottom-4 left-4 flex items-center gap-2 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-2 bg-paper/85 border border-hairline px-2.5 py-1.5">
+                  <span aria-hidden="true" className="inline-block w-[5px] h-[5px] bg-ink" />
+                  Harch — research · plate 01
                 </div>
-                <div className="p-5 md:p-8 min-w-0">
-                  <p className="flex items-center gap-2.5 font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-ink-3 mb-4">
-                    <span aria-hidden="true" className="inline-block w-[7px] h-[7px] bg-ink shrink-0" />
-                    {featured.category} · {dateFmt(featured.date)}
-                  </p>
-                  <h2 className="font-display font-medium text-[1.75rem] md:text-[2.25rem] leading-[1.08] tracking-[-0.02em] text-ink">
-                    <span className="h-underline">
-                      <Scramble text={featured.title} trigger="hover" duration={520} />
-                    </span>
-                  </h2>
-                  <p className="mt-4 text-[1.0625rem] leading-[1.65] text-ink-2 max-w-2xl">{featured.dek}</p>
-                  <p className="mt-6 kicker text-ink-2 group-hover:text-ink transition-colors flex items-center gap-2">
-                    Read the letter <ArrowRight className="transition-transform group-hover:translate-x-1" />
-                  </p>
-                </div>
-              </article>
+              </div>
             </Link>
           </Reveal>
 
-          {/* chantier 186 — the essays grid: equalized LabNotes cards under a
-              SpotlightGrid, titles resolving on hover (client component so
-              this page keeps its metadata and stays a server component) */}
-          <EssayGrid articles={rest} covers={COVER_IMG} />
-
-          <Reveal delay={120}>
-            <p className="mt-6 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-3/70">
-              Cover photography — Wikimedia Commons / Unsplash, credited in the media ledger
-            </p>
-          </Reveal>
+          <div className="mt-6 grid md:grid-cols-3 gap-5">
+            {rest.map((a, i) => {
+              const cover = COVERS[a.slug] ?? { lines: [a.category, a.title], label: a.category };
+              return (
+                <Reveal key={a.slug} delay={i * 80}>
+                  <Link
+                    href={`/blog/${a.slug}`}
+                    className="group panel p-5 h-full flex flex-col hover:border-hairline-2 hover:-translate-y-1 transition-all duration-300"
+                  >
+                    <MiniTermCover lines={cover.lines} label={cover.label} />
+                    <p className="kicker mb-3 mt-4 flex items-center gap-2">
+                      <Glyph name={KICK_GLYPH[a.slug] ?? "probe"} size={13} className="text-acid-2 shrink-0" />
+                      {a.category}
+                    </p>
+                    <p className="font-display text-[1.0625rem] text-ink leading-snug">{a.title}</p>
+                    <p className="mt-2.5 text-[0.8125rem] muted-2 leading-relaxed">{a.dek}</p>
+                    <p className="mt-auto pt-5 flex items-center justify-between gap-3">
+                      <span className="font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
+                        {dateFmt(a.date)} · {a.readingMinutes} min
+                      </span>
+                      <ArrowRight className="text-ink-3 group-hover:text-ink transition-all group-hover:translate-x-1 shrink-0" />
+                    </p>
+                  </Link>
+                </Reveal>
+              );
+            })}
+          </div>
 
           <Reveal delay={200} className="mt-14 hairline-t pt-10">
             <div className="grid sm:grid-cols-3 gap-8">
@@ -273,7 +313,7 @@ export default function ResearchIndex() {
       </section>
 
       {/* --------------------------------------------------- the standard -- */}
-      <section id="standard" data-rail-section="the standard" className="bg-paper-2 hairline-b scroll-mt-[90px]">
+      <section id="standard" className="bg-paper-2 hairline-b scroll-mt-[90px]">
         <div className="container-h py-16 lg:py-20">
           <SectionHead
             kicker="01 · the proof standard"
@@ -281,29 +321,19 @@ export default function ResearchIndex() {
             accent="Six clauses — versioned, public, judgeable."
             sub="This is the standard the entire site is held to, stated as the method the agents apply. It is published the way the strongest research teams publish their policies: numbered, dated, versioned — and enforced in code, not in a policy PDF. v1.0 ships with the pilot, holding the same clauses against real targets."
           />
-          {/* chantier 186 — the rule the clauses open with, carried as a live
-              copy chip (the payload is S1's own first sentence, verbatim) */}
-          <Reveal delay={40}>
-            <div className="-mt-6 mb-10 flex flex-wrap items-center gap-2.5">
-              <p className="m-0 font-mono text-[0.6875rem] tracking-[0.08em] text-ink-2">
-                the rule — <span className="text-ink">a finding counts only when it is reproduced end to end, from a clean session, twice</span>
-              </p>
-              <CopyChip value="A finding counts only when it is reproduced end to end, from a clean session, twice." label="copy the rule" />
-            </div>
-          </Reveal>
-          <SpotlightGrid className="grid md:grid-cols-2 gap-px border border-hairline bg-hairline rounded-[3px] overflow-hidden items-stretch">
+          <div className="grid md:grid-cols-2 gap-px border border-hairline bg-hairline rounded-[3px] overflow-hidden">
             {STANDARD.map((s, i) => (
               <Reveal key={s.id} delay={i * 60} className="h-full">
-                <SpotCard className="bg-paper px-5 sm:px-6 py-6 h-full">
+                <div className="bg-paper px-5 sm:px-6 py-6 h-full">
                   <div className="flex items-baseline gap-3 mb-2.5">
                     <p className="font-mono text-[0.6875rem] text-ink-3">{s.id}</p>
                     <p className="font-mono text-[0.8125rem] text-ink">{s.clause}</p>
                   </div>
                   <p className="text-[0.875rem] text-ink-2 leading-[1.7]">{s.body}</p>
-                </SpotCard>
+                </div>
               </Reveal>
             ))}
-          </SpotlightGrid>
+          </div>
           <Reveal delay={120}>
             <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-b border-hairline pt-3 pb-3">
               {[
@@ -333,7 +363,7 @@ export default function ResearchIndex() {
       </section>
 
       {/* ---------------------------------------------------- the format -- */}
-      <section id="format" data-rail-section="the format" className="bg-paper hairline-b scroll-mt-[90px]">
+      <section id="format" className="bg-paper hairline-b scroll-mt-[90px]">
         <div className="container-h py-16 lg:py-20">
           <SectionHead
             kicker="02 · the finding format"
@@ -368,7 +398,7 @@ export default function ResearchIndex() {
       </section>
 
       {/* ------------------------------------------------------ the corpus -- */}
-      <section id="corpus" data-rail-section="the corpus" className="bg-paper-2 hairline-b scroll-mt-[90px]">
+      <section id="corpus" className="bg-paper-2 hairline-b scroll-mt-[90px]">
         <div className="container-h py-16 lg:py-20">
           <SectionHead
             kicker="03 · the demonstration corpus"
@@ -377,53 +407,44 @@ export default function ResearchIndex() {
             sub="Harch's pre-pilot artifact is the corpus, and it is not a benchmark: no measured results, no ground truth, no performance claim. It is the format's reference implementation — the Meridian engagement as one versioned dataset in the public repo, clearly labeled illustrative — so that every number on this site has a citable origin and the format has something to be checked against. When the pilot runs, real targets produce real findings in the same format; results get published with consent, and not before."
           />
           <Reveal>
-            <SpotlightGrid className="grid lg:grid-cols-2 gap-px border border-hairline bg-hairline rounded-[3px] overflow-hidden items-stretch">
+            <div className="grid lg:grid-cols-2 gap-px border border-hairline bg-hairline rounded-[3px] overflow-hidden">
               {CORPUS.map(([k, v]) => (
-                <SpotCard key={k} className="bg-paper px-5 sm:px-6 py-6">
+                <div key={k} className="bg-paper px-5 sm:px-6 py-6">
                   <p className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-3 mb-2.5">{k}</p>
                   <p className="text-[0.9375rem] text-ink-2 leading-[1.7]">{v}</p>
-                </SpotCard>
+                </div>
               ))}
-            </SpotlightGrid>
+            </div>
           </Reveal>
           <Reveal delay={100}>
-            <SpotlightGrid className="mt-8 grid sm:grid-cols-3 gap-px border border-hairline bg-hairline rounded-[3px] overflow-hidden max-w-3xl items-stretch">
-              {([
-                [
-                  "findings",
-                  <span key="counts">
-                    <CountUp to={5} pad={2} /> reported · <CountUp to={2} pad={2} /> open · <CountUp to={3} pad={2} /> closed by retest
-                  </span>,
-                ],
+            <div className="mt-8 grid sm:grid-cols-3 gap-px border border-hairline bg-hairline rounded-[3px] overflow-hidden max-w-3xl">
+              {[
+                ["findings", "05 reported · 02 open · 03 closed by retest"],
                 ["record", `${ENGAGEMENT.endpoints} endpoints · run ledger ${RUN_RECORD.id} → 061`],
                 ["license to verify", "the repo is public — read it, diff it, hold us to it"],
-              ] as [string, ReactNode][]).map(([k, v]) => (
-                <SpotCard key={k} className="bg-paper px-4 py-5">
+              ].map(([k, v]) => (
+                <div key={k} className="bg-paper px-4 py-5">
                   <p className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-3 mb-2">{k}</p>
                   <p className="font-mono text-[0.75rem] text-ink leading-[1.55]">{v}</p>
-                </SpotCard>
+                </div>
               ))}
-            </SpotlightGrid>
+            </div>
           </Reveal>
           <Reveal delay={140}>
             <div className="mt-8 flex flex-wrap gap-4">
-              <Magnetic strength={4}>
-                <Btn href={`${SITE.repo}/blob/main/components/canon.ts`} external dots>
-                  The corpus file, in the open
-                </Btn>
-              </Magnetic>
-              <Magnetic strength={3}>
-                <Btn href={SITE.repo} external variant="ghost">
-                  The whole repo <ArrowRight className="ml-1.5" />
-                </Btn>
-              </Magnetic>
+              <Btn href={`${SITE.repo}/blob/main/components/canon.ts`} external dots>
+                The corpus file, in the open
+              </Btn>
+              <Btn href={SITE.repo} external variant="ghost">
+                The whole repo <ArrowRight className="ml-1.5" />
+              </Btn>
             </div>
           </Reveal>
         </div>
       </section>
 
       {/* ------------------------------------------------- reproducibility -- */}
-      <section id="sec-research-verify" data-rail-section="verify us" className="bg-paper hairline-b">
+      <section className="bg-paper hairline-b">
         <div className="container-h py-16 lg:py-20">
           <SectionHead
             kicker="04 · reproducibility"
@@ -431,7 +452,7 @@ export default function ResearchIndex() {
             accent="Claims you can check, in three registers."
             sub="A security company that cannot be checked is asking to be believed. Every register below is verifiable today — not at some future certification, now."
           />
-          <SpotlightGrid className="grid md:grid-cols-3 gap-px border border-hairline bg-hairline rounded-[3px] overflow-hidden items-stretch">
+          <div className="grid md:grid-cols-3 gap-px border border-hairline bg-hairline rounded-[3px] overflow-hidden">
             {[
               {
                 k: "the artifacts",
@@ -450,28 +471,24 @@ export default function ResearchIndex() {
               },
             ].map((c, i) => (
               <Reveal key={c.k} delay={i * 80} className="h-full">
-                <SpotCard className="bg-paper-2 px-5 sm:px-6 py-6 h-full">
+                <div className="bg-paper-2 px-5 sm:px-6 py-6 h-full">
                   <p className="flex items-center gap-2 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-3 mb-4">
                     <Glyph name={c.g} size={12} className="text-ink-3 shrink-0" />
                     {c.k}
                   </p>
                   <p className="text-[0.875rem] text-ink-2 leading-[1.75]">{c.t}</p>
-                </SpotCard>
+                </div>
               </Reveal>
             ))}
-          </SpotlightGrid>
+          </div>
           <Reveal delay={120}>
             <div className="mt-8 flex flex-wrap gap-4">
-              <Magnetic strength={4}>
-                <Btn href="/security" variant="ghost">
-                  The covenant <ArrowRight className="ml-1.5" />
-                </Btn>
-              </Magnetic>
-              <Magnetic strength={3}>
-                <Btn href="/resources" variant="ghost">
-                  The field guides <ArrowRight className="ml-1.5" />
-                </Btn>
-              </Magnetic>
+              <Btn href="/security" variant="ghost">
+                The covenant <ArrowRight className="ml-1.5" />
+              </Btn>
+              <Btn href="/resources" variant="ghost">
+                The field guides <ArrowRight className="ml-1.5" />
+              </Btn>
             </div>
           </Reveal>
         </div>

@@ -1,26 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
+  PageHero,
   SectionHead,
   FeatureRow,
+  FeatureGrid,
   HonestyNote,
+  FaqBlock,
   ClosingCta,
 } from "@/components/page";
-import { ArrowRight } from "@/components/ui";
+import { HeroPair, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { PathSection } from "@/components/solutions/path-section";
-import { SolutionsHero } from "@/components/solutions/hero";
-import { SolutionsFaq } from "@/components/solutions/faq";
 import { PixelBand } from "@/components/fx/pixel-band";
-import { PathScene } from "@/components/fx/atlas-scenes";
-import { SpotlightGrid, SpotCard } from "@/components/fx/spotlight";
-import { DrawIn } from "@/components/fx/draw-in";
-import { BeforeAfter } from "@/components/fx/before-after";
-import { Ticker } from "@/components/fx/ticker";
-import { CopyChip } from "@/components/fx/copy";
-import { Scramble } from "@/components/fx/scramble";
-import { HoverVideo } from "@/components/fx/hover-video";
-import { Parallax } from "@/components/fx/parallax";
+import { AttackPath } from "@/components/mocks/attack-path";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -203,81 +196,12 @@ function RelatedRow() {
             href={r.href}
             className="kicker kicker-acid group inline-flex items-center gap-2 hover:underline underline-offset-4"
           >
-            <Scramble text={r.label} trigger="hover" duration={420} />
+            {r.label}
             <ArrowRight className="transition-transform group-hover:translate-x-1" />
           </Link>
         ))}
       </div>
     </Reveal>
-  );
-}
-
-/* Chantier 186-B — the gap, side by side: the control as written versus the
-   control as deployed, as two typographic plates and one seam you drag. Every
-   word is copy this page already carries. */
-function WrittenPlate() {
-  return (
-    <div className="absolute inset-0 bg-paper-3 p-6 md:p-10 flex flex-col gap-3" aria-hidden="true">
-      <div className="flex items-center justify-between gap-4">
-        <span className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-3">the control as written</span>
-        <span className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-err-n/70 shrink-0">the gap</span>
-      </div>
-      <div className="mt-3 space-y-2.5">
-        {["the policy says least privilege", "the review says recertified", "the diagram says segmented"].map((line) => (
-          <div key={line} className="flex items-center gap-3 min-w-0">
-            <span className="flex-none h-3.5 w-3.5 rounded-[2px] border border-ink/30" aria-hidden="true" />
-            <span className="font-mono text-[0.5625rem] tracking-[0.06em] text-ink-3 truncate">{line}</span>
-          </div>
-        ))}
-      </div>
-      <div className="mt-4 space-y-2">
-        {[80, 64].map((w, i) => (
-          <div key={i} className="h-2 rounded-sm bg-ink/10" style={{ width: `${w}%` }} />
-        ))}
-      </div>
-      <p className="mt-auto font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-ink-3">
-        reviewed and restricted — as documented
-      </p>
-    </div>
-  );
-}
-
-function DeployedPlate() {
-  return (
-    <div className="absolute inset-0 bg-paper p-6 md:p-10 flex flex-col gap-3" aria-hidden="true">
-      <div className="flex items-center justify-between gap-4">
-        <span className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-2">the control as deployed</span>
-        <span className="inline-flex items-center gap-1.5 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ok shrink-0">
-          <span className="inline-block h-1.5 w-1.5 rounded-full bg-ok" /> provable
-        </span>
-      </div>
-      <div className="mt-2 space-y-2.5">
-        {[
-          "the run reads the live IAM policy",
-          "a role nobody owns still reaches a payment path",
-          "the path that crosses the segment without asking",
-        ].map((line, i) => (
-          <div key={i} className="flex items-center gap-3 min-w-0">
-            <span className="font-mono text-[0.5625rem] text-ink-3">0{i + 1}</span>
-            <div className="h-2.5 rounded-sm bg-ink shrink-0" style={{ width: `${[58, 74, 46][i]}%` }} />
-            <span className="font-mono text-[0.5625rem] tracking-[0.06em] text-ink-2 truncate">{line}</span>
-          </div>
-        ))}
-      </div>
-      <div className="mt-4 grid grid-cols-3 gap-2.5">
-        {["recon", "path mapping", "retest"].map((t) => (
-          <div key={t} className="rounded-md border border-hairline bg-paper-2 px-3 py-2.5 flex items-center gap-2">
-            <svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M3 8.4 6.2 11.6 13 4.8" stroke="var(--color-ink)" strokeWidth="2" strokeLinecap="round" />
-            </svg>
-            <span className="font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-2 truncate">{t}</span>
-          </div>
-        ))}
-      </div>
-      <p className="mt-auto font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-ink-3">
-        live policy, running roles, the path that exists this week
-      </p>
-    </div>
   );
 }
 
@@ -292,29 +216,23 @@ export default function BanksPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }} />
-      <SolutionsHero
-        id="sec-hero"
-        railLabel="the fold"
+      <PageHero
+        paired
         kicker="Solutions — for banks"
         title="The examiner's evidence list arrived."
         titleAccent="Answer it with findings, not adjectives."
         sub="Harch finds the control gap, proves it, and files the evidence the way your examiner reads it."
         status={{
+          tone: "neutral",
           label: "Pre-pilot — cohort 01",
           note: "read-only by design; evidence, not assurances",
         }}
-        primary={{ label: "Request access", href: "/demo" }}
-        truth={{
-          prefix: "the run —",
-          items: ["finds the control gap", "proves it", "files the evidence the way your examiner reads it"],
-        }}
-        tiltMax={3}
-        tiltGlare={false}
+        ctas={<HeroPair primary="Request access" primaryHref="/demo" />}
         visual={<EvidenceCard />}
       />
 
       {/* A — the scenario: an over-permissioned console role chained to a payment path */}
-      <section id="sec-scenario" data-rail-section="the scenario" className="bg-paper hairline-b">
+      <section className="bg-paper hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="The scenario"
@@ -333,47 +251,22 @@ export default function BanksPage() {
       <PixelBand size="page" brick="var(--color-paper)" ground="var(--color-night)" />
 
       {/* B — the scenario, proven: the path drawn, the choke point, the draft PR */}
-      <section id="sec-proof" data-rail-section="the chain, drawn" className="night bg-night bg-dots-night">
+      <section className="night bg-night bg-dots-night">
         <div className="container-h py-section">
           <SectionHead
             night
             kicker="From console to cleared wire — the proof"
             title="The chain, drawn hop by hop."
             accent="And cut at the choke point."
-            sub="The scenario as the run draws it: the proven path carried end to end, the weak link and the choke point marked, and the retest that replays the whole route after the fix merges."
+            sub="The scenario as the run renders it: account columns, the proven path, the choke point pinged, and the draft PR that closes it — with a retest that replays the whole path after the fix merges."
           />
-          <Reveal delay={140} className="min-w-0">
-            <div className="relative max-w-5xl mx-auto">
-              <div className="media-frame aspect-[16/10] bg-paper">
-                <DrawIn dur={1800} className="absolute inset-0">
-                  <PathScene className="absolute inset-0 w-full h-full" />
-                </DrawIn>
-              </div>
-              {/* the live chip — the estate the run walks, drifting INSIDE the
-                  plate on its own parallax (chantier 186-B) */}
-              <Parallax speed={14} className="hidden sm:block absolute bottom-5 right-5 z-[4] w-[124px] lg:w-[140px]">
-                <HoverVideo
-                  src="/media/video/loop-serverroom.mp4"
-                  poster="/media/video/loop-serverroom-poster.webp"
-                  caption="live · the estate as deployed"
-                  className="aspect-[4/3] !rounded-[10px] !shadow-[0_16px_36px_-14px_rgba(22,19,14,0.5)]"
-                />
-              </Parallax>
-            </div>
+          <Reveal delay={140}>
+            <AttackPath />
           </Reveal>
           <Reveal delay={220}>
             <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
-              Illustrative — the route, drawn: a packet rides it end to end, and only the hops that reproduce count
+              Illustrative — Meridian is a fictional target · the path draws on scroll; the draft PR closes it
             </p>
-          </Reveal>
-          {/* the rule, carried as a live copy chip (chantier 186-B) */}
-          <Reveal delay={260}>
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-              <p className="font-mono text-[0.6875rem] tracking-[0.08em] text-cream-3">
-                the rule — <span className="text-cream">read-only, by construction</span>
-              </p>
-              <CopyChip value="Read-only, by construction." label="copy the rule" />
-            </div>
           </Reveal>
         </div>
       </section>
@@ -381,7 +274,7 @@ export default function BanksPage() {
       <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper)" />
 
       {/* C — the finding, in control language */}
-      <section id="sec-control" data-rail-section="two translations" className="bg-paper-2 hairline-b">
+      <section className="bg-paper-2 hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="The finding, in control language"
@@ -395,8 +288,6 @@ export default function BanksPage() {
 
       {/* D — how the assessment runs */}
       <PathSection
-        id="sec-sequence"
-        railLabel="the assessment"
         eyebrow="The sequence — how the assessment runs"
         title="How the assessment runs,"
         accent="from recon to filed evidence."
@@ -410,7 +301,7 @@ export default function BanksPage() {
       />
 
       {/* E — report and methodology, one bundle */}
-      <section id="sec-bundle" data-rail-section="one bundle" className="bg-paper-2 hairline-b">
+      <section className="bg-paper-2 hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="Report and methodology, one bundle"
@@ -418,22 +309,12 @@ export default function BanksPage() {
             accent="One bundle for two audiences."
             sub="The report your engineers read and the methodology an evidence request asks about ship as one object — the findings, the sequence, the retests, and the candidates that were dropped and why."
           />
-          <SpotlightGrid className="grid md:grid-cols-3 gap-x-8 gap-y-10 min-w-0">
-            {BUNDLE.map((it, i) => (
-              <Reveal key={it.n} delay={i * 90} className="min-w-0">
-                <SpotCard className="h-full min-w-0">
-                  <p className="font-mono text-[0.75rem] mb-3 text-ink-3">{it.n}</p>
-                  <p className="font-display text-[1.0625rem] mb-2 text-ink">{it.title}</p>
-                  <p className="text-small leading-relaxed muted-2">{it.text}</p>
-                </SpotCard>
-              </Reveal>
-            ))}
-          </SpotlightGrid>
+          <FeatureGrid items={BUNDLE} />
         </div>
       </section>
 
       {/* F — controls tested against the estate, not the policy document */}
-      <section id="sec-estate" data-rail-section="controls vs the estate" className="bg-paper hairline-b">
+      <section className="bg-paper hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="Controls tested against the estate"
@@ -446,54 +327,19 @@ export default function BanksPage() {
               <FeatureRow key={s.n} n={s.n} title={s.title} text={s.text} />
             ))}
           </div>
-          {/* the estate, answering — the three sentences the rows prove,
-              rotating (chantier 186-B) */}
-          <Reveal delay={160}>
-            <p className="mt-8 font-mono text-[0.6875rem] tracking-[0.08em] uppercase text-ink-3">
-              the estate answers —{" "}
-              <span className="text-ink">
-                <Ticker
-                  items={["the policy says least privilege", "the review says recertified", "the diagram says segmented"]}
-                  interval={2300}
-                />
-              </span>
-            </p>
-          </Reveal>
-          {/* the gap, side by side — the control as written versus the control
-              as deployed, one seam you drag (chantier 186-B) */}
-          <Reveal delay={140} className="mt-12 min-w-0">
-            <p className="max-w-2xl font-mono text-[0.6875rem] tracking-[0.14em] uppercase text-ink-3 leading-relaxed">
-              That distance — the control as written versus the control as deployed — is the gap, and it is provable. Drag the seam:
-            </p>
-            <div className="relative max-w-[54rem] mt-6">
-              <BeforeAfter
-                before={<WrittenPlate />}
-                after={<DeployedPlate />}
-                labelBefore="as written"
-                labelAfter="as deployed"
-                initial={50}
-                className="aspect-[16/10] md:aspect-[16/8]"
-              />
-              <p className="mt-3 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-3/70">
-                typographic plates — illustrative; the evidence grammar Harch is being built to file
-              </p>
-            </div>
-          </Reveal>
           <RelatedRow />
         </div>
       </section>
 
       <HonestyNote text="Harch is pre-launch — pilot cohort 01 opens early 2027. No certifications held yet; nothing on this page is a compliance guarantee." />
 
-      <SolutionsFaq id="sec-faq" railLabel="the honest answers" items={FAQ} />
+      <FaqBlock items={FAQ} />
 
-      <section id="sec-close" data-rail-section="the door" className="bg-paper">
-        <ClosingCta
-          title="Meet the examiner with evidence in hand."
-          sub="Tell us about the estate behind the evidence list — accounts, clouds, and the payment path that matters most. The conversation starts now; cohort 01 opens early 2027."
-          secondary={{ label: "Read the sample report", href: "/products/pentest" }}
-        />
-      </section>
+      <ClosingCta
+        title="Meet the examiner with evidence in hand."
+        sub="Tell us about the estate behind the evidence list — accounts, clouds, and the payment path that matters most. The conversation starts now; cohort 01 opens early 2027."
+        secondary={{ label: "Read the sample report", href: "/products/pentest" }}
+      />
     </>
   );
 }

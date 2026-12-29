@@ -1,22 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SectionHead, FeatureRow, HonestyNote } from "@/components/page";
-import { Btn, ArrowRight } from "@/components/ui";
+import { PageHero, SectionHead, FeatureRow, HonestyNote, FaqBlock } from "@/components/page";
+import { HeroPair, Btn, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
-import { OrbitScene, VerifyScene } from "@/components/fx/atlas-scenes";
+import { RetestLedger } from "@/components/mocks/retest-ledger";
+import { CodeToCloud } from "@/components/mocks/code-to-cloud";
 import { PathSection } from "@/components/solutions/path-section";
-import { SolutionsHero } from "@/components/solutions/hero";
-import { SolutionsFaq } from "@/components/solutions/faq";
 import { PixelBand } from "@/components/fx/pixel-band";
 import { ScatterField } from "@/components/fx/scatter-field";
-import { DrawIn } from "@/components/fx/draw-in";
-import { Ticker } from "@/components/fx/ticker";
-import { CopyChip } from "@/components/fx/copy";
-import { Scramble } from "@/components/fx/scramble";
-import { BeforeAfter } from "@/components/fx/before-after";
-import { HoverVideo } from "@/components/fx/hover-video";
-import { Parallax } from "@/components/fx/parallax";
-import { Magnetic } from "@/components/fx/magnetic";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
 /* ============================================================================
@@ -24,8 +15,6 @@ import { breadcrumbJsonLd } from "@/lib/seo";
    The honesty is the page: Harch does not perform SOC 2 audits and is not a
    CPA firm. What is being built is technical evidence — findings, paths,
    retests, dates — that supports the auditor's work instead of replacing it.
-   Chantier 183: the fold carries the drawn agents scene, the proof band the
-   drawn seal — no ledger mock, no chain mini-screen.
    ========================================================================== */
 
 export const metadata: Metadata = {
@@ -129,76 +118,6 @@ const crumbLd = breadcrumbJsonLd([
   { name: "SOC 2 evidence", href: "/solutions/soc-2" },
 ]);
 
-/* Chantier 186-B — a count versus an exception: the bare open-item count you
-   have to defend, against the finding ranked by what it reaches, as two
-   typographic plates and one seam you drag. Every word is copy this page
-   carries. */
-function CountPlate() {
-  return (
-    <div className="absolute inset-0 bg-paper-3 p-6 md:p-10 flex flex-col gap-3" aria-hidden="true">
-      <div className="flex items-center justify-between gap-4">
-        <span className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-3">a count you have to defend</span>
-        <span className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-err-n/70 shrink-0">open items</span>
-      </div>
-      <div className="mt-3 space-y-2.5">
-        {["opened", "attempted", "closed", "reopened"].map((w, i) => (
-          <div key={w} className="flex items-center gap-3 min-w-0">
-            <div className="h-2.5 rounded-sm bg-ink/15 shrink-0" style={{ width: `${[86, 64, 72, 52][i]}%` }} />
-            <span className="font-mono text-[0.5625rem] tracking-[0.06em] text-ink-3">{w}</span>
-          </div>
-        ))}
-      </div>
-      <div className="mt-4 grid grid-cols-2 gap-2.5">
-        {Array.from({ length: 4 }).map((_, i) => (
-          <div key={i} className="h-10 rounded-md border border-hairline bg-paper-2" />
-        ))}
-      </div>
-      <p className="mt-auto font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-ink-3">
-        a story you have to invent under deadline
-      </p>
-    </div>
-  );
-}
-
-function ExceptionPlate() {
-  return (
-    <div className="absolute inset-0 bg-paper p-6 md:p-10 flex flex-col gap-3" aria-hidden="true">
-      <div className="flex items-center justify-between gap-4">
-        <span className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-2">an exception you can explain</span>
-        <span className="inline-flex items-center gap-1.5 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ok shrink-0">
-          <span className="inline-block h-1.5 w-1.5 rounded-full bg-ok" /> tied to reachable risk
-        </span>
-      </div>
-      <div className="mt-2 space-y-2.5">
-        {[
-          "an open finding ranked by what it reaches",
-          "which system, which control question, which period",
-          "every state dated and replayable",
-        ].map((line, i) => (
-          <div key={i} className="flex items-center gap-3 min-w-0">
-            <span className="font-mono text-[0.5625rem] text-ink-3">0{i + 1}</span>
-            <div className="h-2.5 rounded-sm bg-ink shrink-0" style={{ width: `${[68, 54, 42][i]}%` }} />
-            <span className="font-mono text-[0.5625rem] tracking-[0.06em] text-ink-2 truncate">{line}</span>
-          </div>
-        ))}
-      </div>
-      <div className="mt-4 grid grid-cols-3 gap-2.5">
-        {["named systems", "dated runs", "reproducible findings"].map((t) => (
-          <div key={t} className="rounded-md border border-hairline bg-paper-2 px-3 py-2.5 flex items-center gap-2">
-            <svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M3 8.4 6.2 11.6 13 4.8" stroke="var(--color-ink)" strokeWidth="2" strokeLinecap="round" />
-            </svg>
-            <span className="font-mono text-[0.5625rem] tracking-[0.08em] uppercase text-ink-2 truncate">{t}</span>
-          </div>
-        ))}
-      </div>
-      <p className="mt-auto font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-ink-3">
-        findings, paths, retests, dates — nothing closes on a human&apos;s word
-      </p>
-    </div>
-  );
-}
-
 /* Closing — the money band, with the walkthrough as the door: the primary
    CTA is "Book a call" → /demo (the session page), per this page's brief. */
 function CloseBand({
@@ -215,7 +134,7 @@ function CloseBand({
   return (
     <>
       <PixelBand size="page" brick="var(--color-paper)" ground="var(--color-night)" />
-      <section id="sec-close" data-rail-section="the door" className="night bg-night relative overflow-hidden">
+      <section className="night bg-night relative overflow-hidden">
         <ScatterField tone="night" />
         <div className="container-h py-20 lg:py-28 text-center relative">
           <h2 className="display-2 text-cream max-w-3xl mx-auto">
@@ -229,12 +148,8 @@ function CloseBand({
           </h2>
           <p className="mt-5 text-body muted-2 max-w-xl mx-auto">{sub}</p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Magnetic strength={5} scale>
-              <Btn href="/demo" dots>Book a call</Btn>
-            </Magnetic>
-            <Magnetic strength={4}>
-              <Btn href={secondary.href} variant="ghost">{secondary.label}</Btn>
-            </Magnetic>
+            <Btn href="/demo" dots>Book a call</Btn>
+            <Btn href={secondary.href} variant="ghost">{secondary.label}</Btn>
           </div>
           <p className="mt-8 font-mono text-[0.625rem] tracking-[0.12em] uppercase text-cream-3">
             Pilot cohort 01 — early 2027 · read-only by design
@@ -249,39 +164,23 @@ export default function SocTwoSolutionPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }} />
-      <SolutionsHero
-        id="sec-hero"
-        railLabel="the fold"
+      <PageHero
+        paired
         kicker="Solutions — SOC 2 evidence"
         title="Security evidence"
         titleAccent="your SOC 2 work can trace."
         sub="Pentest findings and cloud attack-path evidence, tied to your systems, controls and examination period."
         status={{
+          tone: "neutral",
           label: "Pre-pilot — cohort 01, early 2027",
           note: "technical evidence, not audits — Harch is not a CPA firm",
         }}
-        primary={{ label: "Book a call", href: "/demo" }}
-        truth={{
-          prefix: "traceable to —",
-          items: ["a system", "a control question", "a date"],
-        }}
-        tiltMax={3}
-        tiltGlare={false}
-        visual={
-          /* the fold plate — the runs that collect the evidence, drawn stroke
-             by stroke: specialist agents around the signal, read-only */
-          <div className="media-frame aspect-[16/10] bg-paper-2">
-            <DrawIn dur={1600} className="absolute inset-0">
-              <OrbitScene className="absolute inset-0 w-full h-full" />
-            </DrawIn>
-          </div>
-        }
+        ctas={<HeroPair primary="Book a call" primaryHref="/demo" />}
+        visual={<RetestLedger />}
       />
 
       {/* THE PATH — from system boundary to retested evidence */}
       <PathSection
-        id="sec-path"
-        railLabel="the path"
         eyebrow="The path — from system boundary to retested evidence"
         title="Evidence that starts at the boundary"
         accent="and ends at a retest, dated."
@@ -295,7 +194,7 @@ export default function SocTwoSolutionPage() {
       />
 
       {/* A — from system boundary to retested evidence */}
-      <section id="sec-pipeline" data-rail-section="the evidence pipeline" className="bg-paper-2 hairline-b">
+      <section className="bg-paper-2 hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="How the evidence pipeline runs"
@@ -303,18 +202,6 @@ export default function SocTwoSolutionPage() {
             accent="to retested evidence."
             sub="Four steps, on the audit's own clock — the examination period. Evidence collected inside the window, tied to the systems it describes, closed by replay rather than by assertion."
           />
-          {/* the pipeline's four beats, rotating (chantier 186-B) */}
-          <Reveal delay={80}>
-            <p className="-mt-6 mb-4 font-mono text-[0.6875rem] tracking-[0.08em] uppercase text-ink-3">
-              the pipeline —{" "}
-              <span className="text-ink">
-                <Ticker
-                  items={["define the boundary", "collect current evidence", "map and review", "fix and retest"]}
-                  interval={2100}
-                />
-              </span>
-            </p>
-          </Reveal>
           <div className="max-w-3xl hairline-t">
             {SEQUENCE.map((s) => (
               <div key={s.n} className="hairline-b">
@@ -328,7 +215,7 @@ export default function SocTwoSolutionPage() {
       <PixelBand size="page" brick="var(--color-paper-2)" ground="var(--color-night)" />
 
       {/* B — proof a reviewer can follow */}
-      <section id="sec-reviewer" data-rail-section="proof a reviewer can follow" className="night bg-night bg-dots-night">
+      <section className="night bg-night bg-dots-night">
         <div className="container-h py-section">
           <SectionHead
             night
@@ -339,11 +226,9 @@ export default function SocTwoSolutionPage() {
           <div className="grid md:grid-cols-2 gap-5">
             {PROOF.map((p, i) => (
               <Reveal key={p.n} delay={i * 80}>
-                <div className="panel p-6 h-full" data-fx-host="">
+                <div className="panel p-6 h-full">
                   <p className="font-mono text-[0.75rem] text-cream-3">{p.n}</p>
-                  <p className="mt-3 font-display text-[1.0625rem] text-cream">
-                    <Scramble text={p.title} trigger="hover" duration={480} />
-                  </p>
+                  <p className="mt-3 font-display text-[1.0625rem] text-cream">{p.title}</p>
                   <p className="mt-2 text-small muted-2 leading-relaxed">{p.text}</p>
                 </div>
               </Reveal>
@@ -351,42 +236,19 @@ export default function SocTwoSolutionPage() {
           </div>
           <Reveal delay={200}>
             <p className="mt-12 max-w-2xl font-mono text-[0.75rem] tracking-[0.08em] uppercase text-cream-3">
-              One finding, traced end to end — the request, the retest that closes it,
-              and the hash that ties the pair:
+              One finding, traced end to end — the line it lives on, the change that introduced it,
+              the machine that runs it, where it is declared:
             </p>
           </Reveal>
-          <Reveal delay={260} className="min-w-0">
-            <div className="relative mt-5 max-w-5xl mx-auto">
-              <div className="media-frame aspect-[16/10] bg-paper">
-                <DrawIn dur={1600} className="absolute inset-0">
-                  <VerifyScene className="absolute inset-0 w-full h-full" />
-                </DrawIn>
-              </div>
-              {/* the live chip — the evidence being collected read-only,
-                  drifting INSIDE the plate on its own parallax (chantier 186-B) */}
-              <Parallax speed={14} className="hidden sm:block absolute bottom-5 right-5 z-[4] w-[124px] lg:w-[140px]">
-                <HoverVideo
-                  src="/media/video/loop-datacenter.mp4"
-                  poster="/media/video/loop-datacenter-poster.webp"
-                  caption="live · collected read-only"
-                  className="aspect-[4/3] !rounded-[10px] !shadow-[0_16px_36px_-14px_rgba(22,19,14,0.5)]"
-                />
-              </Parallax>
+          <Reveal delay={260}>
+            <div className="mt-5">
+              <CodeToCloud />
             </div>
           </Reveal>
           <Reveal delay={300}>
             <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
-              Illustrative — the pair, sealed and replayable
+              Illustrative — Meridian is a fictional target · the chain plays as it enters view
             </p>
-          </Reveal>
-          {/* the ledger rule, carried as a live copy chip (chantier 186-B) */}
-          <Reveal delay={340}>
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-              <p className="font-mono text-[0.6875rem] tracking-[0.08em] text-cream-3">
-                the rule — <span className="text-cream">nothing closes on a human&apos;s word</span>
-              </p>
-              <CopyChip value="Nothing closes on a human's word." label="copy the rule" />
-            </div>
           </Reveal>
         </div>
       </section>
@@ -394,7 +256,7 @@ export default function SocTwoSolutionPage() {
       <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper)" />
 
       {/* C — what auditors ask for, and where this fits */}
-      <section id="sec-fit" data-rail-section="the honest fit" className="bg-paper hairline-b">
+      <section className="bg-paper hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="The honest fit"
@@ -436,25 +298,6 @@ export default function SocTwoSolutionPage() {
               </table>
             </div>
           </Reveal>
-          {/* a count versus an exception — one seam you drag (chantier 186-B) */}
-          <Reveal delay={160} className="mt-12 min-w-0">
-            <p className="max-w-2xl font-mono text-[0.6875rem] tracking-[0.14em] uppercase text-ink-3 leading-relaxed">
-              An open finding ranked by what it reaches is an exception with a story. Drag the seam:
-            </p>
-            <div className="relative max-w-[54rem] mt-6">
-              <BeforeAfter
-                before={<CountPlate />}
-                after={<ExceptionPlate />}
-                labelBefore="a count"
-                labelAfter="an exception"
-                initial={50}
-                className="aspect-[16/10] md:aspect-[16/8]"
-              />
-              <p className="mt-3 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-3/70">
-                typographic plates — illustrative; sufficiency is the auditor&apos;s judgment
-              </p>
-            </div>
-          </Reveal>
           <Reveal delay={200}>
             <p className="mt-6 max-w-3xl text-small muted-2 leading-relaxed">
               Harch does not perform SOC 2 audits, does not issue reports, and is not a CPA firm —
@@ -469,7 +312,7 @@ export default function SocTwoSolutionPage() {
                 href="/products/web-app-pentesting"
                 className="group inline-flex items-center gap-2 text-ink hover:underline underline-offset-4"
               >
-                <Scramble text="Web app & API pentesting" trigger="hover" duration={420} />
+                Web app &amp; API pentesting
                 <ArrowRight className="transition-transform group-hover:translate-x-1" />
               </Link>
               <span aria-hidden="true">·</span>
@@ -477,7 +320,7 @@ export default function SocTwoSolutionPage() {
                 href="/products/cloud-security"
                 className="group inline-flex items-center gap-2 text-ink hover:underline underline-offset-4"
               >
-                <Scramble text="Cloud attack paths" trigger="hover" duration={420} />
+                Cloud attack paths
                 <ArrowRight className="transition-transform group-hover:translate-x-1" />
               </Link>
             </p>
@@ -487,7 +330,7 @@ export default function SocTwoSolutionPage() {
 
       <HonestyNote text="Harch does not perform SOC 2 audits and is not a CPA firm — this page is about the technical evidence that supports your auditor's work. Pilot cohort 01 opens early 2027." />
 
-      <SolutionsFaq id="sec-faq" railLabel="the honest answers" items={FAQ} />
+      <FaqBlock items={FAQ} />
 
       <CloseBand
         title="Make the technical evidence"

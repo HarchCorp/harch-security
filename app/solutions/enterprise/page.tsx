@@ -1,17 +1,12 @@
 import type { Metadata } from "next";
-import { SectionHead, FeatureRow, HonestyNote, ClosingCta } from "@/components/page";
-import { Chip } from "@/components/ui";
+import { PageHero, SectionHead, FeatureRow, HonestyNote, FaqBlock, ClosingCta } from "@/components/page";
+import { HeroPair, Chip } from "@/components/ui";
+import { EstateCard } from "@/components/mocks/hero-cards";
 import { Reveal } from "@/components/reveal";
-import { OrbitScene, PathScene } from "@/components/fx/atlas-scenes";
+import { ScopeCard } from "@/components/scope-card";
+import { EstateMap } from "@/components/mocks/estate-map";
 import { PathSection } from "@/components/solutions/path-section";
-import { SolutionsHero } from "@/components/solutions/hero";
-import { SolutionsFaq } from "@/components/solutions/faq";
 import { PixelBand } from "@/components/fx/pixel-band";
-import { DrawIn } from "@/components/fx/draw-in";
-import { Ticker } from "@/components/fx/ticker";
-import { CopyChip } from "@/components/fx/copy";
-import { HoverVideo } from "@/components/fx/hover-video";
-import { Parallax } from "@/components/fx/parallax";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -113,38 +108,23 @@ export default function EnterprisePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }} />
-      <SolutionsHero
-        id="sec-hero"
-        railLabel="the fold"
+      <PageHero
+        paired
         kicker="Solutions — for enterprise"
         title="Nobody can draw the estate anymore."
         titleAccent="Paths across a hundred accounts, drawn by proof."
         sub="After the fifth acquisition, the map of who-can-reach-what lives in nobody's head. The estate, redrawn continuously — read-only, cross-cloud, verified hop by hop."
         status={{
+          tone: "neutral",
           label: "Pre-pilot — enterprise follows cohort 01",
           note: "no certifications yet — stated plainly, not hidden",
         }}
-        truth={{
-          prefix: "the situation —",
-          items: ["the forgotten account", "the trust edge", "the evidence gap"],
-        }}
-        tiltMax={3}
-        tiltGlare={false}
-        visual={
-          /* the fold plate — the estate as the agents see it, drawn stroke by
-             stroke: specialist roles orbiting the signal, read-only */
-          <div className="media-frame aspect-[16/10] bg-paper-2">
-            <DrawIn dur={1600} className="absolute inset-0">
-              <OrbitScene className="absolute inset-0 w-full h-full" />
-            </DrawIn>
-          </div>
-        }
+        ctas={<HeroPair />}
+        visual={<EstateCard />}
       />
 
       {/* THE PATH — scope to cut */}
       <PathSection
-        id="sec-path"
-        railLabel="the path"
         eyebrow="The path — from scope to the cut"
         title="The estate re-enters the map one hop at a time,"
         accent="and exits it one path at a time."
@@ -159,7 +139,7 @@ export default function EnterprisePage() {
       />
 
       {/* A — the situation */}
-      <section id="sec-situation" data-rail-section="the situation" className="bg-paper hairline-b">
+      <section className="bg-paper hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="The situation"
@@ -175,7 +155,7 @@ export default function EnterprisePage() {
       </section>
 
       {/* B — the engagement */}
-      <section id="sec-engagement" data-rail-section="the engagement" className="bg-paper-2 hairline-b">
+      <section className="bg-paper-2 hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="How an engagement runs"
@@ -192,69 +172,34 @@ export default function EnterprisePage() {
               Every hop verified · every account read-only · every step before it happens, in writing
             </p>
           </Reveal>
-          {/* the rule, carried as a live copy chip (chantier 186-B) */}
-          <Reveal delay={200}>
-            <div className="mt-5 flex flex-wrap items-center gap-2.5">
-              <p className="font-mono text-[0.6875rem] tracking-[0.08em] text-ink-2">
-                the rule — <span className="text-ink">write access is never requested, never implied</span>
-              </p>
-              <CopyChip value="Write access is never requested, never implied." label="copy the rule" />
-            </div>
-          </Reveal>
         </div>
       </section>
 
       <PixelBand size="page" brick="var(--color-paper-2)" ground="var(--color-night)" />
 
-      {/* B2 — the estate, drawn from reality — the map, drawn */}
-      <section id="sec-drawn" data-rail-section="the estate, drawn" className="night bg-night bg-dots-night">
+      {/* B2 — the estate, drawn from reality — the map, operable */}
+      <section className="night bg-night bg-dots-night">
         <div className="container-h py-section">
           <SectionHead
             night
             kicker="The estate, drawn from reality"
             title="Nobody can draw it anymore."
             accent="So the run draws it, every night."
-            sub="Walked from what is actually deployed — endpoints, repos, accounts and trusts joined into paths, drift caught when it happens. A path only counts when every hop reproduces; the rollup is what your security council would ask for, without a single meeting to produce it."
+            sub="Five units, walked from what is actually deployed — endpoints, repos, accounts and findings per unit, drift caught when it happens. Select a unit: the rollup is what your security council would ask for, without a single meeting to produce it."
           />
-          <Reveal delay={140} className="min-w-0">
-            <div className="relative max-w-5xl mx-auto">
-              <div className="media-frame aspect-[16/10] bg-paper">
-                <DrawIn dur={1800} className="absolute inset-0">
-                  <PathScene className="absolute inset-0 w-full h-full" />
-                </DrawIn>
-              </div>
-              {/* the live chip — the hall the map is drawn from, drifting
-                  INSIDE the plate on its own parallax (chantier 186-B) */}
-              <Parallax speed={14} className="hidden sm:block absolute bottom-5 right-5 z-[4] w-[124px] lg:w-[140px]">
-                <HoverVideo
-                  src="/media/video/loop-datacenter.mp4"
-                  poster="/media/video/loop-datacenter-poster.webp"
-                  caption="live · drawn, every night"
-                  className="aspect-[4/3] !rounded-[10px] !shadow-[0_16px_36px_-14px_rgba(22,19,14,0.5)]"
-                />
-              </Parallax>
-            </div>
+          <Reveal delay={140}>
+            <EstateMap />
           </Reveal>
           <Reveal delay={220}>
             <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
-              Illustrative — the estate as the run draws it: the route lit, a packet riding it end to end
-            </p>
-          </Reveal>
-          {/* drawn from what is deployed — the four nouns the graph joins,
-              rotating (chantier 186-B) */}
-          <Reveal delay={260}>
-            <p className="mt-3 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
-              drawn from what is deployed —{" "}
-              <span className="text-cream">
-                <Ticker items={["endpoints", "repos", "accounts", "trusts"]} interval={1900} />
-              </span>
+              Illustrative — Meridian is a fictional target · auto-advances; click a unit to drill in
             </p>
           </Reveal>
         </div>
       </section>
 
       {/* C — honesty, enterprise-sized */}
-      <section id="sec-honesty" data-rail-section="what we are not — yet" className="night bg-night bg-dots-night">
+      <section className="night bg-night bg-dots-night">
         <div className="container-h py-section">
           <SectionHead
             night
@@ -283,18 +228,6 @@ export default function EnterprisePage() {
               what doesn&apos;t.
             </p>
           </Reveal>
-          {/* the three not-yets, rotating (chantier 186-B) */}
-          <Reveal delay={280}>
-            <p className="mt-5 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
-              not yet —{" "}
-              <span className="text-cream">
-                <Ticker
-                  items={["no SOC 2 today", "no on-prem or air-gapped deployment", "no named-logo wall"]}
-                  interval={2300}
-                />
-              </span>
-            </p>
-          </Reveal>
         </div>
       </section>
 
@@ -302,15 +235,13 @@ export default function EnterprisePage() {
 
       <HonestyNote text="When we hold a certification, you will read it here the same day." />
 
-      <SolutionsFaq id="sec-faq" railLabel="the honest answers" items={FAQ} />
+      <FaqBlock items={FAQ} />
 
-      <section id="sec-close" data-rail-section="the door" className="bg-paper">
-        <ClosingCta
-          title="Redraw the estate."
-          accent="Then defend it with proof."
-          sub="Tell us how many accounts, clouds and acquisitions deep you are. Enterprise engagements follow cohort 01 — the conversation can start now."
-        />
-      </section>
+      <ClosingCta
+        title="Redraw the estate."
+        accent="Then defend it with proof."
+        sub="Tell us how many accounts, clouds and acquisitions deep you are. Enterprise engagements follow cohort 01 — the conversation can start now."
+      />
     </>
   );
 }

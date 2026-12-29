@@ -3,26 +3,18 @@ import Link from "next/link";
 import {
   PageHero,
   SectionHead,
+  FeatureRow,
   FeatureGrid,
+  FaqBlock,
   HonestyNote,
 } from "@/components/page";
-import { Btn, Chip, ArrowRight } from "@/components/ui";
+import { HeroPair, Btn, Chip, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
-import { OrbitScene } from "@/components/fx/atlas-scenes";
-import { Logo } from "@/components/fx/logos";
+import { PrReview } from "@/components/mocks/pr-review";
+import { McpOrbit } from "@/components/mocks/mcp-orbit";
 import { PixelBand } from "@/components/fx/pixel-band";
 import { ScatterField } from "@/components/fx/scatter-field";
 import { Glyph, type GlyphName } from "@/components/fx/glyphs";
-import { HoverRows } from "@/components/integrations/rows-interactive";
-import { Marquee } from "@/components/fx/marquee";
-import { DrawIn } from "@/components/fx/draw-in";
-import { Magnetic } from "@/components/fx/magnetic";
-import { TextSplit } from "@/components/fx/text-split";
-import { Ticker } from "@/components/fx/ticker";
-import { Scramble } from "@/components/fx/scramble";
-import { CopyChip } from "@/components/fx/copy";
-import { Constellation } from "@/components/fx/constellation";
-import { Accordion } from "@/components/fx/accordion";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
 /* ============================================================================
@@ -163,35 +155,21 @@ const FAQ = [
   },
 ];
 
-/* FAQPage schema — the same one the visible Accordion carries (one
-   emission, the machines' grammar) */
-const faqLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQ.map((f) => ({
-    "@type": "Question",
-    name: f.q,
-    acceptedAnswer: { "@type": "Answer", text: f.a },
-  })),
-};
-
 /* ------------------------------------------------------ page-local pieces -- */
 
 /* A tool chip — the site's grammar for naming a third-party tool: one of our
-   own marks and a word in mono uppercase. Never a borrowed brand logo.
-   Chantier 186: the name resolves from mechanical glyphs under the pointer. */
+   own marks and a word in mono uppercase. Never a borrowed brand logo. */
 function ToolChip({ name, glyph, night = false }: { name: string; glyph: GlyphName; night?: boolean }) {
   return (
     <span
-      data-fx-host
-      className={`inline-flex items-center gap-2 border rounded-[2px] px-2.5 py-1.5 font-mono text-[0.6875rem] tracking-[0.1em] uppercase cursor-default ${
+      className={`inline-flex items-center gap-2 border rounded-[2px] px-2.5 py-1.5 font-mono text-[0.6875rem] tracking-[0.1em] uppercase ${
         night
           ? "border-nline bg-night-2 text-cream-2"
           : "border-hairline-2 bg-paper-2/60 text-ink-2"
       }`}
     >
       <Glyph name={glyph} size={12} className={night ? "text-cream-3 shrink-0" : "text-ink-3 shrink-0"} />
-      <Scramble text={name} trigger="hover" duration={420} />
+      {name}
     </span>
   );
 }
@@ -210,24 +188,21 @@ function CategoryLink({
 }) {
   return (
     <Reveal delay={120} className="mt-10">
-      {/* chantier 186 — the cross-links pull to the cursor */}
-      <Magnetic strength={4}>
-        <Link
-          href={href}
-          className={`group inline-flex items-center gap-3 border rounded-[3px] px-5 py-4 transition-colors ${
-            night
-              ? "border-nline-2 bg-night-2 hover:border-cream-3"
-              : "border-hairline-2 bg-paper hover:border-ink"
-          }`}
-        >
-          <span className={`text-small ${night ? "text-cream-2" : "text-ink-2"}`}>
-            <span className={night ? "text-cream" : "text-ink"}>{label}</span> — {note}
-          </span>
-          <ArrowRight
-            className={`${night ? "text-cream-3" : "text-ink-3"} transition-transform group-hover:translate-x-1 shrink-0`}
-          />
-        </Link>
-      </Magnetic>
+      <Link
+        href={href}
+        className={`group inline-flex items-center gap-3 border rounded-[3px] px-5 py-4 transition-colors ${
+          night
+            ? "border-nline-2 bg-night-2 hover:border-cream-3"
+            : "border-hairline-2 bg-paper hover:border-ink"
+        }`}
+      >
+        <span className={`text-small ${night ? "text-cream-2" : "text-ink-2"}`}>
+          <span className={night ? "text-cream" : "text-ink"}>{label}</span> — {note}
+        </span>
+        <ArrowRight
+          className={`${night ? "text-cream-3" : "text-ink-3"} transition-transform group-hover:translate-x-1 shrink-0`}
+        />
+      </Link>
     </Reveal>
   );
 }
@@ -243,26 +218,19 @@ function ClosingCta() {
         <ScatterField tone="night" />
         <div className="container-h py-20 lg:py-28 text-center relative">
           <h2 className="display-2 text-cream max-w-3xl mx-auto">
-            <TextSplit text="Connect one repo." step={70} as="span" className="block" />
-            <span className="text-cream-3 block">
-              <TextSplit text="See what it finds." step={55} delay={260} as="span" />
-            </span>
+            Connect one repo.
+            <br />
+            <span className="text-cream-3">See what it finds.</span>
           </h2>
           <p className="mt-5 text-body muted-2 max-w-xl mx-auto">
             One repository, connected read-only, scope in writing — the smallest honest test of the whole loop. The surfaces on this page arrive with the cohort.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Magnetic strength={5} scale>
-              <Btn href="/demo" dots>Book the walkthrough</Btn>
-            </Magnetic>
-            <Magnetic strength={4}>
-              <Btn href="/how-it-works" variant="ghost">How it works</Btn>
-            </Magnetic>
+            <Btn href="/demo" dots>Book the walkthrough</Btn>
+            <Btn href="/how-it-works" variant="ghost">How it works</Btn>
           </div>
-          {/* chantier 186 — the closing line rotates through its own honest
-              clauses; every item is copy this page already states */}
           <p className="mt-8 font-mono text-[0.625rem] tracking-[0.12em] uppercase text-cream-3">
-            Pilot cohort 01 — <Ticker items={["early 2027", "read-only by design", "no live integrations claimed"]} interval={2200} />
+            Pilot cohort 01 — early 2027 · read-only by design
           </p>
         </div>
       </section>
@@ -282,18 +250,6 @@ function ToolRow({ tools, night = false }: { tools: Tool[]; night?: boolean }) {
   );
 }
 
-/* the fold plate's marks — the delivery surfaces themselves (simple-icons,
-   CC0), not clients and not a claim of live integrations: the same row the
-   agents page carries, labeled by the caption underneath */
-const FOLD_SURFACES: { name: "github" | "vscode" | "gitlab" | "jira" | "slack" | "linear"; label: string }[] = [
-  { name: "github", label: "GitHub" },
-  { name: "vscode", label: "VS Code" },
-  { name: "gitlab", label: "GitLab" },
-  { name: "jira", label: "Jira" },
-  { name: "slack", label: "Slack" },
-  { name: "linear", label: "Linear" },
-];
-
 /* ------------------------------------------------------------------ page -- */
 
 /* the trail — one crumb pair for the machines (SERP + answer engines) */
@@ -306,69 +262,30 @@ export default function IntegrationsPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }} />
-      {/* chantier 186 — the fold: rail id wraps the hero; both CTAs pull to
-          the cursor; the marks in the plate drift on a marquee */}
-      <section id="sec-fold" data-rail-section="the fold">
-        <PageHero
-          title="Findings land where you work."
-          titleAccent="Harch drafts fixes. You merge."
-          sub="Harch's AI agents pentest your apps, review your code and map your cloud. Cloud access is read-only."
-          status={{
-            tone: "ok",
-            label: "Pre-pilot — cohort 01",
-            note: "the integration surface being built — no live integrations claimed",
-          }}
-          ctas={
-            <>
-              <Magnetic strength={5} scale>
-                <Link href="/demo" className="btn-hero btn-hero-fill">
-                  Book the walkthrough
-                </Link>
-              </Magnetic>
-              <Magnetic strength={4}>
-                <Link href="/how-it-works" className="btn-hero btn-hero-line">
-                  See how it works
-                </Link>
-              </Magnetic>
-            </>
-          }
-          visual={
-            /* the fold plate — the surfaces the findings are being built to
-               land in: six real marks on the paper plate, captioned, now
-               drifting on the marquee strip (chantier 186). Tools, not
-               clients (chantier 184: the plate replaces the PR mock) */
-            <div>
-              <div className="media-frame aspect-[16/10] bg-paper-2">
-                <div
-                  className="absolute inset-0 flex items-center px-6"
-                  aria-label="The surfaces findings land in"
-                >
-                  <Marquee speed={34} gap={44} className="w-full" pauseOnHover>
-                    {FOLD_SURFACES.map((s) => (
-                      <span key={s.name} className="logo-item flex-none flex items-center gap-2">
-                        <Logo name={s.name} size={18} />
-                        <span className="font-mono text-[0.6875rem] tracking-[0.06em]">{s.label}</span>
-                      </span>
-                    ))}
-                  </Marquee>
-                </div>
-              </div>
-              <p className="mt-2.5 text-center font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-3">
-                the surfaces findings land in
-              </p>
-            </div>
-          }
-        />
-      </section>
+      <PageHero
+        title="Findings land where you work."
+        titleAccent="Harch drafts fixes. You merge."
+        sub="Harch's AI agents pentest your apps, review your code and map your cloud. Cloud access is read-only."
+        status={{
+          tone: "ok",
+          label: "Pre-pilot — cohort 01",
+          note: "the integration surface being built — no live integrations claimed",
+        }}
+        ctas={<HeroPair primary="Book the walkthrough" primaryHref="/demo" secondary="See how it works" secondaryHref="/how-it-works" />}
+        visual={<PrReview />}
+      />
+
+      {/* the night hero exits through the page divider into the light body */}
+      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper)" />
 
       {/* 01 — CODE */}
-      <section id="sec-code" data-rail-section="code" className="bg-paper hairline-b">
+      <section className="bg-paper hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="01 — Code"
             title="PR comments on the exact line."
             accent="Fixes ready to commit."
-            sub="GitHub and GitLab are the first surfaces being built. The review lands inside the pull request itself, where the change is still cheap to fix — the plate above carries the marks of the surfaces."
+            sub="GitHub and GitLab are the first surfaces being built. The review lands inside the pull request itself, where the change is still cheap to fix — the window above shows the shape of it."
           />
           <ToolRow tools={CODE_TOOLS} />
           <FeatureGrid items={CODE_FEATURES} />
@@ -377,7 +294,7 @@ export default function IntegrationsPage() {
       </section>
 
       {/* 02 — CLOUD */}
-      <section id="sec-cloud" data-rail-section="cloud" className="bg-paper-2 hairline-b">
+      <section className="bg-paper-2 hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="02 — Cloud"
@@ -386,34 +303,22 @@ export default function IntegrationsPage() {
             sub="AWS, Azure, GCP and Kubernetes — each account connects through a role that can look and never touch, and the estate joins into a single graph instead of four consoles."
           />
           <ToolRow tools={CLOUD_TOOLS} />
-          {/* chantier 186 — the read-only rules read as live stations under
-              the pointer */}
           <div className="max-w-3xl hairline-t">
-            <HoverRows rows={CLOUD_ROWS} separated />
+            {CLOUD_ROWS.map((r) => (
+              <div key={r.n} className="hairline-b">
+                <FeatureRow n={r.n} title={r.title} text={r.text} />
+              </div>
+            ))}
           </div>
-          {/* chantier 186 — the read-only rule, copyable: the exact clause the
-              third FAQ answer states */}
-          <Reveal delay={180} className="mt-6">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <p className="font-mono text-[0.6875rem] tracking-[0.08em] text-ink-2">
-                the rule — <span className="text-ink">read-only roles per account, no write access, ever</span>
-              </p>
-              <CopyChip value="read-only roles per account, no write access, ever" label="copy the rule" />
-            </div>
-          </Reveal>
           <CategoryLink href="/products/cloud-security" label="Cloud attack paths" note="the graph this surface feeds" />
         </div>
       </section>
 
       <PixelBand size="page" brick="var(--color-paper-2)" ground="var(--color-night)" />
 
-      {/* 03 — TICKETS & CHAT — chantier 186: the night band breathes with
-          the estate lattice under the dots */}
-      <section id="sec-tickets" data-rail-section="tickets & chat" className="night bg-night bg-dots-night relative overflow-hidden">
-        <div aria-hidden="true" className="absolute inset-0">
-          <Constellation tone="night" density={14} className="h-full" linkDist={120} />
-        </div>
-        <div className="container-h py-section relative">
+      {/* 03 — TICKETS & CHAT */}
+      <section className="night bg-night bg-dots-night">
+        <div className="container-h py-section">
           <SectionHead
             night
             kicker="03 — Tickets & chat"
@@ -430,7 +335,7 @@ export default function IntegrationsPage() {
       <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper)" />
 
       {/* 04 — AGENTS & DEV TOOLS */}
-      <section id="sec-agents" data-rail-section="agents & dev tools" className="bg-paper hairline-b">
+      <section className="bg-paper hairline-b">
         <div className="container-h py-section">
           <SectionHead
             kicker="04 — Agents & dev tools"
@@ -441,18 +346,12 @@ export default function IntegrationsPage() {
           <ToolRow tools={AGENT_TOOLS} />
           <div className="grid lg:grid-cols-[1fr_1.05fr] gap-10 lg:gap-14 items-center">
             <Reveal delay={120} className="min-w-0">
-              {/* the agents, drawn — the specialist orbit around the signal
-                 (chantier 184: the drawn scene replaces the orbit mock;
-                 186: it draws itself in) */}
-              <div className="media-frame aspect-[16/10] bg-paper-2">
-                <DrawIn dur={1600}>
-                  <OrbitScene className="absolute inset-0 w-full h-full" />
-                </DrawIn>
-              </div>
+              <McpOrbit />
             </Reveal>
-            {/* chantier 186 — the MCP rows read as live stations */}
             <div className="min-w-0">
-              <HoverRows rows={AGENT_ROWS} />
+              {AGENT_ROWS.map((r) => (
+                <FeatureRow key={r.n} n={r.n} title={r.title} text={r.text} />
+              ))}
             </div>
           </div>
           <CategoryLink href="/products/agents" label="Agents & integrations" note="the delivery layer, in depth" />
@@ -461,24 +360,7 @@ export default function IntegrationsPage() {
 
       <HonestyNote text="Every surface on this page is being built for pilot cohort 01 — early 2027. Nothing here is a live integration, and we don't claim it is." />
 
-      {/* chantier 186 — the FAQ keeps its exact copy and schema, and gains
-          the measured Accordion in place of the static details list */}
-      <section id="sec-questions" data-rail-section="the questions" className="bg-paper hairline-b">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
-        <div className="container-h py-16 lg:py-20">
-          <div className="grid lg:grid-cols-[1fr_1.6fr] gap-10">
-            <Reveal>
-              <p className="kicker mb-5">Questions, answered</p>
-              <h2 className="display-3">
-                The honest answers.
-              </h2>
-            </Reveal>
-            <Reveal delay={100}>
-              <Accordion items={FAQ} tone="paper" />
-            </Reveal>
-          </div>
-        </div>
-      </section>
+      <FaqBlock items={FAQ} />
 
       <ClosingCta />
     </>

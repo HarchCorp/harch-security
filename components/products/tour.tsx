@@ -1,24 +1,18 @@
 "use client";
 
-/* Tour — the product-tour pattern shared by the platform pages (chantier 128,
-   decontaminated 185): a sticky scroll-spy rail on the left, long Atlas blocks
-   on the right. Each block carries a plate passed by its page — a real
-   photograph or a drawn scene in a media-frame, never a simulated product
-   window. The rail tracks which block crosses the upper band of the viewport;
-   clicking a stop scrolls its block into view — auto, not smooth, when the
-   visitor prefers reduced motion. The plate in each block renders
-   unconditionally; only the heading cluster reveals, so the illustrations
-   never depend on an observer transition to be seen.
-
-   Chantier 186 — the tour comes alive: the rail labels resolve from glyphs
-   on hover (Scramble), the Explore button leans toward the cursor (Magnetic),
-   and each plate carries the registration ticks. Content untouched. */
+/* Tour — the product-tour pattern shared by the four platform pages (chantier
+   128): a sticky scroll-spy rail on the left, long demo blocks on the right.
+   The rail tracks which block crosses the upper band of the viewport; clicking
+   a stop scrolls its block into view — auto, not smooth, when the visitor
+   prefers reduced motion. The mock in each block renders unconditionally;
+   only the heading cluster reveals, so the interfaces never depend on an
+   observer transition to be seen. Every simulated interface is illustrative;
+   Meridian is a fictional target. */
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Btn } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
-import { Scramble } from "@/components/fx/scramble";
-import { Magnetic } from "@/components/fx/magnetic";
+import { Corners } from "@/components/fx/corners";
 
 export type TourItem = {
   /** anchor id of the demo block */
@@ -30,9 +24,9 @@ export type TourItem = {
   blurb: string;
   /** href for the ghost Explore button */
   explore: string;
-  /** the block's plate — a photo plate or a drawn scene in a media-frame,
-      rendered unconditionally */
-  plate: ReactNode;
+  /** overlay chip pinned to the mock — names the screen shown */
+  chip: string;
+  mock: ReactNode;
 };
 
 export function Tour({ items }: { items: TourItem[] }) {
@@ -104,7 +98,7 @@ export function Tour({ items }: { items: TourItem[] }) {
                     <span className="mr-2.5 opacity-60" aria-hidden="true">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <Scramble text={it.label} trigger="hover" duration={420} />
+                    {it.label}
                   </button>
                 </li>
               );
@@ -136,22 +130,28 @@ export function Tour({ items }: { items: TourItem[] }) {
                 </h3>
                 <p className="mt-3 text-body muted-2">{it.blurb}</p>
                 <div className="mt-5">
-                  <Magnetic strength={4}>
-                    <Btn href={it.explore} variant="ghost">
-                      Explore
-                    </Btn>
-                  </Magnetic>
+                  <Btn href={it.explore} variant="ghost">
+                    Explore
+                  </Btn>
                 </div>
               </div>
             </Reveal>
 
-            {/* the plate — a photo or a drawn scene, renders unconditionally;
-                the registration ticks frame it (chantier 186) */}
-            <div className="relative mt-8 min-w-0">
-              <span aria-hidden="true" className="tick tick-tl" />
-              <span aria-hidden="true" className="tick tick-br" />
-              {it.plate}
+            {/* the window — renders unconditionally, framed + labelled */}
+            <div className="night relative mt-8">
+              <Corners color="var(--color-acid-2)" className="z-10" />
+              {it.mock}
+              <span
+                className="chip chip-neutral absolute bottom-3 left-3 z-10"
+                style={{ background: "var(--color-night-2)" }}
+              >
+                <span className="chip-dot" aria-hidden="true" />
+                {it.chip}
+              </span>
             </div>
+            <p className="mt-3 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
+              Illustrative — Meridian is a fictional target
+            </p>
           </section>
         ))}
       </div>

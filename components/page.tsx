@@ -6,7 +6,6 @@ import { Btn, Chip, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { ScatterField } from "@/components/fx/scatter-field";
 import { PixelField } from "@/components/fx/pixel-field";
-import { Aurora } from "@/components/fx/aurora";
 
 /* Shared building blocks for marketing pages. */
 
@@ -24,7 +23,7 @@ export function PageHero({
   visual,
   below,
   paired = false,
-  heroTone = "light",
+  heroTone = "night",
   scale = "xl",
   layout = "stack",
   bottom = "air",
@@ -46,8 +45,7 @@ export function PageHero({
   below?: ReactNode;
   /** chantier 135 — solutions subpage heroes use the light compact scale */
   paired?: boolean;
-  /** chantier 135 — per-page hero tone, matching the reference page-by-page.
-      chantier 182 — light is the default: the Atlas fold stands on paper */
+  /** chantier 135 — per-page hero tone, matching the reference page-by-page */
   heroTone?: "night" | "light";
   /** chantier 135 — 108px display for the reference's largest light heroes */
   scale?: "xl" | "xxl";
@@ -63,20 +61,17 @@ export function PageHero({
        cloud-security pages: left-aligned display headline in the left
        ~52%, sub + CTAs under it; the product window starts below the
        headline baseline, offset right, bleeding off the viewport's right
-       edge. chantier 182 — the Atlas plate rides the window; the provenance
-       card is gone (honesty now lives where its data still renders). */
+       edge, with a floating provenance card overlapping its lower-left. */
     return (
       <section className="bg-paper hairline-b relative overflow-hidden">
-        {/* the Atlas atmosphere — one soft aurora plane over the paper */}
-        <Aurora />
         {/* the dotted panel behind the window — the reference's light field */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-16 bottom-0 w-[60%] bg-dots-paper max-lg:top-8 max-lg:w-[52%] max-lg:opacity-40"
+          className="pointer-events-none absolute right-0 top-16 bottom-0 w-[60%] bg-dots-paper max-lg:top-8 max-lg:w-[52%] max-lg:opacity-50"
           style={{
             maskImage: "linear-gradient(to left, black 55%, transparent 96%)",
             WebkitMaskImage: "linear-gradient(to left, black 55%, transparent 96%)",
-            opacity: 0.4,
+            opacity: 0.65,
           }}
         />
         <div className="relative pt-10 lg:pt-12 pb-0 container-h lg:px-10 lg:min-h-[1100px]">
@@ -94,8 +89,14 @@ export function PageHero({
                 <div
                   aria-hidden="true"
                   className="lg:hidden pointer-events-none absolute inset-x-0 bottom-0 h-[96px]"
-                  style={{ background: "linear-gradient(to bottom, transparent, var(--color-paper))" }}
+                  style={{ background: "linear-gradient(to bottom, transparent, rgba(244,244,245,0.96))" }}
                 />
+              </div>
+              {/* the provenance card — overlapping the window's lower-left */}
+              <div className="hidden lg:flex absolute -bottom-5 -left-10 z-10 night rounded-[3px] border border-nline-2 bg-night-3 px-4 py-3 shadow-[0_24px_56px_-16px_rgba(0,0,0,0.65)] font-mono text-[0.5625rem] tracking-[0.12em] uppercase text-cream-3" aria-hidden="true">
+                <span className="text-cream-2">meridian/payments-api</span>
+                <span>·</span>
+                <span>introduced in PR #482</span>
               </div>
             </div>
           </Reveal>
@@ -128,6 +129,7 @@ export function PageHero({
                       <span>{status.label} — {status.note}</span>
                     </span>
                   )}
+                  <span>Illustrative — Meridian is a fictional target</span>
                 </div>
               </Reveal>
             </div>
@@ -144,15 +146,13 @@ export function PageHero({
     if (visual) {
       return (
         <section className="bg-paper hairline-b relative overflow-hidden">
-          {/* the Atlas atmosphere — one soft aurora plane over the paper */}
-          <Aurora />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute right-0 top-0 h-full w-[46%] bg-dots-paper max-lg:opacity-40"
+            className="pointer-events-none absolute right-0 top-0 h-full w-[46%] bg-dots-paper max-lg:opacity-45"
             style={{
               maskImage: "linear-gradient(to top right, black 8%, transparent 58%)",
               WebkitMaskImage: "linear-gradient(to top right, black 8%, transparent 58%)",
-              opacity: 0.4,
+              opacity: 0.55,
             }}
           />
           <div className="container-h relative pt-12 lg:pt-16 pb-0">
@@ -222,16 +222,14 @@ export function PageHero({
     }
     return (
       <section className="bg-paper hairline-b relative overflow-hidden">
-        {/* the Atlas atmosphere — one soft aurora plane over the paper */}
-        <Aurora />
         {/* the dither ridge — the light hero's floating object */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-0 h-full w-[46%] bg-dots-paper max-lg:opacity-40"
+          className="pointer-events-none absolute right-0 top-0 h-full w-[46%] bg-dots-paper max-lg:opacity-45"
           style={{
             maskImage: "linear-gradient(to top right, black 8%, transparent 58%)",
             WebkitMaskImage: "linear-gradient(to top right, black 8%, transparent 58%)",
-            opacity: 0.4,
+            opacity: 0.55,
           }}
         />
         <div className="container-h relative pt-12 lg:pt-16 pb-10 lg:pb-12">
@@ -281,17 +279,15 @@ export function PageHero({
       <section
         className={`${light ? "bg-paper" : "night bg-night"} hairline-b relative overflow-hidden`}
       >
-        {/* the Atlas atmosphere — one soft aurora plane over the light fold */}
-        {light && <Aurora />}
         {light ? (
           /* the light hero's floating object — the dither ridge */
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute right-0 top-0 h-full w-[44%] bg-dots-paper max-lg:opacity-40"
+            className="pointer-events-none absolute right-0 top-0 h-full w-[44%] bg-dots-paper max-lg:opacity-45"
             style={{
               maskImage: "linear-gradient(to top right, black 6%, transparent 60%)",
               WebkitMaskImage: "linear-gradient(to top right, black 6%, transparent 60%)",
-              opacity: 0.4,
+              opacity: 0.5,
             }}
           />
         ) : (
@@ -305,7 +301,7 @@ export function PageHero({
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "radial-gradient(880px 460px at 50% 78%, rgba(111,139,255,0.10), transparent 60%), radial-gradient(640px 380px at 12% 24%, rgba(111,139,255,0.06), transparent 58%)",
+                "radial-gradient(880px 460px at 50% 78%, rgba(255,255,255,0.075), transparent 60%), radial-gradient(640px 380px at 12% 24%, rgba(255,255,255,0.045), transparent 58%)",
             }}
           />
           </>
@@ -335,9 +331,7 @@ export function PageHero({
           )}
           {/* the meta line — chantier 137: the reference's product heroes carry
               no eyebrow and no chip row; Harch's honesty rides as one quiet
-              mono status line (the fold plates are real media, so the
-              blanket illustrative caption died — notes stay where Meridian
-              data still renders, chantier 182) */}
+              mono line (status note + the illustrative caption) */}
           <Reveal delay={240}>
             <div className={`mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-[0.625rem] tracking-[0.1em] uppercase ${light ? "text-ink-3" : "text-cream-3"}`}>
               {status && (
@@ -346,6 +340,7 @@ export function PageHero({
                   <span>{status.label} — {status.note}</span>
                 </span>
               )}
+              <span>Illustrative — Meridian is a fictional target</span>
             </div>
           </Reveal>
           {/* the window — the reference's measured geometry: the mock rides
@@ -353,7 +348,7 @@ export function PageHero({
               cropped mid-window at the section floor */}
           <Reveal delay={260} className="min-w-0">
             <div className="mx-auto mt-4 w-full max-w-[1240px]">
-              <div className="bg-paper-2 rounded-[8px] p-2 sm:p-2.5 shadow-[0_18px_50px_-30px_rgba(22,19,14,0.4)]">
+              <div className={`${light ? "bg-paper-2" : "bg-night-2/60"} rounded-[8px] p-2 sm:p-2.5 shadow-[0_18px_50px_-30px_rgba(16,16,20,0.4)]`}>
                 {/* auto height at lg — the window fits its mock (chantier 141
                     D-01; the fixed 420/480/520 crop cut 73–331px of console
                     content). chantier 142 (B2-03): below lg the glimpse
@@ -365,7 +360,9 @@ export function PageHero({
                     aria-hidden="true"
                     className="lg:hidden pointer-events-none absolute inset-x-0 bottom-0 h-[88px]"
                     style={{
-                      background: "linear-gradient(to bottom, transparent, var(--color-paper-2))",
+                      background: light
+                        ? "linear-gradient(to bottom, transparent, var(--color-paper-2))"
+                        : "linear-gradient(to bottom, transparent, rgba(12,13,16,0.92))",
                     }}
                   />
                 </div>
@@ -383,8 +380,6 @@ export function PageHero({
     <section
       className={`${lightStd ? "bg-paper" : "night bg-night"} relative overflow-hidden hairline-b`}
     >
-      {/* the Atlas atmosphere — one soft aurora plane over the light fold */}
-      {lightStd && <Aurora />}
       {/* the living field — the animated halftone mosaic, gathering dense
           toward the lower left exactly as the reference's field page does */}
       {/* chantier 180 v2 — glyphs off on the exposed stack-hero fields: the
@@ -397,18 +392,18 @@ export function PageHero({
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(760px 420px at 50% 64%, rgba(111,139,255,0.09), transparent 62%), radial-gradient(560px 340px at 10% 22%, rgba(111,139,255,0.05), transparent 58%)",
+              "radial-gradient(760px 420px at 50% 64%, rgba(255,255,255,0.07), transparent 62%), radial-gradient(560px 340px at 10% 22%, rgba(255,255,255,0.045), transparent 58%)",
           }}
         />
       )}
       {lightStd && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-0 h-full w-[44%] bg-dots-paper max-lg:opacity-40"
+          className="pointer-events-none absolute right-0 top-0 h-full w-[44%] bg-dots-paper max-lg:opacity-45"
           style={{
             maskImage: "linear-gradient(to top right, black 6%, transparent 60%)",
             WebkitMaskImage: "linear-gradient(to top right, black 6%, transparent 60%)",
-            opacity: 0.4,
+            opacity: 0.5,
           }}
         />
       )}
