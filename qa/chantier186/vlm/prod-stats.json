@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **CONTENU** : Page d'accueil HarchSecurity montrant trois cartes de méthode de test : 01 « Black-box pentest », 02 « White-box & code », 03 « Cloud attack paths », chacune avec un diagramme technique (radar de surface d'attaque, cycle recon/fuzzer/crawler, courbe de chemin d'attaque API), des liens « SEE THE WAY IN → », une navigation header (Platform, Solutions, Research, Search, Sign in, Request Access), et le début d'une section « THE METHOD — The whole chain, ».\n\n2. **RICHESSE** : 8/10 — contenu textuel détaillé et diagrammes illustratifs soignés, mais section basse encore vide/en cours de rendu.\n\n3. **INTÉGRITÉ** :\n   - Carte 3 : le libellé « THE DATA » est chevauché/occluté par le point et la ligne de la courbe (~x=1200, y=180).\n   - Carte 2 : le libellé « CRAWLER » est partiellement chevauché par un point du diagramme (~x=785, y=235).\n\n4. **VERDICT : FAIL — 2 anomalies**",
+        "reasoning_content": "Anomalies: card 3 \"THE DATA\" texte chevauché par le point noir/line. Card 1 blur overlap ok. Card 2 \"CRAWLER\" chevauché par point. Verdict FAIL — 2 anomalies.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798510812,
+  "id": "202612291020040ab4f52777804b7d",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612291020040ab4f52777804b7d",
+  "usage": {
+    "completion_tokens": 326,
+    "completion_tokens_details": {
+      "reasoning_tokens": 54
+    },
+    "prompt_tokens": 1849,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2175
+  }
+}

@@ -71,7 +71,7 @@ export function PathScene({ className = "" }: { className?: string }) {
       {/* labels */}
       <text x="40" y="264" className="label">your api</text>
       <text x="204" y="112" className="label">weak link</text>
-      <text x="316" y="112" className="label">the data</text>
+      <text x="318" y="142" className="label">the data</text>
       <text x="386" y="46" className="label" style={{fill:"#1a1817"}}>exposure</text>
     </svg>
   );
@@ -168,7 +168,7 @@ export function OrbitScene({ className = "" }: { className?: string }) {
           <g key={t}>
             <circle cx={x} cy={y} r="14" className="node-soft" />
             <circle cx={x} cy={y} r="3.6" className="node-active" />
-            <text x={x} y={y + 30} textAnchor="middle" className="label">{t}</text>
+            <text x={x} y={y + 34} textAnchor="middle" className="label">{t}</text>
           </g>
         );
       })}

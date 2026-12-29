@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **CONTENU :** Page d'accueil de HarchSecurity (cybersécurité). En-tête avec logo, navigation (Platform, Solutions, Research), recherche, Sign In et bouton « Request Access ». Hero avec le titre « Your live application, attacked from the outside. », sous-titre descriptif, deux CTA (« Request access », « See how it works »), bandeau « In the lab — the attack engine for live web apps is in active development ». En dessous, une section avec un visuel radar/cible (cercles concentriques, points noirs, ligne de trajectoire) et des libellés « Surface mapped » et « Entry points ranked » (coupé en bas de la capture).\n\n2. **RICHESSE :** 7/10 — hero complet et soigné, mais la capture ne montre qu'une partie du contenu (section radar tronquée).\n\n3. **INTÉGRITÉ :** AUCUNE — aucun chevauchement, texte coupé (hors limite du viewport en bas, normal), vide suspect, bleu résiduel ou image mal incrustée détecté.\n\n4. **VERDICT: PASS**",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798510818,
+  "id": "202612291020129959360d68654bd3",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612291020129959360d68654bd3",
+  "usage": {
+    "completion_tokens": 254,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1849,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2103
+  }
+}

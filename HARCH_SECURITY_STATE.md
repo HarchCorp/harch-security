@@ -1,5 +1,46 @@
 # HARCH_SECURITY_STATE.md
 
+## Status — 2026-12-29: CHANTIER 186 — THE LIVING LAYER (parts 1+2, shipped)
+
+Le tournant demandé (« go bigger and deeper, ~15 interactions par page,
+tout est sec ») est livré. Deux commits signés (c66d0bb, b63e558) :
+
+**L'encre (186a)** — le bleu est mort. Toute la famille signal (#2244ee,
+navy bands, ombres teintées) devient l'encre chaude ; le papier reste ;
+les scènes Atlas passent encre sur papier. 0 hex bleu résiduel (audit).
+
+**Le moteur (186b)** — 20 primitives sous components/fx/ : magnetic,
+tilt, spotlight, parallax, marquee, accordion, tabs, before/after, flip,
+scroll progress, hover video, copy chip, constellation (canvas interactif),
+text split, draw-in (SVG tracé au scroll), ticker, stat ring, carousel,
+cursor glow, palette ⌘K + rail de sections + horloge UTC. Toutes
+mobile-safe et prefers-reduced-motion-safe. La palette et le rail vivent
+dans le layout ; nav + hero + drawer mobile ont leur porte d'entrée.
+
+**La maison témoin (186c-d)** — la home reconstruite : bande des nombres
+honnêtes (CountUp + rings), scènes qui se tracent, spotlight + tilt sur
+les cartes, slider « hollow vs honest » (planches typographiques),
+carrousel industries, cartes recherche égalisées, offres dé-pricées
+(le prix devient fine print), CTA nuit sur constellation interactive.
+
+**Le rollout (186e-h)** — 4 chantiers parallèles couvrent les 35 routes
+(~10-15 interactions chacune, copie intacte, métadonnées/JSON-LD
+intacts, pages restées server components) : produits (black-box et
+cloud, les deux nommés par le client, à 15 interactions), solutions
+(10 pages, seams avant/après par verticale), recherche+entreprise
+(grilles égalisées, CountUp corpus, CopyChips security.txt), méthode+
+conversion (StickyStack partenaire, seam /compare, marquee intégrations).
+
+**QA** — tsc 0 · build 56/56 · **35 routes × 2 viewports : 0 overflow,
+0 erreur console** · VLM : home 7-8/10, black-box 7/10 « AUCUNE anomalie »,
+cloud 8/10 (était 4/10). **Production vérifiée live** (harchsecurity.tech
+200, nouvelle version servie ; le 404 domaine est résolu).
+
+Restent : le 404 domaine semble résolu — à surveiller ; rappeler au client
+la rotation du PAT.
+
+
+
 ## Status — 2026-12-28: CHANTIER 185 — LA DÉCONTAMINATION FINALE : LES TOURS SANS MOCKS
 
 Les 6 tours produits passent aux plaques Atlas (photos réelles captionnées,

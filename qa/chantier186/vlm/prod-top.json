@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**1. CONTENU** — Page d'accueil HarchSecurity : bandeau promo « PILOT COHORT 01 — opens early 2027 », header avec logo, navigation (PLATFORM, SOLUTIONS, RESEARCH), recherche ⌘K, SIGN IN et CTA « REQUEST ACCESS ». Hero : badge « AN HARCHCORP COMPANY », titre « Prove your security the way an attacker would. », paragraphe sur les agents offensifs autonomes, boutons « Request a pentest » / « Explore the platform », barre de recherche estate. À droite, visuel serveur/câbles bleus avec carte « Every finding arrives with its proof » et légende « YOUR ESTATE · THE PATCH PANEL ».\n\n**2. RICHESSE** — 7/10 : hero complet et bien structuré, mais contenu au-dessus du pli seulement, sans section supplémentaire ni preuve sociale visible.\n\n**3. INTÉGRITÉ** — Une image mal incrustée : bloc graphique bleu marine/vert (mini-visualisation) flottant dans le coin inférieur droit du visuel serveur, sans cadre cohérent, semblant superposé/défectueux. Texte « replayable » légèrement tronqué par la bordure de la carte « its proof ».\n\n**4. VERDICT** — VERDICT: FAIL — 2 anomalies",
+        "reasoning_content": "Anomalie : bloc bleu/jaune en bas à droite de l'image — image mal incrustée / bleu résiduel.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798510804,
+  "id": "2026122910195765bb059a7c544e77",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026122910195765bb059a7c544e77",
+  "usage": {
+    "completion_tokens": 329,
+    "completion_tokens_details": {
+      "reasoning_tokens": 31
+    },
+    "prompt_tokens": 1849,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2178
+  }
+}
