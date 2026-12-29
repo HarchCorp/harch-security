@@ -1,5 +1,52 @@
 # HARCH_SECURITY_STATE.md
 
+## Status — 2026-12-29: CHANTIER 193 — LA VAGUE 3 : LES NEUF PAGES RESTANTES AU NIVEAU
+
+**Mandat** : « go continue working more and more till you did every page
+perfectly » — quatrième vague de la journée.
+
+**Le scan, enrichi d'abord** : `c193_scan_remaining.py` — probe DOM enrichi
+sur les 9 pages restantes (c193_profile.json : squelette h1/h2/h3+y,
+accordéons, canvases, keyframes, CTA, texte par section) + captures + VLM
+structurelle par région ; /partner reprobe. Excel → 11 feuilles : « Scan
+Trident v3 » (43 lignes de décomposition) + « Plan chantier 193 ». **Verdict
+de vague** : demo/blog/partner/compare AU-DELÀ de la référence — les modules
+manquants se concentraient sur cinq pages.
+
+**Six modules, montés dans la grammaire du kit** : (a) **/security — le
+panneau ACCESS LOG** : « Spot every probe in your own logs », 8 rangées de la
+run 041 qui s'encrent une à une (340 ms, IO 0,3, reduced-motion statique),
+x-harch-request-id copiable au clic (vérifié clipboard), la rangée F-001 et
+le retest 403 surlignés — la FAQ le disait, le module le montre ;
+(b) **/enterprise — « Talk to the founder »** : SessionForm étendu (props
+topic/interestAreas/labels, topic « pilot » dans l'allow-list /api/lead), 4
+chips sujets mono-sélection + la carte formulaire ; (c) **/resources — les
+rayonnages** : TOC groupé 01 The methods / 02 Cloud and buying + « Where Harch
+fits » en 3 cartes produits ; (d) **/about — la bande dessinée** : SignalField
+(premier service) sous « Understand the path. Verify the fix. » — texte sur
+nuit pleine, champ en strip dessous, gain 0,55 ; (e) **/integrations — « 05 —
+Defend, preview »** : la 5e catégorie (Monitor mode / Defend mode / Canary
+routes / Session wall), CategoryLink → /defend ; (f) **/compare — #table** :
+l'ancre + le CTA hero « See the comparison ».
+
+**La leçon de vague, consignée** : le premier montage de la bande /about
+lavait les CTA — les alphas du canvas, calibrés pour un hero haut,
+empilaient les crêtes en bande quasi solide (mesuré : rgb(170,170,171) derrière
+les boutons). Fix mesuré : composition de la référence (texte dessus, diagramme
+dessous) + prop `gain`. Et : la capture pleine page ne scrolle pas — armer le
+scroll avant de capturer, sinon la VLM juge une page aux Reveals éteints.
+
+**QA** : tsc 0 · build 56/56 · sweep re-deroulé après le dernier build :
+47/47 clean en 390 ET 1440 · VLM 6/6 PASS sur les modules (captures dans
+qa/chantier193/) · interactions vérifiées (chips, formulaire /demo inchangé,
+copy chip → clipboard).
+
+**Où en est le site** : /products complète (10) + /attack + /solutions (10) +
+les quatre pages 189 + les six modules 193 — **chaque route au niveau de la
+référence ou au-delà**, sweep 47/47 pour le prouver. **La suite est du grain
+fin** : micro-dettes 190, ronde VLM mobile, et la re-lecture page par page à
+la lumière du scan v3.
+
 ## Status — 2026-12-29: CHANTIER 192 — /ATTACK AU NIVEAU + LE SWEEP FINAL 47/47
 
 **Mandat** : « go continue working more and more till you did every page

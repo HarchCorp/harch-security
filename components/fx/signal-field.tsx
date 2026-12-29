@@ -26,11 +26,24 @@ const CELL = 8;
 
 type Live = { x: number; band: number; v: number; life: number; max: number };
 
-export function SignalField({ className = "", tone = "paper" }: { className?: string; tone?: "paper" | "night" }) {
+/* gain (chantier 193-d) — alpha multiplier for hosts that need the field
+   as texture rather than hero art. The night alphas were tuned for a tall
+   hero canvas; on a short band they stack into a near-solid crest strip
+   (measured: rgb(170,170,171) behind the CTAs). gain ≤ 0.6 keeps the crest
+   cells a dither, never a wash. */
+export function SignalField({
+  className = "",
+  tone = "paper",
+  gain = 1,
+}: {
+  className?: string;
+  tone?: "paper" | "night";
+  gain?: number;
+}) {
   const night = tone === "night";
   const waveInk = night ? "255,255,255" : "26,24,21";
   const liveInk = night ? "255,255,255" : "181,224,46";
-  const aScale = night ? 2.2 : 1;
+  const aScale = (night ? 2.2 : 1) * gain;
   const ref = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -101,10 +114,10 @@ export function SignalField({ className = "", tone = "paper" }: { className?: st
         const w = WAVES[p.band];
         const fade = Math.sin((age / p.max) * Math.PI); // in → out
         const y = crestY(w, p.x, t) - CELL / 2;
-        ctx.fillStyle = `rgba(${liveInk},${(night ? 0.3 : 0.34) + fade * 0.52})`;
+        ctx.fillStyle = `rgba(${liveInk},${Math.min(1, ((night ? 0.3 : 0.34) + fade * 0.52) * Math.max(gain, 0.4))});`;
         ctx.fillRect(p.x, y, CELL - 2, CELL - 2);
         // small tail
-        ctx.fillStyle = `rgba(${liveInk},${0.1 + fade * 0.18})`;
+        ctx.fillStyle = `rgba(${liveInk},${Math.min(1, (0.1 + fade * 0.18) * Math.max(gain, 0.4))});`;
         ctx.fillRect(p.x - CELL, y + 1, CELL - 3, CELL - 4);
         p.x += (p.v * 16) / 1000;
       }

@@ -62,6 +62,35 @@ const AGENT_TOOLS: Tool[] = [
   { name: "MCP", glyph: "route" },
 ];
 
+/* 05 — the Defend preview surfaces (chantier 193-e). The reference carries a
+   fifth category for its Defend product; ours is honest about what Defend is
+   today — a designed capability, previewed on /defend, built after the core
+   attack loop. The chips name the surfaces, the rows say what each would do. */
+const DEFEND_TOOLS: Tool[] = [
+  { name: "Monitor mode", glyph: "probe" },
+  { name: "Defend mode", glyph: "hex" },
+  { name: "Canary routes", glyph: "route" },
+  { name: "Session wall", glyph: "window" },
+];
+
+const DEFEND_ROWS = [
+  {
+    n: "01",
+    title: "Watch first, then defend",
+    text: "Monitor mode reads the traffic and holds every action; Defend mode is the same harness with the guardrails armed. The switch is designed to be yours — one toggle, one rollback, nothing between you and the off switch.",
+  },
+  {
+    n: "02",
+    title: "The decoys that answer probes",
+    text: "Canary routes are designed to answer an attacker's probe with a plausible lie — while the session is fingerprinted, tagged and rate-limited behind the scenes. Real users never meet them; scanners never forget them.",
+  },
+  {
+    n: "03",
+    title: "Sessions, ranked and replayable",
+    text: "Every session the wall sees is a row: live, decoyed or refused — the same replay grammar as the attack findings, pointed the other way. The proof standard does not change because the direction did.",
+  },
+];
+
 /* ---------------------------------------------------------------- content -- */
 
 const CODE_FEATURES = [
@@ -357,6 +386,34 @@ export default function IntegrationsPage() {
           <CategoryLink href="/products/agents" label="Agents & integrations" note="the delivery layer, in depth" />
         </div>
       </section>
+
+      <PixelBand size="page" brick="var(--color-paper)" ground="var(--color-night)" />
+
+      {/* 05 — DEFEND, PREVIEW (chantier 193-e) — the fifth category the
+          reference carries. Ours says plainly what Defend is: designed,
+          previewed on /defend, built after the core attack loop ships. */}
+      <section className="night bg-night bg-dots-night">
+        <div className="container-h py-section">
+          <SectionHead
+            night
+            kicker="05 — Defend, preview"
+            title="The same harness,"
+            accent="pointed the other way."
+            sub="Defend is the attack loop worn as armor: monitor mode that watches, canary routes that answer probes with lies, a session wall that replays what it refused. The preview below is the design — the capability ships after the core attack loop does."
+          />
+          <ToolRow tools={DEFEND_TOOLS} night />
+          <div className="max-w-3xl hairline-t">
+            {DEFEND_ROWS.map((r) => (
+              <div key={r.n} className="hairline-b">
+                <FeatureRow n={r.n} title={r.title} text={r.text} night />
+              </div>
+            ))}
+          </div>
+          <CategoryLink href="/defend" label="The Defend preview" note="the capability page, with the console as designed" night />
+        </div>
+      </section>
+
+      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper)" />
 
       <HonestyNote text="Every surface on this page is being built for pilot cohort 01 — early 2027. Nothing here is a live integration, and we don't claim it is." />
 

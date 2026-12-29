@@ -4,6 +4,7 @@ import { FaqBlock, ClosingCta } from "@/components/page";
 import { Reveal } from "@/components/reveal";
 import { Btn, Chip } from "@/components/ui";
 import { ScatterField } from "@/components/fx/scatter-field";
+import { AccessLog } from "@/components/mocks/access-log";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -239,6 +240,31 @@ export default function Security() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ---------- spot every probe — the access log, from the target side
+            (chantier 193-a) — the module that SHOWS what the FAQ tells ---------- */}
+      <section id="logs" className="bg-paper hairline-b scroll-mt-[90px]">
+        <div className="container-h py-section">
+          <Reveal className="max-w-3xl mb-10">
+            <p className="kicker mb-5">Auditable by construction</p>
+            <h2 className="display-2">
+              Spot every probe
+              <br />
+              <span className="muted">in your own logs.</span>
+            </h2>
+            <p className="mt-5 text-body muted-2 max-w-2xl">
+              You should never have to take a vendor&apos;s word for what it did to your
+              estate. Every request a Harch run sends carries an{" "}
+              <span className="font-mono text-[0.875rem] text-ink">x-harch-request-id</span> header and
+              originates from published, fixed addresses — so a spike in your logs is a
+              fact you can grep, not a mystery you have to ask us about.
+            </p>
+          </Reveal>
+          <Reveal delay={100}>
+            <AccessLog />
+          </Reveal>
         </div>
       </section>
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Btn, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
+import { SignalField } from "@/components/fx/signal-field";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -231,6 +232,48 @@ export default function About() {
               ))}
             </div>
           </Reveal>
+        </div>
+      </section>
+
+      {/* ---------- the standard, drawn (chantier 193-d) — the reference's
+            dot-matrix wave band, our engine: SignalField as a strip BELOW the
+            claim, never behind it. First mount washed the CTAs (the crest
+            cells stack near-opaque on a short host — measured rgb(170,170,171));
+            the strip + gain 0.55 keeps the text on solid night and the field
+            a dither. ---------- */}
+      <section className="night bg-night hairline-b">
+        <div className="container-h pt-16 lg:pt-24 pb-2">
+          <Reveal>
+            <p className="kicker kicker-acid mb-6">The standard, in one line</p>
+          </Reveal>
+          <Reveal delay={80}>
+            <h2 className="display-2 text-cream">
+              Understand the path.
+              <br />
+              <span className="text-cream-3">Verify the fix.</span>
+            </h2>
+          </Reveal>
+          <Reveal delay={160}>
+            <p className="mt-6 text-body text-cream-2 leading-relaxed max-w-xl">
+              Every capability Harch builds answers the same two questions: can an
+              attacker actually get in — and does the fix actually hold. Everything
+              else is reporting.
+            </p>
+          </Reveal>
+          <Reveal delay={220}>
+            <div className="mt-9 flex flex-wrap gap-4">
+              <Btn href="/demo" dots>Book the walkthrough</Btn>
+              <Btn href="/blog#standard" variant="ghost">Read the standard</Btn>
+            </div>
+          </Reveal>
+        </div>
+        {/* the field strip — the wave drawn under the claim, in the
+            reference's composition (text above, diagram below) */}
+        <div className="relative h-[240px] lg:h-[300px] mt-10">
+          <SignalField tone="night" gain={0.55} />
+          <p className="container-h relative z-[2] pt-5 font-mono text-[0.625rem] tracking-[0.12em] uppercase text-cream-3/70">
+            The living field — each cell a signal, the crests the paths they travel (illustrative)
+          </p>
         </div>
       </section>
 

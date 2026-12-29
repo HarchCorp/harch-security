@@ -11,6 +11,7 @@ import { HeroPair, Chip } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { EstateMap } from "@/components/mocks/estate-map";
 import { AttackPath } from "@/components/mocks/attack-path";
+import { SessionForm } from "@/components/demo/session-form";
 import { Corners } from "@/components/fx/corners";
 import { PixelBand } from "@/components/fx/pixel-band";
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
@@ -367,6 +368,41 @@ export default function EnterprisePage() {
       </section>
 
       <HonestyNote text="No certifications appendix and no named-logo wall today — when Harch holds either, you will read it here the same day." />
+
+      {/* E — talk to the founder (chantier 193-b). The reference's "Talk to
+          the team" grammar — centered display, the four subject chips, the
+          form card — in Harch's voice: the person writing the harness answers
+          the questions about it. Same SessionForm as /demo, topic "pilot". */}
+      <section id="talk" className="bg-dots-paper-dense hairline-b scroll-mt-[90px] relative overflow-hidden">
+        <div className="container-h py-section relative">
+          <Reveal className="max-w-3xl mx-auto text-center mb-10">
+            <p className="kicker mb-5">No sales layer</p>
+            <h2 className="display-2">
+              Talk to the founder
+              <br />
+              <span className="muted">that builds Harch.</span>
+            </h2>
+            <p className="mt-5 text-body muted-2 max-w-2xl mx-auto">
+              Estate engagements are scoped by the person writing the harness — the
+              conversation is with him, not a qualification gauntlet. Tell us where the
+              estate hurts; the reply maps what a pilot would look at first.
+            </p>
+          </Reveal>
+          <Reveal delay={100} className="max-w-2xl mx-auto">
+            <SessionForm
+              topic="pilot"
+              interestAreas={["Cloud exposure", "Web & API pentest", "Identity paths", "Sensitive data"]}
+              submitLabel="Send it to the founder"
+              targetLabel="The account, app or cloud the pilot should look at first"
+            />
+          </Reveal>
+          <Reveal delay={160}>
+            <p className="mt-5 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3 text-center">
+              Read-only connection · scope in writing before the first probe · the founder replies himself
+            </p>
+          </Reveal>
+        </div>
+      </section>
 
       <EntFaq items={FAQ} />
 

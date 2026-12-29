@@ -306,7 +306,7 @@ export default function ComparePage() {
         title="Four ways to test"
         titleAccent="your security."
         sub="The scheduled pentest, the bug bounty, the scanner, the continuous machine — each buys a different kind of truth. This page is the honest grammar for choosing between them. Ask it of us, too."
-        ctas={<HeroPair primary="Request access" secondary="Read the choosing guide" secondaryHref="/resources/choosing-an-ai-pentesting-platform" />}
+        ctas={<HeroPair primary="Request access" secondary="See the comparison" secondaryHref="#table" />}
         status={{ tone: "neutral", label: "No invented numbers", note: "structures and tendencies, not market statistics" }}
       />
 
@@ -327,8 +327,9 @@ export default function ComparePage() {
         </div>
       </section>
 
-      {/* B — the matrix */}
-      <section className="bg-paper-2 hairline-b">
+      {/* B — the matrix (chantier 193-f: the #table anchor, the same CTA
+          target the reference's hero names) */}
+      <section id="table" className="bg-paper-2 hairline-b scroll-mt-[90px]">
         <div className="container-h py-section">
           <SectionHead
             kicker="Side by side"

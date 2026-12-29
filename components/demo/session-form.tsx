@@ -3,7 +3,11 @@
 /* SessionForm (chantier 144) — the demo page's own request card. The same
    defensive contract as the contact form (honeypot + time-trap, the
    /api/lead route, honest storage note), compacted to the one question a
-   walkthrough actually needs: who, where, and what we should look at. */
+   walkthrough actually needs: who, where, and what we should look at.
+   Chantier 193-b — two optional props so the enterprise page can mount the
+   same card as its "Talk to the founder" block: a payload topic (the API's
+   allow-list) and an optional single-select chip row of interest areas that
+   prefixes the message — no API change, no second form component. */
 
 import { useRef, useState, type FormEvent } from "react";
 import { SITE } from "@/lib/site";
@@ -13,11 +17,22 @@ const inputCls =
 
 const labelCls = "block kicker mb-2.5";
 
-export function SessionForm() {
+export function SessionForm({
+  topic = "demo",
+  interestAreas,
+  submitLabel = "Book the walkthrough",
+  targetLabel = "The app the walkthrough should look at",
+}: {
+  topic?: "pilot" | "demo" | "incident" | "partner" | "question";
+  interestAreas?: string[];
+  submitLabel?: string;
+  targetLabel?: string;
+} = {}) {
   const startedAt = useRef(Date.now());
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [result, setResult] = useState<{ reference: string; note: string } | null>(null);
   const [error, setError] = useState("");
+  const [area, setArea] = useState("");
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -26,13 +41,14 @@ export function SessionForm() {
     const form = new FormData(e.currentTarget);
     const target = String(form.get("target") ?? "").trim();
     const message = String(form.get("message") ?? "").trim();
+    const withArea = area ? `Area: ${area}\n${message}` : message;
     const payload = {
       name: form.get("name"),
       email: form.get("email"),
       company: form.get("company"),
-      topic: "demo",
+      topic,
       size: "unknown",
-      message: target ? `Target: ${target}\n${message}` : message,
+      message: target ? `Target: ${target}\n${withArea}` : withArea,
       website: form.get("website"), // honeypot
       elapsed_ms: Date.now() - startedAt.current,
     };
@@ -79,6 +95,31 @@ export function SessionForm() {
 
   return (
     <form onSubmit={onSubmit} className="night panel p-6 lg:p-9" noValidate={false}>
+      {interestAreas && interestAreas.length > 0 && (
+        <fieldset className="mb-6 -mt-1">
+          <legend className={labelCls}>Where should the conversation start?</legend>
+          <div className="flex flex-wrap gap-2">
+            {interestAreas.map((a) => {
+              const on = area === a;
+              return (
+                <button
+                  key={a}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => setArea(on ? "" : a)}
+                  className={`font-mono text-[0.6875rem] tracking-[0.06em] rounded-[2px] border px-3 py-2 transition-colors ${
+                    on
+                      ? "border-acid-night bg-acid-night/10 text-acid-night"
+                      : "border-nline-2 bg-night text-cream-2 hover:border-cream-3"
+                  }`}
+                >
+                  {a}
+                </button>
+              );
+            })}
+          </div>
+        </fieldset>
+      )}
       <div className="grid sm:grid-cols-2 gap-5">
         <div>
           <label htmlFor="d-name" className={labelCls}>Name *</label>
@@ -93,7 +134,7 @@ export function SessionForm() {
           <input id="d-company" name="company" maxLength={200} className={inputCls} autoComplete="organization" />
         </div>
         <div className="sm:col-span-2">
-          <label htmlFor="d-target" className={labelCls}>The app the walkthrough should look at</label>
+          <label htmlFor="d-target" className={labelCls}>{targetLabel}</label>
           <input
             id="d-target"
             name="target"
@@ -127,7 +168,7 @@ export function SessionForm() {
 
       <div className="mt-6 flex flex-wrap items-center gap-4">
         <button type="submit" disabled={state === "sending"} className="btn btn-primary group/mega">
-          {state === "sending" ? "Sending…" : "Book the walkthrough"}
+          {state === "sending" ? "Sending…" : submitLabel}
           <span className="btn-arrow" aria-hidden="true">→</span>
         </button>
         <p className="font-mono text-[0.5625rem] tracking-[0.1em] uppercase leading-relaxed text-cream-3 max-w-[16rem]">

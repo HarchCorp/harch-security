@@ -16,6 +16,24 @@ const GUIDE_GLYPH: Record<string, GlyphName> = {
   "source-code-assisted-pentest": "git",
 };
 
+/* the two shelves the guides sit on (chantier 193-c) — the reference's
+   numbered category grammar, our titles. The group maps slugs so the data
+   model stays untouched. */
+const GROUPS: { n: string; title: string; sub: string; slugs: string[] }[] = [
+  {
+    n: "01",
+    title: "The methods",
+    sub: "how authorized offense is planned, proven and retested",
+    slugs: ["ai-penetration-testing", "continuous-penetration-testing", "source-code-assisted-pentest"],
+  },
+  {
+    n: "02",
+    title: "Cloud and buying",
+    sub: "the estate as an attack graph — and how to evaluate any vendor, us included",
+    slugs: ["cloud-attack-path-analysis", "choosing-an-ai-pentesting-platform"],
+  },
+];
+
 export const metadata: Metadata = {
   title: "Field guides",
   description:
@@ -96,50 +114,84 @@ export default function GuidesIndex() {
       {/* ---------- the gap band ---------- */}
       <div className="bg-paper-2 hairline-b h-[clamp(3rem,6vw,5.5rem)]" aria-hidden="true" />
 
-      {/* ---------- the TOC rows ---------- */}
+      {/* ---------- the TOC rows, shelved by category ---------- */}
       <section className="bg-paper">
         <div className="container-h pt-2 pb-20 lg:pb-24">
-          <div className="flex flex-col gap-5">
-            {GUIDES.map((g, i) => (
-              <Reveal key={g.slug} delay={i * 70}>
-                <Link href={`/resources/${g.slug}`} className="manual-row group no-underline">
-                  <span className="m-num">{pad2(i + 1)}</span>
-                  <span className="min-w-0">
-                    <span className="font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-ink mb-3 flex items-center gap-2">
-                      <Glyph name={GUIDE_GLYPH[g.slug] ?? "map"} size={13} className="text-acid-2 shrink-0" />
-                      Field guide
-                      <span aria-hidden="true" className="text-ink-3">/</span>
-                      <span className="text-[#52525b]">{categoryTail(g.category)}</span>
-                    </span>
-                    <span className="block font-display text-[1.375rem] leading-[1.25] text-ink group-hover:underline underline-offset-4 decoration-1">
-                      {g.title}
-                    </span>
-                    <span className="block mt-3 font-mono text-[0.625rem] tracking-[0.12em] uppercase text-ink-3">
-                      {structureStats(g)}
-                    </span>
-                  </span>
-                  <span className="flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.14em] uppercase text-[#52525b] font-medium">
-                    Open
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                  </span>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-
-          <Reveal delay={200} className="mt-14 hairline-t pt-10">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-              <div className="max-w-xl">
-                <p className="kicker mb-3">Where Harch fits</p>
-                <p className="text-body muted-2">
-                  The guides describe the methods. The platform pages describe how we are building
-                  them into autonomous agents — and the status page states what exists today.
+          {/* the shelf heads + rows, in the reference's numbered-section grammar */}
+          {GROUPS.map((grp) => (
+            <div key={grp.n} className="mt-10 first:mt-0">
+              <Reveal className="hairline-t pt-8 mb-6 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <p className="font-mono text-[0.6875rem] tracking-[0.14em] uppercase text-ink-3">
+                  <span aria-hidden="true" className="text-acid-2">■ </span>
+                  {grp.n} /
                 </p>
+                <h2 className="font-display text-[1.75rem] leading-none text-ink">{grp.title}</h2>
+                <p className="text-small muted-2">— {grp.sub}</p>
+              </Reveal>
+              <div className="flex flex-col gap-5">
+                {grp.slugs.map((slug) => {
+                  const gi = GUIDES.findIndex((g) => g.slug === slug);
+                  if (gi < 0) return null;
+                  const g = GUIDES[gi];
+                  return (
+                    <Reveal key={g.slug} delay={gi * 70}>
+                      <Link href={`/resources/${g.slug}`} className="manual-row group no-underline">
+                        <span className="m-num">{pad2(gi + 1)}</span>
+                        <span className="min-w-0">
+                          <span className="font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-ink mb-3 flex items-center gap-2">
+                            <Glyph name={GUIDE_GLYPH[g.slug] ?? "map"} size={13} className="text-acid-2 shrink-0" />
+                            Field guide
+                            <span aria-hidden="true" className="text-ink-3">/</span>
+                            <span className="text-[#52525b]">{categoryTail(g.category)}</span>
+                          </span>
+                          <span className="block font-display text-[1.375rem] leading-[1.25] text-ink group-hover:underline underline-offset-4 decoration-1">
+                            {g.title}
+                          </span>
+                          <span className="block mt-3 font-mono text-[0.625rem] tracking-[0.12em] uppercase text-ink-3">
+                            {structureStats(g)}
+                          </span>
+                        </span>
+                        <span className="flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.14em] uppercase text-[#52525b] font-medium">
+                          Open
+                          <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                        </span>
+                      </Link>
+                    </Reveal>
+                  );
+                })}
               </div>
-              <div className="flex gap-3 shrink-0">
-                <Btn href="/products" variant="ghost">The platform</Btn>
-                <Btn href="/security" variant="ghost">Status</Btn>
-              </div>
+            </div>
+          ))}
+
+          {/* where Harch fits (chantier 193-c) — the reference's three
+              product cards instead of two ghost buttons */}
+          <Reveal delay={120} className="mt-16 hairline-t pt-10">
+            <div className="max-w-xl mb-8">
+              <p className="kicker mb-3">Where Harch fits</p>
+              <p className="text-body muted-2">
+                The guides describe the methods. The platform pages describe how we are
+                building them into autonomous agents — and the status page states what
+                exists today.
+              </p>
+            </div>
+            <div className="grid sm:grid-cols-3 gap-5">
+              {[
+                { kicker: "PRODUCT", title: "Web app pentesting", line: "the flagship loop, on a target you name", href: "/products/web-app-pentesting" },
+                { kicker: "PRODUCT", title: "Cloud security", line: "the estate graph, read-only, one policy line at a time", href: "/products/cloud-security" },
+                { kicker: "PRODUCT", title: "Continuous PR review", line: "the merge gate that replays its own proof", href: "/products/pr-review" },
+              ].map((c) => (
+                <Link key={c.href} href={c.href} className="panel p-6 no-underline h-full flex flex-col gap-3 transition-colors hover:border-ink">
+                  <p className="font-mono text-[0.5625rem] tracking-[0.16em] uppercase text-ink-3">{c.kicker}</p>
+                  <p className="font-display text-[1.125rem] text-ink">{c.title}</p>
+                  <p className="text-small muted-2 leading-relaxed">{c.line}</p>
+                  <p className="mt-auto pt-2 font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-[#52525b] font-medium inline-flex items-center gap-2">
+                    Open <ArrowRight className="w-3.5 h-3.5" />
+                  </p>
+                </Link>
+              ))}
+            </div>
+            <div className="mt-8">
+              <Btn href="/security" variant="ghost">Platform status — what exists today</Btn>
             </div>
           </Reveal>
         </div>
