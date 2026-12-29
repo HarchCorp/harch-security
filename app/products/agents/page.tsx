@@ -13,6 +13,8 @@ import { HeroPair, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { McpOrbit } from "@/components/mocks/mcp-orbit";
 import { AgentIde } from "@/components/mocks/agent-ide";
+import { SlackMention } from "@/components/mocks/slack-mention";
+import { ThreeCommands } from "@/components/mocks/three-commands";
 import { PixelBand } from "@/components/fx/pixel-band";
 import choosingAnAiPentestVendor from "@/lib/content/articles/choosing-an-ai-pentesting-platform";
 import continuousPentesting from "@/lib/content/articles/continuous-penetration-testing";
@@ -64,6 +66,13 @@ const SURFACES = [
     text: "Filed as tickets with the proof attached, routed to the owning team — status synced both ways.",
   },
 ];
+
+/* the ticket row — the reference's "or file it as a ticket", our honest take:
+   the same finding object lands wherever your team already triages */
+const TICKET = {
+  title: "Or file it as a ticket.",
+  text: "The same object, landed where your team already triages: the ticket carries the finding, the severity, the replay and the suggested diff — and the status syncs both ways. No one has to learn a new surface to act on a finding.",
+};
 
 const TEASERS: { href: string; article: ArticleData }[] = [
   { href: "/resources/choosing-an-ai-pentesting-platform", article: choosingAnAiPentestVendor },
@@ -157,6 +166,34 @@ export default function AgentsPage() {
           />
           <McpOrbit className="mb-14" />
           <FeatureGrid items={SURFACES} />
+
+          {/* one mention, a straight answer — the reference's Slack band,
+              our honest voice (chantier 190) */}
+          <div className="mt-16 grid lg:grid-cols-[1fr_1.1fr] gap-10 items-center">
+            <Reveal>
+              <h3 className="font-display font-medium text-[1.5rem] leading-tight text-ink">
+                One mention,
+                <br />
+                a straight answer.
+              </h3>
+              <p className="mt-3 text-body muted-2 max-w-md">
+                In the channel where your team already asks questions, the answer arrives as the finding
+                itself — severity, proof, origin line — not a link to a dashboard you have to log into.
+                Ask it to explain a finding and it answers with the replay.
+              </p>
+            </Reveal>
+            <Reveal delay={140}>
+              <SlackMention />
+            </Reveal>
+          </div>
+
+          {/* or file it as a ticket */}
+          <Reveal delay={180} className="mt-16">
+            <div className="border border-hairline bg-paper rounded-[3px] px-5 py-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <p className="font-display text-[1.0625rem] text-ink">{TICKET.title}</p>
+              <p className="text-small muted-2 max-w-2xl flex-1 min-w-[16rem]">{TICKET.text}</p>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -219,7 +256,25 @@ export default function AgentsPage() {
         </div>
       </section>
 
-      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper-2)" />
+      <PixelBand size="page" brick="var(--color-night)" ground="var(--color-paper)" />
+
+      {/* D — how it starts: three commands, then ask your agent (the
+           reference's shortest onboarding, ours marked as designed) */}
+      <section className="bg-paper hairline-b">
+        <div className="container-h py-section">
+          <div className="grid lg:grid-cols-[1fr_1.2fr] gap-10 items-start">
+            <SectionHead
+              kicker="How it starts"
+              title="Three commands,"
+              accent="then ask your agent."
+              sub="The last mile is designed to be the smallest step on the platform: one binary, one connection, one line in the agent you already use. When the delivery layer ships, this is the whole ceremony — no dashboard to configure first."
+            />
+            <Reveal delay={140}>
+              <ThreeCommands />
+            </Reveal>
+          </div>
+        </div>
+      </section>
 
       <CrossLinker current="/products/agents" />
 

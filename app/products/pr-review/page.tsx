@@ -14,6 +14,7 @@ import { HeroPair, Chip, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { PrReview } from "@/components/mocks/pr-review";
 import { PrPage } from "@/components/mocks/pr-page";
+import { AfterComment } from "@/components/mocks/after-comment";
 import { Terminal } from "@/components/mocks/terminal";
 import { PixelBand } from "@/components/fx/pixel-band";
 import continuousPentesting from "@/lib/content/articles/continuous-penetration-testing";
@@ -271,7 +272,25 @@ export default function CodeReviewPage() {
         </div>
       </section>
 
-      <PixelBand size="page" brick="var(--color-paper-2)" ground="var(--color-night)" />
+      {/* B2 — after the comment: the thread that closes it (the reference's
+           "inside the product, after the comment", our honest beats) */}
+      <section className="bg-paper hairline-b">
+        <div className="container-h py-section">
+          <div className="grid lg:grid-cols-[1fr_1.2fr] gap-10 items-center">
+            <SectionHead
+              kicker="After the comment"
+              title="The comment is"
+              accent="where it starts, not ends."
+              sub="Most bots stop at the comment and leave the archaeology to you. The review is designed to walk the whole thread: the why on the line, the fix your engineer pushes, the replay that closes the finding — and the merge that opens on a 403."
+            />
+            <Reveal delay={140}>
+              <AfterComment />
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <PixelBand size="page" brick="var(--color-paper)" ground="var(--color-night)" />
 
       {/* C — dependencies, planned */}
       <section className="night bg-night bg-grid-night hairline-b-0">

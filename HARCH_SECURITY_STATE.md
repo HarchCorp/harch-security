@@ -1,5 +1,48 @@
 # HARCH_SECURITY_STATE.md
 
+## Status — 2026-12-29: CHANTIER 190 — LES SIX PAGES PRODUIT AU NIVEAU DE LA RÉFÉRENCE
+
+**Mandat** : « go continue working more and more till you did every page
+perfectly » — la suite directe du 189 (les quatre pages nommées), la même
+méthode étendue aux six pages produit restantes.
+
+**Le scan, étendu** : les captures DOM r129 (profile.json par page — sections,
+keyframes, tabs, accordions, sticky, SMIL) minées pour les six pages ;
+l'Excel A→Z porte maintenant 7 feuilles (Méthode · Scan Trident 68 lignes ·
+Scan Harch · Mapping 1-1 · Spécif. animations · Plan 189 · **Plan 190**).
+
+**Sept modules neufs, un par page + le band agents** (components/mocks/,
+partition du score, IO-gated, reduced-motion gardé) :
+- **ModeSwitch** (/products/web-app-pentesting) — les deux modes en UN tab :
+  encre glissante mesurée (RO + 0,24s --ease-harch), commande retapée par
+  tab, fenêtre run/trace qui suit. CrossLinker monté, FAQ 4→6 ;
+- **SlackMention** (/products/agents) — one mention, a straight answer :
+  le beat de frappe 0,9s UNE fois, la réponse F-001/F-002 proof ✓ ;
+- **ThreeCommands** (/products/agents) — le terminal MCP : 3 commandes,
+  copy-to-clipboard, « then ask your agent » typée. + rangée ticket,
+  + section « How it starts » ;
+- **SigninReplay** (/products/black-box-pentest) — signs in / walks / proves
+  en 3 fenêtres ; la marche du milieu s'encre pas à pas (340ms, une fois) ;
+- **RepoRoom** (/products/white-box-pentest) — arbre + code + le finding sur
+  SA ligne ; « walked — nothing filed » est un état de première classe ;
+- **RoleToFix** (/products/cloud-security) — l'accordéon details qui marche
+  une course concrète : rôle read-only → route 01 → cut mergé → retest ;
+- **AfterComment** (/products/pr-review) — 3 beats sur tabs nuit (comment /
+  fix / recheck), la 403 pulse une fois, le merge s'ouvre sur la preuve.
+
+**La correction prise en vol** : la barre de tabs d'AfterComment était SANS
+fond nuit — le tab actif blanc illisible sur la page claire. VLM l'a vu,
+DOM l'a confirmé, une ligne l'a fermé. Deuxième ronde : DEFECTS none.
+
+**QA** : tsc 0 · build 56/56 · 12 captures (6 pages × 1440/390) : 0 erreur
+console, 0 px de débordement · ronde VLM 7 modules — 1 vrai défaut corrigé,
+les autres findings réfutés au DOM (mesurer avant de changer) · le piège du
+serveur orphelin (leçon 180) retombé une fois et refermé par le vrai PID.
+
+**Dette** : aucune nouvelle. Prochain chantier naturel : la famille
+/solutions (index + 9 pages) puis les pages de support (/attack, /compare,
+/how-it-works, /enterprise) au même niveau.
+
 ## Status — 2026-12-29: CHANTIER 188 — LA PASSÉ AU CINÉMA (Motion, la partition)
 
 **Mandat** : « anime plus, plus interactif, plus de modules UX — mais

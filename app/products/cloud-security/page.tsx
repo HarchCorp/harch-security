@@ -15,6 +15,7 @@ import { Reveal } from "@/components/reveal";
 import { CloudGraph } from "@/components/mocks/cloud-graph";
 import { AttackPath } from "@/components/mocks/attack-path";
 import { ScannersOneList } from "@/components/mocks/scanners-one-list";
+import { RoleToFix } from "@/components/mocks/role-to-fix";
 import { Terminal } from "@/components/mocks/terminal";
 import { PixelBand } from "@/components/fx/pixel-band";
 import cloudAttackPaths from "@/lib/content/articles/cloud-attack-path-analysis";
@@ -242,6 +243,15 @@ export default function CloudPage() {
                 <FeatureRow n={s.n} title={s.title} text={s.text} />
               </div>
             ))}
+          </div>
+
+          {/* one run, walked — the reference's accordion grammar carrying a
+              concrete Meridian run beside the general mechanics (190) */}
+          <div className="mt-12 max-w-4xl">
+            <Reveal>
+              <p className="kicker mb-4">One run, walked</p>
+              <RoleToFix />
+            </Reveal>
           </div>
         </div>
       </section>
