@@ -433,8 +433,19 @@ export function RunsSection() {
   const walk = useScrollSteps(trackRef, STEPS.length);
 
   /* below lg the time-based engine drives the accordion; at lg+ the
-     scroll-linked walk owns the active step */
-  const active = typeof window !== "undefined" && window.innerWidth >= 1024 ? walk.index : step;
+     scroll-linked walk owns the active step. chantier 188: the
+     breakpoint is read from matchMedia inside an effect — reading
+     window at render was a hydration coin-flip (server renders mobile,
+     desktop hydrates). */
+  const [isDesktop, setIsDesktop] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const apply = () => setIsDesktop(mq.matches);
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, []);
+  const active = isDesktop ? walk.index : step;
 
   return (
     <section className="bg-paper-2 hairline-b bg-dots-paper">

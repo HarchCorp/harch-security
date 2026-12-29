@@ -1,27 +1,35 @@
 "use client";
 
 /* The chrome: announcement ticker, mega-menu navigation, mobile drawer.
-   The reference's own grammar, carried exactly: TWO triggers (Platform,
-   Solutions) that open TWO DIFFERENT panels — Platform is two columns
-   (Attack, More) with a "Platform overview" footer; Solutions is two
-   columns (By need, By company with its Industries row) plus the
-   sample-report context card and the "All solutions / Partner program"
-   footer. Each panel centers under its trigger, clamped inside the
-   container — never a wall, never a spill. Research is a page of its
-   own, no dropdown. Hover intent (80ms), graceful close (150ms), full
-   keyboard support (Esc, focus). On mobile the drawer is the
+   Chantier 188 — the cinema pass: the two triggers (Platform,
+   Solutions) now share ONE stage, dead-center of the container — every
+   menu departs from and arrives at the same address, and the stage's
+   height morphs between scenes (layout spring, from the score). Behind
+   the open stage rides the thin frost: 3px of blur under a 12% ink
+   veil (globals §8). The three doors carry one hairline of ink that
+   glides between them (layoutId + spring), perfectly centered under
+   whichever label owns the pointer or the route. Research is a page of
+   its own, no dropdown. Hover intent (80ms), graceful close (150ms),
+   full keyboard support (Esc, focus). On mobile the drawer is the
    reference's sheet: grouped accordions, one open at a time, Research
-   a plain link. */
+   a plain link — its rows now stagger in behind the slide (the score). */
 
 import { Fragment, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
 import { NAV } from "@/lib/site";
 import { Lockup, ArrowRight } from "@/components/ui";
 import { Corners } from "@/components/fx/corners";
 import { Scramble } from "@/components/fx/scramble";
 import { NavArt, type NavArtName } from "@/components/fx/nav-art";
 import { PixelField } from "@/components/fx/pixel-field";
+import {
+  DUR, EASE, SPRING,
+  drawerItem, drawerList,
+  megaColumn, megaFooter, megaScene,
+} from "@/components/motion/score";
+import { Magnetic } from "@/components/fx/magnetic";
 
 /* ------------------------------------------------------------- ticker -- */
 
@@ -155,6 +163,7 @@ export function Navbar() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState<"Platform" | "Solutions" | null>(null);
+  const [inkFor, setInkFor] = useState<string | null>(null);
   const [tone, setTone] = useState<"day" | "night">("day");
   const [scrolled, setScrolled] = useState(false);
   const [panelLeft, setPanelLeft] = useState<number>(0);
@@ -162,7 +171,6 @@ export function Navbar() {
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const headerRef = useRef<HTMLElement | null>(null);
   const barRef = useRef<HTMLDivElement | null>(null);
-  const triggerRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
 
   useEffect(() => {
     setMobileOpen(false);
@@ -255,24 +263,21 @@ export function Navbar() {
     return () => document.removeEventListener("keydown", onKey);
   }, [mobileOpen]);
 
-  /* the panel centers under its trigger, clamped inside the container —
-     the reference's anchoring, measured live so it can never spill */
-  const place = (label: string) => {
-    const trig = triggerRefs.current[label];
+  /* chantier 188 — the stage no longer chases its trigger: it lives at
+     ONE address, dead-center of the container, so Platform and
+     Solutions depart from and arrive at the same place — the rational
+     stage. Measured live so it can never spill. */
+  const placeCentered = () => {
     const bar = barRef.current;
-    if (!trig || !bar) return;
-    const tr = trig.getBoundingClientRect();
-    const br = bar.getBoundingClientRect();
-    const cx = tr.left + tr.width / 2 - br.left;
-    const w = 900;
-    const maxLeft = Math.max(0, br.width - w);
-    setPanelLeft(Math.min(Math.max(cx - w / 2, 0), maxLeft));
+    if (!bar) return;
+    const w = Math.min(900, bar.clientWidth);
+    setPanelLeft(Math.max(0, (bar.clientWidth - w) / 2));
   };
 
   const open = (label: string) => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
     openTimer.current = setTimeout(() => {
-      place(label);
+      placeCentered();
       setOpenMenu(label);
     }, 80);
   };
@@ -284,13 +289,19 @@ export function Navbar() {
   /* while a panel is open, a resize re-clamps it in place */
   useEffect(() => {
     if (!openMenu) return;
-    const onResize = () => place(openMenu);
+    const onResize = () => placeCentered();
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, [openMenu]);
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
+
+  /* the ink's address: the hovered door wins while the pointer is in
+     the bar, the active route holds it otherwise — one element, one
+     spring, always centered under its owner */
+  const activeLabel = NAV.find((g) => isActive(g.href))?.label ?? null;
+  const inkTarget = inkFor ?? activeLabel;
 
   return (
     <>
@@ -317,19 +328,24 @@ export function Navbar() {
           {/* desktop nav — Platform and Solutions each open THEIR panel;
               Research is a page of its own */}
           <nav aria-label="Primary" className="hidden lg:block">
-            <ul className="flex items-center gap-1">
+            <ul
+              className="flex items-center gap-1"
+              onMouseLeave={() => setInkFor(null)}
+            >
               {NAV.map((group) => {
                 const hasMenu = group.label === "Platform" || group.label === "Solutions";
                 return (
                   <li
                     key={group.label}
                     className="relative"
-                    onMouseEnter={() => hasMenu && open(group.label)}
+                    onMouseEnter={() => {
+                      setInkFor(group.label);
+                      if (hasMenu) open(group.label);
+                    }}
                     onMouseLeave={scheduleClose}
                   >
                     <div className="flex items-center">
                       <Link
-                        ref={hasMenu ? (el) => { triggerRefs.current[group.label] = el; } : undefined}
                         href={group.href}
                         aria-expanded={hasMenu ? openMenu === group.label : undefined}
                         aria-haspopup={hasMenu ? "true" : undefined}
@@ -340,33 +356,42 @@ export function Navbar() {
                               setOpenMenu(null);
                             } else {
                               e.preventDefault();
-                              place(group.label);
+                              placeCentered();
                               setOpenMenu(group.label);
                             }
                           }
                         }}
-                        onFocus={() => hasMenu && open(group.label)}
-                        className={`nav-ul nav-link flex items-center gap-2 px-3.5 py-2.5 font-mono text-[0.75rem] tracking-[0.12em] uppercase transition-colors ${
+                        onFocus={() => {
+                          setInkFor(group.label);
+                          if (hasMenu) open(group.label);
+                        }}
+                        className={`nav-ul nav-link relative flex items-center gap-2 px-3.5 py-2.5 font-mono text-[0.75rem] tracking-[0.12em] uppercase transition-colors ${
                           isActive(group.href) || openMenu === group.label ? (tone === "night" ? "text-cream" : "text-ink") : tone === "night" ? "" : "text-ink-2 hover:text-ink"
                         }`}
                       >
                         {group.label}
                         {hasMenu && (
-                          <svg
-                            width="9"
-                            height="6"
-                            viewBox="0 0 9 6"
-                            fill="none"
+                          <motion.span
                             aria-hidden="true"
-                            className={`transition-transform duration-200 ${openMenu === group.label ? "rotate-180" : ""}`}
+                            className="grid"
+                            animate={{ rotate: openMenu === group.label ? 180 : 0 }}
+                            transition={SPRING.press}
                           >
-                            <path d="M1 1l3.5 3.5L8 1" stroke="currentColor" strokeWidth="1.2" />
-                          </svg>
+                            <svg width="9" height="6" viewBox="0 0 9 6" fill="none">
+                              <path d="M1 1l3.5 3.5L8 1" stroke="currentColor" strokeWidth="1.2" />
+                            </svg>
+                          </motion.span>
+                        )}
+                        {inkTarget === group.label && (
+                          <motion.span
+                            layoutId="nav-ink"
+                            className="nav-ink"
+                            transition={SPRING.ink}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                          />
                         )}
                       </Link>
-                      {isActive(group.href) && (
-                        <span className="nav-dot absolute left-3 top-1.5 h-1.5 w-1.5 rounded-full bg-acid" aria-hidden="true" />
-                      )}
                     </div>
                   </li>
                 );
@@ -383,13 +408,15 @@ export function Navbar() {
             >
               Sign in
             </Link>
-            <Link
-              href="/demo"
-              className="btn btn-primary btn-notch hidden sm:inline-flex !py-2.5 !px-4 !text-[0.75rem] group/mega"
-            >
-              <Scramble text="Request access" trigger="view" duration={420} />
-              <span className="btn-arrow" aria-hidden="true">→</span>
-            </Link>
+            <Magnetic strength={0.16} range={5} className="hidden sm:inline-flex">
+              <Link
+                href="/demo"
+                className="btn btn-primary btn-notch !py-2.5 !px-4 !text-[0.75rem] group/mega"
+              >
+                <Scramble text="Request access" trigger="view" duration={420} />
+                <span className="btn-arrow" aria-hidden="true">→</span>
+              </Link>
+            </Magnetic>
             {/* mobile toggle — the 44px touch floor */}
             <button
               className="lg:hidden flex flex-col items-center justify-center gap-[5px] w-11 h-11 -mr-2"
@@ -406,33 +433,70 @@ export function Navbar() {
             </button>
           </div>
 
-          {/* the open panel — centered under its trigger, clamped in the
-              container: never a wall, never a spill */}
-          {openMenu && (openMenu === "Platform" || openMenu === "Solutions") && (
-            <div
-              className="absolute top-full pt-2.5 z-50"
-              style={{ left: `${panelLeft}px` }}
-              onMouseEnter={() => open(openMenu)}
-              onMouseLeave={scheduleClose}
-            >
-              {openMenu === "Platform" ? <PlatformPanel /> : <SolutionsPanel />}
-            </div>
-          )}
+          {/* chantier 188 — the shared stage: ONE centered address for
+              both scenes; the frosted surface morphs its height between
+              them (layout spring), the scenes crossfade in place */}
+          <AnimatePresence>
+            {openMenu && (openMenu === "Platform" || openMenu === "Solutions") && (
+              <motion.div
+                key="mega-stage"
+                className="absolute top-full pt-2.5 z-50"
+                style={{ left: `${panelLeft}px` }}
+                initial={{ opacity: 0, y: -10, scale: 0.985 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -8, scale: 0.99, transition: { duration: DUR.move, ease: EASE.exit } }}
+                transition={{ duration: DUR.panel, ease: EASE.express }}
+                onMouseEnter={() => open(openMenu)}
+                onMouseLeave={scheduleClose}
+              >
+                <motion.div layout transition={SPRING.panel} className="mega-surface">
+                  <Corners color="var(--color-acid-2)" />
+                  <AnimatePresence mode="popLayout">
+                    <motion.div key={openMenu} variants={megaScene} initial="hidden" animate="show" exit="exit">
+                      {openMenu === "Platform" ? <PlatformPanel /> : <SolutionsPanel />}
+                    </motion.div>
+                  </AnimatePresence>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </header>
 
+      {/* chantier 188 — the thin frost behind the open stage: 3px of
+          blur under a 12% ink veil (globals §8). It dims nothing, it
+          only tells the page to step back. */}
+      <AnimatePresence>
+        {openMenu && (
+          <motion.div
+            key="nav-scrim"
+            className="nav-scrim"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: DUR.fade }}
+          />
+        )}
+      </AnimatePresence>
+
       {/* mobile drawer — outside <header> so position:fixed anchors to the
           viewport. The reference's sheet: grouped accordions, one open at
-          a time; Research is a plain link. */}
-      <div
-        className={`lg:hidden fixed inset-0 top-0 z-40 bg-paper transition-transform duration-300 ${
-          mobileOpen ? "translate-y-0" : "-translate-y-full"
-        }`}
-        style={{ transitionTimingFunction: "cubic-bezier(.32,.72,0,1)" }}
+          a time; Research is a plain link. Chantier 188: the slide reads
+          the score (scene + harch) and its rows stagger in behind it. */}
+      <motion.div
+        className="lg:hidden fixed inset-0 top-0 z-40 bg-paper"
+        initial={false}
+        animate={{ y: mobileOpen ? "0%" : "-100%" }}
+        transition={{ duration: DUR.scene, ease: EASE.harch }}
         aria-hidden={!mobileOpen}
         inert={!mobileOpen}
       >
-        <div className="container-h pt-[84px] pb-10 h-full overflow-y-auto">
+        <motion.div
+          className="container-h pt-[84px] pb-10 h-full overflow-y-auto"
+          variants={drawerList}
+          initial="hidden"
+          animate={mobileOpen ? "show" : "hidden"}
+        >
           <nav aria-label="Mobile">
             <MobileGroup
               id="mnav-platform"
@@ -473,31 +537,31 @@ export function Navbar() {
               </Link>
             </MobileGroup>
 
-            <div className="hairline-b py-4">
+            <motion.div variants={drawerItem} className="hairline-b py-4">
               <Link href="/blog" className="display-3 flex items-center justify-between text-ink">
                 The research <ArrowRight className="text-ink-3" />
               </Link>
-            </div>
-            <div className="hairline-b py-4">
+            </motion.div>
+            <motion.div variants={drawerItem} className="hairline-b py-4">
               <Link
                 href="/demo"
                 className="font-mono text-[0.75rem] font-medium tracking-[0.12em] uppercase text-ink-2 hover:text-ink transition-colors"
               >
                 Sign in →
               </Link>
-            </div>
+            </motion.div>
           </nav>
 
-          <div className="pt-6 flex flex-col gap-3">
+          <motion.div variants={drawerItem} className="pt-6 flex flex-col gap-3">
             <Link href="/demo" className="btn btn-primary justify-center">
               Request access <span className="btn-arrow" aria-hidden="true">→</span>
             </Link>
             <Link href="/blog/the-offensive-turn" className="btn btn-ghost justify-center">
               Read the letter
             </Link>
-          </div>
-        </div>
-      </div>
+          </motion.div>
+        </motion.div>
+      </motion.div>
     </>
   );
 }
@@ -507,7 +571,7 @@ export function Navbar() {
 /* a column of rows — pixel icon + label + one-line note, the 55px pitch */
 function MenuCol({ head, href, items, last = false }: { head: string; href?: string; items: Item[]; last?: boolean }) {
   return (
-    <div className={`py-2.5 min-w-0 ${last ? "" : "border-r border-hairline"}`}>
+    <motion.div variants={megaColumn} className={`py-2.5 min-w-0 ${last ? "" : "border-r border-hairline"}`}>
       {href ? (
         <Link href={href} className="px-5 pb-1.5 pt-1.5 kicker hover:underline underline-offset-4 block">
           {head} →
@@ -539,14 +603,14 @@ function MenuCol({ head, href, items, last = false }: { head: string; href?: str
           </li>
         ))}
       </ul>
-    </div>
+    </motion.div>
   );
 }
 
 /* the shared footer bar */
 function PanelFooter({ left, right }: { left: { label: string; href: string }; right?: { prefix?: string; label: string; href: string } }) {
   return (
-    <div className="flex items-center justify-between gap-4 border-t border-hairline bg-paper-2/60 px-5 py-2.5">
+    <motion.div variants={megaFooter} className="flex items-center justify-between gap-4 border-t border-hairline bg-paper-2/60 px-5 py-2.5">
       <Link
         href={left.href}
         className="kicker text-ink-2 hover:text-ink transition-colors inline-flex items-center gap-1.5 hover:underline underline-offset-4"
@@ -564,7 +628,7 @@ function PanelFooter({ left, right }: { left: { label: string; href: string }; r
           </Link>
         </span>
       )}
-    </div>
+    </motion.div>
   );
 }
 
@@ -572,11 +636,7 @@ function PanelFooter({ left, right }: { left: { label: string; href: string }; r
    the overview in the footer bar. Nothing else. */
 function PlatformPanel() {
   return (
-    <div
-      className="h-rise-sm relative border border-hairline-2 bg-paper shadow-[0_32px_64px_-20px_rgba(26,24,21,0.22)] rounded-[3px] overflow-hidden w-[900px] max-w-[calc(100vw-2.5rem)]"
-      style={{ "--d": "0ms" } as React.CSSProperties}
-    >
-      <Corners color="var(--color-acid-2)" />
+    <div>
       <div className="grid grid-cols-2">
         <MenuCol head="Attack" href="/attack" items={ATTACK_ITEMS} />
         <MenuCol head="More" items={MORE_ITEMS} last />
@@ -591,14 +651,10 @@ function PlatformPanel() {
    footer bar */
 function SolutionsPanel() {
   return (
-    <div
-      className="h-rise-sm relative border border-hairline-2 bg-paper shadow-[0_32px_64px_-20px_rgba(26,24,21,0.22)] rounded-[3px] overflow-hidden w-[900px] max-w-[calc(100vw-2.5rem)]"
-      style={{ "--d": "0ms" } as React.CSSProperties}
-    >
-      <Corners color="var(--color-acid-2)" />
+    <div>
       <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_260px]">
         <MenuCol head="By need" items={BY_NEED_ITEMS} />
-        <div className="border-r border-hairline py-2.5 min-w-0 flex flex-col">
+        <motion.div variants={megaColumn} className="border-r border-hairline py-2.5 min-w-0 flex flex-col">
           <div className="flex-1">
             <p className="px-5 pb-1.5 pt-1.5 kicker">By company</p>
             <ul>
@@ -634,7 +690,7 @@ function SolutionsPanel() {
               ))}
             </p>
           </div>
-        </div>
+        </motion.div>
         <SampleReportCard />
       </div>
       <PanelFooter left={SOLUTIONS_FOOTER.left} right={SOLUTIONS_FOOTER.right} />
@@ -648,7 +704,7 @@ function SolutionsPanel() {
 function SampleReportCard() {
   const r = SAMPLE_REPORT;
   return (
-    <div className="bg-paper-2/60 p-4 flex flex-col">
+    <motion.div variants={megaColumn} className="bg-paper-2/60 p-4 flex flex-col">
       <p className="kicker kicker-acid mb-3">{r.kicker}</p>
       <div className="relative rounded-[3px] border border-hairline bg-paper p-3 mb-3">
         <p className="font-mono text-[0.5625rem] tracking-[0.12em] uppercase text-ink-3 mb-2">Finding 001 — what it carries</p>
@@ -679,7 +735,7 @@ function SampleReportCard() {
       >
         {r.cta} <ArrowRight />
       </Link>
-    </div>
+    </motion.div>
   );
 }
 
@@ -701,7 +757,7 @@ function MobileGroup({
   children: React.ReactNode;
 }) {
   return (
-    <div className="hairline-b">
+    <motion.div variants={drawerItem} className="hairline-b">
       <button
         type="button"
         aria-expanded={open}
@@ -730,7 +786,7 @@ function MobileGroup({
           <div className="pb-3">{children}</div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
 

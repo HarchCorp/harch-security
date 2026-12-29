@@ -3,6 +3,7 @@ import "./globals.css";
 import { SITE } from "@/lib/site";
 import { Navbar, AnnouncementBar } from "@/components/nav";
 import { Footer } from "@/components/footer";
+import { MotionProvider } from "@/components/motion/provider";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -114,9 +115,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <AnnouncementBar />
-        <Navbar />
-        <main id="main">{children}</main>
-        <Footer />
+        <MotionProvider>
+          <Navbar />
+          <main id="main">{children}</main>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

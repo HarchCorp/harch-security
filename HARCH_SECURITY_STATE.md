@@ -1,5 +1,86 @@
 # HARCH_SECURITY_STATE.md
 
+## Status — 2026-12-29: CHANTIER 188 — LA PASSÉ AU CINÉMA (Motion, la partition)
+
+**Mandat** : « anime plus, plus interactif, plus de modules UX — mais
+mathématique, contrôlé comme une équipe de cinéma avec le matériel total ;
+trouve une bibliothèque avec plein de kits. Et la barre de navigation : un
+seul endroit d'où tout part, centrée dans tous les cas, un flou très très
+mince derrière quand elle s'ouvre. »
+
+**La bibliothèque** : Motion 15 (l'ex-framer-motion — le standard React).
+Un seul ajout de dépendance ; tout roule sur des transforms composited,
+rien ne re-flow.
+
+**Le score (components/motion/score.ts)** — la feuille de musique unique :
+- **EASE** — les deux voix du CSS (--ease-harch, --ease-express) + la règle
+  du cinéma : les sorties plus raides que les entrées ([.4, 0, .2, 1]) ;
+- **DUR** — l'échelle de Carbon en secondes (0.07/0.11/0.15/0.24/0.4),
+  miroir 1:1 des tokens --dur-* : les deux passes ne peuvent plus diverger ;
+- **SPRING** — cinq oscillateurs harmoniques amortis (x″ = −(k/m)x − (c/m)x′),
+  un job chacun : ink (k520 c44 — le glide), panel (k300 c30 — le morph),
+  press (k640 c36 — le clic), magnet (k240 c20 — le retour), glide (k90 c24
+  — le dolly) ;
+- **variants** — megaScene/megaColumn/megaFooter (le rideau de colonnes),
+  drawerList/drawerItem (le tiroir qui suit la coulisse).
+
+**La nav, repensée** :
+- **UNE scène partagée, centrée** : le panneau ne court plus après son
+  déclencheur — Platform et Solutions partent du même point mort-centre
+  (mesuré : centre scène 720 = centre container 720). Le contenu crossfade
+  en place (AnimatePresence popLayout), la surface morphe sa hauteur au
+  ressort panel ;
+- **le givre mince** : 3px de blur + voile d'encre 12% derrière la scène
+  ouverte, surface givrée 12px/92% — reduced-motion : voile plein, zéro blur ;
+- **l'encre qui glisse** : UN hairline 1.5px (layoutId + ressort ink),
+  parfaitement centré sous le label propriétaire — le pointeur gagne, la
+  route tient. Mesuré : PLATFORM x=505 → SOLUTIONS x=623 → RESEARCH x=750 ;
+- le chevron tourne au ressort press, le tiroir mobile joue la partition
+  (slide scene/harch + stagger 45ms des rangées), « Request access » est
+  magnétique.
+
+**Les nouveaux instruments** :
+- **Magnetic** (fx/magnetic.tsx) — la loi entière : x = clamp(Δx·s, −r, r),
+  deux ressorts pour le retour. Vérifié au DOM : matrix(1, 0, 0, 1, 1.84,
+  −0.34) sous le pointeur, retour −0.07 → 0. CTA nav (s 0.16, ±5px) et
+  bouton du FinalCta (s 0.22, ±10px) ;
+- **Parallax** (fx/parallax.tsx) — le dolly : y = −d → +d sur la
+  progression de section, lissé au ressort glide. Le halo trio (±34px) et
+  le ray sheen (±18px) du héros gagnent de la profondeur ;
+- **InkHeadline** (home/ink-headline.tsx) — la statement se développe
+  comme une pellicule : une seule variable --stmt-p écrite par frame
+  (rAF, zéro re-render — le pattern du walk), opacité_i = .13 +
+  .87·clamp(0, p·n − i, 1) calculée en CSS pur. Mesuré : p=0.2916, n=11 →
+  [1, 1, 1, .31, .13…] — la formule vit dans le navigateur ;
+- **MotionProvider** (motion/provider.tsx) — MotionConfig
+  reducedMotion="user" à la racine : la passe Motion entière cède au
+  prefers-reduced-motion, même contrat que les gardes CSS.
+
+**Les petites erreurs bêtes, fermées** :
+- runs.tsx lisait window.innerWidth AU RENDER (pile-ou-face
+  d'hydratation : serveur rend mobile, desktop hydrate) → matchMedia
+  dans un effect ;
+- kill-chain : 5 cubic-bezier(.32,.72,0,1) hardcodés inline →
+  var(--ease-harch) ;
+- FinalCta, la seule section sans entrée, rejoint la chorégraphie
+  (Reveal 0/120/180 + bouton magnétique) ;
+- le givre : Lightning CSS déduplique un backdrop-filter écrit à la main
+  avec son préfixe et ne garde que -webkit- (cassé) — le pattern maison
+  (déclarer le standard, laisser le minifier préfixer) rétablit les deux.
+
+**QA** : tsc 0 · build 49 statiques + 1 API (inchangé) · 0 erreur console ·
+1440/390 zéro débordement · DOM : centrage 720/720, blur(3px)/blur(12px)
+en cascade, encre 505→623→750, magnétisme matrix exact, statement p·n−i
+vérifié · ronde VLM : nav/menu desktop 7 (les trois findings = artwork
+préexistant du ticker, bascule nuit voulue, cartes coupées par le cadre de
+la capture), mobile 8 / tiroir 8.5 « premium and calm », FinalCta 8.5
+« defect-free », mega-menu relu 8/10.
+
+**Micro-dettes ouvertes** (non bloquantes) : la bande pixel du ticker
+relue « clipped » par la VLM au zoom (artwork préexistant, densité du
+beam à cette frame — candidate au protocole « mesurer avant de changer ») ;
+le tiroir mobile laisse de l'air sous les boutons (top-anchored, assumé).
+
 ## Status — 2026-12-29: CHANTIER 187 — LA VAGUE DE MONTÉE EN GAMME
 
 **Mandat** : « comment améliorer cette version de A à Z, la faire passer de

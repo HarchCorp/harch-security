@@ -248,7 +248,7 @@ function Brackets({ target }: { target: number }) {
     <g
       style={{
         transform: `translate(${nd.x}px, ${nd.y}px)`,
-        transition: "transform .6s cubic-bezier(.32,.72,0,1)",
+        transition: "transform .6s var(--ease-harch)",
       }}
     >
       {corners.map((d, i) => (
@@ -290,7 +290,7 @@ function PathTag({ tag, on }: { tag: TagDef; on: boolean }) {
   else { cy = 180; ly1 = nd.y + 54; ly2 = 180; } /* "under": below the upper row's label */
   const stroke = on ? "#ffffff" : "#2b2d33";
   return (
-    <g opacity={on ? 1 : 0} style={{ transition: "opacity .55s cubic-bezier(.32,.72,0,1)" }}>
+    <g opacity={on ? 1 : 0} style={{ transition: "opacity .55s var(--ease-harch)" }}>
       <line x1={nd.x} y1={ly1} x2={nd.x} y2={ly2} stroke={on ? "#ffffff" : "#2b2d33"} strokeWidth="1" strokeDasharray="2 3" opacity={on ? 0.55 : 0.3} />
       <rect x={nd.x - w / 2} y={cy} width={w} height="20" rx="2" fill="#0c0d10" stroke={stroke} strokeWidth="1" />
       <rect x={nd.x - w / 2 + 8} y={cy + 8} width="4" height="4" fill={tag.tone === "err" ? "#e08585" : on ? "#f1f1f3" : "#71717a"} />
@@ -391,7 +391,7 @@ function Diagram({ kase, step }: { kase: Kase; step: number }) {
         opacity=".38"
         filter="url(#kc-lit-glow)"
         strokeDasharray={`${lit} 1108`}
-        style={{ transition: "stroke-dasharray .8s cubic-bezier(.32,.72,0,1)" }}
+        style={{ transition: "stroke-dasharray .8s var(--ease-harch)" }}
       />
       <path
         d={PATH_D}
@@ -400,7 +400,7 @@ function Diagram({ kase, step }: { kase: Kase; step: number }) {
         stroke="#ffffff"
         strokeWidth="2.6"
         strokeDasharray={`${lit} 1108`}
-        style={{ transition: "stroke-dasharray .8s cubic-bezier(.32,.72,0,1)" }}
+        style={{ transition: "stroke-dasharray .8s var(--ease-harch)" }}
       />
 
       {/* the breach run-in — an erratic red entry into the flaw, lit on proof */}
@@ -453,7 +453,7 @@ function Diagram({ kase, step }: { kase: Kase; step: number }) {
         const strokeCol = activeNow ? "#ffffff" : "#8a8478";
         const sw = activeNow ? "1.6" : "1.1";
         return (
-          <g key={`${kase.id}-${nd.id}`} style={{ transition: "opacity .45s cubic-bezier(.32,.72,0,1)", opacity: activeNow ? 1 : 0.8 }}>
+          <g key={`${kase.id}-${nd.id}`} style={{ transition: "opacity .45s var(--ease-harch)", opacity: activeNow ? 1 : 0.8 }}>
             {activeNow && (
               <circle cx={nd.x} cy={nd.y} r="34" fill="none" stroke="#ffffff" strokeWidth="1" opacity=".5" className="h-ping" />
             )}

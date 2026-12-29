@@ -1386,3 +1386,38 @@ button,a,summary,[role="button"],label,select{touch-action:manipulation}
    choreography, never over it. */
 @view-transition{navigation:auto}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
+/* --------------------------------------------------------------------------
+   8. CHANTIER 188 — THE CINEMA PASS (Motion; the numbers live in
+      components/motion/score.ts, the springs are damped oscillators)
+      One shared, centered mega stage; a hairline of ink that glides
+      between the three doors; the thin frost behind the open stage; the
+      statement that develops word by word on the scroll ramp.
+   -------------------------------------------------------------------------- */
+
+/* the gliding ink — one element, layout-morphed between the labels,
+   always centered under its owner (hover wins, route holds) */
+.nav-ink{position:absolute;left:14px;right:14px;bottom:5px;height:1.5px;border-radius:1px;background:var(--color-acid);pointer-events:none}
+.site-header[data-tone="night"] .nav-ink{background:var(--color-acid-night)}
+
+/* the frosted stage — the scene rides over the thin frost */
+.mega-surface{position:relative;border:1px solid var(--color-hairline-2);border-radius:3px;overflow:hidden;width:900px;max-width:calc(100vw - 2.5rem);
+  background:color-mix(in srgb,var(--color-paper) 92%,transparent);
+  backdrop-filter:blur(12px) saturate(1.08);
+  box-shadow:0 32px 64px -20px rgba(26,24,21,.22)}
+
+/* the thin frost — very slim on purpose: 3px of blur under a 12% ink
+   veil. It dims nothing; it only tells the page to step back. */
+.nav-scrim{position:fixed;inset:0;z-index:40;pointer-events:none;
+  background:color-mix(in srgb,var(--color-ink) 12%,transparent);
+  backdrop-filter:blur(3px) saturate(1.05)}
+
+/* the statement's develop — word i of n inks on the ramp
+   opacity_i = .13 + .87 · clamp(0, p·n − i, 1),  p = --stmt-p ∈ [0,1] */
+html.js .stmt-word{opacity:calc(0.13 + 0.87 * clamp(0, var(--stmt-p, 1) * var(--stmt-n, 1) - var(--i, 0), 1))}
+
+@media (prefers-reduced-motion:reduce){
+  html.js .stmt-word{opacity:1}
+  .nav-scrim{backdrop-filter:none}
+  .mega-surface{background:var(--color-paper);backdrop-filter:none}
+}

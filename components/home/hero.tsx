@@ -4,6 +4,7 @@ import { Corners } from "@/components/fx/corners";
 import { ConsoleApp } from "@/components/mocks/console-app";
 import { PixelField } from "@/components/fx/pixel-field";
 import { HeroCards } from "@/components/home/hero-cards";
+import { Parallax } from "@/components/fx/parallax";
 import { Statement } from "@/components/home/statement";
 
 export function Hero() {
@@ -55,20 +56,25 @@ export function Hero() {
       />
       {/* plane 3 — the ray sheen: the directional tonal band along the
           beam's diagonal (the haze, upgraded to the reference's ray
-          grammar — two bands, not one) */}
-      <div
+          grammar — two bands, not one). Chantier 188: it rides the
+          dolly — ±18px across its pass, one spring, composited. */}
+      <Parallax
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
+        distance={18}
         style={{
           background:
             "linear-gradient(30deg, transparent 38%, rgba(255,255,255,0.055) 48%, transparent 58%), linear-gradient(30deg, transparent 62%, rgba(255,255,255,0.03) 70%, transparent 78%)",
         }}
       />
       {/* the halo trio — chantier 139: a bright halo behind the headline,
-          the lower-left glow carrying the window, the far-corner lift */}
-      <div
+          the lower-left glow carrying the window, the far-corner lift.
+          Chantier 188: the deepest plane rides the dolly at ±34px —
+          slower than the frame, so the fold reads as depth. */}
+      <Parallax
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
+        distance={34}
         style={{
           background:
             "radial-gradient(760px 420px at 50% 26%, rgba(255,255,255,0.13), transparent 62%), radial-gradient(820px 560px at 12% 92%, rgba(255,255,255,0.17), transparent 64%), radial-gradient(900px 600px at 88% 80%, rgba(255,255,255,0.06), transparent 58%)",

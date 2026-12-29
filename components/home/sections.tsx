@@ -3,6 +3,7 @@ import { Reveal } from "@/components/reveal";
 import { Btn, Chip, ArrowRight } from "@/components/ui";
 import { Corners } from "@/components/fx/corners";
 import { Glyph, type GlyphName } from "@/components/fx/glyphs";
+import { Magnetic } from "@/components/fx/magnetic";
 import { Logo } from "@/components/fx/logos";
 import { WRITING } from "@/lib/content/articles";
 
@@ -643,22 +644,30 @@ export function FinalCta() {
       <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-5 w-px bg-[rgba(16,16,20,.2)]" />
       <BandGround />
       <div className="container-h relative py-[clamp(5.25rem,6.4vw,6.25rem)] text-center">
-        {/* No Reveal — the final CTA renders unconditionally (chantier 126).
-           chantier 139: the band's measured height is 464px at 1440 — the
-           reference's own proportion for its one loud strip. */}
-        <h2 className="display-2 max-w-4xl mx-auto !text-[clamp(1.9rem,4.2vw,3rem)]">
-          Could an agent break into your app?
-          <br />
-          <span className="text-ink-3">Be among the first to know.</span>
-        </h2>
-        <p className="mt-5 text-[1.125rem] text-ink-2 max-w-[42rem] mx-auto">
-          Tell us about your application — we&apos;ll show you what an attacker could reach.
-        </p>
-        <div className="mt-9 flex flex-wrap justify-center gap-4">
-          <Btn href="/demo" dots className="btn-notch">
-            Request access
-          </Btn>
-        </div>
+        {/* chantier 188 — the closing gesture re-enters the choreography:
+           a soft gated arrival (html.js + reduced-motion safe) and the
+           button carries the house's magnetic pull. chantier 139: the
+           band's measured height is 464px at 1440 — the reference's own
+           proportion for its one loud strip. */}
+        <Reveal>
+          <h2 className="display-2 max-w-4xl mx-auto !text-[clamp(1.9rem,4.2vw,3rem)]">
+            Could an agent break into your app?
+            <br />
+            <span className="text-ink-3">Be among the first to know.</span>
+          </h2>
+        </Reveal>
+        <Reveal delay={120}>
+          <p className="mt-5 text-[1.125rem] text-ink-2 max-w-[42rem] mx-auto">
+            Tell us about your application — we&apos;ll show you what an attacker could reach.
+          </p>
+        </Reveal>
+        <Reveal className="mt-9 flex flex-wrap justify-center gap-4" delay={180}>
+          <Magnetic strength={0.22} range={10}>
+            <Btn href="/demo" dots className="btn-notch">
+              Request access
+            </Btn>
+          </Magnetic>
+        </Reveal>
         <p className="mt-7 font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-ink-3">
           Read-only access · scope in writing · no invented numbers
         </p>
