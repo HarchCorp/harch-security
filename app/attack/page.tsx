@@ -12,6 +12,7 @@ import { HeroPair, ArrowRight } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { ConsoleApp } from "@/components/mocks/console-app";
 import { AttackPath } from "@/components/mocks/attack-path";
+import { FindingDetail } from "@/components/mocks/finding-detail";
 import { PixelBand } from "@/components/fx/pixel-band";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
@@ -213,6 +214,28 @@ export default function AttackPage() {
               Illustrative — Meridian is a fictional target · the retest replays the path after the fix
             </p>
           </Reveal>
+
+          {/* the finding the chain filed — the tabbed case file (the
+              reference's tab cluster under the same head, chantier 192) */}
+          <div className="mt-14 grid lg:grid-cols-[minmax(0,26rem)_1fr] gap-8 lg:gap-12 items-start">
+            <Reveal>
+              <div className="night">
+                <p className="kicker kicker-acid mb-4">The finding the chain filed</p>
+                <p className="text-body text-cream-2/85 leading-relaxed">
+                  The chain names the choke point; the case file carries the proof. Four tabs — the
+                  fix, the reproduction, the requests, the analysis — the same surfaces the shipped
+                  product is being built around. The dial draws the argued severity; the retest chip
+                  stays live until the fix holds.
+                </p>
+                <p className="mt-4 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-cream-3">
+                  F-001 · IDOR · high · proof attached · retest live
+                </p>
+              </div>
+            </Reveal>
+            <Reveal delay={140}>
+              <FindingDetail />
+            </Reveal>
+          </div>
           <Reveal delay={280}>
             <p className="mt-6 text-body muted-2 max-w-2xl">
               A single flaw is noise; the chain is the story. The finding names its choke point, the draft fix closes it there, and the retest replays the whole path after the merge — proof the cut held, not a promise.
