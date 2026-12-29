@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **CONTENU** : Page marketing « Proof, not promises. » de HarchSecurity (cybersécurité). Header avec logo, nav (Platform, Solutions, Research), recherche, Sign in, bouton « Request Access ». Section hero avec titre, paragraphe, « the rule » avec bouton « Copy the rule ». Carte principale avec diagramme Request/Response, badge SHA-256 Evidence Chain. Trois cartes features : « Pairs, not screenshots », « The origin, named », « Closed by retest ». Bas de page : photo de bureau + section « Five questions » coupée.\n\n2. **RICHESSE** : 7/10 — composition soignée (cartes, diagramme, typographie mono), mais palette très restreinte et beaucoup d'espace vide.\n\n3. **INTERACTIONS** : dropdowns nav (chevrons), bouton « Copy the rule » avec icône presse-papiers, recherche avec raccourci ⌘K, bouton CTA fléché, pagination verticale à droite (section active).\n\n4. **INTÉGRITÉ** :\n   — Bas de page : texte « The sample report is public — every… » tronqué au bord inférieur (coupe : mineure).\n   — Barre noire horizontale partiellement coupée en haut de page (élément d'un bloc précédent coupé) : mineure.\n   — Carte hero : bouton en haut à gauche tronqué/masqué derrière le bord (mineure).\n\n5. **VERDICT** : « VERDICT: FAIL — 3 anomalies »",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798508481,
+  "id": "202612290941142d9e1fecb8a34e25",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612290941142d9e1fecb8a34e25",
+  "usage": {
+    "completion_tokens": 350,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1847,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2197
+  }
+}

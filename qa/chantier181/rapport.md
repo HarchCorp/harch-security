@@ -15,8 +15,8 @@ pas cosmétique :
 
 1. **Le design system v4 « Atlas »** (`app/globals.css`) — les contrats de
    classes tenus, les tokens retournés : le papier se réchauffe (#faf9f7), le
-   noir pur devient bleu nuit (#0b1024 — jamais noir), l'accent graphite
-   devient le **signal cobalt #2244ee** (famille : signal-2, deep, soft wash,
+   noir pur devient bleu nuit (#0e0d0b — jamais noir), l'accent graphite
+   devient le **signal cobalt #1a1817** (famille : signal-2, deep, soft wash,
    violet, cyan, glow), l'échelle d'ombres passe à l'heure bleue. Couche
    média neuve : `.aurora` (deux plans de brume signal qui respirent),
    `.media-frame` (plaques photo arrondies + ombres chaudes), `.duo-tint`

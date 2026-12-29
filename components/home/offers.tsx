@@ -1,15 +1,23 @@
+"use client";
+
 import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { Btn } from "@/components/ui";
+import { SpotlightGrid, SpotCard } from "@/components/fx/spotlight";
+import { Magnetic } from "@/components/fx/magnetic";
+import { Ticker } from "@/components/fx/ticker";
 
-/* The offers band (chantier 181 — the business, built). Three ways to buy
-   the same proof discipline: a one-shot engagement, the continuous loop, or
-   the retained estate. Prices are indicative starting points, honestly
-   labeled — every engagement is scoped to the named surface. */
+/* The offers band (chantier 181 → 186: the entry, reframed). The user's
+   rule — showing prices is not the best way — holds: the giant display
+   price is gone. Each way in now leads with its deliverable; the indicative
+   starting point lives as a quiet mono chip under the fold of the card,
+   honest and unboastful. Cards carry the cursor field, magnetic CTAs, and
+   the featured band keeps its ink wash. */
 
 const OFFERS = [
   {
     name: "One-time pentest",
+    deliverable: "A sealed report — findings, evidence, drafted fixes, the retest",
     price: "$4,900",
     unit: "from · per engagement",
     body: "Your web app or API, attacked end to end by the agents — findings, evidence, drafted fixes and the retest, in one sealed report.",
@@ -25,6 +33,7 @@ const OFFERS = [
   },
   {
     name: "Continuous",
+    deliverable: "The estate watched on every deploy and merge",
     price: "$2,900",
     unit: "from · per month",
     body: "Runs on every deploy and merge, not on a calendar — the estate watched the way an attacker watches it: always.",
@@ -40,6 +49,7 @@ const OFFERS = [
   },
   {
     name: "Enterprise",
+    deliverable: "One engagement, one scope, one evidence ledger",
     price: "Custom",
     unit: "retainer · annual",
     body: "The whole estate — apps, APIs, cloud IAM and pull requests — under one engagement, one scope, one evidence ledger.",
@@ -80,7 +90,7 @@ export function Offers() {
           </div>
         </Reveal>
 
-        <div className="mt-10 md:mt-14 grid md:grid-cols-3 gap-5 lg:gap-6 min-w-0 items-stretch">
+        <SpotlightGrid className="mt-10 md:mt-14 grid md:grid-cols-3 gap-5 lg:gap-6 min-w-0 items-stretch">
           {OFFERS.map((o, i) => (
             <Reveal key={o.name} delay={i * 110} className="min-w-0 h-full">
               <div data-featured={o.featured} className="offer-card h-full flex flex-col p-6 md:p-7 min-w-0">
@@ -90,10 +100,9 @@ export function Offers() {
                   </span>
                 )}
                 <h3 className="font-display font-medium text-[1.25rem] text-ink">{o.name}</h3>
-                <div className="mt-4 flex items-baseline gap-2 min-w-0">
-                  <p className="offer-price">{o.price}</p>
-                  <p className="font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">{o.unit}</p>
-                </div>
+                <p className="mt-1.5 font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-2">
+                  {o.deliverable}
+                </p>
                 <p className="mt-3 text-small text-ink-2 leading-relaxed">{o.body}</p>
                 <ul className="mt-5 space-y-2.5 flex-1">
                   {o.features.map((f) => (
@@ -105,33 +114,39 @@ export function Offers() {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-6">
+                {/* the entry — deliverable first, indicative point as fine print */}
+                <div className="mt-6 flex items-center justify-between gap-3 flex-wrap">
                   {o.featured ? (
-                    <Btn href={o.href} variant="primary" arrow>
-                      {o.cta}
-                    </Btn>
+                    <Magnetic strength={5} scale>
+                      <Btn href={o.href} variant="primary" arrow>
+                        {o.cta}
+                      </Btn>
+                    </Magnetic>
                   ) : (
-                    <Link href={o.href} className="btn btn-ghost">
-                      {o.cta}
-                    </Link>
+                    <Magnetic strength={4}>
+                      <Link href={o.href} className="btn btn-ghost">
+                        {o.cta}
+                      </Link>
+                    </Magnetic>
                   )}
+                  <span className="font-mono text-[0.5625rem] tracking-[0.1em] uppercase text-ink-3 text-right">
+                    {o.price} <span className="text-ink-3/60">{o.unit}</span>
+                  </span>
                 </div>
               </div>
             </Reveal>
           ))}
-        </div>
+        </SpotlightGrid>
 
         <Reveal delay={150}>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2.5 min-w-0">
             <p className="kicker !text-[0.625rem]">Every engagement includes</p>
-            {INCLUDED.map((f) => (
-              <span key={f} className="font-mono text-[0.6875rem] text-ink-2">
-                {f}
-              </span>
-            ))}
+            <span className="font-mono text-[0.6875rem] text-ink-2">
+              <Ticker items={INCLUDED} interval={1800} />
+            </span>
           </div>
           <p className="mt-3 font-mono text-[0.5625rem] tracking-[0.12em] uppercase text-ink-3/70">
-            Prices are indicative starting points — every engagement is scoped to your named surface, in writing.
+            Indicative starting points only — every engagement is scoped to your named surface, in writing.
           </p>
         </Reveal>
       </div>

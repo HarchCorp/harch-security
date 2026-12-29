@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**1. CONTENU**\nPage « HarchSecurity » (cybersécurité). Header : logo, nav (PLATFORM, SOLUTIONS, RESEARCH), recherche avec kbd ⌘K, SIGN IN, CTA « REQUEST ACCESS ». Section centrale : deux cartes comparatives tronquées « THE HOLLOW ONE » / « THE HARCH ONE », légende « TYPOGRAPHIC PLATES — THE SAMPLE REPORT ITSELF IS PUBLIC, CUT OPEN, FIVE QUESTIONS DEEP », bouton « READ THE SAMPLE REPORT → ». Section INDUSTRIES : titre « Built for the surfaces that get attacked. », lien « ALL SOLUTIONS → », mention « 09 SURFACES — DRAG OR USE THE ARROWS », flèches ‹ ›, carrousel de 4 images partiellement coupées (ville, industrie, bâtiment, entrepôt/ouvriers). Barre latérale de pagination à points à droite.\n\n**2. RICHESSE : 6/10**\nContenu réaliste et hiérarchisé, mais beaucoup d'espace vide entre les sections, cartes du haut coupées et sans texte visible, images du carrousel tronquées en bas de capture.\n\n**3. INTERACTIONS**\nDropdowns nav (chevrons), recherche ⌘K, bouton CTA, bouton sample report, carrousel drag + flèches (‹ désactivée, › active), pagination latérale à points (point actif noir). Aucune animation visible dans la capture statique.\n\n**4. INTÉGRITÉ**\n- Majeure : zone entièrement vide (~440px) entre le bouton « READ THE SAMPLE REPORT » et la section INDUSTRIES — espace mort anormal. (x:0–1440, y:400–480)\n- Mineure : cartes comparatives du haut coupées, contenu interne illisible (zones grises vides). (x:289–1152, y:0–220)\n- Mineure : carrousel tronqué au bas du viewport — probablement un simple scroll, non confirmable. (x:120–1348, y:838–900)\n\n**5. VERDICT**\n**VERDICT: FAIL — 2 anomalies** (espace mort majeur + cartes tronquées/vides).",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798508504,
+  "id": "2026122909413306c5349039c64628",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026122909413306c5349039c64628",
+  "usage": {
+    "completion_tokens": 496,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1847,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2343
+  }
+}

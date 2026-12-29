@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **CONTENU** : Page « Research » du site HarchSecurity. Header : logo, nav (Platform, Solutions, Research avec chevrons), Sign in, bouton noir « Request Access → ». Badge pill « THE RESEARCH », titre H1 « The writing, and the record behind it. », lien « ALL RESEARCH → » à droite. Trois cartes d'articles avec images : « 12 MIN · ESSAY » (rayonnages de bibliothèque), « 8 MIN · FIELD GUIDE » (personne au clavier), « 9 MIN · ESSAY » (coffre-fort N&B), chacune avec titre et extrait. Fond beige/écru, typographie monospace pour les labels.\n\n2. **RICHESSE** : 5/10 — « sec ». Mise en page éditoriale propre mais une seule section visible, pas de diagramme, chiffres ou data ; densité moyenne, beaucoup d'espace vide sous le header.\n\n3. **INTERACTIONS** : Visibles statiquement seulement : chevrons déroulants (Platform, Solutions), boutons « Sign in », « Request Access → », lien « ALL RESEARCH → ». Aucun compteur, ticker, slider, carrousel ou diagramme animé visible dans la capture.\n\n4. **INTÉGRITÉ** :\n- Texte tronqué en bas de la première carte (« …every claim is » coupé au bord) — sévérité faible : simple effet de coupe par le bas de la capture, non un bug.\n- Aucune autre anomalie : pas de chevauchement, pas de bleu résiduel, colonnes alignées.\n\n5. **VERDICT** : **VERDICT: PASS**",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798508368,
+  "id": "202612290939211e60c475b8294a65",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612290939211e60c475b8294a65",
+  "usage": {
+    "completion_tokens": 377,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1919,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2296
+  }
+}

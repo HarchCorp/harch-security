@@ -69,11 +69,11 @@ function RetestProofList() {
         <div key={label} className="atlas-card flex items-center gap-3.5 px-4 py-3 min-w-0">
           <span
             aria-hidden="true"
-            className={`inline-block w-[7px] h-[7px] shrink-0 ${closed ? "bg-[#2244ee]" : "bg-warn"}`}
+            className={`inline-block w-[7px] h-[7px] shrink-0 ${closed ? "bg-[#1a1817]" : "bg-warn"}`}
           />
           <p className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 font-mono text-[0.6875rem] leading-snug w-full min-w-0">
             <span className="text-ink-3 shrink-0">{label}</span>
-            <span className={`min-w-0 ${closed ? "text-[#2244ee]" : "text-ink-2"}`}>{result}</span>
+            <span className={`min-w-0 ${closed ? "text-[#1a1817]" : "text-ink-2"}`}>{result}</span>
           </p>
         </div>
       ))}
@@ -104,7 +104,7 @@ const STATIONS: Station[] = [
         scrim
         className="aspect-[16/10]"
       >
-        <p className="absolute left-3.5 bottom-3 z-[3] font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-white/95 drop-shadow-[0_1px_6px_rgba(11,16,36,0.85)]">
+        <p className="absolute left-3.5 bottom-3 z-[3] font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-white/95 drop-shadow-[0_1px_6px_rgba(14,13,11,0.85)]">
           the run — scoped, rate-capped, watched
         </p>
       </PhotoFrame>

@@ -3,6 +3,10 @@ import "./globals.css";
 import { SITE } from "@/lib/site";
 import { Navbar, AnnouncementBar } from "@/components/nav";
 import { Footer } from "@/components/footer";
+import { ScrollProgress } from "@/components/fx/scroll-progress";
+import { CursorGlow } from "@/components/fx/cursor-glow";
+import { CommandPalette } from "@/components/fx/command";
+import { SectionRail } from "@/components/fx/rail";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -115,6 +119,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <AnnouncementBar />
         <Navbar />
+        {/* Chantier 186 — the living layer: reading rail, pointer companion,
+            scroll progress, and the ⌘K index ride on every page. */}
+        <ScrollProgress />
+        <CursorGlow />
+        <SectionRail />
+        <CommandPalette />
         <main id="main">{children}</main>
         <Footer />
       </body>

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **CONTENU** : Page « HarchSecurity » (cybersécurité). Navbar : logo, liens Platform/Solutions (avec chevrons), Research, Sign In, bouton noir « REQUEST ACCESS → ». Bande de crédit photo (Wikimedia/Unsplash). Section beige « THE MAPS THE AGENTS TEST AGAINST » avec 8 pills de normes (OWASP WSTG, NIST SP 800-115, MITRE ATT&CK, SOC 2, HIPAA, PCI DSS, GDPR, NIS2). Section « ENGAGEMENTS » : grand titre « Buy the proof, not the paperwork. » + paragraphe. En haut : résidu noir et bloc blanc tronqués.\n\n2. **RICHESSE** : 4/10 — sec. Beaucoup de vide, aucune image, diagramme ou donnée dense ; seulement typographie + pills.\n\n3. **INTERACTIONS** : apparentes/statiques seulement — chevrons déroulants (menus supposés), bouton CTA, pills (probables tags). Aucun compteur, ticker, slider, carrousel ou diagramme animé visible.\n\n4. **INTÉGRITÉ** :\n   - Résidu noir + bloc blanc coupé en haut (y≈0–15) : chevauchement/élément tronqué — sévérité **moyenne**.\n   - Ombre fantôme sous la navbar à gauche (x≈120–560, y≈60–90) : artefact de rendu — sévérité **faible**.\n\n5. **VERDICT** : **VERDICT: FAIL — 2 anomalies**",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798508376,
+  "id": "202612290939297e5506864d4f48fb",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612290939297e5506864d4f48fb",
+  "usage": {
+    "completion_tokens": 365,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1919,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2284
+  }
+}

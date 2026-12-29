@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **CONTENU** : Page marketing de « HarchSecurity ». Header avec logo (grille de points), nav (PLATFORM, SOLUTIONS avec chevrons, RESEARCH), barre de recherche (raccourci ⌘K), SIGN IN, CTA noir « REQUEST ACCESS → ». Partie supérieure : photo d'un SOC/salle d'ops (personnes à écrans) étiquetée « A REAL REPORT — CUT OPEN, PUBLIC », avec CTA « READ THE SAMPLE REPORT → ». Grande section sous fond beige clair : badge « THE REPORT, CUT OPEN », titre « Drag the seam between hollow and honest. », paragraphe explicatif, puis un composant comparatif à deux panneaux (« VENDOR REPORT — 78 PAGES » avec lignes grises placeholder vs panneau « EVIDENCE ON EVERY LINE » avec barres noires labellisées finding/impact/origin/fix) et cartes partielles « RETEST » visibles en bas. Navigation latérale de points (section dots) à droite.\n\n2. **RICHESSE** : 7/10 — composition soignée, typo contrastée, image réelle + composant interactif, mais la zone sous le hero est très vide (large espace blanc entre le hero et la section).\n\n3. **INTERACTIONS** : comparateur à glissière (« drag the handle », poignée circulaire visible au centre), menus déroulants nav (chevrons), boutons CTA, raccourci ⌘K, indicateur de section actif (point noir à droite). Aucune animation directement observable sur la capture statique.\n\n4. **INTÉGRITÉ** :\n- Bande blanche/haze opaque chevauchant le haut de l'image hero et les premiers pixels du header — sévérité MOYENNE (artefact de rendu/overlay).\n- Ligne noire fine en haut à gauche (x≈80–410, y≈0) — sévérité FAIBLE (élément tronqué).\n- Zone de vide excessif entre hero et section — sévérité FAIBLE (rythme vertical douteux).\n- La barre noire « finding » déborde légèrement au-delà de la poignée de séparation à gauche du panneau droit — sévérité FAIBLE.\n\n5. **VERDICT : FAIL — 4 anomalies**",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798508493,
+  "id": "20261229094122d53230d8de334181",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261229094122d53230d8de334181",
+  "usage": {
+    "completion_tokens": 520,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1847,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2367
+  }
+}

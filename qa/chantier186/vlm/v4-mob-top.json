@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **CONTENU** : Landing page mobile « HarchSecurity » (société HarchCorp). Bandeau supérieur avec badge « PILOT COHORT 01 », mention « early 2027 » et lien « REQUEST ACCESS → ». Header avec logo (grille de points) et menu hamburger. Hero : badge « AN HARCHCORP COMPANY — PILOT COHORT 01 », titre « Prove your security the way an attacker would. », paragraphe sur les agents offensifs autonomes (apps, APIs, code, cloud), CTA noir « Request a pentest », lien « EXPLORE THE PLATFORM → », label « TESTING APIs », puis début d'une carte avec image serveurs/câbles bleus et pastille « Every finding arrives with its proof ».\n\n2. **RICHESSE** : 7/10 — hero complet et hiérarchie claire, mais la page est coupée tôt (carte produit inachevée dans le cadrage).\n\n3. **INTÉGRITÉ** :\n- Ligne 590–640 : pastille « Every finding arrives with its proof » — le texte semble légèrement serré/haut dans la pastille (mineur).\n- Aucun chevauchement, débordement, texte coupé ou CTA corrompu constaté. Globalement AUCUNE anomalie majeure.\n\n4. **MOBILE** : Cadrage propre à 390px, marges régulières, aucun débordement horizontal visible, contenu centré et lisible.\n\n5. **VERDICT: PASS**",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798508619,
+  "id": "20261229094332f8ac1f9031af4c74",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261229094332f8ac1f9031af4c74",
+  "usage": {
+    "completion_tokens": 340,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 598,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 938
+  }
+}

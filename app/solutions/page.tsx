@@ -128,7 +128,7 @@ export default function SolutionsPage() {
                     <span className="text-ink-3 shrink-0">or dropped</span>
                   </div>
                   <div className="mt-3 flex items-center gap-2.5">
-                    <span aria-hidden="true" className="inline-block w-[7px] h-[7px] bg-[#2244ee] shrink-0" />
+                    <span aria-hidden="true" className="inline-block w-[7px] h-[7px] bg-[#1a1817] shrink-0" />
                     <span className="font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink">
                       request · response · retest — replayable
                     </span>
@@ -220,7 +220,7 @@ export default function SolutionsPage() {
                 scrim
                 className="aspect-[16/10]"
               >
-                <p className="absolute left-4 bottom-3.5 z-[3] font-mono text-[0.625rem] tracking-[0.12em] uppercase text-white/95 drop-shadow-[0_1px_8px_rgba(11,16,36,0.8)]">
+                <p className="absolute left-4 bottom-3.5 z-[3] font-mono text-[0.625rem] tracking-[0.12em] uppercase text-white/95 drop-shadow-[0_1px_8px_rgba(14,13,11,0.8)]">
                   the estate under test · credited photography
                 </p>
               </PhotoFrame>

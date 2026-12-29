@@ -89,7 +89,7 @@ export default function About() {
                 scrim
                 className="mt-12 aspect-[16/7] md:aspect-[16/6] kenburns"
               >
-                <p className="absolute left-4 bottom-3 z-[3] font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-white/90 drop-shadow-[0_1px_6px_rgba(11,16,36,0.85)]">
+                <p className="absolute left-4 bottom-3 z-[3] font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-white/90 drop-shadow-[0_1px_6px_rgba(14,13,11,0.85)]">
                   the workshop — where the agents are built
                 </p>
               </PhotoFrame>

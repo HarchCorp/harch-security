@@ -168,7 +168,7 @@ export default function WebAppSolutionPage() {
           >
             <div className="glass-strong absolute top-4 left-4 right-auto z-[4] px-4 py-3 max-w-[15rem] sm:max-w-[16rem]">
               <div className="flex items-start gap-2.5">
-                <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-[6px] bg-[#2244ee] text-white">
+                <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-[6px] bg-[#1a1817] text-white">
                   <Signal size={11} />
                 </span>
                 <p className="min-w-0 font-mono text-[0.6875rem] font-medium tracking-[0.04em] text-ink">
@@ -176,7 +176,7 @@ export default function WebAppSolutionPage() {
                 </p>
               </div>
             </div>
-            <p className="absolute left-4 bottom-3.5 z-[3] font-mono text-[0.625rem] tracking-[0.12em] uppercase text-white/95 drop-shadow-[0_1px_8px_rgba(11,16,36,0.8)]">
+            <p className="absolute left-4 bottom-3.5 z-[3] font-mono text-[0.625rem] tracking-[0.12em] uppercase text-white/95 drop-shadow-[0_1px_8px_rgba(14,13,11,0.8)]">
               web apps · APIs — walked end to end
             </p>
           </PhotoFrame>

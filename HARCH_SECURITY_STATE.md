@@ -124,8 +124,8 @@ photo, zéro vidéo, 23 mocks nourris au corpus Meridian, rampe noir/gris.
 La réponse est systémique :
 
 - **Design system v4 « Atlas »** (`app/globals.css`, contrats tenus) : papier
-  chaud #faf9f7, le noir pur banni (night = bleu nuit #0b1024), l'accent
-  graphite devient le **signal cobalt #2244ee** (famille complète : deep,
+  chaud #faf9f7, le noir pur banni (night = bleu nuit #0e0d0b), l'accent
+  graphite devient le **signal cobalt #1a1817** (famille complète : deep,
   soft, violet, cyan, glow), ombres à l'heure bleue ; couche média neuve —
   aurora, media-frame, duotone cobalt, scrims, glass/glass-strong/glass-dark,
   logo marquee, atlas-card, atlas-svg line-art, pill-tag, offer-card,

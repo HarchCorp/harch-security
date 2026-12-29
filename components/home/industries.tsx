@@ -1,12 +1,15 @@
+"use client";
+
 import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { ArrowRight } from "@/components/ui";
+import { Carousel } from "@/components/fx/carousel";
+import { Magnetic } from "@/components/fx/magnetic";
 
-/* Industries (chantier 181) — the surfaces that get attacked, carried by
-   the real credited photography of the v1 media library (Wikimedia /
-   Unsplash, credits ledger in /media). Each tile links to the sector's
-   honest entry point; sectors without a dedicated page land on the
-   solutions hub. */
+/* Industries (chantier 181 → 186: the rail). The nine surfaces leave the
+   static grid for a draggable carousel — scroll-snap on touch, mouse-drag
+   and arrows on desktop, a progress hairline under the rail. The tiles keep
+   the credited photography and gain the hover arrow-slide. */
 
 const INDUSTRIES: { img: string; label: string; href: string }[] = [
   { img: "/media/img/ind-financial-services.jpg", label: "Financial services", href: "/solutions/fintech" },
@@ -34,19 +37,21 @@ export function Industries() {
                 that get attacked.
               </h2>
             </div>
-            <Link
-              href="/solutions"
-              className="inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-[#2244ee] hover:text-[#1a35c7] transition-colors"
-            >
-              All solutions <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
+            <Magnetic strength={4}>
+              <Link
+                href="/solutions"
+                className="inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-ink hover:text-ink-3 transition-colors"
+              >
+                All solutions <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </Magnetic>
           </div>
         </Reveal>
 
-        <div className="mt-10 md:mt-14 grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-5 min-w-0">
-          {INDUSTRIES.map((ind, i) => (
-            <Reveal key={ind.label} delay={(i % 3) * 90} className="min-w-0">
-              <Link href={ind.href} className="group block min-w-0">
+        <Reveal delay={120} className="mt-10 md:mt-14 min-w-0">
+          <Carousel label="09 surfaces — drag or use the arrows" className="min-w-0" itemClass="!w-[min(78vw,300px)] md:!w-[300px]">
+            {INDUSTRIES.map((ind) => (
+              <Link key={ind.label} href={ind.href} className="group block min-w-0">
                 <div className="media-frame aspect-[4/3]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={ind.img} alt={`${ind.label} photograph`} loading="lazy" className="duo-img" />
@@ -60,11 +65,11 @@ export function Industries() {
                   </div>
                 </div>
               </Link>
-            </Reveal>
-          ))}
-        </div>
+            ))}
+          </Carousel>
+        </Reveal>
 
-        <Reveal delay={120}>
+        <Reveal delay={200}>
           <p className="mt-6 font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-ink-3/70">
             Photography — Wikimedia Commons / Unsplash, credited in the media ledger
           </p>

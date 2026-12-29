@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **CONTENU** : Page hero d'un site de cybersécurité \"HarchSecurity\". Bandeau supérieur « PILOT COHORT 01 — opens early 2027 — scope in writing, proof in every finding » avec lien « REQUEST ACCESS → ». Navigation (PLATFORM ▾, SOLUTIONS ▾, RESEARCH, SIGN IN, bouton noir « REQUE-… »). Badge « AN HARCHCORP COMPANY — PILOT COHORT 01 », titre « Prove your security » (sombre) suivi de « the way an attacker would. » (gris clair), fond gris clair avec texture pointillée et halo flou. Footer partiel : « THE AGENTS TEST WHERE YOU ALREADY DEPLOY ».\n\n2. **RICHESSE** : 3/10 — **sec**. Uniquement texte + un badge ; aucune image, illustration, capture produit, statistique ou preuve visuelle. Grande zone vide de ~300px sous le titre.\n\n3. **INTERACTIONS** : Dropdowns PLATFORM/SOLUTIONS (chevrons), bouton CTA noir, lien REQUEST ACCESS. Aucun compteur, ticker, carrousel, slider ou diagramme visible.\n\n4. **INTÉGRITÉ** :\n   - **CRITIQUE** : bouton CTA de la navbar corrompu — texte « REQUE- / * ·=%·#· → » au lieu de « REQUEST ACCESS ». Caractères illisibles/glyphes cassés, rendu inutilisable.\n   - **MAJEURE** : vide suspect sur la moitié inférieure du hero (~300px blanc sous le titre, aucun contenu, aucune preuve sociale/CTA secondaire) — contenu manquant ou section non rendue.\n   - **MINEURE** : bandeau supérieur (ligne 0–44px) visuellement coupé en haut de viewport (barre tronquée).\n\n5. **VERDICT** : **VERDICT: FAIL — 3 anomalies**",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798508316,
+  "id": "20261229093827a67b5046aa0844ee",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261229093827a67b5046aa0844ee",
+  "usage": {
+    "completion_tokens": 429,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1919,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2348
+  }
+}

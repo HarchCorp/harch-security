@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. CONTENU : page mobile HarchSecurity (sécurité). Header avec logo et menu burger. Carte partielle (texte coupé en haut, lien « SEE THE WAY IN → »). Carte 03 « FROM THE CLOUD » : graphique de chemins d'attaque (courbe noire avec nœuds « YOUR API », « WEAK LINK », « THE DATA », « EXPOSURE », courbes grises de fond), titre « Cloud attack paths », paragraphe IAM/buckets/routes, CTA « SEE THE WAY IN → ». Grande zone vide en bas de page.\n\n2. RICHESSE : 6/10 — contenu correct mais une seule carte complète visible, forte zone vide.\n\n3. INTÉGRITÉ :\n- Haut de page : texte coupé (« line by line — » débute mid-phrase, carte précédente tronquée) — sévérité moyenne (cadrage de capture, pas défaut de rendu).\n- Label « THE DATA » chevauche visuellement la courbe/le nœud — sévérité faible.\n- Vide suspect : ~150px de zone grise vide en bas — sévérité faible/moyenne.\n\n4. MOBILE : cadrage propre globalement, aucun débordement horizontal, textes et CTA bien alignés.\n\n5. VERDICT: FAIL — 2 anomalies (label chevauchant le graphe, vide suspect en bas).",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798508652,
+  "id": "2026122909440521068480173549b7",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026122909440521068480173549b7",
+  "usage": {
+    "completion_tokens": 312,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 598,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 910
+  }
+}

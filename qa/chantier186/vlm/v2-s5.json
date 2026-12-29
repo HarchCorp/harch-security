@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. CONTENU : Page « HarchSecurity » — section solutions par industrie. Grille 3×3 de cartes photographiques avec libellés : Financial services, Healthcare, Public sector, Retail & e-commerce, Startups & SMB, Transport & logistics, Energy & utilities, Manufacturing, Education. Header fixe avec logo, menus déroulants PLATFORM/SOLUTIONS, lien RESEARCH, SIGN IN et bouton REQUEST ACCESS →. Chaque carte comporte un label + flèche en surimpression sur une photo industrielle.\n\n2. RICHESSE : 8/10 — riche. Neuf photographies réelles de haute qualité, grille régulière, cadrages variés (aérien, atelier, port, robotique). Densité visuelle forte, uniquement du texte court mais le poids image compense.\n\n3. INTERACTIONS : Éléments visibles/statiques : chevrons de menus déroulants (PLATFORM, SOLUTIONS — interactivité attendue au clic), bouton REQUEST ACCESS avec flèche, flèches → sur chaque carte (liens/hover probables), effet d'assombrissement en dégradé sur les images (hover pressenti). Aucun compteur, ticker, slider, carrousel ou diagramme animé visible sur cette portion.\n\n4. INTÉGRITÉ : \n- Ligne 1 des cartes coupée en haut par la capture (la première rangée de cartes est tronquée à mi-hauteur, labels « Financial services / Healthcare / Public sector » collés en haut) — sévérité : faible, artefact de capture plus que défaut de rendu.\n- Bande noire résiduelle en haut à gauche du header (au-dessus du logo) — sévérité : faible à moyenne, vide/noir suspect mal rogné.\nSinon : grille alignée, aucun chevauchement, aucun texte coupé sur les labels.\n\n5. VERDICT : VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798508361,
+  "id": "20261229093912238112930d80425c",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261229093912238112930d80425c",
+  "usage": {
+    "completion_tokens": 424,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1919,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2343
+  }
+}

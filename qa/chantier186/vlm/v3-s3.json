@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **CONTENU** : Page \"HarchSecurity\" (cybersécurité/pentest). Header avec nav (Platform, Solutions, Research), recherche (⌘K), Sign in, CTA \"Request Access\". À gauche : diagramme de trajet d'attaque (\"Your API\" → \"Weak Link\" → \"The Data\" → \"Exposure\") avec vignette \"Your Data\". À droite : intro \"A pentest is a story with four stations\" + 4 étapes numérotées (Map the surface, Attack like them, Prove everything, Guard the fix), deux CTA (\"How a run works\", \"Read the letter\"), pagination verticale à droite.\n\n2. **RICHESSE** : 7/10 — composition éditoriale soignée, diagramme illustratif, hiérarchie claire ; mais palette monochrome et large zone vide en bas.\n\n3. **INTERACTIONS** : dropdowns nav (chevrons), bouton recherche avec raccourci ⌘K, CTA avec flèches, indicateur de pagination verticale à droite (point actif) suggérant scroll/navigation ; animations probables sur le diagramme (non prouvées sur capture statique).\n\n4. **INTÉGRITÉ** :\n- Champ de recherche nav illisible/blanchi (texte effacé ou contraste insuffisant) — sévérité moyenne, localisé en haut.\n- Le libellé \"YOUR DATA\" sur la vignette est partiellement tronqué par la vignette elle-même (\"THE D ATA\" du diagramme chevauche la ligne) — sévérité faible.\n- Grand espace vide non exploit sous la section (bas de page) — sévérité faible, cosmétique.\n\n5. **VERDICT** : FAIL — 3 anomalies.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798508474,
+  "id": "20261229094106ec6f6477439c4f02",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261229094106ec6f6477439c4f02",
+  "usage": {
+    "completion_tokens": 398,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1847,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2245
+  }
+}

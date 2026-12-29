@@ -147,7 +147,7 @@ const TOUR: TourItem[] = [
         scrim
         className="aspect-[16/10]"
       >
-        <p className="absolute left-4 bottom-3.5 z-[3] font-mono text-[0.625rem] tracking-[0.12em] uppercase text-white/95 drop-shadow-[0_1px_8px_rgba(11,16,36,0.8)]">
+        <p className="absolute left-4 bottom-3.5 z-[3] font-mono text-[0.625rem] tracking-[0.12em] uppercase text-white/95 drop-shadow-[0_1px_8px_rgba(14,13,11,0.8)]">
           the estate — mapped read-only, ranked by reach
         </p>
       </PhotoFrame>

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**1. CONTENU RENDU**\n- Navbar : logo HarchSecurity, liens Platform/Solutions (dropdowns), Research, Sign in, CTA noir « Request Access → ».\n- Colonne gauche : grande carte beige avec un diagramme « chaîne d'attaque » — courbe pointillée avec 4 nœuds labelés (YOUR API, WEAK LINK, THE DATA, EXPOSURE), une courbe grise secondaire, et une vignette photo « YOUR DATA » en chevauchement bas-droit.\n- Colonne droite : badge « THE METHOD », titre H1 « The whole chain, drawn end to end. », paragraphe d'intro, puis 4 étapes numérotées (01 Map the surface, 02 Attack like them, 03 Prove everything, 04 Guard the fix) avec pastilles rondes et descriptions.\n\n**2. RICHESSE : 7/10**\nBonne composition éditoriale, typographie premium, diagramme custom et liste structurée. Mais : aucune donnée chiffrée, aucun badge/logos/CTA dans la section, la courbe grise inférieure est décorative et muette, et la vignette photo apporte peu. Dense mais pas encore « wow ».\n\n**3. INTÉGRITÉ**\n- Chevauchement volontaire ? La vignette « YOUR DATA » déborde de la carte en bas-droite — assumé visuellement, mais elle masque le bout de la courbe grise et son point d'arrivée : on perd la fin du tracé.\n- Le label « THE DATA » chevauche légèrement la courbe pointillée (les lettres « D » coupées par le tracé).\n- Grande zone vide en haut à gauche au-dessus de la carte (déséquilibre vertical entre les deux colonnes).\n- Sinon AUCUNE (pas de bleu résiduel, pas d'image ratée).\n\n**4. POUR QUE CE SOIT « DINGUE »**\n1. **Diagramme animé au scroll** : le tracé pointillé se dessine progressivement (stroke-dashoffset) et chaque nœud s'allume (pulse + label) synchronisé avec les étapes 01→04 de la colonne droite, l'étape active étant surlignée.\n2. **Cartes étapes interactives** : hover/scroll-spy sur chaque étape qui affiche une mini-preuve contextuelle (payload, requête HTTP, diff de fix) dans une infobulle ou un panneau latéral.\n3. **Vignette « YOUR DATA » vivante** : effet parallax léger au scroll + au clic, zoom avec overlay « exfiltrated: 1 284 rows » et lignes de log qui défilent, transformant la photo morte en moment narratif.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798507812,
+  "id": "202612290930017e0f453a3ad24325",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612290930017e0f453a3ad24325",
+  "usage": {
+    "completion_tokens": 617,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1872,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2489
+  }
+}

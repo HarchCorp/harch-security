@@ -194,7 +194,7 @@ export default function ResearchIndex() {
                   />
                   <div aria-hidden="true" className="duo-tint duo-tint-soft" />
                   <div aria-hidden="true" className="photo-scrim" />
-                  <p className="absolute left-3.5 bottom-3 z-[3] font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-white/95 drop-shadow-[0_1px_6px_rgba(11,16,36,0.85)]">
+                  <p className="absolute left-3.5 bottom-3 z-[3] font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-white/95 drop-shadow-[0_1px_6px_rgba(14,13,11,0.85)]">
                     {featured.readingMinutes} min · the founder&apos;s letter
                   </p>
                 </div>
@@ -229,7 +229,7 @@ export default function ResearchIndex() {
                       />
                       <div aria-hidden="true" className="duo-tint duo-tint-soft" />
                       <div aria-hidden="true" className="photo-scrim" />
-                      <p className="absolute left-3.5 bottom-3 z-[3] font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-white/95 drop-shadow-[0_1px_6px_rgba(11,16,36,0.85)]">
+                      <p className="absolute left-3.5 bottom-3 z-[3] font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-white/95 drop-shadow-[0_1px_6px_rgba(14,13,11,0.85)]">
                         {a.readingMinutes} min · essay
                       </p>
                     </div>
@@ -237,7 +237,7 @@ export default function ResearchIndex() {
                       <p className="font-mono text-[0.625rem] tracking-[0.12em] uppercase text-ink-3">
                         {a.category}
                       </p>
-                      <h3 className="mt-2.5 font-display font-medium text-[1.0625rem] md:text-[1.125rem] text-ink leading-snug group-hover:text-[#2244ee] transition-colors">
+                      <h3 className="mt-2.5 font-display font-medium text-[1.0625rem] md:text-[1.125rem] text-ink leading-snug group-hover:text-[#1a1817] transition-colors">
                         {a.title}
                       </h3>
                       <p className="mt-2 text-small text-ink-2 leading-relaxed line-clamp-3">{a.dek}</p>

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **CONTENU** : Page d'accueil HarchSecurity (cybersécurité). Header : logo, nav (PLATFORM, SOLUTIONS, RESEARCH), recherche, SIGN IN, bouton REQUEST ACCESS. Trois cartes de services : 01 \"Black-box pentest\" (radar), 02 \"White-box & code\" (cycle RECON/VERIFY/CRAWLER/FUZZER), 03 \"Cloud attack paths\" (graphe d'attaque avec YOUR API → WEAK LINK → THE DATA → EXPOSURE), chacune avec lien \"SEE THE WAY IN\". Bas de page : badge \"THE METHOD\" et titre tronqué \"The whole chain,\". Pagination verticale à droite.\n\n2. **RICHESSE** : 8/10 — illustrations techniques monochromes soignées, typographie cohérente, mais palette limitée (gris/noir).\n\n3. **INTERACTIONS** : dropdowns nav (chevrons), boutons SEARCH/REQUEST ACCESS, liens \"SEE THE WAY IN →\", indicateurs de pagination verticale à droite.\n\n4. **INTÉGRITÉ** :\n   - Le texte de la carte 03 chevauche les labels du graphe : \"THE DATA\" est masqué derrière le texte \"ranked attack paths\" — sévérité : mineure.\n   - Bas de page coupé (titre \"The whole chain,\" tronqué) — sévérité : mineure (recadrage de capture, pas un défaut de rendu).\n\n5. **VERDICT** : VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798508466,
+  "id": "202612290940592fc8e682ada24e9c",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612290940592fc8e682ada24e9c",
+  "usage": {
+    "completion_tokens": 340,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1847,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2187
+  }
+}

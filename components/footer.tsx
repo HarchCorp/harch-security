@@ -5,6 +5,7 @@ import { FOOTER_TREE, SITE } from "@/lib/site";
 import { Lockup, Signal } from "@/components/ui";
 import { Corners } from "@/components/fx/corners";
 import { Scramble } from "@/components/fx/scramble";
+import { LiveClock } from "@/components/fx/live-clock";
 import { Wordmark } from "@/components/fx/wordmark";
 
 type Leaf = { label: string; href: string; note?: string };
@@ -18,7 +19,7 @@ function TreeColumn({ dir, leaves }: { dir: string; leaves: Leaf[] }) {
   return (
     <div>
       <p className="tree tree-dir flex items-center gap-2 pb-2 mb-1">
-        <span className="text-[#2244ee]" aria-hidden="true">▸</span> {dir}
+        <span className="text-[#1a1817]" aria-hidden="true">▸</span> {dir}
       </p>
       <ul>
         {leaves.map((leaf, i) => {
@@ -62,7 +63,7 @@ export function Footer() {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
-        style={{ background: "radial-gradient(680px 320px at 14% 0%, rgba(34,68,238,0.07), transparent 70%), radial-gradient(560px 280px at 86% 12%, rgba(110,86,248,0.05), transparent 72%)" }}
+        style={{ background: "radial-gradient(680px 320px at 14% 0%, rgba(26,24,23,0.07), transparent 70%), radial-gradient(560px 280px at 86% 12%, rgba(59,56,51,0.05), transparent 72%)" }}
       />
       <div className="container-h relative">
         {/* brand row */}
@@ -165,9 +166,11 @@ export function Footer() {
         </div>
 
         <div className="hairline-t py-5 flex items-center justify-between gap-4">
-          <p className="font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink-3 flex items-center gap-3">
+          <p className="font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-ink-3 flex items-center gap-3 flex-wrap">
             <Signal size={13} tone="ink" className="opacity-60" />
             This site is open source — {SITE.domain}
+            <span aria-hidden="true" className="text-ink-3/50">·</span>
+            <LiveClock />
           </p>
           <a href="#top" className="tree-row !py-0 shrink-0">
             <span>Back to top</span>

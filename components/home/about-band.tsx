@@ -17,13 +17,13 @@ function TrustScope() {
       </defs>
       <rect x="24" y="28" width="352" height="184" rx="2" fill="var(--color-paper-2)" stroke="var(--color-hairline-2)" />
       {/* the scope boundary — dashed, the allowed field */}
-      <rect x="56" y="52" width="180" height="120" fill="none" stroke="#2244ee" strokeOpacity=".55" strokeWidth="1" strokeDasharray="5 5" />
+      <rect x="56" y="52" width="180" height="120" fill="none" stroke="#1a1817" strokeOpacity=".55" strokeWidth="1" strokeDasharray="5 5" />
       {/* the crosshair under test, centered in the scope */}
       <circle cx="146" cy="112" r="26" fill="none" stroke="var(--color-ink-2)" strokeWidth="1" />
       <circle cx="146" cy="112" r="11" fill="none" stroke="var(--color-ink-3)" strokeWidth="1" />
       <line x1="146" y1="76" x2="146" y2="148" stroke="var(--color-ink-2)" strokeWidth="1" />
       <line x1="110" y1="112" x2="182" y2="112" stroke="var(--color-ink-2)" strokeWidth="1" />
-      <circle cx="146" cy="112" r="2.5" fill="#2244ee" />
+      <circle cx="146" cy="112" r="2.5" fill="#1a1817" />
       {/* the assets orbiting the scope — watched, not touched */}
       {[
         [212, 74, 7], [248, 96, 5], [228, 140, 6], [196, 62, 5], [262, 128, 4],
@@ -49,7 +49,7 @@ function TrustScope() {
       <text x="56" y="196" fontSize="8.5" fontFamily="var(--font-mono)" letterSpacing="1.4" fill="var(--color-ink-3)">TARGET UNDER TEST</text>
       {/* the glint — the slow diagonal sweep across the field */}
       <g clipPath="url(#scope-glint-a)">
-        <rect x="-60" y="18" width="34" height="204" fill="#2244ee" opacity="0.35" className="h-glint" />
+        <rect x="-60" y="18" width="34" height="204" fill="#1a1817" opacity="0.35" className="h-glint" />
       </g>
     </svg>
   );
@@ -102,7 +102,7 @@ export function AboutBand() {
             GitHub pull request before it merges, and map cloud attack paths across AWS,
             Azure, GCP and Kubernetes — and every finding arrives with the proof that
             reproduces it.{" "}
-            <Link href="/about" className="text-ink underline underline-offset-4 decoration-hairline-2 hover:decoration-[#2244ee]">
+            <Link href="/about" className="text-ink underline underline-offset-4 decoration-hairline-2 hover:decoration-[#1a1817]">
               About Harch
             </Link>
           </p>

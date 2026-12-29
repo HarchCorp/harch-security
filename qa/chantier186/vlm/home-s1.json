@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Audit — Section « One agent. Three ways in. »\n\n## 1. Contenu rendu\n- **Header** : logo HarchSecurity (grille de points), nav (PLATFORM ▾, SOLUTIONS ▾, RESEARCH), SIGN IN, bouton noir « REQUEST ACCESS → ».\n- **Hero texte** : titre en deux temps — « One agent. Three ways in. » en noir + « Outside, inside, and up in the cloud. » en gris. Aucun sous-titre ni CTA sous le titre.\n- **3 cartes** (numérotées 01/02/03), chacune avec :\n  - Un **diagramme abstrait monochrome** en zone haute : radar cibles (carte 01, labels SURFACE MAPPED / ENTRY POINTS RANKED / SCOPE RESPECTED), diagramme orbital (carte 02 : RECON, VERIFIER, CRAWLER, FUZZER), courbe en pointillés (carte 03 : YOUR API → WEAK LINK → THE BAIT → EXPOSURE).\n  - Badge numéro, eyebrow mono (« FROM THE OUTSIDE/INSIDE/CLOUD »), titre (Black-box pentest / White-box & code / Cloud attack paths), paragraphe de 2-3 lignes, lien « SEE THE WAY IN → ».\n- Aucune photo, aucun chiffre/métrique.\n\n## 2. Richesse : **6/10**\nDirection artistique cohérente et premium (mono + serif-esque, monochrome, diagrammes dessinés main — style Vercel/Linear sobre). Mais dense ? Non : 3 cartes de ~40 mots chacune, zéro donnée chiffrée, zéro preuve sociale, zéro CTA primaire sous le titre. C'est élégant mais « sèche » sur le fond — la moitié droite du hero est vide, et le hero titre → cartes enchaîne sans transition ni récit.\n\n## 3. Intégrité\n- **Carte 01** : le blob/flaque grise sur le radar (bug ou intention ?) semble mal positionné — il chevauche brutalement les cercles et ressemble à un artefact de rendu.\n- **Carte 03** : le point « THE BAIT » et son trait pointillé frôlent le label EXPOSURE ; la ligne continue en bas à droite est orpheline (elle ne connecte rien de lisible).\n- **Hero** : énorme vide à droite du titre (colonnes 60-90 % inutilisées) — déséquilibre de composition, pas un bug.\n- Sinon : alignement des cartes propre, aucun bleu résiduel, contrastes OK.\n\n## 4. Pour que ce soit « dingue »\n1. **Diagrammes vivants** : animer les 3 schémas au scroll/hover — le radar balaie avec un sweep, les nœuds RECON/CRAWLER pulsent et un paquet voyage sur la ligne pointillée YOUR API → EXPOSURE (stroke-dashoffset en boucle).\n2. **Cartes connectées** : au hover d'une carte, révéler une couche « résultat » (ex. mini rapport de vulnérabilité, CVSS, diff de fix) qui glisse par-dessus le diagramme — transforme l'abstraction en preuve.\n3. **Compteurs au scroll sous le titre** : « 12 000+ entry points testés · 48h audit moyen · 0 faux positifs » avec count-up, plus une ligne de « log mono » qui se tape en direct (style terminal) pendant que l'utilisateur scrolle — ça comble le vide à droite du hero et casse le côté sec.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798507801,
+  "id": "2026122909294384edfb14b6c640d5",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026122909294384edfb14b6c640d5",
+  "usage": {
+    "completion_tokens": 814,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1872,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2686
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**1. CONTENU** — Page « The Method » du site HarchSecurity (cybersécurité/pentest). Header avec logo, nav (Platform, Solutions, Research), Sign In, bouton noir « Request Access → ». Corps en deux colonnes : à gauche, un diagramme en ligne pointillée reliant « YOUR API » → « WEAK LINK » → « THE DATA » → « EXPOSURE », avec carte photo incrustée « YOUR DATA » ; à droite, badge « THE METHOD », titre « The whole chain, drawn end to end. », paragraphe d'intro et liste numérotée 01–04 (Map the surface, Attack like them, Prove everything, Guard the fix) avec descriptions.\n\n**2. RICHESSE** — 7/10. Composition soignée : diagramme illustratif, carte photo, numérotation cerclée, bonne hiérarchie typographique. Riche sans surcharge ; le diagramme reste toutefois schématique.\n\n**3. INTERACTIONS** — Visibles statiquement : chevrons déroulants sur Platform/Solutions (dropdowns), bouton CTA. Le diagramme (points, ligne, pastilles) suggère une animation de traçage/pulse, et la flèche « → » du CTA suggère un effet hover — mais rien d'animé ne transparaît dans la capture. Aucun compteur, ticker, slider ou carrousel.\n\n**4. INTÉGRITÉ** — AUCUNE anomalie localisée. Le label « THE DATA » chevauche visuellement la ligne pointillée, mais cela relève du design volontaire. Aucun bleu résiduel, aucun texte coupé, aucune colonne cassée.\n\n**5. VERDICT** — VERDICT: PASS",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798508332,
+  "id": "20261229093844aa8044a0cba54ee3",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261229093844aa8044a0cba54ee3",
+  "usage": {
+    "completion_tokens": 397,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1919,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2316
+  }
+}

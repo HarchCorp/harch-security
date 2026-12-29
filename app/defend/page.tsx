@@ -299,7 +299,7 @@ export default function DefendPage() {
                 scrim
                 className="aspect-[16/10]"
               >
-                <p className="absolute left-3.5 bottom-3 z-[3] font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-white/95 drop-shadow-[0_1px_6px_rgba(11,16,36,0.85)]">
+                <p className="absolute left-3.5 bottom-3 z-[3] font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-white/95 drop-shadow-[0_1px_6px_rgba(14,13,11,0.85)]">
                   your users&apos; devices — the endpoint, watched
                 </p>
               </PhotoFrame>

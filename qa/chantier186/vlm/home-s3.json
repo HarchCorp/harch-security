@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**1. Contenu rendu**\n- Navbar : logo HarchSecurity, liens Platform, Solutions, Research, Sign In, CTA « Request Access → ».\n- Bandeau supérieur vide (gris clair) entre nav et contenu.\n- Tag « THE EVIDENCE », titre H1 « Proof, not promises. », paragraphe descriptif 2 lignes.\n- Grande carte illustrative gauche : deux mini-cartes « REQUEST · OWNER » et « RESPONSE · OUTSIDER » avec lignes de texte simulées, badge check noir au centre, chaîne pointillée vers « SHA-256 · EVIDENCE CHAIN ».\n- Deux cartes droites : « Pairs, not screenshots » et « The origin, named », chacune avec icône bouclier et texte.\n- Section coupée en bas de la capture.\n\n**2. Richesse : 6/10**\nComposition éditoriale propre (1 visuel + 2 cartes), typographie soignée, direction artistique cohérente noir/ivoire. Mais sec : seulement 2 cartes face à un grand visuel, pas de chiffres, pas de logos clients, pas de diagramme de données, énorme zone vide sous la navbar (~180px) qui donne une impression de section à moitié remplie.\n\n**3. Intégrité**\n- Zone vide anormale sous la navbar : deux blocs gris clair aux contours flous/ghost (~x=810–1200, y=20–70) — semble être un élément manquant ou mal rendu (image/onglet raté).\n- « RESEARCH » collé contre ce bloc fantôme, espacement incohérent dans la nav.\n- Grande morte blanche au-dessus de « THE EVIDENCE » (~y=195–320) : rythme vertical bancal.\n- Sinon : alignement propre, pas de bleu résiduel, pas de chevauchement.\n\n**4. Pour que ce soit « dingue »**\n1. **Replay interactif de la preuve** : au clic ou hover sur la carte Request/Response, animer le remplissage des lignes (typewriter) + le check qui se dessine + le hash SHA-256 qui « scrolle » caractère par caractère le long de la chaîne pointillée.\n2. **Compteurs de crédibilité animés** : bande de stats (ex. « 98,4 % de findings rejoués », « 0 faux positif toléré », « 12 s → temps moyen de replay ») avec count-up au scroll, pour compenser l'absence totale de chiffres.\n3. **Sticky scroll storytelling** : la carte gauche devient sticky et se met à jour (request → response → hash → verdict) pendant que les cartes droites défilent, avec apparition en blur/fade et soulignement progressif des mots clés (« replay », « the commit »).",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798507827,
+  "id": "20261229093012d0bd5bc379d94417",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261229093012d0bd5bc379d94417",
+  "usage": {
+    "completion_tokens": 631,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1872,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2503
+  }
+}

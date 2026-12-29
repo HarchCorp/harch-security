@@ -353,7 +353,7 @@ export function PageHero({
               cropped mid-window at the section floor */}
           <Reveal delay={260} className="min-w-0">
             <div className="mx-auto mt-4 w-full max-w-[1240px]">
-              <div className="bg-paper-2 rounded-[8px] p-2 sm:p-2.5 shadow-[0_18px_50px_-30px_rgba(26,24,50,0.4)]">
+              <div className="bg-paper-2 rounded-[8px] p-2 sm:p-2.5 shadow-[0_18px_50px_-30px_rgba(22,19,14,0.4)]">
                 {/* auto height at lg — the window fits its mock (chantier 141
                     D-01; the fixed 420/480/520 crop cut 73–331px of console
                     content). chantier 142 (B2-03): below lg the glimpse

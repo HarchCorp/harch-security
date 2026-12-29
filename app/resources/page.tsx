@@ -115,7 +115,7 @@ export default function GuidesIndex() {
                       />
                       <div aria-hidden="true" className="duo-tint duo-tint-soft" />
                       <div aria-hidden="true" className="photo-scrim" />
-                      <p className="absolute left-3.5 bottom-3 z-[3] font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-white/95 drop-shadow-[0_1px_6px_rgba(11,16,36,0.85)]">
+                      <p className="absolute left-3.5 bottom-3 z-[3] font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-white/95 drop-shadow-[0_1px_6px_rgba(14,13,11,0.85)]">
                         {pad2(g.readingMinutes)} min · field guide
                       </p>
                     </div>
@@ -124,7 +124,7 @@ export default function GuidesIndex() {
                         Field guide <span aria-hidden="true" className="text-ink-3/60">/</span>{" "}
                         <span className="text-[#52525b]">{categoryTail(g.category)}</span>
                       </p>
-                      <h2 className="mt-2.5 font-display font-medium text-[1.125rem] md:text-[1.1875rem] text-ink leading-snug group-hover:text-[#2244ee] transition-colors">
+                      <h2 className="mt-2.5 font-display font-medium text-[1.125rem] md:text-[1.1875rem] text-ink leading-snug group-hover:text-[#1a1817] transition-colors">
                         {g.title}
                       </h2>
                       <p className="mt-auto pt-4 font-mono text-[0.625rem] tracking-[0.12em] uppercase text-ink-3">

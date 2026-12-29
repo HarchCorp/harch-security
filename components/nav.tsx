@@ -347,6 +347,24 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-3">
+            {/* the index summon — chantier 186: the whole site, one keystroke */}
+            <button
+              type="button"
+              aria-label="Open the site index (Ctrl K or Command K)"
+              onClick={() => window.dispatchEvent(new CustomEvent("harch:cmdk"))}
+              className={`nav-cmdk hidden lg:inline-flex items-center gap-1.5 font-mono text-[0.6875rem] tracking-[0.08em] uppercase transition-colors ${
+                tone === "night"
+                  ? "text-cream-2 hover:text-cream border-nline"
+                  : "text-ink-2 hover:text-ink border-hairline-2"
+              }`}
+            >
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="7" cy="7" r="5" stroke="currentColor" strokeWidth="1.5" />
+                <path d="M11 11l3.5 3.5" stroke="currentColor" strokeWidth="1.5" />
+              </svg>
+              Search
+              <kbd aria-hidden="true">⌘K</kbd>
+            </button>
             <Link
               href="/demo"
               className={`hidden md:inline-flex font-mono text-[0.75rem] font-medium tracking-[0.1em] uppercase transition-colors ${
@@ -359,7 +377,7 @@ export function Navbar() {
               href="/demo"
               className="btn btn-primary btn-notch hidden sm:inline-flex !py-2.5 !px-4 !text-[0.75rem] group/mega"
             >
-              <Scramble text="Request access" trigger="view" duration={420} />
+              <Scramble text="Request access" trigger="hover" duration={420} />
               <span className="btn-arrow" aria-hidden="true">→</span>
             </Link>
             {/* mobile toggle — the 44px touch floor */}
@@ -405,6 +423,21 @@ export function Navbar() {
         inert={!mobileOpen}
       >
         <div className="container-h pt-[84px] pb-10 h-full overflow-y-auto">
+          {/* the index summon — mobile's door to the ⌘K palette */}
+          <button
+            type="button"
+            onClick={() => {
+              window.dispatchEvent(new CustomEvent("harch:cmdk"));
+              setMobileOpen(false);
+            }}
+            className="mb-5 w-full flex items-center gap-2.5 rounded-xl border border-hairline-2 bg-paper-2 px-4 py-3.5 text-left"
+          >
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="text-ink-3">
+              <circle cx="7" cy="7" r="5" stroke="currentColor" strokeWidth="1.5" />
+              <path d="M11 11l3.5 3.5" stroke="currentColor" strokeWidth="1.5" />
+            </svg>
+            <span className="font-mono text-[0.8125rem] text-ink-3">Search the estate…</span>
+          </button>
           <nav aria-label="Mobile">
             <MobileGroup
               id="mnav-platform"

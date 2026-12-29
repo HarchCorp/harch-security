@@ -11,8 +11,8 @@ export function ReconScene({ className = "" }: { className?: string }) {
     <svg viewBox="0 0 480 300" className={`atlas-svg ${className}`} role="img" aria-label="Recon illustration: a radar sweep surfacing contacts" fill="none">
       <defs>
         <radialGradient id="rs-sweep" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
-          <stop offset="0%" stopColor="#2244ee" stopOpacity=".24" />
-          <stop offset="100%" stopColor="#2244ee" stopOpacity="0" />
+          <stop offset="0%" stopColor="#1a1817" stopOpacity=".24" />
+          <stop offset="100%" stopColor="#1a1817" stopOpacity="0" />
         </radialGradient>
       </defs>
       {/* range rings */}
@@ -24,11 +24,11 @@ export function ReconScene({ className = "" }: { className?: string }) {
       {/* the sweep */}
       <g className="radar-sweep" style={{ transformBox: "fill-box" }}>
         <path d="M180 150 L180 32 A118 118 0 0 1 262 91 Z" fill="url(#rs-sweep)" />
-        <line x1="180" y1="150" x2="262" y2="91" stroke="#2244ee" strokeWidth="1.4" />
+        <line x1="180" y1="150" x2="262" y2="91" stroke="#1a1817" strokeWidth="1.4" />
       </g>
       {/* contacts */}
       <circle cx="230" cy="112" r="4.5" className="node-active" />
-      <circle cx="230" cy="112" r="9" stroke="#2244ee" strokeOpacity=".4" fill="none" />
+      <circle cx="230" cy="112" r="9" stroke="#1a1817" strokeOpacity=".4" fill="none" />
       <circle cx="140" cy="196" r="3.5" className="node-soft" />
       <circle cx="196" cy="182" r="3.5" className="node-soft" />
       <circle cx="180" cy="150" r="4" className="node-active" />
@@ -61,7 +61,7 @@ export function PathScene({ className = "" }: { className?: string }) {
       <circle cx="420" cy="62" r="7" className="node-active" />
       <circle cx="420" cy="210" r="5" className="node" />
       <circle cx="420" cy="262" r="5" className="node" />
-      <circle cx="356" cy="84" r="13" stroke="#2244ee" strokeOpacity=".35" fill="none" />
+      <circle cx="356" cy="84" r="13" stroke="#1a1817" strokeOpacity=".35" fill="none" />
       {/* the packet */}
       <circle r="3.4" className="packet">
         <animateMotion dur="4.6s" repeatCount="indefinite" rotate="auto">
@@ -72,7 +72,7 @@ export function PathScene({ className = "" }: { className?: string }) {
       <text x="40" y="264" className="label">your api</text>
       <text x="204" y="112" className="label">weak link</text>
       <text x="316" y="112" className="label">the data</text>
-      <text x="386" y="46" className="label" style={{fill:"#2244ee"}}>exposure</text>
+      <text x="386" y="46" className="label" style={{fill:"#1a1817"}}>exposure</text>
     </svg>
   );
 }
@@ -101,7 +101,7 @@ export function VerifyScene({ className = "" }: { className?: string }) {
       {/* hash trail below */}
       <path d="M240 137 C 240 200, 140 208, 108 236" className="wire-active" strokeDasharray="5 6" />
       <circle cx="108" cy="236" r="5" className="node-active" />
-      <text x="126" y="240" className="label" style={{fill:"#2244ee"}}>sha-256 · evidence chain</text>
+      <text x="126" y="240" className="label" style={{fill:"#1a1817"}}>sha-256 · evidence chain</text>
       <text x="46" y="268" className="label">replayable by your engineers, line by line</text>
     </svg>
   );
@@ -141,7 +141,7 @@ export function MergeScene({ className = "" }: { className?: string }) {
       {/* labels */}
       <text x="40" y="60" className="label">the branch — pr #491</text>
       <text x="40" y="248" className="label">main</text>
-      <text x="292" y="196" className="label" style={{ fill: "#2244ee" }}>the gate — holds the merge</text>
+      <text x="292" y="196" className="label" style={{ fill: "#1a1817" }}>the gate — holds the merge</text>
     </svg>
   );
 }
@@ -156,9 +156,9 @@ export function OrbitScene({ className = "" }: { className?: string }) {
       <circle cx="240" cy="150" r={R} className="wire" strokeDasharray="2 7" />
       {/* the signal mark, mini */}
       <g>
-        <circle cx="240" cy="150" r="3" fill="#2244ee" />
-        <circle cx="226" cy="150" r="2.4" fill="#2244ee" fillOpacity=".4" />
-        <circle cx="254" cy="150" r="2.4" fill="#2244ee" fillOpacity=".4" />
+        <circle cx="240" cy="150" r="3" fill="#1a1817" />
+        <circle cx="226" cy="150" r="2.4" fill="#1a1817" fillOpacity=".4" />
+        <circle cx="254" cy="150" r="2.4" fill="#1a1817" fillOpacity=".4" />
       </g>
       {tools.map((t, i) => {
         const a = (i / tools.length) * Math.PI * 2 - Math.PI / 2;
