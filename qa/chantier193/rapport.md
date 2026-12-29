@@ -87,3 +87,32 @@ chaque route au niveau de la référence ou au-delà, sweep 47/47 pour le
 prouver. Les essais VLM des pages déjà au-delà (demo, blog, partner, compare)
 n'ont relevé aucun module manquant — la prochaine vague est du grain fin
 (micro-dettes 190, ronde VLM mobile).
+
+## 193.1 — la ronde VLM mobile (le grain fin annoncé)
+
+Six modules re-capturés à 390px, VLM individuelle par module :
+
+- **enttalk, abtband, cmptable : PASS** — empilement propre, rien coupé.
+- **seclog : DEFECT réel, mesuré puis corrigé** — l'encre ne partait PAS à
+  390px : l'hôte mesure 1529px (les rangées wrappent), le seuil IO 0,3
+  exigeait 458px visibles — la carte restait noire jusqu'à ~200px de scroll
+  profond (une dead zone, exactement l'anti-pattern que le mandat chasse).
+  Mesure : scrollIntoView(#logs) → 0/8 lit ; scrollIntoView(panneau) → 8/8.
+  Fix : seuil 0,12 (l'encre part à l'arrivée du panneau). Re-mesure : 8/8
+  lit au scroll du haut de section.
+- **resshelves : DEFECT réel, corrigé** — la numérotation des rangées
+  reprenait la position GLOBALE du guide (01, 02, 04 — le saut de 03, vu à
+  la VLM desktop puis confirmé au DOM). Fix : numérotation par rayonnage
+  (01–03 / 01–02, la grammaire de la référence). Re-mesure : ['01','02','03',
+  '01','02'].
+- **intdefend : faux positif de capture** — le headline « coupé derrière la
+  barre » est la capture qui pose la section sous la nav sticky ; aucune
+  ancre ne vise cette section, le flux normal sous la nav est le
+  comportement. Rien changé — mesure avant de changer.
+
+**Conséquence pour la suite** : le seuil IO 0,3 du kit est sain pour les
+hôtes courts, cassant pour les hôtes plus hauts que ~2,8 viewports mobile —
+audit des seuils par mock (0,15 à 0,5 aujourd'hui) inscrit comme première
+ligne de la prochaine vague, avec la méthode de mesure ci-dessus.
+
+Sweep re-deroulé après les deux fixes : 47/47 clean en 390 ET 1440.

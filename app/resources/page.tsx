@@ -129,14 +129,14 @@ export default function GuidesIndex() {
                 <p className="text-small muted-2">— {grp.sub}</p>
               </Reveal>
               <div className="flex flex-col gap-5">
-                {grp.slugs.map((slug) => {
+                {grp.slugs.map((slug, idx) => {
                   const gi = GUIDES.findIndex((g) => g.slug === slug);
                   if (gi < 0) return null;
                   const g = GUIDES[gi];
                   return (
-                    <Reveal key={g.slug} delay={gi * 70}>
+                    <Reveal key={g.slug} delay={idx * 70}>
                       <Link href={`/resources/${g.slug}`} className="manual-row group no-underline">
-                        <span className="m-num">{pad2(gi + 1)}</span>
+                        <span className="m-num">{pad2(idx + 1)}</span>
                         <span className="min-w-0">
                           <span className="font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-ink mb-3 flex items-center gap-2">
                             <Glyph name={GUIDE_GLYPH[g.slug] ?? "map"} size={13} className="text-acid-2 shrink-0" />

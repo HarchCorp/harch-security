@@ -50,11 +50,15 @@ export function AccessLog() {
           setLit(ROWS.length);
           return;
         }
-        /* the ink: one row at a time, 340ms apart, once — then it rests lit */
+        /* the ink: one row at a time, 340ms apart, once — then it rests lit.
+           threshold 0.12, not the kit's 0.3: on mobile the panel is taller
+           than the viewport (measured 1529px at 390px width), so a 0.3 ratio
+           never fires until the reader is 200px deep — a dead zone. 0.12
+           lights the ink as the panel arrives. */
         const ids = ROWS.map((_, k) => window.setTimeout(() => setLit(k + 1), 380 + 340 * k));
         return () => ids.forEach((id) => window.clearTimeout(id));
       },
-      { threshold: 0.3 }
+      { threshold: 0.12 }
     );
     io.observe(el);
     return () => io.disconnect();
