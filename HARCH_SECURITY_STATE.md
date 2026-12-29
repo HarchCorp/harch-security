@@ -1,5 +1,58 @@
 # HARCH_SECURITY_STATE.md
 
+## Status — 2026-12-29: CHANTIER 187 — LA VAGUE DE MONTÉE EN GAMME
+
+**Mandat** : « comment améliorer cette version de A à Z, la faire passer de
+6/10 à 9/10 — sans rien changer, juste en améliorant et upgradant ce qui
+existe. Renseigne-toi sur reddit, github, les blogs d'IBM, de Figma. »
+
+**La recherche** (consignée, appliquée) : benchmarks sécurité (CrowdStrike/
+Wiz/Snyk/Vanta — la preuve vérifiable là où l'acheteur se juge), IBM Carbon
+motion (l'échelle de durées 70/110/150/240/400ms, productive vs expressive),
+Nielsen Norman (les micro-interactions 100–500ms, feedback immédiat), les
+tendances B2B 2026 (« hover states that confirm responsiveness without
+demanding attention »), les scroll-driven animations CSS (compositor 60fps,
+zéro JS, dégradation propre).
+
+**Livré, six chantiers sur la base du 180.1** :
+- **A** — les durées tokenisées (--dur-micro…--dur-scene) + --ease-express ;
+- **B** — les états sur les surfaces silencieuses : FeatureGrid (index qui
+  s'encre + hairline qui se dessine), .faq-q, .evrow (l'about-band répond),
+  TrustBar .lift, walk inactif 70→80 ;
+- **C** — la dead zone du walk est MORTE : --walk-p écrit en continu (DOM
+  direct, rAF, zéro re-render — mesuré 0.4122 → 0.4648 pour +120px), le
+  .walk-rail et la .walk-strip répondent à chaque pixel ; la nav gagne sa
+  barre de lecture CSS scroll-driven (tone-aware, piste pleine largeur —
+  la leçon VLM de la ronde 1) ;
+- **D** — la preuve vivante : donut-draw (l'arc CVSS se dessine au montage),
+  points « reproduced »/« critical » en battement, le balayage de
+  l'about-band bat ;
+- **E** — les cinq dettes du 180 fermées : piscine du hub +1 cran (« a
+  repository » de retour sur l'encre), ghost nuit .35→.48, lignes de base
+  TrustArt harmonisées (labels y=170, ombres cy=152), walk (cf. C), colonnes
+  footer 1.3fr/0.85fr (les tracks suivent le contenu). Plus : l'air du hub
+  150→112px, text-pretty contre l'orpheline « attached. », lien console
+  mobile #c5c7cd ;
+- **F** — @view-transition { navigation: auto }, garde reduced-motion.
+
+**QA** : tsc 0 · build 56/56 · 5 routes 200 · 0 erreur console · 1440/390
+zéro débordement · ronde VLM 1 (héros 8, hub 8.5, trust 8, mobile 8, walk 8,
+footer 6 = artefact mega-menu à la capture) → 4 enseignements corrigés →
+ronde 2 : **hub 9, footer 9, walk 9 — « CLEAN » ×2** · les dither bands
+relues « signature de marque, pas flaguées ».
+
+**La production, vérifiée** (post-push 3b17fd7, ~75s) : nav-progress timeline
+`scroll(root)` active, walk-p 0.4999 + rail scaleY(0.4999) mesurés au DOM,
+donut-draw en lecture, `@view-transition` et `animation-timeline` servis dans
+le bundle, bordure ghost #ffffff7a en cascade, 1.3fr live, 0 débordement.
+Les tokens @theme non référencés sont tree-shakés par Tailwind v4 — aucun
+CSS mort servi.
+
+**Micro-dettes restantes** (aucune bloquante) : l'orpheline « attached. »
+est atténuée par text-pretty (support partiel Firefox) ; le contraste des
+liens footer relit 7.58:1 au mesurage (chantier 170) — le VLM le juge
+« low-ish » au coup d'œil, la mesure prime.
+
 ## Status — 2026-12-28: CHANTIER 180 — LA FOLD, COMPOSÉE
 
 **Mandat** : le reset visuel — « go big or nothing ». L'exécution, pas le
