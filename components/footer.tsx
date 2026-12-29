@@ -101,8 +101,13 @@ export function Footer() {
           </div>
         </div>
 
-        {/* full-width file tree — every label fits on one line at lg */}
-        <nav aria-label="Site map" className="tree grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-10 gap-y-8 py-12 lg:py-14 hairline-b">
+        {/* full-width file tree — every label fits on one line at lg.
+            Chantier 187 (E, debt 5 of the 180): the five equal tracks left
+            PRODUCT/ (9 long labels) cramped while GET STARTED/ (2 short
+            ones) idled in width it never used — the audit's "uneven
+            columns". The tracks now follow the content: PRODUCT breathes
+            at 1.3fr, GET STARTED folds to 0.85fr. Same tree, measured. */}
+        <nav aria-label="Site map" className="tree grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-[1.3fr_1fr_1fr_1fr_0.85fr] gap-x-10 gap-y-8 py-12 lg:py-14 hairline-b">
           {FOOTER_TREE.map((col) => (
             <TreeColumn key={col.dir} dir={col.dir} leaves={col.leaves} />
           ))}

@@ -152,7 +152,7 @@ export function Hero() {
           </Link>
           <Link
             href="/products"
-            className="sm:hidden kicker text-cream-2 hover:text-cream inline-flex items-center gap-2 transition-colors"
+            className="sm:hidden kicker text-[#c5c7cd] hover:text-cream inline-flex items-center gap-2 transition-colors"
           >
             Enter the console <ArrowRight className="h-3.5 w-3.5" />
           </Link>

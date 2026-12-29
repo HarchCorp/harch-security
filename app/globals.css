@@ -95,8 +95,20 @@
   --font-display: "Space Grotesk", var(--font-sans);
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  /* motion */
+  /* motion — chantier 187 (A): the duration scale, calibrated on Carbon's
+     own tokens (70 micro · 110 fade · 150 small moves · 240 expansion ·
+     400 large arrivals). Until now every rule carried its own hardcoded
+     ms; the site moved, but not in one grammar. */
   --ease-harch: cubic-bezier(.32,.72,0,1);
+  /* the expressive curve — arrivals and CTA moments (Carbon expressive:
+     cubic-bezier(.4,.14,.3,1), softened to the house's overshoot-free
+     cousin). Productive motion keeps --ease-harch. */
+  --ease-express: cubic-bezier(.16,1,.3,1);
+  --dur-micro: 70ms;    /* button/toggle feedback */
+  --dur-fade: 110ms;    /* fades, color shifts */
+  --dur-move: 150ms;    /* small moves, hover reveals */
+  --dur-panel: 240ms;   /* expansion, toasts, panels */
+  --dur-scene: 400ms;   /* large arrivals, section moments */
 
   /* scale — display grammar measured on the reference:
      hubs/home 64px w500 ls-2.6px · products 90–108px w400 ls-4.05px lh1.04 */
@@ -1297,3 +1309,80 @@ button,a,summary,[role="button"],label,select{touch-action:manipulation}
     .cs-grid-dots i.hot:hover{transform:none}
   }
 }
+
+/* ============================================================================
+   7. CHANTIER 187 — THE UPGRADE WAVE, section by section.
+      A. motion tokenized (see @theme) — one grammar, Carbon-calibrated.
+      C. the walk answers every scroll pixel (the dead zone dies) and the
+         nav carries a reading-progress hairline, pure CSS scroll-driven.
+      D. the evidence objects carry their own life (donut draw, live dots).
+      E. the five measured debts of the 180 closed.
+      F. cross-document view transitions, guarded for reduced motion.
+   ========================================================================== */
+@layer components {
+  /* ---- C: the walk's continuous rail ----------------------------------
+     --walk-p (0..1) is written by the existing scroll handler as a direct
+     style write — no React re-render per frame. The rail gives the sticky
+     plane a continuous answer between the five discrete steps: every pixel
+     of scroll now moves something (the audit's ~50–60% dead zone). */
+  .walk-rail{position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--color-hairline-2)}
+  .walk-rail i{position:absolute;inset:0;background:var(--color-acid);
+    transform:scaleY(var(--walk-p,0));transform-origin:top}
+  .walk-strip{position:relative}
+  .walk-strip::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;
+    background:var(--color-acid);transform:scaleX(var(--walk-p,0));transform-origin:left}
+  @media (prefers-reduced-motion:reduce){
+    .walk-rail i{transform:scaleY(1)}
+    .walk-strip::after{transform:scaleX(1)}
+  }
+
+  /* ---- C: the nav's reading-progress hairline ---------------------------
+     Pure CSS scroll-driven animation (compositor, zero JS). Browsers
+     without the timeline degrade to nothing — the bar simply never shows.
+     VLM ronde 1: a bare partial fill read as "a border that stops" — the
+     element now carries its own faint full-width track, so the unfilled
+     part reads as a track being walked, never a truncated rule. */
+  @supports (animation-timeline: scroll()) {
+    .nav-progress{
+      position:absolute;left:0;right:0;bottom:-1px;height:2px;z-index:60;pointer-events:none;
+      background:color-mix(in srgb,var(--color-ink) 14%,transparent);
+    }
+    .nav-progress::after{
+      content:"";position:absolute;inset:0;
+      background:var(--color-ink);transform-origin:left;
+      animation:h-advance linear both;animation-timeline:scroll(root);
+    }
+    .site-header[data-tone="night"] .nav-progress{background:color-mix(in srgb,var(--color-cream) 18%,transparent)}
+    .site-header[data-tone="night"] .nav-progress::after{background:var(--color-cream)}
+  }
+  @media (prefers-reduced-motion:reduce){.nav-progress{display:none}}
+
+  /* ---- D: the evidence objects' own life ------------------------------- */
+  @keyframes donut-draw{from{stroke-dashoffset:116.2}to{stroke-dashoffset:0}}
+  html.js .donut-arc{animation:donut-draw 1.15s var(--ease-express) .55s both}
+  @media (prefers-reduced-motion:reduce){html.js .donut-arc{animation:none}}
+
+  /* ---- B: the pointer's grammar on the quiet surfaces --------------------
+     The numbered feature rows, the FAQ questions and the evidence table
+     rows answer hover with the house register: ink arrives, never jumps. */
+  .faq-q{transition:color var(--dur-move) var(--ease-harch)}
+  .faq-q:hover,.faq-q:focus-visible{color:var(--color-ink)}
+  .evrow{transition:background-color var(--dur-move) var(--ease-harch)}
+  .evrow:hover{background:color-mix(in srgb,var(--color-ink) 3%,transparent)}
+  .evrow .ev-arrow{opacity:0;transform:translateX(-4px);
+    transition:opacity var(--dur-move) var(--ease-harch),transform var(--dur-move) var(--ease-harch)}
+  .evrow:hover .ev-arrow{opacity:1;transform:translateX(0)}
+
+  /* ---- E: the night ghost gets its border voice back --------------------
+     The 180's audit caught "Platform status" sinking at the pool's edge:
+     rgba(255,255,255,.35) read as a rendering artifact, not a border. */
+  .night .btn-ghost{border-color:rgba(255,255,255,.48)}
+  .night .btn-ghost:hover{border-color:rgba(255,255,255,.92)}
+}
+
+/* ---- F: cross-document view transitions -----------------------------------
+   Same-origin MPA navigations cross-fade natively (Chrome 126+, Safari 18+).
+   Client-side routes are untouched — this layers under the app's own
+   choreography, never over it. */
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}

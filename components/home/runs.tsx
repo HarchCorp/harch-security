@@ -379,27 +379,42 @@ function StepArtifact({ step, compact = false }: { step: number; compact?: boole
 /* The desktop engine: the walk's progress maps linearly onto the five
    steps — 0 when the track's top passes 60% of the viewport, complete
    when its bottom reaches 40%. A click pins; reduced motion changes
-   nothing positional (the CSS transitions are what it disables). */
+   nothing positional (the CSS transitions are what it disables).
+   Chantier 187 (C): the same handler now also writes the CONTINUOUS
+   progress (0..1) as a --walk-p custom property — a direct style write,
+   never React state, so the sticky plane answers every pixel of scroll
+   through the .walk-rail / .walk-strip layers. The audit's dead zone
+   (~50–60% of the track advancing nothing) dies here. */
 function useScrollSteps(trackRef: React.RefObject<HTMLDivElement | null>, count: number) {
   const [index, setIndex] = useState(0);
   const [pinned, setPinned] = useState(false);
 
   useEffect(() => {
+    let raf = 0;
     const onScroll = () => {
-      if (pinned) return;
-      const el = trackRef.current;
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const start = vh * 0.6;
-      const end = -(r.height - vh * 0.4);
-      const t = (start - r.top) / (start - end);
-      const idx = Math.max(0, Math.min(count - 1, Math.floor(t * count)));
-      setIndex((cur) => (cur === idx ? cur : idx));
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const el = trackRef.current;
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const start = vh * 0.6;
+        const end = -(r.height - vh * 0.4);
+        const t = Math.max(0, Math.min(1, (start - r.top) / (start - end)));
+        /* the continuous layer — direct DOM write, no re-render */
+        el.style.setProperty("--walk-p", t.toFixed(4));
+        if (pinned) return;
+        const idx = Math.max(0, Math.min(count - 1, Math.floor(t * count)));
+        setIndex((cur) => (cur === idx ? cur : idx));
+      });
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, [pinned, trackRef]);
 
   const select = (i: number) => {
@@ -470,17 +485,28 @@ export function RunsSection() {
                 </div>
               </div>
               {/* the artifact window — the active step's live mock, at its
-                  own full height: nothing clipped, no fade to fake a frame */}
+                  own full height: nothing clipped, no fade to fake a frame.
+                  Chantier 187 (C): the .walk-strip hairline along its top
+                  edge advances with every scroll pixel — the window keeps
+                  answering between step swaps. */}
               <div className="relative">
-                <StepArtifact step={active} compact />
+                <div className="walk-strip rounded-[4px] overflow-hidden">
+                  <StepArtifact step={active} compact />
+                </div>
               </div>
               <p className="font-mono text-[0.625rem] tracking-[0.1em] uppercase text-ink-3">
                 Illustrative — Meridian is a fictional target
               </p>
             </div>
 
-            {/* the right plane — the step list, rows light as the walk advances */}
-            <ol className="hairline-t">
+            {/* the right plane — the step list, rows light as the walk
+                advances. Chantier 187 (C): the .walk-rail on its left edge
+                carries the continuous progress — between two step swaps
+                the rail still moves, the dead zone is gone. */}
+            <ol className="hairline-t relative">
+              <span aria-hidden="true" className="walk-rail" style={{ left: "-18px" }}>
+                <i />
+              </span>
               {STEPS.map((s, i) => {
                 const isActive = i === active;
                 return (
@@ -491,8 +517,8 @@ export function RunsSection() {
                         walk.select(i);
                         select(i);
                       }}
-                      className={`group relative w-full flex items-baseline gap-6 pl-2 py-6 text-left transition-opacity duration-300 ${
-                        isActive ? "opacity-100" : "opacity-70 hover:opacity-90"
+                      className={`group relative w-full flex items-baseline gap-6 pl-2 py-6 text-left transition-[opacity,transform] duration-300 ${
+                        isActive ? "opacity-100" : "opacity-80 hover:opacity-100 hover:translate-x-0.5"
                       }`}
                     >
                       {isActive && (

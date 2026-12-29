@@ -31,6 +31,7 @@ function CvssDonut() {
         strokeLinecap="butt"
         strokeDasharray={`${dash.toFixed(1)} ${C.toFixed(1)}`}
         transform="rotate(-90 22 22)"
+        className="donut-arc"
       />
       <text x="22" y="21" textAnchor="middle" fontSize="13" fontWeight="600" fill="#f1f1f3" fontFamily="var(--font-mono)">
         8.2
@@ -93,7 +94,10 @@ export function HeroCards() {
         <div className="flex items-start gap-3.5">
           <CvssDonut />
           <div className="min-w-0">
-            <p className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-[#e08585]">
+            <p className="font-mono text-[0.5625rem] tracking-[0.14em] uppercase text-[#e08585] flex items-center gap-1.5">
+              {/* chantier 187 (D) — the live verdict dot: the finding is
+                  reproduced, the record says so with a pulse */}
+              <i className="w-[5px] h-[5px] rounded-full bg-[#e08585] h-blink inline-block" aria-hidden="true" />
               Finding — reproduced
             </p>
             <p className="mt-1.5 text-[0.8125rem] leading-snug font-medium text-[#f1f1f3]">
@@ -132,7 +136,8 @@ export function HeroCards() {
           </span>
           <div>
             <p className="font-display font-medium text-[1.25rem] leading-none text-[#f1f1f3]">9.1</p>
-            <p className="mt-1.5 font-mono text-[0.5625rem] tracking-[0.12em] uppercase text-[#e08585]">
+            <p className="mt-1.5 font-mono text-[0.5625rem] tracking-[0.12em] uppercase text-[#e08585] flex items-center gap-1.5">
+              <i className="w-[5px] h-[5px] rounded-full bg-[#e08585] h-blink inline-block" aria-hidden="true" style={{ animationDelay: ".7s" }} />
               critical · cloud
             </p>
           </div>

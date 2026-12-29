@@ -412,19 +412,24 @@ export function PageHero({
           field. A dark pool behind the whole text column (kicker → CTAs)
           restores the reading surface on the night stack heroes. v4: the
           pool deepens to 0.66 — the 0.55 pass still let the canvas dots
-          punch through the subhead glyphs. */}
+          punch through the subhead glyphs.
+          Chantier 187 (E, debt 1 of the 180): +1 notch — the 180's own
+          audit left the sub's second line ("a repository") at the pool's
+          fading edge. The gradient widens 800→880px, sinks 38→41%, the
+          fade band 74→77%, the field 85→92%: the whole CTA column now
+          sits on the ink, "a repository" included. */}
       {!lightStd && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-[85%]"
+          className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-[92%]"
           style={{
             background:
-              "radial-gradient(800px 520px at 50% 38%, rgba(10,11,14,0.66), transparent 74%)",
+              "radial-gradient(880px 560px at 50% 41%, rgba(10,11,14,0.66), transparent 77%)",
           }}
         />
       )}
       <div className={`container-h relative z-[2] pt-12 lg:pt-16 text-center ${
-        bottom === "tight" ? "pb-[120px] lg:pb-[150px]" : "pb-[300px] lg:pb-[380px]"
+        bottom === "tight" ? "pb-[96px] lg:pb-[112px]" : "pb-[300px] lg:pb-[380px]"
       }`}>
         {kicker && (
           <Reveal>
@@ -443,7 +448,7 @@ export function PageHero({
           </h1>
         </Reveal>
         <Reveal delay={140}>
-          <p className={`mt-6 text-[1.0625rem] leading-[1.65] ${lightStd ? "text-ink-2" : "text-[#d4d7de]"} max-w-[40rem] mx-auto`}>{sub}</p>
+          <p className={`mt-6 text-[1.0625rem] leading-[1.65] text-pretty ${lightStd ? "text-ink-2" : "text-[#d4d7de]"} max-w-[40rem] mx-auto`}>{sub}</p>
         </Reveal>
         {status && (
           <Reveal delay={200}>
@@ -541,9 +546,17 @@ export function FeatureGrid({
     <div className="grid md:grid-cols-3 gap-x-8 gap-y-10">
       {items.map((it, i) => (
         <Reveal key={it.n} delay={i * 90}>
-          <p className={`font-mono text-[0.75rem] mb-3 ${night ? "text-cream-3" : "text-ink-3"}`}>{it.n}</p>
-          <p className={`font-display text-[1.0625rem] mb-2 ${night ? "text-cream" : "text-ink"}`}>{it.title}</p>
-          <p className={`text-small leading-relaxed ${night ? "text-cream-2/85" : "muted-2"}`}>{it.text}</p>
+          {/* chantier 187 (B) — the numbered rows answer the pointer: the
+              index inks and the hairline draws under the title. The house
+              register — affirmed, never loud. */}
+          <div className="group">
+            <p className={`font-mono text-[0.75rem] mb-3 transition-colors duration-150 ${night ? "text-cream-3 group-hover:text-acid-night" : "text-ink-3 group-hover:text-ink"}`}>{it.n}</p>
+            <p className={`font-display text-[1.0625rem] mb-2 ${night ? "text-cream" : "text-ink"}`}>
+              {it.title}
+              <span aria-hidden="true" className={`block h-px w-0 mt-2 transition-[width] duration-300 ${night ? "bg-nline-2 group-hover:w-10" : "bg-hairline-2 group-hover:w-10"}`} />
+            </p>
+            <p className={`text-small leading-relaxed ${night ? "text-cream-2/85" : "muted-2"}`}>{it.text}</p>
+          </div>
         </Reveal>
       ))}
     </div>
@@ -682,7 +695,7 @@ export function FaqBlock({ items }: { items: { q: string; a: string }[] }) {
             <div className="hairline-t">
               {items.map((f, i) => (
                 <details key={i} className="hairline-b group">
-                  <summary className="flex items-start justify-between gap-4 cursor-pointer py-5 font-display text-[1.0625rem] text-ink list-none">
+                  <summary className="faq-q flex items-start justify-between gap-4 cursor-pointer py-5 font-display text-[1.0625rem] text-ink-2 list-none">
                     {f.q}
                     <span className="text-ink-3 transition-transform duration-200 group-open:rotate-45 shrink-0 mt-1" aria-hidden="true">
                       <svg width="12" height="12" viewBox="0 0 12 12" fill="none">

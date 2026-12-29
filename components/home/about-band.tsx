@@ -85,7 +85,10 @@ export function AboutBand() {
               <Handle x="l" y="t" /><Handle x="r" y="t" /><Handle x="l" y="b" /><Handle x="r" y="b" />
               {/* the console surface — the product's own findings table */}
               <div className="px-6 py-5">
-                <p className="font-mono text-[0.625rem] tracking-[0.14em] uppercase text-ink-3 mb-4">
+                <p className="font-mono text-[0.625rem] tracking-[0.14em] uppercase text-ink-3 mb-4 flex items-center gap-2">
+                  {/* chantier 187 (D) — the sweep is live: the pool says
+                      "2h ago", the dot says it runs */}
+                  <i className="w-[5px] h-[5px] rounded-full bg-[var(--color-ok)] h-blink inline-block" aria-hidden="true" />
                   Surface › Findings <span className="text-hairline-2">·</span> last swept 2h ago
                 </p>
                 <div className="space-y-2.5">
@@ -94,14 +97,15 @@ export function AboutBand() {
                     ["02", "Exports bucket grants public read", "reproduced with proof", "err"],
                     ["03", "coupon applied twice at checkout", "dropped — never reproduced", "mute"],
                   ].map(([n, t, s, tone]) => (
-                    <div key={n} className="flex items-center gap-4 border-b border-hairline pb-2.5">
+                    <div key={n} className="evrow -mx-2 px-2 flex items-center gap-4 border-b border-hairline pb-2.5">
                       <span className="font-mono text-[0.625rem] text-ink-3">{n}</span>
                       <span className="font-mono text-[0.75rem] text-ink truncate">{t}</span>
                       <span
-                        className={`ml-auto shrink-0 font-mono text-[0.5625rem] tracking-[0.1em] uppercase ${
+                        className={`ml-auto shrink-0 font-mono text-[0.5625rem] tracking-[0.1em] uppercase flex items-center gap-1.5 ${
                           tone === "err" ? "text-err" : tone === "warn" ? "text-warn" : "text-ink-3/60 line-through decoration-ink-3/40"
                         }`}
                       >
+                        <span className="ev-arrow" aria-hidden="true">→</span>
                         {s}
                       </span>
                     </div>

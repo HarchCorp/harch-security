@@ -443,15 +443,16 @@ function TrustArt({ which }: { which: 0 | 1 | 2 }) {
             {[[196, 58, 5], [206, 122, 4], [40, 130, 4.5]].map(([cx, cy, r], i) => (
               <circle key={i} cx={cx as number} cy={cy as number} r={r as number} fill="none" stroke="var(--color-ink-3)" strokeWidth="1.1" />
             ))}
-            <text x="52" y="168" fontSize="9" fill="var(--color-ink-3)" fontFamily="var(--font-mono)" letterSpacing="1.4">SCOPE — IN WRITING</text>
+            <text x="52" y="170" fontSize="9" fill="var(--color-ink-3)" fontFamily="var(--font-mono)" letterSpacing="1.4">SCOPE — IN WRITING</text>
           </svg>
         )}
 
         {which === 2 && (
           /* PROOF — the seal, the check, the glint: reach shown, never copied */
           <svg viewBox="0 -30 240 240" className="absolute inset-0 w-full h-full" role="img" aria-label="A seal with a check, swept by a glint — proof without exfiltration">
-            {/* the seal's shadow — a little weight, like the cube's */}
-            <ellipse cx="120" cy="148" rx="40" ry="8" fill="var(--color-ink)" opacity="0.14" />
+            {/* the seal's shadow — a little weight, like the cube's
+                (chantier 187 E: cy 148→152, the shared ground line) */}
+            <ellipse cx="120" cy="152" rx="40" ry="8" fill="var(--color-ink)" opacity="0.14" />
             <circle cx="120" cy="86" r="42" fill="var(--color-paper)" stroke="var(--color-ink)" strokeWidth="1.8" />
             <circle cx="120" cy="86" r="34" fill="none" stroke="var(--color-acid-2)" strokeWidth="1" strokeDasharray="2 2" className="draw-line" style={{ "--len": 214 } as React.CSSProperties} />
             <path d="M 104 86 l 11 11 l 22 -22" fill="none" stroke="var(--color-ink)" strokeWidth="3" strokeLinecap="round" className="draw-line" style={{ "--len": 48, transitionDelay: "400ms" } as React.CSSProperties} />
@@ -459,7 +460,7 @@ function TrustArt({ which }: { which: 0 | 1 | 2 }) {
             {[104, 118, 132].map((x, i) => (
               <line key={x} x1={x} y1={132} x2={x + (i === 1 ? 14 : 10)} y2={132} stroke="var(--color-ink-3)" strokeWidth="1.6" opacity=".7" />
             ))}
-            <text x="120" y="168" textAnchor="middle" fontSize="9" fill="var(--color-ink-3)" fontFamily="var(--font-mono)" letterSpacing="1.4">PROOF, NOT PROMISES · SHA-256</text>
+            <text x="120" y="170" textAnchor="middle" fontSize="9" fill="var(--color-ink-3)" fontFamily="var(--font-mono)" letterSpacing="1.4">PROOF, NOT PROMISES · SHA-256</text>
             <clipPath id="trust-seal-clip">
               <circle cx="120" cy="86" r="42" />
             </clipPath>
@@ -485,11 +486,16 @@ export function TrustBar() {
             <span className="muted">a defensible guest.</span>
           </h2>
         </Reveal>
-        {/* the three objects — one per clause, settled like the reference's */}
+        {/* the three objects — one per clause, settled like the reference's.
+            Chantier 187 (B/E): each card gains the house .lift grammar
+            (1px rise + shadow on hover-capable pointers) and the three
+            frames' baselines are harmonized — labels at y=170, ground
+            shadows at cy=152 on every object (the 180 measured ~80%
+            margin parity; the last 20 was these two baselines). */}
         <div className="grid md:grid-cols-3 gap-6">
           {TRUST.map((t, i) => (
             <Reveal key={t.n} delay={i * 90}>
-              <div className="flex flex-col gap-5">
+              <div className="lift flex flex-col gap-5">
                 <TrustArt which={i as 0 | 1 | 2} />
                 <div>
                   <p className="font-mono text-[0.75rem] text-ink-3 mb-2">{t.n}</p>

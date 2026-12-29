@@ -305,6 +305,10 @@ export function Navbar() {
               : "bg-paper/95 backdrop-blur-sm hairline-b"
         }`}
       >
+        {/* chantier 187 (C) — the reading-progress hairline: pure CSS
+            scroll-driven animation (see globals §7), tone-aware, hidden
+            where the timeline is unsupported and under reduced motion */}
+        <span aria-hidden="true" className="nav-progress" />
         <div ref={barRef} className="container-h relative flex h-16 items-center justify-between gap-6">
           <Link href="/" aria-label="Harch Security — home" className="flex items-center gap-3 shrink-0">
             <Lockup height={26} tone={tone === "night" ? "cream" : "ink"} live />
