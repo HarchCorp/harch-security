@@ -1,5 +1,41 @@
 # HARCH_SECURITY_STATE.md
 
+## Status — 2026-12-29: CHANTIER 192 — /ATTACK AU NIVEAU + LE SWEEP FINAL 47/47
+
+**Mandat** : « go continue working more and more till you did every page
+perfectly » — troisième vague de la journée.
+
+**Le scan parlait** : le r129 relève sous « See what one flaw can reach »
+un cluster à ONGLETS (Solution / Reproduction / Network requests /
+Analysis) que notre kill chain n'avait pas — la chaîne était racontée, le
+case file absent. **FindingDetail** (le kit 129 : dial CVSS, delta
+ledger, quatre vrais onglets) monté en cluster deux colonnes sous
+l'AttackPath. Zéro nouveau composant — la grammaire de la référence, la
+pièce du kit.
+
+**La leçon de capture, consignée** : la première lecture VLM jurait le
+panel absent et le texte à 0,1 d'opacité — le DOM a montré 5 tabs
+présents, opacités 0,98/0,94 : la capture photographiait le reveal en
+cours. Re-capture à 1,6 s de settle : opacités 1/1, « PANEL fully
+rendered (dial 8.2, header, chips, tabs) », DEFECTS none. Mesurer avant
+de changer — deux fois dans la même journée.
+
+**LE SWEEP FINAL** : 47 routes × 2 viewports (1440/390) — **47/47 clean** :
+200 · 0 px de débordement · 0 erreur console, articles compris.
+
+**La production, vérifiée dans le HTML** : ModeSwitch servi sur
+/products/web-app-pentesting (« MODE 01 · BLACK-BOX »), le case file sur
+/attack (« The finding the chain filed · retest live »), les liens
+refermés sur /solutions (href="/products/pr-review") — trois chantiers
+dans le déploiement live.
+
+**Où en est le site** : /products complète (10 pages) + /attack +
+/solutions (10 pages) + les quatre pages 189 au niveau de la référence ;
+le sweep 47/47 garantit qu'aucune page n'est cassée. **Reste au scan** :
+/compare, /enterprise, /integrations, /security, /demo, /about,
+/partner, /blog, /resources — structures solides, modules signature à
+évaluer un par un (r129 en main).
+
 ## Status — 2026-12-29: CHANTIER 191 — LA FAMILLE /SOLUTIONS : LES LIENS REFERMÉS
 
 **Mandat** : « till you did every page perfectly » — la famille /solutions
